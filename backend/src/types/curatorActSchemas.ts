@@ -24,8 +24,9 @@ import {
 import { CHECK_VALUES } from '../db/schema.generated.js';
 import {
   DATE_SPANS, EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, latestDayOnEarth, MEMBERSHIP_ENDING, PERIOD_SAYS, periodOf,
-  PLACE_ENDINGS, type PlaceEnding,
+  PLACE_ENDINGS, PLACE_USED, type PlaceEnding,
 } from '@tyr/shared/lifetime';
+import { NOT_IN_WORSHIP, TYPE_VOCABULARIES } from '@tyr/shared/placeTypes';
 import { bodyRowIdSchema } from './rowId.js';
 import { NULL_ISLAND_REFUSAL, offNullIsland } from './nullIsland.js';
 import { instantSchema } from './instants.js';
@@ -398,11 +399,43 @@ export const workMadeDaySchema = z.strictObject({
   day: z.number().int().min(1).max(31).nullable(),
 }).refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), { message: 'A work is made on a day that exists and is not still ahead' });
 
+/** What a use may say (#3133): a type of a kind's vocabulary (`@tyr/shared/placeTypes`), or not in worship. */
+const USE_VALUES = [...Object.values(TYPE_VOCABULARIES).flatMap((vocabulary) => vocabulary.map((entry) => entry.value)), NOT_IN_WORSHIP] as unknown as [string, ...string[]];
+
+/** The most uses a place's list holds (#3133): an answer names each, so the server writes no longer list than one can answer. */
+export const MOST_USES = 100;
+
+/**
+ * A curator's answer to a place's uses (#3133, ADR-0217 decision 2): a yes or
+ * a no to each use the place holds now (`current`, every one of them, in its
+ * order), which of the uses the source's list names are said yes to, by their
+ * place in it, the rest being said no to, and the uses the curator adds by
+ * hand, each a type of the kind or not in worship, with its days. Hagia
+ * Sophia's mosque from 1453 until 1931 is a yes, and a church from 537 until
+ * 1453 is added. An added use with no end still holds.
+ */
+export const usesAnswerSchema = z.strictObject({
+  current: z.array(z.strictObject({
+    use: z.string().max(400).describe("The use as the card showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`)."),
+    keep: z.boolean().describe('A yes (true) or a no (false) to it.'),
+  })).max(MOST_USES)
+    .describe('Each use the place holds now, in its order, as the card showed it, with its answer: none is dropped unseen, and a list that changed since is refused.'),
+  confirmed: z.array(z.number().int().min(0).max(99)).max(100)
+    .describe("The places in the source's list, counted from 0, of the uses said yes to."),
+  added: z.array(z.strictObject({
+    what: z.enum(USE_VALUES).describe(`What the place was used as: a type of the kind's vocabulary, \`church\`, or \`${NOT_IN_WORSHIP}\`.`),
+    from: heldDaySchema.nullable().describe('When it began; null where not known.'),
+    until: heldDaySchema.nullable().describe('When it ended; null where it still holds.'),
+  })).max(20).describe('The uses the curator adds.'),
+});
+
 /**
  * A curator's answer to a list of a place's periods a run held back (#2649,
  * `controllers/experience/heldPeriods.ts`): yes writes the source's list, with
  * the day it ended, how it ended or the day it opened the curator gave
- * instead where one is given (null: not known); no keeps what the place holds.
+ * instead where one is given (null: not known), or, on the place's uses,
+ * the ones the curator says yes to and adds (`usesAnswerSchema`, #3133); no
+ * keeps what the place holds.
  * `expected.askedAt` is the day the card says the list was asked, compared
  * under the lock, so a card drawn before the source said something else
  * answers nothing.
@@ -421,6 +454,11 @@ export const heldPeriodAnswerBodySchema = z.object({
   ),
   inRuinsSince: z.boolean().optional().describe(
     'With no, on the place\'s standing the source ends: it stands in ruins since that end, which is written as a ruin from it (#3135).',
+  ),
+  uses: usesAnswerSchema.optional().describe(
+    'With yes, on the place\'s uses where the source or the place names one (#3133): each use the place holds kept or'
+    + ' taken off, each the source names said yes to, and those the curator adds, written as the curator\'s list.'
+    + ' A use list that neither names is answered as dates, without it.',
   ),
   reasonCode: z.enum(reasonsOf(
     reasonsOf(PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES),
@@ -441,4 +479,13 @@ export const heldPeriodAnswerBodySchema = z.object({
 }).refine(b => !b.inRuinsSince || (b.answer === 'no' && b.says === 'stood' && !b.ofMembership && !b.ruinStood), {
   message: 'Only a no to the place\'s end says it stands in ruins since',
   path: ['inRuinsSince'],
+}).refine(b => b.uses === undefined || (b.says === PLACE_USED && b.answer === 'yes'), {
+  message: 'Only a yes to a place\'s uses says which',
+  path: ['uses'],
+}).refine(b => b.uses === undefined || (b.until === undefined && b.ending === undefined && b.from === undefined), {
+  message: 'A use gives its days in its own row',
+  path: ['uses'],
+}).refine(b => b.uses === undefined || b.uses.current.length + b.uses.confirmed.length + b.uses.added.length > 0, {
+  message: 'A yes keeps a use or takes one off; a no to every one the source names is the no',
+  path: ['uses'],
 });

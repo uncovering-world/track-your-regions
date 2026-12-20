@@ -344,6 +344,16 @@ export type PeriodSays = (typeof PERIOD_SAYS)[number];
 export const PLACE_STOOD: PeriodSays = 'stood';
 
 /**
+ * What the place was used as, and when (ADR-0217 decision 2): a use that
+ * bears on a kind the place is in, named by a type of the kind (`what`) and
+ * the class it was read from, Hagia Sophia a mosque from 1453 until 1931, or a
+ * place of worship's span not in worship (`NOT_IN_WORSHIP`), Hagia Sophia from
+ * 1935 until 2020 (#3133); or the end of a use no source names, Göbekli Tepe
+ * abandoned about 7000 BC. A use moves no list.
+ */
+export const PLACE_USED: PeriodSays = 'used';
+
+/**
  * A past position (#2893, ADR-0217 decision 11, ADR-0225 decision 19): the
  * place stood at a point it has since left, from one date until another. Its
  * coordinate today is where it stands now; a read as of a past date draws and

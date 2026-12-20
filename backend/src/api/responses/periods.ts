@@ -32,6 +32,8 @@ export const Period = z.strictObject({
   until: PeriodDate.nullable().describe('When it ended; null on an open period and on one that ended on a day not known.'),
   ending: z.enum(PLACE_ENDINGS).nullable().describe('How the place stopped standing, on a standing period that ended.'),
   at: PastSite.optional().describe('On a past position (#2893): where the place stood in it.'),
+  what: z.string().optional().describe('On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`) or `not-in-worship`.'),
+  useClass: z.string().nullable().optional().describe('On a named use (#3133): the Wikidata class it was read from (`Q33506`); null on a use a curator named by hand.'),
 });
 export type Period = z.infer<typeof Period>;
 

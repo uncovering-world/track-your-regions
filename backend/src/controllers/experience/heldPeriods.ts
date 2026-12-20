@@ -38,6 +38,17 @@
  * A source's ruins are asked too, where its run reads the place in ruins and a
  * curator's list holds none, or where it no longer reads a ruin it wrote. Yes
  * writes them as the place's (`writeRuins`), no keeps the list.
+ *
+ * A place's uses are asked one by one (#3133, ADR-0217 decision 2): Hagia
+ * Sophia a mosque from 1453 until 1931, a museum from 1935 until 2020, a
+ * mosque since 2020 and a museum since 2024. The curator says yes or no to
+ * each and may add others, a church from 537 until 1453, beside a yes or no
+ * to each use the place holds already; the answer writes the uses said yes to
+ * and those added as the place's list, the curator's (`writeUses`), which no
+ * run asks about again. A use names no kind, so no list moves. A no to every
+ * use the source names, with the place's own uses kept and none added, keeps
+ * what the place holds. A use list that names no use, Göbekli Tepe's end of
+ * use, is asked as dates and answered as any other list.
  */
 
 import type { PoolClient, QueryResult } from 'pg';
@@ -50,18 +61,20 @@ import { heldPeriodOpenSql } from './heldPeriodPredicates.js';
 import { hasPinSql, lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
-  recordListOf, refuseRecordedPositions, refuseRecordPeriods, ruinsOf, setRecordAsked, PLACE_END_FIRST, strandedWords, writePastPositions,
+  heldPeriodsOf, recordListOf, refuseRecordedPositions, refuseRecordPeriods, ruinsOf, setRecordAsked, PLACE_END_FIRST, strandedWords, writePastPositions,
   writePlacePeriods, writeRuins, type RecordList, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
-import type { heldPeriodAnswerBodySchema, idParamSchema } from '../../types/index.js';
+import { MOST_USES, type heldPeriodAnswerBodySchema, type idParamSchema } from '../../types/index.js';
 import {
   PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
 import {
-  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, type PeriodSays,
+  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, PLACE_USED, namesUse, sameUse,
+  startOrder, keyOfUse, type PeriodSays,
 } from '@tyr/shared/lifetime';
+import { addableUses } from '@tyr/shared/placeTypes';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
@@ -75,6 +88,8 @@ function periodJsonSql(alias: string): string {
       'span', ${alias}.${end}_span, 'circa', ${alias}.${end}_circa,
       'property', ${alias}.${end}_property, 'statement', ${alias}.${end}_statement) END`;
   return `jsonb_build_object('from', ${date('from')}, 'ended', ${alias}.ended, 'until', ${date('until')}, 'ending', ${alias}.ending)
+    || CASE WHEN ${alias}.says = '${PLACE_USED}' AND ${alias}.what IS NOT NULL
+         THEN jsonb_build_object('what', ${alias}.what, 'useClass', ${alias}.use_class) ELSE '{}'::jsonb END
     || CASE WHEN ${alias}.says = '${PLACE_SITED}' THEN jsonb_build_object('at', jsonb_build_object(
          'latitude', ST_Y(${alias}.location), 'longitude', ST_X(${alias}.location), 'region', NULL)) ELSE '{}'::jsonb END`;
 }
@@ -298,6 +313,159 @@ async function writeAnsweredRuin(
   return { written: !('fault' in await writeRuins(client, lock, [...held, ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })) };
 }
 
+/** What a curator reads where the uses they confirmed and added do not make a list of uses. */
+const USES_REFUSED = 'Those years do not fit: a use ends after it starts, and not in a year still ahead';
+
+/** What a curator reads where a yes to a list that names uses does not answer them one by one, or one that names none does. */
+const USES_UNANSWERED = "This place's uses are asked one by one. Answer each of them: reload to see them";
+const USES_NOT_NAMED = 'Neither this source nor the place names a use. Answer its dates: reload to see them';
+
+/** What a curator reads where the uses kept and added are more than a list holds, which no later answer could name. */
+const USES_TOO_MANY = `A place holds at most ${MOST_USES} uses. Say no to some, or add fewer`;
+
+/** What a curator reads where an added use is none the card offers beside the uses it shows. */
+const USES_OTHER_KIND = 'That use is none of those offered beside these uses. Reload to see them';
+
+/**
+ * Whether a use the curator adds is none the card's menu offers beside the
+ * uses it shows (`addableUses`): Places of worship's types and not in worship
+ * beside Hagia Sophia's mosque, never a bridge, whichever membership asks.
+ */
+function addedOfAnotherKind(shown: readonly SourcedPeriod[], added: readonly { what: string }[]): boolean {
+  const offered = new Set(addableUses(shown.map((use) => use.what)).map((entry) => entry.value));
+  return added.some((use) => !offered.has(use.what));
+}
+
+/** What a curator reads where the place's uses or the source's changed since the card was drawn. */
+const USES_CHANGED = "The place's uses or the source's have changed since. Reload to see them";
+
+/**
+ * A yes to a place's uses (#3133): the uses the place holds that the curator
+ * kept, the source's they said yes to, by their place in its list, and the
+ * ones they added, written in time order as the place's list, the curator's.
+ * Every use the place holds is answered, so none the curator did not see is
+ * dropped: the Registan's end of use of 1420, which another source read, stays
+ * unless the curator takes it off. What the curator reads where the place's
+ * uses changed since the card was drawn or the list does not fit
+ * (`periodsFault`), or null once written.
+ */
+async function writeUses(
+  client: PoolClient, lock: LockedExperience, list: RecordList, uses: NonNullable<HeldPeriodAnswer['uses']>, userId: number,
+): Promise<{ fault: string; conflict?: true } | { logged: Record<string, unknown> }> {
+  const current = await placeUsesOf(client, lock);
+  // The list the card showed, use by use: one that changed since, even to another of the same length, is refused.
+  if (uses.current.length !== current.length || current.some((held, index) => keyOfUse(held) !== uses.current[index].use)) {
+    return { fault: USES_CHANGED, conflict: true };
+  }
+  const proposed = await recordListOf(client, list);
+  if (uses.confirmed.some((index) => index >= proposed.length)) return { fault: USES_CHANGED, conflict: true };
+  if (addedOfAnotherKind([...current, ...proposed], uses.added)) return { fault: USES_OTHER_KIND };
+  const kept = current.filter((_, index) => uses.current[index].keep);
+  // A source's use the place already holds is answered on the place's row, never as the source's.
+  const sourceOwn = proposed.flatMap((use, index) => (current.some((held) => sameUse(held, use)) ? [] : [{ use, index }]));
+  const confirmed = sourceOwn.filter(({ index }) => uses.confirmed.includes(index)).map(({ use }) => use);
+  const added: SourcedPeriod[] = uses.added.map((use) => ({
+    from: sourcedDay(use.from), ended: use.until !== null, until: sourcedDay(use.until), ending: null, what: use.what,
+  }));
+  const periods = [...kept, ...confirmed, ...added].sort(startOrder);
+  if (periods.length > MOST_USES) return { fault: USES_TOO_MANY };
+  if (periodsFault(PLACE_USED, periods, latestDayOnEarth(new Date()))) return { fault: USES_REFUSED };
+  await writePlacePeriods(client, lock, PLACE_USED, periods, { sourceId: CURATOR_SOURCE_ID, decidedBy: userId });
+  // An empty list is no curator's to keep, so the source's view is refused rather than asked again.
+  if (periods.length === 0) await refuseRecordPeriods(client, lock, list, userId);
+  await settleOtherUses(client, lock, list, periods, userId);
+  return {
+    logged: {
+      kept: kept.map(loggedUse),
+      takenOff: current.filter((_, index) => !uses.current[index].keep).map(loggedUse),
+      confirmed: confirmed.map(loggedUse),
+      refused: sourceOwn.filter(({ index }) => !uses.confirmed.includes(index)).map(({ use }) => loggedUse(use)),
+      added: uses.added,
+    },
+  };
+}
+
+/** The uses the place holds, in their order. */
+const placeUsesOf = async (client: PoolClient, lock: LockedExperience): Promise<readonly SourcedPeriod[]> =>
+  (await heldPeriodsOf(client, lock.id))[PLACE_USED]?.periods ?? [];
+
+/** A use as the curation log keeps it: what it says, its class and its years. */
+const loggedUse = (period: SourcedPeriod) => ({
+  what: period.what, item: period.useClass ?? null, from: period.from?.year ?? null, until: period.until?.year ?? null,
+});
+
+/**
+ * Another source's uses asked of the same place (#3133): one whose every
+ * period, named or not, the place's list now holds is settled and refused, as
+ * a no on its card would be, until its run reports another; one that still
+ * holds a period the list does not, or reports none at all, stays asked, and
+ * its card shows the list as it now stands beside it. Source A's end of use
+ * of 1420 at the Registan stays asked when the curator answers source B's
+ * museum, unless the list kept it.
+ */
+async function settleOtherUses(
+  client: PoolClient, lock: LockedExperience, answered: RecordList, periods: readonly SourcedPeriod[], userId: number,
+): Promise<void> {
+  const { rows } = await client.query<{ record_id: number }>(
+    `SELECT q.record_id FROM record_period_questions q JOIN ${MEMBERSHIPS} m ON m.id = q.record_id
+      WHERE m.experience_id = $1 AND q.record_id <> $2 AND NOT q.of_membership AND q.says = $3
+        AND ${heldPeriodOpenSql('q', 'm')}
+      ORDER BY q.record_id`,
+    [lock.id, answered.recordId, PLACE_USED],
+  );
+  for (const { record_id: recordId } of rows) {
+    const other: RecordList = { recordId, ofMembership: false, says: PLACE_USED };
+    const proposed = await recordListOf(client, other);
+    const settled = proposed.length > 0 && proposed.every((use) => periods.some((held) => sameUse(held, use)));
+    if (settled) await refuseRecordPeriods(client, lock, other, userId);
+  }
+}
+
+/**
+ * What an answer writes: a no refuses the list and writes the ruin it asks
+ * for, a yes writes the list, or the uses said yes to, and unmarks it. What
+ * the curator reads where it is refused, and whether a ruin asked was written.
+ */
+async function writeAnswer(
+  client: PoolClient, lock: LockedExperience, list: RecordList, answer: HeldPeriodAnswer,
+  record: { kind_id: number; source_id: number; userId: number },
+): Promise<{ fault: string | null; conflict?: true; ruinWritten: boolean | null; uses?: Record<string, unknown> }> {
+  if (answer.answer === 'no') {
+    await refuseRecordPeriods(client, lock, list, record.userId);
+    const ruin = answer.ruinStood || answer.inRuinsSince ? await writeAnsweredRuin(client, lock, list, answer, record.userId) : null;
+    if (ruin && 'refusal' in ruin) return { fault: ruin.refusal, ruinWritten: null };
+    return { fault: null, ruinWritten: ruin?.written ?? null };
+  }
+  const misfit = list.says === PLACE_USED ? await usesMisfit(client, lock, list, answer) : null;
+  if (misfit) return { fault: misfit, ruinWritten: null };
+  const written = answer.uses
+    ? await writeUses(client, lock, list, answer.uses, record.userId)
+    : { fault: await writeYes(client, lock, list, answer, record) };
+  const fault = 'fault' in written ? written.fault : null;
+  if (!fault) await setRecordAsked(client, lock, list, false);
+  return {
+    fault, ruinWritten: null,
+    ...('conflict' in written && written.conflict ? { conflict: true as const } : {}),
+    ...('logged' in written ? { uses: written.logged } : {}),
+  };
+}
+
+/**
+ * Whether a yes to a use list answers it as the list asks, read under the
+ * lock: one where the source or the place names a use is answered use by use
+ * (`uses`), so a source's unnamed end never replaces, unseen, the uses a
+ * curator confirmed; and one where neither does, Göbekli Tepe's end of use,
+ * as dates. What the curator reads where it does not, or null.
+ */
+async function usesMisfit(
+  client: PoolClient, lock: LockedExperience, list: RecordList, answer: HeldPeriodAnswer,
+): Promise<string | null> {
+  const named = (await recordListOf(client, list)).some(namesUse) || (await placeUsesOf(client, lock)).some(namesUse);
+  if (named && !answer.uses) return USES_UNANSWERED;
+  if (!named && answer.uses) return USES_NOT_NAMED;
+  return null;
+}
+
 /** The answer under the place's lock, in one transaction. */
 export async function answerHeldPeriodUnderLock(
   experienceId: number, userId: number, logRegionId: number | null, answer: HeldPeriodAnswer,
@@ -330,17 +498,8 @@ export async function answerHeldPeriodUnderLock(
     const record = open.rows[0];
     if (!record) return await refuse({ status: 409, error: 'Already answered, or the source has said something else since. Reload to see it' });
 
-    let ruinWritten: boolean | null = null;
-    if (answer.answer === 'no') {
-      await refuseRecordPeriods(client, locked.lock, list, userId);
-      const ruin = answer.ruinStood || answer.inRuinsSince ? await writeAnsweredRuin(client, locked.lock, list, answer, userId) : null;
-      if (ruin && 'refusal' in ruin) return await refuse({ status: 400, error: ruin.refusal });
-      ruinWritten = ruin?.written ?? null;
-    } else {
-      const fault = await writeYes(client, locked.lock, list, answer, { ...record, userId });
-      if (fault) return await refuse({ status: 400, error: fault });
-      await setRecordAsked(client, locked.lock, list, false);
-    }
+    const { fault, conflict, ruinWritten, uses } = await writeAnswer(client, locked.lock, list, answer, { ...record, userId });
+    if (fault) return await refuse({ status: conflict ? 409 : 400, error: fault });
     const { rows: [{ gone }] } = await client.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [experienceId]);
     await logCurationAct(client, {
       experienceId, curatorId: userId, regionId: logRegionId, action: 'held_period_answered',
@@ -350,7 +509,8 @@ export async function answerHeldPeriodUnderLock(
         answer: answer.answer, says: list.says, ofMembership: list.ofMembership,
         until: answer.until ?? null, ending: answer.ending ?? null, from: answer.from ?? null,
         ...(answer.ruinStood ? { ruinStood: true, ruinWritten } : {}),
-        ...(answer.inRuinsSince ? { inRuinsSince: true, ruinWritten } : {}), note: answer.note ?? null,
+        ...(answer.inRuinsSince ? { inRuinsSince: true, ruinWritten } : {}),
+        ...(uses ? { uses } : {}), note: answer.note ?? null,
       },
     });
     await client.query('COMMIT');
