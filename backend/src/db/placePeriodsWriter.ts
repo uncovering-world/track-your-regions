@@ -85,10 +85,18 @@ export interface SourcedPeriod {
   /** How the place stopped standing; only on a standing period that ended. */
   ending: PlaceEnding | null;
   /**
-   * A curator's words for a use, or why the place is closed (`CLOSURE_REASONS`
-   * in `@tyr/shared/lifetime`); null on a period a run reports.
+   * The words of a use, a curator's or those of the class a run read it from
+   * (`useClass`), or why the place is closed (`CLOSURE_REASONS` in
+   * `@tyr/shared/lifetime`); null on any other period, and on the end of a use
+   * a run reads with no name (#3133).
    */
   what: string | null;
+  /**
+   * The Wikidata class a named use was read from (#3133, `places/uses.ts`):
+   * Hagia Sophia's museum (`Q33506`), not in worship from 1935 until 2020. On
+   * a named use only; absent elsewhere, and on a use a curator named by hand.
+   */
+  useClass?: string | null;
   /**
    * The proposal a curator confirmed a closure from, which carries where it
    * was read (the Pergamon Museum: OpenStreetMap's way/313659704); absent
@@ -142,7 +150,7 @@ const PERIOD_COLUMNS = [
   ['ended', 'boolean'],
   ['until_year', 'integer'], ['until_month', 'smallint'], ['until_day', 'smallint'], ['until_span', 'text'],
   ['until_circa', 'boolean'], ['until_property', 'text'], ['until_statement', 'text'],
-  ['ending', 'text'], ['what', 'text'],
+  ['ending', 'text'], ['what', 'text'], ['use_class', 'text'],
 ] as const;
 const COLUMN_NAMES = PERIOD_COLUMNS.map(([name]) => name);
 /** The columns of a period's JSON row: its ends and words, then a past position's point in degrees. */
@@ -174,12 +182,21 @@ function checked(says: PeriodSays, periods: readonly SourcedPeriod[]): readonly 
     if (says === 'closed' && period.what !== null && !(CLOSURE_REASONS as readonly string[]).includes(period.what)) {
       throw new RangeError(`placePeriodsWriter: a closure says why from its list, not ${period.what}`);
     }
+    checkedUse(says, period);
     if ((period.proposalId ?? null) !== null && says !== 'closed') {
       throw new RangeError('placePeriodsWriter: only a closure names the proposal it was confirmed from');
     }
     checkedSite(says, period);
   }
   return periods;
+}
+
+/** Refuse a use's item on any period but a named use, and an item that is no Wikidata item (#3133). */
+function checkedUse(says: PeriodSays, period: SourcedPeriod): void {
+  const item = period.useClass ?? null;
+  if (item !== null && (says !== 'used' || period.what === null || !/^Q[1-9]\d*$/.test(item))) {
+    throw new RangeError('placePeriodsWriter: only a named use names the item it was read from');
+  }
 }
 
 /** Refuse a past position with no point on the planet, and a point on any other period. */
@@ -204,7 +221,7 @@ function rowsOf(says: PeriodSays, periods: readonly SourcedPeriod[]): Record<str
       until_year: until?.year ?? null, until_month: until?.month ?? null, until_day: until?.day ?? null,
       until_span: until?.span ?? null, until_circa: until?.circa ?? false,
       until_property: until?.property ?? null, until_statement: until?.statement ?? null,
-      ending: period.ending, what: period.what, proposal_id: period.proposalId ?? null,
+      ending: period.ending, what: period.what, use_class: period.useClass ?? null, proposal_id: period.proposalId ?? null,
       lat: period.at?.lat ?? null, lon: period.at?.lon ?? null,
     };
   });
@@ -596,7 +613,7 @@ interface PeriodRow {
   ended: boolean;
   until_year: number | null; until_month: number | null; until_day: number | null; until_span: SourcedDate['span']; until_circa: boolean;
   until_property: string | null; until_statement: string | null;
-  ending: SourcedPeriod['ending']; what: string | null;
+  ending: SourcedPeriod['ending']; what: string | null; use_class: string | null;
   lat: number | null; lon: number | null;
   source_id: number; decided_by: number | null; proposal_id?: number | null;
 }
@@ -607,7 +624,7 @@ const endOf = (
 ): SourcedDate | null => (year === null ? null : { year, month, day, span, circa, property, statement });
 
 const PERIOD_SELECT = `says, from_year, from_month, from_day, from_span, from_circa, from_property, from_statement, ended,
-  until_year, until_month, until_day, until_span, until_circa, until_property, until_statement, ending, what,
+  until_year, until_month, until_day, until_span, until_circa, until_property, until_statement, ending, what, use_class,
   ST_Y(location) AS lat, ST_X(location) AS lon`;
 
 /** A row as the period it holds. */
@@ -617,6 +634,7 @@ const periodOfRow = (row: PeriodRow): SourcedPeriod => ({
   until: endOf(row.until_year, row.until_month, row.until_day, row.until_span, row.until_circa, row.until_property, row.until_statement),
   ending: row.ending,
   what: row.what,
+  ...(row.use_class != null ? { useClass: row.use_class } : {}),
   ...(row.proposal_id != null ? { proposalId: row.proposal_id } : {}),
   ...(row.lat != null && row.lon != null ? { at: { lat: row.lat, lon: row.lon } } : {}),
 });

@@ -131,7 +131,8 @@ CREATE TABLE IF NOT EXISTS place_periods (
     -- On a stood period that ended, how: destroyed, demolished, removed, collapsed, or, on a
     -- membership's own standing, closed (the Rodin Gallery as a museum).
     ending varchar(12) CONSTRAINT place_periods_ending_check CHECK (ending IN ('destroyed', 'demolished', 'removed', 'collapsed', 'closed')),
-    -- A curator's words for a use or for why the place is closed; NULL on a period a run wrote.
+    -- What a use says, a type of the kind's vocabulary or not-in-worship (@tyr/shared/placeTypes,
+    -- @tyr/shared/lifetime), or why the place is closed.
     what text,
     from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
     until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
@@ -222,6 +223,17 @@ ALTER TABLE place_periods ADD CONSTRAINT place_periods_founded_is_a_date
 -- hold all of that. That ruins do not overlap, never lie ahead, and lie within the time the place
 -- stood is the rule both sides apply (ruinsFault in @tyr/shared/lifetime), asked by the writer.
 
+-- A named use (#3133, ADR-0217 decision 2): the Wikidata class a used period was read from, beside
+-- the type of the kind it says. Hagia Sophia was a mosque (Q32815) from 1453 until 1931, not in
+-- worship as a museum (Q33506) from 1935 until 2020, and a mosque since 2020. A run reads one from a
+-- dated class or use statement (services/sync/places/uses.ts) and reports it on its record; only a
+-- curator's answer writes it onto the place. A use a curator adds by hand names no item. A named use
+-- names no kind (place_periods_kind_of_standing), so it moves no list.
+ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS use_class text;
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_use_class_of_use;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_use_class_of_use
+    CHECK (use_class IS NULL OR (says = 'used' AND what IS NOT NULL AND source_id_fits_scheme('wikidata', use_class)));
+
 COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, #3135, ADR-0217, ADR-0267): one row per period, saying that the place stood, was used, was closed, was held, stood at a site it has since left, was founded as an institution, or stood in ruins. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
 
 -- Each source's view of a place's periods (ADR-0217 decision 3, ADR-0084): the periods the record's
@@ -280,6 +292,12 @@ ALTER TABLE record_periods ADD CONSTRAINT record_periods_sited_has_ended
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_location_off_null_island;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_location_off_null_island
     CHECK (location IS NULL OR public.ST_X(location) <> 0 OR public.ST_Y(location) <> 0);
+-- A source's view of a named use (#3133), as place_periods holds it: the class it read the use from,
+-- beside what the use says.
+ALTER TABLE record_periods ADD COLUMN IF NOT EXISTS use_class text;
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_use_class_of_use;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_use_class_of_use
+    CHECK (use_class IS NULL OR (says = 'used' AND what IS NOT NULL AND source_id_fits_scheme('wikidata', use_class)));
 
 COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, #2649, ADR-0217 decision 3, ADR-0084), written whole by the run. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 

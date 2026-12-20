@@ -109,3 +109,43 @@ describe('a past position through the writer (#2893)', () => {
       .rejects.toThrow(/point on the planet/);
   });
 });
+
+describe('a named use through the writer (#3133)', () => {
+  /** A client that keeps every statement it is sent, and answers none. */
+  const recording = () => {
+    const sent: { sql: string; params: unknown[] }[] = [];
+    const client = { query: async (sql: string, params: unknown[] = []) => { sent.push({ sql, params }); return { rows: [], rowCount: 0 }; } };
+    return { sent, client: client as unknown as PoolClient };
+  };
+  const lock = { id: 1 } as unknown as LockedExperience;
+  const by = { sourceId: 11, decidedBy: 7 };
+  // Hagia Sophia's museum from 1935 until 2020, read from its class: not in worship.
+  const MUSEUM: SourcedPeriod = { ...ended(on(1935), on(2020)), ending: null, what: 'not-in-worship', useClass: 'Q33506' };
+
+  it('writes a named use with its item, the item in its own column', async () => {
+    const { sent, client } = recording();
+    await writePlacePeriods(client, lock, 'used', [MUSEUM], by);
+    const insert = sent.find((one) => one.sql.includes('INSERT INTO place_periods'));
+    expect(JSON.parse(insert?.params[1] as string)).toMatchObject([{ says: 'used', what: 'not-in-worship', use_class: 'Q33506' }]);
+    // A curator's own use names no item.
+    const own = recording();
+    await writePlacePeriods(own.client, lock, 'used', [{ ...MUSEUM, what: 'church', useClass: undefined }], by);
+    expect(JSON.parse(own.sent.find((one) => one.sql.includes('INSERT'))?.params[1] as string)).toMatchObject([{ what: 'church', use_class: null }]);
+  });
+
+  it('refuses an item on a use that names none, on any other list, and an item that is no Wikidata item', async () => {
+    const refused = [
+      ['used', { ...MUSEUM, what: null }],
+      ['stood', { ...MUSEUM, what: null }],
+      ['closed', { ...MUSEUM, what: null }],
+      ['used', { ...MUSEUM, useClass: 'museum' }],
+      ['used', { ...MUSEUM, useClass: 'Q0' }],
+      ['used', { ...MUSEUM, useClass: 'Q33506 ' }],
+    ] as const;
+    for (const [says, period] of refused) {
+      const { sent, client } = recording();
+      await expect(writePlacePeriods(client, lock, says, [period], by)).rejects.toThrow(/names the item it was read from/);
+      expect(sent).toEqual([]);
+    }
+  });
+});
