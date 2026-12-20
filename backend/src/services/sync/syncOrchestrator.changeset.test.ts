@@ -266,6 +266,71 @@ describe('orchestrateSync changeset recording', () => {
     expect(recorded[0].changeType).toBe('returned');
   });
 
+  it('records what the after-items step withdrew at a place it did not process as that place\'s contents row (#3236)', async () => {
+    const withdrawn = [{ name: 'The Night Watch', ref: 'Q219831' }];
+    const config = makeConfig({
+      processItem: vi.fn().mockResolvedValue(processed('unchanged')),
+      afterItems: vi.fn().mockResolvedValue([
+        { experienceId: 77, externalId: 'Q1820897', nameSnapshot: 'Amsterdam Museum',
+          contents: { treasures: { added: [], withdrawn, returned: [], changed: [] } } },
+        { experienceId: 78, externalId: 'Q963954', nameSnapshot: 'Scrovegni Chapel',
+          contents: { treasures: { added: [], withdrawn: [], returned: [], changed: [] } } },
+      ]),
+    });
+
+    await orchestrateSync(config, 1);
+
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(recorded).toEqual([expect.objectContaining({
+      experienceId: 77, externalId: 'Q1820897', nameSnapshot: 'Amsterdam Museum', changeType: 'contents',
+      contents: { treasures: { added: [], withdrawn, returned: [], changed: [] } },
+    })]);
+  });
+
+  it('records a work field the after-items step held at a place as that place\'s held row, and counts it (#3236)', async () => {
+    // The same word and counter as a processed museum's row holding the same proposal.
+    const changed = [{
+      item: { name: 'Lamentation', ref: 'Q2063366' },
+      fields: [{ field: 'name', old: 'Compianto', new: 'Lamentation', significance: 'minor' as const, curatedConflict: false, held: true }],
+    }];
+    const config = makeConfig({
+      processItem: vi.fn().mockResolvedValue(processed('unchanged')),
+      afterItems: vi.fn().mockResolvedValue([
+        { experienceId: 78, externalId: 'Q963954', nameSnapshot: 'Scrovegni Chapel',
+          contents: { treasures: { added: [], withdrawn: [], returned: [], changed } } },
+      ]),
+    });
+
+    await orchestrateSync(config, 1);
+
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(recorded).toEqual([expect.objectContaining({ experienceId: 78, changeType: 'held' })]);
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.objectContaining({ held: 1 }), undefined);
+  });
+
+  it('counts a place the after-items step failed to write as a failed item, and the run is no success (#3236)', async () => {
+    const config = makeConfig({
+      processItem: vi.fn().mockResolvedValue(processed('unchanged')),
+      afterItems: vi.fn().mockResolvedValue([
+        { experienceId: 77, externalId: 'Q1820897', nameSnapshot: 'Amsterdam Museum', error: 'deadlock detected' },
+        { experienceId: 78, externalId: 'Q963954', nameSnapshot: 'Scrovegni Chapel',
+          contents: { treasures: { added: [{ name: 'The Tribute Money', ref: 'Q1194409' }], withdrawn: [], returned: [], changed: [] } } },
+      ]),
+    });
+
+    await orchestrateSync(config, 1);
+
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(recorded).toEqual([
+      expect.objectContaining({
+        experienceId: 77, externalId: 'Q1820897', nameSnapshot: 'Amsterdam Museum', changeType: 'failed', error: 'deadlock detected',
+      }),
+      expect.objectContaining({ experienceId: 78, changeType: 'contents' }),
+    ]);
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'partial', expect.objectContaining({ errors: 1 }),
+      [{ externalId: 'Q1820897', error: 'deadlock detected' }]);
+  });
+
   it('leaves an unchanged row unrecorded when its contents did not move either', async () => {
     const quiet = processed('unchanged');
     quiet.contents = { locations: { added: [], withdrawn: [], returned: [] , changed: [] } };

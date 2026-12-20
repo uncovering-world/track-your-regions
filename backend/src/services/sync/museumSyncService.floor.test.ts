@@ -128,7 +128,7 @@ describe('the museum run and its floor', () => {
     mockedQuery.mockResolvedValueOnce({ rows: STORED });
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, ['Q1000'])], fetched: 291, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] },
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
     });
 
     const result = await (await configOf()).fetchItems(progress(), []);
@@ -152,7 +152,7 @@ describe('the museum run and its floor', () => {
     ));
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, ['Q1000'])], fetched: 291, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] },
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
     });
 
     const result = await (await configOf()).fetchItems(progress(), []);
@@ -166,7 +166,7 @@ describe('the museum run and its floor', () => {
     mockedQuery.mockResolvedValueOnce({ rows: STORED });
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, STORED.map(({ work }) => work))], fetched: 2536, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] },
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
     });
 
     const result = await (await configOf()).fetchItems(progress(), []);
@@ -214,7 +214,7 @@ describe('the museum run and its floor', () => {
     const prado = museum(PRADO, ['Q1001', 'Q1002']);
     mockedCollect.mockResolvedValueOnce({
       items: [louvre, prado], fetched: 2536, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] },
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
     });
     (upsertExperienceRecord as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
       experienceId: 6184,
@@ -246,7 +246,7 @@ describe('the museum run and its floor', () => {
     }));
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, ['Q1000'])], fetched: 1, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] },
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
     });
 
     await (await configOf()).fetchItems(progress(), []);

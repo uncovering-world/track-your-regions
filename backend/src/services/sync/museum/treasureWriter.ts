@@ -386,7 +386,7 @@ export async function upsertVenueTreasures(
   // held it — a proposal recorded in the changeset with no card able to find it.
   // And, since ADR-0044, would mark links on a run nothing measured.
   run: TreasureWriteRun,
-  // Works this run places at another admitted museum and not here, by the
+  // Works this run places at another venue and not here, by the
   // source's id: the ones whose visible link is held while their new place is
   // not yet readable (ADR-0044 decision 5). From the run's proposal, because
   // the new museum may be written after this one. Required, with no default,

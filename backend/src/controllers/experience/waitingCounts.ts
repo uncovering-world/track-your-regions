@@ -114,21 +114,28 @@ export function heldWaitingSql(alias = 'e', membership = 'm'): string {
 /**
  * The membership a work's link is asked and answered through (#1290): the
  * first offered membership whose run placed it (`experience_treasure_placements`,
- * ADR-0084), by the kinds' order; none where only a membership not yet offered
- * placed it — an arrival's link, which the arrival's publish takes along
- * (`contentsReleased`, `publishController.ts`); and, for a link nothing
- * placed, the place's fallback owner (`unplacedContentsMembershipSql`). So the
- * Capitoline Museums' new paintings are the Art Museums question and its new
- * finds the Archaeology one, each in its own source's scope.
+ * ADR-0084), by the kinds' order; none where a membership not yet offered and
+ * not refused placed it — an arrival's link, which the arrival's publish takes
+ * along (`contentsReleased`, `publishController.ts`); and, for a link nothing
+ * placed or only refused memberships placed, the place's fallback owner
+ * (`unplacedContentsMembershipSql`), the kind a traveller sees the place under.
+ * So the Capitoline Museums' new paintings are the Art Museums question and its
+ * new finds the Archaeology one, each in its own source's scope, and a painting
+ * Art Museums newly places at the Scrovegni Chapel, whose Art Museums record is
+ * refused, is the chapel's Places of worship question (#3236). A place no kind
+ * offers asks about none.
  */
 export function linkMembershipSql(et = 'et'): string {
   const placements = `SELECT tp.membership_id FROM experience_treasure_placements tp WHERE tp.link_id = ${et}.id`;
+  const admittedPlacement = `SELECT 1 FROM experience_treasure_placements lp
+      JOIN ${MEMBERSHIPS} lm ON lm.id = lp.membership_id
+     WHERE lp.link_id = ${et}.id AND ${membershipAdmittedSql('lm')}`;
   const venue = `${et}.experience_id`;
   return `COALESCE(
     (SELECT pm.id FROM ${MEMBERSHIPS} pm JOIN ${KINDS} pk ON pk.id = pm.kind_id
       WHERE pm.id IN (${placements}) AND ${membershipOfferedSql('pm')}
       ORDER BY pk.display_priority, pm.id LIMIT 1),
-    CASE WHEN NOT EXISTS (${placements}) THEN ${unplacedContentsMembershipSql(venue)} END)`;
+    CASE WHEN NOT EXISTS (${admittedPlacement}) THEN ${unplacedContentsMembershipSql(venue)} END)`;
 }
 
 /**

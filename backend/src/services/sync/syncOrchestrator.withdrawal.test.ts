@@ -163,6 +163,52 @@ describe('a run that saw too little to say what left', () => {
     );
   });
 
+  it('records a floor over part of what the run writes, and leaves the items\' writers to withdraw (#3236)', async () => {
+    // Art Museums' floor over the venues it does not write failed and the run's
+    // own passed: the museums it writes withdraw, the run is not a success, and
+    // the row says where it withdrew nothing.
+    const scoped = 'at the venues it does not write, this run placed 3 of the 40 works its links hold there, below the 90% floor';
+    const config = shortRun({
+      fetchItems: vi.fn().mockResolvedValue({
+        items: [{ id: '1', name: 'Louvre' }], fetchedCount: 2536, withdrawalSkippedReason: null,
+        scopedWithdrawalSkippedReason: scoped,
+      }),
+    });
+
+    await orchestrateSync(config, 1);
+
+    expect(config.processItem).toHaveBeenCalledWith(
+      expect.anything(), expect.anything(),
+      expect.objectContaining({ withdrawalSkippedReason: null }),
+    );
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'partial',
+      expect.objectContaining({ errors: 0, withdrawalSkippedReason: scoped }),
+      undefined,
+    );
+    expect(getSyncStatus(TEST_SOURCE_ID)?.statusMessage).toContain(scoped);
+  });
+
+  it('records both floors where both failed, and hands the items\' writers their own alone', async () => {
+    const scoped = 'at the venues it does not write, this run placed 3 of the 40 works its links hold there, below the 90% floor';
+    const config = shortRun({
+      fetchItems: vi.fn().mockResolvedValue({
+        items: [{ id: '1', name: 'Louvre' }], fetchedCount: 291, withdrawalSkippedReason: REASON,
+        scopedWithdrawalSkippedReason: scoped,
+      }),
+    });
+
+    await orchestrateSync(config, 1);
+
+    expect(config.processItem).toHaveBeenCalledWith(
+      expect.anything(), expect.anything(),
+      expect.objectContaining({ withdrawalSkippedReason: REASON }),
+    );
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'partial',
+      expect.objectContaining({ withdrawalSkippedReason: `${REASON}; ${scoped}` }),
+      undefined,
+    );
+  });
+
   it('still ends the run complete rather than failed, and says why in the sentence', async () => {
     // The catalogue is correct and the changeset landed; what is unrecorded is
     // the source's departures. `partial` on the row, `complete` for the poller —

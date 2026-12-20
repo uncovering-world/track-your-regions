@@ -116,3 +116,30 @@ export function worksCoverageSkipReason(input: WorksCoverageInput, venues: strin
     + `${museums} ${venues} it admits (${(coverage * 100).toFixed(1)}%), below the `
     + `${WORKS_COVERAGE_MIN * 100}% floor`;
 }
+
+/**
+ * Why the run may not withdraw at the venues it holds a record of and does not
+ * write, or null (#3236).
+ *
+ * The floor above counts only the museums the run admits, and a museum that
+ * left the admitted set took its works out of that floor's base: a run whose
+ * pool or class closure came back thin drops whole museums and still clears
+ * it. So the works this source's links hold today at the venues it does not
+ * write (`placedThere`) are measured on their own: the share the run still
+ * places anywhere today must reach the same `WORKS_COVERAGE_MIN`. A work that
+ * moved counts as placed, and a work the run failed to read does not. A work
+ * below the fame floor is the run's own decision and leaves the base, as in
+ * `measureWorksCoverage`. The reason names its scope: the run's log row and
+ * status carry it where the run's own floor's would stand, and withdrawals at
+ * the museums it writes go on.
+ */
+export function unwrittenFloorReason(
+  placedThere: ReadonlySet<string>, placedToday: ReadonlySet<string>, decided: ReadonlySet<string> = new Set(),
+): string | null {
+  const base = [...placedThere].filter((work) => !decided.has(work));
+  if (base.length === 0) return null;
+  const seen = base.filter((work) => placedToday.has(work)).length;
+  if (seen / base.length >= WORKS_COVERAGE_MIN) return null;
+  return `at the venues it does not write, this run placed ${seen} of the ${base.length} works its links hold there, `
+    + `below the ${WORKS_COVERAGE_MIN * 100}% floor`;
+}

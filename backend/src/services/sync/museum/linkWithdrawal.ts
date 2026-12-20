@@ -52,7 +52,7 @@ export interface LinkReconciliation {
    */
   kept?: number[];
   /**
-   * Works this run places at another admitted museum and not here, by the
+   * Works this run places at another venue and not here, by the
    * source's own id — the ones whose visible link is held while their new
    * place is not yet readable (decision 5). From the run's proposal, not the
    * table: the new museum may be written after this one in the same run.
@@ -130,8 +130,8 @@ export async function restoreLinks(
  * arrives at the new one `pending`: marking the old link at once would take the
  * work off every reader's screen until a curator publishes the new one. So a
  * link a reader can see — its museum, itself and its work all past the gate —
- * is passed over while this run places the same work at another admitted
- * museum (`placedElsewhere`, from the proposal) and no readable link of it
+ * is passed over while this run places the same work at another venue
+ * it writes works at (`placedElsewhere`, from the proposal) and no readable link of it
  * stands anywhere yet: one that is offered, past the gate, at a museum past the
  * gate and not refused.
  *
@@ -185,7 +185,7 @@ async function mark(
              WHERE e.id = et.experience_id
                AND ${placeOfferedSql('e')}
           )
-          -- ...of a work this run places at another admitted museum...
+          -- ...of a work this run places at another venue...
           AND t.external_id = ANY($3::text[])
           -- ...with no readable link of it standing anywhere yet: the hold.
           AND NOT EXISTS (

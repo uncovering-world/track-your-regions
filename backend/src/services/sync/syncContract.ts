@@ -102,6 +102,15 @@ export interface FetchResult<T> {
    */
   withdrawalSkippedReason?: string | null;
   /**
+   * Why the run may not withdraw at some of the places it writes contents at,
+   * under a floor of their own that the source's own step applies there, or
+   * absent: Art Museums' floor over the venues it holds a record of and does
+   * not write (#3236). It goes onto the log row and into the run's status as
+   * `withdrawalSkippedReason` does, and never into the context, so the places
+   * outside that scope withdraw as their own floor allows.
+   */
+  scopedWithdrawalSkippedReason?: string | null;
+  /**
    * The source's rows this run could not read at all, so it says nothing
    * about them: on the local Wikidata subset, an item the subset does not
    * keep on a row a run listed on or after the dump's date — created, or
@@ -120,6 +129,26 @@ export interface FetchResult<T> {
   spareTier?: 'surroundings';
 }
 
+
+/** What a run's `afterItems` step moved in one place's contents, recorded as an item's contents are. */
+export interface AfterItemsContents {
+  experienceId: number;
+  /** The source's own id for the place, as `getItemId` would give it. */
+  externalId: string;
+  nameSnapshot: string;
+  contents: ContentsByKind;
+}
+
+/** A place whose contents a run's `afterItems` step failed to write, counted as a failed item is. */
+export interface AfterItemsFailure {
+  experienceId: number;
+  externalId: string;
+  nameSnapshot: string;
+  error: string;
+}
+
+/** What a run's `afterItems` step answers of one place. */
+export type AfterItemsOutcome = AfterItemsContents | AfterItemsFailure;
 
 /** What a run is doing, handed to every processItem call. */
 export interface SyncRunContext {
@@ -220,12 +249,15 @@ export interface SyncServiceConfig<T> {
   /**
    * What the run does once every item is processed and before missing
    * detection: what only the whole pass can do — the World Heritage run's
-   * record of how its components resolved to Wikidata items (#1269), or
-   * Archaeology's outlines of the sites it refused (ADR-0236).
-   * A preview is told so by `context.dryRun`; a failure is logged and the run
-   * goes on, since the items' writes have landed.
+   * record of how its components resolved to Wikidata items (#1269),
+   * Archaeology's outlines of the sites it refused (ADR-0236), or Art Museums'
+   * works at the venues it holds a record of and does not write (#3236). What it
+   * moved in a place's contents, and a place it failed to write, it answers,
+   * and the run records each as an item's (`recordAfterItemsOutcomes`). A
+   * preview is told so by `context.dryRun`; a failure of the whole step is
+   * logged and the run goes on, since the items' writes have landed.
    */
-  afterItems?: (progress: SyncProgress, context: SyncRunContext) => Promise<void>;
+  afterItems?: (progress: SyncProgress, context: SyncRunContext) => Promise<void | AfterItemsOutcome[]>;
   /**
    * The Wikidata item each item's place's lifetime is read from (#1719); null
    * for an item the source read and found no one item to read, whose record's
