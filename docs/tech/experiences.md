@@ -5996,7 +5996,8 @@ admission pin and no question yet (`offeredPlaces`, `services/sync/visit/visitQu
 **A place that stood and is gone is asked when it went, never offered a refusal** (#3085, ADR-0217
 decision 5, ADR-0228). Jev's seven readings (`visitReading.ts`) tell *gone* — it stood, visitors saw
 it, and it was demolished, destroyed, removed, toppled or taken away — from *nothing*, a place that
-was never a sight: buried, built over, under water, off limits, a tunnel seen only from inside. A
+was never a sight: buried, built over, under water, off limits, a tunnel no traveller rides or walks
+through. A
 membership that no longer stands in its kind today (`membershipStandsTodaySql`) is not read at all:
 its end is already the answer, and it stays under "No longer there". Re-asked on 2026-12-16 with the
 stored places and leads, the seven-way question changed Public art's 19 questions of sync log 20 so:
@@ -6015,6 +6016,25 @@ the two wordings gave every place the same reading. A stored reading
 answers only the question it was asked: `askedSql` carries the question's fingerprint
 (`VISIT_QUESTION_KEY`, a hash of the instructions and readings), so a reading of an older question
 is asked again, by the run and by the arrival's card.
+
+**A tunnel a traveller rides through is visited by riding through it** (#3166, the maintainer's
+decision of 2026-12-20). The Bridges & engineering marvels kind lists a tunnel as it lists a bridge.
+Whoever crossed under the Channel has been to the Channel Tunnel, as whoever drove across the Golden
+Gate Bridge has been to it. So *visit* names a bridge or tunnel a traveller crosses or rides
+through, and *nothing* names only a tunnel no traveller rides or walks through: one for water,
+service or spying, or one never finished. Whether an ordinary road tunnel belongs among the
+marvels is the kind's admission question, not this one's. Re-asked on 2026-12-20 with the stored
+places and leads, the new wording reads 55 of the 62 tunnels that had an open *nothing* question
+as *visit*, the Lötschberg Base and the Holland Tunnel among them. Seven stay *nothing* at the bar:
+the Päijänne Water Tunnel, the unfinished Semmering Base and Zoji-la tunnels, the collapsed Rove
+and Church Hill tunnels, and the closed Cobble Hill and Woodhead tunnels. The Freedom Tunnel, a
+railway tunnel whose walls are painted, reads *visit* at 0.53 and is no longer asked. The Channel Tunnel, the Gotthard Base and the Seikan Tunnel move
+from *nothing* to *visit*; the Old Elbe Tunnel and the Great Siege Tunnels stay *visit*. Of the 41
+other places with an open *nothing* question, 30 are asked under the new wording against 27 under
+the old: the Great Manmade River and Operation Gold, a spy tunnel, now pass the bar, and the Nitzana
+Border Crossing falls under it. Migration 338 takes
+back the open questions read *nothing*, unanswered, so each kind's next run asks them under this
+wording.
 
 A membership with a question, open or answered, is not read again, so a curator's answer stands. A
 preview writes no question, but the readings Jev gave it are kept, so the real run pays for none
