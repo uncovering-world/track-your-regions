@@ -15,6 +15,7 @@ statements:
   visible: something
 kinds:
   archaeology: {type: site}
+  squares-and-streets: {type: street}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
 notes: |
@@ -22,3 +23,4 @@ notes: |
   The location is Wikidata's point. No construction is written: no page read dates its laying out or its paving
   ("Later it was paved"); the new "Via Sacra" dug in 1536 for Charles V's triumph (Roman Forum page) was a
   processional route over the ruins, not the ancient street.
+  It is filed under squares and streets too: the Forum's visitors walk along it as a sight in itself.

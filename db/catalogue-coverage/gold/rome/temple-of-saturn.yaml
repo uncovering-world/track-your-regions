@@ -18,6 +18,7 @@ statements:
   visible: something
 kinds:
   archaeology: {type: site}
+  places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
 
@@ -29,3 +30,5 @@ notes: |
   The present ruins, eight columns of the porch, are the third temple, rebuilt after a fire in 360; the first is
   traditionally dated to 497 BC and Munatius Plancus rebuilt it in 42 BC. Its building is written as its phases:
   the first temple, Plancus's of 42 BC and the third, after the fire of 360, which the page dates no closer.
+  It is filed under places of worship too, as a structure built for worship that is now a ruin, which the kind's
+  definition admits.

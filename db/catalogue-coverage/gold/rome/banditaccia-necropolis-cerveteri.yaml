@@ -6,7 +6,7 @@ statements:
   name: Banditaccia Necropolis
   alias: [Necropoli della Banditaccia]
   shape: area
-  location: {lat: 41.99908, lon: 12.09677}
+  location: {value: {lat: 42.00646, lon: 12.09949}, source: https://www.openstreetmap.org/relation/1370434, note: "the centre OpenStreetMap gives its relation 1370434, the outline; the Italian page's point, 41.99908, 12.09677, lies about 150 m south of that outline's bounds"}
   placed_in: {value: Italy > Lazio > Rome > Cerveteri, source: judgement, note: "on a tufa height north-west of Cerveteri, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   part_of: {value: etruscan-necropolises-of-cerveteri-and-tarquinia, role: component, source: https://it.wikipedia.org/wiki/Necropoli_della_Banditaccia, note: "inscribed in July 2004 together with the Monterozzi of Tarquinia"}
   access: open

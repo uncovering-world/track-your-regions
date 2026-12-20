@@ -15,7 +15,11 @@ statements:
   visible: something
 kinds:
   archaeology: {type: site}
+  places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
 
   - https://en.wikipedia.org/wiki/Temple_of_Caesar
+notes: |
+  It is filed under places of worship too, as a structure built for worship that is now a ruin, which the
+  kind's definition admits.
