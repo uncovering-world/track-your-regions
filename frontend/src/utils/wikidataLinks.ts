@@ -21,6 +21,7 @@
  * fourth (#806).
  */
 
+import { articleEdition } from '@tyr/shared/wikipedia';
 import { ownLanguageName } from './readingLanguages';
 
 const QID = /^Q\d+$/;
@@ -54,24 +55,6 @@ export function wikipediaArticleUrl(id: unknown, lang = 'en'): string | null {
   return `https://www.wikidata.org/wiki/Special:GoToLinkedPage/${lang}wiki/${id}`;
 }
 
-/** A Wikipedia article's address: the edition's host and the page. */
-const WIKIPEDIA_ARTICLE = /^https:\/\/([a-z][a-z-]{1,15})\.(?:m\.)?wikipedia\.org\/wiki\/[^?#]+$/;
-
-/**
- * The language a Wikipedia article is written in, read off its edition's host:
- * `https://de.wikipedia.org/wiki/…` is `de`. Null for any other address. Two
- * hosts are not their language's tag: Simple English, and Alemannic's `als`,
- * which a browser would name as Albanian. Every other old host a browser
- * cannot name (`zh-min-nan`, `roa-tara`) is shown by its code
- * (`ownLanguageName`), which is the edition's own name for itself.
- */
-export function articleLanguage(url: string | null | undefined): string | null {
-  const host = url ? WIKIPEDIA_ARTICLE.exec(url)?.[1] : undefined;
-  if (host === 'simple') return 'en';
-  if (host === 'als') return 'gsw';
-  return host ?? null;
-}
-
 /**
  * A Wikipedia link's words: "Wikipedia" for an English article, "Wikipedia
  * (Deutsch)" for one in another language, named in that language (#2717). The
@@ -80,21 +63,15 @@ export function articleLanguage(url: string | null | undefined): string | null {
  * only names a stored article does not load the hook with it.
  */
 export function wikipediaWords(edition: { language: string } | null, stored?: string | null): string {
-  const language = edition?.language ?? articleLanguage(stored);
+  const language = edition?.language ?? articleEdition(stored)?.language;
   return language && language !== 'en' ? `Wikipedia (${ownLanguageName(language)})` : 'Wikipedia';
 }
 
 /**
  * A Wikipedia article's title out of its address, as a reader names it:
  * `https://en.wikipedia.org/wiki/Statue_of_Liberty` is "Statue of Liberty". The
- * address itself where it names no article.
+ * address itself where it is no article's, or where its title does not decode.
  */
 export function wikipediaArticleTitle(url: string): string {
-  try {
-    const { pathname } = new URL(url);
-    if (!pathname.startsWith('/wiki/') || pathname.length === '/wiki/'.length) return url;
-    return decodeURIComponent(pathname.slice('/wiki/'.length)).replaceAll('_', ' ');
-  } catch {
-    return url;
-  }
+  return articleEdition(url)?.title ?? url;
 }

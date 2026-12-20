@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { articleLanguage, wikidataItemUrl, wikipediaArticleTitle, wikipediaArticleUrl } from './wikidataLinks';
+import { wikidataItemUrl, wikipediaArticleTitle, wikipediaArticleUrl } from './wikidataLinks';
 
 describe('wikidataItemUrl', () => {
   it('opens the item for a QID', () => {
@@ -47,24 +47,6 @@ describe('wikipediaArticleUrl', () => {
   });
 });
 
-describe('articleLanguage', () => {
-  it("reads an article's language off its edition's host (#2717)", () => {
-    expect(articleLanguage('https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin')).toBe('de');
-    expect(articleLanguage('https://en.wikipedia.org/wiki/Mona_Lisa')).toBe('en');
-    expect(articleLanguage('https://be-tarask.wikipedia.org/wiki/%D0%9C%D1%96%D0%BD%D1%81%D0%BA')).toBe('be-tarask');
-    expect(articleLanguage('https://simple.wikipedia.org/wiki/Mona_Lisa')).toBe('en');
-    // Alemannic's host is Albanian's tag, and Alemannic is never Albanian; any other old host stays itself.
-    expect(articleLanguage('https://als.wikipedia.org/wiki/Basel')).toBe('gsw');
-    expect(articleLanguage('https://zh-min-nan.wikipedia.org/wiki/T%C3%A2i-o%C3%A2n')).toBe('zh-min-nan');
-  });
-
-  it('reads none off an address that is no article', () => {
-    expect(articleLanguage('https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q12418')).toBeNull();
-    expect(articleLanguage('https://de.wikipedia.org/w/index.php?title=X')).toBeNull();
-    expect(articleLanguage(null)).toBeNull();
-  });
-});
-
 describe('wikipediaArticleTitle', () => {
   it('reads the title a reader names the article by (#1975)', () => {
     expect(wikipediaArticleTitle('https://en.wikipedia.org/wiki/Statue_of_Liberty')).toBe('Statue of Liberty');
@@ -75,5 +57,7 @@ describe('wikipediaArticleTitle', () => {
   it('gives back an address that names no article as it is', () => {
     expect(wikipediaArticleTitle('https://en.wikipedia.org/w/index.php?curid=1')).toBe('https://en.wikipedia.org/w/index.php?curid=1');
     expect(wikipediaArticleTitle('not a url')).toBe('not a url');
+    // A bare '%' is no escape, so the address is shown as it stands.
+    expect(wikipediaArticleTitle('https://en.wikipedia.org/wiki/100%_Wool')).toBe('https://en.wikipedia.org/wiki/100%_Wool');
   });
 });

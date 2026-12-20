@@ -8,10 +8,10 @@
  * Wikipedia's languages, answering `be` with *Belarusian* from its default
  * locale and `arz` with the code itself. The names are the `name` of each
  * language of Wikimedia's site matrix (`action=sitematrix` on Meta, read
- * 2 Dec 2026), keyed by the edition's subdomain, the way `articleLanguage`
- * reads an article's address. The table weighs about 5 kB gzipped, so it stays
- * out of the visitor's startup chunk: a visitor's link keeps
- * `ownLanguageName` alone.
+ * 2 Dec 2026), keyed by the edition's subdomain, the way `articleEdition`
+ * (`@tyr/shared/wikipedia`) reads an article's address. The table weighs
+ * about 5 kB gzipped, so it stays out of the visitor's startup chunk: a
+ * visitor's link keeps `ownLanguageName` alone.
  */
 
 import { ownLanguageName } from './readingLanguages';

@@ -26,6 +26,7 @@ import { useQueries } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { fetchArticlePoint, fetchPlaceAtPoint, type PlaceAtPoint } from '../../api/geocode';
 import { queryKeys } from '../../api/queryKeys';
+import { wikipediaArticleTitle } from '../../utils/wikidataLinks';
 import type { MapPin } from './PointPreviewPins';
 
 /**
@@ -81,16 +82,6 @@ export function useGroundLabels(
   });
 }
 
-/** An article's title as its link names it: `Church_of_the_Acheiropoietos` read as *Church of the Acheiropoietos*. */
-export function articleTitle(url: string): string {
-  const last = url.split('/wiki/')[1] ?? url;
-  try {
-    return decodeURIComponent(last).replace(/_/g, ' ');
-  } catch {
-    return last.replace(/_/g, ' ');
-  }
-}
-
 /**
  * The pins the places' articles add, in the places' order: labelled
  * "Wikipedia" for one place, and by the article's title where the dialog is
@@ -115,7 +106,7 @@ export function useArticlePins(placeIds: readonly number[], enabled: boolean): M
       const at = article?.coordinate;
       if (!at || !article.article) continue;
       const key = `${at.latitude.toFixed(5)},${at.longitude.toFixed(5)}`;
-      const title = articleTitle(article.article);
+      const title = wikipediaArticleTitle(article.article);
       const pin = byPoint.get(key) ?? { latitude: at.latitude, longitude: at.longitude, titles: [] };
       if (!pin.titles.includes(title)) pin.titles.push(title);
       byPoint.set(key, pin);

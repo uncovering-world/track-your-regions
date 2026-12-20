@@ -13,16 +13,16 @@
 import { useId, useState, type MouseEvent } from 'react';
 import { Box, IconButton, Link, Popover, Stack, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
+import { articleEdition } from '@tyr/shared/wikipedia';
 import type { AdmissionFigures } from '../../../api/admissionFigures';
 import { editionLanguageName } from '../../../utils/editionLanguageNames';
 import { safeHref } from '../../../utils/safeHref';
-import { articleLanguage } from '../../../utils/wikidataLinks';
 import { testFigure } from './ruleTestWords';
 
 type Language = AdmissionFigures['languages'][number];
 
 /** The language an edition's articles are in: `simple` is English, `zh-min-nan` its own code. */
-const languageOf = (language: Language): string => articleLanguage(language.url) ?? language.host;
+const languageOf = (language: Language): string => articleEdition(language.url)?.language ?? language.host;
 
 function LanguageLine({ language }: { language: Language }) {
   const code = languageOf(language);

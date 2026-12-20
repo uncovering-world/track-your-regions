@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { articleTitle, groundKind, groundLabel } from './PointPreviewReferences';
+import { groundKind, groundLabel } from './PointPreviewReferences';
 
 const NOTHING = { name: null, street: null, area: null, category: null, type: null, osmUrl: null };
 
@@ -35,13 +35,5 @@ describe('groundKind', () => {
   it('calls a road a street and a path what it is', () => {
     expect(groundKind({ category: 'highway', type: 'tertiary' })).toBe('street');
     expect(groundKind({ category: 'highway', type: 'footway' })).toBe('footway');
-  });
-});
-
-describe('articleTitle', () => {
-  it('reads the title an article link names', () => {
-    expect(articleTitle('https://en.wikipedia.org/wiki/Church_of_the_Acheiropoietos')).toBe('Church of the Acheiropoietos');
-    expect(articleTitle('https://en.wikipedia.org/wiki/Sculptural_Ensemble_of_Constantin_Br%C3%A2ncu%C8%99i_at_T%C3%A2rgu_Jiu'))
-      .toBe('Sculptural Ensemble of Constantin Brâncuși at Târgu Jiu');
   });
 });
