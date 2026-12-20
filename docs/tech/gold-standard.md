@@ -318,6 +318,22 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   hall, the Pergamon Altar: each is a `work`, `held_at` its venue. A thing that is the room itself is a
   place: the Sistine Chapel, a `feature` of the Vatican Museums. Its ceiling, painted on the vault, is a
   work `held_at` the chapel, because a traveller goes to see it as one work of Michelangelo's.
+- **A place's shape is the one the model gives it** (ADR-0218 decision 1, ADR-0232, ADR-0239, ADR-0255):
+  - **A building a traveller goes to is a `point`**: a church, a museum, a palace, a tomb, a theatre, a
+    catacomb, the Pantheon. Its outline, where the gold names one, is a drawing on its pin.
+  - **A building whose own outline covers 1 ha or more is an `area`** (ADR-0239 decision 1): the Colosseum
+    (1.93 ha), St Peter's Basilica, the Vatican Museums, the Stadio Olimpico, the Louvre. The outline is the
+    OpenStreetMap object the gold names, measured whole; a building OpenStreetMap maps only as a node, as the
+    Galleria Borghese, is a point.
+  - **An `area` is also ground a traveller moves about in the open**: a square, a park, a hill, a district, a
+    town, or an archaeological site of many structures such as the Roman Forum, Ostia Antica or the Baths of
+    Caracalla.
+  - **A `line` is a long structure a traveller goes along**: a road, a city wall such as the Aurelian Walls,
+    a bridge that spans 1 km or more (ADR-0232). Ponte Sant'Angelo and the 800 m Passetto di Borgo are points
+    with their lines as drawings, as Charles Bridge is.
+  - **`none` is a place met only at its parts**: a group of places, and a World Heritage site of listed
+    components such as the Etruscan Necropolises of Cerveteri and Tarquinia (ADR-0255 decision 1). It holds no
+    `location`, and no `outline` either: each part holds its own (ADR-0242).
 - **A whole the survey does not name is still written** when the ground makes it one, with `expectation:
   null`. Its parts name it. The Colosseum, the Roman Forum and the Palatine are `part_of` the Colosseum
   Archaeological Park with the role `component`, and the park has no survey line. The whole's own kinds are
