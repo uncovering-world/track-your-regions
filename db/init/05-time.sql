@@ -132,8 +132,8 @@ CREATE TABLE IF NOT EXISTS place_periods (
     -- On a stood period that ended, how: destroyed, demolished, removed, collapsed, or, on a
     -- membership's own standing, closed (the Rodin Gallery as a museum).
     ending varchar(12) CONSTRAINT place_periods_ending_check CHECK (ending IN ('destroyed', 'demolished', 'removed', 'collapsed', 'closed')),
-    -- What a use says, a type of the kind's vocabulary or not-in-worship (@tyr/shared/placeTypes,
-    -- @tyr/shared/lifetime), or why the place is closed.
+    -- What a use says, a type of the kind's vocabulary (@tyr/shared/placeTypes, @tyr/shared/lifetime),
+    -- or why the place is closed.
     what text,
     from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
     until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
@@ -228,11 +228,12 @@ ALTER TABLE place_periods ADD CONSTRAINT place_periods_founded_is_a_date
 -- condition of the place as a ruin is, which keeps its roles and its type. Hagia Sophia is a mosque
 -- that was not in worship from 1935 until 2020; the Tykocin synagogue has not been since 1941. The
 -- checks above hold it as they hold a ruin, and so does the rule both sides apply
--- (conditionsFault), except that it closes no gap in the time the place stood.
+-- (conditionsFault), except that it closes no gap in the time the place stood. It is no use, and a
+-- use that says not-in-worship is refused (place_periods_worship_no_use).
 
 -- A named use (#3133, ADR-0217 decision 2): the Wikidata class a used period was read from, beside
--- the type of the kind it says. Hagia Sophia was a mosque (Q32815) from 1453 until 1931, not in
--- worship as a museum (Q33506) from 1935 until 2020, and a mosque since 2020. A run reads one from a
+-- the type of the kind it says. Hagia Sophia was a mosque (Q32815) from 1453 until 1931 and is one
+-- since 2020; its museum (Q33506) from 1935 until 2020 is not in worship, a condition. A run reads one from a
 -- dated class or use statement (services/sync/places/uses.ts) and reports it on its record; only a
 -- curator's answer writes it onto the place. A use a curator adds by hand names no item. A named use
 -- names no kind (place_periods_kind_of_standing), so it moves no list.
@@ -240,6 +241,8 @@ ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS use_class text;
 ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_use_class_of_use;
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_use_class_of_use
     CHECK (use_class IS NULL OR (says = 'used' AND what IS NOT NULL AND source_id_fits_scheme('wikidata', use_class)));
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_worship_no_use;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_worship_no_use CHECK (says <> 'used' OR what IS DISTINCT FROM 'not-in-worship');
 
 COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, #3135, ADR-0217, ADR-0267): one row per period, saying that the place stood, was used, was closed, was held, stood at a site it has since left, was founded as an institution, stood in ruins, or was not in worship (#3254, ADR-0274). Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
 
@@ -305,6 +308,8 @@ ALTER TABLE record_periods ADD COLUMN IF NOT EXISTS use_class text;
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_use_class_of_use;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_use_class_of_use
     CHECK (use_class IS NULL OR (says = 'used' AND what IS NOT NULL AND source_id_fits_scheme('wikidata', use_class)));
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_worship_no_use;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_worship_no_use CHECK (says <> 'used' OR what IS DISTINCT FROM 'not-in-worship');
 
 COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, #2649, ADR-0217 decision 3, ADR-0084), written whole by the run. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 

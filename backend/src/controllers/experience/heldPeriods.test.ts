@@ -18,7 +18,6 @@ import { pool } from '../../db/index.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import type { SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { keyOfUse } from '@tyr/shared/lifetime';
-import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
 import { answeredList, answerHeldPeriodUnderLock } from './heldPeriods.js';
 
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
@@ -169,19 +168,20 @@ describe('answerHeldPeriodUnderLock', () => {
 describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
   beforeEach(() => mockedConnect.mockReset());
 
-  const NOT = NOT_IN_WORSHIP;
-  /** A use as the record holds it, read from its class: a type of the kind, or a span not in worship. */
+  // The museum, Archaeology's type of the museum class, a use the run names as it names the mosque.
+  const MUSEUM = 'museum';
+  /** A use as the record holds it, read from its class: a type of a kind. */
   const useRow = (what: string, item: string, from: number, until: number | null) => ({
     says: 'used', from_year: from, from_month: null, from_day: null, from_span: null, from_circa: false, from_property: 'P31',
     from_statement: null, ended: until !== null, until_year: until, until_month: null, until_day: null, until_span: null,
     until_circa: false, until_property: until !== null ? 'P31' : null, until_statement: null, ending: null, what, use_class: item,
     lat: null, lon: null,
   });
-  // Hagia Sophia as its record holds it: a mosque from 1453 until 1931, not in worship from 1935 until 2020, a mosque
-  // since 2020, and the upper gallery's museum since 2024, as a record read before a use of worship stood against it.
+  // Hagia Sophia as a record holds it: a mosque from 1453 until 1931, a museum from 1935 until 2020, a mosque
+  // since 2020, and the upper gallery's museum since 2024.
   const HAGIA_SOPHIA = [
-    useRow('mosque', 'Q32815', 1453, 1931), useRow(NOT, 'Q33506', 1935, 2020),
-    useRow('mosque', 'Q32815', 2020, null), useRow(NOT, 'Q33506', 2024, null),
+    useRow('mosque', 'Q32815', 1453, 1931), useRow(MUSEUM, 'Q33506', 1935, 2020),
+    useRow('mosque', 'Q32815', 2020, null), useRow(MUSEUM, 'Q33506', 2024, null),
   ];
 
   /** The end of a use no source names, as a source's record or the place holds it: the Registan's of 1420. */
@@ -252,7 +252,7 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
     expect(write?.params.slice(2, 5)).toEqual([11, CURATOR, null]);
     const rows = JSON.parse(write?.params[1] as string) as Array<Record<string, unknown>>;
     expect(rows.map((row) => [row.what, row.use_class, row.from_year, row.until_year])).toEqual([
-      ['church', null, 537, 1453], ['mosque', 'Q32815', 1453, 1931], [NOT, 'Q33506', 1935, 2020], ['mosque', 'Q32815', 2020, null],
+      ['church', null, 537, 1453], ['mosque', 'Q32815', 1453, 1931], [MUSEUM, 'Q33506', 1935, 2020], ['mosque', 'Q32815', 2020, null],
     ]);
     expect(queries.some((q) => q.sql.includes('DELETE FROM record_period_questions'))).toBe(true);
     expect(logged(queries)).toMatchObject({
@@ -260,31 +260,31 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
       uses: {
         kept: [], takenOff: [],
         confirmed: [
-          { what: 'mosque', item: 'Q32815', from: 1453, until: 1931 }, { what: NOT, item: 'Q33506', from: 1935, until: 2020 },
+          { what: 'mosque', item: 'Q32815', from: 1453, until: 1931 }, { what: MUSEUM, item: 'Q33506', from: 1935, until: 2020 },
           { what: 'mosque', item: 'Q32815', from: 2020, until: null },
         ],
-        refused: [{ what: NOT, item: 'Q33506', from: 2024, until: null }],
+        refused: [{ what: MUSEUM, item: 'Q33506', from: 2024, until: null }],
         added: [CHURCH],
       },
     });
   });
 
   it('keeps the end of use another source read, which the curator kept: the Registan\'s 1420 beside a museum since 1950', async () => {
-    const MUSEUM = [useRow(NOT, 'Q33506', 1950, null)];
+    const REGISTAN = [useRow(MUSEUM, 'Q33506', 1950, null)];
     const place = [unnamedEnd(1420)];
-    const { client, queries } = usesClient({ place, records: { 31: MUSEUM } });
+    const { client, queries } = usesClient({ place, records: { 31: REGISTAN } });
     mockedConnect.mockResolvedValue(client);
 
     const outcome = await answerHeldPeriodUnderLock(5, CURATOR, null, { ...USES, answer: 'yes', uses: { current: said(place, [true]), confirmed: [0], added: [] } });
 
     expect(outcome.result).toBeDefined();
     const rows = JSON.parse(written(queries)?.params[1] as string) as Array<Record<string, unknown>>;
-    expect(rows.map((row) => [row.what, row.from_year, row.until_year])).toEqual([[null, null, 1420], [NOT, 1950, null]]);
+    expect(rows.map((row) => [row.what, row.from_year, row.until_year])).toEqual([[null, null, 1420], [MUSEUM, 1950, null]]);
   });
 
   it('refuses an answer that does not say yes or no to every use the place holds, and writes nothing', async () => {
     // An old card, which never showed the Registan's end of 1420, answers as if the place held none.
-    const { client, queries } = usesClient({ place: [unnamedEnd(1420)], records: { 31: [useRow(NOT, 'Q33506', 1950, null)] } });
+    const { client, queries } = usesClient({ place: [unnamedEnd(1420)], records: { 31: [useRow(MUSEUM, 'Q33506', 1950, null)] } });
     mockedConnect.mockResolvedValue(client);
 
     const outcome = await answerHeldPeriodUnderLock(5, CURATOR, null, { ...USES, answer: 'yes', uses: { current: [], confirmed: [0], added: [] } });
@@ -296,7 +296,7 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
 
   it('refuses a yes or no to a use the place no longer holds, though the list is as long, and writes nothing', async () => {
     // The card showed the Registan's end of 1420; another curator has since put an end of 1500 in its place.
-    const { client, queries } = usesClient({ place: [unnamedEnd(1500)], records: { 31: [useRow(NOT, 'Q33506', 1950, null)] } });
+    const { client, queries } = usesClient({ place: [unnamedEnd(1500)], records: { 31: [useRow(MUSEUM, 'Q33506', 1950, null)] } });
     mockedConnect.mockResolvedValue(client);
 
     const outcome = await answerHeldPeriodUnderLock(5, CURATOR, null, {
@@ -311,7 +311,7 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
 
   it('takes off a use the place holds where the curator says no to it, and settles the source\'s view where none is left', async () => {
     const place = [unnamedEnd(1420)];
-    const { client, queries } = usesClient({ place, records: { 31: [useRow(NOT, 'Q33506', 1950, null)] } });
+    const { client, queries } = usesClient({ place, records: { 31: [useRow(MUSEUM, 'Q33506', 1950, null)] } });
     mockedConnect.mockResolvedValue(client);
 
     await answerHeldPeriodUnderLock(5, CURATOR, null, { ...USES, answer: 'yes', uses: { current: said(place, [false]), confirmed: [], added: [] } });
@@ -327,7 +327,7 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
     // the second source names the mosque until 1931 and a museum from 1935 until 2020.
     const CHURCH_ROW = { ...useRow('church', '', 537, 1453), use_class: null };
     const place = [CHURCH_ROW, useRow('mosque', 'Q32815', 1453, 1931)];
-    const SECOND = [useRow('mosque', 'Q32815', 1453, 1931), useRow(NOT, 'Q33506', 1935, 2020)];
+    const SECOND = [useRow('mosque', 'Q32815', 1453, 1931), useRow(MUSEUM, 'Q33506', 1935, 2020)];
     const { client, queries } = usesClient({ place, records: { 31: SECOND } });
     mockedConnect.mockResolvedValue(client);
 
@@ -336,13 +336,13 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
     const rows = JSON.parse(written(queries)?.params[1] as string) as Array<Record<string, unknown>>;
     // The mosque the place already holds is written once.
     expect(rows.map((row) => [row.what, row.from_year, row.until_year])).toEqual([
-      ['church', 537, 1453], ['mosque', 1453, 1931], [NOT, 1935, 2020],
+      ['church', 537, 1453], ['mosque', 1453, 1931], [MUSEUM, 1935, 2020],
     ]);
   });
 
   it('settles another source\'s question whose every use the list now holds, and keeps one that holds another', async () => {
-    const SETTLED = [useRow('mosque', 'Q32815', 1453, 1931), useRow(NOT, 'Q33506', 1935, 2020)];
-    const OPEN = [useRow(NOT, 'Q33506', 2024, null)];
+    const SETTLED = [useRow('mosque', 'Q32815', 1453, 1931), useRow(MUSEUM, 'Q33506', 1935, 2020)];
+    const OPEN = [useRow(MUSEUM, 'Q33506', 2024, null)];
     // Source A's unnamed end of use, which the curator never answered: no named use makes it settled.
     const UNNAMED = [unnamedEnd(1420)];
     const { client, queries } = usesClient({ records: { 31: HAGIA_SOPHIA, 32: SETTLED, 33: OPEN, 34: UNNAMED }, asked: [32, 33, 34] });
@@ -357,7 +357,7 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
   it('settles another source\'s unnamed end of use once the list keeps it: the Registan\'s 1420', async () => {
     const place = [unnamedEnd(1420)];
     const { client, queries } = usesClient({
-      place, records: { 31: [useRow(NOT, 'Q33506', 1950, null)], 34: [unnamedEnd(1420)] }, asked: [34],
+      place, records: { 31: [useRow(MUSEUM, 'Q33506', 1950, null)], 34: [unnamedEnd(1420)] }, asked: [34],
     });
     mockedConnect.mockResolvedValue(client);
 
@@ -369,7 +369,7 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
 
   it('logs each use the place held, kept or taken off, and leaves out of the refused a source\'s use the place holds', async () => {
     const place = [unnamedEnd(1420), useRow('mosque', 'Q32815', 1453, 1931)];
-    const SOURCE = [useRow('mosque', 'Q32815', 1453, 1931), useRow(NOT, 'Q33506', 1935, 2020)];
+    const SOURCE = [useRow('mosque', 'Q32815', 1453, 1931), useRow(MUSEUM, 'Q33506', 1935, 2020)];
     const { client, queries } = usesClient({ place, records: { 31: SOURCE } });
     mockedConnect.mockResolvedValue(client);
 
@@ -379,7 +379,7 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
     expect(logged(queries).uses).toEqual({
       kept: [{ what: 'mosque', item: 'Q32815', from: 1453, until: 1931 }],
       takenOff: [{ what: null, item: null, from: null, until: 1420 }],
-      confirmed: [{ what: NOT, item: 'Q33506', from: 1935, until: 2020 }],
+      confirmed: [{ what: MUSEUM, item: 'Q33506', from: 1935, until: 2020 }],
       refused: [],
       added: [],
     });
@@ -468,13 +468,13 @@ describe('answerHeldPeriodUnderLock on a place\'s uses (#3133)', () => {
   it('adds a span not in worship beside a place of worship\'s types', async () => {
     const { client, queries } = usesClient();
     mockedConnect.mockResolvedValue(client);
-    const span = { what: NOT, from: { year: 1931, month: null, day: null }, until: { year: 1934, month: null, day: null } };
+    const span = { what: MUSEUM, from: { year: 1931, month: null, day: null }, until: { year: 1934, month: null, day: null } };
 
     const outcome = await answerHeldPeriodUnderLock(5, CURATOR, null, { ...USES, answer: 'yes', uses: { current: [], confirmed: [0], added: [span] } });
 
     expect(outcome.result).toBeDefined();
     const rows = JSON.parse(written(queries)?.params[1] as string) as Array<Record<string, unknown>>;
-    expect(rows.map((row) => [row.what, row.from_year, row.until_year])).toEqual([['mosque', 1453, 1931], [NOT, 1931, 1934]]);
+    expect(rows.map((row) => [row.what, row.from_year, row.until_year])).toEqual([['mosque', 1453, 1931], [MUSEUM, 1931, 1934]]);
   });
 
   it('refuses a use past the end of the source\'s list, and writes nothing', async () => {

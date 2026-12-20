@@ -21,7 +21,6 @@ vi.mock('../../api/curation', async (original) => ({
 import { answerHeldPeriod } from '../../api/curation';
 import { HeldPeriodCard } from './HeldPeriodCard';
 import { keyOfUse } from '@tyr/shared/lifetime';
-import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
 
 const mockedAnswer = vi.mocked(answerHeldPeriod);
 
@@ -347,12 +346,12 @@ describe('an answer on a card of two questions (#2718)', () => {
 
 describe("a place's uses (#3133, ADR-0217 decision 2)", () => {
   const use = (period: Period, what: string, useClass: string): Period => ({ ...period, what, useClass });
-  // Hagia Sophia's item as a Places of worship run reads it, with a span since 2022 the source also names.
+  // Hagia Sophia's item as a Places of worship run reads it, with a mosque since 2022 the source also names, an entry error.
   const HAGIA_SOPHIA = { ...heldItem(305, 'Hagia Sophia', {
     ofMembership: false, says: 'used', current: [],
     proposed: [
-      use(ended(on(1453), on(1931)), 'mosque', 'Q32815'), use(ended(on(1935), on(2020)), NOT_IN_WORSHIP, 'Q33506'),
-      use(open(on(2020)), 'mosque', 'Q32815'), use(open(on(2022)), NOT_IN_WORSHIP, 'Q33506'),
+      use(ended(on(1204), on(1261)), 'cathedral', 'Q2977'), use(ended(on(1453), on(1931)), 'mosque', 'Q32815'),
+      use(open(on(2020)), 'mosque', 'Q32815'), use(open(on(2022)), 'mosque', 'Q32815'),
     ],
   }), kind_id: 4, kind_name: 'Places of worship', kind_type: 'mosque' };
 
@@ -366,19 +365,19 @@ describe("a place's uses (#3133, ADR-0217 decision 2)", () => {
     expect(screen.getByRole('heading', { name: 'Was Hagia Sophia each of these, in these years?' }).querySelector('strong')?.textContent)
       .toBe('Hagia Sophia');
     expect(screen.getByRole('button', { name: 'Save: none of these' })).toBeDisabled();
+    answerRow('A cathedral 1204', 'Yes');
     answerRow('A mosque 1453', 'Yes');
-    answerRow('Not in worship 1935', 'Yes');
     answerRow('A mosque 2020', 'Yes');
-    answerRow('Not in worship 2022', 'No');
+    answerRow('A mosque 2022', 'No');
     knowFrom(/history says so/);
     expect(screen.getByRole('button', { name: 'Save: 3 uses' })).toBeEnabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Add a use…' }));
     expect(screen.getByRole('button', { name: 'Save: 3 uses' })).toBeDisabled();
-    // The kind's types, then a span not in worship, and nothing else.
+    // The kind's types, and nothing else: a span not in worship is a condition, set in Dates (#3254).
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'What it was' }));
     const options = within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent);
-    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site', 'Not in worship']);
+    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site']);
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Church' }));
     fireEvent.change(screen.getAllByLabelText('Year')[0], { target: { value: '537' } });
     fireEvent.change(screen.getAllByLabelText('Year')[1], { target: { value: '1453' } });
@@ -405,13 +404,13 @@ describe("a place's uses (#3133, ADR-0217 decision 2)", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add a use…' }));
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'What it was' }));
     const options = within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent);
-    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site', 'Not in worship']);
+    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site']);
   });
 
   it('records a no where every use is refused and none is added', async () => {
     show(HAGIA_SOPHIA);
     await screen.findByText(/each of these, in these years\?/);
-    for (const row of ['A mosque 1453', 'Not in worship 1935', 'A mosque 2020', 'Not in worship 2022']) answerRow(row, 'No');
+    for (const row of ['A cathedral 1204', 'A mosque 1453', 'A mosque 2020', 'A mosque 2022']) answerRow(row, 'No');
     expect(screen.getByRole('button', { name: 'Save: none of these' })).toBeDisabled();
     knowFrom(/history says so/);
     fireEvent.click(screen.getByRole('button', { name: 'Save: none of these' }));

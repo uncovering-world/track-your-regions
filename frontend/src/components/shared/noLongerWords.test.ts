@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
 import type { NoLongerMark, PlaceTime } from '../../api/experiences';
 import { formatApproximateDate } from '../../utils/dateFormat';
 import { datesLine, datesLineParts, noLongerSectionWords, noLongerWords, ruinLabel, ruinSentence, workLeftWords } from './noLongerWords';
@@ -183,15 +182,6 @@ describe('datesLine', () => {
       ...noTime, used: [use(null, on(1923), 'church'), use(on(1985), null, 'mosque')], secular: [span(on(1923), on(1985))],
     };
     expect(datesLine(kars, kindNames)).toBe('A church until 1923. Not in worship 1923–1985. A mosque since 1985.');
-  });
-
-  it('reads a span the condition holds once, where a use still says not in worship (#3254)', () => {
-    const both: PlaceTime = {
-      ...noTime, used: [use(on(1453), on(1931), 'mosque'), use(on(1935), on(2020), NOT_IN_WORSHIP)], secular: [span(on(1935), on(2020))],
-    };
-    expect(datesLine(both, kindNames)).toBe('A mosque 1453–1931. Not in worship 1935–2020.');
-    // With no condition held, the use is still read.
-    expect(datesLine({ ...both, secular: [] }, kindNames)).toBe('A mosque 1453–1931. Not in worship 1935–2020.');
   });
 
   it('orders the uses as the writer does: a mosque since the 20th century (from 1901) after a church since 1950 (#3254)', () => {

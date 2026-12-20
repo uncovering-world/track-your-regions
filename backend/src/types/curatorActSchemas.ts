@@ -26,7 +26,7 @@ import {
   DATE_SPANS, EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, latestDayOnEarth, MEMBERSHIP_ENDING, PERIOD_SAYS, periodOf,
   PLACE_ENDINGS, PLACE_USED, type PlaceEnding,
 } from '@tyr/shared/lifetime';
-import { NOT_IN_WORSHIP, TYPE_VOCABULARIES } from '@tyr/shared/placeTypes';
+import { TYPE_VOCABULARIES } from '@tyr/shared/placeTypes';
 import { bodyRowIdSchema } from './rowId.js';
 import { NULL_ISLAND_REFUSAL, offNullIsland } from './nullIsland.js';
 import { instantSchema } from './instants.js';
@@ -399,8 +399,8 @@ export const workMadeDaySchema = z.strictObject({
   day: z.number().int().min(1).max(31).nullable(),
 }).refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), { message: 'A work is made on a day that exists and is not still ahead' });
 
-/** What a use may say (#3133): a type of a kind's vocabulary (`@tyr/shared/placeTypes`), or not in worship. */
-const USE_VALUES = [...Object.values(TYPE_VOCABULARIES).flatMap((vocabulary) => vocabulary.map((entry) => entry.value)), NOT_IN_WORSHIP] as unknown as [string, ...string[]];
+/** What a use may say (#3133): a type of a kind's vocabulary (`@tyr/shared/placeTypes`). Not in worship is a condition (#3254). */
+const USE_VALUES = Object.values(TYPE_VOCABULARIES).flatMap((vocabulary) => vocabulary.map((entry) => entry.value)) as unknown as [string, ...string[]];
 
 /** The most uses a place's list holds (#3133): an answer names each, so the server writes no longer list than one can answer. */
 export const MOST_USES = 100;
@@ -410,7 +410,7 @@ export const MOST_USES = 100;
  * a no to each use the place holds now (`current`, every one of them, in its
  * order), which of the uses the source's list names are said yes to, by their
  * place in it, the rest being said no to, and the uses the curator adds by
- * hand, each a type of the kind or not in worship, with its days. Hagia
+ * hand, each a type of the kind, with its days. Hagia
  * Sophia's mosque from 1453 until 1931 is a yes, and a church from 537 until
  * 1453 is added. An added use with no end still holds.
  */
@@ -423,7 +423,7 @@ export const usesAnswerSchema = z.strictObject({
   confirmed: z.array(z.number().int().min(0).max(99)).max(100)
     .describe("The places in the source's list, counted from 0, of the uses said yes to."),
   added: z.array(z.strictObject({
-    what: z.enum(USE_VALUES).describe(`What the place was used as: a type of the kind's vocabulary, \`church\`, or \`${NOT_IN_WORSHIP}\`.`),
+    what: z.enum(USE_VALUES).describe("What the place was used as: a type of the kind's vocabulary, `church`."),
     from: heldDaySchema.nullable().describe('When it began; null where not known.'),
     until: heldDaySchema.nullable().describe('When it ended; null where it still holds.'),
   })).max(20).describe('The uses the curator adds.'),

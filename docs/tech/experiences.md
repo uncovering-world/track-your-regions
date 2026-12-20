@@ -126,12 +126,12 @@ order:
 | `says` | what was so | example |
 |---|---|---|
 | `stood` | the place itself stood | the Cathedral of Christ the Saviour in Moscow: 1883 → 5 December 1931; 2000 → open |
-| `used` | what it housed or was used for | Hagia Sophia: a mosque 1453 → 1931, not in worship 1935 → 2020, a mosque 2020 → open (#3133); Göbekli Tepe: in use until about 7000 BC |
+| `used` | what it housed or was used for | Hagia Sophia: a mosque 1453 → 1931, a mosque 2020 → open (#3133); Göbekli Tepe: in use until about 7000 BC |
 | `closed` | it could not be visited | the Pergamon Museum: October 2023 → 2027 |
 | `held` | an event took place there | Holy Week in Seville: 21 → 28 March 2027 |
 | `sited` | it stood at another site, held in `location` | the Arch of Neutrality in central Ashgabat: 12 December 1998 → 2010 |
 | `ruined` | it stood in ruins: a condition of the place, never an end (#3135, [ADR-0267](../decisions/0267-a-places-ruin-is-a-period-of-its-condition-it-stands-keeps-its-roles-and-is-shown-as-a-mark.md)) | the Kaiser-Wilhelm-Gedächtniskirche in Berlin: 22 November 1943 → open |
-| `secular` | a place of worship was not in worship: a condition of the place, as a ruin is (#3254, [ADR-0274](../decisions/0274-a-place-of-worship-not-in-worship-is-a-period-of-its-condition-and-is-shown-as-a-mark.md)) | the Great Synagogue in Tykocin: 1941 → open |
+| `secular` | a place of worship was not in worship: a condition of the place, as a ruin is (#3254, [ADR-0274](../decisions/0274-a-place-of-worship-not-in-worship-is-a-period-of-its-condition-and-is-shown-as-a-mark.md)) | Hagia Sophia: 1935 → 2020; the Great Synagogue in Tykocin: 1941 → open |
 
 Only the end of the place's standing says the place is gone; the end of a use never does, and a
 ruin never does either. Each
@@ -165,11 +165,12 @@ date, and an end may have no date either, for a place known gone with no date. A
 that ended may say how (`ending`: `destroyed`, `demolished`, `removed`, `collapsed`, and `closed`
 for a membership's own standing only: Frick Madison closed as a museum), and a use or
 a closure may carry words (`what`). A named use carries what the place was: a type of a kind it
-is in (`@tyr/shared/placeTypes`), or on a place of worship `not-in-worship` (`NOT_IN_WORSHIP`,
-`@tyr/shared/lifetime`), with the Wikidata class a run read it from (`use_class`, #3133; only on
-a named use, `place_periods_use_class_of_use` and `record_periods_use_class_of_use`), Hagia
-Sophia's museum of 1935 to 2020 `not-in-worship` and `Q33506`. A use a curator adds names no
-class. The row names the source its view was taken from
+is in (`@tyr/shared/placeTypes`), with the Wikidata class a run read it from (`use_class`, #3133;
+only on a named use, `place_periods_use_class_of_use` and `record_periods_use_class_of_use`),
+Hagia Sophia's mosque of 1453 to 1931 `mosque` and `Q32815`. A use a curator adds names no
+class. A span not in worship is no use but a condition (`secular`), and a use that says
+`not-in-worship` is refused (`place_periods_worship_no_use`, `record_periods_worship_no_use`,
+#3254); migration 340 moved the ones a curator had written into `secular` periods. The row names the source its view was taken from
 (`source_id`, Curators with `decided_by` for a curator's).
 
 Beside its ends a period keeps the outer days it may cover: `from_first`, the first day its start
@@ -631,8 +632,8 @@ whatever kind offers it.
   worship's `worshipUses` over its `TYPE_ROOTS` and `TYPE_OVERRIDES`, a declared kind's
   `declaredUses` over its type roots and `minus`), so a class that is one of the kind's types says
   that type (an *Eastern Orthodox church* a church, a *wat* a temple, a *railway bridge* a bridge),
-  and on Places of worship a class that is no worship at all (a museum, a warehouse) says
-  `not-in-worship`, while one of worship with no type (a *religious building*) or a part (a *bell
+  and on Places of worship a class that is no worship at all (a museum, a warehouse) says a span
+  not in worship (`NOT_IN_WORSHIP`, `places/uses.ts`), while one of worship with no type (a *religious building*) or a part (a *bell
   tower*) says nothing and still stands against a span not in worship. So on Places of worship any
   class of no worship, a prison or a hospital as much as a museum, is a span not in worship, and on
   every other kind a class outside the kind's types, a lighthouse or a museum on a bridge, is
@@ -670,11 +671,23 @@ whatever kind offers it.
   rule asks it (`startOrder`, `@tyr/shared/lifetime`): by the year each start is stated under,
   then by its first possible day, so a use since the century of 2000 follows one since 1950. A list
   is reported only where it says something: where every use is the type the run files the place
-  under (`lifetimeType`) and none is a span not in worship, the place's type already says it and
-  nothing is asked. On the development subset of 2026-12-20, 41 offered places read a named use
-  that is asked, 37 of 8,457 places of worship (25 with a span not in worship, 13 with another
-  type), 2 of 1,315 bridges and 2 of 1,726 squares, and none of the towers or skyscrapers.
-  A named use is never a fill: the run reports it on its record and asks it (below).
+  under (`lifetimeType`) and the item reads no span not in worship, the place's type already says
+  it and nothing is asked. Hagia Sophia, filed as a mosque, is still asked its two mosques: its item
+  reads the span between them, which gives the mosque since 2020 its start. On the
+  development subset of 2026-12-20, 23 offered places read a named use that is asked, 19 of 8,457
+  places of worship, 2 of 1,315 bridges and 2 of 1,726 squares, and none of the towers or
+  skyscrapers. A named use is never a fill: the run reports it on its record and asks it (below).
+- The spans not in worship leave the uses and are the record's view of the place's condition
+  (`secular`, `withSpans` in `places/lifetime.ts`, #3254, ADR-0274 decision 3), read only where the
+  kind reads worship. A span one of whose statements is a dated class (`P31`) is a fill and is set,
+  as a ruin is: the Old Synagogue in Kraków not in worship since 1958, Hagia Sophia from 1935
+  until 2020. A span read from use statements (`P366`) alone is asked and never set
+  (`secularAsked`, `fromUseOnly`): I Gesuiti in Venice, a working church its item states a hospital
+  since 1154, waits for a curator, as do the Great Synagogue in Tykocin and Bebenhausen Abbey. The
+  rule a curator's list is held to holds the run's (`conditionsFault`): a span the place's standing
+  cannot hold is neither set nor asked. On the development subset of 2026-12-20, 13 of 8,457
+  places of worship have a span set, 9 of them in force today, and 11 a span asked, 8 in force
+  today.
 - Start and end times (`P580`, `P582`) are read only on an item that states none of the four
   above (Mohenjo-daro's end about 1700 BC); otherwise they time something else, such as the
   Dohány Street Synagogue's building.
@@ -959,14 +972,14 @@ moving nothing (`beginsBeforeThePlace`), or *Not sure*, which opens the next pla
 uses where the source or the place names one (`UsesQuestion`, a chunk of its own, #3133;
 `namesUse`, so another source's unnamed end of use beside the uses a curator confirmed is asked
 here and never replaces them unseen; a use list where neither names one is asked as dates), *Was
-Hagia Sophia each of these, in these years?*, a row per use in the kind's type word or *Not in
-worship* (*A mosque*, `wordsOfUse`), the place's own
+Hagia Sophia each of these, in these years?*, a row per use in the kind's type word
+(*A mosque*, `wordsOfUse`), the place's own
 (*Readers see this*, answered *Yes* until the curator says no, each answer kept with the use it
 was given to, by its identity, `keyOfUse`, so a list that changes under the open card moves no answer
 to another use) and per use the source names that
 the place does not hold yet (`sameUse`, `@tyr/shared/lifetime`), each answered *Yes* or *No*,
 *Add a use…* for one the source does not name (*What it was*, a ▾ menu of the types of the kinds
-the named uses it shows are of and, beside a use of worship, *Not in worship*, `addableUses`,
+the named uses it shows are of, `addableUses`,
 `@tyr/shared/placeTypes`, whichever membership asks, so Hagia Sophia's card asked for Archaeology
 still offers its worship types; from and until, *Still in use* where it holds), and one
 *Save: 4 uses*, enabled once every row is answered and the reason picked; or
@@ -982,7 +995,8 @@ states, as the curator's, beside the place's other ruins, or leaves it out as `r
 the place's dates do not take it: the Colossus of Rhodes, *It stands, in ruins since 226 BC*. A
 source's ruins a run held back (the gate below) are asked as the two lists side by side, a ruin a
 row *In ruins* of its own, and a yes writes them as the place's, decided by the curator
-(`writeConditions`). The curator picks one of the answers, its day and how it ended where a
+(`writeConditions`); a source's spans not in worship are asked the same way, a row *Not in
+worship* each (#3254). The curator picks one of the answers, its day and how it ended where a
 yes gives them, and how they know from a pop-up list; one button records it and says what, *Save:
 gone since 6 June 2023*, *Save: its ruin stood* or *Save: in ruins since 226 BC* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
 `expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
@@ -1003,7 +1017,7 @@ refuses an answer whose uses are not the ones the place holds under the lock, th
 one past the end of the source's list; a 400 refuses a list `periodsFault` refuses, a list longer
 than `MOST_USES`, which no later answer could name, and an added use `addableUses` does not offer
 beside the uses the card shows (`addedOfAnotherKind`: a bridge beside Hagia Sophia's mosque), the
-body itself taking only a type of a kind's vocabulary or `not-in-worship`. A yes that leaves no use refuses
+body itself taking only a type of a kind's vocabulary. A yes that leaves no use refuses
 the source's view too, since an empty list is no curator's to keep, and another source's asked
 uses whose every period, named or not, the list now holds are refused as settled
 (`settleOtherUses`), while one that holds another, or reports none, stays asked: source A's
@@ -1100,7 +1114,8 @@ outside it is the curator's to settle, as for a past position (`strandedPeriod`)
 Kaiser-Wilhelm-Gedächtniskirche marked gone in 1961 while its ruin is open is refused with "This
 place has been in ruins since 22 November 1943. Those dates would leave its ruin outside the time it stood.
 Change or remove the ruin under Dates first" (`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held.
-A run writes the ruins it reads (above) through the gate (`ruinsAction`, `lifetimeWrites.ts`): a
+A run writes the ruins it reads (above) through the gate (`decideConditions`, `conditionAction`,
+`lifetimeWrites.ts`, one rule for both conditions): a
 ruin ends nothing, so the first a source reads, or a date it gives one, is a fill, written as the
 run's source's with nothing asked. A curator's list, an empty one included, is kept: only a run
 that reads the place in ruins where the curator's list has it in none asks, once, and a no stays
@@ -1134,6 +1149,14 @@ standing that would leave a span outside it is refused with "This place has not 
 since 1958. Those dates would leave that span outside the time it stood. Change or remove it under
 Dates first" (`strandedWords`).
 
+A run sets the spans it reads from a dated class and asks the ones read from use statements alone
+(above), through the gate the ruin goes through (`decideConditions`): a span set is a fill, a
+curator's list, an empty one included, is kept, and a run that reads a span where the curator's
+list has none asks once, a no staying. A span asked from use statements is asked on a place
+readers see whatever the source, and waits on the record of a place no reader sees yet. A
+curator's yes to the source's view writes it as the place's, decided by the curator
+(`writeYesOfItsOwn`, `lifetimeNotInWorship.db.test.ts`).
+
 A curator adds a span, dates or ends one, or takes one off in the Dates section, under the ruins
 (`ConditionRows` with `condition="secular"`: *Not in worship · since 1958 (Places of worship)*,
 *Change…*, *Remove*, and *It was not in worship…*, whose form says "It stays in Places of worship.
@@ -1146,9 +1169,9 @@ a place holds is listed, dated and taken off wherever it is. `GET /api/experienc
 from its list (`WORSHIP_SET_REASON_CODES` to add or change, `WORSHIP_REMOVE_REASON_CODES` to take
 one off, *Services are held there*), logged as `worship_changed` and read in the place's history as
 "Span not in worship added: since 1958". A refusal names the span: "A span not in worship that has
-not ended would come before another. End the earlier one first, or choose other dates". The card's
-dates line reads the spans with the uses (below). No run writes one yet: the run's reading is a
-later slice of #3254.
+not ended would come before another. End the earlier one first, or choose other dates".
+*Not in worship* is no longer among the uses *Add a use…* offers (`addableUses`). The card's dates
+line reads the spans with the uses (below).
 
 ### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)
 
@@ -9768,8 +9791,7 @@ sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.",
 one that held at some time since `FIRST_VISIT_YEAR` (`@tyr/shared/visits`), with its true
 dates, in the kind's type word, and the place's spans not in worship (`time.secular`, #3254) among
 them as "Not in worship", all in the writer's order of their starts (`startOrder`, `partsOfUses`,
-`wordsOfUse`), and a use that still says not in worship left out where the place's condition holds
-a span, so the span is read once: Hagia Sophia reads "A mosque 1453–1931. Not in worship 1935–2020.
+`wordsOfUse`): Hagia Sophia reads "A mosque 1453–1931. Not in worship 1935–2020.
 A mosque since 2020.", the Tykocin Synagogue "A synagogue 1642–1941. Not in worship since
 1941.", and the Fethiye Mosque in Kars "A church until 1923. Not in worship 1923–1985. A mosque
 since 1985.", the floor picking the uses and never their dates; a value no kind declares is never

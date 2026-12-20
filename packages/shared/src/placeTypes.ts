@@ -175,32 +175,18 @@ export function typeLabelOf(value: string): string | null {
 }
 
 /**
- * A place of worship's span not in worship (#3133): a use of the place that
- * names no worship, a museum or a warehouse, while no use of worship holds.
- * Hagia Sophia from 1935 until 2020. It is the value a use holds in place of a
- * type of a kind's vocabulary.
- */
-export const NOT_IN_WORSHIP = 'not-in-worship';
-
-/** The kind a use's value is of: a type's, or Places of worship's for a span not in worship (#3133). */
-function kindOfUse(what: string): TypedKindSlug | null {
-  return what === NOT_IN_WORSHIP ? 'places-of-worship' : typeKindOf(what);
-}
-
-/**
  * What a curator may add a place's use as, beside the named uses a card
  * shows (#3133): the vocabularies of the kinds those uses are of, in each
- * kind's order, and *Not in worship* where one of them is Places of worship.
- * Hagia Sophia's mosque offers Cathedral … Holy site and Not in worship,
- * never a bridge, nor Archaeology's Site where its card asks Archaeology's
- * end of use beside the mosque. The card's menu offers these, and the server
- * takes an added use only among them.
+ * kind's order. Hagia Sophia's mosque offers Cathedral … Holy site, never a
+ * bridge, nor Archaeology's Site where its card asks Archaeology's end of use
+ * beside the mosque. A span not in worship is no use but a condition of the
+ * place, set in the Dates section (#3254, ADR-0274). The card's menu offers
+ * these, and the server takes an added use only among them.
  */
 export function addableUses(shown: readonly (string | null | undefined)[]): readonly PlaceTypeEntry[] {
   const kinds = [...new Set(shown.flatMap((what) => {
-    const kind = what ? kindOfUse(what) : null;
+    const kind = what ? typeKindOf(what) : null;
     return kind ? [kind] : [];
   }))];
-  const types = kinds.flatMap((kind): readonly PlaceTypeEntry[] => TYPE_VOCABULARIES[kind]);
-  return kinds.includes('places-of-worship') ? [...types, { value: NOT_IN_WORSHIP, label: 'Not in worship' }] : types;
+  return kinds.flatMap((kind): readonly PlaceTypeEntry[] => TYPE_VOCABULARIES[kind]);
 }
