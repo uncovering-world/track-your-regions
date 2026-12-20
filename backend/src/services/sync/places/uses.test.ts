@@ -69,7 +69,7 @@ const use = (cls: string, from: QualifierTime | null, until: QualifierTime | nul
 };
 
 const facts = (datedUses: DatedUse[], over: Partial<StandingFacts> = {}): StandingFacts => ({
-  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
+  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], standingClasses: [], classTimes: [],
   designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [],
   datedUses, ...over,
 });

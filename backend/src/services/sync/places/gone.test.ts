@@ -30,7 +30,7 @@ const PRESERVED = 'Q56557591';
 const PROPOSED = 'Q811683';
 
 const facts = (over: Partial<EndFacts>): EndFacts => ({
-  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
+  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], standingClasses: [], classTimes: [],
   designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [], datedUses: [],
   destroyedClass: false, ruinClass: false, lostClass: false, ...over,
 });
@@ -273,7 +273,7 @@ describe('neverBuiltReason: a project its item says was cancelled (#3173)', () =
 
 /** The facts as the service reads them, before a kind's rule adds what a class says. */
 const standing = (over: Partial<StandingFacts>): StandingFacts => ({
-  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
+  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], standingClasses: [], classTimes: [],
   designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [], datedUses: [], ...over,
 });
 
@@ -589,5 +589,32 @@ describe('the live question of an item\'s dated classes and uses (#3133)', () =>
     }
     expect(queries[0]).toContain('FILTER(?useRank != wikibase:DeprecatedRank');
     expect(queries[0]).not.toMatch(/\?useStatement a wikibase:BestRank/);
+  });
+});
+
+describe('the classes of an item that hold today (#3255)', () => {
+  // The Lala Mustafa Pasha Mosque (Q2047700), cut to its classes: a cathedral from 1328 until 1571, a mosque since 1571.
+  const LALA_MUSTAFA = {
+    P31: [
+      { id: 'Q2047700$a', value: 'Q2977', qualifiers: { P580: [{ time: '+1328-00-00T00:00:00Z', precision: 9 }], P582: [{ time: '+1571-00-00T00:00:00Z', precision: 9 }] } },
+      { id: 'Q2047700$b', value: 'Q32815', qualifiers: { P580: [{ time: '+1571-00-00T00:00:00Z', precision: 9 }] } },
+    ],
+  };
+
+  it('leaves out of the subset\'s answer a best-rank class whose statement carries an end time', () => {
+    const read = standingFactsOf(LALA_MUSTAFA as unknown as Record<string, CompactStatement[]>);
+    expect(read.classes).toEqual(['Q2977', 'Q32815']);
+    expect(read.standingClasses).toEqual(['Q32815']);
+  });
+
+  it('reads them on the live service as the subset does, by the best rank with no end time', async () => {
+    const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+    const rows = [
+      { e: e('Q2047700'), class: e('Q2977') }, { e: e('Q2047700'), class: e('Q32815') }, { e: e('Q2047700'), standingClass: e('Q32815') },
+    ] as SparqlBinding[];
+    const queries: string[] = [];
+    const answer = (await fetchStandingFacts((query) => { queries.push(query.replace(/\s+/g, ' ')); return Promise.resolve(rows); }, ['Q2047700'])).get('Q2047700');
+    expect([answer?.classes, answer?.standingClasses]).toEqual([['Q2977', 'Q32815'], ['Q32815']]);
+    expect(queries[0]).toContain('?e p:P31 ?st31 . ?st31 a wikibase:BestRank ; ps:P31 ?standingClass . FILTER NOT EXISTS { ?st31 pq:P582 ?ended }');
   });
 });

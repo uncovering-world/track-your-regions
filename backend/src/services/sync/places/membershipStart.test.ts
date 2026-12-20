@@ -291,7 +291,7 @@ describe('a start is read only within the last period the place stands in (membe
   const TODAY = { year: 2026, month: 12, day: 20 };
   const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
   const facts = (opened: number): StandingFacts => ({
-    ended: false, endedYear: null, endedAt: null, classes: [], classTimes: [], use: [], conservation: [], heritage: false,
+    ended: false, endedYear: null, endedAt: null, classes: [], standingClasses: [], classTimes: [], use: [], conservation: [], heritage: false,
     designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, datedEvents: [], coordinates: [], datedUses: [],
     dated: [{ property: 'P1619', time: { year: opened, month: 0, day: 0, precision: 9 }, julian: false, circa: false, statement: 'Q1$opened' }],
   });
