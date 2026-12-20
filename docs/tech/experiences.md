@@ -8543,8 +8543,9 @@ an outline placed before (`placedByOutlines`). Only the objects that are the str
 bridge relation names the river under the bridge, and a dam's reservoir carries the dam's item. A
 line is only as long as the objects carrying the item: the King Fahd Causeway's item is on two ways
 at its Bahraini end, so it stays in Bahrain. The checks `held-by-no-region` (what the nearest
-rule leaves: the open sea and the points between two leaves) and `outline-away-from-its-place`
-(every source's outline that places nothing, shown or not) follow it.
+rule leaves: the open sea and the points between two leaves), `outline-away-from-its-place`
+(every source's outline that places nothing, shown or not) and `line-away-from-its-place` (every
+source's line lying away from its place's point, a number to watch) follow it.
 
 A point within reach of another leaf of a base-layer view is asked which side it is on (§ Review
 Queue, **Which side of a border?**): placement writes the leaves near each point
