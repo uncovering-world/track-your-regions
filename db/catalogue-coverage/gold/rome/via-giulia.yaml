@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Via_Giulia
   picture: "ViaGiulia.jpg"
+  line: [{osm: way/50885098}, {osm: way/127840343}, {osm: way/127840346}, {osm: way/128665317}, {osm: way/1562167405}]
 kinds:
   squares-and-streets: {type: street}
 sources:
@@ -23,4 +24,4 @@ notes: |
   Pallotti by Ponte Sisto to Piazza dell'Oro, through the rioni Regola and Ponte. Julius II commissioned its
   design from Bramante, who began the expropriations and demolitions about 1508; the project stopped in 1511
   and with the pope's death in 1513, and palaces and churches went up along it for two centuries, so no
-  construction is written. Its line from OpenStreetMap is left to a later pass.
+  construction is written.

@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Navona
   picture: {rule: "A photograph of the whole oval square with its fountains and Sant'Agnese", note: "Wikidata's picture is a black-and-white close-up of one fountain, not the square"}
+  outline: {osm: way/4247138}
 kinds:
   squares-and-streets: {type: square}
 sources:

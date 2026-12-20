@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Pincian_Hill
   picture: "Piazza del popolo.jpg"
+  outline: {osm: relation/14026944}
 kinds:
   viewpoints: {}
   parks-and-gardens: {type: garden}

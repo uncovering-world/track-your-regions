@@ -17,6 +17,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Chigi_of_Ariccia
   picture: "Palais Chigi d'Ariccia.JPG"
+  outline: {osm: way/238469132}
 kinds:
   palaces-and-residences: {}
 sources:

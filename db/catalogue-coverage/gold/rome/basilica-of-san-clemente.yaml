@@ -14,6 +14,7 @@ statements:
   website: https://www.basilicasanclemente.com/
   wikipedia_url: https://en.wikipedia.org/wiki/San_Clemente,_Rome
   picture: "Basilica di San Clemente al Laterano - esterno.jpg"
+  outline: {osm: relation/326080}
 kinds:
   places-of-worship: {type: church}
   archaeology: {type: site}

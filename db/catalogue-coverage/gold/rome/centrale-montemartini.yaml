@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Centrale_Montemartini
   picture: "Le musée de la centrale Montemartini (Rome) (34321364485).jpg"
+  outline: {osm: way/130039228}
 kinds:
   archaeology: {type: museum}
 sources:

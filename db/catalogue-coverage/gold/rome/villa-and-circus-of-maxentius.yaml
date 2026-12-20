@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_of_Maxentius
   picture: {rule: "A photograph of the circus's remains on the Appian Way", note: "Wikidata's picture is an old ground plan, not the site"}
+  outline: {osm: relation/2995050}
 kinds:
   archaeology: {type: site}
 sources:

@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Campo_de%27_Fiori
   picture: "Il Valle delle Rose ....JPG"
+  outline: {osm: way/4949430}
 kinds:
   squares-and-streets: {type: square}
   markets: {}

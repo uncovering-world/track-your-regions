@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Spada
   picture: "Palazzo Spada - Rome, Italy - DSC09752.jpg"
+  outline: {osm: relation/2916876}
 kinds:
   art-museums: {}
   palaces-and-residences: {}

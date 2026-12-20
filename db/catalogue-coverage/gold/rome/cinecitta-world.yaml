@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Cinecitt%C3%A0_World
   picture: "Altair cinecitta world.jpg"
+  outline: {osm: way/312573940}
 kinds:
   theme-parks: {}
 sources:

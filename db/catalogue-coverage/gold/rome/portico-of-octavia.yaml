@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Porticus_Octaviae
   picture: "P-Octavia1.JPG"
+  outline: {osm: way/123530471}
 kinds:
   archaeology: {type: site}
 sources:

@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Celimontana
   picture: "Villa Celimontana (Rome) - Entrance in Via della Navicella.jpg"
+  outline: {osm: relation/1825719}
 kinds:
   parks-and-gardens: {type: park}
 sources:

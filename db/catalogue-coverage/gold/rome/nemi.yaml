@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Nemi
   picture: "Nemi Panorama.jpg"
+  outline: {osm: relation/41502}
 kinds:
   towns-and-villages: {}
 sources:

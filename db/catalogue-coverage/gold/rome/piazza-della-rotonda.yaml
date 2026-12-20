@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_della_Rotonda
   picture: "Ancient Pantheon.jpg"
+  outline: {osm: relation/10031734}
 kinds:
   squares-and-streets: {type: square}
 sources:
@@ -23,3 +24,4 @@ notes: |
   and paved; no page read dates the work within his reign, so no construction is written. At its centre
   Giacomo della Porta's fountain of 1575, topped in 1711 by the Macuteo obelisk of Ramesses II; it has no file.
   It was a fish and vegetable market until 1847.
+  The outline is OpenStreetMap's square relation; a second way of the same name draws a part of it.

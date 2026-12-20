@@ -16,6 +16,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Church_of_the_Ges%C3%B9
   picture: "Jesus Church.jpg"
+  outline: {osm: way/25610962}
 kinds:
   places-of-worship: {type: church}
 sources:

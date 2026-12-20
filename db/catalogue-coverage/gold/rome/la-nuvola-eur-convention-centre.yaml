@@ -16,6 +16,7 @@ statements:
   use: {value: convention centre, from: "2016-10-29", source: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi}
   wikipedia_url: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi
   picture: "Roma EUR nuovo centro congressi.jpg"
+  outline: {osm: way/43664624}
 kinds:
   architecture: {}
 sources:

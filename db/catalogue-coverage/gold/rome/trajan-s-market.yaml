@@ -15,6 +15,7 @@ statements:
   website: https://www.mercatiditraiano.it/en
   wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Market
   picture: "Mercati di Traiano - Roma.jpg"
+  outline: {osm: relation/13353039}
 kinds:
   archaeology: {type: museum}
 sources:

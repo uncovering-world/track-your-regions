@@ -31,6 +31,7 @@ statements:
     - {value: residence of the Aldobrandini and then the Chigi, from: "1578", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "the Chigi bought it in 1659; the Spanish embassy followed from the end of the 1700s"}
   wikipedia_url: https://en.wikipedia.org/wiki/Chigi_Palace
   picture: "Palazzo Chigi - esterno.jpg"
+  outline: {osm: relation/325553}
 kinds:
   palaces-and-residences: {}
 sources:

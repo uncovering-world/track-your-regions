@@ -32,6 +32,7 @@ statements:
     - {value: papal residence, from: "1583", until: "1870", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale}
   wikipedia_url: https://en.wikipedia.org/wiki/Quirinal_Palace
   picture: "Quirinale palazzo e obelisco con dioscuri Roma.jpg"
+  outline: {osm: relation/2707110}
 kinds:
   palaces-and-residences: {}
 sources:

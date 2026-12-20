@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_d%27Este
   picture: "Villa d'Este 01.jpg"
+  outline: {osm: way/977031435}
 kinds:
   world-heritage:
     type: cultural
@@ -35,3 +36,5 @@ notes: |
   inaugurated in September 1572, months before his death on 2 December, while his successors finished fountains
   after him, so only the inauguration is written as construction's end. Inscribed in 2001 on criteria (i), (ii),
   (iii), (iv) and (vi) (the English list). Since 2016 run with Hadrian's Villa by the VILLAE institute.
+  The outline is OpenStreetMap's area of the villa and its gardens, the World Heritage property; the relation of
+  the same name draws the palace alone.

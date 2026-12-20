@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Aurelian_Walls
   picture: "Celio - le mura tra porta san Sebastiano e porta Ardeatina 1974.JPG"
+  line: {osm: relation/10129640}
 kinds:
   city-gates-and-walls: {}
 sources:
@@ -29,4 +30,4 @@ notes: |
   on the centre lists the gate among a rione's sights. The best-preserved stretches include Muro Torto to Castro Pretorio,
   Porta San Giovanni to Porta Ardeatina and Porta Ostiense to the Tiber; the Museo delle Mura at Porta San
   Sebastiano tells their history.
-  Its line from OpenStreetMap is left to a later pass.
+  The line is OpenStreetMap's relation of the walls, which gathers the many ways each stretch is drawn as.

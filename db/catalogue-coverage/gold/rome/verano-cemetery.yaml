@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Campo_Verano
   picture: "Verano ingresso principale.jpg"
+  outline: {osm: way/23772826}
 kinds:
   cemeteries: {}
 sources:

@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Forum_of_Caesar
   picture: "Foro di Cesare a Roma.jpg"
+  outline: {osm: relation/1841081}
 kinds:
   archaeology: {type: site}
 sources:

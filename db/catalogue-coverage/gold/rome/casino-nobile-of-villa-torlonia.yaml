@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia
   picture: "Villa Torlonia 01304.JPG"
+  outline: {osm: way/1168238301}
 kinds:
   historic-houses: {}
 sources:

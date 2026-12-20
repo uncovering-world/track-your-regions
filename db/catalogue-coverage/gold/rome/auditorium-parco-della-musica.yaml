@@ -13,6 +13,7 @@ statements:
   use: {value: concert halls, from: "2002-04-21", source: https://it.wikipedia.org/wiki/Auditorium_Parco_della_Musica}
   wikipedia_url: https://en.wikipedia.org/wiki/Parco_della_Musica
   picture: {rule: "A photograph of Renzo Piano's three concert halls", note: "Wikidata's picture is a city panorama in which the halls are a speck"}
+  outline: {osm: way/1466703738}
 kinds:
   entertainment-venues: {}
   architecture: {}

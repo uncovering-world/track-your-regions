@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome
   picture: "Sant'Agostino, Rome.jpg"
+  outline: {osm: way/798082894}
 kinds:
   places-of-worship: {type: church}
 sources:

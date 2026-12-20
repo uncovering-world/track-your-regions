@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Ariccia
   picture: "Ariccia e Vallericcia.JPG"
+  outline: {osm: relation/41470}
 kinds:
   towns-and-villages: {}
 sources:

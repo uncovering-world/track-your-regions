@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.899, lon: 12.47}
   placed_in: Italy > Lazio > Rome
   picture: "Rome Skyline (8012016319).jpg"
+  outline: {osm: relation/14651598}
 kinds:
   world-heritage:
     type: cultural

@@ -16,6 +16,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Appian_Way
   picture: "Appian Way.jpg"
+  line: {osm: relation/10787895}
 kinds:
   world-heritage: {type: cultural, listed: {from: "2024-07"}, criterion: [iii, iv, vi]}
   archaeology: {type: site}

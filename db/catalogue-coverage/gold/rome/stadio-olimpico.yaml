@@ -16,6 +16,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Stadio_Olimpico
   picture: "Stadio Olimpico (Roma, ITA).jpg"
+  outline: {osm: way/117457119}
 kinds:
   sports-venues: {}
 sources:

@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Venezia
   picture: "Palazzo Venezia (Rome) - Exterior.jpg"
+  outline: {osm: way/140186882}
 kinds:
   palaces-and-residences: {}
   art-museums: {}

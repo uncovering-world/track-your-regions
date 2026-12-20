@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Tusculum
   picture: "2007-09-27 Teatro del Tuscolo 01.jpg"
+  outline: {osm: way/229696611}
 kinds:
   archaeology: {type: site}
 sources:

@@ -14,6 +14,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Teatro_Argentina
   picture: "Roma Teatro Argentina.jpg"
+  outline: {osm: way/125831637}
 kinds:
   entertainment-venues: {}
 sources:

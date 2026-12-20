@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Testaccio
   picture: "Porta San Paolo - Piramid Cestius.JPG"
+  outline: {osm: relation/5454344}
 kinds:
   neighbourhoods: {}
 sources:

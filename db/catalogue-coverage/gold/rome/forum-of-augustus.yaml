@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Forum_of_Augustus
   picture: "Temple Mars Vengeur - Rome (IT62) - 2021-08-30 - 1.jpg"
+  outline: {osm: relation/1899638}
 kinds:
   archaeology: {type: site}
 sources:

@@ -17,6 +17,7 @@ statements:
     - {value: barracks of the Bersaglieri, from: "1870-09-20", until: "", source: https://it.wikipedia.org/wiki/Collegio_Romano, note: "\"il collegio fu adibito a caserma dei bersaglieri\" on the capture of Rome; it became the liceo after, on a date the page does not give"}
   wikipedia_url: https://en.wikipedia.org/wiki/Roman_College
   picture: "Palazzo del Collegio romano in Rome (2).jpg"
+  outline: {osm: way/130807586}
 kinds:
   historic-colleges: {}
 sources:

@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_del_Campidoglio
   picture: "Piazza del Campidoglio 2015.jpg"
+  outline: {osm: way/23055100}
 kinds:
   squares-and-streets: {type: square}
 sources:

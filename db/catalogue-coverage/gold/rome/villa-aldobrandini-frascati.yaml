@@ -17,6 +17,7 @@ statements:
   access: restricted
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Aldobrandini
   picture: "Frascati-villaaldobrandini01.jpg"
+  outline: {osm: way/279811260}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

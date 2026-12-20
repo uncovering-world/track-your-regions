@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Bioparco_di_Roma
   picture: "Ingresso bioparco 2.JPG"
+  outline: {osm: relation/5657594}
 kinds:
   zoos-and-aquariums: {}
 sources:

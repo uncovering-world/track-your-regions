@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Venezia
   picture: "Piazza Venezia a Roma.jpg"
+  outline: {osm: way/713360712}
 kinds:
   squares-and-streets: {type: square}
 sources:

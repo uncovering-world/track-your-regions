@@ -11,6 +11,7 @@ statements:
   within: {value: testaccio, source: https://it.wikipedia.org/wiki/Monte_Testaccio, note: "in the 20th rione, to which it gives its name, between the Aurelian Walls and the left bank of the Tiber"}
   wikipedia_url: https://en.wikipedia.org/wiki/Monte_Testaccio
   picture: "Testaccio monte dei cocci 051204-12-13.JPG"
+  outline: {osm: way/23921018}
 kinds:
   archaeology: {type: site}
 sources:

@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Parco_degli_Acquedotti
   picture: "The park of the aqueducts.jpg"
+  outline: {osm: relation/11558912}
 kinds:
   parks-and-gardens: {type: park}
   archaeology: {type: site}

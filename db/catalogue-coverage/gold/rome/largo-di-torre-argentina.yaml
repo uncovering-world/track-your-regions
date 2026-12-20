@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Largo_di_Torre_Argentina
   picture: "Largo di Torre Argentina 4.jpg"
+  outline: {osm: way/23955329}
 kinds:
   archaeology: {type: site}
 sources:
@@ -25,3 +26,5 @@ notes: |
   lives among the ruins. The survey files it under archaeology, for the sacred area seen from the street round it.
   In 2019 the mayor announced walkways to let the public into the ruins; when they opened is not stated on a page
   read, so access is written open for the square only. The Teatro Argentina (another file) faces it.
+  The outline is OpenStreetMap's archaeological site, the sunken area with the four temples; the square's way
+  draws the traffic around it.

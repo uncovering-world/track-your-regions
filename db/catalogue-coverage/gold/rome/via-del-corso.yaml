@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Via_del_Corso
   picture: "Rom, die Straße Via del Corso, mittlerer Teil.JPG"
+  line: {osm: relation/6890532}
 kinds:
   squares-and-streets: {type: street}
 sources:
@@ -21,4 +22,5 @@ notes: |
   Rome's straight main street, about 1.5 km long and 10 m wide, from Piazza del Popolo to Piazza Venezia; its
   northern part is pedestrian. It follows the Via Flaminia of 220 BC, the Via Lata of the ancient city, and is named
   for the riderless horse races of the Carnival run on it from the 15th century. Written as a venue of the
-  passeggiata; Piazza Colonna, on it, has its own file. Its line from OpenStreetMap is left to a later pass.
+  passeggiata; Piazza Colonna, on it, has its own file.
+  The line is OpenStreetMap's street relation, which gathers the ways Via del Corso is drawn as.

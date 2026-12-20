@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Circus_Maximus
   picture: "Circus Maximus 2025.jpg"
+  outline: {osm: relation/11384819}
 kinds:
   archaeology: {type: site}
 sources:

@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Marino,_Lazio
   picture: "Marino (Rm).jpg"
+  outline: {osm: relation/41536}
 kinds:
   towns-and-villages: {}
 sources:

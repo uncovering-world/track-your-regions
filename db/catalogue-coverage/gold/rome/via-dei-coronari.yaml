@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Via_dei_Coronari
   picture: {rule: "A photograph of the street with its antique shops", note: "Wikidata's picture is a close-up of one building's corner, not the street"}
+  line: {osm: way/204003771}
 kinds:
   squares-and-streets: {type: street}
 sources:
@@ -22,4 +23,4 @@ notes: |
   Via Recta that pilgrims walked to Ponte Sant'Angelo and St Peter's; named for the sellers of rosaries
   (corone). Sixtus IV paved it, and its 15th- and 16th-century houses keep a Renaissance street's character;
   antique dealers held its shops from the 1950s. No construction or maker is written for a street of Roman
-  origin. Its line from OpenStreetMap is left to a later pass.
+  origin.

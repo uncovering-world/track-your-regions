@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Castel_Sant%27Angelo
   picture: "Castel Sant'Angelo at Night.jpg"
+  outline: {osm: way/8035487}
 kinds:
   castles-and-fortresses: {}
   palaces-and-residences: {}
@@ -31,3 +32,5 @@ notes: |
   rione Borgo, on the right bank. The Italian page on the centre excludes a part of Borgo from it without
   saying which, and lists the castle among Borgo's sights, so the castle is written within the centre. The survey
   files it as a castle and a residence; it is also filed as the mausoleum it was built as.
+  The outline is OpenStreetMap's castle, the building as it stands; the relation of Hadrian's Mausoleum inside
+  it draws the Roman tomb alone.
