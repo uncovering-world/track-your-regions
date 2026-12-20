@@ -7010,6 +7010,8 @@ export interface MergeGroupPlace {
   wikidataDescription: string | null;
   /** From the place's pin to the nearest pin of another place of the group, in metres; null where it has none. */
   nearestM: number | null;
+  /** The regions the place counts in, narrowest first (read up from the place's deepest region in each view, then by area), in the world views the caller is shown: a reader's, or every view for an admin (#2830, #3263). */
+  regionNames: string[];
 }
 
 /**
@@ -7200,6 +7202,11 @@ export interface MergeGroup {
   pairs: MergeGroupPair[];
   /** The farthest two pins of the group apart, in metres; null for fewer than two pins. */
   spreadM: number | null;
+  /**
+     * The narrowest region that holds every place of the group (each view's deepest such region, then the smallest by area), in the views the caller is shown; null where none holds them all (#3263).
+     * @nullable
+     */
+  commonRegion: string | null;
 }
 
 /**

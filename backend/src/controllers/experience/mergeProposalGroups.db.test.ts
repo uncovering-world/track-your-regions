@@ -8,6 +8,7 @@ import { holdPairingDrain, type PairingDrainHold } from '../../testSupport/pairi
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
 import { mergeGroupCardsSql } from './reviewQueuePredicates.js';
 import { undoMerge } from './placeMerge.js';
+import { queueItemOf, type QueueRow } from './reviewQueueItem.js';
 
 /** Every pair admitted, with no region: the scope is `mergeProposalsScope`'s, read in its own specs. */
 const ANY_PAIR: AdmittedPairs = { has: () => true, get: () => null };
@@ -39,6 +40,19 @@ const CURATOR = '00000000-0000-4000-8000-000000928290';
 /** A world view and its one region, the square's block of Tallinn's Old Town: the square and the Old Town lie in it, the church does not. */
 const WORLD_VIEW = 928290;
 const SQUARE_BLOCK = 928290;
+/**
+ * Two world views over Tallinn for the regions the card names (#3263): one
+ * readers see, with Estonia, Tallinn in it and the square's block, and one
+ * being prepared, with the Old Town alone, smaller than Tallinn. Each region
+ * is a box of its own area, drawn by hand so a child's shape leaves its
+ * parent's standing (ADR-0035), and the smallest is read off the ground.
+ */
+const SHOWN_VIEW = 928291;
+const HIDDEN_VIEW = 928292;
+const ESTONIA = 928291;
+const TALLINN = 928292;
+const BLOCK = 928293;
+const OLD_TOWN = 928294;
 let curatorId = 0;
 const PAIRS = { main: 0, village: 0, olaf: 0, tower: 0, square: 0, peter: 0, rigaSquare: 0 };
 
@@ -51,7 +65,7 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_parts WHERE whole_id = ANY($1) OR part_id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
-  await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
+  await pool.query('DELETE FROM world_views WHERE id = ANY($1::int[])', [[WORLD_VIEW, SHOWN_VIEW, HIDDEN_VIEW]]);
 }
 
 /** The curator's scope: a source by name, or the square's block of the Old Town. */
@@ -362,5 +376,91 @@ describe('near places asked about as a group (#2829)', () => {
     ], ANY_PAIR);
     expect(outcome.refused.map(one => one.proposalId)).toEqual([PAIRS.square]);
     expect(await proposal(PAIRS.square)).toEqual({ answer: null, merge_id: null });
+  });
+});
+
+describe('the regions a near-places card names (#3263)', () => {
+  const box = (west: number, south: number, east: number, north: number) =>
+    `ST_Multi(ST_MakeEnvelope(${west}, ${south}, ${east}, ${north}, 4326))`;
+  const STAR = [OLAF, OLAF_TOWER, SQUARE, CENTRE];
+
+  /** The two views, their regions, and which of Tallinn's places each region holds: the fixture's rows alone. */
+  async function tallinnRegions(): Promise<void> {
+    await pool.query(
+      `INSERT INTO world_views (id, name, is_default, is_public)
+       VALUES ($1, 'Estonia (card fixture)', false, true), ($2, 'Estonia, being prepared (card fixture)', false, false)`,
+      [SHOWN_VIEW, HIDDEN_VIEW],
+    );
+    const regions: Array<[number, number, string, number | null, string, number[]]> = [
+      [ESTONIA, SHOWN_VIEW, 'Estonia', null, box(21.7, 57.5, 28.3, 59.8), STAR],
+      [TALLINN, SHOWN_VIEW, 'Tallinn', ESTONIA, box(24.55, 59.35, 24.95, 59.50), STAR],
+      [BLOCK, SHOWN_VIEW, 'Town Hall Square block', TALLINN, box(24.744, 59.436, 24.747, 59.438), [SQUARE, CENTRE]],
+      [OLD_TOWN, HIDDEN_VIEW, 'Old Town', null, box(24.735, 59.430, 24.760, 59.445), STAR],
+    ];
+    await pool.query('DELETE FROM experience_regions WHERE experience_id = ANY($1::int[])', [STAR]);
+    for (const [id, view, name, parent, geom, places] of regions) {
+      await pool.query(
+        `INSERT INTO regions (id, world_view_id, name, parent_region_id, is_leaf, is_custom_boundary, geom)
+         VALUES ($1, $2, $3, $4, $5, true, ${geom})`,
+        [id, view, name, parent, id !== ESTONIA && id !== TALLINN],
+      );
+      await pool.query(
+        `INSERT INTO experience_regions (experience_id, region_id, assignment_type)
+         SELECT unnest($1::int[]), $2, 'manual' ON CONFLICT (experience_id, region_id) DO NOTHING`,
+        [places, id],
+      );
+    }
+  }
+
+  /** The card's group, as the statement reads it. */
+  async function group(): Promise<QueueRow> {
+    const { rows } = await queryMergeProposals([OLAF]);
+    return rows[0] as QueueRow;
+  }
+
+  it("names each place's regions narrowest first, and the narrowest region holding every place, a reader's or every view's", async () => {
+    await tallinnRegions();
+    const row = await group();
+    const read = row.merge_group!;
+    // Each view's deepest region holding every place, then the smaller: the Old Town of the view being
+    // prepared, a root there, is smaller than Tallinn, and only an admin is shown it.
+    expect([read.commonRegion, read.everyCommonRegion]).toEqual(['Tallinn', 'Old Town']);
+    const square = read.places.find(place => place.id === SQUARE)!;
+    expect(square.regionNames).toEqual(['Town Hall Square block', 'Tallinn', 'Estonia']);
+    // Read from the ground up in each view: the block and the Old Town are each the square's deepest.
+    expect(square.everyRegionNames).toEqual(['Town Hall Square block', 'Old Town', 'Tallinn', 'Estonia']);
+
+    const curator = queueItemOf(row).merge_group!;
+    const admin = queueItemOf(row, { admin: true }).merge_group!;
+    expect([curator.commonRegion, admin.commonRegion]).toEqual(['Tallinn', 'Old Town']);
+    expect(curator.places.map(place => place.regionNames[0])).toEqual(['Tallinn', 'Tallinn', 'Town Hall Square block', 'Town Hall Square block']);
+    expect(admin.places.map(place => place.regionNames[0])).toEqual(['Old Town', 'Old Town', 'Town Hall Square block', 'Town Hall Square block']);
+    // What the card is sent carries one list per place and one region for the group, as its schema holds.
+    expect(Object.keys(admin)).not.toContain('everyCommonRegion');
+    expect(Object.keys(admin.places[0])).not.toContain('everyRegionNames');
+  });
+
+  it('keeps a region whose area waits to be recomputed where its depth puts it, never after the continent', async () => {
+    await tallinnRegions();
+    // A region's area is cleared while its geometry waits to be recomputed (ADR-0035).
+    await pool.query('UPDATE regions SET geom = NULL WHERE id = $1', [TALLINN]);
+    const read = (await group()).merge_group!;
+    expect(read.commonRegion).toBe('Tallinn');
+    expect(read.places.find(place => place.id === SQUARE)!.regionNames).toEqual(['Town Hall Square block', 'Tallinn', 'Estonia']);
+  });
+
+  it('names no common region where none holds every place, and none where no place counts in one', async () => {
+    await tallinnRegions();
+    // The tower counts in the square's block alone, and the church is not in the block.
+    await pool.query('DELETE FROM experience_regions WHERE experience_id = $1', [OLAF_TOWER]);
+    await pool.query("INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')", [OLAF_TOWER, BLOCK]);
+    const split = (await group()).merge_group!;
+    expect([split.commonRegion, split.everyCommonRegion]).toEqual([null, null]);
+    expect(split.places.find(place => place.id === OLAF_TOWER)!.regionNames).toEqual(['Town Hall Square block']);
+
+    await pool.query('DELETE FROM experience_regions WHERE experience_id = ANY($1::int[])', [STAR]);
+    const nowhere = (await group()).merge_group!;
+    expect([nowhere.commonRegion, nowhere.everyCommonRegion]).toEqual([null, null]);
+    expect(nowhere.places.map(place => place.regionNames)).toEqual([[], [], [], []]);
   });
 });

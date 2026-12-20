@@ -6,7 +6,9 @@
  * is read alike: its name as a row shows it (`shownNameSql`, a cast by its
  * work's name too), the kinds it is in or the whole it is a line of, its
  * picture, its point, its Wikidata item and whether it is the place's own,
- * and how far it stands from the nearest other place of the group. Each open
+ * how far it stands from the nearest other place of the group, and the
+ * regions it counts in; and the group's smallest region holding every place,
+ * which the card's head names (#3263). Each open
  * pair is read too, since an answer names pairs: how far apart and how alike,
  * whether *exact* (one and the same folded name within fifty metres), and the
  * reach the pass found it under. A pair one Wikidata item proposes is asked
@@ -23,15 +25,16 @@
  */
 
 import type { QueryResult } from 'pg';
-import type { MergeGroup, MergeGroupPlace } from '../../api/responses/mergeGroup.js';
+import type { MergeGroup } from '../../api/responses/mergeGroup.js';
 import { pool } from '../../db/index.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql, partRecordSql, rowKindJoinSql } from '../../db/membership.js';
 import {
   answeringPlaceOfSql, partOfFactsSql, partOfNameSql, partOfReasonSql, shownNameSql, wholeOfSql,
 } from '../../db/placeWholes.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
-import { objectContextSelectSql } from './reviewQueueContext.js';
+import { objectContextSelectSql, visibleViewSql } from './reviewQueueContext.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
+import type { MergeGroupRow } from './reviewQueueItem.js';
 import { mergeGroupSql, mergeProposalOpenSql, pairAnchorSql, pairOtherSql } from './reviewQueuePredicates.js';
 import { sharedItemSql } from './reviewQueueSharedItem.js';
 
@@ -147,7 +150,71 @@ const GROUP_IDS = `(SELECT CASE WHEN count(*) > 1 AND min(near_places.place_id) 
                                 ELSE ARRAY[]::int[] END AS ids
                       FROM ${mergeGroupSql('e.id')} near_places)`;
 
-/** Every place of the group, alike, as a jsonb array by id. */
+/** The world views a region list is read in: every view, or a view a reader may see (`visibleViewSql`). */
+type Visible = (view: string) => string;
+const EVERY_VIEW: Visible = () => 'TRUE';
+
+/**
+ * How many regions stand above region `region` in its world view. Depth is
+ * compared only within one view: a view built in the editor may hold more
+ * levels above its countries than another (World, Asia, Middle East, Iran).
+ * A region's area is cleared while its geometry waits to be recomputed
+ * (ADR-0035) and is null in a view never computed, so area is compared only
+ * between regions depth cannot order, a null area last.
+ */
+function regionDepthSql(region: string): string {
+  return `(WITH RECURSIVE up(id, depth) AS (
+             SELECT ${region}.parent_region_id, 0
+           UNION ALL
+             SELECT p.parent_region_id, up.depth + 1 FROM regions p JOIN up ON p.id = up.id
+           ) SELECT max(depth) FROM up WHERE id IS NULL)`;
+}
+
+/**
+ * The regions the place `place` counts in, by name, narrowest first, in the
+ * world views `visible` admits: the card's own `region_names` for each place of
+ * the group (#3263). A place's rows hold every region above its leaves too
+ * (ADR-0197), so Saalburg Roman Fort reads Hessen, Germany, Europe. Each region
+ * is ranked by its height over the place's deepest region in the same view, so
+ * the regions of two views are read from the ground up, then by area, then by name.
+ */
+function placeRegionsSql(place: string, visible: Visible): string {
+  return `(SELECT COALESCE(jsonb_agg(x.name ORDER BY x.height, x.area NULLS LAST, x.name), '[]'::jsonb)
+             FROM (SELECT r.name, r.geom_area_km2 AS area,
+                          max(d.depth) OVER (PARTITION BY r.world_view_id) - d.depth AS height
+                     FROM experience_regions er
+                     JOIN regions r ON r.id = er.region_id
+                     CROSS JOIN LATERAL (SELECT ${regionDepthSql('r')} AS depth) d
+                    WHERE er.experience_id = ${place}.id AND ${visible('r.world_view_id')}) x)`;
+}
+
+/**
+ * The narrowest region that holds every place of the group (`grp`), in the
+ * world views `visible` admits, by name; null where none holds them all
+ * (#3263): in each view the deepest region holding them all, then of those the
+ * smallest by area, a null area last. The Lower German Limes and Saalburg Roman
+ * Fort are both in Germany, the Limes in the Netherlands too.
+ */
+function commonRegionSql(visible: Visible): string {
+  return `(SELECT x.name
+             FROM (SELECT r.id, r.name, r.geom_area_km2 AS area,
+                          rank() OVER (PARTITION BY r.world_view_id ORDER BY d.depth DESC) AS deepest
+                     FROM experience_regions er
+                     JOIN regions r ON r.id = er.region_id
+                     CROSS JOIN LATERAL (SELECT ${regionDepthSql('r')} AS depth) d
+                    WHERE er.experience_id = ANY(grp.ids) AND ${visible('r.world_view_id')}
+                    GROUP BY r.id, r.name, r.geom_area_km2, r.world_view_id, d.depth
+                   HAVING count(*) = cardinality(grp.ids)) x
+            WHERE x.deepest = 1
+            ORDER BY x.area NULLS LAST, x.name, x.id
+            LIMIT 1)`;
+}
+
+/**
+ * Every place of the group, alike, as a jsonb array by id. Its regions are
+ * read twice, as the card's own are (#2830): in the views a reader may see,
+ * and in every view, which `queueItemOf` gives an admin.
+ */
 const PLACES = `(SELECT jsonb_agg(jsonb_build_object(
            'id', g.id,
            'name', ${shownNameSql('g')},
@@ -159,6 +226,8 @@ const PLACES = `(SELECT jsonb_agg(jsonb_build_object(
            'longitude', ST_X(g.pin),
            'wikidataItem', ${itemSql('g')},
            'itemClaimed', ${itemClaimedSql('g')},
+           'regionNames', ${placeRegionsSql('g', visibleViewSql)},
+           'everyRegionNames', ${placeRegionsSql('g', EVERY_VIEW)},
            'nearestM', (SELECT round(min(ST_Distance(g.pin::geography, o.pin::geography)))::int
                           FROM experiences o WHERE o.id = ANY(grp.ids) AND o.id <> g.id))
          ORDER BY g.id)
@@ -209,13 +278,15 @@ const CARD_MEMBERSHIP = `(SELECT m.id FROM ${MEMBERSHIPS} m
                            ORDER BY m.id LIMIT 1)`;
 
 /** A place as the statement builds it, before its item's terms are read. */
-type BarePlace = Omit<MergeGroupPlace, 'wikidataLabel' | 'wikidataDescription'>;
+type BarePlace = Omit<MergeGroupRow['places'][number], 'wikidataLabel' | 'wikidataDescription'>;
 type SharedItemRead = NonNullable<MergeGroup['pairs'][number]['sharedItem']>;
 /** The group as the statement builds it, before its items' terms are read. */
 interface BareGroup {
   places: BarePlace[];
   pairs: Array<Omit<MergeGroup['pairs'][number], 'sharedItem'> & { sharedItem: Omit<SharedItemRead, 'label' | 'description'> | null }>;
   spreadM: number | null;
+  commonRegion: string | null;
+  everyCommonRegion: string | null;
 }
 
 /** Fill in each item's label and description from the local Wikidata subset, each item asked once. */
@@ -226,7 +297,7 @@ async function withTerms(groups: BareGroup[]): Promise<void> {
   ]);
   const terms = await termsOf([...new Set(items.filter((item): item is string => item !== null))]);
   const of = (item: string | null) => (item === null ? undefined : terms.get(item));
-  for (const group of groups as unknown as MergeGroup[]) {
+  for (const group of groups as unknown as MergeGroupRow[]) {
     for (const place of group.places) {
       place.wikidataLabel = of(place.wikidataItem)?.label ?? null;
       place.wikidataDescription = of(place.wikidataItem)?.description ?? null;
@@ -247,7 +318,8 @@ export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
            'merge-proposals' AS kind, NULL::jsonb AS proposed,
            ${CARD_MEMBERSHIP} AS membership_id,
            jsonb_build_object('places', COALESCE(${PLACES}, '[]'::jsonb), 'pairs', COALESCE(${PAIRS}, '[]'::jsonb),
-                              'spreadM', ${SPREAD}) AS merge_group
+                              'spreadM', ${SPREAD}, 'commonRegion', ${commonRegionSql(visibleViewSql)},
+                              'everyCommonRegion', ${commonRegionSql(EVERY_VIEW)}) AS merge_group
       FROM experiences e
       CROSS JOIN LATERAL ${GROUP_IDS} grp
       ${rowKindJoinSql('e', 'mk', 'kd')}

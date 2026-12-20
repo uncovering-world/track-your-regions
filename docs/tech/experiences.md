@@ -12279,10 +12279,15 @@ is wrong on either card and the question is whether readers should see one card 
 The row carries the group (`merge_group`, `MergeGroup` in `api/responses/mergeGroup.ts`): its
 places, each alike — its name, kinds, the whole it is a part of with the list line's reference
 (`wholeBesideNameSql`; a cast shown by its work's name carries none, since the name says it),
-picture and credit, point, Wikidata item and whether that item is the place's own, and how far it
-stands from the nearest other place of the group — its pairs, each with its two places, the
-distance, the similarity, whether it is *exact*, the reach and how the pass found it, and the
-group's spread. Each item carries its label and description from the local Wikidata subset
+picture and credit, point, Wikidata item and whether that item is the place's own, how far it
+stands from the nearest other place of the group, and the regions it counts in, narrowest first —
+read up from the place's deepest region in each view, then by area, since depth is comparable only
+within one view and a region's area is cleared while its geometry waits to be recomputed — its
+pairs, each with its two places, the distance, the similarity, whether it is *exact*, the reach and
+how the pass found it, and the group's spread and its common region: each view's deepest region
+holding every place, the smallest of those by area (`commonRegion`, null where none does; #3263). The regions are read
+twice, as the card's own `region_names` are (#2830): in the world views a reader may see and in
+every view, and `queueItemOf` gives an admin the second. Each item carries its label and description from the local Wikidata subset
 (`termsOf` in `services/sync/subset/entities.ts`, read by `queryMergeProposals`), never a live
 call, #1970. Whose an item is (`itemClaimed`, `itemClaimedSql`, off
 `place_identifiers.claims_identity`, ADR-0143 decision 2, #2194) is said per place, "its own" or

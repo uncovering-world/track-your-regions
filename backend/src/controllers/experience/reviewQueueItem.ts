@@ -26,7 +26,17 @@ import type { HeritageFacts } from '../../api/responses/reviewQueue.js';
 import type { HandPlacement } from '../../api/responses/handPlacement.js';
 import type { SeriesQuestion } from '../../api/responses/seriesQuestion.js';
 import type { BorderAsk } from '../../api/responses/borderAsk.js';
-import type { MergeGroup } from '../../api/responses/mergeGroup.js';
+import type { MergeGroup, MergeGroupPlace } from '../../api/responses/mergeGroup.js';
+
+/**
+ * A near-places group as its statement reads it (`queryMergeProposals`): each
+ * place's regions and the group's common region twice, as the card's own are
+ * (#2830, #3263), in the views a reader may see and in every view.
+ */
+export type MergeGroupRow = Omit<MergeGroup, 'places'> & {
+  places: Array<MergeGroupPlace & { everyRegionNames: string[] }>;
+  everyCommonRegion: string | null;
+};
 
 /**
  * A queue row as the driver hands it over, after `withDangerFields`: the
@@ -125,7 +135,7 @@ export interface QueueRow {
   /** How many finds a `find-sites` card asks about (#2304). */
   find_proposals?: number | null;
   /** What a `merge-proposals` card asks about: its group of near places and its pairs (#1249, #2829). */
-  merge_group?: MergeGroup | null;
+  merge_group?: MergeGroupRow | null;
   /**
    * Postgres's jsonb renders the dates as strings, in the schema's shape;
    * `restated` is worked out here, as a run compares two reasons (`sameQuestion`).
@@ -200,6 +210,16 @@ function heldPartOf(part: StoredPart): HeldPart {
     imageCredit: part.imageCredit,
     treasureType: part.treasureType,
     wikipediaUrl: part.wikipediaUrl,
+  };
+}
+
+/** The group as the caller is shown it: the regions of the views a reader may see, or for an admin every view's (#2830). */
+function mergeGroupOf(group: MergeGroupRow, admin: boolean): MergeGroup {
+  const { places, everyCommonRegion, commonRegion, ...rest } = group;
+  return {
+    ...rest,
+    places: places.map(({ everyRegionNames, regionNames, ...place }) => ({ ...place, regionNames: admin ? everyRegionNames : regionNames })),
+    commonRegion: admin ? everyCommonRegion : commonRegion,
   };
 }
 
@@ -284,7 +304,7 @@ export function queueItemOf(row: QueueRow, { admin = false }: { admin?: boolean 
     site_points: row.site_points,
     approximate_points: row.approximate_points,
     find_proposals: row.find_proposals,
-    merge_group: row.merge_group,
+    merge_group: row.merge_group && mergeGroupOf(row.merge_group, admin),
     pin_question: row.pin_question && {
       ...row.pin_question,
       // The run says the answered verdict for the same reason again: a question raised by a
