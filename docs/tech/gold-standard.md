@@ -257,6 +257,9 @@ steps:
      loan.
    - The catalogue's one name agrees when it is one of the gold's names or aliases, folded, St read as Saint:
      the Bocca della Verità is the Mouth of Truth.
+   - A work's venue agrees when the catalogue names a whole the gold's venue stands in: the School of Athens
+     held at the Vatican Museums, where the gold names their Raphael Rooms. A venue's start that one side
+     does not know is not compared, since the live model holds a start only where a source dates it.
    - `within` is compared as the containment a visit reaches, on both sides: every place the subject
      reaches through `within` and `part_of`, save its direct whole.
    - A withdrawn statement is not compared, and an end written `..` is as open as one not written.

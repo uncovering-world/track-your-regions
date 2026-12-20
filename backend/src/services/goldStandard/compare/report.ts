@@ -33,13 +33,17 @@ interface Reading {
   oneOf?: true;
   /** a field whose gold values the catalogue's one value may also be: a name the gold lists among its aliases */
   orOneOf?: string;
+  /** the catalogue may hold a place's whole where the gold names the place: a work in the Vatican Museums, not its Raphael Rooms */
+  orItsWhole?: true;
+  /** a start one side does not know is not compared: the live model holds a venue's start only where a source dates it */
+  startWhereBothKnow?: true;
 }
 
 const READINGS: Record<string, Reading> = {
   name: { noPeriods: true, oneOf: true, orOneOf: 'alias' },
   location: { noPeriods: true, todayOnly: true },
   part_of: { noRoles: true, noPeriods: true },
-  held_at: { noRoles: true },
+  held_at: { noRoles: true, orItsWhole: true, startWhereBothKnow: true },
   maker: { noRoles: true },
   commemorates: { noRoles: true },
   depicts: { noRoles: true },
@@ -99,16 +103,64 @@ export function expectedWithin(subject: GoldSubject, subjects: Map<string, GoldS
   return [...reached].filter((key) => !direct.has(key)).sort();
 }
 
+/** Every gold subject a subject stands in through `part_of`, at any depth. */
+function wholesAbove(key: string, subjects: Map<string, GoldSubject>): Set<string> {
+  const reached = new Set<string>();
+  const queue = [key];
+  while (queue.length > 0) {
+    const held = subjects.get(queue.shift()!);
+    for (const whole of held ? wholesOf(held) : []) {
+      if (!reached.has(whole) && whole !== key) {
+        reached.add(whole);
+        queue.push(whole);
+      }
+    }
+  }
+  return reached;
+}
+
+/** A gold statement naming a place whose whole the catalogue names instead, written as that whole. */
+function asHeldWholes(gold: GoldStatement[], catalogue: CatalogueStatement[], subjects: Map<string, GoldSubject>): GoldStatement[] {
+  const held = new Set(catalogue.map((statement) => statement.value).filter((value): value is string => typeof value === 'string'));
+  return gold.map((statement) => {
+    if (typeof statement.value !== 'string' || held.has(statement.value)) return statement;
+    const whole = [...wholesAbove(statement.value, subjects)].find((key) => held.has(key));
+    return whole ? { ...statement, value: whole } : statement;
+  });
+}
+
+/** One field of one found subject, read as `READINGS` has it. */
+function subjectVerdict(
+  name: string, field: GoldField, gold: GoldSubject, catalogue: CatalogueStatement[], subjects: Map<string, GoldSubject>, registry: GoldRegistry,
+): FieldVerdict | null {
+  const statements = gold.data.statements as Record<string, unknown>;
+  const stated = goldStatements(name === 'within' ? expectedWithin(gold, subjects) : statements[name], field, gold);
+  const goldSide = READINGS[name]?.orItsWhole ? asHeldWholes(stated, catalogue, subjects) : stated;
+  const also = READINGS[name]?.orOneOf;
+  const alsoSide = also && registry.fields[also] ? goldStatements(statements[also], registry.fields[also], gold) : [];
+  return verdictOf(name, field, goldSide, catalogue, alsoSide);
+}
+
 function adjust(field: GoldField, reading: Reading, gold: GoldStatement[], catalogue: CatalogueStatement[]) {
   const strip = <T extends GoldStatement | CatalogueStatement>(statement: T): T => ({
     ...statement,
     ...(reading.noRoles ? { role: undefined } : {}),
     ...(reading.noPeriods ? { from: undefined, until: undefined } : {}),
   });
-  const kept = reading.todayOnly ? gold.filter((statement) => isOpenEnd(statement.until)) : gold;
+  let kept = reading.todayOnly ? gold.filter((statement) => isOpenEnd(statement.until)) : gold;
+  let held = catalogue;
+  if (reading.startWhereBothKnow) {
+    // a start is dropped from both sides' statements of one value where either side holds that value with no start
+    const undated = (statements: (GoldStatement | CatalogueStatement)[]): Set<string> => new Set(statements
+      .filter((statement) => statement.from === undefined).map((statement) => JSON.stringify(statement.value)));
+    const [goldUndated, catalogueUndated] = [undated(kept), undated(held)];
+    const unknown = (value: unknown): boolean => goldUndated.has(JSON.stringify(value)) || catalogueUndated.has(JSON.stringify(value));
+    kept = kept.map((statement) => (unknown(statement.value) ? { ...statement, from: undefined } : statement));
+    held = held.map((statement) => (unknown(statement.value) ? { ...statement, from: undefined } : statement));
+  }
   // what is left once a role or a period is stripped may say one thing twice: a maker who was architect and engineer
   const once = <T>(statements: T[]): T[] => [...new Map(statements.map((statement) => [JSON.stringify(statement), statement])).values()];
-  return { field: reading.noPeriods ? { ...field, timed: false } : field, gold: once(kept.map(strip)), catalogue: once(catalogue.map(strip)) };
+  return { field: reading.noPeriods ? { ...field, timed: false } : field, gold: once(kept.map(strip)), catalogue: once(held.map(strip)) };
 }
 
 function verdictOf(
@@ -168,15 +220,10 @@ export function compareCity(
 
   for (const { gold, catalogue } of alignment.found) {
     const label = goldName(gold.key);
-    const statements = gold.data.statements as Record<string, unknown>;
     for (const name of compared) {
       const field = registry.fields[name]!;
       if (field.scope === 'membership') continue;
-      const written = name === 'within' ? expectedWithin(gold, subjects) : statements[name];
-      const goldSide = goldStatements(written, field, gold);
-      const also = READINGS[name]?.orOneOf;
-      const alsoSide = also && registry.fields[also] ? goldStatements(statements[also], registry.fields[also], gold) : [];
-      record(reports.get(name)!, label, verdictOf(name, field, goldSide, (catalogue.statements[name] ?? []).map(resolve), alsoSide));
+      record(reports.get(name)!, label, subjectVerdict(name, field, gold, (catalogue.statements[name] ?? []).map(resolve), subjects, registry));
     }
     compareKinds(gold, catalogue, liveKinds, kinds, label, (name, held, goldSide, catalogueSide) => {
       const field = registry.fields[name];

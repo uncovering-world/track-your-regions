@@ -238,6 +238,18 @@ describe('compareCity', () => {
     expect(outcome('Fischerinsel')).toBe('only in the catalogue');
   });
 
+  it('takes a venue\'s whole where the gold names the venue, and leaves a start one side does not know uncompared', () => {
+    const heldAt = (statement: { value: string; from?: string }) => {
+      const catalogue = CATALOGUE.map((held) => (held.sort === 'work' ? { ...held, statements: { ...held.statements, held_at: [statement] } } : held));
+      return compareCity('berlin', gold.subjects, gold.declared.get('berlin')!, registry, align('berlin', gold.subjects, catalogue), LIVE, (key) => key)
+        .fields.find((entry) => entry.name === 'held_at')!.cases.find((entry) => entry.gold === 'bust-of-nefertiti')?.outcome ?? 'agree';
+    };
+    expect(heldAt({ value: 'place:2', from: '2009-10' })).toBe('agree');
+    expect(heldAt({ value: 'place:1' })).toBe('agree');
+    expect(heldAt({ value: 'place:1', from: '1990' })).toBe('differ');
+    expect(heldAt({ value: 'place:3' })).toBe('differ');
+  });
+
   it('compares the live kinds and each kind\'s statements, and lists what it could not compare', () => {
     const result = report();
     expect(result.kinds.cases).toEqual([{ gold: 'neues-museum', outcome: 'differ', goldSays: 'archaeology', catalogueSays: 'archaeology, art-museums' }]);
