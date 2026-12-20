@@ -272,4 +272,23 @@ describe('two components of one site a near pair joins (ADR-0272)', () => {
     expect((await logOf(P.abricI)).filter(row => row.details.proposalId === pair.id).map(row => row.action))
       .toEqual(['merge_proposal_answered', 'merge_proposal_taken_back']);
   });
+
+  it('are answered once one line lets go of the item they shared, the registry alone marking both (#3207)', async () => {
+    expect(await pairOf(P.arc, P.covaArc)).toMatchObject({ answer: null, answered_by_catalogue: false });
+    expect((await pool.query('SELECT 1 FROM experience_pairing_due WHERE experience_id = ANY($1)', [ALL])).rowCount).toBe(0);
+
+    // The item released from Cova de Arc's line, as the component-items card's release writes it.
+    await pool.query(
+      'UPDATE source_records SET wikidata_items = NULL WHERE experience_id = $1 AND whole_id = $2', [P.covaArc, P.site],
+    );
+    const marked = await pool.query<{ experience_id: number }>(
+      'SELECT experience_id FROM experience_pairing_due WHERE experience_id = ANY($1) ORDER BY 1', [ALL],
+    );
+    expect(marked.rows.map(row => row.experience_id)).toEqual([P.arc, P.covaArc]);
+    expect(await drainHold.ownDrain(() => drainPairing())).not.toBeNull();
+
+    expect(await pairOf(P.arc, P.covaArc)).toMatchObject({
+      answer: 'two', answered_by: null, answered_by_catalogue: true, taken_back_at: null,
+    });
+  });
 });

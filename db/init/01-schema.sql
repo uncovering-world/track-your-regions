@@ -4332,7 +4332,7 @@ CREATE TABLE IF NOT EXISTS experience_pairing_due (
     experience_id INTEGER PRIMARY KEY REFERENCES experiences(id) ON DELETE CASCADE,
     marked_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-COMMENT ON TABLE experience_pairing_due IS 'The places whose near-places pairing inputs changed since the pass last read them (#1950): a name, a source''s name or a local name, the pin, the reach, whether a reader is offered the place, its kinds, its parts, a merge or a separation. Marked by mark_pairing_due(), drained by the backend (drainPairing), which pairs them again.';
+COMMENT ON TABLE experience_pairing_due IS 'The places whose near-places pairing inputs changed since the pass last read them (#1950): a name, a source''s name or a local name, the pin, the reach, whether a reader is offered the place, its kinds, its parts, its Wikidata items in the registry, a merge or a separation. Marked by mark_pairing_due(), drained by the backend (drainPairing), which pairs them again.';
 
 CREATE TABLE IF NOT EXISTS experience_pairing_rule (
     only_row BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (only_row),
@@ -4366,7 +4366,8 @@ BEGIN
   ELSIF TG_TABLE_NAME = 'experience_separations' THEN
     ids := ARRAY[NEW.original_id, NEW.separated_id];
   ELSE
-    -- source_records: the row's place, and the place it left where it moved.
+    -- source_records and place_identifiers: the row's place, and the place it
+    -- left where it moved.
     ids := ARRAY[CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE NEW.experience_id END,
                  CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE OLD.experience_id END];
   END IF;
@@ -4421,6 +4422,29 @@ CREATE TRIGGER pairing_due_part AFTER INSERT OR DELETE OR UPDATE OF reason ON ex
 DROP TRIGGER IF EXISTS pairing_due_separation ON experience_separations;
 CREATE TRIGGER pairing_due_separation AFTER INSERT OR UPDATE OF undone_at ON experience_separations
   FOR EACH ROW EXECUTE FUNCTION mark_pairing_due();
+
+-- The item registry (#3207): a pair one item proposes, the part Wikidata
+-- names and two components the list keeps apart are read from a place's
+-- Wikidata rows, whether each claims the place's identity and what carries
+-- it. Every writer of the registry goes through refresh_place_identifiers()
+-- (a membership's items, a released or chosen item, a curator's verdict, a
+-- place's shape), so a row that comes or goes marks its place, and the two
+-- places of a moved value are both marked. A refresh clears identifies and
+-- sets it again on rows that stay, which the pass does not read.
+DROP TRIGGER IF EXISTS pairing_due_identifier ON place_identifiers;
+CREATE TRIGGER pairing_due_identifier AFTER INSERT ON place_identifiers
+  FOR EACH ROW WHEN (NEW.scheme = 'wikidata')
+  EXECUTE FUNCTION mark_pairing_due();
+DROP TRIGGER IF EXISTS pairing_due_identifier_gone ON place_identifiers;
+CREATE TRIGGER pairing_due_identifier_gone AFTER DELETE ON place_identifiers
+  FOR EACH ROW WHEN (OLD.scheme = 'wikidata')
+  EXECUTE FUNCTION mark_pairing_due();
+DROP TRIGGER IF EXISTS pairing_due_identifier_update ON place_identifiers;
+CREATE TRIGGER pairing_due_identifier_update AFTER UPDATE ON place_identifiers
+  FOR EACH ROW WHEN (NEW.scheme = 'wikidata'
+                     AND (OLD.claims_identity IS DISTINCT FROM NEW.claims_identity
+                          OR OLD.basis IS DISTINCT FROM NEW.basis))
+  EXECUTE FUNCTION mark_pairing_due();
 
 -- A name as a comparison of two names reads it: markup, accents, case and
 -- punctuation dropped, so "Château de Chambord" and "chateau de chambord" are
