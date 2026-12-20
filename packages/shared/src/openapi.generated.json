@@ -30610,6 +30610,10 @@
           "season": {
             "description": "Only on a place open in some months of the year (#2649).",
             "$ref": "#/components/schemas/SeasonMark"
+          },
+          "ruin": {
+            "description": "Only on a place in ruins today (#3135).",
+            "$ref": "#/components/schemas/RuinMark"
           }
         },
         "required": [
@@ -39424,6 +39428,10 @@
             "description": "Only on a place open in some months of the year (#2649).",
             "$ref": "#/components/schemas/SeasonMark"
           },
+          "ruin": {
+            "description": "Only on a place in ruins today (#3135).",
+            "$ref": "#/components/schemas/RuinMark"
+          },
           "no_longer": {
             "$ref": "#/components/schemas/NoLongerMark"
           }
@@ -39960,6 +39968,10 @@
           "season": {
             "description": "Only on a place open in some months of the year (#2649).",
             "$ref": "#/components/schemas/SeasonMark"
+          },
+          "ruin": {
+            "description": "Only on a place in ruins today (#3135).",
+            "$ref": "#/components/schemas/RuinMark"
           },
           "not_yet": {
             "type": "object",
@@ -50939,6 +50951,86 @@
           }
         ],
         "type": "object"
+      },
+      "RuinMark": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "A year before the common era is negative."
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "span": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "decade",
+                          "century",
+                          "millennium"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "A decade, century or millennium stated by one of its years."
+                  },
+                  "circa": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day",
+                  "span",
+                  "circa"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its first day, to its precision: \"In ruins since 1943\" on St. Nicholas in Hamburg. Null where it is not known: \"In ruins\"."
+          }
+        },
+        "required": [
+          "since"
+        ],
+        "additionalProperties": false,
+        "description": "A ruin in force today (ADR-0267 decision 5, #3135): the place stands and is open to visit, so the row is not greyed and every count holds it. A place's own card says it in its dates line (`time.ruined`) instead."
       },
       "RuleReviewResult": {
         "type": "object",

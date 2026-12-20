@@ -24,7 +24,7 @@ import type { CommemoratedSubject as StoredSubject } from '@tyr/shared/commemora
 import type { HeldLines } from '../../db/subjectWriter.js';
 import type { Maker } from '@tyr/shared/makers';
 import { placeTimeOf } from './placeTime.js';
-import type { PlaceMarks } from './closureMarks.js';
+import { NO_MARKS, type PlaceMarks } from './closureMarks.js';
 
 type Membership = CheckValue<'experiences', 'source_membership'>;
 
@@ -292,7 +292,7 @@ export interface ExperienceDetailRow extends PlacePosition {
 }
 
 export function experienceDetailOf(
-  row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = { closure: null, season: null },
+  row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = NO_MARKS,
   lines: HeldLines = {}, makers: readonly Maker[] = [], notWithin: ReadonlySet<number> = new Set(),
 ): ExperienceDetail {
   return {

@@ -23,7 +23,7 @@ import { removeClosure, writeClosure, type SourcedDate, type SourcedPeriod } fro
 import { correctSeason, removeSeason } from '../../db/seasonWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { latestDayOnEarth } from '@tyr/shared/lifetime';
-import { closureInForceSql } from './closureMarks.js';
+import { periodInForceSql } from './closureMarks.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 
 /** The scope check every act here makes: a closure and a season are the place's as a whole. */
@@ -55,7 +55,7 @@ export async function getPlaceClosures(
       decided_by_name: string | null; decided_by: number | null; decided_at: Date | null;
     }>(
       `SELECT x.id, x.from_year, x.from_month, x.from_day, x.until_year, x.until_month, x.until_day, x.what,
-              (${closureInForceSql('x')}) AS in_force,
+              (${periodInForceSql('x')}) AS in_force,
               (x.from_first IS NOT NULL AND x.from_first > current_day_index()) AS ahead, ${read}
          FROM place_periods x
          LEFT JOIN experience_time_proposals p ON p.id = x.proposal_id

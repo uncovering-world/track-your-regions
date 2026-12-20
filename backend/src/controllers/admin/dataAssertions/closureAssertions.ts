@@ -2,7 +2,7 @@
  * The Catalogue Checks over a place's closures (#2649, ADR-0217 decision 9).
  *
  * A closure with no end is the one mark nothing takes away: one with an end
- * stops showing the day after it (`closureInForceSql`), but "Closed for now"
+ * stops showing the day after it (`periodInForceSql`), but "Closed for now"
  * stays until a curator ends it. A museum closed for renovation reopens, and
  * the catalogue is told by nobody; so a closure nobody has looked at for six
  * months is asked about again.

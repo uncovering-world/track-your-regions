@@ -362,6 +362,26 @@ export const SeasonMark = z.strictObject({
 }).describe('The months of every year a place can be visited (ADR-0217 decision 9, #2649).');
 export type SeasonMark = z.infer<typeof SeasonMark>;
 
+/** The day an end falls on, to its precision: a place's or a listing's (`@tyr/shared/lifetime`). */
+const EndDay = z.strictObject({
+  year: z.number().int().describe('A year before the common era is negative.'),
+  month: z.number().int().nullable(),
+  day: z.number().int().nullable(),
+  span: z.enum(DATE_SPANS).nullable().describe('A decade, century or millennium stated by one of its years.'),
+  circa: z.boolean(),
+});
+
+export const RuinMark = z.strictObject({
+  since: EndDay.nullable().describe(
+    'Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg. Null where it is not known: "In'
+    + ' ruins".',
+  ),
+}).describe(
+  'A ruin in force today (ADR-0267 decision 5, #3135): the place stands and is open to visit, so the row is not greyed'
+  + ' and every count holds it. A place\'s own card says it in its dates line (`time.ruined`) instead.',
+);
+export type RuinMark = z.infer<typeof RuinMark>;
+
 /**
  * One kind a place is offered in, as a region's list carries it: what its row,
  * its pin's colours and its group's order read. The id the kind's source knows
@@ -437,17 +457,9 @@ export const Experience = z.strictObject({
     'Only on a place closed today, in every kind or in this row\'s: the row is greyed and still counted (#2649).',
   ),
   season: SeasonMark.optional().describe('Only on a place open in some months of the year (#2649).'),
+  ruin: RuinMark.optional().describe('Only on a place in ruins today (#3135).'),
 }).describe("One object in a region's list.");
 export type Experience = z.infer<typeof Experience>;
-
-/** The day an end falls on, to its precision: a place's or a listing's (`@tyr/shared/lifetime`). */
-const EndDay = z.strictObject({
-  year: z.number().int().describe('A year before the common era is negative.'),
-  month: z.number().int().nullable(),
-  day: z.number().int().nullable(),
-  span: z.enum(DATE_SPANS).nullable().describe('A decade, century or millennium stated by one of its years.'),
-  circa: z.boolean(),
-});
 
 /** When a work was made, to the precision its source states (`treasures.made_*`, #2651): 1503, the 16th century, about 100 BC. */
 export const MadeDate = EndDay.describe('When the work was made, as precisely as its source states it (#2651).');
