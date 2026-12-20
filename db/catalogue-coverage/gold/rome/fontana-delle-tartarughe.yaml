@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fontana-delle-tartarughe
+ids: {wikidata: Q936296}
+statements:
+  name: Fontana delle Tartarughe
+  alias: [Turtle Fountain]
+  shape: point
+  location: {lat: 41.89381, lon: 12.4775}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "1588"}
+  maker: {value: Taddeo Landini, role: artist}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://en.wikipedia.org/wiki/Fontana_delle_Tartarughe
+  - https://it.wikipedia.org/wiki/Fontana_delle_Tartarughe
+unmodelled:
+  - fact: "The Turtle Fountain's design is given to Giacomo della Porta, as only probable on the Italian page, and its bronze turtles, added when it was restored in 1658 or 1659, are attributed to Gian Lorenzo Bernini or Andrea Sacchi"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  A late Renaissance fountain in the small Piazza Mattei, rione Sant'Angelo, built for Muzio Mattei on the
+  Acqua Vergine; Taddeo Landini made its four bronze ephebes and dolphins. The works ended in 1588; the English
+  page starts them in 1580, the Italian one in 1581, so only the end is written. The English page gives the
+  design to Giacomo della Porta outright, the Italian one as probable, so he is not written as a maker. Piazza
+  Mattei is beside the old ghetto; no page read says the square lies within it, so no within of the
+  jewish-ghetto is written.

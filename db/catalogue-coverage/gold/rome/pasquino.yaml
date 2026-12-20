@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasquino
+ids: {wikidata: Q958448}
+statements:
+  name: Pasquino
+  alias: [Pasquin, Talking statue]
+  shape: point
+  location: {lat: 41.89772, lon: 12.47231}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - https://en.wikipedia.org/wiki/Pasquino
+  - https://it.wikipedia.org/wiki/Pasquino
+notes: |
+  A battered Hellenistic-style marble, Menelaus holding the body of Patroclus, at the corner of Palazzo Braschi
+  in Piazza di Pasquino, in the rione Parione. It was found in 1501 while Palazzo Orsini, now Braschi, was
+  rebuilt for Cardinal Oliviero Carafa, who had it set at the corner where it still stands. It is the first of
+  Rome's talking statues, on whose base anonymous satires, the pasquinades, are posted. The English page holds it
+  a Hellenistic work of the 3rd century BC or a Roman copy, so neither its date nor a copy is written, and its
+  maker is unknown. The talking statues are a group with no survey line, and the others have no files, so no
+  part_of is written. A sculpture in a street, it is filed as the survey types it, a place.

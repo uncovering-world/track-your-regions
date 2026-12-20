@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fontana-dell-acqua-paola
+ids: {wikidata: Q1435809}
+statements:
+  name: Fontana dell'Acqua Paola
+  alias: [Il Fontanone, Mostra dell'Acqua Paola, Fontanone del Gianicolo]
+  shape: point
+  location: {lat: 41.88875, lon: 12.46417}
+  placed_in: Italy > Lazio > Rome
+  within:
+    - {value: trastevere, source: "https://it.wikipedia.org/wiki/Fontana_dell%27Acqua_Paola", note: "the page files it under Roma R. XIII Trastevere; the rione runs to the Janiculum walls, and OpenStreetMap's rione Trastevere holds its point"}
+    - {value: janiculum-hill, source: "https://en.wikipedia.org/wiki/Fontana_dell%27Acqua_Paola"}
+  construction:
+    - {from: "1610", until: "1614"}
+    - {from: "1690", until: "", source: "https://it.wikipedia.org/wiki/Fontana_dell%27Acqua_Paola", note: "in 1690 Alexander VIII commissioned Carlo Fontana to enlarge it with the present semicircular basin; when the work ended is not stated"}
+  maker:
+    - {value: Giovanni Fontana, role: architect}
+    - {value: Flaminio Ponzio, role: architect}
+    - {value: Carlo Fontana, role: architect}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://en.wikipedia.org/wiki/Fontana_dell%27Acqua_Paola
+  - https://it.wikipedia.org/wiki/Fontana_dell%27Acqua_Paola
+  - https://it.wikipedia.org/wiki/Mura_gianicolensi
+notes: |
+  The terminal fountain of Paul V's Acqua Paola, the restored aqueduct of Trajan, on the Janiculum near San
+  Pietro in Montorio and Porta San Pancrazio, designed by Giovanni Fontana and Flaminio Ponzio with marble from
+  the Forum of Nerva. The Italian page dates its building 1610-1614; the English one says built in 1612, the
+  year of its inscription. Carlo Fontana gave it its present semicircular basin in 1690, so he is written beside
+  them. It stands on the Janiculum and inside the Janiculum Walls, in the rione Trastevere, which runs to the same
+  walls; it reaches the historic centre through the rione.

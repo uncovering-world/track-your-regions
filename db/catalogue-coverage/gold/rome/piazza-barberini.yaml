@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-barberini
+ids: {wikidata: Q947037}
+statements:
+  name: Piazza Barberini
+  shape: area
+  location: {lat: 41.90361, lon: 12.48833}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "15XX", until: "15XX", source: https://en.wikipedia.org/wiki/Piazza_Barberini, note: "\"It was created in the 16th century\"; the Italian page says the area was outside the town until the 19th century"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_Barberini
+  - https://it.wikipedia.org/wiki/Piazza_Barberini
+notes: |
+  A large square on the Quirinal, at the top of Via del Tritone, named for the Palazzo Barberini that Cardinal
+  Francesco Barberini began after buying the site in 1625. Its laying out is written as the 16th century, the
+  English page's date; no page read dates it more closely. Bernini's Triton Fountain stands
+  at its centre and is written within it; his Fontana delle Api is at the corner of Via Veneto. Today a busy
+  crossroads, with the Barberini metro station since 1980.

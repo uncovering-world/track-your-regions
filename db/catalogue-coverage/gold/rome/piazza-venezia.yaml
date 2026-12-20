@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-venezia
+ids: {wikidata: Q874832}
+statements:
+  name: Piazza Venezia
+  shape: area
+  location: {lat: 41.89639, lon: 12.4825}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "1911"}
+  maker: {value: Giuseppe Sacconi, role: architect}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_Venezia
+  - https://it.wikipedia.org/wiki/Piazza_Venezia
+notes: |
+  The hub at the foot of the Capitoline Hill where Via del Corso, Via dei Fori Imperiali and three other main
+  roads meet, named for the Palazzo Venezia on its west side and dominated by the Vittoriano. Its present form
+  comes from an enlargement designed by Giuseppe Sacconi and carried out in 1911, which made it symmetrical to
+  Via del Corso and the Altare della Patria; the square itself is older, so the construction written is that
+  enlargement's end. Mussolini gave public speeches to crowds here in the 1920s-1940s.

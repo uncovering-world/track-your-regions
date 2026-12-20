@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-di-spagna
+ids: {wikidata: Q15124814}
+statements:
+  name: Piazza di Spagna
+  shape: area
+  location: {lat: 41.90595, lon: 12.48206}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_di_Spagna
+  - https://it.wikipedia.org/wiki/Piazza_di_Spagna
+notes: |
+  The square at the foot of the Spanish Steps, named for the Palazzo di Spagna, seat of Spain's embassy to the
+  Holy See. It took its form gradually and its present name in the 18th century, so no construction is
+  written. The Fontana della Barcaccia stands in it and is written within it; the Spanish Steps rise from it to
+  Trinità dei Monti and are a place of their own beside it, not within it. The Keats-Shelley House and
+  Babington's tea room stand at the two corners of the steps; the Column of the Immaculate Conception (1857)
+  stands in the Piazza Mignanelli part of the square.

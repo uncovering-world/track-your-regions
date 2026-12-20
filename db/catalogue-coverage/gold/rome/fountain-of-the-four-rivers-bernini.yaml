@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fountain-of-the-four-rivers-bernini
+ids: {wikidata: Q655470}
+statements:
+  name: Fountain of the Four Rivers
+  alias: [Fontana dei Quattro Fiumi, Fontana dei Fiumi]
+  shape: point
+  location: {lat: 41.89895, lon: 12.47308}
+  placed_in: Italy > Lazio > Rome
+  within: {value: piazza-navona, source: https://it.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi, note: "it stands at the centre of the square, in its open ground: there is no door to pass, so it is within the square and no part of it"}
+  construction: {from: "1648", until: "1651"}
+  maker:
+    - {value: Gian Lorenzo Bernini, role: designer}
+    - {value: Giovan Maria Franchi, role: artist}
+    - {value: Giacomo Antonio Fancelli, role: artist}
+    - {value: Claude Poussin, role: artist}
+    - {value: Antonio Raggi, role: artist}
+    - {value: Francesco Baratta, role: artist}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://it.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi
+  - https://en.wikipedia.org/wiki/Piazza_Navona
+unmodelled:
+  - fact: "The obelisk on the Fountain of the Four Rivers, a Roman work of Domitian's time, lay in ruins in the Circus of Maxentius on the Appian Way, where it was found in 1647, and was raised on the fountain built in 1648-1651"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  Commissioned by Innocent X for the centre of Piazza Navona, in front of Sant'Agnese in Agone; Bernini won the
+  competition and directed the work of 1648-1651, and the Italian page names the sculptors of the rock (Franchi,
+  1648) and of the four river gods: the Nile (Fancelli), the Ganges (Poussin), the Danube (Raggi) and the Rio de
+  la Plata (Baratta). It stands in the square, so it is written within piazza-navona, which carries the
+  historic centre.

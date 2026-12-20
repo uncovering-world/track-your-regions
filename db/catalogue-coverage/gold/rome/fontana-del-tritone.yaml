@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fontana-del-tritone
+ids: {wikidata: Q267971}
+statements:
+  name: Triton Fountain
+  alias: [Fontana del Tritone]
+  shape: point
+  location: {lat: 41.90361, lon: 12.48833}
+  placed_in: Italy > Lazio > Rome
+  within: {value: piazza-barberini, source: https://en.wikipedia.org/wiki/Piazza_Barberini, note: "it stands at the centre of the square, in its open ground, so it is within the square and no part of it"}
+  construction: {from: "1642", until: "1643"}
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://en.wikipedia.org/wiki/Fontana_del_Tritone,_Rome
+  - https://it.wikipedia.org/wiki/Piazza_Barberini
+notes: |
+  Bernini's travertine Triton kneeling on a shell borne by four dolphins and blowing a conch, made in 1642-1643
+  for Urban VIII on the Acqua Felice, in the centre of Piazza Barberini below the family's palace; Bernini's
+  first free-standing urban fountain. Not to be confused with the Fontana dei Tritoni in Piazza Bocca della
+  Verità.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: campo-de-fiori
+ids: {wikidata: Q28303}
+statements:
+  name: Campo de' Fiori
+  shape: area
+  location: {lat: 41.89566, lon: 12.47205}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  use: {value: market, from: "1869", source: "https://en.wikipedia.org/wiki/Campo_de%27_Fiori"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+  markets: {}
+sources:
+  - https://en.wikipedia.org/wiki/Campo_de%27_Fiori
+  - https://it.wikipedia.org/wiki/Campo_de%27_Fiori
+notes: |
+  A rectangular square south of Piazza Navona, between the rioni Parione and Regola, paved in 1456 and never
+  architecturally formalized. Executions were held here; Giordano Bruno was burnt here on 17 February 1600, and
+  his monument stands where the pyre was. The daily vegetable and fish market, held before in Piazza Navona,
+  has been here since 1869.

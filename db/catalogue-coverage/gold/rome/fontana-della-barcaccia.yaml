@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fontana-della-barcaccia
+ids: {wikidata: Q1114231}
+statements:
+  name: Fontana della Barcaccia
+  alias: [Fountain of the Boat, Barcaccia]
+  shape: point
+  location: {lat: 41.90581, lon: 12.48221}
+  placed_in: Italy > Lazio > Rome
+  within: {value: piazza-di-spagna, source: https://en.wikipedia.org/wiki/Piazza_di_Spagna, note: "it stands in the middle of the square, in its open ground, so it is within the square and no part of it"}
+  construction: {from: "1627", until: "1629"}
+  maker: {value: Pietro Bernini, role: artist}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://en.wikipedia.org/wiki/Fontana_della_Barcaccia
+  - https://it.wikipedia.org/wiki/Fontana_della_Barcaccia
+  - https://en.wikipedia.org/wiki/Spanish_Steps
+unmodelled:
+  - fact: "The Barcaccia is Pietro Bernini's, and his son Gian Lorenzo Bernini possibly helped him and probably finished it after his death in August 1629"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  A half-sunken boat fountain, set below street level for the Acqua Vergine's low pressure, at the foot of the
+  Spanish Steps. Urban VIII commissioned it from Pietro Bernini (1623 on the English page, 1626 on the Italian);
+  it was made in 1627-1629. Gian Lorenzo's share is "possibly" and "probably" on the pages read, so only Pietro
+  is written as its maker.

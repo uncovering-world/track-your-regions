@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fontana-del-moro
+ids: {wikidata: Q1435824}
+statements:
+  name: Fontana del Moro
+  alias: [Fountain of the Moor]
+  shape: point
+  location: {lat: 41.89814, lon: 12.47315}
+  placed_in: Italy > Lazio > Rome
+  within: {value: piazza-navona, source: https://en.wikipedia.org/wiki/Piazza_Navona, note: "it stands in the square, in its open ground, so it is within the square and no part of it"}
+  maker:
+    - {value: Giacomo della Porta, role: designer}
+    - {value: Gian Lorenzo Bernini, role: designer}
+    - {value: Giovanni Antonio Mari, role: artist}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://en.wikipedia.org/wiki/Fontana_del_Moro
+  - https://it.wikipedia.org/wiki/Fontana_del_Moro
+  - https://en.wikipedia.org/wiki/Piazza_Navona
+notes: |
+  The fountain at the south end of Piazza Navona. Giacomo della Porta designed it in the 1570s, its basin carved
+  in 1575 (1575-1576 on the Italian page); from 1651 Bernini enlarged it for Innocent X and designed the central
+  figure, wrestling a dolphin, which Giovanni Antonio Mari carved after Bernini's terracotta model of 1653.
+  The Piazza Navona page dates the figure 1673; with the stages so dated, no construction is written. In 1874
+  della Porta's tritons and masks were moved to the Villa Borghese and copies set in their place. Whether the
+  figure was meant as a Moor is disputed.
