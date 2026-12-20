@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: via-dei-coronari
+ids: {wikidata: Q1032187}
+statements:
+  name: Via dei Coronari
+  shape: line
+  location: {lat: 41.9005, lon: 12.46959}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  length_km: 0.5
+  access: open
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://en.wikipedia.org/wiki/Via_dei_Coronari
+  - https://it.wikipedia.org/wiki/Via_dei_Coronari
+notes: |
+  A street of about 500 m in the rione Ponte, between Largo di Tor Sanguigna and Piazza dei Coronari, on the old
+  Via Recta that pilgrims walked to Ponte Sant'Angelo and St Peter's; named for the sellers of rosaries
+  (corone). Sixtus IV paved it, and its 15th- and 16th-century houses keep a Renaissance street's character;
+  antique dealers held its shops from the 1950s. No construction or maker is written for a street of Roman
+  origin. Its line from OpenStreetMap is left to a later pass.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tor-marancia-street-art
+ids: {wikidata: Q3993559}
+statements:
+  name: Big City Life
+  alias: [Tor Marancia street art, Museo condominiale di Tor Marancia]
+  shape: area
+  address: Viale di Tor Marancia 63, 00147 Roma
+  placed_in: Italy > Lazio > Rome
+  construction: {until: "2015"}
+  access: open
+kinds:
+  public-art: {type: street-art}
+sources:
+  - https://it.wikipedia.org/wiki/Tor_Marancia
+  - https://wantedinrome.com/yellowpage/big-city-life-romes-open-air-street-art-museum.html
+notes: |
+  Murals painted in 2015 by international street artists on the façades of the social housing blocks of
+  Viale di Tor Marancia 63, coordinated by the association 999Contemporary with the city's backing: 18 murals
+  14 m high, 2,600 square metres in all (Wanted in Rome), among them works by Diamond, Moneyless and Mr Klevra.
+  The survey line's item is the urban zone of Tor Marancia, since the murals have none; the gold keeps it, and
+  the zone's point is not written as the murals' location, which no page read gives. With many artists and
+  no page listing all of them, no maker is written.

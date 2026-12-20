@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aurelian-walls
+ids: {wikidata: Q625149}
+statements:
+  name: Aurelian Walls
+  alias: [Mura Aureliane]
+  shape: line
+  location: {lat: 41.87329, lon: 12.49896}
+  placed_in: Italy > Lazio > Rome
+  construction: {from: "0271", until: "0275"}
+  length_km: 19
+  access: open
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - https://en.wikipedia.org/wiki/Aurelian_Walls
+  - https://it.wikipedia.org/wiki/Mura_aureliane
+notes: |
+  Rome's walls of AD 271-275 under Aurelian, a circuit of about 19 km in brick-faced concrete, enclosing the
+  seven hills, the Campus Martius and Trastevere; the Italian page dates the start to 270 or probably 271 and
+  the last finishing to about 279, under Probus. Maxentius doubled their height in parts, Honorius improved them
+  in 401 and took Hadrian's tomb into them as a fort; they were Rome's defence until the breach at Porta Pia on
+  20 September 1870. Urban VIII's Janiculum Walls replaced the stretch on the right bank in 1641-1643 (Italian
+  page Mura gianicolensi). The walls bound the historic centre and are not written within it. Porta San
+  Sebastiano, a component of the walls that holds the Museum of the Walls, is within it, since the Italian page
+  on the centre lists the gate among a rione's sights. The best-preserved stretches include Muro Torto to Castro Pretorio,
+  Porta San Giovanni to Porta Ardeatina and Porta Ostiense to the Tiber; the Museo delle Mura at Porta San
+  Sebastiano tells their history.
+  Its line from OpenStreetMap is left to a later pass.

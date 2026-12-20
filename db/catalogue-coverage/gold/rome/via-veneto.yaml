@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: via-veneto
+ids: {wikidata: Q921585}
+statements:
+  name: Via Veneto
+  alias: [Via Vittorio Veneto]
+  shape: line
+  location: {lat: 41.90798, lon: 12.48941}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "it climbs from Piazza Barberini to Porta Pinciana, a gate of the Aurelian Walls, inside the walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "188X"}
+  access: open
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://en.wikipedia.org/wiki/Via_Veneto
+  - https://it.wikipedia.org/wiki/Via_Vittorio_Veneto
+notes: |
+  The street of the rione Ludovisi from Piazza Barberini up to Porta Pinciana, laid out in the 1880s over the
+  grounds of Villa Ludovisi and renamed in 1919 for the battle of Vittorio Veneto. It was the centre of the dolce
+  vita in the 1950s and 1960s, with Café de Paris, Harry's Bar and the great hotels; Fellini rebuilt it at
+  Cinecittà for La Dolce Vita. The Capuchin church and crypt stand at its lower end and the United States
+  embassy in Palazzo Margherita. Its line from OpenStreetMap is left to a later pass.
