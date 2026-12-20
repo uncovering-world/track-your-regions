@@ -615,6 +615,21 @@ card's other choices as they stand — the card answers (`keepPoint`) and closes
 and its own button stays what it is. A pin of the near-places pair carries no action: nothing on that
 card is answered from the map.
 
+**A site's other places stand around the pins** (#3264). Where a place of the near-places group is a
+component of a serial site, the dialog draws the site's other places as the component-items card's
+map draws them (`sitePlaces`, `SitePlacePins` in `components/shared/`): a grey dot named by the
+place, or by its list line where the source names it nothing, under the group's pins. They are never
+framed and never listed under the map, where one line says what the grey dots are and that a
+curator zooms out to the farther ones. Whether another component stands near a pair is what tells
+"this component is the place" from "a different component": Pinnacle Point Site Complex, line
+1723-002, stands 47 m from Pinnacle Point, and its site's other lines, Diepkloof Rock Shelter and
+Sibudu Cave, stand 394 km and 997 km off. A group holding components of several sites draws each
+site's, and the line under the map then speaks of the sites; a place of the group is drawn as the
+group's pin, never again as a grey dot. Places on one point are one dot, named by each in turn, and a
+pin's label hangs where it covers no grey dot (`PinsOnMap`'s `avoid`). A cast is no site's component:
+the other casts of a work a place is a cast of (Maman beside the Millennium Bridge) are not drawn. The
+card reads them from the group's `wholes` (`docs/tech/experiences.md` § Review Queue).
+
 **The outlines of the places it pins** (#2205). Where the catalogue holds a place's outline
 (OpenStreetMap's polygon, ADR-0059), the dialog draws it under the pins in the card's own paint
 (`extentFillLayer`, `extentLineLayer`), so a curator judging whether a point is inside a site sees
