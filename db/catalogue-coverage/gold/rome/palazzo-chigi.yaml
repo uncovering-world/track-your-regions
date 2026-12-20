@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-chigi
+ids: {wikidata: Q2047548}
+statements:
+  name: Palazzo Chigi
+  alias: [Chigi Palace]
+  shape: area
+  location: {lat: 41.90123, lon: 12.47977}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Giacomo della Porta, role: architect}
+    - {value: Matteo Bartolini, role: architect}
+    - {value: Felice della Greca, role: architect}
+    - {value: Giovanni Battista Contini, role: architect}
+  construction:
+    - {from: "1562", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "begun by Giacomo della Porta"}
+    - {from: "1578", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "Pietro Aldobrandini bought a house on Via del Corso on 28 January 1578 and gave the project to Matteo Bartolini"}
+    - {from: "1616", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "Cardinal Pietro Aldobrandini resumed construction, taking in the houses beside the wing on the future square"}
+    - {from: "1659", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "remodelled for the Chigi, who bought it in 1659, by Felice della Greca and Giovanni Battista Contini"}
+    - {from: "1740", until: "1740", source: https://it.wikipedia.org/wiki/Palazzo_Chigi, note: "the monumental entrance on Piazza Colonna"}
+  use:
+    - {value: seat of the Presidency of the Council of Ministers, from: "1961-03-29", source: https://it.wikipedia.org/wiki/Palazzo_Chigi}
+    - {value: Ministry of Foreign Affairs, from: "1922", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Chigi, note: "when the ministry left is not stated"}
+    - {value: Ministry of the Colonies, from: "1916", until: "1922", source: https://it.wikipedia.org/wiki/Palazzo_Chigi}
+    - {value: residence of the Austro-Hungarian ambassador, from: "1878", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "it ended by 1916, when the state bought the palace, on a date the pages do not give"}
+    - {value: embassy of Spain, from: "179X", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "\"starting from the end of the 1700s\""}
+    - {value: embassy of Belgium, until: "", source: https://it.wikipedia.org/wiki/Palazzo_Chigi, note: "named among the embassies it held, undated"}
+    - {value: embassy of the Kingdom of Sardinia, until: "", source: https://it.wikipedia.org/wiki/Palazzo_Chigi, note: "named among the embassies it held, undated"}
+    - {value: residence of the Aldobrandini and then the Chigi, from: "1578", until: "", source: https://en.wikipedia.org/wiki/Chigi_Palace, note: "the Chigi bought it in 1659; the Spanish embassy followed from the end of the 1700s"}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Chigi_Palace
+  - https://it.wikipedia.org/wiki/Palazzo_Chigi
+notes: |
+  On Piazza Colonna and Via del Corso, beside Montecitorio, in the rione Colonna; the seat of the government and
+  official residence of the prime minister. Begun in 1562 by Giacomo della Porta (English page), continued for the
+  Aldobrandini from 1578 by Matteo Bartolini, bought by the Chigi in 1659 and remodelled by Felice della Greca and
+  Giovanni Battista Contini. Later the Spanish and then the Austro-Hungarian embassy; bought by the state in 1916, the
+  Ministry of the Colonies, then from 1922 of Foreign Affairs; the seat of the Presidency of the Council since 29 March 1961. Its building came in phases from 1562 to the entrance on
+  Piazza Colonna of 1740, written one by one; how it can be visited is not stated on a page read.

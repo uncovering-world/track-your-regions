@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quirinal-palace
+ids: {wikidata: Q223079}
+statements:
+  name: Quirinal Palace
+  alias: [Palazzo del Quirinale, Quirinale]
+  shape: area
+  location: {lat: 41.9, lon: 12.4875}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Ottaviano Mascherino, role: architect}
+    - {value: Domenico Fontana, role: architect}
+    - {value: Flaminio Ponzio, role: architect}
+    - {value: Carlo Maderno, role: architect}
+    - {value: Gian Lorenzo Bernini, role: architect}
+    - {value: Alessandro Specchi, role: architect}
+    - {value: Ferdinando Fuga, role: architect}
+  construction:
+    - {from: "1583", until: "1585", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "Ottaviano Mascherino's enlargement of the villa for Gregory XIII; the page's lead dates the building from 1573"}
+    - {from: "1587", until: "", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "Domenico Fontana's enlargement for Sixtus V, after the Camera apostolica bought the villa in 1587"}
+    - {from: "1605", until: "1613", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "Flaminio Ponzio's wing towards the garden, the Sala del Concistoro and the Cappella dell'Annunziata for Paul V, until his death in 1613"}
+    - {from: "1613", until: "", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "Carlo Maderno's wing on Via del Quirinale, with the Cappella Paolina and the Sala Regia"}
+    - {from: "1638", until: "", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "Bernini's benediction loggia over the main portal: \"(1638) ... Gian Lorenzo Bernini ottenne l'incarico di disegnare la loggia delle benedizioni\"; when it was built is not stated"}
+    - {from: "1657", until: "1659", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "the first stretch of the Manica Lunga, by Bernini for Alexander VII"}
+    - {from: "1722", until: "1724", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "the Manica Lunga continued by Alessandro Specchi for Innocent XIII"}
+    - {from: "1730", until: "1732", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale, note: "the Manica Lunga finished by Ferdinando Fuga for Clement XII"}
+  use:
+    - {value: residence of the President of the Italian Republic, from: "1946", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale}
+    - {value: royal palace of the Kings of Italy, from: "1870", until: "1946", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale}
+    - {value: papal residence, from: "1583", until: "1870", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Quirinal_Palace
+  - https://it.wikipedia.org/wiki/Palazzo_del_Quirinale
+notes: |
+  On the Quirinal, the highest of the seven hills, facing Piazza del Quirinale in the rione Trevi. Gregory XIII
+  began it as a papal summer residence in 1583 with Ottaviano Mascherino; Domenico Fontana enlarged it for Sixtus
+  V, Flaminio Ponzio and Carlo Maderno for Paul V, Bernini designed the benediction loggia (1638) and built the first
+  stretch of the Manica Lunga in 1657-1659, which Alessandro Specchi continued in 1722-1724 and Ferdinando Fuga
+  finished in 1730-1732. Its building is written as
+  its phases from 1583 to 1732 (the Italian page's lead says from 1573), Bernini's benediction loggia, commissioned in
+  1638, among them. The popes' residence until
+  1870, the kings' until 1946, the president's since. How and when it can be visited is not stated
+  on a page read, so no access is written.

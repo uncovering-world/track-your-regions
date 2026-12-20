@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-della-civilta-italiana
+ids: {wikidata: Q1283476}
+statements:
+  name: Palazzo della Civiltà Italiana
+  alias: [Colosseo Quadrato, Square Colosseum, Palazzo della Civiltà del Lavoro]
+  shape: area
+  location: {lat: 41.83668, lon: 12.46531}
+  placed_in: Italy > Lazio > Rome
+  within: {value: eur, source: https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana}
+  construction: {from: "1938-07", until: "", source: https://it.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana, note: "lavori interrotti nel 1943 per poi essere ultimati nel dopoguerra: finished after the war, in a year no page read names"}
+  maker:
+    - {value: Giovanni Guerrini, role: architect}
+    - {value: Ernesto Lapadula, role: architect}
+    - {value: Mario Romano, role: architect}
+  use:
+    - {value: headquarters of Fendi, from: "2015", source: https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana, note: "\"Since 2015, it has housed the headquarters of luxury fashion label Fendi\"; the lease runs from 18 July 2013 to the end of 2028 by the Italian page, which is a term, not the end of the use"}
+    - {value: seat of the Federazione nazionale dei Cavalieri del Lavoro and of ministry offices, from: "1953", until: "198X", source: https://it.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana, note: "after the agricultural exhibition it held in 1953; Ente EUR took the building back in the mid-1980s, and it then stood mostly unused"}
+kinds:
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana
+  - https://it.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana
+notes: |
+  The "Square Colosseum" of EUR, a block of stacked arcades designed in 1937 (1938 by the English page) by Giovanni
+  Guerrini, Ernesto Lapadula and Mario Romano as the Museum of Italian Civilisation of the 1942 fair. Construction began in July 1938;
+  it was inaugurated unfinished on 30 November 1940, works stopped in 1943 and it was completed after the war
+  (the Italian page; the English page has it finished in 1943), so the construction ends on a date that is not known.
+  Listed as of cultural interest and bound to exhibition and museum use, it is leased to Fendi from July 2013 to
+  the end of 2028, and Fendi has had its headquarters here since 2015. After the war it held the agricultural
+  exhibition of 1953 and then the Cavalieri del Lavoro and ministry offices until the mid-1980s; Fendi announced a public exhibition area on the ground floor, but no page read states the
+  opening hours, so no access is written.

@@ -68,3 +68,9 @@
 - fact: "A cannon on the Janiculum fires a blank shot every day at noon, a time signal kept there since 1904, with a break from 1939 to 1959"
   subject: rome/janiculum-hill
   missing: "a daily recurrence at a fixed hour; season holds windows of the year only"
+- fact: "The Papal Palace and the Pontifical Villas of Castel Gandolfo stand on Italian territory but, as properties of the Holy See, enjoy extraterritorial status under the Lateran Treaty of 1929"
+  subject: rome/papal-palace-of-castel-gandolfo
+  missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+- fact: "The Roman College was founded by Ignatius of Loyola on 18 February 1551 and taught in rented houses before its building on Piazza del Collegio Romano was built in 1582-1584"
+  subject: rome/collegio-romano
+  missing: "an institution's founding, apart from the construction of the building it is in"

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-madama
+ids: {wikidata: Q1755046}
+statements:
+  name: Palazzo Madama
+  shape: area
+  location: {lat: 41.89919, lon: 12.47428}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Giuliano da Sangallo, role: architect}
+    - {value: Paolo Maruscelli, role: architect}
+  construction:
+    - {from: "1479", until: "1503", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "the original core was founded on land given after 1479 and was bequeathed in January 1503; the two years bound the building, the page dates it no closer"}
+    - {from: "1505", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "the restoration Cardinal Giovanni de' Medici gave Giuliano da Sangallo on buying it in 1505"}
+    - {from: "1635", until: "1642", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "the rebuilding begun after 1635, which ended with Paolo Maruscelli's Baroque front, finished in 1642"}
+    - {from: "1871-02", until: "1871-11-28", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "the works that made the Senate's chamber of the courtyard of the papal post, to Luigi Gabet's design"}
+  use:
+    - {value: seat of the Senate, from: "1871-11-28", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)}
+    - {value: Ministry of Finance and the papal post, from: "1849", until: "1870", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "moved here by Pius IX in 1849; they end with the Papal States in 1870"}
+    - {value: public palace of the Papal States, from: "1755", until: "1870", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "bought by Benedict XIV in 1755; the central office of the Roman Republic of 1798-1799 was here"}
+    - {value: Accademia Fiorentina in Rome, from: "1673", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)}
+    - {value: residence of the Medici, from: "1505", until: "1737", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "bought by Cardinal Giovanni de' Medici in 1505; it passed with the grand duchy to the Lorraine in 1737"}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Madama,_Rome
+  - https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)
+notes: |
+  The Medici's Roman palace beside Piazza Navona, bought by Cardinal Giovanni de' Medici, later Leo X, in 1505,
+  who had Giuliano da Sangallo restore it; named for Margaret of Austria, "Madama", who received it in usufruct on the
+  death of her first husband, Alessandro de' Medici, in 1537. Its Baroque façade, designed by Paolo Maruscelli, was finished in 1642. The Senate
+  of the Kingdom first met here on 28 November 1871; it is the seat of the Senate of the Republic. Its building is
+  written as its phases: the core before 1503, Sangallo's restoration, the 1635-1642 rebuilding and the Senate's
+  chamber of 1871; how it can be visited is not
+  stated on a page read.

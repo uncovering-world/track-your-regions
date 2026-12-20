@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-montecitorio
+ids: {wikidata: Q781417}
+statements:
+  name: Palazzo Montecitorio
+  alias: [Montecitorio]
+  shape: area
+  location: {lat: 41.90106, lon: 12.47865}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Gian Lorenzo Bernini, role: architect}
+    - {value: Carlo Fontana, role: architect}
+    - {value: Ernesto Basile, role: architect}
+  use:
+    - {value: seat of the Chamber of Deputies, from: "1918", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
+    - {value: seat of the Chamber of Deputies, from: "1871-11", until: "1900", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
+    - {value: papal law courts, from: "1696", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Montecitorio
+  - https://it.wikipedia.org/wiki/Palazzo_Montecitorio
+notes: |
+  The seat of the Chamber of Deputies, on Piazza di Monte Citorio and Piazza del Parlamento in the rione Colonna.
+  Bernini began it in 1653 for the Ludovisi; works stopped and Carlo Fontana finished it for Innocent XII, who
+  installed the papal law courts in 1696. The Chamber's first hall, built in the courtyard, opened in November
+  1871 (the 21st by the English page, the 27th by the Italian, so the month is written); condemned in 1900, it was
+  replaced by Ernesto Basile's new building behind Bernini's façade, where the Chamber has sat since 1918. When
+  the courts left is not stated, so their use has an unknown end. The survey's note says Wikivoyage lists the
+  square too; the square has no file. How it can be visited is not stated on a page read, so no access is written.

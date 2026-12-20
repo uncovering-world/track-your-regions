@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auditorium-parco-della-musica
+ids: {wikidata: Q570949}
+statements:
+  name: Auditorium Parco della Musica
+  alias: [Parco della Musica, Auditorium Parco della Musica Ennio Morricone]
+  shape: area
+  location: {lat: 41.929075, lon: 12.474557}
+  placed_in: Italy > Lazio > Rome
+  construction: {until: "2002-12-21"}
+  maker: {value: Renzo Piano, role: architect}
+  use: {value: concert halls, from: "2002-04-21", source: https://it.wikipedia.org/wiki/Auditorium_Parco_della_Musica}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/Parco_della_Musica
+  - https://it.wikipedia.org/wiki/Auditorium_Parco_della_Musica
+notes: |
+  Renzo Piano's music complex in the Parioli quarter, on 55,000 m2 between Villa Glori, the Olympic Village and
+  Corso di Francia: three halls (Santa Cecilia, about 2,800 seats; Sinopoli, 1,200; Petrassi, 700) round the
+  open-air Cavea, home to most of the Accademia Nazionale di Santa Cecilia. The Sala Sinopoli opened on 21 April
+  2002 and the rest of the complex on 21 December 2002; the Ministry's card dates the work 1994-2002, design
+  included, so only the end is written. Excavations found a villa and an oil press of the 6th century BC, kept in
+  a small museum on site. The concerts are ticketed; no page read gives visits of the complex, so no access is
+  written.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-chigi-and-piazza-di-corte-ariccia
+ids: {wikidata: Q3889845}
+statements:
+  name: Palazzo Chigi
+  alias: [Palazzo Chigi di Ariccia, Palazzo Chigi of Ariccia]
+  shape: area
+  location: {lat: 41.72154, lon: 12.67222}
+  placed_in: {value: Italy > Lazio > Rome > Ariccia, source: judgement, note: "the town of Ariccia, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  construction: {from: "1664", until: "1672"}
+  maker:
+    - {value: Gian Lorenzo Bernini, role: architect}
+    - {value: Carlo Fontana, role: architect}
+  use: {value: Museo del Barocco Romano, source: https://en.wikipedia.org/wiki/Palazzo_Chigi_of_Ariccia}
+  access: open
+kinds:
+  palaces-and-residences: {}
+sources:
+  - https://it.wikipedia.org/wiki/Palazzo_Chigi_(Ariccia)
+  - https://en.wikipedia.org/wiki/Palazzo_Chigi_of_Ariccia
+notes: |
+  The Chigi's ducal palace in the centre of Ariccia, in the Castelli Romani, closing Bernini's Piazza di Corte, with
+  the Parco Chigi behind it. The Chigi bought the fief from the Savelli on 20 July 1661 and in 1664 called Bernini to
+  design the collegiate church, the square and the new palace over the Savelli residence; Carlo Fontana, his pupil,
+  carried the design out, and the palace was finished in 1672. Prince Agostino Chigi Albani della Rovere ceded the
+  palace and the park to the town in 1988; it holds the Museo del Barocco Romano with the family's collections, so
+  it is written open. The survey counts Bernini's square, church and palace as one; this file is the palace, the
+  item the survey names, and the square and the church have no gold file. The survey's point (41.66182, 12.68506)
+  is about 6.7 km south of the palace, outside Ariccia; the location here is the Wikipedia pages'.
