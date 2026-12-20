@@ -303,6 +303,28 @@ describe('the dated end of a gone arrival, which enters unasked (#2682, ADR-0228
     expect(holdsTheView(stands, view, seen)).toBe(false);
   });
 
+  it('follows the place where the run\'s membership reads no standing of its own: the Louvre\'s museum names no closing (#3093)', () => {
+    const palace = [open(on(1546))];
+    const view = { place: { stood: palace }, membership: [] };
+    const seen = decideLifetime({ stood: held(palace, 1) }, view, gate(), undefined, undefined, { others: [palace] });
+    expect(seen.asked).toEqual([]);
+    expect(seen.role).toEqual(palace);
+    expect(seen.changes).toEqual([]);
+    // Where the museum's own list says it closed, an empty reading still takes it back, asked as the membership's.
+    const closed = held([until(on(1793), on(2020, { property: 'P582' }), 'closed')], 1);
+    const reopened = decideLifetime({ stood: held(palace, 1) }, view, gate(), undefined, closed, { others: [palace] });
+    expect(reopened.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+  });
+
+  it('counts that reading in the place\'s union in the same run: a new place the other kinds read from 1600 stands from 1546 (#3093)', () => {
+    const palace = [open(on(1546))];
+    const others = [open(on(1600))];
+    const decision = decideLifetime({ stood: held(others, 1) }, { place: { stood: palace }, membership: [] }, gate({ held: false }), undefined, undefined, { others: [others] });
+    expect(decision.write).toEqual({ stood: palace });
+    expect(decision.role).toEqual(palace);
+    expect(decision.asked).toEqual([]);
+  });
+
   it('does not take a union the run writes for its reading: a new kind\'s end of 1850 waits while the place stands since 1900 (#3093)', () => {
     const ended = [until(on(1800), on(1850, { property: 'P576' }))];
     const view = { place: { stood: ended } };
