@@ -1072,12 +1072,15 @@ written, for a PR with the `review-on-push` label and for one without, so it is
 not repeated here — and the re-review then reads the replies and the
 dispositions, and a reasoned decline closes a thread the same way a fix does; a
 wave with no push — every finding declined with a reason — is a round too. The
-same section says when a round is asked for and what to wait on: the workflow run the comment started, since a
-comment-triggered run's check attaches to `main`'s head and never shows under
-the PR's checks.
+same section says when a round is asked for and what to wait on, and how:
+`node scripts/pr-watch.mjs <number>`, run in the background, waits on the
+round, the checks, the threads and the merge queue at once and exits on the
+first thing that asks for action. A comment-triggered review run's check
+attaches to `main`'s head and never shows under the PR's checks, so the round
+is read off the bot's summary, never off a check.
 
-A round ends on both bots, not on CI (#920). Claude's half is that workflow
-run; CodeRabbit's is the commit status it sets on the head — context
+A round ends on both bots, not on CI (#920). Claude's half is its summary
+(`Reviewed <sha>`) after the ask; CodeRabbit's is the commit status it sets on the head — context
 `CodeRabbit`, `pending` while it reads, then `success` with "Review completed"
 or, on about every other push under its hourly allowance, "Review rate
 limited", which is as finished as a review for the round's purpose (a final
