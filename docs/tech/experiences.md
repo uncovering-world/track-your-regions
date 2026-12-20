@@ -11758,8 +11758,9 @@ spot (`exact`). The site is drawn as a container and each component as a part of
 the header says what the site is made of and gives no single coordinate (ADR-0095), each
 component is a part-card with its own picture and credit, and one map above the parts
 (`ComponentItemsMap.tsx`) draws every place the site is made of (`site_points`, the set
-`placeOfObjectSql` in `reviewQueueContext.ts` names, the same the header's count counts) as a
-grey, named pin, with the candidate the curator picked beside its component — where the item
+`placeOfObjectSql` in `reviewQueueContext.ts` names, the same the header's count counts; read by
+`sitePointsSql`) as a grey, named pin (`SitePlacePins`, the near-places card's map draws its sites'
+the same way), with the candidate the curator picked beside its component — where the item
 stands, from the coordinate the finder kept (`item_location`, migration 083), a dashed line and
 the distance between them. A candidate is **picked** by a click on its row, or with its row's *Show
 on the map* button — the keyboard's way, which names the candidate and marks the one the map shows
@@ -12482,7 +12483,12 @@ read up from the place's deepest region in each view, then by area, since depth 
 within one view and a region's area is cleared while its geometry waits to be recomputed — its
 pairs, each with its two places, the distance, the similarity, whether it is *exact*, the reach and
 how the pass found it, and the group's spread and its common region: each view's deepest region
-holding every place, the smallest of those by area (`commonRegion`, null where none does; #3263). The regions are read
+holding every place, the smallest of those by area (`commonRegion`, null where none does; #3263),
+and each whole a place of the group is a part of with its places the group does not hold
+(`wholes`, #3264): every whole of every place but a work it is a cast of, each place read as the component-items card reads
+its site's (`sitePointsSql`, `SitePoint`) less the group's own, and a whole none of whose other
+places shows a pin left out. Pinnacle Point Site Complex carries its site's two other lines,
+Diepkloof Rock Shelter and Sibudu Cave, which the card's map draws around the pair. The regions are read
 twice, as the card's own `region_names` are (#2830): in the world views a reader may see and in
 every view, and `queueItemOf` gives an admin the second. Each item carries its label and description from the local Wikidata subset
 (`termsOf` in `services/sync/subset/entities.ts`, read by `queryMergeProposals`), never a live
