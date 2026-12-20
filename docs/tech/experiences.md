@@ -1002,11 +1002,17 @@ logged (`closure_changed`, `season_changed`) with its reason.
 where no end is known, in the warning colour with its reason on hover and the row's name greyed;
 a season reads "Open from May to September", or "Usually open from …" where the months shift. A
 closure is in force from its first day (or always, with none) to its last day, read at the read
-(`closureInForceSql`, against `current_day_index()`), so an expired closure stops showing with no
-write. A closure never hides a place and never changes a count. The region read, the tail and the
-place's card read the marks in two statements of their own over the page's ids (`marksOf`,
-`marksOfPlace`), so the list's own statement is untouched; a place with neither carries no field
-on a list's row and null on its card.
+(`periodInForceSql`, against `current_day_index()`), so an expired closure stops showing with no
+write. A closure never hides a place and never changes a count. A ruin in force (ADR-0267
+decision 5) reads "In ruins since 1943" on St. Nicholas in Hamburg, or "In ruins" where its start
+is not known, beside the closure on a list's row and a Discover card, in the plain colour and with
+the name not greyed, since a ruin is open to visit; it is in force by the same rule. A place's own
+card does not repeat it as a chip: its dates line right below says it to the day ("In ruins since
+22 Nov 1943"), from `time.ruined`, so the card's answer carries no ruin mark. The region read and
+the tail read the marks in three statements of their own over the page's ids (`marksOf`, over
+`idx_place_periods_closures`, `idx_place_periods_ruins` and `idx_place_seasons_of`), and the
+place's card in two, without the ruins (`marksOfPlace`), so the list's own statement is
+untouched; a place with none carries no field on a list's row and null on its card.
 
 **A closure with no end is checked again.** One with an end stops showing on its own; one with
 none stays until a curator ends it. Catalogue Checks' `closure-with-no-end-unchecked` lists every
