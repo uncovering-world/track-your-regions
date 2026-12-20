@@ -401,10 +401,11 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently
   before that use: a traveller's check of every such reading in the pass of 2026-12-17, of
   jev-1.14.0 on question version 5, and of every reading 1.16 adds over the line, asked anew on
-  2026-12-18 (#3142): the models and question the
-  rule takes. The pass also refuses a candidate jev-1.16.0 reads as another place at 0.9 or more,
-  standing 150 m or more from its component (ADR-0271). Every such reading was read by hand on #3139
-  (2026-12-19) before that use. Each acceptance and refusal also passes the card's deterministic
+  2026-12-18 (#3142), and of every reading question version 6 adds over the line, both questions
+  asked on 2026-12-20 (#3179): the models and question the rule takes. The pass also refuses a
+  candidate jev-1.16.0 reads as another place at 0.9 or more, standing 150 m or more from its
+  component (ADR-0271). Every such reading was read by hand on #3139 (2026-12-19) before that use,
+  and those of question version 6 are among them (#3179). Each acceptance and refusal also passes the card's deterministic
   guards, and the history shows it and takes it back. The run path sends `userAgent()` without the bot marker; the API is keyed.
 
 **OpenAI** (the `openai` SDK, `api.openai.com`; `services/ai/openaiShared.ts`,
