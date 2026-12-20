@@ -114,6 +114,43 @@ describe('a place a source calls gone', () => {
   });
 });
 
+describe('a place a source calls destroyed beside its ruins (#3135, ADR-0267 decision 4)', () => {
+  const COLOSSUS = heldItem(304, 'Colossus of Rhodes', {
+    ofMembership: false, says: 'stood', current: [open(on(-284))], proposed: [ended(on(-284), on(-226), 'destroyed')],
+  });
+
+  it('offers "it stands, in ruins since" its end as a third answer, which is the no that writes the ruin', async () => {
+    show(COLOSSUS);
+    expect(screen.getByRole('button', { name: 'Yes, gone' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'No, it stands' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'It stands, in ruins since 226 BC' }));
+    expect(screen.queryByLabelText('Gone since')).toBeNull();
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: in ruins since 226 BC' }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(304, expect.objectContaining({
+      answer: 'no', reasonCode: 'place-history', inRuinsSince: true,
+    })));
+    expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('ruinStood');
+  });
+
+  it('sends a plain "it stands" without the ruin', async () => {
+    show(COLOSSUS);
+    fireEvent.click(screen.getByRole('button', { name: 'No, it stands' }));
+    knowFrom(/Rebuilt since/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: it stands' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(304, expect.not.objectContaining({ inRuinsSince: expect.anything() })));
+  });
+
+  it('reads a source\'s ruins as rows of their own: St. Nicholas Church, in ruins since 1943', () => {
+    show(heldItem(305, 'St. Nicholas Church, Hamburg', {
+      ofMembership: false, says: 'ruined', current: [], proposed: [open(on(1943))],
+    }));
+    const row = screen.getByRole('row', { name: /In ruins/ });
+    expect(within(row).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['In ruins', 'None', 'since 1943']);
+  });
+});
+
 describe('an institution\'s founding a source reads otherwise (#3105)', () => {
   it('asks whether the Gemäldegalerie\'s dates change, and sets the founding beside it as founded, not built', () => {
     show(heldItem(303, 'Gemäldegalerie', {

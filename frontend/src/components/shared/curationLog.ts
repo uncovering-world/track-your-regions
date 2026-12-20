@@ -999,13 +999,28 @@ function formatVisitQuestionAnswered(d: Record<string, unknown>): string | null 
 
 
 /** "Took the source's dates" or "Kept the dates readers see", for a held list of a place's periods (#2649). */
+/**
+ * A curator's answer to a source's held dates; a no that also says the place
+ * stood in ruins (#3135) names the ruin, and says where it was not written
+ * because the place's own dates did not take it.
+ */
 function formatHeldPeriodAnswered(d: Record<string, unknown>): string | null {
   if (d.answer !== 'yes' && d.answer !== 'no') return null;
   const whose = d.ofMembership === true ? 'its kind' : 'the place';
   return [
     d.answer === 'yes' ? `Took the source's dates for ${whose}` : `Kept the dates readers see for ${whose}`,
+    heldRuinWords(d),
     typeof d.note === 'string' && d.note !== '' ? `“${d.note}”` : null,
   ].filter(Boolean).join(' — ');
+}
+
+/** The ruin a held answer wrote: over the source's gap, or since its end; or why it was not written. */
+function heldRuinWords(d: Record<string, unknown>): string | null {
+  let ruin: string;
+  if (d.inRuinsSince === true) ruin = 'in ruins since the source\'s end';
+  else if (d.ruinStood === true) ruin = 'its ruin stood in the source\'s gap';
+  else return null;
+  return d.ruinWritten === false ? `${ruin}, not written: it does not fit the place's dates` : ruin;
 }
 function formatKeptOut(d: Record<string, unknown>): string | null {
   const kind = typeof d.kind === 'string' ? d.kind : 'its kind';

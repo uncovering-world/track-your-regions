@@ -13193,6 +13193,8 @@ export interface HeldPeriodAnswerBody {
   from?: HeldPeriodAnswerBodyFrom;
   /** With no, on the place's standing: its ruin stood in the source's long gap, which is written as a ruin over it (#3135). */
   ruinStood?: boolean;
+  /** With no, on the place's standing the source ends: it stands in ruins since that end, which is written as a ruin from it (#3135). */
+  inRuinsSince?: boolean;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893). */
   reasonCode: HeldPeriodAnswerBodyReasonCode;
   /** @maxLength 1000 */
