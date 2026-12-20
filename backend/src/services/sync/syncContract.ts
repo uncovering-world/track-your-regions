@@ -235,6 +235,12 @@ export interface SyncServiceConfig<T> {
    */
   lifetimeItem?: (item: T) => string | null | undefined;
   /**
+   * The type the run files the item under in its kind, which the place's
+   * named uses are told against (#3133): a list whose every use is that type
+   * says nothing more and is not reported.
+   */
+  lifetimeType?: (item: T) => string | null | undefined;
+  /**
    * How the kind reads its places' ends (#2259, #2280, #2649): the rule of a
    * place's end, and whether a membership's own standing is read (Art Museums).
    * A kind with no end rule derives no end of the place.

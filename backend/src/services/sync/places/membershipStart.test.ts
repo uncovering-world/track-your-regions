@@ -15,6 +15,8 @@ vi.mock('../subset/entities.js', () => ({
   entitiesOf: vi.fn(async (ids: string[]) => new Map(ids.filter((id) => Object.hasOwn(STATEMENTS, id)).map((id) => [id, {
     sitelinks: 0, entity: { id, labels: {}, descriptions: {}, claims: STATEMENTS[id] as Record<string, CompactStatement[]> },
   }]))),
+  // No class has words here, so no dated class reads as a named use (#3133, `places/uses.ts`): the start is what is read.
+  termsOf: vi.fn(async () => new Map()),
 }));
 
 /**
@@ -290,7 +292,7 @@ describe('a start is read only within the last period the place stands in (membe
   const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
   const facts = (opened: number): StandingFacts => ({
     ended: false, endedYear: null, endedAt: null, classes: [], classTimes: [], use: [], conservation: [], heritage: false,
-    designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, datedEvents: [], coordinates: [],
+    designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, datedEvents: [], coordinates: [], datedUses: [],
     dated: [{ property: 'P1619', time: { year: opened, month: 0, day: 0, precision: 9 }, julian: false, circa: false, statement: 'Q1$opened' }],
   });
   const period = (from: number, to: number | null): SourcedPeriod => ({

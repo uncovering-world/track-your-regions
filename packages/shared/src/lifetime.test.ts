@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
   bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf,
-  longGapsOf, periodsFault, positionOrder, positionsFault, ruinOrder, ruinsFault, samePlaceDate, standsBy,
+  longGapsOf, periodsFault, positionOrder, positionsFault, ruinOrder, ruinsFault, samePlaceDate, sameUse, standsBy, startOrder, keyOfUse,
   type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
 
@@ -387,5 +387,48 @@ describe('a period of a place (#2578, ADR-0217)', () => {
       const held = [ended(date(1945), date(1950)), open(date(1960)), ended(null, date(1900))].sort(ruinOrder);
       expect(held.map((ruin) => ruin.from?.year ?? null)).toEqual([null, 1945, 1960]);
     });
+  });
+});
+
+describe('a list of uses (#3133)', () => {
+  const use = (what: string | null, from: PlaceDate | null, until: PlaceDate | null, useClass: string | null = null) =>
+    ({ from, ended: until !== null, until, what, useClass });
+
+  it('holds the use whose start is not known first, then each by the first day it may have begun', () => {
+    const uses = [use('museum', date(1935), date(2020)), use(null, null, date(1420)), use('mosque', date(1453), date(1931))];
+    expect([...uses].sort(startOrder).map((one) => one.what)).toEqual([null, 'mosque', 'museum']);
+  });
+
+  it('holds a start stated under a later year after an earlier one, as periodsFault does, a century\'s span aside', () => {
+    // A museum since the century of 2000 may have begun in 1901, and still follows a use since 1950.
+    const century = use('museum', date(2000, { span: 'century' }), null, 'Q33506');
+    const exact = use('warehouse', date(1950), date(1980));
+    const sorted = [century, exact].sort(startOrder);
+    expect(sorted.map((one) => one.what)).toEqual(['warehouse', 'museum']);
+    expect(periodsFault('used', sorted, { year: 2026, month: 12, day: 20 })).toBeNull();
+    // Within one year, by the first day: March before June.
+    expect([use('b', date(1950, { month: 6 }), null), use('a', date(1950, { month: 3 }), null)].sort(startOrder).map((one) => one.what))
+      .toEqual(['a', 'b']);
+  });
+
+  /** A span not in worship (`NOT_IN_WORSHIP`, `@tyr/shared/placeTypes`). */
+  const NOT = 'not-in-worship';
+
+  it('names a use by what it says, whether it ended, and its days as stated, whichever class it was read from', () => {
+    const span = use(NOT, date(1935), date(2020), 'Q33506');
+    // A warehouse and a museum of the same years are one span not in worship; a curator's mosque is the run's.
+    expect(keyOfUse(span)).toBe(keyOfUse({ ...span, useClass: 'Q181623' }));
+    expect(keyOfUse(use('mosque', date(2020), null, 'Q32815'))).toBe(keyOfUse(use('mosque', date(2020), null)));
+    expect(keyOfUse(span)).not.toBe(keyOfUse(use('mosque', date(1935), date(2020), 'Q32815')));
+    expect(keyOfUse(use(null, null, date(1420)))).not.toBe(keyOfUse({ ...use(null, null, date(1420)), ended: false, until: null }));
+  });
+
+  it('tells one use from another by what it says and its days as stated', () => {
+    const span = use(NOT, date(1935), date(2020), 'Q33506');
+    expect(sameUse(span, { ...span, useClass: null })).toBe(true);
+    expect(sameUse(span, use(NOT, date(1935), null, 'Q33506'))).toBe(false);
+    expect(sameUse(span, use(NOT, date(1935, { circa: true }), date(2020), 'Q33506'))).toBe(false);
+    expect(sameUse(use('church', date(537), date(1453)), use('church', date(537), date(1453)))).toBe(true);
+    expect(sameUse(use(null, null, date(1420)), use(null, null, date(1420)))).toBe(true);
   });
 });

@@ -62,6 +62,14 @@
  *   submarine pens, built from 1943, a memorial since 2015. The place stands
  *   from its own beginning (`fromTheBuilding`).
  *
+ * - **A named use is never written by a run** (#3133, ADR-0217 decisions 2
+ *   and 3): a use the run reads from a dated class, Hagia Sophia's years not
+ *   in worship from 1935 until 2020, is the record's view, asked on a place readers see
+ *   whatever the source, where the place's uses are not a curator's
+ *   (`namedUsesAsked`). The rest of the use list, the end of a use the run
+ *   reads with no name, goes through the gate as before; only a curator's yes
+ *   writes the named ones, and their list is the curator's from then on.
+ *
  * - **A past position is never written by a run** (#2893): the item's
  *   coordinate dated with an end time is the record's view, asked on a place
  *   readers see where the place holds no past position yet, and only a
@@ -229,6 +237,20 @@ function changeAction(
   if (endsStanding && gate.held) return 'hold';
   return gate.gated && gate.held ? 'hold' : 'write';
 }
+
+/** Whether a period is a named use (#3133, `places/uses.ts`): a use the run read from a class, with its item. */
+const isNamedUse = (period: SourcedPeriod): boolean => (period.useClass ?? null) !== null;
+
+/**
+ * Whether the named uses a run reads are asked (#3133, ADR-0217 decisions 2
+ * and 3): on a place readers see, whatever the source, where the place's uses
+ * are not a curator's. Hagia Sophia's mosque from 1453 until 1931 and its
+ * years not in worship from 1935 until 2020 are asked, and written only by the curator's answer;
+ * once that answer is the place's list, no run asks again. On a place no
+ * reader sees yet they wait on the record, and are asked once it is seen.
+ */
+const namedUsesAsked = (reported: readonly SourcedPeriod[], held: HeldPeriods | undefined, gate: LifetimeGate): boolean =>
+  gate.held && reported.some(isNamedUse) && !decidedByCurator(held);
 
 /**
  * Whether a view the rule could not settle is asked: on a place readers see,
@@ -419,12 +441,15 @@ export function decideLifetime(
   const answered = [...(roles.answered ?? []), ...(decidedByCurator(storedMembership) ? [storedMembership!.periods] : [])];
   for (const says of REPORTED_SAYS) {
     if (says !== PLACE_STOOD && shared && !standsBy(reading, today)) continue;
-    const next = says === PLACE_STOOD
+    const reported = says === PLACE_STOOD
       ? placeStanding(view, storedMembership, roles, today, stored[PLACE_STOOD], gate.sourceId)
       : view.place[says] ?? [];
+    // A named use is never written by a run (ADR-0217 decision 3): the gate weighs the rest of the list.
+    const next = reported.filter((period) => !isNamedUse(period));
     const held = stored[says];
     const action = placeListAction(says, next, stored, gate, today, answered);
-    const asked = action === 'hold' || (says === PLACE_STOOD && !shared && askedOf(view.asked, held, gate));
+    const asked = action === 'hold' || (says === PLACE_STOOD && !shared && askedOf(view.asked, held, gate))
+      || namedUsesAsked(reported, held, gate);
     if (asked) decision.asked.push({ says, ofMembership: false });
     if (action !== 'fill' && action !== 'write') continue;
     decision.write[says] = next;

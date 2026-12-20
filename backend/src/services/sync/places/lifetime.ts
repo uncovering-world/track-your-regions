@@ -96,6 +96,13 @@
  *   stands; the Registan's 1420 ends a role. An end before the beginning is
  *   the end of an earlier building, not of this one: Bath Abbey's monastery
  *   was dissolved in 1539, and the church stands built from 1572.
+ * - **The named uses** (#3133, `usesOf`): every dated class and use the item
+ *   states whatever its rank, but a title, a designation, a ruin or a former
+ *   class, read through the kind's own type rule, beside that end, each with
+ *   its class and the type it says: Hagia Sophia a mosque from 1453 until
+ *   1931, not in worship from 1935 until 2020 and a mosque since 2020. They
+ *   are the record's, asked of a curator, and never written onto the place by
+ *   a run (`lifetimeWrites.ts`).
  *
  * A place with a beginning or an end stood in one period, or in one more than
  * its gaps; an item that states neither reports no standing period.
@@ -134,7 +141,7 @@
 
 import {
   comparePlaceDates, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
-  periodsFault, PLACE_FOUNDED, statedAfter,
+  periodsFault, PLACE_FOUNDED, startOrder, statedAfter,
   type CalendarDay, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { dateOfStatement, statementId } from '../statedDate.js';
@@ -154,6 +161,7 @@ import { institutionsOf } from './institutions.js';
 import { membershipStartOf, type BeginsRead } from './membershipStart.js';
 import { pastPositionsOf } from './pastPositions.js';
 import { ruinClassStart, withRuins, type RemainsRead } from './ruins.js';
+import { usesOf, usesReader, type UsesKind, type UsesRead } from './uses.js';
 import type { RuinsTaggedReader } from '../osm/ruinsTagged.js';
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
@@ -520,7 +528,9 @@ export const rebuiltSinceItsEnd = (facts: StandingFacts, today: CalendarDay = la
  * item). An end that a start follows wholly after it, or one whose day
  * has not come, is no end of the place. A designation's item (`designation`, `designationsOf`) reports no
  * beginning; an institution's (`institution`, `institutionsOf`) reports its beginning as its founding too,
- * whether or not it is a designation's as well.
+ * whether or not it is a designation's as well. Its named uses are read
+ * where `uses` says how (`usesOf`, #3133), with whether the place is in ruins
+ * and the type the run files it under.
  * Writes nothing.
  */
 export function lifetimeOf(
@@ -531,6 +541,7 @@ export function lifetimeOf(
   designation = false,
   institution = false,
   begins: BeginsRead | null = null,
+  uses: { read: UsesRead; inRuins: boolean; type?: string | null } | null = null,
 ): LifetimeView {
   // An institution's beginning is its founding, even on the day it was listed: never a designation's.
   const dates = datesOf(facts, today, designation && !institution);
@@ -542,6 +553,7 @@ export function lifetimeOf(
     view.asked = view.place.stood ?? [];
     view.place = { ...view.place, stood: undefined };
   }
+  if (uses) view.place = withUses(view.place, usesOf(facts, view.place.stood ?? [], uses.read, today, uses.inRuins, uses.type ?? null), today);
   const start = begins ? membershipStartOf(facts, view.place.stood ?? [], begins, today) : null;
   if (membership || start) view.membership = membershipOf(dates, membership === 'house', start, today);
   const founded = institution ? foundingOf(dates, today) : [];
@@ -549,6 +561,17 @@ export function lifetimeOf(
   const positions = pastPositionsOf(facts.coordinates, today);
   if (positions.length > 0) view.positions = positions;
   return view;
+}
+
+/**
+ * The place's lists with its named uses beside the unnamed end of use, in
+ * time order, the one whose start is not known first; without them where the
+ * shared rule refuses the list they make (`periodsFault`).
+ */
+function withUses(place: RecordPeriods, named: readonly SourcedPeriod[], today: CalendarDay): RecordPeriods {
+  if (named.length === 0) return place;
+  const used = [...(place.used ?? []), ...named].sort(startOrder);
+  return periodsFault('used', used, today) === null ? { ...place, used } : place;
 }
 
 /** An institution's founding, from its beginning, as one open period; none where it states no beginning. */
@@ -578,6 +601,11 @@ export interface LifetimeReading {
    * the collection was kept then (#3105).
    */
   begins?: { dedications: boolean; classRoots: readonly string[]; buildingsOnly: boolean };
+  /**
+   * How the kind reads its places' named uses (#3133, `UsesKind`): its own
+   * type rule over the uses' classes. A kind without one reads no named use.
+   */
+  uses?: UsesKind;
 }
 
 /**
@@ -760,11 +788,13 @@ async function designationsOf(
  * place's ruins (`withRuins`).
  *
  * A kind that reads its membership's start reads it on every item but, where
- * `buildingsOnly`, an institution's (`LifetimeReading.begins`, #3133).
+ * `buildingsOnly`, an institution's (`LifetimeReading.begins`, #3133). A
+ * kind with a use reading reads its items' named uses (`usesOf`, #3133),
+ * against the type it files each item under (`type`).
  */
 export async function readLifetimes(
   sparql: SparqlFn,
-  items: readonly { key: string; qid: string }[],
+  items: readonly { key: string; qid: string; type?: string | null }[],
   reading: LifetimeReading = {},
   ruinsTagged: RuinsTaggedReader | null = null,
 ): Promise<Map<string, LifetimeView>> {
@@ -777,28 +807,46 @@ export async function readLifetimes(
   const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()), designated);
   const institutions = await institutionsOf(sparql, facts);
   const beginsOn = await beginsReader(sparql, reading.begins, designated, institutions);
+  const uses = reading.uses
+    ? await usesReader(sparql, facts, { designations: Object.keys(DESIGNATION_ROOTS), remains: [RUINS_CLASS_ROOT, DESTROYED_CLASS_ROOT] }, reading.uses)
+    : null;
   const out = new Map<string, LifetimeView>();
-  for (const { key, qid } of items) {
+  for (const { key, qid, type } of items) {
     const known = facts.get(qid);
     if (!known) continue;
     const house = known.classes.some((cls) => houses?.has(cls));
-    const ruinClass = known.classes.some((cls) => classes?.ruins.has(cls));
-    const endFacts: EndFacts = {
-      ...endsSinceItBegan(known),
-      destroyedClass: known.classes.some((cls) => classes?.destroyed.has(cls) && !(ruinClass && cls === DESTROYED_CLASS_ROOT)),
-      ruinClass,
-      lostClass: !REMAINS_ON_SHOW[qid] && known.classes.some((cls) => classes?.lost.has(cls)),
-      archaeologicalSite: known.classes.includes(ARCHAEOLOGICAL_SITE),
-      house,
-      ruinTagged: tagged ? tagged.has(qid) : null,
-    };
+    const endFacts = endFactsOf(known, qid, classes, house, tagged);
     const read = reading.end && classes ? endAndRemains(known, endFacts, reading.end, classes.ruins, today) : null;
     const view = lifetimeOf(
       known, read?.end ?? null, today, membershipReading(houses, house), designations.has(qid), institutions.has(qid), beginsOn(qid),
+      uses ? { read: uses, inRuins: read?.remains.remains === true, type: type ?? null } : null,
     );
     out.set(key, read ? withRuins(view, read.remains, today) : view);
   }
   return out;
+}
+
+/**
+ * What a kind's end rule reads of one item (`EndFacts`): its ends since it
+ * began, and which of the gone classes (`goneClassesOf`, none where the kind
+ * reads no end), the houses of a membership and the map's ruins tags it is
+ * of. A class under *destroyed* that is the root itself beside a ruin class
+ * says nothing more than the ruin.
+ */
+function endFactsOf(
+  known: StandingFacts, qid: string, classes: Awaited<ReturnType<typeof goneClassesOf>> | null, house: boolean,
+  tagged: ReadonlySet<string> | null,
+): EndFacts {
+  const ruinClass = known.classes.some((cls) => classes?.ruins.has(cls));
+  return {
+    ...endsSinceItBegan(known),
+    destroyedClass: known.classes.some((cls) => classes?.destroyed.has(cls) && !(ruinClass && cls === DESTROYED_CLASS_ROOT)),
+    ruinClass,
+    lostClass: !REMAINS_ON_SHOW[qid] && known.classes.some((cls) => classes?.lost.has(cls)),
+    archaeologicalSite: known.classes.includes(ARCHAEOLOGICAL_SITE),
+    house,
+    ruinTagged: tagged ? tagged.has(qid) : null,
+  };
 }
 
 /**

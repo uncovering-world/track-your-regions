@@ -3,7 +3,7 @@ import type { HeldPeriods, RecordPeriods, SourcedDate, SourcedPeriod } from '../
 import {
   datedEndOf, decideLifetime, holdsTheView, MEMBERSHIP_STOOD_FIELD, withLifetimeChanges, type LifetimeGate,
 } from './lifetimeWrites.js';
-import { unionOfStandings } from './standingByRole.js';
+import { sameList, unionOfStandings } from './standingByRole.js';
 
 /**
  * #2578: the gate over a place's periods (ADR-0217 decision 3), on the
@@ -629,5 +629,57 @@ describe('the gate reads a place\'s standing by the role each kind offers it in 
     expect(decide({ stood: held(odeon) }, { stood: odeon }, gate({ gated: false })).asked).toEqual([]);
     // A gap of a century or less is never asked again.
     expect(decide({ stood: held(CATHEDRAL) }, { stood: CATHEDRAL }, gate()).asked).toEqual([]);
+  });
+});
+
+describe('a named use the run reads (#3133, ADR-0217 decisions 2 and 3)', () => {
+  // Hagia Sophia, begun in 537: not in worship as a museum from 1935 until 2020 and a mosque since 10 July 2020, read from its classes.
+  const BEGUN = [open(on(537))];
+  const MUSEUM: SourcedPeriod = { ...until(on(1935, { property: 'P31' }), on(2020, { property: 'P31' })), what: 'not-in-worship', useClass: 'Q33506' };
+  const MOSQUE: SourcedPeriod = { ...open(on(2020, { month: 7, day: 10, property: 'P31' })), what: 'mosque', useClass: 'Q32815' };
+  const NAMED = [MUSEUM, MOSQUE];
+
+  it('never writes Hagia Sophia\'s museum and mosque, and asks them on a place readers see', () => {
+    const decision = decide({}, { stood: BEGUN, used: NAMED }, gate());
+    expect(decision.write).toEqual({ stood: BEGUN });
+    expect(decision.asked).toEqual(askedList('used'));
+    expect(decision.changes.map((change) => change.field)).toEqual(['stood']);
+  });
+
+  it('asks them whatever the source, a trusted one too', () => {
+    const decision = decide({}, { stood: BEGUN, used: NAMED }, gate({ gated: false }));
+    expect(decision.write).toEqual({ stood: BEGUN });
+    expect(decision.asked).toEqual(askedList('used'));
+  });
+
+  it('lets them wait on the record of a place no reader sees yet, and writes none with the arrival', () => {
+    const decision = decide({}, { stood: BEGUN, used: NAMED }, gate({ held: false }));
+    expect(decision.write).toEqual({ stood: BEGUN });
+    expect(decision.asked).toEqual([]);
+  });
+
+  it('writes the end of a use no source names through the gate as before, and asks the named ones beside it', () => {
+    const view = { used: [...IN_USE, MUSEUM] };
+    const seen = decide({}, view, gate());
+    expect(seen.write).toEqual({ used: IN_USE });
+    expect(seen.changes).toMatchObject([{ field: 'used', old: null, new: IN_USE, passedTheGate: 'first-date' }]);
+    expect(seen.asked).toEqual(askedList('used'));
+    expect(decide({}, view, gate({ held: false })).write).toEqual({ used: IN_USE });
+    // The source's own list as it holds it is written again by nobody, and the named ones are still asked.
+    const held5 = decide({ used: held(IN_USE) }, view, gate());
+    expect(held5.write).toEqual({});
+    expect(held5.asked).toEqual(askedList('used'));
+  });
+
+  it('asks nothing once the place\'s uses are a curator\'s, and writes over none of them', () => {
+    for (const curators of [held([MUSEUM], CURATOR, 7), held([MUSEUM, MOSQUE], 5, 7)]) {
+      expect(decide({ used: curators }, { used: NAMED }, gate())).toEqual({ write: {}, asked: [], changes: [] });
+      expect(decide({ used: curators }, { used: NAMED }, gate({ gated: false }))).toEqual({ write: {}, asked: [], changes: [] });
+    }
+  });
+
+  it('reads two uses of other classes as two lists, whatever their years', () => {
+    expect(sameList([MUSEUM], [{ ...MUSEUM, useClass: 'Q32815' }])).toBe(false);
+    expect(sameList([MUSEUM], [{ ...MUSEUM }])).toBe(true);
   });
 });
