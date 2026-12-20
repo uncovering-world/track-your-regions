@@ -49,6 +49,8 @@ const point = (latitude: number, longitude: number) => ({
 const ENDED = { P582: [{ time: '+1800-00-00T00:00:00Z' }] };
 /** An end time of no value, which WDQS writes as no `pq:P582` triple: the statement still holds. */
 const OPEN_ENDED = { P582: [{ novalue: true }] };
+/** Applies to part (`P518`): a part of the work, a synthetic item. */
+const FOR_A_PART = { P518: ['Q100000032'] };
 
 const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
   [LOUVRE, 180, {
@@ -64,9 +66,11 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
   [MONA_LISA, 150, {
     claims: {
       P31: [statement('M1', PAINTING)],
-      P195: [statement('M2', LOUVRE, { rank: 'preferred' })],
+      // A statement for a part of the work (#3168): read as applying to it alone.
+      P195: [statement('M2', LOUVRE, { rank: 'preferred' }), statement('M13', PALACE, { qualifiers: FOR_A_PART })],
       P276: [
-        statement('M3', LOUVRE), statement('M4', PALACE, { qualifiers: ENDED }),
+        // A part of no value names no part: the statement applies to the whole work.
+        statement('M3', LOUVRE, { qualifiers: { P518: [{ novalue: true }] } }), statement('M4', PALACE, { qualifiers: ENDED }),
         statement('M5', FRANCE, { rank: 'deprecated' }), statement('M6', { somevalue: true }),
         statement('M11', PALACE, { qualifiers: OPEN_ENDED }),
       ],
@@ -168,6 +172,7 @@ describe('Art Museums read from the subset (#1460)', () => {
     });
     expect(await fetchVenueStatements(door, [MONA_LISA])).toEqual([
       { work: MONA_LISA, venue: LOUVRE, property: 'P195', rank: 'preferred', ended: false, held: held('M2') },
+      { work: MONA_LISA, venue: PALACE, property: 'P195', rank: 'normal', ended: false, forAPart: true, held: held('M13') },
       { work: MONA_LISA, venue: LOUVRE, property: 'P276', rank: 'normal', ended: false, held: held('M3') },
       { work: MONA_LISA, venue: PALACE, property: 'P276', rank: 'normal', ended: true, held: held('M4', 1800) },
       { work: MONA_LISA, venue: null, property: 'P276', rank: 'normal', ended: false, held: held('M6') },

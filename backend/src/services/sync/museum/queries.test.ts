@@ -307,6 +307,19 @@ describe('the venue statements', () => {
     }]);
   });
 
+  it('marks a statement that applies to a part of the work (#3168)', async () => {
+    // The Barbadori Altarpiece: the Uffizi holds its predella, the Louvre its panel.
+    const read = await fetchVenueStatements(answering([
+      { ...statement('Q3889196', 'P276', `${ENTITY}Q51252`), part: { value: `${ENTITY}Q1411766` } },
+      statement('Q3889196', 'P276', `${ENTITY}Q19675`),
+    ]), ['Q3889196']);
+
+    expect(read.map(({ venue, forAPart }) => ({ venue, forAPart }))).toEqual([
+      { venue: 'Q51252', forAPart: true },
+      { venue: 'Q19675', forAPart: undefined },
+    ]);
+  });
+
   it('still drops a deprecated statement, unknown value or not', async () => {
     const read = await fetchVenueStatements(answering([
       statement('Q1169395', 'P276', UNKNOWN, 'Deprecated'),

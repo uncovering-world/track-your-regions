@@ -485,6 +485,13 @@ export interface RawStatement {
    * Wikipedia makes.
    */
   ended?: boolean;
+  /**
+   * Set where the statement applies to a part of the work (`pq:P518`): the
+   * Uffizi holds the predella of the Barbadori Altarpiece, whose panel hangs
+   * in the Louvre's Salon Carré. A preferred room speaks for the work, never
+   * for a part placed elsewhere (`placement.ts`, #3168).
+   */
+  forAPart?: true;
   /** The statement and when it held, for when the work was at a place (`linkPeriods.ts`, #2622). Absent on a statement Wikipedia makes. */
   held?: StatementTime;
 }
@@ -514,13 +521,15 @@ function statementBranch(property: 'P195' | 'P276'): string {
 
 /**
  * The time qualifiers of the statements read: one row per value, an end of
- * unknown value bound as `?ended` alone, an end cause as `?cause`.
+ * unknown value bound as `?ended` alone, an end cause as `?cause`; and the
+ * part of the work a statement applies to, as `?part`.
  */
 const STATEMENT_TIMES = `
       OPTIONAL { ?st pqv:P580 [ wikibase:timeValue ?from ; wikibase:timePrecision ?fromPrecision ] }
       OPTIONAL { ?st pq:P582 ?ended }
       OPTIONAL { ?st pqv:P582 [ wikibase:timeValue ?until ; wikibase:timePrecision ?untilPrecision ] }
-      OPTIONAL { ?st pq:P1534 ?cause }`;
+      OPTIONAL { ?st pq:P1534 ?cause }
+      OPTIONAL { ?st pq:P518 ?part }`;
 
 /** One statement as its rows answer it, gathered before it is read. */
 interface StatementRows {
@@ -573,7 +582,7 @@ export async function fetchVenueStatements(
   if (!workQids.length) return [];
   if (readsSubset(sparql)) return subsetVenueStatements(workQids);
   const rows = await sparql(`
-    SELECT ?w ?rel ?venue ?rank ?st ?from ?fromPrecision ?ended ?until ?untilPrecision ?cause WHERE {
+    SELECT ?w ?rel ?venue ?rank ?st ?from ?fromPrecision ?ended ?until ?untilPrecision ?cause ?part WHERE {
       VALUES ?w { ${values(workQids)} }
       ${statementBranch('P195')} UNION ${statementBranch('P276')}
       ${STATEMENT_TIMES}
@@ -589,6 +598,7 @@ export async function fetchVenueStatements(
     const key = id || `${statement.work}|${statement.venue ?? ''}|${statement.property}|${statement.rank}`;
     const one = byStatement.get(key) ?? { statement, id, starts: [], ends: [], causes: [] };
     if (row.ended) one.statement.ended = true;
+    if (row.part) one.statement.forAPart = true;
     one.starts.push(...liveDate(row.from, row.fromPrecision));
     one.ends.push(...liveDate(row.until, row.untilPrecision));
     const cause = extractQid(row.cause?.value ?? '');

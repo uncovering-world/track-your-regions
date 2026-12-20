@@ -24,7 +24,8 @@ import { namedTermsOf } from './names.js';
 import { subsetClassTree } from './kit.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
-  articleUrl, bestStatements, hasEnded, itemOf, itemsOf, pictureOf, picturesOf, standingStatements, textOf, wktOf,
+  articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, pictureOf, picturesOf, standingStatements, textOf,
+  wktOf,
 } from './values.js';
 import { JULIAN_CALENDAR, statedDateOf, statedTime } from './standing.js';
 import { madeDateOf, type StatedDate } from '../statedDate.js';
@@ -162,6 +163,8 @@ function venueStatement(work: string, property: 'P195' | 'P276', statement: Comp
   return [{
     work, venue: unknown ? null : venue, property, rank: statement.rank === 'preferred' ? 'preferred' : 'normal',
     ended: hasEnded(statement),
+    // A part of *no value* names no part, and the live door writes no `pq:P518` for it.
+    ...((qualifiers.P518 ?? []).some((value) => !isNoValue(value)) ? { forAPart: true as const } : {}),
     held: statementTimeOf(statement.id, qualifierDates(qualifiers.P580), qualifierDates(qualifiers.P582), causes),
   }];
 }
