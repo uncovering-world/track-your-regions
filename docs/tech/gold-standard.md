@@ -320,6 +320,12 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   hall, the Pergamon Altar: each is a `work`, `held_at` its venue. A thing that is the room itself is a
   place: the Sistine Chapel, a `feature` of the Vatican Museums. Its ceiling, painted on the vault, is a
   work `held_at` the chapel, because a traveller goes to see it as one work of Michelangelo's.
+- **A work is `iconic` when travellers go to its venue to see it**: it is among the few works a guide to the
+  venue names first, and a visit that missed it would be missing the point. Examples are Michelangelo's
+  Pietà in St Peter's, the Capitoline Wolf, and Caravaggio's St Matthew paintings in San Luigi dei
+  Francesi. A work of the venue's second rank is not iconic, however fine: Bernini's tomb of Alexander VII
+  in the same basilica, Caravaggio's Fortune Teller in the Capitoline picture gallery. Being in the gold is
+  no reason by itself, and the count of Wikipedia languages is the catalogue's measure, never the gold's.
 - **A place's shape is the one the model gives it** (ADR-0218 decision 1, ADR-0232, ADR-0239, ADR-0255):
   - **A building a traveller goes to is a `point`**: a church, a museum, a palace, a tomb, a theatre, a
     catacomb, the Pantheon. Its outline, where the gold names one, is a drawing on its pin.
