@@ -440,6 +440,10 @@ export const HeldPeriod = z.strictObject({
   today: PastSite.nullable().describe('On past positions: where the place stands today, beside the sites proposed; null on any other list.'),
   current: z.array(Period).describe('What the place holds of it now, in time order: what readers see.'),
   proposed: z.array(Period).describe('What the source says, in time order.'),
+  placeStood: z.array(Period).describe(
+    "On a membership's own list: the place's own standing, in time order, which a membership's later start is told against"
+    + ' (the Valentin submarine pens, built from 1943, a memorial since 2015; #3133). Empty on the place\'s lists.',
+  ),
 }).describe("A list of a place's periods a run held back for a curator (#2649, ADR-0217 decision 3).");
 export type HeldPeriod = z.infer<typeof HeldPeriod>;
 

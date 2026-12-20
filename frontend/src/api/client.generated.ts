@@ -7425,6 +7425,8 @@ export interface HeldPeriod {
   current: Period[];
   /** What the source says, in time order. */
   proposed: Period[];
+  /** On a membership's own list: the place's own standing, in time order, which a membership's later start is told against (the Valentin submarine pens, built from 1943, a memorial since 2015; #3133). Empty on the place's lists. */
+  placeStood: Period[];
 }
 
 export type TimeProposalWhat = typeof TimeProposalWhat[keyof typeof TimeProposalWhat];
