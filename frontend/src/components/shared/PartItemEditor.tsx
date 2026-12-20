@@ -20,7 +20,7 @@ import type { ImageCredit } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { safeHref } from '../../utils/safeHref';
-import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { wikidataItemUrl, wikipediaArticleTitle } from '../../utils/wikidataLinks';
 import { heldPartsSentence } from './heldPartsWords';
 import { DenseThumbnail } from './DenseThumbnail';
 
@@ -39,19 +39,6 @@ type KeptBecause = PartItems['keeps'][number]['because'];
 type Step = 'give' | 'take-off' | 'release';
 
 const ITEM_SHAPE = /^Q[1-9]\d{0,11}$/;
-
-/** A Wikipedia article as a reader names it: its title. */
-function articleTitle(url: string | null): string | null {
-  if (!url) return null;
-  const title = url.split('/wiki/')[1];
-  if (!title) return url;
-  try {
-    return decodeURIComponent(title).replace(/_/g, ' ');
-  } catch {
-    // A title with a bare '%' is not an encoded one: shown as it stands.
-    return title.replace(/_/g, ' ');
-  }
-}
 
 /** An item linked to its Wikidata page, or its words alone where no safe address is made of it. */
 function ItemLink({ item, children }: { item: string; children: string }) {
@@ -108,8 +95,8 @@ function NowAndAfter({ shown, after, keeps, from }: {
         <FieldRow
           label="Wikipedia"
           kept={kept('metadata.wikipediaUrl')}
-          now={text(articleTitle(shown.wikipediaUrl))}
-          after={later(text(articleTitle(after?.articleUrl ?? null), after ? 'none in English' : 'none'))}
+          now={text(shown.wikipediaUrl ? wikipediaArticleTitle(shown.wikipediaUrl) : null)}
+          after={later(text(after?.articleUrl ? wikipediaArticleTitle(after.articleUrl) : null, after ? 'none in English' : 'none'))}
         />
       </TableBody>
     </Table>

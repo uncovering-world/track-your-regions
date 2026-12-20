@@ -20,11 +20,11 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from '@mui/material';
+import { articleEdition } from '@tyr/shared/wikipedia';
 import { fetchReaderEdition, type ReaderEdition } from '../../api/wikipediaEditions';
 import { useReadingLanguages } from '../../hooks/useReadingLanguages';
 import { ownLanguageName } from '../../utils/readingLanguages';
 import { safeHref } from '../../utils/safeHref';
-import { articleLanguage } from '../../utils/wikidataLinks';
 
 /**
  * Each article's answer for each list of languages, for the page's life: an
@@ -38,7 +38,7 @@ const answers = new Map<string, Promise<ReaderEdition | null>>();
 /** The article's edition in the reader's first language ahead of English, or null for the stored link. */
 export function useReaderEdition(article: string | null | undefined): ReaderEdition | null {
   const { order } = useReadingLanguages();
-  const linked = articleLanguage(article) ? article! : null;
+  const linked = articleEdition(article) ? article! : null;
   const languages = order.slice(0, order.indexOf('en')).join(',');
   const key = linked && languages ? `${languages}|${linked}` : null;
   const [answer, setAnswer] = useState<{ key: string; edition: ReaderEdition | null } | null>(null);
