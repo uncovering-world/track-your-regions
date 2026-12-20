@@ -5,6 +5,7 @@ statements:
   name: Terrazza delle Quadrighe
   alias: [Terrazze del Vittoriano, Roma dal Cielo]
   shape: point
+  location: {value: {lat: 41.89435, lon: 12.48315}, source: judgement, note: "midway between the two quadrigas at the terrace's ends, OpenStreetMap ways 712378582 (Quadriga della Libertà) and 712378583 (Quadriga dell'Unità); Turismo Roma's point for the terraces is at the monument's front, about 90 m away"}
   placed_in: Italy > Lazio > Rome
   part_of: {value: vittoriano-victor-emmanuel-ii-monument, role: feature, source: https://www.turismoroma.it/it/luoghi/le-terrazze-del-vittoriano}
   access: open
@@ -18,5 +19,5 @@ notes: |
   panoramic glass lifts opened in 2007; named for the two bronze quadrigas, 11 m high, set on the propylaea in
   1924-1927 (Carlo Fontana's Quadriga of Unity and Paolo Bartolini's Quadriga of Liberty). Reached only through
   the monument, so a feature of it, standing within the historic centre through it. The survey and the lookup
-  found no Wikidata item; no page read gives its own coordinate, so no location is written.
+  found no Wikidata item; its point is midway between the two quadrigas as OpenStreetMap maps them.
   The website is VIVE's page of the terrace, which Turismo Roma names.

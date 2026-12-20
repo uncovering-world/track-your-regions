@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: eur, source: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi}
   construction: {from: "2008", until: "2016-10-29"}
+  access: {value: restricted, source: https://www.italia.it/it/lazio/roma/la-nuvola, note: "entered only for the public exhibitions, fairs and shows it holds, on each event's ticket; between them it holds conventions closed to the public"}
   maker:
     - {value: Massimiliano Fuksas, role: architect, source: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi}
     - {value: Doriana Fuksas, role: architect, source: https://it.wikipedia.org/wiki/Doriana_Fuksas, note: "\"Mandrelli partecipò insieme al marito alla progettazione di opere quali ... il Roma Convention Center\""}
@@ -26,6 +27,6 @@ notes: |
   The convention centre of EUR between Via Cristoforo Colombo and Viale Europa, about 55,000 m2, whose auditorium
   of 1,850 seats, the "cloud", stands inside the "teca", a polygonal building of glass, steel and stone. Massimiliano Fuksas won the international competition on
   16 February 2000; built from 2008 to the Studio Fuksas design, which Doriana Fuksas co-designed by her own page, it was inaugurated on 29 October 2016. Owned by EUR
-  S.p.A.; it hosted the G20 summit of 30-31 October 2021. Open for the events it holds; no page read gives other
-  visits, so no access is written.
+  S.p.A.; it hosted the G20 summit of 30-31 October 2021. It is entered only for the public exhibitions and shows it
+  holds, so access is written restricted.
   The address is the Italian page's. Wikidata's P856 no longer answers, so no website is written.

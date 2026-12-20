@@ -10,6 +10,9 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of San Sebastiano"}
   within: {value: appia-antica-regional-park, source: judgement, note: "on the Via Appia Antica, within the 16 km of the road and its surroundings the regional park holds"}
+  construction:
+    - {from: "01XX", until: "", source: https://it.wikipedia.org/wiki/Catacombe_di_San_Sebastiano, note: "once the pozzolana quarry was abandoned at the end of the 2nd century, three mausolea were dug in the walls of its open pit, the piazzola, in the second half of that century, and the burial galleries began to be dug; no end of the digging is given"}
+    - {from: "0250~", until: "0250~", source: https://it.wikipedia.org/wiki/Catacombe_di_San_Sebastiano, note: "about the middle of the 3rd century the piazzola was filled in to make a terrace, on which stand the triclia, the hall of funeral banquets with its graffiti to Peter and Paul, a marble aedicule and a room with a well"}
   access: {value: restricted, source: https://catacombe.org/, note: "the catacomb's page: a guide of its own is mandatory on every visit"}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_San_Sebastiano
   picture: "Catacombs S. Sebastiano Rome1.jpg"

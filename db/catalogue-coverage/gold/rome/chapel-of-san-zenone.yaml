@@ -5,6 +5,7 @@ statements:
   name: Chapel of San Zenone
   alias: [Cappella di San Zenone, Chapel of Saint Zeno]
   shape: point
+  location: {value: {lat: 41.896433, lon: 12.498647}, source: https://it.wikipedia.org/wiki/Sacello_di_San_Zenone, note: "the Italian page's coordinate for the chapel, inside the basilica's outline in OpenStreetMap (way 44448525)"}
   placed_in: Italy > Lazio > Rome
   part_of: {value: santa-prassede, role: feature, source: https://en.wikipedia.org/wiki/Santa_Prassede}
   construction: {from: "0817", until: "0824", source: https://en.wikipedia.org/wiki/Santa_Prassede, note: "built by Paschal I for his mother Theodora; the years are the bounds of his reign, 817-824, which the page gives"}
@@ -24,7 +25,7 @@ notes: |
   famous for its mosaics. The survey lists it as a work; it is a room entered from the church, so the gold
   writes a place, a feature of Santa Prassede, and its mosaics have no file. The survey line holds no item:
   the one Wikidata item of the name found (Q55163981, "San Zenone Chapel") states nothing that ties it to Santa
-  Prassede, so no id is written. No source read dates the chapel or gives its point.
+  Prassede, so no id is written. No source read dates the chapel; its point is the Italian page's.
   Dedicated to St Zeno of Rome (Q141883341): the Italian page on the chapel says it "fu dedicato al martire
   romano san Zenone", whose remains were brought here from the catacombs of Praetextatus, the martyr that item
   describes ("martyr buried in the cemetery of Praetextatus"). Wikidata holds a second item of the name,

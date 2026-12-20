@@ -15,6 +15,8 @@ kinds:
     type: cultural
     listed: {from: "2004-07"}
     criterion: [i, iii, iv]
+    area_ha: {value: 334.25, source: https://whc.unesco.org/en/list/1158/, note: "the page's header; its statement of value gives 326.93 ha, the Banditaccia's 197.57 and the Monterozzi's 129.36"}
+    buffer_ha: {value: 4926.82, source: https://whc.unesco.org/en/list/1158/, note: "the page's header; its statement of value gives 4,932.11 ha"}
 sources:
   - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
   - https://it.wikipedia.org/wiki/Necropoli_della_Banditaccia
@@ -25,6 +27,5 @@ notes: |
   life. Inscribed in July 2004 (Italian page Banditaccia) on criteria (i), (iii) and (iv) (the English list). The
   Banditaccia, within reach, is its component in its own file; the Monterozzi has no survey line and no file
   yet, and would name the property the same way. The location is the point Wikidata
-  gives the property, referenced to UNESCO's list, near the Banditaccia; its area is left out, as no page read
-  states it. The Banditaccia belongs to the state's Parco archeologico di Cerveteri e Tarquinia (the Italian page's
+  gives the property, referenced to UNESCO's list, near the Banditaccia. The area and buffer zone are UNESCO's page header's (334.25 ha, 4,926.82 ha); its statement of value gives 326.93 ha and 4,932.11 ha. The Banditaccia belongs to the state's Parco archeologico di Cerveteri e Tarquinia (the Italian page's
   link to it), which has no gold file.

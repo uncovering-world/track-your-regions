@@ -9,6 +9,12 @@ statements:
   location: {lat: 41.80722, lon: 12.68944}
   placed_in: {value: Italy > Lazio > Rome > Frascati, source: judgement, note: "the town of Frascati, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: frascati, source: judgement, note: "in the town of Frascati"}
+  construction:
+    - {from: "1546~", until: "1546~", source: https://it.wikipedia.org/wiki/Villa_Falconieri, note: "Villa Rufina, built by Monsignor Alessandro Rufini in a year no page gives, was enlarged under Paul III about 1546"}
+    - {from: "1587", until: "1603", source: https://it.wikipedia.org/wiki/Villa_Falconieri, note: "Cardinal Gian Vincenzo Gonzaga's enlargement, from his purchase in 1587, a bound, until 1603"}
+    - {from: "1628", until: "", source: https://it.wikipedia.org/wiki/Villa_Falconieri, note: "Francesco Borromini's renovation for Orazio Falconieri, who bought the villa in 1628, a bound; no end is given"}
+    - {until: "1959", source: https://it.wikipedia.org/wiki/Villa_Falconieri, note: "the wing worst hit by the bombing of September 1943 rebuilt in a restoration completed in 1959"}
+  access: {value: restricted, source: https://regione.lazio.it/sites/default/files/2021-04/descrizione-ville-tuscolane.pdf, note: "the Accademia Vivarium Novum opens it on Sundays, with guided visits at 10:00 and 12:00, booked in advance"}
   maker:
     - {value: Francesco Borromini, role: architect}
     - {value: Antonio da Sangallo the Younger, role: architect, source: https://it.wikipedia.org/wiki/Villa_Falconieri, note: "the pages name him among the villa's architects without saying what he built"}
@@ -21,13 +27,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Villa_Falconieri
   - https://it.wikipedia.org/wiki/Villa_Falconieri
+unmodelled:
+  - fact: "Cardinal Gonzaga's enlargement of Villa Falconieri is dated only from his purchase in 1587, and Borromini's renovation only from Orazio Falconieri's purchase in 1628"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   One of the Tusculan villas above Frascati, first called Villa Rufina after Monsignor Alessandro Rufini, who built
   it; enlarged under Paul III about 1546 and by Cardinal Gian Vincenzo Gonzaga until 1603. Orazio Falconieri bought
   it in 1628 and had Francesco Borromini restore it; the pages also name Antonio da Sangallo the Younger among its
   architects without saying what he did, and he is written as a maker on their word. Frescoes by Pier Leone Ghezzi, Ciro Ferri and others; an Italian garden
   enlarged in the 17th century with an 18th-century lake framed by cypresses. Given to Wilhelm II in 1907 and
-  expropriated by Italy in 1921; since 2016 the seat of the Accademia Vivarium Novum, which has let visitors in
-  free, though no page read gives regular opening, so no access is written.
+  expropriated by Italy in 1921; since 2016 the seat of the Accademia Vivarium Novum, which opens it on Sunday guided visits (Regione Lazio).
   The outline is OpenStreetMap's building relation, since the file is the villa as architecture; a separate way
   draws its park.

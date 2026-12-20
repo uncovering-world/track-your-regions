@@ -15,6 +15,10 @@ statements:
   maker:
     - {value: Pasquale Belli, role: architect}
     - {value: Luigi Poletti, role: architect}
+  construction:
+    - {until: "0324-11-18", source: https://it.wikipedia.org/wiki/Basilica_di_San_Paolo_fuori_le_mura, note: "the Constantinian basilica, consecrated by Sylvester I on 18 November 324"}
+    - {from: "0386", until: "0402~", source: https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls, note: "the larger basilica Theodosius I began in 386, probably consecrated around 402 by Innocent I; the Italian page has it consecrated by Siricius in 390 and completed under Honorius in 395"}
+    - {from: "1825", until: "", source: https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls, note: "the rebuilding after the fire of 15 July 1823, by Pasquale Belli and from 1833 Luigi Poletti, reconsecrated in 1854 with work going on into the 20th century, so no end is written; 1825 is the year of Leo XII's appeal for it, a bound. The Italian government later completed the quadriportico, and the page gives no year"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls
   picture: "StPaul.jpg"
@@ -26,12 +30,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls
   - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+  - https://it.wikipedia.org/wiki/Basilica_di_San_Paolo_fuori_le_mura
 unmodelled:
   - fact: "St Paul Outside the Walls stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+  - fact: "The rebuilding of St Paul Outside the Walls after the fire of 1823 is dated from Leo XII's appeal of 1825, a bound on its start"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Outside the Aurelian Walls, over the traditional burial place of St Paul; the Holy See owns it and it is
   extraterritorial. The ancient basilica burned on 15 July 1823; the rebuilding,
   begun under Pasquale Belli and carried on by Luigi Poletti from 1833, had its transept consecrated in October
-  1840 and the whole reconsecrated in 1854, with work continuing into the 20th century. Those dates are too
-  layered for one construction period, so none is written.
+  1840 and the whole reconsecrated in 1854, with work continuing into the 20th century. Its building is written
+  as its phases: the Constantinian basilica, Theodosius' larger one and the rebuilding after the fire.

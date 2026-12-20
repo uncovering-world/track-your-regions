@@ -9,10 +9,17 @@ statements:
   location: {lat: 41.90106, lon: 12.47865}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "1908", until: "1928", source: https://visita.camera.it/sites/visita/files/media/documenti/CentenarioAulaMontecitorio.pdf, note: "Ernesto Basile's new wing with the Chamber's hall, which kept only Bernini's front and raised the new block on Piazza del Parlamento: the Chamber's own book dates the worksite from 1908, the handover of the hall on 18 November 1918, its first sitting two days later, and the project's completion in 1928; Basile's Italian page gives 1902-1918, from his commission to the hall"}
+    - {from: "1871", until: "1871-11", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio, note: "Paolo Comotto's semicircular hall in the courtyard for the Chamber, opened in November 1871"}
+    - {from: "1691", until: "1696", source: https://en.wikipedia.org/wiki/Palazzo_Montecitorio, note: "Carlo Fontana's completion for Innocent XII, whose pontificate began in 1691, a bound; the Italian page has the works resumed about twenty years after 1664, and the Curia installed in 1696"}
+    - {from: "1653", until: "1664", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio, note: "Bernini's palace for the Ludovisi, commissioned by Innocent X in 1653; the works stopped for good when Niccolò Ludovisi died in 1664"}
+  access: {value: restricted, source: https://www.camera.it/libreria/1085/PIEGHEVOLE_MONTECITORIO_ITA_novembre19_V11_NST.pdf, note: "Montecitorio a porte aperte: as a rule on the first Sunday of each month, with free tickets booked on eventi.camera.it"}
   maker:
     - {value: Gian Lorenzo Bernini, role: architect}
     - {value: Carlo Fontana, role: architect}
     - {value: Ernesto Basile, role: architect}
+    - {value: Paolo Comotto, role: builder, source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio, note: "the public works engineer who built the Chamber's hall of 1871 in the courtyard"}
   use:
     - {value: seat of the Chamber of Deputies, from: "1918", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
     - {value: seat of the Chamber of Deputies, from: "1871-11", until: "1900", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
@@ -25,6 +32,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Palazzo_Montecitorio
   - https://it.wikipedia.org/wiki/Palazzo_Montecitorio
+  - https://it.wikipedia.org/wiki/Ernesto_Basile
+  - https://visita.camera.it/sites/visita/files/media/documenti/CentenarioAulaMontecitorio.pdf
+unmodelled:
+  - fact: "Carlo Fontana's completion of Palazzo Montecitorio is dated only by Innocent XII's pontificate, from 1691"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The seat of the Chamber of Deputies, on Piazza di Monte Citorio and Piazza del Parlamento in the rione Colonna.
   Bernini began it in 1653 for the Ludovisi; works stopped and Carlo Fontana finished it for Innocent XII, who
@@ -32,4 +44,4 @@ notes: |
   1871 (the 21st by the English page, the 27th by the Italian, so the month is written); condemned in 1900, it was
   replaced by Ernesto Basile's new building behind Bernini's façade, where the Chamber has sat since 1918. When
   the courts left is not stated, so their use has an unknown end. The survey's note says Wikivoyage lists the
-  square too; the square has no file. How it can be visited is not stated on a page read, so no access is written.
+  square too; the square has no file. It is open on booked days, as a rule the first Sunday of each month (the Chamber's brochure).

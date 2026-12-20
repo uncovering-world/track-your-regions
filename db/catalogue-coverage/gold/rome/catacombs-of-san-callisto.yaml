@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of San Callisto"}
   within: {value: appia-antica-regional-park, source: judgement, note: "the Callixtus complex lies between the Via Appia Antica, the Via Ardeatina and the Via delle Sette Chiese, inside the regional park's bounds as its page draws them: the Aurelian Walls to the north, the Via Ardeatina to the west"}
+  construction: {from: "01XX", until: "03XX", source: https://it.wikipedia.org/wiki/Catacombe_di_San_Callisto, note: "begun towards the end of the 2nd century from private Christian hypogea and a burial ground of the Roman Church; the last regions dug are the Western, of the first half of the 4th century, and the Liberian, of its second half"}
   access: {value: restricted, source: https://www.catacombesancallisto.it/, note: "the Salesians keep the guided visit of the catacombs open to the public since 1930, booked online"}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacomb_of_Callixtus
   picture: "Catacombe.jpg"

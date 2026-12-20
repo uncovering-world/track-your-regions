@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Passetto_di_Borgo
   picture: "Passetto2.jpg"
   line: {osm: relation/12043626}
+  access: {value: restricted, source: https://turismoroma.it/it/luoghi/il-passetto-di-borgo, note: "walked only on guided visits run with Castel Sant'Angelo, booked on museiitaliani.it; seen at any time from the streets of Borgo"}
 kinds:
   city-gates-and-walls: {}
 sources:
@@ -30,5 +31,5 @@ notes: |
   Alexander VI fled along it in 1494 and Clement VII in 1527.
   It is a stretch of wall a traveller sees from the streets of Borgo, with ground of its own between the two
   places it joins, so it is no feature of the castle and no part_of is written; it is a section of the Leonine
-  Wall, which has no gold file. It runs from Vatican City into Rome, hence both placements. How and when it can
-  be walked was not confirmed on a page read, so access is left out.
+  Wall, which has no gold file. It runs from Vatican City into Rome, hence both placements. It is walked
+  on guided visits run with Castel Sant'Angelo (Turismo Roma).

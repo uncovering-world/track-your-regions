@@ -9,6 +9,9 @@ statements:
   location: {lat: 41.85891, lon: 12.50553}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Domitilla"}
+  construction:
+    - {from: "01XX", until: "03XX", source: https://it.wikipedia.org/wiki/Catacombe_di_Domitilla, note: "the underground cemetery was dug in the 2nd and 3rd centuries, first as separate burial groups later joined into one catacomb, and new regions were dug in the 4th century behind the basilica"}
+    - {from: "0390", until: "0395", source: https://it.wikipedia.org/wiki/Catacombe_di_Domitilla, note: "the semi-underground basilica of Saints Nereus and Achilleus, which inscriptions date between 390 and 395; the English page puts it at the end of the 4th century under Pope Damasus, who died in 384 by the Italian page of the catacomb of Sant'Agnese"}
   access: {value: restricted, source: https://en.wikipedia.org/wiki/Catacombs_of_Domitilla, note: "the page: \"The Catacombs are currently open to the public for guided tours\""}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Domitilla
   picture: "Arcosolium (catacombe di Domitilla ).jpg"
@@ -21,11 +24,14 @@ sources:
   - https://en.wikipedia.org/wiki/Catacombs_of_Domitilla
   - https://it.wikipedia.org/wiki/Catacombe_di_Domitilla
   - https://en.wikipedia.org/wiki/Catacombs_of_Rome
+unmodelled:
+  - fact: "The basilica of Saints Nereus and Achilleus in the Catacombs of Domitilla is dated only by bounds: inscriptions place it between 390 and 395"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Among the largest catacombs of Rome, on the Via Ardeatina near San Callisto, in the Ardeatino quarter: 17 km of
   galleries on four levels with about 15,000 burials, dug in the 2nd and 3rd centuries on land of Flavia Domitilla
   of Vespasian's family. The only Roman catacomb with an underground basilica, of Saints Nereus and Achilleus,
-  built under Pope Damasus, and one of five open to the public; in the care of the Society of the Divine Word
+  dated by inscriptions to 390-395 (under Damasus, by the English page), and one of five open to the public; in the care of the Society of the Divine Word
   since January 2009. OpenStreetMap's relation of the Appia Antica regional park, drawn from Rome's open data,
   does not hold the catacomb's point, so no within the park is written.
   The website is Wikidata's P856, the site of the Society of the Divine Word (SOVERDI), which keeps the

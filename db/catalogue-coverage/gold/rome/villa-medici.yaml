@@ -8,6 +8,9 @@ statements:
   location: {lat: 41.90827, lon: 12.48252}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: https://en.wikipedia.org/wiki/Villa_Medici, note: "inside the perimeter of the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "1564", until: "", source: https://it.wikipedia.org/wiki/Villa_Medici, note: "the works the Ricci took up after buying the land in 1564, entrusted to Annibale Lippi; the page gives no end"}
+    - {from: "1576", until: "", source: https://it.wikipedia.org/wiki/Villa_Medici, note: "Ferdinando de' Medici, who bought it in 1576, had Bartolomeo Ammannati complete them; the page gives no end"}
   maker:
     - {value: Nanni Lippi, role: architect, source: https://en.wikipedia.org/wiki/Villa_Medici, note: "began the works on the earlier casina for Cardinal Crescenzi"}
     - {value: Annibale Lippi, role: architect}
@@ -25,6 +28,9 @@ sources:
   - https://en.wikipedia.org/wiki/Villa_Medici
   - https://it.wikipedia.org/wiki/Villa_Medici
   - https://villamedici.it/visites/
+unmodelled:
+  - fact: "The works at Villa Medici are dated only from the purchases of 1564 and 1576, bounds on their start"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Mannerist villa of Cardinal Ferdinando de' Medici on the Pincian Hill beside Trinità dei Monti, with a 7 ha
   Italian garden contiguous with the Borghese gardens; property of the French state and the seat of the French
@@ -33,3 +39,5 @@ notes: |
   Ferdinando, who bought it in 1576, had Bartolomeo Ammannati finish it. Its guest rooms are let to the public when
   free. Not written within the Pincio, which the gold holds as the public garden beside it.
   The villa's own site shows its gardens on guided visits only, so access is written restricted.
+  Cardinal Crescenzi's enlargement of the casina by Nanni Lippi, which the Ricci took up, is dated by no page
+  read, so it is not written as a phase.

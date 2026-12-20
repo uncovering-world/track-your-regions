@@ -16,16 +16,12 @@ kinds:
     type: cultural
     listed: {from: "1984"}
     criterion: [i, ii, iv, vi]
+    area_ha: {value: 44, source: https://whc.unesco.org/en/list/286/, note: "the page gives no buffer zone"}
 sources:
   - https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
   - https://en.wikipedia.org/wiki/Vatican_City
   - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Europe
 notes: |
   The whole state is the World Heritage property 286, inscribed in 1984 on criteria (i), (ii), (iv) and (vi).
-  Its area in hectares is left out: UNESCO's page refuses automated readers (403), and no other source read
-  states the property's area. The state dates from the Lateran Treaty, 11 February 1929.
-  The list of World Heritage Sites in Southern Europe, whose area column gives UNESCO's published areas, gives
-  none
-  for the property, and the English page states the state's territory as both 44 ha and 0.49 km2, so no area_ha
-  is
-  written.
+  Its area is UNESCO's page's, 44 ha; the page gives no buffer zone. The state dates from the Lateran Treaty,
+  11 February 1929.

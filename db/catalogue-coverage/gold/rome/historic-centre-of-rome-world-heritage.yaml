@@ -15,6 +15,8 @@ kinds:
     type: cultural
     listed: {from: "1980"}
     criterion: [i, ii, iii, iv, vi]
+    area_ha: {value: 1469.7, source: https://whc.unesco.org/en/list/91/, note: "after the extension of 1990 and the minor boundary changes of 2015 and 2023"}
+    buffer_ha: {value: 7158.933, source: https://whc.unesco.org/en/list/91/}
 sources:
   - https://www.wikidata.org/wiki/Q18448486
   - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
@@ -22,5 +24,4 @@ notes: |
   The property UNESCO lists as 91: the historic centre within the Aurelian Walls, and the properties of the
   Holy See in Rome outside the Vatican, among them the Lateran, Santa Maria Maggiore and St Paul Outside the
   Walls (Wikidata's list of its parts). Inscribed in 1980 on criteria (i), (ii), (iii), (iv) and (vi), and
-  shared with the Holy See. Its area and the year of its extension are left out: UNESCO's page refuses
-  automated readers, and no source read states them.
+  shared with the Holy See. Area and buffer zone from UNESCO's page (1,469.7 ha, 7,158.933 ha), as they stand after the 1990 extension and the minor boundary changes of 2015 and 2023.

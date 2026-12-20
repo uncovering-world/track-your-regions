@@ -13,6 +13,8 @@ statements:
   picture: "Testaccio monte dei cocci 051204-12-13.JPG"
   outline: {osm: way/23921018}
   visible: something
+  construction: {until: "026X~", source: https://en.wikipedia.org/wiki/Monte_Testaccio, note: "built up as ordered terraces of broken amphorae, from a start no page settles: the Augustan period by the Italian page, possibly the 1st century BC by the English page, while the dated deposits found run from about 140 to 250 (144 to 251 by the Italian page); the dumping 'seems to have ceased after about the 260s', a decade"}
+  access: {value: restricted, source: https://turismoroma.it/it/node/1052, note: "entered only by booking through 060608: groups with their own guide, at most 30 a visit, and single visitors on the Sovrintendenza's calendar of visits; the entrance is at Via Nicola Zabaglia 24"}
 kinds:
   archaeology: {type: site}
 sources:
@@ -23,4 +25,4 @@ notes: |
   about 35 m high, 2 ha at its base and nearly a kilometre round, with the remains of an estimated 53 million
   amphorae; built up in ordered terraces near the Horrea Galbae, from deposits dated about AD 140 to 250, and used
   until about the 260s. Later a place of festivals, the ottobrate among them. It stands in the rione named after
-  it. How it can be visited is not stated on a page read, so no access is written.
+  it. It is entered only on booked visits (Turismo Roma).

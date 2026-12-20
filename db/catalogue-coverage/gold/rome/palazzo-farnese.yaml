@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {from: "151X", until: "1589"}
+  access: {value: restricted, source: https://turismoroma.it/it/node/1435, note: "the French embassy; entered only on guided tours in Italian, French or English, with tickets bought on the official visit site up to five days ahead; since May 2024 the underground rooms with Roman mosaics can be visited too"}
   maker:
     - {value: Antonio da Sangallo the Younger, role: architect}
     - {value: Michelangelo, role: architect}
@@ -38,5 +39,4 @@ notes: |
   French embassy has been here since 1874; France bought it in 1911, Italy bought it back in 1936 and leased it to
   France for 99 years. It also holds the library of the École française de Rome, since 1875. The
   Farnese held it until 1731; under the Bourbons of Naples it was the Two Sicilies' embassy to the Holy See, and
-  Francis II lived here from 1860 to 1863. How it can be visited is not
-  stated on a page read, so no access is written.
+  Francis II lived here from 1860 to 1863. It is entered only on booked guided tours (Turismo Roma; the official visit site).

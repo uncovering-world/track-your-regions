@@ -10,11 +10,16 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: aurelian-walls, role: component, source: https://it.wikipedia.org/wiki/Mura_aureliane}
   within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the centre's page lists Porta San Sebastiano among the sights of the rione Ripa"}
+  construction:
+    - {until: "0275~", source: https://en.wikipedia.org/wiki/Porta_San_Sebastiano, note: "Aurelian's gate of about AD 275: two arches with bow windows above, between two semicircular towers"}
+    - {from: "0401", until: "0402", source: https://en.wikipedia.org/wiki/Porta_San_Sebastiano, note: "Honorius reshaped it with a single arch, a raised attic with two rows of six windows and a battlemented walkway, and set the towers' bases in square marble-faced platforms"}
+    - {from: "1939", until: "1943", source: https://it.wikipedia.org/wiki/Museo_delle_mura, note: "the interior refitted for Ettore Muti, the Fascist party's secretary, by the architect Luigi Moretti from 1939; the floor mosaic is of 1940-1943, and the English page of the gate puts the main interior changes in 1942-1943"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Museo_delle_Mura
   picture: "PortSSebastian(face externe).jpg"
   website: https://www.museodellemuraroma.it/
   address: Via di Porta San Sebastiano 18, Rome
+  maker: {value: Luigi Moretti, role: architect, source: https://it.wikipedia.org/wiki/Museo_delle_mura, note: "the architect of the interior works of 1939-1943; Aurelian and Honorius, who had the gate built and rebuilt, are patrons"}
 kinds:
   history-museums: {}
   city-gates-and-walls: {}
@@ -23,6 +28,7 @@ sources:
   - https://it.wikipedia.org/wiki/Museo_delle_mura
   - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
   - https://it.wikipedia.org/wiki/Mura_aureliane
+  - https://en.wikipedia.org/wiki/Porta_San_Sebastiano
 notes: |
   A free museum of the walls of Rome on two floors of Porta San Sebastiano, the gate of the Aurelian Walls at
   the start of the Appian Way, opened in its present form in 1990; a stretch of the Aurelian Walls is open to

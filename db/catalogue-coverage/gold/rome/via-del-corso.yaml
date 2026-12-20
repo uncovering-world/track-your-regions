@@ -10,14 +10,23 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; it runs from Piazza del Popolo, inside the Porta del Popolo, to Piazza Venezia"}
   length_km: 1.5
+  construction:
+    - {from: "-0220", until: "-0220", source: https://en.wikipedia.org/wiki/Via_del_Corso, note: "laid out as the first, straight stretch of the Via Flaminia, the road the censor Gaius Flaminius built in 220 BC"}
+    - {from: "1467", until: "1467", source: https://it.wikipedia.org/wiki/Via_del_Corso_(Roma), note: "Pope Paul II straightened its course back to the ancient line in 1467 and moved the Carnival races here"}
+    - {until: "1536", source: https://en.wikipedia.org/wiki/Via_del_Corso, note: "straightened and redeveloped under Paul III by Latino Giovenale Manetti for the visit of Charles V in 1536; the visit's year bounds the end, and no start is given"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Via_del_Corso
   picture: "Rom, die Straße Via del Corso, mittlerer Teil.JPG"
   line: {osm: relation/6890532}
+  maker: {value: Latino Giovenale Manetti, role: builder, source: https://en.wikipedia.org/wiki/Via_del_Corso, note: "who directed the straightening of 1536 as Commissioner of Antiquities; the popes who ordered the works are patrons"}
 kinds:
   squares-and-streets: {type: street}
 sources:
   - https://en.wikipedia.org/wiki/Via_del_Corso
+  - https://it.wikipedia.org/wiki/Via_del_Corso_(Roma)
+unmodelled:
+  - fact: "The straightening of Via del Corso under Paul III is dated only by the visit of Charles V it was made for, in 1536"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Rome's straight main street, about 1.5 km long and 10 m wide, from Piazza del Popolo to Piazza Venezia; its
   northern part is pedestrian. It follows the Via Flaminia of 220 BC, the Via Lata of the ancient city, and is named

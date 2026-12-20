@@ -15,13 +15,19 @@ statements:
   outline: {osm: way/44448525}
   dedicated_to: [Q676485]
   website: https://santaprassede.wordpress.com/
+  construction:
+    - {from: "0780~", until: "", source: https://en.wikipedia.org/wiki/Santa_Prassede, note: "the church in its present place and layout, commissioned by Hadrian I around 780; the Italian page calls this a complete renewal of the titulus Praxedis"}
+    - {from: "0817", until: "0824", source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede, note: "Paschal I's new church in place of the decaying one, begun in 817 by the Italian page; 824, the end of his pontificate (817-824, English page), is a bound"}
+    - {from: "1728", until: "1734", source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede, note: "the presbytery as it is seen today, rebuilt for Cardinal Lodovico Pico della Mirandola"}
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Prassede
   - https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede
+unmodelled:
+  - fact: "Paschal I's rebuilding of Santa Prassede is dated only by its start in 817 and his pontificate, which ended in 824"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
-  Near Santa Maria Maggiore; its entrance on Via di Santa Prassede leads straight into the right aisle. The
-  sources read disagree on its building: the English page gives Hadrian I around 780, the Italian one Paschal I
-  in 817, with Hadrian's work as a renewal of the older titulus. Its construction is left out until that is
-  settled. The 9th-century mosaics of the apse and of the Chapel of San Zenone are its fame.
+  Near Santa Maria Maggiore; its entrance on Via di Santa Prassede leads straight into the right aisle. Its
+  building is written as its phases: Hadrian I's church of about 780, Paschal I's rebuilding from 817 and the
+  presbytery of 1728-1734. The English page makes Hadrian's the church of today, the Italian one Paschal's. The 9th-century mosaics of the apse and of the Chapel of San Zenone are its fame.
