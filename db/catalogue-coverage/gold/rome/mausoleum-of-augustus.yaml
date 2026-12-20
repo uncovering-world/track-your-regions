@@ -5,7 +5,7 @@ ids: {wikidata: Q770847}
 statements:
   name: Mausoleum of Augustus
   alias: [Mausoleo di Augusto, Mausoleum Augusti]
-  shape: area
+  shape: point
   location: {lat: 41.9061, lon: 12.4764}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

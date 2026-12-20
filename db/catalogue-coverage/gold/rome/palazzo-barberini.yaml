@@ -5,7 +5,7 @@ ids: {wikidata: Q1136614}
 statements:
   name: Palazzo Barberini
   alias: [Galleria Nazionale d'Arte Antica, Barberini Palace]
-  shape: area
+  shape: point
   location: {lat: 41.90361, lon: 12.49028}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

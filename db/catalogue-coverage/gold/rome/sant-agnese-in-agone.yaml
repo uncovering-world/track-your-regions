@@ -5,7 +5,7 @@ ids: {wikidata: Q1192577}
 statements:
   name: Sant'Agnese in Agone
   alias: [Sant'Agnese in Piazza Navona]
-  shape: area
+  shape: point
   location: {lat: 41.89877, lon: 12.4726}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

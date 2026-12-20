@@ -5,7 +5,7 @@ ids: {wikidata: Q1329589}
 statements:
   name: Passetto di Borgo
   alias: [Er Coridore di Borgo, Passetto]
-  shape: line
+  shape: point
   location: {lat: 41.90333, lon: 12.46167}
   placed_in:
     - Vatican City

@@ -5,7 +5,7 @@ ids: {wikidata: Q1586946}
 statements:
   name: Santi Giovanni e Paolo al Celio
   alias: [Basilica of Saints John and Paul on the Caelian Hill]
-  shape: area
+  shape: point
   location: {lat: 41.88627, lon: 12.49266}
   placed_in: Italy > Lazio > Rome
   within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Celio_(rione_di_Roma)}

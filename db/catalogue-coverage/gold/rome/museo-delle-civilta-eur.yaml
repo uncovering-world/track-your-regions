@@ -5,7 +5,7 @@ ids: {wikidata: Q55685697}
 statements:
   name: Museo delle Civiltà
   alias: [MuCiv, Museum of Civilisations]
-  shape: area
+  shape: point
   location: {lat: 41.83260, lon: 12.47151}
   placed_in: Italy > Lazio > Rome
   within: {value: eur, source: judgement, note: "in the EUR quarter, in the Palazzo delle Scienze and its neighbours"}

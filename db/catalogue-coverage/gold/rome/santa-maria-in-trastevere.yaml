@@ -5,7 +5,7 @@ ids: {wikidata: Q1137391}
 statements:
   name: Santa Maria in Trastevere
   alias: [Basilica di Santa Maria in Trastevere]
-  shape: area
+  shape: point
   location: {lat: 41.88944, lon: 12.46972}
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: judgement, note: "in the rione Trastevere, after which it is named"}

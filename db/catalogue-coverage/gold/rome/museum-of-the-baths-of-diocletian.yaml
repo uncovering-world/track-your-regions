@@ -5,7 +5,7 @@ ids: {wikidata: Q3330142}
 statements:
   name: Museum of the Baths of Diocletian
   alias: [Museo Nazionale Romano - Terme di Diocleziano]
-  shape: area
+  shape: point
   location: {lat: 41.90387, lon: 12.49871}
   placed_in: Italy > Lazio > Rome
   part_of: {value: museo-nazionale-romano, role: member, source: https://it.wikipedia.org/wiki/Museo_Nazionale_Romano}

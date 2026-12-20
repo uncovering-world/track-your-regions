@@ -4,7 +4,7 @@ expectation: santa-maria-della-vittoria
 ids: {wikidata: Q863593}
 statements:
   name: Santa Maria della Vittoria
-  shape: area
+  shape: point
   location: {lat: 41.90466, lon: 12.49434}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

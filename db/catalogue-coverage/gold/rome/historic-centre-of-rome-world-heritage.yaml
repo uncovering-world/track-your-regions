@@ -5,11 +5,9 @@ ids: {wikidata: Q18448486, whc: "91"}
 statements:
   name: Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura
   alias: [Historic Centre of Rome]
-  shape: area
-  location: {lat: 41.899, lon: 12.47}
+  shape: none
   placed_in: Italy > Lazio > Rome
   picture: "Rome Skyline (8012016319).jpg"
-  outline: {osm: relation/14651598}
 kinds:
   world-heritage:
     type: cultural

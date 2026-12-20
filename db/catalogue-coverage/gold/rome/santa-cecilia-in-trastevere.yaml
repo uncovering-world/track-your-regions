@@ -5,7 +5,7 @@ ids: {wikidata: Q1479873}
 statements:
   name: Santa Cecilia in Trastevere
   alias: [Basilica di Santa Cecilia in Trastevere]
-  shape: area
+  shape: point
   location: {lat: 41.88756, lon: 12.47589}
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: judgement, note: "in the rione Trastevere, after which it is named"}

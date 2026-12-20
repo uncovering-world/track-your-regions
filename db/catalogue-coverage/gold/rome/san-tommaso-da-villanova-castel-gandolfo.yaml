@@ -5,7 +5,7 @@ ids: {wikidata: Q3682906}
 statements:
   name: San Tommaso da Villanova
   alias: [Collegiata di San Tommaso da Villanova, Collegiata di San Tommaso]
-  shape: area
+  shape: point
   location: {lat: 41.74627, lon: 12.65076}
   placed_in: {value: Italy > Lazio > Rome > Castel Gandolfo, source: judgement, note: "the town of Castel Gandolfo, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: castel-gandolfo, source: judgement, note: "in the town of Castel Gandolfo"}

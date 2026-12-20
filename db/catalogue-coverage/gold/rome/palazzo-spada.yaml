@@ -5,7 +5,7 @@ ids: {wikidata: [Q1058475, Q3757699]}
 statements:
   name: Palazzo Spada
   alias: [Galleria Spada]
-  shape: area
+  shape: point
   location: {lat: 41.894028, lon: 12.471806}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

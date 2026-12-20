@@ -5,7 +5,7 @@ ids: {wikidata: Q2462868}
 statements:
   name: Catacombs of Priscilla
   alias: [Catacombe di Priscilla, Catacomb of Priscilla, Coemeterium Priscillae]
-  shape: area
+  shape: point
   location: {lat: 41.9297, lon: 12.5087}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Priscilla"}

@@ -5,7 +5,7 @@ ids: {wikidata: Q1048826}
 statements:
   name: Castello Orsini-Odescalchi
   alias: [Castello di Bracciano, Bracciano Castle]
-  shape: area
+  shape: point
   location: {lat: 42.104368, lon: 12.177765}
   placed_in: {value: Italy > Lazio > Rome > Bracciano, source: judgement, note: "the town of Bracciano, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   construction: {from: "1470", until: "1485"}

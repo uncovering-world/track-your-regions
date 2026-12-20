@@ -5,7 +5,7 @@ ids: {wikidata: Q385910}
 statements:
   name: Basilica of San Clemente
   alias: [San Clemente al Laterano]
-  shape: area
+  shape: point
   location: {lat: 41.8893, lon: 12.49756}
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Clemente_al_Laterano, note: "in the valley between the Esquiline and the Caelian, \"nel rione Monti\""}

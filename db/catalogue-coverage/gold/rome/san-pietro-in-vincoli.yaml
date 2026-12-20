@@ -5,7 +5,7 @@ ids: {wikidata: Q542070}
 statements:
   name: San Pietro in Vincoli
   alias: [Saint Peter in Chains, Basilica Eudoxiana]
-  shape: area
+  shape: point
   location: {lat: 41.89387, lon: 12.49307}
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "\"situato nel rione Monti, sul colle Oppio\""}

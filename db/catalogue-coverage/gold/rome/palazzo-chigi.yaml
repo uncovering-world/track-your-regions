@@ -5,7 +5,7 @@ ids: {wikidata: Q2047548}
 statements:
   name: Palazzo Chigi
   alias: [Chigi Palace]
-  shape: area
+  shape: point
   location: {lat: 41.90123, lon: 12.47977}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

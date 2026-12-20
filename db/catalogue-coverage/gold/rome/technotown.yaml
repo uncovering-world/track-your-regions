@@ -3,7 +3,7 @@ subject: place
 expectation: technotown
 statements:
   name: Technotown
-  shape: area
+  shape: point
   placed_in: Italy > Lazio > Rome
   within: {value: villa-torlonia, source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia, note: "in the Villino Medioevale of Villa Torlonia, Via Lazzaro Spallanzani 1/a"}
   use: {value: creative science hub, from: "2006", source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia}

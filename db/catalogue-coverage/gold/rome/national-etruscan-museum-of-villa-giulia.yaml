@@ -5,7 +5,7 @@ ids: {wikidata: Q15055388}
 statements:
   name: National Etruscan Museum of Villa Giulia
   alias: [Museo Nazionale Etrusco di Villa Giulia, Villa Giulia]
-  shape: area
+  shape: point
   location: {lat: 41.918636, lon: 12.476265}
   placed_in: Italy > Lazio > Rome
   construction: {from: "1551", until: "1553"}

@@ -5,7 +5,7 @@ ids: {wikidata: Q3661799}
 statements:
   name: Casino Nobile of Villa Torlonia
   alias: [Casino Nobile, Musei di Villa Torlonia]
-  shape: area
+  shape: point
   location: {lat: 41.914821, lon: 12.511321}
   placed_in: Italy > Lazio > Rome
   within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia}

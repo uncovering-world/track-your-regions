@@ -5,7 +5,7 @@ ids: {wikidata: Q2729588}
 statements:
   name: Museo Barracco
   alias: [Museo di Scultura Antica Giovanni Barracco, Giovanni Barracco Museum of Ancient Sculpture]
-  shape: area
+  shape: point
   location: {lat: 41.896772, lon: 12.472597}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

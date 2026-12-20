@@ -5,7 +5,7 @@ ids: {wikidata: Q592244}
 statements:
   name: Santa Sabina
   alias: [Basilica of Saint Sabina, Santa Sabina all'Aventino]
-  shape: area
+  shape: point
   location: {lat: 41.88444, lon: 12.47972}
   placed_in: Italy > Lazio > Rome
   within: {value: aventine-hill, source: https://it.wikipedia.org/wiki/Ripa_(rione_di_Roma)}

@@ -5,7 +5,7 @@ ids: {wikidata: [Q2517648, Q3757768]}
 statements:
   name: Galleria Corsini
   alias: [Palazzo Corsini, Galleria Nazionale d'Arte Antica in Palazzo Corsini]
-  shape: area
+  shape: point
   location: {lat: 41.893329, lon: 12.466586}
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: judgement, note: "on Via della Lungara, in the rione Trastevere"}

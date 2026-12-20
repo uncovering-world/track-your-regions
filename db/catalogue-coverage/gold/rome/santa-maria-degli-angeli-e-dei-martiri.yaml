@@ -5,7 +5,7 @@ ids: {wikidata: Q569253}
 statements:
   name: Santa Maria degli Angeli e dei Martiri
   alias: [Basilica of St. Mary of the Angels and of the Martyrs]
-  shape: area
+  shape: point
   location: {lat: 41.90306, lon: 12.49694}
   placed_in: Italy > Lazio > Rome
   within: {value: baths-of-diocletian, source: https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri, note: "built inside the frigidarium and tepidarium of the baths"}

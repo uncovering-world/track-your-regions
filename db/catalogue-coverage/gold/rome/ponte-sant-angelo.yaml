@@ -5,7 +5,7 @@ ids: {wikidata: Q870476}
 statements:
   name: Ponte Sant'Angelo
   alias: [Pons Aelius, Aelian Bridge]
-  shape: line
+  shape: point
   location: {lat: 41.9018, lon: 12.46645}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "it joins the rione Ponte, inside the Aurelian Walls, to Castel Sant'Angelo, which Honorius took into the walls as their fort on the right bank; it is written within the historic centre as the castle is"}

@@ -5,7 +5,7 @@ ids: {wikidata: Q3868150}
 statements:
   name: Museum of the Walls
   alias: [Museo delle Mura, Porta San Sebastiano, Porta Appia]
-  shape: area
+  shape: point
   location: {lat: 41.8734, lon: 12.5014}
   placed_in: Italy > Lazio > Rome
   part_of: {value: aurelian-walls, role: component, source: https://it.wikipedia.org/wiki/Mura_aureliane}

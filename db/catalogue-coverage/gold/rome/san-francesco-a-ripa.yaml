@@ -4,7 +4,7 @@ expectation: san-francesco-a-ripa
 ids: {wikidata: Q571088}
 statements:
   name: San Francesco a Ripa
-  shape: area
+  shape: point
   location: {lat: 41.88517, lon: 12.47315}
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa, note: "the infobox: district Trastevere, at Piazza di S. Francesco d'Assisi 88"}

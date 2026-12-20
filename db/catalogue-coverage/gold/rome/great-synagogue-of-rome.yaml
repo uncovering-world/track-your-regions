@@ -5,7 +5,7 @@ ids: {wikidata: Q1548485}
 statements:
   name: Great Synagogue of Rome
   alias: [Tempio Maggiore di Roma]
-  shape: area
+  shape: point
   location: {lat: 41.89195, lon: 12.47799}
   placed_in: Italy > Lazio > Rome
   part_of: {value: jewish-museum-of-rome, role: feature, source: https://en.wikipedia.org/wiki/Jewish_Museum_of_Rome}

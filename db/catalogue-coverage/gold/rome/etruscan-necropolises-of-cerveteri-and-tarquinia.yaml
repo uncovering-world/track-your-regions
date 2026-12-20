@@ -4,8 +4,7 @@ expectation: etruscan-necropolises-of-cerveteri-and-tarquinia
 ids: {wikidata: Q15602246, whc: "1158"}
 statements:
   name: Etruscan Necropolises of Cerveteri and Tarquinia
-  shape: area
-  location: {lat: 42.00683, lon: 12.10189}
+  shape: none
   placed_in:
     - {value: Italy > Lazio > Rome > Cerveteri, source: judgement, note: "the Banditaccia, north-west of Cerveteri in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
     - {value: Italy > Lazio > Viterbo > Tarquinia, source: judgement, note: "the Monterozzi, at Tarquinia in the province of Viterbo; the path's levels are the annotator's reading of the region tree"}
@@ -26,6 +25,6 @@ notes: |
   Cerveteri and the Monterozzi at Tarquinia, whose tombs echo Etruscan houses and keep wall paintings of daily
   life. Inscribed in July 2004 (Italian page Banditaccia) on criteria (i), (iii) and (iv) (the English list). The
   Banditaccia, within reach, is its component in its own file; the Monterozzi has no survey line and no file
-  yet, and would name the property the same way. The location is the point Wikidata
-  gives the property, referenced to UNESCO's list, near the Banditaccia. The area and buffer zone are UNESCO's page header's (334.25 ha, 4,926.82 ha); its statement of value gives 326.93 ha and 4,932.11 ha. The Banditaccia belongs to the state's Parco archeologico di Cerveteri e Tarquinia (the Italian page's
+  yet, and would name the property the same way. Its shape is none: a site of listed components, met at
+  each, holds no point of its own (ADR-0255 decision 1). The area and buffer zone are UNESCO's page header's (334.25 ha, 4,926.82 ha); its statement of value gives 326.93 ha and 4,932.11 ha. The Banditaccia belongs to the state's Parco archeologico di Cerveteri e Tarquinia (the Italian page's
   link to it), which has no gold file.

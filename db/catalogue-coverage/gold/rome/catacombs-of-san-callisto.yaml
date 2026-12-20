@@ -5,7 +5,7 @@ ids: {wikidata: Q1027069}
 statements:
   name: Catacombs of San Callisto
   alias: [Catacomb of Callixtus, Catacombe di San Callisto]
-  shape: area
+  shape: point
   location: {lat: 41.85893, lon: 12.51081}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of San Callisto"}

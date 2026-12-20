@@ -5,7 +5,7 @@ ids: {wikidata: Q333906}
 statements:
   name: Capitoline Museums
   alias: [Musei Capitolini]
-  shape: area
+  shape: point
   location: {lat: 41.8931, lon: 12.4828}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

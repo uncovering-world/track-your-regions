@@ -5,7 +5,7 @@ ids: {wikidata: Q869513}
 statements:
   name: Santa Maria del Popolo
   alias: [Basilica Parrocchiale Santa Maria del Popolo]
-  shape: area
+  shape: point
   location: {lat: 41.91145, lon: 12.47648}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

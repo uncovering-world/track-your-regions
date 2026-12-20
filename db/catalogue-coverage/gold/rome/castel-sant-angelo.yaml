@@ -5,7 +5,7 @@ ids: {wikidata: Q486382}
 statements:
   name: Castel Sant'Angelo
   alias: [Mausoleum of Hadrian, Mausoleo di Adriano, Museo Nazionale di Castel Sant'Angelo]
-  shape: area
+  shape: point
   location: {lat: 41.9031, lon: 12.4663}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the centre's page lists it among the sights of the rione Borgo, one of the centre's 22 rioni"}

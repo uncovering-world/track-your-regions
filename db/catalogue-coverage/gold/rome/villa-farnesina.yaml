@@ -5,7 +5,7 @@ ids: {wikidata: Q1126723}
 statements:
   name: Villa Farnesina
   alias: [Villa Chigi]
-  shape: area
+  shape: point
   location: {lat: 41.893611, lon: 12.4675}
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: judgement, note: "on Via della Lungara, in the rione Trastevere"}

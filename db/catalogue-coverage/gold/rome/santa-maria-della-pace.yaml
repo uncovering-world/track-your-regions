@@ -4,7 +4,7 @@ expectation: santa-maria-della-pace-and-the-chiostro-del-bramante
 ids: {wikidata: Q1514683}
 statements:
   name: Santa Maria della Pace
-  shape: area
+  shape: point
   location: {lat: 41.89974, lon: 12.47149}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

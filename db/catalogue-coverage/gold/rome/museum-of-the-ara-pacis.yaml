@@ -5,7 +5,7 @@ ids: {wikidata: Q3867996}
 statements:
   name: Museum of the Ara Pacis
   alias: [Museo dell'Ara Pacis]
-  shape: area
+  shape: point
   location: {value: {lat: 41.90614, lon: 12.47546}, source: https://www.openstreetmap.org/way/201293294, note: "the centre OpenStreetMap gives its way 201293294, Meier's pavilion; the earlier point lay on the Lungotevere in Augusta, about 150 m north"}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

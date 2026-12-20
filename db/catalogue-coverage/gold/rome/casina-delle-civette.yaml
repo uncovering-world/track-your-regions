@@ -5,7 +5,7 @@ ids: {wikidata: Q3867590}
 statements:
   name: Casina delle Civette
   alias: [Museo della Casina delle Civette]
-  shape: area
+  shape: point
   location: {lat: 41.914242, lon: 12.513031}
   placed_in: Italy > Lazio > Rome
   within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette}

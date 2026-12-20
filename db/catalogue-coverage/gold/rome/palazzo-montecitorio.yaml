@@ -5,7 +5,7 @@ ids: {wikidata: Q781417}
 statements:
   name: Palazzo Montecitorio
   alias: [Montecitorio]
-  shape: area
+  shape: point
   location: {lat: 41.90106, lon: 12.47865}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

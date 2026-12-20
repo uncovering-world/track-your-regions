@@ -5,7 +5,7 @@ ids: {wikidata: Q3663182}
 statements:
   name: Catacombs of Sant'Agnese
   alias: [Catacombe di Sant'Agnese, Catacomb of Saint Agnes]
-  shape: area
+  shape: point
   location: {lat: 41.92278, lon: 12.51861}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Sant'Agnese"}
