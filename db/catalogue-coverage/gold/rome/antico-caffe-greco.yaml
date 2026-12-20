@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: antico-caffe-greco
+ids: {wikidata: Q575012}
+statements:
+  name: Antico Caffè Greco
+  alias: [Caffè Greco]
+  shape: point
+  location: {lat: 41.905558, lon: 12.481436}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  use: {value: café, from: "1760", source: https://en.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco}
+  closure: {from: "2025-10-08", source: https://en.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco}
+  access: open
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://en.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco
+  - https://it.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco
+notes: |
+  Rome's oldest coffeehouse, opened in 1760 at Via Condotti 86 by Nicola della Maddalena of the Greek community; its
+  nine rooms keep over three hundred works and mementoes left by the artists and writers who sat there, Goethe,
+  Stendhal, Keats, Byron, Liszt and Gogol among them. The building's owner, the Israelite Hospital of Rome, won its
+  case to end the lease, and the café closed on 8 October 2025. The English page calls the closure permanent; the
+  Italian page calls it temporary, reports a possible reopening in May 2026 and has it still closed at the end of
+  October 2026. Its access is open, as a café's is to anyone who walks in; the closure, written open-ended, says it
+  cannot be visited while it lasts.

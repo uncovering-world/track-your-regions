@@ -74,3 +74,18 @@
 - fact: "The Roman College was founded by Ignatius of Loyola on 18 February 1551 and taught in rented houses before its building on Piazza del Collegio Romano was built in 1582-1584"
   subject: rome/collegio-romano
   missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Giolitti was founded in 1890 by Giuseppe and Bernardina Giolitti, whose first creamery was in Salita del Grillo; the parlour a traveller visits is in Via degli Uffici del Vicario"
+  subject: rome/giolitti
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Babington's was founded in 1893 by Isabel Cargill and Anna Maria Babington in Via dei Due Macelli and moved later to Piazza di Spagna 23"
+  subject: rome/babington-s-tea-rooms
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Fassi business began in 1880 as Giacomo Fassi's ice and beer shop in Via delle Quattro Fontane, moved to Piazza Navona in 1907 and Via Piave in 1910, and reached Via Principe Eugenio 65 in May 1928 (other sources say 1924 or the early 1930s)"
+  subject: rome/palazzo-del-freddo-giovanni-fassi
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Testaccio market, the rione's historic municipal market, stood in Piazza Testaccio until 2012, when it moved to its new building in Via Galvani"
+  subject: rome/testaccio-market
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Porta Portese market is held every Sunday morning"
+  subject: rome/porta-portese-flea-market
+  missing: "a weekly recurrence; season holds windows of the year only"

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pizzeria-da-remo
+ids: {osm: way/303538545}
+statements:
+  name: Pizzeria Da Remo
+  alias: [Da Remo]
+  shape: point
+  location: {value: {lat: 41.8809267, lon: 12.4753482}, source: https://www.openstreetmap.org/way/303538545}
+  placed_in: Italy > Lazio > Rome
+  within: {value: testaccio, source: https://www.timeout.com/rome/restaurants/pizzeria-da-remo, note: "a Testaccio institution, on Piazza di Santa Maria Liberatrice"}
+  access: open
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://www.timeout.com/rome/restaurants/pizzeria-da-remo
+  - https://www.openstreetmap.org/way/303538545
+notes: |
+  The pizzeria at Piazza di Santa Maria Liberatrice 44, "a Testaccio institution" still more popular with locals
+  than travellers. No page read gives its founding year, so no use is dated; Gambero Rosso's page on its history
+  refused the reader. No Wikidata item was found.

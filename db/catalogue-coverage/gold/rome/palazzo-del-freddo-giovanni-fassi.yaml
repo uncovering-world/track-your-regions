@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-del-freddo-giovanni-fassi
+ids: {wikidata: Q3891280, osm: node/256592934}
+statements:
+  name: Palazzo del Freddo Giovanni Fassi
+  alias: [Gelateria Fassi, Fassi]
+  shape: point
+  location: {value: {lat: 41.8936287, lon: 12.5080247}, source: https://www.openstreetmap.org/node/256592934, note: "the node of Gelateria Fassi at Via Principe Eugenio 65; the Wikipedia page gives no coordinate"}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "in the rione Esquilino (OpenStreetMap's address), one of the 22 rioni inside the Aurelian Walls that make up the historic centre (it.wikipedia Centro storico di Roma)"}
+  access: open
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://it.wikipedia.org/wiki/Palazzo_del_Freddo_Giovanni_Fassi
+  - https://www.openstreetmap.org/node/256592934
+unmodelled:
+  - fact: "The Fassi business began in 1880 as Giacomo Fassi's ice and beer shop in Via delle Quattro Fontane, moved to Piazza Navona in 1907 and Via Piave in 1910, and reached Via Principe Eugenio 65 in May 1928 (other sources say 1924 or the early 1930s)"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  One of the oldest ice-cream parlours in Italy, at Via Principe Eugenio 65 in the Esquilino. Giacomo Fassi
+  opened an ice, beer and grattachecca shop in Via delle Quattro Fontane in 1880 (the page's lead names his son
+  Giovanni as the founder); Giovanni moved it to Piazza Navona in 1907, Via Piave in 1910 and here in May 1928 by
+  the page, other sources giving 1924 or the early 1930s, so no use is dated. Sold in 2014 to the Korean Haitai
+  Confectionery and Foods; besides the ice cream, it shows visitors the old machinery of its workshop.
