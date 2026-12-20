@@ -25,7 +25,7 @@ const gate = (over: Partial<LifetimeGate> = {}): LifetimeGate =>
 const decide = (stored: Parameters<typeof decideLifetime>[0], place: RecordPeriods, over: LifetimeGate, today?: Parameters<typeof decideLifetime>[3]) =>
   decideLifetime(stored, { place }, over, today);
 /** The lists asked, as the place's own. */
-const askedList = (...says: ('stood' | 'used')[]) => says.map((one) => ({ says: one, ofMembership: false }));
+const askedList = (...says: ('stood' | 'used' | 'secular')[]) => says.map((one) => ({ says: one, ofMembership: false }));
 
 const CURATOR = 11;
 const BLOWN_UP = on(1931, { month: 12, day: 5, property: 'P576' });
@@ -650,13 +650,13 @@ describe('the gate reads a place\'s standing by the role each kind offers it in 
 });
 
 describe('a named use the run reads (#3133, ADR-0217 decisions 2 and 3)', () => {
-  // Hagia Sophia, begun in 537: not in worship as a museum from 1935 until 2020 and a mosque since 10 July 2020, read from its classes.
+  // Hagia Sophia, begun in 537: a mosque from 1453 until 1931 and since 10 July 2020, read from its classes.
   const BEGUN = [open(on(537))];
-  const MUSEUM: SourcedPeriod = { ...until(on(1935, { property: 'P31' }), on(2020, { property: 'P31' })), what: 'not-in-worship', useClass: 'Q33506' };
+  const OTTOMAN: SourcedPeriod = { ...until(on(1453, { property: 'P31' }), on(1931, { property: 'P31' })), what: 'mosque', useClass: 'Q32815' };
   const MOSQUE: SourcedPeriod = { ...open(on(2020, { month: 7, day: 10, property: 'P31' })), what: 'mosque', useClass: 'Q32815' };
-  const NAMED = [MUSEUM, MOSQUE];
+  const NAMED = [OTTOMAN, MOSQUE];
 
-  it('never writes Hagia Sophia\'s museum and mosque, and asks them on a place readers see', () => {
+  it('never writes Hagia Sophia\'s mosques, and asks them on a place readers see', () => {
     const decision = decide({}, { stood: BEGUN, used: NAMED }, gate());
     expect(decision.write).toEqual({ stood: BEGUN });
     expect(decision.asked).toEqual(askedList('used'));
@@ -676,7 +676,7 @@ describe('a named use the run reads (#3133, ADR-0217 decisions 2 and 3)', () => 
   });
 
   it('writes the end of a use no source names through the gate as before, and asks the named ones beside it', () => {
-    const view = { used: [...IN_USE, MUSEUM] };
+    const view = { used: [...IN_USE, OTTOMAN] };
     const seen = decide({}, view, gate());
     expect(seen.write).toEqual({ used: IN_USE });
     expect(seen.changes).toMatchObject([{ field: 'used', old: null, new: IN_USE, passedTheGate: 'first-date' }]);
@@ -689,14 +689,56 @@ describe('a named use the run reads (#3133, ADR-0217 decisions 2 and 3)', () => 
   });
 
   it('asks nothing once the place\'s uses are a curator\'s, and writes over none of them', () => {
-    for (const curators of [held([MUSEUM], CURATOR, 7), held([MUSEUM, MOSQUE], 5, 7)]) {
+    for (const curators of [held([OTTOMAN], CURATOR, 7), held([OTTOMAN, MOSQUE], 5, 7)]) {
       expect(decide({ used: curators }, { used: NAMED }, gate())).toEqual({ write: {}, asked: [], changes: [] });
       expect(decide({ used: curators }, { used: NAMED }, gate({ gated: false }))).toEqual({ write: {}, asked: [], changes: [] });
     }
   });
 
   it('reads two uses of other classes as two lists, whatever their years', () => {
-    expect(sameList([MUSEUM], [{ ...MUSEUM, useClass: 'Q32815' }])).toBe(false);
-    expect(sameList([MUSEUM], [{ ...MUSEUM }])).toBe(true);
+    expect(sameList([OTTOMAN], [{ ...OTTOMAN, useClass: 'Q33506' }])).toBe(false);
+    expect(sameList([OTTOMAN], [{ ...OTTOMAN }])).toBe(true);
+  });
+});
+
+describe('the spans not in worship a run reads (#3254, ADR-0274 decision 3)', () => {
+  // The Old Synagogue in Kraków, a museum since 1958 by its class; I Gesuiti in Venice, a hospital since 1154 by a use statement.
+  const BUILT = [open(on(1407))];
+  const MUSEUM = [open(on(1958, { property: 'P31' }))];
+  const HOSPITAL = [open(on(1154, { property: 'P366' }))];
+  const view = (secular: SourcedPeriod[], asked?: SourcedPeriod[]) => ({ place: { stood: BUILT, secular }, ...(asked ? { secularAsked: asked } : {}) });
+
+  it('sets a span a dated class states as a fill, under any source, and asks nothing', () => {
+    const decision = decideLifetime({ stood: held(BUILT) }, view(MUSEUM), gate());
+    expect(decision.write).toEqual({ secular: MUSEUM });
+    expect(decision.changes).toMatchObject([{ field: 'secular', old: null, new: MUSEUM, passedTheGate: 'first-date' }]);
+    expect(decision.asked).toEqual([]);
+  });
+
+  it('asks a span a use statement alone states on a place readers see, whatever the source, and sets none', () => {
+    for (const over of [{}, { gated: false }]) {
+      const decision = decideLifetime({ stood: held(BUILT) }, view([], HOSPITAL), gate(over));
+      expect(decision.write).toEqual({});
+      expect(decision.asked).toEqual(askedList('secular'));
+    }
+    // On a place no reader sees, it waits on the record.
+    expect(decideLifetime({ stood: held(BUILT) }, view([], HOSPITAL), gate({ held: false })).asked).toEqual([]);
+  });
+
+  it('sets what a class states and asks the rest, and asks nothing the place holds already', () => {
+    const both = [...MUSEUM.map((span) => ({ ...span, ended: true, until: on(1970, { property: 'P31' }) })), ...HOSPITAL.map((span) => ({ ...span, from: on(1990, { property: 'P366' }) }))];
+    const decision = decideLifetime({ stood: held(BUILT) }, view([both[0]], both), gate());
+    expect(decision.write).toEqual({ secular: [both[0]] });
+    expect(decision.asked).toEqual(askedList('secular'));
+    expect(decideLifetime({ stood: held(BUILT), secular: held(both, 5, 7) }, view([both[0]], both), gate()).asked).toEqual([]);
+  });
+
+  it('keeps a curator\'s empty list against a run that reads a span again, asking once, as for a ruin', () => {
+    const curators = { stood: held(BUILT), secular: held([], CURATOR, 7) };
+    const decision = decideLifetime(curators, view(MUSEUM), gate());
+    expect(decision.write).toEqual({});
+    expect(decision.asked).toEqual(askedList('secular'));
+    // A span the curator ended stays theirs, and a run that reads it open asks no more than a curator's list in force.
+    expect(decideLifetime({ ...curators, secular: held(MUSEUM, CURATOR, 7) }, view(MUSEUM), gate())).toEqual({ write: {}, asked: [], changes: [] });
   });
 });

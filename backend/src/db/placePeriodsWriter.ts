@@ -96,7 +96,7 @@ export interface SourcedPeriod {
   what: string | null;
   /**
    * The Wikidata class a named use was read from (#3133, `places/uses.ts`):
-   * Hagia Sophia's museum (`Q33506`), not in worship from 1935 until 2020. On
+   * Hagia Sophia's mosque (`Q32815`), from 1453 until 1931. On
    * a named use only; absent elsewhere, and on a use a curator named by hand.
    */
   useClass?: string | null;

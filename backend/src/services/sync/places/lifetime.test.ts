@@ -11,7 +11,6 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
-import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
 
 const claimsOf = vi.hoisted(() => new Map<string, Record<string, unknown>>());
 vi.mock('../subset/entities.js', () => ({
@@ -23,6 +22,7 @@ vi.mock('../subset/entities.js', () => ({
 import { eventWordOf, standingFactsOf, subsetStandingFacts } from '../subset/standing.js';
 import { buildingEnd, siteEnd, structureEnd, venueEnd, workEnd, type EndReading, type EndRule, type StandingFacts } from './gone.js';
 import { endsSinceItBegan, lifetimeOf, readLifetimes } from './lifetime.js';
+import type { UsesRead } from './uses.js';
 
 const JULIAN = 'http://www.wikidata.org/entity/Q1985786';
 
@@ -822,18 +822,18 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
 
 describe('a place\'s named uses beside its lifetime (#3133)', () => {
   // Places of worship's reading: a mosque is a mosque, and a museum is no class of worship.
-  const READ = {
+  const READ: UsesRead = {
     leftAlone: new Set<string>(), remains: new Set<string>(), kind: { types: new Map([['Q32815', 'mosque']]), worship: new Set(['Q32815']) },
   };
-  const NOT = NOT_IN_WORSHIP;
   const factsOf = (claims: Record<string, unknown[]>) => standingFactsOf(claims as Record<string, CompactStatement[]>);
   const year = (y: number) => ({ time: `+${y}-00-00T00:00:00Z`, precision: 9 });
   const dated = (id: string, cls: string, from: number, to: number | null) =>
     ({ id, value: cls, qualifiers: { P580: [year(from)], ...(to !== null ? { P582: [year(to)] } : {}) } });
-  const withUses = (
+  const viewOf = (
     claims: Record<string, unknown[]>, uses: { read: typeof READ; inRuins: boolean; type?: string } | null = { read: READ, inRuins: false },
   ) =>
-    lifetimeOf(factsOf(claims), null, TODAY, null, false, false, null, uses).place;
+    lifetimeOf(factsOf(claims), null, TODAY, null, false, false, null, uses);
+  const withUses = (...args: Parameters<typeof viewOf>) => viewOf(...args).place;
   /** Each use as what it says, its class, the year it began and the year it ended, `open` where it holds. */
   const brief = (used: readonly { what: string | null; useClass?: string | null; from: { year: number } | null; ended: boolean; until: { year: number } | null }[] | undefined) =>
     (used ?? []).map((one) => [one.what, one.useClass ?? null, one.from?.year ?? null, one.ended ? (one.until?.year ?? 'unknown') : 'open']);
@@ -844,12 +844,33 @@ describe('a place\'s named uses beside its lifetime (#3133)', () => {
     P31: [dated('Q12506$a', 'Q32815', 1453, 1931), dated('Q12506$b', 'Q33506', 1935, 2020), dated('Q12506$c', 'Q32815', 2020, null)],
   };
 
-  it('reports Hagia Sophia\'s uses on its record, each with its class, beside its standing since 537', () => {
-    const place = withUses(HAGIA_SOPHIA, { read: READ, inRuins: false, type: 'mosque' });
-    expect(place.stood).toEqual([open(on(537, { property: 'P571', statement: 'Q12506$f0' }))]);
-    expect(brief(place.used)).toEqual([
-      ['mosque', 'Q32815', 1453, 1931], [NOT, 'Q33506', 1935, 2020], ['mosque', 'Q32815', 2020, 'open'],
-    ]);
+  it('reports Hagia Sophia\'s uses on its record, each with its class, and its years not in worship as a condition it sets (#3254)', () => {
+    const view = viewOf(HAGIA_SOPHIA, { read: READ, inRuins: false, type: 'mosque' });
+    expect(view.place.stood).toEqual([open(on(537, { property: 'P571', statement: 'Q12506$f0' }))]);
+    expect(brief(view.place.used)).toEqual([['mosque', 'Q32815', 1453, 1931], ['mosque', 'Q32815', 2020, 'open']]);
+    // A dated class states the museum: the span is set, a period with no words, cited by the class's statement.
+    expect(view.place.secular).toEqual([{
+      from: on(1935, { property: 'P31', statement: 'Q12506$b' }), ended: true, until: on(2020, { property: 'P31', statement: 'Q12506$b' }),
+      ending: null, what: null,
+    }]);
+    expect(view.secularAsked).toBeUndefined();
+  });
+
+  it('asks a span a use statement alone states, and sets meanwhile only what a dated class does (#3254)', () => {
+    // I Gesuiti in Venice: a working church its item states a hospital since 1154, by a use statement.
+    const gesuiti = viewOf({ P366: [dated('Q46592$h', 'Q16917', 1154, null)] });
+    expect(gesuiti.place.secular).toEqual([]);
+    expect(brief(gesuiti.secularAsked)).toEqual([[null, null, 1154, 'open']]);
+    // A museum stated by a class and by a use statement alike is the class's, and set.
+    const both = viewOf({ P31: [dated('Q1$a', 'Q33506', 1958, null)], P366: [dated('Q1$b', 'Q33506', 1958, null)] });
+    expect(brief(both.place.secular)).toEqual([[null, null, 1958, 'open']]);
+    expect(both.secularAsked).toBeUndefined();
+  });
+
+  it('reads no span where the kind reads no worship, and none read is a reading on Places of worship', () => {
+    const bridges: UsesRead = { ...READ, kind: { types: new Map(), worship: null } };
+    expect(withUses(HAGIA_SOPHIA, { read: bridges, inRuins: false }).secular).toBeUndefined();
+    expect(withUses({ P31: [dated('Q1$a', 'Q32815', 1950, null)] }).secular).toEqual([]);
   });
 
   it('reports no use where every one is the type the run files the place under', () => {
@@ -867,10 +888,11 @@ describe('a place\'s named uses beside its lifetime (#3133)', () => {
     const place = withUses({
       P571: [{ id: 'Q1$1', value: year(1417) }], P576: [{ id: 'Q1$2', value: year(1420) }], P31: [dated('Q1$3', 'Q33506', 1950, null)],
     });
-    expect(brief(place.used)).toEqual([[null, null, null, 1420], [NOT, 'Q33506', 1950, 'open']]);
+    expect(brief(place.used)).toEqual([[null, null, null, 1420]]);
+    expect(brief(place.secular)).toEqual([[null, null, 1950, 'open']]);
   });
 
-  it('keeps a use since a century beside one since 1950: the order the list is held in is the one the rule asks', () => {
+  it('keeps a span since a century beside a use from 1950, each in its own list', () => {
     // A museum since the century of 2000 (first possible year 1901) and a mosque from 1950 until 1980.
     const place = withUses({
       P571: [{ id: 'Q1$1', value: year(1417) }],
@@ -879,7 +901,8 @@ describe('a place\'s named uses beside its lifetime (#3133)', () => {
         dated('Q1$4', 'Q32815', 1950, 1980),
       ],
     });
-    expect(brief(place.used)).toEqual([['mosque', 'Q32815', 1950, 1980], [NOT, 'Q33506', 2000, 'open']]);
+    expect(brief(place.used)).toEqual([['mosque', 'Q32815', 1950, 1980]]);
+    expect(place.secular?.map((span) => span.from?.span)).toEqual(['century']);
   });
 
   it('leaves out a use stated to end before it begins, and keeps the place\'s other uses and the rest of it as read', () => {
