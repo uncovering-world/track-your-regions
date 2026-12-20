@@ -4344,6 +4344,25 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   own `P276` under the same end-time rule, per statement, through the shared kit's `standing`
   (#812) — which keeps the best rank only, where a work's statements keep every rank for the
   placement to weigh
+- **A preferred location says which of the chosen venues the work is in** (#3168,
+  `inThePreferredRoom` in `placement.ts`). Once those steps have chosen, a standing location at
+  preferred rank whose own coordinate lies within the container radius (250 m,
+  `CONTAINER_RADIUS_M`) of some of the chosen venues narrows the choice to them
+  (`standsWithin`, `makeResolver` in `venueGraph.ts`). Editors mark the room a work hangs in
+  preferred, and a room is no venue, or its `P361` leads elsewhere: *The Night Watch* is located
+  in the Nightwatch hall, whose `P361` names museum-digital, a virtual museum, and *The Windmill
+  at Wijk bij Duurstede* in the Gallery of Honour, which resolves to nothing. Both are owned by
+  the Amsterdam Museum and lent to the Rijksmuseum, and the other statements placed each at both
+  museums until the rooms' ground decided for the Rijksmuseum. It narrows and never adds: a room
+  that stands inside none of the chosen venues, has no coordinate or is ranked normal changes
+  nothing, so a pair two galleries show in turn (Titian's *Diana and Actaeon*), a print in many
+  museums and separate versions keep every venue. A statement that applies to a part of the work
+  (`pq:P518`, `RawStatement.forAPart`, read by both doors) keeps its venue: the Barbadori
+  Altarpiece hangs in the Louvre's Salon Carré and its predella stays at the Uffizi. Measured on
+  the subset on 2026-12-20 over the 4,447 items with a preferred location and another venue
+  statement, the rule moves seven, each to the museum the preferred location stands in: of the
+  catalogue's linked works only *The Night Watch* and *The Windmill*, whose Amsterdam Museum links
+  the next Art Museums run ends as any departure (ADR-0044, ADR-0217 decision 4)
 - **A work nobody can see is placed nowhere** (#868): it admits no museum, is linked as no
   museum's treasure, and its existing link is marked like any other departure (ADR-0044). Two
   readings, both in the shared collector (`worksCollector.ts`) so Places of worship gets them
