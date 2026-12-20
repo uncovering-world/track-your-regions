@@ -329,8 +329,8 @@ const USES_OTHER_KIND = 'That use is none of those offered beside these uses. Re
 
 /**
  * Whether a use the curator adds is none the card's menu offers beside the
- * uses it shows (`addableUses`): Places of worship's types and not in worship
- * beside Hagia Sophia's mosque, never a bridge, whichever membership asks.
+ * uses it shows (`addableUses`): Places of worship's types beside Hagia
+ * Sophia's mosque, never a bridge, whichever membership asks.
  */
 function addedOfAnotherKind(shown: readonly SourcedPeriod[], added: readonly { what: string }[]): boolean {
   const offered = new Set(addableUses(shown.map((use) => use.what)).map((entry) => entry.value));

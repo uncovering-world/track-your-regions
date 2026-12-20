@@ -1,16 +1,16 @@
 /**
  * The question a place's uses ask (#3133, ADR-0217 decision 2, mock B): what
  * the source says the place was, one row per use, each a question of its own,
- * in the words of the kind's types and, on a place of worship, its spans not
- * in worship. Hagia Sophia's item reads a mosque from 1453 until 1931, not in
- * worship from 1935 until 2020, and a mosque since 2020. The curator says yes
- * or no to each, may add a use the source does not name (a church from 537
- * until 1453), one of the kind's types or a span not in worship, picks how
+ * in the words of the kind's types. Hagia Sophia's item reads a mosque from
+ * 1453 until 1931 and a mosque since 2020. The curator says yes or no to
+ * each, may add a use the source does not name (a church from 537 until
+ * 1453), one of the kind's types, picks how
  * they know, and one button records it, saying how many uses it keeps:
  * "Save: 4 uses". The uses the place holds already are rows too, answered yes
  * until the curator says no, so the answer drops none the curator did not
  * see: the Registan's end of use of 1420, which another source read, stays
- * beside the span this one names. Readers see none of the source's uses until
+ * beside the mosque this one names. A span not in worship is a condition, set
+ * in the Dates section (#3254). Readers see none of the source's uses until
  * then, and no list moves on the answer: a use names no kind.
  */
 
@@ -41,13 +41,13 @@ type Refuse = (typeof PERIOD_REFUSE_REASON_CODES)[number];
 /** How a curator knows a place's uses, a yes or a no alike: every one is in both lists the server holds the answer to. */
 const USE_REASONS = ['place-history', 'official-notice', 'own-website', 'other'] as const satisfies readonly (Confirm & Refuse)[];
 
-/** What a use may say: a type of a kind's vocabulary, or a span not in worship (the body's closed list). */
+/** What a use may say: a type of a kind's vocabulary (the body's closed list). */
 type UseValue = NonNullable<HeldPeriodAnswerBody['uses']>['added'][number]['what'];
 
 /** A use the curator adds, with its days: null where its start is not known, or where it still holds. */
 interface AddedUse { what: UseValue; from: PickedDay | null; until: PickedDay | null }
 
-/** A use as its row opens with it: "A mosque", "Not in worship", or "In use" where its source names none. */
+/** A use as its row opens with it: "A mosque", or "In use" where its source names none. */
 const rowWords = (what: string | null | undefined): string => (what ? wordsOfUse(what) ?? what : 'In use');
 
 /**
@@ -97,7 +97,7 @@ function keptWords(count: number): string {
   return count === 1 ? '1 use' : `${count} uses`;
 }
 
-/** The fields of a use the curator adds: one of the kind's types or not in worship, from when and until when, and the one button that adds it. */
+/** The fields of a use the curator adds: one of the kind's types, from when and until when, and the one button that adds it. */
 function AddUse({ options, onAdd, onCancel }: {
   options: readonly { value: UseValue; label: string }[]; onAdd: (use: AddedUse) => void; onCancel: () => void;
 }) {

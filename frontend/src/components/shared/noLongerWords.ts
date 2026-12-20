@@ -11,7 +11,7 @@
 
 import { readsAbout } from '@tyr/shared/dateWords';
 import { periodOf, startOrder, type PlaceEnding } from '@tyr/shared/lifetime';
-import { NOT_IN_WORSHIP, typeLabelOf } from '@tyr/shared/placeTypes';
+import { typeLabelOf } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, RuinMark, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
@@ -78,11 +78,10 @@ export function ruinSentence(ruin: Period): string {
 
 /**
  * A named use as a sentence or a row opens with it (#3133): its type in the
- * kind's word, "A mosque", "A clock tower", or "Not in worship"; null for a
- * value no kind declares, which is never shown.
+ * kind's word, "A mosque", "A clock tower"; null for a value no kind
+ * declares, which is never shown.
  */
 export function wordsOfUse(what: string): string | null {
-  if (what === NOT_IN_WORSHIP) return 'Not in worship';
   const label = typeLabelOf(what);
   if (label === null) return null;
   const words = withArticle(label.toLowerCase());
@@ -160,8 +159,7 @@ export interface DatesPart { text: string; inForce?: boolean }
  */
 function partsOfUses(used: readonly Use[], secular: readonly Period[], year: number | null): DatesPart[] {
   const today = readDays(null);
-  // A span the place's condition holds is read from it alone: a use that still says not in worship would repeat it.
-  const uses = used.filter((use) => use.what !== null && !(secular.length > 0 && use.what === NOT_IN_WORSHIP))
+  const uses = used.filter((use) => use.what !== null)
     .flatMap((use) => {
       const words = wordsOfUse(use.what as string);
       return words === null ? [] : [{ use: use as Dated, words }];

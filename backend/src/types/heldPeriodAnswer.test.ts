@@ -52,13 +52,15 @@ describe('heldPeriodAnswerBodySchema with uses (#3133)', () => {
     // A no to every use is the no, which marks the list refused: an empty yes would leave it to be asked again.
     expect(parse({ uses: { current: [], confirmed: [], added: [] } }).success).toBe(false);
     // A no to a use the place holds is a yes that takes it off, though nothing is kept.
-    expect(parse({ uses: { current: [{ use: 'not-in-worship|ended|1935...|2020...', keep: false }], confirmed: [], added: [] } }).success).toBe(true);
+    expect(parse({ uses: { current: [{ use: 'mosque|ended|1453...|1931...', keep: false }], confirmed: [], added: [] } }).success).toBe(true);
     // An answer by place in the list alone is refused: it would hold against another list as long.
     expect(parse({ uses: { current: [false], confirmed: [], added: [] } }).success).toBe(false);
     // A card that does not answer the place's own uses is refused: none is dropped unseen.
     expect(parse({ uses: { confirmed: [0], added: [] } }).success).toBe(false);
     // An added use that still holds, and one whose start is not known.
-    expect(parse({ uses: { current: [], confirmed: [], added: [{ what: 'not-in-worship', from: null, until: null }] } }).success).toBe(true);
+    expect(parse({ uses: { current: [], confirmed: [], added: [{ what: 'mosque', from: null, until: null }] } }).success).toBe(true);
+    // A span not in worship is a condition, never a use (#3254).
+    expect(parse({ uses: { current: [], confirmed: [], added: [{ what: 'not-in-worship', from: null, until: null }] } }).success).toBe(false);
   });
 
   it('may be left out of a yes to a use list: one that names no use is answered as dates, and the server tells which', () => {

@@ -4367,7 +4367,7 @@ export type PlaceTimeUsedItem = {
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeUsedItemEnding;
   /**
-     * What the place was used as: a type of a kind it is in (`mosque`, `@tyr/shared/placeTypes`), or `not-in-worship`. Null on the end of a use no source names.
+     * What the place was used as: a type of a kind it is in (`mosque`, `@tyr/shared/placeTypes`). Null on the end of a use no source names.
      * @nullable
      */
   what: string | null;
@@ -4544,7 +4544,7 @@ export interface PlaceTime {
   stood: PlaceTimeStoodItem[];
   /** The sites it stood at before today's, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010. */
   sited: PlaceTimeSitedItem[];
-  /** What it was used as and when, in time order (#3133): Hagia Sophia a museum from 1935 until 2020; Göbekli Tepe in use until about 7000 BC. */
+  /** What it was used as and when, in time order (#3133): Hagia Sophia a mosque from 1453 until 1931 and since 2020; Göbekli Tepe in use until about 7000 BC. */
   used: PlaceTimeUsedItem[];
   /** When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known. */
   founded: PlaceTimeFounded;
@@ -7517,7 +7517,7 @@ export interface Period {
   ending: PeriodEnding;
   /** On a past position (#2893): where the place stood in it. */
   at?: PastSite;
-  /** On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`) or `not-in-worship`. */
+  /** On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`). */
   what?: string;
   /**
      * On a named use (#3133): the Wikidata class it was read from (`Q33506`); null on a use a curator named by hand.
@@ -13297,7 +13297,7 @@ export type HeldPeriodAnswerBodyUsesCurrentItem = {
 };
 
 /**
- * What the place was used as: a type of the kind's vocabulary, `church`, or `not-in-worship`.
+ * What the place was used as: a type of the kind's vocabulary, `church`.
  */
 export type HeldPeriodAnswerBodyUsesAddedItemWhat = typeof HeldPeriodAnswerBodyUsesAddedItemWhat[keyof typeof HeldPeriodAnswerBodyUsesAddedItemWhat];
 
@@ -13356,7 +13356,6 @@ export const HeldPeriodAnswerBodyUsesAddedItemWhat = {
   'botanical-garden': 'botanical-garden',
   garden: 'garden',
   park: 'park',
-  'not-in-worship': 'not-in-worship',
 } as const;
 
 /**
@@ -13386,7 +13385,7 @@ export type HeldPeriodAnswerBodyUsesAddedItemUntil = {
 } | null;
 
 export type HeldPeriodAnswerBodyUsesAddedItem = {
-  /** What the place was used as: a type of the kind's vocabulary, `church`, or `not-in-worship`. */
+  /** What the place was used as: a type of the kind's vocabulary, `church`. */
   what: HeldPeriodAnswerBodyUsesAddedItemWhat;
   /** When it began; null where not known. */
   from: HeldPeriodAnswerBodyUsesAddedItemFrom;

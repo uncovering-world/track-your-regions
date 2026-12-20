@@ -446,23 +446,20 @@ describe('a list of uses (#3133)', () => {
       .toEqual(['a', 'b']);
   });
 
-  /** A span not in worship (`NOT_IN_WORSHIP`, `@tyr/shared/placeTypes`). */
-  const NOT = 'not-in-worship';
-
   it('names a use by what it says, whether it ended, and its days as stated, whichever class it was read from', () => {
-    const span = use(NOT, date(1935), date(2020), 'Q33506');
-    // A warehouse and a museum of the same years are one span not in worship; a curator's mosque is the run's.
-    expect(keyOfUse(span)).toBe(keyOfUse({ ...span, useClass: 'Q181623' }));
+    const span = use('mosque', date(1453), date(1931), 'Q32815');
+    // A mosque of the same years read from another class is one mosque; a curator's mosque is the run's.
+    expect(keyOfUse(span)).toBe(keyOfUse({ ...span, useClass: 'Q2977' }));
     expect(keyOfUse(use('mosque', date(2020), null, 'Q32815'))).toBe(keyOfUse(use('mosque', date(2020), null)));
-    expect(keyOfUse(span)).not.toBe(keyOfUse(use('mosque', date(1935), date(2020), 'Q32815')));
+    expect(keyOfUse(span)).not.toBe(keyOfUse(use('church', date(1453), date(1931), 'Q16970')));
     expect(keyOfUse(use(null, null, date(1420)))).not.toBe(keyOfUse({ ...use(null, null, date(1420)), ended: false, until: null }));
   });
 
   it('tells one use from another by what it says and its days as stated', () => {
-    const span = use(NOT, date(1935), date(2020), 'Q33506');
+    const span = use('mosque', date(1453), date(1931), 'Q32815');
     expect(sameUse(span, { ...span, useClass: null })).toBe(true);
-    expect(sameUse(span, use(NOT, date(1935), null, 'Q33506'))).toBe(false);
-    expect(sameUse(span, use(NOT, date(1935, { circa: true }), date(2020), 'Q33506'))).toBe(false);
+    expect(sameUse(span, use('mosque', date(1453), null, 'Q32815'))).toBe(false);
+    expect(sameUse(span, use('mosque', date(1453, { circa: true }), date(1931), 'Q32815'))).toBe(false);
     expect(sameUse(use('church', date(537), date(1453)), use('church', date(537), date(1453)))).toBe(true);
     expect(sameUse(use(null, null, date(1420)), use(null, null, date(1420)))).toBe(true);
   });

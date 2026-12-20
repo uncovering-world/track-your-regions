@@ -34803,10 +34803,9 @@
                         "observation-deck",
                         "botanical-garden",
                         "garden",
-                        "park",
-                        "not-in-worship"
+                        "park"
                       ],
-                      "description": "What the place was used as: a type of the kind's vocabulary, `church`, or `not-in-worship`."
+                      "description": "What the place was used as: a type of the kind's vocabulary, `church`."
                     },
                     "from": {
                       "anyOf": [
@@ -42548,7 +42547,7 @@
             "$ref": "#/components/schemas/PastSite"
           },
           "what": {
-            "description": "On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`) or `not-in-worship`.",
+            "description": "On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`).",
             "type": "string"
           },
           "useClass": {
@@ -45331,7 +45330,7 @@
                   "description": "How a standing period ended, where its source says."
                 },
                 "what": {
-                  "description": "What the place was used as: a type of a kind it is in (`mosque`, `@tyr/shared/placeTypes`), or `not-in-worship`. Null on the end of a use no source names.",
+                  "description": "What the place was used as: a type of a kind it is in (`mosque`, `@tyr/shared/placeTypes`). Null on the end of a use no source names.",
                   "type": [
                     "string",
                     "null"
@@ -45355,7 +45354,7 @@
               ],
               "additionalProperties": false
             },
-            "description": "What it was used as and when, in time order (#3133): Hagia Sophia a museum from 1935 until 2020; Göbekli Tepe in use until about 7000 BC."
+            "description": "What it was used as and when, in time order (#3133): Hagia Sophia a mosque from 1453 until 1931 and since 2020; Göbekli Tepe in use until about 7000 BC."
           },
           "founded": {
             "anyOf": [

@@ -261,7 +261,7 @@ export function startOrder(a: { from: PlaceDate | null }, b: { from: PlaceDate |
   return left < right ? -1 : 1;
 }
 
-/** A use as it is told from another (#3133): what it says, a type or not in worship, and its days as stated. */
+/** A use as it is told from another (#3133): what it says, a type, and its days as stated. */
 interface UseShape {
   from: PlaceDate | null;
   ended: boolean;
@@ -272,7 +272,7 @@ interface UseShape {
 
 /**
  * A use's identity as one string: what it says (`what`: a type of the kind's
- * vocabulary, or `NOT_IN_WORSHIP`, `@tyr/shared/placeTypes`), whether it ended, and its days as stated,
+ * vocabulary, `@tyr/shared/placeTypes`), whether it ended, and its days as stated,
  * whichever class it was read from. What a curator's answer names each use
  * the place holds by, so a list that changed under the card is told from the
  * one the card showed (`sameUse`).
@@ -284,7 +284,7 @@ export function keyOfUse(use: UseShape): string {
 
 /**
  * Whether a use names what the place was used as (#3133): Hagia Sophia's
- * mosque or its span not in worship, read from a class or given by a curator,
+ * mosque, read from a class or given by a curator,
  * does; Göbekli Tepe's end of use does not. A use list where one does is
  * answered use by use.
  */
@@ -293,10 +293,10 @@ export function namesUse(use: { what?: string | null }): boolean {
 }
 
 /**
- * Whether two uses are the same use: the same type, or both not in worship,
- * over the same days as stated (`keyOfUse`). Hagia Sophia's span not in
- * worship from 1935 until 2020 that the place holds and the one a source
- * reads are one; one from 1935 still open is another.
+ * Whether two uses are the same use: the same type over the same days as
+ * stated (`keyOfUse`). Hagia Sophia's mosque from 1453 until 1931 that the
+ * place holds and the one a source reads are one; one from 1453 still open is
+ * another.
  */
 export function sameUse(a: UseShape, b: UseShape): boolean {
   return keyOfUse(a) === keyOfUse(b);
@@ -348,10 +348,10 @@ export const PLACE_STOOD: PeriodSays = 'stood';
 /**
  * What the place was used as, and when (ADR-0217 decision 2): a use that
  * bears on a kind the place is in, named by a type of the kind (`what`) and
- * the class it was read from, Hagia Sophia a mosque from 1453 until 1931, or a
- * place of worship's span not in worship (`NOT_IN_WORSHIP`), Hagia Sophia from
- * 1935 until 2020 (#3133); or the end of a use no source names, Göbekli Tepe
- * abandoned about 7000 BC. A use moves no list.
+ * the class it was read from, Hagia Sophia a mosque from 1453 until 1931
+ * (#3133); or the end of a use no source names, Göbekli Tepe abandoned about
+ * 7000 BC. A use moves no list. A span not in worship is no use but a
+ * condition (`PLACE_SECULAR`, #3254).
  */
 export const PLACE_USED: PeriodSays = 'used';
 
