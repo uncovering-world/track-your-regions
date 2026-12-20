@@ -5,7 +5,7 @@ ids: {wikidata: Q622438}
 statements:
   name: Domus Aurea
   alias: [Golden House of Nero]
-  shape: area
+  shape: point
   location: {lat: 41.89139, lon: 12.49528}
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)}

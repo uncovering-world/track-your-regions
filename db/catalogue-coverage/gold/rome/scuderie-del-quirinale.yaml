@@ -5,7 +5,7 @@ ids: {wikidata: Q26840128}
 statements:
   name: Scuderie del Quirinale
   alias: [Scuderie papali del Quirinale]
-  shape: area
+  shape: point
   location: {lat: 41.8987, lon: 12.48603}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

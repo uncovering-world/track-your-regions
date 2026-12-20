@@ -5,7 +5,7 @@ ids: {wikidata: Q659138}
 statements:
   name: Theatre of Marcellus
   alias: [Teatro di Marcello, Theatrum Marcelli]
-  shape: area
+  shape: point
   location: {lat: 41.89191, lon: 12.47948}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

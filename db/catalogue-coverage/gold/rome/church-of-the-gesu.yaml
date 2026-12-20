@@ -5,7 +5,7 @@ ids: {wikidata: Q719794}
 statements:
   name: Church of the Gesù
   alias: [Chiesa del Gesù, Chiesa del Santissimo Nome di Gesù]
-  shape: area
+  shape: point
   location: {lat: 41.89583, lon: 12.47972}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

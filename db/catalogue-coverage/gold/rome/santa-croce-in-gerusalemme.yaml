@@ -5,7 +5,7 @@ ids: {wikidata: Q685940}
 statements:
   name: Santa Croce in Gerusalemme
   alias: [Basilica of the Holy Cross in Jerusalem]
-  shape: area
+  shape: point
   location: {lat: 41.88778, lon: 12.51639}
   placed_in: Italy > Lazio > Rome
   part_of: {value: pilgrimage-of-the-seven-churches, role: member, ordinal: 5, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}

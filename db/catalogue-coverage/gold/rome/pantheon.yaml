@@ -5,7 +5,7 @@ ids: {wikidata: Q99309}
 statements:
   name: Pantheon
   alias: [Santa Maria ad Martyres, Basilica of St Mary and the Martyrs, Santa Maria Rotonda]
-  shape: area
+  shape: point
   location: {lat: 41.89861, lon: 12.47694}
   placed_in: Italy > Lazio > Rome
   part_of: {value: walk-through-the-centro-storico-trevi-pantheon-piazza-navona-campo-de-fiori, role: member, ordinal: 2, source: judgement, note: "the order the survey line names the walk's stops in"}

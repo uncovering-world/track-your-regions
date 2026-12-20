@@ -5,7 +5,7 @@ ids: {wikidata: Q3890895}
 statements:
   name: Palazzo Sforza-Cesarini
   alias: [Palazzo Sforza Cesarini]
-  shape: area
+  shape: point
   location: {lat: 41.70754, lon: 12.69253}
   placed_in: {value: Italy > Lazio > Rome > Genzano di Roma, source: judgement, note: "the town of Genzano di Roma, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: genzano-di-roma, source: judgement, note: "in the town of Genzano di Roma"}

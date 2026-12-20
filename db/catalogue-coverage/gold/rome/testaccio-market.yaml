@@ -5,7 +5,7 @@ ids: {osm: relation/15258037}
 statements:
   name: Mercato di Testaccio
   alias: [Nuovo Mercato Testaccio, Testaccio Market, Mercato rionale Testaccio]
-  shape: area
+  shape: point
   location: {value: {lat: 41.8776017, lon: 12.4735798}, source: https://www.openstreetmap.org/relation/15258037, note: "OpenStreetMap's marketplace Nuovo Mercato Testaccio, between Via Aldo Manuzio and Via Beniamino Franklin"}
   placed_in: Italy > Lazio > Rome
   within: {value: testaccio, source: https://en.wikipedia.org/wiki/Testaccio}

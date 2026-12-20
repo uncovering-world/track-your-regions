@@ -5,7 +5,7 @@ ids: {wikidata: Q546419}
 statements:
   name: Catacombs of San Sebastiano
   alias: [Catacombe di San Sebastiano]
-  shape: area
+  shape: point
   location: {lat: 41.85576, lon: 12.51648}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of San Sebastiano"}

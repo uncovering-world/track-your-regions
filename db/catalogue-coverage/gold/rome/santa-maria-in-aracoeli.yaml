@@ -5,7 +5,7 @@ ids: {wikidata: Q318660}
 statements:
   name: Santa Maria in Aracoeli
   alias: [Santa Maria in Ara Coeli, Basilica of Saint Mary of the Altar in Heaven]
-  shape: area
+  shape: point
   location: {lat: 41.89389, lon: 12.48333}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

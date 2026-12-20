@@ -4,7 +4,7 @@ expectation: ponte-sisto
 ids: {wikidata: Q586329}
 statements:
   name: Ponte Sisto
-  shape: line
+  shape: point
   location: {lat: 41.89234, lon: 12.47079}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "it joins the rione Regola to Trastevere, both inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

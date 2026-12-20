@@ -5,7 +5,7 @@ ids: {wikidata: Q609293}
 statements:
   name: Santa Maria in Cosmedin
   alias: [Basilica di Santa Maria in Cosmedin]
-  shape: area
+  shape: point
   location: {lat: 41.88812, lon: 12.48157}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

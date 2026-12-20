@@ -5,7 +5,7 @@ ids: {wikidata: Q2157592}
 statements:
   name: Collegio Romano
   alias: [Roman College, Palazzo del Collegio Romano]
-  shape: area
+  shape: point
   location: {lat: 41.8978, lon: 12.4804}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}

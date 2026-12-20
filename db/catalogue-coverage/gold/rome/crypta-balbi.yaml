@@ -4,7 +4,7 @@ expectation: crypta-balbi
 ids: {wikidata: Q3005742}
 statements:
   name: Crypta Balbi
-  shape: area
+  shape: point
   location: {lat: 41.894444, lon: 12.478611}
   placed_in: Italy > Lazio > Rome
   part_of: {value: museo-nazionale-romano, role: member, source: https://it.wikipedia.org/wiki/Crypta_Balbi}

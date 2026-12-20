@@ -5,7 +5,7 @@ ids: {wikidata: Q3890451}
 statements:
   name: Palazzo Massimo alle Terme
   alias: [National Roman Museum of Palazzo Massimo]
-  shape: area
+  shape: point
   location: {lat: 41.901311, lon: 12.498361}
   placed_in: Italy > Lazio > Rome
   part_of: {value: museo-nazionale-romano, role: member, source: https://en.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme}

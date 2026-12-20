@@ -5,7 +5,7 @@ ids: {wikidata: Q725404}
 statements:
   name: Pyramid of Cestius
   alias: [Piramide Cestia, Piramide di Caio Cestio, Sepulcrum Cestii]
-  shape: area
+  shape: point
   location: {lat: 41.87639, lon: 12.48083}
   placed_in: Italy > Lazio > Rome
   within: {value: testaccio, source: https://www.openstreetmap.org/relation/5454344, note: "OpenStreetMap's rione Testaccio holds its point"}

@@ -4,7 +4,7 @@ expectation: casal-rotondo
 ids: {wikidata: Q3661405}
 statements:
   name: Casal Rotondo
-  shape: area
+  shape: point
   location: {lat: 41.821, lon: 12.556}
   placed_in: Italy > Lazio > Rome
   within: {value: appia-antica-regional-park, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica, note: "at the sixth mile of the Via Appia Antica, inside the 16 km of the road and its surroundings that the park holds"}

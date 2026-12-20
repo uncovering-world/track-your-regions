@@ -5,7 +5,7 @@ ids: {wikidata: Q12960184}
 statements:
   name: Tempietto of Bramante
   alias: [Tempietto del Bramante, Tempietto di San Pietro in Montorio]
-  shape: area
+  shape: point
   location: {lat: 41.88875, lon: 12.46642}
   placed_in: Italy > Lazio > Rome
   within:

@@ -5,7 +5,7 @@ ids: {wikidata: Q867329}
 statements:
   name: San Carlo alle Quattro Fontane
   alias: [San Carlino, Saint Charles at the Four Fountains]
-  shape: area
+  shape: point
   location: {lat: 41.90181, lon: 12.49074}
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Chiesa_di_San_Carlo_alle_Quattro_Fontane, note: "\"un luogo di culto cattolico di Roma, nel rione Monti\""}

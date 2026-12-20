@@ -4,7 +4,7 @@ expectation: centrale-montemartini
 ids: {wikidata: Q1054090}
 statements:
   name: Centrale Montemartini
-  shape: area
+  shape: point
   location: {lat: 41.86703, lon: 12.478991}
   placed_in: Italy > Lazio > Rome
   within: {value: ostiense, source: judgement, note: "on Via Ostiense, in the Ostiense quarter"}

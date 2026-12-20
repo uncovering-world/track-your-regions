@@ -4,7 +4,7 @@ expectation: null
 ids: {wikidata: Q1258576}
 statements:
   name: San Pietro in Montorio
-  shape: area
+  shape: point
   location: {lat: 41.8886, lon: 12.4667}
   placed_in: Italy > Lazio > Rome
   within:

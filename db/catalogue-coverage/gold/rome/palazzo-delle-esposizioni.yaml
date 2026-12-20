@@ -5,7 +5,7 @@ ids: {wikidata: Q2579612}
 statements:
   name: Palazzo delle Esposizioni
   alias: [Palazzo Esposizioni Roma]
-  shape: area
+  shape: point
   location: {lat: 41.899494, lon: 12.490119}
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: "https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)", note: "the rione's page lists \"Palazzo delle Esposizioni, su via Nazionale\" among its palaces"}

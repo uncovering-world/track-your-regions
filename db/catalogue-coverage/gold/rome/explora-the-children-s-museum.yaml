@@ -5,7 +5,7 @@ ids: {wikidata: Q55377956}
 statements:
   name: Explora
   alias: [Explora - Il Museo dei Bambini di Roma, "Explora, the children's museum"]
-  shape: area
+  shape: point
   location: {lat: 41.9147, lon: 12.47476}
   placed_in: Italy > Lazio > Rome
   address: Via Flaminia 82

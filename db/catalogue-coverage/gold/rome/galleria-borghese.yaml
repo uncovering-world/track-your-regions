@@ -5,7 +5,7 @@ ids: {wikidata: Q841506}
 statements:
   name: Galleria Borghese
   alias: [Borghese Gallery, Museo e Galleria Borghese]
-  shape: area
+  shape: point
   location: {lat: 41.9142, lon: 12.4922}
   placed_in: Italy > Lazio > Rome
   within: {value: villa-borghese-gardens, source: https://en.wikipedia.org/wiki/Villa_Borghese_gardens}

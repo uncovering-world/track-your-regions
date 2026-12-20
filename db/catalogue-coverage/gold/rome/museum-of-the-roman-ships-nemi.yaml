@@ -5,7 +5,7 @@ ids: {wikidata: Q24248172}
 statements:
   name: Museum of the Roman Ships
   alias: [Museo delle Navi Romane]
-  shape: area
+  shape: point
   location: {lat: 41.722139, lon: 12.701936}
   placed_in: {value: Italy > Lazio > Rome > Nemi, source: judgement, note: "the town of Nemi, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: nemi, source: judgement, note: "in the town of Nemi"}

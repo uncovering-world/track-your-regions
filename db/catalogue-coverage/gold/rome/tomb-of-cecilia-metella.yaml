@@ -5,7 +5,7 @@ ids: {wikidata: Q1540920}
 statements:
   name: Tomb of Caecilia Metella
   alias: [Mausoleo di Cecilia Metella, Mausoleum of Caecilia Metella, Tomb of Cecilia Metella]
-  shape: area
+  shape: point
   location: {lat: 41.85217, lon: 12.52092}
   placed_in: Italy > Lazio > Rome
   part_of: {value: parco-archeologico-dell-appia-antica, role: component, source: https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/, note: "a site of the state's archaeological park, with its own entrance, admitted on the park's Regina Viarum ticket"}

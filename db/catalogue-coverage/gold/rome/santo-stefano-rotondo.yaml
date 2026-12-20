@@ -5,7 +5,7 @@ ids: {wikidata: Q919456}
 statements:
   name: Santo Stefano Rotondo
   alias: [Santo Stefano al Monte Celio, Basilica of St. Stephen in the Round on the Caelian Hill]
-  shape: area
+  shape: point
   location: {lat: 41.88452, lon: 12.49676}
   placed_in: Italy > Lazio > Rome
   within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Basilica_di_Santo_Stefano_Rotondo_al_Celio, note: "\"sorge a Roma sul Celio\"; the subject is the hill, whichever rione claims the church"}

@@ -5,7 +5,7 @@ ids: {wikidata: Q1081921}
 statements:
   name: Domine Quo Vadis
   alias: [Santa Maria in Palmis, Chiesa del Domine Quo Vadis, Santa Maria delle Piante]
-  shape: area
+  shape: point
   location: {lat: 41.8665, lon: 12.50372}
   placed_in: Italy > Lazio > Rome
   construction: {until: "1637"}

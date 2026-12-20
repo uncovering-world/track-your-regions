@@ -5,7 +5,7 @@ ids: {wikidata: Q1283476}
 statements:
   name: Palazzo della Civiltà Italiana
   alias: [Colosseo Quadrato, Square Colosseum, Palazzo della Civiltà del Lavoro]
-  shape: area
+  shape: point
   location: {lat: 41.83668, lon: 12.46531}
   placed_in: Italy > Lazio > Rome
   within: {value: eur, source: https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana}

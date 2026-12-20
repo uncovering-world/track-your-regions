@@ -5,7 +5,7 @@ ids: {wikidata: Q2669644}
 statements:
   name: MACRO
   alias: [Museo d'Arte Contemporanea di Roma, Museum of Contemporary Art of Rome]
-  shape: area
+  shape: point
   location: {lat: 41.913264, lon: 12.503081}
   placed_in: Italy > Lazio > Rome
   access: open
