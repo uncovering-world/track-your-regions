@@ -220,7 +220,7 @@ jobs:
             one and no `-R`: `review-pr view [--json <fields>] [--jq <expr>]`,
             `review-pr diff [--name-only|--patch]` and `review-pr comment`.
             Where the skill names `gh pr view` or `gh pr diff`, use these;
-            its other `gh` commands (`gh pr checks`, `gh api`, `gh pr merge`)
+            its other commands (`gh pr checks`, `gh api`, `scripts/pr-enqueue.sh`)
             are a person's session's and are not given here. Read a file
             with Read and search with Grep.
 

@@ -66,7 +66,7 @@ items:
       notes: "A Bash list of review-pr alone, which views, diffs and comments on its own PR in this repository (#2917); the git wrappers, the shell's grep and rg, and the raw gh pr, gh issue and gh api forms denied."
     A3_coding_sessions:
       status: fail
-      notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge) and auto mode decides the rest."
+      notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge, and scripts/pr-enqueue.sh, which merges through the merge queue, is a GraphQL mutation no tracked rule names) and auto mode decides the rest."
       issue: "#2899"
 
   ASI03_identity_privilege:

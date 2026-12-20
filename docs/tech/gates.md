@@ -121,7 +121,8 @@ machine and finds nothing CI would not. So:
 - **Before merging:** every check that ran on the head is green. The
   `API Contract` parts are not among the contexts the merge queue waits on, so
   this is the rule that makes them count. A pull request then merges through GitHub's
-  merge queue (`gh pr merge <number> --rebase` enqueues it): the queue rebases
+  merge queue (`scripts/pr-enqueue.sh <number> <head-sha>` enqueues it;
+  `gh pr merge` goes through auto-merge here, and auto-merge is off): the queue rebases
   it onto main with whatever is queued ahead of it, runs the required checks on
   that commit (`merge_group` in `ci.yml`), and merges it only when they pass, so
   a head that is merely behind main needs no rebase of its own. Every job of the
