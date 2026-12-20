@@ -29,7 +29,7 @@ import { answerMergeProposals, type AnswerMergeProposalsBody } from '../../api/c
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { formatDayMonth } from '../../utils/dateFormat';
-import { typeWordFor } from '../../utils/experienceTypes';
+import { typeWordFor, withArticle } from '../../utils/experienceTypes';
 import { distanceLabel } from '../../utils/moveDescription';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
@@ -66,11 +66,6 @@ function unescoPage(ref: string | null, parts = false): string | null {
 
 function places(n: number): string {
   return `${n.toLocaleString()} ${n === 1 ? 'place' : 'places'}`;
-}
-
-/** "a temple", "an amphitheatre": the type as the sentence takes it. */
-function withArticle(word: string): string {
-  return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
 }
 
 /** Two names a reader takes for one: the same letters, whatever the case and the spaces. */

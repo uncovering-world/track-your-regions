@@ -9,7 +9,7 @@
 
 import { admissionLine } from './admissionWords';
 import type { KindRule } from '../../api/kindRule';
-import { kindNoun, typeLabelFor, typeOptionsFor } from '../../utils/experienceTypes';
+import { kindNoun, typeLabelFor, typeOptionsFor, withArticle } from '../../utils/experienceTypes';
 import { readershipYearWords } from '../../utils/dateFormat';
 
 type KeptOut = NonNullable<KindRule['keptOut']>[number];
@@ -24,7 +24,6 @@ const refusalWords = (refusal: KeptOut, kindId: number) => {
   const line = admissionLine(refusal.why, { kindNoun: kindNoun(kindId) }).text.replace(/\.$/, '');
   return line.charAt(0).toLowerCase() + line.slice(1);
 };
-const withArticle = (word: string) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** "a", "a or b", "a, b or c". */
 const either = (words: readonly string[]) =>

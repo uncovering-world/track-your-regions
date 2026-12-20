@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import type { HeldPeriod } from '../../api/curation';
@@ -29,11 +29,14 @@ const open = (from: PeriodDate | null): Period => ({ from, ended: false, until: 
 const ended = (from: PeriodDate | null, until: PeriodDate | null, ending: Period['ending'] = null): Period =>
   ({ from, ended: true, until, ending });
 
-function heldItem(id: number, name: string, held: Omit<HeldPeriod, 'recordId' | 'askedAt' | 'source' | 'today'> & Partial<Pick<HeldPeriod, 'today'>>): ReviewQueueItem {
+function heldItem(
+  id: number, name: string,
+  held: Omit<HeldPeriod, 'recordId' | 'askedAt' | 'source' | 'today' | 'placeStood'> & Partial<Pick<HeldPeriod, 'today' | 'placeStood'>>,
+): ReviewQueueItem {
   return {
     id, external_id: 'Q1', name, kind_id: 8, kind_name: 'Bridges & engineering marvels', kind_type: null,
     missing_since: null, source_membership: 'present', gone: false, kind: 'held-periods', proposed: null,
-    held_period: { recordId: id * 10, askedAt: '2026-11-20T00:00:00Z', source: 'Wikidata', today: null, ...held },
+    held_period: { recordId: id * 10, askedAt: '2026-11-20T00:00:00Z', source: 'Wikidata', today: null, placeStood: [], ...held },
   } as unknown as ReviewQueueItem;
 }
 
@@ -217,6 +220,79 @@ describe('a gap in a place\'s standing', () => {
     knowFrom(/history says so/);
     fireEvent.click(screen.getByRole('button', { name: 'Save: its ruin stood' }));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(302, expect.not.objectContaining({ ruinStood: expect.anything() })));
+  });
+});
+
+describe('a memorial that began later than its building (#3133)', () => {
+  // The Valentin submarine pens in Monuments & memorials: built from 1943, a memorial since 2015.
+  const VALENTIN = {
+    ...heldItem(306, 'Valentin submarine pens', {
+      ofMembership: true, says: 'stood', current: [], proposed: [open(on(2015))], placeStood: [open(on(1943, 2))],
+    }),
+    kind_id: 6, kind_name: 'Monuments & memorials', kind_type: 'memorial',
+  } as ReviewQueueItem;
+
+  it('asks whether it became a memorial then, with the building beside it, the no first', () => {
+    show(VALENTIN);
+    expect(screen.getByRole('heading', { name: 'Did Valentin submarine pens become a memorial in 2015?' })).toBeInTheDocument();
+    expect(screen.getByText('Readers see it as a memorial in every year until you answer.')).toBeInTheDocument();
+    const rows = screen.getAllByRole('row').map((row) => row.textContent);
+    expect(rows).toEqual(['FactCurrentProposed', 'BuiltFebruary 1943February 1943', 'A memorialsince February 1943since 2015']);
+    const answers = within(screen.getByRole('group', { name: /become a memorial/ })).getAllByRole('button').map((button) => button.textContent);
+    expect(answers).toEqual(['No, since it was built', 'Yes, in 2015', 'Another year…']);
+  });
+
+  it('sends the yes as the source reads it, and the no with its own reasons', async () => {
+    show(VALENTIN);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, in 2015' }));
+    expect(screen.queryByLabelText('Year')).toBeNull();
+    knowFrom(/website/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a memorial since 2015' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(306, expect.objectContaining({
+      recordId: 3060, ofMembership: true, answer: 'yes', reasonCode: 'own-website',
+    })));
+    expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('from');
+  });
+
+  it('sends another year as the membership\'s start, and waits for one', async () => {
+    show(VALENTIN);
+    fireEvent.click(screen.getByRole('button', { name: 'Another year…' }));
+    knowFrom(/history says so/);
+    expect(screen.getByRole('button', { name: 'Save: a memorial, date not known' })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '1985' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a memorial since 1985' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(306, expect.objectContaining({
+      answer: 'yes', reasonCode: 'place-history', from: { year: 1985, month: null, day: null },
+    })));
+  });
+
+  it('sends "since it was built" as a no, and "Not sure" opens the next place', async () => {
+    const onSkip = vi.fn();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <HeldPeriodCard items={[VALENTIN]} onDone={() => {}} onSkip={onSkip} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Not sure' }));
+    expect(onSkip).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'No, since it was built' }));
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a memorial since it was built' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(306, expect.objectContaining({ answer: 'no', reasonCode: 'place-history' })));
+  });
+
+  it('names an art museum by its kind, which has no types', () => {
+    show({ ...VALENTIN, kind_id: 2, kind_name: 'Art Museums', kind_type: null } as ReviewQueueItem);
+    expect(screen.getByRole('heading', { name: 'Did Valentin submarine pens become an art museum in 2015?' })).toBeInTheDocument();
+  });
+
+  it('names a monument by its role, never its form: an arch, or no type, is a monument', () => {
+    for (const kindType of ['arch', null]) {
+      cleanup();
+      show({ ...VALENTIN, kind_type: kindType } as ReviewQueueItem);
+      expect(screen.getByRole('heading', { name: 'Did Valentin submarine pens become a monument in 2015?' })).toBeInTheDocument();
+    }
   });
 });
 
