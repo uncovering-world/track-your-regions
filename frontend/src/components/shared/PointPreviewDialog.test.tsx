@@ -37,7 +37,9 @@ vi.mock('react-map-gl/maplibre', async () => {
   }
   return {
   default: MapGL,
-  Marker: ({ children }: { children?: React.ReactNode }) => <span data-testid="the-marker">{children}</span>,
+  Marker: ({ children, anchor }: { children?: React.ReactNode; anchor?: string }) => (
+    <span data-testid="the-marker" data-anchor={anchor}>{children}</span>
+  ),
   Source: ({ children, id, data }: { children?: React.ReactNode; id: string; data: GeoJSON.Feature<GeoJSON.LineString> }) => (
     id === 'point-dialog-extent'
       ? <span data-testid="the-outlines">{children}</span>
@@ -212,6 +214,76 @@ describe('PointPreviewDialog', () => {
       { type: 'MultiPoint', coordinates: [[47.4367, 34.3883], [47.4349, 34.3845]] },
       { padding: { top: 80, bottom: 100, left: 90, right: 90 }, duration: 0, maxZoom: 17 },
     );
+  });
+
+  it("draws the site's other places grey and named around the pins, never framing nor listing them (#3264)", () => {
+    // Proposal 1507 on dev: Pinnacle Point Site Complex, line 1723-002 of a serial site, and Pinnacle Point
+    // 47 m off; the site's other lines stand 394 km and 997 km away.
+    const pinnacle = [
+      { latitude: -34.208, longitude: 22.09, label: 'Pinnacle Point Site Complex' },
+      { latitude: -34.207863, longitude: 22.089515, label: 'Pinnacle Point' },
+    ];
+    const around = [
+      { placeId: 17607, name: 'Sibudu Cave', ref: '1723-003', latitude: -29.5226, longitude: 31.0859 },
+      { placeId: 601, name: null, ref: '1723-001', latitude: -32.3868, longitude: 18.4527 },
+    ];
+    render(
+      <PointPreviewDialog
+        open onClose={() => {}} name="2 places at Pinnacle Point" latitude={-34.208} longitude={22.09} pins={pinnacle} sitePlaces={[around]}
+      />,
+    );
+
+    // On the map once each, by its name or its reference, and in no row under it.
+    expect(screen.getAllByText('Sibudu Cave')).toHaveLength(1);
+    expect(screen.getAllByText('1723-001')).toHaveLength(1);
+    expect(screen.queryByText('-29.5226, 31.0859')).toBeNull();
+    expect(screen.getByText(/The site’s other places\. Zoom out to see those farther off\./)).toBeInTheDocument();
+    // The frame holds the pair alone.
+    expect(frameGeoJson).toHaveBeenCalledWith(
+      THE_MAP,
+      { type: 'MultiPoint', coordinates: [[22.09, -34.208], [22.089515, -34.207863]] },
+      expect.anything(),
+    );
+  });
+
+  it("names the sites' other places where the group's places are components of two sites", () => {
+    render(
+      <PointPreviewDialog
+        open onClose={() => {}} name="Bisotun and Bisotūn" latitude={34.3883} longitude={47.4367} pins={BISOTUN}
+        sitePlaces={[
+          [{ placeId: 1, name: 'Taq-e Bostan', ref: null, latitude: 34.3874, longitude: 47.1323 }],
+          [{ placeId: 2, name: 'Behistun Inscription', ref: null, latitude: 34.3905, longitude: 47.4363 }],
+        ]}
+      />,
+    );
+    expect(screen.getByText(/The sites’ other places\. Zoom out to see those farther off\./)).toBeInTheDocument();
+  });
+
+  it("hangs a pin's label off the grey dot of a site's place under it (#3264)", () => {
+    // A component 20 m south of the caravanserai, where its label would hang: the label goes above.
+    const under = { placeId: 3, name: 'A line under the pin', ref: null, latitude: 34.3843, longitude: 47.4349 };
+    const labelled = (sitePlaces: readonly (readonly typeof under[])[]) => {
+      const { unmount } = render(
+        <PointPreviewDialog
+          open onClose={() => {}} name="Bisotūn" latitude={34.3845} longitude={47.4349} pins={[BISOTUN[1]]} sitePlaces={sitePlaces}
+        />,
+      );
+      const label = screen.getAllByTestId('the-marker').find(marker => marker.textContent === BISOTUN[1].label);
+      const anchor = label?.getAttribute('data-anchor');
+      unmount();
+      return anchor;
+    };
+    expect(labelled([])).toBe('top');
+    expect(labelled([[under]])).toBe('bottom');
+  });
+
+  it('says nothing of a site where no other place of it is drawn', () => {
+    render(
+      <PointPreviewDialog
+        open onClose={() => {}} name="Bisotun and Bisotūn" latitude={34.3883} longitude={47.4367} pins={BISOTUN} sitePlaces={[]}
+      />,
+    );
+    expect(screen.queryByText(/The site’s other places/)).toBeNull();
   });
 
   it('leaves one pin where the view put it, and draws it with its label', () => {

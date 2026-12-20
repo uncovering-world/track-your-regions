@@ -117,7 +117,7 @@ describe('a near-places row says what its card is headed by (#3263)', () => {
           place(1104, 'Frontiers of the Roman Empire – The Lower German Limes', ['Utrecht', 'Netherlands', 'Germany', 'Europe']),
           place(17384, 'Saalburg Roman Fort', ['Hessen', 'Germany', 'Europe']),
         ],
-        pairs: [], spreadM: null, commonRegion: 'Germany',
+        pairs: [], spreadM: null, commonRegion: 'Germany', wholes: [],
       },
     });
     expect(rowSpecific({ kind: 'merge-proposals', item })).toBe('2 places in Germany');

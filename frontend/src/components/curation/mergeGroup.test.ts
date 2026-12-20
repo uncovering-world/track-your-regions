@@ -217,7 +217,7 @@ describe("the card's words", () => {
  */
 describe("the near-places card's head and region line (#3263)", () => {
   const group = (places: GroupPlace[], spreadM: number | null, commonRegion: string | null): MergeGroup =>
-    ({ places, pairs: [], spreadM, commonRegion });
+    ({ places, pairs: [], spreadM, commonRegion, wholes: [] });
   const LIMES = group([
     place(1104, 'Frontiers of the Roman Empire – The Lower German Limes', [
       'Utrecht', 'Zuid-Holland', 'Gelderland', 'Rheinland-Pfalz', 'Nordrhein-Westfalen', 'Netherlands', 'Germany', 'Europe',

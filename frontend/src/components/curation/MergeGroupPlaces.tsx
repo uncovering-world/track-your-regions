@@ -5,7 +5,8 @@
  * the group. Dzordzor's chapel claims Q2561858 as its own, and its site's two
  * list lines carry it: the table says so, row by row. Open where the group is
  * a few places, folded past `READ_WHOLE` with the count in its title; and the
- * places on one map, behind a link, as every pin of the review page is.
+ * places on one map, behind a link, as every pin of the review page is, with
+ * their sites' other places around them.
  */
 
 import { useState, type ReactNode } from 'react';
@@ -101,7 +102,12 @@ export function GroupPlacesTable({ group, footer }: { group: MergeGroup; footer?
   );
 }
 
-/** "Show the 3 places on the map": every place with a pin, each labelled by its name. */
+/**
+ * "Show the 3 places on the map": every place with a pin, each labelled by its
+ * name, framed together; and around them, grey and unframed, the other places
+ * of each site a place of the group is a component of (#3264), as the
+ * component-items card's map draws its site's.
+ */
 export function GroupOnMap({ group, head }: { group: MergeGroup; head: string }) {
   const [open, setOpen] = useState(false);
   const pins: MapPin[] = group.places.flatMap(place => (place.latitude === null || place.longitude === null ? [] : [{
@@ -122,6 +128,7 @@ export function GroupOnMap({ group, head }: { group: MergeGroup; head: string })
         pins={pins}
         // Each place's outline where it has one (#2205).
         placesOf={group.places.map(place => place.id)}
+        sitePlaces={group.wholes.map(whole => whole.otherPlaces)}
       />
     </>
   );
