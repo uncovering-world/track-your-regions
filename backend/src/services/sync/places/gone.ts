@@ -72,17 +72,18 @@
  */
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
-import type { PlaceEnding } from '@tyr/shared/lifetime';
+import { comparePlaceDates, latestDayOnEarth, type PlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
 import type { FilteredEntity } from '../syncContract.js';
 import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import {
-  APPLIES_TO_PART, CIRCA, CLASS_TIME_QUALIFIERS, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, EVENT_ENDINGS, eventWordOf,
+  APPLIES_TO_PART, CANCELLED_EVENTS, CIRCA, CLASS_TIME_QUALIFIERS, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, EVENT_ENDINGS, eventWordOf,
   LIFETIME_PROPERTIES, MAKER_PROPERTIES, earlierBound, subsetStandingFacts,
   type ClassTime, type ClassTimeQualifier, type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type QualifierTime, type StandingFacts,
   type StatedCoordinate, type StatedTime,
 } from '../subset/standing.js';
+import { dateOfStatement } from '../statedDate.js';
 import { liveTimeOf } from '../wikidataYears.js';
 
 export type { StandingFacts };
@@ -162,10 +163,46 @@ const RUIN_STATES: Readonly<Record<string, string>> = {
 
 const named = (ids: readonly string[], words: Readonly<Record<string, string>>) => ids.filter((id) => words[id]).map((id) => words[id]);
 
-/** Why the place was never built, from its state of use, or null: the one reading a kind refuses for (`refuseNeverBuilt`). */
-export function neverBuiltReason(facts: StandingFacts): AdmissionWhy | null {
-  const unbuilt = named(facts.use, NEVER_BUILT);
-  return unbuilt.length ? why('not-built', { state: unbuilt[0] }) : null;
+/** The statements that say a place was begun or opened: a start after a cancellation says it was built after all. */
+const BUILT_STARTS: ReadonlySet<string> = new Set(['P571', 'P1619', 'P580']);
+
+/**
+ * The word of the cancellation that says the place's own project was given up
+ * before it was built (#3173), or null. A dated whole-place event of
+ * `CANCELLED_EVENTS` says so (India Tower, cancelled in 2011), unless the item
+ * says the place was built all the same: an opening (`P1619`) at any date up
+ * to today, since a place that opened stood whatever was cancelled later, or
+ * a start (`P571`, `P1619`, `P580`) wholly after every such cancellation, the
+ * project taken up again and built (S-PARK Kaposvár, an abandoned project from
+ * 2010 to 2016, begun in 2021). An inception before the cancellation is the
+ * project's own start, as the Academy of Sciences headquarters in Moscow
+ * states 1939, the year of its groundbreaking, before its cancellation of 1941.
+ * A place the item says stands (`holds`: a designation that still holds, a
+ * state of conservation) keeps it: what was cancelled was a later project of a
+ * building that is there, a church of 1150 whose 2011 extension was given up.
+ */
+function cancelledProject(facts: StandingFacts, now: Date): string | null {
+  const cancelled = facts.datedEvents.filter((event) => CANCELLED_EVENTS[event.event]);
+  if (!cancelled.length || holds(facts)) return null;
+  const latestYear = latestDayOnEarth(now).year;
+  const cancelledAt = cancelled.map((event) => dateOfStatement(event, latestYear)).filter((date): date is PlaceDate => date !== null);
+  const builtAfter = facts.dated.some((statement) => {
+    if (!BUILT_STARTS.has(statement.property)) return false;
+    const start = dateOfStatement(statement, latestYear);
+    return start !== null && (statement.property === 'P1619' || cancelledAt.every((at) => comparePlaceDates(start, at) > 0));
+  });
+  return builtAfter ? null : CANCELLED_EVENTS[cancelled[0].event];
+}
+
+/**
+ * Why the place was never built, or null: the one reading a kind refuses for
+ * (`refuseNeverBuilt`). Its state of use says so, or a significant event says
+ * its project was cancelled and nothing says it was built after
+ * (`cancelledProject`).
+ */
+export function neverBuiltReason(facts: StandingFacts, now: Date = new Date()): AdmissionWhy | null {
+  const unbuilt = named(facts.use, NEVER_BUILT)[0] ?? cancelledProject(facts, now);
+  return unbuilt ? why('not-built', { state: unbuilt }) : null;
 }
 
 /** A designation that still holds, or a state of conservation, says what is there to see. */
@@ -471,7 +508,7 @@ const eventQualifierOf = (value: string | undefined): EventDateQualifier | null 
  * What one row of the live answer adds to its item's dated events: one date
  * of one event. The answer carries every dated event of the item, and the two
  * choices the subset makes are made here: only an event that says the place
- * was destroyed or stands again, and none that names a part.
+ * was destroyed, stands again or was given up unbuilt, and none that names a part.
  */
 function addEventRow(facts: LiveFacts, row: SparqlBinding): void {
   const qualifier = eventQualifierOf(row.eventQualifier?.value);

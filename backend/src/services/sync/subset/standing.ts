@@ -61,7 +61,7 @@ export interface StandingFacts {
   made: boolean;
   /** The best-rank statements a place's lifetime is read from, each with its time (#1719). */
   dated: readonly DatedStatement[];
-  /** The dated significant events that say the place was destroyed or stands again (#2578). */
+  /** The dated significant events that say the place was destroyed, stands again (#2578) or was given up unbuilt (#3173). */
   datedEvents: readonly DatedEvent[];
   /**
    * Every coordinate (`P625`) the item states at a rank not deprecated, with
@@ -184,6 +184,25 @@ export const FAILURE_EVENTS: Readonly<Record<string, string>> = {
 };
 
 /**
+ * The significant events that say the place's own project was given up
+ * before it was built (#3173): India Tower in Mumbai states a *cancelled* of
+ * 2011, after its start of construction in 2010, and only a foundation was
+ * laid. They are the three such events the subset showed on 2026-12-20, each
+ * with the word a curator reads (`neverBuiltReason`, `places/gone.ts`).
+ * Neither a *cancellation* of an appointment, which an exhibition or a
+ * competition states, nor an *abandonment* of a place that was in use is one.
+ */
+export const CANCELLED_EVENTS: Readonly<Record<string, string>> = {
+  Q30108381: 'cancelled',
+  Q28846358: 'project cancelled',
+  Q21514702: 'abandoned project',
+};
+
+/** An event that is a word itself, read as it is stated and never by its classes. */
+const isEventWord = (event: string): boolean =>
+  Boolean(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event] ?? FAILURE_EVENTS[event] ?? CANCELLED_EVENTS[event]);
+
+/**
  * How an event that ends a place says it ended (#2666): a destruction
  * *destroyed* it, a demolition or a building implosion *demolished* it, and a
  * failure *collapsed* it. Every event that ends a place is here, so the
@@ -202,12 +221,13 @@ const EVENT_PREFERENCE: readonly string[] = [...Object.keys(DESTROYED_EVENTS), .
 
 /**
  * The word a dated event is read as: the event itself where it is one of the
- * words (`DESTROYED_EVENTS`, `REBUILT_EVENTS`, `FAILURE_EVENTS`), the
- * destruction or failure its item is an instance of (`classes`, the event
- * item's own `P31`) where it names one event, or null for any other event.
+ * words (`DESTROYED_EVENTS`, `REBUILT_EVENTS`, `FAILURE_EVENTS`,
+ * `CANCELLED_EVENTS`), the destruction or failure its item is an instance of
+ * (`classes`, the event item's own `P31`) where it names one event, or null
+ * for any other event.
  */
 export function eventWordOf(event: string, classes: readonly string[]): string | null {
-  if (DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event] ?? FAILURE_EVENTS[event]) return event;
+  if (isEventWord(event)) return event;
   // An event item of two such classes reads the one first in `EVENT_PREFERENCE`, whatever order the
   // subset's P31 or the live service's rows give them, so both doors read it alike.
   const mapped = classes.filter((cls) => DESTROYED_EVENTS[cls] ?? FAILURE_EVENTS[cls]);
@@ -223,8 +243,8 @@ export const APPLIES_TO_PART = 'P518';
 
 /**
  * One date of a best-rank significant event (`P793`) read as one of
- * `DESTROYED_EVENTS` and `REBUILT_EVENTS`, or as a failure (`FAILURE_EVENTS`,
- * `eventWordOf`), as the item states it. An event that names a part
+ * `DESTROYED_EVENTS`, `REBUILT_EVENTS` and `CANCELLED_EVENTS`, or as a failure
+ * (`FAILURE_EVENTS`, `eventWordOf`), as the item states it. An event that names a part
  * (`P518`) is none: Hirano Shrine's *destruction* of 4 September 2018 is its
  * worship hall's, and the shrine was there to visit.
  */
@@ -341,8 +361,8 @@ function datedEventStatements(claims: Record<string, CompactStatement[]>): Compa
 }
 
 /**
- * Every date of the best-rank events that say the place was destroyed or
- * stands again, whole-place events only, each read as its word
+ * Every date of the best-rank events that say the place was destroyed, stands
+ * again or was given up unbuilt, whole-place events only, each read as its word
  * (`eventWordOf`, with each event item's classes in `eventClasses`).
  */
 function datedEventsOf(claims: Record<string, CompactStatement[]>, eventClasses: ReadonlyMap<string, readonly string[]>): DatedEvent[] {
@@ -440,7 +460,7 @@ export async function subsetStandingFacts(ids: string[]): Promise<Map<string, St
   const entities = await entitiesOf(ids);
   const named = [...new Set([...entities.values()].flatMap(({ entity }) => datedEventStatements(entity.claims)
     .map((statement) => itemOf(statement.value) as string)
-    .filter((event) => !(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event] ?? FAILURE_EVENTS[event]))))];
+    .filter((event) => !isEventWord(event))))];
   const eventClasses = new Map([...await entitiesOf(named)].map(([id, { entity }]) => [id, itemsOf(bestStatements(entity.claims.P31))]));
   const out = new Map<string, StandingFacts>();
   for (const [id, { entity }] of entities) out.set(id, standingFactsOf(entity.claims, eventClasses));
