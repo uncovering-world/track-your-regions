@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castello-orsini-odescalchi-bracciano
+ids: {wikidata: Q1048826}
+statements:
+  name: Castello Orsini-Odescalchi
+  alias: [Castello di Bracciano, Bracciano Castle]
+  shape: area
+  location: {lat: 42.104368, lon: 12.177765}
+  placed_in: {value: Italy > Lazio > Rome > Bracciano, source: judgement, note: "the town of Bracciano, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  construction: {from: "1470", until: "1485"}
+  use:
+    - {value: museum, from: "1952", source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi, note: "opened to the public in 1952 by Livio IV Odescalchi; it holds the Museo storico-artistico castello Odescalchi"}
+    - {value: venue for weddings and events, source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi, note: "\"viene spesso usato per ricevimenti, celebrare matrimoni e per altri eventi privati e culturali\"; since when is not stated"}
+    - {value: seat of the Orsini and then the Odescalchi, from: "1485", until: "", source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi, note: "\"centro amministrativo e di rappresentanza\" of the families who owned it, the Odescalchi from 1696; when it stopped being their seat is not stated"}
+  access: {value: open, from: "1952", source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi}
+kinds:
+  castles-and-fortresses: {}
+  palaces-and-residences: {}
+sources:
+  - https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi
+  - https://en.wikipedia.org/wiki/Castello_Orsini-Odescalchi
+notes: |
+  The castle over Bracciano and its lake, about 30 km from Rome: three rings of walls and five towers, a fortress
+  and a lords' residence. Napoleone Orsini began it in 1470 round the 13th-century stronghold of the Prefetti di
+  Vico and his son Gentil Virginio finished it in 1485. The Odescalchi took the duchy from the Orsini in 1696 and
+  still own it; Livio IV Odescalchi opened it to the public in 1952, and it holds the castle's museum and is let
+  for weddings and events. The English page names Francesco di Giorgio Martini as its architect, the Italian page
+  only Sistine craftsmen, probably; with the attribution unconfirmed, no maker is written. The survey's note
+  counts the town beside the lake with the castle; the town has no gold file.

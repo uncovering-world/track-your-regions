@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: papal-palace-of-castel-gandolfo
+ids: {wikidata: Q2739100}
+statements:
+  name: Papal Palace of Castel Gandolfo
+  alias: [Apostolic Palace of Castel Gandolfo, Palazzo Pontificio, Palazzo Apostolico di Castel Gandolfo, Pontifical Villas of Castel Gandolfo, Barberini Gardens]
+  shape: area
+  location: {lat: 41.7471, lon: 12.6503}
+  placed_in: {value: Italy > Lazio > Rome > Castel Gandolfo, source: judgement, note: "the town of Castel Gandolfo, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  construction:
+    - {from: "1623", until: "1629", source: https://it.wikipedia.org/wiki/Palazzo_Pontificio, note: "Urban VIII began the building on his election in 1623; Maderno, with Bartolomeo Breccioli and Domenico Castelli, realised it in 1629. The English page has Urban VIII using it from the spring of 1626"}
+    - {from: "1655", until: "1667", source: https://it.wikipedia.org/wiki/Palazzo_Pontificio, note: "Alexander VII completed it with the main front and the west wing, Bernini contributing; the page dates the work by his pontificate only"}
+  maker:
+    - {value: Carlo Maderno, role: architect}
+    - {value: Gian Lorenzo Bernini, role: architect, source: https://it.wikipedia.org/wiki/Palazzo_Pontificio, note: "contributed to Alexander VII's main front and west wing"}
+  use:
+    - {value: papal summer residence, from: "2026-07-05", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo}
+    - {value: museum, from: "2016-10-21", until: "2026-07-05", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo}
+    - {value: papal summer residence, from: "1934", until: "2013", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo, note: "Pius XI began using the retreat again in 1934; the last pope to stay was Benedict XVI, from 28 February to 2 May 2013, and Francis did not use it"}
+    - {value: papal summer residence, from: "1626", until: "1870", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo, note: "Urban VIII began using it in the spring of 1626; the popes did not leave the Vatican between 1870 and 1929"}
+  access:
+    - {value: open, from: "2016-10-21", until: "2026-07-05", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo, note: "the palace as a museum"}
+    - {value: restricted, from: "2014-03", until: "2016-10-21", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo, note: "the Barberini Gardens opened to paid visitors on escorted tours, in the mornings every day but Sunday"}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo
+  - https://it.wikipedia.org/wiki/Palazzo_Pontificio
+unmodelled:
+  - fact: "The Papal Palace and the Pontifical Villas of Castel Gandolfo stand on Italian territory but, as properties of the Holy See, enjoy extraterritorial status under the Lateran Treaty of 1929"
+    missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+notes: |
+  The popes' summer palace over Lake Albano, in a complex of about 55 ha with Villa Cybo, Villa Barberini and its
+  gardens, and a farm. The castle came to the Holy See in 1596; Carlo Maderno designed the palace for Urban VIII
+  (the English page has him using it from 1626, the Italian dates the building 1629), and Alexander VII completed
+  it, Bernini contributing; the two are written as its phases. A papal summer residence from 1626 to 1870
+  and again from 1934, when Pius XI came back, to 2013; Pius XII and Paul VI died here. Francis never stayed
+  there, and on 21 October 2016 it opened as a museum; the museum closed on 5 July 2026 and it is the summer
+  residence again. The Barberini Gardens, which the survey names, have been open to escorted paid visits since
+  March 2014; whether the palace or the gardens can be visited since the museum closed is not stated on a page read, so
+  access is written for the escorted garden visits and the museum years only.

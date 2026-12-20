@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-farnese
+ids: {wikidata: Q848386}
+statements:
+  name: Palazzo Farnese
+  alias: [Farnese Palace]
+  shape: area
+  location: {lat: 41.89469, lon: 12.47081}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "151X", until: "1589"}
+  maker:
+    - {value: Antonio da Sangallo the Younger, role: architect}
+    - {value: Michelangelo, role: architect}
+    - {value: Jacopo Barozzi da Vignola, role: architect}
+    - {value: Giacomo della Porta, role: architect}
+  use:
+    - {value: embassy of France, from: "1874", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma)}
+    - {value: library of the École française de Rome, from: "1875", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma), note: "\"il palazzo ospita dal 1875 la biblioteca dell'École française\", on the second and third floors"}
+    - {value: residence of Francis II of the Two Sicilies, from: "1860", until: "1863", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma)}
+    - {value: embassy of the Two Sicilies to the Holy See, until: "", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma), note: "after the palace passed to the Bourbons of Naples in 1731, on dates the page does not give"}
+    - {value: palace of the Farnese, until: "1731", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma), note: "built for Cardinal Alessandro Farnese; it passed to the Bourbons of Naples on the death of the last duke, Antonio Farnese, in 1731"}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Farnese
+  - https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma)
+notes: |
+  The High Renaissance palace of Cardinal Alessandro Farnese, Paul III from 1534, on Piazza Farnese in the rione
+  Regola. Designed by Antonio da Sangallo the Younger; begun in 1514 by the Italian page, 1515 by the English, so
+  the start is written as the decade; interrupted by the Sack of 1527, continued by Michelangelo after Sangallo's
+  death in 1546 (the cornice, the balcony, much of the courtyard), then by Vignola, and finished by Giacomo della
+  Porta with the river front in 1589. Annibale Carracci frescoed its gallery at the end of the 16th century. The
+  French embassy has been here since 1874; France bought it in 1911, Italy bought it back in 1936 and leased it to
+  France for 99 years. It also holds the library of the École française de Rome, since 1875. The
+  Farnese held it until 1731; under the Bourbons of Naples it was the Two Sicilies' embassy to the Holy See, and
+  Francis II lived here from 1860 to 1863. How it can be visited is not
+  stated on a page read, so no access is written.

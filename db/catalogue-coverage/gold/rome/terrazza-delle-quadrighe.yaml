@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: terrazza-delle-quadrighe
+statements:
+  name: Terrazza delle Quadrighe
+  alias: [Terrazze del Vittoriano, Roma dal Cielo]
+  shape: point
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: vittoriano-victor-emmanuel-ii-monument, role: feature, source: https://www.turismoroma.it/it/luoghi/le-terrazze-del-vittoriano}
+  access: open
+kinds:
+  viewpoints: {}
+sources:
+  - https://www.turismoroma.it/it/luoghi/le-terrazze-del-vittoriano
+notes: |
+  The roof terrace of the Vittoriano, its highest point, about 80 m above Piazza Venezia, reached by two
+  panoramic glass lifts opened in 2007; named for the two bronze quadrigas, 11 m high, set on the propylaea in
+  1924-1927 (Carlo Fontana's Quadriga of Unity and Paolo Bartolini's Quadriga of Liberty). Reached only through
+  the monument, so a feature of it, standing within the historic centre through it. The survey and the lookup
+  found no Wikidata item; no page read gives its own coordinate, so no location is written.

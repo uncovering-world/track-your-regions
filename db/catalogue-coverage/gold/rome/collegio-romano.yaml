@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: collegio-romano
+ids: {wikidata: Q2157592}
+statements:
+  name: Collegio Romano
+  alias: [Roman College, Palazzo del Collegio Romano]
+  shape: area
+  location: {lat: 41.8978, lon: 12.4804}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1582-01-11", until: "1584"}
+  use:
+    - {value: Jesuit college, from: "1584", until: "1870", source: https://it.wikipedia.org/wiki/Collegio_Romano}
+    - {value: Ministry of Culture, source: https://it.wikipedia.org/wiki/Collegio_Romano, note: "the east wing; the west wing holds the Liceo Ennio Quirino Visconti"}
+    - {value: Liceo classico Ennio Quirino Visconti, from: "1871", source: https://it.wikipedia.org/wiki/Liceo_classico_Ennio_Quirino_Visconti, note: "the west wing; \"Venne istituito nel 1871 ... nella sede dell'antico Collegio Romano\""}
+    - {value: barracks of the Bersaglieri, from: "1870-09-20", until: "", source: https://it.wikipedia.org/wiki/Collegio_Romano, note: "\"il collegio fu adibito a caserma dei bersaglieri\" on the capture of Rome; it became the liceo after, on a date the page does not give"}
+kinds:
+  historic-colleges: {}
+sources:
+  - https://it.wikipedia.org/wiki/Collegio_Romano
+  - https://en.wikipedia.org/wiki/Roman_College
+unmodelled:
+  - fact: "The Roman College was founded by Ignatius of Loyola on 18 February 1551 and taught in rented houses before its building on Piazza del Collegio Romano was built in 1582-1584"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The block in the rione Pigna between Piazza del Collegio Romano and Piazza Sant'Ignazio built for the Jesuits'
+  Roman College under Gregory XIII: the first stone was laid on 11 January 1582, the rooms were ready in 1584 and
+  courses opened on 28 October 1584. The college, founded in 1551, stayed here until the capture of Rome in 1870;
+  its faculties went on as the Gregorian University. The building is attributed to Bartolomeo Ammannati, but the
+  Italian page holds it probably the work of Giuseppe Valeriano, so no maker is written. The college added the church of
+  Sant'Ignazio in 1626. The east wing is the seat of the Ministry of Culture, the west the
+  Liceo Visconti, founded here in 1871 after the building had briefly been a barracks; when the ministry moved in
+  is not stated, so its use has no date.

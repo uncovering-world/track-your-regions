@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-sforza-cesarini-genzano
+ids: {wikidata: Q3890895}
+statements:
+  name: Palazzo Sforza-Cesarini
+  alias: [Palazzo Sforza Cesarini]
+  shape: area
+  location: {lat: 41.70754, lon: 12.69253}
+  placed_in: {value: Italy > Lazio > Rome > Genzano di Roma, source: judgement, note: "the town of Genzano di Roma, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  maker:
+    - {value: Ludovico Gregorini, role: architect}
+    - {value: Domenico Gregorini, role: architect}
+  construction:
+    - {from: "1590~", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma), note: "Giuliano II Cesarini began turning the medieval castle into a palace \"verso il 1590\""}
+    - {from: "1713", until: "1730", source: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma), note: "the new front towards the lake for Duke Gaetano Sforza Cesarini"}
+  use:
+    - {value: seat of the Associazione Nazionale Città del Vino, source: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma)}
+    - {value: "summer residence of the Cesarini, later Sforza Cesarini", from: "1590~", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma), note: "\"nacque come residenza estiva della famiglia Cesarini\"; when the family stopped using it is not stated"}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma)
+notes: |
+  The summer palace of the Cesarini, later Sforza Cesarini, lords of Genzano from 1564, above Lake Nemi. Giuliano II
+  Cesarini began turning the medieval castle, there by the early 13th century, into a palace about 1590; for Duke
+  Gaetano Sforza Cesarini, Ludovico Gregorini added the new front towards the lake between 1713 and 1730, and his
+  son Domenico directed the works in 1723-1725 after his death. The townspeople kept the right to pass through its
+  gate, once the gate of the old town. The palace's building is written as its two phases, from about 1590 and 1713-1730; the castle before it is
+  older and undated;
+  whether and how it can be visited is not stated on a page read.

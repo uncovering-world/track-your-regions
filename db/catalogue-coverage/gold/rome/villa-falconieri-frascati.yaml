@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-falconieri-frascati
+ids: {wikidata: Q1628313}
+statements:
+  name: Villa Falconieri
+  alias: [Villa Rufina]
+  shape: area
+  location: {lat: 41.80722, lon: 12.68944}
+  placed_in: {value: Italy > Lazio > Rome > Frascati, source: judgement, note: "the town of Frascati, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  maker:
+    - {value: Francesco Borromini, role: architect}
+    - {value: Antonio da Sangallo the Younger, role: architect, source: https://it.wikipedia.org/wiki/Villa_Falconieri, note: "the pages name him among the villa's architects without saying what he built"}
+  use: {value: Accademia Vivarium Novum, from: "2016", source: https://it.wikipedia.org/wiki/Villa_Falconieri}
+kinds:
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Falconieri
+  - https://it.wikipedia.org/wiki/Villa_Falconieri
+notes: |
+  One of the Tusculan villas above Frascati, first called Villa Rufina after Monsignor Alessandro Rufini, who built
+  it; enlarged under Paul III about 1546 and by Cardinal Gian Vincenzo Gonzaga until 1603. Orazio Falconieri bought
+  it in 1628 and had Francesco Borromini restore it; the pages also name Antonio da Sangallo the Younger among its
+  architects without saying what he did, and he is written as a maker on their word. Frescoes by Pier Leone Ghezzi, Ciro Ferri and others; an Italian garden
+  enlarged in the 17th century with an 18th-century lake framed by cypresses. Given to Wilhelm II in 1907 and
+  expropriated by Italy in 1921; since 2016 the seat of the Accademia Vivarium Novum, which has let visitors in
+  free, though no page read gives regular opening, so no access is written.

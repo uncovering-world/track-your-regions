@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-aldobrandini-frascati
+ids: {wikidata: Q748743}
+statements:
+  name: Villa Aldobrandini
+  alias: [Villa Belvedere, Villa Aldobrandini di Frascati]
+  shape: area
+  location: {lat: 41.80343, lon: 12.6836}
+  placed_in: {value: Italy > Lazio > Rome > Frascati, source: judgement, note: "the town of Frascati, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  maker:
+    - {value: Giacomo della Porta, role: architect}
+    - {value: Carlo Maderno, role: architect}
+    - {value: Giovanni Fontana, role: architect}
+  construction: {from: "1598", until: "", source: https://it.wikipedia.org/wiki/Villa_Aldobrandini_(Frascati), note: "the Italian page has the works take four years, 1598 to 1602; the English page has the core done by della Porta's death in 1603 and work on the villa and garden going on for twenty years more, so the end is not known"}
+  access: restricted
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Aldobrandini
+  - https://it.wikipedia.org/wiki/Villa_Aldobrandini_(Frascati)
+notes: |
+  The villa above Frascati, called Belvedere for its view towards Rome, given by Clement VIII to his nephew Cardinal
+  Pietro Aldobrandini in 1598. Giacomo della Porta rebuilt the earlier villa of 1550 from 1598; after his death
+  (1602 by the Italian page, 1603 by the English) Carlo Maderno and Giovanni Fontana finished it, with the Water
+  Theatre (Maderno and Orazio Olivieri), the terraces and the waterworks. Still owned
+  and lived in by the Aldobrandini; the palace is closed, and the park is visited through Frascati's tourist
+  information office, so access is restricted. The construction starts in 1598 and ends on a date the pages
+  disagree on.

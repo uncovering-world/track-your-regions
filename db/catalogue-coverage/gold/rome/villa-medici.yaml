@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-medici
+ids: {wikidata: Q1362663}
+statements:
+  name: Villa Medici
+  shape: area
+  location: {lat: 41.90827, lon: 12.48252}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: https://en.wikipedia.org/wiki/Villa_Medici, note: "inside the perimeter of the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Nanni Lippi, role: architect, source: https://en.wikipedia.org/wiki/Villa_Medici, note: "began the works on the earlier casina for Cardinal Crescenzi"}
+    - {value: Annibale Lippi, role: architect}
+    - {value: Bartolomeo Ammannati, role: architect}
+  use: {value: French Academy in Rome, from: "1803", source: https://en.wikipedia.org/wiki/Villa_Medici}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Medici
+  - https://it.wikipedia.org/wiki/Villa_Medici
+notes: |
+  The Mannerist villa of Cardinal Ferdinando de' Medici on the Pincian Hill beside Trinità dei Monti, with a 7 ha
+  Italian garden contiguous with the Borghese gardens; property of the French state and the seat of the French
+  Academy in Rome since 1803. Nanni Lippi began works on the earlier casina for Cardinal Crescenzi; the Ricci, who
+  bought it in 1564, had his son Annibale Lippi continue them (Michelangelo's part is lore, undocumented), and
+  Ferdinando, who bought it in 1576, had Bartolomeo Ammannati finish it. Its guest rooms are let to the public when
+  free; how the villa and garden are visited is not stated on a page read, so no access is written. Not written
+  within the Pincio, which the gold holds as the public garden beside it.
