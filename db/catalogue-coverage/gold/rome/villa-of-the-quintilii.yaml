@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_of_the_Quintilii
   picture: "Villa dei Quintili panoramica.jpg"
+  outline: {osm: relation/2052753}
 kinds:
   archaeology: {type: site}
 sources:

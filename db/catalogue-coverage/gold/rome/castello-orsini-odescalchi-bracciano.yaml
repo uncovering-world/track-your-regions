@@ -16,6 +16,7 @@ statements:
   access: {value: open, from: "1952", source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi}
   wikipedia_url: https://en.wikipedia.org/wiki/Castello_Orsini-Odescalchi
   picture: "Castel Orsini-Odescalchi (Bracciano).jpg"
+  outline: {osm: relation/6344013}
 kinds:
   castles-and-fortresses: {}
   palaces-and-residences: {}

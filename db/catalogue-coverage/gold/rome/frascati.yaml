@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Frascati
   picture: "Frascati 1 BW.JPG"
+  outline: {osm: relation/41568}
 kinds:
   towns-and-villages: {}
 sources:

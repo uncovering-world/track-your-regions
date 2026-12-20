@@ -12,6 +12,7 @@ statements:
   use: {value: cemetery, from: "1716", source: "https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome"}
   wikipedia_url: https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome
   picture: "Cimitero Acattolico Roma.jpg"
+  outline: {osm: way/24575663}
 kinds:
   cemeteries: {}
 sources:

@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Via_Veneto
   picture: "Via Veneto.jpg"
+  line: [{osm: way/4951070}, {osm: way/35408716}, {osm: way/99498968}, {osm: way/124034719}, {osm: way/144962194}, {osm: way/144962198}, {osm: way/184686130}, {osm: way/185586093}, {osm: way/185586095}, {osm: way/185586096}, {osm: way/185586097}, {osm: way/185586098}, {osm: way/185586099}, {osm: way/204163778}, {osm: way/366692684}]
 kinds:
   squares-and-streets: {type: street}
 sources:
@@ -23,4 +24,4 @@ notes: |
   grounds of Villa Ludovisi and renamed in 1919 for the battle of Vittorio Veneto. It was the centre of the dolce
   vita in the 1950s and 1960s, with Café de Paris, Harry's Bar and the great hotels; Fellini rebuilt it at
   Cinecittà for La Dolce Vita. The Capuchin church and crypt stand at its lower end and the United States
-  embassy in Palazzo Margherita. Its line from OpenStreetMap is left to a later pass.
+  embassy in Palazzo Margherita.

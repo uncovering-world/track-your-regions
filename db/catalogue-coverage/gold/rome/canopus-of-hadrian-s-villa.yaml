@@ -10,6 +10,7 @@ statements:
   part_of: {value: hadrian-s-villa-villa-adriana, role: feature, source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "a building of the villa, reached only inside its grounds, on the villa's entrance and ticket"}
   access: open
   picture: "The Canopus, Hadrian's Villa, Tivoli (14759103250).jpg"
+  outline: {osm: way/55237287}
 kinds:
   archaeology: {type: site}
 sources:

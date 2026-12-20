@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Park_of_the_Caffarella
   picture: "Tomb of Annia regilla2.JPG"
+  outline: {osm: relation/2990870}
 kinds:
   parks-and-gardens: {type: park}
 sources:

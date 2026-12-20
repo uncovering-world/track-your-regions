@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Necropoli_della_Banditaccia
   picture: "Cerveteri, necropoli della banditaccia, via delle serpi 14.jpg"
+  outline: {osm: relation/1370434}
 kinds:
   archaeology: {type: site}
 sources:

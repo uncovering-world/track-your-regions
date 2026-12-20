@@ -18,6 +18,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls
   picture: "StPaul.jpg"
+  outline: {osm: way/23370510}
 kinds:
   places-of-worship: {type: church}
 sources:

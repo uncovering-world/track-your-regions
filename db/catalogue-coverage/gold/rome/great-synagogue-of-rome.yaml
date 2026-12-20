@@ -16,6 +16,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Great_Synagogue_of_Rome
   picture: "Great Synagogue of Rome.jpg"
+  outline: {osm: relation/1840091}
 kinds:
   places-of-worship: {type: synagogue}
 sources:

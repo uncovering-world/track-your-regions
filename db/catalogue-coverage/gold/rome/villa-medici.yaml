@@ -15,6 +15,7 @@ statements:
   use: {value: French Academy in Rome, from: "1803", source: https://en.wikipedia.org/wiki/Villa_Medici}
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Medici
   picture: "Roma - Villa Medici - 2023-09-10 18-13-14 006.jpeg"
+  outline: {osm: way/23442671}
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

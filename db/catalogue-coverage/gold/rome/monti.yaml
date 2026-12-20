@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Monti_(rione_of_Rome)
   picture: "Monti - via Panisperna 1040339.JPG"
+  outline: {osm: relation/5451988}
 kinds:
   neighbourhoods: {}
 sources:

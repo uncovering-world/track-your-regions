@@ -10,6 +10,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Anzio
   picture: "Anzio (8299681631).jpg"
+  outline: {osm: relation/41363}
 kinds:
   towns-and-villages: {}
 sources:

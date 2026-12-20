@@ -11,6 +11,7 @@ statements:
   within: {value: frascati, source: judgement, note: "in the town of Frascati"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Museo_Tuscolano
+  outline: {osm: way/177880175}
 kinds:
   archaeology: {type: museum}
 sources:

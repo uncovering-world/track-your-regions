@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Parco_Centrale_del_Lago
   picture: "Roma EUR Laghetto vista dal basso.jpg"
+  outline: {osm: relation/2426556}
 kinds:
   parks-and-gardens: {type: park}
 sources:
@@ -23,3 +24,5 @@ notes: |
   guidance formed in 1939, works stopped by 1943, and De Vico saw the project through after the war (Marcello
   Piacentini chaired the commission that examined it). Its completion date is not written: the page read gives
   none.
+  The outline is OpenStreetMap's Parco Centrale del Lago, which holds the lake; the lake's own relation draws
+  only the water.

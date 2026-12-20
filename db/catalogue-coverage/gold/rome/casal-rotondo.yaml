@@ -11,6 +11,7 @@ statements:
   construction: {until: "-0030~", source: https://en.wikipedia.org/wiki/Casal_Rotondo, note: "built about 30 BC"}
   wikipedia_url: https://en.wikipedia.org/wiki/Casal_Rotondo
   picture: "Appia antica 2-7-05 046.jpg"
+  outline: {osm: way/165337739}
 kinds:
   archaeology: {type: site}
 sources:

@@ -17,6 +17,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Barberini
   picture: "PalaisBarberini-Facade avant du palais.JPG"
+  outline: {osm: relation/2716050}
 kinds:
   art-museums: {}
 sources:

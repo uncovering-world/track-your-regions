@@ -10,6 +10,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Torlonia,_Rome
   picture: "Roma, Villa Torlonia.jpg"
+  outline: {osm: way/23952685}
 kinds:
   parks-and-gardens: {type: park}
 sources:

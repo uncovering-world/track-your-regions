@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Colonna
   picture: "Columna de Marco Aurelio, plaza Colonna, Roma, Italia, 2022-09-14, DD 24-26 HDR.jpg"
+  outline: {osm: way/724033212}
 kinds:
   squares-and-streets: {type: square}
 sources:

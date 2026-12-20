@@ -14,6 +14,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Corsini,_Rome
   picture: "Palazzo Corsini rear entrance angle AvL.JPG"
+  outline: {osm: relation/1283512}
 kinds:
   art-museums: {}
 sources:

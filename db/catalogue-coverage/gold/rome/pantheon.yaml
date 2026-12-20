@@ -17,6 +17,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Pantheon,_Rome
   picture: "Pantheon (Rome) - Right side and front.jpg"
+  outline: {osm: relation/3374342}
 kinds:
   places-of-worship: {type: church}
   archaeology: {type: site}

@@ -14,6 +14,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_delle_Esposizioni
   picture: "Palazzo delle Esposizioni (2034877959).jpg"
+  outline: {osm: way/51930840}
 kinds:
   art-museums: {}
 sources:

@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Borghese_gardens
   picture: "Villa Borghese - entrata 2669.JPG"
+  outline: {osm: relation/2985896}
 kinds:
   parks-and-gardens: {type: park}
 sources:

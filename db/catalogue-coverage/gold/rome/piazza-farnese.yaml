@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Farnese
   picture: "Piazza Farnese Rome.jpg"
+  outline: {osm: way/22960987}
 kinds:
   squares-and-streets: {type: square}
 sources:

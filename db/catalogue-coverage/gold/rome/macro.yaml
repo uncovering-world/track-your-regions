@@ -12,6 +12,7 @@ statements:
   address: Via Nizza
   wikipedia_url: https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_of_Rome
   picture: "Macro Rome2.jpg"
+  outline: {osm: relation/1391821}
 kinds:
   art-museums: {}
 sources:

@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Castelfusano
+  outline: {osm: way/33921527}
 kinds:
   national-parks-and-reserves: {}
 sources:

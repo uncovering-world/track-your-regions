@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme
   picture: "Palazzo Massimo alle Terme NE.jpg"
+  outline: {osm: relation/2705998}
 kinds:
   archaeology: {type: museum}
 sources:

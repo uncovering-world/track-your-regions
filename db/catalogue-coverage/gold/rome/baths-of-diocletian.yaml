@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Baths_of_Diocletian
   picture: "Baths of Diocletian-Antmoose1.jpg"
+  outline: {osm: way/201568922}
 kinds:
   archaeology: {type: site}
 sources:

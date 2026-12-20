@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Tempietto_del_Bramante
   picture: "Tempietto di San Pietro in Montorio.jpg"
+  outline: {osm: way/204936887}
 kinds:
   places-of-worship: {type: chapel}
 sources:

@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Doria_Pamphili
   picture: "Villa Doria Pamphilj in Rom.jpg"
+  outline: {osm: relation/2985897}
 kinds:
   parks-and-gardens: {type: park}
 sources:

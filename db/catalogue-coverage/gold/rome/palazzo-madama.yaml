@@ -24,6 +24,7 @@ statements:
     - {value: residence of the Medici, from: "1505", until: "1737", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "bought by Cardinal Giovanni de' Medici in 1505; it passed with the grand duchy to the Lorraine in 1737"}
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Madama,_Rome
   picture: "Palazzo Madama (Roma).jpg"
+  outline: {osm: relation/76432}
 kinds:
   palaces-and-residences: {}
 sources:

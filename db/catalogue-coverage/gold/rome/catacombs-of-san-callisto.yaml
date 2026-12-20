@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Catacomb_of_Callixtus
   picture: "Catacombe.jpg"
+  outline: {osm: way/27351933}
 kinds:
   archaeology: {type: site}
 sources:

@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Gregoriana
   picture: "Detail from the Villa Gregoriana, 2015-05-19-4.jpg"
+  outline: {osm: relation/18341565}
 kinds:
   parks-and-gardens: {type: park}
 sources:

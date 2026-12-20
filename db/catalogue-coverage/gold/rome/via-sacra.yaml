@@ -10,6 +10,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Via_Sacra
   picture: {rule: "A photograph of the ancient paving of the Via Sacra in the Roman Forum", note: "Wikidata's picture is a street sign, not the road"}
+  line: [{osm: way/995618433}, {osm: way/1391027809}]
 kinds:
   archaeology: {type: site}
 sources:

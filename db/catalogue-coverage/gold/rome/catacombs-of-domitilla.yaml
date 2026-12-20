@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Domitilla
   picture: "Arcosolium (catacombe di Domitilla ).jpg"
+  outline: {osm: relation/1865367}
 kinds:
   archaeology: {type: site}
 sources:

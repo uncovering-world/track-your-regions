@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva
   picture: "Santa Maria sopra Minerva.jpg"
+  outline: {osm: way/25400176}
 kinds:
   places-of-worship: {type: church}
 sources:

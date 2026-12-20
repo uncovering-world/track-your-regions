@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Ostiense
   picture: "StPaul.jpg"
+  outline: {osm: relation/5460386}
 kinds:
   neighbourhoods: {}
 sources:

@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Lake_Albano
   picture: "Panoramica Lago Albano.jpg"
+  outline: {osm: way/15800929}
 kinds:
   natural-landmarks: {}
 sources:

@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Castel_Gandolfo
   picture: "Sudika Castel Gandolfo.jpg"
+  outline: {osm: relation/41516}
 kinds:
   towns-and-villages: {}
 sources:

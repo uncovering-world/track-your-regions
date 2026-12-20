@@ -12,6 +12,7 @@ statements:
     - Italy > Lazio > Rome
   wikipedia_url: https://en.wikipedia.org/wiki/Passetto_di_Borgo
   picture: "Passetto2.jpg"
+  line: {osm: relation/12043626}
 kinds:
   city-gates-and-walls: {}
 sources:
@@ -25,5 +26,4 @@ notes: |
   It is a stretch of wall a traveller sees from the streets of Borgo, with ground of its own between the two
   places it joins, so it is no feature of the castle and no part_of is written; it is a section of the Leonine
   Wall, which has no gold file. It runs from Vatican City into Rome, hence both placements. How and when it can
-  be walked was not confirmed on a page read, so access is left out. Its line from OpenStreetMap is left to a
-  later pass.
+  be walked was not confirmed on a page read, so access is left out.

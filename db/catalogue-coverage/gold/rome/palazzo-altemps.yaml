@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Altemps
   picture: "Roma 2011 08 07 Palazzo Altemps.jpg"
+  outline: {osm: relation/537813}
 kinds:
   archaeology: {type: museum}
 sources:
@@ -25,3 +26,4 @@ notes: |
   credits its 15th-century design to Melozzo da Forlì, but the palace grew under many owners, so no maker or
   construction is written. The English page's point for it is Palazzo Massimo's; the Italian page's is used.
   Wikidata keeps the museum seat as a second item.
+  The outline is OpenStreetMap's building relation of the palace; a second way carries only its name.

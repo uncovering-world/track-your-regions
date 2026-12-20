@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Capitoline_Museums
   picture: "Palazzo dei Conservatori in Rome (2).jpg"
+  outline: {osm: relation/9909127}
 kinds:
   art-museums: {}
   archaeology: {type: museum}

@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo
   picture: "Roma - Ponte s. Angelo.jpg"
+  line: {osm: way/134399943}
 kinds:
   bridges-and-engineering: {type: bridge}
 sources:
@@ -25,4 +26,4 @@ notes: |
   no maker is written. Clement VII set the statues of Peter and Paul at its head in 1535; Bernini designed the
   parapet (1669) and directed the ten angels carrying the instruments of the Passion, set on it in 1670 and
   carved by his pupils. He made the bridge's ornament, not the bridge, so he is not written as its maker. It has
-  been for pedestrians only since the Jubilee of 2000. Its line from OpenStreetMap is left to a later pass.
+  been for pedestrians only since the Jubilee of 2000.

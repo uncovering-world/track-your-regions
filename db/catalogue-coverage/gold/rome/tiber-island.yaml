@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Tiber_Island
   picture: {rule: "A photograph of the island with its bridges and the Fatebenefratelli hospital or San Bartolomeo", note: "Wikidata's picture is the river bank with the island small in the distance"}
+  outline: {osm: way/126146475}
 kinds:
   natural-landmarks: {}
 sources:

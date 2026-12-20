@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Ponte_Sisto
   picture: "Ponte Sisto Roma.jpg"
+  line: {osm: relation/5676442}
 kinds:
   bridges-and-engineering: {type: bridge}
 sources:
@@ -25,4 +26,6 @@ notes: |
   joining Via dei Pettinari in Regola to Piazza Trilussa in Trastevere; the oculus in its central spandrel eases
   floods. Its cast-iron side walkways of 1877 were removed in 2000, and it has been for pedestrians only since.
   The English page names Baccio Pontelli as its architect; the Italian one says the attribution, from Vasari,
-  is doubted, so no maker is written. Its line from OpenStreetMap is left to a later pass.
+  is doubted, so no maker is written.
+  The line is OpenStreetMap's bridge relation; the way that carries the bridge's Wikidata id is a hotel named
+  after it.

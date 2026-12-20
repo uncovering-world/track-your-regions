@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Sabina
   picture: "Santa Sabina (Rome) - Esterno.jpg"
+  outline: {osm: relation/8437973}
 kinds:
   places-of-worship: {type: church}
 sources:

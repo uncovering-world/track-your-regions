@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/San_Lorenzo_fuori_le_mura
   picture: "Basilica of Saint Lawrence outside the Walls.jpg"
+  outline: {osm: relation/422911}
 kinds:
   places-of-worship: {type: church}
 sources:

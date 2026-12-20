@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Rocca_di_Papa
   picture: "Rocca margherita.jpg"
+  outline: {osm: relation/41509}
 kinds:
   towns-and-villages: {}
 sources:

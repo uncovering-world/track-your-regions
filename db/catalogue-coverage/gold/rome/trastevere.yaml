@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Trastevere
   picture: "Santa Maria in Trastevere fountain.jpg"
+  outline: {osm: relation/2529081}
 kinds:
   neighbourhoods: {}
 sources:

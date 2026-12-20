@@ -13,6 +13,7 @@ statements:
   access: {value: open, source: judgement, note: "its eleven columns and cella wall stand as the front of a building on the open Piazza di Pietra"}
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Hadrian
   picture: "Tempio di Adriano - esterno.jpg"
+  outline: {osm: way/130920782}
 kinds:
   archaeology: {type: site}
 sources:

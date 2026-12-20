@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Lake_Bracciano
   picture: "Lago di bracciano.jpg"
+  outline: {osm: relation/12674071}
 kinds:
   natural-landmarks: {}
 sources:

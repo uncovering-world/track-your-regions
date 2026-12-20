@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_di_Spagna
   picture: "Scalinata della Trinità dei Monti.jpg"
+  outline: {osm: relation/13474926}
 kinds:
   squares-and-streets: {type: square}
 sources:
@@ -23,3 +24,4 @@ notes: |
   Trinità dei Monti and are a place of their own beside it, not within it. The Keats-Shelley House and
   Babington's tea room stand at the two corners of the steps; the Column of the Immaculate Conception (1857)
   stands in the Piazza Mignanelli part of the square.
+  The outline is OpenStreetMap's square relation; the way of the same name is the pedestrian road through it.

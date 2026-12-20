@@ -23,6 +23,7 @@ statements:
     - {value: palace of the Farnese, until: "1731", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma), note: "built for Cardinal Alessandro Farnese; it passed to the Bourbons of Naples on the death of the last duke, Antonio Farnese, in 1731"}
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Farnese
   picture: "Palais Farnese.jpg"
+  outline: {osm: relation/22289}
 kinds:
   palaces-and-residences: {}
 sources:

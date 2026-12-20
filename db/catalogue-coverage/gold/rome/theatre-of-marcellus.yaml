@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Theatre_of_Marcellus
   picture: "Teatro di Marcello intero.jpg"
+  outline: {osm: way/86217821}
 kinds:
   archaeology: {type: site}
 sources:
