@@ -443,9 +443,29 @@ reopening: the National September 11 Memorial opened on 12 September 2011 and it
 year or more after it (the Genbaku Dome, begun in April 1915 and opened in August 1915, reads none),
 after 1900 (`FIRST_VISIT_YEAR`: the Washington Monument's dedication of 1885 says nothing a trip
 can be held to), not ahead, and within the place's last standing period, which is still open. A
-place that reports no beginning (a designation's item) reads none. The run reports it as the
-membership's own standing, one open period from the start; a museum's closing (above) runs from it
-where it began before the closing. The place keeps its own beginning, so the bunker of 1943 stands
+place that reports no beginning (a designation's item) reads none. A place plainly built as a
+monument reads none in Monuments & memorials
+([ADR-0275](../decisions/0275-a-monument-built-as-one-reads-no-later-membership-start.md),
+`builtAsItsRole`, `BUILT_AS_MONUMENT` in `landmarkSyncService.ts`): its start is the end of its
+works, and a curator would answer *No, since it was built*. That is a class under *monument*,
+*memorial*, *statue*, *sculpture* or *war memorial*, undated or dated the year the place began by a
+start time or a point in time (one dated later says it became one: a structure of 1980, a *memorial*
+since 1995; one whose statement states two starts is dated, and not from the beginning); no class or use that ended by the start; no class under *building*, *fortification*,
+*aerodrome* or *organisation* outside those, a plain *building* aside (Jam Gadang is a monument and
+a building); and the start at most 20 years after the beginning. Mount Rushmore (1925, dedicated in
+1941) and Christ the Redeemer (1920, opened in 1931) read none; the Valentin pens (a bunker and a
+museum), the Buddenbrookhaus (a residential building until 1942), the NS Documentation Centre (a
+museum and a research institute) and the Big Roundabout of Palangka Raya (1950, reopened in 2024)
+are still read. Whether a class lies under a root is asked of the classes the items carry, best-rank
+or dated (`builtAsOf` in `places/lifetime.ts`, `fetchRootsOfClasses`), by the subset's class closure
+or the live service alike: the tree under *sculpture* or *organisation* is too large to walk whole.
+The run reports it as the membership's own standing, one open period from the start; a museum's
+closing (above) runs from it where it began before the closing. A kind that reads a start reports
+an empty standing where it reads none (`lifetimeOf`), so on a place it alone offers a reading that
+stopped does not stand: the record's view of the membership is emptied and no longer asked, and a
+start its own source wrote with an unseen arrival goes, the membership following the place again
+(`settledWithNoReading` in `lifetimeWrites.ts`); a curator's start, or another source's, stays. On a
+place other kinds offer too, the record's view of the membership is the place's reading (#3093). The place keeps its own beginning, so the bunker of 1943 stands
 whatever kind offers it.
 
 - The beginning is the earliest inception (`P571`) or official opening (`P1619`), so Notre-Dame's
