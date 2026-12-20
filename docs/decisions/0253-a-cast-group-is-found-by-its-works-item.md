@@ -5,7 +5,6 @@
 for a cast group's item (`docs/research/2026-11-28-catalogue-target-model/concepts.md`, the registry under
 settle), under the maintainer's delegation of the model to that session (ADR-0225)
 **Issue:** [#2868](https://github.com/uncovering-world/track-your-regions/issues/2868), queue #2458
-**Built by:** #2868
 **Narrows:** [ADR-0203](0203-a-place-made-of-parts-is-never-merged-and-claims-no-item.md) decision 1
 (a serial object claims no Wikidata item by any column); [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md)
 decision 14 (a shared item never joins a record onto a serial object)

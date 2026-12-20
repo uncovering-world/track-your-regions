@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-19
 **Status:** Draft
-**Built by:** #3175, #3176, #3183
 **Extends:** ADR-0081.
 
 ## Context

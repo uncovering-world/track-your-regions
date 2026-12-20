@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-01
 **Status:** Accepted
-**Built by:** #2682
 **Narrows:** [ADR-0025](0025-per-source-curation-gate.md) decisions 1 and 3
 
 ---

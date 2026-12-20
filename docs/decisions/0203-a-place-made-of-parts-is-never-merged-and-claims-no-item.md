@@ -3,7 +3,6 @@
 **Date:** 2026-11-13
 **Status:** Accepted — decisions 1, 3, 5 and 6 narrowed by [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md): "claims no item", "never merged" and what the join leaves out hold for a record with parts and no shape of its own, a curator's answer "the same group" is the one way a kind's record comes onto one, and the check `merge-onto-a-whole` leaves such a merge out; decision 1 narrowed by [ADR-0253](0253-a-cast-group-is-found-by-its-works-item.md): a cast group claims its work's item, which a kind's own id on it is
 **Issue:** [#2119](https://github.com/uncovering-world/track-your-regions/issues/2119), Epic #2115
-**Built by:** #2119, #2868
 **Narrows:** [ADR-0046](0046-a-place-is-ours-to-identify-and-a-merge-is-confirmed-by-a-curator.md) decision 2,
 [ADR-0088](0088-a-world-heritage-site-of-one-point-is-its-one-item-and-one-point.md) decision 2,
 [ADR-0143](0143-a-place-is-found-by-its-identifiers-before-a-run-creates-one.md) decision 2,

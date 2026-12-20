@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-07
 **Status:** Accepted
-**Built by:** #2707
 **Narrows:** [ADR-0201](0201-a-dedication-two-language-models-read-alike-from-a-places-lead-is-written-without-a-curators-yes.md)
 decision 1 (what the lead is asked); decision 3 adds a rule to the category step of #2144
 

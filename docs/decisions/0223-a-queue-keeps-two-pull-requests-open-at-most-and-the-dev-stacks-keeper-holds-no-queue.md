@@ -2,7 +2,6 @@
 
 **Date:** 2026-11-17
 **Status:** Accepted
-**Built by:** #2619, #2458
 **Narrows:** [ADR-0114](0114-work-is-held-in-queues-one-issue-per-goal.md)
 decision 1 (a queue has a checkable end: a standing queue waits at it; dev-stack actions are no
 queue's claim), decision 2 (the third rule: under the cap, an open pull request with green gates

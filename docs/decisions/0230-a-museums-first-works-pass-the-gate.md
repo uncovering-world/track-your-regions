@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-02
 **Status:** Accepted — decision 1 narrowed by [ADR-0231](0231-a-sources-first-works-are-counted-against-its-own-works.md)
-**Built by:** #2720, #2733
 **Narrows:** [ADR-0025](0025-per-source-curation-gate.md) decision 3
 
 ---

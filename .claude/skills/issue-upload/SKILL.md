@@ -104,7 +104,7 @@ Placement is best-effort and separable from the fields: `board.sh add` writes th
 
 Report each created issue's number and URL as you go.
 
-An adopted issue takes the `**Built to:**` line the table named at the top of its Description, written after the file mark with its labels and type, and a line resumed later is checked for it before the source item is removed. An issue created or adopted with a `**Built to:**` line is owed to its ADR's `**Built by:**` field (a pointer, so an Accepted ADR takes the edit). Make the edits on a branch this session has open that touches `docs/decisions/`, or name the issues and their ADRs in § 7: `npm run adr:issues` reports each until a pull request that touches the ADR adds it.
+An adopted issue takes the `**Built to:**` line the table named at the top of its Description, written after the file mark with its labels and type, and a line resumed later is checked for it before the source item is removed. The line is the whole link: the ADR is not edited for it.
 
 ### 6. Clean up the source file
 

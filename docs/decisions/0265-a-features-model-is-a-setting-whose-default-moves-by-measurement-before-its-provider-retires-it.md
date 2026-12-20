@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-18
 **Status:** Accepted
-**Built by:** #3086, #3140
 
 ---
 

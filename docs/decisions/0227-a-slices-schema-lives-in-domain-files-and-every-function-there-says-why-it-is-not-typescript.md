@@ -3,7 +3,6 @@
 **Date:** 2026-11-28
 **Status:** Accepted
 **Issue:** [#2654](https://github.com/uncovering-world/track-your-regions/issues/2654), queue #2458
-**Built by:** #2654
 
 ---
 

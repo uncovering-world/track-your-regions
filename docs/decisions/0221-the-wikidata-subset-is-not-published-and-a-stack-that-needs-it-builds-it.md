@@ -4,7 +4,6 @@
 **Status:** Accepted
 **Issue:** [#1438](https://github.com/uncovering-world/track-your-regions/issues/1438) (closed as
 not planned), Epic #1312
-**Built by:** #1438, #1312, #1693
 **Narrows:**
 [ADR-0101](0101-bulk-reads-come-from-public-dumps-and-wikidata-is-kept-as-a-wide-subset.md)
 decision 5 (a built subset is shared as a dated release);

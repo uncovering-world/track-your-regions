@@ -3,7 +3,6 @@
 **Date:** 2026-12-09
 **Status:** Superseded by [ADR-0252](0252-a-record-with-ground-is-placed-by-its-ground-alone.md)
 **Issue:** [#2135](https://github.com/uncovering-world/track-your-regions/issues/2135), queue #2458
-**Built by:** #2135
 **Narrows:** [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md)
 decision 38 (a country a source names places a point-only place too, where its sources agree, within
 reach) and decision 14 (its last sentence, which says decision 38's rule again);

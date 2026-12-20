@@ -1349,11 +1349,11 @@ A red run is the signal, and it fails no merge.
   (`check_image_versions.py`, run by `db/Dockerfile`), which CI does not do:
   a base-image bump that leaves the pins behind passes the audit and fails at
   the next `npm run db:load-gadm`.
-- **Whether an ADR and the issues built to it name each other.** One end of that
-  link is an issue's body, which lives on GitHub and in no file a change
+- **Whether an issue's `**Built to:**` line names an ADR that exists.** The
+  line is in an issue's body, which lives on GitHub and in no file a change
   touches, so no input class can name it and a gate would answer differently
   with the network down. `scripts/adr-issues.sh check` (`npm run adr:issues`)
-  reads both ends and is run by `/pr-create` on a branch that touches
+  reads it and is run by `/pr-create` on a branch that touches
   `docs/decisions/`, by `/queue check` and by `/docs-sweep`
   (`development-guide.md` § An ADR and the issues built to it agree). Its
   parsing is held by `scripts/adr-issues.test.mjs` in the backend unit lane.

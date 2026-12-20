@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-02
 **Status:** Accepted
-**Built by:** #2723
 **Narrows:** [ADR-0058](0058-archaeology-is-one-kind-of-sites-and-museums.md) decision 3
 
 ---

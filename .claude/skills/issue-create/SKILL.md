@@ -127,7 +127,7 @@ EOF
 )"
 ```
 
-An issue filed with a `**Built to:**` line is added to that ADR's `**Built by:**` field, which is a pointer and not a decision, so an Accepted ADR takes the edit (`docs/decisions/README.md`). When this session has a branch open that touches `docs/decisions/`, make the edit there now. Otherwise say in § 6 that the field still lacks the issue: `npm run adr:issues` reports it until the next pull request that touches the ADR adds it, and that report is the ledger.
+The `**Built to:**` line is the whole link: the ADR keeps no list and is not edited for a new issue (`docs/decisions/README.md` § An ADR names the issues built to it).
 
 ### 5. Add to the board
 

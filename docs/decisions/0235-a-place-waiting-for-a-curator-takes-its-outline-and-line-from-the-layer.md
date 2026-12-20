@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-03
 **Status:** Accepted — decision 2 narrowed by [ADR-0236](0236-a-refused-record-keeps-its-outline-while-another-kind-admits-its-place.md): a refused record keeps its outline or line while another kind admits its place
-**Built by:** #2753
 **Narrows:** [ADR-0212](0212-the-openstreetmap-layer-keeps-whole-the-objects-of-a-bridges-item-and-its-line-places-it.md)
 decisions 1 and 3 (which places the layer keeps a bridge's objects whole for, and which keep a
 line)

@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-08
 **Status:** Accepted
-**Built by:** #2653
 **Narrows:** [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md)
 decision 39 (what a world view's deletion does with the ticks on its regions)
 
