@@ -8,6 +8,7 @@ statements:
   location: {lat: 41.89204, lon: 12.48609}
   placed_in: Italy > Lazio > Rome
   part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  not_in_worship: {source: https://en.wikipedia.org/wiki/Temple_of_Caesar, note: "the core of the podium only; the English page says the temple would have been closed during the persecution of pagans in the late Roman Empire, at a date it does not give"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Caesar
   picture: {rule: "A photograph of the temple's remains in the Roman Forum, the altar under its shelter", note: "Wikidata's picture is a 3D reconstruction, not the remains"}

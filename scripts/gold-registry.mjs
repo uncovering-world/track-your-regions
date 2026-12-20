@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * The field registry a gold-standard file is written against (#3175, #3176),
- * written out of the target model's snapshot into the gold folder as JSON.
+ * written out of the target model's snapshot, with the fields decided after it (`ADDED`), into the gold
+ * folder as JSON.
  *
  *   node scripts/gold-registry.mjs           write db/catalogue-coverage/gold/registry.generated.json
- *   node scripts/gold-registry.mjs --check   fail when that file is not what the snapshot gives
+ *   node scripts/gold-registry.mjs --check   fail when that file is not what the snapshot and ADDED give
  *
  * The snapshot (`docs/research/2026-11-28-catalogue-target-model/fields.ts`)
  * is a dated record and is never edited, and the backend compiles only its own
@@ -43,6 +44,14 @@ const ACCEPTABLE = [
   'classified_as', 'season_rule',
 ];
 
+// Fields decided after the snapshot, each with the decision that made it (ADR-0270 decision 2: a later decision
+// updates the field's line). A condition is written as what a traveller meets (ADR-0270 decision 7): the span a
+// place of worship is not in worship (#3133, the maintainer's decision of 2026-12-20), a dated condition shown as
+// a mark, as a ruin is (ADR-0267).
+const ADDED = {
+  not_in_worship: { datatype: 'none', scope: 'place', many: true, timed: true, shown: true, asked: true },
+};
+
 // Roles the snapshot offers that a later decision retired, so the gold never writes them. #3181: a place seen
 // only inside another is a `feature` of it, and the role only_inside of `within` is not built.
 const RETIRED_ROLES = { within: ['only_inside'] };
@@ -72,9 +81,13 @@ export async function goldRegistry() {
   for (const name of [...MACHINERY, ...ACCEPTABLE]) {
     if (!names.includes(name)) throw new Error(`${name} is classed here but the registry has no such field`);
   }
-  const fields = Object.fromEntries(names.map((name) => {
-    return [name, { ...withoutRetiredRoles(name, model.FIELDS[name]), goldClass: classOf(name) }];
-  }));
+  for (const name of Object.keys(ADDED)) {
+    if (names.includes(name)) throw new Error(`${name} is added here but the snapshot already has it`);
+  }
+  const fields = Object.fromEntries([
+    ...names.map((name) => [name, { ...withoutRetiredRoles(name, model.FIELDS[name]), goldClass: classOf(name) }]),
+    ...Object.entries(ADDED).map(([name, field]) => [name, { ...field, goldClass: classOf(name) }]),
+  ]);
   return { source: SNAPSHOT, datatypes: [...model.DATATYPES], seasonWindow: model.SEASON_WINDOW, fields };
 }
 
@@ -93,7 +106,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       held = '';
     }
     if (held !== wanted) {
-      console.error(`${REGISTRY_FILE} is not what ${SNAPSHOT} gives: run node scripts/gold-registry.mjs`);
+      console.error(`${REGISTRY_FILE} is not what ${SNAPSHOT} and ADDED give: run node scripts/gold-registry.mjs`);
       process.exit(1);
     }
     console.log(`${REGISTRY_FILE}: current`);
