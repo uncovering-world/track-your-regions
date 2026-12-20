@@ -58,11 +58,11 @@ import { shareOf, type PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
 import { WORSHIP_KIND } from './worship/places.js';
 import { mergeSurroundings, surroundingsArrivals, type SurroundingsKind } from './places/surroundingsTier.js';
-import { buildingEnd, refuseNeverBuilt } from './places/gone.js';
+import { buildingEnd, fetchStandingFacts, refuseNeverBuilt } from './places/gone.js';
 import { readAdmittedMuseums, refuseHeldInMuseums, statementsThrough } from './places/heldInMuseum.js';
 import { attachMakers } from './places/makers.js';
 import { worldHistory } from './places/worldMemory.js';
-import { typeOf, worshipVerdict } from './worship/worshipTest.js';
+import { typeOf, typeToday, worshipVerdict } from './worship/worshipTest.js';
 import type { WorshipTrees } from './worship/classes.js';
 import { worshipUses } from './worship/uses.js';
 
@@ -277,9 +277,14 @@ async function fetchWorshipItems(
   await attachMakers(items, { gathered, run });
   // Not read this run (`surroundings.skipped`): its rows stay as they are.
   const spareTier = surroundings.skipped ? 'surroundings' as const : undefined;
+  // Each place's type is read from the classes that hold today, whichever door or tier typed it (#3255):
+  // the Lala Mustafa Pasha Mosque, a cathedral until 1571, is a mosque.
+  const standing = await fetchStandingFacts(sparql, items.map((place) => place.qid));
+  const { trees } = shareOf(gathered, WORSHIP_KIND);
+  for (const place of items) place.type = typeToday(place.classes, place.type, standing.get(place.qid), trees);
   // A place Wikidata says was never built is refused whichever door or tier admitted it (#2259);
   // one that stood and went is not: its periods say it ended (#2649).
-  await refuseNeverBuilt(items, filtered, sparql, { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
+  await refuseNeverBuilt(items, filtered, standing, { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
   // A temple a museum holds is the museum's work, handed over to it (#2721): the Temple of Dendur.
   // What the gather read of a place is read from there, and only the rest is asked.
   const heldStatements = statementsThrough(sparql, shareOf(gathered, WORSHIP_KIND).facts, readsSubset(sparql) ? undefined : () => delay(SPARQL_DELAY_MS));

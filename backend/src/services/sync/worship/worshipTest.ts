@@ -28,6 +28,7 @@ import {
 import {
   HOLY_SITE_KILL_CLASSES, LANDFORM_CLASSES, MOUNTAIN_FORMS, WORSHIP_EVIDENCE_CLASSES,
 } from './holyPlaces.js';
+import type { StandingFacts } from '../subset/standing.js';
 
 export interface WorshipFacts {
   qid: string;
@@ -162,4 +163,34 @@ export function typeOf(classes: readonly string[], trees: Pick<WorshipTrees, 'ty
     return type === 'holy site' && classes.some((c) => MOUNTAIN_FORMS[c]) ? 'sacred mountain' : type;
   }
   return null;
+}
+
+/**
+ * What a traveller would call the place today (#3255): `typeOf` over its
+ * classes with every class whose statement ended left out, a class that holds
+ * today being one its item states with no end time (`standingClasses`). The
+ * Lala Mustafa Pasha Mosque is a *cathedral* until 1571 and a *mosque* since
+ * 1571, and reads Mosque; Agios Nikolaos in Chania, a *mosque* from 1645 until
+ * 1918 and an Orthodox church since 1919, reads Church. Hagia Sophia's
+ * classes that hold are a *mosque* and a *museum*, and it reads Mosque.
+ *
+ * `type` is what the classes gave with every statement read, and it stands
+ * where nothing ended, where the item's statements were not read (`facts`),
+ * and where no class that holds names a type: a church whose every class of
+ * worship ended is still a church to the kind, working or not (ADR-0273).
+ *
+ * Only an end ends a class. A later dated class of another type beside one
+ * that holds is not read as its end: the Synagogue of El Tránsito is a
+ * *desecrated synagogue* since 1490 and a *secularized church* since 1964, and
+ * is still the synagogue a traveller goes to Toledo to see; the Co-Cathedral
+ * of Gerace, a *minor basilica* since 2018, is still a cathedral.
+ */
+export function typeToday(
+  classes: readonly string[], type: WorshipType | null, facts: Pick<StandingFacts, 'classes' | 'standingClasses'> | undefined,
+  trees: Pick<WorshipTrees, 'types'>,
+): WorshipType | null {
+  if (!facts) return type;
+  const ended = new Set(facts.classes.filter((cls) => !facts.standingClasses.includes(cls)));
+  if (!classes.some((cls) => ended.has(cls))) return type;
+  return typeOf(classes.filter((cls) => !ended.has(cls)), trees) ?? type;
 }

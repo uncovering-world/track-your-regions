@@ -762,14 +762,15 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
  * `items` and join `filtered`, so a place the catalogue already offers is
  * refused as any refusal of it is — held for a curator, never deleted. A place
  * that stood and went is never refused here: its periods say it ended.
- * Returns how many it refused, for the run's log.
+ * Returns how many it refused, for the run's log. The items' standing facts
+ * are read through `read`, or are the ones its caller read already.
  */
 export async function refuseNeverBuilt<T>(
-  items: T[], filtered: FilteredEntity[], sparql: SparqlFn,
+  items: T[], filtered: FilteredEntity[], read: SparqlFn | ReadonlyMap<string, StandingFacts>,
   of: { id: (item: T) => string; name: (item: T) => string; type?: (item: T) => string | null | undefined },
   logPrefix: string,
 ): Promise<number> {
-  const facts = await fetchStandingFacts(sparql, items.map(of.id));
+  const facts = typeof read === 'function' ? await fetchStandingFacts(read, items.map(of.id)) : read;
   const kept: T[] = [];
   const unbuilt: string[] = [];
   for (const item of items) {

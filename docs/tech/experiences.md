@@ -5787,6 +5787,24 @@ is a real answer rather than a gap — Po-i-Kalyan and the Alamo Mission are two
 (fourteen on the run of record, log 104, below). The
 value goes in its membership's `type` and is repeated as the second tag beside `worship`.
 
+**The type is what the place is today** (#3255). Once the doors and the tiers have decided, the
+run reads each place's own statements (`fetchStandingFacts`, one read shared with the refusal of
+the never built) and types it again by its classes with every class whose statement carries an end
+time (`P582`) left out (`typeToday` in `worship/worshipTest.ts`, over the facts' `standingClasses`:
+the best-rank `P31` statements with no end time, as a location is read). The Lala Mustafa Pasha
+Mosque, a *cathedral* until 1571 and a *mosque* since 1571, is a Mosque, and Agios Nikolaos in
+Chania, a *mosque* until 1918 and an Orthodox church since 1919, a Church; a traveller who reads
+"Cathedral" for a working mosque goes dressed and timed for a service that is not held there.
+Westminster Abbey, a cathedral from 1540 until 1550, is a Church. Where no class that holds names a
+type, the type every class gives stands: the Garden Museum in London, the church of
+St Mary-at-Lambeth until it became a museum, stays a Church in a kind that admits a building of
+worship whether or not it is used for worship (ADR-0273). Only an end ends a class: a later dated
+class beside one that holds is not read as its end. Measured on the 8,457 places the development
+catalogue offered on 2026-12-20, reading it so would make 152 places whose cathedral is a *minor
+basilica* since a later year (Notre-Dame de Paris, Chartres) Churches, and even across faiths
+alone it turns the synagogues of El Tránsito and Santa María la Blanca in Toledo into churches,
+while the end alone changes 20 types and makes none of them wrong.
+
 **The line is on the source row, and an admin moves it.** `api_config.enterSitelinks` and
 `api_config.staySitelinks` on `experience_sources` (22 and 18 for this source, seeded by
 migration 050), read at the start of every run by `readSourceLine` (`sourceLine.ts`) and written by
