@@ -38419,12 +38419,20 @@
               }
             ],
             "description": "The farthest two pins of the group apart, in metres; null for fewer than two pins."
+          },
+          "commonRegion": {
+            "description": "The narrowest region that holds every place of the group (each view's deepest such region, then the smallest by area), in the views the caller is shown; null where none holds them all (#3263).",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "places",
           "pairs",
-          "spreadM"
+          "spreadM",
+          "commonRegion"
         ],
         "additionalProperties": false,
         "description": "A group of near places, joined by the open pairs between them (#2829)."
@@ -38699,6 +38707,13 @@
               }
             ],
             "description": "From the place's pin to the nearest pin of another place of the group, in metres; null where it has none."
+          },
+          "regionNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The regions the place counts in, narrowest first (read up from the place's deepest region in each view, then by area), in the world views the caller is shown: a reader's, or every view for an admin (#2830, #3263)."
           }
         },
         "required": [
@@ -38714,7 +38729,8 @@
           "itemClaimed",
           "wikidataLabel",
           "wikidataDescription",
-          "nearestM"
+          "nearestM",
+          "regionNames"
         ],
         "additionalProperties": false,
         "description": "One place of the group, every one alike (#2829)."

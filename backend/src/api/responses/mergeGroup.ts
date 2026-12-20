@@ -34,6 +34,9 @@ export const MergeGroupPlace = z.strictObject({
   wikidataLabel: z.string().nullable().describe("The item's label in the local Wikidata subset, English first (#1970)."),
   wikidataDescription: z.string().nullable().describe('Its description there.'),
   nearestM: z.number().int().nullable().describe("From the place's pin to the nearest pin of another place of the group, in metres; null where it has none."),
+  regionNames: z.array(z.string()).describe(
+    'The regions the place counts in, narrowest first (read up from the place\'s deepest region in each view, then by area), in the world views the caller is shown: a reader\'s, or every view for an admin (#2830, #3263).',
+  ),
 }).describe('One place of the group, every one alike (#2829).');
 export type MergeGroupPlace = z.infer<typeof MergeGroupPlace>;
 
@@ -72,5 +75,8 @@ export const MergeGroup = z.strictObject({
     "The group's open pairs, the most alike first, then the pairs one item proposes that the card's place is the kind's place of.",
   ),
   spreadM: z.number().int().nullable().describe('The farthest two pins of the group apart, in metres; null for fewer than two pins.'),
+  commonRegion: z.string().nullable().describe(
+    'The narrowest region that holds every place of the group (each view\'s deepest such region, then the smallest by area), in the views the caller is shown; null where none holds them all (#3263).',
+  ),
 }).describe('A group of near places, joined by the open pairs between them (#2829).');
 export type MergeGroup = z.infer<typeof MergeGroup>;
