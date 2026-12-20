@@ -36,7 +36,7 @@ The coverage reader and its load never read this folder (`readCoverageFiles` rea
 from it, the comparison reads it, and `registry.generated.json` is written from it. The target model's
 snapshot of 2026-11-28 seeded it. A line the snapshot does not hold, or holds otherwise, names its decision:
 - `ruined`, ADR-0267;
-- `not_in_worship`, #3133;
+- `not_in_worship`, #3133 and ADR-0274;
 - `within`, which takes no role only_inside, #3181.
 
 Each line gives the field's shape in the model: datatype, scope, whether it holds many values and whether
@@ -45,8 +45,8 @@ it has periods, and its domain. Beside them stand the gold's columns:
 | column | what it says |
 | --- | --- |
 | `goldClass` | strict, acceptable or machinery (§ Field classes) |
-| `model` | whether the model stores the field or derives it from others: `within` from ground, `not_in_worship` from dated uses |
-| `gold` | whether the gold writes it in the model's shape or as an observation, what a traveller meets (ADR-0270 decision 7): `not_in_worship` |
+| `model` | whether the model stores the field or derives it from others: `within` from ground |
+| `gold` | whether the gold writes it in the model's shape, or as an observation of what a traveller meets where the model reads the field from other facts (ADR-0270 decision 7) |
 | `version` | raised when the field's meaning changes while its name and shape stay (decision 6) |
 | `live` | how the live catalogue holds the field, its tables and columns; null where it does not hold it yet, with a `note` saying why, and for machinery, which nothing compares |
 
@@ -402,8 +402,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A building restored whole, a hill, a road still in use, a park, and a cemetery whose tombs stand are
     not in ruins: the Curia Julia, the Palatine, the Appian Way, the catacombs.
 - **A place of worship states when it is not in worship, and its type is what it is today.** Being in worship
-  is a condition, as a ruin is (#3133, ADR-0267), so the file writes what a traveller meets rather than the
-  uses the model reads it from (ADR-0270 decision 7).
+  is a condition, as a ruin is, and the model holds it the same way: a period of the place that says
+  `secular` (#3133, ADR-0274 decision 1).
   - `not_in_worship` holds each span the place was not in worship, dated where a page dates it: San Francesco
     a Ripa, barracks of the Bersaglieri from 1873 to 1943.
   - A span with no end is today's. The Temple of Saturn has been out of worship since late antiquity, at a
@@ -411,7 +411,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A place of worship with no span is in worship today.
   - An undated gap between two worships is not written. The Pantheon was a temple until 609 and a church
     after it, and no page says when the temple's cult stopped, so the gold would invent the gap's bounds.
-    The model, too, reads a past span only from a dated use (#3133). So the field is closed on today's
+    The model, too, holds a past span only where a dated class sets it or a curator dates it (ADR-0274
+    decisions 3 and 4). So the field is closed on today's
     condition and on the spans a page dates, and the Pantheon and San Lorenzo in Miranda have none.
   - The type under `places-of-worship` is today's: the Temple of Antoninus and Faustina is a `church`, the
     church of San Lorenzo in Miranda built into it.

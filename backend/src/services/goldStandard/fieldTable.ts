@@ -17,8 +17,8 @@
  *   one the gold says nothing of goes to review; `machinery`, a means of the
  *   pipeline the gold never states (`docs/tech/gold-standard.md` § Field classes);
  * - `model`: whether the model stores the field or derives it from others;
- * - `gold`: whether the gold writes it in the model's shape or as an observation,
- *   what a traveller meets (decision 7);
+ * - `gold`: whether the gold writes it in the model's shape or, where the model reads
+ *   it from other facts, as an observation of what a traveller meets (decision 7);
  * - `version`: raised by a change of the field's meaning that keeps its name and
  *   shape, so a city that declared the old one is refused until its values are
  *   migrated or its declaration withdrawn (decision 6);
@@ -393,11 +393,11 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
     live: 'place_periods of says \'ruined\'',
   },
-  // a dated condition of a place of worship, written as what a traveller meets (#3133, ADR-0270 decision 7)
+  // a period of a place of worship's condition, held like a ruin (#3133, ADR-0274 decision 1)
   not_in_worship: {
     datatype: 'none', scope: 'place', many: true, timed: true,
-    goldClass: 'strict', model: 'derives', gold: 'observation', version: 1,
-    live: null, note: 'read from dated uses by the model\'s rule (#3254), not built yet',
+    goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
+    live: null, note: 'a period that says secular, which the run of Places of worship sets from a dated class (#3254); not built yet',
   },
 };
 
