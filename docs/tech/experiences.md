@@ -682,7 +682,9 @@ in Archaeology, is a temple destroyed long ago and a ruin a traveller walks past
 - each kind's reading is its membership's standing. A run passes its reading of the place
   (`LifetimeView.place.stood`) to the gate as its membership's standing (`decideRole`), weighed
   against what that membership stands as: its own periods (`place_periods.kind_id`), or the
-  place's where it holds none. A reading that dates nothing follows the place;
+  place's where it holds none. A reading that dates nothing follows the place, and so does a
+  museum's own reading that finds no closing (`membershipReading`): the Louvre's Art Museums
+  membership stands as the palace does, not at no time;
 - the place stands while any kind offers it as something still there to see: its own standing
   periods are the union of its memberships' standings (`unionOfStandings`, `placeStanding`), which
   the gate weighs against what the place holds as before. The Temple stands, since Archaeology
