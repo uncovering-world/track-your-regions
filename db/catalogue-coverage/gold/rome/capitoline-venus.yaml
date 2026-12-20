@@ -8,6 +8,7 @@ statements:
   held_at:
     - {value: capitoline-museums, from: "1816", source: https://en.wikipedia.org/wiki/Capitoline_Venus}
     - {value: capitoline-museums, from: "1752", until: "1797", source: https://en.wikipedia.org/wiki/Capitoline_Venus}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Capitoline_Venus
   picture: "Capitoline Venus - Palazzo Nuovo - Musei Capitolini - Rome 2016.jpg"
   work_type: sculpture

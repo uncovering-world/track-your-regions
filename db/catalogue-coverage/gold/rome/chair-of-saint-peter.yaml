@@ -6,6 +6,7 @@ statements:
   name: Chair of Saint Peter
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: st-peter-s-basilica, from: "1666", source: https://www.basilicasanpietro.va/it/san-pietro/la-cattedra-di-san-pietro}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Chair_of_Saint_Peter
   picture: "Saint Peter's Basilica Papal Altar 2020 P03.jpg"
   work_type: sculpture

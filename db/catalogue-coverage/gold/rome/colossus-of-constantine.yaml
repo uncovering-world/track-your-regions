@@ -7,6 +7,7 @@ statements:
   alias: [Statua colossale di Costantino I]
   held_at: {value: capitoline-museums, source: https://en.wikipedia.org/wiki/Colossus_of_Constantine}
   found_at_item: Q371921
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Colossus_of_Constantine
   picture: "Statua di Costantino ai musei capitolini.jpg"
   work_type: sculpture

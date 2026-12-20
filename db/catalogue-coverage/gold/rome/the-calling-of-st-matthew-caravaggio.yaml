@@ -6,6 +6,7 @@ statements:
   name: The Calling of Saint Matthew
   maker: {value: Caravaggio, role: artist}
   held_at: {value: san-luigi-dei-francesi, from: "1600", source: https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew
   picture: "Caravaggio — The Calling of Saint Matthew.jpg"
   work_type: painting

@@ -6,6 +6,7 @@ statements:
   name: Mouth of Truth
   alias: [Bocca della Verità]
   held_at: {value: santa-maria-in-cosmedin, from: "12XX?", source: https://en.wikipedia.org/wiki/Bocca_della_Verit%C3%A0}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Bocca_della_Verit%C3%A0
   picture: "Età imperiale, chiusino a forma di mascherone di divinità fluviale, detta bocca della verità, collocata qui nel 1632.jpg"
   work_type: sculpture

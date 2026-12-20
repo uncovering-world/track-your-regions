@@ -7,6 +7,7 @@ statements:
   alias: [Mosè]
   maker: {value: Michelangelo, role: artist}
   held_at: {value: san-pietro-in-vincoli, from: "1545", source: https://en.wikipedia.org/wiki/Moses_(Michelangelo)}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Moses_(Michelangelo)
   picture: "Michelangelo's Moses (Rome).jpg"
   work_type: sculpture

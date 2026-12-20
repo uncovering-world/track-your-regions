@@ -6,6 +6,7 @@ statements:
   name: The Inspiration of Saint Matthew
   maker: {value: Caravaggio, role: artist}
   held_at: {value: san-luigi-dei-francesi, from: "1602", source: https://en.wikipedia.org/wiki/The_Inspiration_of_Saint_Matthew}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/The_Inspiration_of_Saint_Matthew
   picture: "Caravaggio - La inspiración de San Mateo (San Luigi dei Francesi, Roma).jpg"
   work_type: painting
