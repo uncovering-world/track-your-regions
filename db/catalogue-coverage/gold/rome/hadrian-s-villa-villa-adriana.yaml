@@ -13,6 +13,7 @@ statements:
     - {from: "0118", until: "0121", source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "the first of the three phases of building the brick stamps show; the English page has it begun at the end of 118 or the beginning of 119"}
     - {from: "0125", until: "0128", source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "the second phase the brick stamps show"}
     - {from: "0134", until: "0138", source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "the third phase the brick stamps show, to Hadrian's death in 138; the same page also says the three phases ran from 121 to 137"}
+  ruined: {source: https://en.wikipedia.org/wiki/Hadrian%27s_Villa, note: "at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Hadrian%27s_Villa
   picture: "Villa adriana.jpg"

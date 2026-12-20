@@ -11,6 +11,7 @@ statements:
   part_of: {value: basilica-of-san-clemente, role: feature, source: https://www.basilicasanclemente.com/}
   construction: {from: "0225", until: "0250", source: https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente, note: "the courtyard of the imperial-era house was turned into a mithraeum, with its starred vault, niche and benches, in the second quarter of the 3rd century, written as that quarter's years; the English page on San Clemente says about 200"}
   not_in_worship: {source: https://en.wikipedia.org/wiki/Basilica_of_San_Clemente, note: "an excavated sanctuary of Mithras below the church, visited on the basilica's ticket; no cult since late antiquity, at a date no page gives"}
+  ruined: {source: https://en.wikipedia.org/wiki/Basilica_of_San_Clemente, note: "an excavated sanctuary below the church, at a date no page gives"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente
   picture: "San Clemente Mithraeum.jpg"

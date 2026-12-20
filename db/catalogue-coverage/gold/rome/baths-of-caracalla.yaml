@@ -13,6 +13,7 @@ statements:
   use:
     - {value: summer season of the Rome Opera, from: "2001", until: "2025", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "the 2026 season moved to the Circus Maximus while the baths are restored (https://www.wantedinrome.com/news/rome-summer-opera-festival-moves-to-circus-maximus-in-2026.html); resumed on a movable stage outside the main structure"}
     - {value: summer season of the Rome Opera, from: "1937", until: "1993", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "in the caldarium"}
+  ruined: {from: "0537~", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "abandoned shortly after the Goths cut the city's water in the siege of 537, then fell into ruin"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Baths_of_Caracalla
   picture: "Baths of Caracalla, facing Caldarium.jpg"

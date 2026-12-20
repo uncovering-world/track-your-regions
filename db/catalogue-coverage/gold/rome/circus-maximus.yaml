@@ -17,6 +17,7 @@ statements:
     - {from: "0081", until: "0081", source: https://it.wikipedia.org/wiki/Circo_Massimo, note: "the triple arch the Senate raised to Titus in AD 81 at the centre of the curved end, part of the circus"}
     - {until: "0103", source: https://it.wikipedia.org/wiki/Circo_Massimo, note: "Trajan's rebuilding in stone after a fire under Domitian, completed in 103; it probably began under Domitian, and most of the surviving remains are of it"}
     - {from: "0198", until: "0217", source: https://en.wikipedia.org/wiki/Circus_Maximus, note: "the planned rebuilding of the starting-gate area under Caracalla; the years are his reign's bounds, 198-217 by the English page of Caracalla"}
+  ruined: {source: https://en.wikipedia.org/wiki/Circus_Maximus, note: "after the last races, held by Totila in 549, at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Circus_Maximus
   picture: "Circus Maximus 2025.jpg"

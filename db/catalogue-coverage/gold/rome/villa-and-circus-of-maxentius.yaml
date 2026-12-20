@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: appia-antica-regional-park, source: https://en.wikipedia.org/wiki/Circus_of_Maxentius, note: "the circus is part of the Appian Way Regional Park"}
   construction: {from: "0306", until: "0312", source: https://en.wikipedia.org/wiki/Circus_of_Maxentius, note: "erected by Maxentius between AD 306 and 312, before his defeat by Constantine"}
+  ruined: {source: https://en.wikipedia.org/wiki/Circus_of_Maxentius, note: "at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_of_Maxentius
   picture: {rule: "A photograph of the circus's remains on the Appian Way", note: "Wikidata's picture is an old ground plan, not the site"}
