@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: babington-s-tea-rooms
+ids: {wikidata: Q2892984}
+statements:
+  name: Babington's Tea Rooms
+  alias: [Babington's tea room, Sala da tè Babington's]
+  shape: point
+  location: {lat: 41.90602, lon: 12.48238}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://en.wikipedia.org/wiki/Babington%27s_tea_room
+  - https://it.wikipedia.org/wiki/Sala_da_t%C3%A8_Babington%27s
+unmodelled:
+  - fact: "Babington's was founded in 1893 by Isabel Cargill and Anna Maria Babington in Via dei Due Macelli and moved later to Piazza di Spagna 23"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The English tea room at the foot of the Spanish Steps, Piazza di Spagna 23, on the ground floor of an
+  18th-century building, in the former stables of the palazzo designed by Francesco De Sanctis, the architect of
+  the Steps. Opened in 1893 by Isabel Cargill, from New Zealand, and Anna Maria Babington, from England, at first in
+  Via dei Due Macelli; when it moved to the square is not stated, so no use is dated. Still run by Isabel Cargill's
+  descendants. The square and the Steps are the city's other list (piazza-di-spagna, spanish-steps).

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: forno-campo-de-fiori
+ids: {osm: node/10074889578}
+statements:
+  name: Forno Campo de' Fiori
+  alias: [Forno di Campo de' Fiori]
+  shape: point
+  location: {value: {lat: 41.8958016, lon: 12.4715199}, source: https://www.openstreetmap.org/node/10074889578}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://www.turismoroma.it/it/accoglienza/forno-di-campo-de-fiori
+  - https://www.openstreetmap.org/node/10074889578
+notes: |
+  The bakery at Piazza di Campo de' Fiori 22, known for its pizza alla pala, white or red, and its bread and
+  biscuits; Turismo Roma gives it "centuries of tradition" but no founding year, so no use is dated. The square is
+  the city's other list (campo-de-fiori); the bakery is a shop with its own door on it, not a part of it. No Wikidata
+  item was found.

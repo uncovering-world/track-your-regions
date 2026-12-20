@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: testaccio-market
+ids: {osm: relation/15258037}
+statements:
+  name: Mercato di Testaccio
+  alias: [Nuovo Mercato Testaccio, Testaccio Market, Mercato rionale Testaccio]
+  shape: area
+  location: {value: {lat: 41.8776017, lon: 12.4735798}, source: https://www.openstreetmap.org/relation/15258037, note: "OpenStreetMap's marketplace Nuovo Mercato Testaccio, between Via Aldo Manuzio and Via Beniamino Franklin"}
+  placed_in: Italy > Lazio > Rome
+  within: {value: testaccio, source: https://en.wikipedia.org/wiki/Testaccio}
+  use: {value: covered market, from: "2012", source: https://en.wikipedia.org/wiki/Testaccio, note: "the market moved here from Piazza Testaccio in 2012"}
+  access: open
+kinds:
+  markets: {}
+sources:
+  - https://www.turismoroma.it/it/luoghi/mercato-rionale-testaccio
+  - https://en.wikipedia.org/wiki/Testaccio
+  - https://it.wikipedia.org/wiki/Testaccio
+unmodelled:
+  - fact: "The Testaccio market, the rione's historic municipal market, stood in Piazza Testaccio until 2012, when it moved to its new building in Via Galvani"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The neighbourhood's food market, a large covered square with entrances from Via Beniamino Franklin, Via Aldo
+  Manuzio, Via Lorenzo Ghiberti and Via Alessandro Volta, and an archaeological site in its basement. It stood in
+  Piazza Testaccio until 2012, when it moved to this new building on the block of Via Galvani, near the MACRO; the
+  file is the market a traveller finds today. Its opening days and hours are not stated on a page read. No
+  Wikidata item was found for it.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: giolitti
+ids: {wikidata: Q5563355}
+statements:
+  name: Giolitti
+  shape: point
+  location: {lat: 41.90107, lon: 12.47733}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://en.wikipedia.org/wiki/Giolitti
+unmodelled:
+  - fact: "Giolitti was founded in 1890 by Giuseppe and Bernardina Giolitti, whose first creamery was in Salita del Grillo; the parlour a traveller visits is in Via degli Uffici del Vicario"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  Café, pastry shop and reportedly the oldest ice-cream parlour in Rome, in Via degli Uffici del Vicario near the
+  Pantheon, still owned by the founding family, with a second shop in EUR. Founded in 1890 in Salita del Grillo;
+  when it moved here is not stated on a page read, so no use is dated. The point is the English page's, and
+  OpenStreetMap's node for the shop at Via degli Uffici del Vicario 40 lies within a few metres of it.

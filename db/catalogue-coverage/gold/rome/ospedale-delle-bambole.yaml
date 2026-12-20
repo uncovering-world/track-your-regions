@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ospedale-delle-bambole
+statements:
+  name: Ospedale delle Bambole
+  alias: [Doll Hospital]
+  shape: point
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  shops: {}
+sources:
+  - https://www.italia.it/it/lazio/roma/ospedale-delle-bambole
+notes: |
+  A doll and toy repair workshop at Via di Ripetta 29, run by Federico Squatriti and his mother Gelsomina, heirs of
+  a craft tradition going back to 1939; each mended "patient" goes home with a diagnosis of its repairs, and the
+  page invites visitors in. No Wikidata item was found (the one of the name is the Naples doll hospital), and no
+  page read gives a coordinate for the shop, so no location is written. When this workshop opened at this address
+  is not stated, so no use is dated.
