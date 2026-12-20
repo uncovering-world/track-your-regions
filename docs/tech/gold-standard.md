@@ -232,6 +232,21 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   Heritage property 91 through the historic centre, its first component.
 - **An imprecise date is written at its precision, never filled in.** "About 1345 BC" is `-1345~`, "the
   1960s" `196X`, and "in the 19th century" `18XX`. A day is written only when a source gives it.
+- **A place built in phases states each phase as a construction period of its own.** The Quirinal Palace
+  has eight, from Mascherino's wing of 1583–1585 to Fuga's end of the Manica Lunga in 1730–1732. A phase
+  whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
+  demolition. Building that went on for centuries is never a reason to leave `construction` out: it is
+  strict, so an empty one would count a right catalogue value as an error.
+- **A phase known only by its bounds is written as those bounds, and recorded as a gap.** A pope's
+  pontificate or "before 132" is not a period of building, and the model has no form for a bound. So the
+  statement takes the bounds as its `from` and `until` and says so in its note, and the subject's
+  `unmodelled` and `gaps.yaml` record what is lost. A chapel known only to have been built under Paschal I
+  is written `0817`–`0824`, the years of his pontificate.
+- **Uses, makers and access are stated whole.**
+  - A place's earlier uses are written beside its current one: Palazzo Chigi's embassies and ministries
+    before the government.
+  - Every architect or builder a source credits with a phase is a maker.
+  - Patrons and assistants are not makers.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
   - A dish has the shape `none` and is `placed_in` its region.
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
