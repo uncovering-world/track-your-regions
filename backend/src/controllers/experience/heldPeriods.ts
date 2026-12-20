@@ -59,9 +59,11 @@ import type { heldPeriodAnswerBodySchema, idParamSchema } from '../../types/inde
 import {
   PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
-import { latestDayOnEarth, longGapsOf, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, type PeriodSays } from '@tyr/shared/lifetime';
+import {
+  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, type PeriodSays,
+} from '@tyr/shared/lifetime';
 import { objectContextSelectSql } from './reviewQueueContext.js';
-import { writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
+import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
 import type { AnswerRefusal } from './lifecycleController.js';
@@ -202,6 +204,26 @@ async function writeYesOfItsOwn(
   return null;
 }
 
+/** What a curator reads where the year they gave a membership's start is before the place itself began. */
+const ROLE_BEFORE_THE_PLACE = 'That year is before the place itself began. Choose a later year';
+
+/**
+ * Whether a membership's start the curator gave comes wholly before the
+ * place's own beginning (ADR-0273): a role begins with its place or after it,
+ * so 1930 typed for the Valentin pens' memorial, a bunker built from 1943, is
+ * refused rather than moving the bunker's beginning back. A place that dates
+ * no beginning weighs nothing.
+ */
+async function beginsBeforeThePlace(
+  client: PoolClient, lock: LockedExperience, kindId: number, membership: readonly SourcedPeriod[],
+): Promise<boolean> {
+  const start = membership[0]?.from;
+  if (!start) return false;
+  const { stored } = await placeStandingsOf(client, lock.id, kindId);
+  const began = stored[PLACE_STOOD]?.periods[0]?.from;
+  return !!began && comparePlaceDates(start, began) < 0;
+}
+
 /**
  * A yes written onto the place: the source's list, decided by the curator,
  * which its runs keep, or, changed, the curator's own. What the curator reads
@@ -213,6 +235,9 @@ async function writeYes(
 ): Promise<string | null> {
   const written = answeredList(await recordListOf(client, list), answer, list.says);
   if (!written) return 'That day or ending does not fit what the source says';
+  if (list.ofMembership && answer.from !== undefined && await beginsBeforeThePlace(client, lock, record.kind_id, written.periods)) {
+    return ROLE_BEFORE_THE_PLACE;
+  }
   const by = { sourceId: written.changed ? CURATOR_SOURCE_ID : record.source_id, decidedBy: record.userId };
   if (list.says === PLACE_SITED || list.says === PLACE_RUINED) return writeYesOfItsOwn(client, lock, list.says, written.periods, by);
   const today = latestDayOnEarth(new Date());

@@ -208,7 +208,6 @@ describe('the gate over a place\'s periods (#2578)', () => {
     expect(arrival.changes).toMatchObject([{ field: MEMBERSHIP_STOOD_FIELD, old: null, new: closed }]);
   });
 
-
   it('takes off periods the source wrote and no longer reports, through the same gate', () => {
     const stored = { used: held(IN_USE) };
     const unseen = decide(stored, {}, gate({ held: false }));
@@ -335,6 +334,65 @@ describe('the dated end of a gone arrival, which enters unasked (#2682, ADR-0228
     expect(decision.write).toEqual({ stood: [...ended, ...since1900] });
     expect(decision.asked).toEqual([{ says: 'stood', ofMembership: true }]);
     expect(holdsTheView(stands, view, decision)).toBe(false);
+  });
+});
+
+describe('a membership that begins later than its place (#3133)', () => {
+  // The Valentin submarine pens, built from 1943, a memorial since 2015.
+  const BUNKER = [open(on(1943, { month: 2 }))];
+  const MEMORIAL = [open(on(2015, { property: 'P1619' }))];
+  const view = { place: { stood: BUNKER }, membership: MEMORIAL };
+
+  it('asks it on a place readers see, whatever the source, and keeps the place from its own beginning', () => {
+    for (const over of [{}, { gated: false }]) {
+      const seen = decideLifetime({ stood: held(BUNKER) }, view, gate(over));
+      expect(seen.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+      expect(seen.role).toBeUndefined();
+      expect(seen.write).toEqual({});
+      expect(seen.changes).toEqual([]);
+    }
+  });
+
+  it('asks it on a place that holds no periods yet, which a fill would otherwise write', () => {
+    const seen = decideLifetime({}, view, gate());
+    expect(seen.asked).toContainEqual({ says: 'stood', ofMembership: true });
+    expect(seen.role).toBeUndefined();
+    // The place's own beginning is a fill.
+    expect(seen.write).toEqual({ stood: BUNKER });
+  });
+
+  it('writes it with the arrival, beside the place\'s own beginning', () => {
+    const arrival = decideLifetime({}, view, gate({ held: false }));
+    expect(arrival.write).toEqual({ stood: BUNKER });
+    expect(arrival.role).toEqual(MEMORIAL);
+    expect(arrival.changes).toContainEqual(expect.objectContaining({ field: MEMBERSHIP_STOOD_FIELD, new: expect.anything() }));
+    expect(arrival.changes.find((change) => change.field === MEMBERSHIP_STOOD_FIELD)).not.toHaveProperty('passedTheGate');
+  });
+
+  it('asks nothing once the membership holds it', () => {
+    const decision = decideLifetime({ stood: held(BUNKER) }, view, gate(), undefined, held(MEMORIAL));
+    expect(decision.asked).toEqual([]);
+    expect(decision.write).toEqual({});
+  });
+
+  it('never moves a shared place\'s beginning to the membership\'s, beside a kind that reads no dates or the building\'s', () => {
+    // The Forbidden City: World Heritage reads the palace from 1420, Art Museums the museum from 1923.
+    const palace = [open(on(1420))];
+    const museum = { place: { stood: palace }, membership: [open(on(1923, { property: 'P1619' }))] };
+    for (const others of [[[]], [palace]]) {
+      const seen = decideLifetime({ stood: held(palace, 1) }, museum, gate(), undefined, undefined, { others });
+      expect(seen.write).toEqual({});
+      expect(seen.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+      const arrival = decideLifetime({ stood: held(palace, 1) }, museum, gate({ held: false }), undefined, undefined, { others });
+      expect(arrival.write).toEqual({});
+      expect(arrival.role).toEqual(museum.membership);
+    }
+    // Held, the membership's start still says nothing of the palace another kind's run reads.
+    const other = decideLifetime({ stood: held(palace, 1) }, { place: { stood: palace } }, gate({ sourceId: 1 }), undefined, undefined, {
+      others: [[open(on(1923, { property: 'P1619' }))]],
+    });
+    expect(other.write).toEqual({});
+    expect(other.asked).toEqual([]);
   });
 });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { HeldPeriods, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { ofTheBuilding, settleMemberships, unionOfStandings, type MembershipStanding } from './standingByRole.js';
+import { fromTheBuilding, ofTheBuilding, settleMemberships, unionOfStandings, type MembershipStanding } from './standingByRole.js';
 
 /**
  * #3093: whether a place stands is read by the role each kind offers it in
@@ -90,6 +90,25 @@ describe('a kind closed ended a use, not the building (#3093)', () => {
     expect(ofTheBuilding(closing)).toEqual([]);
     expect(ofTheBuilding(PILLAR)).toEqual(PILLAR);
     expect(ofTheBuilding([])).toEqual([]);
+  });
+});
+
+describe('a kind\'s start is the role\'s, not the building\'s (#3133)', () => {
+  const MEMORIAL = [open(on(2015, { property: 'P1619' }))];
+
+  it('counts a list that begins later than the building from the building\'s beginning: the Valentin pens, 1943 and 2015', () => {
+    expect(fromTheBuilding(MEMORIAL, [open(on(1943))], TODAY)).toEqual([open(on(1943))]);
+    // A building that ended before the kind began keeps its end, and the gap stays.
+    const rebuilt = fromTheBuilding(MEMORIAL, [until(on(1943), on(1960, { property: 'P576' }), 'destroyed')], TODAY);
+    expect(rebuilt).toEqual([until(on(1943), on(1960, { property: 'P576' }), 'destroyed'), ...MEMORIAL]);
+  });
+
+  it('ends a building the kind\'s list ends, and counts a list that begins with the building, or dates none, as it is', () => {
+    const closed = [until(on(2015), on(2020, { property: 'P576' }), 'destroyed')];
+    expect(fromTheBuilding(closed, [open(on(1943))], TODAY)).toEqual([until(on(1943), on(2020, { property: 'P576' }), 'destroyed')]);
+    expect(fromTheBuilding([open(on(1943))], [open(on(1943))], TODAY)).toEqual([open(on(1943))]);
+    expect(fromTheBuilding([open(null)], [open(on(1943))], TODAY)).toEqual([open(null)]);
+    expect(fromTheBuilding(MEMORIAL, [], TODAY)).toEqual(MEMORIAL);
   });
 });
 
