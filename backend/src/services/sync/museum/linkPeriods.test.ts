@@ -169,7 +169,7 @@ describe('linkTimesOf', () => {
     venueOf: same,
     placedToday: {},
     written: {},
-    admitted: new Set([GARDNER]),
+    venues: new Set([GARDNER]),
   };
 
   it('names the Gardner as a venue both works left, and writes no time at a venue they are written at', () => {
@@ -185,7 +185,7 @@ describe('linkTimesOf', () => {
   });
 
   it('lists nothing at a venue the run does not admit', () => {
-    expect(linkTimesOf({ ...inputs, admitted: new Set() }, NOW).left('Q1169395').size).toBe(0);
+    expect(linkTimesOf({ ...inputs, venues: new Set() }, NOW).left('Q1169395').size).toBe(0);
   });
 });
 

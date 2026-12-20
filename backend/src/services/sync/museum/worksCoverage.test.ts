@@ -13,6 +13,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   measureWorksCoverage,
+  unwrittenFloorReason,
   worksCoverageSkipReason,
   WORKS_COVERAGE_MIN,
   type WorksCoverageInput,
@@ -173,5 +174,23 @@ describe('worksCoverageSkipReason', () => {
     // the pool — and a tenth of it going quiet in one run is the source
     // misbehaving, not the world changing.
     expect(String(WORKS_COVERAGE_MIN)).toBe('0.9');
+  });
+});
+
+describe('the floor over the venues the run does not write (#3236)', () => {
+  const works = (...refs: string[]) => new Set(refs);
+
+  it('passes at nine in ten placed anywhere today, and stops below it', () => {
+    const there = works('Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10');
+    expect(unwrittenFloorReason(there, works('Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9'))).toBeNull();
+    expect(unwrittenFloorReason(there, works('Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'))).toBe(
+      'at the venues it does not write, this run placed 8 of the 10 works its links hold there, below the 90% floor',
+    );
+  });
+
+  it('leaves a work below the fame floor out of the base, and has nothing to say with none left', () => {
+    expect(unwrittenFloorReason(works('Q1', 'Q2'), works('Q1'), works('Q2'))).toBeNull();
+    expect(unwrittenFloorReason(works('Q1'), works(), works('Q1'))).toBeNull();
+    expect(unwrittenFloorReason(works(), works())).toBeNull();
   });
 });

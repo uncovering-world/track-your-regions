@@ -12,7 +12,7 @@ import type { ChangeRecord } from './changeRecorder.js';
 import { typePass } from './changeSet.js';
 import type { AdmissionRow, PutBackType, Refusal, RuleRefusedRow } from './admission.js';
 import { whyLine } from './whyLine.js';
-import type { FilteredEntity, ProcessItemResult, SyncServiceConfig } from './syncContract.js';
+import type { AfterItemsOutcome, FilteredEntity, ProcessItemResult, SyncServiceConfig } from './syncContract.js';
 import type { SyncProgress, ErrorDetail, ContentsByKind } from './types.js';
 import { contentsHeld, recordedContents } from './types.js';
 
@@ -209,6 +209,56 @@ export function recordItemOutcome<T>(
     significance,
     error: null,
   });
+}
+
+/**
+ * What a run's `afterItems` step answered of places it did not process as
+ * items (#3236), folded in as an item's would be. A place whose contents moved
+ * is a `contents` row, or `held` where a field of a part the gate held is among
+ * them, by the predicate the item's row and the `held` counter read
+ * (`contentsHeld`), so the admin history's held filter finds it and the
+ * counter agrees with the rows. A place whose contents did not move is not
+ * recorded. A place the step failed to write counts as a failed item: an
+ * error of the run, its message among the error details, a `failed` row.
+ */
+export function recordAfterItemsOutcomes(
+  entries: readonly AfterItemsOutcome[], progress: SyncProgress, errorDetails: ErrorDetail[], changes: ChangeRecord[],
+): void {
+  for (const entry of entries) {
+    if ('error' in entry) {
+      progress.errors++;
+      errorDetails.push({ externalId: entry.externalId, error: entry.error });
+      if (progress.logId === null) continue;
+      changes.push({
+        syncLogId: progress.logId,
+        experienceId: entry.experienceId,
+        externalId: entry.externalId,
+        nameSnapshot: entry.nameSnapshot,
+        changeType: 'failed',
+        changedFields: null,
+        contents: null,
+        significance: null,
+        error: entry.error,
+      });
+      continue;
+    }
+    const contents = recordedContents(entry.contents);
+    if (contents === null) continue;
+    const held = contentsHeld(contents);
+    if (held) progress.held++;
+    if (progress.logId === null) continue;
+    changes.push({
+      syncLogId: progress.logId,
+      experienceId: entry.experienceId,
+      externalId: entry.externalId,
+      nameSnapshot: entry.nameSnapshot,
+      changeType: held ? 'held' : 'contents',
+      changedFields: null,
+      contents,
+      significance: null,
+      error: null,
+    });
+  }
 }
 
 /**

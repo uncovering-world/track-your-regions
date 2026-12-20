@@ -10,11 +10,15 @@
  * a museum, which is how the catalogue came to hold four Louvre departments and no Louvre.
  */
 
-import { pool } from '../../db/index.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
+import { inTransaction, pool } from '../../db/index.js';
+import { lockExperience } from '../../db/experienceWriter.js';
+import { MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
 import { upsertExperienceRecord } from './syncUtils.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
-import type { FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig } from './syncContract.js';
+import type {
+  AfterItemsOutcome, FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig,
+} from './syncContract.js';
+import { clearPartsProposal } from './heldProposalPointer.js';
 import type { PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
 import { venueEnd } from './places/gone.js';
@@ -24,10 +28,12 @@ import type {
   SyncProgress,
   CollectedMuseum,
   ContentsDelta,
+  ProcessedContent,
   SyncRunOptions,
 } from './types.js';
+import { contentsHeld } from './types.js';
 import { withCache, type CacheDescriptor } from './wikidataCache.js';
-import { collectTier1Museums } from './museum/pipeline.js';
+import { collectTier1Museums, type UnwrittenVenue } from './museum/pipeline.js';
 import {
   delay,
   WaitBudget,
@@ -43,7 +49,7 @@ import { hereBy } from '../../db/linkPeriodsWriter.js';
 import { POOL_MIN_SITELINKS } from './museum/queries.js';
 import { MUSEUM_CLASS_ROOTS } from './museum/venueTest.js';
 import { fetchWikipediaEditions, type SparqlFn } from './wikidataQueries.js';
-import { measureWorksCoverage, worksCoverageSkipReason } from './museum/worksCoverage.js';
+import { measureWorksCoverage, unwrittenFloorReason, worksCoverageSkipReason } from './museum/worksCoverage.js';
 import {
   fetchCommonsCredits,
   readStoredCredits,
@@ -117,20 +123,20 @@ function collectingSparql(
 // =============================================================================
 
 /**
- * The works this source placed at a museum the run admits, no longer placed,
+ * The works this source placed at a museum `at` names, no longer placed,
  * whose Wikipedia editions are now below the pools' floor (#1536). An edition
  * count of 0 is no reading at all and is left to the floor.
  */
 async function belowFameFloor(
   sparql: SparqlFn,
   stored: Record<string, string[]>,
-  placed: ReadonlyMap<string, unknown>,
-  admitted: ReadonlySet<string>,
+  placed: { has: (work: string) => boolean },
+  at: (venue: string) => boolean,
   /** Paced and cancellable like every other question of the run. */
   before: () => Promise<void>,
 ): Promise<Set<string>> {
   const unplaced = Object.entries(stored)
-    .filter(([work, venues]) => !placed.has(work) && venues.some((venue) => admitted.has(venue)))
+    .filter(([work, venues]) => !placed.has(work) && venues.some(at))
     .map(([work]) => work);
   if (!unplaced.length) return new Set();
   const editions = await fetchWikipediaEditions(sparql, unplaced, before);
@@ -190,6 +196,31 @@ export async function readPreviousPlacements(sourceId: number): Promise<Record<s
   return placements;
 }
 
+/** A place this source holds a record of, by the record's item. */
+interface RecordedVenue {
+  experienceId: number;
+  name: string;
+  /** Whether the record points at a run's held proposal (`clearPartsProposal`). */
+  pointed: boolean;
+}
+
+/**
+ * Every place this source holds a record of, whatever its admission (#3236):
+ * where the run writes the works it places, since a placement is this
+ * record's. A venue with no record of this source holds none of its works.
+ */
+async function readRecordedVenues(sourceId: number): Promise<Map<string, RecordedVenue>> {
+  const { rows } = await pool.query<{ external_id: string; experience_id: number; name: string; pointed: boolean }>(
+    `SELECT m.external_id, m.experience_id, e.name, m.pending_change_sync_log_id IS NOT NULL AS pointed
+       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
+      WHERE m.source_id = $1 AND ${kindRecordSql('m')}`,
+    [sourceId],
+  );
+  return new Map(rows.map((row) => [
+    row.external_id, { experienceId: row.experience_id, name: row.name, pointed: row.pointed },
+  ]));
+}
+
 /**
  * Credits for every photograph this run shows, keyed by image URL: the venues'
  * and the works' alike, filled by one call in `fetchMuseumItems`.
@@ -219,9 +250,11 @@ let storedCredits = new Map<string, StoredCredit>();
 let storedTreasureCredits = new Map<string, StoredCredit>();
 
 /**
- * Where this run places each work, by the work's id: the admitted museums
- * holding it in the proposal. Built once in `fetchMuseumItems` and read per
- * museum in `processMuseum`, for the hold on a moved work's old link (ADR-0044
+ * Where this run places each work, by the work's id: the venues it writes the
+ * work at in the proposal, the admitted museums and the venues this source
+ * holds a record of and does not write (#3236). Built once in
+ * `fetchMuseumItems` and read per venue the run writes works at, for the hold
+ * on a moved work's old link (ADR-0044
  * decision 5): the museum it moved to may be written after the one it left, so
  * the writer cannot learn from the table alone that a new place is coming.
  *
@@ -231,7 +264,18 @@ let storedTreasureCredits = new Map<string, StoredCredit>();
 let placedThisRun = new Map<string, Set<string>>();
 
 /**
- * The works this run places at another admitted museum and not at this one.
+ * The venues this source holds a record of that the run does not write
+ * (#3236), each with the works the run places there, and why it may not
+ * withdraw there, or null (`unwrittenFloorReason`). A record the run could not
+ * read is not among them. Their works are written once every museum is
+ * (`afterItems`), for the same reason as `placedThisRun`.
+ */
+let unwrittenThisRun: {
+  venues: Array<UnwrittenVenue & RecordedVenue>; skippedReason: string | null;
+} = { venues: [], skippedReason: null };
+
+/**
+ * The works this run places at another venue and not at this one.
  * What the writer holds a visible link for while the new place is unread.
  */
 function placedElsewhereFor(museumQid: string): string[] {
@@ -262,9 +306,11 @@ async function fetchMuseumItems(
   filtered: FilteredEntity[];
   refusedContents: FilteredEntity[];
   withdrawalSkippedReason: string | null;
+  scopedWithdrawalSkippedReason: string | null;
   unread?: Array<{ externalId: string; name: string }>;
 }> {
   const previousPlacements = await readPreviousPlacements(MUSEUM_SOURCE_ID);
+  const recorded = await readRecordedVenues(MUSEUM_SOURCE_ID);
   imageCredits = new Map();
   storedCredits = await readStoredCredits(MUSEUM_SOURCE_ID);
   storedTreasureCredits = await readStoredTreasureCredits();
@@ -275,7 +321,7 @@ async function fetchMuseumItems(
   // fails late otherwise starts the next attempt at its first phase. Or the
   // local subset, where the admin switched the source to it (#1460).
   const sparql = await wikidataRunDoor(MUSEUM_SOURCE_ID, progress, () => collectingSparql(progress, refreshCache));
-  const { items, fetched, filtered, refusedContents } = await collectTier1Museums({
+  const { items, fetched, filtered, refusedContents, unwritten, placedToday } = await collectTier1Museums({
     sparql,
     // In the place pass, its works are a share of the pass's one gather of
     // works (#1821); what the venue-side read asks after them goes through this
@@ -294,7 +340,14 @@ async function fetchMuseumItems(
     },
     // The pause spares the query service; the subset is our own database.
     pause: readsSubset(sparql) ? undefined : () => delay(SPARQL_DELAY_MS),
+    // Where the run writes the works it places though it may not write the venue (#3236).
+    recorded: new Set(recorded.keys()),
   });
+  // What the subset cannot read is left as it is, not read as gone.
+  const unread = readsSubset(sparql) ? await unreadOnSubset(MUSEUM_SOURCE_ID) : undefined;
+  const unreadQids = new Set((unread ?? []).map((u) => u.externalId));
+  const unwrittenVenues = unwritten.filter((venue) => !unreadQids.has(venue.qid))
+    .map((venue) => ({ ...venue, ...recorded.get(venue.qid)! }));
 
   // Whether the run saw enough of what the catalogue holds to be believed
   // about what left it (ADR-0044) — measured here, before a single museum is
@@ -302,13 +355,17 @@ async function fetchMuseumItems(
   // handed to the orchestrator: it decides the run's status and reaches every
   // museum's writer through the run context, which is what keeps the order —
   // floor first, withdrawal second — out of this file's hands.
+  const hangingAt = (venue: { qid: string; artworks: ProcessedContent[] }) => ({
+    qid: venue.qid, works: venue.artworks.filter((a) => hereBy(a.linkPeriods)).map((a) => a.externalId),
+  });
   const coverage = {
     stored: previousPlacements,
     // What hangs there today: a work a museum lists as no longer here is placed elsewhere or nowhere.
-    admitted: items.map((m) => ({ qid: m.qid, works: m.artworks.filter((a) => hereBy(a.linkPeriods)).map((a) => a.externalId) })),
+    admitted: items.map(hangingAt),
   };
+  // Every venue the run writes works at, the ones it does not write included (#3236).
   placedThisRun = new Map();
-  for (const museum of coverage.admitted) {
+  for (const museum of [...coverage.admitted, ...unwrittenVenues.map(hangingAt)]) {
     for (const work of museum.works) {
       const venues = placedThisRun.get(work) ?? new Set<string>();
       venues.add(museum.qid);
@@ -321,16 +378,30 @@ async function fetchMuseumItems(
   // Counted with the reader the pools count with; an item it finds in no
   // Wikipedia at all is not counted (a deleted item, or one the subset does
   // not hold), so the floor still guards it.
-  const decided = await belowFameFloor(sparql, previousPlacements, placedThisRun, new Set(coverage.admitted.map((m) => m.qid)), async () => {
+  const pace = async () => {
     if (progress.cancel) throw new Error('Sync cancelled');
     if (!readsSubset(sparql)) await delay(SPARQL_DELAY_MS);
-  });
+  };
+  const admittedQids = new Set(coverage.admitted.map((m) => m.qid));
+  const decided = await belowFameFloor(sparql, previousPlacements, placedThisRun, (venue) => admittedQids.has(venue), pace);
   const measured = measureWorksCoverage({ ...coverage, decided });
   console.log(
     `${LOG_PREFIX} Works coverage: ${measured.seen} of ${measured.stored} works offered at the `
     + `${measured.museums} admitted museums placed again; ${decided.size} below the fame floor left the floor's base`,
   );
   const withdrawalSkippedReason = worksCoverageSkipReason({ ...coverage, decided }, 'museums');
+  // The floor over the venues the run does not write (#3236), over the works
+  // this source's links hold there today: the base `previousPlacements` reads,
+  // and the fame floor's decision in the same scope.
+  const notWritten = new Set(unwrittenVenues.map((venue) => venue.qid));
+  const today = new Set(placedToday);
+  const decidedUnwritten = await belowFameFloor(sparql, previousPlacements, today, (venue) => notWritten.has(venue), pace);
+  const heldThere = Object.keys(previousPlacements)
+    .filter((work) => previousPlacements[work].some((venue) => notWritten.has(venue)));
+  unwrittenThisRun = {
+    venues: unwrittenVenues,
+    skippedReason: unwrittenFloorReason(new Set(heldThere), today, decidedUnwritten),
+  };
 
   // Whose photographs these are. Asked after the collection rather than during
   // it: only the admitted venues are worth crediting, which is a handful of
@@ -351,7 +422,7 @@ async function fetchMuseumItems(
   const creditBudget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
   imageCredits = await fetchCommonsCredits([
     ...items.map((m) => m.details?.imageUrl),
-    ...items.flatMap((m) => m.artworks.map((a) => a.imageUrl)),
+    ...[...items, ...unwrittenVenues].flatMap((m) => m.artworks.map((a) => a.imageUrl)),
   ], {
     userAgent: WIKIDATA_USER_AGENT,
     // Its own patience: the collection's is spent by the time this runs.
@@ -363,9 +434,11 @@ async function fetchMuseumItems(
     pause: () => delay(SPARQL_DELAY_MS),
   });
 
-  // What the subset cannot read is left as it is, not read as gone.
-  const unread = readsSubset(sparql) ? await unreadOnSubset(MUSEUM_SOURCE_ID) : undefined;
-  return { items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread };
+  return {
+    items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread,
+    // Said on the log row and in the status; applied at those venues alone (`writeUnwrittenVenues`).
+    scopedWithdrawalSkippedReason: unwrittenThisRun.skippedReason,
+  };
 }
 
 // =============================================================================
@@ -447,6 +520,67 @@ async function upsertMuseumExperience(
 }
 
 /**
+ * The works the run places at a venue, written there with the writer every
+ * venue's works go through, whether the run writes the venue or not (#3236).
+ * The floor's verdict goes with the run's id: the writer marks a link only
+ * where the collector, up in `fetchMuseumItems`, saw enough of the works to
+ * vouch for what left.
+ */
+function writeWorks(
+  experienceId: number,
+  venue: { qid: string; artworks: ProcessedContent[] },
+  context: SyncRunContext,
+  withdrawalSkippedReason: string | null,
+): Promise<ContentsDelta> {
+  return upsertVenueTreasures(
+    experienceId,
+    venue.artworks,
+    { fetched: imageCredits, stored: storedTreasureCredits },
+    { syncLogId: context.syncLogId, withdrawalSkippedReason, sourceId: MUSEUM_SOURCE_ID, readAt: context.readAt },
+    placedElsewhereFor(venue.qid),
+  );
+}
+
+/**
+ * The works at each venue this source holds a record of and the run does not
+ * write (#3236), once every museum is written: added, given back, rewritten and
+ * withdrawn as at a written museum, the venue's own record, name, picture and
+ * admission left as they stand. *The Night Watch*'s link at the Amsterdam
+ * Museum loses the run's placement once the run places it at the Rijksmuseum
+ * alone; Giotto's *Lamentation* stays at the Scrovegni Chapel, below the tier's
+ * line. Withdrawal waits on both floors, the run's and the one over these
+ * venues, whose skip the fetch reports (`scopedWithdrawalSkippedReason`). A
+ * venue whose write fails is answered as failed, and the next one is written.
+ */
+async function writeUnwrittenVenues(context: SyncRunContext): Promise<AfterItemsOutcome[]> {
+  if (context.dryRun) return [];
+  const { venues, skippedReason } = unwrittenThisRun;
+  const answered: AfterItemsOutcome[] = [];
+  for (const venue of venues) {
+    const at = { experienceId: venue.experienceId, externalId: venue.qid, nameSnapshot: venue.name };
+    try {
+      const treasures = await writeWorks(venue.experienceId, venue, context, context.withdrawalSkippedReason ?? skippedReason);
+      // No object upsert clears a proposal of the venue's works this run no longer holds.
+      if (venue.pointed && !contentsHeld({ treasures })) await withdrawPartsProposal(venue.experienceId);
+      answered.push({ ...at, contents: { treasures } });
+    } catch (error) {
+      console.error('%s The works at %s (%s) could not be written:', LOG_PREFIX, venue.name, venue.qid, error);
+      answered.push({ ...at, error: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  console.log('%s Works written at %d venues the run does not write%s', LOG_PREFIX, venues.length,
+    skippedReason ? `; withdrawals there skipped: ${skippedReason}` : '');
+  return answered;
+}
+
+/** `clearPartsProposal` under the venue's lock, taken in a statement of its own (`db/locks.ts`). */
+async function withdrawPartsProposal(experienceId: number): Promise<void> {
+  await inTransaction(async (client) => {
+    if (await lockExperience(client, experienceId)) await clearPartsProposal(client, experienceId, MUSEUM_SOURCE_ID);
+  });
+}
+
+/**
  * Process a single museum: upsert experience + treasures
  */
 async function processMuseum(
@@ -457,24 +591,10 @@ async function processMuseum(
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing } =
     await upsertMuseumExperience(museum, context);
 
-  // Treasures hang off a row a preview never wrote. The floor's verdict goes
-  // with the run's id: the writer marks a link only where the collector, up in
-  // `fetchMuseumItems`, saw enough of the works to vouch for what left.
-  let treasures: ContentsDelta | undefined;
-  if (!context.dryRun) {
-    treasures = await upsertVenueTreasures(
-      experienceId,
-      museum.artworks,
-      { fetched: imageCredits, stored: storedTreasureCredits },
-      {
-        syncLogId: context.syncLogId,
-        withdrawalSkippedReason: context.withdrawalSkippedReason,
-        sourceId: MUSEUM_SOURCE_ID,
-        readAt: context.readAt,
-      },
-      placedElsewhereFor(museum.qid),
-    );
-  }
+  // Treasures hang off a row a preview never wrote.
+  const treasures = context.dryRun
+    ? undefined
+    : await writeWorks(experienceId, museum, context, context.withdrawalSkippedReason);
 
   return {
     outcome: changeSet.changeType,
@@ -522,6 +642,8 @@ export function museumSource(
       progress, options.refreshCache === true, gather ? sharedWorksOf(gather, progress) : undefined,
     ),
     processItem: processMuseum,
+    // The works at the venues this source holds a record of and does not write (#3236).
+    afterItems: (_progress, context) => writeUnwrittenVenues(context),
     // Each venue's lifetime, from its own item: the building read as a building,
     // and a museum's own closing as its Art Museums membership's (#1719, #2649),
     // and on a building's item its opening as the membership's start (#3133).

@@ -19,7 +19,9 @@
  * the content writers then set it again where they held something. So the
  * column names the newest run that held anything about the object, at either
  * level, and is clear when nothing is held — a proposal a later run withdraws
- * leaves no pointer behind, whichever writer had set it.
+ * leaves no pointer behind, whichever writer had set it. A place whose parts
+ * a run rewrites without reading the place itself has no object upsert to clear
+ * it, and its writer clears what only its parts proposed (`clearPartsProposal`).
  *
  * A run with no log id writes nothing rather than NULL. The id is what a
  * curator's screen resolves to see the proposal, so a run that cannot name
@@ -39,6 +41,7 @@
  */
 
 import type { PoolClient } from 'pg';
+import { hasChangeFieldSql } from '../../db/changeFields.js';
 import { MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql } from '../../db/membership.js';
 import type { QueryRunner } from './curationDecay.js';
 import type { ContentItemChange } from './types.js';
@@ -128,4 +131,42 @@ export async function proposeHeldParts(
   }
   await pointHeldProposalAt(client, experienceId, run.syncLogId);
   return changed;
+}
+
+/**
+ * Take away the pointer of a place whose parts the run rewrote and held nothing
+ * of, where the place's own fields were not read: Art Museums' works at a venue
+ * it holds a record of and does not write (#3236), an admitted museum with no
+ * coordinate among them. An earlier run held a work's attribution there; this
+ * one offers the attribution that stands, so the proposal is gone and its card
+ * with it, as the object upsert's clear does for a place it reads.
+ *
+ * The object upsert's membership, a visible one of the run's own source under a
+ * gate, and only where the run that set the pointer proposed nothing of the
+ * place's own fields, held or against a claim: this run did not read them, so
+ * that proposal still stands. On the writer's client under the place's lock,
+ * for the reason `pointHeldProposalAt` gives.
+ */
+export async function clearPartsProposal(
+  client: PoolClient,
+  experienceId: number,
+  sourceId: number,
+): Promise<void> {
+  await client.query(
+    `UPDATE ${MEMBERSHIPS} m SET pending_change_sync_log_id = NULL, updated_at = NOW()
+      WHERE m.experience_id = $1 AND m.source_id = $2
+        AND m.pending_change_sync_log_id IS NOT NULL
+        AND ${membershipVisibleSql('m')}
+        AND EXISTS (
+          SELECT 1 FROM experience_sources
+           WHERE id = $2 AND requires_curation
+        )
+        AND NOT EXISTS (
+          SELECT 1 FROM experience_sync_changes ch
+           WHERE ch.experience_id = m.experience_id
+             AND ch.sync_log_id = m.pending_change_sync_log_id
+             AND ${hasChangeFieldSql('ch', 'cf.held OR cf.curated_conflict')}
+        )`,
+    [experienceId, sourceId],
+  );
 }

@@ -22,7 +22,7 @@ import {
   countActiveExperiences,
   countSeenAmongActive,
 } from './missingDetection.js';
-import { recordItemOutcome, recordItemFailure, recordFilteredEntities, recordPutBackTypes, withStandingRefusals } from './itemOutcome.js';
+import { recordAfterItemsOutcomes, recordItemOutcome, recordItemFailure, recordFilteredEntities, recordPutBackTypes, withStandingRefusals } from './itemOutcome.js';
 import { applyAdmissionSweep, questionPins } from './admissionStep.js';
 import { askVisitQuestions } from './visit/visitQuestions.js';
 import { proposeOpeningTimes } from './timeProposals.js';
@@ -216,6 +216,35 @@ async function keepSubsetCopies(dryRun: boolean, logPrefix: string): Promise<voi
 }
 
 /**
+ * What only the whole pass can do (`afterItems`), after the items' writes have
+ * landed: a failure of the step is logged, and missing detection, the sweep and
+ * the changeset still run on them. What the step answers of each place is
+ * folded in as an item's would be (`recordAfterItemsOutcomes`).
+ */
+async function runAfterItems<T>(
+  config: SyncServiceConfig<T>,
+  progress: SyncProgress,
+  context: SyncRunContext,
+  errorDetails: ErrorDetail[],
+  changes: ChangeRecord[],
+): Promise<void> {
+  const answered = await config.afterItems?.(progress, context).catch((error: unknown) => {
+    console.error('%s The run\'s after-items step failed:', config.logPrefix, error);
+  });
+  if (answered) recordAfterItemsOutcomes(answered, progress, errorDetails, changes);
+}
+
+/**
+ * Why the run withdrew nothing somewhere, for its log row and its status: the
+ * run's own floor, and a floor over part of what it writes (`FetchResult`), each
+ * said where it held; null where neither did.
+ */
+function withdrawalSkipOf(own: string | null, scoped: string | null): string | null {
+  const reasons = [own, scoped].filter((reason): reason is string => reason !== null);
+  return reasons.length > 0 ? reasons.join('; ') : null;
+}
+
+/**
  * Run a sync operation with full lifecycle management.
  *
  * Handles: already-running check, progress init, sync log, fetch, processing
@@ -284,12 +313,15 @@ export async function orchestrateSync<T>(
     // compares like with like: over the tiers the run read (`spareTier`, #2178).
     const previousAdmittedCount = config.recomputesMembership ? await countAdmitted(sourceId, fetched.spareTier) : 0;
     const { items, fetchedCount, filtered } = fetched;
+    // The run's own floor goes to every item's writer; a floor over part of
+    // what it writes is applied there by the source itself, and both reach the
+    // log row and the status.
     const withdrawalSkippedReason = fetched.withdrawalSkippedReason ?? null;
-    skipped.withdrawal = withdrawalSkippedReason;
+    skipped.withdrawal = withdrawalSkipOf(withdrawalSkippedReason, fetched.scopedWithdrawalSkippedReason ?? null);
     // fetchItems may append pre-processing errors before the loop counts errors itself
     progress.errors = errorDetails.length;
-    if (withdrawalSkippedReason !== null) {
-      console.log(`${logPrefix} Withdrawals skipped: ${withdrawalSkippedReason}`);
+    if (skipped.withdrawal !== null) {
+      console.log(`${logPrefix} Withdrawals skipped: ${skipped.withdrawal}`);
     }
     const unread = (fetched.unread ?? []).map((row) => row.externalId);
     if (unread.length) {
@@ -349,12 +381,7 @@ export async function orchestrateSync<T>(
     // would otherwise go unread. Later windows are closed at the other end:
     // `cancelSync` refuses once there is no item left to interrupt.
     if (progress.cancel) throw new Error('Sync cancelled');
-    // A summary the whole pass makes is the run's own record, not its work:
-    // a failure is logged, and missing detection, the sweep and the changeset
-    // still run on writes that have already landed.
-    await config.afterItems?.(progress, context).catch((error: unknown) => {
-      console.error('%s The run\'s after-items step failed:', logPrefix, error);
-    });
+    await runAfterItems(config, progress, context, errorDetails, changes);
 
     skipped.detection = await detectMissing(
       config, progress, previousActiveCount, seenCount, changes, [...seenExternalIds, ...unread],

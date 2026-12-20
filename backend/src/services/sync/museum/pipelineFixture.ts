@@ -168,6 +168,9 @@ const ENTITIES: Record<string, FixtureEntity> = {
   // sub-iconic statues and one iconic painting nobody can see. As if that painting could be
   // seen, it is still not an art museum, so it is not told its works cannot be seen.
   Q900901: { label: 'Hall of Casts', classes: [MUSEUM], lat: 52.52, lon: 13.4, parents: [] },
+  // A military museum holding an iconic painting (#3236): the art test refuses it, and the work
+  // still hangs there, as Sargent's *Gassed* at the Imperial War Museum.
+  Q900981: { label: 'War Museum', classes: [MUSEUM, 'Q2772772'], lat: 51.4958, lon: -0.1086, parents: [] },
   // A painting owned by two museums 1.2 km apart and hung in a room of one of them, which is
   // part of nothing (#3168): the room's ground says which museum shows it.
   Q900501: { label: 'Lending Museum', classes: [ART_MUSEUM], lat: 52.3703, lon: 4.8908, parents: [] },
@@ -364,6 +367,11 @@ export const WORKS: Record<string, FixtureWork> = {
       { property: 'P276', venue: UNKNOWN, rank: 'preferred' },
       { property: 'P195', venue: 'Q900901' },
     ],
+  },
+  // The War Museum's painting, iconic and hung there alone.
+  Q900982: {
+    label: 'Gassed of the War Museum', sitelinks: 40, cls: PAINTING, clsLabel: 'painting', broadRoot: PAINTING,
+    statements: [{ property: 'P276', venue: 'Q900981' }],
   },
   // The only work of the Collection of Lost Things, and nobody can see it.
   Q900905: {

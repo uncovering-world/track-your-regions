@@ -297,14 +297,15 @@ export interface LinkTimeInputs {
   placedToday: Readonly<Record<string, string[]>>;
   /** Where the run writes each work: the venues it admits that hold it. */
   written: Readonly<Record<string, string[]>>;
-  admitted: ReadonlySet<string>;
+  /** The venues the run writes works at: those it admits, and those its source holds a record of (#3236). */
+  venues: ReadonlySet<string>;
 }
 
-/** The time read for each work at each venue, and the admitted venues each work left on a stated day. */
+/** The time read for each work at each venue, and the venues each work left on a stated day. */
 export interface LinkTimes {
   /** The view of the work's link to a venue it is written at; an empty list where nothing is dated. */
   at(work: string, venue: string): LinkPeriod[];
-  /** The admitted venues the work left on a stated day and is not written at, each with its view. */
+  /** The venues the run writes works at that the work left on a stated day and is not placed at today, each with its view. */
   left(work: string): Map<string, LinkPeriod[]>;
 }
 
@@ -329,7 +330,7 @@ export function linkTimesOf(inputs: LinkTimeInputs, now: Date = new Date()): Lin
     left: (work) => {
       const today = new Set(inputs.placedToday[work] ?? []);
       const written = new Set(inputs.written[work] ?? []);
-      return new Map([...views(work)].filter(([venue, periods]) => inputs.admitted.has(venue)
+      return new Map([...views(work)].filter(([venue, periods]) => inputs.venues.has(venue)
         && !today.has(venue) && !written.has(venue) && periods.length > 0));
     },
   };

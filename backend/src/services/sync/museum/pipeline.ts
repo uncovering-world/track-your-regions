@@ -39,7 +39,7 @@ import { fetchMuseumClasses, type PoolWork, type RawStatement } from './queries.
 import type { ClosureOptions } from '../classClosure.js';
 import type { QueryRunner, SparqlFn } from '../wikidataQueries.js';
 import type { FilteredEntity } from '../syncContract.js';
-import type { CollectedMuseum } from '../types.js';
+import type { CollectedMuseum, ProcessedContent } from '../types.js';
 import { admittingWork, doorArrival, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from './articleHoldings.js';
 
@@ -77,6 +77,25 @@ export interface PipelineDeps {
    * asks no readership.
    */
   openDoor?: (works: DoorWork[]) => Promise<ReadershipDoor | null>;
+  /**
+   * The venues this source holds a record of (#3236), by item: where the run
+   * writes the works it places even when it does not write the venue. Read by
+   * the run (`readRecordedVenues`); the test passes none.
+   */
+  recorded?: ReadonlySet<string>;
+}
+
+/**
+ * A venue this source holds a record of that the run does not write (#3236),
+ * with the works the run places there: the Scrovegni Chapel below the tier's
+ * line, holding Giotto's *Lamentation*, or an admitted museum with no
+ * coordinate. Its works are written as a written museum's are; the venue's own
+ * record is not.
+ */
+export interface UnwrittenVenue {
+  qid: string;
+  /** What hangs there today with when it came, then what left on a stated day, as an item's `artworks`. */
+  artworks: ProcessedContent[];
 }
 
 export interface PipelineResult {
@@ -89,6 +108,13 @@ export interface PipelineResult {
    */
   refusedContents: FilteredEntity[];
   diff: PlacementDiff;
+  /**
+   * Every venue of `recorded` the run does not write, each with the works it
+   * places there (possibly none), save an entity kept out by name (`EDITORIAL_OUT`).
+   */
+  unwritten: UnwrittenVenue[];
+  /** The works the run places at any venue today, written or not: what the floor at unwritten venues counts. */
+  placedToday: string[];
 }
 
 /** Enough of the diff to read in a log; the whole of it is returned to the caller. */
@@ -167,22 +193,35 @@ function applyArtTest(
 // What the run hands back
 // =============================================================================
 
+/** What a venue holds today with when each work came, then what left it on a stated day (#2622). */
+type ArtworksAt = (venue: string) => ProcessedContent[];
+
+function artworksOf(
+  pool: Map<string, PoolWork>,
+  placements: Record<string, string[]>,
+  door: ReadershipDoor | null,
+  times: LinkTimes,
+): ArtworksAt {
+  const held = heldBy(pool, placements);
+  const left = leftBy(pool, times);
+  return (venue) => [
+    ...(held.get(venue) ?? []).map((work) => ({ ...readContent(work, door), linkPeriods: times.at(work.qid, venue) })),
+    ...(left.get(venue) ?? []).map(({ work, periods }) => ({ ...readContent(work, door), linkPeriods: periods })),
+  ];
+}
+
 function buildItems(
   tier: Tier1Result,
   pool: Map<string, PoolWork>,
-  placements: Record<string, string[]>,
   graph: VenueGraph,
   door: ReadershipDoor | null,
-  times: LinkTimes,
+  artworksAt: ArtworksAt,
 ): CollectedMuseum[] {
-  const held = heldBy(pool, placements);
-  const left = leftBy(pool, times);
   const items: CollectedMuseum[] = [];
 
   for (const [venue, iconic] of tier.museums) {
     const row = graph.details.get(venue);
     if (!row || row.lat === null || row.lon === null) continue;
-    const works = held.get(venue) ?? [];
     const admitting = admittingWork(iconic, pool, door);
 
     items.push({
@@ -190,11 +229,7 @@ function buildItems(
       label: row.label,
       admittedFor: admitting ? { qid: admitting.work.qid, label: admitting.work.label } : undefined,
       ...(admitting?.read && door ? doorArrival(admitting.work, admitting.read) : {}),
-      // What hangs here with when it came, then what left on a stated day (#2622).
-      artworks: [
-        ...works.map((work) => ({ ...readContent(work, door), linkPeriods: times.at(work.qid, venue) })),
-        ...(left.get(venue) ?? []).map(({ work, periods }) => ({ ...readContent(work, door), linkPeriods: periods })),
-      ],
+      artworks: artworksAt(venue),
       details: {
         museumQid: venue,
         museumLabel: row.label,
@@ -211,7 +246,7 @@ function buildItems(
   return items.sort((a, b) => b.artworks.length - a.artworks.length);
 }
 
-/** The works each admitted venue holds no longer, with the view of when each was there. */
+/** The works each venue the run writes works at holds no longer, with the view of when each was there. */
 function leftBy(pool: Map<string, PoolWork>, times: LinkTimes): Map<string, Array<{ work: PoolWork; periods: LinkPeriod[] }>> {
   const left = new Map<string, Array<{ work: PoolWork; periods: LinkPeriod[] }>>();
   for (const work of pool.values()) {
@@ -435,6 +470,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   // object read from the venue's side was never put to the art test — its placements are the
   // folded ones — and the same filter keeps it to the museums the test admitted.
   const current: Record<string, string[]> = {};
+  const placedAt: Record<string, string[]> = {};
   for (const [qid, work] of pool) {
     // A pool work the art test placed nowhere that the venue-side read then
     // placed at an admitted museum — by a shelf (ADR-0166) or handed over by
@@ -442,8 +478,17 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     const readPlaced = work.placedBy === 'shelf' || work.handedBy !== undefined;
     const venues = (readPlaced ? afterFolds[qid] : afterArtTest[qid] ?? afterFolds[qid]) ?? [];
     current[qid] = venues.filter((venue) => admitted.has(venue));
+    // Where the run places the work today whatever admits the venue (#3236):
+    // the placements before the art test, which asks only whether a venue is
+    // an art museum. A venue it refuses still holds the work (the Imperial War
+    // Museum, Sargent's *Gassed*); a site or a virtual museum never got this far
+    // (`venueVerdict`). An entity kept out by name is left out here too.
+    placedAt[qid] = (afterFolds[qid] ?? []).filter((venue) => !EDITORIAL_OUT[venue]);
   }
 
+  // The run writes works at the museums it admits and at every venue this
+  // source holds a record of, whether it writes that venue or not (#3236).
+  const recorded = deps.recorded ?? new Set<string>();
   const times = linkTimesOf({
     statements,
     venueOf: (qid) => {
@@ -452,10 +497,16 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     },
     placedToday: afterFolds,
     written: current,
-    admitted,
+    venues: new Set([...admitted, ...recorded]),
   });
-  const items = buildItems(tier, pool, current, graph, door, times);
-  await withArticles(run, items.flatMap((item) => item.artworks));
+  const items = buildItems(tier, pool, graph, door, artworksOf(pool, current, door, times));
+  const written = new Set(items.map((item) => item.qid));
+  const unwrittenAt = artworksOf(pool, placedAt, door, times);
+  // An entity kept out by name is left alone: the run places nothing there,
+  // and a venue it places nothing at would have every link withdrawn.
+  const unwritten = [...recorded].filter((venue) => !written.has(venue) && !EDITORIAL_OUT[venue])
+    .map((venue) => ({ qid: venue, artworks: unwrittenAt(venue) }));
+  await withArticles(run, [...items, ...unwritten].flatMap((venue) => venue.artworks));
   const venues = new Set(Object.values(placed).flat());
   // A venue named once: the unseen losses come last, so a venue the resolver or the art test
   // already refused keeps that reason rather than being told its works cannot be seen.
@@ -509,5 +560,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     filtered: [...filtered.values()],
     refusedContents,
     diff,
+    unwritten,
+    placedToday: Object.keys(placedAt).filter((qid) => placedAt[qid].length > 0),
   };
 }

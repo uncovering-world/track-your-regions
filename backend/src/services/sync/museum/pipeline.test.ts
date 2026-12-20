@@ -218,6 +218,45 @@ describe('collectTier1Museums', () => {
     expect(admitted).not.toContain('Q900303');
   });
 
+  it('hands back what it places at each venue its source holds a record of and does not write (#3236)', async () => {
+    const out = await collectTier1Museums({
+      sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
+      // The Louvre is written; the Almost Gallery and a claimant are not; the last holds nothing of the pool.
+      recorded: new Set(['Q19675', 'Q900311', 'Q900302', 'Q900999']),
+    });
+
+    expect(out.unwritten.map((venue) => [venue.qid, venue.artworks.map((work) => work.externalId)])).toEqual([
+      ['Q900311', ['Q900402']],
+      ['Q900302', ['Q900401']],
+      ['Q900999', []],
+    ]);
+    // Each work as an item's is, with the run's article where it asked.
+    expect(out.unwritten[0].artworks[0]).toMatchObject({ name: 'Work Below the Threshold', treasureType: 'painting' });
+  });
+
+  it('leaves a recorded venue kept out by name alone, rather than hand it back holding nothing (#3236)', async () => {
+    const out = await collectTier1Museums({
+      sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
+      // The MuseumsQuartier is an editorial exclusion; the Almost Gallery is not.
+      recorded: new Set(['Q699943', 'Q900311']),
+    });
+
+    expect(out.unwritten.map((venue) => venue.qid)).toEqual(['Q900311']);
+  });
+
+  it('hands back a work at a recorded venue the art test refuses, since it still hangs there (#3236)', async () => {
+    const out = await collectTier1Museums({
+      sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
+      recorded: new Set(['Q900981']),
+    });
+
+    // The art test asks only whether a venue is an art museum: the War Museum is not, and is not written.
+    expect(out.items.map((item) => item.qid)).not.toContain('Q900981');
+    expect(out.filtered.find((entry) => entry.externalId === 'Q900981')?.why.code).toBe('another-purpose');
+    expect(out.unwritten.map((venue) => [venue.qid, venue.artworks.map((work) => work.externalId)]))
+      .toEqual([['Q900981', ['Q900982']]]);
+  });
+
   it('admits the holder of a work below the line the world reads, and asks a curator about it (ADR-0056)', async () => {
     const openDoor = vi.fn(async (_works: DoorWork[]) => ({
       opened: new Map([['Q900402', { views: 276_677, burst: false }]]), bar: 133_366, exit: 88_364,
