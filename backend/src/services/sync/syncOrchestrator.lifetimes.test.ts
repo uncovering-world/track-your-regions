@@ -64,6 +64,7 @@ vi.mock('./subset/runDoor.js', () => ({ wikidataRunDoor: vi.fn(async () => vi.fn
 vi.mock('./places/lifetime.js', () => ({ readLifetimes: vi.fn() }));
 import { orchestrateSync } from './syncOrchestrator.js';
 import { readLifetimes } from './places/lifetime.js';
+import { ruinsTaggedInLayer } from './osm/ruinsTagged.js';
 import { wikidataRunDoor } from './subset/runDoor.js';
 import type { SyncRunContext } from './syncContract.js';
 import { TEST_SOURCE_ID, makeConfig, processed, resetOrchestratorMocks, restoreOrchestratorTimers } from './syncOrchestrator.fixtures.js';
@@ -85,7 +86,8 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
     expect(wikidataRunDoor).toHaveBeenCalledTimes(1);
     expect(vi.mocked(wikidataRunDoor).mock.calls[0][0]).toBe(TEST_SOURCE_ID);
     expect(readLifetimes).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(readLifetimes).mock.calls[0].slice(1)).toEqual([[{ key: '1', qid: 'Q214944' }], reading]);
+    // The ruins tags are read off the map's layer (#3135).
+    expect(vi.mocked(readLifetimes).mock.calls[0].slice(1)).toEqual([[{ key: '1', qid: 'Q214944' }], reading, ruinsTaggedInLayer]);
     const contexts = processItem.mock.calls.map((call) => call[2] as SyncRunContext);
     expect(contexts.map((context) => context.lifetimes?.get('1'))).toEqual([STOOD, STOOD]);
   });

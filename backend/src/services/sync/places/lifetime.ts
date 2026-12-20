@@ -127,13 +127,12 @@
  * reads its rebuild of 1950 whatever an end and a start in 2010 leave unsaid.
  */
 
-import { SOURCE_ID_SHAPES } from '@tyr/shared/identifiers';
 import {
   comparePlaceDates, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
   periodsFault, PLACE_FOUNDED, statedAfter,
   type CalendarDay, type PlaceEnding,
 } from '@tyr/shared/lifetime';
-import { dateOfStatement } from '../statedDate.js';
+import { dateOfStatement, statementId } from '../statedDate.js';
 import type { RecordPeriods, SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
 import {
   EVENT_ENDINGS, LIFETIME_PROPERTIES, REBUILT_EVENTS, type EventEnding,
@@ -145,9 +144,11 @@ import type { LifetimeView } from '../lifetimeWrites.js';
 import { LOST_CLASSES } from '../publicArt/classes.js';
 import { LOST_WORK_ROOT } from '../museum/worksGather.js';
 import { REMAINS_ON_SHOW } from '../museum/worksCollector.js';
-import { fetchStandingFacts, type EndFacts, type EndReading, type EndRule } from './gone.js';
+import { endBesideRemains, fetchStandingFacts, remainsTold, type EndFacts, type EndReading, type EndRule } from './gone.js';
 import { institutionsOf } from './institutions.js';
 import { pastPositionsOf } from './pastPositions.js';
+import { ruinClassStart, withRuins, type RemainsRead } from './ruins.js';
+import type { RuinsTaggedReader } from '../osm/ruinsTagged.js';
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
 const ENDS: readonly string[] = ['P576', 'P3999'];
@@ -184,12 +185,6 @@ interface Read {
 
 /** What is read as a date: a statement of a lifetime property, or an event's dated qualifier. */
 type Stated = Pick<DatedStatement, 'time' | 'julian' | 'circa' | 'earliest' | 'statement'> & Pick<Read, 'property'>;
-
-/** A statement's id in the shape the tables hold (`Q214944$899b…`), or null for one in any other. */
-function statementId(id: string): string | null {
-  const upper = id.replace(/^q/, 'Q');
-  return SOURCE_ID_SHAPES['wikidata-statement'].test(upper) ? upper : null;
-}
 
 /** One statement as a date (`dateOfStatement`, the rule a work's made date is read by too), or null for a time no date can hold. */
 function readStatement(statement: Stated, latestYear: number): Read | null {
@@ -490,6 +485,21 @@ function membershipOf(dates: ItemDates, house: boolean, today: CalendarDay): Sou
   return periodsFault('stood', list, today) === null ? list : [];
 }
 
+/** Whether a start follows the item's latest end wholly after it: the place stands again, rebuilt since. */
+function outlivedItsEnd(dates: ItemDates): boolean {
+  const finalEnd = latest(dates.ends);
+  return finalEnd !== null && dates.starts.some((start) => compare(start, finalEnd) > 0);
+}
+
+/**
+ * Whether the item states the place built again since its last end, by an
+ * inception, an opening or a rebuilding wholly after it (#3135): a ruins tag
+ * or a ruin class may be what stood before. The Church of Our Lady in Dresden,
+ * ended in 1945, was rebuilt by 2005.
+ */
+export const rebuiltSinceItsEnd = (facts: StandingFacts, today: CalendarDay = latestDayOnEarth(new Date())): boolean =>
+  outlivedItsEnd(datesOf(facts, today));
+
 /**
  * A place's periods as its item states them, given how the kind's rule reads
  * its end (`EndRule`, null for a place it reads as standing), and the
@@ -510,9 +520,7 @@ export function lifetimeOf(
 ): LifetimeView {
   // An institution's beginning is its founding, even on the day it was listed: never a designation's.
   const dates = datesOf(facts, today, designation && !institution);
-  const finalEnd = latest(dates.ends);
-  const outlived = finalEnd !== null && dates.starts.some((start) => compare(start, finalEnd) > 0);
-  const live = end && !dates.onlyEndAhead && !outlived ? end : null;
+  const live = end && !dates.onlyEndAhead && !outlivedItsEnd(dates) ? end : null;
   const view: LifetimeView = { place: listsOf(dates, live && !live.asked ? live : null, today) };
   if (live?.asked) view.asked = listsOf(dates, { ...live, asked: false }, today).stood ?? [];
   // An opening ahead beside a sign that the place is open already is asked, and the place stands meanwhile.
@@ -696,14 +704,23 @@ async function designationsOf(
  * how the kind reads an end; a kind with no end rule derives no end of the
  * place. An item the door does not answer has no entry, and the run leaves its
  * record's view as it stands.
+ *
+ * A kind with an end rule reads the place's remains too (#3135, ADR-0267
+ * decision 4): a ruin class, a ruinous state, or a ruins tag the map's layer
+ * holds on the object that carries the item (`ruinsTagged`, none read where it
+ * is not given), which change what an end is (`endBesideRemains`) and give the
+ * place's ruins (`withRuins`).
  */
 export async function readLifetimes(
   sparql: SparqlFn,
   items: readonly { key: string; qid: string }[],
   reading: LifetimeReading = {},
+  ruinsTagged: RuinsTaggedReader | null = null,
 ): Promise<Map<string, LifetimeView>> {
   const facts = await fetchStandingFacts(sparql, items.map((item) => item.qid));
   const classes = reading.end ? await goneClassesOf(sparql) : null;
+  const tagged = reading.end && ruinsTagged ? await ruinsTagged(items.map((item) => item.qid)) : null;
+  const today = latestDayOnEarth(new Date());
   const houses = reading.membership ? await housesOf(sparql, reading.membership.houses) : null;
   const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()));
   const institutions = await institutionsOf(sparql, facts);
@@ -720,9 +737,40 @@ export async function readLifetimes(
       lostClass: !REMAINS_ON_SHOW[qid] && known.classes.some((cls) => classes?.lost.has(cls)),
       archaeologicalSite: known.classes.includes(ARCHAEOLOGICAL_SITE),
       house,
+      ruinTagged: tagged ? tagged.has(qid) : null,
     };
-    const end = reading.end ? reading.end(endFacts) : null;
-    out.set(key, lifetimeOf(known, end, undefined, membershipReading(houses, house), designations.has(qid), institutions.has(qid)));
+    const read = reading.end && classes ? endAndRemains(known, endFacts, reading.end, classes.ruins, today) : null;
+    const view = lifetimeOf(known, read?.end ?? null, today, membershipReading(houses, house), designations.has(qid), institutions.has(qid));
+    out.set(key, read ? withRuins(view, read.remains, today) : view);
   }
   return out;
+}
+
+/**
+ * How a kind's rule reads a place's end beside the remains its item tells
+ * (#3135, ADR-0267 decision 4), and what the run reads of its ruins
+ * (`withRuins`): the one reading `readLifetimes` makes of each item, given
+ * the classes under *ruins* (`ruinClasses`). Writes nothing.
+ */
+export function endAndRemains(
+  known: StandingFacts, facts: EndFacts, rule: EndRule, ruinClasses: ReadonlySet<string>, today: CalendarDay,
+): { end: EndReading | null; remains: RemainsRead } {
+  const remains = remainsTold(facts, rebuiltSinceItsEnd(known, today));
+  const end = endBesideRemains(rule(facts), facts, remains);
+  return {
+    end,
+    remains: { remains, endAsked: end?.asked ?? false, classStart: ruinClassStart(known, ruinClasses, today), endStated: endStatedOf(known, today) },
+  };
+}
+
+/**
+ * The last end the item states that no start follows wholly after it, read
+ * apart from the place's use (`listsOf`), which an opening in the same year
+ * leaves unsaid: where remains are told and the end is not asked, it is no end
+ * of the place, and its ruin starts there.
+ */
+function endStatedOf(known: StandingFacts, today: CalendarDay): SourcedDate | null {
+  const dates = datesOf(known, today);
+  const stated = latest(dates.statedEnds);
+  return stated && !dates.starts.some((start) => compare(start, stated) > 0) ? stated.date : null;
 }

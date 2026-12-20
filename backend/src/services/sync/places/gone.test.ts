@@ -30,7 +30,7 @@ const PRESERVED = 'Q56557591';
 const PROPOSED = 'Q811683';
 
 const facts = (over: Partial<EndFacts>): EndFacts => ({
-  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
+  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
   designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [],
   destroyedClass: false, ruinClass: false, lostClass: false, ...over,
 });
@@ -178,7 +178,7 @@ describe('neverBuiltReason', () => {
 
 /** The facts as the service reads them, before a kind's rule adds what a class says. */
 const standing = (over: Partial<StandingFacts>): StandingFacts => ({
-  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
+  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
   designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [], ...over,
 });
 
