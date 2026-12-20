@@ -53,6 +53,15 @@
  *   (`placeStandingsOf`, #3174), and a standing the run reads from the
  *   source's founding starts on the curator's (`withCuratorsFounding`).
  *
+ * - **A membership that begins later than its place is never a fill either**
+ *   (#3133): a memorial in an older building is a memorial from its opening
+ *   or dedication, which its run reads as its membership's own start
+ *   (`places/membershipStart.ts`). It takes the place off the kind's lists
+ *   for the years before, so it is asked on a place readers see, whatever the
+ *   source, and written with the arrival on a new one: the Valentin
+ *   submarine pens, built from 1943, a memorial since 2015. The place stands
+ *   from its own beginning (`fromTheBuilding`).
+ *
  * - **A past position is never written by a run** (#2893): the item's
  *   coordinate dated with an end time is the record's view, asked on a place
  *   readers see where the place holds no past position yet, and only a
@@ -64,8 +73,8 @@
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, longGapsOf, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, ruinsFault, samePlaceDate, standsBy,
-  type CalendarDay, type PeriodSays,
+  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, ruinsFault,
+  samePlaceDate, standsBy, type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import { claimedSql } from '../../db/claims.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
@@ -76,7 +85,7 @@ import {
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
 import {
-  decidedByCurator, ofTheBuilding, sameList, settleMemberships, unionOfStandings, type GatedPeriod, type MembershipStanding,
+  decidedByCurator, fromTheBuilding, ofTheBuilding, sameList, settleMemberships, unionOfStandings, type GatedPeriod, type MembershipStanding,
 } from './standingByRole.js';
 
 /** A run's reading of one place's time (`places/lifetime.ts`). */
@@ -90,7 +99,7 @@ export interface LifetimeView {
    * written; `place.stood` is what the run writes meanwhile.
    */
   asked?: readonly SourcedPeriod[];
-  /** The membership's own standing in the run's kind, where the kind reads one: a museum's closing. */
+  /** The membership's own standing in the run's kind, where the kind reads one: a museum's closing, a memorial's start (#3133). */
   membership?: readonly SourcedPeriod[];
   /** The sites the place stood at before, which the record holds and a curator is asked about (#2893). */
   positions?: readonly SourcedPeriod[];
@@ -255,7 +264,8 @@ function placeListAction(
  * its own list, else the place's where its kind reads any dates, else none
  * (`placeStandingsOf`); one that ends *closed* takes no part, its own
  * included (`ofTheBuilding`), so no run reopens a building another kind reads
- * gone by its own reading of it. A union the shared rule refuses leaves the
+ * gone by its own reading of it, and one that begins later than the building
+ * counts from the building's beginning (`fromTheBuilding`, #3133). A union the shared rule refuses leaves the
  * place's list as it is: a kind's list that ended in 1850 beside another's
  * that stands since 2000 never ends the place. Where no kind takes part, the place keeps its list
  * (`placeHolds`): the Rodin Gallery's World Heritage run, which finds no item
@@ -269,8 +279,8 @@ function placeStanding(
 ): readonly SourcedPeriod[] {
   const reading = view.place[PLACE_STOOD] ?? [];
   if (roles.others.length === 0) return reading;
-  const own = ownStanding(view, storedMembership);
-  const union = unionOfStandings([ofTheBuilding(own), ...roles.others], today);
+  const own = fromTheBuilding(ofTheBuilding(ownStanding(view, storedMembership)), reading, today);
+  const union = unionOfStandings([own, ...roles.others], today);
   // A union the shared rule refuses is no kind's reading of the place: it keeps its list, and the run's reading stays its kind's.
   if (union === null) return placeHolds?.periods ?? [];
   if (union.length > 0 || !placeHolds) return union;
@@ -432,9 +442,10 @@ export function decideLifetime(
 
 /**
  * The run's membership's own standing (#3093): its kind's reading, where the
- * kind reads one of its own (a museum's closing) or the place is offered in
- * another kind as well, weighed against what the membership stands as, its
- * own list or the place's. Held only once: where the place's standing is
+ * kind reads one of its own (a museum's closing, a memorial's start) or the
+ * place is offered in another kind as well, weighed against what the
+ * membership stands as, its own list or the place's; a start later than that
+ * is asked (`roleAction`, #3133). Held only once: where the place's standing is
  * held already, its question carries the membership's. An end the kind's rule
  * cannot settle is asked of the membership, as the run's own reading of it,
  * and so is a reading no union with the other kinds' standings can hold
@@ -460,7 +471,7 @@ function decideRole(
     decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
   }
   if (!role) return;
-  const action = listAction(true, role, held, gate, today, answered);
+  const action = roleAction(listAction(true, role, held, gate, today, answered), view.membership, roleStandsAs(held, decision, stored, reading), gate);
   const placeAsked = decision.asked.some((one) => one.says === PLACE_STOOD && !one.ofMembership);
   const roleAsked = decision.asked.some((one) => one.ofMembership);
   // A reading no union with the other kinds can hold is a curator's to settle, on a place readers see, unless a curator already did.
@@ -471,9 +482,33 @@ function decideRole(
     return;
   }
   decision.role = role;
-  const place = decision.write[PLACE_STOOD] ?? stored[PLACE_STOOD]?.periods ?? [];
-  const own = sameList(role, place) ? [] : role;
+  const own = sameList(role, decision.write[PLACE_STOOD] ?? stored[PLACE_STOOD]?.periods ?? []) ? [] : role;
   if (!sameList(own, storedMembership?.periods ?? [])) file(MEMBERSHIP_STOOD_FIELD, storedMembership, own, action);
+}
+
+/** What the run's membership stands as before the run: its own list, else the place's as this run leaves it. */
+function roleStandsAs(
+  held: HeldPeriods | undefined, decision: LifetimeDecision, stored: Partial<Record<PeriodSays, HeldPeriods>>, reading: readonly SourcedPeriod[],
+): readonly SourcedPeriod[] {
+  if (held && held.periods.length > 0) return held.periods;
+  return decision.write[PLACE_STOOD] ?? stored[PLACE_STOOD]?.periods ?? reading;
+}
+
+/**
+ * What the gate does with the run's membership's own standing once its list
+ * is weighed (`listAction`): one that begins later than what the membership
+ * stands as, its own list or else the place's, is never a fill (#3133). On a
+ * place readers see it is asked, under any source; on a new one it is written
+ * with the arrival.
+ */
+function roleAction(
+  action: ListAction, membership: readonly SourcedPeriod[] | undefined, standsAs: readonly SourcedPeriod[], gate: LifetimeGate,
+): ListAction {
+  if (action !== 'fill' && action !== 'write') return action;
+  const start = membership?.[0]?.from;
+  const since = standsAs[0]?.from;
+  if (!start || !since || comparePlaceDates(start, since) <= 0) return action;
+  return gate.held ? 'hold' : 'write';
 }
 
 /**
@@ -485,7 +520,7 @@ function conflictsWithTheOthers(
   view: LifetimeView, storedMembership: HeldPeriods | undefined, roles: OtherRoles, today: CalendarDay,
 ): boolean {
   if (roles.others.length === 0) return false;
-  const own = ofTheBuilding(ownStanding(view, storedMembership));
+  const own = fromTheBuilding(ofTheBuilding(ownStanding(view, storedMembership)), view.place[PLACE_STOOD] ?? [], today);
   return own.length > 0 && unionOfStandings(roles.others, today) !== null && unionOfStandings([own, ...roles.others], today) === null;
 }
 
@@ -553,10 +588,12 @@ export interface PlaceStandings {
  * A membership's standing as the union counts it: its own periods, else the
  * place's where its kind reads any dates of the place, else none, so a kind
  * that reads nothing follows the others whichever kind's run is going (#3093).
- * A list of its own that ends *closed* takes no part (`ofTheBuilding`).
+ * A list of its own that ends *closed* takes no part (`ofTheBuilding`), and
+ * one that begins later than the place counts from the place's beginning: a
+ * kind's start is the role's (`fromTheBuilding`, #3133).
  */
-function standsAs(one: MembershipStanding, placeStood: readonly SourcedPeriod[]): readonly SourcedPeriod[] {
-  if (one.held) return ofTheBuilding(one.held.periods);
+function standsAs(one: MembershipStanding, placeStood: readonly SourcedPeriod[], today: CalendarDay): readonly SourcedPeriod[] {
+  if (one.held) return fromTheBuilding(ofTheBuilding(one.held.periods), placeStood, today);
   return one.dated ? placeStood : [];
 }
 
@@ -596,7 +633,7 @@ export async function placeStandingsOf(
     stored,
     storedMembership: memberships.find((one) => one.kindId === kindId)?.held,
     roles: {
-      others: others.map((one) => standsAs(one, placeStood)),
+      others: others.map((one) => standsAs(one, placeStood, latestDayOnEarth(new Date()))),
       answered: others.filter((one) => decidedByCurator(one.held)).map((one) => one.held!.periods),
     },
     memberships,
@@ -659,7 +696,7 @@ export async function writeStandingInKind(
   if (alone && answer.of === 'membership') {
     return soleKindStanding(client, lock, { kindId, standing, by, sourceId: answer.placeBy.sourceId }, { stored, own: storedMembership }, today);
   }
-  const union = alone ? standing : unionOfStandings([ofTheBuilding(standing), ...roles.others], today);
+  const union = alone ? standing : unionOfStandings([fromTheBuilding(ofTheBuilding(standing), placeBefore, today), ...roles.others], today);
   // A kind closed, and every other reads nothing of the building: the place keeps its list.
   const place = union?.length === 0 && standing.length > 0 ? placeBefore : union;
   if (!place || periodsFault(PLACE_STOOD, place, today)) return { day: true };

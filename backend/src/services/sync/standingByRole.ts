@@ -22,6 +22,10 @@
  *   may hold, nor by its run's reading of the building, which would reopen a
  *   building another kind reads gone on every run of the closed kind; where
  *   no kind takes part, the place keeps its list.
+ * - **A kind's start is the role's, not the building's** (#3133): a memorial
+ *   in an older building is offered from its dedication, and the place stands
+ *   from its own beginning, so a kind's standing that begins later counts in
+ *   the union from the building's (`fromTheBuilding`).
  * - **A kind's own list is held only where its standing differs from the
  *   place's** (`settleMemberships`), so a place offered in one kind, or in
  *   kinds that agree, holds its periods once; a curator's word on a kind is
@@ -83,6 +87,30 @@ export const decidedByCurator = (held: HeldPeriods | undefined): boolean =>
  */
 export const ofTheBuilding = (standing: readonly SourcedPeriod[]): readonly SourcedPeriod[] =>
   (standing.at(-1)?.ending === MEMBERSHIP_ENDING ? [] : standing);
+
+/**
+ * What a kind's standing says of the building, as the union counts it, where
+ * it begins later than the building did (#3133): a membership's start is the
+ * role's, as its closing is (`ofTheBuilding`), and says nothing of what stood
+ * before it. The Valentin submarine pens are a memorial since 2015 and a
+ * bunker since 1943, so Monuments & memorials' standing counts from 1943: the
+ * building's periods before the kind's start, each ending no later than it,
+ * then the kind's own, so a kind that reads the building gone still ends it.
+ * A standing that begins no later than the building, or dates no start, is
+ * counted as it is.
+ */
+export function fromTheBuilding(
+  standing: readonly SourcedPeriod[], building: readonly SourcedPeriod[], today: CalendarDay,
+): readonly SourcedPeriod[] {
+  const start = standing[0]?.from;
+  if (!start) return standing;
+  const before = building.filter((period) => period.from === null || statedAfter(start, period.from));
+  if (before.length === 0) return standing;
+  const clipped = before.map((period) => (period.ended && (period.until === null || !statedAfter(period.until, start))
+    ? period
+    : { ...period, ended: true, until: start, ending: null }));
+  return unionOfStandings([clipped, standing], today) ?? standing;
+}
 
 /** The first day a period may have begun, and none for a start not known. */
 const firstDay = (period: SourcedPeriod): number => (period.from ? periodOf(period.from).first : Number.NEGATIVE_INFINITY);

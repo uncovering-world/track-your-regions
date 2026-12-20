@@ -17,7 +17,9 @@ import type { LifetimeView } from '../../services/sync/lifetimeWrites.js';
  * ruin (the Temple of Antoninus and Faustina in the Roman Forum, begun in
  * 142), a temple ended in 391 whose ruin is a site (the Serapeum of
  * Alexandria), and an odeon held with a gap of 1686 years (the Odeon of
- * Herodes Atticus). Item ids are the fixtures' own, deleted before and after.
+ * Herodes Atticus), and a bunker built from 1943 that is a memorial since
+ * 2015 (the Valentin submarine pens in Bremen). Item ids are the fixtures'
+ * own, deleted before and after.
  */
 
 const TEMPLE = 'Q9730931';
@@ -26,6 +28,7 @@ const ODEON = 'Q9730933';
 const RODIN = 'Q9730934';
 const KIOSK = 'Q9730935';
 const PILLAR = 'Q9730936';
+const VALENTIN = 'Q9730937';
 const CURATOR_UUID = '3093a1b2-0000-4000-8000-000000003093';
 const ARCHAEOLOGIST_UUID = '3093a1b2-0000-4000-8000-000000003094';
 const MUSEUM_CURATOR_UUID = '3093a1b2-0000-4000-8000-000000003095';
@@ -155,7 +158,7 @@ async function answer(source: Source, qid: string, placeId: number, said: 'yes' 
 async function clear(): Promise<void> {
   await pool.query(
     'DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($1))',
-    [[TEMPLE, SERAPEUM, ODEON, RODIN, KIOSK, PILLAR]],
+    [[TEMPLE, SERAPEUM, ODEON, RODIN, KIOSK, PILLAR, VALENTIN]],
   );
   await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = ANY($1)', [logs]);
   await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1)', [logs]);
@@ -754,6 +757,46 @@ describe('a kind that reads no dates of a place follows the others, whichever ru
       goneIn: { [archaeology.kindId]: true, [monument.kindId]: true },
     });
     expect(results[1]).toEqual(results[0]);
+  });
+});
+
+describe('a membership that begins later than its place says nothing of the building (#3133)', () => {
+  it('asks the Valentin pens\' memorial since 2015, and keeps the place from 1943 through the yes and every run after', async () => {
+    const { archaeology, monument } = sources;
+    const bunker = [open(on(1943))];
+    const memorial = [open(on(2015, { property: 'P1619' }))];
+    // A kind that reads no dates of the place offers it first, and readers see it.
+    const placeId = await run(archaeology, VALENTIN, { place: {} });
+    await publish(placeId);
+    await run(monument, VALENTIN, { place: { stood: bunker }, membership: memorial });
+    // A curator answers the memorial's start once its own membership is offered too.
+    await publish(placeId);
+    expect(await questions(monument, VALENTIN)).toEqual([expect.objectContaining({ of_membership: true, says: 'stood', refused: false })]);
+    expect((await standing(placeId)).place).toEqual([{ from_year: 1943, ended: false, until_year: null, curator: false }]);
+    expect((await standing(placeId)).kinds).toEqual([]);
+
+    // A year typed before the bunker was built is refused, and moves nothing.
+    const [question] = await questions(monument, VALENTIN);
+    const early = await answerHeldPeriodUnderLock(placeId, curator, null, {
+      recordId: await recordOf(monument, VALENTIN), ofMembership: true, says: 'stood', answer: 'yes',
+      reasonCode: 'place-history', expected: { askedAt: question.asked_at }, from: { year: 1930, month: null, day: null },
+    });
+    expect(early.refusal).toMatchObject({ error: 'That year is before the place itself began. Choose a later year' });
+    expect((await standing(placeId)).place).toEqual([{ from_year: 1943, ended: false, until_year: null, curator: false }]);
+
+    await answer(monument, VALENTIN, placeId, 'yes');
+    const settled = {
+      place: [{ from_year: 1943, ended: false, until_year: null, curator: false }],
+      kinds: [{ kind_id: monument.kindId, from_year: 2015, ended: false, until_year: null, curator: true }],
+      gone: false,
+      goneIn: { [archaeology.kindId]: false, [monument.kindId]: false },
+    };
+    expect(await standing(placeId)).toEqual(settled);
+    // Neither kind's next run moves the place to 2015, nor asks again.
+    await run(archaeology, VALENTIN, { place: {} });
+    await run(monument, VALENTIN, { place: { stood: bunker }, membership: memorial });
+    expect(await standing(placeId)).toEqual(settled);
+    expect(await questions(monument, VALENTIN)).toEqual([]);
   });
 });
 
