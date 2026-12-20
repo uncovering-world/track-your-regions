@@ -3,6 +3,9 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  # The merge queue tests a pull request rebased onto main, with every pull
+  # request queued ahead of it, before it merges (#3190).
+  merge_group: {}
   push:
     branches: [main]
   workflow_dispatch: {}
@@ -36,8 +39,7 @@ jobs:
   #
   # The filter sits on the jobs and never on `on:`. A workflow skipped by a
   # `paths:` filter never reports its checks at all, so the contexts required
-  # by branch protection — Lint & Type Check, Security Scan, Unit Tests,
-  # E2E Smoke and Performance (Lighthouse) — stay
+  # on main (docs/tech/gates.md § Before merging lists them) stay
   # Pending for ever and the merge button never lights up. A job skipped by its
   # own `if:` reports Success and satisfies the same required check. That one
   # asymmetry is the whole reason this job exists.
@@ -96,6 +98,7 @@ jobs:
           # these are commit shas today, and a workflow expression pasted into
           # a shell line is how that stops being true safely.
           PULL_REQUEST_BASE: ${{ github.event.pull_request.base.sha }}
+          MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
@@ -105,6 +108,9 @@ jobs:
             # skipped because the last push of a branch happened to touch
             # nothing it reads.
             pull_request) BASE="$PULL_REQUEST_BASE" ;;
+            # A merge group's base is main's tip it was rebased onto, so the
+            # range is the queued pull requests and nothing main already held.
+            merge_group) BASE="$MERGE_GROUP_BASE" ;;
             # On a push to main after a rebase merge, `before` is the previous
             # tip of main, so the pushed range is exactly what the merge
             # brought and nothing else.
@@ -621,9 +627,11 @@ jobs:
     # parts `PARTS` in scripts/api-contract.mjs names, which
     # scripts/api-contract.test.mjs holds it to.
     #
-    # Not a required check until the maintainer lists it: the repository's
-    # merge rule already asks for every check that ran to be green
-    # (docs/tech/gates.md § Before merging).
+    # Not a required check: a skipped matrix reports under its unexpanded
+    # name, so a required part would hold every pull request that skips the
+    # lane. The merge rule asks for every check that ran to be green, and the
+    # push run on main reads the merged tree (docs/tech/gates.md § Before
+    # merging).
     name: API Contract (${{ matrix.part }})
     runs-on: ubuntu-latest
     needs: [changes]

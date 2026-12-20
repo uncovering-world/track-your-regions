@@ -71,7 +71,7 @@ Without a subcommand, run `status`.
 - **The dev stack is no queue's claim** (ADR-0223 decision 2). Its keeper is a session that
   holds no queue: a pull, a migration, a panel run, a build, a restart, the frontend mode, a perf
   lane, a heavy run and the order of merges between sessions are asked of it ("merge #N?" before
-  a merge, "merged #N, sha" after), and the answer goes into the journal.
+  a merge, "merged #N, sha" after, once the merge queue has merged it: `/pr-create` § 8 *Done*), and the answer goes into the journal.
 - **A session that stops working a queue releases it.** It sets *Owner* to `released` with
   the time, writes an `owner` entry saying where the work stopped, and moves the queue's board
   Status back (`scripts/board.sh status <n> Backlog`). A queue whose owner

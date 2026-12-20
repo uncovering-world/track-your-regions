@@ -210,8 +210,9 @@ a slower machine and catches nothing CI does not. What is owed instead:
 - **On a red CI lane:** reproduce that lane alone (`npm run test:e2e:smoke`,
   `npm run test:db`, …), fix it, push. Never the whole tier to find it.
 - **Before merging:** every check that ran on the head to be merged is
-  green — the slow lanes included, though they are not among the contexts
-  branch protection requires — save the one exemption `docs/tech/gates.md`
+  green — the slow lanes included, though the `API Contract` parts are not
+  among the contexts the merge queue waits on (`docs/tech/gates.md` § Before
+  merging) — save the one exemption `docs/tech/gates.md`
   § Before merging names (the `review` check a PR changing
   `claude-review.yml` fails by design). A job the map skipped is green because
   nothing it reads changed.

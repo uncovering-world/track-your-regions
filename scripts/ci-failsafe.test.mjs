@@ -323,8 +323,7 @@ describe('the CI fail-safe clause', () => {
     expect(
       filters(triggers, 'on'),
       'the workflow itself is filtered by paths. A workflow skipped that way never reports its '
-      + 'checks at all, so the required contexts — Lint & Type Check, Security Scan, Unit Tests, '
-      + 'E2E Smoke and Performance (Lighthouse) — '
+      + 'checks at all, so the contexts required on main (docs/tech/gates.md § Before merging) '
       + 'stay Pending for ever and the merge button never lights up. The filter belongs on the '
       + 'jobs, where a skipped job reports Success and satisfies the same required check '
       + '(ADR-0062 decision 2)',
