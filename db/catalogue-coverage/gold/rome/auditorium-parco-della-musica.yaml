@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.929075, lon: 12.474557}
   placed_in: Italy > Lazio > Rome
   construction: {until: "2002-12-21"}
+  access: {value: open, source: https://turismoroma.it/it/node/3264, note: "the complex is open every day from 11:00 to 20:00 (to 16:00 on days of open-air concerts in the Cavea); the concerts are ticketed, and guided tours of the halls are booked by e-mail"}
   maker: {value: Renzo Piano, role: architect}
   use: {value: concert halls, from: "2002-04-21", source: https://it.wikipedia.org/wiki/Auditorium_Parco_della_Musica}
   wikipedia_url: https://en.wikipedia.org/wiki/Parco_della_Musica
@@ -28,6 +29,5 @@ notes: |
   open-air Cavea, home to most of the Accademia Nazionale di Santa Cecilia. The Sala Sinopoli opened on 21 April
   2002 and the rest of the complex on 21 December 2002; the Ministry's card dates the work 1994-2002, design
   included, so only the end is written. Excavations found a villa and an oil press of the 6th century BC, kept in
-  a small museum on site. The concerts are ticketed; no page read gives visits of the complex, so no access is
-  written.
+  a small museum on site. The complex is open every day (Turismo Roma); concerts are ticketed and guided tours of the halls are booked by e-mail (the venue's site).
   Address and website from the English page's infobox; the venue's site gives the same address.

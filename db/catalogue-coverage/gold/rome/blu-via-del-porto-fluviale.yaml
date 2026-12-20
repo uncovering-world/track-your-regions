@@ -5,9 +5,11 @@ statements:
   name: Blu's mural on Via del Porto Fluviale
   alias: [Palazzo dipinto da Blu]
   shape: point
+  location: {value: {lat: 41.872726, lon: 12.479055}, source: https://www.openstreetmap.org/way/964310414, note: "the centre of OpenStreetMap's way 964310414, Porto Fluviale RecHouse, the building site of the former barracks whose façades the mural covered"}
   placed_in: Italy > Lazio > Rome
   within: {value: ostiense, source: https://www.artribune.com/arti-visive/street-urban-art/2025/12/street-art-quartiere-ostiense-roma-porto-fluviale/}
   stood: {from: "2014", until: "", reason: removed, source: https://www.artribune.com/arti-visive/street-urban-art/2025/12/street-art-quartiere-ostiense-roma-porto-fluviale/}
+  access: {value: open, from: "2014", until: "", source: https://www.artribune.com/arti-visive/street-urban-art/2025/12/street-art-quartiere-ostiense-roma-porto-fluviale/, note: "painted over the whole façades of the former barracks, seen from Via del Porto Fluviale while it stood; removed, on a date no page gives"}
   maker: {value: Blu, role: artist}
 kinds:
   public-art: {type: street-art}
@@ -18,5 +20,4 @@ notes: |
   Ostiense quarter, in support of the building's occupation and the right to housing. Artribune reported on 14
   December 2025 that it is gone: removed in agreement with the artist once the occupants had been assigned
   their homes. No page read dates the removal, so its end is written unknown, and the survey line, which still
-  expects it, names a place a traveller can no longer see. No Wikidata item exists, and no page read gives the
-  building's point or number, so no location is written.
+  expects it, names a place a traveller can no longer see. No Wikidata item exists, and the point is the centre of the barracks' building site in OpenStreetMap (Porto Fluviale RecHouse).

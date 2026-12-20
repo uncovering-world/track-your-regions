@@ -13,15 +13,20 @@ statements:
   picture: "Appia antica 2-7-05 046.jpg"
   outline: {osm: way/165337739}
   visible: something
+  access: {value: open, source: https://www.turismoroma.it/en/places/casal-rotondo, note: "seen from the outside only, from the Via Appia Antica; the farmhouse on top is now a villa"}
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Casal_Rotondo
   - https://it.wikipedia.org/wiki/Casal_Rotondo
   - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
+  - https://www.parcoarcheologicoappiaantica.it/luoghi/via-appia-antica/mausoleo-di-casal-rotondo/
+  - https://www.turismoroma.it/en/places/casal-rotondo
 notes: |
   The largest surviving circular Roman mausoleum on the Appian Way, about 35 m across, at the sixth mile, built
   about 30 BC; Luigi Canina read a fragment inscribed COTTA found nearby as the work of Marcus Aurelius Cotta
-  Maximus Messalinus for his father. A small farmhouse, now a villa, was built on top of it, using the walls of a
-  Savelli watchtower. It is not among the state archaeological park's sites listed on a page read, so it is
-  written within the regional park only; how it is visited is not stated, so no access is written.
+  Maximus Messalinus for his father, but the state park's page says recent analysis tied the fragment to another
+  tomb, so whose tomb it was is not known. A small farmhouse, now a villa, was built on top of it, using the walls of a
+  Savelli watchtower. The state
+  archaeological park has a page on it, but the road here is open ground with no ticket, so it is written within
+  the regional park only, as the Park of the Aqueducts is. Turismo Roma says it is seen from the outside only.

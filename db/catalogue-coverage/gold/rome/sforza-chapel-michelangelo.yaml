@@ -8,6 +8,7 @@ statements:
   shape: point
   placed_in: Italy > Lazio > Rome
   part_of: {value: santa-maria-maggiore, role: feature, source: https://www.basilicasantamariamaggiore.va/it/basilica/storia-e-arte/cappelle/sforza.html}
+  construction: {from: "1562", until: "15XX", source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_Maggiore, note: "the cardinals brought Michelangelo into the project in 1562 (the basilica's page); the Italian page of the basilica puts the chapel at the end of the century, finished by Tiberio Calcagni and Giacomo della Porta"}
   maker:
     - {value: Michelangelo, role: architect}
     - {value: Tiberio Calcagni, role: architect}
@@ -18,6 +19,7 @@ kinds:
   places-of-worship: {type: chapel}
 sources:
   - https://www.basilicasantamariamaggiore.va/it/basilica/storia-e-arte/cappelle/sforza.html
+  - https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_Maggiore
 notes: |
   The mausoleum of the cardinals Guido Ascanio and Alessandro Sforza. In 1562 they brought the 87-year-old
   Michelangelo into the project, who planned its oblique rectangular plan with elliptical side apses; after

@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: eur, source: https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana}
   construction: {from: "1938-07", until: "", source: https://it.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana, note: "lavori interrotti nel 1943 per poi essere ultimati nel dopoguerra: finished after the war, in a year no page read names"}
+  access: {value: restricted, source: https://turismoroma.it/it/node/1269, note: "Fendi's headquarters, open to the public only during its exhibitions and events; its arcaded exterior is seen at any time from the Quadrato della Concordia"}
   maker:
     - {value: Giovanni Guerrini, role: architect}
     - {value: Ernesto Lapadula, role: architect}
@@ -32,5 +33,4 @@ notes: |
   (the Italian page; the English page has it finished in 1943), so the construction ends on a date that is not known.
   Listed as of cultural interest and bound to exhibition and museum use, it is leased to Fendi from July 2013 to
   the end of 2028, and Fendi has had its headquarters here since 2015. After the war it held the agricultural
-  exhibition of 1953 and then the Cavalieri del Lavoro and ministry offices until the mid-1980s; Fendi announced a public exhibition area on the ground floor, but no page read states the
-  opening hours, so no access is written.
+  exhibition of 1953 and then the Cavalieri del Lavoro and ministry offices until the mid-1980s. It is open to the public during Fendi's exhibitions and events (Turismo Roma).

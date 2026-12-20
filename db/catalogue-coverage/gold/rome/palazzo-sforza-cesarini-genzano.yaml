@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.70754, lon: 12.69253}
   placed_in: {value: Italy > Lazio > Rome > Genzano di Roma, source: judgement, note: "the town of Genzano di Roma, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: genzano-di-roma, source: judgement, note: "in the town of Genzano di Roma"}
+  access: {value: restricted, source: https://www.visitlazio.com/en/genzano-di-roma/, note: "guided tours of the palace and its park on Saturdays and Sundays, on booking"}
   maker:
     - {value: Ludovico Gregorini, role: architect}
     - {value: Domenico Gregorini, role: architect}
@@ -32,4 +33,4 @@ notes: |
   son Domenico directed the works in 1723-1725 after his death. The townspeople kept the right to pass through its
   gate, once the gate of the old town. The palace's building is written as its two phases, from about 1590 and 1713-1730; the castle before it is
   older and undated;
-  whether and how it can be visited is not stated on a page read.
+  it is seen on booked guided tours at weekends (Visit Lazio).

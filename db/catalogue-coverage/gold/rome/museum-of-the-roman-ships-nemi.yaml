@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.722139, lon: 12.701936}
   placed_in: {value: Italy > Lazio > Rome > Nemi, source: judgement, note: "the town of Nemi, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: nemi, source: judgement, note: "in the town of Nemi"}
+  construction: {from: "1934", until: "1940", source: https://it.wikipedia.org/wiki/Vittorio_Ballio_Morpurgo, note: "Morpurgo built the double hangar between 1934 and 1940; the ships were moved in in 1935 and on 20 January 1936, the front was finished only after, and the museum opened on 21 April 1940 (Italian page of the Nemi ships). The English page has it opened in January 1936"}
   maker: {value: Vittorio Ballio Morpurgo, role: architect}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Museo_delle_navi_romane_di_Nemi
@@ -18,6 +19,9 @@ kinds:
   archaeology: {type: museum}
 sources:
   - https://it.wikipedia.org/wiki/Museo_delle_navi_romane_di_Nemi
+  - https://it.wikipedia.org/wiki/Vittorio_Ballio_Morpurgo
+  - https://it.wikipedia.org/wiki/Navi_di_Nemi
+  - https://en.wikipedia.org/wiki/Nemi_ships
 notes: |
   On the shore of Lake Nemi, a double concrete hangar Vittorio Ballio Morpurgo designed to the size of the two
   great ships, Caligula's by the stamps on their lead pipes, raised when the lake was lowered under the plan
@@ -25,4 +29,6 @@ notes: |
   saved, with 1:5 models of the ships. It belongs to the state's museums of Lazio. It stands within Nemi.
   The address is the Italian page's. Wikidata's P856 (polomusealelazio.beniculturali.it) no longer answers, so
   no
-  website is written. No page read dates the building of Morpurgo's hangar, so no construction is written.
+  website is written. Morpurgo built it from 1934 to 1940, by the Italian pages
+  on him and on the Nemi ships; it opened on 21 April 1940, though the English page dates the opening to January
+  1936, when the second ship was moved in.

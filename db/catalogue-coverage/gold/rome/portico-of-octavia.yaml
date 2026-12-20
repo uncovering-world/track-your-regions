@@ -9,6 +9,11 @@ statements:
   location: {lat: 41.89244, lon: 12.47853}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "-0146", until: "-0131", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "the Portico of Metellus, raised with the Temple of Jupiter Stator after Metellus Macedonicus' triumph of 146 BC; the temple was dedicated by 131 BC; both years are bounds"}
+    - {from: "-0027", until: "-0023", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "Augustus' radical rebuilding, dedicated to his sister Octavia, between 27 and 23 BC; the English page says sometime after 27 BC"}
+    - {until: "0203", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "rebuilt on the same plan and rededicated by Septimius Severus and Caracalla in 203 after a fire, perhaps that of 191; the remains a visitor sees are of this rebuilding. The English page puts the fire itself in 203"}
+    - {from: "0442", until: "", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "after the earthquake of 442, two columns of the entrance propylaeum were replaced by the arch that still stands; no year is given for the work"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Porticus_Octaviae
   picture: "P-Octavia1.JPG"
@@ -20,6 +25,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Porticus_Octaviae
   - https://it.wikipedia.org/wiki/Portico_di_Ottavia
+unmodelled:
+  - fact: "The Portico of Metellus is dated only by bounds: after Metellus' triumph of 146 BC, with its temple dedicated by 131 BC"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The arch of the Portico of Octavia is dated only from the earthquake of 442, a bound on its start"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The colonnaded enclosure near the Circus Flaminius that held the temples of Juno Regina and Jupiter Stator and a
   library: Augustus rebuilt Metellus' portico of the 2nd century BC and dedicated it to his sister Octavia (the
@@ -27,4 +37,6 @@ notes: |
   Caracalla restored it, and the remains of the central entrance a visitor sees are of that rebuilding. From the
   Middle Ages to the end of the 19th century its propylaeum, in the rione Sant'Angelo, held the fish market; a
   medieval inscription of it is still there. The Italian page says the portico stood outside the ghetto set up in
-  1555, so it is not written within jewish-ghetto, and its construction, in several phases, is not written.
+  1555, so it is not written within jewish-ghetto. Its building is
+  written as its phases: Metellus' portico, Augustus' rebuilding, the Severan rebuilding of 203 and the arch that
+  replaced two columns after the earthquake of 442.

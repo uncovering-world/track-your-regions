@@ -14,6 +14,11 @@ statements:
   picture: "Cimitero Acattolico Roma.jpg"
   outline: {osm: way/24575663}
   website: https://cemeteryrome.it/
+  construction:
+    - {from: "1821", until: "", source: https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/, note: "the New Cemetery: in 1821, a bound, the Pope granted an adjoining area, which was surrounded with a wall; the Italian page says the 1820s, and no end is given"}
+    - {from: "1824", until: "1824", source: https://it.wikipedia.org/wiki/Cimitero_acattolico_di_Roma, note: "a protective moat dug around the Old Cemetery: the Holy See gave leave in 1824 (the cemetery's history), and the Italian and English pages say it was made that year"}
+    - {from: "1894", until: "1894", source: https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/, note: "the second and last extension, which gave the cemetery its present size"}
+    - {from: "1898", until: "1898", source: https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/, note: "the chapel"}
   access: {value: open, source: https://cemeteryrome.it/, note: "open Monday to Saturday 9:00-17:00 and on Sundays and holidays 9:00-13:00; groups book their visit"}
 kinds:
   cemeteries: {}
@@ -21,6 +26,10 @@ sources:
   - https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome
   - https://it.wikipedia.org/wiki/Cimitero_acattolico_di_Roma
   - https://cemeteryrome.it/
+  - https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/
+unmodelled:
+  - fact: "The walled New Cemetery of the Non-Catholic Cemetery is dated only from the Pope's grant of its land in 1821"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The private cemetery of the non-Catholics who died in Rome, by Porta San Paolo, against the Pyramid of Cestius
   and the stretch of the Aurelian Walls it is built into; cypresses, pomegranates and a meadow. The earliest known

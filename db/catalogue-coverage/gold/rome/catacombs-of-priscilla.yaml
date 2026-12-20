@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.9297, lon: 12.5087}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Priscilla"}
+  construction:
+    - {from: "01XX", until: "04XX", source: https://it.wikipedia.org/wiki/Catacombe_di_Priscilla, note: "dug in the tuff from the 2nd century until the 5th, when it reached its final extent of 13 km of galleries; the English page has it used for burials from the late 2nd to the 4th century"}
   access: {value: restricted, source: https://catacombepriscilla.com/informazioni/, note: "the catacomb's page: visited only with one of its staff (\"solamente accompagnati da un nostro collaboratore\"), booked online"}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacomb_of_Priscilla
   picture: "Good shepherd 01 small.jpg"
@@ -28,3 +30,5 @@ notes: |
   here. It is entered from the Casa delle Catacombe di Priscilla of 1929, the house of the Benedictine sisters of
   Priscilla, on the Via Salaria opposite Villa Ada; it is not within the villa's park.
   The website is the catacomb's own, titled "Visita Guidata - Catacombe di Priscilla", at Via Salaria 430.
+  The basilica of San Silvestro, raised over the catacomb in the 4th century and rebuilt in 1906, is a building
+  of its own, so its phases are not written here.

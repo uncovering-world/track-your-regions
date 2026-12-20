@@ -9,6 +9,14 @@ statements:
   location: {lat: 41.8859, lon: 12.4857}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "-0329", until: "-0329", source: https://it.wikipedia.org/wiki/Circo_Massimo, note: "the first permanent structures, the starting stalls (carceres), built in 329 BC"}
+    - {from: "-01XX", until: "-01XX", source: https://it.wikipedia.org/wiki/Circo_Massimo, note: "the first masonry structures, probably in the 2nd century BC; the English page has stone seating for senators built in the 190s BC"}
+    - {from: "-0046", until: "", source: https://it.wikipedia.org/wiki/Circo_Massimo, note: "Julius Caesar's masonry seating, which gave the building its final shape, from 46 BC (about 50 BC by the English page); restored after a fire and probably completed by Augustus, in a year neither page gives"}
+    - {from: "0064", until: "", source: https://en.wikipedia.org/wiki/Circus_Maximus, note: "rebuilt over several years to the same footprint and design after the fire of AD 64; the Italian page has Nero fill in the euripus in that rebuilding"}
+    - {from: "0081", until: "0081", source: https://it.wikipedia.org/wiki/Circo_Massimo, note: "the triple arch the Senate raised to Titus in AD 81 at the centre of the curved end, part of the circus"}
+    - {until: "0103", source: https://it.wikipedia.org/wiki/Circo_Massimo, note: "Trajan's rebuilding in stone after a fire under Domitian, completed in 103; it probably began under Domitian, and most of the surviving remains are of it"}
+    - {from: "0198", until: "0217", source: https://en.wikipedia.org/wiki/Circus_Maximus, note: "the planned rebuilding of the starting-gate area under Caracalla; the years are his reign's bounds, 198-217 by the English page of Caracalla"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Circus_Maximus
   picture: "Circus Maximus 2025.jpg"
@@ -20,8 +28,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Circus_Maximus
   - https://www.sovraintendenzaroma.it/content/circo-maximo-experience-2026
+  - https://it.wikipedia.org/wiki/Circo_Massimo
+unmodelled:
+  - fact: "The Circus Maximus's rebuilding of the starting gates under Caracalla is dated only by his reign, 198-217"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A public park on the ground of the circus. A paid virtual-reality tour of about 40 minutes is shown in
   its archaeological area.
   The website is Wikidata's P856, the Sovrintendenza Capitolina's page of the circus; it refused an automated
   reader.
+  Its building is written as its phases, from the first starting stalls of 329 BC to Trajan's stone circus of
+  103, whose remains are most of what survives. The wooden stands of the kings rest on tradition alone, and the
+  clearing of 1934 built nothing, so neither is written.

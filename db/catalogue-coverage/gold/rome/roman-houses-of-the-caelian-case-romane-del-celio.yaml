@@ -9,6 +9,10 @@ statements:
   location: {lat: 41.8864, lon: 12.492}
   placed_in: Italy > Lazio > Rome
   within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Case_romane_del_Celio, note: "under the basilica of Santi Giovanni e Paolo, in the rione Celio"}
+  construction:
+    - {until: "0111", source: https://it.wikipedia.org/wiki/Case_romane_del_Celio, note: "the first block of flats, with a bath on the ground floor and homes above, which the page dates to 111; Turismo Roma says the start of the 2nd century"}
+    - {from: "02XX", until: "02XX", source: https://it.wikipedia.org/wiki/Case_romane_del_Celio, note: "the second block of flats, with shops on the ground floor, of the next century (early 3rd century by Turismo Roma), whose walled-up arches still line the basilica's flank on the Clivo di Scauro"}
+    - {from: "02XX", until: "02XX", source: https://it.wikipedia.org/wiki/Case_romane_del_Celio, note: "the two buildings joined in the 3rd century into one richly frescoed domus, with the courtyard made a nymphaeum (end of the 3rd and start of the 4th century by Turismo Roma)"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Case_romane_del_Celio
   picture: "Celio - Clivo di Scauro - la casa romana ingresso 1765.JPG"

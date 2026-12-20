@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {from: "1582-01-11", until: "1584"}
+  access: {value: restricted, source: https://turismoroma.it/it/node/253, note: "a working ministry and school; inside, the public sees the Liceo Visconti's museum on its guided visits, one or two Thursday afternoons and one Saturday a month, in small booked groups"}
   use:
     - {value: Jesuit college, from: "1584", until: "1870", source: https://it.wikipedia.org/wiki/Collegio_Romano}
     - {value: Ministry of Culture, source: https://it.wikipedia.org/wiki/Collegio_Romano, note: "the east wing; the west wing holds the Liceo Ennio Quirino Visconti"}

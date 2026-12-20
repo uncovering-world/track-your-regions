@@ -19,7 +19,12 @@ statements:
   line: {osm: relation/10787895}
   visible: something
 kinds:
-  world-heritage: {type: cultural, listed: {from: "2024-07"}, criterion: [iii, iv, vi]}
+  world-heritage:
+    type: cultural
+    listed: {from: "2024-07"}
+    criterion: [iii, iv, vi]
+    area_ha: {value: 4950.84, source: https://whc.unesco.org/en/list/1708/}
+    buffer_ha: {value: 42588.54, source: https://whc.unesco.org/en/list/1708/}
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Appian_Way
@@ -34,7 +39,6 @@ notes: |
   Appia). The property's Wikidata item is the second id: the file reads the property and the road as one subject,
   the road the survey line names. In Rome the stretch from the 1st to the 13th mile lies in the Appia Antica
   regional park and the state's archaeological park (other files), whose tombs and villas are written as places of
-  their own. The property's own list of components was not read (UNESCO's site refuses automated readers), so no
-  place is written as a component of it.
-  No page read states the property's area or buffer zone (the English list gives none, and UNESCO's page refuses
-  automated readers), so no area_ha or buffer_ha is written.
+  their own. The property's own list of components was not read, so no place is written as a
+  component of it.
+  The area and buffer zone are UNESCO's page's (4,950.84 ha, 42,588.54 ha).

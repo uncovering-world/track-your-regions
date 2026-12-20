@@ -12,7 +12,9 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Saint_Agnes
   picture: "CatacombeSAflm.jpg"
   visible: something
-  website: https://www.santagnese.org/
+  website: https://www.santagnese.net/site/catacombe-mausoleo/
+  construction: {from: "02XX", until: "03XX", source: https://it.wikipedia.org/wiki/Catacomba_di_Sant%27Agnese, note: "the first region was dug in the second half of the 3rd century, and the other three regions were added in the 4th, the fourth after Constantine built his basilica above it"}
+  access: {value: restricted, source: https://www.santagnese.net/site/catacombe-mausoleo/, note: "visited on guided tours of at most 20 people, Monday to Saturday, when the catacomb office is open; booking is advised and is required for groups of more than 10"}
 kinds:
   archaeology: {type: site}
 sources:
@@ -20,11 +22,12 @@ sources:
   - https://en.wikipedia.org/wiki/Catacombs_of_Saint_Agnes
   - https://en.wikipedia.org/wiki/Catacombs_of_Rome
   - https://www.santagnese.org/
+  - https://www.santagnese.net/site/catacombe-mausoleo/
 notes: |
   The catacomb at the second mile of the Via Nomentana, inside the monumental complex of Sant'Agnese fuori le mura
   in the Quartiere Trieste, named after the virgin martyr Agnes, the only martyr the ancient records place here,
   killed in a 3rd-century persecution; her bones are kept in the basilica built over it. The complex and the
-  basilica have no gold file, so no relation is written; whether the catacomb is reached only through the
-  basilica, and how it is visited, is not stated on a page read, so neither a part_of the basilica nor access is
-  written.
-  The website is that of the monumental complex of Sant'Agnese fuori le mura, which holds the catacomb.
+  basilica have no gold file, so no relation is written. It is visited on guided tours of at most 20 people
+  (the complex's page), so access is written restricted.
+  The website is the complex's page on the catacomb, which Turismo Roma names as the official site; the complex's
+  home page at santagnese.org now shows almost nothing.

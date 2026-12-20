@@ -5,6 +5,7 @@ statements:
   name: Borromini's perspective gallery
   alias: [Galleria prospettica, Prospettiva del Borromini, Colonnata]
   shape: point
+  location: {value: {lat: 41.893885, lon: 12.472119}, source: https://www.openstreetmap.org/way/1234298271, note: "the centre of OpenStreetMap's way 1234298271, Galleria Prospettica del Borromini, a building part of Palazzo Spada"}
   placed_in: Italy > Lazio > Rome
   part_of: {value: palazzo-spada, role: feature, source: https://it.wikipedia.org/wiki/Galleria_Spada}
   construction: {from: "1652", until: "1653"}
@@ -23,4 +24,4 @@ notes: |
   statue's cast was set there in 1861. The survey lists it as a work; it is built into the palace and cannot be
   lent or moved, and it is seen from the palace's courtyard, reached through the palace's main entrance, so the
   gold writes a place, a feature of Palazzo Spada, filed as architecture. The survey line holds no item and
-  none is written. No page read gives its point.
+  none is written. Its point is the centre of its own outline in OpenStreetMap.

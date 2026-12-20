@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.90123, lon: 12.47977}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: {value: restricted, source: https://www.governo.it/en/node/11896, note: "guided tours of about 40 minutes, booked by e-mail, on one or two Saturdays a month from October to June"}
   maker:
     - {value: Giacomo della Porta, role: architect}
     - {value: Matteo Bartolini, role: architect}
@@ -43,4 +44,4 @@ notes: |
   Aldobrandini from 1578 by Matteo Bartolini, bought by the Chigi in 1659 and remodelled by Felice della Greca and
   Giovanni Battista Contini. Later the Spanish and then the Austro-Hungarian embassy; bought by the state in 1916, the
   Ministry of the Colonies, then from 1922 of Foreign Affairs; the seat of the Presidency of the Council since 29 March 1961. Its building came in phases from 1562 to the entrance on
-  Piazza Colonna of 1740, written one by one; how it can be visited is not stated on a page read.
+  Piazza Colonna of 1740, written one by one; it is seen on booked guided tours on Saturdays from October to June (governo.it).

@@ -7,6 +7,7 @@ statements:
   alias: [Tor Marancia street art, Museo condominiale di Tor Marancia]
   shape: area
   address: Viale di Tor Marancia 63, 00147 Roma
+  location: {value: {lat: 41.8557687, lon: 12.4981826}, source: https://www.openstreetmap.org/node/13106005601, note: "OpenStreetMap's node 13106005601, Museo Condominiale di Tor Marancia, at Viale di Tor Marancia 63"}
   placed_in: Italy > Lazio > Rome
   construction: {until: "2015"}
   access: open
@@ -21,5 +22,5 @@ notes: |
   Viale di Tor Marancia 63, coordinated by the association 999Contemporary with the city's backing: 18 murals
   14 m high, 2,600 square metres in all (Wanted in Rome), among them works by Diamond, Moneyless and Mr Klevra.
   The survey line's item is the urban zone of Tor Marancia, since the murals have none; the gold keeps it, and
-  the zone's point is not written as the murals' location, which no page read gives. With many artists and
+  the murals' point is OpenStreetMap's node for the Museo Condominiale at number 63, not the zone's. With many artists and
   no page listing all of them, no maker is written.

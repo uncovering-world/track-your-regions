@@ -13,6 +13,9 @@ statements:
   picture: "Pigna-s Angelo - via delle Botteghe oscure - crypta Balbi 00738.JPG"
   outline: {osm: way/125241566}
   website: https://museonazionaleromano.it/crypta-balbi/
+  construction:
+    - {until: "-0013", source: https://it.wikipedia.org/wiki/Crypta_Balbi, note: "the porticoed courtyard of the Theatre of Balbus, built by Lucius Cornelius Balbus in 13 BC, which gives the site its name"}
+    - {until: "2001", source: https://en.wikipedia.org/wiki/Museo_Nazionale_Romano, note: "the block bought by the state in 1981 fitted out as the Museo Nazionale Romano's branch over the excavations, inaugurated in 2001; the Italian page of the museum says early in the 21st century"}
   access: open
   closure: {source: https://museonazionaleromano.it/crypta-balbi/, note: "the museum's page reads \"Attualmente chiusa per lavori\", closed for works, with no start or reopening date"}
   address: Via delle Botteghe Oscure 31, Rome
@@ -22,6 +25,7 @@ sources:
   - https://it.wikipedia.org/wiki/Crypta_Balbi
   - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
   - https://museonazionaleromano.it/crypta-balbi/
+  - https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
 notes: |
   The porticoed courtyard of the Theatre of Balbus (13 BC) and the block of buildings over it, with the churches
   of Santa Caterina dei Funari and Santo Stanislao dei Polacchi, bought by the state in 1981; opened at the

@@ -8,6 +8,7 @@ statements:
   location: {lat: 41.89919, lon: 12.47428}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: {value: restricted, source: https://turismoroma.it/it/node/1406, note: "the Senate; its monthly public visits are suspended, and it opens on occasional special days and to booked school and association groups"}
   maker:
     - {value: Giuliano da Sangallo, role: architect}
     - {value: Paolo Maruscelli, role: architect}
@@ -40,5 +41,4 @@ notes: |
   death of her first husband, Alessandro de' Medici, in 1537. Its Baroque façade, designed by Paolo Maruscelli, was finished in 1642. The Senate
   of the Kingdom first met here on 28 November 1871; it is the seat of the Senate of the Republic. Its building is
   written as its phases: the core before 1503, Sangallo's restoration, the 1635-1642 rebuilding and the Senate's
-  chamber of 1871; how it can be visited is not
-  stated on a page read.
+  chamber of 1871; its first-Saturday public visits are suspended; it opens on special days (Turismo Roma).

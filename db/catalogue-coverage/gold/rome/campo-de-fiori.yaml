@@ -10,6 +10,7 @@ statements:
   part_of: {value: walk-through-the-centro-storico-trevi-pantheon-piazza-navona-campo-de-fiori, role: member, ordinal: 4, source: judgement, note: "the order the survey line names the walk's stops in"}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   use: {value: market, from: "1869", source: "https://en.wikipedia.org/wiki/Campo_de%27_Fiori"}
+  construction: {from: "1456", until: "1456", source: https://en.wikipedia.org/wiki/Campo_de%27_Fiori, note: "paved in 1456 under Pope Callixtus III, by Cardinal Ludovico Trevisani, as part of a larger improvement of the rione Parione"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Campo_de%27_Fiori
   picture: "Il Valle delle Rose ....JPG"

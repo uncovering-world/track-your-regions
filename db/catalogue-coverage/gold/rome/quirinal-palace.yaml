@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.9, lon: 12.4875}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: {value: restricted, source: https://www.turismoroma.it/en/node/162595, note: "visits of about 80 minutes on three routes, booked online, closed on Mondays and Tuesdays"}
   maker:
     - {value: Ottaviano Mascherino, role: architect}
     - {value: Domenico Fontana, role: architect}
@@ -47,6 +48,5 @@ notes: |
   finished in 1730-1732. Its building is written as
   its phases from 1583 to 1732 (the Italian page's lead says from 1573), Bernini's benediction loggia, commissioned in
   1638, among them. The popes' residence until
-  1870, the kings' until 1946, the president's since. How and when it can be visited is not stated
-  on a page read, so no access is written.
+  1870, the kings' until 1946, the president's since. It is visited on booked routes, Wednesday to Sunday (Turismo Roma).
   The website is the Presidency's, which Wikidata names; it refused an automated reader.

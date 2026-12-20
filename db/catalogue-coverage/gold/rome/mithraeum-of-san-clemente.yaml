@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.88944, lon: 12.4975}
   placed_in: Italy > Lazio > Rome
   part_of: {value: basilica-of-san-clemente, role: feature, source: https://www.basilicasanclemente.com/}
+  construction: {from: "0225", until: "0250", source: https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente, note: "the courtyard of the imperial-era house was turned into a mithraeum, with its starred vault, niche and benches, in the second quarter of the 3rd century, written as that quarter's years; the English page on San Clemente says about 200"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente
   picture: "San Clemente Mithraeum.jpg"
@@ -19,6 +20,9 @@ sources:
   - https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente
   - https://en.wikipedia.org/wiki/San_Clemente,_Rome
   - https://www.basilicasanclemente.com/
+unmodelled:
+  - fact: "The Mithraeum of San Clemente was made in the second quarter of the 3rd century, written as that quarter's years, 225-250"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   In the second quarter of the 3rd century the courtyard of an imperial-era house was turned into a mithraeum,
   with a low vault painted with stars and an altar carved with the tauroctony; its floor was filled in when the

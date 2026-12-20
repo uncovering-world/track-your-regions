@@ -254,3 +254,39 @@
 - fact: "Leo X's work on Via Giulia is dated only by his reign, 1513-1521"
   subject: rome/via-giulia
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The rebuilding of St Paul Outside the Walls after the fire of 1823 is dated from Leo XII's appeal of 1825, a bound on its start"
+  subject: rome/st-paul-outside-the-walls
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Paschal I's rebuilding of Santa Prassede is dated only by its start in 817 and his pontificate, which ended in 824"
+  subject: rome/santa-prassede
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Carlo Fontana's completion of Palazzo Montecitorio is dated only by Innocent XII's pontificate, from 1691"
+  subject: rome/palazzo-montecitorio
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Portico of Metellus is dated only by bounds: after Metellus' triumph of 146 BC, with its temple dedicated by 131 BC"
+  subject: rome/portico-of-octavia
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The basilica of Saints Nereus and Achilleus in the Catacombs of Domitilla is dated only by bounds: inscriptions place it between 390 and 395"
+  subject: rome/catacombs-of-domitilla
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Circus Maximus's rebuilding of the starting gates under Caracalla is dated only by his reign, 198-217"
+  subject: rome/circus-maximus
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Mithraeum of San Clemente was made in the second quarter of the 3rd century, written as that quarter's years, 225-250"
+  subject: rome/mithraeum-of-san-clemente
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Cardinal Gonzaga's enlargement of Villa Falconieri is dated only from his purchase in 1587, and Borromini's renovation only from Orazio Falconieri's purchase in 1628"
+  subject: rome/villa-falconieri-frascati
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The straightening of Via del Corso under Paul III is dated only by the visit of Charles V it was made for, in 1536"
+  subject: rome/via-del-corso
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The walled New Cemetery of the Non-Catholic Cemetery is dated only from the Pope's grant of its land in 1821"
+  subject: rome/protestant-cemetery
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The works at Villa Medici are dated only from the purchases of 1564 and 1576, bounds on their start"
+  subject: rome/villa-medici
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The arch of the Portico of Octavia is dated only from the earthquake of 442, a bound on its start"
+  subject: rome/portico-of-octavia
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
