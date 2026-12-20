@@ -12,7 +12,7 @@
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import { whyLine } from '../whyLine.js';
 import { describe, it, expect } from 'vitest';
-import { worshipVerdict, typeOf, type WorshipFacts } from './worshipTest.js';
+import { worshipVerdict, typeOf, typeToday, type WorshipFacts } from './worshipTest.js';
 import {
   buildWorshipTrees, TYPE_OVERRIDES, TYPE_ROOTS,
   WORSHIP_KILL_CLASSES, WORSHIP_PART_CLASSES, WORSHIP_TREASURE_CLASSES,
@@ -20,6 +20,8 @@ import {
 
 // Places of worship.
 const CHURCH = 'Q16970';
+const ORTHODOX_CHURCH = 'Q2031836';
+const CATHOLIC_CHURCH = 'Q1088552';
 const CATHEDRAL = 'Q2977';
 const CATHOLIC_CATHEDRAL = 'Q56242215';
 const BASILICA = 'Q120560';
@@ -134,7 +136,7 @@ const trees = buildWorshipTrees({
     mosque: [MOSQUE],
     synagogue: [SYNAGOGUE],
     chapel: [CHAPEL],
-    church: [CHURCH, BASILICA, CHAPEL],
+    church: [CHURCH, BASILICA, CHAPEL, ORTHODOX_CHURCH, CATHOLIC_CHURCH],
     shrine: [SHINTO_SHRINE],
     // `wat` is under `Buddhist temple` as well as under `vihāra`; the override
     // is what settles which of the two words wins, not this tree.
@@ -563,6 +565,53 @@ describe('typeOf', () => {
 
   it('has no type for a class no root reaches', () => {
     expect(typeOf([RELIGIOUS_BUILDING], trees)).toBeNull();
+  });
+});
+
+/**
+ * Each case is a place the catalogue offers, with its best-rank classes and
+ * the ones whose statement carries no end time, read from the subset on
+ * 2026-12-20, and the type the run wrote from every class (#3255).
+ */
+describe('typeToday', () => {
+  const held = (classes: string[], standingClasses: string[] = classes) => ({ classes, standingClasses });
+
+  it('reads a converted building by the faith that holds today', () => {
+    // Q2047700, Lala Mustafa Pasha Mosque: a cathedral from 1328 until 1571, a mosque since 1571.
+    expect(typeToday([CATHEDRAL, MOSQUE], 'cathedral', held([CATHEDRAL, MOSQUE], [MOSQUE]), trees)).toBe('mosque');
+    // Q1476251, Saint Sophia Cathedral in Nicosia: a cathedral until 1570, a mosque and a secularized church since.
+    expect(typeToday([MOSQUE, CATHEDRAL, 'Q96371632', CHURCH], 'cathedral',
+      held([MOSQUE, CATHEDRAL, 'Q96371632', CHURCH], [MOSQUE, 'Q96371632', CHURCH]), trees)).toBe('mosque');
+    // Q10300170, Agios Nikolaos in Chania: a mosque from 1645 until 1918, an Orthodox church since 1919.
+    expect(typeToday([CHURCH, MOSQUE, ORTHODOX_CHURCH], 'mosque',
+      held([CHURCH, MOSQUE, ORTHODOX_CHURCH], [CHURCH, ORTHODOX_CHURCH]), trees)).toBe('church');
+    // Q932746, the Mosque of Pasha Qasim in Pécs: a mosque until 1702, a Catholic church since.
+    expect(typeToday([MOSQUE, CATHOLIC_CHURCH, HISTORIC_SITE], 'mosque',
+      held([MOSQUE, CATHOLIC_CHURCH, HISTORIC_SITE], [CATHOLIC_CHURCH, HISTORIC_SITE]), trees)).toBe('church');
+    // Q14733993, St Nicola church in Kavala: a mosque until 1923, a church since 1945.
+    expect(typeToday([CHURCH, MOSQUE], 'mosque', held([CHURCH, MOSQUE], [CHURCH]), trees)).toBe('church');
+    // Q1163620, Hosios David of the Latomou Monastery: a mosque from 1600 until 1921.
+    expect(typeToday([CHURCH, MOSQUE, ORTHODOX_CHURCH, ARCHAEOLOGICAL_SITE], 'mosque',
+      held([CHURCH, MOSQUE, ORTHODOX_CHURCH, ARCHAEOLOGICAL_SITE], [CHURCH, ORTHODOX_CHURCH, ARCHAEOLOGICAL_SITE]), trees)).toBe('church');
+    // Q18538070, the Holy Archangels in Brăila: a mosque until 1831, a church since 1831.
+    expect(typeToday([CHURCH, MOSQUE, ORTHODOX_CHURCH], 'mosque',
+      held([CHURCH, MOSQUE, ORTHODOX_CHURCH], [CHURCH, ORTHODOX_CHURCH]), trees)).toBe('church');
+  });
+
+  it('calls Hagia Sophia a mosque, its best-rank classes the mosque and the museum that hold', () => {
+    // Q12506: a mosque since 2020 and a museum since 2024, at preferred rank.
+    expect(typeToday([MOSQUE, MUSEUM], 'mosque', held([MOSQUE, MUSEUM]), trees)).toBe('mosque');
+  });
+
+  it('leaves a place with no ended class, or whose statements were not read, as its classes type it', () => {
+    // Q303756, Saint Sophia Cathedral in Novgorod: an Orthodox cathedral, undated (here the cathedral root).
+    expect(typeToday([CATHEDRAL], 'cathedral', held([CATHEDRAL]), trees)).toBe('cathedral');
+    expect(typeToday([CATHEDRAL, MOSQUE], 'cathedral', undefined, trees)).toBe('cathedral');
+  });
+
+  it('keeps the type where no class that holds names one: a church that is a museum is still a church', () => {
+    // Q15221398, the Garden Museum: the church of St Mary-at-Lambeth, a museum today.
+    expect(typeToday([CHURCH, MUSEUM], 'church', held([CHURCH, MUSEUM], [MUSEUM]), trees)).toBe('church');
   });
 });
 

@@ -32,15 +32,20 @@ vi.mock('./wikidataCache.js', () => ({
   withCache: vi.fn((door: unknown) => door),
 }));
 vi.mock('./pictureRepair.js', () => ({ writeFoundPicture: vi.fn() }));
-// Whether a place still stands is its own module's (`places/gone.test.ts`, #2259); here nothing is gone.
-vi.mock('./places/gone.js', () => ({ refuseNeverBuilt: vi.fn(async () => 0), buildingEnd: vi.fn(() => null) }));
+// Whether a place still stands is its own module's (`places/gone.test.ts`, #2259); here nothing is gone,
+// and no item's statements are read unless a test says so.
+vi.mock('./places/gone.js', () => ({
+  refuseNeverBuilt: vi.fn(async () => 0), buildingEnd: vi.fn(() => null), fetchStandingFacts: vi.fn(async () => new Map()),
+}));
 vi.mock('./worship/pipeline.js', () => ({ collectPlacesOfWorship: vi.fn() }));
 // What a museum holds is its own module's (`places/heldInMuseum.test.ts`, #2721); here no museum holds anything.
 vi.mock('./places/heldInMuseum.js', () => ({
   readAdmittedMuseums: vi.fn(async () => new Map()), refuseHeldInMuseums: vi.fn(async () => 0), statementsThrough: vi.fn(),
 }));
-// The places come from the pass's gather, which the mocked pipeline never asks.
-vi.mock('./places/gather.js', () => ({ shareOf: vi.fn(() => ({ trees: {} })) }));
+// The places come from the pass's gather, which the mocked pipeline never asks; its trees type a cathedral and a mosque.
+vi.mock('./places/gather.js', () => ({
+  shareOf: vi.fn(() => ({ trees: { types: new Map([['cathedral', new Set(['Q2977'])], ['mosque', new Set(['Q32815'])]]) } })),
+}));
 // The surroundings tier is its own module's (`surroundingsTier.test.ts`); here it brings nothing.
 vi.mock('./places/surroundingsTier.js', async (importOriginal) => ({
   mergeSurroundings: (await importOriginal<typeof import('./places/surroundingsTier.js')>()).mergeSurroundings,
@@ -49,7 +54,10 @@ vi.mock('./places/surroundingsTier.js', async (importOriginal) => ({
 // What the source's world tier last read (ADR-0175 decision 6) is its own module's (`places/worldMemory.ts`).
 const history = vi.hoisted(() => ({ memory: { bars: null, readers: new Map(), guided: new Map() }, keep: vi.fn(), keepSurroundings: vi.fn() }));
 vi.mock('./places/worldMemory.js', () => ({ worldHistory: vi.fn(async () => history) }));
-vi.mock('./worship/worshipTest.js', () => ({ worshipVerdict: vi.fn() }));
+// The type rule stays real (`worship/worshipTest.test.ts`); only the verdict is the pipeline's.
+vi.mock('./worship/worshipTest.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./worship/worshipTest.js')>()), worshipVerdict: vi.fn(),
+}));
 vi.mock('./worship/places.js', () => ({ WORSHIP_KIND: { name: 'places of worship' } }));
 vi.mock('./museum/pipeline.js', () => ({ collectTier1Museums: vi.fn() }));
 vi.mock('./museum/queries.js', () => ({ fetchEntityDetails: vi.fn(), isQid: vi.fn(), POOL_MIN_SITELINKS: 10 }));
@@ -101,6 +109,8 @@ import { admittedExternalIds } from './admission.js';
 import { collectPlacesOfWorship, type CollectedPlaceOfWorship } from './worship/pipeline.js';
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
 import { readsSubset } from './subset/reader.js';
+import { standingFactsOf } from './subset/standing.js';
+import type { CompactStatement } from '../dumps/wikidata/compactEntity.js';
 import { worshipSource } from './worshipSyncService.js';
 import type { SyncProgress } from './types.js';
 
@@ -315,6 +325,24 @@ describe('what the worship run fetches', () => {
     const result = await (await configOf()).fetchItems(progress(), []);
 
     expect(result.withdrawalSkippedReason).toBeNull();
+  });
+
+  it('types a place by the classes that hold today, read once with what refuses the never built (#3255)', async () => {
+    // Q2047700, the Lala Mustafa Pasha Mosque: the pipeline typed it by every class, its cathedral until 1571 among them.
+    const { fetchStandingFacts, refuseNeverBuilt } = await import('./places/gone.js');
+    const standing = new Map([['Q2047700', standingFactsOf({ P31: [
+      { id: 'Q2047700$a', value: 'Q2977', qualifiers: { P582: [{ time: '+1571-00-00T00:00:00Z', precision: 9 }] } },
+      { id: 'Q2047700$b', value: 'Q32815', qualifiers: { P580: [{ time: '+1571-00-00T00:00:00Z', precision: 9 }] } },
+    ] } as unknown as Record<string, CompactStatement[]>)]]);
+    vi.mocked(fetchStandingFacts).mockResolvedValueOnce(standing);
+    mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: [] });
+    collected([place({ qid: 'Q2047700', label: 'Lala Mustafa Pasha Mosque', type: 'cathedral', classes: ['Q2977', 'Q32815'], artworks: [] })]);
+
+    const result = await (await configOf()).fetchItems(progress(), []);
+
+    expect(result.items.map((p) => p.type)).toEqual(['mosque']);
+    expect(vi.mocked(fetchStandingFacts)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(refuseNeverBuilt).mock.calls[0][2]).toBe(standing);
   });
 });
 
