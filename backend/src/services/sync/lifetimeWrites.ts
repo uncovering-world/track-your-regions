@@ -279,9 +279,20 @@ function placeStanding(
 }
 
 /**
+ * The run's reading of its membership's own standing, where it reads one: on
+ * a place other kinds offer, none where it dates nothing, so the membership
+ * follows the place as a kind with no list of its own does. The Louvre's item
+ * names no closing of the museum: its Art Museums membership stands as the
+ * palace does, and is not asked as a membership that stands at no time.
+ */
+const membershipReading = (view: LifetimeView, shared: boolean): readonly SourcedPeriod[] | undefined =>
+  (shared && view.membership?.length === 0 ? undefined : view.membership);
+
+/**
  * The run's membership's standing as the union counts it: a curator's word on
  * it, which the run does not move (`decideRole` keeps it); else what the kind
- * reads it as (a museum's closing, else its reading of the place), and where
+ * reads it as (a museum's closing, else its reading of the place, as a
+ * museum's reading that finds no closing is: `membershipReading`), and where
  * the run reads no dates, the list it holds of its own, else none: it follows
  * the others, as every other run counts it. So the World Heritage run's empty
  * view leaves a place another kind reads gone gone, whichever came first. A
@@ -290,7 +301,7 @@ function placeStanding(
  */
 function ownStanding(view: LifetimeView, storedMembership: HeldPeriods | undefined): readonly SourcedPeriod[] {
   if (storedMembership && decidedByCurator(storedMembership)) return storedMembership.periods;
-  const reading = view.membership ?? view.place[PLACE_STOOD] ?? [];
+  const reading = membershipReading(view, true) ?? view.place[PLACE_STOOD] ?? [];
   return reading.length > 0 ? reading : storedMembership?.periods ?? [];
 }
 
@@ -442,7 +453,7 @@ function decideRole(
 ): void {
   const reading = view.place[PLACE_STOOD] ?? [];
   // A reading that dates nothing follows the place, as a membership with no periods of its own does.
-  const role = view.membership ?? (shared && reading.length > 0 ? reading : undefined);
+  const role = membershipReading(view, shared) ?? (shared && reading.length > 0 ? reading : undefined);
   // A kind that holds no list of its own stands as the place does, but a curator's word on the place is not one on the kind.
   const held = shared ? storedMembership ?? followed(stored[PLACE_STOOD], gate) : storedMembership;
   if (shared && view.asked && askedOf(view.asked, held, gate)) {
@@ -725,7 +736,7 @@ export async function writeLifetime(
   // so a no a curator gave to it stays.
   if (!view.place[PLACE_RUINED]) place[PLACE_RUINED] = await recordListOf(client, { recordId: record.id, ofMembership: false, says: PLACE_RUINED });
   await writeRecordPeriods(client, lock, record.id, view.asked && !shared ? { ...place, stood: view.asked } : place);
-  const roleView = shared ? view.asked ?? view.membership ?? view.place[PLACE_STOOD] ?? [] : view.membership;
+  const roleView = shared ? view.asked ?? membershipReading(view, shared) ?? view.place[PLACE_STOOD] ?? [] : view.membership;
   if (roleView) await writeRecordPeriods(client, lock, record.id, { stood: roleView }, true);
   const { stored, storedMembership, roles } = standings;
   const decision = decideLifetime(stored, view, gate, undefined, storedMembership, roles);
