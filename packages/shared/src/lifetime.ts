@@ -396,6 +396,14 @@ export const PLACE_RUINED = 'ruined' as const satisfies PeriodSays;
 export const PLACE_SECULAR = 'secular' as const satisfies PeriodSays;
 
 /**
+ * Places of worship: the kind a place not in worship stays in, and the only
+ * one a span not in worship is added on (#3254). The Dates row offers the
+ * span on a place offered in it, and the endpoint refuses one on any other: a
+ * museum that never held services is never "not in worship".
+ */
+export const PLACES_OF_WORSHIP_KIND_ID = 4;
+
+/**
  * A place's conditions (ADR-0267, ADR-0274): periods that say how the place
  * stood, never whether it did. One rule holds each list (`conditionsFault`),
  * and one writer writes it (`writeConditions`).

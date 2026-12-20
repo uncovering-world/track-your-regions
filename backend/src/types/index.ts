@@ -39,7 +39,7 @@ export * from './curatorActSchemas.js';
 export * from './closureSchemas.js';
 // A curator's word on where a place stood before (#2893).
 export * from './pastPositionSchemas.js';
-export * from './ruinSchemas.js';
+export * from './conditionSchemas.js';
 // A learned rule's words, wherever a request sends them (#2926).
 export * from './learnedRuleSchemas.js';
 import {

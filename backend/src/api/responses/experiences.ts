@@ -586,6 +586,7 @@ export const PlaceTime = z.strictObject({
     + ' Altes Museum. Null where the place is no institution, or its founding is not known.',
   ),
   ruined: z.array(ReadPeriod).describe('When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943.'),
+  secular: z.array(ReadPeriod).describe('When a place of worship was not in worship, in time order, a condition and never an end (#3254): Hagia Sophia from 1935 until 2020.'),
   kinds: z.array(z.strictObject({ kind_id: z.number().int(), periods: z.array(ReadPeriod) })).describe(
     'Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from'
     + ' 2021 until 3 March 2024. Only kinds with such periods.',

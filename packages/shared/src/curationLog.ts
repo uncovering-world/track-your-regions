@@ -69,6 +69,7 @@ export const CURATION_LOG_ACTIONS = [
   'border_answered',
   'past_position_changed',
   'ruin_changed',
+  'worship_changed',
 ] as const;
 
 /** One act of the curation log. */
@@ -192,6 +193,7 @@ export const CURATION_REASON_CODES = [
   'same-spot',
   'never-there',
   'never-ruined',
+  'services-held',
   'other',
 ] as const;
 
@@ -226,6 +228,7 @@ export const CURATION_REASON_WORDS = {
   'same-spot': 'It is the same spot',
   'never-there': 'It never stood there',
   'never-ruined': 'It was never a ruin',
+  'services-held': 'Services are held there',
   'other': 'Other',
 } as const satisfies Record<CurationReasonCode, string>;
 
@@ -362,6 +365,25 @@ export const RUIN_CHANGE_REASON_CODES = [
 /** The reasons a curator gives for taking a ruin off: the place was never one. */
 export const RUIN_REMOVE_REASON_CODES = [
   'never-ruined',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for saying a place of worship was not in
+ * worship, or for dating or ending that (#3254, ADR-0274): the Old Synagogue
+ * in Kraków has been a museum since 1958, as its history and its own website
+ * say.
+ */
+export const WORSHIP_SET_REASON_CODES = [
+  'place-history',
+  'own-website',
+  'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/** The reasons a curator gives for taking a span not in worship off: services are held there. */
+export const WORSHIP_REMOVE_REASON_CODES = [
+  'services-held',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 
