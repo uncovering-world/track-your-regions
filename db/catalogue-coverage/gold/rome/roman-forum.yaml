@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.8922, lon: 12.4852}
   placed_in: Italy > Lazio > Rome
   part_of: {value: parco-archeologico-del-colosseo, role: component, source: https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di}
+  ruined: {source: https://en.wikipedia.org/wiki/Roman_Forum, note: "a sprawling ruin, as the English page says; at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Roman_Forum
   picture: "Foro Romano Musei Capitolini Roma.jpg"

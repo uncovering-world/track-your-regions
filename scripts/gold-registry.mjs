@@ -45,10 +45,14 @@ const ACCEPTABLE = [
 ];
 
 // Fields decided after the snapshot, each with the decision that made it (ADR-0270 decision 2: a later decision
-// updates the field's line). A condition is written as what a traveller meets (ADR-0270 decision 7): the span a
-// place of worship is not in worship (#3133, the maintainer's decision of 2026-12-20), a dated condition shown as
-// a mark, as a ruin is (ADR-0267).
+// updates the field's line):
+// - `ruined`: a ruin is a period of the place, stored as `says = 'ruined'` (ADR-0267 decision 1), from a date or
+//   one not known, until a date or open, many to a place;
+// - `not_in_worship`: the span a place of worship is not in worship (#3133, the maintainer's decision of
+//   2026-12-20), a dated condition shown as a mark, as a ruin is, and written as what a traveller meets
+//   (ADR-0270 decision 7).
 const ADDED = {
+  ruined: { datatype: 'none', scope: 'place', many: true, timed: true, shown: true, asked: true },
   not_in_worship: { datatype: 'none', scope: 'place', many: true, timed: true, shown: true, asked: true },
 };
 

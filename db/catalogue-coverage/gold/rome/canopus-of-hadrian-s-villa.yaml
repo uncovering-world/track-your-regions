@@ -10,6 +10,7 @@ statements:
   placed_in: {value: Italy > Lazio > Rome > Tivoli, source: judgement, note: "the town of Tivoli, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   part_of: {value: hadrian-s-villa-villa-adriana, role: feature, source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "a building of the villa, reached only inside its grounds, on the villa's entrance and ticket"}
   construction: {until: "0132", source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "the brick stamps seem to place its building before 132, the year of Hadrian's stay in Egypt; 132 is a bound, and no start is given"}
+  ruined: {source: https://en.wikipedia.org/wiki/Hadrian%27s_Villa, note: "at a date no page gives"}
   access: open
   picture: "The Canopus, Hadrian's Villa, Tivoli (14759103250).jpg"
   outline: {osm: way/55237287}

@@ -780,6 +780,15 @@
       },
       "goldClass": "acceptable"
     },
+    "ruined": {
+      "datatype": "none",
+      "scope": "place",
+      "many": true,
+      "timed": true,
+      "shown": true,
+      "asked": true,
+      "goldClass": "strict"
+    },
     "not_in_worship": {
       "datatype": "none",
       "scope": "place",

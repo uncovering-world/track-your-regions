@@ -11,6 +11,7 @@ statements:
   within: {value: monti, source: https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)}
   part_of: {value: imperial-fora, role: component, source: https://www.mercatiditraiano.it/en}
   construction: {from: "0100~", until: "0110~"}
+  ruined: {source: https://en.wikipedia.org/wiki/Trajan%27s_Market, note: "the museum of the Imperial Fora is held in its remains; at a date no page gives"}
   access: open
   website: https://www.mercatiditraiano.it/en
   wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Market

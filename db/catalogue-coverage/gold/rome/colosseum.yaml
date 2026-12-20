@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: parco-archeologico-del-colosseo, role: component, source: judgement, note: "the park is named for it and its ticket admits to it; colosseo.it did not answer when read"}
   construction: {from: "0072", until: "0080", source: https://en.wikipedia.org/wiki/Colosseum, note: "the page's text: begun under Vespasian in 72 and completed in AD 80 under Titus; its infobox gives AD 70-80"}
+  ruined: {from: "1349", source: https://en.wikipedia.org/wiki/Colosseum, note: "the earthquake of 1349 brought down the outer south side; stone robbers took more"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Colosseum
   picture: "Colosseo 2020.jpg"

@@ -9,6 +9,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
   not_in_worship: {source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "three columns of a ruin; the cult ended in late antiquity, at a date no page gives"}
+  ruined: {source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "three columns stand, at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux
   picture: "RomaForoRomanoTempioCastori.jpg"

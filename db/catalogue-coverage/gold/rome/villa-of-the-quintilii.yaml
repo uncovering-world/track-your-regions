@@ -15,6 +15,7 @@ statements:
     - {from: "0182", until: "0192", source: https://en.wikipedia.org/wiki/Villa_of_the_Quintilii, note: "extended by Commodus after he took it in 182, with the nymphaeum, the theatre, the small amphitheatre and the circus; the end of his reign bounds it"}
     - {from: "01XX", until: "02XX", source: https://en.wikipedia.org/wiki/Villa_of_the_Quintilii, note: "the last enlargement of the great baths, in brick, under Septimius Severus and Caracalla, late 2nd to early 3rd century"}
     - {from: "0238", until: "0244", source: https://en.wikipedia.org/wiki/Villa_of_the_Quintilii, note: "the winery and triclinium over the circus's starting gates, of Gordian III's reign, whose years bound it"}
+  ruined: {source: https://en.wikipedia.org/wiki/Villa_of_the_Quintilii, note: "at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_of_the_Quintilii
   picture: "Villa dei Quintili panoramica.jpg"

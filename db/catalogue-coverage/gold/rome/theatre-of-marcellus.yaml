@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {until: "-0013", source: https://en.wikipedia.org/wiki/Theatre_of_Marcellus, note: "completed in 13 BC and inaugurated by Augustus in 12 BC"}
+  ruined: {source: https://en.wikipedia.org/wiki/Theatre_of_Marcellus, note: "a fortress in the early Middle Ages; the Orsini residence was built atop its ruins in the 16th century"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Theatre_of_Marcellus
   picture: "Teatro di Marcello intero.jpg"

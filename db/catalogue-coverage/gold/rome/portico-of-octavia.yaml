@@ -14,6 +14,7 @@ statements:
     - {from: "-0027", until: "-0023", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "Augustus' radical rebuilding, dedicated to his sister Octavia, between 27 and 23 BC; the English page says sometime after 27 BC"}
     - {until: "0203", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "rebuilt on the same plan and rededicated by Septimius Severus and Caracalla in 203 after a fire, perhaps that of 191; the remains a visitor sees are of this rebuilding. The English page puts the fire itself in 203"}
     - {from: "0442", until: "", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "after the earthquake of 442, two columns of the entrance propylaeum were replaced by the arch that still stands; no year is given for the work"}
+  ruined: {source: https://en.wikipedia.org/wiki/Porticus_Octaviae, note: "the church of Sant'Angelo in Pescheria was built on its ruins about 770; the start is not given"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Porticus_Octaviae
   picture: "P-Octavia1.JPG"

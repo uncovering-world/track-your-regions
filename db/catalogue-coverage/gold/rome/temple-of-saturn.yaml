@@ -13,6 +13,7 @@ statements:
     - {from: "-0042", until: "-0042", source: https://en.wikipedia.org/wiki/Temple_of_Saturn, note: "completely reconstructed by Munatius Plancus"}
     - {from: "0360", until: "", source: https://en.wikipedia.org/wiki/Temple_of_Saturn, note: "the third temple, whose ruins stand, built after a fire in 360; the fire's year is a bound, and no end is given"}
   not_in_worship: {source: https://en.wikipedia.org/wiki/Temple_of_Saturn, note: "a ruin of eight columns; no cult has been held since the pagan temples were closed in late antiquity, at a date no page gives"}
+  ruined: {source: https://en.wikipedia.org/wiki/Temple_of_Saturn, note: "eight columns of the pronaos stand, at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Saturn
   picture: "Tempio di Saturno.jpg"

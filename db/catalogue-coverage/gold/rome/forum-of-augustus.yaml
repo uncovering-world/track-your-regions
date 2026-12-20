@@ -9,6 +9,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: imperial-fora, role: component, source: https://en.wikipedia.org/wiki/Imperial_fora}
   within: {value: monti, source: https://it.wikipedia.org/wiki/Foro_di_Augusto, note: "the page files it under Roma R. I Monti, and OpenStreetMap's rione Monti holds its point"}
+  ruined: {source: https://en.wikipedia.org/wiki/Forum_of_Augustus, note: "at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Forum_of_Augustus
   picture: "Temple Mars Vengeur - Rome (IT62) - 2021-08-30 - 1.jpg"

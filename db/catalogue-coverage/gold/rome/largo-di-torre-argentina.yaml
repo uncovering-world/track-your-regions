@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.89528, lon: 12.47694}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  ruined: {source: https://en.wikipedia.org/wiki/Largo_di_Torre_Argentina, note: "four temples excavated in 1926-1929; at a date no page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Largo_di_Torre_Argentina
   picture: "Largo di Torre Argentina 4.jpg"

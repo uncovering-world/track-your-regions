@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {from: "0298", until: "0306"}
+  ruined: {from: "0537~", source: https://en.wikipedia.org/wiki/Baths_of_Diocletian, note: "in use until the siege of 537 cut the aqueducts; the church and the museum now stand in its halls"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Baths_of_Diocletian
   picture: "Baths of Diocletian-Antmoose1.jpg"
