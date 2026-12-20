@@ -523,8 +523,11 @@ export function museumSource(
     ),
     processItem: processMuseum,
     // Each venue's lifetime, from its own item: the building read as a building,
-    // and a museum's own closing as its Art Museums membership's (#1719, #2649).
-    lifetimeReading: { end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS } },
+    // and a museum's own closing as its Art Museums membership's (#1719, #2649),
+    // and on a building's item its opening as the membership's start (#3133).
+    lifetimeReading: {
+      end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS }, begins: { dedications: false, classRoots: [], buildingsOnly: true },
+    },
     lifetimeItem: (m) => m.qid,
     getItemName: (m) => m.details?.museumLabel || m.label,
     getItemId: (m) => m.qid,
