@@ -16,6 +16,7 @@ statements:
     - {value: church, until: "1873", source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa}
     - {value: barracks of the Bersaglieri, from: "1873", until: "1943", source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa, note: "From 1873 to 1943 the church was used as barracks by the Bersaglieri"}
     - {value: church, from: "1943", source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa}
+  not_in_worship: {from: "1873", until: "1943", source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa, note: "used as barracks by the Bersaglieri"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa
   picture: "San Francesco a Ripa - esterno.jpg"
