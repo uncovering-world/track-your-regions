@@ -9,7 +9,9 @@
  *   - agreement is matched on raw statement values, because an umbrella that resolves to
  *     nothing is exactly what a branch corroborates (Ophelia / Tate);
  *   - rank decides only when at least one preferred statement resolves somewhere, because a
- *     preferred value may be a room (Syndics / Gallery of Honour).
+ *     preferred value may be a room (Syndics / Gallery of Honour);
+ *   - a preferred room still says which building the work is in, read off where the room
+ *     stands, after every other step has chosen (`inThePreferredRoom`, #3168).
  *
  * Before any of that, the statements can say that the work is nowhere anyone can name
  * (`whereaboutsUnknown`, #868): a work whose location is Wikidata's *unknown value* is not hung
@@ -24,6 +26,8 @@ export interface VenueStatement {
   rank: 'preferred' | 'normal';
   /** The statement carries an end time: where the work was, never where it is (#2622). */
   ended?: boolean;
+  /** The statement applies to a part of the work (`RawStatement.forAPart` in `queries.ts`). */
+  forAPart?: true;
 }
 
 /**
@@ -83,6 +87,8 @@ export function currentValues(statements: VenueStatement[], property: VenueState
  * @param standsForHouses A value that stands for a house rather than being a visit of its own
  *   (`makeResolver`, #2207): a museum network resolved through the house at its coordinate, or a
  *   collection spread over several houses that is forgiven as a museum (ADR-0170 decision 1).
+ * @param standsWithin Whether a location stands inside a venue, by its own coordinate
+ *   (`makeResolver`, #3168): the room of the museum the work hangs in.
  */
 export function placeArtwork(
   statements: VenueStatement[],
@@ -90,6 +96,55 @@ export function placeArtwork(
   ancestorsOf: (qid: string) => ReadonlySet<string>,
   keptBack: (qid: string) => boolean = () => false,
   standsForHouses: (qid: string) => boolean = () => false,
+  standsWithin: (location: string, venue: string) => boolean = () => false,
+): string[] {
+  const chosen = chooseVenues(statements, resolve, ancestorsOf, keptBack, standsForHouses);
+  return inThePreferredRoom(chosen, statements, resolve, standsWithin);
+}
+
+/**
+ * The venues among those chosen that the work's preferred location stands inside, or all of them
+ * where it stands inside none.
+ *
+ * Wikidata's editors mark the room a work hangs in preferred: *The Night Watch* is located in
+ * the Nightwatch hall, *The Windmill at Wijk bij Duurstede* in the Gallery of Honour, both
+ * rooms of the Rijksmuseum. Rank cannot pick the museum: the Gallery of Honour is no venue, and
+ * the Nightwatch hall's `P361` names museum-digital, a virtual museum, rather than the
+ * Rijksmuseum. So the work's other statements choose, and they name every museum it was ever
+ * filed under: the Amsterdam Museum, which owns both and lends them to the Rijksmuseum, is a
+ * second owner of the one and a normal-rank location of the other. Where the room stands
+ * decides between them.
+ *
+ * Only a preferred location narrows: a normal-rank one is as likely an old address as the
+ * current room. It narrows and never adds: a room that stands inside none of the chosen venues,
+ * or has no coordinate, changes nothing, so a print in eleven museums or a pair two galleries
+ * share in turn keeps every one. And it speaks for the work, not for a part a statement places
+ * elsewhere (`forAPart`): the Barbadori Altarpiece hangs in the Louvre's Salon Carré, and its
+ * predella stays at the Uffizi.
+ */
+function inThePreferredRoom(
+  chosen: string[],
+  statements: VenueStatement[],
+  resolve: (qid: string) => string | null,
+  standsWithin: (location: string, venue: string) => boolean,
+): string[] {
+  const held = standing(statements);
+  const rooms = held
+    .filter((s) => s.property === 'P276' && s.rank === 'preferred' && !s.forAPart)
+    .map((s) => s.venue)
+    .filter((v): v is string => v !== null);
+  const inRoom = chosen.filter((venue) => rooms.some((room) => standsWithin(room, venue)));
+  if (!inRoom.length) return chosen;
+  const ofAPart = new Set(held.flatMap((s) => (s.forAPart && s.venue !== null ? [resolve(s.venue)] : [])));
+  return chosen.filter((venue) => inRoom.includes(venue) || ofAPart.has(venue));
+}
+
+function chooseVenues(
+  statements: VenueStatement[],
+  resolve: (qid: string) => string | null,
+  ancestorsOf: (qid: string) => ReadonlySet<string>,
+  keptBack: (qid: string) => boolean,
+  standsForHouses: (qid: string) => boolean,
 ): string[] {
   const owners = currentValues(statements, 'P195', resolve);
   const places = currentValues(statements, 'P276', resolve);

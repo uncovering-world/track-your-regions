@@ -649,6 +649,7 @@ export async function readVenueSide(
     const keptHere = keptAt.has(qid) ? keptAtVenue : null;
     const placedAt = placeArtwork(
       keptAtStatements(ownStatements, resolver.resolve, keptHere), resolver.resolve, graph.ancestors, resolver.keptBack, resolver.standsForHouses,
+      resolver.standsWithin,
     );
     const named = work.handedBy ? new Set(venueSide.handedOver?.get(qid)?.heldIn ?? []) : null;
     const venuesOfWork = venuesOfKept(placedAt, named, keptHere, collection.folds);
@@ -681,7 +682,7 @@ export async function readVenueSide(
   const poolShelved = await shelvedPoolWorks(
     run, collection, shelved, placed, unseen, venueSide.shelfPlace,
     (statements) => placeArtwork(
-      statements, resolver.resolve, graph.ancestors, resolver.keptBack, resolver.standsForHouses,
+      statements, resolver.resolve, graph.ancestors, resolver.keptBack, resolver.standsForHouses, resolver.standsWithin,
     ),
   );
   for (const { qid, statements: byShelf, venues: placedAt } of poolShelved) {

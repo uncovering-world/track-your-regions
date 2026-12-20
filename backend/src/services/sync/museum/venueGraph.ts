@@ -370,7 +370,20 @@ export function makeResolver(graph: VenueGraph, rule: VenueRule) {
       return 'venue' in above && !above.house && above.venue !== found.venue;
     });
   };
-  return { resolve, resolution, keptBack, standsForHouses };
+  /**
+   * Whether a location stands inside the venue (#3168): its own coordinate
+   * within the container radius of the venue's, the radius a building is
+   * folded into its door by. What `placeArtwork` reads a preferred room by,
+   * whose `P361` names the building or nothing rather than the museum.
+   */
+  const standsWithin = (location: string, venue: string): boolean => {
+    const room = graph.details.get(location);
+    const house = graph.details.get(venue);
+    if (!room || !house || room.lat === null || room.lon === null || house.lat === null || house.lon === null) return false;
+    const at = (qid: string, lat: number, lon: number) => ({ qid, lat, lon, works: 0, sitelinks: 0 });
+    return metresBetween(at(location, room.lat, room.lon), at(venue, house.lat, house.lon)) <= CONTAINER_RADIUS_M;
+  };
+  return { resolve, resolution, keptBack, standsForHouses, standsWithin };
 }
 
 /**

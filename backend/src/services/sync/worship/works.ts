@@ -56,6 +56,7 @@ export function ourWorks(
     if (isItselfAPlace(qid, work, trees, placeClasses)) { places++; continue; }
     const atAMuseum = placeArtwork(
       works.statements.get(qid) ?? [], museums.resolve, works.graph.ancestors, undefined, museums.standsForHouses,
+      museums.standsWithin,
     );
     if (atAMuseum.length) { museumsWon++; continue; }
     ours[qid] = venues;

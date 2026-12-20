@@ -46,6 +46,9 @@ const WARHOL = 'Q751128';
 const SISTER_MUSEUM = 'Q90000001';
 const SISTER_NETWORK = 'Q90000002';
 const SISTER_BRANCH = 'Q90000003';
+// A room of the Pergamon Museum (#3168): no venue, its coordinate inside the museum's radius.
+const EXHIBITION_SPACE = 'Q90000010';
+const PERGAMON_ROOM = 'Q90000011';
 
 interface Entity {
   lat: number; lon: number; sitelinks: number; parents?: string[]; locations?: string[];
@@ -88,6 +91,7 @@ const WORLD: Record<string, Entity> = {
     parts: [[SISTER_MUSEUM, 41.0, -80.0], [SISTER_BRANCH, 41.1, -80.1]],
   },
   [SISTER_BRANCH]: { lat: 41.1, lon: -80.1, sitelinks: 8, parents: [SISTER_NETWORK] },
+  [PERGAMON_ROOM]: { lat: 52.5212, lon: 13.3955, sitelinks: 1, classes: [EXHIBITION_SPACE] },
 };
 
 const uri = (qid: string) => ({ value: `${ENTITY}${qid}` });
@@ -232,5 +236,20 @@ describe('a collection forgiven as a museum (#2207)', () => {
     expect(resolver.resolve(SISTER_NETWORK)).toBe(SISTER_BRANCH);
     expect(resolver.standsForHouses(SISTER_NETWORK)).toBe(true);
     expect(resolver.standsForHouses(SISTER_MUSEUM)).toBe(false);
+  });
+});
+
+describe('a room and the museum it stands in (#3168)', () => {
+  it('says a room stands within the museum around it, and not within one 300 m off', async () => {
+    const { sparql } = world();
+    const run: QueryRunner = { sparql, phase: () => {}, step: async () => {} };
+    const rule = museumRule(new Set([ART_MUSEUM]));
+    const graph = await loadVenueGraph(run, [PERGAMON_ROOM, PERGAMON, ALTES], rule);
+    const resolver = makeResolver(graph, rule);
+    expect(resolver.resolve(PERGAMON_ROOM)).toBeNull();
+    expect(resolver.standsWithin(PERGAMON_ROOM, PERGAMON)).toBe(true);
+    expect(resolver.standsWithin(PERGAMON_ROOM, ALTES)).toBe(false);
+    // An entity the walk never fetched stands nowhere.
+    expect(resolver.standsWithin(FRICK, PERGAMON)).toBe(false);
   });
 });
