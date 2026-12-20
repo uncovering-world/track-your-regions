@@ -118,9 +118,23 @@ machine and finds nothing CI would not. So:
   Both measure the dev stack, which serves the main checkout, so they are run
   where the branch is what that checkout holds.
 - **On a red CI lane:** that lane alone, reproduced locally.
-- **Before merging:** every check that ran on the head is green. The slow
-  lanes are not among the contexts branch protection requires, so this is the
-  rule that makes them count. One check is exempt, and only on one kind of
+- **Before merging:** every check that ran on the head is green. The
+  `API Contract` parts are not among the contexts the merge queue waits on, so
+  this is the rule that makes them count. A pull request then merges through GitHub's
+  merge queue (`gh pr merge <number> --rebase` enqueues it): the queue rebases
+  it onto main with whatever is queued ahead of it, runs the required checks on
+  that commit (`merge_group` in `ci.yml`), and merges it only when they pass, so
+  a head that is merely behind main needs no rebase of its own. Every job of the
+  run reads only the map, so the queue's run asks the same lanes a pull
+  request's would. The queue waits on the contexts the ruleset on `main`
+  requires: `Lint & Type Check`, `Security Scan`, `Unit Tests`, `E2E Smoke`,
+  `Performance (Lighthouse)`, `Build`, `SQL Database Checks`,
+  `Python Tests (cv-python + GADM loader)` and `Trivy Image Scan (cv-python)`;
+  a lane the map skips reports as skipped, which counts as passed. The
+  `API Contract` parts are the one lane it cannot wait on: a skipped matrix
+  reports under its unexpanded name, so a required context of each part would
+  hold every pull request that skips it, and the push run on `main` is what
+  reads them on the merged tree. One check is exempt, and only on one kind of
   pull request: on a PR that changes `.github/workflows/claude-review.yml`,
   the `review` check fails by design with "reported success without running"
   — the review action refuses a workflow that differs from `main`'s copy — and
@@ -631,8 +645,8 @@ reports Success, and the spec written to guard that very file never runs (#952).
 ## How CI applies the map
 
 `.github/workflows/ci.yml` opens with a `Changes` job that checks out with
-`fetch-depth: 0`, works out the base — the pull request's base sha, the push
-event's `before`, or an all-zero sentinel for a manual dispatch — and runs
+`fetch-depth: 0`, works out the base — the pull request's base sha, a merge group's base sha,
+the push event's `before`, or an all-zero sentinel for a manual dispatch — and runs
 `node scripts/gates.mjs --github-output`. That writes one `job_*` key per job
 plus a one-line `reason`, and a second step prints the full verdict into the log
 and the run summary, because with `$GITHUB_OUTPUT` set the script writes nothing
@@ -649,14 +663,9 @@ Three things about that line are load-bearing.
 - **`!cancelled()` removes the implicit `success()`.** A `Changes` job that
   *fails* therefore skips nothing: every job runs, which is the map's own rule
   for an unknown change set applied one level up. Without it a broken decision
-  would skip the required contexts — `Lint & Type Check`, `Security Scan`,
-  `Unit Tests`, `E2E Smoke` and `Performance (Lighthouse)`, the last two
-  required since #1099 made the API contract lane, then a step of `E2E Smoke`,
-  blocking (the lane's own job since #2219, four checks since #2513, one per
-  part — `API Contract (anonymous-traveller-admin)` and `API Contract
-  (curator-1-of-3)` to `(curator-3-of-3)` — is required once the maintainer
-  lists them; until then the merge rule of § Before merging holds it)
-  — each would report Success, and the pull request would be mergeable with
+  would skip the required contexts (§ Before merging lists them; the
+  `API Contract` parts are held by its merge rule rather than required) —
+  each would report Success, and the pull request would be mergeable with
   nothing run on it.
 - **No job waits on another but `Changes`.** The build, the smoke lane and
   Lighthouse used to wait on `Lint & Type Check`. The waits came out when they
@@ -722,9 +731,9 @@ not reach*.
 
 A push to a pull request cancels the run on the head it replaced (#920). The
 workflow's `concurrency` group is the pull request's number with
-`cancel-in-progress` on, and for every other event — a push to `main`, the
-weekly schedule, a dispatch — the group is the run's own id, so those always
-finish. A shared group with cancellation off would not do: GitHub keeps one
+`cancel-in-progress` on, and for every other event — a merge group, a push to
+`main`, the weekly schedule, a dispatch — the group is the run's own id, so those
+always finish. A shared group with cancellation off would not do: GitHub keeps one
 *pending* run per group, so a third push to `main` would still replace a second
 one that had not started. The review workflow cancels the same way, keyed on the
 pull request, with its group on the `review` **job** rather than the workflow:

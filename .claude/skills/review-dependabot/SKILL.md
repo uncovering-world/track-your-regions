@@ -316,9 +316,9 @@ After the review:
 - For PRs needing trivial fixes: offer to make the code changes and then merge
 - For significant rework: outline the effort and let the user decide
 
-If the user wants to merge:
+If the user wants to merge, first wait until every check that ran on the PR's head is green (`gh pr checks <number>` shows nothing pending or failed; `docs/tech/gates.md` § Before merging). On a branch with a merge queue, `gh pr merge` with checks still pending turns on auto-merge instead, and the queue waits only on the required contexts, so a red `API Contract` part could still merge. Then:
 ```bash
 gh pr merge <number> --rebase
 ```
 
-Use `--rebase` for fast-forward merge (no merge commits). Merge one at a time and report success/failure for each.
+Use `--rebase` for fast-forward merge (no merge commits). On `main` the command puts the PR in GitHub's merge queue, which rebases and tests it before it merges; it is merged when `gh pr view <number> --json state` says `MERGED`. Report success/failure for each.
