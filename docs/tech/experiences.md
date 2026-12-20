@@ -12366,8 +12366,11 @@ and *unrelated* from their history rows, as any pair's.
 
 **A *part of* or *two places* is taken back from the history** (#1991, ADR-0150 decision 4). The
 `merge_proposal_answered` row of either answer, the pass's, the World Heritage list's (ADR-0272) or
-a curator's, offers *Take back this answer* until a later row names the same pair (`takeablePair`,
-`curationLog.ts`).
+a curator's, offers *Take back this answer* while the pair's later rows leave it standing
+(`takeablePair`, `curationLog.ts`): a later answer is then the one offered, and a later take-back
+leaves nothing to offer, save the take-back of a no to lying within whose row names the answer it
+replaced (`replaced`), which gives that answer back, and its row offers *Take back this answer*
+again, as the curator's or the list's it was (#3206).
 `POST /api/experiences/:id/merge-proposals/:proposalId/take-back`
 (`mergeProposalTakeBackController.ts`) takes the pair's advisory lock, then both places' locks, and
 is scoped by the sources of both places' memberships. It opens the pair again
