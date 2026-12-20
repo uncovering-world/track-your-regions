@@ -10,7 +10,6 @@ statements:
   access: open
 kinds:
   towns-and-villages: {}
-  beaches-and-swimming: {}
 sources:
   - https://en.wikipedia.org/wiki/Anzio
   - https://it.wikipedia.org/wiki/Anzio
@@ -19,3 +18,5 @@ notes: |
   its coast and ferries to the Pontine Islands. The Allied landing of Operation Shingle in the Second World War took place here;
   the Anzio War Cemetery and the Beachhead Museum are by the communal cemetery, and the Beach Head War Cemetery 5
   km north. The location is the Italian page's; the English page gives none.
+  The survey also files it under beaches; it is filed as a town alone, since its beaches along the coast are
+  not a subject of the gold.

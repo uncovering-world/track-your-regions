@@ -155,3 +155,6 @@
 - fact: "The trapizzino was created in 2008 by Stefano Callegari at 00100, his shop in Testaccio"
   subject: rome/trapizzino
   missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "The Castelli Romani, the towns of the Alban Hills, are visited as one destination, a day trip from Rome"
+  subject: rome/castelli-romani
+  missing: "a kind of the register for a district of several towns visited as one destination; towns-and-villages holds a single town or village, and day-trips-and-itineraries is a route, and this is ground"
