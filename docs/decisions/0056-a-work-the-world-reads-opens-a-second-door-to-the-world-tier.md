@@ -2,7 +2,6 @@
 
 **Date:** 2026-09-11
 **Status:** Accepted — decisions 1 and 2 narrowed for Art Museums by [ADR-0162](0162-art-museums-open-the-readership-door-at-the-tiers-12th-percentile.md); decision 5 narrowed by [ADR-0258](0258-the-readership-door-holds-what-it-admits-whatever-the-sources-gate.md): the door holds what it admits, whatever the source's gate
-**Built by:** #3050
 
 ---
 

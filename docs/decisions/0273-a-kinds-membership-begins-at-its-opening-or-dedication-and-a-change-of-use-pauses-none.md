@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-20
 **Status:** Accepted
-**Built by:** #3133
 **Narrows:** [ADR-0217](0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md)
 decision 2 (a membership's own standing may begin later than the place, and that says nothing of
 the building) and decision 3 (a membership's start later than what it stands as is never a fill)

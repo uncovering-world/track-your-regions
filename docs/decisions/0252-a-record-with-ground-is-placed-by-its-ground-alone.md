@@ -3,7 +3,6 @@
 **Date:** 2026-12-12
 **Status:** Accepted
 **Issue:** [#2973](https://github.com/uncovering-world/track-your-regions/issues/2973), queue #2458
-**Built by:** #2973, #2999
 **Supersedes:** [ADR-0251](0251-a-point-only-place-is-in-every-country-its-sources-agree-on-and-a-minority-share-is-held-to-its-sources.md)
 **Narrows:** [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md)
 decisions 14 and 38 (a source's country placing a record whose own ground lies in no region, and

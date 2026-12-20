@@ -2,7 +2,6 @@
 
 **Date:** 2026-10-31
 **Status:** Accepted — decisions 2 and 6 narrowed by [ADR-0175](0175-a-place-kind-admits-by-quantiles-of-its-own-pool.md); its tier named the surroundings tier by [ADR-0178](0178-a-kind-is-filled-in-three-tiers-the-world-a-places-surroundings-and-its-region.md); decision 1 narrowed by [ADR-0181](0181-the-surroundings-tier-measures-a-place-against-neighbours-of-its-own-density-within-150-km.md)
-**Built by:** #3094
 
 ---
 

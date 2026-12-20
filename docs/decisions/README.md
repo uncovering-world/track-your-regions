@@ -2,8 +2,7 @@
 
 This directory contains all architectural decisions for the Track Your Regions project.
 
-ADRs are **immutable once Accepted**. From then on only `Status` can change, and the `Built by`
-pointer (§ An ADR names the issues built to it). To revise a
+ADRs are **immutable once Accepted**. From then on only `Status` can change. To revise a
 decision, create a new ADR and mark the old one as `Superseded by ADR-XXXX` — or, when a new
 ADR narrows only part of an older one and the rest stands, `Accepted — decision N narrowed by
 ADR-XXXX`. Superseding a multi-decision ADR to revise one of them would retire the decisions
@@ -19,14 +18,16 @@ and accepted by it.
 
 ## An ADR names the issues built to it
 
-An ADR and the issues built to it name each other, each in one line a script reads:
+Every issue whose work is built to an ADR's decisions (the issue that asked for it, its slices,
+and every issue it hands an interface to) has, at the top of its Description, `**Built to:**
+ADR-NNNN decisions …`: one line that names every ADR it is built to (the scripts read the first
+such line anywhere in the body). An issue the ADR only mentions has no such line.
 
-- **the ADR** carries a header field `**Built by:**` that lists, as `#N`, every issue whose
-  work is built to its decisions: the issue that asked for it, its slices, and every issue it
-  hands an interface to. An issue the ADR only mentions is not in the field;
-- **each of those issues** has, at the top of its Description, `**Built to:** ADR-NNNN decisions
-  …`, one line that names every ADR it is built to (the check reads the first such line anywhere
-  in the body).
+The ADR keeps no list of its issues: `scripts/adr-issues.sh show ADR-NNNN` reads it from those
+lines, open and closed issues alike. A list held in the ADR was edited by every pull request built
+to it, so two such pull requests always collided on its one line, and it fell behind the issues
+it copied (#3230). An Accepted ADR written before then that has an issue "added to its `Built by`"
+means that the issue's line names it.
 
 Neither end outranks the other. An ADR records a decision and its reason; an issue may hold an
 argument, a measurement or a named case the ADR's author never saw, or one that came later.
@@ -55,32 +56,23 @@ The maintainer then decides, and only then one side changes:
 
 The decision and its reason are written on the issue, and in the ADR where the ADR changed.
 Nobody rewrites an issue's requirements to match an ADR, or an ADR to match an issue, without
-that decision. Adding the `**Built to:**` line, or the issue to the field, where the two already
-agree is a link and needs no discussion.
+that decision. Adding the `**Built to:**` line where the two already agree is a link and needs
+no discussion, and it touches no file.
 
-**The pull request that adds, amends or accepts an ADR compares it with every issue in its
-field before it merges.** It fills the field, reads each open issue's body and every comment on it
-against the decisions, adds the line where they agree, and raises each disagreement as above. Its
-description lists the issues found in disagreement and how each was settled. "None" is an
-answer only after the bodies were read.
+**The pull request that adds, amends or accepts an ADR compares it with every issue built to it
+before it merges.** It lists them (`scripts/adr-issues.sh show ADR-NNNN`; for a new ADR, the
+issues it is written for), reads each open issue's body and every comment on it against the
+decisions, adds the line where they agree, and raises each disagreement as above. Its description
+lists the issues found in disagreement and how each was settled. "None" is an answer only after
+the bodies were read.
 
-The field is a pointer and not a decision, so it is edited on an ADR of any Status, an Accepted
-one included, with no amendment note: an issue filed later to an Accepted ADR is added to the
-field, by the pull request that next touches `docs/decisions/` or, when a design session is
-open, at once. Nothing else of an Accepted ADR changes that way.
-
-`scripts/adr-issues.sh check` (`npm run adr:issues`) reads both ends and fails on an open issue
-the field names whose body does not name the ADR, and on an issue whose line names an ADR that
-does not name it back. It checks links: a missing one means the two have not been compared yet,
-and comparing them is the answer. It reads GitHub, so it is no gate of the map
-(`docs/tech/gates.md`): `/pr-create` runs it on a branch that touches this directory, and
-`/queue check` and `/docs-sweep` run it over what they look at. `scripts/adr-issues.sh for
-<issue>` prints the ADRs an issue is built to, each with its Status, and needs no network.
-
-The rule starts with ADR-0217, ADR-0218 and ADR-0219. An older ADR gains the field when it is
-next amended or narrowed, or when the check names it because an issue's line points at it; until
-then its issues are found by searching this directory for their numbers, which also finds every
-ADR that only mentions them.
+`scripts/adr-issues.sh check` (`npm run adr:issues`) fails on an open issue whose line names an
+ADR this directory does not hold, and on an ADR that keeps a `**Built by:**` list. It checks
+links: whether a body agrees with the decisions is read by a person or an agent each time. It
+reads GitHub, so it is no gate of the map (`docs/tech/gates.md`): `/pr-create` runs it on a branch
+that touches this directory, and `/queue check` and `/docs-sweep` run it over what they look at.
+`scripts/adr-issues.sh for <issue>` prints the ADRs an issue is built to, each with its Status,
+and then the ADRs that only mention it.
 
 ## Index
 

@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-06
 **Status:** Accepted
-**Built by:** #2816
 **Narrows:** [ADR-0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md)
 decision 2 (tier 2, an area tagged with the component's reference) and decision 3 (which parts stand
 on their object)

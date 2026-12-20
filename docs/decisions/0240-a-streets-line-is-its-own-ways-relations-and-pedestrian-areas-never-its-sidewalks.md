@@ -3,7 +3,6 @@
 **Date:** 2026-12-03
 **Status:** Accepted
 **Issue:** [#2778](https://github.com/uncovering-world/track-your-regions/issues/2778), queue #2458
-**Built by:** #2778
 **Narrows:** [ADR-0212](0212-the-openstreetmap-layer-keeps-whole-the-objects-of-a-bridges-item-and-its-line-places-it.md)
 decision 1 (which items the layer keeps whole for a line) and
 [ADR-0194](0194-the-openstreetmap-layer-keeps-whole-the-lines-of-the-streets-squares-and-streets-reads.md)

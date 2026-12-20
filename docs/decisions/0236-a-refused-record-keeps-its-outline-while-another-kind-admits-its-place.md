@@ -3,7 +3,6 @@
 **Date:** 2026-12-03
 **Status:** Accepted
 **Issue:** [#2759](https://github.com/uncovering-world/track-your-regions/issues/2759), queue #2458
-**Built by:** #2759
 **Narrows:** [ADR-0235](0235-a-place-waiting-for-a-curator-takes-its-outline-and-line-from-the-layer.md)
 decision 2 (a refused record takes no outline or line), and with it
 [ADR-0212](0212-the-openstreetmap-layer-keeps-whole-the-objects-of-a-bridges-item-and-its-line-places-it.md)

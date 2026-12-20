@@ -3,7 +3,6 @@
 **Date:** 2026-12-03
 **Status:** Accepted
 **Issue:** [#2750](https://github.com/uncovering-world/track-your-regions/issues/2750), queue #2458
-**Built by:** #2750
 **Narrows:** [ADR-0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md) decision 1
 (which areas carrying a square's item are its outline)
 

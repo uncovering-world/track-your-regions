@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-02
 **Status:** Accepted
-**Built by:** #2733
 **Narrows:** [ADR-0230](0230-a-museums-first-works-pass-the-gate.md) decision 1
 
 ---

@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-18
 **Status:** Draft
-**Built by:** #3157
 
 ## Context
 

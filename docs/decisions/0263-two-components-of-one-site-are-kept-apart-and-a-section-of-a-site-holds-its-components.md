@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-17
 **Status:** Accepted
-**Built by:** #3120
 **Narrows:** [ADR-0259](0259-a-part-statement-toward-a-place-with-parts-is-read-at-any-distance-and-answered-within-10-km.md)
 decision 4 (no statement makes two places of one whole part and whole of each other)
 

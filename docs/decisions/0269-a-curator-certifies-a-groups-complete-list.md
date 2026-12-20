@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-18
 **Status:** Draft
-**Built by:** #3158
 **Narrows:** ADR-0246 decision 3 and ADR-0259 decision 5.
 
 ## Context

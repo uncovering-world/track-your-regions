@@ -4,7 +4,6 @@
 **Status:** Accepted
 **Issue:** [#1160](https://github.com/uncovering-world/track-your-regions/issues/1160),
 [#1812](https://github.com/uncovering-world/track-your-regions/issues/1812)
-**Built by:** #1160, #1812
 **Narrows:**
 [ADR-0131](0131-a-kind-is-drawn-by-what-a-place-was-made-for.md) decision 2 (the sentence on City
 gates & walls: a gate or a wall standing whole is that kind's, "the Porta Nigra included", and

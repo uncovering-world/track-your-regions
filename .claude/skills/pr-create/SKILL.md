@@ -144,8 +144,8 @@ Run `npm run gates -- --base main` on the branch, on a clean tree, to get that l
 
 Skip this when `git diff --name-only main...<branch> -- docs/decisions/` prints no ADR file. Otherwise the branch adds, amends or accepts a decision, and that is the moment an ADR and an issue come apart (`docs/decisions/README.md` § An ADR names the issues built to it). For each ADR the branch touches:
 
-1. Its `**Built by:**` field names every issue built to it. Fill the field when the ADR is new or has none yet.
-2. Read each open issue in the field against the ADR's decisions. Neither outranks the other.
+1. List the issues built to it: `scripts/adr-issues.sh show ADR-NNNN`. A new ADR adds to that the issues it is written for, which may not carry their line yet. The ADR itself keeps no list.
+2. Read each open issue of that list against the ADR's decisions. Neither outranks the other.
    - **They agree:** put `**Built to:** ADR-NNNN decisions …` at the top of the issue's Description. That is a link and needs no discussion.
    - **They disagree:** do not rewrite the issue, and do not rewrite the ADR. Analyse it in the four steps of `docs/decisions/README.md` § An ADR names the issues built to it (a named case, what decides it, the roles, one verdict with its confidence and the strongest argument against), then put it to the user, in the chat and in a comment on the issue, with both sentences quoted. After the decision, change the side it names and record the decision and its reason on the issue and, where the ADR changed, in the ADR.
 3. Run the check on the branch, naming the ADRs it touches:
@@ -154,7 +154,7 @@ Skip this when `git diff --name-only main...<branch> -- docs/decisions/` prints 
    scripts/adr-issues.sh check ADR-NNNN ADR-MMMM
    ```
 
-   It checks the links in both directions. A link it reports missing is an issue step 2 has not read yet: read it, never paste the line to make the check pass.
+   It fails on an open issue whose `**Built to:**` line names an ADR that does not exist, and on an ADR that keeps a `**Built by:**` list. Whether an issue agrees with the ADR is step 2's reading, which no check does.
 
 **The PR is not opened while the check exits 1 or a disagreement is undecided.** Exit 2 means it could not read GitHub and nothing was checked: fix the access and run it again, since a PR cannot be opened without that access either.
 

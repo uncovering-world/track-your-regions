@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-07
 **Status:** Accepted — decision 3 narrowed by [ADR-0255](0255-a-places-shape-follows-what-it-holds-never-the-order-it-arrived-in.md): a whole already an area or none no longer keeps that shape; its shape follows the parts, outline and line it holds; decision 3 narrowed by [ADR-0269](0269-a-curator-certifies-a-groups-complete-list.md) for explicitly certified groups
-**Built by:** #2652, #2842, #2847, #3157, #3158
 **Narrows:** [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)
 decision 6 (where a curator's no is kept, and which places are an area type); decision 3 says what
 a part a Wikidata statement or a curator claims changes

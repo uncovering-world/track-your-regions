@@ -180,7 +180,7 @@ docs/
 
 ### Architecture Decision Records (ADRs)
 
-ADRs live in `docs/decisions/` and are immutable once Accepted: only `Status` and `Built by` change after that. Read them before proposing an architectural change, and create one before a change of library, service, schema pattern, API convention or approach (`docs/decisions/README.md` § When to create an ADR). An ADR and the issues built to it name each other (`**Built by:**`, `**Built to:**`; `npm run adr:issues` checks both directions).
+ADRs live in `docs/decisions/` and are immutable once Accepted: only `Status` changes after that. Read them before proposing an architectural change, and create one before a change of library, service, schema pattern, API convention or approach (`docs/decisions/README.md` § When to create an ADR). An issue built to an ADR names it in its `**Built to:**` line, and the ADR's issues are read from those lines (`scripts/adr-issues.sh show ADR-NNNN`), never kept in the ADR.
 
 **Neither outranks the other, and a disagreement between them is discussed, never worked around.** Whoever finds an issue and an ADR (or an audit finding) saying different things stops and puts it to the maintainer, in the chat and in a comment on the issue, with a judgement: walk it on a named case, look for what decides it, judge it from each chair, give one verdict with its confidence and the strongest argument against. Nobody rewrites an issue's requirements to match an ADR, or the reverse, without the maintainer's decision (`docs/decisions/README.md` § An ADR names the issues built to it).
 

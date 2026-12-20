@@ -3,7 +3,6 @@
 **Date:** 2026-12-03
 **Status:** Accepted
 **Issue:** [#2786](https://github.com/uncovering-world/track-your-regions/issues/2786), queue #2458
-**Built by:** #2786
 **Narrows:** [ADR-0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md)
 decision 4 (the ground a region's batch sends, and the cut it is sent at)
 

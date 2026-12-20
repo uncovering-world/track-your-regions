@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-16
 **Status:** Accepted
-**Built by:** #3084
 **Narrows:** [ADR-0180](0180-a-curator-keeps-a-place-of-a-crowded-city-in-its-list-or-its-shadow.md)
 decision 4 (which groups the *Crowded cities* tab lists);
 [ADR-0183](0183-a-crowded-city-is-answered-on-its-regions-list-and-a-place-in-its-own-circle.md)

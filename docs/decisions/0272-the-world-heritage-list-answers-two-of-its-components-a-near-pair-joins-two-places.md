@@ -2,7 +2,6 @@
 
 **Date:** 2026-12-19
 **Status:** Accepted
-**Built by:** #3162, #3206
 **Narrows:** [ADR-0046](0046-a-place-is-ours-to-identify-and-a-merge-is-confirmed-by-a-curator.md)
 decision 4 (a probable merge is a proposal a curator confirms or refuses);
 [ADR-0150](0150-wikidatas-part-of-answers-a-near-pair.md) decision 2 (the catalogue's answer to a

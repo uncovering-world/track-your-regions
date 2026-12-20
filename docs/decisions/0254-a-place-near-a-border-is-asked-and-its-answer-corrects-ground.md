@@ -4,7 +4,6 @@
 **Status:** Accepted — by the maintainer's decision of 2026-12-13, recorded in queue #2458's journal
 (the `add` entry of that day) and on [#2999](https://github.com/uncovering-world/track-your-regions/issues/2999)
 **Issue:** [#2999](https://github.com/uncovering-world/track-your-regions/issues/2999), queue #2458
-**Built by:** #2999
 **Relates to:** [ADR-0252](0252-a-record-with-ground-is-placed-by-its-ground-alone.md) decisions 2
 and 6, which removed the country questions and the model's `border` ask because they read a source's
 country; and the reference model's `border` ask
