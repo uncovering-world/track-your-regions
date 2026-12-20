@@ -81,8 +81,7 @@ fields:
   acceptable field.
 - A field the city has not declared is not scored for it, and the comparison lists it as not annotated. A new
   field in the model therefore makes no right value an error.
-- Rome declares every strict field but `stood`, and the acceptable fields written for every subject. `stood`
-  is written for one place only, so it waits for #3261.
+- Rome declares every strict field, and the acceptable fields written for every subject.
 - `world/` declares nothing: its subjects are compared only as the wholes and venues a city's subjects name.
 
 ### A subject's file
@@ -366,6 +365,31 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
   demolition. Building that went on for centuries is never a reason to leave `construction` out: it is
   strict, so an empty one would count a right catalogue value as an error.
+- **A place states the period it stood (`stood`).** A traveller's dated tick must fall inside it, and a
+  place whose period has ended is listed under "no longer there" (ADR-0217).
+  - It is the period of the place's ground, not of what the ground is used for. A building, a bridge, a
+    wall, a fountain or a monument starts when its first construction ended, or when it opened if that came
+    first: the Colosseum in 80, the Vittoriano at its inauguration in 1911, 24 years before it was
+    finished. A square or a street starts when it was laid out, a garden when it was planted, a park made
+    for the public or a zoo when it opened. A museum, a café, a restaurant or a shop in an older building
+    stands as its building does. When it opened there is its `use`, as the Etruscan museum's use of Villa
+    Giulia since 1889.
+  - A church rebuilt on its own site is the same place, and starts with the first church a page dates:
+    San Clemente with its 4th-century basilica. A square given its present form later starts with the
+    square, not with the redesign. Only a destruction that a page dates, followed by a rebuilding, splits
+    the period: St Paul Outside the Walls burnt on 15 July 1823 and was reconsecrated in 1854.
+  - A thing brought from elsewhere starts when it was set up here: the Lateran obelisk in 1588.
+  - The date comes from a page, at its precision. Where no page dates the completion, the end of the
+    earliest construction period the file states is used. If that period has no known end, the start is
+    written at the precision the period's start allows. Where no page dates the start at all,
+    `stood: true` says that the place stands.
+  - It ends with a reason from the model's list (`destroyed`, `demolished`, `removed`, `collapsed`,
+    `closed`), dated where a page dates it. A place that stands today has an open end.
+  - A ruin still stands, and its `ruined` says how.
+  - It is not written for what does not stand: a dish, a drink, a custom, an event, an activity, a tour
+    or an itinerary, a hill, a lake, an island or a natural park, a town or a neighbourhood. Nor is it
+    written for a place met only at its parts (`none`), whose parts state their own. A work states no
+    `stood` either: its days are its `held_at` periods.
 - **A place that stands only as remains states its ruin.** A ruin is a period of the place (ADR-0267):
   - `ruined` runs from the date a page gives, or from one not known, and stays open while the remains stand.
     The Colosseum is in ruins since the earthquake of 1349, and Tusculum since the Romans destroyed it on
