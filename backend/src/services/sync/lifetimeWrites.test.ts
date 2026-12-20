@@ -375,6 +375,23 @@ describe('a membership that begins later than its place (#3133)', () => {
     expect(decision.write).toEqual({});
   });
 
+  it('takes back the start its source wrote once it reads none, and asks nothing: Mount Rushmore, built as a monument (ADR-0275)', () => {
+    const rushmore = [open(on(1925, { month: 3, day: 3 }))];
+    const dedicated = [open(on(1941, { month: 10, day: 31, property: 'P1619' }))];
+    const none = { place: { stood: rushmore }, membership: [] };
+    for (const over of [{}, { held: false }, { gated: false }]) {
+      const decision = decideLifetime({ stood: held(rushmore) }, none, gate(over), undefined, held(dedicated));
+      expect(decision.asked).toEqual([]);
+      expect(decision.role).toEqual([]);
+      expect(decision.changes).toEqual([expect.objectContaining({ field: MEMBERSHIP_STOOD_FIELD, new: null })]);
+    }
+    // A curator's start stays, and so does another source's; nothing held is nothing to take back.
+    for (const membership of [held(dedicated, 5, CURATOR), held(dedicated, 7), undefined]) {
+      const kept = decideLifetime({ stood: held(rushmore) }, none, gate(), undefined, membership);
+      expect([kept.role, kept.changes, kept.asked]).toEqual([undefined, [], []]);
+    }
+  });
+
   it('never moves a shared place\'s beginning to the membership\'s, beside a kind that reads no dates or the building\'s', () => {
     // The Forbidden City: World Heritage reads the palace from 1420, Art Museums the museum from 1923.
     const palace = [open(on(1420))];

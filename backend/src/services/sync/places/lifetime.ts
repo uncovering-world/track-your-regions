@@ -158,7 +158,7 @@ import { LOST_WORK_ROOT } from '../museum/worksGather.js';
 import { REMAINS_ON_SHOW } from '../museum/worksCollector.js';
 import { endBesideRemains, fetchStandingFacts, remainsTold, type EndFacts, type EndReading, type EndRule } from './gone.js';
 import { institutionsOf } from './institutions.js';
-import { membershipStartOf, type BeginsRead } from './membershipStart.js';
+import { membershipStartOf, type BeginsRead, type BuiltAsRead } from './membershipStart.js';
 import { pastPositionsOf } from './pastPositions.js';
 import { ruinClassStart, withRuins, type RemainsRead } from './ruins.js';
 import { usesOf, usesReader, type UsesKind, type UsesRead } from './uses.js';
@@ -555,7 +555,9 @@ export function lifetimeOf(
   }
   if (uses) view.place = withUses(view.place, usesOf(facts, view.place.stood ?? [], uses.read, today, uses.inRuins, uses.type ?? null), today);
   const start = begins ? membershipStartOf(facts, view.place.stood ?? [], begins, today) : null;
-  if (membership || start) view.membership = membershipOf(dates, membership === 'house', start, today);
+  // A kind that reads its membership's own standing reports it even where it reads none, so a view or a start
+  // an earlier run read and no longer does is not left standing (`writeLifetime`).
+  if (membership || begins) view.membership = membershipOf(dates, membership === 'house', start, today);
   const founded = institution ? foundingOf(dates, today) : [];
   if (founded.length > 0) view.place = { ...view.place, [PLACE_FOUNDED]: founded };
   const positions = pastPositionsOf(facts.coordinates, today);
@@ -598,14 +600,28 @@ export interface LifetimeReading {
    * (`DESIGNATION_ROOTS`: the National Memorial of the United States is the
    * day of a listing). Where `buildingsOnly`, on no institution's item
    * (`institutionsOf`): an institution's opening dates its founding, wherever
-   * the collection was kept then (#3105).
+   * the collection was kept then (#3105). Where `builtAs`, none on a place
+   * plainly built as the kind's role (`BuiltAsReading`, ADR-0275).
    */
-  begins?: { dedications: boolean; classRoots: readonly string[]; buildingsOnly: boolean };
+  begins?: { dedications: boolean; classRoots: readonly string[]; buildingsOnly: boolean; builtAs?: BuiltAsReading };
   /**
    * How the kind reads its places' named uses (#3133, `UsesKind`): its own
    * type rule over the uses' classes. A kind without one reads no named use.
    */
   uses?: UsesKind;
+}
+
+/**
+ * What a kind reads a place plainly built as its role by (#3133, ADR-0275,
+ * `BuiltAsRead`): the roots of the role's classes, the roots of another use's,
+ * the classes of another use's roots that say no use by themselves (a plain
+ * *building*), and the most years its start may follow its beginning.
+ */
+export interface BuiltAsReading {
+  classRoots: readonly string[];
+  otherUseRoots: readonly string[];
+  plainClasses: readonly string[];
+  years: number;
 }
 
 /**
@@ -727,11 +743,27 @@ function beganWhenListed(facts: StandingFacts, today: CalendarDay): boolean {
  * none, nor on an institution's where `buildingsOnly`.
  */
 async function beginsReader(
-  sparql: SparqlFn, begins: LifetimeReading['begins'], designated: ReadonlySet<string>, institutions: ReadonlySet<string>,
+  sparql: SparqlFn, begins: LifetimeReading['begins'], facts: ReadonlyMap<string, StandingFacts>, designated: ReadonlySet<string>,
+  institutions: ReadonlySet<string>,
 ): Promise<(qid: string) => BeginsRead | null> {
   if (!begins) return () => null;
   const classes = await roleClassesOf(sparql, begins.classRoots, designated);
-  return (qid) => (begins.buildingsOnly && institutions.has(qid) ? null : { dedications: begins.dedications, classes });
+  const builtAs = begins.builtAs ? await builtAsOf(sparql, begins.builtAs, facts) : null;
+  return (qid) => (begins.buildingsOnly && institutions.has(qid) ? null : { dedications: begins.dedications, classes, builtAs });
+}
+
+/**
+ * Which of the classes the items carry, best-rank or dated, are the role's and which another use's
+ * (`BuiltAsReading`), asked of those classes only (`fetchRootsOfClasses`): the tree under *sculpture*
+ * or *organisation* is too large to walk whole on the live service.
+ */
+async function builtAsOf(sparql: SparqlFn, reading: BuiltAsReading, facts: ReadonlyMap<string, StandingFacts>): Promise<BuiltAsRead> {
+  const carried = [...facts.values()].flatMap((known) => [...known.classes, ...known.datedUses.filter((use) => use.property === 'P31').map((use) => use.cls)]);
+  const roots = await fetchRootsOfClasses(sparql, carried, [...reading.classRoots, ...reading.otherUseRoots]);
+  const under = (cls: string, of: readonly string[]) => (roots.get(cls) ?? []).some((root) => of.includes(root));
+  const role = new Set([...roots.keys()].filter((cls) => under(cls, reading.classRoots)));
+  const otherUse = new Set([...roots.keys()].filter((cls) => !role.has(cls) && !reading.plainClasses.includes(cls) && under(cls, reading.otherUseRoots)));
+  return { role, otherUse, years: reading.years };
 }
 
 /** The classes under `DESIGNATION_ROOTS`, each root read with its tree. */
@@ -806,7 +838,7 @@ export async function readLifetimes(
   const designated = await designationClassesOf(sparql);
   const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()), designated);
   const institutions = await institutionsOf(sparql, facts);
-  const beginsOn = await beginsReader(sparql, reading.begins, designated, institutions);
+  const beginsOn = await beginsReader(sparql, reading.begins, facts, designated, institutions);
   const uses = reading.uses
     ? await usesReader(sparql, facts, { designations: Object.keys(DESIGNATION_ROOTS), remains: [RUINS_CLASS_ROOT, DESTROYED_CLASS_ROOT] }, reading.uses)
     : null;

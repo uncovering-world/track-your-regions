@@ -34,7 +34,7 @@ import { categoryWhy, filedAsMonument, readMonumentCategories } from './publicAr
 import type { FiledAsMonument } from './publicArt/publicArtTest.js';
 import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type SurroundingsReader } from './places/surroundingsTier.js';
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
-import type { LifetimeReading } from './places/lifetime.js';
+import type { BuiltAsReading, LifetimeReading } from './places/lifetime.js';
 import { attachMakers } from './places/makers.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { CLAUDE_LEAD_MODEL } from '../ai/leadDedicationModels.js';
@@ -130,6 +130,24 @@ interface ClassifierOptions {
 /** Wikidata's *memorial*: a dated class under it starts a memorial's membership (#3133). */
 const MEMORIAL_ROOT = 'Q5003624';
 
+/**
+ * What says a monument was plainly built as one, so its later start is the
+ * end of its works and is not asked (#3133, ADR-0275): Mount Rushmore was
+ * begun in 1925 and dedicated in 1941. Its classes are under *monument*,
+ * *memorial*, *statue*, *sculpture* or *war memorial*; none is under
+ * *building*, *fortification*, *aerodrome* or *organisation* (a museum, an
+ * institute), save a plain *building*; and the start is at most 20 years
+ * after its beginning. Measured on the 34 later starts of the development
+ * catalogue of 2026-12-20: it reads none on 21 monuments, and on none of the
+ * 6 changes of use (the Valentin pens, the Buddenbrookhaus).
+ */
+const BUILT_AS_MONUMENT: BuiltAsReading = {
+  classRoots: ['Q4989906', MEMORIAL_ROOT, 'Q179700', 'Q860861', 'Q575759'],
+  otherUseRoots: ['Q41176', 'Q57821', 'Q62447', 'Q43229'],
+  plainClasses: ['Q41176'],
+  years: 20,
+};
+
 /** What Public art's or Monuments & memorials' rule reads in the surroundings tier beside a survivor's own facts. */
 interface SurroundingsContext {
   /** The places a kind outside the two offers a reader (#1444). */
@@ -220,7 +238,7 @@ function publicArtClassifier(
     // A statue or a column houses nothing: its end of existence is its removal
     // unless the item says it stands again (#2280).
     end: workEnd,
-    ...(memorialStarts ? { begins: { dedications: true, classRoots: [MEMORIAL_ROOT], buildingsOnly: false } } : {}),
+    ...(memorialStarts ? { begins: { dedications: true, classRoots: [MEMORIAL_ROOT], buildingsOnly: false, builtAs: BUILT_AS_MONUMENT } } : {}),
     ...(streetArt ? { contents: streetArtContents(LANDMARK_SOURCE_ID, LOG_PREFIX) } : {}),
   };
 }

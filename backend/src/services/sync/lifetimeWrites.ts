@@ -476,7 +476,9 @@ export function decideLifetime(
  * and so is a reading no union with the other kinds' standings can hold
  * (`conflicted`), on a place readers see, every run until a curator answers:
  * the reading the place's unseen arrival kept as the kind's own is asked once
- * readers see it, and a no stays a no (`setRecordAsked`).
+ * readers see it, and a no stays a no (`setRecordAsked`). A kind that reads
+ * its membership's own standing and finds none, on a place it alone offers,
+ * takes back the start of its own its source wrote (`settledWithNoReading`).
  */
 function decideRole(
   decision: LifetimeDecision,
@@ -488,14 +490,14 @@ function decideRole(
   },
 ): void {
   const reading = view.place[PLACE_STOOD] ?? [];
-  // A reading that dates nothing follows the place, as a membership with no periods of its own does.
-  const role = membershipReading(view, shared) ?? (shared && reading.length > 0 ? reading : undefined);
+  const role = roleReading(view, shared, reading);
   // A kind that holds no list of its own stands as the place does, but a curator's word on the place is not one on the kind.
   const held = shared ? storedMembership ?? followed(stored[PLACE_STOOD], gate) : storedMembership;
   if (shared && view.asked && askedOf(view.asked, held, gate)) {
     decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
   }
   if (!role) return;
+  if (settledWithNoReading(decision, file, { role, shared }, storedMembership, gate, today)) return;
   const action = roleAction(listAction(true, role, held, gate, today, answered), view.membership, roleStandsAs(held, decision, stored, reading), gate);
   const placeAsked = decision.asked.some((one) => one.says === PLACE_STOOD && !one.ofMembership);
   const roleAsked = decision.asked.some((one) => one.ofMembership);
@@ -510,6 +512,42 @@ function decideRole(
   const own = sameList(role, decision.write[PLACE_STOOD] ?? stored[PLACE_STOOD]?.periods ?? []) ? [] : role;
   if (!sameList(own, storedMembership?.periods ?? [])) file(MEMBERSHIP_STOOD_FIELD, storedMembership, own, action);
 }
+
+/** Whether the list of its own a reading of none takes back is the run's source's, and no curator's. */
+const takesBackItsStart = (storedMembership: HeldPeriods, gate: LifetimeGate): boolean =>
+  !decidedByCurator(storedMembership) && storedMembership.sourceId === gate.sourceId;
+
+/**
+ * Whether the run's membership is settled by a reading of none, on a place
+ * its kind alone offers (`decideRole`, #3133, ADR-0275): the kind reads its
+ * membership's own standing and finds none beside a list of its own that
+ * stands, so nothing is asked. The list its source wrote is taken back, and
+ * the membership follows the place: Mount Rushmore's start of 1941, written
+ * with its arrival, goes once the run reads it as built as a monument, and
+ * the place's 1925 holds (`takesBackItsStart`). A curator's list stays, and so
+ * does another source's. A list that no longer stands today (a museum's
+ * closing) is not settled here: the gate weighs it as any other.
+ */
+function settledWithNoReading(
+  decision: LifetimeDecision,
+  file: (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => void,
+  { role, shared }: { role: readonly SourcedPeriod[]; shared: boolean },
+  storedMembership: HeldPeriods | undefined, gate: LifetimeGate, today: CalendarDay,
+): boolean {
+  if (shared || role.length > 0 || !storedMembership || !standsBy(storedMembership.periods, today)) return false;
+  if (takesBackItsStart(storedMembership, gate)) {
+    decision.role = [];
+    file(MEMBERSHIP_STOOD_FIELD, storedMembership, [], 'write');
+  }
+  return true;
+}
+
+/**
+ * The run's reading of its membership as the gate weighs it (`decideRole`): its kind's own, and on a place other
+ * kinds offer, a reading that dates nothing follows the place, as a membership with no periods of its own does.
+ */
+const roleReading = (view: LifetimeView, shared: boolean, reading: readonly SourcedPeriod[]): readonly SourcedPeriod[] | undefined =>
+  membershipReading(view, shared) ?? (shared && reading.length > 0 ? reading : undefined);
 
 /** What the run's membership stands as before the run: its own list, else the place's as this run leaves it. */
 function roleStandsAs(
@@ -781,7 +819,11 @@ async function soleKindStanding(
  * it holds back as asked. On a place offered in more than one kind, the
  * record's view of its membership's standing is the run's reading, or the end
  * its rule could not settle, which is asked of the membership (#3093); then
- * every membership keeps its standing (`settleRoles`). Returns the decision,
+ * every membership keeps its standing (`settleRoles`). On a place only the
+ * run's kind offers, a kind that reads its membership's own standing reports
+ * it every run, an empty one where it reads none: the record's view of it is
+ * then empty and no longer asked, so "Did Mount Rushmore become a memorial in
+ * 1941?" closes once the run reads none (#3133, ADR-0275). Returns the decision,
  * whose changes the caller files on the run's change set.
  */
 export async function writeLifetime(
