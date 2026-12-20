@@ -471,13 +471,15 @@ Martin while the dispatcher held 11 messages the worker never answered.
 
 ### The fix
 
-`main.tsx` imports the worker through Vite's `?worker&url` — which bundles it
-as an entry of its own, with the `./maplibre-gl-shared.mjs` it imports
-resolved into it — and hands the emitted chunk's URL to `setWorkerUrl()`
+`main.tsx` imports the worker through Vite's `?worker&url`, which builds it
+as an entry of its own, and hands the emitted chunk's URL to `setWorkerUrl()`
 before any map is built (the pool is acquired by the first `Map`
-constructor). A plain `?url` would copy the file alone and leave that
-relative import to 404 inside the worker. The chunk is 486.8 kB raw /
-135.2 kB gzip, one more request on every page that draws a map; the entry
+constructor). The 6.8 worker imported `./maplibre-gl-shared.mjs`, which a
+plain `?url` would have copied it without, leaving that relative import to
+404 inside the worker. From 6.13 that file is empty and the worker imports
+nothing, so the form now decides how the chunk is built, not whether it loads.
+The chunk is one more request on every page that draws a map, and its size
+is budgeted in `performance.md` § Budgets and the ratchet rule; the entry
 chunk does not move, since 4.x carried the same code as a string inside it.
 
 ### The guard
