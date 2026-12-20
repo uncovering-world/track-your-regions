@@ -4,7 +4,7 @@
  * `TYPE_OVERRIDES`), Hagia Sophia's *mosque* a mosque, and which classes are
  * of worship at all, typed or not, its parts among them. A use of any other
  * class, a museum or a warehouse, is a span not in worship where no use of
- * worship overlaps it (`places/uses.ts`).
+ * worship overlaps it (`places/uses.ts`), a condition of the place (#3254).
  *
  * Asks only the classes the items' dated uses name, never a whole tree.
  */

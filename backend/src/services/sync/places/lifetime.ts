@@ -100,9 +100,12 @@
  *   states whatever its rank, but a title, a designation, a ruin or a former
  *   class, read through the kind's own type rule, beside that end, each with
  *   its class and the type it says: Hagia Sophia a mosque from 1453 until
- *   1931, not in worship from 1935 until 2020 and a mosque since 2020. They
- *   are the record's, asked of a curator, and never written onto the place by
- *   a run (`lifetimeWrites.ts`).
+ *   1931 and a mosque since 2020. They are the record's, asked of a curator,
+ *   and never written onto the place by a run (`lifetimeWrites.ts`).
+ * - **Not in worship** (#3254, ADR-0274, `withSpans`): on Places of worship,
+ *   the spans the same reader reads of no worship are a condition of the
+ *   place, Hagia Sophia's from 1935 until 2020, which the run sets where a
+ *   dated class states it and asks where only a use statement does.
  *
  * A place with a beginning or an end stood in one period, or in one more than
  * its gaps; an item that states neither reports no standing period.
@@ -140,8 +143,8 @@
  */
 
 import {
-  comparePlaceDates, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
-  periodsFault, PLACE_FOUNDED, startOrder, statedAfter,
+  comparePlaceDates, conditionsFault, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
+  periodsFault, PLACE_FOUNDED, PLACE_SECULAR, startOrder, statedAfter,
   type CalendarDay, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { dateOfStatement, statementId } from '../statedDate.js';
@@ -161,7 +164,7 @@ import { institutionsOf } from './institutions.js';
 import { membershipStartOf, type BeginsRead, type BuiltAsRead } from './membershipStart.js';
 import { pastPositionsOf } from './pastPositions.js';
 import { ruinClassStart, withRuins, type RemainsRead } from './ruins.js';
-import { usesOf, usesReader, type UsesKind, type UsesRead } from './uses.js';
+import { NOT_IN_WORSHIP, usesOf, usesReader, type UseRead, type UsesKind, type UsesRead } from './uses.js';
 import type { RuinsTaggedReader } from '../osm/ruinsTagged.js';
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
@@ -553,7 +556,7 @@ export function lifetimeOf(
     view.asked = view.place.stood ?? [];
     view.place = { ...view.place, stood: undefined };
   }
-  if (uses) view.place = withUses(view.place, usesOf(facts, view.place.stood ?? [], uses.read, today, uses.inRuins, uses.type ?? null), today);
+  if (uses) readUses(view, facts, uses, today);
   const start = begins ? membershipStartOf(facts, view.place.stood ?? [], begins, today) : null;
   // A kind that reads its membership's own standing reports it even where it reads none, so a view or a start
   // an earlier run read and no longer does is not left standing (`writeLifetime`).
@@ -566,6 +569,19 @@ export function lifetimeOf(
 }
 
 /**
+ * The place's named uses on its view (#3133), and on Places of worship its
+ * spans not in worship, a condition of the place (#3254): none read is a
+ * reading too.
+ */
+function readUses(
+  view: LifetimeView, facts: StandingFacts, uses: { read: UsesRead; inRuins: boolean; type?: string | null }, today: CalendarDay,
+): void {
+  const read = usesOf(facts, view.place.stood ?? [], uses.read, today, uses.inRuins, uses.type ?? null);
+  view.place = withUses(view.place, read.filter((use) => use.what !== NOT_IN_WORSHIP), today);
+  if (uses.read.kind.worship) Object.assign(view, withSpans(view.place, read.filter((use) => use.what === NOT_IN_WORSHIP), today));
+}
+
+/**
  * The place's lists with its named uses beside the unnamed end of use, in
  * time order, the one whose start is not known first; without them where the
  * shared rule refuses the list they make (`periodsFault`).
@@ -574,6 +590,26 @@ function withUses(place: RecordPeriods, named: readonly SourcedPeriod[], today: 
   if (named.length === 0) return place;
   const used = [...(place.used ?? []), ...named].sort(startOrder);
   return periodsFault('used', used, today) === null ? { ...place, used } : place;
+}
+
+/**
+ * A place of worship's spans not in worship as a condition of the place
+ * (#3254, ADR-0274 decision 3), each a period with no words: those read from
+ * a dated class as the run sets them (`secular`), and, where one is read
+ * from use statements alone, every span as the record reports it and a
+ * curator is asked (`secularAsked`). I Gesuiti, a working church its item
+ * states a hospital since 1154, is asked; the Old Synagogue in Kraków, a
+ * museum since 1958 by its class, is set. A list the place's standing cannot
+ * hold (`conditionsFault`) is no reading: the record keeps the view it held.
+ */
+function withSpans(
+  place: RecordPeriods, spans: readonly UseRead[], today: CalendarDay,
+): Pick<LifetimeView, 'place' | 'secularAsked'> {
+  const condition = (span: UseRead): SourcedPeriod => ({ from: span.from, ended: span.ended, until: span.until, ending: null, what: null });
+  const read = spans.map(condition);
+  if (conditionsFault(PLACE_SECULAR, read, place.stood ?? [], today)) return { place };
+  const set = spans.filter((span) => !span.fromUseOnly).map(condition);
+  return { place: { ...place, [PLACE_SECULAR]: set }, ...(set.length < read.length ? { secularAsked: read } : {}) };
 }
 
 /** An institution's founding, from its beginning, as one open period; none where it states no beginning. */

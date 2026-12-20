@@ -21,7 +21,11 @@
  * follow one another with no use of worship between them are one
  * (`joinedSpans`): the Tykocin Synagogue's warehouse and museum are one span
  * not in worship since 1941: there, any class of no worship, a prison or a
- * hospital as much as a museum, is such a span. On every other kind a use
+ * hospital as much as a museum, is such a span. A span is no use but a
+ * condition of the place (#3254, ADR-0274), which its run reports apart from
+ * the uses (`places/lifetime.ts`); one read from use statements (`P366`)
+ * alone says so (`fromUseOnly`), and is asked rather than set: I Gesuiti in
+ * Venice, a working church, is stated as a hospital since 1154. On every other kind a use
  * outside the kind's types, a lighthouse or a museum on a bridge, is left
  * alone, and so is a use of worship that names no type, which only stands
  * against a span not in worship and between two spans, so a religious
@@ -103,7 +107,6 @@
 import {
   comparePlaceDates, periodOf, startOrder, statedAfter, type CalendarDay, type PlaceDate,
 } from '@tyr/shared/lifetime';
-import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
 import { dateOfStatement, statementId } from '../statedDate.js';
@@ -195,6 +198,20 @@ export interface UsesRead {
 /** A use of worship that names no type: it stands against a span not in worship, and is never reported. */
 const WORSHIP_UNTYPED = 'worship';
 
+/**
+ * What a use of no worship says on Places of worship: a span not in worship,
+ * which the run reports as a condition of the place, never as a use (#3254,
+ * ADR-0274).
+ */
+export const NOT_IN_WORSHIP = 'not-in-worship';
+
+/**
+ * A use as the reader reads it: a span not in worship read from use
+ * statements (`P366`) alone, none of them a dated class, says so
+ * (`fromUseOnly`), since a run asks such a span rather than sets it (#3254).
+ */
+export type UseRead = SourcedPeriod & { fromUseOnly?: true };
+
 /** What a use of a class says in the kind: its type, a span not in worship, worship of no type, or nothing (undefined). */
 function whatOf(cls: string, kind: UseTypes): string | undefined {
   const type = kind.types.get(cls);
@@ -245,14 +262,15 @@ const beganWithThePlace = (from: PlaceDate, stood: readonly SourcedPeriod[], beg
  * date it states cannot be read or lies ahead (a museum until next year still
  * holds, and no end of it is known), or where it ends before it begins.
  */
-function periodOfUse(use: DatedUse, what: string, today: CalendarDay): SourcedPeriod | null {
+function periodOfUse(use: DatedUse, what: string, today: CalendarDay): UseRead | null {
   const from = dateOf(use.from, use, today);
   const until = use.ended ? dateOf(use.until, use, today) : null;
   if ((use.from && !from) || (use.ended && use.until && !until)) return null;
   if (!from && !until) return null;
   if ((from && !hasCome(from, today)) || (until && !hasCome(until, today))) return null;
   if (from && until && statedAfter(from, until)) return null;
-  return { from, ended: use.ended, until, ending: null, what, useClass: use.cls };
+  const byUse = what === NOT_IN_WORSHIP && use.property === 'P366' ? { fromUseOnly: true as const } : {};
+  return { from, ended: use.ended, until, ending: null, what, useClass: use.cls, ...byUse };
 }
 
 /**
@@ -313,10 +331,16 @@ function lastEndOf(earlier: SourcedDate | null, later: SourcedDate | null): Sour
   return periodOf(later).last > periodOf(earlier).last ? later : earlier;
 }
 
-/** Two uses of one type that meet as one, from the first start to the last end, each cited as its statement gave it. */
-function merged(earlier: SourcedPeriod, later: SourcedPeriod): SourcedPeriod {
-  if (!earlier.ended || !later.ended) return { ...earlier, ended: false, until: null };
-  return { ...earlier, until: lastEndOf(earlier.until, later.until) };
+/**
+ * Two uses of one type that meet as one, from the first start to the last
+ * end, each cited as its statement gave it: read from use statements alone
+ * only where both are.
+ */
+function merged(earlier: UseRead, later: UseRead): UseRead {
+  const { fromUseOnly, ...first } = earlier;
+  const both = fromUseOnly && later.fromUseOnly ? { fromUseOnly } : {};
+  if (!earlier.ended || !later.ended) return { ...first, ended: false, until: null, ...both };
+  return { ...first, until: lastEndOf(earlier.until, later.until), ...both };
 }
 
 /**
@@ -324,11 +348,12 @@ function merged(earlier: SourcedPeriod, later: SourcedPeriod): SourcedPeriod {
  * run reports it (`stood`), whether the run reads it in ruins today
  * (`inRuins`), what the run reads uses by (`read`) and the type the run files
  * the place under (`type`), in time order: the one whose start is not known
- * first. None where every use is that type (the module's list).
+ * first, its spans not in worship among them. None where every use is that
+ * type and no span is read (the module's list).
  */
 export function usesOf(
   facts: StandingFacts, stood: readonly SourcedPeriod[], read: UsesRead, today: CalendarDay, inRuins = false, type: string | null = null,
-): SourcedPeriod[] {
+): UseRead[] {
   const remains = inRuins || facts.classes.some((cls) => read.remains.has(cls));
   const place = { stood, beginnings: beginningsOf(facts, today), remains };
   const periods = facts.datedUses.flatMap((use) => {
@@ -353,8 +378,8 @@ export function usesOf(
  * is and else to the last end (`merged`): the Tykocin Synagogue's warehouse
  * from 1941 until 1957 and museum since 1976 are one span since 1941.
  */
-function joinedSpans(uses: readonly SourcedPeriod[]): SourcedPeriod[] {
-  const out: SourcedPeriod[] = [];
+function joinedSpans(uses: readonly UseRead[]): UseRead[] {
+  const out: UseRead[] = [];
   for (const use of uses) {
     const last = out.at(-1);
     if (last?.what === NOT_IN_WORSHIP && use.what === NOT_IN_WORSHIP) out[out.length - 1] = merged(last, use);
@@ -367,8 +392,8 @@ function joinedSpans(uses: readonly SourcedPeriod[]): SourcedPeriod[] {
  * Statements of one type as one use before any rule weighs it, in time
  * order: a mosque from 1453 until 1700 and from 1700 is one since 1453.
  */
-function mergedByType(periods: readonly SourcedPeriod[]): SourcedPeriod[] {
-  const out: SourcedPeriod[] = [];
+function mergedByType(periods: readonly UseRead[]): UseRead[] {
+  const out: UseRead[] = [];
   for (const period of periods) {
     const index = out.map((one) => one.what).lastIndexOf(period.what);
     if (index >= 0 && meets(out[index], period)) out[index] = merged(out[index], period);
@@ -396,7 +421,8 @@ export async function usesReader(
 ): Promise<UsesRead> {
   const dated = [...facts.values()].filter((known) => known.datedUses.length > 0);
   const classes = [...new Set(dated.flatMap((known) => known.datedUses.map((use) => use.cls)))];
-  if (classes.length === 0) return { leftAlone: new Set(), remains: new Set(), kind: { types: new Map(), worship: null } };
+  // The kind is asked of no class all the same, so Places of worship still reads that no span is stated.
+  if (classes.length === 0) return { leftAlone: new Set(), remains: new Set(), kind: await kind(sparql, []) };
   const under = await fetchRootsOfClasses(sparql, classes, [...Object.keys(LEFT_ALONE_ROOTS), ...roots.designations, ...roots.remains]);
   const leftAlone = new Set([...under.keys(), ...classes.filter((cls) => LEFT_ALONE_CLASSES[cls])]);
   const own = [...new Set(dated.filter((known) => known.datedUses.some((use) => !use.ended)).flatMap((known) => known.classes))];

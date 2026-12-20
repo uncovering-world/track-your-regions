@@ -63,12 +63,19 @@
  *   from its own beginning (`fromTheBuilding`).
  *
  * - **A named use is never written by a run** (#3133, ADR-0217 decisions 2
- *   and 3): a use the run reads from a dated class, Hagia Sophia's years not
- *   in worship from 1935 until 2020, is the record's view, asked on a place readers see
+ *   and 3): a use the run reads from a dated class, Hagia Sophia's mosque
+ *   since 2020, is the record's view, asked on a place readers see
  *   whatever the source, where the place's uses are not a curator's
  *   (`namedUsesAsked`). The rest of the use list, the end of a use the run
  *   reads with no name, goes through the gate as before; only a curator's yes
  *   writes the named ones, and their list is the curator's from then on.
+ *
+ * - **A condition is gated as a ruin is** (#3135, #3254, `decideConditions`):
+ *   the place's ruins and its spans not in worship, a fill passing and a
+ *   curator's list kept. A span not in worship read from a use statement
+ *   alone is asked, never set, on a place readers see (ADR-0274 decision 3):
+ *   Hagia Sophia's museum from 1935 until 2020, a dated class, is set, and
+ *   I Gesuiti's hospital since 1154, a use statement, is asked.
  *
  * - **A past position is never written by a run** (#2893): the item's
  *   coordinate dated with an end time is the record's view, asked on a place
@@ -81,8 +88,8 @@
 
 import type { PoolClient } from 'pg';
 import {
-  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_CONDITIONS, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, conditionsFault,
-  samePlaceDate, standsBy, type CalendarDay, type PeriodSays,
+  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_CONDITIONS, PLACE_FOUNDED, PLACE_SECULAR, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, conditionsFault,
+  samePlaceDate, standsBy, type CalendarDay, type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { claimedSql } from '../../db/claims.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
@@ -111,6 +118,13 @@ export interface LifetimeView {
   membership?: readonly SourcedPeriod[];
   /** The sites the place stood at before, which the record holds and a curator is asked about (#2893). */
   positions?: readonly SourcedPeriod[];
+  /**
+   * A place of worship's spans not in worship as its item states them, where
+   * one is read from a use statement alone (#3254, ADR-0274 decision 3): the
+   * record holds them and they are asked, never written; `place.secular`
+   * holds those a dated class states, which the run sets meanwhile.
+   */
+  secularAsked?: readonly SourcedPeriod[];
 }
 
 /** What the gate needs to know of the run and the place. */
@@ -244,8 +258,8 @@ const isNamedUse = (period: SourcedPeriod): boolean => (period.useClass ?? null)
 /**
  * Whether the named uses a run reads are asked (#3133, ADR-0217 decisions 2
  * and 3): on a place readers see, whatever the source, where the place's uses
- * are not a curator's. Hagia Sophia's mosque from 1453 until 1931 and its
- * years not in worship from 1935 until 2020 are asked, and written only by the curator's answer;
+ * are not a curator's. Hagia Sophia's mosques from 1453 until 1931 and since
+ * 2020 are asked, and written only by the curator's answer;
  * once that answer is the place's list, no run asks again. On a place no
  * reader sees yet they wait on the record, and are asked once it is seen.
  */
@@ -367,46 +381,66 @@ function withCuratorsFounding(
   };
 }
 
-/** Whether a list of ruins holds one open: the place is in ruins today. */
-const inRuins = (ruins: readonly SourcedPeriod[]): boolean => ruins.some((ruin) => !ruin.ended);
+/** Whether a condition's list holds one open: the place is in ruins, or not in worship, today. */
+const inForce = (periods: readonly SourcedPeriod[]): boolean => periods.some((period) => !period.ended);
+
+/** A condition as the run reports it on its record: every span not in worship where one is asked (`secularAsked`), else what it sets. */
+const reportedCondition = (view: LifetimeView, says: PlaceCondition): readonly SourcedPeriod[] | undefined =>
+  (says === PLACE_SECULAR ? view.secularAsked : undefined) ?? view.place[says];
 
 /**
- * What the gate does with the place's ruins a run reads (#3135, ADR-0267
- * decision 4). A ruin ends nothing, so the first a source reads, or a date it
- * gives one, is a fill. A curator's list is kept, an empty one among them (a
- * ruin taken back, the place's claim on `ruined`): only a run that reads the
- * place in ruins where the curator's list has it in none asks, once, and a no
- * stays (`setRecordAsked`). Another source's list is kept unless the run's only
+ * What the gate does with one of the place's conditions a run reads (#3135,
+ * ADR-0267 decision 4; #3254, ADR-0274 decision 3), its ruins or its spans not
+ * in worship. A condition ends nothing, so the first a source reads, or a date
+ * it gives one, is a fill. A curator's list is kept, an empty one among them (a
+ * ruin taken back, the place's claim on the condition): only a run that reads
+ * it in force where the curator's list has none asks, once, and a no stays
+ * (`setRecordAsked`). Another source's list is kept unless the run's only
  * fills it in, so two kinds that read one item alike never ask each other. The
  * run's own list it no longer reads is asked under a gated source on a place
  * readers see, as any other list is, and a list the place's standing cannot
- * hold (`conditionsFault`) is never written.
+ * hold (`conditionsFault`) is never written. `reported` is the list the
+ * record holds, which a span read from a use statement alone makes longer
+ * than the one the run may set (`next`).
  */
-function ruinsAction(
-  next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>, standingWritten: readonly SourcedPeriod[] | undefined,
-  gate: LifetimeGate, today: CalendarDay,
+function conditionAction(
+  says: PlaceCondition, next: readonly SourcedPeriod[], reported: readonly SourcedPeriod[],
+  stored: Partial<Record<PeriodSays, HeldPeriods>>, standingWritten: readonly SourcedPeriod[] | undefined, gate: LifetimeGate, today: CalendarDay,
 ): ListAction {
-  const held = stored[PLACE_RUINED];
+  const held = stored[says];
   const periods = held?.periods ?? [];
-  if (decidedByCurator(held)) return gate.held && inRuins(next) && !inRuins(periods) ? 'hold' : 'keep';
-  if (sameList(periods, next) || conditionsFault(PLACE_RUINED, next, standingWritten ?? stored[PLACE_STOOD]?.periods ?? [], today)) return 'keep';
+  if (decidedByCurator(held)) return gate.held && inForce(reported) && !inForce(periods) ? 'hold' : 'keep';
+  if (sameList(periods, next) || conditionsFault(says, next, standingWritten ?? stored[PLACE_STOOD]?.periods ?? [], today)) return 'keep';
   if (fills(false, periods, next, today)) return 'fill';
   if (held && held.sourceId !== gate.sourceId) return 'keep';
   return gate.gated && gate.held ? 'hold' : 'write';
 }
 
-/** The run's ruins through the gate (`ruinsAction`): written and filed, asked, or kept; none where the run read none. */
-function decideRuins(
+/**
+ * The run's conditions through the gate (`conditionAction`): written and
+ * filed, asked, or kept; none where the run read none. A span not in worship
+ * read from a use statement alone is asked besides, on a place readers see,
+ * where the place's list is no curator's and not what the record reports:
+ * I Gesuiti's hospital since 1154 waits for a curator's word, whatever the
+ * source, and the spans a dated class states are set meanwhile.
+ */
+function decideConditions(
   decision: LifetimeDecision,
   file: (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => void,
-  ruins: readonly SourcedPeriod[] | undefined, stored: Partial<Record<PeriodSays, HeldPeriods>>, gate: LifetimeGate, today: CalendarDay,
+  view: LifetimeView, stored: Partial<Record<PeriodSays, HeldPeriods>>, gate: LifetimeGate, today: CalendarDay,
 ): void {
-  if (!ruins) return;
-  const action = ruinsAction(ruins, stored, decision.write[PLACE_STOOD], gate, today);
-  if (action === 'hold') decision.asked.push({ says: PLACE_RUINED, ofMembership: false });
-  if (action !== 'fill' && action !== 'write') return;
-  decision.write[PLACE_RUINED] = ruins;
-  file(PLACE_RUINED, stored[PLACE_RUINED], ruins, action);
+  for (const says of PLACE_CONDITIONS) {
+    const next = view.place[says];
+    const reported = reportedCondition(view, says);
+    if (!next || !reported) continue;
+    const held = stored[says];
+    const action = conditionAction(says, next, reported, stored, decision.write[PLACE_STOOD], gate, today);
+    const askedByUse = reported !== next && gate.held && !decidedByCurator(held) && !sameList(held?.periods ?? [], reported);
+    if (action === 'hold' || askedByUse) decision.asked.push({ says, ofMembership: false });
+    if (action !== 'fill' && action !== 'write') continue;
+    decision.write[says] = next;
+    file(says, held, next, action);
+  }
 }
 
 /**
@@ -459,7 +493,7 @@ export function decideLifetime(
   if (gate.held && (view.positions?.length ?? 0) > 0 && stored[PLACE_SITED] === undefined) {
     decision.asked.push({ says: PLACE_SITED, ofMembership: false });
   }
-  decideRuins(decision, file, view.place[PLACE_RUINED], stored, gate, today);
+  decideConditions(decision, file, view, stored, gate, today);
   const conflicted = conflictsWithTheOthers(view, storedMembership, roles, today);
   decideRole(decision, file, { stored, view, gate, today, storedMembership, shared, answered, conflicted });
   return decision;
@@ -836,9 +870,11 @@ export async function writeLifetime(
   const standings = await placeStandingsOf(client, lock.id, record.kindId);
   const shared = standings.roles.others.length > 0;
   const place = { ...view.place, [PLACE_SITED]: view.positions ?? [] };
-  // A run that read nothing of the ruins (no layer, or an end asked beside them) keeps the record's view of them,
-  // so a no a curator gave to it stays.
-  if (!view.place[PLACE_RUINED]) place[PLACE_RUINED] = await recordListOf(client, { recordId: record.id, ofMembership: false, says: PLACE_RUINED });
+  // A run that read nothing of a condition (no layer, an end asked beside the ruins, a kind that reads no worship)
+  // keeps the record's view of it, so a no a curator gave to it stays.
+  for (const says of PLACE_CONDITIONS) {
+    place[says] = reportedCondition(view, says) ?? await recordListOf(client, { recordId: record.id, ofMembership: false, says });
+  }
   await writeRecordPeriods(client, lock, record.id, view.asked && !shared ? { ...place, stood: view.asked } : place);
   const roleView = shared ? view.asked ?? membershipReading(view, shared) ?? view.place[PLACE_STOOD] ?? [] : view.membership;
   if (roleView) await writeRecordPeriods(client, lock, record.id, { stood: roleView }, true);
@@ -849,15 +885,17 @@ export async function writeLifetime(
     const periods = decision.write[says];
     if (periods) await writePlacePeriods(client, lock, says, periods, by);
   }
-  const ruins = decision.write[PLACE_RUINED];
-  if (ruins) await writeConditions(client, lock, PLACE_RUINED, ruins, by);
+  for (const says of PLACE_CONDITIONS) {
+    const periods = decision.write[says];
+    if (periods) await writeConditions(client, lock, says, periods, by);
+  }
   const before = stored[PLACE_STOOD];
   await settleRoles(
     client, lock, { periods: before?.periods ?? [], by: before ?? by },
     { kindId: record.kindId, standing: decision.role, by },
   );
   const lists: ViewList[] = [
-    ...[...REPORTED_SAYS, PLACE_SITED, PLACE_RUINED].map((says) => ({ says, ofMembership: false })),
+    ...[...REPORTED_SAYS, PLACE_SITED, ...PLACE_CONDITIONS].map((says) => ({ says, ofMembership: false })),
     ...(roleView ? [{ says: PLACE_STOOD, ofMembership: true }] : []),
   ];
   for (const list of lists) {

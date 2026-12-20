@@ -11,8 +11,9 @@ import { describe, expect, it, vi } from 'vitest';
 import type { SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
 import type { DatedStatement, DatedUse, QualifierTime, StandingFacts } from '../subset/standing.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
-import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
-import { LEFT_ALONE_CLASSES, LEFT_ALONE_ROOTS, usesOf, usesReader, type UseTypes, type UsesRead } from './uses.js';
+import {
+  LEFT_ALONE_CLASSES, LEFT_ALONE_ROOTS, NOT_IN_WORSHIP, usesOf, usesReader, type UseTypes, type UsesRead,
+} from './uses.js';
 
 const TODAY = { year: 2026, month: 12, day: 20 };
 
@@ -125,6 +126,19 @@ describe('usesOf: what a place was used as, and when (#3133)', () => {
     expect(brief(read)).toEqual([['synagogue', 1642, 1941], [NOT, 1941, 'open']]);
     // The joined span is cited by the warehouse's start and the museum's end.
     expect(read[1]).toMatchObject({ useClass: WAREHOUSE, from: { statement: expect.stringContaining('01941') } });
+    expect(read[1]).not.toHaveProperty('fromUseOnly');
+  });
+
+  it('says a span is read from use statements alone only where none of its statements is a class (#3254)', () => {
+    // I Gesuiti in Venice, a working church its item states a hospital since 1154.
+    const byUse = { property: 'P366' } as const;
+    expect(usesOfPlace([use(HOSPITAL, at(1154), null, byUse)])).toMatchObject([{ what: NOT, fromUseOnly: true }]);
+    // The Tykocin Synagogue's warehouse by a use statement, joined to a museum its class states: the span is the class's.
+    const joined = usesOfPlace([use(WAREHOUSE, at(1941), at(1957), byUse), use(MUSEUM, at(1976), null)]);
+    expect(brief(joined)).toEqual([[NOT, 1941, 'open']]);
+    expect(joined[0]).not.toHaveProperty('fromUseOnly');
+    // A use of worship stated by a use statement is a use, and says nothing of how it was read.
+    expect(usesOfPlace([use(MOSQUE, at(1985), null, byUse)], [open(on(1869))])[0]).not.toHaveProperty('fromUseOnly');
   });
 
   it('reads the Fethiye Mosque in Kars a church until 1923, not in worship until 1985 and a mosque since 1985', () => {
@@ -360,13 +374,14 @@ describe('usesReader: what a run reads its items\' uses by (#3133)', () => {
     types: new Map([...WORSHIP.types].filter(([cls]) => classes.includes(cls))), worship: WORSHIP.worship,
   }));
 
-  it('asks nothing where no item states a dated class or use', async () => {
+  it('asks nothing where no item states a dated class or use, and reads what the kind is of no class (#3254)', async () => {
     const sparql = service();
     const kind = kindOf();
     expect(await usesReader(sparql, new Map([['Q1', facts([])]]), ROOTS, kind))
-      .toEqual({ leftAlone: new Set(), remains: new Set(), kind: { types: new Map(), worship: null } });
+      .toEqual({ leftAlone: new Set(), remains: new Set(), kind: { types: new Map(), worship: WORSHIP.worship } });
     expect(sparql).not.toHaveBeenCalled();
-    expect(kind).not.toHaveBeenCalled();
+    // Places of worship still reads that no span is stated: the kind is asked of no class, which asks no service.
+    expect(kind).toHaveBeenCalledWith(sparql, []);
   });
 
   it('leaves alone a title, a former class and a building, and asks the kind of the rest alone', async () => {
