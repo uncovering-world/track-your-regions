@@ -12065,7 +12065,9 @@ rule reads about it changes, and a change of the rule pairs the whole catalogue:
   listing or inscribed area (`record_heritage_inscriptions.area_ha`, marked by `inscription_area_marks_pairing()`, #2648), a
   part's record in its whole among them; a place's pin set, moved or taken away, or the place
   standing or no longer (`place_pin_marks_pairing()`, `db/init/08-ground.sql`, #2652); a part relation
-  written, removed or given another reason; a separation written or undone. A cast is compared by
+  written, removed or given another reason; a separation written or undone; a place's Wikidata row
+  in the item registry (`place_identifiers`) added, removed, or changed in whether it claims the
+  place's identity or what carries it (#3207), so a moved item marks both of its places. A cast is compared by
   its work's names, so a write to a work's names or its kind record marks the work's casts too
   (#2940). A write that changes none of these marks nothing. One trigger function for the writers' list, as `invalidate_member_regions_geometry()` is
   for a region's geometry, so no writer pairs by hand.
@@ -12151,11 +12153,12 @@ holds the pair's advisory lock and is skipped (`pg_try_advisory_xact_lock`), and
 is never rewritten. Rule version 3 brought it, so the first drain after the deploy answered the
 pairs already open; on the development catalogue on 2026-10-25, a rolled-back run answered 13 of
 the 26 open pairs, Westminster Abbey and the Bremen Roland among them. The run's closing line
-counts them (`pairingSentence`). The answer follows a pair's place's next drain, not a change of
-what the rule reads: an item confirmed on a place after its pair was proposed, or a statement that
-arrives with a later subset build, marks no place (`mark_pairing_due()` has no trigger on
-`place_identifiers` or `wikidata_claims`), so such a pair stays a question until something else
-marks one of its places, or the rule's version moves.
+counts them (`pairingSentence`). The answer follows a pair's place's next drain. An item confirmed
+on a place or released from it marks the place through the item registry (#3207). A statement that
+arrives with a later subset build marks no place (`mark_pairing_due()` has no trigger on
+`wikidata_claims`): the build's swap asks the places of the statement pairs again
+(`statementRound`), and any other such pair stays a question until something marks one of its
+places, or the rule's version moves.
 
 **The World Heritage list answers two of its components *two places*** (#3162,
 [ADR-0272](../decisions/0272-the-world-heritage-list-answers-two-of-its-components-a-near-pair-joins-two-places.md)).
