@@ -237,6 +237,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
   demolition. Building that went on for centuries is never a reason to leave `construction` out: it is
   strict, so an empty one would count a right catalogue value as an error.
+- **An area of many structures has no construction of its own.** The Roman Forum, Ostia Antica or an
+  archaeological park holds buildings of many periods, and each building carries its own construction in
+  its own file. The same holds for a museum spread over several buildings. The file's note says so, so a
+  reader can tell a deliberate absence from a forgotten one. A catacomb is one structure: its digging is
+  its construction.
 - **A phase known only by its bounds is written as those bounds, and recorded as a gap.** A pope's
   pontificate or "before 132" is not a period of building, and the model has no form for a bound. So the
   statement takes the bounds as its `from` and `until` and says so in its note, and the subject's
