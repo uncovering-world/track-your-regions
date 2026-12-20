@@ -14,6 +14,8 @@ statements:
   picture: "Santa Maria in Vallicella Facade a Roma.jpg"
   outline: {osm: way/29181216}
   dedicated_to: [Q345, Q42827]
+  construction: {from: "1575", until: "160X", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Vallicella, note: "rebuilt from 1575, the nave finished in 1577 and the church consecrated in 1599; Fausto Rughesi's façade was completed in 1605 or 1606, so the end is written as the decade"}
+  website: http://www.vallicella.org/
 kinds:
   places-of-worship: {type: church}
 sources:

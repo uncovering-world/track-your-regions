@@ -8,11 +8,20 @@ statements:
   location: {lat: 41.89806, lon: 12.47833}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "1280", until: "1453", source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "the Dominicans' Gothic church, its aisles completed in the 14th century and its interior in 1453, when Cardinal Juan Torquemada had the nave vaulted"}
+    - {from: "1453", until: "1725", source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "the façade, begun at Count Francesco Orsini's expense and finished for Benedict XIII"}
+    - {from: "15XX", until: "15XX", source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "Giuliano da Sangallo's changes to the choir"}
+    - {from: "1600", until: "1600", source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "Carlo Maderno enlarged the apse, added Baroque decoration and made the present tripartite façade"}
+  maker:
+    - {value: Giuliano da Sangallo, role: architect, source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "made changes in the choir in the 16th century"}
+    - {value: Carlo Maderno, role: architect, source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "in 1600 enlarged the apse and made the present tripartite façade"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva
   picture: "Santa Maria sopra Minerva.jpg"
   outline: {osm: way/25400176}
   dedicated_to: [Q345]
+  website: https://www.santamariasopraminerva.it/
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -20,5 +29,7 @@ sources:
 notes: |
   Rome's only original Gothic church, on Piazza della Minerva a block from the Pantheon. The Dominicans began
   it in 1280; the nave was vaulted in 1453, and the façade, begun the same year, was finished only in 1725,
-  after Carlo Maderno's alterations of 1600. Its plans are only probably by two Dominican friars, so no maker
-  and no one construction period are written. Bernini's elephant stands in the square in front of it.
+  after Carlo Maderno's alterations of 1600. Its plans are only probably by two Dominican friars, so neither is
+  written as a maker. Its building is written as its phases: the church of 1280-1453, the façade of 1453-1725, Sangallo's
+  choir and Maderno's work of 1600; the Neo-Gothic restoration of 1848-1855 did not rebuild it. Bernini's elephant
+  stands in the square in front of it.

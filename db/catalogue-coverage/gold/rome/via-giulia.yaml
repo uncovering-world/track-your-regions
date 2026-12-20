@@ -10,6 +10,9 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   length_km: 1
   maker: {value: Donato Bramante, role: architect}
+  construction:
+    - {from: "1508~", until: "1511", source: https://en.wikipedia.org/wiki/Via_Giulia, note: "Bramante's expropriations and demolitions for Julius II, begun around 1508 and stopped by the Pax Romana of 1511"}
+    - {from: "1513", until: "1521", source: https://en.wikipedia.org/wiki/Via_Giulia, note: "Leo X continued the work after Julius II's death, favouring the northern end; the years are his reign's bounds, which the page gives"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Via_Giulia
   picture: "ViaGiulia.jpg"
@@ -19,9 +22,13 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Via_Giulia
   - https://it.wikipedia.org/wiki/Via_Giulia
+unmodelled:
+  - fact: "Leo X's work on Via Giulia is dated only by his reign, 1513-1521"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A straight Renaissance street of about 1 km along the left bank of the Tiber, from Piazza San Vincenzo
   Pallotti by Ponte Sisto to Piazza dell'Oro, through the rioni Regola and Ponte. Julius II commissioned its
   design from Bramante, who began the expropriations and demolitions about 1508; the project stopped in 1511
-  and with the pope's death in 1513, and palaces and churches went up along it for two centuries, so no
-  construction is written.
+  and with the pope's death in 1513, and palaces and churches went up along it for two centuries. Its laying out
+  is written as its phases: Bramante's of about 1508-1511 and Leo X's continuation; the buildings along it are
+  places of their own.

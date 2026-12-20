@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Pyramid_of_Cestius
   picture: "Pyramide Caio Cestio - Rome (IT62) - 2021-08-29 - 3.jpg"
   outline: {osm: way/432946457}
+  visible: something
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

@@ -14,6 +14,10 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Theatre_of_Marcellus
   picture: "Teatro di Marcello intero.jpg"
   outline: {osm: way/86217821}
+  use:
+    - {value: palazzo, from: "15XX", source: https://en.wikipedia.org/wiki/Theatre_of_Marcellus, note: "converted into a palazzo in the 16th century, with the residence Baldassare Peruzzi designed on top of the ruins; it holds homes and an embassy"}
+    - {value: fortress, until: "15XX", source: https://en.wikipedia.org/wiki/Theatre_of_Marcellus, note: "a fortress of the Fabi in the Early Middle Ages, of the Pierleoni from the end of the 11th century and of the Savelli in the 13th"}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:

@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  address: Via del Governo Vecchio 114, Rome
+  website: {value: http://www.pizzeriabaffetto.it, source: https://www.turismoroma.it/it/accoglienza/pizzeria-da-baffetto}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -19,3 +21,4 @@ notes: |
   The pizzeria at Via del Governo Vecchio 114, near Piazza Navona, known for thin and crisp Roman pizza. No page read
   gives its founding year or the origin of its name, so no use is dated; the pizzeria's own site failed its TLS
   check. The street is the city's other list (via-del-governo-vecchio). No Wikidata item was found.
+  The address and the website are Turismo Roma's.

@@ -12,11 +12,12 @@ statements:
     - {value: Italy > Campania, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "one of the four regions of the property"}
     - {value: Italy > Basilicata, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "one of the four regions of the property"}
     - {value: Italy > Apulia, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "one of the four regions of the property, where the road ends at Brindisi"}
-  construction: {from: "-0312", source: https://en.wikipedia.org/wiki/Appian_Way, note: "Appius Claudius Caecus began and completed its first section in 312 BC; it was later extended to Brindisi"}
+  construction: {from: "-0312", until: "-0312", source: https://en.wikipedia.org/wiki/Appian_Way, note: "Appius Claudius Caecus began and completed its first section in 312 BC; it was later extended to Brindisi"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Appian_Way
   picture: "Appian Way.jpg"
   line: {osm: relation/10787895}
+  visible: something
 kinds:
   world-heritage: {type: cultural, listed: {from: "2024-07"}, criterion: [iii, iv, vi]}
   archaeology: {type: site}
@@ -35,3 +36,5 @@ notes: |
   regional park and the state's archaeological park (other files), whose tombs and villas are written as places of
   their own. The property's own list of components was not read (UNESCO's site refuses automated readers), so no
   place is written as a component of it.
+  No page read states the property's area or buffer zone (the English list gives none, and UNESCO's page refuses
+  automated readers), so no area_ha or buffer_ha is written.

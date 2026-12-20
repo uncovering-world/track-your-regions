@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Galleria_Nazionale_d%27Arte_Moderna
   picture: "Galleria nazionale d'arte moderna - Rome, Italy - DSC05142.jpg"
   outline: {osm: relation/2980622}
+  website: https://gnamc.cultura.gov.it/
 kinds:
   art-museums: {}
 sources:
@@ -25,3 +26,4 @@ notes: |
   The national gallery of 19th- to 21st-century art, founded in 1883. Its building on Viale delle Belle Arti,
   in the grounds of the Villa Borghese gardens, was designed by Cesare Bazzani and built in 1911-1915, and
   doubled by him in 1934.
+  The website is Wikidata's P856 and the English page's; it did not answer an automated reader from here.

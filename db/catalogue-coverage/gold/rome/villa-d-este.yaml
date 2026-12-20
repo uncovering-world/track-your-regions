@@ -16,17 +16,22 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_d%27Este
   picture: "Villa d'Este 01.jpg"
   outline: {osm: way/977031435}
+  use: {value: state museum, source: https://en.wikipedia.org/wiki/Villa_d%27Este, note: "the state's since 1918, which restored it in the 1920s and opened it to the public (Italian page)"}
+  website: https://villae.cultura.gov.it/
 kinds:
   world-heritage:
     type: cultural
     listed: {from: "2001"}
     criterion: [i, ii, iii, iv, vi]
+    area_ha: 4.5
+    buffer_ha: 7
   parks-and-gardens: {type: garden}
 sources:
   - https://en.wikipedia.org/wiki/Villa_d%27Este
   - https://it.wikipedia.org/wiki/Villa_d%27Este_(Tivoli)
   - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
   - https://it.wikipedia.org/wiki/Tivoli
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Europe
 notes: |
   Cardinal Ippolito II d'Este's villa in Tivoli, who had been made governor of Tivoli for life: a terraced
   Renaissance garden of fountains and basins, a model for European garden design, and the palace above it, now a
@@ -38,3 +43,7 @@ notes: |
   (iii), (iv) and (vi) (the English list). Since 2016 run with Hadrian's Villa by the VILLAE institute.
   The outline is OpenStreetMap's area of the villa and its gardens, the World Heritage property; the relation of
   the same name draws the palace alone.
+  The area of 4.50 ha and the buffer zone of 7.00 ha are those of the list of World Heritage Sites in Southern
+  Europe and of the English page's infobox. The website is the VILLAE institute's, which Wikidata names; it did
+  not
+  answer an automated reader.

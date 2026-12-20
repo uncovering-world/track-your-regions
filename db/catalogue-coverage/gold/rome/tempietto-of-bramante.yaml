@@ -12,6 +12,9 @@ statements:
     - {value: trastevere, source: https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio, note: "in a courtyard of the convent of San Pietro in Montorio, which its own page puts in the rione Trastevere"}
     - {value: janiculum-hill, source: https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio, note: "\"al centro di uno dei cortili del convento di San Pietro in Montorio a Roma, sul colle Gianicolo\""}
   maker: {value: Donato Bramante, role: architect}
+  construction:
+    - {from: "1502?", until: "", source: https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio, note: "Bramante's martyrium: \"Forse fu progettato nel 1502\", and some, for want of documents, date it about 1510; the English page has it completed about 1502, so the two disagree and the end is not known"}
+    - {from: "16XX", until: "16XX", source: https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio, note: "17th-century changes: the dome slightly raised, the lantern altered and outer stairs built down to the crypt"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Tempietto_del_Bramante
   picture: "Tempietto di San Pietro in Montorio.jpg"
@@ -28,6 +31,8 @@ notes: |
   commissioned from Bramante by Ferdinand and Isabella. It stands in the first courtyard of the convent of San
   Pietro in Montorio, today the Royal Spanish Academy, not inside the church, so it is a place of its own and not
   a feature of san-pietro-in-montorio. Its date is unsettled: the English page says completed about 1502, the
-  Italian one perhaps designed in 1502 with some dating it about 1510; no construction is written.
+  Italian one perhaps designed in 1502 with some dating it about 1510. Its building is written as its phases:
+  begun perhaps in 1502, as the Italian page has it, with an end no page settles, and the changes of the 17th
+  century.
   It was built "to commemorate the site traditionally regarded as the location of Saint Peter's crucifixion"
   (Q99702104); no page read names a dedication, so no dedicated_to is written.

@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sistine_Chapel
   picture: "Sistina-interno.jpg"
   dedicated_to: [Q162691, Q345]
+  website: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html
 kinds:
   places-of-worship: {type: chapel}
   art-museums: {}
@@ -27,3 +28,4 @@ notes: |
   Sixtus IV consecrated it on 15 August 1483 "dedicating it to Our Lady of the Assumption" (Q162691), as the
   Vatican Museums' page says; the English page says it was "consecrated and dedicated to the Virgin Mary" (Q345)
   on the feast of the Assumption.
+  The website is the Vatican Museums' page of the chapel.

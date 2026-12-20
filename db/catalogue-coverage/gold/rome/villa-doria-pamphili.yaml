@@ -16,6 +16,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Doria_Pamphili
   picture: "Villa Doria Pamphilj in Rom.jpg"
   outline: {osm: relation/2985897}
+  use: {value: public park, from: "1965", source: https://it.wikipedia.org/wiki/Villa_Doria_Pamphilj, note: "the western part opened to the public in 1965 and the rest on 22 May 1971"}
+  website: https://www.villadoriapamphilj.it/
 kinds:
   parks-and-gardens: {type: park}
 sources:
@@ -29,3 +31,5 @@ notes: |
   Casino del Bel Respiro, built in 1645-1647. A battlefield of the Roman Republic in June 1849. Expropriated from
   1939; the western part opened to the public in 1965 and the rest on 22 May 1971 (the Italian page; it also
   gives 1972 in its summary). The Casino is used by the Presidency of the Council of Ministers.
+  The website is where the address Wikidata names (villapamphili.it) now leads, a site of the park with its map
+  and entrances.

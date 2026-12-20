@@ -10,10 +10,12 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of San Callisto"}
   within: {value: appia-antica-regional-park, source: judgement, note: "the Callixtus complex lies between the Via Appia Antica, the Via Ardeatina and the Via delle Sette Chiese, inside the regional park's bounds as its page draws them: the Aurelian Walls to the north, the Via Ardeatina to the west"}
-  access: open
+  access: {value: restricted, source: https://www.catacombesancallisto.it/, note: "the Salesians keep the guided visit of the catacombs open to the public since 1930, booked online"}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacomb_of_Callixtus
   picture: "Catacombe.jpg"
   outline: {osm: way/27351933}
+  visible: something
+  website: https://www.catacombesancallisto.it/
 kinds:
   archaeology: {type: site}
 sources:
@@ -21,9 +23,11 @@ sources:
   - https://it.wikipedia.org/wiki/Catacombe_di_San_Callisto
   - https://en.wikipedia.org/wiki/Catacombs_of_Rome
   - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
+  - https://www.catacombesancallisto.it/it/index.php
 notes: |
   One of the catacombs on the Appian Way, in the Callixtus complex of about 30 ha between the Via Appia Antica,
   the Via Ardeatina and the Via delle Sette Chiese: begun after AD 150 and named after the deacon Callixtus, whom
   Pope Zephyrinus set over it and who enlarged it as pope, it became the official cemetery of the Roman Church.
   Its galleries, on about 15 ha and almost 20 km long, hold the Crypt of the Popes, where nine popes were buried,
   and the region of Saint Cecilia. Giovanni Battista de Rossi rediscovered it in 1854.
+  The website is that of the Salesians of San Callisto, who keep the catacombs.

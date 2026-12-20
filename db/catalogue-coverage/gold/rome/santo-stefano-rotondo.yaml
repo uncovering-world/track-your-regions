@@ -9,6 +9,11 @@ statements:
   location: {lat: 41.88452, lon: 12.49676}
   placed_in: Italy > Lazio > Rome
   within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Basilica_di_Santo_Stefano_Rotondo_al_Celio, note: "\"sorge a Roma sul Celio\"; the subject is the hill, whichever rione claims the church"}
+  construction:
+    - {from: "0440", until: "0483", source: https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio, note: "commissioned by Leo I (440-461), its roof beams dated to about 455, and consecrated by Simplicius between 468 and 483; both years are bounds. The same page also cites excavations dating it under Constantine"}
+    - {from: "1139", until: "1143", source: https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio, note: "rebuilt by Innocent II, who gave up the outer ambulatory and three of the four side chapels and added the entrance portico"}
+    - {from: "1447", until: "1455", source: https://it.wikipedia.org/wiki/Basilica_di_Santo_Stefano_Rotondo_al_Celio, note: "Bernardo Rossellino's work for Nicholas V: new roofs and a raised floor, the outer ambulatory pulled down and the second ring of columns walled in; the years are that pontificate's bounds"}
+  maker: {value: Bernardo Rossellino, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_Santo_Stefano_Rotondo_al_Celio, note: "Nicholas V gave him the full restoration of the 1450s, which remade the roofs and floor and walled in the second ring of columns"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio
   picture: "RomaSStefanoRotIngresso.JPG"
@@ -18,10 +23,15 @@ kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio
+unmodelled:
+  - fact: "Santo Stefano Rotondo is dated only by Leo I's commission (440-461) and Simplicius's consecration (468-483), and Rossellino's work by Nicholas V's pontificate (1447-1455)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Rome's first church on a circular plan, on the Caelian. Commissioned under Leo I (its roof beams date to about
   455) and consecrated by Simplicius between 468 and 483; Innocent II rebuilt it in 1139-1143, abandoning the
-  outer ambulatory, and Bernardo Rossellino restored it in the 1450s. No one construction period or maker is
-  written.
+  outer ambulatory, and Bernardo Rossellino restored it in the 1450s. Its building is written as its phases:
+  Leo I's church, Innocent II's of 1139-1143 and Rossellino's for Nicholas V.
   Dedicated "to both Saint Stephen, the first Christian martyr, and Stephen I, the canonized first king of
   Hungary" (English page).
+  The diocese's page Wikidata names as the website (vicariatusurbis.org) did not answer, so no website is
+  written.

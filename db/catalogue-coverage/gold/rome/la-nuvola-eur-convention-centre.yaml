@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi
   picture: "Roma EUR nuovo centro congressi.jpg"
   outline: {osm: way/43664624}
+  address: Viale Asia 6, Rome
 kinds:
   architecture: {}
 sources:
@@ -27,3 +28,4 @@ notes: |
   16 February 2000; built from 2008 to the Studio Fuksas design, which Doriana Fuksas co-designed by her own page, it was inaugurated on 29 October 2016. Owned by EUR
   S.p.A.; it hosted the G20 summit of 30-31 October 2021. Open for the events it holds; no page read gives other
   visits, so no access is written.
+  The address is the Italian page's. Wikidata's P856 no longer answers, so no website is written.

@@ -9,6 +9,9 @@ statements:
   location: {lat: 41.836, lon: 12.466}
   placed_in: Italy > Lazio > Rome
   maker: {value: Marcello Piacentini, role: designer}
+  construction:
+    - {from: "1937-04-26", until: "1942", source: https://it.wikipedia.org/wiki/EUR, note: "the E42 works, begun when Mussolini planted a pine on the site and stopped by the war in 1942"}
+    - {from: "195X", until: "1960", source: https://it.wikipedia.org/wiki/EUR, note: "the post-war completion from the early 1950s, which the English page says was almost done for the 1960 Olympics"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/EUR,_Rome
   picture: "EUR Piazza Guglielmo Marconi.jpg"
@@ -22,7 +25,8 @@ notes: |
   Fascism and never took place; the agency E42 was set up on 26 December 1936 and works began on 26 April 1937,
   when Mussolini planted a pine on the site. Marcello Piacentini headed the project, with Pagano, Piccinato,
   Vietti, Libera and others. Works stopped in 1942; the district was completed in the 1950s and for the 1960
-  Olympics as a business and residential quarter, the 32nd quartiere. With works spread over thirty years and no
-  date of completion on a page read, no construction period is written. A quartiere, not one of the 22 rioni of the
+  Olympics as a business and residential quarter, the 32nd quartiere. Its building is written as its phases: the
+  E42 works of 1937-1942 and the completion from the 1950s to the 1960 Olympics. A quartiere, not one of the 22 rioni
+  of the
   historic centre, so it is not written within it. The Museo delle Civiltà, the EUR lake and the Planetarium in
   the building of the Museo della Civiltà Romana (other files) stand in it.

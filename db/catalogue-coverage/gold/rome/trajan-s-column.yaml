@@ -15,6 +15,7 @@ statements:
   picture: "Trajan column (Rome) September 2015-2.jpg"
   commemorates: [Q723608]
   depicts: [Q723608]
+  visible: something
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: column}

@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Orto_Botanico_dell%27Universit%C3%A0_di_Roma_%22La_Sapienza%22
   picture: "Orto botanico - ingresso 2704.JPG"
   outline: {osm: relation/11487908}
+  website: https://ortobotanicodiroma.it/
 kinds:
   parks-and-gardens: {type: botanical-garden}
 sources:

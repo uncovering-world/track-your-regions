@@ -9,18 +9,22 @@ statements:
   location: {lat: 41.9297, lon: 12.5087}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Priscilla"}
-  access: open
+  access: {value: restricted, source: https://catacombepriscilla.com/informazioni/, note: "the catacomb's page: visited only with one of its staff (\"solamente accompagnati da un nostro collaboratore\"), booked online"}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacomb_of_Priscilla
   picture: "Good shepherd 01 small.jpg"
+  visible: something
+  website: https://catacombepriscilla.com/
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Catacomb_of_Priscilla
   - https://it.wikipedia.org/wiki/Catacombe_di_Priscilla
   - https://en.wikipedia.org/wiki/Catacombs_of_Rome
+  - https://catacombepriscilla.com/
 notes: |
   A large catacomb on the Via Salaria in a Roman quarry, used for Christian burials from the late 2nd to the 4th
   century; its Greek Chapel and its painting of the Madonna and Child with the prophet Isaiah, of the early 3rd
   century, may be the oldest known painting of Mary. Guidebooks have seven early popes and over 300 martyrs buried
   here. It is entered from the Casa delle Catacombe di Priscilla of 1929, the house of the Benedictine sisters of
   Priscilla, on the Via Salaria opposite Villa Ada; it is not within the villa's park.
+  The website is the catacomb's own, titled "Visita Guidata - Catacombe di Priscilla", at Via Salaria 430.

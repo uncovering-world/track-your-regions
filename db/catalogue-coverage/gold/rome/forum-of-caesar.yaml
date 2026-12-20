@@ -12,7 +12,11 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Forum_of_Caesar
   picture: "Foro di Cesare a Roma.jpg"
   outline: {osm: relation/1841081}
+  visible: something
+  construction: {from: "-0051~", until: "-0046", source: https://en.wikipedia.org/wiki/Forum_of_Caesar, note: "construction began probably in 51 BC; dedicated on completion in 46 BC; Domitian and Trajan later rebuilt it"}
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Imperial_fora
+
+  - https://en.wikipedia.org/wiki/Forum_of_Caesar

@@ -15,14 +15,21 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Galleria_Borghese
   picture: "Roma Museo Borghese.jpg"
+  website: https://galleriaborghese.cultura.gov.it/
+  construction: {from: "1607", until: "", source: https://it.wikipedia.org/wiki/Galleria_Borghese, note: "begun in 1607 to Flaminio Ponzio's design and completed by Giovanni Vasanzio after Ponzio's death in 1613; the gardens went on to 1620, and no end is given for the building"}
+  use: {value: museum, from: "1902", source: https://it.wikipedia.org/wiki/Galleria_Borghese, note: "turned into a museum after the state acquired the Borghese collections in 1902; the English page dates the museum 1903"}
 kinds:
   art-museums: {}
 sources:
   - https://en.wikipedia.org/wiki/Galleria_Borghese
   - https://en.wikipedia.org/wiki/Villa_Borghese_gardens
+  - https://it.wikipedia.org/wiki/Galleria_Borghese
 notes: |
   The museum in Cardinal Scipione Borghese's Villa Borghese Pinciana, the casino of the park, which stood
   outside the city's walls; the English page names Flaminio Ponzio, developing the cardinal's sketches, and
   Giovanni Vasanzio as its architects. The estate and its collection were sold to the state in 1902. Twenty
   rooms on two floors, with Bernini's early sculptures in the rooms they were made for and six Caravaggios in
   the Room of Silenus.
+  The website is Wikidata's P856 and the English page's; it did not answer an automated reader from here. No
+  page
+  read gives the address.

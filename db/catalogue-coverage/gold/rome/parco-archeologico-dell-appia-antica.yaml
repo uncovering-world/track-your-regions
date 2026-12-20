@@ -9,6 +9,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   access: open
   website: https://www.parcoarcheologicoappiaantica.it/
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:

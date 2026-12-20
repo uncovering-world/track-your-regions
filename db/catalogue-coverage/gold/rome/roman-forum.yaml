@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Roman_Forum
   picture: "Foro Romano Musei Capitolini Roma.jpg"
   outline: {osm: relation/1841080}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
@@ -22,3 +23,5 @@ notes: |
   One fenced area with the Palatine, entered among others by the gate at the Arch of Titus on the Via Sacra.
   The outline is OpenStreetMap's Forum Romanum, the whole excavated area; the relation of Piazza del Foro draws
   only the forum's square.
+  The park's page Wikidata names as the Forum's website (parcocolosseo.it) did not answer, so no website is
+  written; the park's site is on parco-archeologico-del-colosseo.

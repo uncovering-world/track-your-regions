@@ -9,11 +9,19 @@ statements:
   location: {lat: 41.914821, lon: 12.511321}
   placed_in: Italy > Lazio > Rome
   within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia}
-  maker: {value: Giuseppe Valadier, role: architect}
+  maker:
+    - {value: Giuseppe Valadier, role: architect}
+    - {value: Giovan Battista Caretti, role: architect, source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia, note: "added the two galleries and built the staircase for Alessandro Torlonia, keeping Valadier's structure"}
+  construction:
+    - {from: "1802", until: "1806", source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia, note: "Giuseppe Valadier's restoration and enlargement of the older house of the Vigna Colonna for Giovanni Raimondo Torlonia, with its façade"}
+    - {from: "1832", until: "", source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia, note: "Alessandro Torlonia's improvements by Giovan Battista Caretti, who kept Valadier's structure and added the two galleries and the staircase; no end is given"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia
   picture: "Villa Torlonia 01304.JPG"
   outline: {osm: way/1168238301}
+  website: https://www.museivillatorlonia.it/it/casino_nobile/il_casino_nobile
+  address: Via Nomentana 70, Rome
+  use: {value: residence of Benito Mussolini, from: "1925", until: "1943", source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia}
 kinds:
   historic-houses: {}
 sources:
@@ -23,3 +31,6 @@ notes: |
   The main house of Villa Torlonia, reached from the park's entrance on Via Nomentana; its ticket office is on
   the villa's entrance forecourt. Giuseppe Valadier restored and enlarged it for Giovanni Raimondo Torlonia in
   1802-1806 and designed its façade. It holds the Museo della Villa and the Museo della Scuola Romana.
+  Its building is written as its phases: Valadier's enlargement of an older house in 1802-1806, and Caretti's
+  work for Alessandro Torlonia from 1832 (Italian page). The
+  address is that of Villa Torlonia (Italian page), and the museums' own site gives the same.

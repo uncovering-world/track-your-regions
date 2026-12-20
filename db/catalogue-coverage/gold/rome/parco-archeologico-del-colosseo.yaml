@@ -13,6 +13,7 @@ statements:
   website: https://colosseo.it/en/
   wikipedia_url: https://it.wikipedia.org/wiki/Parco_archeologico_del_Colosseo
   outline: {osm: relation/17759647}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:

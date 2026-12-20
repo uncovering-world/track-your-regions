@@ -15,6 +15,7 @@ statements:
   picture: "Arch of Septimius Severus.jpg"
   commemorates: [Q11893060]
   depicts: [Q11893060]
+  visible: something
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: arch}

@@ -13,6 +13,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Parco_degli_Acquedotti
   picture: "The park of the aqueducts.jpg"
   outline: {osm: relation/11558912}
+  website: https://www.parcoappiaantica.it/
+  visible: something
 kinds:
   parks-and-gardens: {type: park}
   archaeology: {type: site}
@@ -27,3 +29,4 @@ notes: |
   of the Villa delle Vignacce. Once called Roma Vecchia; a film set for La Dolce Vita, Mamma Roma and La grande
   bellezza, among others. The arches of the Claudia, Marcia and Anio Novus are in the care of the state
   archaeological park, but the park is open ground with no ticket, so it is written within the regional park only.
+  The website is the regional Appia Antica park's, which has the park in its care (Wikidata's official website).

@@ -9,6 +9,8 @@ statements:
   use: {value: creative science hub, from: "2006", source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia}
   address: Via Lazzaro Spallanzani 1/a, Rome
   access: open
+  website: {value: https://www.technotown.it/, source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia}
+  location: {value: {lat: 41.913105, lon: 12.511029}, source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia, note: "Turismo Roma's point"}
 kinds:
   science-and-nature-museums: {}
 sources:
@@ -18,5 +20,5 @@ notes: |
   exhibition, an augmented-reality work, workshops, talks and science cafés, now for visitors from 12 up (Turismo
   Roma). Open Tuesday to Sunday. That it began as a technology playroom for children and reopened in May 2022
   after two years' closure was seen only in search summaries, not on a page read, so it is left out. The survey
-  line has no Wikidata item and the search found none, so the file has no ids; no page read gives its coordinates,
-  so its location is left out.
+  line has no Wikidata item and the search found none, so the file has no ids.
+  Turismo Roma's page gives its point and website.

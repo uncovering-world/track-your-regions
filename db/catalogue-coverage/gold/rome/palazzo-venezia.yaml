@@ -9,10 +9,26 @@ statements:
   location: {lat: 41.89611, lon: 12.48167}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "1451", until: "", source: https://en.wikipedia.org/wiki/Palazzo_Venezia, note: "Cardinal Pietro Barbo's palace; the English page has it rebuilt from 1451, the Italian from 1455, and no end is given"}
+    - {from: "1466", until: "1469", source: https://en.wikipedia.org/wiki/Palazzo_Venezia, note: "Paul II's enlargement, with the Palazzetto round its garden; the Italian page names the architect Bernardo di Lorenzo"}
+    - {from: "1470", until: "1470", source: https://en.wikipedia.org/wiki/Palazzo_Venezia, note: "the Biscia Tower over the south end of the main block, round a medieval one"}
+    - {from: "1471", until: "", source: https://en.wikipedia.org/wiki/Palazzo_Venezia, note: "completed after Paul II's death in 1471 by his nephew Marco Barbo; no end is given"}
+    - {from: "1910", until: "", source: https://en.wikipedia.org/wiki/Palazzo_Venezia, note: "the Palazzetto pulled down and rebuilt 100 metres to the west, for the Vittoriano; no end is given"}
+  maker:
+    - {value: Bernardo di Lorenzo, role: architect, source: https://it.wikipedia.org/wiki/Palazzo_Venezia, note: "Paul II gave him the building of the enlargement of 1466"}
+    - {value: Francesco del Borgo, role: architect, source: https://it.wikipedia.org/wiki/Palazzo_Venezia, note: "the enlargement of 1466 was built under his direction, and present-day criticism gives him a central role in the design"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Venezia
   picture: "Palazzo Venezia (Rome) - Exterior.jpg"
   outline: {osm: way/140186882}
+  use:
+    - {value: Museo Nazionale del Palazzo di Venezia, source: https://it.wikipedia.org/wiki/Palazzo_Venezia, note: "no page read dates the museum's opening"}
+    - {value: Mussolini's headquarters, from: "1929-09-16", until: "1943", source: https://it.wikipedia.org/wiki/Palazzo_Venezia, note: "he moved his political headquarters here on 16 September 1929; the Grand Council's vote here on 24-25 July 1943 ended the regime"}
+    - {value: embassy of Austria to the Holy See, from: "1797", until: "1916", source: https://en.wikipedia.org/wiki/Palazzo_Venezia, note: "Austria took the palace over after the Treaty of Campoformio; Italy seized it in 1916"}
+    - {value: embassy of the Republic of Venice to the Holy See, from: "1564", until: "1797", source: https://en.wikipedia.org/wiki/Palazzo_Venezia}
+    - {value: papal residence, from: "1469", until: "1564", source: https://en.wikipedia.org/wiki/Palazzo_Venezia}
+  website: https://vive.cultura.gov.it/en/palazzo-venezia
 kinds:
   palaces-and-residences: {}
   art-museums: {}
@@ -23,4 +39,7 @@ notes: |
   The early Renaissance palace north of the Capitoline Hill, rebuilt from 1451 by Cardinal Pietro Barbo, Pope
   Paul II from 1464, enlarged in 1466-1469 and finished after his death in 1471; given to the Venetian embassy
   in 1564. It encloses the Basilica of Saint Mark and houses the Museo Nazionale del Palazzo di Venezia, which
-  Wikidata keeps as an item of its own (the second id). With so many campaigns no one construction is written.
+  Wikidata keeps as an item of its own (the second id). Its building is written as its phases: Barbo's palace
+  from 1451, Paul II's enlargement of 1466-1469, the tower of 1470, the completion after 1471 and the Palazzetto
+  rebuilt in 1910.
+  The website is the page of the VIVE institute, which runs the palace's museum with the Vittoriano.

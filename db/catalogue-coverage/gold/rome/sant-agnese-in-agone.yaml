@@ -13,16 +13,22 @@ statements:
     - {value: Girolamo Rainaldi, role: architect}
     - {value: Carlo Rainaldi, role: architect}
     - {value: Francesco Borromini, role: architect}
+  construction:
+    - {from: "1652", until: "1653", source: https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone, note: "begun for Innocent X to the design of Girolamo and Carlo Rainaldi, who were replaced in 1653"}
+    - {from: "1653", until: "1657", source: https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone, note: "Borromini's work on the Rainaldi plan; the façade had reached the top of the lower order by 1655, and he resigned in 1657"}
+    - {from: "1668", until: "", source: https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone, note: "Carlo Rainaldi reinstated when Camillo Borghese took the church over, adding a storey to the towers; no completion date is given"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone
   picture: "Sant'Agnese in Agone (Rome) esterno.jpg"
   outline: {osm: way/52333460}
   dedicated_to: [Q210096]
+  website: https://www.santagneseinagone.org/
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone
 notes: |
   On Piazza Navona, begun in 1652 for Innocent X to designs by Girolamo and Carlo Rainaldi; Borromini took over
-  and resigned in 1657, and Carlo Rainaldi was reinstated in 1668. The page read gives no completion date, so
-  the construction period is not written.
+  and resigned in 1657, and Carlo Rainaldi was reinstated in 1668. Its building is written as its phases: the
+  Rainaldis' of 1652-1653, Borromini's of 1653-1657 and Carlo Rainaldi's from 1668, whose end the page read does
+  not give.

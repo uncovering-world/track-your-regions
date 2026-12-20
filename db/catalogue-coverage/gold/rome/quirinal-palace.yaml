@@ -33,6 +33,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Quirinal_Palace
   picture: "Quirinale palazzo e obelisco con dioscuri Roma.jpg"
   outline: {osm: relation/2707110}
+  website: https://www.quirinale.it/
 kinds:
   palaces-and-residences: {}
 sources:
@@ -48,3 +49,4 @@ notes: |
   1638, among them. The popes' residence until
   1870, the kings' until 1946, the president's since. How and when it can be visited is not stated
   on a page read, so no access is written.
+  The website is the Presidency's, which Wikidata names; it refused an automated reader.

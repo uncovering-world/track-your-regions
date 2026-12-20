@@ -26,6 +26,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo
   picture: "Pontifical Palace (Castel Gandolfo).jpg"
   outline: {osm: relation/2169390}
+  website: http://www.vaticanstate.va/content/vaticanstate/en/monumenti/castel-gandolfo.paginate.1.html
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}
@@ -35,6 +36,8 @@ sources:
 unmodelled:
   - fact: "The Papal Palace and the Pontifical Villas of Castel Gandolfo stand on Italian territory but, as properties of the Holy See, enjoy extraterritorial status under the Lateran Treaty of 1929"
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+  - fact: "Alexander VII's completion of the Papal Palace of Castel Gandolfo is dated only by his pontificate, 1655-1667"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The popes' summer palace over Lake Albano, in a complex of about 55 ha with Villa Cybo, Villa Barberini and its
   gardens, and a farm. The castle came to the Holy See in 1596; Carlo Maderno designed the palace for Urban VIII
@@ -45,3 +48,5 @@ notes: |
   residence again. The Barberini Gardens, which the survey names, have been open to escorted paid visits since
   March 2014; whether the palace or the gardens can be visited since the museum closed is not stated on a page read, so
   access is written for the escorted garden visits and the museum years only.
+  The website is the Vatican City State's page of the Pontifical Villas that Wikidata names; it refused an
+  automated reader, so it was not read.

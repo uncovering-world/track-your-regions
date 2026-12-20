@@ -8,10 +8,27 @@ statements:
   shape: area
   location: {lat: 41.913647, lon: 12.485104}
   placed_in: Italy > Lazio > Rome
+  construction:
+    - {from: "1605", until: "", source: https://en.wikipedia.org/wiki/Villa_Borghese_gardens, note: "Cardinal Scipione Borghese's gardens on a former vineyard, the buildings given in 1606 to Flaminio Ponzio and then Giovanni Vasanzio (Italian page); no end is given"}
+    - {from: "1766", until: "", source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "Prince Marcantonio IV Borghese's transformation of the park, with the Giardino del lago by Antonio Asprucci; the English page has the Aspruccis landscaping from 1782 for over twenty years"}
+    - {from: "18XX", until: "18XX", source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "early in the 19th century Camillo Borghese enlarged the villa with land towards Porta del Popolo and Porta Pinciana, joined to it by the architect Luigi Canina"}
+    - {from: "1911", until: "1911", source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "the pavilions of the 1911 exhibition along Viale delle Belle Arti and Cesare Bazzani's stair up from Valle Giulia"}
+  maker:
+    - {value: Flaminio Ponzio, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "given the buildings in 1606; built the villa and laid out the first park for Scipione Borghese"}
+    - {value: Giovanni Vasanzio, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "Jan van Santen, who finished the works after Ponzio's death"}
+    - {value: Giovanni Fontana, role: builder, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "given the building of the aqueduct and the villa's fountains in 1610"}
+    - {value: Girolamo Rainaldi, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "had charge of the park's embellishment after Vasanzio and designed the Uccelliera"}
+    - {value: Carlo Rainaldi, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "made the Meridiana, which closes the third secret garden"}
+    - {value: Antonio Asprucci, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "Marcantonio IV's transformation of the park from 1766, with the Giardino del lago"}
+    - {value: Mario Asprucci, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "worked with his father Antonio and directed the works on the Piano dei Licini, 1784-1790"}
+    - {value: Cesare Bazzani, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "the stair up from Valle Giulia for the exhibition of 1911"}
+    - {value: Luigi Canina, role: architect, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "joined Camillo Borghese's new land to the villa early in the 19th century"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Borghese_gardens
   picture: "Villa Borghese - entrata 2669.JPG"
   outline: {osm: relation/2985896}
+  use: {value: public park, from: "1903", source: https://en.wikipedia.org/wiki/Villa_Borghese_gardens, note: "bought by the state in 1901 and given to the city in 1903 to be open to the public"}
+  website: https://www.sovraintendenzaroma.it/i_luoghi/ville_e_parchi_storici/ville_dei_nobili/villa_borghese
 kinds:
   parks-and-gardens: {type: park}
 sources:
@@ -23,3 +40,6 @@ notes: |
   small part, the Pincio side, in the rione Campo Marzio, the two divided by the Aurelian Walls (Italian page);
   standing partly outside the walls, the park is not written within the historic centre. Villa Giulia adjoins
   it but stands outside the park's perimeter.
+  The website is the city Sovrintendenza's page of the park. Its laying out is written as its phases: Scipione
+  Borghese's from 1605, Marcantonio IV's from 1766 and the exhibition of 1911; no page read gives an end of
+  the first two.

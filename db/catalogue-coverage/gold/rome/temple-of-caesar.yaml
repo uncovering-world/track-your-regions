@@ -11,7 +11,11 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Caesar
   picture: {rule: "A photograph of the temple's remains in the Roman Forum, the altar under its shelter", note: "Wikidata's picture is a 3D reconstruction, not the remains"}
+  construction: {from: "-0042", until: "-0029-08-18", source: https://en.wikipedia.org/wiki/Temple_of_Caesar, note: "decreed by the triumvirs in 42 BC and dedicated by Octavian on 18 August 29 BC; the page adds that work may not have begun in earnest until 32 or 31 BC"}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
+
+  - https://en.wikipedia.org/wiki/Temple_of_Caesar

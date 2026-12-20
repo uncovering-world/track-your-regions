@@ -13,7 +13,11 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Forum
   picture: "IT-Rom-kaiserforen.jpg"
   outline: {osm: relation/1754380}
+  construction: {from: "010X", until: "0112", source: "https://en.wikipedia.org/wiki/Trajan%27s_Forum", note: "begun between 105 and 107, so the start is written as the decade; inaugurated in 112 by the Fasti Ostienses"}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Imperial_fora
+
+  - https://en.wikipedia.org/wiki/Trajan%27s_Forum

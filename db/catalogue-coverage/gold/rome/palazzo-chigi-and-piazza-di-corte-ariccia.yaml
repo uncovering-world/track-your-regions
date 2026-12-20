@@ -18,11 +18,14 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Chigi_of_Ariccia
   picture: "Palais Chigi d'Ariccia.JPG"
   outline: {osm: way/238469132}
+  website: https://www.palazzochigiariccia.it/
+  address: Piazza di Corte 14, Ariccia
 kinds:
   palaces-and-residences: {}
 sources:
   - https://it.wikipedia.org/wiki/Palazzo_Chigi_(Ariccia)
   - https://en.wikipedia.org/wiki/Palazzo_Chigi_of_Ariccia
+  - https://www.palazzochigiariccia.it/
 notes: |
   The Chigi's ducal palace in the centre of Ariccia, in the Castelli Romani, closing Bernini's Piazza di Corte, with
   the Parco Chigi behind it. The Chigi bought the fief from the Savelli on 20 July 1661 and in 1664 called Bernini to
@@ -32,3 +35,4 @@ notes: |
   it is written open. The survey counts Bernini's square, church and palace as one; this file is the palace, the
   item the survey names, and the square and the church have no gold file. The survey's point (41.66182, 12.68506)
   is about 6.7 km south of the palace, outside Ariccia; the location here is the Wikipedia pages'.
+  The address is the museum's own site's.

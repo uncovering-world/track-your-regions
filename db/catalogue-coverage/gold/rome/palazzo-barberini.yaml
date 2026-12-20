@@ -18,6 +18,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Barberini
   picture: "PalaisBarberini-Facade avant du palais.JPG"
   outline: {osm: relation/2716050}
+  website: https://barberinicorsini.org/
+  address: Via delle Quattro Fontane 13, Rome
 kinds:
   art-museums: {}
 sources:
@@ -30,3 +32,4 @@ notes: |
   the gallery are one visit. The gallery's other seat, Palazzo Corsini, has a file of its own, written with the rest of the museums. The survey
   line's second item, Q2266081, is the gallery as an institution with both seats, so it is written as neither
   palace's id, and the institution is not written as a whole.
+  No page read dates the gallery's opening in the palace (the state bought it in 1949), so no use is written.

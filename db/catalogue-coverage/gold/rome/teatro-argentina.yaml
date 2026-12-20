@@ -15,6 +15,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Teatro_Argentina
   picture: "Roma Teatro Argentina.jpg"
   outline: {osm: way/125831637}
+  website: https://www.teatrodiroma.net/la-fondazione/teatro-argentina/
+  address: Largo di Torre Argentina, Rome
 kinds:
   entertainment-venues: {}
 sources:
@@ -27,3 +29,4 @@ notes: |
   and Verdi's I due Foscari in 1844. Today the first seat of the Fondazione Teatro di Roma, with drama and music;
   it holds the Museo Storico del Teatro, with guided visits. Access is written open as a theatre that sells
   tickets to the public.
+  The address is the square the pages place it on; no page read gives a street number.

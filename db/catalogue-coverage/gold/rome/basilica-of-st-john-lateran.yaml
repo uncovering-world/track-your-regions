@@ -15,25 +15,47 @@ statements:
   maker:
     - {value: Francesco Borromini, role: architect}
     - {value: Alessandro Galilei, role: architect}
+    - {value: Giovanni di Stefano, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "rebuilt it for Urban V after the fire of 1360, replacing the Constantinian columns with brick piers, and made the Gothic ciborium"}
+    - {value: Domenico Fontana, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "the portico with the benediction loggia of the north transept façade, for Sixtus V"}
+    - {value: Virginio Vespignani, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "designed Leo XIII's new apse of 1880-1886"}
+    - {value: Francesco Vespignani, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "finished his father Virginio's apse after his death"}
+  construction:
+    - {until: "0324", source: https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran, note: "the Constantinian basilica, dedicated by Sylvester I in 324; the Italian page has it built after the Edict of Milan of 313"}
+    - {from: "0896", until: "09XX", source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "the second basilica, rebuilt after the earthquake that brought the nave roof down in 896 and completed early in the 10th century; consecrated by Sergius III"}
+    - {from: "1308", until: "", source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "the third basilica, rebuilt after the fire of 6 May 1308 with money Clement V and John XXII sent from Avignon; the page gives no years for the work"}
+    - {from: "1360", until: "", source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "rebuilt for Urban V by Giovanni di Stefano after the fire of 1360; the ciborium was inaugurated in 1370, and no end of the work is given"}
+    - {from: "1288", until: "1292", source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "the apse with an ambulatory Nicholas IV had built at the end of the 13th century; the years are his pontificate's bounds, which the page gives"}
+    - {from: "1585", until: "1590", source: https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran, note: "rebuilt in the late 16th century for Sixtus V, by Domenico Fontana (Italian page): the transept façade and the benediction loggia; the years are his pontificate's bounds, 1585-1590 by the English page of Sixtus V"}
+    - {from: "1644", until: "1650", source: https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran, note: "Borromini's renewal of the interior for Innocent X, for the Jubilee of 1650; 1644, the start of that pontificate by the English page of Innocent X, is a bound"}
+    - {from: "1732", until: "1735", source: https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran, note: "Alessandro Galilei's façade for Clement XII, built in 1732 (Italian page) and completed in 1735; the Italian page says 1734"}
+    - {from: "1880", until: "1886", source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "Leo XIII had the apse enlarged \"Tra il 1880 e il 1886\", pulling down the apse with an ambulatory Nicholas IV had built; designed by Virginio Vespignani and finished after his death by his son Francesco"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran
   picture: "San Giovanni in Laterano 2021.jpg"
   outline: {osm: relation/36444}
   dedicated_to: [Q51625, Q302, Q40662, Q328804]
+  website: https://www.basilicasangiovanni.va/
 kinds:
   places-of-worship: {type: cathedral}
 sources:
   - https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran
+  - https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano
   - https://en.wikipedia.org/wiki/Properties_of_the_Holy_See
   - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
 unmodelled:
   - fact: "St John Lateran stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+  - fact: "The Lateran's apse for Nicholas IV, its rebuilding for Sixtus V and Borromini's renewal for Innocent X are dated only by their popes' pontificates"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
-  The cathedral of Rome, the pope's seat. Founded in 324; damaged by the fires of 1308 and 1362 and rebuilt
+  The cathedral of Rome, the pope's seat. Founded in 324; damaged by the fires of 1308 and 1360 and rebuilt
   under Sixtus V in the late 16th century; Borromini renewed the interior for the Jubilee of 1650, and
-  Alessandro Galilei's façade was completed in 1735. With so many campaigns no one construction period is
-  written; the makers are the two architects of what is seen today. Like Santa Maria Maggiore and St Paul's,
+  Alessandro Galilei's façade was completed in 1735. Its building is written as its phases: the Constantinian
+  basilica, the rebuildings after the earthquake of 896 and the fires of 1308 and 1360, Fontana's work for Sixtus V,
+  Borromini's interior, Galilei's façade and Leo XIII's apse; the makers are the architects a page credits
+  with a phase. The fire after 1308 is 1360 on the Italian page and in one sentence of the English page, which
+  gives 1362 in another.
+  Like Santa Maria Maggiore and St Paul's,
   it is Italian territory with extraterritorial status (gaps.yaml).
   Dedicated to the Most Holy Saviour, which the English page links as "Christ the Saviour" to Jesus (Q302);
   Salvator Mundi (Q51625), that title of Jesus, is kept beside it. Its secondary dedicatees are Saints John the

@@ -9,11 +9,22 @@ statements:
   location: {lat: 41.89387, lon: 12.49307}
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "\"situato nel rione Monti, sul colle Oppio\""}
+  construction:
+    - {from: "03XX", until: "03XX", source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "the basilica of the Apostles built on the site in the second half of the 4th century and later destroyed"}
+    - {from: "0432", until: "0440", source: https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli, note: "rebuilt on the older foundations to house St Peter's chains and consecrated by Sixtus III in 439; the Italian page says 432-470"}
+    - {from: "1465", until: "1465", source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "Cardinal Nicholas of Cusa's works, paid by him and dated on the nave's tie beam"}
+    - {from: "1471", until: "1503", source: https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli, note: "Cardinal della Rovere's rebuilding until his election as Julius II, with the portico of 1475 and the cloister of 1493-1503"}
+    - {from: "1705", until: "1705", source: https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli, note: "the vault lowered by Francesco Fontana; the Italian page dates his coffered vault 1706"}
+    - {from: "1876", until: "1877", source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "Virginio Vespignani's presbytery; the English page names a renovation in 1875"}
+  maker:
+    - {value: Francesco Fontana, role: architect, source: https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli, note: "lowered the vault in 1705; the Italian page has him make the coffered vault in 1706"}
+    - {value: Virginio Vespignani, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "designed the presbytery built in 1876-1877, with its ciborium"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli
   picture: "San Pietro in Vincoli - Roma, facciata.jpg"
   outline: {osm: way/201882369}
   dedicated_to: [Q1221069, Q33923]
+  website: https://www.lateranensi.org/san-pietro-in-vincoli/
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -21,8 +32,11 @@ sources:
 notes: |
   On the Oppian Hill, built in 432-440 on older foundations to house the chains of St Peter and consecrated
   by Sixtus III; rebuilt by Cardinal della Rovere between 1471 and 1503, its vault lowered in 1705 by
-  Francesco Fontana. No one construction period is written. The portico is attributed to Baccio Pontelli and
-  the cloister to Giuliano da Sangallo, attributions only, so no maker is written. It holds Michelangelo's
+  Francesco Fontana. Its building is written as its phases: the 4th-century church, the rebuilding of 432-440,
+  Cusa's works of 1465, della Rovere's of 1471-1503, Fontana's vault and Vespignani's presbytery. The portico is
+  attributed to Baccio Pontelli and
+  the cloister to Giuliano da Sangallo, attributions only, so neither is written as a maker. It holds Michelangelo's
   Moses.
   Dedicated to St Peter in Chains (Q1221069), the dedication the English page names ("St. Peter ad vincula");
   its infobox gives Saint Peter (Q33923).
+  The website is the page of the Canons Regular of the Lateran, who serve the church.

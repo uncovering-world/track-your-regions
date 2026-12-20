@@ -14,6 +14,10 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_of_Maxentius
   picture: {rule: "A photograph of the circus's remains on the Appian Way", note: "Wikidata's picture is an old ground plan, not the site"}
   outline: {osm: relation/2995050}
+  use: {value: museum, from: "2008", source: https://en.wikipedia.org/wiki/Villa_of_Maxentius, note: "part of the city's Musei in Comune since 2008"}
+  website: https://www.villadimassenzio.it/
+  address: Via Appia Antica 153, 00179 Rome
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
@@ -21,6 +25,7 @@ sources:
   - https://en.wikipedia.org/wiki/Villa_of_Maxentius
   - https://it.wikipedia.org/wiki/Villa_di_Massenzio
   - https://it.wikipedia.org/wiki/Circo_di_Massenzio
+  - https://www.villadimassenzio.it/
 notes: |
   The complex the emperor Maxentius built between AD 306 and 312 between the second and third miles of the Via
   Appia Antica, over a Republican villa that Herodes Atticus had once made part of his estate: the palace, the
@@ -29,3 +34,4 @@ notes: |
   never used. The Comune of Rome acquired the complex in 1943; it has been one of the Musei in Comune since 2008,
   free to enter since 2014. The survey line's item is the circus; the villa's item, which holds it, is the first
   id, as the file is the whole complex.
+  The address is the site's own.

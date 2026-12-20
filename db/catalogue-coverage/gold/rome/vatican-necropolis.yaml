@@ -12,6 +12,8 @@ statements:
   access: restricted
   wikipedia_url: https://en.wikipedia.org/wiki/Vatican_Necropolis
   picture: "Vatican Necropolis 01.jpg"
+  website: https://www.basilicasanpietro.va/it/products/la-necropoli
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
@@ -20,3 +22,4 @@ sources:
 notes: |
   Under the basilica. It is seen only on a tour booked in advance with the Excavations Office, for a limited
   number of visitors; hence restricted access.
+  The website is the basilica's page of the necropolis tour.

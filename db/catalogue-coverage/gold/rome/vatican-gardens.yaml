@@ -9,13 +9,23 @@ statements:
   location: {lat: 41.90306, lon: 12.45056}
   placed_in: Vatican City
   within: {value: vatican-city, source: judgement, note: "inside the walls and borders of the Vatican City State"}
+  construction:
+    - {from: "1279", until: "1279", source: https://en.wikipedia.org/wiki/Vatican_Gardens, note: "Nicholas III walled the area in and planted an orchard, a lawn and a garden"}
+    - {from: "1503", until: "1513", source: https://en.wikipedia.org/wiki/Vatican_Gardens, note: "the major re-landscaping at the beginning of the 16th century under Julius II, with Bramante's defensive wall; the years are his pontificate's bounds, 1503-1513 by the English page of Julius II"}
   access: restricted
   wikipedia_url: https://en.wikipedia.org/wiki/Gardens_of_Vatican_City
   picture: "Vatikanische Gaerten Museen Rom.jpg"
+  website: http://www.vaticanstate.va/content/vaticanstate/en/monumenti/giardini-vaticani.html
 kinds:
   parks-and-gardens: {type: garden}
 sources:
   - https://en.wikipedia.org/wiki/Vatican_Gardens
+unmodelled:
+  - fact: "Julius II's re-landscaping of the Vatican Gardens is dated only by his pontificate, 1503-1513"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Visited only on guided tours the Vatican Museums sell. They are not a part of the museums: the gardens
   cover most of the state's ground, and the tours start from the museums' entrance.
+  The website is the Vatican City State's page Wikidata names; it refused an automated reader. The gardens grew
+  from the enclosure Nicholas III walled in 1279. Their laying out is written as its phases: Nicholas III's
+  enclosure of 1279 and Julius II's re-landscaping.

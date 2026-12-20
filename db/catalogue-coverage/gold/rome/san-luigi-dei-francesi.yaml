@@ -18,6 +18,7 @@ statements:
   picture: "Église San Luigi Francesi - Rome (IT62) - 2021-08-28 - 2.jpg"
   outline: {osm: way/52335646}
   dedicated_to: [Q346, Q345, Q244380]
+  website: https://saintlouis-rome.net/
 kinds:
   places-of-worship: {type: church}
 sources:

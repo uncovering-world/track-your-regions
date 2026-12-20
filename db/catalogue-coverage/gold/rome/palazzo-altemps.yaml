@@ -10,20 +10,39 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: museo-nazionale-romano, role: member, source: https://it.wikipedia.org/wiki/Palazzo_Altemps}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "14XX", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Altemps, note: "Girolamo Riario's palace, designed by Melozzo da Forlì in the 15th century; meant to be done for his wedding in 1477, the works were not finished before 1480, a bound, and no end is given"}
+    - {from: "1511", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Altemps, note: "Cardinal Francesco Soderini's enlargement after he bought it in 1511, by Antonio da Sangallo the Elder and Baldassarre Peruzzi, with the main courtyard; no end is given"}
+    - {from: "1568", until: "", source: https://en.wikipedia.org/wiki/Palazzo_Altemps, note: "Cardinal Altemps, who bought the palace in 1568, had Martino Longhi expand and improve it; Longhi built the belvedere. 1568, the purchase, is a bound"}
+  maker:
+    - {value: Melozzo da Forlì, role: architect, source: https://it.wikipedia.org/wiki/Palazzo_Altemps, note: "designed Girolamo Riario's palace in the 15th century"}
+    - {value: Antonio da Sangallo the Elder, role: architect, source: https://it.wikipedia.org/wiki/Palazzo_Altemps, note: "Cardinal Soderini's enlargement from 1511"}
+    - {value: Baldassarre Peruzzi, role: architect, source: https://it.wikipedia.org/wiki/Palazzo_Altemps, note: "Cardinal Soderini's enlargement from 1511, with the main courtyard"}
+    - {value: Martino Longhi, role: architect, source: https://en.wikipedia.org/wiki/Palazzo_Altemps, note: "expanded the palace for Cardinal Altemps and built the belvedere"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Altemps
   picture: "Roma 2011 08 07 Palazzo Altemps.jpg"
   outline: {osm: relation/537813}
+  website: https://museonazionaleromano.it/palazzo-altemps/
+  address: Piazza di Sant'Apollinare 46, Rome
 kinds:
   archaeology: {type: museum}
 sources:
   - https://it.wikipedia.org/wiki/Palazzo_Altemps
   - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+  - https://en.wikipedia.org/wiki/Palazzo_Altemps
+unmodelled:
+  - fact: "Palazzo Altemps's first building is dated only by bounds: designed in the 15th century and not finished before 1480"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "Martino Longhi's enlargement of Palazzo Altemps is dated only from Cardinal Altemps's purchase of the palace in 1568"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A 15th-century palace on Piazza Sant'Apollinare, a few dozen metres from Piazza Navona, bought in 1568 by
   Cardinal Marco Sittico Altemps; the state's since 1982 and one of the four sites of the Museo Nazionale
   Romano, with the Renaissance collections of antiquities (the Ludovisi throne among them). The Italian page
-  credits its 15th-century design to Melozzo da Forlì, but the palace grew under many owners, so no maker or
-  construction is written. The English page's point for it is Palazzo Massimo's; the Italian page's is used.
+  credits its 15th-century design to Melozzo da Forlì and Soderini's enlargement to Antonio da Sangallo the Elder
+  and Baldassarre Peruzzi. Its building is written as its phases: Riario's palace of the 15th century, not finished before 1480,
+  and Soderini's enlargement from 1511 (Italian page). The English page's point for it is Palazzo Massimo's; the
+  Italian page's is used.
   Wikidata keeps the museum seat as a second item.
   The outline is OpenStreetMap's building relation of the palace; a second way carries only its name.

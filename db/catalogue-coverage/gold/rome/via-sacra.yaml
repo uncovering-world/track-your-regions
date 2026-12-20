@@ -11,9 +11,14 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Via_Sacra
   picture: {rule: "A photograph of the ancient paving of the Via Sacra in the Roman Forum", note: "Wikidata's picture is a street sign, not the road"}
   line: [{osm: way/995618433}, {osm: way/1391027809}]
+  location: {lat: 41.89180, lon: 12.48610}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
 notes: |
   The Forum's main street, from the Capitoline to the Arch of Titus.
+  The location is Wikidata's point. No construction is written: no page read dates its laying out or its paving
+  ("Later it was paved"); the new "Via Sacra" dug in 1536 for Charles V's triumph (Roman Forum page) was a
+  processional route over the ruins, not the ancient street.

@@ -9,10 +9,12 @@ statements:
   location: {lat: 41.85891, lon: 12.50553}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Domitilla"}
-  access: open
+  access: {value: restricted, source: https://en.wikipedia.org/wiki/Catacombs_of_Domitilla, note: "the page: \"The Catacombs are currently open to the public for guided tours\""}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Domitilla
   picture: "Arcosolium (catacombe di Domitilla ).jpg"
   outline: {osm: relation/1865367}
+  visible: something
+  website: http://www.domitilla.info/
 kinds:
   archaeology: {type: site}
 sources:
@@ -26,3 +28,5 @@ notes: |
   built under Pope Damasus, and one of five open to the public; in the care of the Society of the Divine Word
   since January 2009. OpenStreetMap's relation of the Appia Antica regional park, drawn from Rome's open data,
   does not hold the catacomb's point, so no within the park is written.
+  The website is Wikidata's P856, the site of the Society of the Divine Word (SOVERDI), which keeps the
+  catacombs.

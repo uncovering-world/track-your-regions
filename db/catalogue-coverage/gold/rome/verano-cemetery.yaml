@@ -11,6 +11,18 @@ statements:
   maker:
     - {value: Giuseppe Valadier, role: designer}
     - {value: Virginio Vespignani, role: architect}
+    - {value: Agostino Mercandetti, role: architect, source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "directed the works of 1880-1906 with Gioacchino Ersoch"}
+    - {value: Gioacchino Ersoch, role: architect, source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "directed the works of 1880-1906 with Agostino Mercandetti"}
+    - {value: Salvatore Rosa, role: architect, source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "designed the crematorium, the so-called Egyptian Temple, built in 1882-1883"}
+    - {value: Raffaele De Vico, role: architect, source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "designed the war memorial built in 1922-1931"}
+  construction:
+    - {from: "1811", until: "1814", source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "begun under the French to Giuseppe Valadier's design and stopped when papal rule returned in 1814"}
+    - {from: "183X", until: "", source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "works resumed under Gregory XVI in the 1830s and pressed by the cholera of 1837; consecrated in 1835 by the English page"}
+    - {from: "1846", until: "1875", source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "Pius IX's completion by Virginio Vespignani, from his election in 1846, a bound: the church of Santa Maria della Misericordia, consecrated in 1860, and the portico of 1864-1875"}
+    - {from: "1880", until: "1906", source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "the Jewish and non-Catholic sections, the crematorium, the mortuary and the water tank, by Agostino Mercandetti and Gioacchino Ersoch"}
+    - {from: "1922", until: "1931", source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "the war memorial by Raffaele De Vico, its ossuary opened in 1928"}
+    - {from: "1947", until: "1947", source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "the portico rebuilt after the bombing of 19 July 1943"}
+    - {until: "196X", source: https://it.wikipedia.org/wiki/Cimitero_del_Verano, note: "the enlargement went on until the 1960s, when the Flaminio cemetery opened"}
   use: {value: cemetery, from: "1835", source: https://en.wikipedia.org/wiki/Campo_Verano, note: "consecrated in 1835"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Campo_Verano
@@ -21,12 +33,19 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Campo_Verano
   - https://it.wikipedia.org/wiki/Cimitero_del_Verano
+unmodelled:
+  - fact: "Pius IX's completion of the Verano is dated only from his election in 1846"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Rome's monumental municipal cemetery, 83 ha in the quartiere Tiburtino beside San Lorenzo fuori le Mura, outside
   the walls. Planned under Napoleon's Edict of Saint-Cloud, with Giuseppe Valadier's design (Camporese and Stern
   had chosen the site, and Camporese drew a project of his own, by the Italian page); works began in 1811, stopped in
   1814 and resumed under Gregory XVI. Consecrated in 1835; Pius IX had Virginio Vespignani build the church of
   Santa Maria della Misericordia (consecrated 1860) and the monumental entrance. It holds a Jewish section of 1895,
-  a Protestant section and a war memorial; a gallery of tombs from Neoclassicism to Art Nouveau. With works from
-  1811 into the late 19th century, no construction period is written. The basilica of San Lorenzo is a separate
+  a Protestant section and a war memorial; a gallery of tombs from Neoclassicism to Art Nouveau. Its building is
+  written as its phases (Italian page): 1811-1814, the 1830s, Pius IX's from 1846 to 1875, the sections of
+  1880-1906, the war memorial, the portico rebuilt in 1947 and the enlargement to the 1960s. The basilica of San
+  Lorenzo is a separate
   place and the San Lorenzo district lies beside it, not around it.
+  The city cemeteries' page Wikidata names as the website (cimitericapitolini.it) did not answer, so no website
+  is written.

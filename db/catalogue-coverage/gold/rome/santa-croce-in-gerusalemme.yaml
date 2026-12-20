@@ -12,19 +12,32 @@ statements:
   maker:
     - {value: Pietro Passalacqua, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme}
     - {value: Domenico Gregorini, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme}
+    - {value: Florestano Di Fausto, role: architect, source: https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme, note: "built the Chapel of the Relics in 1930, out of the old sacristy (Italian page)"}
+  construction:
+    - {until: "0320~", source: https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme, note: "the great hall of Helena's Sessorian palace turned into a Christian basilica around 320; by tradition consecrated about 325"}
+    - {from: "11XX", until: "11XX", source: https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme, note: "Lucius II's Romanesque remodelling, with a nave, two aisles, the belfry and the porch"}
+    - {from: "15XX", until: "15XX", source: https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme, note: "further modified in the 16th century; the page names no work"}
+    - {from: "1740", until: "1758", source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme, note: "the late Baroque rebuilding by Pietro Passalacqua and Domenico Gregorini for Benedict XIV, with the travertine façade; 1740-1758 is his pontificate, and the page dates the full restoration 1743"}
+    - {from: "1930", until: "1930", source: https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme, note: "the Chapel of the Relics by Florestano Di Fausto"}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme
   picture: "Santa croce di gerusalemme at Night.jpg"
   outline: {osm: way/998191514}
   dedicated_to: [Q380356]
+  website: http://www.santacroceroma.it/
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme
   - https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme
+unmodelled:
+  - fact: "Santa Croce's late Baroque rebuilding is dated by Benedict XIV's pontificate, 1740-1758"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   One of the Seven Pilgrim Churches. By tradition consecrated about 325 to house the relics of the Passion that
   Helena brought from the Holy Land, now in the Chapel of the Relics (1930). It took its late Baroque form under
   Benedict XIV (1740-1758), who gave the work, the travertine façade included, to Pietro Passalacqua and
   Domenico Gregorini. They are its makers; the church itself is far older and its first builders are not named.
+  Its building is written as its phases: Helena's basilica of about 320, Lucius II's Romanesque church, the
+  changes of the 16th century, Benedict XIV's rebuilding of 1740-1758 and the Chapel of the Relics of 1930.

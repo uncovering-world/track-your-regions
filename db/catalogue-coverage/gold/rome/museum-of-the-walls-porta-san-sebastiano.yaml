@@ -13,6 +13,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Museo_delle_Mura
   picture: "PortSSebastian(face externe).jpg"
+  website: https://www.museodellemuraroma.it/
+  address: Via di Porta San Sebastiano 18, Rome
 kinds:
   history-museums: {}
   city-gates-and-walls: {}

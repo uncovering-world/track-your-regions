@@ -16,6 +16,7 @@ statements:
   picture: "Church of Sant'Ignazio di Loyola.jpg"
   outline: {osm: way/23840659}
   dedicated_to: [Q44281]
+  website: https://chiesasantignazio.it/
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -27,3 +28,4 @@ notes: |
   false dome around 1685. Cardinal Ludovisi chose the plans of the Jesuit Orazio Grassi, professor at the Roman
   College; the Italian page adds that the façade is attributed to Alessandro Algardi, an attribution not written
   as maker.
+  The website is where the Jesuits' address Wikidata names (santignazio.gesuiti.it) now leads.

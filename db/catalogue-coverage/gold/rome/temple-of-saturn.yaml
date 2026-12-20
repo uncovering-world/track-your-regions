@@ -8,10 +8,24 @@ statements:
   location: {lat: 41.89243, lon: 12.48411}
   placed_in: Italy > Lazio > Rome
   part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  construction:
+    - {until: "-0497?", source: https://en.wikipedia.org/wiki/Temple_of_Saturn, note: "the first temple, whose dedication is traditionally dated to 497 BC; ancient writers disagreed"}
+    - {from: "-0042", until: "-0042", source: https://en.wikipedia.org/wiki/Temple_of_Saturn, note: "completely reconstructed by Munatius Plancus"}
+    - {from: "0360", until: "", source: https://en.wikipedia.org/wiki/Temple_of_Saturn, note: "the third temple, whose ruins stand, built after a fire in 360; the fire's year is a bound, and no end is given"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Saturn
   picture: "Tempio di Saturno.jpg"
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
+
+  - https://en.wikipedia.org/wiki/Temple_of_Saturn
+unmodelled:
+  - fact: "The present Temple of Saturn was rebuilt after a fire in 360, at a date not known more closely"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+notes: |
+  The present ruins, eight columns of the porch, are the third temple, rebuilt after a fire in 360; the first is
+  traditionally dated to 497 BC and Munatius Plancus rebuilt it in 42 BC. Its building is written as its phases:
+  the first temple, Plancus's of 42 BC and the third, after the fire of 360, which the page dates no closer.

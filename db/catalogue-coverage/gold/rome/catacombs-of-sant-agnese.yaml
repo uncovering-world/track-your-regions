@@ -11,12 +11,15 @@ statements:
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Sant'Agnese"}
   wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Saint_Agnes
   picture: "CatacombeSAflm.jpg"
+  visible: something
+  website: https://www.santagnese.org/
 kinds:
   archaeology: {type: site}
 sources:
   - https://it.wikipedia.org/wiki/Catacomba_di_Sant%27Agnese
   - https://en.wikipedia.org/wiki/Catacombs_of_Saint_Agnes
   - https://en.wikipedia.org/wiki/Catacombs_of_Rome
+  - https://www.santagnese.org/
 notes: |
   The catacomb at the second mile of the Via Nomentana, inside the monumental complex of Sant'Agnese fuori le mura
   in the Quartiere Trieste, named after the virgin martyr Agnes, the only martyr the ancient records place here,
@@ -24,3 +27,4 @@ notes: |
   basilica have no gold file, so no relation is written; whether the catacomb is reached only through the
   basilica, and how it is visited, is not stated on a page read, so neither a part_of the basilica nor access is
   written.
+  The website is that of the monumental complex of Sant'Agnese fuori le mura, which holds the catacomb.

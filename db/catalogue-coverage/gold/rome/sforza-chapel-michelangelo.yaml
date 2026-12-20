@@ -13,6 +13,7 @@ statements:
     - {value: Tiberio Calcagni, role: architect}
     - {value: Giacomo della Porta, role: architect}
   access: open
+  website: https://www.basilicasantamariamaggiore.va/it/basilica/storia-e-arte/cappelle/sforza.html
 kinds:
   places-of-worship: {type: chapel}
 sources:
@@ -26,3 +27,4 @@ notes: |
   no location.
   No dedicated_to is written: the basilica's page describes the chapel as the Sforza cardinals' mausoleum and
   names no dedication.
+  The website is the basilica's page of the chapel.

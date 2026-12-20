@@ -12,6 +12,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Casal_Rotondo
   picture: "Appia antica 2-7-05 046.jpg"
   outline: {osm: way/165337739}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:

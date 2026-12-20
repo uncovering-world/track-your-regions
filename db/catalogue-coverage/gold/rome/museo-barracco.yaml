@@ -12,6 +12,9 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Museo_di_Scultura_Antica_Giovanni_Barracco
   picture: "Palazzetto Le Roy Rome.jpg"
+  website: https://www.museobarracco.it/
+  address: Corso Vittorio Emanuele II 166/A, Rome
+  use: {value: museum, from: "1948", source: https://en.wikipedia.org/wiki/Museo_di_Scultura_Antica_Giovanni_Barracco, note: "the collection has been housed in the Palazzetto Le Roy since 1948"}
 kinds:
   art-museums: {}
 sources:
