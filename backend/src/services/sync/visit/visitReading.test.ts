@@ -25,6 +25,13 @@ describe("Jev's reading of what a visitor finds (#1768)", () => {
     });
   });
 
+  it('reads a tunnel a traveller rides through as a visit, as a bridge crossed, and only a tunnel nobody passes as nothing (#3166)', () => {
+    const { criteria } = visitQuestion(LUPANAR, null);
+    expect(criteria.visit).toMatch(/bridge or tunnel a traveller crosses or\s+rides through/);
+    expect(criteria.nothing).toMatch(/a tunnel no traveller rides or walks through/);
+    expect(criteria.nothing).not.toMatch(/seen only from inside/);
+  });
+
   it('tells a place that stood and was taken down from one that was never a sight (#3085)', () => {
     const { criteria } = visitQuestion(LUPANAR, null);
 
