@@ -8,13 +8,15 @@
  * before, which the card says under the dates line (#3044). An institution's
  * founding opens the dates line, "Founded in 1830." (#3105). Its ruins are a
  * condition it stood in (#3135, ADR-0267): "In ruins since 22 November 1943."
- * Its uses carry what it was used as (#3133): "A museum from 1935 to 2020."
+ * Its uses carry what it was used as (#3133): "A mosque since 2020." A place
+ * of worship not in worship is a condition too (#3254, ADR-0274): "Not in
+ * worship 1935–2020."
  */
 
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { stoodPeriodSql } from '../../db/readerPredicates.js';
 import type { PlaceTime } from '../../api/responses/experiences.js';
-import { PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED } from '@tyr/shared/lifetime';
+import { PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_SITED } from '@tyr/shared/lifetime';
 
 /** One period as `json`, over the `place_periods` alias `p`: its ends to their precision, and how it ended. */
 function periodJsonSql(p: string): string {
@@ -26,7 +28,7 @@ function periodJsonSql(p: string): string {
 
 /**
  * The place's time as one `json` value: its own standing periods (`stood`), its
- * uses (`used`), its ruins (`ruined`), and per kind it is offered in, the periods its standing in
+ * uses (`used`), its ruins (`ruined`), its spans not in worship (`secular`), and per kind it is offered in, the periods its standing in
  * that kind holds (`kinds`), each list in time order. `place` is the
  * `experiences` alias.
  */
@@ -42,7 +44,7 @@ export function placeTimeSql(place = 'e'): string {
              -- A past position always holds its point (place_periods_sited_holds_a_point).
              FROM place_periods sp WHERE sp.experience_id = ${place}.id AND sp.kind_id IS NULL AND sp.says = '${PLACE_SITED}'),
              '[]'::json),
-      -- What it was used as (#3133): each use's type or span not in worship and its class, beside its days.
+      -- What it was used as (#3133): each use's type and its class, beside its days.
       'used', COALESCE((SELECT json_agg((${periodJsonSql('up')})::jsonb || jsonb_build_object('what', up.what, 'useClass', up.use_class)
                                         ORDER BY up.ordinal)
              FROM place_periods up WHERE up.experience_id = ${place}.id AND up.kind_id IS NULL AND up.says = 'used'), '[]'::json),
@@ -51,6 +53,8 @@ export function placeTimeSql(place = 'e'): string {
                    WHERE fp.experience_id = ${place}.id AND fp.kind_id IS NULL AND fp.says = '${PLACE_FOUNDED}'),
       -- When it stood in ruins (#3135): the Church of Our Lady in Dresden, 1945 until 2005.
       'ruined', ${own(`tp.says = '${PLACE_RUINED}'`)},
+      -- When a place of worship was not in worship (#3254): Hagia Sophia, 1935 until 2020.
+      'secular', ${own(`tp.says = '${PLACE_SECULAR}'`)},
       'kinds', COALESCE((SELECT json_agg(json_build_object('kind_id', tm.kind_id, 'periods', kinds.periods)
                                          ORDER BY tk.display_priority, tm.kind_id)
                   FROM ${MEMBERSHIPS} tm
@@ -84,6 +88,7 @@ export function placeTimeOf(time: PlaceTime | null): PlaceTime {
     used: (time?.used ?? []).map((use: StoredUse) => ({ ...periodOf(use), what: use.what ?? null, useClass: use.useClass ?? null })),
     founded: time?.founded ? periodOf({ from: time.founded, ended: false, until: null, ending: null }).from : null,
     ruined: (time?.ruined ?? []).map(periodOf),
+    secular: (time?.secular ?? []).map(periodOf),
     kinds: (time?.kinds ?? []).map(kind => ({ kind_id: kind.kind_id, periods: kind.periods.map(periodOf) })),
   };
 }

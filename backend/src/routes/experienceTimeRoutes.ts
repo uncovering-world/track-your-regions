@@ -3,24 +3,27 @@
  * page (#2649, ADR-0217), mounted at /api/experiences with the curation
  * routes (ADR-0071): whether it still stands, a list of its dates a run held
  * back, a closure or a season OpenStreetMap proposes, the closures and
- * seasons a curator confirmed, the sites the place stood at before (#2893), and when it stood in ruins (#3135). Every write is
+ * seasons a curator confirmed, the sites the place stood at before (#2893), and its conditions: when it stood in ruins
+ * (#3135) and when, a place of worship, it was not in worship (#3254). Every write is
  * limited as the curator's other writes are.
  */
 
 import { defineRoute } from '../api/route.js';
 import { ExperienceStandingResult } from '../api/responses/curation.js';
-import { ClosuresChanged, PlaceClosuresAndSeasons, PlacePastPositions, PlaceRuins, PlaceStanding } from '../api/responses/periods.js';
+import { ClosuresChanged, PlaceClosuresAndSeasons, PlaceCondition, PlacePastPositions, PlaceStanding } from '../api/responses/periods.js';
 import { HeldPeriodAnswered, TimeProposalAnswered } from '../api/responses/reviewQueue.js';
 import { getExperienceStanding, setExperienceStanding } from '../controllers/experience/standingController.js';
 import { answerHeldPeriod } from '../controllers/experience/heldPeriods.js';
 import { answerTimeProposalRoute } from '../controllers/experience/timeProposals.js';
 import { changePlaceClosure, changePlaceSeason, getPlaceClosures } from '../controllers/experience/closuresController.js';
 import { changePlacePastPosition, getPlacePastPositions } from '../controllers/experience/pastPositionsController.js';
-import { changePlaceRuin, getPlaceRuins } from '../controllers/experience/ruinsController.js';
+import {
+  changePlaceNotInWorship, changePlaceRuin, getPlaceNotInWorship, getPlaceRuins,
+} from '../controllers/experience/conditionsController.js';
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
 import {
-  closureChangeBodySchema, heldPeriodAnswerBodySchema, idParamSchema, pastPositionChangeBodySchema, placeStandingBodySchema,
-  ruinChangeBodySchema, seasonChangeBodySchema, timeProposalAnswerBodySchema,
+  closureChangeBodySchema, heldPeriodAnswerBodySchema, idParamSchema, notInWorshipChangeBodySchema, pastPositionChangeBodySchema,
+  placeStandingBodySchema, ruinChangeBodySchema, seasonChangeBodySchema, timeProposalAnswerBodySchema,
 } from '../types/index.js';
 
 export const experienceTimeRoutes = [
@@ -97,7 +100,7 @@ export const experienceTimeRoutes = [
     method: 'get', path: '/:id/ruins', access: 'curator', cache: 'no-store',
     summary: 'When a place stood in ruins, and whose word each ruin is, for the curate dialog',
     params: idParamSchema,
-    response: PlaceRuins,
+    response: PlaceCondition,
     handler: getPlaceRuins,
   }),
   defineRoute({
@@ -107,5 +110,20 @@ export const experienceTimeRoutes = [
     body: ruinChangeBodySchema,
     response: ClosuresChanged,
     handler: changePlaceRuin,
+  }),
+  defineRoute({
+    method: 'get', path: '/:id/not-in-worship', access: 'curator', cache: 'no-store',
+    summary: 'When a place of worship was not in worship, and whose word each span is, for the curate dialog',
+    params: idParamSchema,
+    response: PlaceCondition,
+    handler: getPlaceNotInWorship,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/not-in-worship', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Say a place of worship was not in worship, date or end such a span, or take one off',
+    params: idParamSchema,
+    body: notInWorshipChangeBodySchema,
+    response: ClosuresChanged,
+    handler: changePlaceNotInWorship,
   }),
 ];

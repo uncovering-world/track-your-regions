@@ -45,7 +45,7 @@ ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reaso
     CHECK (reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone',
                            'source-text', 'missing-from-rule', 'never-gone', 'rebuilt', 'source-page', 'place-history',
                            'own-website', 'official-notice', 'reopened', 'never-closed', 'no-longer-seasonal',
-                           'never-seasonal', 'same-spot', 'never-there', 'never-ruined', 'other'));
+                           'never-seasonal', 'same-spot', 'never-there', 'never-ruined', 'services-held', 'other'));
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_reason_text_reason_code_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_text_reason_code_check
     CHECK (reason_text IS NULL OR reason_code IS NOT NULL);
