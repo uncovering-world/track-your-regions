@@ -4441,31 +4441,37 @@ The writer stores it as it stores `sitelinks_count`, a measurement outside any c
 (`treasures.wikipedia_url`); a run that did not ask keeps what the row holds. A test world answers
 the articles read with the articles it knows (`isWikipediaArticlesQuery`).
 
-**Every edition of those articles is kept for readers** (#2209). A place's link is one English
-article and a work's the one its run chose (#2717), while the item behind it is written about in
-about 27 Wikipedia editions. Those
+**Every edition of those articles is kept for readers** (#2209). A place, a part or a work links
+one article, English where its item has one and a work's the one its run chose (#2717), while the
+item behind it is written about in about 27 Wikipedia editions. Those
 are in the subset's `wikidata_sitelinks`, which no reader route reads (ADR-0124), so the end of every
 real run copies them into the serving table `wikipedia_editions` (`item`, `wiki`, `title`, keyed on
 the item and the edition, indexed by edition and title): `refreshWikipediaEditions`
 (`services/sync/wikipediaEditions.ts`, called by `orchestrateSync` after the visit questions)
 gathers every article a place, a part or a work links
-(`metadata.wikipediaUrl` on `experiences`, English, and `treasures.wikipedia_url`, in any edition),
-decodes each title and its edition (`articleOf`, `wikiOfHost`), finds the item whose sitelink of
+(`metadata.wikipediaUrl` on `experiences` and `treasures.wikipedia_url`, each in whichever edition
+it is stored, #1964), reads each one's edition and title off its address (`articleEdition`,
+`@tyr/shared/wikipedia`), finds the item whose sitelink of
 that edition it is, and writes every Wikipedia sitelink of that item (`NOT_WIKIPEDIA` left out, as the
 editions count leaves it out), replacing the table whole in one transaction. The item is found by
 the article the catalogue shows, never by the id a source knows the place by, so the languages a
 reader switches among are always those of the article a curator or a rule chose (#1963, #1964,
-ADR-0094). Beside them it keeps the editions of the item each kind knows a place by
-(`source_records.external_id` of a membership in a kind), so the admission card lists a place's
-languages even where it links no English article (#2179: 13 % of the pending arrivals on dev on
-2026-12-02); a reader's link is found by its own title, so these add no language a reader switches
-among. A failure is logged and leaves the table as the last run left it; a dry run writes
+ADR-0094). Beside them it keeps the editions of the items a place is known by, whatever article it
+links: the item each kind knows a place by (`source_records.external_id` of a membership in a
+kind), so the admission card lists a place's languages even where it links no English article
+(#2179: 13 % of the pending arrivals on dev on 2026-12-02), and the items a World Heritage site's
+record and a part's record resolve to (`source_records.wikidata_items`), so the editions of a site
+or a part with no English article are read by its item (#1964): Ephesus's site item (Q64699469)
+links one article, in Turkish. On dev on 2026-12-21 those records name 5,851 items, 1,159 of them
+with a Wikipedia article and not held before, 1,108 of those with no English one. A reader's link
+is found by its own title, so these add no language a reader switches among. A failure is logged and leaves the table as the last run left it; a dry run writes
 nothing; a subset holding no `enwiki` sitelink leaves it as it is. On dev on 2026-11-02: 6,573
 items, 163,843 editions, 5,124 of them Russian; the read takes about 4 s.
 
 **A reader's link opens the first of their languages the item is written in.**
 `GET /api/experiences/wikipedia-editions?articles=…&languages=ru,de` (`wikipediaEditionsController.ts`)
-answers, for each article, English or in another edition, the same item's article in the first
+answers, for each article, English or in another edition (read off its address by `articleEdition`),
+the same item's article in the first
 of the languages ahead of English that the item has (`wikiOfLanguage`: `nb` is the `no` edition and `be-tarask` is
 `be_x_old`; `editionUrl` builds the address), and leaves out an article with none, so its English
 link stands as it is. A reader's languages are their own list (`users.reading_languages`, set on the
