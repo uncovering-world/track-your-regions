@@ -1207,6 +1207,7 @@ export interface PlacePeriodsRow {
   updated_at: Date;
   proposal_id: number | null;
   location: string | null;
+  use_class: string | null;
 }
 
 /** The table `place_seasons`. */
@@ -1393,6 +1394,7 @@ export interface RecordPeriodsRow {
   until_last: number | null;
   read_at: Date;
   location: string | null;
+  use_class: string | null;
 }
 
 /** The table `record_rule_reads`. */
