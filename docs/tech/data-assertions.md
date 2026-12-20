@@ -81,6 +81,7 @@ accepted debt, and a fresh checkout of the code inherits none.
 | places | A World Heritage site OpenStreetMap only groups, with no outline | watch |
 | regions | An object offered to readers that no region holds | invariant |
 | regions | A place whose outline lies away from its point | invariant |
+| regions | A place whose line lies away from its point | watch |
 | regions | A place whose regions no longer match where it lies | invariant |
 | regions | A region framed as the whole world while its geometry is not | invariant |
 | regions | A region whose anchor point is more than 500 km from its own geometry | watch |
@@ -254,6 +255,35 @@ its item: the Pergamon Altar's Archaeology outline was the ancient city's in
 Izmir, Trelleborg's the Swedish town's. It places nothing, but it is drawn
 around a place it is not while it is the one shown. 100 on the development
 catalogue on 2026-11-15, before the outlines moved onto their records.
+
+`line-away-from-its-place` (`outlineAssertions.ts`) is its sibling for lines,
+and a number to watch. It lists every source's line of a place, shown or not,
+that lies more than 1 km from the place's point (`LINE_AWAY_AT`), or more than
+100 m (`SHORT_LINE_AWAY_AT`) and farther than the line spans end to end. The
+point is the one the outline check measures from: the place's coordinate, else
+its reference point. It is never the pin, which stands on the place's own line.
+The distance is to the nearest piece of the whole line, on the spheroid. The
+Moscow Ring Road's point is 1 m from the road and 14.9 km from its centre. The
+Lake Pontchartrain Causeway's is 16 m from the deck and 20 km from its nearer
+end. Neither is listed. The span names a short piece below 1 km: Bolshaya
+Pokrovskaya Street's 123 m of street lies 774 m from its point, where the rest
+of the street is missing from the source. A line spanning 1 km or more is named
+only past 1 km. A place with no point is not measured.
+
+A line within 5 km still stands for its place (`line_reaches_place()`, ADR-0218
+decision 6), and the check moves nothing. Each row is a look at which of the two
+is wrong: the point, or the line, which may be another object or only a piece
+of the place. Pons Sublicius's line is the modern bridge, 639 m from the
+ancient one. Measured on the development catalogue on 2026-12-20 (#3163):
+
+| Lines | Over 100 m | Over 500 m | Over 1 km | Over 2 km | 99th percentile | Listed |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1,790 | 80 | 23 | 7 | 3 | 628 m | 19 |
+
+The seven over 1 km are Puclaro Dam, the Channel Tunnel, Vushtrri Stone Bridge,
+Morbe Dam, Gangapur Dam, the Venetian Causeway and Idukki Dam. The twelve below
+are each shorter than their distance, from Ipo Dam's 203 m line 905 m away to
+Cedar Covered Bridge's 38 m line 122 m away. The statement takes under a second.
 
 `outline-over-the-inscribed-area` (`outlineAssertions.ts`) lists every
 source's outline of a World Heritage site, shown or not, that covers more than
