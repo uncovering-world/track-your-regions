@@ -17,11 +17,11 @@
  * - **No remains told**: an empty view, which takes off through the gate a
  *   ruin the source wrote; where only the map could tell and no layer was
  *   read, no view, and the place's ruins stay as they are.
- * - **A ruin the place's standing cannot hold** (`ruinsFault`) is not
+ * - **A ruin the place's standing cannot hold** (`conditionsFault`) is not
  *   reported: it lies within one of the periods the place stood, or none.
  */
 
-import { comparePlaceDates, PLACE_RUINED, ruinsFault, type CalendarDay } from '@tyr/shared/lifetime';
+import { comparePlaceDates, PLACE_RUINED, conditionsFault, type CalendarDay } from '@tyr/shared/lifetime';
 import type { SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
 import type { LifetimeView } from '../lifetimeWrites.js';
 import type { StandingFacts } from '../subset/standing.js';
@@ -64,6 +64,6 @@ export function withRuins(view: LifetimeView, read: RemainsRead, today: Calendar
   const ruin: SourcedPeriod = {
     from: read.classStart ?? read.endStated, ended: false, until: null, ending: null, what: null,
   };
-  if (ruinsFault([ruin], view.place.stood ?? [], today)) return view;
+  if (conditionsFault(PLACE_RUINED, [ruin], view.place.stood ?? [], today)) return view;
   return { ...view, place: { ...view.place, [PLACE_RUINED]: [ruin] } };
 }

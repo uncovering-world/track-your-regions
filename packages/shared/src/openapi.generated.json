@@ -34354,7 +34354,8 @@
               "held",
               "sited",
               "founded",
-              "ruined"
+              "ruined",
+              "secular"
             ],
             "description": "What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893)."
           },
@@ -34435,7 +34436,8 @@
               "held",
               "sited",
               "founded",
-              "ruined"
+              "ruined",
+              "secular"
             ]
           },
           "answer": {

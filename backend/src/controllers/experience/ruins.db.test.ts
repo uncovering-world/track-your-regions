@@ -1,8 +1,9 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { PLACE_RUINED } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
-import { ruinsOf, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { conditionsOf, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { Refusal } from '../../middleware/errorHandler.js';
 import { changePlaceRuin } from './ruinsController.js';
 
@@ -27,7 +28,7 @@ const add = (from: number, until: number | null) => changePlaceRuin({
   params: { id: PLACE }, caller: caller(),
   body: { act: 'add', from: day(from), until: until === null ? null : day(until), reasonCode: 'place-history' },
 });
-const ids = async () => (await ruinsOf(pool, PLACE)).map((one) => one.id);
+const ids = async () => (await conditionsOf(pool, PLACE, PLACE_RUINED)).map((one) => one.id);
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = $1', [PLACE]);
@@ -70,7 +71,7 @@ describe('the Ruins row of the Kaiser-Wilhelm-Gedächtniskirche', () => {
 
   it('adds an open ruin as the curator\'s, and names it in the place\'s history', async () => {
     await add(1943, null);
-    expect(await ruinsOf(pool, PLACE)).toMatchObject([{ sourceId: CURATOR_SOURCE_ID, period: { from: { year: 1943 }, ended: false } }]);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([{ sourceId: CURATOR_SOURCE_ID, period: { from: { year: 1943 }, ended: false } }]);
     const { rows } = await pool.query<{ details: Record<string, unknown> }>(
       `SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'ruin_changed'`, [PLACE],
     );
@@ -83,10 +84,10 @@ describe('the Ruins row of the Kaiser-Wilhelm-Gedächtniskirche', () => {
     await add(1943, null);
     await expect(add(1950, 1960)).rejects.toSatisfy(refusedWith(
       'A ruin that has not ended would come before another. End the earlier ruin first, or choose other dates'));
-    expect(await ruinsOf(pool, PLACE)).toHaveLength(1);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toHaveLength(1);
     // A curator who swaps the two years is told so, not that the dates overlap.
     await expect(add(1930, 1920)).rejects.toSatisfy(refusedWith('That ruin ends before it starts. Choose other dates'));
-    expect(await ruinsOf(pool, PLACE)).toHaveLength(1);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toHaveLength(1);
   });
 
   it('never hands a changed ruin\'s id to another, so a stale word is refused', async () => {
@@ -99,6 +100,6 @@ describe('the Ruins row of the Kaiser-Wilhelm-Gedächtniskirche', () => {
     await expect(changePlaceRuin({
       params: { id: PLACE }, caller: caller(), body: { act: 'remove', ruinId: first, reasonCode: 'never-ruined' },
     })).rejects.toSatisfy((error) => error instanceof Refusal && error.statusCode === 409);
-    expect(await ruinsOf(pool, PLACE)).toMatchObject([{ period: { from: { year: 1943, month: 11, day: 22 } } }]);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([{ period: { from: { year: 1943, month: 11, day: 22 } } }]);
   });
 });

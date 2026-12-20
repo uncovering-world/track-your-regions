@@ -333,11 +333,13 @@ export function statedAfter(a: PlaceDate, b: PlaceDate): boolean {
  * closed, an event was held there, it stood at a site it has since left
  * (`sited`, a past position, #2893): the Arch of Neutrality stood in the
  * centre of Ashgabat from 1998 until 2010 and was set up again 7 km south;
- * or the institution it is was founded (`founded`, #3105). Last, it stood in
- * ruins (`ruined`, #3135, ADR-0267): the Church of Our Lady in Dresden from
- * 1945 until it was rebuilt in 2005.
+ * or the institution it is was founded (`founded`, #3105). Last, the place's
+ * conditions (`PLACE_CONDITIONS`): it stood in ruins (`ruined`, #3135,
+ * ADR-0267), the Church of Our Lady in Dresden from 1945 until it was rebuilt
+ * in 2005; and a place of worship was not in worship (`secular`, #3254,
+ * ADR-0274), Hagia Sophia from 1935 until 2020.
  */
-export const PERIOD_SAYS = ['stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined'] as const;
+export const PERIOD_SAYS = ['stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined', 'secular'] as const;
 export type PeriodSays = (typeof PERIOD_SAYS)[number];
 
 /** The one thing a place is gone by: it has periods that say it stood, and none is open. */
@@ -379,9 +381,30 @@ export const PLACE_FOUNDED: PeriodSays = 'founded';
  * is a trip while the place stood: the Kaiser-Wilhelm-Gedächtniskirche in
  * Berlin is in ruins since 1943, and the Church of Our Lady in Dresden was in
  * ruins from 1945 until 2005. A ruin names no kind, starts and ends no role,
- * and lies within the time the place stood (`ruinsFault`).
+ * and lies within the time the place stood (`conditionsFault`).
  */
-export const PLACE_RUINED: PeriodSays = 'ruined';
+export const PLACE_RUINED = 'ruined' as const satisfies PeriodSays;
+
+/**
+ * A place of worship not in worship (#3254, ADR-0274): a condition of the
+ * place, from one date until another, which starts and ends no role and
+ * changes no type. Hagia Sophia is a mosque that was not in worship from 1935
+ * until 2020; the Tykocin synagogue has not been in worship since 1941. It
+ * names no kind, lies within the time the place stood, and, unlike a ruin,
+ * closes no gap in it (`conditionsFault`).
+ */
+export const PLACE_SECULAR = 'secular' as const satisfies PeriodSays;
+
+/**
+ * A place's conditions (ADR-0267, ADR-0274): periods that say how the place
+ * stood, never whether it did. One rule holds each list (`conditionsFault`),
+ * and one writer writes it (`writeConditions`).
+ */
+export const PLACE_CONDITIONS = [PLACE_RUINED, PLACE_SECULAR] as const;
+export type PlaceCondition = (typeof PLACE_CONDITIONS)[number];
+
+/** Whether a period says a condition of the place (`PLACE_CONDITIONS`). */
+export const isCondition = (says: PeriodSays): says is PlaceCondition => (PLACE_CONDITIONS as readonly PeriodSays[]).includes(says);
 
 /**
  * What a run reports of a place: the periods in which it stood, the end of a
@@ -504,8 +527,9 @@ function periodFault(period: PlacePeriod, says: PeriodSays, today: CalendarDay):
  * - Past positions are a set, in whatever order they are given
  *   (`positionsFault`).
  * - A founding is one period, open, from a known date (`PLACE_FOUNDED`).
- * - Ruins do not overlap either, and never lie ahead (`ruinsFault` adds that
- *   each lies within the time the place stood).
+ * - A condition's periods, a ruin's or a span not in worship, do not overlap
+ *   either, and never lie ahead (`conditionsFault` adds that each lies within
+ *   the time the place stood).
  */
 export function periodsFault(says: PeriodSays, periods: readonly PlacePeriod[], today: CalendarDay): string | null {
   // Past positions are a set whose verdict no order decides; the order they are held in is `positionOrder`'s.
@@ -525,7 +549,7 @@ export function periodsFault(says: PeriodSays, periods: readonly PlacePeriod[], 
 function followerFault(says: PeriodSays, period: PlacePeriod, next: PlacePeriod | undefined): string | null {
   if (!next) return null;
   if (period.from && next.from && statedAfter(period.from, next.from)) return 'the periods are not in time order';
-  if (says !== PLACE_STOOD && says !== PLACE_RUINED) return null;
+  if (says !== PLACE_STOOD && !isCondition(says)) return null;
   if (!period.ended) return 'a period that has not ended is followed by another';
   return period.until && next.from && statedAfter(period.until, next.from) ? 'two periods overlap' : null;
 }
@@ -545,27 +569,31 @@ function withinStanding(period: PlacePeriod, stood: PlacePeriod): boolean {
 }
 
 /**
- * What is wrong with a place's ruins (#3135, ADR-0267), given its standing
- * periods that name no kind, or null. Every writer of a ruin and the curator's
+ * What is wrong with one of a place's conditions (#3135, #3254, ADR-0267,
+ * ADR-0274), its ruins or its spans not in worship, given its standing periods
+ * that name no kind, or null. Every writer of a condition and the curator's
  * form ask this, so both sides refuse the same list:
  *
  * - the list is one `periodsFault` holds: in time order, none overlapping,
  *   none ending or beginning ahead;
  * - each lies within one of the place's standing periods, where it has any,
- *   and one that is still open within one that is open too: a ruin stands, so
- *   the Church of Our Lady could not be in ruins from 1945 while the place is
- *   held as gone from 1945 until 2005. `bridgedStanding` closes that gap first.
+ *   and one that is still open within one that is open too: the Church of Our
+ *   Lady could not be in ruins from 1945 while the place is held as gone from
+ *   1945 until 2005. For a ruin, `bridgedStanding` closes that gap first; a
+ *   span not in worship closes none.
  */
-export function ruinsFault(ruins: readonly PlacePeriod[], stood: readonly PlacePeriod[], today: CalendarDay): string | null {
-  const fault = periodsFault(PLACE_RUINED, ruins, today);
+export function conditionsFault(
+  says: PlaceCondition, periods: readonly PlacePeriod[], stood: readonly PlacePeriod[], today: CalendarDay,
+): string | null {
+  const fault = periodsFault(says, periods, today);
   if (fault || stood.length === 0) return fault;
-  const within = (ruin: PlacePeriod) => stood.some((period) => withinStanding(ruin, period) && (ruin.ended || !period.ended));
-  return ruins.every(within) ? null : 'it lies outside the time the place stood';
+  const within = (one: PlacePeriod) => stood.some((period) => withinStanding(one, period) && (one.ended || !period.ended));
+  return periods.every(within) ? null : 'it lies outside the time the place stood';
 }
 
-/** The order a place's ruins are held in: the one whose start is not known first, then by the first day each may have begun. */
-export function ruinOrder(a: PlacePeriod, b: PlacePeriod): number {
-  const first = (ruin: PlacePeriod) => (ruin.from ? periodOf(ruin.from).first : -Infinity);
+/** The order a place's condition is held in: the period whose start is not known first, then by the first day each may have begun. */
+export function conditionOrder(a: PlacePeriod, b: PlacePeriod): number {
+  const first = (one: PlacePeriod) => (one.from ? periodOf(one.from).first : -Infinity);
   return Math.sign(first(a) - first(b)) || 0;
 }
 

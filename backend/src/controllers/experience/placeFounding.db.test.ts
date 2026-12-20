@@ -1,7 +1,8 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { PLACE_RUINED } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { setPlaceStanding, writeRuins, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { setPlaceStanding, writeConditions, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { writeLifetime } from '../../services/sync/lifetimeWrites.js';
 import { answerFoundingUnderLock } from './placeFounding.js';
@@ -148,7 +149,7 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
     await inTransaction(async (client) => {
       const locked = await lockExperience(client, GALLERY);
       const ruin: SourcedPeriod = { from: year(1850), ended: true, until: year(1900), ending: null, what: null };
-      expect(await writeRuins(client, locked!.lock, [ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })).toEqual({ bridged: false });
+      expect(await writeConditions(client, locked!.lock, PLACE_RUINED, [ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })).toEqual({ bridged: false });
     });
     await answerFoundingUnderLock(GALLERY, userId, null, {
       founded: { year: 1930, month: null, day: null }, reasonCode: 'place-history', expected: { founded: shown(1830) },

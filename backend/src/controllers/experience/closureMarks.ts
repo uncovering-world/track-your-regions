@@ -74,7 +74,7 @@ export const CLOSURE_MARKS_SQL = `
 
 /**
  * The ruins in force of these places. A place's ruins never overlap
- * (`ruinsFault`), so at most one is in force on a day.
+ * (`conditionsFault`), so at most one is in force on a day.
  */
 export const RUIN_MARKS_SQL = `
   SELECT r.experience_id, r.from_year, r.from_month, r.from_day, r.from_span, r.from_circa

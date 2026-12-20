@@ -34,10 +34,12 @@
  * one: each keeps who decided it, its reason from `CLOSURE_REASONS` and the
  * proposal it came from (`proposal_id`), and no run writes one.
  *
- * A place's ruins are written whole on a curator's word (`writeRuins`, #3135,
- * ADR-0267): a condition of the place, never an end of it, held to lie within
- * the time the place stood. A dated ruin that spans a gap in the place's
- * standing closes it, since a ruin stands: the Church of Our Lady in Dresden.
+ * A place's conditions, its ruins (#3135, ADR-0267) and its spans not in
+ * worship (#3254, ADR-0274), are written whole, one condition at a time
+ * (`writeConditions`): a condition of the place, never an end of it, held to
+ * lie within the time the place stood. A dated ruin that spans a gap in the
+ * place's standing closes it, since a ruin stands: the Church of Our Lady in
+ * Dresden. A span not in worship closes none.
  *
  * A curator's list is a decided one: it carries `decided_at` beside
  * `decided_by`, as the schema requires of every row of the Curators source.
@@ -59,8 +61,9 @@
 
 import type { PoolClient } from 'pg';
 import {
-  bridgedStanding, CLOSURE_REASONS, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, positionOrder,
-  positionsFault, ruinOrder, ruinsFault, samePlaceDate, standsBy, type CalendarDay, type PeriodSays, type PlaceDate, type PlaceEnding,
+  bridgedStanding, CLOSURE_REASONS, conditionOrder, conditionsFault, isCondition, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_CONDITIONS,
+  PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, positionOrder, positionsFault, samePlaceDate, standsBy, type CalendarDay, type PeriodSays,
+  type PlaceCondition, type PlaceDate, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { updateExperienceColumns, type LockedExperience } from './experienceWriter.js';
 import { withClaimSql } from './claims.js';
@@ -247,7 +250,7 @@ export async function writePlacePeriods(
     throw new RangeError(`placePeriodsWriter: only a standing period or a closure holds for one kind, not one a place ${says}`);
   }
   if (says === PLACE_SITED) throw new RangeError('placePeriodsWriter: a past position is written by writePastPositions');
-  if (says === PLACE_RUINED) throw new RangeError('placePeriodsWriter: a ruin is written by writeRuins');
+  if (isCondition(says)) throw new RangeError(`placePeriodsWriter: a place's condition (${says}) is written by writeConditions`);
   await writeList(client, lock, says, periods, by, kindId);
 }
 
@@ -288,32 +291,44 @@ function strandedPosition(
 }
 
 /**
- * The ruin a standing list would leave outside the time the place stood
- * (#3135), or null: Urakami Cathedral, in ruins since 1945, marked gone in
- * 1958 while its ruin is still open. Ruins at fault among themselves are their
- * own list's to settle, never a standing change's.
+ * The period of a condition a standing list would leave outside the time the
+ * place stood (#3135, #3254), or null: Urakami Cathedral, in ruins since 1945,
+ * marked gone in 1958 while its ruin is still open. Periods at fault among
+ * themselves are their own list's to settle, never a standing change's.
  */
-function strandedRuin(ruins: readonly SourcedPeriod[], stood: readonly SourcedPeriod[], today: CalendarDay): SourcedPeriod | null {
-  if (ruins.length === 0 || ruinsFault(ruins, [], today)) return null;
-  return ruins.find((ruin) => ruinsFault([ruin], stood, today) !== null) ?? null;
+function strandedCondition(
+  says: PlaceCondition, periods: readonly SourcedPeriod[], stood: readonly SourcedPeriod[], today: CalendarDay,
+): SourcedPeriod | null {
+  if (periods.length === 0 || conditionsFault(says, periods, [], today)) return null;
+  return periods.find((one) => conditionsFault(says, [one], stood, today) !== null) ?? null;
 }
 
+/** A period a standing list would strand, with what it says: an earlier site, or one of the place's conditions. */
+export type StrandedPeriod = SourcedPeriod & { says: typeof PLACE_SITED | PlaceCondition };
+
 /**
- * The earlier site or the ruin a standing list would leave outside the time
- * the place stood, or null: what holds a run's standing back for a curator,
- * and what a curator's change of the standing is refused for (`strandedWords`).
+ * The earlier site or the period of a condition a standing list would leave
+ * outside the time the place stood, or null: what holds a run's standing back
+ * for a curator, and what a curator's change of the standing is refused for
+ * (`strandedWords`).
  */
 export function strandedPeriod(
   held: Partial<Record<PeriodSays, HeldPeriods>>, stood: readonly SourcedPeriod[], today: CalendarDay,
-): SourcedPeriod | null {
-  return strandedPosition(held[PLACE_SITED]?.periods ?? [], stood, today) ?? strandedRuin(held[PLACE_RUINED]?.periods ?? [], stood, today);
+): StrandedPeriod | null {
+  const position = strandedPosition(held[PLACE_SITED]?.periods ?? [], stood, today);
+  if (position) return { ...position, says: PLACE_SITED };
+  for (const says of PLACE_CONDITIONS) {
+    const stranded = strandedCondition(says, held[says]?.periods ?? [], stood, today);
+    if (stranded) return { ...stranded, says };
+  }
+  return null;
 }
 
 /** What a curator reads where a kind's word waits on the place's own end: a kind stands, or closes, only where the place's end is taken back first. */
 export const PLACE_END_FIRST = "The place itself no longer stands. Take back the place's end first";
 
-/** A ruin's years as its sentence says them: "from 267 until 1953", "since 1945"; empty where it states none. */
-function ruinYears({ from, ended, until }: SourcedPeriod): string {
+/** A condition's years as its sentence says them: "from 267 until 1953", "since 1945"; empty where it states none. */
+function conditionYears({ from, ended, until }: SourcedPeriod): string {
   if (!ended) return from ? ` since ${bareWords(from)}` : '';
   const start = from ? ' from ' + bareWords(from) : '';
   return until ? start + ' until ' + bareWords(until) : start;
@@ -321,17 +336,24 @@ function ruinYears({ from, ended, until }: SourcedPeriod): string {
 
 /**
  * What a curator reads where a change of the place's standing would leave one
- * of its earlier sites, or one of its ruins, outside it: "This place stood in
- * ruins from 1945 until 2005. Those dates would leave its ruin outside the
- * time it stood. Change or remove the ruin under Dates first", the In ruins
- * row of the place's Dates section.
+ * of its earlier sites, or a period of one of its conditions, outside it:
+ * "This place stood in ruins from 1945 until 2005. Those dates would leave its
+ * ruin outside the time it stood. Change or remove the ruin under Dates
+ * first", the In ruins row of the place's Dates section; "This place has not
+ * been in worship since 1958. …", its Not in worship row.
  */
-export function strandedWords(period: SourcedPeriod): string {
-  if (!period.at) {
-    const ruin = period.ended ? `stood in ruins${ruinYears(period)}` : `has been in ruins${ruinYears(period)}`;
+export function strandedWords(period: StrandedPeriod): string {
+  if (period.says === PLACE_SITED) {
+    const at = period.at ? ` at ${period.at.lat.toFixed(4)}, ${period.at.lon.toFixed(4)}` : '';
+    return `The earlier site${at} lies outside those dates. Remove it or change its dates under Dates first`;
+  }
+  const years = conditionYears(period);
+  if (period.says === PLACE_RUINED) {
+    const ruin = period.ended ? `stood in ruins${years}` : `has been in ruins${years}`;
     return `This place ${ruin}. Those dates would leave its ruin outside the time it stood. Change or remove the ruin under Dates first`;
   }
-  return `The earlier site at ${period.at.lat.toFixed(4)}, ${period.at.lon.toFixed(4)} lies outside those dates. Remove it or change its dates under Dates first`;
+  const span = period.ended ? `was not in worship${years}` : `has not been in worship${years}`;
+  return `This place ${span}. Those dates would leave that span outside the time it stood. Change or remove it under Dates first`;
 }
 
 /** One of the place's past positions as its Dates section lists it, by the row that holds it. */
@@ -352,59 +374,63 @@ export async function pastPositionsOf(client: Pick<PoolClient, 'query'>, placeId
   return rows.map((row) => ({ id: row.id, period: periodOfRow(row), sourceId: row.source_id }));
 }
 
-/** One of the place's ruins as its Dates section lists it, by the row that holds it. */
-export interface HeldRuin {
+/** One period of one of the place's conditions as its Dates section lists it, by the row that holds it. */
+export interface HeldCondition {
   id: number;
   period: SourcedPeriod;
   /** Whose word it is: Curators (11), or the source a run read it from. */
   sourceId: number;
 }
 
-/** The place's ruins in time order, each with its row's id, which a curator names one by. */
-export async function ruinsOf(client: Pick<PoolClient, 'query'>, placeId: number): Promise<HeldRuin[]> {
+/** The periods of one of the place's conditions in time order, each with its row's id, which a curator names one by. */
+export async function conditionsOf(client: Pick<PoolClient, 'query'>, placeId: number, says: PlaceCondition): Promise<HeldCondition[]> {
   const { rows } = await client.query<PeriodRow & { id: number }>(
     `SELECT id, ${PERIOD_SELECT}, source_id, decided_by
        FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2 ORDER BY ordinal`,
-    [placeId, PLACE_RUINED],
+    [placeId, says],
   );
   return rows.map((row) => ({ id: row.id, period: periodOfRow(row), sourceId: row.source_id }));
 }
 
 /**
- * Write the place's ruins whole (#3135, ADR-0267): a curator's own list once
+ * Write the periods of one of the place's conditions whole (`says`): its
+ * ruins (#3135, ADR-0267) or its spans not in worship (#3254, ADR-0274), each
+ * as a ruin is written. The ruins: a curator's own list once
  * they add, date, end or take one off, a source's list a curator said yes to,
  * or a run's fill (`by.decidedBy` null). A dated ruin a curator's word holds
  * that spans a gap in the place's standing closes it first, since a ruin
  * stands (`bridgedStanding`): the Church of Our Lady, held as gone from 1945
  * until 2005, stands from 1726 once a curator says it was in ruins all that
  * time, and the standing is then the curator's too. A run's closes none. The
- * rule both sides apply is asked against that standing (`ruinsFault`): a ruin
+ * rule both sides apply is asked against that standing (`conditionsFault`): a ruin
  * that overlaps another, lies ahead, or lies outside the time the place stood
  * writes nothing and comes back as what is wrong. A curator's word claims the
  * place's ruins (`ruined`), so a list they emptied stays empty against a run
  * that reads a ruins tag again (`lifetimeWrites.ts`), and their own list
  * settles every source's view of them held for a curator. The rows are replaced rather than
- * rewritten by ordinal, so an id is never handed to another ruin: a word sent
- * for a list since changed names a row that is gone (`ruinsOf`).
+ * rewritten by ordinal, so an id is never handed to another period: a word
+ * sent for a list since changed names a row that is gone (`conditionsOf`).
+ * A span not in worship is written the same way, and closes no gap: that a
+ * church was not in worship says nothing of whether it stood.
  */
-export async function writeRuins(
-  client: PoolClient, lock: LockedExperience, ruins: readonly SourcedPeriod[], by: PeriodsBy,
+export async function writeConditions(
+  client: PoolClient, lock: LockedExperience, says: PlaceCondition, periods: readonly SourcedPeriod[], by: PeriodsBy,
 ): Promise<{ fault: string } | { bridged: boolean }> {
   const stood = (await heldPeriodsOf(client, lock.id))[PLACE_STOOD]?.periods ?? [];
-  const held = [...ruins].sort(ruinOrder);
+  const held = [...periods].sort(conditionOrder);
   const decidedBy = by.decidedBy;
-  const standing = decidedBy === null ? stood : bridgedStanding(stood, held);
-  const fault = ruinsFault(held, standing, latestDayOnEarth(new Date()));
+  const standing = decidedBy === null || says !== PLACE_RUINED ? stood : bridgedStanding(stood, held);
+  const fault = conditionsFault(says, held, standing, latestDayOnEarth(new Date()));
   if (fault) return { fault };
   const bridged = standing.length !== stood.length;
   // Closing a gap only widens the standing, so an earlier site within it stays within.
   if (bridged) await writeList(client, lock, PLACE_STOOD, standing, { sourceId: CURATOR_SOURCE_ID, decidedBy }, null);
-  await client.query('DELETE FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2', [lock.id, PLACE_RUINED]);
-  await writeList(client, lock, PLACE_RUINED, held, by, null);
+  await client.query('DELETE FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2', [lock.id, says]);
+  await writeList(client, lock, says, held, by, null);
   if (decidedBy !== null) {
-    await updateExperienceColumns(client, lock, [`curated_fields = ${withClaimSql('experiences', PLACE_RUINED)}`], []);
+    await updateExperienceColumns(client, lock, [`curated_fields = ${withClaimSql('experiences', says)}`], []);
     // The curator's own list settles every source's view held beside it; a yes to one source's leaves the others asked.
-    if (by.sourceId === CURATOR_SOURCE_ID) await refuseAsked(client, lock, decidedBy, PLACE_RUINED, null);
+    if (by.sourceId === CURATOR_SOURCE_ID) await refuseAsked(client, lock, decidedBy, says, null);
   }
   return { bridged };
 }
@@ -775,7 +801,7 @@ export function standingFromFounding(
 /** A curator's word on whether a place stands: gone, on a day or none and told how, or standing. */
 export type StandingAnswer = { gone: true; end: PeriodEnd } | { gone: false };
 
-/** Why a standing answer wrote nothing: its day does not fit the place's dates, or it strands an earlier site or a ruin. */
+/** Why a standing answer wrote nothing: its day does not fit the place's dates, or it strands an earlier site or a period of a condition. */
 export type StandingFault = { day: string } | { stranded: string };
 
 /**
@@ -788,7 +814,7 @@ export type StandingFault = { day: string } | { stranded: string };
  * Dam ends on one. Returns what is wrong with the list the answer makes,
  * writing nothing, where the day the curator gave does not fit the place's
  * dates (`periodsFault`: an end of 1931 on a place standing since 2000), or
- * where it would leave an earlier site or a ruin outside them (`strandedPeriod`).
+ * where it would leave an earlier site or a period of a condition outside them (`strandedPeriod`).
  */
 export async function setPlaceStanding(
   client: PoolClient,
@@ -817,7 +843,7 @@ export async function setPlaceStanding(
  * list as nobody's word but a source's (`moves`): one a curator holds, a
  * start of the building's own, and every standing on a founding taken off
  * stay as they stand, and so does one the move would leave an earlier site
- * or a ruin outside. Returns what is wrong with the day (`periodsFault`), writing
+ * or a period of a condition outside. Returns what is wrong with the day (`periodsFault`), writing
  * nothing, or the standing's start before and after where it moved.
  */
 export async function setPlaceFounding(

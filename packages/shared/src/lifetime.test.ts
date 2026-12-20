@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
   bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf,
-  longGapsOf, periodsFault, positionOrder, positionsFault, ruinOrder, ruinsFault, samePlaceDate, sameUse, standsBy, startOrder, keyOfUse,
-  type PlaceDate, type PlacePeriod,
+  longGapsOf, periodsFault, positionOrder, positionsFault, conditionOrder, conditionsFault, isCondition, PLACE_RUINED, PLACE_SECULAR, samePlaceDate,
+  sameUse, standsBy, startOrder, keyOfUse, type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
 
 const date = (year: number, rest: Partial<Omit<PlaceDate, 'year'>> = {}): PlaceDate =>
@@ -325,32 +325,32 @@ describe('a period of a place (#2578, ADR-0217)', () => {
     const KWG_RUIN = open(date(1943, { month: 11, day: 22 }));
 
     it('lies within an open standing, dated or not, and with no standing at all', () => {
-      expect(ruinsFault([KWG_RUIN], KWG, TODAY)).toBeNull();
-      expect(ruinsFault([open(null)], KWG, TODAY)).toBeNull();
-      expect(ruinsFault([KWG_RUIN], [], TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_RUINED, [KWG_RUIN], KWG, TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_RUINED, [open(null)], KWG, TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_RUINED, [KWG_RUIN], [], TODAY)).toBeNull();
     });
 
     it('refuses a ruin before the place was built, and one still open on a place that has gone', () => {
-      expect(ruinsFault([open(date(1800))], KWG, TODAY)).toBe('it lies outside the time the place stood');
+      expect(conditionsFault(PLACE_RUINED, [open(date(1800))], KWG, TODAY)).toBe('it lies outside the time the place stood');
       // Urakami Cathedral: its ruins were cleared in 1958, so a ruin still open on a place gone in 1958 is refused.
       const URAKAMI = [ended(date(1877), date(1958))];
-      expect(ruinsFault([open(date(1945))], URAKAMI, TODAY)).toBe('it lies outside the time the place stood');
-      expect(ruinsFault([ended(date(1945), date(1958))], URAKAMI, TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_RUINED, [open(date(1945))], URAKAMI, TODAY)).toBe('it lies outside the time the place stood');
+      expect(conditionsFault(PLACE_RUINED, [ended(date(1945), date(1958))], URAKAMI, TODAY)).toBeNull();
     });
 
     it('refuses ruins that overlap, are out of order or lie ahead, as standing periods are', () => {
-      expect(ruinsFault([ended(date(1940), date(1960)), ended(date(1950), date(1970))], KWG, TODAY)).toBe('two periods overlap');
-      expect(ruinsFault([open(date(1940)), open(date(1950))], KWG, TODAY)).toBe('a period that has not ended is followed by another');
-      expect(ruinsFault([ended(date(1950), date(1960)), ended(date(1940), date(1945))], KWG, TODAY)).toBe('the periods are not in time order');
-      expect(ruinsFault([open(date(2026, { month: 12, day: 1 }))], KWG, TODAY)).toBe('it lies in the future');
+      expect(conditionsFault(PLACE_RUINED, [ended(date(1940), date(1960)), ended(date(1950), date(1970))], KWG, TODAY)).toBe('two periods overlap');
+      expect(conditionsFault(PLACE_RUINED, [open(date(1940)), open(date(1950))], KWG, TODAY)).toBe('a period that has not ended is followed by another');
+      expect(conditionsFault(PLACE_RUINED, [ended(date(1950), date(1960)), ended(date(1940), date(1945))], KWG, TODAY)).toBe('the periods are not in time order');
+      expect(conditionsFault(PLACE_RUINED, [open(date(2026, { month: 12, day: 1 }))], KWG, TODAY)).toBe('it lies in the future');
       expect(periodsFault('ruined', [ended(date(1940), date(1960)), ended(date(1950), date(1970))], TODAY)).toBe('two periods overlap');
     });
 
     it('closes the gap a dated ruin spans, keeping the first start and the last end', () => {
-      expect(ruinsFault([DRESDEN_RUIN], DRESDEN, TODAY)).toBe('it lies outside the time the place stood');
+      expect(conditionsFault(PLACE_RUINED, [DRESDEN_RUIN], DRESDEN, TODAY)).toBe('it lies outside the time the place stood');
       const bridged = bridgedStanding(DRESDEN, [DRESDEN_RUIN]);
       expect(bridged).toEqual([open(date(1726))]);
-      expect(ruinsFault([DRESDEN_RUIN], bridged, TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_RUINED, [DRESDEN_RUIN], bridged, TODAY)).toBeNull();
     });
 
     it('reads a gap as long only where it is certainly over a century, as the run, the card and the ruin do', () => {
@@ -384,8 +384,43 @@ describe('a period of a place (#2578, ADR-0217)', () => {
     });
 
     it('holds the ruin with no start first, then by the day each may have begun', () => {
-      const held = [ended(date(1945), date(1950)), open(date(1960)), ended(null, date(1900))].sort(ruinOrder);
+      const held = [ended(date(1945), date(1950)), open(date(1960)), ended(null, date(1900))].sort(conditionOrder);
       expect(held.map((ruin) => ruin.from?.year ?? null)).toEqual([null, 1945, 1960]);
+    });
+  });
+
+  describe('a span not in worship (#3254, ADR-0274)', () => {
+    // Hagia Sophia: built 537, a museum from 1935 until 2020.
+    const HAGIA = [open(date(537))];
+    // The Tykocin synagogue: built 1642, not in worship since 1941.
+    const TYKOCIN = [open(date(1642))];
+
+    it('is a condition, as a ruin is, and no other period is', () => {
+      expect(isCondition(PLACE_SECULAR)).toBe(true);
+      expect(isCondition(PLACE_RUINED)).toBe(true);
+      expect(isCondition('used')).toBe(false);
+      expect(isCondition('stood')).toBe(false);
+    });
+
+    it('lies within the time the place stood, ended or still open', () => {
+      expect(conditionsFault(PLACE_SECULAR, [ended(date(1935), date(2020))], HAGIA, TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_SECULAR, [open(date(1941))], TYKOCIN, TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_SECULAR, [open(null)], TYKOCIN, TODAY)).toBeNull();
+      expect(conditionsFault(PLACE_SECULAR, [open(date(1600))], TYKOCIN, TODAY)).toBe('it lies outside the time the place stood');
+    });
+
+    it('refuses spans that overlap, are out of order or lie ahead, as ruins are', () => {
+      expect(conditionsFault(PLACE_SECULAR, [ended(date(1935), date(2020)), open(date(2000))], HAGIA, TODAY)).toBe('two periods overlap');
+      expect(conditionsFault(PLACE_SECULAR, [open(date(1935)), open(date(2024))], HAGIA, TODAY))
+        .toBe('a period that has not ended is followed by another');
+      expect(conditionsFault(PLACE_SECULAR, [open(date(2026, { month: 12, day: 1 }))], HAGIA, TODAY)).toBe('it lies in the future');
+    });
+
+    it('stays outside a gap in the place\'s standing, which only a ruin closes', () => {
+      // The Church of Our Lady in Dresden, held gone from 1945 until 2005: a span not in worship over the gap is refused.
+      const DRESDEN = [ended(date(1726), date(1945, { month: 2, day: 15 })), open(date(2005))];
+      expect(conditionsFault(PLACE_SECULAR, [ended(date(1945, { month: 2, day: 15 }), date(2005))], DRESDEN, TODAY))
+        .toBe('it lies outside the time the place stood');
     });
   });
 });
