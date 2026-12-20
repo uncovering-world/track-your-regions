@@ -74,7 +74,7 @@
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { comparePlaceDates, latestDayOnEarth, type PlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
 import type { FilteredEntity } from '../syncContract.js';
-import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
+import { chunk, standing, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import {
@@ -456,6 +456,7 @@ interface LiveFacts {
   endedYear: number | null;
   endedAt: StatedTime | null;
   classes: Set<string>;
+  standingClasses: Set<string>;
   use: Set<string>;
   conservation: Set<string>;
   /** By designation and start, so a designation the answer names twice counts once. */
@@ -568,6 +569,7 @@ function addRow(facts: LiveFacts, row: SparqlBinding): void {
     facts.endedAt ??= endedAt;
   }
   if (row.class?.value) facts.classes.add(extractQid(row.class.value));
+  if (row.standingClass?.value) facts.standingClasses.add(extractQid(row.standingClass.value));
   if (row.use?.value) facts.use.add(extractQid(row.use.value));
   if (row.cons?.value) facts.conservation.add(extractQid(row.cons.value));
   if (row.herit?.value) facts.designations.set(`${row.herit.value} ${row.heritSince?.value ?? ''}`, liveTimeOf(row.heritSince, row.heritSincePrecision));
@@ -690,11 +692,12 @@ const UNKNOWN_END_VALUES = END_DATED_BY_QUALIFIER.map((property) => `("${propert
  * unread (#1719). The item's dated events are two more branches of the same
  * query (`EVENT_BRANCHES`, #2578), an end whose value is unknown is dated
  * by its point in time in one more (`END_DATED_BY_QUALIFIER`, #2683), and its
- * dated classes and uses whatever their rank in two more (`USE_BRANCHES`, #3133).
+ * dated classes and uses whatever their rank in two more (`USE_BRANCHES`, #3133),
+ * and the classes that hold today in one more (`standing`, #3255).
  */
 async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<string, StandingFacts>> {
   const rows = await sparql(`
-    SELECT ?e ?end ?endPrecision ?class ?use ?cons ?herit ?heritSince ?heritSincePrecision
+    SELECT ?e ?end ?endPrecision ?class ?standingClass ?use ?cons ?herit ?heritSince ?heritSincePrecision
            ?inception ?inceptionPrecision ?placedSince ?placedSincePrecision ?event ?maker
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca ?datedEarliest ?datedEarliestPrecision
            ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca
@@ -705,6 +708,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
         OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
       UNION { ?e wdt:P31 ?class }
+      UNION { ${standing('?e', 'P31', '?standingClass')} }
       UNION { ?e wdt:P5817 ?use }
       UNION { ?e wdt:P5816 ?cons }
       UNION { ?e p:P1435 ?h . ?h a wikibase:BestRank ; ps:P1435 ?herit . FILTER NOT EXISTS { ?h pq:P582 ?hEnded }
@@ -736,7 +740,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
     const qid = extractQid(row.e?.value ?? '');
     if (!isQid(qid)) continue;
     const facts = out.get(qid) ?? {
-      ended: false, endedYear: null, endedAt: null, classes: new Set<string>(), use: new Set<string>(), conservation: new Set<string>(),
+      ended: false, endedYear: null, endedAt: null, classes: new Set<string>(), standingClasses: new Set<string>(), use: new Set<string>(), conservation: new Set<string>(),
       designations: new Map<string, StatedTime | null>(), inceptions: [], placedSince: [], events: new Set<string>(), made: false,
       dated: new Map<string, DatedStatement>(), datedEvents: new Map<string, DatedEvent>(),
       coordinates: new Map<string, StatedCoordinate>(), classTimes: new Map(), datedUses: new Map<string, DatedUse>(),
@@ -745,7 +749,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
     out.set(qid, facts);
   }
   return new Map([...out].map(([qid, { designations, dated, datedEvents, coordinates, classTimes, datedUses, ...f }]) => [qid, {
-    ...f, classes: [...f.classes], classTimes: classTimesOfLive(classTimes), use: [...f.use], conservation: [...f.conservation], events: [...f.events],
+    ...f, classes: [...f.classes], standingClasses: [...f.standingClasses], classTimes: classTimesOfLive(classTimes), use: [...f.use], conservation: [...f.conservation], events: [...f.events],
     heritage: designations.size > 0, designatedSince: [...designations.values()], dated: [...dated.values()],
     datedEvents: [...datedEvents.values()], coordinates: [...coordinates.values()], datedUses: [...datedUses.values()],
   }]));

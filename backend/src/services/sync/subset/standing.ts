@@ -38,6 +38,13 @@ export interface StandingFacts {
   /** What it is an instance of (`P31`), read for a class that says it went (`places/lifetime.ts`). */
   classes: readonly string[];
   /**
+   * Of those, the ones that hold today: a best-rank class statement with no
+   * end time (`P582`), as a location or a designation is read (#3255). The
+   * Lala Mustafa Pasha Mosque is a *cathedral* until 1571 and a *mosque* since
+   * 1571, and only the mosque holds.
+   */
+  standingClasses: readonly string[];
+  /**
    * The classes the item dates (#3135): since when it has been one, by the
    * class statement's own start time, else its point in time. A ruin's start
    * is read from its ruin class's (`places/ruins.ts`): Coventry's old
@@ -504,6 +511,7 @@ export function standingFactsOf(
     endedYear: ends.map((statement) => yearOf(statement.value)).find((year) => year !== null) ?? null,
     endedAt: timesOf(ends.map((statement) => statement.value))[0] ?? null,
     classes: itemsOf(bestStatements(claims.P31)),
+    standingClasses: itemsOf(standingStatements(claims.P31)),
     classTimes: classTimesOf(claims.P31),
     use: itemsOf(bestStatements(claims.P5817)),
     conservation: itemsOf(bestStatements(claims.P5816)),
