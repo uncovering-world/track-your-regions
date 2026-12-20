@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { inTransaction, pool } from './index.js';
 import { lockExperience } from './experienceWriter.js';
+import { marksOf, marksOfPlace } from '../controllers/experience/closureMarks.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import {
   heldPeriodsOf, ruinsOf, setPlaceStanding, writePlacePeriods, writeRuins, type SourcedDate, type SourcedPeriod,
@@ -86,6 +87,11 @@ describe('the Church of Our Lady in Dresden, in ruins from 1945 until 2005', () 
     ]);
   });
 
+  it('shows no mark once the ruin has ended: the church stands whole today', async () => {
+    await written([period(DESTROYED, CONSECRATED)]);
+    expect((await marksOf([PLACE])).get(PLACE)?.ruin ?? null).toBeNull();
+  });
+
   it('keeps the gap where the ruin\'s start is not known, since nothing says it spans it', async () => {
     expect(await written([period(null, CONSECRATED)])).toEqual({ bridged: false });
     expect(await standing()).toHaveLength(2);
@@ -102,6 +108,15 @@ describe('the Kaiser-Wilhelm-Gedächtniskirche, in ruins since 1943', () => {
     expect(await written([period(on(1943, 11, 22), null)])).toEqual({ bridged: false });
     expect(await ruinsOf(pool, PLACE)).toMatchObject([{ period: { from: { year: 1943, month: 11, day: 22 }, ended: false } }]);
     expect(await standing()).toMatchObject([{ ended: false }]);
+  });
+
+  it('marks its row "since 22 November 1943", by the ruin in force today, and leaves the card to its dates line (#3135)', async () => {
+    expect((await marksOf([PLACE])).get(PLACE)?.ruin ?? null).toBeNull();
+    await written([period(on(1943, 11, 22), null)]);
+    const since = { year: 1943, month: 11, day: 22, span: null, circa: false };
+    expect((await marksOf([PLACE])).get(PLACE)).toEqual({ closure: null, season: null, ruin: { since } });
+    // The card's dates line says it (`time.ruined`), so the card's marks read no ruin.
+    expect((await marksOfPlace(PLACE)).ruin).toBeNull();
   });
 
   it('refuses a ruin before the place stood, two that overlap, and one ahead, writing nothing', async () => {

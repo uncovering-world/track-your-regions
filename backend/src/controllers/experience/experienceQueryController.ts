@@ -348,9 +348,9 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   // Beside it, what the list leaves out of a crowded city, by kind and type
   // (ADR-0172): the counts the list offers its tail by; and each kind's
   // section of what is no longer there or no longer listed (ADR-0217
-  // decision 7), which neither the list nor its count holds; and the marks of
-  // the page's closures and seasons, by its ids, so the list's own plan does
-  // not move (#2649).
+  // decision 7), which neither the list nor its count holds; and the page's
+  // marks (`marksOf`: its closures, seasons and ruins), by its ids, so the
+  // list's own plan does not move (#2649, #3135).
   // As of a past year, the section of what a list kept outside the
   // catalogue named only later; the tail stays today's (ADR-0172).
   const [countResult, tailCounts, noLonger, marks, notYet] = await Promise.all([
