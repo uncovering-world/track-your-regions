@@ -199,7 +199,9 @@ Extract from the PR body:
 - **Release notes / changelog** included in the PR body
 
 #### b. Check the diff
+Record the head the review reads first, and write it beside the PR's number in the review (§ 4): a merge in § 5 enqueues this sha and no other, so a push after the review is refused rather than merged unread. Each Bash call is a fresh shell, so the printed value, written down, is the one § 5 uses.
 ```bash
+gh pr view <number> --json headRefOid --jq .headRefOid
 gh pr diff <number>
 ```
 
@@ -313,12 +315,12 @@ For each PR that needed deeper analysis:
 After the review:
 - For "Safe to Merge", "Likely Safe", and "No real impact" PRs: ask if the user wants to merge them now
 - For "Security Fixes": strongly recommend merging ASAP
-- For PRs needing trivial fixes: offer to make the code changes and then merge
+- For PRs needing trivial fixes: offer to make the code changes and then merge; the push makes a new head, so that head is reviewed from § 2b again, with its sha recorded, before it is merged
 - For significant rework: outline the effort and let the user decide
 
-If the user wants to merge, first wait until every check that ran on the PR's head is green (`gh pr checks <number>` shows nothing pending or failed; `docs/tech/gates.md` § Before merging). On a branch with a merge queue, `gh pr merge` with checks still pending turns on auto-merge instead, and the queue waits only on the required contexts, so a red `API Contract` part could still merge. Then:
+If the user wants to merge, first wait until every check that ran on the head is green (`gh pr checks <number>` shows nothing pending or failed; `docs/tech/gates.md` § Before merging): the merge queue waits only on the required contexts, so a red `API Contract` part could still merge. Then put the PR in the queue with the sha recorded beside its number before the diff (§ 2b), passed as the literal value. If Dependabot pushed since, GitHub refuses the entry, and the new head is reviewed again before anything merges:
 ```bash
-gh pr merge <number> --rebase
+scripts/pr-enqueue.sh <number> <the sha § 2b recorded for this PR>
 ```
 
-Use `--rebase` for fast-forward merge (no merge commits). On `main` the command puts the PR in GitHub's merge queue, which rebases and tests it before it merges; it is merged when `gh pr view <number> --json state` says `MERGED`. Report success/failure for each.
+The queue rebases the PR onto main and tests it before it merges; it is merged when `gh pr view <number> --json state` says `MERGED`. Not `gh pr merge`: with a merge queue it goes through auto-merge, which is off on this repository. Report success/failure for each.
