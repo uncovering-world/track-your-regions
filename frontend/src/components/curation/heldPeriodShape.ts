@@ -15,10 +15,16 @@
  * - `begins`: a kind's own standing that begins later than what the
  *   membership stands as, its own list or the place's (#3133): the Valentin
  *   submarine pens, built from 1943, a memorial since 2015;
- * - `dates`: any other difference a gated source reports.
+ * - `uses`: what the place was used as (#3133), where the source or the place
+ *   names a use (`namesUse`), each use asked on its own (`UsesQuestion`):
+ *   Hagia Sophia a mosque from 1453 until 1931. Another source's unnamed end
+ *   of use beside the uses the place holds is asked there too, so a yes never
+ *   replaces them unseen. A use list where neither names one, Göbekli Tepe's
+ *   end of use, is asked as dates;
+ * - `dates`: any other difference a gated source reports of a standing.
  */
 
-import { comparePlaceDates, latestDayOnEarth, longGapsOf, periodOf } from '@tyr/shared/lifetime';
+import { comparePlaceDates, latestDayOnEarth, longGapsOf, namesUse, periodOf } from '@tyr/shared/lifetime';
 import type { HeldPeriod } from '../../api/curation';
 import type { Period, PeriodDate } from '../shared/periodWords';
 
@@ -28,7 +34,11 @@ export type HeldShape =
   | { shape: 'gap'; from: PeriodDate; to: PeriodDate; since: PeriodDate | null }
   | { shape: 'opening' }
   | { shape: 'begins'; from: PeriodDate; built: PeriodDate | null; since: PeriodDate }
+  | { shape: 'uses' }
   | { shape: 'dates' };
+
+/** The shapes the dates question asks (`HeldPeriodQuestion`); a place's uses ask their own. */
+export type DatesShape = Exclude<HeldShape, { shape: 'uses' }>;
 
 const asDate = (date: PeriodDate) => ({ year: date.year, month: date.month, day: date.day, span: date.span, circa: date.circa });
 
@@ -51,6 +61,7 @@ function laterStart(held: Pick<HeldPeriod, 'ofMembership' | 'current' | 'propose
 export function heldShape(held: Pick<HeldPeriod, 'ofMembership' | 'says' | 'current' | 'proposed' | 'placeStood'>): HeldShape {
   const last = held.proposed.at(-1);
   const standsNow = held.current.length === 0 || held.current.some((period) => !period.ended);
+  if (held.says === 'used' && [...held.proposed, ...held.current].some(namesUse)) return { shape: 'uses' };
   if (held.says !== 'stood' || !last) return { shape: 'dates' };
   if (last.ended && standsNow) {
     return held.ofMembership

@@ -4328,6 +4328,16 @@ export type PlaceTimeUsedItem = {
   until: PlaceTimeUsedItemUntil;
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeUsedItemEnding;
+  /**
+     * What the place was used as: a type of a kind it is in (`mosque`, `@tyr/shared/placeTypes`), or `not-in-worship`. Null on the end of a use no source names.
+     * @nullable
+     */
+  what: string | null;
+  /**
+     * The Wikidata class of that use (`Q33506`), where it was read from one; null on a use a curator named by hand.
+     * @nullable
+     */
+  useClass: string | null;
 };
 
 /**
@@ -4452,7 +4462,7 @@ export interface PlaceTime {
   stood: PlaceTimeStoodItem[];
   /** The sites it stood at before today's, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010. */
   sited: PlaceTimeSitedItem[];
-  /** What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC. */
+  /** What it was used as and when, in time order (#3133): Hagia Sophia a museum from 1935 until 2020; Göbekli Tepe in use until about 7000 BC. */
   used: PlaceTimeUsedItem[];
   /** When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known. */
   founded: PlaceTimeFounded;
@@ -7396,6 +7406,13 @@ export interface Period {
   ending: PeriodEnding;
   /** On a past position (#2893): where the place stood in it. */
   at?: PastSite;
+  /** On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`) or `not-in-worship`. */
+  what?: string;
+  /**
+     * On a named use (#3133): the Wikidata class it was read from (`Q33506`); null on a use a curator named by hand.
+     * @nullable
+     */
+  useClass?: string | null;
 }
 
 /**
@@ -13156,6 +13173,137 @@ export type HeldPeriodAnswerBodyFrom = {
   day: number | null;
 } | null;
 
+export type HeldPeriodAnswerBodyUsesCurrentItem = {
+  /**
+     * The use as the card showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`).
+     * @maxLength 400
+     */
+  use: string;
+  /** A yes (true) or a no (false) to it. */
+  keep: boolean;
+};
+
+/**
+ * What the place was used as: a type of the kind's vocabulary, `church`, or `not-in-worship`.
+ */
+export type HeldPeriodAnswerBodyUsesAddedItemWhat = typeof HeldPeriodAnswerBodyUsesAddedItemWhat[keyof typeof HeldPeriodAnswerBodyUsesAddedItemWhat];
+
+
+export const HeldPeriodAnswerBodyUsesAddedItemWhat = {
+  cultural: 'cultural',
+  natural: 'natural',
+  mixed: 'mixed',
+  sculpture: 'sculpture',
+  'religious-statue': 'religious-statue',
+  'equestrian-statue': 'equestrian-statue',
+  fountain: 'fountain',
+  'street-art': 'street-art',
+  clock: 'clock',
+  installation: 'installation',
+  'roadside-giant': 'roadside-giant',
+  cathedral: 'cathedral',
+  church: 'church',
+  chapel: 'chapel',
+  monastery: 'monastery',
+  mosque: 'mosque',
+  temple: 'temple',
+  shrine: 'shrine',
+  synagogue: 'synagogue',
+  sacred_mountain: 'sacred mountain',
+  holy_site: 'holy site',
+  site: 'site',
+  museum: 'museum',
+  memorial: 'memorial',
+  arch: 'arch',
+  column: 'column',
+  obelisk: 'obelisk',
+  monument: 'monument',
+  pagoda: 'pagoda',
+  minaret: 'minaret',
+  'clock-tower': 'clock-tower',
+  'bell-tower': 'bell-tower',
+  mast: 'mast',
+  'observation-tower': 'observation-tower',
+  'fortified-tower': 'fortified-tower',
+  tower: 'tower',
+  aqueduct: 'aqueduct',
+  bridge: 'bridge',
+  'inclined-plane': 'inclined-plane',
+  'boat-lift': 'boat-lift',
+  'lock-flight': 'lock-flight',
+  lock: 'lock',
+  dam: 'dam',
+  tunnel: 'tunnel',
+  stairway: 'stairway',
+  square: 'square',
+  promenade: 'promenade',
+  street: 'street',
+  skyscraper: 'skyscraper',
+  'observation-deck': 'observation-deck',
+  'botanical-garden': 'botanical-garden',
+  garden: 'garden',
+  park: 'park',
+  'not-in-worship': 'not-in-worship',
+} as const;
+
+/**
+ * When it began; null where not known.
+ */
+export type HeldPeriodAnswerBodyUsesAddedItemFrom = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * When it ended; null where it still holds.
+ */
+export type HeldPeriodAnswerBodyUsesAddedItemUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+export type HeldPeriodAnswerBodyUsesAddedItem = {
+  /** What the place was used as: a type of the kind's vocabulary, `church`, or `not-in-worship`. */
+  what: HeldPeriodAnswerBodyUsesAddedItemWhat;
+  /** When it began; null where not known. */
+  from: HeldPeriodAnswerBodyUsesAddedItemFrom;
+  /** When it ended; null where it still holds. */
+  until: HeldPeriodAnswerBodyUsesAddedItemUntil;
+};
+
+/**
+ * With yes, on the place's uses where the source or the place names one (#3133): each use the place holds kept or taken off, each the source names said yes to, and those the curator adds, written as the curator's list. A use list that neither names is answered as dates, without it.
+ */
+export type HeldPeriodAnswerBodyUses = {
+  /**
+     * Each use the place holds now, in its order, as the card showed it, with its answer: none is dropped unseen, and a list that changed since is refused.
+     * @maxItems 100
+     */
+  current: HeldPeriodAnswerBodyUsesCurrentItem[];
+  /**
+     * The places in the source's list, counted from 0, of the uses said yes to.
+     * @maxItems 100
+     * @items.minimum 0
+     * @items.maximum 99
+     */
+  confirmed: number[];
+  /**
+     * The uses the curator adds.
+     * @maxItems 20
+     */
+  added: HeldPeriodAnswerBodyUsesAddedItem[];
+};
+
 /**
  * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893).
  */
@@ -13197,6 +13345,8 @@ export interface HeldPeriodAnswerBody {
   ruinStood?: boolean;
   /** With no, on the place's standing the source ends: it stands in ruins since that end, which is written as a ruin from it (#3135). */
   inRuinsSince?: boolean;
+  /** With yes, on the place's uses where the source or the place names one (#3133): each use the place holds kept or taken off, each the source names said yes to, and those the curator adds, written as the curator's list. A use list that neither names is answered as dates, without it. */
+  uses?: HeldPeriodAnswerBodyUses;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893). */
   reasonCode: HeldPeriodAnswerBodyReasonCode;
   /** @maxLength 1000 */

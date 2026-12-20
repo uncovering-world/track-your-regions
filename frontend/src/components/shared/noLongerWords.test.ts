@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { NoLongerMark, PlaceTime } from '../../api/experiences';
 import { formatApproximateDate } from '../../utils/dateFormat';
-import { datesLine, noLongerSectionWords, noLongerWords, ruinLabel, ruinSentence, workLeftWords } from './noLongerWords';
+import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
+import { datesLine, datesLineParts, noLongerSectionWords, noLongerWords, ruinLabel, ruinSentence, workLeftWords } from './noLongerWords';
 
 type Day = NonNullable<NoLongerMark['until']>;
 const on = (year: number, rest: Partial<Day> = {}): Day => ({ year, month: null, day: null, span: null, circa: false, ...rest });
@@ -9,6 +10,9 @@ const mark = (rest: Partial<NoLongerMark>): NoLongerMark =>
   ({ cause: 'place', ending: null, until: null, tickable: true, kept_outside: false, ...rest });
 const period = (from: Day | null, until: Day | null, ending: PlaceTime['stood'][number]['ending'] = null, ended = until !== null) =>
   ({ from, ended, until, ending });
+/** A use as the place holds it: unnamed, or named by its words and class (#3133). */
+const use = (from: Day | null, until: Day | null, what: string | null = null, ended = until !== null) =>
+  ({ ...period(from, until, null, ended), what, useClass: what ? 'Q1' : null });
 const noTime: PlaceTime = { stood: [], sited: [], used: [], founded: null, ruined: [], kinds: [] };
 const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
 
@@ -130,9 +134,98 @@ describe('datesLine', () => {
     const time: PlaceTime = {
       ...noTime,
       stood: [period(on(-9500, { span: 'millennium', circa: true }), null)],
-      used: [period(null, on(-6500, { span: 'millennium' }))],
+      used: [use(null, on(-6500, { span: 'millennium' }))],
     };
     expect(datesLine(time, kindNames)).toBe('Built around the 10th millennium BC. In use until the 7th millennium BC.');
+  });
+
+  const NOT = NOT_IN_WORSHIP;
+  // Hagia Sophia as a curator confirmed its uses, the church added (#3133, mock C).
+  const hagiaSophia: PlaceTime = {
+    ...noTime,
+    stood: [period(on(532), null)],
+    used: [use(on(537), on(1453), 'church'), use(on(1453), on(1931), 'mosque'), use(on(1935), on(2020), NOT), use(on(2020), null, 'mosque')],
+  };
+
+  /** The use the line marks as in force, by its words, or null. */
+  const marked = (time: PlaceTime, year: number | null = null) =>
+    datesLineParts(time, kindNames, year)?.find((part) => part.inForce)?.text ?? null;
+
+  it('lists every use held since 1900 in its type\'s word, with its true dates, the church of 537 to 1453 left out (#3133)', () => {
+    expect(datesLine(hagiaSophia, kindNames)).toBe('Built in AD 532. A mosque 1453–1931. Not in worship 1935–2020. A mosque since 2020.');
+    // The year shown moves the mark, never the list.
+    expect(datesLine(hagiaSophia, kindNames, 1950)).toBe(datesLine(hagiaSophia, kindNames));
+  });
+
+  it('marks the use in force on the date shown: the span not in worship as of 1950, the mosque since 2020 today, none in 1933 (#3133)', () => {
+    expect(marked(hagiaSophia, 1950)).toBe('Not in worship 1935–2020.');
+    expect(marked(hagiaSophia)).toBe('A mosque since 2020.');
+    expect(marked(hagiaSophia, 1933)).toBeNull();
+  });
+
+  it('reads Tykocin\'s synagogue from 1642, and its warehouse and museum as the one span not in worship the reader joined (#3133)', () => {
+    const tykocin: PlaceTime = { ...noTime, used: [use(on(1642), on(1941), 'synagogue'), use(on(1941), null, NOT)] };
+    expect(datesLine(tykocin, kindNames)).toBe('A synagogue 1642–1941. Not in worship since 1941.');
+    expect(marked(tykocin, 1950)).toBe('Not in worship since 1941.');
+  });
+
+  it('keeps apart two spans not in worship the list holds apart, a use of worship it does not name between them (#3133)', () => {
+    // A museum from 1920 until 1930 and a warehouse from 1960 until 1970, a religious building between them.
+    const apart: PlaceTime = { ...noTime, used: [use(on(1920), on(1930), NOT), use(on(1960), on(1970), NOT)] };
+    expect(datesLine(apart, kindNames)).toBe('Not in worship 1920–1930. Not in worship 1960–1970.');
+    expect(marked(apart, 1950)).toBeNull();
+  });
+
+  it('reads the Fethiye Mosque in Kars a church until 1923, a start not known first (#3133)', () => {
+    const kars: PlaceTime = { ...noTime, used: [use(null, on(1923), 'church'), use(on(1923), on(1985), NOT), use(on(1985), null, 'mosque')] };
+    expect(datesLine(kars, kindNames)).toBe('A church until 1923. Not in worship 1923–1985. A mosque since 1985.');
+  });
+
+  it('names a use in its kind\'s type word, a bridge\'s or a tower\'s, and leaves out a value no kind declares', () => {
+    const time: PlaceTime = { ...noTime, used: [use(on(1910), on(1950), 'clock-tower'), use(on(1950), null, 'aqueduct'), use(on(1960), null, 'prison')] };
+    expect(datesLine(time, kindNames)).toBe('A clock tower 1910–1950. An aqueduct since 1950.');
+  });
+
+  it('leaves out a use that ended before 1900, and keeps one begun since that ended on a day not known (#3133)', () => {
+    const old: PlaceTime = { ...noTime, used: [use(on(1642), on(1899), 'synagogue'), use(on(1900), null, NOT, true)] };
+    expect(datesLine(old, kindNames)).toBe('Not in worship from 1900.');
+    // It held, but on no day the line can mark.
+    expect(marked(old, 1950)).toBeNull();
+    const before: PlaceTime = { ...noTime, used: [use(on(1850), null, NOT, true)] };
+    expect(datesLine(before, kindNames)).toBeNull();
+  });
+
+  it('says a day or a circa in words: from 3 March 1935 until 2020, until around 1950', () => {
+    const time: PlaceTime = {
+      ...noTime,
+      used: [use(null, on(1935, { circa: true }), 'church'), use(on(1935, { month: 3, day: 3 }), on(2020), NOT)],
+    };
+    expect(datesLine(time, kindNames))
+      .toBe(`A church until around 1935. Not in worship from ${formatApproximateDate({ year: 1935, month: 3, day: 3 })} until 2020.`);
+  });
+
+  describe('today, as of 20 December 2026', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('reads today as today: a span that ended in March is listed, and marked in 2026 but not in December (#3133)', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 11, 20, 12));
+      const time: PlaceTime = { ...noTime, used: [use(on(1990), on(2026, { month: 3, day: 1 }), NOT)] };
+      expect(datesLine(time, kindNames)).toBe(`Not in worship from 1990 until ${formatApproximateDate({ year: 2026, month: 3, day: 1 })}.`);
+      expect(marked(time)).toBeNull();
+      expect(marked(time, 2026)).toBe(datesLine(time, kindNames));
+    });
+
+    it('leaves out a use that begins after today', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 11, 20, 12));
+      expect(datesLine({ ...noTime, used: [use(on(2027), null, NOT)] }, kindNames)).toBeNull();
+    });
+  });
+
+  it('names a use whose start is not known, with an article its word takes', () => {
+    const time: PlaceTime = { ...noTime, used: [use(null, null, 'obelisk')] };
+    expect(datesLine(time, kindNames)).toBe('An obelisk.');
   });
 
   it('names the Gemäldegalerie\'s 1830 a founding, not a building date (#3105)', () => {
@@ -168,7 +261,7 @@ describe('datesLine', () => {
     const time: PlaceTime = {
       ...noTime,
       stood: [period(on(1895), null)],
-      used: [period(null, on(1943))],
+      used: [use(null, on(1943))],
       ruined: [period(on(1943, { month: 11, day: 22 }), null)],
     };
     expect(datesLine(time, kindNames)).toBe(

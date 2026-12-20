@@ -61,9 +61,20 @@ describe('heldShape', () => {
     expect(heldShape({ placeStood: [], ofMembership: true, says: 'stood', current: [], proposed: [open(on(2015))] })).toEqual({ shape: 'dates' });
   });
 
-  it('asks a plain change of dates otherwise, and of any list but the standing', () => {
+  it('asks a plain change of dates otherwise', () => {
     expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: [open(on(1883))], proposed: [ended(on(1883), on(1931)), open(on(2000))] }))
       .toEqual({ shape: 'dates' });
+  });
+
+  it("asks a place's uses one by one where the source or the place names one, and as dates where neither does (#3133)", () => {
+    const mosque = { ...ended(on(1453), on(1931)), what: 'mosque', useClass: 'Q32815' };
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'used', current: [], proposed: [ended(null, on(1900)), mosque] }))
+      .toEqual({ shape: 'uses' });
+    // Göbekli Tepe's unnamed end of use, and a source that no longer reports any: a yes still takes the list.
     expect(heldShape({ placeStood: [], ofMembership: false, says: 'used', current: [], proposed: [ended(null, on(1900))] })).toEqual({ shape: 'dates' });
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'used', current: [ended(null, on(1900))], proposed: [] })).toEqual({ shape: 'dates' });
+    // Another source's unnamed end of 1420 beside the mosque a curator confirmed: a dates yes would replace it unseen.
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'used', current: [mosque], proposed: [ended(null, on(1420))] }))
+      .toEqual({ shape: 'uses' });
   });
 });

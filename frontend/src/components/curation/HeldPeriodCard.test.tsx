@@ -20,6 +20,8 @@ vi.mock('../../api/curation', async (original) => ({
 
 import { answerHeldPeriod } from '../../api/curation';
 import { HeldPeriodCard } from './HeldPeriodCard';
+import { keyOfUse } from '@tyr/shared/lifetime';
+import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
 
 const mockedAnswer = vi.mocked(answerHeldPeriod);
 
@@ -47,13 +49,16 @@ const ODEON = heldItem(302, 'Odeon of Herodes Atticus', {
   ofMembership: false, says: 'stood', current: [open(on(161))], proposed: [ended(on(161), on(267)), open(on(1953))],
 });
 
-function show(item: ReviewQueueItem) {
+/** Shows the card over one item; what it returns shows it over another in its place, the card staying mounted. */
+function show(item: ReviewQueueItem): (next: ReviewQueueItem) => void {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  render(
+  const card = (shown: ReviewQueueItem) => (
     <QueryClientProvider client={client}>
-      <HeldPeriodCard items={[item]} onDone={() => {}} />
-    </QueryClientProvider>,
+      <HeldPeriodCard items={[shown]} onDone={() => {}} />
+    </QueryClientProvider>
   );
+  const { rerender } = render(card(item));
+  return (next) => rerender(card(next));
 }
 
 function knowFrom(reason: RegExp) {
@@ -337,5 +342,163 @@ describe('an answer on a card of two questions (#2718)', () => {
     expect((await screen.findByRole('alert')).textContent).toBe('Not saved. A curator answered this list a moment ago.');
     expect(screen.getAllByRole('alert')).toHaveLength(1);
     expect(onDone).not.toHaveBeenCalled();
+  });
+});
+
+describe("a place's uses (#3133, ADR-0217 decision 2)", () => {
+  const use = (period: Period, what: string, useClass: string): Period => ({ ...period, what, useClass });
+  // Hagia Sophia's item as a Places of worship run reads it, with a span since 2022 the source also names.
+  const HAGIA_SOPHIA = { ...heldItem(305, 'Hagia Sophia', {
+    ofMembership: false, says: 'used', current: [],
+    proposed: [
+      use(ended(on(1453), on(1931)), 'mosque', 'Q32815'), use(ended(on(1935), on(2020)), NOT_IN_WORSHIP, 'Q33506'),
+      use(open(on(2020)), 'mosque', 'Q32815'), use(open(on(2022)), NOT_IN_WORSHIP, 'Q33506'),
+    ],
+  }), kind_id: 4, kind_name: 'Places of worship', kind_type: 'mosque' };
+
+  function answerRow(row: string, answer: 'Yes' | 'No') {
+    fireEvent.click(within(screen.getByRole('group', { name: row })).getByRole('button', { name: answer }));
+  }
+
+  it('asks each use on its own, adds the church the source does not name, and sends the uses kept', async () => {
+    show(HAGIA_SOPHIA);
+    expect(await screen.findByText(/each of these, in these years\?/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Was Hagia Sophia each of these, in these years?' }).querySelector('strong')?.textContent)
+      .toBe('Hagia Sophia');
+    expect(screen.getByRole('button', { name: 'Save: none of these' })).toBeDisabled();
+    answerRow('A mosque 1453', 'Yes');
+    answerRow('Not in worship 1935', 'Yes');
+    answerRow('A mosque 2020', 'Yes');
+    answerRow('Not in worship 2022', 'No');
+    knowFrom(/history says so/);
+    expect(screen.getByRole('button', { name: 'Save: 3 uses' })).toBeEnabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add a use…' }));
+    expect(screen.getByRole('button', { name: 'Save: 3 uses' })).toBeDisabled();
+    // The kind's types, then a span not in worship, and nothing else.
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'What it was' }));
+    const options = within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent);
+    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site', 'Not in worship']);
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Church' }));
+    fireEvent.change(screen.getAllByLabelText('Year')[0], { target: { value: '537' } });
+    fireEvent.change(screen.getAllByLabelText('Year')[1], { target: { value: '1453' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add this use' }));
+    expect(screen.getByText('Your answer')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save: 4 uses' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(305, expect.objectContaining({
+      says: 'used', answer: 'yes', reasonCode: 'place-history',
+      uses: {
+        current: [],
+        confirmed: [0, 1, 2],
+        added: [{ what: 'church', from: { year: 537, month: null, day: null }, until: { year: 1453, month: null, day: null } }],
+      },
+    })));
+  });
+
+  it('offers the types of the uses it shows, whichever membership asks: Archaeology\'s end of use beside the mosque', async () => {
+    // Not an item: a place in Archaeology whose curator's list holds a mosque since 1950, beside Archaeology's end of 1420.
+    const mosque = use(open(on(1950)), 'mosque', 'Q32815');
+    show({ ...heldItem(309, 'Hagia Sophia', { ofMembership: false, says: 'used', current: [mosque], proposed: [ended(null, on(1420))] }),
+      kind_id: 5, kind_name: 'Archaeology', kind_type: 'site' });
+    await screen.findByText(/each of these, in these years\?/);
+    fireEvent.click(screen.getByRole('button', { name: 'Add a use…' }));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'What it was' }));
+    const options = within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent);
+    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site', 'Not in worship']);
+  });
+
+  it('records a no where every use is refused and none is added', async () => {
+    show(HAGIA_SOPHIA);
+    await screen.findByText(/each of these, in these years\?/);
+    for (const row of ['A mosque 1453', 'Not in worship 1935', 'A mosque 2020', 'Not in worship 2022']) answerRow(row, 'No');
+    expect(screen.getByRole('button', { name: 'Save: none of these' })).toBeDisabled();
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: none of these' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalled());
+    const body = mockedAnswer.mock.calls[0][1];
+    expect(body).toMatchObject({ answer: 'no', reasonCode: 'place-history' });
+    expect(body).not.toHaveProperty('uses');
+  });
+});
+
+describe("a place's uses beside the ones it holds (#3133)", () => {
+  const monastery = { ...open(on(1950)), what: 'monastery', useClass: 'Q44613' };
+  // The Registan holds another source's end of use of 1420; this source, made up for the test, names a monastery since 1950.
+  const END_1420 = ended(null, on(1420));
+  const REGISTAN = heldItem(306, 'Registan', {
+    ofMembership: false, says: 'used', current: [END_1420], proposed: [monastery],
+  });
+
+  function answerRow(row: string, answer: 'Yes' | 'No') {
+    fireEvent.click(within(screen.getByRole('group', { name: row })).getByRole('button', { name: answer }));
+  }
+
+  it('shows the use the place holds as a row said yes to, and sends it kept beside the monastery', async () => {
+    show(REGISTAN);
+    await screen.findByText(/each of these, in these years\?/);
+    expect(screen.getByText('Readers see this')).toBeInTheDocument();
+    expect(within(screen.getByRole('group', { name: 'In use' })).getByRole('button', { name: 'Yes' }))
+      .toHaveAttribute('aria-pressed', 'true');
+    answerRow('A monastery 1950', 'Yes');
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: 2 uses' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(306, expect.objectContaining({
+      answer: 'yes', uses: { current: [{ use: keyOfUse(END_1420), keep: true }], confirmed: [0], added: [] },
+    })));
+  });
+
+  it('starts a use the place holds that the card has not shown before at yes, not at the no given to the one it replaced', async () => {
+    const showNext = show(REGISTAN);
+    await screen.findByText(/each of these, in these years\?/);
+    answerRow('In use', 'No');
+    // Another curator's answer puts an end of 1500 in the place of 1420 while the card stays open.
+    const END_1500 = ended(null, on(1500));
+    showNext(heldItem(306, 'Registan', { ofMembership: false, says: 'used', current: [END_1500], proposed: [monastery] }));
+    expect(within(screen.getByRole('group', { name: 'In use' })).getByRole('button', { name: 'Yes' }))
+      .toHaveAttribute('aria-pressed', 'true');
+    answerRow('A monastery 1950', 'Yes');
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: 2 uses' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(306, expect.objectContaining({
+      uses: { current: [{ use: keyOfUse(END_1500), keep: true }], confirmed: [0], added: [] },
+    })));
+  });
+
+  it('records a no where the place keeps its own uses and the source\'s are all refused', async () => {
+    show(REGISTAN);
+    await screen.findByText(/each of these, in these years\?/);
+    answerRow('A monastery 1950', 'No');
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: 1 use' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalled());
+    expect(mockedAnswer.mock.calls[0][1]).toMatchObject({ answer: 'no' });
+    expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('uses');
+  });
+
+  it('shows a use the place holds and the source names once, as the place\'s', async () => {
+    const mosque = { ...ended(on(1453), on(1931)), what: 'mosque', useClass: 'Q32815' };
+    show(heldItem(307, 'Hagia Sophia', { ofMembership: false, says: 'used', current: [mosque], proposed: [mosque, monastery] }));
+    await screen.findByText(/each of these, in these years\?/);
+    expect(screen.getAllByRole('group', { name: 'A mosque 1453' })).toHaveLength(1);
+    answerRow('A monastery 1950', 'Yes');
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: 2 uses' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(307, expect.objectContaining({
+      uses: { current: [{ use: keyOfUse(mosque), keep: true }], confirmed: [1], added: [] },
+    })));
+  });
+});
+
+describe('a use list that names no use (#3133)', () => {
+  it("asks Göbekli Tepe's end of use as dates, and sends its yes without uses", async () => {
+    show(heldItem(308, 'Göbekli Tepe', { ofMembership: false, says: 'used', current: [], proposed: [ended(null, on(-6500))] }));
+    expect(screen.queryByText(/each of these, in these years\?/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, take them' }));
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: take the new dates' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalled());
+    expect(mockedAnswer.mock.calls[0][1]).toMatchObject({ says: 'used', answer: 'yes' });
+    expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('uses');
   });
 });
