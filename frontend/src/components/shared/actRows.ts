@@ -37,8 +37,8 @@ export interface Act {
 /** A curator's own no, whose why is the reason they picked rather than a rule's (#863, #3084). */
 const CURATOR_REFUSALS = new Set<CurationLogAction>(['kept_out', 'arrival_refused']);
 
-/** A curator's word on a place's dates whose reason the history reads beside it (#2893, #3135). */
-const CURATOR_DATED_WORDS = new Set<CurationLogAction>(['past_position_changed', 'ruin_changed']);
+/** A curator's word on a place's dates whose reason the history reads beside it (#2893, #3135, #3254). */
+const CURATOR_DATED_WORDS = new Set<CurationLogAction>(['past_position_changed', 'ruin_changed', 'worship_changed']);
 
 /** One row of an act: the fact and its two values, or a sentence where it lays out none. */
 export interface ActRow {

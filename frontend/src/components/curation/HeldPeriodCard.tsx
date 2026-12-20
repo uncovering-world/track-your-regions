@@ -30,7 +30,7 @@ import { AnswerChoice, answerNote, NotSure, ReasonPick, saveLabel, type PickedRe
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from '../shared/DayChoice';
 import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
 import { endingWord, periodDateWords, standingRows, type DateRow, type PeriodDate } from '../shared/periodWords';
-import { ruinDays } from '../shared/stayWords';
+import { conditionDays } from '../shared/stayWords';
 import { roleWords } from '../../utils/experienceTypes';
 import { heldShape, type DatesShape } from './heldPeriodShape';
 import { ItemHeader } from './queueCard';
@@ -102,10 +102,17 @@ function rowsOf(held: HeldPeriod): 'founding' | 'kind' | 'place' {
   return held.ofMembership ? 'kind' : 'place';
 }
 
-/** A list's lines: a ruin is one, "In ruins · since 1943" (#3135); any other list by its periods' starts and ends. */
+/** What a condition's line is labelled: a ruin (#3135), a span not in worship (#3254). */
+const CONDITION_ROW: Partial<Record<HeldPeriod['says'], string>> = { ruined: 'In ruins', secular: 'Not in worship' };
+
+/**
+ * A list's lines: a condition's period is one, "In ruins · since 1943" (#3135), "Not in worship · since 1958"
+ * (#3254); any other list by its periods' starts and ends.
+ */
 function listRows(held: HeldPeriod, periods: HeldPeriod['current']): DateRow[] {
-  if (held.says !== 'ruined') return standingRows(periods, rowsOf(held));
-  return periods.map((ruin) => ({ label: 'In ruins', when: ruinDays(ruin.from, ruin.ended ? ruin.until : null) }));
+  const label = CONDITION_ROW[held.says];
+  if (!label) return standingRows(periods, rowsOf(held));
+  return periods.map((period) => ({ label, when: conditionDays(period.from, period.ended ? period.until : null) }));
 }
 
 /** A later start's lines: when the place was built, and since when it is what the kind offers it as, "A memorial · since 2015". */
@@ -176,7 +183,7 @@ const dayTail = (word: string, day: PickedDay | null | undefined): string => (da
  * "No, since it was built", "Yes, in 2015", "Another year…".
  */
 function answersOf(shape: DatesShape, day: PickedDay | null | undefined, role: string): Answer[] {
-  const since = shape.shape === 'gone' && shape.until ? ` ${ruinDays(shape.until, null)}` : '';
+  const since = shape.shape === 'gone' && shape.until ? ` ${conditionDays(shape.until, null)}` : '';
   switch (shape.shape) {
     case 'gone':
       return [

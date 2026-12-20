@@ -12,7 +12,7 @@ type Details = Record<string, unknown>;
 
 const isSpan = (value: unknown): value is DateSpan => (DATE_SPANS as readonly unknown[]).includes(value);
 
-/** One end of a stay as the log holds it, its span and circa read where the entry kept them; a ruin's too (`ruinLogWords.ts`). */
+/** One end of a stay as the log holds it, its span and circa read where the entry kept them; a ruin's too (`conditionLogWords.ts`). */
 export const logDayOf = (value: unknown): PeriodDate | null => {
   const d = value as { year?: unknown; month?: unknown; day?: unknown; span?: unknown; circa?: unknown } | null | undefined;
   return d && typeof d.year === 'number'

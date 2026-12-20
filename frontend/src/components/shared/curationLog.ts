@@ -46,7 +46,7 @@ import type { ImageCredit } from '../../api/experiences';
 import type { CurationLogEntry } from '../../api/curation';
 import { formatClosureChanged, formatSeasonChanged, formatTimeProposalAnswered } from './closureLogWords';
 import { formatPastPositionChanged } from './pastPositionLogWords';
-import { formatRuinChanged } from './ruinLogWords';
+import { formatConditionChanged } from './conditionLogWords';
 
 // Six hues, and the sense each carries. The colour is the reader's first cue down a
 // column of chips, so two acts that mean opposite things must not share one.
@@ -162,6 +162,8 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   past_position_changed: { label: 'Earlier site changed', color: BLUE },
   // A ruin set, dated, ended or taken back in the Dates section (#3135).
   ruin_changed: { label: 'Ruins changed', color: BLUE },
+  // A span not in worship set, dated, ended or taken back in the Dates section (#3254).
+  worship_changed: { label: 'Not in worship changed', color: BLUE },
   // A run that refuses a place it had let in, which asks the curator again (#2650).
   admission_changed: { label: 'Taken out by a run', color: AMBER },
   // A published place taken out of one kind from its own card, with no
@@ -633,7 +635,8 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   closure_changed: d => formatClosureChanged(d),
   season_changed: d => formatSeasonChanged(d),
   past_position_changed: d => formatPastPositionChanged(d),
-  ruin_changed: d => formatRuinChanged(d),
+  ruin_changed: d => formatConditionChanged('Ruin', d),
+  worship_changed: d => formatConditionChanged('Span not in worship', d),
   kept_out: d => formatKeptOut(d),
   kind_added: (d, entry) => formatKindAdded(d, entry.kind_id ?? null),
   find_site_answered: d => formatFindSiteAnswered(d),

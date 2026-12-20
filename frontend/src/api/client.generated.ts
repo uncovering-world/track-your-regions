@@ -4153,6 +4153,44 @@ export const PlaceTimeRuinedItemEnding = {
 /**
  * A decade, century or millennium stated by one of its years.
  */
+export type PlaceTimeSecularItemFromSpan = typeof PlaceTimeSecularItemFromSpan[keyof typeof PlaceTimeSecularItemFromSpan] | null;
+
+
+export const PlaceTimeSecularItemFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeSecularItemUntilSpan = typeof PlaceTimeSecularItemUntilSpan[keyof typeof PlaceTimeSecularItemUntilSpan] | null;
+
+
+export const PlaceTimeSecularItemUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * How a standing period ended, where its source says.
+ */
+export type PlaceTimeSecularItemEnding = typeof PlaceTimeSecularItemEnding[keyof typeof PlaceTimeSecularItemEnding] | null;
+
+
+export const PlaceTimeSecularItemEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
 export type PlaceTimeKindsItemPeriodsItemFromSpan = typeof PlaceTimeKindsItemPeriodsItemFromSpan[keyof typeof PlaceTimeKindsItemPeriodsItemFromSpan] | null;
 
 
@@ -4404,6 +4442,50 @@ export type PlaceTimeRuinedItem = {
 /**
  * When it began, to its precision; null where that is not known.
  */
+export type PlaceTimeSecularItemFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeSecularItemFromSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When it ended; null on an open period and on one that ended on a day not known.
+ */
+export type PlaceTimeSecularItemUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeSecularItemUntilSpan;
+  circa: boolean;
+} | null;
+
+export type PlaceTimeSecularItem = {
+  /** When it began, to its precision; null where that is not known. */
+  from: PlaceTimeSecularItemFrom;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PlaceTimeSecularItemUntil;
+  /** How a standing period ended, where its source says. */
+  ending: PlaceTimeSecularItemEnding;
+};
+
+/**
+ * When it began, to its precision; null where that is not known.
+ */
 export type PlaceTimeKindsItemPeriodsItemFrom = {
   /**
      * A year before the common era is negative.
@@ -4468,6 +4550,8 @@ export interface PlaceTime {
   founded: PlaceTimeFounded;
   /** When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943. */
   ruined: PlaceTimeRuinedItem[];
+  /** When a place of worship was not in worship, in time order, a condition and never an end (#3254): Hagia Sophia from 1935 until 2020. */
+  secular: PlaceTimeSecularItem[];
   /** Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from 2021 until 3 March 2024. Only kinds with such periods. */
   kinds: PlaceTimeKindsItem[];
 }
@@ -5526,6 +5610,7 @@ export const CurationLogEntryAction = {
   border_answered: 'border_answered',
   past_position_changed: 'past_position_changed',
   ruin_changed: 'ruin_changed',
+  worship_changed: 'worship_changed',
 } as const;
 
 /**
@@ -5556,6 +5641,7 @@ export const CurationLogEntryReasonCode = {
   'same-spot': 'same-spot',
   'never-there': 'never-there',
   'never-ruined': 'never-ruined',
+  'services-held': 'services-held',
   other: 'other',
 } as const;
 
@@ -6076,6 +6162,7 @@ export const ReviewQueueItemAnswerReasonCode = {
   'same-spot': 'same-spot',
   'never-there': 'never-there',
   'never-ruined': 'never-ruined',
+  'services-held': 'services-held',
   other: 'other',
 } as const;
 
@@ -10128,6 +10215,7 @@ export const PlaceKindStandingAnswerReasonCode = {
   'same-spot': 'same-spot',
   'never-there': 'never-there',
   'never-ruined': 'never-ruined',
+  'services-held': 'services-held',
   other: 'other',
 } as const;
 
@@ -13801,9 +13889,9 @@ export type PastPositionChangeBody = {
 };
 
 /**
- * One of a place's ruins as the Dates section lists it (#3135, ADR-0267).
+ * One period of a place's condition as the Dates section lists it: a ruin (#3135, ADR-0267) or a span not in worship (#3254, ADR-0274).
  */
-export interface Ruin {
+export interface ConditionPeriod {
   /**
      * The row that holds it, which a curator dates, ends or takes it off by.
      * @minimum -9007199254740991
@@ -13816,11 +13904,11 @@ export interface Ruin {
 }
 
 /**
- * When a place stood in ruins, for the curate dialog (#3135): the Church of Our Lady in Dresden, 1945 until 2005.
+ * When a place stood in ruins, or was not in worship, for the curate dialog: the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.
  */
-export interface PlaceRuins {
+export interface PlaceCondition {
   /** In time order: the one whose start is not known first. */
-  ruins: Ruin[];
+  periods: ConditionPeriod[];
 }
 
 export type RuinChangeBody = {
@@ -13858,11 +13946,11 @@ export type RuinChangeBody = {
 } | {
   act: 'change';
   /**
-     * The ruin, as the ruins read names it.
+     * The period, as the condition's read names it.
      * @maximum 2147483647
      * @exclusiveMinimum 0
      */
-  ruinId: number;
+  periodId: number;
   /** The first day it stood in ruins, or null where that is not known. */
   from: {
   /**
@@ -13896,13 +13984,103 @@ export type RuinChangeBody = {
 } | {
   act: 'remove';
   /**
-     * The ruin, as the ruins read names it.
+     * The period, as the condition's read names it.
      * @maximum 2147483647
      * @exclusiveMinimum 0
      */
-  ruinId: number;
+  periodId: number;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
   reasonCode: 'never-ruined' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+};
+
+export type NotInWorshipChangeBody = {
+  act: 'add';
+  /** The first day it was not in worship, or null where that is not known. */
+  from: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** The last day it was not in worship, before services were held again; null while it still is not. */
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'change';
+  /**
+     * The period, as the condition's read names it.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  periodId: number;
+  /** The first day it was not in worship, or null where that is not known. */
+  from: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** The last day it was not in worship, before services were held again; null while it still is not. */
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'remove';
+  /**
+     * The period, as the condition's read names it.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  periodId: number;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'services-held' | 'other';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -21812,9 +21990,9 @@ export const getGetExperiencesByIdRuinsUrl = (id: number,) => {
  * Requires a curator or an admin.
  * @summary When a place stood in ruins, and whose word each ruin is, for the curate dialog
  */
-export const getExperiencesByIdRuins = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceRuins> => {
+export const getExperiencesByIdRuins = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceCondition> => {
 
-  return apiFetch<PlaceRuins>(getGetExperiencesByIdRuinsUrl(id),
+  return apiFetch<PlaceCondition>(getGetExperiencesByIdRuinsUrl(id),
   {
     ...options,
     method: 'GET'
@@ -21860,6 +22038,71 @@ return apiFetch<ClosuresChanged>(getPostExperiencesByIdRuinsUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(ruinChangeBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdNotInWorshipUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/not-in-worship`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary When a place of worship was not in worship, and whose word each span is, for the curate dialog
+ */
+export const getExperiencesByIdNotInWorship = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceCondition> => {
+
+  return apiFetch<PlaceCondition>(getGetExperiencesByIdNotInWorshipUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdNotInWorshipUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/not-in-worship`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Say a place of worship was not in worship, date or end such a span, or take one off
+ */
+export const postExperiencesByIdNotInWorship = async (id: number,
+    notInWorshipChangeBody: NotInWorshipChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ClosuresChanged>(getPostExperiencesByIdNotInWorshipUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(notInWorshipChangeBody)
   }
 );}
 
