@@ -12441,7 +12441,10 @@ m*, or *near each other* where it has fewer than two pins. The line under the he
 places are and where every place stands, each place's narrowest two regions with its broadest left
 off, every place's narrowest first and each said once (`regionWords`): *Hubei, Guizhou, Hunan,
 China* for the three Tusi sites. The list row reads the same head. Then the table of the places,
-open up to six places and folded past them; a quiet line of how the pass found them and what Jev
+open up to six places and folded past them, where a component of a World Heritage site names its
+site and links its list line to the site's table of parts (`worldHeritagePartsHref`), so it carries
+a source to check as a Wikidata item does on another row: *World Heritage list line 1723-002 of The
+Emergence of Modern Human Behaviour: …* for Pinnacle Point Site Complex; a quiet line of how the pass found them and what Jev
 reads. *Show the 3 places on the map* draws every place on one map, each pin labelled with its
 name and its row under the map saying what it is (#2273), so whether one stands within another is
 read from the ground (`PointPreviewDialog`'s `pins`, #2202). No place is the card's own, and no
