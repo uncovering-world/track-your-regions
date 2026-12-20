@@ -12,6 +12,8 @@ statements:
   construction: {until: "1883"}
   maker: {value: Pio Piacentini, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_delle_Esposizioni
+  picture: "Palazzo delle Esposizioni (2034877959).jpg"
 kinds:
   art-museums: {}
 sources:

@@ -12,6 +12,8 @@ statements:
   construction: {from: "1656", until: "1667"}
   maker: {value: Gian Lorenzo Bernini, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/St._Peter%27s_Square
+  picture: "St Peter's Square, Vatican City - April 2007.jpg"
 kinds:
   squares-and-streets: {type: square}
 sources:

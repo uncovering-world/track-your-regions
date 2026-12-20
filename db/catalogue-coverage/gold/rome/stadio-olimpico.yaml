@@ -14,6 +14,8 @@ statements:
     - {value: Luigi Moretti, role: architect, source: https://en.wikipedia.org/wiki/Stadio_Olimpico}
   use: {value: home ground of S.S. Lazio and A.S. Roma, from: "1953-05-17", source: https://en.wikipedia.org/wiki/Stadio_Olimpico}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Stadio_Olimpico
+  picture: "Stadio Olimpico (Roma, ITA).jpg"
 kinds:
   sports-venues: {}
 sources:

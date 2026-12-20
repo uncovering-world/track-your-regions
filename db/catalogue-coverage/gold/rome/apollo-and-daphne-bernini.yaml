@@ -7,6 +7,8 @@ statements:
   alias: [Apollo e Dafne]
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: galleria-borghese, from: "1625-09", source: https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)}
+  wikipedia_url: https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)
+  picture: "Apollo and Daphne (Bernini) (cropped).jpg"
 kinds:
   notable-works: {}
 sources:

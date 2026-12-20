@@ -9,6 +9,8 @@ statements:
   placed_in:
     - {value: Italy > Lazio > Rieti > Amatrice, source: https://en.wikipedia.org/wiki/Amatriciana, note: "the comune of Amatrice, in the province of Rieti, where the sauce originates; the path's levels are the annotator's reading of the region tree"}
     - {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Cucina_romana, note: "brought to Rome from Amatrice and a classic of Roman cuisine, where it is served with bucatini"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Amatriciana
+  picture: "Bucatini amatriciana Roma 2019.jpg"
 kinds:
   regional-food: {}
 sources:

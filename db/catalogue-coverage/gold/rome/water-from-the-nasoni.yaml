@@ -9,6 +9,8 @@ statements:
   is_class: true
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Nasone, note: "the page: a type of drinking fountain found in Rome, of which there are about 2,500 to 2,800"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Nasone
+  picture: {rule: "A photograph of a nasone, the cast-iron drinking fountain, on a Roman street", note: "Wikidata's picture is a technical drawing of the fountain"}
 kinds:
   local-customs: {}
 sources:

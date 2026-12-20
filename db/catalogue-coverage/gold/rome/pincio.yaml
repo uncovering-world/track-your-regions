@@ -13,6 +13,8 @@ statements:
     - {value: villa-borghese-gardens, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "the Italian page counts the Pincio garden, which corresponds to the hill, as the southern part of the Villa Borghese park"}
   maker: {value: Giuseppe Valadier, role: designer}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Pincian_Hill
+  picture: "Piazza del popolo.jpg"
 kinds:
   viewpoints: {}
   parks-and-gardens: {type: garden}

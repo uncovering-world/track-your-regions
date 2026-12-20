@@ -11,6 +11,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   maker: {value: Michelangelo, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Piazza_del_Campidoglio
+  picture: "Piazza del Campidoglio 2015.jpg"
 kinds:
   squares-and-streets: {type: square}
 sources:

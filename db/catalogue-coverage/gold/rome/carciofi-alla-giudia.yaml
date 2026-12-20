@@ -8,6 +8,8 @@ statements:
   shape: none
   placed_in: {value: Italy > Lazio > Rome, months: "02/04~", source: https://en.wikipedia.org/wiki/Carciofi_alla_romana, note: "made with Romanesco artichokes (Carciofi alla giudia page), which are harvested between February and April (Carciofi alla romana page); the giudia page says it is served in the springtime"}
   part_of: {value: roman-jewish-cuisine, role: member, source: https://en.wikipedia.org/wiki/Carciofi_alla_giudia, note: "the page: among the best-known dishes of Roman Jewish cuisine"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Carciofi_alla_giudia
+  picture: "Carciofi alla Giudìa.jpg"
 kinds:
   regional-food: {}
 sources:

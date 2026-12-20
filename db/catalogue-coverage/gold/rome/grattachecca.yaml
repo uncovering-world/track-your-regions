@@ -6,6 +6,8 @@ statements:
   name: Grattachecca
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Grattachecca, note: "the page: a shaved ice originating in Rome"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Grattachecca
+  picture: "Grattachecca (particolare).jpg"
 kinds:
   regional-drinks: {}
 sources:

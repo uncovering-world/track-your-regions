@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: pilgrimage-of-the-seven-churches, role: member, ordinal: 6, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Lorenzo_fuori_le_mura
+  picture: "Basilica of Saint Lawrence outside the Walls.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

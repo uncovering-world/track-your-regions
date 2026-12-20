@@ -11,6 +11,8 @@ statements:
   length_km: 1
   maker: {value: Donato Bramante, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Via_Giulia
+  picture: "ViaGiulia.jpg"
 kinds:
   squares-and-streets: {type: street}
 sources:

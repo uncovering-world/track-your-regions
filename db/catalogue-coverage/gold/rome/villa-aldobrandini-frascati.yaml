@@ -15,6 +15,8 @@ statements:
     - {value: Giovanni Fontana, role: architect}
   construction: {from: "1598", until: "", source: https://it.wikipedia.org/wiki/Villa_Aldobrandini_(Frascati), note: "the Italian page has the works take four years, 1598 to 1602; the English page has the core done by della Porta's death in 1603 and work on the villa and garden going on for twenty years more, so the end is not known"}
   access: restricted
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Aldobrandini
+  picture: "Frascati-villaaldobrandini01.jpg"
 kinds:
   parks-and-gardens: {type: garden}
 sources:

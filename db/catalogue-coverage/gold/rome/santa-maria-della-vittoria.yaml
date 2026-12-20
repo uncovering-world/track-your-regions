@@ -13,6 +13,8 @@ statements:
     - {value: Carlo Maderno, role: architect}
     - {value: Giovanni Battista Soria, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_della_Vittoria,_Rome
+  picture: "Santa Maria della Vittoria in Rome - Front.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

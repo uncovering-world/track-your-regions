@@ -11,6 +11,8 @@ statements:
   construction: {until: "1667"}
   maker: {value: Gian Lorenzo Bernini, role: designer}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Elephant_and_Obelisk
+  picture: "Elephant and Obelisk - Bernini.jpg"
 kinds:
   monuments-and-memorials: {type: obelisk}
   public-art: {type: sculpture}

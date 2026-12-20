@@ -16,6 +16,8 @@ statements:
     - {value: piazza-di-porta-san-giovanni, from: "1990", until: "1999", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
   season: {value: "held:05-01/05-01", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio
+  picture: "Rome concert 1-5-2007 stage.jpg"
 kinds:
   festivals-and-events: {}
 sources:

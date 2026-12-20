@@ -12,6 +12,8 @@ statements:
   construction: {from: "1638", until: "1641"}
   maker: {value: Francesco Borromini, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane
+  picture: "San Carlo alle Quattro Fontane - Front.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

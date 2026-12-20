@@ -11,6 +11,8 @@ statements:
   construction: {until: "1911"}
   maker: {value: Giuseppe Sacconi, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Venezia
+  picture: "Piazza Venezia a Roma.jpg"
 kinds:
   squares-and-streets: {type: square}
 sources:

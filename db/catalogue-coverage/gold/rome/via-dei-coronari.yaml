@@ -10,6 +10,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   length_km: 0.5
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Via_dei_Coronari
+  picture: {rule: "A photograph of the street with its antique shops", note: "Wikidata's picture is a close-up of one building's corner, not the street"}
 kinds:
   squares-and-streets: {type: street}
 sources:

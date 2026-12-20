@@ -8,6 +8,8 @@ statements:
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Natale_di_Roma}
   season: {value: "held:04-21/04-21", source: https://en.wikipedia.org/wiki/Natale_di_Roma}
+  wikipedia_url: https://en.wikipedia.org/wiki/Natale_di_Roma
+  picture: "Natale di Roma Avril 2025.jpg"
 kinds:
   festivals-and-events: {}
 sources:

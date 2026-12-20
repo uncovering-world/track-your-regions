@@ -11,6 +11,8 @@ statements:
   within: {value: trastevere, source: judgement, note: "in the rione Trastevere, after which it is named"}
   maker: {value: Ferdinando Fuga, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere
+  picture: "Santa cecilia in trastevere, esterno 02.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

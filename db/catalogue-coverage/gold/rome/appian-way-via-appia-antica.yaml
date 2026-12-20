@@ -14,6 +14,8 @@ statements:
     - {value: Italy > Apulia, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "one of the four regions of the property, where the road ends at Brindisi"}
   construction: {from: "-0312", source: https://en.wikipedia.org/wiki/Appian_Way, note: "Appius Claudius Caecus began and completed its first section in 312 BC; it was later extended to Brindisi"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Appian_Way
+  picture: "Appian Way.jpg"
 kinds:
   world-heritage: {type: cultural, listed: {from: "2024-07"}, criterion: [iii, iv, vi]}
   archaeology: {type: site}

@@ -10,6 +10,8 @@ statements:
   placed_in: Vatican City
   part_of: {value: vatican-museums, role: feature, source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello.html}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Raphael_Rooms
+  picture: "Raffael Stanza della Segnatura.jpg"
 kinds:
   art-museums: {}
 sources:

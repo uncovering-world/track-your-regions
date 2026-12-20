@@ -22,6 +22,8 @@ statements:
     - {value: public palace of the Papal States, from: "1755", until: "1870", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "bought by Benedict XIV in 1755; the central office of the Roman Republic of 1798-1799 was here"}
     - {value: Accademia Fiorentina in Rome, from: "1673", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)}
     - {value: residence of the Medici, from: "1505", until: "1737", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "bought by Cardinal Giovanni de' Medici in 1505; it passed with the grand duchy to the Lorraine in 1737"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Madama,_Rome
+  picture: "Palazzo Madama (Roma).jpg"
 kinds:
   palaces-and-residences: {}
 sources:

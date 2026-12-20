@@ -11,6 +11,8 @@ statements:
   within: {value: lido-di-ostia, source: https://it.wikipedia.org/wiki/Porto_turistico_di_Roma, note: "it stretches for about a kilometre along the shore in the seaside frazione of Ostia"}
   construction: {from: "1998", until: "2001-06-24", source: https://it.wikipedia.org/wiki/Porto_turistico_di_Roma, note: "works began in 1998 and the marina was inaugurated on 24 June 2001"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Marina_of_Rome
+  picture: "Porto Turistico Di Roma (150969995).jpeg"
 kinds:
   harbours-and-marinas: {}
 sources:

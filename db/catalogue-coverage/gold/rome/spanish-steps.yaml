@@ -12,6 +12,8 @@ statements:
   construction: {from: "1723", until: "1725", source: https://en.wikipedia.org/wiki/Spanish_Steps, note: "the English page's infobox: constructed 1723-1725"}
   maker: {value: Francesco De Sanctis, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Spanish_Steps
+  picture: "Scalinata della Trinità dei Monti.jpg"
 kinds:
   squares-and-streets: {type: stairway}
 sources:

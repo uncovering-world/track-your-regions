@@ -9,6 +9,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Nemi
+  picture: "Nemi Panorama.jpg"
 kinds:
   towns-and-villages: {}
 sources:

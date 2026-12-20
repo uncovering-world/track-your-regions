@@ -11,6 +11,8 @@ statements:
     - {value: trastevere, source: https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_in_Montorio, note: "\"situato sul Gianicolo, nel rione di Trastevere\""}
     - {value: janiculum-hill, source: https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_in_Montorio, note: "\"situato sul Gianicolo\""}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Pietro_in_Montorio
+  picture: "San Pietro in Montorio - esterno.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.93204, lon: 12.5015}
   placed_in: Italy > Lazio > Rome
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Ada
+  picture: "Villa Ada (Roma).JPG"
 kinds:
   parks-and-gardens: {type: park}
 sources:

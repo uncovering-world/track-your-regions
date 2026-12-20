@@ -7,6 +7,8 @@ statements:
   alias: [Saltimbocca]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Saltimbocca, note: "the page: the original version of the dish is saltimbocca alla romana"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Saltimbocca
+  picture: "Saltimbocca alla Romana.jpg"
 kinds:
   regional-food: {}
 sources:

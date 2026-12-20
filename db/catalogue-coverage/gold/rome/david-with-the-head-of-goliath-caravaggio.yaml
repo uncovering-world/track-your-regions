@@ -6,6 +6,8 @@ statements:
   name: David with the Head of Goliath
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-borghese, source: "https://en.wikipedia.org/wiki/David_with_the_Head_of_Goliath_(Caravaggio,_Rome)"}
+  wikipedia_url: https://en.wikipedia.org/wiki/David_with_the_Head_of_Goliath_(Caravaggio,_Rome)
+  picture: "David with the Head of Goliath-Caravaggio (1610).jpg"
 kinds:
   notable-works: {}
 sources:

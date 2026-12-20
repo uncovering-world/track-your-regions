@@ -9,6 +9,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Via_del_Governo_Vecchio
+  picture: "Via del Governo vecchio (Rome).jpg"
 kinds:
   squares-and-streets: {type: street}
 sources:

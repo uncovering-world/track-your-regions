@@ -13,6 +13,8 @@ statements:
     - {value: Annibale Lippi, role: architect}
     - {value: Bartolomeo Ammannati, role: architect}
   use: {value: French Academy in Rome, from: "1803", source: https://en.wikipedia.org/wiki/Villa_Medici}
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Medici
+  picture: "Roma - Villa Medici - 2023-09-10 18-13-14 006.jpeg"
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

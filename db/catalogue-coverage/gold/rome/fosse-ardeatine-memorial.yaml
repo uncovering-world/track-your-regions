@@ -19,6 +19,8 @@ statements:
     - {value: Mirko Basaldella, role: artist, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
   commemorates: Q638761
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Mausoleo_delle_Fosse_Ardeatine
+  picture: "Fosse Ardeatine 01.jpg"
 kinds:
   historical-sites: {}
 sources:

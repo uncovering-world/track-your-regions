@@ -13,6 +13,8 @@ statements:
     - {value: Pirro Ligorio, role: architect, source: "https://it.wikipedia.org/wiki/Villa_d%27Este_(Tivoli)"}
     - {value: Alberto Galvani, role: architect, source: https://en.wikipedia.org/wiki/Villa_d%27Este}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_d%27Este
+  picture: "Villa d'Este 01.jpg"
 kinds:
   world-heritage:
     type: cultural

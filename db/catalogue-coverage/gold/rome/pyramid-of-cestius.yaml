@@ -11,6 +11,8 @@ statements:
   within: {value: testaccio, source: https://www.openstreetmap.org/relation/5454344, note: "OpenStreetMap's rione Testaccio holds its point"}
   construction: {from: "-0018", until: "-0012", source: https://it.wikipedia.org/wiki/Piramide_Cestia}
   access: {value: restricted, source: https://it.wikipedia.org/wiki/Piramide_Cestia, note: "entered on scheduled free openings with compulsory booking, from Via Raffaele Persichetti; it reopened on 4 September 2026 after about three years of closure"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Pyramid_of_Cestius
+  picture: "Pyramide Caio Cestio - Rome (IT62) - 2021-08-29 - 3.jpg"
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

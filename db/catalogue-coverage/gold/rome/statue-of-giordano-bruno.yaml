@@ -13,6 +13,8 @@ statements:
   maker: {value: Ettore Ferrari, role: artist}
   commemorates: Q36330
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Monument_to_Giordano_Bruno
+  picture: "Bronze statue of Giordano Bruno by Ettore Ferrari , Campo de' Fiori, Roma.jpg"
 kinds:
   monuments-and-memorials: {type: monument}
   public-art: {type: sculpture}

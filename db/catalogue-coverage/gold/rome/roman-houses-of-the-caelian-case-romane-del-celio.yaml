@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Case_romane_del_Celio, note: "under the basilica of Santi Giovanni e Paolo, in the rione Celio"}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Case_romane_del_Celio
+  picture: "Celio - Clivo di Scauro - la casa romana ingresso 1765.JPG"
 kinds:
   archaeology: {type: site}
 sources:

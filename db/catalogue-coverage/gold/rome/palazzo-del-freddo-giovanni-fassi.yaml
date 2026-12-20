@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "in the rione Esquilino (OpenStreetMap's address), one of the 22 rioni inside the Aurelian Walls that make up the historic centre (it.wikipedia Centro storico di Roma)"}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Palazzo_del_Freddo_Giovanni_Fassi
+  picture: "Giovanni Fassi ice cream shop (since.1880) in 2021.02.jpg"
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

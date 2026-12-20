@@ -11,6 +11,8 @@ statements:
   part_of: {value: parco-archeologico-dell-appia-antica, role: component, source: https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/, note: "a site of the state's archaeological park, with its own entrance, admitted on the park's Regina Viarum ticket"}
   within: {value: appia-antica-regional-park, source: "https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica", note: "the park holds the Via Appia Antica and its surroundings for 16 km, \"compresa la Villa dei Quintili\""}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_of_the_Quintilii
+  picture: "Villa dei Quintili panoramica.jpg"
 kinds:
   archaeology: {type: site}
 sources:

@@ -14,6 +14,8 @@ statements:
     - {value: Massimiliano Fuksas, role: architect, source: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi}
     - {value: Doriana Fuksas, role: architect, source: https://it.wikipedia.org/wiki/Doriana_Fuksas, note: "\"Mandrelli partecipò insieme al marito alla progettazione di opere quali ... il Roma Convention Center\""}
   use: {value: convention centre, from: "2016-10-29", source: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi}
+  wikipedia_url: https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi
+  picture: "Roma EUR nuovo centro congressi.jpg"
 kinds:
   architecture: {}
 sources:

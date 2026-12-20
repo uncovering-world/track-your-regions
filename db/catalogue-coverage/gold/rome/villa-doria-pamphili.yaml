@@ -13,6 +13,8 @@ statements:
     - {value: Alessandro Algardi, role: designer}
     - {value: Giovanni Francesco Grimaldi, role: designer}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Doria_Pamphili
+  picture: "Villa Doria Pamphilj in Rom.jpg"
 kinds:
   parks-and-gardens: {type: park}
 sources:

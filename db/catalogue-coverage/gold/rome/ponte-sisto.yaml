@@ -10,6 +10,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "it joins the rione Regola to Trastevere, both inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {from: "1473", until: "1479"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Ponte_Sisto
+  picture: "Ponte Sisto Roma.jpg"
 kinds:
   bridges-and-engineering: {type: bridge}
 sources:

@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: appia-antica-regional-park, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica, note: "the regional park takes in the Caffarella valley"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Park_of_the_Caffarella
+  picture: "Tomb of Annia regilla2.JPG"
 kinds:
   parks-and-gardens: {type: park}
 sources:

@@ -7,6 +7,8 @@ statements:
   alias: [Bacchino malato, Sick Bacchus]
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-borghese, source: https://en.wikipedia.org/wiki/Young_Sick_Bacchus}
+  wikipedia_url: https://en.wikipedia.org/wiki/Young_Sick_Bacchus
+  picture: "Caravaggio - Autoritratto in veste di Bacco (Bacchino malato), 1595 circa, 534.jpg"
 kinds:
   notable-works: {}
 sources:

@@ -7,6 +7,8 @@ statements:
   alias: [Saint Teresa in Ecstasy, L'Estasi di Santa Teresa]
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: santa-maria-della-vittoria, from: "1652", source: https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa}
+  wikipedia_url: https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa
+  picture: "Ecstasy of Saint Teresa September 2015-2a.jpg"
 kinds:
   notable-works: {}
 sources:

@@ -12,6 +12,8 @@ statements:
   construction: {from: "1477", until: "1480"}
   maker: {value: Baccio Pontelli, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Sistine_Chapel
+  picture: "Sistina-interno.jpg"
 kinds:
   places-of-worship: {type: chapel}
   art-museums: {}

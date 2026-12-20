@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.7271, lon: 12.33018}
   placed_in: Italy > Lazio > Rome
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Castelfusano
 kinds:
   national-parks-and-reserves: {}
 sources:

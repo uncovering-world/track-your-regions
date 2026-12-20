@@ -18,6 +18,8 @@ statements:
   use:
     - {value: seat of the Associazione Nazionale Città del Vino, source: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma)}
     - {value: "summer residence of the Cesarini, later Sforza Cesarini", from: "1590~", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma), note: "\"nacque come residenza estiva della famiglia Cesarini\"; when the family stopped using it is not stated"}
+  wikipedia_url: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma)
+  picture: "Palais Sforza Cesarini.JPG"
 kinds:
   palaces-and-residences: {}
 sources:

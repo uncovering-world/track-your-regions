@@ -11,6 +11,8 @@ statements:
   part_of: {value: aurelian-walls, role: component, source: https://it.wikipedia.org/wiki/Mura_aureliane}
   within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the centre's page lists Porta San Sebastiano among the sights of the rione Ripa"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Museo_delle_Mura
+  picture: "PortSSebastian(face externe).jpg"
 kinds:
   history-museums: {}
   city-gates-and-walls: {}

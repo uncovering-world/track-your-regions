@@ -6,6 +6,8 @@ statements:
   name: Porchetta di Ariccia
   shape: none
   placed_in: {value: Italy > Lazio > Rome > Ariccia, source: https://it.wikipedia.org/wiki/Porchetta_di_Ariccia, note: "the town of Ariccia, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree; the IGP's production area is the whole comune of Ariccia"}
+  wikipedia_url: https://it.wikipedia.org/wiki/Porchetta_di_Ariccia
+  picture: "Panino con porchetta di Ariccia.jpg"
 kinds:
   regional-food: {}
 sources:

@@ -7,6 +7,8 @@ statements:
   alias: [Pizza al trancio, Pizza by the slice]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Pizza_al_taglio, note: "the page: this type of pizza was developed in Rome"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Pizza_al_taglio
+  picture: "Pizza al taglio.jpg"
 kinds:
   regional-food: {}
 sources:

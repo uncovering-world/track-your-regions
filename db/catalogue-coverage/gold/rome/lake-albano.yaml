@@ -10,6 +10,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "in the metropolitan city of Rome, between the comuni round its crater; the path's levels are the annotator's reading of the region tree"}
   within: {value: castelli-romani, source: https://it.wikipedia.org/wiki/Lago_Albano, note: "a lake in the area of the Castelli Romani, on the Alban Hills"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Albano
+  picture: "Panoramica Lago Albano.jpg"
 kinds:
   natural-landmarks: {}
 sources:

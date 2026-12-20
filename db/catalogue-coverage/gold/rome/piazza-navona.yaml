@@ -11,6 +11,8 @@ statements:
   part_of: {value: walk-through-the-centro-storico-trevi-pantheon-piazza-navona-campo-de-fiori, role: member, ordinal: 3, source: judgement, note: "the order the survey line names the walk's stops in"}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Navona
+  picture: {rule: "A photograph of the whole oval square with its fountains and Sant'Agnese", note: "Wikidata's picture is a black-and-white close-up of one fountain, not the square"}
 kinds:
   squares-and-streets: {type: square}
 sources:

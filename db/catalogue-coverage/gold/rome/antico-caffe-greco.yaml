@@ -12,6 +12,8 @@ statements:
   use: {value: café, from: "1760", source: https://en.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco}
   closure: {from: "2025-10-08", source: https://en.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco
+  picture: {rule: "A photograph of the café's rooms or its sign on Via dei Condotti", note: "Wikidata's picture is a 19th-century painting of the café's interior, not a photograph"}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

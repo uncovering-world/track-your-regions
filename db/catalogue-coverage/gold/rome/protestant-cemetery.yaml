@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: testaccio, source: "https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome", note: "a private cemetery in the rione of Testaccio"}
   use: {value: cemetery, from: "1716", source: "https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome
+  picture: "Cimitero Acattolico Roma.jpg"
 kinds:
   cemeteries: {}
 sources:

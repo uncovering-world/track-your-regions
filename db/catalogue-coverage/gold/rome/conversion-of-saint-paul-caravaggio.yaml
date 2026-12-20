@@ -7,6 +7,8 @@ statements:
   alias: [Conversion on the Way to Damascus, Conversione di San Paolo]
   maker: {value: Caravaggio, role: artist}
   held_at: {value: santa-maria-del-popolo, from: "1605-05-01", source: https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus}
+  wikipedia_url: https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus
+  picture: "Conversion on the Way to Damascus-Caravaggio (c.1600-1).jpg"
 kinds:
   notable-works: {}
 sources:

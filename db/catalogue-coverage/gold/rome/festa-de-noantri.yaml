@@ -9,6 +9,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Festa_de_Noantri}
   held_at: {value: trastevere, source: https://it.wikipedia.org/wiki/Festa_de_Noantri, note: "held in the rione Trastevere; the procession carries the statue from Sant'Agata to San Crisogono and, the next Sunday, by boat on the Tiber"}
   season: {value: "held:07-16/07-30", source: https://it.wikipedia.org/wiki/Festa_de_Noantri, note: "from 16 to 30 July, the feast of Our Lady of Mount Carmel"}
+  wikipedia_url: https://it.wikipedia.org/wiki/Festa_de_Noantri
+  picture: "Festadenoantri6.jpg"
 kinds:
   festivals-and-events: {}
 sources:

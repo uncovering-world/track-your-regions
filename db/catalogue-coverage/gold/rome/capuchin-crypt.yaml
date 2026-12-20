@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: museum-and-crypt-of-the-capuchins, role: feature, source: https://www.museoecriptacappuccini.it/la-cripta/}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Capuchin_Crypt
+  picture: "Capuchinos 3.jpg"
 kinds:
   places-of-worship: {type: chapel}
 sources:

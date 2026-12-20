@@ -12,6 +12,8 @@ statements:
   construction: {from: "1642", until: "1643"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Fontana_del_Tritone,_Rome
+  picture: "Fontana del Tritone,Rome.jpg"
 kinds:
   public-art: {type: fountain}
 sources:

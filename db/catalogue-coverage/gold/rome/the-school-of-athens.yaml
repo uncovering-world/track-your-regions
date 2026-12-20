@@ -7,6 +7,8 @@ statements:
   maker: {value: Raphael, role: artist}
   held_at: {value: raphael-rooms, from: "1511", source: https://en.wikipedia.org/wiki/The_School_of_Athens}
   iconic: true
+  wikipedia_url: https://en.wikipedia.org/wiki/The_School_of_Athens
+  picture: "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg"
 kinds:
   notable-works: {}
 sources:

@@ -11,6 +11,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {from: "1479", until: "1483"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome
+  picture: "Sant'Agostino, Rome.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

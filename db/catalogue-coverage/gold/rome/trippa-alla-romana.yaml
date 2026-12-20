@@ -8,6 +8,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Trippa_alla_romana}
   season_rule: {value: "Traditionally eaten at Saturday lunch; historic trattorias put up a sign that says Sabato Trippa", source: https://en.wikipedia.org/wiki/Trippa_alla_romana}
   part_of: {value: quinto-quarto-offal-dishes, role: member, source: https://en.wikipedia.org/wiki/Trippa_alla_romana, note: "the page: it is part of quinto quarto, the offal of butchered animals"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Trippa_alla_romana
+  picture: "Trippa Alla Romana.jpg"
 kinds:
   regional-food: {}
 sources:

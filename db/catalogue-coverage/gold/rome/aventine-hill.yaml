@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "it belongs to the rione Ripa (en.wikipedia Aventine Hill), one of the 22 rioni inside the Aurelian Walls that make up the historic centre (it.wikipedia Centro storico di Roma)"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Aventine_Hill
+  picture: "Santa Sabina (Rome) - Esterno.jpg"
 kinds:
   neighbourhoods: {}
 sources:

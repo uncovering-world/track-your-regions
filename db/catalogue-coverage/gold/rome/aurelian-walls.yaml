@@ -11,6 +11,8 @@ statements:
   construction: {from: "0271", until: "0275"}
   length_km: 19
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Aurelian_Walls
+  picture: "Celio - le mura tra porta san Sebastiano e porta Ardeatina 1974.JPG"
 kinds:
   city-gates-and-walls: {}
 sources:

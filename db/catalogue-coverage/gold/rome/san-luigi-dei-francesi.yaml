@@ -14,6 +14,8 @@ statements:
     - {value: Giacomo della Porta, role: architect}
     - {value: Domenico Fontana, role: builder}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Luigi_dei_Francesi
+  picture: "Église San Luigi Francesi - Rome (IT62) - 2021-08-28 - 2.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

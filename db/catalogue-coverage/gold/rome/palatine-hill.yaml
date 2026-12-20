@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: parco-archeologico-del-colosseo, role: component, source: https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Palatine_Hill
+  picture: "Palatine Hill from across the Circus Maximus April 2019.jpg"
 kinds:
   archaeology: {type: site}
 sources:

@@ -17,6 +17,8 @@ statements:
   use:
     - {value: headquarters of Fendi, from: "2015", source: https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana, note: "\"Since 2015, it has housed the headquarters of luxury fashion label Fendi\"; the lease runs from 18 July 2013 to the end of 2028 by the Italian page, which is a term, not the end of the use"}
     - {value: seat of the Federazione nazionale dei Cavalieri del Lavoro and of ministry offices, from: "1953", until: "198X", source: https://it.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana, note: "after the agricultural exhibition it held in 1953; Ente EUR took the building back in the mid-1980s, and it then stood mostly unused"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana
+  picture: "Palazzo della civiltà del lavoro (EUR, Rome) (5904657870).jpg"
 kinds:
   architecture: {}
 sources:

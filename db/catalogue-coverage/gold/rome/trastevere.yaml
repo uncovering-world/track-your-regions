@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the historic centre is made of the 22 rioni, all inside the Aurelian and Janiculum walls save Borgo and Prati; Trastevere is the 13th"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Trastevere
+  picture: "Santa Maria in Trastevere fountain.jpg"
 kinds:
   neighbourhoods: {}
 sources:

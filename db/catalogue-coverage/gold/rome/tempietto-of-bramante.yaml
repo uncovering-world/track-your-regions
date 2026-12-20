@@ -13,6 +13,8 @@ statements:
     - {value: janiculum-hill, source: https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio, note: "\"al centro di uno dei cortili del convento di San Pietro in Montorio a Roma, sul colle Gianicolo\""}
   maker: {value: Donato Bramante, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Tempietto_del_Bramante
+  picture: "Tempietto di San Pietro in Montorio.jpg"
 kinds:
   places-of-worship: {type: chapel}
 sources:

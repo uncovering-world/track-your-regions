@@ -11,6 +11,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the centre's page lists it among the sights of the rione Borgo, one of the centre's 22 rioni"}
   construction: {from: "013X", until: "0139"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Castel_Sant%27Angelo
+  picture: "Castel Sant'Angelo at Night.jpg"
 kinds:
   castles-and-fortresses: {}
   palaces-and-residences: {}

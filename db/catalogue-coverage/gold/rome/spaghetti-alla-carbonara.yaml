@@ -7,6 +7,8 @@ statements:
   alias: [Carbonara, Pasta alla carbonara]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Carbonara, note: "typical of Lazio; its first mentions are of restaurants in Trastevere, and Gillian Riley calls it an urban dish from Rome"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Carbonara
+  picture: "Espaguetis carbonara.jpg"
 kinds:
   regional-food: {}
 sources:

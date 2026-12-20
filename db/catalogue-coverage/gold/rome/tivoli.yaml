@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.96667, lon: 12.8}
   placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Tivoli,_Lazio
+  picture: "Tivoli Villa d'Este 2013 0920.JPG"
 kinds:
   towns-and-villages: {}
 sources:

@@ -13,6 +13,8 @@ statements:
   maker: {value: Cesare Bazzani, role: architect}
   access: open
   address: Viale delle Belle Arti 131
+  wikipedia_url: https://en.wikipedia.org/wiki/Galleria_Nazionale_d%27Arte_Moderna
+  picture: "Galleria nazionale d'arte moderna - Rome, Italy - DSC05142.jpg"
 kinds:
   art-museums: {}
 sources:

@@ -13,6 +13,8 @@ statements:
   construction: {from: "0100~", until: "0110~"}
   access: open
   website: https://www.mercatiditraiano.it/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Market
+  picture: "Mercati di Traiano - Roma.jpg"
 kinds:
   archaeology: {type: museum}
 sources:

@@ -11,6 +11,8 @@ statements:
   within: {value: villa-borghese-gardens, source: https://it.wikipedia.org/wiki/Bioparco_di_Roma, note: "in the northern part of Villa Borghese"}
   use: {value: zoo, from: "1911-01-05", source: https://en.wikipedia.org/wiki/Bioparco_di_Roma}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Bioparco_di_Roma
+  picture: "Ingresso bioparco 2.JPG"
 kinds:
   zoos-and-aquariums: {}
 sources:

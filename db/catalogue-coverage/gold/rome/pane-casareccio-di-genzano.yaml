@@ -6,6 +6,7 @@ statements:
   name: Pane casareccio di Genzano
   shape: none
   placed_in: {value: Italy > Lazio > Rome > Genzano di Roma, source: https://it.wikipedia.org/wiki/Pane_casareccio_di_Genzano, note: "the town of Genzano di Roma, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree; the IGP's production area is limited to the comune of Genzano di Roma"}
+  wikipedia_url: https://it.wikipedia.org/wiki/Pane_casareccio_di_Genzano
 kinds:
   regional-food: {}
 sources:

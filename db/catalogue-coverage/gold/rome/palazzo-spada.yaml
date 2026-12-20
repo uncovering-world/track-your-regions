@@ -13,6 +13,8 @@ statements:
     - {value: Bartolomeo Baronino, role: architect}
     - {value: Francesco Borromini, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Spada
+  picture: "Palazzo Spada - Rome, Italy - DSC09752.jpg"
 kinds:
   art-museums: {}
   palaces-and-residences: {}

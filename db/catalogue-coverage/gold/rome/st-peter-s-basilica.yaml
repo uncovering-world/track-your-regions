@@ -18,6 +18,8 @@ statements:
     - {value: Carlo Maderno, role: architect}
     - {value: Gian Lorenzo Bernini, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
+  picture: "Basilica di San Pietro in Vaticano September 2015-1a.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

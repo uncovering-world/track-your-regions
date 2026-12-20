@@ -12,6 +12,8 @@ statements:
   construction: {until: "1932-10-27"}
   maker: {value: Luca Beltrami, role: architect}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Pinacoteca_vaticana
+  picture: "Pinacoteca vaticana vista dai giardini 01.JPG"
 kinds:
   art-museums: {}
 sources:

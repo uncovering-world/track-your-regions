@@ -12,6 +12,8 @@ statements:
   maker: {value: Gerolamo Theodoli, role: architect, source: https://en.wikipedia.org/wiki/Teatro_Argentina}
   use: {value: theatre, from: "1732-01-31", source: https://en.wikipedia.org/wiki/Teatro_Argentina}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Teatro_Argentina
+  picture: "Roma Teatro Argentina.jpg"
 kinds:
   entertainment-venues: {}
 sources:

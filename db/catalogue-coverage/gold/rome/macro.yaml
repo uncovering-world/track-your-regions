@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   access: open
   address: Via Nizza
+  wikipedia_url: https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_of_Rome
+  picture: "Macro Rome2.jpg"
 kinds:
   art-museums: {}
 sources:

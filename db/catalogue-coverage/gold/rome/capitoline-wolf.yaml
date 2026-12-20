@@ -6,6 +6,8 @@ statements:
   name: Capitoline Wolf
   alias: [Lupa Capitolina]
   held_at: {value: capitoline-museums, from: "1471", source: https://en.wikipedia.org/wiki/Capitoline_Wolf}
+  wikipedia_url: https://en.wikipedia.org/wiki/Capitoline_Wolf
+  picture: "Lupa Capitolina, Rome.jpg"
 kinds:
   notable-works: {}
 sources:

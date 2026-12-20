@@ -8,6 +8,8 @@ statements:
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Abbacchio, note: "the page: a preparation of lamb typical of the Roman cuisine"}
   season_rule: {value: "Eaten above all at Easter, and in central Italy at Christmas too; prepared all year round as well, especially for Sunday lunch", source: https://en.wikipedia.org/wiki/Abbacchio}
+  wikipedia_url: https://en.wikipedia.org/wiki/Abbacchio
+  picture: "Abbacchio Pasquale.jpg"
 kinds:
   regional-food: {}
 sources:

@@ -16,6 +16,8 @@ statements:
   maker: {value: Ferdinando Fuga, role: architect}
   access: open
   website: https://www.basilicasantamariamaggiore.va/
+  wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_Maggiore
+  picture: "Basilica di Santa Maria Maggiore - Roma.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

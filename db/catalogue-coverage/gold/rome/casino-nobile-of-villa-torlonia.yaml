@@ -11,6 +11,8 @@ statements:
   within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia}
   maker: {value: Giuseppe Valadier, role: architect}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia
+  picture: "Villa Torlonia 01304.JPG"
 kinds:
   historic-houses: {}
 sources:

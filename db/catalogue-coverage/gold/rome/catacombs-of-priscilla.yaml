@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Priscilla"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Catacomb_of_Priscilla
+  picture: "Good shepherd 01 small.jpg"
 kinds:
   archaeology: {type: site}
 sources:

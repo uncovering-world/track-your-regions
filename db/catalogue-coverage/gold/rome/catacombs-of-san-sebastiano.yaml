@@ -11,6 +11,8 @@ statements:
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of San Sebastiano"}
   within: {value: appia-antica-regional-park, source: judgement, note: "on the Via Appia Antica, within the 16 km of the road and its surroundings the regional park holds"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_San_Sebastiano
+  picture: "Catacombs S. Sebastiano Rome1.jpg"
 kinds:
   archaeology: {type: site}
 sources:

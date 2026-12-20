@@ -11,6 +11,8 @@ statements:
   within: {value: eur, source: https://it.wikipedia.org/wiki/Planetario_e_museo_astronomico, note: "\"presso il medesimo edificio del Museo della civiltà romana, nel quartiere Europa di Roma\""}
   closure: {from: "2014", until: "2022-04-22"}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Planetario_e_museo_astronomico
+  picture: "Lentrée du musée de la civilisation romaine (EUR, Rome) (5904092579).jpg"
 kinds:
   observatories-and-planetariums: {}
 sources:

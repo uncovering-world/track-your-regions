@@ -7,6 +7,8 @@ statements:
   alias: [Affreschi del ninfeo sotterraneo della villa di Livia]
   held_at: {value: palazzo-massimo-alle-terme, source: https://it.wikipedia.org/wiki/Affreschi_del_ninfeo_sotterraneo_della_villa_di_Livia}
   found_at_item: Q639179
+  wikipedia_url: https://it.wikipedia.org/wiki/Affreschi_del_ninfeo_sotterraneo_della_villa_di_Livia
+  picture: "Fresque du nymphée souterrain de la villa Livia - Musée national romain - vue large.jpg"
 kinds:
   notable-works: {}
 sources:

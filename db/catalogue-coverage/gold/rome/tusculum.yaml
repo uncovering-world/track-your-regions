@@ -10,6 +10,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "the site lies in the comuni of Monte Porzio Catone, Monte Compatri, Frascati and Grottaferrata (it.wikipedia Tuscolo); the path's levels are the annotator's reading of the region tree"}
   within: {value: castelli-romani, source: https://it.wikipedia.org/wiki/Tuscolo, note: "on Monte Tuscolo in the area now known as the Castelli Romani"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Tusculum
+  picture: "2007-09-27 Teatro del Tuscolo 01.jpg"
 kinds:
   archaeology: {type: site}
 sources:

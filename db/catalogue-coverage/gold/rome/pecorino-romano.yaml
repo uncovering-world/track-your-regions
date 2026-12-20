@@ -9,6 +9,8 @@ statements:
     - {value: Italy > Lazio, source: https://en.wikipedia.org/wiki/Pecorino_romano, note: "it originated in Lazio, one of the three areas of its PDO"}
     - {value: Italy > Sardinia, source: https://en.wikipedia.org/wiki/Pecorino_romano, note: "nearly all of its production has moved to Sardinia, one of the three areas of its PDO"}
     - {value: Italy > Tuscany > Grosseto, source: https://en.wikipedia.org/wiki/Pecorino_romano, note: "the province of Grosseto, the third area of its PDO; the path's levels are the annotator's reading of the region tree"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Pecorino_romano
+  picture: "Pecorino romano on board cropped.PNG"
 kinds:
   regional-food: {}
 sources:

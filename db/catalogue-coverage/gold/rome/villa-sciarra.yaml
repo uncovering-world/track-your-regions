@@ -9,6 +9,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: https://en.wikipedia.org/wiki/Trastevere, note: "the rione's page lists Villa Sciarra, in Via Calandrelli, among its sights; the park stands against the Janiculum walls, on the land within them (it and en Villa Sciarra)"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Sciarra_(Rome)
+  picture: "VillaSciarra.JPG"
 kinds:
   parks-and-gardens: {type: park}
 sources:

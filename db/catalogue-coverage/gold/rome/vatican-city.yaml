@@ -8,6 +8,8 @@ statements:
   location: {lat: 41.904, lon: 12.453}
   placed_in: Vatican City
   claimed_by: {value: VA, from: "1929-02-11"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Vatican_City
+  picture: "0 Basilique Saint-Pierre - Rome (1).JPG"
 kinds:
   world-heritage:
     type: cultural

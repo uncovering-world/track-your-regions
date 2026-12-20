@@ -12,6 +12,7 @@ statements:
   construction: {from: "2000", until: "2006"}
   maker: {value: Richard Meier, role: architect, source: https://en.wikipedia.org/wiki/Ara_Pacis}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Museum_of_the_Ara_Pacis
 kinds:
   history-museums: {}
 sources:

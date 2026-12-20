@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Historic_district_of_Rome
+  picture: "20140803 Rome View from Janiculum 0286.jpg"
 kinds:
   neighbourhoods: {}
 sources:

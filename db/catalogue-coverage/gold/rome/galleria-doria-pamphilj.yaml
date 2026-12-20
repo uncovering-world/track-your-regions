@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Galleria_Doria_Pamphilj
+  picture: "Roma-palazzodoriapamphili.jpg"
 kinds:
   art-museums: {}
 sources:

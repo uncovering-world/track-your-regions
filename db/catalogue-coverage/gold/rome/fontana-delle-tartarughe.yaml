@@ -12,6 +12,8 @@ statements:
   construction: {until: "1588"}
   maker: {value: Taddeo Landini, role: artist}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Fontana_delle_Tartarughe
+  picture: "The Turtle Fountain.jpg"
 kinds:
   public-art: {type: fountain}
 sources:

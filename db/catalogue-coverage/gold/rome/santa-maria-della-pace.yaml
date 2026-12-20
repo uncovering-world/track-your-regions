@@ -10,6 +10,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   maker: {value: Pietro da Cortona, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_della_Pace
+  picture: "Ponte- Chiesa di S.Maria della Pace.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

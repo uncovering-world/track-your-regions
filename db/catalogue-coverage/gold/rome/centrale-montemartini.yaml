@@ -10,6 +10,8 @@ statements:
   within: {value: ostiense, source: judgement, note: "on Via Ostiense, in the Ostiense quarter"}
   maker: {value: Corrado Puccioni, role: designer}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Centrale_Montemartini
+  picture: "Le musée de la centrale Montemartini (Rome) (34321364485).jpg"
 kinds:
   archaeology: {type: museum}
 sources:

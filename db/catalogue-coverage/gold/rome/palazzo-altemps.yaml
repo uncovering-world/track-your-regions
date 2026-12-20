@@ -11,6 +11,8 @@ statements:
   part_of: {value: museo-nazionale-romano, role: member, source: https://it.wikipedia.org/wiki/Palazzo_Altemps}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Altemps
+  picture: "Roma 2011 08 07 Palazzo Altemps.jpg"
 kinds:
   archaeology: {type: museum}
 sources:

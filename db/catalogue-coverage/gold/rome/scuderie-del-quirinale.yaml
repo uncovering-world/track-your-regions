@@ -14,6 +14,8 @@ statements:
     - {value: Alessandro Specchi, role: architect}
     - {value: Ferdinando Fuga, role: architect}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Scuderie_del_Quirinale
+  picture: "RomaScuderie-del-Quirinale.jpg"
 kinds:
   art-museums: {}
 sources:

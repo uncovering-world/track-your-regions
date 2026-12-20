@@ -12,6 +12,8 @@ statements:
     - {value: Gino Coppedè, role: architect}
     - {value: Paolo Emilio André, role: architect}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Quartiere_Copped%C3%A8
+  picture: "Arco Quartiere coppedè.jpg"
 kinds:
   neighbourhoods: {}
   architecture: {}

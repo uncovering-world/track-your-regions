@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.86365, lon: 12.47891}
   placed_in: Italy > Lazio > Rome
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Ostiense
+  picture: "StPaul.jpg"
 kinds:
   neighbourhoods: {}
 sources:

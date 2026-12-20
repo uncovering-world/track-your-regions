@@ -16,6 +16,8 @@ statements:
     - {value: Francesco Borromini, role: architect}
     - {value: Alessandro Galilei, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran
+  picture: "San Giovanni in Laterano 2021.jpg"
 kinds:
   places-of-worship: {type: cathedral}
 sources:

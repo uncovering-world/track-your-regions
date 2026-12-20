@@ -8,6 +8,8 @@ statements:
   held_at:
     - {value: piazza-del-campidoglio-and-the-capitoline-hill, from: "1538", until: "1981", source: https://it.wikipedia.org/wiki/Statua_equestre_di_Marco_Aurelio}
     - {value: capitoline-museums, from: "1990", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
+  wikipedia_url: https://en.wikipedia.org/wiki/Equestrian_statue_of_Marcus_Aurelius
+  picture: "Equestrian statue of Marcus Aurelius (Rome).jpg"
 kinds:
   notable-works: {}
 sources:

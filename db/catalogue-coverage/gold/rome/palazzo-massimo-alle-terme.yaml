@@ -13,6 +13,8 @@ statements:
   construction: {from: "1883", until: "1887"}
   maker: {value: Camillo Pistrucci, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme
+  picture: "Palazzo Massimo alle Terme NE.jpg"
 kinds:
   archaeology: {type: museum}
 sources:

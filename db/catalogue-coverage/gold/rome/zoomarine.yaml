@@ -9,6 +9,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome > Pomezia, source: judgement, note: "at Torvaianica, in the comune of Pomezia in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   use: {value: marine park, from: "2005-09", source: https://it.wikipedia.org/wiki/Zoomarine}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Zoomarine
+  picture: "Zoomarine - panoramio (2).jpg"
 kinds:
   theme-parks: {}
   zoos-and-aquariums: {}

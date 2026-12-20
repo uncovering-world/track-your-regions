@@ -7,6 +7,8 @@ statements:
   alias: [Roman pizza, Pizza romana, Pizza bassa, Pizza scrocchiarella]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Roman_pizza, note: "the page: a style of pizza originating in Rome"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Roman_pizza
+  picture: "Thin crust Roman style pizza on table.jpg"
 kinds:
   regional-food: {}
 sources:

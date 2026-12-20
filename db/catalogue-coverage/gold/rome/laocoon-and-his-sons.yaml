@@ -14,6 +14,8 @@ statements:
     - {value: museo-pio-clementino, from: "1506", until: "1798-07", source: https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons}
   found_at_item: Q1036262
   iconic: true
+  wikipedia_url: https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons
+  picture: "Laocoön and his sons group.jpg"
 kinds:
   notable-works: {}
 sources:
