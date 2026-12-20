@@ -20,6 +20,7 @@ statements:
   picture: "StPaul.jpg"
   outline: {osm: way/23370510}
   dedicated_to: [Q9200]
+  website: https://www.vatican.va/various/basiliche/san_paolo/index_en.html
 kinds:
   places-of-worship: {type: church}
 sources:

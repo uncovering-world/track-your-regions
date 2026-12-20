@@ -9,17 +9,29 @@ statements:
   location: {lat: 41.90253, lon: 12.52055}
   placed_in: Italy > Lazio > Rome
   part_of: {value: pilgrimage-of-the-seven-churches, role: member, ordinal: 6, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
+  construction:
+    - {from: "03XX", until: "03XX", source: https://it.wikipedia.org/wiki/Basilica_di_San_Lorenzo_fuori_le_mura, note: "the Basilica maior Constantine built in the 4th century near the martyr's tomb"}
+    - {from: "058X", until: "0590", source: https://en.wikipedia.org/wiki/San_Lorenzo_fuori_le_mura, note: "Pelagius II's church over the tomb, commissioned in the 580s; 590, the end of his pontificate (579-590 on the Italian page), bounds it"}
+    - {from: "11XX", until: "11XX", source: https://en.wikipedia.org/wiki/San_Lorenzo_fuori_le_mura, note: "the campanile, built in the 12th century"}
+    - {from: "1217", until: "", source: https://it.wikipedia.org/wiki/Basilica_di_San_Lorenzo_fuori_le_mura, note: "Honorius III's enlargement westwards, turning Pelagius II's church into the raised presbytery of the new one; the portico of about 1220 is the Vassalletto's; no end is given"}
+    - {from: "1943", until: "1948", source: https://it.wikipedia.org/wiki/Basilica_di_San_Lorenzo_fuori_le_mura, note: "rebuilt and restored after the bombing of 19 July 1943, with the brick façade rebuilt"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/San_Lorenzo_fuori_le_mura
   picture: "Basilica of Saint Lawrence outside the Walls.jpg"
   outline: {osm: relation/422911}
   dedicated_to: [Q17590]
+  website: https://www.basilicasanlorenzofuorilemura.it/
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/San_Lorenzo_fuori_le_mura
+  - https://it.wikipedia.org/wiki/Basilica_di_San_Lorenzo_fuori_le_mura
+unmodelled:
+  - fact: "Pelagius II's church of San Lorenzo is dated only by its commission in the 580s and the end of his pontificate in 590"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Outside the walls, beside the Verano cemetery, over the tomb of St Lawrence. Pelagius II's church of the 580s
   and Honorius III's 13th-century church in front of it were joined; the portico of about 1220 is the
-  Vassalletto family's. American bombs hit it in 1943; it was restored until 1948 and its façade rebuilt. No one construction
-  period or maker is written.
+  Vassalletto family's. American bombs hit it in 1943; it was restored until 1948 and its façade rebuilt. Its
+  building is written as its phases: Constantine's basilica, Pelagius II's church, the campanile, Honorius III's
+  church from 1217 and the rebuilding of 1943-1948. No maker is written.

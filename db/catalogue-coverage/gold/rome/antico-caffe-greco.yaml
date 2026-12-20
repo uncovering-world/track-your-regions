@@ -14,6 +14,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Antico_Caff%C3%A8_Greco
   picture: {rule: "A photograph of the café's rooms or its sign on Via dei Condotti", note: "Wikidata's picture is a 19th-century painting of the café's interior, not a photograph"}
+  address: Via dei Condotti 86, Rome
+  website: https://anticocaffegreco.eu/
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -27,3 +29,5 @@ notes: |
   Italian page calls it temporary, reports a possible reopening in May 2026 and has it still closed at the end of
   October 2026. Its access is open, as a café's is to anyone who walks in; the closure, written open-ended, says it
   cannot be visited while it lasts.
+  The address is the Italian page's (civic number 86); the café's own site names the building Via dei Condotti
+  85-86. The website is Wikidata's P856, which redirects to anticocaffegreco.eu.

@@ -9,9 +9,17 @@ statements:
   location: {lat: 41.897669, lon: 12.481145}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "1654", until: "", source: https://en.wikipedia.org/wiki/Galleria_Doria_Pamphilj, note: "Camillo Pamphilj's enlargement of the Palazzo Aldobrandini, buying and pulling down houses and a convent; his sons went on after his death in 1666, to an end no page gives"}
+    - {from: "1731", until: "1734", source: https://it.wikipedia.org/wiki/Galleria_Doria_Pamphilj, note: "Gabriele Valvassori's four galleries round the courtyard"}
+  maker:
+    - {value: Antonio Del Grande, role: architect, source: https://en.wikipedia.org/wiki/Galleria_Doria_Pamphilj, note: "the architect in charge of Camillo Pamphilj's enlargement from 1654"}
+    - {value: Gabriele Valvassori, role: architect, source: https://it.wikipedia.org/wiki/Galleria_Doria_Pamphilj, note: "the four galleries round the courtyard, 1731-1734; the English page also gives him the façade on Via del Corso"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Galleria_Doria_Pamphilj
   picture: "Roma-palazzodoriapamphili.jpg"
+  website: https://www.doriapamphilj.it/roma/
+  address: Via del Corso 305, Rome
 kinds:
   art-museums: {}
 sources:
@@ -20,5 +28,6 @@ sources:
 notes: |
   A private collection, still owned by the Doria Pamphilj family, in their palace between Via del Corso and Via
   della Gatta, entered from Via del Corso. The gallery goes back to 1651, when Innocent X bound the Pamphilj
-  collections in an entail for his nephew Camillo. The palace grew over centuries, so no one construction or
-  maker is written.
+  collections in an entail for his nephew Camillo. Its building is written as its phases: Camillo's enlargement
+  from 1654 and Valvassori's galleries of 1731-1734; the older palace of the Della Rovere and the Aldobrandini is
+  dated on no page read.

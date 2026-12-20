@@ -9,7 +9,14 @@ statements:
   location: {lat: 41.89334, lon: 12.48292}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
-  maker: {value: Michelangelo, role: architect}
+  maker:
+    - {value: Michelangelo, role: architect}
+    - {value: Giacomo della Porta, role: architect, source: https://it.wikipedia.org/wiki/Piazza_del_Campidoglio, note: "carried Michelangelo's design on: rebuilt the Palazzo dei Conservatori and completed the façade of the Palazzo Senatorio"}
+    - {value: Girolamo Rainaldi, role: architect, source: https://en.wikipedia.org/wiki/Piazza_del_Campidoglio, note: "\"Its current facade was built by Giacomo della Porta and Girolamo Rainaldi\", the Palazzo Senatorio's, in the phase that finished the square"}
+    - {value: Antonio Muñoz, role: architect, source: https://it.wikipedia.org/wiki/Piazza_del_Campidoglio, note: "laid the paving in 1940 to Michelangelo's design"}
+  construction:
+    - {from: "1534", until: "16XX", source: https://it.wikipedia.org/wiki/Piazza_del_Campidoglio, note: "Michelangelo's redesign for Paul III, drawn in 1534-1538; the work went slowly, carried on by Giacomo della Porta, and the square was finished in the 17th century"}
+    - {from: "1940", until: "1940", source: https://it.wikipedia.org/wiki/Piazza_del_Campidoglio, note: "the paving laid by Antonio Muñoz to Michelangelo's design, from a print by Étienne Dupérac"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_del_Campidoglio
   picture: "Piazza del Campidoglio 2015.jpg"
@@ -23,6 +30,7 @@ notes: |
   The square on the top of the Capitoline Hill, redesigned by Michelangelo for Paul III from 1534-1538, between
   the Palazzo Senatorio (the city hall) and the two palaces of the Capitoline Museums, reached by his Cordonata.
   The work went slowly: the square was finished in the 17th century and its paving laid to Michelangelo's design
-  only in 1940, by Antonio Muñoz, so no construction is written. The survey line names the square and the hill
+  only in 1940, by Antonio Muñoz. Its laying out is written as its phases: Michelangelo's square from 1534 to the
+  17th century, and the paving of 1940. The survey line names the square and the hill
   together; its item is the square's, and the hill has no file of its own. A bronze copy of the equestrian
   statue of Marcus Aurelius stands at its centre, where Michelangelo placed the original.

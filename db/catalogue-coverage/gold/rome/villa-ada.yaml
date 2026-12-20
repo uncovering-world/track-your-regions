@@ -12,6 +12,11 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Ada
   picture: "Villa Ada (Roma).JPG"
   outline: {osm: way/23583688}
+  use:
+    - {value: public park, from: "1957", source: https://it.wikipedia.org/wiki/Villa_Ada, note: "the part toward Via Salaria passed to the state in 1957; the Villa Reale is the Egyptian embassy and consulate"}
+    - {value: royal residence, from: "1904", until: "1946", source: https://it.wikipedia.org/wiki/Villa_Ada, note: "bought back by Victor Emmanuel III in 1904 and named Villa Savoia"}
+    - {value: royal residence, from: "1872", until: "1878", source: https://en.wikipedia.org/wiki/Villa_Ada}
+  website: https://www.sovraintendenzaroma.it/i_luoghi/ville_e_parchi_storici/ville_dei_nobili/villa_ada_savoia
 kinds:
   parks-and-gardens: {type: park}
 sources:
@@ -23,3 +28,4 @@ notes: |
   royal residence again from 1904 to 1946 as Villa Savoia, with the air-raid shelter Mussolini had built for the
   royal family beside it, restored and open to visits since April 2016. The part towards Via Salaria became public in 1957; the Villa
   Reale and its grounds are the Egyptian embassy and consulate and stay closed, so a part of the park is private.
+  The website is the city Sovrintendenza's page of the park.

@@ -12,6 +12,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Keats%E2%80%93Shelley_Memorial_House
   picture: "Keats-Shelley House.jpg"
+  website: https://www.keats-shelley-house.org/
+  address: Piazza di Spagna 26, Rome
 kinds:
   famous-peoples-places: {}
   history-museums: {}
@@ -22,3 +24,4 @@ notes: |
   nursed by Joseph Severn. Bought in 1906 and dedicated in April 1909 by the Keats–Shelley Memorial
   Association, it is a museum of Keats, Shelley and the Romantics in Rome. The museum is a flat in a building,
   so its shape is a point.
+  Website and address from the English page's infobox; the site turned away an automated reader.

@@ -10,6 +10,11 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: judgement, note: "in the rione Trastevere, after which it is named"}
   maker: {value: Ferdinando Fuga, role: architect}
+  construction:
+    - {from: "02XX?", until: "02XX?", source: https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere, note: "the first church on the site, founded probably in the 3rd century by Urban I"}
+    - {from: "0822", until: "0822", source: https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere, note: "rebuilt by Paschal I, who moved St Cecilia's relics here"}
+    - {from: "1724", until: "1724", source: https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere, note: "Cardinal Francesco Acquaviva's remodelling, which built the enclosed nuns' choir"}
+    - {from: "1725", until: "1725", source: https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere, note: "Ferdinando Fuga's façade enclosing the courtyard, paid for by Cardinal Acquaviva"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere
   picture: "Santa cecilia in trastevere, esterno 02.jpg"
@@ -24,3 +29,6 @@ notes: |
   Rebuilt under Paschal I in the 9th century on a church probably founded in the 3rd; Ferdinando Fuga built the
   façade enclosing its courtyard in 1725, and is the only architect named. It holds Cavallini's Last Judgement
   (1289-1293), Arnolfo di Cambio's ciborium (1293) and Stefano Maderno's St Cecilia (1600).
+  Its building is written as its phases: the first church of probably the 3rd century, Paschal I's rebuilding
+  of 822, Acquaviva's remodelling of 1724 and Fuga's façade of 1725. The diocese's page Wikidata names as the website
+  did not answer, so no website is written.

@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: testaccio, source: https://turismoroma.it/it/accoglienza/agustarello-testaccio}
   access: open
+  address: Via Giovanni Branca 98, Rome
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -19,3 +20,4 @@ notes: |
   A Roman restaurant at Via Giovanni Branca 98 in Testaccio, known for the classics of the quarter's cooking,
   amatriciana, lamb and tripe. No page read states its founding year (the restaurant's social-media address hints at
   1957, which is not a statement), so no use is dated. No Wikidata item was found.
+  The address is Turismo Roma's, already among the file's sources.

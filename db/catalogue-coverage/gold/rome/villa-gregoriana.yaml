@@ -12,6 +12,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Gregoriana
   picture: "Detail from the Villa Gregoriana, 2015-05-19-4.jpg"
   outline: {osm: relation/18341565}
+  construction: {until: "1835", source: https://it.wikipedia.org/wiki/Villa_Gregoriana, note: "Gregory XVI's works after the flood of 1826, solemnly inaugurated in 1835"}
+  website: https://fondoambiente.it/luoghi/parco-villa-gregoriana
 kinds:
   parks-and-gardens: {type: park}
 sources:
@@ -23,3 +25,5 @@ notes: |
   of Gregory XVI's works after the flood of 1826, which turned the river through two tunnels under Monte
   Catillo; inaugurated in 1835. Fallen into ruin, it was restored by the FAI from 2002 and reopened in 2005. A
   romantic garden in the Italian page's words; the survey files it as a park. It stands within Tivoli.
+  The website is the FAI's page of the park; the FAI address Wikidata names now leads to the list of its
+  properties.

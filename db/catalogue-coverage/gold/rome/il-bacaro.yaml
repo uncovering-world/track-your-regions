@@ -9,12 +9,16 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  address: Via degli Spagnoli 27, Rome
+  website: https://www.ilbacaroroma.com/
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
   - https://turismoroma.it/it/accoglienza/il-bacaro
   - https://www.openstreetmap.org/node/5588209922
+  - https://www.ilbacaroroma.com/
 notes: |
   A small restaurant at Via degli Spagnoli 27, a few steps from Piazza Navona, of Roman and
   Mediterranean cooking. No page read gives its history or founding year, so no use is dated. No Wikidata item was
   found.
+  The restaurant's own site gives this address.

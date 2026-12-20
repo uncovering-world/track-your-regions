@@ -9,16 +9,23 @@ statements:
   location: {lat: 41.94194, lon: 12.77528}
   placed_in: {value: Italy > Lazio > Rome > Tivoli, source: judgement, note: "the town of Tivoli, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: tivoli, source: https://it.wikipedia.org/wiki/Tivoli, note: "one of the two World Heritage properties wholly inside the comune's territory"}
-  construction: {from: "0118~", source: https://en.wikipedia.org/wiki/Hadrian%27s_Villa, note: "begun at the end of 118 or the beginning of 119; building went on into the late 130s"}
+  construction:
+    - {from: "0118", until: "0121", source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "the first of the three phases of building the brick stamps show; the English page has it begun at the end of 118 or the beginning of 119"}
+    - {from: "0125", until: "0128", source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "the second phase the brick stamps show"}
+    - {from: "0134", until: "0138", source: https://it.wikipedia.org/wiki/Villa_Adriana, note: "the third phase the brick stamps show, to Hadrian's death in 138; the same page also says the three phases ran from 121 to 137"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Hadrian%27s_Villa
   picture: "Villa adriana.jpg"
   outline: {osm: way/152327656}
+  visible: something
+  website: https://villae.cultura.gov.it/
 kinds:
   world-heritage:
     type: cultural
     listed: {from: "1999"}
     criterion: [i, ii, iii]
+    area_ha: 80
+    buffer_ha: 500
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Hadrian%27s_Villa
@@ -30,6 +37,9 @@ notes: |
   pools and nymphaea, over at least a square kilometre (about 120 ha by the Italian page), much of it unexcavated.
   Hadrian began it at the end of 118 or the beginning of 119 over Republican villas; he lived there from about
   128, and brick stamps show building into the late 130s, some perhaps unfinished at his death in 138.
-  Construction is written from about 118, with no end, since no page read names one. Inscribed in 1999 on criteria
+  Its building is written as its phases: the three the Italian page reads from the brick stamps, 118-121, 125-128
+  and 134-138. Inscribed in 1999 on criteria
   (i), (ii) and (iii) (the English list). Since September 2016 it is run with Villa d'Este and three smaller sites
   as one autonomous institute, VILLAE, which has no gold file. The Canopus is a feature of it, in its own file.
+  Area and buffer zone from the English page's World Heritage infobox (80 ha, 500 ha). The website is Wikidata's
+  P856 and the English page's; it did not answer an automated reader from here.

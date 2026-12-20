@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Celimontana
   picture: "Villa Celimontana (Rome) - Entrance in Via della Navicella.jpg"
   outline: {osm: relation/1825719}
+  use: {value: public park, from: "1928", source: https://it.wikipedia.org/wiki/Villa_Celimontana}
 kinds:
   parks-and-gardens: {type: park}
 sources:
@@ -25,3 +26,4 @@ notes: |
   1921; it was granted to the city in 1926 and has been a public park since 1928, entered from Via della
   Navicella beside Santa Maria in Domnica. The Palazzetto Mattei is the seat of the Società Geografica Italiana;
   the garden keeps an Egyptian obelisk of Ramesses II. A summer jazz festival is held in the park.
+  Wikidata names no website.

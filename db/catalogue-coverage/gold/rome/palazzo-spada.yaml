@@ -12,10 +12,16 @@ statements:
   maker:
     - {value: Bartolomeo Baronino, role: architect}
     - {value: Francesco Borromini, role: architect}
+  construction:
+    - {from: "1540", until: "", source: https://en.wikipedia.org/wiki/Palazzo_Spada, note: "Cardinal Girolamo Capodiferro's palace by Bartolomeo Baronino, commissioned in 1540; the Italian gallery page has it built from 1548, and no end is given"}
+    - {from: "1632", until: "", source: https://en.wikipedia.org/wiki/Palazzo_Spada, note: "Cardinal Bernardino Spada's alterations by Francesco Borromini after he bought it in 1632; no end is given"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Spada
   picture: "Palazzo Spada - Rome, Italy - DSC09752.jpg"
   outline: {osm: relation/2916876}
+  use:
+    - {value: Galleria Spada, from: "1927", source: https://en.wikipedia.org/wiki/Galleria_Spada, note: "the state bought the palace and the Spada collection in November 1926 and opened the gallery in 1927"}
+    - {value: seat of the Council of State, source: https://en.wikipedia.org/wiki/Palazzo_Spada, note: "bought by the state in 1927, it houses the Council of State; no page read dates the council's arrival"}
 kinds:
   art-museums: {}
   palaces-and-residences: {}
@@ -25,8 +31,11 @@ sources:
   - https://it.wikipedia.org/wiki/Galleria_Spada
 notes: |
   The palace on Piazza Capo di Ferro in the rione Regola, commissioned by Cardinal Girolamo Capodiferro with
-  Bartolomeo Baronino as architect (the English pages say 1540, the Italian gallery page from 1548, so no
-  construction is written); bought by Cardinal Bernardino Spada in 1632, who had Francesco Borromini remodel
-  it. The Galleria Spada, the cardinal's collection of 16th- and 17th-century painting, is on the first floor;
+  Bartolomeo Baronino as architect (the English pages say 1540, the Italian gallery page from 1548); bought by
+  Cardinal Bernardino Spada in 1632, who had Francesco Borromini remodel it. Its building is written as its
+  phases: Capodiferro's from 1540 and Spada's from 1632; the perspective gallery of 1652-1653 is in its own file.
+  The Galleria Spada, the cardinal's collection of 16th- and 17th-century painting, is on the first floor;
   Wikidata keeps it as an item of its own (the second id). Borromini's perspective gallery is a feature of the
   palace with a file of its own.
+  The gallery's own site named by Wikidata (galleriaspada.beniculturali.it) did not answer, so no website is
+  written.

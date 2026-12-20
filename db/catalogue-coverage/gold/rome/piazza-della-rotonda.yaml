@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.89931, lon: 12.47675}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1431", until: "1447", source: https://en.wikipedia.org/wiki/Pope_Eugene_IV, note: "cleared of the medieval sheds, laid out and paved by order of Eugenius IV (the square's page); the years are the bounds of his pontificate, 11 March 1431 to February 1447 (his page); the square's page gives 1431-39, which his pontificate outlasted"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_della_Rotonda
   picture: "Ancient Pantheon.jpg"
@@ -18,10 +19,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Piazza_della_Rotonda
   - https://it.wikipedia.org/wiki/Piazza_della_Rotonda
+  - https://en.wikipedia.org/wiki/Pope_Eugene_IV
+unmodelled:
+  - fact: "Piazza della Rotonda was cleared and paved by order of Eugenius IV, and only his pontificate, 1431-1447, dates it"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The pedestrian square in front of the Pantheon, about 60 by 40 m, named for the Pantheon's popular name,
   Santa Maria Rotonda. Eugenius IV (1431-1447) had the sheds round the portico cleared and the square laid out
-  and paved; no page read dates the work within his reign, so no construction is written. At its centre
+  and paved; no page read dates the work within his reign, so its laying out is written as the bounds of that
+  reign. At its centre
   Giacomo della Porta's fountain of 1575, topped in 1711 by the Macuteo obelisk of Ramesses II; it has no file.
   It was a fish and vegetable market until 1847.
   The outline is OpenStreetMap's square relation; a second way of the same name draws a part of it.

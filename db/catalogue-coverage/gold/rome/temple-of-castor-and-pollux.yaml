@@ -11,7 +11,11 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux
   picture: "RomaForoRomanoTempioCastori.jpg"
+  construction: {until: "0006", source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "the remains visible today are of Tiberius' rebuilding after the fire of 14 BC, dedicated in AD 6, save the podium of Metellus' reconstruction of 117 BC; the first temple was dedicated in 484 BC"}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
+
+  - https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux

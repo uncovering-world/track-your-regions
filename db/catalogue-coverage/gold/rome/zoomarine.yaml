@@ -12,6 +12,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Zoomarine
   picture: "Zoomarine - panoramio (2).jpg"
   outline: {osm: way/76022022}
+  website: https://www.zoomarine.it/
 kinds:
   theme-parks: {}
   zoos-and-aquariums: {}

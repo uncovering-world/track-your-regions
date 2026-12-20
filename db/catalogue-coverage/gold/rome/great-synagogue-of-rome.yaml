@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Great_Synagogue_of_Rome
   picture: "Great Synagogue of Rome.jpg"
   outline: {osm: relation/1840091}
+  website: https://museoebraico.roma.it/
 kinds:
   places-of-worship: {type: synagogue}
 sources:
@@ -25,3 +26,4 @@ notes: |
   On Lungotevere de' Cenci, overlooking the former ghetto; built in 1901-1904. A visitor sees it on the guided
   tour the Jewish Museum's ticket includes, the museum being in its basement; so it is a feature of the
   museum, as the Sistine Chapel is of the Vatican Museums, and stands within the historic centre through it.
+  The website is the English page's and Wikidata's: the Jewish Museum's, through which the synagogue is visited.

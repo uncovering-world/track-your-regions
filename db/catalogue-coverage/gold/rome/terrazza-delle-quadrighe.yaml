@@ -8,6 +8,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: vittoriano-victor-emmanuel-ii-monument, role: feature, source: https://www.turismoroma.it/it/luoghi/le-terrazze-del-vittoriano}
   access: open
+  website: {value: https://vive.cultura.gov.it/it/terrazza-panoramica, source: https://www.turismoroma.it/it/luoghi/le-terrazze-del-vittoriano}
 kinds:
   viewpoints: {}
 sources:
@@ -18,3 +19,4 @@ notes: |
   1924-1927 (Carlo Fontana's Quadriga of Unity and Paolo Bartolini's Quadriga of Liberty). Reached only through
   the monument, so a feature of it, standing within the historic centre through it. The survey and the lookup
   found no Wikidata item; no page read gives its own coordinate, so no location is written.
+  The website is VIVE's page of the terrace, which Turismo Roma names.

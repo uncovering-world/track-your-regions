@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  address: Piazza Campo de' Fiori 22, Rome
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -20,3 +21,4 @@ notes: |
   biscuits; Turismo Roma gives it "centuries of tradition" but no founding year, so no use is dated. The square is
   the city's other list (campo-de-fiori); the bakery is a shop with its own door on it, not a part of it. No Wikidata
   item was found.
+  No website was confirmed: the bakery's presumed site did not answer.

@@ -9,6 +9,16 @@ statements:
   location: {lat: 41.88812, lon: 12.48157}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "0550~", until: "0550~", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "the hall of the diaconia, built around 550 with columns of an older loggia in its walls"}
+    - {from: "0780~", until: "0780~", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "rebuilt and extended by Hadrian I, with three apses and the crypt"}
+    - {from: "0858", until: "0867", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "a chapel and rooms for a papal residence added on the south side by Nicholas I; his papacy's years bound it"}
+    - {from: "1120?", until: "1123", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "the renovation of Gelasius II and Callixtus II, probably 1120-1123, reconsecrated in May 1123; the campanile is of the 12th century"}
+    - {from: "1718", until: "1718", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "Giuseppe Sardi's Baroque stucco façade and refurbishment for Cardinal Annibale Albani, removed in 1894-1899"}
+    - {from: "1894", until: "1899", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "Giovanni Battista Giovenale's restoration, which removed the later changes and rebuilt the portico and open narthex in their 12th-century form"}
+  maker:
+    - {value: Giuseppe Sardi, role: architect, source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "designed the Baroque façade and refurbishment of 1718, removed in 1894-1899"}
+    - {value: Giovanni Battista Giovenale, role: architect, source: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin, note: "the restoration of 1894-1899, which rebuilt the portico and open narthex"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin
   picture: "Roma, basilica di Santa Maria in Cosmedin - Facciata.jpg"
@@ -18,8 +28,15 @@ kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin
+unmodelled:
+  - fact: "Nicholas I's additions to Santa Maria in Cosmedin are dated only by his papacy, 858-867"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A 6th-century diaconia, rebuilt around 780 by Hadrian I and renovated in the early 12th century, begun under
   Gelasius II and finished under Callixtus II, who reconsecrated it in May 1123; the campanile is 12th-century. The Baroque façade of 1718
-  was removed in 1894-1899. With so many campaigns no one construction period is written. The Mouth of
+  was removed in 1894-1899. Its building is written as its phases: the hall of about 550, Hadrian I's church,
+  Nicholas I's additions, the renovation of 1120-1123, the façade of 1718 and Giovenale's work of 1894-1899.
+  The Mouth of
   Truth stands in its portico.
+  The diocese's page Wikidata names as the website (vicariatusurbis.org) did not answer, so no website is
+  written.

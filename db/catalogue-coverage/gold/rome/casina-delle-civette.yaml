@@ -9,11 +9,21 @@ statements:
   location: {lat: 41.914242, lon: 12.513031}
   placed_in: Italy > Lazio > Rome
   within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette}
-  maker: {value: Giuseppe Jappelli, role: architect}
+  maker:
+    - {value: Giuseppe Jappelli, role: architect}
+    - {value: Enrico Gennari, role: architect, source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette, note: "turned the Swiss Hut into the \"medieval village\" from 1908"}
+    - {value: Vincenzo Fasolo, role: architect, source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette, note: "the additions and roofs of 1915-1917 and the enlargement designed in 1920"}
+  construction:
+    - {from: "1840", until: "", source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette, note: "Giuseppe Jappelli's Swiss Hut for Alessandro Torlonia, designed in 1840; no year of its building is given"}
+    - {from: "1908", until: "1909", source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette, note: "Enrico Gennari's \"medieval village\" for Giovanni Torlonia junior, with the new wing of 1909"}
+    - {from: "1915", until: "1917", source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette, note: "Vincenzo Fasolo's additions in the south part of the house, with its roofs"}
+    - {from: "1920", until: "", source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette, note: "Vincenzo Fasolo's enlargement, designed in 1920, with the Balcony of the Roses; no end is given"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette
   picture: "Casina delle Civette.jpg"
   outline: {osm: way/190389788}
+  website: https://www.museivillatorlonia.it/
+  address: Via Nomentana 70, Rome
 kinds:
   historic-houses: {}
 sources:
@@ -23,3 +33,8 @@ notes: |
   A former Torlonia residence in the park of Villa Torlonia, now a museum, named for the owls that recur in its
   decoration and stained glass. It began as the "Swiss Hut" Giuseppe Jappelli designed in 1840 for Alessandro
   Torlonia, of which today's house keeps only the L-shaped walls; restored in 1992-1997.
+  Its building is written as its phases: Jappelli's Swiss Hut of 1840, Enrico Gennari's "medieval village" of
+  1908-1909 and Vincenzo Fasolo's additions of 1915-1917 and 1920 (Italian page); the restoration of 1992-1997 did
+  not rebuild it. The website is the Villa Torlonia museums' own; the page Wikidata gives for
+  the
+  Casina no longer answers. The address is the Italian page's, the entrance of Villa Torlonia.

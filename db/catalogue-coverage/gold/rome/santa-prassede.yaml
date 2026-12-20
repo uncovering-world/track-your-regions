@@ -14,6 +14,7 @@ statements:
   picture: "Basilica di Santa Prassede - esterno.jpg"
   outline: {osm: way/44448525}
   dedicated_to: [Q676485]
+  website: https://santaprassede.wordpress.com/
 kinds:
   places-of-worship: {type: church}
 sources:

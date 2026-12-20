@@ -197,3 +197,60 @@
 - fact: "Pasquino was found in 1501 in digging for the rebuilding of Palazzo Orsini, now Palazzo Braschi (Q1090910)"
   subject: rome/pasquino
   missing: "a find spot on a place; found_at is a work's field, and a sculpture the survey files as a place cannot hold it"
+- fact: "The Chapel of San Zenone was built by Pope Paschal I, who reigned 817-824; no page read gives the years of its building"
+  subject: rome/chapel-of-san-zenone
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The present Temple of Saturn was rebuilt after a fire in 360, at a date not known more closely"
+  subject: rome/temple-of-saturn
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Lateran's apse for Nicholas IV, its rebuilding for Sixtus V and Borromini's renewal for Innocent X are dated only by their popes' pontificates"
+  subject: rome/basilica-of-st-john-lateran
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Palazzo Altemps's first building is dated only by bounds: designed in the 15th century and not finished before 1480"
+  subject: rome/palazzo-altemps
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Martino Longhi's enlargement of Palazzo Altemps is dated only from Cardinal Altemps's purchase of the palace in 1568"
+  subject: rome/palazzo-altemps
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Palazzo Madama's original core was built between 1479, when the land was given, and January 1503, when it was bequeathed; no closer date is known"
+  subject: rome/palazzo-madama
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Alexander VII's completion of the Papal Palace of Castel Gandolfo is dated only by his pontificate, 1655-1667"
+  subject: rome/papal-palace-of-castel-gandolfo
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Piazza Colonna was laid out by Sixtus V, and only his pontificate, 1585-1590, dates it"
+  subject: rome/piazza-colonna
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Piazza della Rotonda was cleared and paved by order of Eugenius IV, and only his pontificate, 1431-1447, dates it"
+  subject: rome/piazza-della-rotonda
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Piazza Navona's Baroque remaking is dated only by Innocent X's pontificate, 1644-1655"
+  subject: rome/piazza-navona
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Pelagius II's church of San Lorenzo is dated only by its commission in the 580s and the end of his pontificate in 590"
+  subject: rome/san-lorenzo-fuori-le-mura
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Santa Croce's late Baroque rebuilding is dated by Benedict XIV's pontificate, 1740-1758"
+  subject: rome/santa-croce-in-gerusalemme
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Santa Maria in Aracoeli's Romanesque-Gothic church is dated only from its gift to the Franciscans in 1249-1250"
+  subject: rome/santa-maria-in-aracoeli
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Nicholas I's additions to Santa Maria in Cosmedin are dated only by his papacy, 858-867"
+  subject: rome/santa-maria-in-cosmedin
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Santo Stefano Rotondo is dated only by Leo I's commission (440-461) and Simplicius's consecration (468-483), and Rossellino's work by Nicholas V's pontificate (1447-1455)"
+  subject: rome/santo-stefano-rotondo
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Julius II's re-landscaping of the Vatican Gardens is dated only by his pontificate, 1503-1513"
+  subject: rome/vatican-gardens
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Pius IX's completion of the Verano is dated only from his election in 1846"
+  subject: rome/verano-cemetery
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Via dei Coronari was paved by Sixtus IV, and only his reign, 1471-1484, dates it"
+  subject: rome/via-dei-coronari
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Leo X's work on Via Giulia is dated only by his reign, 1513-1521"
+  subject: rome/via-giulia
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"

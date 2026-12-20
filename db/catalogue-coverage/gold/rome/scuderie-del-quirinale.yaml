@@ -17,11 +17,19 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Scuderie_del_Quirinale
   picture: "RomaScuderie-del-Quirinale.jpg"
   outline: {osm: relation/2054913}
+  use:
+    - {value: exhibition hall, source: https://it.wikipedia.org/wiki/Scuderie_del_Quirinale, note: "restored by Gae Aulenti in 1997-1999 in time for the Jubilee of 2000 and inaugurated by President Ciampi as an exhibition space; the page gives no opening date"}
+    - {value: garage, from: "1938", until: "1997", source: https://it.wikipedia.org/wiki/Scuderie_del_Quirinale, note: "adapted as a garage in 1938; restored from 1997"}
+    - {value: coach house, until: "1938", source: https://it.wikipedia.org/wiki/Scuderie_del_Quirinale}
+  website: https://scuderiequirinale.it/
+  address: Via XXIV Maggio 16, 00187 Rome
 kinds:
   art-museums: {}
 sources:
   - https://it.wikipedia.org/wiki/Scuderie_del_Quirinale
+  - https://scuderiequirinale.it/
 notes: |
   The papal stables facing the Quirinal Palace, built in 1722-1732 to Alessandro Specchi's design and finished by
   Ferdinando Fuga; used for carriages until 1938, restored by Gae Aulenti in 1997-1999 and since then a hall for
   temporary exhibitions, with no permanent collection.
+  The address is the Scuderie's own site's.

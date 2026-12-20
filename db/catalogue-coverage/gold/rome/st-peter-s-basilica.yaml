@@ -22,6 +22,7 @@ statements:
   picture: "Basilica di San Pietro in Vaticano September 2015-1a.jpg"
   outline: {osm: way/244159210}
   dedicated_to: [Q33923]
+  website: https://www.basilicasanpietro.va/
 kinds:
   places-of-worship: {type: church}
 sources:

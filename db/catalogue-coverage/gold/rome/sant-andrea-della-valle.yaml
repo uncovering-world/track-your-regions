@@ -19,6 +19,7 @@ statements:
   picture: "Basilique Sant Andrea Valle - Rome (IT62) - 2021-08-29 - 3.jpg"
   outline: {osm: way/25625603}
   dedicated_to: [Q43399]
+  website: https://santandrea.teatinos.org/
 kinds:
   places-of-worship: {type: church}
 sources:

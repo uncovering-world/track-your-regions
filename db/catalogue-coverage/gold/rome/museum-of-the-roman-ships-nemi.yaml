@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Museo_delle_navi_romane_di_Nemi
   picture: "2007-08-31 Nemi museo navi romane - ingresso BW.jpg"
+  address: Via di Diana 13, Nemi
 kinds:
   archaeology: {type: museum}
 sources:
@@ -22,3 +23,6 @@ notes: |
   great ships, Caligula's by the stamps on their lead pipes, raised when the lake was lowered under the plan
   announced in 1927. Fire destroyed both ships on the night of 31 May to 1 June 1944; the museum shows what was
   saved, with 1:5 models of the ships. It belongs to the state's museums of Lazio. It stands within Nemi.
+  The address is the Italian page's. Wikidata's P856 (polomusealelazio.beniculturali.it) no longer answers, so
+  no
+  website is written. No page read dates the building of Morpurgo's hangar, so no construction is written.

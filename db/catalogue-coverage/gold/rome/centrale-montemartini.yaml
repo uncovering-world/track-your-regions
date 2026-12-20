@@ -13,6 +13,12 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Centrale_Montemartini
   picture: "Le musée de la centrale Montemartini (Rome) (34321364485).jpg"
   outline: {osm: way/130039228}
+  website: https://www.centralemontemartini.org/
+  address: Via Ostiense 106, Rome
+  construction: {until: "1912-06-30", source: https://it.wikipedia.org/wiki/Centrale_Montemartini, note: "inaugurated by the mayor Ernesto Nathan on 30 June 1912; no start is given"}
+  use:
+    - {value: museum, from: "1997", source: https://it.wikipedia.org/wiki/Centrale_Montemartini, note: "the Capitoline Museums' second site"}
+    - {value: power station, from: "1912-06-30", until: "1968", source: https://it.wikipedia.org/wiki/Centrale_Montemartini, note: "the page's text says 1968 twice, though one of the two links to the article on 1963"}
 kinds:
   archaeology: {type: museum}
 sources:

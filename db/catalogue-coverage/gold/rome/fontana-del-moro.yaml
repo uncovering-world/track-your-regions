@@ -13,6 +13,10 @@ statements:
     - {value: Giacomo della Porta, role: designer}
     - {value: Gian Lorenzo Bernini, role: designer}
     - {value: Giovanni Antonio Mari, role: artist}
+    - {value: Ludovico Rossi, role: builder, source: https://en.wikipedia.org/wiki/Fontana_del_Moro, note: "the stone-carver who made the basins in 1575 and the balustrades in 1577"}
+  construction:
+    - {from: "1575", until: "1577", source: https://en.wikipedia.org/wiki/Fontana_del_Moro, note: "Giacomo della Porta's fountain: Ludovico Rossi carved the basins in 1575 and the balustrades in 1577; the Italian page says Gregory XIII commissioned it in 1574"}
+    - {from: "1651", until: "", source: https://it.wikipedia.org/wiki/Fontana_del_Moro, note: "Bernini's enlargement for Innocent X, with a wider outer basin and the central figure Mari carved; the Italian page ends it in 1653, the Piazza Navona page dates the figure 1673"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_del_Moro
   picture: "Fontana del Moro 1.jpg"
@@ -27,7 +31,8 @@ notes: |
   The fountain at the south end of Piazza Navona. Giacomo della Porta designed it in the 1570s, its basin carved
   in 1575 (1575-1576 on the Italian page); from 1651 Bernini enlarged it for Innocent X and designed the central
   figure, wrestling a dolphin, which Giovanni Antonio Mari carved after Bernini's terracotta model of 1653.
-  The Piazza Navona page dates the figure 1673; with the stages so dated, no construction is written. In 1874
+  The Piazza Navona page dates the figure 1673. Its building is written as its phases: della Porta's of 1575-1577
+  and Bernini's from 1651, whose end the pages give as 1653 and 1673, so none is written. In 1874
   della Porta's tritons and masks were moved to the Villa Borghese and copies set in their place. Whether the
   figure was meant as a Moor is disputed.
   Its figures are tritons (Q148030) and dolphins (Q7369) around the central figure; whether that figure is a

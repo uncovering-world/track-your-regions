@@ -10,6 +10,10 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: walk-through-the-centro-storico-trevi-pantheon-piazza-navona-campo-de-fiori, role: member, ordinal: 3, source: judgement, note: "the order the survey line names the walk's stops in"}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction:
+    - {from: "1477", until: "", source: https://it.wikipedia.org/wiki/Piazza_Navona, note: "made a public space when Sixtus IV moved the Campidoglio market here in 1477; the English page says the last years of the 15th century"}
+    - {from: "1644", until: "1655", source: https://en.wikipedia.org/wiki/Piazza_Navona, note: "made a Baroque showcase during the pontificate of Innocent X, whose years bound it"}
+    - {from: "18XX", until: "18XX", source: https://en.wikipedia.org/wiki/Piazza_Navona, note: "the pavement level raised in the 19th century"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Navona
   picture: {rule: "A photograph of the whole oval square with its fountains and Sant'Agnese", note: "Wikidata's picture is a black-and-white close-up of one fountain, not the square"}
@@ -19,11 +23,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Piazza_Navona
   - https://it.wikipedia.org/wiki/Piazza_Navona
+unmodelled:
+  - fact: "Piazza Navona's Baroque remaking is dated only by Innocent X's pontificate, 1644-1655"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The long oval square on the site of the Stadium of Domitian, whose arena it follows. It became a public
   space in the late 15th century, when the city market moved here from the Campidoglio (the Italian page dates
   the move to Sixtus IV in 1477), and was made a Baroque showcase under Innocent X (1644-1655). Its three
   fountains stand in it and are written within it: the Four Rivers in the centre, the Moor at the south end,
-  Neptune at the north. The square was laid out over centuries, so no construction or maker is written; the
+  Neptune at the north. Its laying out is written as its phases: the public space of 1477, Innocent X's Baroque
+  square and the pavement raised in the 19th century; no maker is written. The
   market's years here are not written as a use because the two pages read date its start differently (the
   late 15th century, 1477). It moved to Campo de' Fiori in 1869. Sant'Agnese in Agone stands on its west side.

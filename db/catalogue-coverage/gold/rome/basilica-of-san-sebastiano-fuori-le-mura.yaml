@@ -18,6 +18,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/San_Sebastiano_fuori_le_mura
   picture: "San Sebastiano fuori le mura (Rome).jpg"
   dedicated_to: [Q183332]
+  website: https://www.sansebastianofuorilemura.org/
+  access: {value: open, source: judgement, note: "a basilica in use for worship, entered from the Via Appia Antica; its own site gives the same address"}
 kinds:
   places-of-worship: {type: church}
 sources:

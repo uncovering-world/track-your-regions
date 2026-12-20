@@ -10,6 +10,8 @@ statements:
   within: {value: testaccio, source: https://feliceatestaccio.com/en/}
   use: {value: trattoria, from: "1936", source: https://www.dissapore.com/ristoranti/felice-a-testaccio-roma-recensione-di-una-trattoria-ormai-leggenda/, note: "opened in 1936 in Via di Mastro Giorgio, where it still is"}
   access: open
+  address: Via Mastro Giorgio 29, Rome
+  website: https://feliceatestaccio.com/
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -20,3 +22,4 @@ notes: |
   The Roman trattoria at Via Mastro Giorgio 29 in Testaccio, opened in 1936; it has
   opened branches in Milan (2017) and Turin (2024). Its own site names Felice Trivelloni as the founder; Dissapore
   says Guido Trivelloni opened it and it bears the name of his son Felice. No Wikidata item was found.
+  The restaurant's own site gives this address among its branches.

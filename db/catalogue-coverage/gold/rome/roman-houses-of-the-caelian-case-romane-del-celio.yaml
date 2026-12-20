@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Case_romane_del_Celio
   picture: "Celio - Clivo di Scauro - la casa romana ingresso 1765.JPG"
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
@@ -26,3 +27,5 @@ notes: |
   finds. They are entered from the Clivo di Scauro with a ticket of their own (Turismo Roma), not through the
   church, so they are a place of their own and no feature of the basilica; they are written within the Caelian,
   which the basilica's file also names.
+  The ticket office's page Wikidata names as the website (coopculture.it) now leads to that operator's home
+  page, so no website is written.

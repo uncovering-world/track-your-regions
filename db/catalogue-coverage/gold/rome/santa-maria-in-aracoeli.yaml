@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.89389, lon: 12.48333}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1249", until: "", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Ara_Coeli, note: "the Romanesque-Gothic church of the Franciscans, given it by a papal bull of 1249-1250; that year is a bound, and the page dates no work"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_in_Ara_Coeli
   picture: "Santa Maria in Aracoeli (Rome) - Facade.jpg"
@@ -18,8 +19,13 @@ kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Maria_in_Ara_Coeli
+unmodelled:
+  - fact: "Santa Maria in Aracoeli's Romanesque-Gothic church is dated only from its gift to the Franciscans in 1249-1250"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   On the highest summit of the Capitoline Hill, the Arx, reached by the stairway of 124 steps designed in 1348
   by Simone Andreozzi. Founded on a Byzantine abbey mentioned in 574, given to the Franciscans in 1249-1250, who
-  gave it its Romanesque-Gothic form; no one construction period or architect is stated. Pinturicchio's
+  gave it its Romanesque-Gothic form; no architect is stated. Its building is written as its phases: one, the
+  Franciscans' church from their arrival in 1249-1250, which is all the page dates. Pinturicchio's
   frescoes are in the Bufalini Chapel.
+  Wikidata names no website, and none was found.

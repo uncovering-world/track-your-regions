@@ -15,6 +15,8 @@ statements:
   picture: "Scala Santa (Rome) 01.jpg"
   outline: {osm: way/200347639}
   dedicated_to: [Q17590]
+  construction: {until: "1589", source: https://it.wikipedia.org/wiki/Scala_Santa, note: "Domenico Fontana's building for Sixtus V, finished in 1589, when the stairs were moved into it; the Sancta Sanctorum at their top is the old papal chapel"}
+  website: https://www.scala-santa.com/
 kinds:
   places-of-worship: {type: shrine}
 sources:

@@ -13,11 +13,16 @@ statements:
     - {value: Michelangelo, role: architect}
     - {value: Jacopo Del Duca, role: architect}
     - {value: Luigi Vanvitelli, role: architect}
+  construction:
+    - {from: "1563", until: "1564", source: https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri, note: "Michelangelo's adaptation of part of the baths to enclose a church, after Pius IV's brief of 27 July 1561"}
+    - {from: "1564", until: "", source: https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri, note: "carried on after Michelangelo's death by his pupil Jacopo Del Duca; no end is given"}
+    - {from: "1749", until: "1749", source: https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri, note: "later construction directed by Luigi Vanvitelli"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri
   picture: "Basilica di Santa Maria degli Angeli e dei Martiri - 22-11-2019.jpg"
   outline: {osm: way/201482365}
   dedicated_to: [Q3949145, Q345, Q107013]
+  website: https://www.santamariadegliangeliroma.com/
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -25,9 +30,12 @@ sources:
 notes: |
   On Piazza della Repubblica, built inside the frigidarium and tepidarium of the Baths of Diocletian (297-306).
   Pius IV ordered the church in 1561; Michelangelo adapted the ruin in 1563-1564, his pupil Jacopo Del Duca
-  carried on after his death, and Luigi Vanvitelli directed later work in 1749. No one construction period is
-  written. It stands within the baths' ruin, through which the historic centre follows; the Museo Nazionale
+  carried on after his death, and Luigi Vanvitelli directed later work in 1749. Its building is written as its
+  phases: Michelangelo's, Del Duca's and Vanvitelli's. Vanvitelli's façade was pulled down in 1911 to bare
+  the calidarium's niche, a demolition rather than a building; the baths of 297-306 are a
+  place of their own. It stands within the baths' ruin, through which the historic centre follows; the Museo Nazionale
   Romano's seat in the ruin is another place with its own door, so the church is no part of the museum.
   Pius IV's brief of 1561 dedicated it to "the Most Blessed Virgin of all the Angels and Martyrs" (English
   page): the Virgin of the Angels (Q3949145), Mary (Q345), whom the infobox names, and the Christian martyrs
   (Q107013).
+  The website is where the address Wikidata names (santamariadegliangeliroma.it) now leads.

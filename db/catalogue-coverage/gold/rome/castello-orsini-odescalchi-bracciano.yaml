@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Castello_Orsini-Odescalchi
   picture: "Castel Orsini-Odescalchi (Bracciano).jpg"
   outline: {osm: relation/6344013}
+  website: https://odescalchi.it/
 kinds:
   castles-and-fortresses: {}
   palaces-and-residences: {}

@@ -12,6 +12,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Jewish_Museum_of_Rome
   picture: "Great Synagogue of Rome.jpg"
+  website: https://museoebraico.roma.it/
+  address: Via Catalana, Rome
 kinds:
   history-museums: {}
 sources:
@@ -22,3 +24,4 @@ notes: |
   the Spanish Synagogue, on 22 November 2005. A visit includes a guided tour of the Great Synagogue and the
   Spanish Synagogue. Its entrance and ticket are the visitor's way into the Great Synagogue, which is a feature
   of the museum.
+  The address is the English page's and the museum's own site's ("Via Catalana (Sinagoga)").

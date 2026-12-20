@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Park_of_the_Caffarella
   picture: "Tomb of Annia regilla2.JPG"
   outline: {osm: relation/2990870}
+  website: https://www.caffarella.it/
 kinds:
   parks-and-gardens: {type: park}
 sources:
@@ -24,3 +25,4 @@ notes: |
   century. It keeps the tomb of Annia Regilla, the Nymphaeum of Egeria, Sant'Urbano and medieval towers, and a
   working farm. The English page makes it part of the Appia Antica Regional Park, the Italian page partly; the
   regional park has no gold file, so no relation is written.
+  The website is Wikidata's P856, the park's own site.

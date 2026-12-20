@@ -16,6 +16,9 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/National_Etruscan_Museum_of_Villa_Giulia
   picture: "Villa Giulia modified.jpg"
+  website: https://www.museoetru.it/
+  address: Piazzale di Villa Giulia 9, Rome
+  use: {value: museum, from: "1889", source: https://en.wikipedia.org/wiki/National_Etruscan_Museum_of_Villa_Giulia}
 kinds:
   archaeology: {type: museum}
 sources:

@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Stadio_Olimpico
   picture: "Stadio Olimpico (Roma, ITA).jpg"
   outline: {osm: way/117457119}
+  website: https://www.sportesalute.eu/stadioolimpicotour.html
 kinds:
   sports-venues: {}
 sources:
@@ -30,3 +31,4 @@ notes: |
   stadium of the 1960 Olympics, and the venue of the finals of the 1968 and 1980 European Championships and of the
   1990 World Cup; rebuilt for 1990 and since used for concerts too. The Foro Italico has no gold file, so no
   within is written. Access is written open as a ground that sells tickets to its matches.
+  The website is the owner Sport e Salute's page of the stadium and its tour, which Wikidata names.

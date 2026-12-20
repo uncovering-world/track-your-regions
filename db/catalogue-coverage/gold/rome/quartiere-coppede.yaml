@@ -11,6 +11,9 @@ statements:
   maker:
     - {value: Gino Coppedè, role: architect}
     - {value: Paolo Emilio André, role: architect}
+  construction:
+    - {from: "1916", until: "1927", source: https://it.wikipedia.org/wiki/Quartiere_Copped%C3%A8, note: "built to Gino Coppedè's design, first presented on 19 October 1916 (Pevsner's dictionary gives 1912), until his death in 1927 left it unfinished; the Palazzi degli Ambasciatori were finished in 1921"}
+    - {from: "1927", until: "", source: https://it.wikipedia.org/wiki/Quartiere_Copped%C3%A8, note: "completed by Paolo Emilio André after Coppedè's death; no end is given"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Quartiere_Copped%C3%A8
   picture: "Arco Quartiere coppedè.jpg"
@@ -26,4 +29,5 @@ notes: |
   Gino Coppedè. Coppedè was commissioned in 1915 by the financiers Cerruti and Becchi and
   first presented the project on 19 October 1916; the Palazzi degli Ambasciatori were
   finished in 1921, and Paolo Emilio André completed the quarter after Coppedè's death in 1927. Pevsner's
-  dictionary, cited on the Italian page, gives 1912; no construction period is written.
+  dictionary, cited on the Italian page, gives 1912. Its building is written as its phases: Coppedè's from 1916
+  to his death in 1927, and André's completion, which no page dates.

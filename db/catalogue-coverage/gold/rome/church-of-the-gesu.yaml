@@ -18,6 +18,7 @@ statements:
   picture: "Jesus Church.jpg"
   outline: {osm: way/25610962}
   dedicated_to: [Q117044]
+  website: https://www.chiesadelgesu.org/
 kinds:
   places-of-worship: {type: church}
 sources:

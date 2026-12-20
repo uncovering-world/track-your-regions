@@ -15,6 +15,7 @@ statements:
   picture: "Church St Maria del popolo 1.jpg"
   outline: {osm: way/52430153}
   dedicated_to: [Q345]
+  website: https://santamariadelpopoloroma.it/
 kinds:
   places-of-worship: {type: church}
 sources:

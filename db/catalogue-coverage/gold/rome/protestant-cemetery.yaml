@@ -13,14 +13,17 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome
   picture: "Cimitero Acattolico Roma.jpg"
   outline: {osm: way/24575663}
+  website: https://cemeteryrome.it/
+  access: {value: open, source: https://cemeteryrome.it/, note: "open Monday to Saturday 9:00-17:00 and on Sundays and holidays 9:00-13:00; groups book their visit"}
 kinds:
   cemeteries: {}
 sources:
   - https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome
   - https://it.wikipedia.org/wiki/Cimitero_acattolico_di_Roma
+  - https://cemeteryrome.it/
 notes: |
   The private cemetery of the non-Catholics who died in Rome, by Porta San Paolo, against the Pyramid of Cestius
   and the stretch of the Aurelian Walls it is built into; cypresses, pomegranates and a meadow. The earliest known
   burial, a Scottish doctor named Arthur, is of 1716, so its use is written from then. Keats and Shelley lie here,
-  and the painter Karl Briullov, Antonio Gramsci and President Giorgio Napolitano. When and how it can be visited
-  is not stated on a page read, so no access is written.
+  and the painter Karl Briullov, Antonio Gramsci and President Giorgio Napolitano.
+  The cemetery's own site gives its ordinary opening hours, so access is written open.

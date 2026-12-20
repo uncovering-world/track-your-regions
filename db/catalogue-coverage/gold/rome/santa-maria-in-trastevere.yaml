@@ -16,6 +16,7 @@ statements:
   picture: "01 Santa Maria in Trastevere Facade.jpg"
   outline: {osm: way/51368975}
   dedicated_to: [Q345]
+  website: https://www.santamariaintrastevere.it/
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -25,3 +26,4 @@ notes: |
   Re-erected on its old foundations in 1140-1143 under Innocent II, on the site of a church rebuilt by
   Julius I in 340. Carlo Fontana restored the façade in 1702 and replaced the ancient porch with the
   present one; he is the only architect the sources name.
+  The website is the one Wikidata names; it answered with a server error when checked.

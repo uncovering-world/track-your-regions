@@ -9,11 +9,15 @@ statements:
   location: {lat: 41.88627, lon: 12.49266}
   placed_in: Italy > Lazio > Rome
   within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Celio_(rione_di_Roma)}
+  construction:
+    - {from: "0398", until: "0398", source: https://en.wikipedia.org/wiki/Santi_Giovanni_e_Paolo_al_Celio, note: "built by the senator Pammachius over the house of the martyrs John and Paul"}
+    - {from: "1099~", until: "1099~", source: https://en.wikipedia.org/wiki/Santi_Giovanni_e_Paolo_al_Celio, note: "restored after the Norman sack of 1084, with the monastery and the bell tower added around 1099"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santi_Giovanni_e_Paolo_al_Celio
   picture: "S John and PAul.jpg"
   outline: {osm: way/375936632}
   dedicated_to: [Q1698715]
+  website: https://basilicassgiovanniepaolo.it/
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -21,4 +25,6 @@ sources:
 notes: |
   Built in 398 by the senator Pammachius over the house of the martyrs John and Paul; damaged in 410 and 442,
   restored by Paschal I and again after 1084, when a monastery and bell tower were added around 1099. The
-  Passionists' house; St Paul of the Cross is buried here. No one construction period or maker is written.
+  Passionists' house; St Paul of the Cross is buried here. Its building is written as its phases: Pammachius's
+  church of 398 and the bell tower and monastery of about 1099; Paschal I's restoration did not rebuild it. No
+  maker is written.

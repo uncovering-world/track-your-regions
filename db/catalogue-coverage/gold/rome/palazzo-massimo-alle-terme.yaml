@@ -16,13 +16,20 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme
   picture: "Palazzo Massimo alle Terme NE.jpg"
   outline: {osm: relation/2705998}
+  website: https://museonazionaleromano.it/palazzo-massimo/
+  address: Largo di Villa Peretti 1, Rome
+  use:
+    - {value: museum, from: "1998", source: https://it.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme, note: "the Museo Nazionale Romano's seat of ancient art since 1998, after the state bought the building in 1981"}
+    - {value: Jesuit college, until: "1960-12-08", source: https://it.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme, note: "the Istituto Massimiliano Massimo, until it moved to EUR on 8 December 1960"}
 kinds:
   archaeology: {type: museum}
 sources:
   - https://en.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme
   - https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
   - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+  - https://it.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme
 notes: |
   The main of the Museo Nazionale Romano's four sites, near Termini. Built in 1883-1887 by Camillo Pistrucci as
   the Jesuits' college (the Italian page has 1883-1886); bought by the state in 1981 and opened as the museum's
   seat of ancient art in 1995, completed in 1998.
+  The address is the Italian page on the Museo Nazionale Romano's.

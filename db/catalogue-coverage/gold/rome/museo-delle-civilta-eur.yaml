@@ -12,6 +12,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Museo_delle_Civilt%C3%A0
   picture: {rule: "A photograph of the museum's buildings on Piazza Guglielmo Marconi", note: "Wikidata's picture is an aerial view of EUR in which the museum cannot be told"}
+  website: https://www.museodellecivilta.it/
+  address: Piazza Guglielmo Marconi 14, Rome
 kinds:
   history-museums: {}
 sources:

@@ -13,6 +13,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/MAXXI
   outline: {osm: relation/8748353}
+  website: https://www.maxxi.art/
+  address: Via Guido Reni 4A, Rome
 kinds:
   art-museums: {}
   architecture: {}
@@ -23,3 +25,4 @@ notes: |
   barracks. Zaha Hadid won the 1998 competition; the building took more than ten years and opened in 2010,
   when it won the Stirling Prize. It holds MAXXI Art and MAXXI Architecture; its branch in L'Aquila, opened in
   2020, is another place.
+  The address is the museum's own site's.

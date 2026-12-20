@@ -17,6 +17,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Cupola_di_San_Pietro
   picture: "Dome of Saint Peter's Basilica (exterior).jpg"
+  website: https://www.basilicasanpietro.va/en
 kinds:
   viewpoints: {}
 sources:
@@ -26,3 +27,4 @@ notes: |
   The survey lists the climb, an activity. The gold writes the place climbed: the dome, a feature of the
   basilica (concepts.md, DEC-504), with a ticket of its own that includes the basilica. Michelangelo designed
   it from 1547; Giacomo della Porta and Domenico Fontana closed it in 1590.
+  The website is the basilica's, which sells the climb.

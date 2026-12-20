@@ -8,13 +8,20 @@ statements:
   shape: area
   location: {lat: 41.85217, lon: 12.52092}
   placed_in: Italy > Lazio > Rome
-  construction: {from: "-0030?", until: "-0010?", source: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella, note: "probably built in 30-10 BC by her son"}
   part_of: {value: parco-archeologico-dell-appia-antica, role: component, source: https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/, note: "a site of the state's archaeological park, with its own entrance, admitted on the park's Regina Viarum ticket"}
   within: {value: appia-antica-regional-park, source: "https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica", note: "the park holds 16 km of the Via Appia Antica and its surroundings; OpenStreetMap's relation of the park holds the tomb's point"}
+  construction:
+    - {from: "-0030?", until: "-0010?", source: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella, note: "probably built in 30-10 BC by her son"}
+    - {from: "1302", until: "1303", source: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella, note: "fortified by the Caetani as the keep of the castrum they built against it; the Italian page puts the fortification at the end of the 13th century"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella
   picture: "Cecilia metella e castrum.JPG"
   outline: {osm: relation/5267846}
+  use:
+    - {value: museum, source: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella, note: "the castle now displays decorations from the monument"}
+    - {value: keep of the Caetani castle, from: "1302", until: "", source: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella, note: "the Caetani built their castrum against it in 1302-1303; the Italian page puts the fortification at the end of the 13th century; no page read dates the end of its use as a keep"}
+  website: https://www.parcoarcheologicoappiaantica.it/
+  visible: something
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}
@@ -28,6 +35,6 @@ notes: |
   30-10 BC by her son; the drum is 29.5 m across, 100 Roman feet, and its frieze of bucrania gave the area its
   name, Capo di Bove. At the end of the 13th century the Caetani, Boniface VIII's family, made it the keep of a
   castle, the Castrum Caetani, with towers, a borgo and the church of San Nicola, whose walls stand; tomb and
-  castle are one archaeological continuum, visited together. Its construction is written as the English page gives
-  it, probable.
+  castle are one archaeological continuum, visited together. Its building is written as its phases: the tomb,
+  probably of 30-10 BC as the English page gives it, and its fortification as the Caetani's keep in 1302-1303.
   The outline is OpenStreetMap's mausoleum; the relation beside it draws the Caetani castle built against it.

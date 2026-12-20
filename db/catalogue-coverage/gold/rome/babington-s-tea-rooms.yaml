@@ -12,6 +12,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Babington%27s_tea_room
   picture: "Babington's tea rooms.jpg"
+  address: Piazza di Spagna 23, Rome
+  website: https://babingtons.com/
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

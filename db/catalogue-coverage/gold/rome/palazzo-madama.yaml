@@ -11,6 +11,7 @@ statements:
   maker:
     - {value: Giuliano da Sangallo, role: architect}
     - {value: Paolo Maruscelli, role: architect}
+    - {value: Luigi Gabet, role: architect, source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "the engineer whose design made the Senate's chamber of the courtyard of the papal post in 1871"}
   construction:
     - {from: "1479", until: "1503", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "the original core was founded on land given after 1479 and was bequeathed in January 1503; the two years bound the building, the page dates it no closer"}
     - {from: "1505", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma), note: "the restoration Cardinal Giovanni de' Medici gave Giuliano da Sangallo on buying it in 1505"}
@@ -30,6 +31,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Palazzo_Madama,_Rome
   - https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)
+unmodelled:
+  - fact: "Palazzo Madama's original core was built between 1479, when the land was given, and January 1503, when it was bequeathed; no closer date is known"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Medici's Roman palace beside Piazza Navona, bought by Cardinal Giovanni de' Medici, later Leo X, in 1505,
   who had Giuliano da Sangallo restore it; named for Margaret of Austria, "Madama", who received it in usufruct on the

@@ -10,6 +10,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
   picture: "Therme-vum-Diokletian.jpg"
+  website: https://museonazionaleromano.it/
 kinds:
   archaeology: {type: museum}
 sources:
@@ -25,3 +26,4 @@ notes: |
   gave it special autonomy confirmed the four. Its sites lie apart across the centre and a traveller visits
   them one by one, so the museum is a group with no ground of its own (shape none) and its sites are its
   members; a visit to one is "1 of 4". Each site states its own within, since the group has none.
+  The website is the English page's; Wikidata's P856 is an older address.

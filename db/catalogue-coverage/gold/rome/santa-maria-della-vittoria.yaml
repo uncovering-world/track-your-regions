@@ -17,6 +17,7 @@ statements:
   picture: "Santa Maria della Vittoria in Rome - Front.jpg"
   outline: {osm: way/52457969}
   dedicated_to: [Q12043718]
+  website: https://www.carmelitanicentroitalia.it/dove-siamo/conventi-della-provincia/s-maria-della-vittoria-roma/
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -25,3 +26,4 @@ notes: |
   On Via XX Settembre at Largo Santa Susanna. Carlo Maderno's church was built in 1608-1620 for the Discalced
   Carmelites and rededicated after the Battle of White Mountain; Giovanni Battista Soria added the façade in
   1624-1626. It holds Bernini's Ecstasy of Saint Teresa in the Cornaro Chapel.
+  The website is the Carmelite province's page of the church.

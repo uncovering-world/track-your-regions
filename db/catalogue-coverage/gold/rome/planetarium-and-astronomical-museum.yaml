@@ -13,12 +13,16 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Planetario_e_museo_astronomico
   picture: "Lentrée du musée de la civilisation romaine (EUR, Rome) (5904092579).jpg"
+  website: https://www.planetarioroma.it/
+  address: Piazza Giovanni Agnelli 10, 00144 Rome
 kinds:
   observatories-and-planetariums: {}
 sources:
   - https://it.wikipedia.org/wiki/Planetario_e_museo_astronomico
+  - https://www.planetarioroma.it/
 notes: |
   A municipal planetarium and astronomy museum in the building of the Museo della Civiltà Romana in EUR, opened
   there on 26 May 2004, more than twenty years after the old planetarium in the Octagonal Hall of the Baths of
   Diocletian closed. Closed in 2014 for works and reopened on 22 April 2022. It occupies part of a building, so
   its shape is a point.
+  The address is the planetarium's own site's.

@@ -16,6 +16,7 @@ statements:
   commemorates: [Q339321]
   depicts: [Q339321]
   dedicated_to: [Q8413]
+  visible: something
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: arch}

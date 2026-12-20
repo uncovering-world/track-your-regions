@@ -14,11 +14,13 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Vatican_Museums
   picture: "Mura vaticane - ingresso ai Musei 00410.JPG"
   outline: {osm: way/255959482}
+  address: Viale Vaticano, 00165 Rome
 kinds:
   art-museums: {}
 sources:
   - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei.html
   - https://en.wikipedia.org/wiki/Vatican_Museums
+  - https://www.museivaticani.va/content/museivaticani/en.html
 unmodelled:
   - fact: "The Vatican Museums date their beginning to 1506; the Pinacoteca's gallery is older than its 1932 building"
     missing: "an institution's founding, apart from the construction of the building it is in"
@@ -28,3 +30,4 @@ notes: |
   institution's founding (gaps.yaml).
   The outline is OpenStreetMap's area of the museums, the galleries along the Belvedere courtyard; another way
   of the same name draws one building.
+  The address is the museums' own site's, which gives no street number.

@@ -9,6 +9,9 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   maker: {value: Pietro da Cortona, role: architect}
+  construction:
+    - {from: "1482", until: "", source: https://en.wikipedia.org/wiki/Santa_Maria_della_Pace, note: "built for Sixtus IV on the foundations of Sant'Andrea de Aquarizariis; no end is given"}
+    - {from: "1656", until: "1667", source: https://en.wikipedia.org/wiki/Santa_Maria_della_Pace, note: "Pietro da Cortona's façade and semicircular portico for Alexander VII, with the enlarged square"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_della_Pace
   picture: "Ponte- Chiesa di S.Maria della Pace.jpg"
@@ -26,3 +29,5 @@ notes: |
   cloister, which has its own door at Via Arco della Pace 5, has a file of its own (chiostro-del-bramante).
   The church of Our Lady of Peace (Q19001811); the English page says it "was rededicated to the Virgin Mary"
   (Q345).
+  Its building is written as its phases: the church of 1482 and Pietro da Cortona's façade and portico of
+  1656-1667; the cloister's are in its own file. Wikidata names no website.

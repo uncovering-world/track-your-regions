@@ -8,6 +8,7 @@ statements:
   location: {lat: 41.90106, lon: 12.47992}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1585", until: "1590", source: https://it.wikipedia.org/wiki/Piazza_Colonna, note: "\"costruita verso la fine del Cinquecento da papa Sisto V\"; the years are his pontificate's bounds, 1585-1590 by the English page of Sixtus V; the English page says it has been an open space since antiquity"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Colonna
   picture: "Columna de Marco Aurelio, plaza Colonna, Roma, Italia, 2022-09-14, DD 24-26 HDR.jpg"
@@ -17,9 +18,13 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Piazza_Colonna
   - https://it.wikipedia.org/wiki/Piazza_Colonna
+unmodelled:
+  - fact: "Piazza Colonna was laid out by Sixtus V, and only his pontificate, 1585-1590, dates it"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The rectangular square on Via del Corso at the centre of the rione Colonna, named for the Column of Marcus
   Aurelius, which has stood here since AD 193 and carries Sixtus V's bronze St Paul of 1589. The Italian page
   says the square was made toward the end of the 16th century by Sixtus V, the English one that it has been an
-  open space since antiquity, so no construction is written. Palazzo Chigi, seat of the Italian government,
+  open space since antiquity. Its laying out is written as the Italian page's, within Sixtus V's pontificate,
+  1585-1590. Palazzo Chigi, seat of the Italian government,
   fills its north side; Giacomo della Porta's fountain of 1577 stands in it. The column has no gold file.

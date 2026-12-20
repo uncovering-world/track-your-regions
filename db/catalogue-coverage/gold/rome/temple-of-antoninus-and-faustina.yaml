@@ -11,9 +11,13 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina
   picture: "Temple of Antoninus and Faustina (Roma).jpg"
+  construction: {from: "0141", until: "", source: https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina, note: "Antoninus Pius began it in 141 for the deified Faustina; no end of the works is given"}
+  use: {value: church of San Lorenzo in Miranda, from: "10XX", source: https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina, note: "perhaps a church as early as the 7th century, but attested only from the 11th-century Mirabilia Urbis Romae"}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
+  - https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina
 notes: |
   Later the church of San Lorenzo in Miranda, built into it.

@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: testaccio, source: https://www.timeout.com/rome/restaurants/pizzeria-da-remo, note: "a Testaccio institution, on Piazza di Santa Maria Liberatrice"}
   access: open
+  address: Piazza di Santa Maria Liberatrice 44, 00153 Rome
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -19,3 +20,4 @@ notes: |
   The pizzeria at Piazza di Santa Maria Liberatrice 44, "a Testaccio institution" still more popular with locals
   than travellers. No page read gives its founding year, so no use is dated; Gambero Rosso's page on its history
   refused the reader. No Wikidata item was found.
+  The address is Time Out's.

@@ -12,11 +12,15 @@ statements:
   use: {value: café, from: "1938", source: https://fr.wikipedia.org/wiki/Caff%C3%A8_Sant%27Eustachio}
   access: open
   picture: "Caffè Sant'Eustachio.JPG"
+  website: https://caffesanteustachio.com/
+  address: Piazza Sant'Eustachio 82, 00186 Rome
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
   - https://fr.wikipedia.org/wiki/Caff%C3%A8_Sant%27Eustachio
+  - https://caffesanteustachio.com/
 notes: |
   The historic coffee bar on Piazza di Sant'Eustachio, in the rione of the same name near the Pantheon, founded in
   1938 in a former roaster's premises; it roasts South American arabica over a wood fire in a machine of 1948.
   Owned since 1999 by the brothers Raimondo and Roberto Ricci. The only page found for it is the French one.
+  The address is the café's own site's.

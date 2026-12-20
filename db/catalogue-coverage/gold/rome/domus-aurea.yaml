@@ -13,10 +13,14 @@ statements:
   construction: {from: "0064", until: "0068~"}
   wikipedia_url: https://en.wikipedia.org/wiki/Domus_Aurea
   picture: "EingangDomusAurea.jpg"
+  visible: something
+  website: https://parcocolosseo.it/area/domus-aurea/
+  access: {value: restricted, source: https://www.turismoroma.it/en/node/57874, note: "guided visits of 75 minutes in groups of at most 23, every 15 minutes, on tickets bought online; Turismo Roma's page is for the 2023-2024 season and its opening days contradict each other"}
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Domus_Aurea
+  - https://www.turismoroma.it/en/node/57874
 notes: |
-  Nero's palace, begun after the fire of 64. About a third of its rooms are open; it reopened in 2014. How it
-  is visited, on booked tours on some days, was not read from the park's own page, so access is left out.
+  Nero's palace, begun after the fire of 64. About a third of its rooms are open; it reopened in 2014.
+  The website is Wikidata's P856; the park's site did not answer an automated reader from here.

@@ -11,6 +11,7 @@ statements:
   within: {value: testaccio, source: https://en.wikipedia.org/wiki/Testaccio}
   use: {value: covered market, from: "2012", source: https://en.wikipedia.org/wiki/Testaccio, note: "the market moved here from Piazza Testaccio in 2012"}
   access: open
+  website: {value: http://www.mercatoditestaccio.it, source: https://www.turismoroma.it/it/luoghi/mercato-rionale-testaccio}
 kinds:
   markets: {}
 sources:
@@ -26,3 +27,4 @@ notes: |
   Piazza Testaccio until 2012, when it moved to this new building on the block of Via Galvani, near the MACRO; the
   file is the market a traveller finds today. Its opening days and hours are not stated on a page read. No
   Wikidata item was found for it.
+  The website is the one Turismo Roma names.

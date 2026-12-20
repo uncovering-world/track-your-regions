@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Baths_of_Caracalla
   picture: "Baths of Caracalla, facing Caldarium.jpg"
   outline: {osm: relation/13476232}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:
@@ -29,3 +30,4 @@ notes: |
   caldarium 35 m across, a natatio, two libraries and the largest documented mithraeum, found in 1912. In use
   until the 530s, then ruined; the Farnese Bull and the Farnese Hercules were recovered from it. The Rome Opera's
   summer season was held in the caldarium from 1937 to 1993, and since 2001 on a movable stage outside it.
+  No official website was found on a page read, so none is written.

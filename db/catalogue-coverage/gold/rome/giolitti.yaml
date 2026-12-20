@@ -11,6 +11,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Giolitti
   picture: "GiolittiCafeRoma.jpg"
+  address: Via degli Uffici del Vicario 40, Rome
+  website: https://www.giolitti.it/
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
@@ -23,3 +25,4 @@ notes: |
   Pantheon, still owned by the founding family, with a second shop in EUR. Founded in 1890 in Salita del Grillo;
   when it moved here is not stated on a page read, so no use is dated. The point is the English page's, and
   OpenStreetMap's node for the shop at Via degli Uffici del Vicario 40 lies within a few metres of it.
+  The address is OpenStreetMap's node, as the notes say.

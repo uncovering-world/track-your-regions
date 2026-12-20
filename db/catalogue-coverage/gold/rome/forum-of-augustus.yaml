@@ -13,7 +13,11 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Forum_of_Augustus
   picture: "Temple Mars Vengeur - Rome (IT62) - 2021-08-30 - 1.jpg"
   outline: {osm: relation/1899638}
+  visible: something
+  construction: {from: "-0042", until: "-0002", source: https://en.wikipedia.org/wiki/Forum_of_Augustus, note: "Octavian vowed the temple of Mars Ultor at Philippi in 42 BC; the forum and its temple were inaugurated, incomplete, in 2 BC"}
 kinds:
   archaeology: {type: site}
 sources:
   - https://en.wikipedia.org/wiki/Imperial_fora
+
+  - https://en.wikipedia.org/wiki/Forum_of_Augustus

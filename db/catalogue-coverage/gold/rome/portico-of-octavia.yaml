@@ -13,6 +13,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Porticus_Octaviae
   picture: "P-Octavia1.JPG"
   outline: {osm: way/123530471}
+  use: {value: fish market, until: "1885", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "the market held in the propylaeum since the Middle Ages moved to Piazza San Teodoro in 1885"}
+  visible: something
 kinds:
   archaeology: {type: site}
 sources:

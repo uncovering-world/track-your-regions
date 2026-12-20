@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Raphael_Rooms
   picture: "Raffael Stanza della Segnatura.jpg"
+  website: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanze-di-raffaello.html
 kinds:
   art-museums: {}
 sources:
@@ -21,3 +22,4 @@ notes: |
   the Fire in the Borgo, painted by Raphael and his school between 1508 and 1524. The survey lists them as a
   work; they are rooms a visitor walks through, so the gold writes a place, a feature of the Vatican Museums,
   and the frescoes as works held there (The School of Athens).
+  The website is the Vatican Museums' page of the rooms.

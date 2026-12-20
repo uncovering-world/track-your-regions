@@ -15,6 +15,9 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Farnesina
   picture: "Βίλα Φαρνεζίνα 2025-10-12 6129.jpg"
   outline: {osm: way/86249135}
+  use: {value: seat of the Accademia Nazionale dei Lincei, source: https://it.wikipedia.org/wiki/Villa_Farnesina, note: "the state's since 1927; the pages read do not date the academy's arrival"}
+  website: https://www.villafarnesina.it/
+  address: Via della Lungara 230, 00165 Rome
 kinds:
   art-museums: {}
 sources:
@@ -22,9 +25,11 @@ sources:
   - https://it.wikipedia.org/wiki/Villa_Farnesina
   - https://it.wikipedia.org/wiki/Mura_aureliane
   - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+  - https://www.villafarnesina.it/
 notes: |
   The suburban villa of the banker Agostino Chigi on Via della Lungara, designed and built by Baldassare Peruzzi
   in 1506-1510, perhaps with Giuliano da Sangallo; the Farnese's from 1577, hence its name. Its frescoes by
   Raphael and others are in place, and its principal rooms can be visited; the state owns it and it is the seat
   of the Accademia Nazionale dei Lincei. The Aurelian Walls reached Via della Lungara at Porta Settimiana, south
   of the villa, so its within the historic centre rests on the Janiculum Walls.
+  The address is the villa's own site's.

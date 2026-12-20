@@ -12,14 +12,21 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Crypta_Balbi
   picture: "Pigna-s Angelo - via delle Botteghe oscure - crypta Balbi 00738.JPG"
   outline: {osm: way/125241566}
+  website: https://museonazionaleromano.it/crypta-balbi/
+  access: open
+  closure: {source: https://museonazionaleromano.it/crypta-balbi/, note: "the museum's page reads \"Attualmente chiusa per lavori\", closed for works, with no start or reopening date"}
+  address: Via delle Botteghe Oscure 31, Rome
 kinds:
   archaeology: {type: museum}
 sources:
   - https://it.wikipedia.org/wiki/Crypta_Balbi
   - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+  - https://museonazionaleromano.it/crypta-balbi/
 notes: |
   The porticoed courtyard of the Theatre of Balbus (13 BC) and the block of buildings over it, with the churches
   of Santa Caterina dei Funari and Santo Stanislao dei Polacchi, bought by the state in 1981; opened at the
   start of the 21st century as the Museo Nazionale Romano's site of early medieval Rome and urban archaeology,
-  the crypt itself among its exhibits. Whether it is open now was not confirmed on a page read, so access is
-  left out.
+  the crypt itself among its exhibits.
+  The museum's own page, read in December 2026, says the site is "attualmente chiusa per lavori", closed for
+  works, with no date: the closure is written without a start. Its access is open, as the Museo Nazionale
+  Romano's other sites are to anyone with a ticket; the closure says it cannot be visited now.

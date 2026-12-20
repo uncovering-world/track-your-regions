@@ -6,7 +6,7 @@ statements:
   name: Cinecittà
   alias: [Cinecittà Studios, Studi di Cinecittà, Cinecittà si Mostra]
   shape: area
-  location: {lat: 41.85, lon: 12.56667}
+  location: {value: {lat: 41.85253, lon: 12.57815}, source: https://www.openstreetmap.org/way/55449942, note: "the centre of the studios' outline; Wikidata's rounded point lies outside the lot"}
   placed_in: Italy > Lazio > Rome
   construction: {from: "1936-01-29", until: "1937-04-28", source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà", note: "the first stone was laid on 29 January 1936; Mussolini inaugurated the studios on 28 April 1937"}
   maker: {value: Gino Peressutti, role: architect, source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà"}
@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Cinecitt%C3%A0
   picture: "Ingressostorico cinecitta.jpg"
   outline: {osm: way/55449942}
+  website: https://cinecitta.com/
 kinds:
   theme-parks: {}
 sources:

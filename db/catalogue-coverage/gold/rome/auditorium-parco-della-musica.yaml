@@ -14,6 +14,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Parco_della_Musica
   picture: {rule: "A photograph of Renzo Piano's three concert halls", note: "Wikidata's picture is a city panorama in which the halls are a speck"}
   outline: {osm: way/1466703738}
+  address: Viale Pietro de Coubertin 30, Rome
+  website: https://www.auditorium.com/
 kinds:
   entertainment-venues: {}
   architecture: {}
@@ -28,3 +30,4 @@ notes: |
   included, so only the end is written. Excavations found a villa and an oil press of the 6th century BC, kept in
   a small museum on site. The concerts are ticketed; no page read gives visits of the complex, so no access is
   written.
+  Address and website from the English page's infobox; the venue's site gives the same address.
