@@ -8,8 +8,9 @@
  * 226 BC", #3135), and a source's ruins read as rows of their own. A
  * kind's standing that begins later than the place asks when the place became
  * what the kind offers it as ("Did Valentin submarine pens become a memorial
- * in 2015?", #3133). Readers see the place as it stands until a curator
- * answers. The source is named as the page that was read
+ * in 2015?", #3133). A place's uses ask each use a source names ("Was Hagia
+ * Sophia used as each of these?", #3133). Readers see the place as it stands
+ * until a curator answers. The source is named as the page that was read
  * (docs/tech/interface-writing.md, rules 8 and 10).
  */
 
@@ -31,7 +32,7 @@ import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSectio
 import { endingWord, periodDateWords, standingRows, type DateRow, type PeriodDate } from '../shared/periodWords';
 import { ruinDays } from '../shared/stayWords';
 import { roleWords } from '../../utils/experienceTypes';
-import { heldShape, type HeldShape } from './heldPeriodShape';
+import { heldShape, type DatesShape } from './heldPeriodShape';
 import { ItemHeader } from './queueCard';
 import { SAID } from './selection/answerWords';
 import { lazyChunk } from '../../utils/lazyChunk';
@@ -39,6 +40,7 @@ import { ChunkBoundary } from '../shared/ChunkBoundary';
 
 // Its own chunk: the review page's stays within its budget, and only a curator with a moved place to answer loads it.
 const PastPositionQuestion = lazyChunk(() => import('./PastPositionQuestion').then(m => ({ default: m.PastPositionQuestion })));
+const UsesQuestion = lazyChunk(() => import('./UsesQuestion').then(m => ({ default: m.UsesQuestion })));
 
 type OnDone = (message?: string) => void;
 
@@ -65,7 +67,7 @@ const offerOf = (date: PeriodDate | null): PickedDay | null =>
 
 /** The card's question and the line under it, by the shape of the list; `role` is what the kind offers the place as, "a memorial". */
 export function heldQuestion(
-  name: string, held: Pick<HeldPeriod, 'source'>, shape: HeldShape, kind: string | null, role = 'one',
+  name: string, held: Pick<HeldPeriod, 'source'>, shape: DatesShape, kind: string | null, role = 'one',
 ): { question: string; line: string } {
   switch (shape.shape) {
     case 'begins':
@@ -107,7 +109,7 @@ function listRows(held: HeldPeriod, periods: HeldPeriod['current']): DateRow[] {
 }
 
 /** A later start's lines: when the place was built, and since when it is what the kind offers it as, "A memorial · since 2015". */
-function beginsRows(shape: Extract<HeldShape, { shape: 'begins' }>, role: string): { current: DateRow[]; proposed: DateRow[] } {
+function beginsRows(shape: Extract<DatesShape, { shape: 'begins' }>, role: string): { current: DateRow[]; proposed: DateRow[] } {
   const label = role.charAt(0).toUpperCase() + role.slice(1);
   const built = shape.built ? [{ label: 'Built', when: periodDateWords(shape.built) }] : [];
   return {
@@ -173,7 +175,7 @@ const dayTail = (word: string, day: PickedDay | null | undefined): string => (da
  * start's no comes first, since it is what readers see until the answer:
  * "No, since it was built", "Yes, in 2015", "Another year…".
  */
-function answersOf(shape: HeldShape, day: PickedDay | null | undefined, role: string): Answer[] {
+function answersOf(shape: DatesShape, day: PickedDay | null | undefined, role: string): Answer[] {
   const since = shape.shape === 'gone' && shape.until ? ` ${ruinDays(shape.until, null)}` : '';
   switch (shape.shape) {
     case 'gone':
@@ -213,7 +215,7 @@ function answersOf(shape: HeldShape, day: PickedDay | null | undefined, role: st
 
 /** The fields a yes that gives a day shows: the day, and how a place that is gone ended. */
 function DayFields({ shape, offer, source, pick, onPick, typed, onType, ending, onEnding }: {
-  shape: HeldShape['shape']; offer: PickedDay | null; source: { href: string | null; name: string } | null;
+  shape: DatesShape['shape']; offer: PickedDay | null; source: { href: string | null; name: string } | null;
   pick: DayPick; onPick: (pick: DayPick) => void; typed: TypedDay; onType: (typed: TypedDay) => void;
   ending: PlaceEndingChoice | ''; onEnding: (ending: PlaceEndingChoice | '') => void;
 }) {
@@ -237,14 +239,16 @@ const anotherDaySent = (answer: Answer | null, day: PickedDay | null | undefined
   (answer?.anotherDay && day ? { from: day } : {});
 
 /** A yes that gives a day shows its fields, and waits for a day: an unfinished one is no day yet. */
-function asksForDay(shape: HeldShape, answer: Answer | null): boolean {
+function asksForDay(shape: DatesShape, answer: Answer | null): boolean {
   if (answer?.value !== 'yes') return false;
   return shape.shape === 'gone' || shape.shape === 'closed' || shape.shape === 'opening' || !!answer.anotherDay;
 }
 
-function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend, onSkip }: {
+function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, onSend, onSkip }: {
   item: ReviewQueueItem;
   held: HeldPeriod;
+  /** What the list asks (`heldShape`). */
+  shape: DatesShape;
   /** The card's answer, which every question of it sends through. */
   answering: ReviewAnswer;
   /** This question is the last the card asks: its answer steps the card aside. */
@@ -255,7 +259,6 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend, o
   /** "Not sure" on a later start: the next place opens. */
   onSkip?: () => void;
 }) {
-  const shape = heldShape(held);
   const role = roleWords(item.kind_id, item.kind_name, item.kind_type ?? null);
   const { question, line } = heldQuestion(item.name, held, shape, item.kind_name ?? null, role);
   const until = shape.shape === 'gone' || shape.shape === 'closed' ? shape.until : null;
@@ -342,7 +345,7 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend, o
  * One card per place: a question for each list its sources' runs held back.
  * A list of past positions asks its own question (`PastPositionQuestion`,
  * #2893), whose "Not sure" opens the next place (`onSkip`), as a later
- * start's does (#3133).
+ * start's does (#3133). A place's uses ask theirs (`UsesQuestion`, #3133).
  */
 export function HeldPeriodCard({ items, onDone, onSkip }: { items: ReviewQueueItem[]; onDone: OnDone; onSkip?: () => void }) {
   const first = items[0];
@@ -362,23 +365,34 @@ export function HeldPeriodCard({ items, onDone, onSkip }: { items: ReviewQueueIt
       <CardContent>
         <ItemHeader item={first} />
         <Stack spacing={3}>
-          {asked.map(({ item, held, key }) => (held.says === 'sited'
-            ? (
-              <ChunkBoundary key={key}>
-                <PastPositionQuestion
-                  item={item} held={held} answering={answering} settles={settles}
-                  refusal={sentBy === key || settles ? answering.refusal : null}
-                  onSend={() => setSentBy(key)} onSkip={onSkip}
-                />
-              </ChunkBoundary>
-            )
-            : (
+          {asked.map(({ item, held, key }) => {
+            const refusal = sentBy === key || settles ? answering.refusal : null;
+            if (held.says === 'sited') {
+              return (
+                <ChunkBoundary key={key}>
+                  <PastPositionQuestion
+                    item={item} held={held} answering={answering} settles={settles}
+                    refusal={refusal} onSend={() => setSentBy(key)} onSkip={onSkip}
+                  />
+                </ChunkBoundary>
+              );
+            }
+            const shape = heldShape(held);
+            if (shape.shape === 'uses') {
+              return (
+                <ChunkBoundary key={key}>
+                  <UsesQuestion item={item} held={held} answering={answering} settles={settles}
+                    refusal={refusal} onSend={() => setSentBy(key)} />
+                </ChunkBoundary>
+              );
+            }
+            return (
               <HeldPeriodQuestion
-                key={key} item={item} held={held} answering={answering} settles={settles}
-                refusal={sentBy === key || settles ? answering.refusal : null}
-                onSend={() => setSentBy(key)} onSkip={onSkip}
+                key={key} item={item} held={held} shape={shape} answering={answering} settles={settles}
+                refusal={refusal} onSend={() => setSentBy(key)} onSkip={onSkip}
               />
-            )))}
+            );
+          })}
         </Stack>
       </CardContent>
     </Card>

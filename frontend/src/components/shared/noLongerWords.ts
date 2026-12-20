@@ -10,16 +10,18 @@
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import type { PlaceEnding } from '@tyr/shared/lifetime';
+import { periodOf, type PlaceEnding } from '@tyr/shared/lifetime';
+import { NOT_IN_WORSHIP, typeLabelOf } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, RuinMark, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
-import { kindNoun } from '../../utils/experienceTypes';
+import { kindNoun, withArticle } from '../../utils/experienceTypes';
 import { besideFounding, dateCoreWords, endingWord } from './periodWords';
 
 /** One end of a period: a year, with a month and a day where known, a span where coarser, and circa. */
 type EndDate = NonNullable<NoLongerMark['until']>;
 type Period = PlaceTime['stood'][number];
+type Use = PlaceTime['used'][number];
 
 const WORLD_HERITAGE_KIND_ID = 1;
 
@@ -72,6 +74,98 @@ export function ruinSentence(ruin: Period): string {
   const start = from ? ` ${afterWord('from', from)}` : '';
   const end = until ? ` ${untilWords(until)}` : '';
   return start || end ? `In ruins${start}${end}.` : 'Once in ruins.';
+}
+
+/**
+ * A named use as a sentence or a row opens with it (#3133): its type in the
+ * kind's word, "A mosque", "A clock tower", or "Not in worship"; null for a
+ * value no kind declares, which is never shown.
+ */
+export function wordsOfUse(what: string): string | null {
+  if (what === NOT_IN_WORSHIP) return 'Not in worship';
+  const label = typeLabelOf(what);
+  if (label === null) return null;
+  const words = withArticle(label.toLowerCase());
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The first and last day of an end, its span's or circa's whole stretch. */
+const daysOf = (date: EndDate) => periodOf({ year: date.year, month: date.month, day: date.day, span: date.span, circa: date.circa });
+
+/**
+ * The days the card is read as of: a past year whole, or today alone, so a
+ * use that ended in March is no longer in force in December.
+ */
+function readDays(year: number | null): { first: number; last: number } {
+  if (year !== null) return periodOf({ year, month: null, day: null, span: null, circa: false });
+  const today = new Date();
+  return periodOf({ year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate(), span: null, circa: false });
+}
+
+/**
+ * Whether a named use held within those days: begun by their end, or begun
+ * on a day not known, and not ended before their start. A use that ended on a
+ * day not known is in force on none.
+ */
+function usedIn(use: Use, { first, last }: { first: number; last: number }): boolean {
+  if (use.from && daysOf(use.from).first > last) return false;
+  return !use.ended || (use.until !== null && daysOf(use.until).last >= first);
+}
+
+/** The first day a use must reach to be on the dates line: visits are recorded from `FIRST_VISIT_YEAR`. */
+const FLOOR_DAY = periodOf({ year: FIRST_VISIT_YEAR, month: null, day: null, span: null, circa: false }).first;
+
+/**
+ * Whether a named use held at some time since `FIRST_VISIT_YEAR`, up to
+ * today: begun on or after it, or not ended before it. The floor picks the
+ * uses, never their dates.
+ */
+function heldSinceFloor(use: Use, today: { first: number; last: number }): boolean {
+  if (use.from && daysOf(use.from).first > today.last) return false;
+  if (use.from && daysOf(use.from).first >= FLOOR_DAY) return true;
+  return usedIn(use, { first: FLOOR_DAY, last: today.last });
+}
+
+/** Whether a date says its year alone, so a span of two reads "1642–1941". */
+const yearAlone = (date: EndDate): boolean => date.month === null && date.day === null && date.span === null && !date.circa;
+
+/**
+ * A named use with its true dates, in the words it opens with: "A synagogue
+ * 1642–1941.", "Not in worship since 1941.", "A mosque from 10 July 2020.",
+ * "A church until 1923.", or "A mosque." where neither is known.
+ */
+function sentenceOfUse(use: Use, words: string): string {
+  const { from, until } = use;
+  if (!use.ended) return from ? `${words} ${sinceWords(from)}.` : `${words}.`;
+  if (from && until && yearAlone(from) && yearAlone(until)) return `${words} ${dateWords(from)}–${dateWords(until)}.`;
+  const dates = [from ? fromWords(from) : null, until ? untilWords(until) : null].filter(Boolean).join(' ');
+  return dates ? `${words} ${dates}.` : `${words}.`;
+}
+
+/** One sentence of the dates line, and whether it names the use in force on the date shown, which the card marks. */
+export interface DatesPart { text: string; inForce?: boolean }
+
+/**
+ * What a place was used as (#3133): every named use that held at some time
+ * since `FIRST_VISIT_YEAR`, in order, each with its true dates, in its kind's
+ * type word or as a span not in worship, as the list holds them (the reader
+ * joins spans with no use of worship between them, and keeps apart two with
+ * one between, which the list does not name), and the one in force on the
+ * date the card is read as of, a past
+ * year or today (null), marked, the latest begun where several are. Hagia
+ * Sophia: "A mosque 1453–1931. Not in worship 1935–2020. A mosque since
+ * 2020.", the span marked as of 1950 and the mosque since 2020 today.
+ */
+function partsOfUses(used: readonly Use[], year: number | null): DatesPart[] {
+  const today = readDays(null);
+  const named = used.filter((use) => use.what !== null)
+    .flatMap((use) => {
+      const words = wordsOfUse(use.what as string);
+      return words === null ? [] : [{ use, words }];
+    });
+  const inForce = named.filter(({ use }) => usedIn(use, readDays(year))).at(-1);
+  return named.filter(({ use }) => heldSinceFloor(use, today))
+    .map((one) => ({ text: sentenceOfUse(one.use, one.words), ...(one === inForce ? { inForce: true } : {}) }));
 }
 
 /** The date to its year, for a chip: 8 March 1966 reads "1966". */
@@ -202,8 +296,22 @@ function standingSentences(periods: readonly Period[], first: string, again: str
  * founding's, and one that starts later is when it came here: "Founded in
  * 1830. In this building since 1998.", or "from 1998" where that standing
  * ended. One that starts earlier is its building's own date: "Built in 1700."
+ *
+ * The named uses follow, each that held since `FIRST_VISIT_YEAR` with its
+ * true dates, and the one in force on the date shown, `year` (null for today),
+ * is marked (`partsOfUses`, #3133): "Built in AD 532. A mosque 1453–1931. Not
+ * in worship 1935–2020. A mosque since 2020." A use no source names says only its
+ * end, "In use until 1943.".
  */
-export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>): string | null {
+export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>, year: number | null = null): string | null {
+  const parts = datesLineParts(time, kindNames, year);
+  return parts ? parts.map((part) => part.text).join(' ') : null;
+}
+
+/** The dates line as its sentences, the use in force marked (`datesLine`), for the card to draw. */
+export function datesLineParts(
+  time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>, year: number | null = null,
+): DatesPart[] | null {
   if (!time) return null;
   const founded = time.founded ? [`Founded ${whenWords(time.founded)}.`] : [];
   // The standing's first start is the founding's, or when the museum came here, or its building's own date.
@@ -214,7 +322,7 @@ export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<nu
     if (period.until) return period.ending ? `${endingWord(period.ending)} ${whenWords(period.until)}.` : `Stood ${untilWords(period.until)}.`;
     return period.ending ? `${endingWord(period.ending)}.` : null;
   })];
-  const used = time.used.flatMap(period => (period.ended && period.until ? [`In use ${untilWords(period.until)}.`] : []));
+  const unnamed = time.used.flatMap(period => (period.what === null && period.ended && period.until ? [`In use ${untilWords(period.until)}.`] : []));
   const ruined = time.ruined.map(ruinSentence);
   const kinds = time.kinds.flatMap(({ kind_id: kindId, periods }) => {
     const as = asWhat(kindId, kindNames.get(kindId) ?? '');
@@ -223,8 +331,9 @@ export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<nu
       return period.until ? `${word} ${whenWords(period.until)}.` : `${word}.`;
     });
   });
-  const sentences = [...founded, ...own, ...used, ...ruined, ...kinds];
-  return sentences.length > 0 ? sentences.join(' ') : null;
+  const plain = (sentences: string[]): DatesPart[] => sentences.map((text) => ({ text }));
+  const parts = [...plain([...founded, ...own]), ...partsOfUses(time.used, year), ...plain([...unnamed, ...ruined, ...kinds])];
+  return parts.length > 0 ? parts : null;
 }
 
 /** How a work left, as its row's mark says it after the word: "Stolen", "Moved away", "Destroyed". */
