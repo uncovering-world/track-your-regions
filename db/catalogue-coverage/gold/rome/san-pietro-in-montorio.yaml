@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/San_Pietro_in_Montorio
   picture: "San Pietro in Montorio - esterno.jpg"
   outline: {osm: way/67115328}
+  dedicated_to: [Q33923]
 kinds:
   places-of-worship: {type: church}
 sources:

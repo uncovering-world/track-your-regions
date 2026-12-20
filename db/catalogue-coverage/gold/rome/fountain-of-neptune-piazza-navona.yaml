@@ -19,6 +19,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Fountain_of_Neptune,_Rome
   picture: "Fontana del Nettuno 3.jpg"
+  depicts: [Q3954, Q40152, Q54230]
 kinds:
   public-art: {type: fountain}
 sources:
@@ -28,3 +29,4 @@ notes: |
   The fountain at the north end of Piazza Navona. Giacomo della Porta designed its basin in 1574 for Gregory
   XIII, and it stood without statues for 300 years; after a competition of 1873 Antonio Della Bitta's Neptune
   fighting an octopus and Gregorio Zappalà's Nereids were added, and it was completed in 1878.
+  Neptune (Q3954) fighting an octopus (Q40152), and Nereids (Q54230) with cupids and walruses (English page).

@@ -9,6 +9,8 @@ statements:
   held_at: {value: capitoline-museums, from: "1731", source: https://en.wikipedia.org/wiki/Medusa_(Bernini)}
   wikipedia_url: https://en.wikipedia.org/wiki/Medusa_(Bernini)
   picture: "Medusa head attributed to Gianlorenzo Bernini (Roma).jpg"
+  work_type: sculpture
+  depicts: [Q160730]
 kinds:
   notable-works: {}
 sources:
@@ -19,3 +21,5 @@ notes: |
   Conservatori, where it is in the Hall of the Geese. The English page gives it to Bernini while noting that
   parts of its execution have made some doubt his hand. It was lent to Moscow's Pushkin Museum in 2011 and to
   San Francisco's Legion of Honor in 2011-2012; those venues have no gold file, so the loans are not written.
+  Depicts the Medusa of the myth (Q160730). The English page calls it "a marble sculpture" and, in a caption,
+  "the bust".

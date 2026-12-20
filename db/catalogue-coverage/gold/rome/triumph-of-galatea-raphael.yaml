@@ -9,6 +9,8 @@ statements:
   held_at: {value: villa-farnesina, from: "1512~", source: https://en.wikipedia.org/wiki/Galatea_(Raphael)}
   wikipedia_url: https://en.wikipedia.org/wiki/Galatea_(Raphael)
   picture: "Raffael 012.jpg"
+  work_type: fresco
+  depicts: [Q241070]
 kinds:
   notable-works: {}
 sources:
@@ -17,3 +19,4 @@ sources:
 notes: |
   A fresco completed around 1512 for Agostino Chigi's villa, in the open gallery now called the Loggia of
   Galatea, beside Sebastiano del Piombo's Polyphemus.
+  Depicts the Nereid Galatea (Q241070), as the English page says; the item states no subject but nudity.

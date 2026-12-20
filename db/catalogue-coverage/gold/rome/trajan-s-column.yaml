@@ -13,6 +13,8 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Column
   picture: "Trajan column (Rome) September 2015-2.jpg"
+  commemorates: [Q723608]
+  depicts: [Q723608]
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: column}
@@ -24,3 +26,5 @@ unmodelled:
 notes: |
   Dedicated on 12 May 113 in Trajan's Forum, and seen from the street around it. Its design is
   attributed to Apollodorus of Damascus.
+  It "commemorates Roman emperor Trajan's victory in the Dacian Wars" (Q723608), and its spiral bas relief
+  "depicts the wars between the Romans and Dacians" (English page).

@@ -13,10 +13,15 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Arch_of_Septimius_Severus
   picture: "Arch of Septimius Severus.jpg"
+  commemorates: [Q11893060]
+  depicts: [Q11893060]
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: arch}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
+  - https://en.wikipedia.org/wiki/Arch_of_Septimius_Severus
 notes: |
   Dedicated in 203.
+  Dedicated "to commemorate the Parthian victories" of Septimius Severus and his sons; its four relief panels
+  show the Roman-Parthian War of 195-198 (Q11893060), from the siege of Nisibis to the taking of Ctesiphon.

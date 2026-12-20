@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Prassede
   picture: "Basilica di Santa Prassede - esterno.jpg"
   outline: {osm: way/44448525}
+  dedicated_to: [Q676485]
 kinds:
   places-of-worship: {type: church}
 sources:

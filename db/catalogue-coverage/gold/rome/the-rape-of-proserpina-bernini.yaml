@@ -9,6 +9,8 @@ statements:
   held_at: {value: galleria-borghese, from: "1908", source: https://en.wikipedia.org/wiki/The_Rape_of_Proserpina}
   wikipedia_url: https://en.wikipedia.org/wiki/The_Rape_of_Proserpina
   picture: "The Rape of Proserpina (Rome).jpg"
+  work_type: sculpture
+  depicts: [Q14515330, Q152262, Q83496]
 kinds:
   notable-works: {}
 sources:
@@ -19,3 +21,5 @@ notes: |
   with the Ludovisi, at their villa and from the 1890s in Palazzo Piombino, until the Italian state bought it
   in 1908 and placed it in the Galleria Borghese, in the centre of the Hall of the Emperors. The Ludovisi
   houses have no gold file.
+  Pluto (Q152262) holding Proserpina (Q14515330) aloft, with Cerberus (Q83496) at the border of the underworld
+  (English page).

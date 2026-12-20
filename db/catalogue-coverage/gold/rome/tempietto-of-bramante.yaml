@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Tempietto_del_Bramante
   picture: "Tempietto di San Pietro in Montorio.jpg"
   outline: {osm: way/204936887}
+  commemorates: [Q99702104]
 kinds:
   places-of-worship: {type: chapel}
 sources:
@@ -28,3 +29,5 @@ notes: |
   Pietro in Montorio, today the Royal Spanish Academy, not inside the church, so it is a place of its own and not
   a feature of san-pietro-in-montorio. Its date is unsettled: the English page says completed about 1502, the
   Italian one perhaps designed in 1502 with some dating it about 1510; no construction is written.
+  It was built "to commemorate the site traditionally regarded as the location of Saint Peter's crucifixion"
+  (Q99702104); no page read names a dedication, so no dedicated_to is written.

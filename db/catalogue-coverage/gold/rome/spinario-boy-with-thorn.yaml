@@ -11,6 +11,8 @@ statements:
     - {value: capitoline-museums, from: "1471", until: "1798", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
   wikipedia_url: https://en.wikipedia.org/wiki/Boy_with_Thorn
   picture: "02-Capitolini collections125.jpg"
+  work_type: sculpture
+  depicts: [Q3010]
 kinds:
   notable-works: {}
 sources:
@@ -22,3 +24,6 @@ notes: |
   among the bronzes Sixtus IV gave to Rome in 1471. Napoleon seized it in 1798 for the Musée Napoléon (the
   Louvre), and it was returned to the Capitoline in 1815 through Canova. It stands in the Hall of Triumphs of
   the Palazzo dei Conservatori. Recent scholarship dates it to the first century BC or AD, with an older head.
+  Depicts a boy (Q3010) pulling a thorn from his foot. No find spot is written: the English page records it
+  first outside the Lateran Palace in the 1160s and gives no find spot. Its sculptor is not known, so no maker
+  is written.

@@ -9,6 +9,8 @@ statements:
   held_at: {value: galleria-doria-pamphilj, source: https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)}
   wikipedia_url: https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)
   picture: "Penitent Magdalene-Caravaggio (1594-6).jpg"
+  work_type: painting
+  depicts: [Q63070]
 kinds:
   notable-works: {}
 sources:

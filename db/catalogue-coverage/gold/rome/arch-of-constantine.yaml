@@ -13,6 +13,9 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Arch_of_Constantine
   picture: "Arch of Constantine (Rome) - South side, from Via triumphalis.jpg"
+  commemorates: [Q339321]
+  depicts: [Q339321]
+  dedicated_to: [Q8413]
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: arch}
@@ -20,3 +23,6 @@ sources:
   - https://en.wikipedia.org/wiki/Arch_of_Constantine
 notes: |
   Between the Colosseum and the Palatine, in the open square. Dedicated on 25 July 315.
+  Erected "to commemorate Constantine's victory over Maxentius at the Battle of the Milvian Bridge" (Q339321),
+  which its Constantinian frieze shows, and "dedicated to the emperor Constantine the Great" (Q8413) (English
+  page).

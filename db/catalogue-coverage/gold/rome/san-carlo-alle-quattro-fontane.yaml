@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane
   picture: "San Carlo alle Quattro Fontane - Front.jpg"
   outline: {osm: way/201374573}
+  dedicated_to: [Q216946]
 kinds:
   places-of-worship: {type: church}
 sources:

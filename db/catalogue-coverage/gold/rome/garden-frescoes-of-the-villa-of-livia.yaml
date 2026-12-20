@@ -9,6 +9,8 @@ statements:
   found_at_item: Q639179
   wikipedia_url: https://it.wikipedia.org/wiki/Affreschi_del_ninfeo_sotterraneo_della_villa_di_Livia
   picture: "Fresque du nymphée souterrain de la villa Livia - Musée national romain - vue large.jpg"
+  work_type: fresco
+  depicts: [Q1107656]
 kinds:
   notable-works: {}
 sources:
@@ -22,3 +24,4 @@ notes: |
   Romano; they are on the second floor of Palazzo Massimo. The Italian page has them at Palazzo Massimo from
   the detachment, but the palace was bought only in 1981 and opened in 1995-1998, so the holding has no start.
   The Italian page dates their finding to 1836, the English page reports the villa's great finds in 1863.
+  Depicts a garden (Q1107656). The painters are not known, so no maker is written.

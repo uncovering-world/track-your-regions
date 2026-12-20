@@ -12,11 +12,15 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Pasquino
   picture: "Pasquino 2018.jpg"
+  depicts: [Q171839, Q186271]
 kinds:
   public-art: {type: sculpture}
 sources:
   - https://en.wikipedia.org/wiki/Pasquino
   - https://it.wikipedia.org/wiki/Pasquino
+unmodelled:
+  - fact: "Pasquino was found in 1501 in digging for the rebuilding of Palazzo Orsini, now Palazzo Braschi (Q1090910)"
+    missing: "a find spot on a place; found_at is a work's field, and a sculpture the survey files as a place cannot hold it"
 notes: |
   A battered Hellenistic-style marble, Menelaus holding the body of Patroclus, at the corner of Palazzo Braschi
   in Piazza di Pasquino, in the rione Parione. It was found in 1501 while Palazzo Orsini, now Braschi, was
@@ -25,3 +29,5 @@ notes: |
   a Hellenistic work of the 3rd century BC or a Roman copy, so neither its date nor a copy is written, and its
   maker is unknown. The talking statues are a group with no survey line, and the others have no files, so no
   part_of is written. A sculpture in a street, it is filed as the survey types it, a place.
+  Menelaus (Q171839) holding the body of Patroclus (Q186271).
+  Its find spot, the site of Palazzo Braschi, cannot be written on a place (gaps.yaml).

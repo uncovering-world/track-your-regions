@@ -9,9 +9,12 @@ statements:
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/The_Last_Judgment_(Michelangelo)
   picture: "Altarraum mit Jüngstem Gericht.jpg"
+  work_type: fresco
+  depicts: [Q1821239, Q302]
 kinds:
   notable-works: {}
 sources:
   - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html
+  - https://en.wikipedia.org/wiki/The_Last_Judgment_(Michelangelo)
 notes: |
   On the altar wall, painted from 1536 to the autumn of 1541.

@@ -9,6 +9,8 @@ statements:
   held_at: {value: sant-agostino, from: "1606", source: "https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome"}
   wikipedia_url: https://en.wikipedia.org/wiki/Madonna_di_Loreto_(Caravaggio)
   picture: "Madonna di Loreto-Caravaggio (c.1604-6).jpg"
+  work_type: painting
+  depicts: [Q345, Q942467]
 kinds:
   notable-works: {}
 sources:

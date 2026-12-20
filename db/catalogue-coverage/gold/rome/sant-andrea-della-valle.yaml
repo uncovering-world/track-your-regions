@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Andrea_della_Valle
   picture: "Basilique Sant Andrea Valle - Rome (IT62) - 2021-08-29 - 3.jpg"
   outline: {osm: way/25625603}
+  dedicated_to: [Q43399]
 kinds:
   places-of-worship: {type: church}
 sources:

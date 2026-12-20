@@ -9,6 +9,8 @@ statements:
   held_at: {value: galleria-borghese, from: "1625-09", source: https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)}
   wikipedia_url: https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)
   picture: "Apollo and Daphne (Bernini) (cropped).jpg"
+  work_type: sculpture
+  depicts: [Q14376066, Q37340, Q194015]
 kinds:
   notable-works: {}
 sources:
@@ -17,3 +19,5 @@ sources:
 notes: |
   Carved in 1622-1625 for Cardinal Scipione Borghese, the last of his commissions to Bernini to be finished,
   and moved to the cardinal's villa in September 1625. It stands in Hall III, named after it.
+  The English page says it "depicts the climax of the story of Apollo and Daphne" (Q14376066): the god Apollo
+  (Q37340) and the nymph Daphne (Q194015), as she turns into a laurel tree.

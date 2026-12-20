@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/San_Luigi_dei_Francesi
   picture: "Église San Luigi Francesi - Rome (IT62) - 2021-08-28 - 2.jpg"
   outline: {osm: way/52335646}
+  dedicated_to: [Q346, Q345, Q244380]
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -26,3 +27,5 @@ notes: |
   was abandoned; completed by Domenico Fontana and Giacomo della Porta, who designed the façade, and
   consecrated on 8 October 1589. Caravaggio's three canvases of St Matthew hang in the Contarelli Chapel,
   the first to the left of the apse, which has no file of its own.
+  Dedicated to "the patron saints of France: Virgin Mary, Denis of Paris, and King Louis IX of France" (English
+  page): Louis IX (Q346), Mary (Q345) and Denis of Paris (Q244380).

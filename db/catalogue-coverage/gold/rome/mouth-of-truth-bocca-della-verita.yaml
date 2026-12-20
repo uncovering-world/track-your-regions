@@ -8,6 +8,8 @@ statements:
   held_at: {value: santa-maria-in-cosmedin, from: "12XX?", source: https://en.wikipedia.org/wiki/Bocca_della_Verit%C3%A0}
   wikipedia_url: https://en.wikipedia.org/wiki/Bocca_della_Verit%C3%A0
   picture: "Età imperiale, chiusino a forma di mascherone di divinità fluviale, detta bocca della verità, collocata qui nel 1632.jpg"
+  work_type: sculpture
+  depicts: [Q161419]
 kinds:
   notable-works: {}
 sources:
@@ -16,3 +18,5 @@ notes: |
   An ancient Roman marble mask, probably of Oceanus, against the left wall of the church's portico. It was
   probably taken from the Temple of Hercules Victor in the 13th century and set against the church's wall,
   and moved into the portico in the 17th century. Its maker is not known.
+  The English page says it "probably depicts the face of the sea titan god Oceanus" (Q161419). No find spot is
+  written: the page says it was "possibly" a drain cover of the Temple of Hercules Victor.

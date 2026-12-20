@@ -14,6 +14,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_del_Tritone,_Rome
   picture: "Fontana del Tritone,Rome.jpg"
+  depicts: [Q148030, Q7369]
 kinds:
   public-art: {type: fountain}
 sources:
@@ -24,3 +25,4 @@ notes: |
   for Urban VIII on the Acqua Felice, in the centre of Piazza Barberini below the family's palace; Bernini's
   first free-standing urban fountain. Not to be confused with the Fontana dei Tritoni in Piazza Bocca della
   Verità.
+  A Triton (Q148030) kneeling on a shell borne by four dolphins (Q7369).

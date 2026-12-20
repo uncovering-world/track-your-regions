@@ -16,6 +16,8 @@ statements:
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons
   picture: "Laocoön and his sons group.jpg"
+  work_type: sculpture
+  depicts: [Q22878, Q379173]
 kinds:
   notable-works: {}
 sources:
@@ -23,3 +25,6 @@ sources:
 notes: |
   Found on 14 January 1506 on the Oppian Hill and shown by Julius II in the statue court that is now the
   Pio-Clementino's Octagonal Court. Taken to France in July 1798, back in Rome in January 1816.
+  Depicts "the Trojan priest Laocoön and his sons Antiphantes and Thymbraeus being attacked by sea serpents"
+  (English page): Laocoön (Q22878) and the sea serpents (Q379173). The sons are not written: the items found
+  under their names (Antiphas, Q12748409; Thymbraeus, Q3991395) are tied to these figures by no page read.

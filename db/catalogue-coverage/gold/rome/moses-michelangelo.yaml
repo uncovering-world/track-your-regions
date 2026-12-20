@@ -9,6 +9,8 @@ statements:
   held_at: {value: san-pietro-in-vincoli, from: "1545", source: https://en.wikipedia.org/wiki/Moses_(Michelangelo)}
   wikipedia_url: https://en.wikipedia.org/wiki/Moses_(Michelangelo)
   picture: "Michelangelo's Moses (Rome).jpg"
+  work_type: sculpture
+  depicts: [Q9077]
 kinds:
   notable-works: {}
 sources:

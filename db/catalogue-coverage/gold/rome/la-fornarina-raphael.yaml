@@ -12,6 +12,8 @@ statements:
     - {value: palazzo-barberini, until: "196X", source: https://en.wikipedia.org/wiki/La_Fornarina}
   wikipedia_url: https://en.wikipedia.org/wiki/La_Fornarina
   picture: "Raffaello Sanzio - La Fornarina (ca. 1519-1520).jpg"
+  work_type: painting
+  depicts: [Q14798562]
 kinds:
   notable-works: {}
 sources:
@@ -23,3 +25,5 @@ notes: |
   from 1642. The Italian page says it was moved for some years to the Galleria Borghese in the 1960s-1970s,
   so those holdings are written at the precision of the decade; no page read says when it first hung in the
   palace.
+  The sitter is written as Margherita Luti (Q14798562), whom "art-history tradition or legend identifies" as the
+  woman (English page); the identification is by tradition.

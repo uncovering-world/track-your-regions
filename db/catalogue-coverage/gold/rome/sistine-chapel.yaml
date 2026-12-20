@@ -14,6 +14,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Sistine_Chapel
   picture: "Sistina-interno.jpg"
+  dedicated_to: [Q162691, Q345]
 kinds:
   places-of-worship: {type: chapel}
   art-museums: {}
@@ -23,3 +24,6 @@ sources:
 notes: |
   Sixtus IV had the old Cappella Magna rebuilt between 1477 and 1480; it was consecrated on 15 August 1483.
   A visitor enters it only on the Vatican Museums' route, which ends here. Conclaves are held in it.
+  Sixtus IV consecrated it on 15 August 1483 "dedicating it to Our Lady of the Assumption" (Q162691), as the
+  Vatican Museums' page says; the English page says it was "consecrated and dedicated to the Virgin Mary" (Q345)
+  on the feast of the Assumption.

@@ -185,3 +185,15 @@
 - fact: "The city of Rome began installing nasoni in the 1870s, the first in 1872 or 1874"
   subject: rome/water-from-the-nasoni
   missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
+- fact: "The Apollo Belvedere seems to have been found in 1489 at Anzio, and Grottaferrata is named as another candidate"
+  subject: rome/apollo-belvedere
+  missing: "a find spot held as probable, apart from one known for certain"
+- fact: "The Dying Gaul very likely came from the Gardens of Sallust, dug up when the Villa Ludovisi was built in the early 17th century"
+  subject: rome/dying-gaul
+  missing: "a find spot held as probable, apart from one known for certain"
+- fact: "The Apollo Belvedere is a statue, which sources and Wikidata classes name statue, sculpture or marble sculpture"
+  subject: rome/apollo-belvedere
+  missing: "a vocabulary of work types; work_type is a free code, so one form goes under several words. The gold writes one plain English noun for a work's form, the one its page uses, such as painting, fresco or sculpture"
+- fact: "Pasquino was found in 1501 in digging for the rebuilding of Palazzo Orsini, now Palazzo Braschi (Q1090910)"
+  subject: rome/pasquino
+  missing: "a find spot on a place; found_at is a work's field, and a sculpture the survey files as a place cannot hold it"

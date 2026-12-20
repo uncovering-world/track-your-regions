@@ -15,6 +15,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Victor_Emmanuel_II_Monument
   picture: "Altar della Patria September 2015-1.jpg"
   outline: {osm: relation/1849830}
+  commemorates: [Q168691]
+  depicts: [Q168691]
 kinds:
   monuments-and-memorials: {type: monument}
   architecture: {}
@@ -27,3 +29,4 @@ notes: |
   Capitoline Hill; designed by Giuseppe Sacconi and built in 1885-1935. It holds the Altare della Patria with
   the tomb of the Unknown Soldier and, in its base, the Central Museum of the Risorgimento; a lift added in
   2007 goes up to the roof terrace.
+  Built "to honour Victor Emmanuel II" (Q168691), whose equestrian statue is its centre (English page).

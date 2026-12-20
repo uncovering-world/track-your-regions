@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri
   picture: "Basilica di Santa Maria degli Angeli e dei Martiri - 22-11-2019.jpg"
   outline: {osm: way/201482365}
+  dedicated_to: [Q3949145, Q345, Q107013]
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -27,3 +28,6 @@ notes: |
   carried on after his death, and Luigi Vanvitelli directed later work in 1749. No one construction period is
   written. It stands within the baths' ruin, through which the historic centre follows; the Museo Nazionale
   Romano's seat in the ruin is another place with its own door, so the church is no part of the museum.
+  Pius IV's brief of 1561 dedicated it to "the Most Blessed Virgin of all the Angels and Martyrs" (English
+  page): the Virgin of the Angels (Q3949145), Mary (Q345), whom the infobox names, and the Christian martyrs
+  (Q107013).

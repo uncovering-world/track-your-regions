@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_Maggiore
   picture: "Basilica di Santa Maria Maggiore - Roma.jpg"
   outline: {osm: way/131564482}
+  dedicated_to: [Q345]
 kinds:
   places-of-worship: {type: church}
 sources:

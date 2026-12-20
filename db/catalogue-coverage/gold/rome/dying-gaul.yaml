@@ -11,6 +11,8 @@ statements:
     - {value: capitoline-museums, from: "1734", until: "1797", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
   wikipedia_url: https://en.wikipedia.org/wiki/Dying_Gaul
   picture: "0 Galata Morente - Musei Capitolini (1).jpg"
+  work_type: sculpture
+  depicts: [Q11073103]
 kinds:
   notable-works: {}
 sources:
@@ -19,9 +21,14 @@ sources:
 unmodelled:
   - fact: "The Dying Gaul is a Roman marble copy of a lost Hellenistic bronze, perhaps from Attalus I's monument at Pergamon"
     missing: a copy of an original that no longer exists
+  - fact: "The Dying Gaul very likely came from the Gardens of Sallust, dug up when the Villa Ludovisi was built in the early 17th century"
+    missing: "a find spot held as probable, apart from one known for certain"
 notes: |
   First recorded in the Ludovisi collection in 1623; bought for the Capitoline Museum from the Ludovisi heirs
   in 1734 (the Capitoline page). Taken under the Treaty of Tolentino in 1797, it reached Paris in July 1798 and
   was shown in the Musée Central des Arts at the Louvre until October 1815; back in Rome in 1816, it returned
   to the Capitoline that year. It lies in the Hall of the Dying Gaul of the Palazzo Nuovo. The English page
   also says it was placed there in 1733, before the purchase it describes, so the purchase year is written.
+  Depicts a dying Galatian (Gaulish) warrior. No find spot is written: the English page says the Ludovisi
+  acquired it during the digs for the Villa Ludovisi and that "it is very likely" it came from the Gardens of
+  Sallust, a probable spot (gaps.yaml). No maker is written: an anonymous Roman copy.

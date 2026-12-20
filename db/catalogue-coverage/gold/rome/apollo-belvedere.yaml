@@ -11,6 +11,8 @@ statements:
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Apollo_Belvedere
   picture: "Apollo of the Belvedere.jpg"
+  work_type: sculpture
+  depicts: [Q37340]
 kinds:
   notable-works: {}
 sources:
@@ -18,7 +20,14 @@ sources:
 unmodelled:
   - fact: "The Apollo Belvedere is a Roman copy of a lost Greek bronze attributed to Leochares"
     missing: "a copy of an original that no longer exists, whose maker is known only by attribution"
+  - fact: "The Apollo Belvedere seems to have been found in 1489 at Anzio, and Grottaferrata is named as another candidate"
+    missing: "a find spot held as probable, apart from one known for certain"
+  - fact: "The Apollo Belvedere is a statue, which sources and Wikidata classes name statue, sculpture or marble sculpture"
+    missing: "a vocabulary of work types; work_type is a free code, so one form goes under several words. The gold writes one plain English noun for a work's form, the one its page uses, such as painting, fresco or sculpture"
 notes: |
   A Roman marble copy, of about 120-140 AD, of a lost Greek bronze attributed to Leochares. Shown from 1511,
   in the Louvre from 1798, back after 1815. A copy of a lost original by an attributed maker is not held
   (gaps.yaml).
+  Depicts Apollo (Q37340). No find spot is written: the English page says it "seems to have been discovered in
+  1489 in the present Anzio" and names Grottaferrata as another candidate, so the spot is uncertain (gaps.yaml).
+  No maker is written: an anonymous Roman copy of a bronze only attributed to Leochares.

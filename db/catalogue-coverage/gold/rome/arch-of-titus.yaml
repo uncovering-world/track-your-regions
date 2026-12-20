@@ -13,10 +13,15 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Arch_of_Titus
   picture: "Arch Titus, Forum Romanum, Rome, Italy.jpg"
+  commemorates: [Q1421, Q844886]
+  depicts: [Q170476, Q1421]
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: arch}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
+  - https://en.wikipedia.org/wiki/Arch_of_Titus
 notes: |
   Built about AD 81 on the Via Sacra, at a gate of the Forum.
+  It commemorates Titus (Q1421), his deification and his victory in Judaea with the siege of Jerusalem in 70
+  (Q844886); its inner reliefs show the spoils of the Temple with the menorah (Q170476) and Titus in triumph.

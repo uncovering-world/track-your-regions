@@ -17,6 +17,7 @@ statements:
   use: {value: church, source: https://en.wikipedia.org/wiki/San_Sebastiano_fuori_le_mura}
   wikipedia_url: https://en.wikipedia.org/wiki/San_Sebastiano_fuori_le_mura
   picture: "San Sebastiano fuori le mura (Rome).jpg"
+  dedicated_to: [Q183332]
 kinds:
   places-of-worship: {type: church}
 sources:

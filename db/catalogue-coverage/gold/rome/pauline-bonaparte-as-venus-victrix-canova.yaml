@@ -9,6 +9,8 @@ statements:
   held_at: {value: galleria-borghese, from: "1838~", source: https://en.wikipedia.org/wiki/Venus_Victrix_(Canova)}
   wikipedia_url: https://en.wikipedia.org/wiki/Venus_Victrix_(Canova)
   picture: "Paolina Borghese (Canova).jpg"
+  work_type: sculpture
+  depicts: [Q152785, Q47652]
 kinds:
   notable-works: {}
 sources:

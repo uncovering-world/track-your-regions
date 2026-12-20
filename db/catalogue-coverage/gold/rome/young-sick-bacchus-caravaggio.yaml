@@ -9,6 +9,8 @@ statements:
   held_at: {value: galleria-borghese, source: https://en.wikipedia.org/wiki/Young_Sick_Bacchus}
   wikipedia_url: https://en.wikipedia.org/wiki/Young_Sick_Bacchus
   picture: "Caravaggio - Autoritratto in veste di Bacco (Bacchino malato), 1595 circa, 534.jpg"
+  work_type: painting
+  depicts: [Q645312, Q42207]
 kinds:
   notable-works: {}
 sources:
@@ -18,3 +20,4 @@ notes: |
   An early self-portrait of 1593-1594. It was among the Cavalier d'Arpino's paintings that Cardinal Scipione
   Borghese seized in 1607; no page read says when it came to the villa, so the holding has no start. It hangs in the Room of
   Silenus.
+  Depicts Bacchus (Q645312) in the guise of the painter himself (Q42207).

@@ -13,9 +13,12 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_in_Vallicella
   picture: "Santa Maria in Vallicella Facade a Roma.jpg"
   outline: {osm: way/29181216}
+  dedicated_to: [Q345, Q42827]
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Maria_in_Vallicella
 notes: |
   Written because a work in the gold was held here; the churches cluster completes it.
+  The English page's infobox gives the dedication "Pope Gregory I and Mary, mother of Jesus": Mary (Q345) and
+  Gregory I (Q42827).

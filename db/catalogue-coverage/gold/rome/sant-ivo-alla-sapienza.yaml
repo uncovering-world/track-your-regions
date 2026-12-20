@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Ivo_alla_Sapienza
   picture: "Sant'Ivo alla Sapienza -Rome.jpg"
   outline: {osm: way/128740194}
+  dedicated_to: [Q358325]
 kinds:
   places-of-worship: {type: church}
 sources:

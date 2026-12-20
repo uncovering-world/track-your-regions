@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran
   picture: "San Giovanni in Laterano 2021.jpg"
   outline: {osm: relation/36444}
+  dedicated_to: [Q51625, Q302, Q40662, Q328804]
 kinds:
   places-of-worship: {type: cathedral}
 sources:
@@ -34,3 +35,6 @@ notes: |
   Alessandro Galilei's façade was completed in 1735. With so many campaigns no one construction period is
   written; the makers are the two architects of what is seen today. Like Santa Maria Maggiore and St Paul's,
   it is Italian territory with extraterritorial status (gaps.yaml).
+  Dedicated to the Most Holy Saviour, which the English page links as "Christ the Saviour" to Jesus (Q302);
+  Salvator Mundi (Q51625), that title of Jesus, is kept beside it. Its secondary dedicatees are Saints John the
+  Baptist (Q40662) and John the Evangelist (Q328804).

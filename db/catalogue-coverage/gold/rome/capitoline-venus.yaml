@@ -10,6 +10,9 @@ statements:
     - {value: capitoline-museums, from: "1752", until: "1797", source: https://en.wikipedia.org/wiki/Capitoline_Venus}
   wikipedia_url: https://en.wikipedia.org/wiki/Capitoline_Venus
   picture: "Capitoline Venus - Palazzo Nuovo - Musei Capitolini - Rome 2016.jpg"
+  work_type: sculpture
+  depicts: [Q47652]
+  found_at_item: {value: Q216085, source: https://en.wikipedia.org/wiki/Capitoline_Venus}
 kinds:
   notable-works: {}
 sources:
@@ -24,3 +27,6 @@ notes: |
   Palazzo Nuovo. Taken to Paris under the Treaty of Tolentino in 1797; the pages read name no Paris venue,
   so that period is not written. The English page has it back in the museum in 1816, the Italian back in Rome
   in 1815.
+  Found on the Viminal Hill (Q216085), "in the gardens belonging to the Stazi near San Vitale" (English page);
+  Wikidata names the church of San Vitale (Q1579529) as the find spot, which the page gives only as a landmark
+  near it. No maker is written: an anonymous copy.

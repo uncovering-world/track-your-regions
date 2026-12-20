@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Ignazio,_Rome
   picture: "Church of Sant'Ignazio di Loyola.jpg"
   outline: {osm: way/23840659}
+  dedicated_to: [Q44281]
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Trinit%C3%A0_dei_Monti
   picture: "Trinità dei Monti (Rome) - esterno.jpg"
   outline: {osm: way/54044477}
+  dedicated_to: [Q37090]
 kinds:
   places-of-worship: {type: church}
 sources:
