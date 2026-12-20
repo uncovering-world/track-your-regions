@@ -470,14 +470,15 @@ interface LiveFacts {
   datedEvents: Map<string, DatedEvent>;
   /** By statement, so a coordinate the answer names twice counts once (#2893). */
   coordinates: Map<string, StatedCoordinate>;
-  /** By statement, each dated by the qualifiers it carries (#3135). */
-  classTimes: Map<string, { cls: string; by: Partial<Record<ClassTimeQualifier, StatedTime>> }>;
+  /** By statement, each dated by the qualifiers it carries (#3135), and whether it ended (#3133). */
+  classTimes: Map<string, { cls: string; by: Partial<Record<ClassTimeQualifier, StatedTime>>; ended: boolean }>;
 }
 
 /**
  * What one row of the live answer adds to its item's dated classes: one
- * qualifier's time of one class statement. Which qualifier dates it is read
- * once every row is in (`CLASS_TIME_QUALIFIERS`), as the subset reads it.
+ * qualifier's time of one class statement, and whether the statement ended.
+ * Which qualifier dates it is read once every row is in
+ * (`CLASS_TIME_QUALIFIERS`), as the subset reads it.
  */
 function addClassTimeRow(facts: LiveFacts, row: SparqlBinding): void {
   const qualifier = (CLASS_TIME_QUALIFIERS as readonly string[]).includes(row.classQualifier?.value ?? '')
@@ -485,15 +486,16 @@ function addClassTimeRow(facts: LiveFacts, row: SparqlBinding): void {
   const time = liveTimeOf(row.classAt, row.classAtPrecision);
   if (!qualifier || !time || !row.classStatement?.value || !row.timedClass?.value) return;
   const statement = statementIdOf(row.classStatement.value);
-  const known = facts.classTimes.get(statement) ?? { cls: extractQid(row.timedClass.value), by: {} };
+  const known = facts.classTimes.get(statement) ?? { cls: extractQid(row.timedClass.value), by: {}, ended: false };
   known.by[qualifier] ??= time;
+  known.ended ||= row.classEnded?.value !== undefined;
   facts.classTimes.set(statement, known);
 }
 
 /** The dated classes as the subset reads them: each statement by the first qualifier it carries, never Julian. */
-const classTimesOfLive = (times: LiveFacts['classTimes']): ClassTime[] => [...times].flatMap(([statement, { cls, by }]) => {
+const classTimesOfLive = (times: LiveFacts['classTimes']): ClassTime[] => [...times].flatMap(([statement, { cls, by, ended }]) => {
   const time = CLASS_TIME_QUALIFIERS.map((qualifier) => by[qualifier]).find((one) => one !== undefined);
-  return time ? [{ cls, time, julian: false, statement }] : [];
+  return time ? [{ cls, time, julian: false, statement, ended }] : [];
 });
 
 /** The lifetime property a row's statement was read under, or null. */
@@ -508,7 +510,7 @@ const eventQualifierOf = (value: string | undefined): EventDateQualifier | null 
  * What one row of the live answer adds to its item's dated events: one date
  * of one event. The answer carries every dated event of the item, and the two
  * choices the subset makes are made here: only an event that says the place
- * was destroyed, stands again or was given up unbuilt, and none that names a part.
+ * was destroyed, stands again, was given up unbuilt or was dedicated, and none that names a part.
  */
 function addEventRow(facts: LiveFacts, row: SparqlBinding): void {
   const qualifier = eventQualifierOf(row.eventQualifier?.value);
@@ -620,11 +622,12 @@ const EVENT_BRANCHES = EVENT_DATE_QUALIFIERS.map((qualifier) => `
 /**
  * One branch per qualifier that dates a class statement (#3135), each by
  * fixed predicates, as the event branches are: Coventry's old cathedral is
- * *ruins* since 1940.
+ * *ruins* since 1940. Each says whether the statement ended (#3133).
  */
 const CLASS_TIME_BRANCHES = CLASS_TIME_QUALIFIERS.map((qualifier) => `
       UNION { ?e p:P31 ?classStatement . ?classStatement a wikibase:BestRank ; ps:P31 ?timedClass ;
-          pqv:${qualifier} [ wikibase:timeValue ?classAt ; wikibase:timePrecision ?classAtPrecision ] . BIND("${qualifier}" AS ?classQualifier) }`).join('');
+          pqv:${qualifier} [ wikibase:timeValue ?classAt ; wikibase:timePrecision ?classAtPrecision ] . BIND("${qualifier}" AS ?classQualifier)
+        OPTIONAL { ?classStatement pq:P582 ?classEnded } }`).join('');
 
 /** The lifetime properties as the service's statement and value predicates, with each one's name. */
 const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:${property} psv:${property})`).join(' ');
@@ -653,7 +656,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca ?datedEarliest ?datedEarliestPrecision
            ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca
            ?coordStatement ?coordLat ?coordLon ?coordGlobe ?coordFrom ?coordFromPrecision ?coordEnded
-           ?coordUntil ?coordUntilPrecision ?classStatement ?timedClass ?classQualifier ?classAt ?classAtPrecision WHERE {
+           ?coordUntil ?coordUntilPrecision ?classStatement ?timedClass ?classQualifier ?classAt ?classAtPrecision ?classEnded WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
         OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
