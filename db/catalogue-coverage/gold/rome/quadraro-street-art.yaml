@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quadraro-street-art
+ids: {wikidata: Q3926574}
+statements:
+  name: Quadraro street art
+  alias: [M.U.Ro., MURo, Museo di Urban Art di Roma]
+  shape: area
+  location: {lat: 41.86215, lon: 12.55021}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  public-art: {type: street-art}
+sources:
+  - https://www.turismoroma.it/it/luoghi/muro-museo-urban-di-roma
+  - https://it.wikipedia.org/wiki/Quadraro
+notes: |
+  The murals of M.U.Ro., the "diffuse" open-air, free museum of urban art founded in 2010 by the artist David
+  "Diavù" Vecchiato, which began in the historic part of the Quadraro quarter and in Torpignattara and has
+  spread across Rome (Turismo Roma). A district known for its street art, taken whole: the survey line's item
+  is the urban zone of Quadraro, and its point is the zone's. The museum's founding is not a construction of the
+  district, and no one maker made its murals, so neither is written.

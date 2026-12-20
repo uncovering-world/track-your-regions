@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: via-del-governo-vecchio
+ids: {wikidata: Q57710319}
+statements:
+  name: Via del Governo Vecchio
+  shape: line
+  location: {lat: 41.89855, lon: 12.46995}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://it.wikipedia.org/wiki/Via_del_Governo_Vecchio
+notes: |
+  A street of the rioni Ponte and Parione from Piazza dell'Orologio to Piazza di Pasquino, near Piazza Navona,
+  once part of the Via Papalis; called Via di Parione until the mid-18th century. It is named for Palazzo
+  Nardini, the governor of Rome's seat, known as the Palazzo del Governo Vecchio after the governor moved to
+  Palazzo Madama in 1755. Only the Italian page exists, and it gives no length. Its line from OpenStreetMap is
+  left to a later pass.

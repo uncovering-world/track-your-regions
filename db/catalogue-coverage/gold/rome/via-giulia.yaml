@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: via-giulia
+ids: {wikidata: Q782187}
+statements:
+  name: Via Giulia
+  shape: line
+  location: {lat: 41.89417, lon: 12.47007}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  length_km: 1
+  maker: {value: Donato Bramante, role: architect}
+  access: open
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://en.wikipedia.org/wiki/Via_Giulia
+  - https://it.wikipedia.org/wiki/Via_Giulia
+notes: |
+  A straight Renaissance street of about 1 km along the left bank of the Tiber, from Piazza San Vincenzo
+  Pallotti by Ponte Sisto to Piazza dell'Oro, through the rioni Regola and Ponte. Julius II commissioned its
+  design from Bramante, who began the expropriations and demolitions about 1508; the project stopped in 1511
+  and with the pope's death in 1513, and palaces and churches went up along it for two centuries, so no
+  construction is written. Its line from OpenStreetMap is left to a later pass.

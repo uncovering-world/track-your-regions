@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ponte-sisto
+ids: {wikidata: Q586329}
+statements:
+  name: Ponte Sisto
+  shape: line
+  location: {lat: 41.89234, lon: 12.47079}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "it joins the rione Regola to Trastevere, both inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1473", until: "1479"}
+  access: open
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - https://en.wikipedia.org/wiki/Ponte_Sisto
+  - https://it.wikipedia.org/wiki/Ponte_Sisto
+unmodelled:
+  - fact: "Vasari gives the design of Ponte Sisto to Baccio Pontelli, an attribution scholars now doubt for want of documents"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Sixtus IV's bridge of 1473-1479 on the foundations of the Roman Pons Aurelius, opened for the Jubilee of 1475,
+  joining Via dei Pettinari in Regola to Piazza Trilussa in Trastevere; the oculus in its central spandrel eases
+  floods. Its cast-iron side walkways of 1877 were removed in 2000, and it has been for pedestrians only since.
+  The English page names Baccio Pontelli as its architect; the Italian one says the attribution, from Vasari,
+  is doubted, so no maker is written. Its line from OpenStreetMap is left to a later pass.
