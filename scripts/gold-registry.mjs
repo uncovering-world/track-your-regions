@@ -43,6 +43,23 @@ const ACCEPTABLE = [
   'classified_as', 'season_rule',
 ];
 
+// Roles the snapshot offers that a later decision retired, so the gold never writes them. #3181: a place seen
+// only inside another is a `feature` of it, and the role only_inside of `within` is not built.
+const RETIRED_ROLES = { within: ['only_inside'] };
+
+/** A field's entry with its retired roles taken out; a field left with no role but none takes no role. */
+function withoutRetiredRoles(name, field) {
+  const retired = RETIRED_ROLES[name];
+  if (!retired) return field;
+  if (!field.domain?.roles) throw new Error(`${name} has no roles to retire`);
+  const roles = field.domain.roles.filter((role) => !retired.includes(role));
+  const domain = { ...field.domain, roles };
+  if (!roles.some((role) => role !== null)) delete domain.roles;
+  const entry = { ...field, domain };
+  if (Object.keys(domain).length === 0) delete entry.domain;
+  return entry;
+}
+
 function classOf(name) {
   if (MACHINERY.includes(name)) return 'machinery';
   return ACCEPTABLE.includes(name) ? 'acceptable' : 'strict';
@@ -56,7 +73,7 @@ export async function goldRegistry() {
     if (!names.includes(name)) throw new Error(`${name} is classed here but the registry has no such field`);
   }
   const fields = Object.fromEntries(names.map((name) => {
-    return [name, { ...model.FIELDS[name], goldClass: classOf(name) }];
+    return [name, { ...withoutRetiredRoles(name, model.FIELDS[name]), goldClass: classOf(name) }];
   }));
   return { source: SNAPSHOT, datatypes: [...model.DATATYPES], seasonWindow: model.SEASON_WINDOW, fields };
 }

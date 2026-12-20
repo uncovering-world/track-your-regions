@@ -204,10 +204,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   Praetorium is a `component` of the Lower German Limes and a `feature` of the Archaeological Zone of
   Cologne, whose underground route is the only way to it. The Zone gets a file of its own whatever the
   catalogue holds of it. The Mithraeum under San Clemente in Rome is a `feature` of the basilica in the same
-  way. The registry still allows a `within` of role `only_inside`, but the gold does not write it: a
-  `feature` says the same, and #3181 drops the role from the model. A plain `within` stays for a place that
-  stands inside a building which is no sight to show it in, such as the London Mithraeum under the
-  Bloomberg building.
+  way. The model's snapshot offers a `within` of role `only_inside`, but #3181 retired it, so the gold's
+  registry leaves it out and a `within` takes no role: a `feature` says the same. A plain `within` stays
+  for a place that stands inside a building which is no sight to show it in, such as the London Mithraeum
+  under the Bloomberg building.
 - **A group of places is a whole with no ground of its own, shown by its parts**, which a traveller visits
   one by one: the Catacombs of Rome along the old roads, Moscow's Seven Sisters. Its shape is `none`, and
   its parts are `member`s. A whole with ground, an entrance or an inscribed area of its own is no group,

@@ -454,12 +454,6 @@
       "combine": "union",
       "timed": false,
       "shown": true,
-      "domain": {
-        "roles": [
-          null,
-          "only_inside"
-        ]
-      },
       "goldClass": "strict"
     },
     "commemorates": {

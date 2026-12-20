@@ -132,6 +132,15 @@ describe('validateGold', () => {
     expect(problemsWith({ 'neues-museum.yaml': bare }).join('\n')).toMatch(/part_of/);
   });
 
+  it('refuses the role only_inside of within, which #3181 retired: a place seen only inside another is its feature', () => {
+    const bad = BERLIN['neues-museum.yaml']?.replace(
+      '  part_of: {value: museum-island, role: component}',
+      '  part_of: {value: museum-island, role: component}\n  within: {value: museum-island, role: only_inside}',
+    ) ?? '';
+    expect(bad).toContain('role: only_inside');
+    expect(problemsWith({ 'neues-museum.yaml': bad }).join('\n')).toMatch(/neues-museum\.yaml: statements\.within.*the field takes no role/);
+  });
+
   it('refuses a field the gold never states, and a field of a work on a place', () => {
     const machinery = BERLIN['currywurst.yaml']?.replace('shape: none', 'shape: none\n  editions: 46') ?? '';
     expect(problemsWith({ 'currywurst.yaml': machinery }).join('\n')).toMatch(/currywurst\.yaml: statements: Unrecognized key: "editions"/);
