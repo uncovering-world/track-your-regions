@@ -13,7 +13,8 @@
  * current while the hint stands as `hintAskedSql` states it. A card that finds
  * neither asks its own question and stores the answer in its own table
  * (`componentItemSuggestions.ts`, `pointHintSuggestions.ts`), and the other
- * card reads that answer and does not ask again. Each owner prefers the
+ * card reads that answer and does not ask again, save the component-items card
+ * once its own earlier answer no longer stands (`candidateUnreadSql`). Each owner prefers the
  * component-items reading because its question holds more of the evidence: the
  * rule that found the item, the name similarity and how a component is named.
  *
@@ -53,6 +54,21 @@ function hintReadingSql(rec: string, h: string): string {
 export function candidateReadingSql(p: string): string {
   return `COALESCE(${itemReadingSql(p)},
     (SELECT ${hintReadingSql('rec', 'ch')} FROM (${CANDIDATE_HINTS}) ch WHERE ch.ref = ${p}.wikidata_item))`;
+}
+
+/**
+ * Whether the open proposal `p` is a question to ask Jev, on the card and in
+ * the search pass: it has no reading as it stands, or the reading that stands
+ * is the *Where is it?* card's while the component-items card has answered the
+ * pair before, under an older key of its question (#3213). The card's own
+ * question holds more of the evidence and owns the pair, so a change of its key
+ * asks it again; a candidate only the hint card has read keeps that answer.
+ */
+export function candidateUnreadSql(p: string): string {
+  return `(${candidateReadingSql(p)} IS NULL
+    OR (${itemReadingSql(p)} IS NULL
+        AND EXISTS (SELECT 1 FROM experience_component_item_suggestions g
+                     WHERE g.record_id = ${p}.record_id AND g.wikidata_item = ${p}.wikidata_item)))`;
 }
 
 /**
