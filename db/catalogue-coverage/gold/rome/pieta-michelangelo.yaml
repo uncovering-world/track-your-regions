@@ -8,6 +8,7 @@ statements:
   held_at:
     - {value: st-peter-s-basilica, source: https://www.basilicasanpietro.va/it/san-pietro/la-pieta-di-san-pietro}
     - {value: world/new-york-world-s-fair-1964, role: loan, from: "1964-04", until: "1965-10", source: https://en.wikipedia.org/wiki/Piet%C3%A0_(Michelangelo)}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Piet%C3%A0_(Michelangelo)
   picture: "Michelangelo's Pieta 5450 cropncleaned edit.jpg"
   work_type: sculpture

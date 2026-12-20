@@ -9,6 +9,7 @@ statements:
     - {value: vatican-pinacoteca, from: "1816", source: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)}
     - {value: world/louvre, from: "1797", until: "1815", source: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)}
     - {value: santa-maria-in-vallicella, from: "1604", until: "1797", source: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)
   picture: "The Entombment of Christ-Caravaggio (c.1602-3).jpg"
   work_type: painting

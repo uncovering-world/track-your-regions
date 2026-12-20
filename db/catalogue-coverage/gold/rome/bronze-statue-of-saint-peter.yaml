@@ -5,6 +5,7 @@ ids: {wikidata: Q775562}
 statements:
   name: Bronze statue of Saint Peter
   held_at: {value: st-peter-s-basilica, source: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica}
+  iconic: true
   wikipedia_url: https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro
   picture: "Rome basilica st peter 011c.jpg"
   work_type: sculpture

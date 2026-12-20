@@ -7,6 +7,7 @@ statements:
   alias: [Ratto di Proserpina, The Abduction of Proserpina]
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: galleria-borghese, from: "1908", source: https://en.wikipedia.org/wiki/The_Rape_of_Proserpina}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/The_Rape_of_Proserpina
   picture: "The Rape of Proserpina (Rome).jpg"
   work_type: sculpture

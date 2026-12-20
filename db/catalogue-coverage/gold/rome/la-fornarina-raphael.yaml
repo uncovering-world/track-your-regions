@@ -10,6 +10,7 @@ statements:
     - {value: palazzo-barberini, from: "197X", source: https://it.wikipedia.org/wiki/La_Fornarina}
     - {value: galleria-borghese, from: "196X", until: "197X", source: https://it.wikipedia.org/wiki/La_Fornarina}
     - {value: palazzo-barberini, until: "196X", source: https://en.wikipedia.org/wiki/La_Fornarina}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/La_Fornarina
   picture: "Raffaello Sanzio - La Fornarina (ca. 1519-1520).jpg"
   work_type: painting

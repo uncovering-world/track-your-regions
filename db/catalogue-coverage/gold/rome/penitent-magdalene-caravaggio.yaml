@@ -7,6 +7,7 @@ statements:
   alias: [Repentant Magdalene, Maddalena penitente]
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-doria-pamphilj, source: https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)
   picture: "Penitent Magdalene-Caravaggio (1594-6).jpg"
   work_type: painting

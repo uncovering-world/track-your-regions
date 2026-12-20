@@ -6,6 +6,7 @@ statements:
   name: David
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: galleria-borghese, from: "1624", source: https://en.wikipedia.org/wiki/David_(Bernini)}
+  iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/David_(Bernini)
   picture: "Bernini's David 02.jpg"
   work_type: sculpture
