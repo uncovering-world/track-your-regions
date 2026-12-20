@@ -166,6 +166,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_place_periods_open_standing ON place_perio
 CREATE INDEX IF NOT EXISTS idx_place_periods_begins ON place_periods (from_first) WHERE says = 'stood' AND NOT ended AND from_first IS NOT NULL;
 -- The marks of a page of a list read a place's closures by its id (controllers/experience/closureMarks.ts).
 CREATE INDEX IF NOT EXISTS idx_place_periods_closures ON place_periods (experience_id) WHERE says = 'closed';
+-- A list's ruin marks, read by the page's place ids beside the list (#3135, closureMarks.ts).
+CREATE INDEX IF NOT EXISTS idx_place_periods_ruins ON place_periods (experience_id) WHERE says = 'ruined';
 CREATE INDEX IF NOT EXISTS idx_place_periods_decided_by ON place_periods (decided_by) WHERE decided_by IS NOT NULL;
 
 -- A closure says why the place is closed in a closed list (CLOSURE_REASONS in @tyr/shared/lifetime),
