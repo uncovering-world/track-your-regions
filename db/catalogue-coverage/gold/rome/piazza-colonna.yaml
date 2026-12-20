@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-colonna
+ids: {wikidata: Q63785}
+statements:
+  name: Piazza Colonna
+  shape: area
+  location: {lat: 41.90106, lon: 12.47992}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_Colonna
+  - https://it.wikipedia.org/wiki/Piazza_Colonna
+notes: |
+  The rectangular square on Via del Corso at the centre of the rione Colonna, named for the Column of Marcus
+  Aurelius, which has stood here since AD 193 and carries Sixtus V's bronze St Paul of 1589. The Italian page
+  says the square was made toward the end of the 16th century by Sixtus V, the English one that it has been an
+  open space since antiquity, so no construction is written. Palazzo Chigi, seat of the Italian government,
+  fills its north side; Giacomo della Porta's fountain of 1577 stands in it. The column has no gold file.

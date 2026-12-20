@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monument-to-garibaldi-on-the-janiculum
+ids: {wikidata: Q3862680}
+statements:
+  name: Monument to Giuseppe Garibaldi
+  alias: [Monumento a Giuseppe Garibaldi]
+  shape: point
+  location: {lat: 41.8915, lon: 12.4608}
+  placed_in: Italy > Lazio > Rome
+  within:
+    - {value: trastevere, source: "https://it.wikipedia.org/wiki/Monumento_a_Giuseppe_Garibaldi_(Roma)", note: "the page files it under Roma R. XIII Trastevere; the rione runs to the Janiculum walls, and OpenStreetMap's rione Trastevere holds its point"}
+    - {value: janiculum-hill, source: "https://en.wikipedia.org/wiki/Monument_to_Garibaldi_(Rome)"}
+  construction: {until: "1895-09-20"}
+  maker: {value: Emilio Gallori, role: artist}
+  commemorates: Q539
+  access: open
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: equestrian-statue}
+sources:
+  - https://en.wikipedia.org/wiki/Monument_to_Garibaldi_(Rome)
+  - https://it.wikipedia.org/wiki/Monumento_a_Giuseppe_Garibaldi_(Roma)
+  - https://it.wikipedia.org/wiki/Gianicolo
+  - https://it.wikipedia.org/wiki/Mura_gianicolensi
+notes: |
+  Emilio Gallori's bronze equestrian Garibaldi on a marble base, in Piazzale Garibaldi on the highest point of
+  the Janiculum, where the Passeggiata del Gianicolo meets; inaugurated on 20 September 1895, the 25th
+  anniversary of the capture of Rome. It faced the Vatican and was turned to face the city after the Lateran
+  Treaty of 1929 (English page). Restored in 1990 and again in 2022-2023 after a lightning strike in 2018. The
+  noon cannon fires below it daily. The Janiculum Walls run along the hill's west side, so the top stands
+  inside them, in the rione Trastevere, which runs to the same walls; it reaches the historic centre through the
+  rione.

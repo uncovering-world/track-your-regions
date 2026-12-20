@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: statue-of-giordano-bruno
+ids: {wikidata: Q3648036}
+statements:
+  name: Monument to Giordano Bruno
+  alias: [Monumento a Giordano Bruno, Statue of Giordano Bruno]
+  shape: point
+  location: {lat: 41.89559, lon: 12.47219}
+  placed_in: Italy > Lazio > Rome
+  within: {value: campo-de-fiori, source: https://it.wikipedia.org/wiki/Monumento_a_Giordano_Bruno, note: "it stands at the centre of the square, in its open ground, so it is within the square and no part of it"}
+  construction: {until: "1889-06-09"}
+  maker: {value: Ettore Ferrari, role: artist}
+  commemorates: Q36330
+  access: open
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - https://en.wikipedia.org/wiki/Monument_to_Giordano_Bruno
+  - https://it.wikipedia.org/wiki/Monumento_a_Giordano_Bruno
+notes: |
+  Ettore Ferrari's bronze of Giordano Bruno in the centre of Campo de' Fiori, on the spot where he was burnt on
+  17 February 1600; paid for by a subscription the students of the University of Rome began, and unveiled on 9
+  June 1889 against the Church's opposition. Each year on the anniversary a wreath is laid at its foot.

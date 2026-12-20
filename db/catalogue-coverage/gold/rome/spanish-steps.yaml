@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spanish-steps
+ids: {wikidata: Q848072}
+statements:
+  name: Spanish Steps
+  alias: [Scalinata di Trinità dei Monti, Scalinata di Spagna]
+  shape: area
+  location: {lat: 41.90611, lon: 12.48278}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1723", until: "1725", source: https://en.wikipedia.org/wiki/Spanish_Steps, note: "the English page's infobox: constructed 1723-1725"}
+  maker: {value: Francesco De Sanctis, role: architect}
+  access: open
+kinds:
+  squares-and-streets: {type: stairway}
+sources:
+  - https://en.wikipedia.org/wiki/Spanish_Steps
+  - https://it.wikipedia.org/wiki/Piazza_di_Spagna
+notes: |
+  The monumental stairway from Piazza di Spagna up to Trinità dei Monti, climbing a 29 m slope. Francesco De
+  Sanctis won the competition of 1717 with the design that was built; Alessandro Specchi also submitted one and
+  was long thought the winner, so he is not written as a maker. French money paid for it from 1721 and Benedict
+  XIII inaugurated it for the Jubilee of 1725 (Italian page); the English page's infobox dates the building
+  1723-1725. The pages count 135 and 136 steps. Since July 2019 sitting on the steps can be
+  fined.

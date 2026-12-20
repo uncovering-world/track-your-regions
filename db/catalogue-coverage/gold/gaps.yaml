@@ -65,6 +65,15 @@
 - fact: "Narcissus was attributed to Caravaggio by Roberto Longhi in 1916, and others give it to Spadarino"
   subject: rome/narcissus-caravaggio
   missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The Barcaccia is Pietro Bernini's, and his son Gian Lorenzo Bernini possibly helped him and probably finished it after his death in August 1629"
+  subject: rome/fontana-della-barcaccia
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The Turtle Fountain's design is given to Giacomo della Porta, as only probable on the Italian page, and its bronze turtles, added when it was restored in 1658 or 1659, are attributed to Gian Lorenzo Bernini or Andrea Sacchi"
+  subject: rome/fontana-delle-tartarughe
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The obelisk on the Fountain of the Four Rivers, a Roman work of Domitian's time, lay in ruins in the Circus of Maxentius on the Appian Way, where it was found in 1647, and was raised on the fountain built in 1648-1651"
+  subject: rome/fountain-of-the-four-rivers-bernini
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
 - fact: "A cannon on the Janiculum fires a blank shot every day at noon, a time signal kept there since 1904, with a break from 1939 to 1959"
   subject: rome/janiculum-hill
   missing: "a daily recurrence at a fixed hour; season holds windows of the year only"

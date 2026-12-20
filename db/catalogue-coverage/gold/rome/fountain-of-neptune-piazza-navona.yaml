@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fountain-of-neptune-piazza-navona
+ids: {wikidata: Q1759793}
+statements:
+  name: Fountain of Neptune
+  alias: [Fontana del Nettuno, Fontana dei Calderari]
+  shape: point
+  location: {lat: 41.8998, lon: 12.473}
+  placed_in: Italy > Lazio > Rome
+  within: {value: piazza-navona, source: https://en.wikipedia.org/wiki/Piazza_Navona, note: "it stands in the square, in its open ground, so it is within the square and no part of it"}
+  construction:
+    - {from: "1574", until: "", source: "https://en.wikipedia.org/wiki/Fountain_of_Neptune,_Rome", note: "Giacomo della Porta's basin, designed in 1574; when it was built is not stated"}
+    - {from: "1873", until: "1878", source: "https://en.wikipedia.org/wiki/Fountain_of_Neptune,_Rome", note: "the statues of Antonio Della Bitta and Gregorio Zappalà, added after the competition of 1873 and completed in 1878"}
+  maker:
+    - {value: Giacomo della Porta, role: designer}
+    - {value: Antonio Della Bitta, role: artist}
+    - {value: Gregorio Zappalà, role: artist}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://en.wikipedia.org/wiki/Fountain_of_Neptune,_Rome
+  - https://en.wikipedia.org/wiki/Piazza_Navona
+notes: |
+  The fountain at the north end of Piazza Navona. Giacomo della Porta designed its basin in 1574 for Gregory
+  XIII, and it stood without statues for 300 years; after a competition of 1873 Antonio Della Bitta's Neptune
+  fighting an octopus and Gregorio Zappalà's Nereids were added, and it was completed in 1878.

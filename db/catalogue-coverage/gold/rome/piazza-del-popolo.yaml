@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-del-popolo
+ids: {wikidata: Q824997}
+statements:
+  name: Piazza del Popolo
+  shape: area
+  location: {lat: 41.91071, lon: 12.47632}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker: {value: Giuseppe Valadier, role: architect}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_del_Popolo
+  - https://it.wikipedia.org/wiki/Piazza_del_Popolo_(Roma)
+notes: |
+  The square just inside the Porta del Popolo, the northern gate of the Aurelian Walls, where the Via Flaminia entered Rome, given its oval form by Giuseppe
+  Valadier. The English page says he designed it between 1811 and 1822; the Italian one gives no span, only the
+  removal of della Porta's fountain in 1818, the lion fountain of 1823 and the ramps to the Pincio finished in
+  1834, so no construction is written. The Flaminio obelisk, raised here by Domenico Fontana in 1589, stands at
+  its centre; Santa Maria del Popolo is at its north-east corner, and the twin churches mark the Tridente.

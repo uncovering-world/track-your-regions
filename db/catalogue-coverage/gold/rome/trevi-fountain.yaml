@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trevi-fountain
+ids: {wikidata: Q185382}
+statements:
+  name: Trevi Fountain
+  alias: [Fontana di Trevi]
+  shape: point
+  location: {lat: 41.90093, lon: 12.48331}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1732", until: "1762-05-22"}
+  maker:
+    - {value: Nicola Salvi, role: architect}
+    - {value: Giuseppe Pannini, role: architect}
+    - {value: Pietro Bracci, role: artist}
+    - {value: Giovanni Battista Maini, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "began the design of the central group that Bracci carried out, and worked on the rock"}
+    - {value: Filippo della Valle, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the statues of Health and Abundance in the side niches"}
+    - {value: Giovanni Battista Grossi, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the relief of Agrippa approving the Aqua Virgo"}
+    - {value: Andrea Bergondi, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the relief of the virgin showing the soldiers the springs"}
+    - {value: Agostino Corsini, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the Abundance of Fruit, on the upper front"}
+    - {value: Bernardino Ludovisi, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the Fertility of the Fields, on the upper front"}
+    - {value: Francesco Queirolo, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the Riches of Autumn, on the upper front"}
+    - {value: Bartolomeo Pincellotti, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the Pleasantness of Gardens, on the upper front (1735)"}
+    - {value: Paolo Benaglia, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the two Fames holding up Clement XII's arms"}
+  access: open
+kinds:
+  public-art: {type: fountain}
+sources:
+  - https://en.wikipedia.org/wiki/Trevi_Fountain
+  - https://it.wikipedia.org/wiki/Fontana_di_Trevi
+notes: |
+  The terminal fountain of the Acqua Vergine against the Palazzo Poli, 26.3 m high and 49.15 m wide. Clement
+  XII's competition gave it to Nicola Salvi; work began in 1732, and after Salvi's death in 1751 Giuseppe
+  Pannini carried it on (the English page says he finished it; the Italian one that he was removed and the
+  sculptor Pietro Bracci, who carved Oceanus, completed it). Clement XIII inaugurated it on 22 May 1762. Since
+  2 February 2026 non-residents pay 2 euros by day to go down to the basin; the fountain is seen freely from
+  the square, so access stays open. The square in front, Piazza di Trevi, has no gold file.

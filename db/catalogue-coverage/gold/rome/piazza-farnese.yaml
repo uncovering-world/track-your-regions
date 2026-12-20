@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-farnese
+ids: {wikidata: Q2091963}
+statements:
+  name: Piazza Farnese
+  shape: area
+  location: {lat: 41.89516, lon: 12.47123}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_Farnese
+  - https://it.wikipedia.org/wiki/Piazza_Farnese
+notes: |
+  The main square of the rione Regola, made in front of Palazzo Farnese when Cardinal Alessandro Farnese, later
+  Paul III, bought and pulled down houses for it; paved in 1545. Its two fountains, set round Egyptian granite
+  basins, were designed by Girolamo Rainaldi about 1626. No construction or maker of the square is written: the
+  pages read give the palace's dates and only the paving's year.

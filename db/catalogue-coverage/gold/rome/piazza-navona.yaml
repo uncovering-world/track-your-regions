@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-navona
+ids: {wikidata: Q463400}
+statements:
+  name: Piazza Navona
+  alias: [Circus Agonalis]
+  shape: area
+  location: {lat: 41.89871, lon: 12.47316}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_Navona
+  - https://it.wikipedia.org/wiki/Piazza_Navona
+notes: |
+  The long oval square on the site of the Stadium of Domitian, whose arena it follows. It became a public
+  space in the late 15th century, when the city market moved here from the Campidoglio (the Italian page dates
+  the move to Sixtus IV in 1477), and was made a Baroque showcase under Innocent X (1644-1655). Its three
+  fountains stand in it and are written within it: the Four Rivers in the centre, the Moor at the south end,
+  Neptune at the north. The square was laid out over centuries, so no construction or maker is written; the
+  market's years here are not written as a use because the two pages read date its start differently (the
+  late 15th century, 1477). It moved to Campo de' Fiori in 1869. Sant'Agnese in Agone stands on its west side.

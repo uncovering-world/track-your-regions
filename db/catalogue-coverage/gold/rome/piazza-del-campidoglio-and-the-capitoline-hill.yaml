@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-del-campidoglio-and-the-capitoline-hill
+ids: {wikidata: Q34921}
+statements:
+  name: Piazza del Campidoglio
+  alias: [Campidoglio, Capitoline Square]
+  shape: area
+  location: {lat: 41.89334, lon: 12.48292}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker: {value: Michelangelo, role: architect}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_del_Campidoglio
+  - https://it.wikipedia.org/wiki/Piazza_del_Campidoglio
+notes: |
+  The square on the top of the Capitoline Hill, redesigned by Michelangelo for Paul III from 1534-1538, between
+  the Palazzo Senatorio (the city hall) and the two palaces of the Capitoline Museums, reached by his Cordonata.
+  The work went slowly: the square was finished in the 17th century and its paving laid to Michelangelo's design
+  only in 1940, by Antonio Muñoz, so no construction is written. The survey line names the square and the hill
+  together; its item is the square's, and the hill has no file of its own. A bronze copy of the equestrian
+  statue of Marcus Aurelius stands at its centre, where Michelangelo placed the original.

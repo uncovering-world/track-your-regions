@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-trilussa
+ids: {wikidata: Q60473340}
+statements:
+  name: Piazza Trilussa
+  alias: [Piazza di Ponte Sisto]
+  shape: area
+  location: {lat: 41.89186, lon: 12.47003}
+  placed_in: Italy > Lazio > Rome
+  within: {value: trastevere, source: https://en.wikipedia.org/wiki/Piazza_Trilussa}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_Trilussa
+  - https://it.wikipedia.org/wiki/Piazza_Trilussa
+notes: |
+  The square at the Trastevere end of Ponte Sisto, called Piazza di Ponte Sisto until 1952 and named for the
+  Roman dialect poet Trilussa, whose bust by Lorenzo Ferri stands here since 1950. The Fontanone di Ponte Sisto,
+  built in 1613 on the other bank for Paul V, was moved here in 1898. Where Trastevere's evening gathers, by the
+  survey's note. It reaches the historic centre through Trastevere, which is within the historic centre.

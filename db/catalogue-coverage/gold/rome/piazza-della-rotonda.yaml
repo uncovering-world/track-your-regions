@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piazza-della-rotonda
+ids: {wikidata: Q3457157}
+statements:
+  name: Piazza della Rotonda
+  alias: [Piazza del Pantheon]
+  shape: area
+  location: {lat: 41.89931, lon: 12.47675}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/Piazza_della_Rotonda
+  - https://it.wikipedia.org/wiki/Piazza_della_Rotonda
+notes: |
+  The pedestrian square in front of the Pantheon, about 60 by 40 m, named for the Pantheon's popular name,
+  Santa Maria Rotonda. Eugenius IV (1431-1447) had the sheds round the portico cleared and the square laid out
+  and paved; no page read dates the work within his reign, so no construction is written. At its centre
+  Giacomo della Porta's fountain of 1575, topped in 1711 by the Macuteo obelisk of Ramesses II; it has no file.
+  It was a fish and vegetable market until 1847.
