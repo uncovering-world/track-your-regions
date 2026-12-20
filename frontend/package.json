@@ -49,7 +49,7 @@
       "name": "map worker chunk (gzip)",
       "path": "dist/assets/maplibre-gl-worker-*.js",
       "gzip": true,
-      "limit": "142 kB"
+      "limit": "152 kB"
     },
     {
       "name": "admin panel chunk (gzip)",
@@ -95,7 +95,7 @@
     "@turf/turf": "^7.3.2",
     "@tyr/shared": "file:../packages/shared",
     "jwt-decode": "^4.0.0",
-    "maplibre-gl": "^6.8.0",
+    "maplibre-gl": "^6.23.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-map-gl": "^8.1.3",

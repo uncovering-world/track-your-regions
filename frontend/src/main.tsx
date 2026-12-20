@@ -1,10 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { setWorkerUrl } from 'maplibre-gl';
-// `?worker&url`: Vite bundles the worker as an entry of its own — with the
-// `./maplibre-gl-shared.mjs` it imports resolved into it — and hands back the
-// emitted chunk's URL. A plain `?url` would copy the file alone, and its
-// relative import would 404 inside the worker.
+// `?worker&url`: Vite builds the worker as an entry of its own and hands back
+// the emitted chunk's URL. The worker imports nothing (maplibre-gl's
+// `maplibre-gl-shared*.mjs` files are empty), so the form decides how the chunk
+// is built, not whether it loads; maplibre-patterns.md § The fix says why.
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import App from './App';
 // Before ./index.css so app styles keep overriding MapLibre's, as they did when
