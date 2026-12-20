@@ -8,6 +8,7 @@
  * before, which the card says under the dates line (#3044). An institution's
  * founding opens the dates line, "Founded in 1830." (#3105). Its ruins are a
  * condition it stood in (#3135, ADR-0267): "In ruins since 22 November 1943."
+ * Its uses carry what it was used as (#3133): "A museum from 1935 to 2020."
  */
 
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
@@ -41,7 +42,10 @@ export function placeTimeSql(place = 'e'): string {
              -- A past position always holds its point (place_periods_sited_holds_a_point).
              FROM place_periods sp WHERE sp.experience_id = ${place}.id AND sp.kind_id IS NULL AND sp.says = '${PLACE_SITED}'),
              '[]'::json),
-      'used', ${own("tp.says = 'used'")},
+      -- What it was used as (#3133): each use's type or span not in worship and its class, beside its days.
+      'used', COALESCE((SELECT json_agg((${periodJsonSql('up')})::jsonb || jsonb_build_object('what', up.what, 'useClass', up.use_class)
+                                        ORDER BY up.ordinal)
+             FROM place_periods up WHERE up.experience_id = ${place}.id AND up.kind_id IS NULL AND up.says = 'used'), '[]'::json),
       -- The institution's founding (#3105): one open period from its date (place_periods_founded_is_a_date).
       'founded', (SELECT ${periodJsonSql('fp')} -> 'from' FROM place_periods fp
                    WHERE fp.experience_id = ${place}.id AND fp.kind_id IS NULL AND fp.says = '${PLACE_FOUNDED}'),
@@ -60,6 +64,7 @@ export function placeTimeSql(place = 'e'): string {
 }
 
 type Stored = PlaceTime['stood'][number];
+type StoredUse = PlaceTime['used'][number];
 
 /** One stored period, key by key: stored JSON reaches a reader only through the keys its schema names. */
 function periodOf(period: Stored): Stored {
@@ -76,7 +81,7 @@ export function placeTimeOf(time: PlaceTime | null): PlaceTime {
     sited: (time?.sited ?? []).map(site => ({
       period: periodOf(site.period), at: { longitude: site.at.longitude, latitude: site.at.latitude },
     })),
-    used: (time?.used ?? []).map(periodOf),
+    used: (time?.used ?? []).map((use: StoredUse) => ({ ...periodOf(use), what: use.what ?? null, useClass: use.useClass ?? null })),
     founded: time?.founded ? periodOf({ from: time.founded, ended: false, until: null, ending: null }).from : null,
     ruined: (time?.ruined ?? []).map(periodOf),
     kinds: (time?.kinds ?? []).map(kind => ({ kind_id: kind.kind_id, periods: kind.periods.map(periodOf) })),

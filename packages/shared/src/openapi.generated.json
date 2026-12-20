@@ -34564,6 +34564,222 @@
             "description": "With no, on the place's standing the source ends: it stands in ruins since that end, which is written as a ruin from it (#3135).",
             "type": "boolean"
           },
+          "uses": {
+            "description": "With yes, on the place's uses where the source or the place names one (#3133): each use the place holds kept or taken off, each the source names said yes to, and those the curator adds, written as the curator's list. A use list that neither names is answered as dates, without it.",
+            "type": "object",
+            "properties": {
+              "current": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "use": {
+                      "type": "string",
+                      "maxLength": 400,
+                      "description": "The use as the card showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`)."
+                    },
+                    "keep": {
+                      "type": "boolean",
+                      "description": "A yes (true) or a no (false) to it."
+                    }
+                  },
+                  "required": [
+                    "use",
+                    "keep"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Each use the place holds now, in its order, as the card showed it, with its answer: none is dropped unseen, and a list that changed since is refused."
+              },
+              "confirmed": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99
+                },
+                "description": "The places in the source's list, counted from 0, of the uses said yes to."
+              },
+              "added": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "what": {
+                      "type": "string",
+                      "enum": [
+                        "cultural",
+                        "natural",
+                        "mixed",
+                        "sculpture",
+                        "religious-statue",
+                        "equestrian-statue",
+                        "fountain",
+                        "street-art",
+                        "clock",
+                        "installation",
+                        "roadside-giant",
+                        "cathedral",
+                        "church",
+                        "chapel",
+                        "monastery",
+                        "mosque",
+                        "temple",
+                        "shrine",
+                        "synagogue",
+                        "sacred mountain",
+                        "holy site",
+                        "site",
+                        "museum",
+                        "memorial",
+                        "arch",
+                        "column",
+                        "obelisk",
+                        "monument",
+                        "pagoda",
+                        "minaret",
+                        "clock-tower",
+                        "bell-tower",
+                        "mast",
+                        "observation-tower",
+                        "fortified-tower",
+                        "tower",
+                        "aqueduct",
+                        "bridge",
+                        "inclined-plane",
+                        "boat-lift",
+                        "lock-flight",
+                        "lock",
+                        "dam",
+                        "tunnel",
+                        "stairway",
+                        "square",
+                        "promenade",
+                        "street",
+                        "skyscraper",
+                        "observation-deck",
+                        "botanical-garden",
+                        "garden",
+                        "park",
+                        "not-in-worship"
+                      ],
+                      "description": "What the place was used as: a type of the kind's vocabulary, `church`, or `not-in-worship`."
+                    },
+                    "from": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "year": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "month": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 12
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "day": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 31
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "month",
+                            "day"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "When it began; null where not known."
+                    },
+                    "until": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "year": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "month": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 12
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "day": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 31
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "month",
+                            "day"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "When it ended; null where it still holds."
+                    }
+                  },
+                  "required": [
+                    "what",
+                    "from",
+                    "until"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The uses the curator adds."
+              }
+            },
+            "required": [
+              "current",
+              "confirmed",
+              "added"
+            ],
+            "additionalProperties": false
+          },
           "reasonCode": {
             "type": "string",
             "enum": [
@@ -41837,6 +42053,17 @@
           "at": {
             "description": "On a past position (#2893): where the place stood in it.",
             "$ref": "#/components/schemas/PastSite"
+          },
+          "what": {
+            "description": "On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`) or `not-in-worship`.",
+            "type": "string"
+          },
+          "useClass": {
+            "description": "On a named use (#3133): the Wikidata class it was read from (`Q33506`); null on a use a curator named by hand.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -44608,17 +44835,33 @@
                     }
                   ],
                   "description": "How a standing period ended, where its source says."
+                },
+                "what": {
+                  "description": "What the place was used as: a type of a kind it is in (`mosque`, `@tyr/shared/placeTypes`), or `not-in-worship`. Null on the end of a use no source names.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "useClass": {
+                  "description": "The Wikidata class of that use (`Q33506`), where it was read from one; null on a use a curator named by hand.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
                 "from",
                 "ended",
                 "until",
-                "ending"
+                "ending",
+                "what",
+                "useClass"
               ],
               "additionalProperties": false
             },
-            "description": "What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC."
+            "description": "What it was used as and when, in time order (#3133): Hagia Sophia a museum from 1935 until 2020; Göbekli Tepe in use until about 7000 BC."
           },
           "founded": {
             "anyOf": [

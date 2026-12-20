@@ -571,10 +571,16 @@ const ReadPeriod = z.strictObject({
   ending: z.enum(PLACE_ENDINGS).nullable().describe('How a standing period ended, where its source says.'),
 });
 
+/** A use as a card writes it (#3133): its period, and what the place was used as where a source or a curator named it. */
+const UsePeriod = ReadPeriod.extend({
+  what: z.string().nullable().describe('What the place was used as: a type of a kind it is in (`mosque`, `@tyr/shared/placeTypes`), or `not-in-worship`. Null on the end of a use no source names.'),
+  useClass: z.string().nullable().describe('The Wikidata class of that use (`Q33506`), where it was read from one; null on a use a curator named by hand.'),
+});
+
 export const PlaceTime = z.strictObject({
   stood: z.array(ReadPeriod).describe('The periods the place itself stood, in time order (ADR-0217 decision 5).'),
   sited: z.array(z.strictObject({ period: ReadPeriod, at: z.strictObject({ longitude: z.number(), latitude: z.number() }) })).describe('The sites it stood at before today\'s, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010.'),
-  used: z.array(ReadPeriod).describe('What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC.'),
+  used: z.array(UsePeriod).describe('What it was used as and when, in time order (#3133): Hagia Sophia a museum from 1935 until 2020; Göbekli Tepe in use until about 7000 BC.'),
   founded: EndDay.nullable().describe(
     'When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the'
     + ' Altes Museum. Null where the place is no institution, or its founding is not known.',
