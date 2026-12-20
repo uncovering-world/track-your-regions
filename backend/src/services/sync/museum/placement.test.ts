@@ -346,3 +346,81 @@ describe('placeArtwork — a network that stands for a house (#1617)', () => {
     expect(placeArtwork([s('tate', 'P195'), s('tate', 'P276')], resolveWithHouse, ancestorsOf)).toEqual(['tateBritain']);
   });
 });
+
+/**
+ * A preferred location that is a room of one museum (#3168). Read off the
+ * subset on 2026-12-20: *The Night Watch* is located in the Nightwatch hall,
+ * preferred, and owned by the Rijksmuseum and the Amsterdam Museum, which lends
+ * it; *The Windmill at Wijk bij Duurstede* is located in the Gallery of Honour,
+ * preferred, and in both museums at normal rank. Where each room stands is the
+ * stub below: inside the Rijksmuseum, 1.2 km from the Amsterdam Museum.
+ */
+describe('placeArtwork — a preferred room inside one of the museums its statements name (#3168)', () => {
+  const ROOMS: Record<string, string[]> = {
+    galleryOfHonour: ['rijksmuseum'], nightwatchHall: ['rijksmuseum'], salonCarre: ['louvre'],
+  };
+  const standsWithin = (location: string, venue: string) => (ROOMS[location] ?? []).includes(venue);
+  const roomResolve = (q: string) => (
+    ({
+      louvre: 'louvre', uffizi: 'uffizi', virtualMuseum: 'virtualMuseum', scottishNationalGallery: 'scottishNationalGallery',
+    } as Record<string, string>)[q] ?? resolve(q)
+  );
+  const place = (statements: VenueStatement[], within = standsWithin) =>
+    placeArtwork(statements, roomResolve, ancestorsOf, undefined, undefined, within).sort();
+  const part = (venue: string, property: 'P195' | 'P276'): VenueStatement => ({ ...s(venue, property), forAPart: true });
+
+  it('places a work at the museum its preferred room stands in, not at a normal-rank one (The Windmill)', () => {
+    const windmill = [
+      s('rijksmuseum', 'P195'), s('amsterdamMuseum', 'P195'),
+      s('galleryOfHonour', 'P276', 'preferred'), s('rijksmuseum', 'P276'), s('amsterdamMuseum', 'P276'),
+    ];
+    expect(place(windmill)).toEqual(['rijksmuseum']);
+    // Without the room's ground, both museums the statements agree on keep it.
+    expect(place(windmill, () => false)).toEqual(['amsterdamMuseum', 'rijksmuseum']);
+  });
+
+  it('does not let a second owner place the work where its preferred room is not (The Night Watch)', () => {
+    // The hall's P361 names a virtual museum, so the room resolves, to a venue nobody owns the work through.
+    const resolveHall = (q: string) => (q === 'nightwatchHall' ? 'virtualMuseum' : roomResolve(q));
+    const nightWatch = [s('rijksmuseum', 'P195'), s('amsterdamMuseum', 'P195'), s('nightwatchHall', 'P276', 'preferred')];
+    expect(placeArtwork(nightWatch, resolveHall, ancestorsOf, undefined, undefined, standsWithin)).toEqual(['rijksmuseum']);
+    expect(placeArtwork(nightWatch, resolveHall, ancestorsOf).sort()).toEqual(['amsterdamMuseum', 'rijksmuseum']);
+  });
+
+  it('keeps both galleries of a pair shown in turn (Diana and Actaeon)', () => {
+    // Owned jointly by the National Gallery and the National Galleries of Scotland, located in neither by a room.
+    expect(place([s('nationalGallery', 'P195'), s('scottishNationalGallery', 'P195')]))
+      .toEqual(['nationalGallery', 'scottishNationalGallery']);
+  });
+
+  it('keeps every museum that holds an impression of a print', () => {
+    expect(place([s('tateModern', 'P195'), s('philadelphia', 'P195'), s('sfmoma', 'P195'), s('rijksmuseum', 'P195')]))
+      .toEqual(['philadelphia', 'rijksmuseum', 'sfmoma', 'tateModern']);
+  });
+
+  it('keeps the museum a part of the work is in (the Barbadori Altarpiece and its predella)', () => {
+    const barbadori = [
+      s('louvre', 'P195'), part('uffizi', 'P195'),
+      s('salonCarre', 'P276', 'preferred'), part('uffizi', 'P276'), s('louvre', 'P276'),
+    ];
+    expect(place(barbadori)).toEqual(['louvre', 'uffizi']);
+    // Read as a statement for the whole, the predella's museum would be narrowed away.
+    const whole = barbadori.map(({ forAPart: _part, ...statement }) => statement);
+    expect(place(whole)).toEqual(['louvre']);
+    // A preferred room of a part says where that part is, not the whole.
+    expect(place([s('louvre', 'P195'), s('uffizi', 'P195'), { ...s('salonCarre', 'P276', 'preferred'), forAPart: true }]))
+      .toEqual(['louvre', 'uffizi']);
+  });
+
+  it('changes nothing where the preferred room stands in none of the museums, or the room is not preferred', () => {
+    const owned = [s('rijksmuseum', 'P195'), s('amsterdamMuseum', 'P195')];
+    expect(place([...owned, s('nowhereRoom', 'P276', 'preferred')])).toEqual(['amsterdamMuseum', 'rijksmuseum']);
+    expect(place([...owned, s('nightwatchHall', 'P276')])).toEqual(['amsterdamMuseum', 'rijksmuseum']);
+  });
+
+  it('reads no room off an ended statement', () => {
+    const owned = [s('rijksmuseum', 'P195'), s('amsterdamMuseum', 'P195')];
+    expect(place([...owned, { ...s('nightwatchHall', 'P276', 'preferred'), ended: true }]))
+      .toEqual(['amsterdamMuseum', 'rijksmuseum']);
+  });
+});

@@ -41,6 +41,17 @@ describe('collectWorks', () => {
     expect(out.afterFolds.Q12418).toEqual(['Q19675']);
   });
 
+  it('places a work at the museum its preferred room stands in, not at its other owner (#3168)', async () => {
+    const run = { sparql: makeSparql(), phase: () => {}, step: async () => {} };
+    const out = await collectWorks(run, {
+      broadRoots: MUSEUM_BROAD_ROOTS, wholeRoots: MUSEUM_WHOLE_ROOTS, pinned: MUSEUM_PINNED_CLASSES,
+      pinnedEditionClasses: MUSEUM_PINNED_EDITION_CLASSES, editionRoot: EDITION_ROOT,
+      noun: { work: 'work of art', works: 'artworks' },
+      rule: museumRule(MUSEUM_CLASSES), logPrefix: '[test]',
+    });
+    expect(out.afterFolds.Q900260).toEqual(['Q900502']);
+  });
+
   it('asks an extra class whole and types its works by its label', async () => {
     const run = { sparql: makeSparql(), phase: () => {}, step: async () => {} };
     const out = await collectWorks(run, {

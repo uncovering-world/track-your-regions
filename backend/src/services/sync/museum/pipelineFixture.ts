@@ -168,6 +168,11 @@ const ENTITIES: Record<string, FixtureEntity> = {
   // sub-iconic statues and one iconic painting nobody can see. As if that painting could be
   // seen, it is still not an art museum, so it is not told its works cannot be seen.
   Q900901: { label: 'Hall of Casts', classes: [MUSEUM], lat: 52.52, lon: 13.4, parents: [] },
+  // A painting owned by two museums 1.2 km apart and hung in a room of one of them, which is
+  // part of nothing (#3168): the room's ground says which museum shows it.
+  Q900501: { label: 'Lending Museum', classes: [ART_MUSEUM], lat: 52.3703, lon: 4.8908, parents: [] },
+  Q900502: { label: 'Showing Museum', classes: [ART_MUSEUM], lat: 52.36, lon: 4.8853, parents: [] },
+  Q900503: { label: 'Hall of the Watch', classes: ['Q180516'], lat: 52.3598, lon: 4.885, parents: [] },
 };
 
 // The venue and work QIDs below (here and in ENTITIES) are illustrative, not a claim about the
@@ -218,6 +223,15 @@ export const WORKS: Record<string, FixtureWork> = {
   Q900204: {
     label: 'Cult Figurine in the Palazzo', sitelinks: 24, cls: LONG_CLASS, clsLabel: LONG_LABEL,
     statements: [{ property: 'P276', venue: 'Q900011' }],
+  },
+  Q900260: {
+    label: 'The Watch in the Hall', sitelinks: 12, cls: PAINTING, clsLabel: 'painting',
+    broadRoot: PAINTING,
+    statements: [
+      { property: 'P195', venue: 'Q900501' },
+      { property: 'P195', venue: 'Q900502' },
+      { property: 'P276', venue: 'Q900503', rank: 'preferred' },
+    ],
   },
   // An edition: three museums each hold a true impression. Under the blanket cap this admitted
   // nobody, which is what removed printmaking from the catalogue as a class.
