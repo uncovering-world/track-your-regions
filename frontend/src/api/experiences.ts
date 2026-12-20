@@ -38,7 +38,7 @@ export type {
   ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerMark,
   PlaceGround, PlaceMaker,
   PlaceTime,
-  ClosureMark, SeasonMark,
+  ClosureMark, RuinMark, SeasonMark,
   RegionExperienceCount,
   RegionExperienceCounts, RegionGroundsResponse,
   NoLongerWork, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,

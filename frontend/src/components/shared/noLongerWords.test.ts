@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { NoLongerMark, PlaceTime } from '../../api/experiences';
 import { formatApproximateDate } from '../../utils/dateFormat';
-import { datesLine, noLongerSectionWords, noLongerWords, ruinSentence, workLeftWords } from './noLongerWords';
+import { datesLine, noLongerSectionWords, noLongerWords, ruinLabel, ruinSentence, workLeftWords } from './noLongerWords';
 
 type Day = NonNullable<NoLongerMark['until']>;
 const on = (year: number, rest: Partial<Day> = {}): Day => ({ year, month: null, day: null, span: null, circa: false, ...rest });
@@ -226,5 +226,25 @@ describe('workLeftWords', () => {
 
   it('reads an end its source does not explain as here until the year', () => {
     expect(workLeftWords(left(null, on(1897))).label).toBe('Here until 1897');
+  });
+});
+
+describe('ruinLabel (#3135)', () => {
+  const day = (year: number, rest: Partial<{ month: number; day: number; span: 'decade' | 'century' | 'millennium'; circa: boolean }> = {}) =>
+    ({ year, month: rest.month ?? null, day: rest.day ?? null, span: rest.span ?? null, circa: rest.circa ?? false });
+  const line = (from: ReturnType<typeof day>) => ruinSentence({ from, ended: false, until: null, ending: null });
+
+  it('says the year a ruin began, whatever day the dates line holds', () => {
+    expect(ruinLabel({ since: day(1943, { month: 11, day: 22 }) })).toBe('In ruins since 1943');
+    expect(ruinLabel({ since: null })).toBe('In ruins');
+    expect(ruinLabel({ since: day(-146) })).toBe('In ruins since 146 BC');
+  });
+
+  it('words an approximate or spanned start as the dates line does', () => {
+    // "c." on the chip and "around" on the line would say one date two ways.
+    for (const since of [day(1700, { circa: true }), day(1150, { span: 'century', circa: true }), day(1880, { span: 'decade' })]) {
+      expect(`${ruinLabel({ since })}.`).toBe(line(since));
+    }
+    expect(ruinLabel({ since: day(1700, { circa: true }) })).toBe('In ruins since around 1700');
   });
 });

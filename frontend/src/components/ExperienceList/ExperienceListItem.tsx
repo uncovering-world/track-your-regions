@@ -449,7 +449,7 @@ function ExperienceListItemComponent({
                 {experience.name}
               </TitleText>
               {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
-              <OpeningMarks closure={experience.closure} season={experience.season} />
+              <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} />
               <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
               <FindsOnViewChip count={experience.finds_count} />
               {experience.is_new && (

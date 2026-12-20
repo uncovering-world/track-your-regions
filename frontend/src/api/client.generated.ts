@@ -2384,6 +2384,43 @@ export interface SeasonMark {
 }
 
 /**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type RuinMarkSinceSpan = typeof RuinMarkSinceSpan[keyof typeof RuinMarkSinceSpan] | null;
+
+
+export const RuinMarkSinceSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg. Null where it is not known: "In ruins".
+ */
+export type RuinMarkSince = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: RuinMarkSinceSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * A ruin in force today (ADR-0267 decision 5, #3135): the place stands and is open to visit, so the row is not greyed and every count holds it. A place's own card says it in its dates line (`time.ruined`) instead.
+ */
+export interface RuinMark {
+  /** Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg. Null where it is not known: "In ruins". */
+  since: RuinMarkSince;
+}
+
+/**
  * Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.
  */
 export type ExperienceStoodAt = {
@@ -2483,6 +2520,8 @@ export interface Experience {
   closure?: ClosureMark;
   /** Only on a place open in some months of the year (#2649). */
   season?: SeasonMark;
+  /** Only on a place in ruins today (#3135). */
+  ruin?: RuinMark;
 }
 
 export type NoLongerExperienceSourceMembership = typeof NoLongerExperienceSourceMembership[keyof typeof NoLongerExperienceSourceMembership];
@@ -2666,6 +2705,8 @@ export interface NoLongerExperience {
   closure?: ClosureMark;
   /** Only on a place open in some months of the year (#2649). */
   season?: SeasonMark;
+  /** Only on a place in ruins today (#3135). */
+  ruin?: RuinMark;
   no_longer: NoLongerMark;
 }
 
@@ -2811,6 +2852,8 @@ export interface NotYetExperience {
   closure?: ClosureMark;
   /** Only on a place open in some months of the year (#2649). */
   season?: SeasonMark;
+  /** Only on a place in ruins today (#3135). */
+  ruin?: RuinMark;
   not_yet: NotYetExperienceNotYet;
 }
 
