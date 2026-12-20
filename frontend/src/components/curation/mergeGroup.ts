@@ -303,31 +303,101 @@ function trimmed(keys: readonly string[], start: number, end: number): [number, 
   return keys.slice(from, to).some(key => key.length >= 3) ? [from, to] : [from, from];
 }
 
+/** A run of words as names are compared: each word's key, joined by one space. */
+function runKey(words: readonly string[]): string {
+  return words.map(wordKey).filter(key => key !== '').join(' ');
+}
+
 /**
- * The longest run of whole words every name holds, its small words at either
- * end left off, or null where no run names anything: "Dzordzor" in "Dzordzor
- * Chapel", "The main chapel (Dzordzor)" and "The Baran village (Dzordzor)".
+ * The runs of whole words every name holds, the longest first and then the
+ * earliest in the first name, each with its small words at either end left
+ * off, as shown: "Dzordzor" of "Dzordzor Chapel", "The main chapel (Dzordzor)"
+ * and "The Baran village (Dzordzor)"; "Tower" and then "London" of "Tower of
+ * London" and "Tower Bridge (London)".
  */
-export function commonWords(names: readonly string[]): string | null {
-  if (names.length === 0) return null;
+export function sharedRuns(names: readonly string[]): string[] {
+  if (names.length === 0) return [];
   const split = names.map(name => name.split(/\s+/).filter(word => wordKey(word) !== ''));
   const keyed = split.map(words => words.map(wordKey));
   const holds = (keys: readonly string[], run: readonly string[]) => keys.some((_, i) => run.every((key, j) => keys[i + j] === key));
   const [first] = split;
+  const runs: string[] = [];
   for (let length = first.length; length > 0; length -= 1) {
     for (let start = 0; start + length <= first.length; start += 1) {
       const run = keyed[0].slice(start, start + length);
       const [from, to] = keyed.every(keys => holds(keys, run)) ? trimmed(keyed[0], start, start + length) : [0, 0];
-      if (to > from) return first.slice(from, to).map(shownWord).join(' ');
+      if (to > from) runs.push(first.slice(from, to).map(shownWord).join(' '));
     }
+  }
+  return runs;
+}
+
+/** The names of the regions that hold every place of the group, as runs are keyed. */
+function holdingRegionKeys(group: MergeGroup): Set<string> {
+  const [first, ...rest] = group.places;
+  return new Set((first?.regionNames ?? [])
+    .filter(region => rest.every(place => place.regionNames.includes(region)))
+    .map(region => runKey(region.split(/\s+/))));
+}
+
+/** Each name's words in brackets: the locality a name says it stands at, "The Baran village (Dzordzor)". */
+function bracketKeys(group: MergeGroup): Set<string> {
+  const keys = new Set<string>();
+  for (const place of group.places) {
+    for (const [, inside] of place.name.matchAll(/\(([^()]+)\)/gu)) keys.add(runKey(inside.split(/\s+/)));
+  }
+  return keys;
+}
+
+/**
+ * The words every name holds that name the ground the group stands at, with
+ * their preposition, or null: a run every name holds, taken only where it is a name's words in
+ * brackets or the name of a region holding every place (#3263). "Dzordzor",
+ * since "The Baran village (Dzordzor)" says so; never "Roman", "Fort" or
+ * "Prado", which only name what the places are.
+ */
+function localityWords(group: MergeGroup): string | null {
+  const regions = holdingRegionKeys(group);
+  const brackets = bracketKeys(group);
+  for (const run of sharedRuns(group.places.map(place => place.name))) {
+    const key = runKey(run.split(' '));
+    // A region is a place one is in, "in London"; a locality a name brackets is one stood at, "at Dzordzor".
+    if (regions.has(key)) return `in ${run}`;
+    if (brackets.has(key)) return `at ${run}`;
   }
   return null;
 }
 
-/** The card's head: "3 places at Dzordzor", or where the names share nothing, "6 places within 320 m". */
+/**
+ * The card's head (#3263): where the places stand, never a word they only
+ * share. "3 places at Dzordzor" or "2 places in London" where their names
+ * share the place; else
+ * "3 places in Comunidad de Madrid", the smallest region holding every place;
+ * "2 places at one point in Fars" where they stand on one point; and with no
+ * region holding them all, "2 places within 290 m" or "near each other".
+ */
 export function groupHead(group: MergeGroup): string {
   const count = plural(group.places.length, 'place');
-  const words = commonWords(group.places.map(place => place.name));
-  if (words) return `${count} at ${words}`;
+  const words = localityWords(group);
+  if (words) return `${count} ${words}`;
+  const within = group.commonRegion === null ? '' : ` in ${group.commonRegion}`;
+  if (group.spreadM === 0) return `${count} at one point${within}`;
+  if (within) return `${count}${within}`;
   return group.spreadM === null ? `${count} near each other` : `${count} within ${distanceLabel(group.spreadM)}`;
+}
+
+
+/**
+ * "Hubei, Guizhou, Hunan, China": where the group stands, from every place
+ * (#3263). Each place's narrowest two regions, its broadest left off, each
+ * said once: every place's narrowest first, in place order, then every
+ * place's next, so the line reads from the ground up.
+ */
+export function regionWords(places: readonly GroupPlace[]): string {
+  const shown = places.map(({ regionNames }) => regionNames.slice(0, Math.min(2, Math.max(1, regionNames.length - 1))));
+  const said = new Set<string>();
+  for (let rank = 0; rank < 2; rank += 1) {
+    for (const names of shown) if (names[rank] !== undefined) said.add(names[rank]);
+  }
+  return [...said].join(', ');
 }

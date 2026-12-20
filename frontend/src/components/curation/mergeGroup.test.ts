@@ -6,14 +6,14 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  clustersOf, commonWords, groupHead, joinsPartsOfOneWhole, pairAnswers, partnersOf, partsOfOneWhole, picksAmong, savedWords,
-  shownPick, withPick,
+  clustersOf, groupHead, joinsPartsOfOneWhole, pairAnswers, partnersOf, partsOfOneWhole, picksAmong, regionWords, savedWords,
+  sharedRuns, shownPick, withPick,
   type GroupPair, type GroupPlace, type MergeGroup, type PlacePick,
 } from './mergeGroup';
 
-const place = (id: number, name: string): GroupPlace => ({
+const place = (id: number, name: string, regionNames: string[] = []): GroupPlace => ({
   id, name, kinds: [], partOf: null, imageUrl: null, imageCredit: null, latitude: null, longitude: null,
-  wikidataItem: null, itemClaimed: false, wikidataLabel: null, wikidataDescription: null, nearestM: null,
+  wikidataItem: null, itemClaimed: false, wikidataLabel: null, wikidataDescription: null, nearestM: null, regionNames,
 });
 const pair = (proposalId: number, placeA: number, placeB: number, exact = false): GroupPair => ({
   proposalId, placeA, placeB, distanceM: 21, nameSimilarity: 0.4, exact, reachM: 300, foundBy: 'words',
@@ -200,14 +200,93 @@ describe("the card's words", () => {
       .toBe('2 places made parts, 3 apart');
   });
 
-  it('heads the card with the words every name holds, else the spread', () => {
-    expect(commonWords(DZORDZOR.map(one => one.name))).toBe('Dzordzor');
-    expect(commonWords(TALLINN.map(one => one.name))).toBeNull();
-    expect(commonWords(["St Olaf's Church", "St Olaf's tower"])).toBe("St Olaf's");
+  it('finds the runs of words every name holds, the longest first', () => {
+    expect(sharedRuns(DZORDZOR.map(one => one.name))).toEqual(['Dzordzor']);
+    expect(sharedRuns(TALLINN.map(one => one.name))).toEqual([]);
+    expect(sharedRuns(["St Olaf's Church", "St Olaf's tower"])).toEqual(["St Olaf's", "Olaf's"]);
+    expect(sharedRuns(['Tower of London', 'Tower Bridge (London)'])).toEqual(['Tower', 'London']);
     // Small words alone name nothing.
-    expect(commonWords(['The Tower of London', 'The Shard'])).toBeNull();
-    const group = (places: GroupPlace[], spreadM: number | null): MergeGroup => ({ places, pairs: [], spreadM });
-    expect(groupHead(group(DZORDZOR, 21))).toBe('3 places at Dzordzor');
-    expect(groupHead(group(TALLINN, 320))).toBe('3 places within 320 m');
+    expect(sharedRuns(['The Tower of London', 'The Shard'])).toEqual([]);
+  });
+});
+
+/**
+ * The card's head and region line (#3263), on the groups the development
+ * queue held on 2026-12-20, each place with its regions narrowest first and
+ * the group with the smallest region holding every place, as the reader gives them.
+ */
+describe("the near-places card's head and region line (#3263)", () => {
+  const group = (places: GroupPlace[], spreadM: number | null, commonRegion: string | null): MergeGroup =>
+    ({ places, pairs: [], spreadM, commonRegion });
+  const LIMES = group([
+    place(1104, 'Frontiers of the Roman Empire – The Lower German Limes', [
+      'Utrecht', 'Zuid-Holland', 'Gelderland', 'Rheinland-Pfalz', 'Nordrhein-Westfalen', 'Netherlands', 'Germany', 'Europe',
+    ]),
+    place(17384, 'Saalburg Roman Fort', ['Hessen', 'Germany', 'Europe']),
+  ], null, 'Germany');
+  const PORTALEGRE = ['Portalegre', 'Portugal', 'Europe'];
+  const GARCA = group([place(2413, 'Fort of Garça', PORTALEGRE), place(17510, 'Nossa Senhora da Graça Fort', PORTALEGRE)], 0, 'Portalegre');
+  const LONDON = ['England', 'United Kingdom', 'Europe'];
+  const TOWER = group([place(5766, 'Tower of London', LONDON), place(18832, 'Tower Bridge (London)', LONDON)], 295, 'England');
+  const AQUEDUCT = group([
+    place(2806, 'Pontcysyllte Aqueduct and Canal', ['Wales', 'United Kingdom', 'Europe']),
+    place(19927, 'Chirk Aqueduct', ['Wales', 'England', 'United Kingdom', 'Europe']),
+  ], 5060, 'Wales');
+  const MADRID = ['Comunidad de Madrid', 'Spain', 'Europe'];
+  const PRADO = group([
+    place(1218, 'Paseo del Prado and Buen Retiro, a landscape of Arts and Sciences', MADRID),
+    place(20218, 'Paseo del Prado', MADRID),
+    place(21796, 'Museo del Prado', MADRID),
+  ], 541, 'Comunidad de Madrid');
+  const TUSI = group([
+    place(1729, 'Site of Tangya Tusi Domain', ['Hubei', 'China', 'Asia']),
+    place(1731, 'Site of Hailongtun Tusi Fortress', ['Guizhou', 'China', 'Asia']),
+    place(17805, 'Tusi Sites (China)', ['Hunan', 'China', 'Asia']),
+  ], 335516, 'China');
+  const FARS = ['Fars', 'Iran', 'Asia'];
+  const FIRUZABAD = group([place(1489, 'Firuzabad: Ardashir Khurreh', FARS), place(18214, 'Gor', FARS)], 0, 'Fars');
+  const AZARBAIJAN = ['West Azarbaijan', 'Iran', 'Asia'];
+  const DZORDZOR_GROUP = group(DZORDZOR.map(one => ({ ...one, regionNames: AZARBAIJAN })), 21, 'West Azarbaijan');
+
+  it('heads a group by the smallest region holding every place, never by a word the names only share', () => {
+    expect(groupHead(LIMES)).toBe('2 places in Germany');
+    expect(groupHead(AQUEDUCT)).toBe('2 places in Wales');
+    expect(groupHead(PRADO)).toBe('3 places in Comunidad de Madrid');
+    expect(groupHead(TUSI)).toBe('3 places in China');
+  });
+
+  it('keeps the words the names share where they name the ground, as a name in brackets or a region', () => {
+    expect(groupHead(DZORDZOR_GROUP)).toBe('3 places at Dzordzor');
+    // "Tower" is what the two are; "(London)" a locality one name says it stands at.
+    expect(groupHead(TOWER)).toBe('2 places at London');
+    // Where London is also a region holding both, they stand in it.
+    expect(groupHead({ ...TOWER, places: TOWER.places.map(one => ({ ...one, regionNames: ['London', ...LONDON] })) }))
+      .toBe('2 places in London');
+    // A region holding every place names the ground too.
+    const tallinn = group(TALLINN.map(one => ({ ...one, regionNames: ['Tallinn', 'Harjumaa', 'Estonia'] })), 320, 'Tallinn');
+    expect(groupHead({ ...tallinn, places: [place(1, 'Tallinn Town Hall', ['Tallinn']), place(2, 'Tallinn Old Town', ['Tallinn'])] }))
+      .toBe('2 places in Tallinn');
+    expect(groupHead(tallinn)).toBe('3 places in Tallinn');
+  });
+
+  it('says two places on one point stand at one point, never within 0 m', () => {
+    expect(groupHead(FIRUZABAD)).toBe('2 places at one point in Fars');
+    expect(groupHead(GARCA)).toBe('2 places at one point in Portalegre');
+    expect(groupHead({ ...FIRUZABAD, commonRegion: null })).toBe('2 places at one point');
+  });
+
+  it('heads a group no region holds whole by its spread', () => {
+    expect(groupHead(group(TALLINN, 320, null))).toBe('3 places within 320 m');
+    expect(groupHead({ ...LIMES, commonRegion: null })).toBe('2 places near each other');
+  });
+
+  it("names every place's regions, narrowest first, each once", () => {
+    // Saalburg stands in Hessen, not in the Netherlands.
+    expect(regionWords(LIMES.places)).toBe('Utrecht, Hessen, Zuid-Holland, Germany');
+    expect(regionWords(TUSI.places)).toBe('Hubei, Guizhou, Hunan, China');
+    expect(regionWords(AQUEDUCT.places)).toBe('Wales, United Kingdom, England');
+    expect(regionWords(DZORDZOR_GROUP.places)).toBe('West Azarbaijan, Iran');
+    expect(regionWords([place(1, 'Somewhere', ['Europe'])])).toBe('Europe');
+    expect(regionWords([place(1, 'Nowhere')])).toBe('');
   });
 });

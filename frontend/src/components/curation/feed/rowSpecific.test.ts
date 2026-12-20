@@ -102,3 +102,24 @@ describe('a held row names only the facts its card asks about (#1774)', () => {
   });
 });
 
+
+describe('a near-places row says what its card is headed by (#3263)', () => {
+  it('names the region holding every place, never a word the names only share', () => {
+    // The Lower German Limes and Saalburg Roman Fort, on dev on 20 December 2026: both in Germany, and "Roman" names neither ground.
+    const place = (id: number, name: string, regionNames: string[]) => ({
+      id, name, kinds: [], partOf: null, imageUrl: null, imageCredit: null, latitude: null, longitude: null,
+      wikidataItem: null, itemClaimed: false, wikidataLabel: null, wikidataDescription: null, nearestM: null, regionNames,
+    });
+    const item = contents({
+      id: 1104, name: 'Frontiers of the Roman Empire – The Lower German Limes', kind: 'merge-proposals',
+      merge_group: {
+        places: [
+          place(1104, 'Frontiers of the Roman Empire – The Lower German Limes', ['Utrecht', 'Netherlands', 'Germany', 'Europe']),
+          place(17384, 'Saalburg Roman Fort', ['Hessen', 'Germany', 'Europe']),
+        ],
+        pairs: [], spreadM: null, commonRegion: 'Germany',
+      },
+    });
+    expect(rowSpecific({ kind: 'merge-proposals', item })).toBe('2 places in Germany');
+  });
+});

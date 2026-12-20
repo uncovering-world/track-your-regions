@@ -12298,9 +12298,19 @@ neither's own. `identifies` is not what the card reads, since a value two places
 neither.
 
 The card (`MergeProposalsCard.tsx`, its table and map in `MergeGroupPlaces.tsx`) has the review
-cards' frame (`TimeProposalCard`): the head names the group by the words every name holds, *3
-places at Dzordzor*, or where they share none by its spread, *3 places within 320 m*
-(`groupHead`, `mergeGroup.ts`), with what the places are and where; the table of the places,
+cards' frame (`TimeProposalCard`): the head names where the group stands (`groupHead`,
+`mergeGroup.ts`, #3263). Words every name holds head it only where they name that ground: words in
+brackets of one of the names, said *at*, or a region holding every place, said *in*: Dzordzor's
+three places are *3 places at Dzordzor*, Tower of London with Tower Bridge (London) *2 places at
+London*, and Tallinn's town hall with its old town *2 places in Tallinn*, while
+*Roman*, *Fort* or *Prado*, which only say what the places are, never head a group. Otherwise the
+common region heads it, *2 places in Germany* for the Lower German Limes and Saalburg Roman Fort;
+places on one point stand *at one point*, *2 places at one point in Fars* for Firuzabad and Gor,
+never *within 0 m*; and a group no region holds whole is headed by its spread, *3 places within 320
+m*, or *near each other* where it has fewer than two pins. The line under the head says what the
+places are and where every place stands, each place's narrowest two regions with its broadest left
+off, every place's narrowest first and each said once (`regionWords`): *Hubei, Guizhou, Hunan,
+China* for the three Tusi sites. The list row reads the same head. Then the table of the places,
 open up to six places and folded past them; a quiet line of how the pass found them and what Jev
 reads. *Show the 3 places on the map* draws every place on one map, each pin labelled with its
 name and its row under the map saying what it is (#2273), so whether one stands within another is

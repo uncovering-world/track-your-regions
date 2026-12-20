@@ -34,7 +34,7 @@ const ENSEMBLES = { id: 1262, name: 'Armenian Monastic Ensembles of Iran', kinds
 const place = (id: number, name: string, more: Partial<Place> = {}): Place => ({
   id, name, kinds: [], partOf: null, imageUrl: null, imageCredit: null, latitude: 38.8912, longitude: 44.6211,
   wikidataItem: 'Q2561858', itemClaimed: false, wikidataLabel: 'Dzordzor Chapel', wikidataDescription: 'chapel in Iran',
-  nearestM: 21, ...more,
+  nearestM: 21, regionNames: ['West Azarbaijan', 'Iran', 'Asia'], ...more,
 });
 const pair = (proposalId: number, placeA: number, placeB: number, more: Partial<Pair> = {}): Pair => ({
   proposalId, placeA, placeB, distanceM: 21, nameSimilarity: 0.42, exact: false, reachM: 300, foundBy: 'words',
@@ -52,6 +52,7 @@ const DZORDZOR_GROUP: Group = {
   ],
   pairs: [pair(61, CHAPEL, MAIN), pair(62, CHAPEL, VILLAGE)],
   spreadM: 21,
+  commonRegion: 'West Azarbaijan',
 };
 
 /** The same group with the village a place of its own, no line of the list: all three may be one place. */
@@ -138,6 +139,7 @@ describe('near places asked about as a group (#2829)', () => {
         statement: { property: 'P361', subject: 'Q210957', value: 'Q4147903', partId: ANTONINE },
       })],
       spreadM: null,
+      commonRegion: null,
     };
     mockedAnswer.mockResolvedValue({ experienceId: FRONTIERS, merged: [], two: 0, partOf: 1, refused: [] });
     renderCard(item(group, { id: FRONTIERS, name: 'Frontiers of the Roman Empire' }));
@@ -295,6 +297,7 @@ describe("Jev's readings on the group (#1249)", () => {
       places: [place(5829, SECTION), place(5857, SECTIONS)],
       pairs: [pair(71, 5829, 5857)],
       spreadM: 40,
+      commonRegion: null,
     };
     mockedSuggest.mockResolvedValue({ configured: true, suggestions: [{ proposalId: 71, judgement: 'two', confidence: 0.95 }] });
     renderCard(item(wall, { id: 5829, name: SECTION }));
