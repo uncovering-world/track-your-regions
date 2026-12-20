@@ -61,6 +61,8 @@ export const KILL_CLASSES: Record<string, string> = {
   Q11681271: 'curatorial department of the Louvre',
   ...UMBRELLA_CLASSES,
   Q811683: 'proposed building or structure — the Führermuseum was never built',
+  // A website, not a place: museum-digital, a German digitisation project (#3219).
+  Q1225034: 'virtual museum',
   Q13406463: 'Wikimedia list article',
 };
 

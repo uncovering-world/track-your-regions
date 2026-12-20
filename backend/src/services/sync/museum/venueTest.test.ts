@@ -66,6 +66,13 @@ describe('venueVerdict', () => {
     expect((v as { why: AdmissionWhy }).why).toEqual(why('kill-list', { labels: ['proposed building or structure'] }));
   });
 
+  it('rejects a virtual museum, a website with a coordinate: museum-digital (#3219)', () => {
+    // museum-digital (Q1360745) is typed online database (Q7094076) and virtual museum
+    // (Q1225034), and the Nightwatch hall's P361 names it.
+    const v = venueVerdict(facts({ classes: ['Q33506', 'Q7094076', 'Q1225034'] }), museumRule(MUSEUM_CLASSES));
+    expect(v).toEqual({ pass: false, why: why('kill-list', { labels: ['virtual museum'] }) });
+  });
+
   it('rejects an entity with only latitude, missing longitude', () => {
     // Regression: coordinates check must require *both* lat and lon, not just one.
     const v = venueVerdict(facts({ lat: 48.8, lon: null }), museumRule(MUSEUM_CLASSES));
