@@ -127,12 +127,13 @@ the two drift apart.
 
 ### Field classes
 
-Each field of the registry has a class in the gold, which `scripts/gold-registry.mjs` states and the
-comparison reads:
+The registry holds the snapshot's fields and the fields decided after it, which `scripts/gold-registry.mjs`
+adds with the decision that made each: `not_in_worship` (#3133). Each field has a class in the gold, which
+the script states and the comparison reads:
 
 | class | fields | how the catalogue is held to it |
 | --- | --- | --- |
-| strict | names, shape, location, periods (`stood`, `construction`, `occurrence`, `season`, `closure`), uses, access, the relations, kinds and types, World Heritage fields, maker, `iconic` | the gold states it whole. A catalogue value beyond it or other than it is an extraction error |
+| strict | names, shape, location, periods (`stood`, `construction`, `occurrence`, `season`, `closure`, `not_in_worship`), uses, access, the relations, kinds and types, World Heritage fields, maker, `iconic` | the gold states it whole. A catalogue value beyond it or other than it is an extraction error |
 | acceptable | alias, description, subtitle, picture, Wikipedia article, website, address, outline, line, length, stops, arrival points, buffer outline, what it depicts, commemorates or is dedicated to, classifications, season rule | several values are equally right. The gold states the ones it accepts or a rule. A catalogue value it says nothing of goes to review |
 | machinery | admission, tier, crowding, editions, readers, guide editions, OSM tags, component reference, list ordinal, kind answer, a source's named countries | a means of the pipeline, never stated. What it leads to, whether a place is shown, is asked of the screen |
 
@@ -143,7 +144,7 @@ corrected with a source (ADR-0270 decision 3).
 
 ```bash
 npm run gold:check                                  # the gate: registry current, schema current, every file valid
-node scripts/gold-registry.mjs                      # rewrite the registry after the model's registry changes
+node scripts/gold-registry.mjs                      # rewrite the registry after the snapshot's fields or ADDED change
 npm --prefix backend run gold:check -- --write      # rewrite the editor's schema after the registry or the kinds change
 ```
 
@@ -237,6 +238,20 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
   demolition. Building that went on for centuries is never a reason to leave `construction` out: it is
   strict, so an empty one would count a right catalogue value as an error.
+- **A place of worship states when it is not in worship, and its type is what it is today.** Being in worship
+  is a condition, as a ruin is (#3133, ADR-0267), so the file writes what a traveller meets rather than the
+  uses the model reads it from (ADR-0270 decision 7).
+  - `not_in_worship` holds each span the place was not in worship, dated where a page dates it: San Francesco
+    a Ripa, barracks of the Bersaglieri from 1873 to 1943.
+  - A span with no end is today's. The Temple of Saturn has been out of worship since late antiquity, at a
+    date no page gives, so its span has neither start nor end.
+  - A place of worship with no span is in worship today.
+  - An undated gap between two worships is not written. The Pantheon was a temple until 609 and a church
+    after it, and no page says when the temple's cult stopped, so the gold would invent the gap's bounds.
+    The model, too, reads a past span only from a dated use (#3133). So the field is closed on today's
+    condition and on the spans a page dates, and the Pantheon and San Lorenzo in Miranda have none.
+  - The type under `places-of-worship` is today's: the Temple of Antoninus and Faustina is a `church`, the
+    church of San Lorenzo in Miranda built into it.
 - **An area of many structures has no construction of its own.** The Roman Forum, Ostia Antica or an
   archaeological park holds buildings of many periods, and each building carries its own construction in
   its own file. The same holds for a museum spread over several buildings. The file's note says so, so a
