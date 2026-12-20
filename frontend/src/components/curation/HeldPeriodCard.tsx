@@ -3,7 +3,9 @@
  * dates its run held back, on a place readers see. One question per held
  * list, in the shape `heldShape` reads. The curator picks an answer, its day
  * where it has one and how they know from a pop-up list (#863); one button
- * records it, saying what: "Save: gone since 1945" (#2673). Readers see the place as it stands until a curator
+ * records it, saying what: "Save: gone since 1945" (#2673). A place's end
+ * also offers that it stands in ruins since then ("It stands, in ruins since
+ * 226 BC", #3135), and a source's ruins read as rows of their own. Readers see the place as it stands until a curator
  * answers. The source is named as the page that was read
  * (docs/tech/interface-writing.md, rules 8 and 10).
  */
@@ -23,7 +25,8 @@ import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, answerNote, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from '../shared/DayChoice';
 import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
-import { endingWord, periodDateWords, standingRows, type PeriodDate } from '../shared/periodWords';
+import { endingWord, periodDateWords, standingRows, type DateRow, type PeriodDate } from '../shared/periodWords';
+import { ruinDays } from '../shared/stayWords';
 import { heldShape, type HeldShape } from './heldPeriodShape';
 import { ItemHeader } from './queueCard';
 import { SAID } from './selection/answerWords';
@@ -48,6 +51,7 @@ const NOT_OPEN = ['own-website', 'official-notice', 'other'] as const satisfies 
 const FROM_HISTORY = ['place-history', 'other'] as const satisfies readonly (Confirm & Refuse)[];
 const CONFIRM_DATES = ['place-history', 'official-notice', 'other'] as const satisfies readonly Confirm[];
 const KEEP_DATES = ['source-page', 'place-history', 'other'] as const satisfies readonly Refuse[];
+const IN_RUINS = ['place-history', 'other'] as const satisfies readonly Refuse[];
 
 /** A source's day as the pop-up list offers it: one stated to the day, month or year, not by its span. */
 const offerOf = (date: PeriodDate | null): PickedDay | null =>
@@ -86,11 +90,16 @@ function rowsOf(held: HeldPeriod): 'founding' | 'kind' | 'place' {
   return held.ofMembership ? 'kind' : 'place';
 }
 
+/** A list's lines: a ruin is one, "In ruins · since 1943" (#3135); any other list by its periods' starts and ends. */
+function listRows(held: HeldPeriod, periods: HeldPeriod['current']): DateRow[] {
+  if (held.says !== 'ruined') return standingRows(periods, rowsOf(held));
+  return periods.map((ruin) => ({ label: 'In ruins', when: ruinDays(ruin.from, ruin.ended ? ruin.until : null) }));
+}
+
 /** The two lists side by side, fact by fact: what readers see now and what the source says. */
 function DatesTable({ held }: { held: HeldPeriod }) {
-  const of = rowsOf(held);
-  const current = standingRows(held.current, of);
-  const proposed = standingRows(held.proposed, of);
+  const current = listRows(held, held.current);
+  const proposed = listRows(held, held.proposed);
   const facts: string[] = [];
   for (const row of [...current, ...proposed]) {
     const seen = facts.filter((label) => label === row.label).length;
@@ -125,23 +134,29 @@ interface Answer {
   label: string;
   records: string;
   reasons: readonly (Confirm | Refuse)[];
+  /** The no that says the place stands in ruins since the source's end, which writes the ruin (#3135). */
+  inRuinsSince?: true;
 }
 
 /** A day picked, as the button says it: "since 1945", "on 6 June 2023"; null while none is known. */
 const dayTail = (word: string, day: PickedDay | null | undefined): string => (day ? ` ${word} ${dayWords(day)}` : ', date not known');
 
 /**
- * The two answers of a shape, the yes first as the card always drew them. A
+ * The answers of a shape, the yes first as the card always drew them. A
  * gap's yes is that a ruin stood, which keeps the place standing: the answer
  * the server reads is its no, which on the place's own standing also writes
- * the ruin over the gap (`ruinStood`, #3135).
+ * the ruin over the gap (`ruinStood`, #3135). A place's end has a third, that
+ * it stands in ruins since that end (`inRuinsSince`, ADR-0267 decision 4),
+ * a no that writes the ruin: "It stands, in ruins since 226 BC".
  */
-function answersOf(shape: HeldShape['shape'], day: PickedDay | null | undefined): [Answer, Answer] {
-  switch (shape) {
+function answersOf(shape: HeldShape, day: PickedDay | null | undefined): Answer[] {
+  const since = shape.shape === 'gone' && shape.until ? ` ${ruinDays(shape.until, null)}` : '';
+  switch (shape.shape) {
     case 'gone':
       return [
         { value: 'yes', label: 'Yes, gone', records: `gone${dayTail('since', day)}`, reasons: CONFIRM_GONE },
         { value: 'no', label: 'No, it stands', records: 'it stands', reasons: STILL_STANDS },
+        { value: 'no', label: `It stands, in ruins${since}`, records: `in ruins${since}`, reasons: IN_RUINS, inRuinsSince: true },
       ];
     case 'closed':
       return [
@@ -210,11 +225,11 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }:
   const [known, setKnown] = useState<Record<string, PickedReason<Confirm | Refuse> | null>>({});
   const day = chosenDay(pick, offer, typed);
   const href = safeHref(item.external_id ? wikidataItemUrl(item.external_id) : null);
-  const answers = answersOf(shape.shape, day);
+  const answers = answersOf(shape, day);
   const answer = answers.find((a) => a.label === chosen) ?? null;
   const reason = answer ? known[answer.label] ?? null : null;
 
-  const send = (body: Pick<HeldPeriodAnswerBody, 'answer' | 'reasonCode' | 'until' | 'ending' | 'from' | 'ruinStood' | 'note'>) => {
+  const send = (body: Pick<HeldPeriodAnswerBody, 'answer' | 'reasonCode' | 'until' | 'ending' | 'from' | 'ruinStood' | 'inRuinsSince' | 'note'>) => {
     onSend();
     answering.press({
       send: () => answerHeldPeriod(item.id, {
@@ -244,7 +259,8 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }:
     const words = answerNote(reason, note);
     send({
       answer: answer.value, reasonCode: reason.reasonCode as HeldPeriodAnswerBody['reasonCode'],
-      ...(answer.value === 'yes' ? extra : {}), ...(ruinStood(answer) ? { ruinStood: true } : {}), ...(words ? { note: words } : {}),
+      ...(answer.value === 'yes' ? extra : {}), ...(ruinStood(answer) ? { ruinStood: true } : {}),
+      ...(answer.inRuinsSince ? { inRuinsSince: true } : {}), ...(words ? { note: words } : {}),
     });
   };
   const busy = answering.busy;

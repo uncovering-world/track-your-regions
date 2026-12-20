@@ -893,3 +893,20 @@ it('identifies the exact set on both confirmation and withdrawal', () => {
   expect(line(true)).toBe('Confirmed the complete list · 2 places · #22188, #22161');
   expect(line(false)).toBe('Removed the group visit total · 2 places · #22188, #22161');
 });
+
+describe('an answer to a source\'s held dates that says the place stood in ruins (#3135)', () => {
+  const answered = (details: Record<string, unknown>) => formatLogDetails(entry('held_period_answered', { answer: 'no', ...details }));
+
+  it('names the ruin the answer wrote, since the end or over the gap', () => {
+    expect(answered({ inRuinsSince: true, ruinWritten: true }))
+      .toBe("Kept the dates readers see for the place — in ruins since the source's end");
+    expect(answered({ ruinStood: true, ruinWritten: true }))
+      .toBe("Kept the dates readers see for the place — its ruin stood in the source's gap");
+  });
+
+  it('says a ruin the place\'s dates did not take was not written, and keeps a plain no as it was', () => {
+    expect(answered({ inRuinsSince: true, ruinWritten: false }))
+      .toBe("Kept the dates readers see for the place — in ruins since the source's end, not written: it does not fit the place's dates");
+    expect(answered({})).toBe('Kept the dates readers see for the place');
+  });
+});
