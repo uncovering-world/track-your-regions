@@ -1,9 +1,9 @@
 /**
- * What must be true of the outlines the sources give a place (ADR-0232
- * decision 2): each source's outline is a view on its record
+ * What must be true of the outlines and lines the sources give a place
+ * (ADR-0232 decision 2): each source's outline or line is a view on its record
  * (`record_geometries`), and the place shows one of them, a curator's choice
  * or else the source first in display order. These checks read the views, so
- * an outline the place does not show is still looked at.
+ * an outline or a line the place does not show is still looked at.
  */
 
 import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
@@ -17,6 +17,22 @@ export const OUTLINES_AGREE_AT = 0.5;
 
 /** The share of its inscribed area under which a World Heritage site's outline is one object of the property. */
 export const UNDER_THE_PROPERTY = 0.1;
+
+/** How far a source's line may lie from its place's point before the check names it, whatever its length. */
+export const LINE_AWAY_AT = 1000;
+
+/** How far a line shorter than its distance from the place's point may lie before the check names it. */
+export const SHORT_LINE_AWAY_AT = 100;
+
+/**
+ * The point a place's outline or line is measured from: its coordinate, else
+ * the one it would take back (`place_reference_point()`, a curator's claimed
+ * point, else its kind records' reported one). A claim, a curator's or a
+ * source's, and never the pin, which a place holding its own line stands on
+ * (ADR-0218 decision 6). NULL where the place has neither.
+ */
+const PLACE_POINT_SQL =
+  'CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here';
 
 /** A distance the way a curator reads it: metres up close, kilometres past one. */
 const distance = (metres: number) =>
@@ -61,11 +77,73 @@ const outlineAwayFromItsPlace: CatalogueAssertion = {
           JOIN ${MEMBERSHIPS} r ON r.id = g.record_id
           JOIN experience_sources s ON s.id = r.source_id
           JOIN experiences e ON e.id = g.experience_id
-          CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
+          ${PLACE_POINT_SQL}
          WHERE g.role = 'outline' AND here.point IS NOT NULL AND NOT outline_reaches_place(g.geom, here.point)
          ORDER BY metres DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it lies `
     + `${distance(count(row, 'metres'))} from its point (experience ${count(row, 'experience_id')})`,
+};
+
+/**
+ * A source's line of a place lying more than 1 km from its point, or a line
+ * lying over 100 m from it and farther than it spans end to end.
+ *
+ * The distance is to the nearest point of the whole line, every piece of it,
+ * so a long route its point lies beside passes: the Moscow Ring Road's point is
+ * 1 m from the road and 14.9 km from its centre, the Lake Pontchartrain
+ * Causeway's 16 m from the deck and 20 km from its nearer end. What is named
+ * is a wrong point, or a line that is another object or a piece of the place:
+ * Puclaro Dam's line lies 4.2 km from its point, Vushtrri Stone Bridge's 2 km,
+ * and Bolshaya Pokrovskaya Street's 123 m of street 774 m off, where the rest
+ * of the street is missing from the source. The span, end to end as
+ * `kinds_shape()` measures it, names that short piece below 1 km: a line
+ * spanning 1 km or more is named only past 1 km. A place with no point to
+ * measure from has no distance, and is never named.
+ *
+ * A line within 5 km still stands for its place (`line_reaches_place()`,
+ * ADR-0218 decision 6), so the check moves nothing: it is a number to watch,
+ * and each row is a developer's look at which of the two is wrong. 19 lines
+ * of 1,790 on the development catalogue on 2026-12-20, 7 of them over 1 km;
+ * the 99th percentile was 628 m.
+ *
+ * Each line is measured once, in `measured`: inlined, the distance asks
+ * `place_reference_point()` again at each use, 3.2 s against 0.9 s on that
+ * catalogue.
+ */
+const lineAwayFromItsPlace: CatalogueAssertion = {
+  id: 'line-away-from-its-place',
+  area: 'regions',
+  title: 'A place whose line lies away from its point',
+  kind: 'watch',
+  meaning:
+    'A line a source gives this place lies over 1 km from its point. Nearer than that, it is named from 100 m '
+    + 'when the line is shorter than the distance. A developer checks whether the point is wrong, or the line '
+    + 'is another object or only a piece of it.',
+  sql: `WITH measured AS MATERIALIZED (
+          SELECT g.experience_id, g.record_id, g.object_refs,
+                 ST_Distance(g.geom::geography, here.point::geography) AS metres,
+                 ST_Length(ST_LongestLine(g.geom, g.geom)::geography) AS span
+            FROM record_geometries g
+            JOIN experiences e ON e.id = g.experience_id
+            ${PLACE_POINT_SQL}
+           WHERE g.role = 'line'
+        )
+        SELECT e.id AS experience_id,
+               e.name AS experience_name,
+               s.name AS source_name,
+               m.record_id,
+               array_to_string(m.object_refs, ', ') AS objects,
+               round(m.metres)::int AS metres,
+               round(m.span)::int AS span_metres
+          FROM measured m
+          JOIN ${MEMBERSHIPS} r ON r.id = m.record_id
+          JOIN experience_sources s ON s.id = r.source_id
+          JOIN experiences e ON e.id = m.experience_id
+         WHERE m.metres > ${LINE_AWAY_AT} OR (m.metres > ${SHORT_LINE_AWAY_AT} AND m.metres > m.span)
+         ORDER BY m.metres DESC, e.name, s.name`,
+  describe: row => `${text(row, 'experience_name')}: the line ${text(row, 'source_name')} gives it on record `
+    + `${count(row, 'record_id')}, ${text(row, 'objects')}, lies ${distance(count(row, 'metres'))} from its point `
+    + `and spans ${distance(count(row, 'span_metres'))} (experience ${count(row, 'experience_id')})`,
 };
 
 /**
@@ -292,5 +370,5 @@ const partOutlineHeld: CatalogueAssertion = {
 };
 
 export const outlineAssertions: CatalogueAssertion[] = [
-  outlineAwayFromItsPlace, outlineOverTheInscribedArea, outlineUnderTheInscribedArea, outlinesDisagree, outlineOnlyInASiteRelation, partOutlineHeld,
+  outlineAwayFromItsPlace, lineAwayFromItsPlace, outlineOverTheInscribedArea, outlineUnderTheInscribedArea, outlinesDisagree, outlineOnlyInASiteRelation, partOutlineHeld,
 ];
