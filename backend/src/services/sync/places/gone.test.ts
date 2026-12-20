@@ -176,6 +176,101 @@ describe('neverBuiltReason', () => {
   });
 });
 
+describe('neverBuiltReason: a project its item says was cancelled (#3173)', () => {
+  // Not items: the shapes of India Tower, the Academy of Sciences headquarters in Moscow and S-PARK Kaposvár.
+  const GREGORIAN = 'http://www.wikidata.org/entity/Q1985727';
+  const at = (year: number) => ({ time: `+${year}-00-00T00:00:00Z`, precision: 9, calendarmodel: GREGORIAN });
+  const event = (id: string, value: string, qualifiers: Record<string, unknown[]>) => ({ id, value, qualifiers });
+  const dated = (id: string, year: number) => ({ id, value: at(year) });
+  const START_OF_CONSTRUCTION = 'Q27136782';
+  const CANCELLED = 'Q30108381';
+  const ABANDONED_PROJECT = 'Q21514702';
+  const read = (claims: Record<string, unknown[]>) => standingFactsOf(claims as Record<string, CompactStatement[]>);
+  const NOW = new Date('2026-12-20T12:00:00Z');
+
+  it('refuses a project cancelled after its start of construction, as never built', () => {
+    const item = read({ P793: [
+      event('Q1000000001$a', START_OF_CONSTRUCTION, { P585: [at(2010)] }),
+      event('Q1000000001$b', CANCELLED, { P585: [at(2011)] }),
+    ] });
+    expect(neverBuiltReason(item, NOW)).toEqual(why('not-built', { state: 'cancelled' }));
+    // An end after it is no start: what was cleared away was never the place.
+    const cleared = read({ P576: [dated('Q1000000001$e', 2020)], P793: [event('Q1000000001$b', CANCELLED, { P585: [at(2011)] })] });
+    expect(neverBuiltReason(cleared, NOW)).toEqual(why('not-built', { state: 'cancelled' }));
+  });
+
+  it('refuses it beside an inception before the cancellation: the project\'s own start', () => {
+    const item = read({
+      P571: [dated('Q1000000002$i', 1939)],
+      P793: [event('Q1000000002$c', 'Q28846358', { P585: [at(1941)] })],
+    });
+    expect(neverBuiltReason(item, NOW)).toEqual(why('not-built', { state: 'project cancelled' }));
+  });
+
+  it('keeps a project taken up again and begun after the last date of its cancellation', () => {
+    const abandoned = event('Q1000000003$a', ABANDONED_PROJECT, { P580: [at(2010)], P582: [at(2016)] });
+    expect(neverBuiltReason(read({ P571: [dated('Q1000000003$i', 2021)], P793: [abandoned] }), NOW)).toBeNull();
+    // Begun while it was still given up, it is not built after it.
+    expect(neverBuiltReason(read({ P571: [dated('Q1000000003$i', 2015)], P793: [abandoned] }), NOW))
+      .toEqual(why('not-built', { state: 'abandoned project' }));
+  });
+
+  it('keeps a place that opened, whatever was cancelled after: a standing building\'s later project', () => {
+    const item = read({
+      P1619: [dated('Q1000000004$o', 1975)],
+      P793: [event('Q1000000004$c', CANCELLED, { P585: [at(2011)] })],
+    });
+    expect(neverBuiltReason(item, NOW)).toBeNull();
+  });
+
+  it('keeps a place its item says stands, whatever later project of it was cancelled', () => {
+    const church = read({ P571: [dated('Q1000000009$i', 1150)], P793: [event('Q1000000009$c', CANCELLED, { P585: [at(2011)] })] });
+    expect(neverBuiltReason(church, NOW)).toEqual(why('not-built', { state: 'cancelled' }));
+    expect(neverBuiltReason({ ...church, heritage: true }, NOW)).toBeNull();
+    expect(neverBuiltReason({ ...church, conservation: [PRESERVED] }, NOW)).toBeNull();
+  });
+
+  it('reads no opening yet to come as built: a date ahead says nothing of the place', () => {
+    const item = read({
+      P1619: [dated('Q1000000005$o', 2031)],
+      P793: [event('Q1000000005$c', CANCELLED, { P585: [at(2011)] })],
+    });
+    expect(neverBuiltReason(item, NOW)).toEqual(why('not-built', { state: 'cancelled' }));
+  });
+
+  it('keeps a place whose cancellation names a part of it, or gives no date', () => {
+    const part = read({ P793: [event('Q1000000006$c', CANCELLED, { P585: [at(2011)], P518: ['Q1000000099'] })] });
+    expect(neverBuiltReason(part, NOW)).toBeNull();
+    const undated = read({ P793: [event('Q1000000007$c', CANCELLED, {})] });
+    expect(neverBuiltReason(undated, NOW)).toBeNull();
+  });
+
+  it('keeps a standing place where an event it held was cancelled, or that was abandoned after use', () => {
+    // A cancellation of an appointment (an exhibition's, a competition's), and an abandonment of a facility.
+    const held = read({ P793: [event('Q1000000009$c', 'Q54806642', { P585: [at(2020)] })] });
+    expect(neverBuiltReason(held, NOW)).toBeNull();
+    const left = read({ P793: [event('Q1000000010$a', 'Q57195384', { P585: [at(1561)] })] });
+    expect(neverBuiltReason(left, NOW)).toBeNull();
+  });
+
+  it('reads the cancellation on the live service as the subset reads it', async () => {
+    const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+    const lit = (value: string) => ({ type: 'literal', value });
+    const rows = [
+      { e: e('Q1000000008'), event: e(CANCELLED) },
+      {
+        e: e('Q1000000008'), datedEvent: e(CANCELLED), eventStatement: { type: 'uri', value: 'http://www.wikidata.org/entity/statement/Q1000000008-b' },
+        eventQualifier: lit('P585'), eventAt: lit('2011-01-01T00:00:00Z'), eventAtPrecision: lit('9'),
+      },
+    ] as SparqlBinding[];
+    const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q1000000008']);
+    expect(answer.get('Q1000000008')?.datedEvents).toEqual([
+      { event: CANCELLED, qualifier: 'P585', time: { year: 2011, month: 1, day: 1, precision: 9 }, julian: false, circa: false, statement: 'Q1000000008$b' },
+    ]);
+    expect(neverBuiltReason(answer.get('Q1000000008')!, NOW)).toEqual(why('not-built', { state: 'cancelled' }));
+  });
+});
+
 /** The facts as the service reads them, before a kind's rule adds what a class says. */
 const standing = (over: Partial<StandingFacts>): StandingFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
