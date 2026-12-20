@@ -351,8 +351,9 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0270](0270-the-reference-cities-gold-standard-is-written-in-the-models-shape-and-is-right-by-assumption.md) | The reference cities' gold standard is written in the model's shape and is right by assumption | Draft | 2026-12-19 |
 | [0271](0271-the-catalogue-refuses-a-component-candidate-jev-is-sure-is-another-place-standing-apart.md) | The catalogue refuses a component candidate Jev is sure is another place, standing apart | Accepted | 2026-12-19 |
 | [0272](0272-the-world-heritage-list-answers-two-of-its-components-a-near-pair-joins-two-places.md) | The World Heritage list answers two of its components a near pair joins: two places | Accepted | 2026-12-19 |
-| [0273](0273-a-kinds-membership-begins-at-its-opening-or-dedication-and-a-change-of-use-pauses-none.md) | A kind's membership begins at its opening or dedication, and a change of use pauses none | Accepted | 2026-12-20 |
+| [0273](0273-a-kinds-membership-begins-at-its-opening-or-dedication-and-a-change-of-use-pauses-none.md) | A kind's membership begins at its opening or dedication, and a change of use pauses none | Accepted — decision 3 narrowed by [0275](0275-a-monument-built-as-one-reads-no-later-membership-start.md): a monument built as one reads no later start, so none is asked | 2026-12-20 |
 | [0274](0274-a-place-of-worship-not-in-worship-is-a-period-of-its-condition-and-is-shown-as-a-mark.md) | A place of worship not in worship is a period of its condition, and is shown as a mark | Accepted | 2026-12-20 |
+| [0275](0275-a-monument-built-as-one-reads-no-later-membership-start.md) | A monument built as one reads no later membership start | Accepted | 2026-12-20 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
