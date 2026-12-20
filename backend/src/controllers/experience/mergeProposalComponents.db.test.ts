@@ -249,6 +249,21 @@ describe('two components of one site a near pair joins (ADR-0272)', () => {
     expect(await pairOf(P.abricII, P.abricIII)).toMatchObject({
       id: proposalId, answer: 'two', answered_by: null, answered_by_catalogue: true, taken_back_at: null,
     });
+
+    // The answer given back is the list's, and is taken back from the history as the list's (#3206).
+    expect(await takeBackMergeProposalAnswer({ params: { id: P.abricII, proposalId }, caller }))
+      .toEqual({ proposalId, answer: 'two', partId: null, catalogue: true });
+    expect((await logOf(P.abricII)).at(-1)).toEqual({
+      action: 'merge_proposal_taken_back', curator_id: adminId, actor: 'curator',
+      details: {
+        proposalId, otherId: P.abricIII, otherName: "Fixture Barranc de l'Infern, abrigo III", answer: 'two',
+        catalogue: 'world-heritage-list',
+      },
+    });
+    await drainAgain();
+    const open = (await pairOf(P.abricII, P.abricIII))!;
+    expect(open).toMatchObject({ id: proposalId, answer: null, answered_by: null, answered_by_catalogue: false });
+    expect(open.taken_back_at).not.toBeNull();
   });
 
   it('are taken back from the history, open again, and never answered by the list again', async () => {
