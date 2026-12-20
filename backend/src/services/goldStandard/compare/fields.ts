@@ -1,0 +1,87 @@
+/**
+ * The comparison's third step (#3249, ADR-0270 decision 3): each declared field
+ * of each found subject, by the field's class. A statement of the gold and one of
+ * the catalogue are one when their values, roles and periods agree, a period's
+ * ends each at the coarser of the two precisions. A field then:
+ * - agrees, when every statement of each side is one of the other's;
+ * - differs, when both sides state it and they do not agree;
+ * - is only in the catalogue, or only in the gold.
+ *
+ * An acceptable field holds the catalogue to the values the gold accepts: a value
+ * the gold names agrees, and one it says nothing of goes to review, never to an
+ * error. A rule the gold writes in place of a value is a person's to apply, so a
+ * value under it goes to review too.
+ */
+import { endsAgree } from '../edtf.js';
+import { statementsOf } from '../fileSchema.js';
+import type { GoldField } from '../registry.js';
+import type { GoldSubject } from '../validate.js';
+import { foldName, metresBetween, NEAR_METRES } from './align.js';
+import type { CatalogueStatement, Point } from './types.js';
+
+export type Outcome = 'agree' | 'differ' | 'review' | 'only in the catalogue' | 'only in the gold';
+
+/** A gold statement as the comparison reads it: the value resolved, a relation's to its subject's key. */
+export interface GoldStatement { value?: unknown; rule?: string; role?: string; from?: string; until?: string }
+
+/** A gold statement in its whole form, a withdrawn one left out; a relation's value resolved to a subject key. */
+export function goldStatements(written: unknown, field: GoldField, subject: GoldSubject): GoldStatement[] {
+  return statementsOf(written).flatMap((statement): GoldStatement[] => {
+    const whole = typeof statement === 'object' && statement !== null && !Array.isArray(statement) && !('lat' in statement) && !('osm' in statement)
+      ? statement as GoldStatement & { withdrawn?: true }
+      : { value: statement };
+    if ('withdrawn' in whole && whole.withdrawn) return [];
+    const resolved = (field.datatype === 'place' || field.datatype === 'work') && typeof whole.value === 'string' && !whole.value.includes('/')
+      ? `${subject.city}/${whole.value}` : whole.value;
+    return [{ value: resolved, rule: whole.rule, role: whole.role, from: whole.from, until: whole.until }];
+  });
+}
+
+/** Whether two values of `field` are one. */
+export function valuesAgree(field: GoldField, gold: unknown, catalogue: unknown): boolean {
+  if (field.datatype === 'none') return true;
+  if (field.datatype === 'geometry' && field.domain?.geometry?.includes('POINT')) {
+    const [a, b] = [gold as Point | undefined, catalogue as Point | undefined];
+    return Boolean(a && b && typeof a.lat === 'number' && typeof b.lat === 'number') && metresBetween(a as Point, b as Point) <= NEAR_METRES;
+  }
+  if (field.datatype === 'geometry') {
+    const refs = (value: unknown): string[] => [(value as { osm?: string | string[] } | undefined)?.osm ?? []].flat();
+    const held = refs(catalogue);
+    return held.length > 0 && refs(gold).some((ref) => held.includes(ref));
+  }
+  if (field.datatype === 'number') return Math.abs(Number(gold) - Number(catalogue)) <= Math.max(0.01, Math.abs(Number(gold)) * 0.01);
+  if (typeof gold === 'string' && typeof catalogue === 'string') {
+    return field.datatype === 'text' || field.datatype === 'region' ? foldName(gold) === foldName(catalogue) : gold === catalogue;
+  }
+  return gold === catalogue;
+}
+
+/** Whether a gold statement and a catalogue statement are one: value, role and period. */
+export function statementsAgree(field: GoldField, gold: GoldStatement, catalogue: CatalogueStatement): boolean {
+  if (gold.value === undefined && gold.rule === undefined && field.datatype !== 'none') {
+    // a bare end of a use, its value not known (`unnamedEnd`): only its end is compared
+    return endsAgree(gold.until, catalogue.until);
+  }
+  if (!valuesAgree(field, gold.value, catalogue.value)) return false;
+  if ((gold.role ?? null) !== (catalogue.role ?? null)) return false;
+  if (!field.timed) return true;
+  return endsAgree(gold.from, catalogue.from) && endsAgree(gold.until, catalogue.until);
+}
+
+export interface FieldVerdict { outcome: Outcome; gold: GoldStatement[]; catalogue: CatalogueStatement[] }
+
+/** One field of one found subject, or null when neither side states it. */
+export function compareField(field: GoldField, gold: GoldStatement[], catalogue: CatalogueStatement[]): FieldVerdict | null {
+  if (gold.length === 0 && catalogue.length === 0) return null;
+  const verdict = (outcome: Outcome): FieldVerdict => ({ outcome, gold, catalogue });
+  if (gold.length === 0) return verdict(field.goldClass === 'acceptable' ? 'review' : 'only in the catalogue');
+  if (catalogue.length === 0) return verdict('only in the gold');
+  const valued = gold.filter((statement) => statement.rule === undefined);
+  const catalogueMet = catalogue.every((held) => valued.some((statement) => statementsAgree(field, statement, held)));
+  if (field.goldClass === 'acceptable') {
+    // the gold names the values it accepts, and need not hold every one of them
+    return verdict(catalogueMet ? 'agree' : 'review');
+  }
+  const goldMet = valued.every((statement) => catalogue.some((held) => statementsAgree(field, statement, held)));
+  return verdict(catalogueMet && goldMet ? 'agree' : 'differ');
+}
