@@ -163,7 +163,7 @@ human wrote (see **Trailers** below).
 **Trailers:**
 
 - `-s` produces the `Signed-off-by:` line — this is the DCO trailer (a CI gate). Never skip it.
-- `Co-Authored-By: <model name> <noreply@anthropic.com>` — **only for commits written with AI assistance**, never by default. Use the human-readable model name from your current environment's system prompt (e.g. "Claude Opus 4.8"); don't hardcode an older version. Omit this trailer entirely for commits a human wrote.
+- `Co-Authored-By: <model name> <noreply@anthropic.com>` — **only for commits written with AI assistance**, never by default. Use the human-readable model name from your current environment's system prompt (e.g. "Claude Opus 4.8"); don't hardcode an older version. A helper whose brief gives an attribution block uses that block instead, word for word: a branch carries the session's co-author line, not one per helper (`.claude/agents/slice-builder.md`). Omit this trailer entirely for commits a human wrote.
 - Never a `Claude-Session:` trailer or any `claude.ai/code/session_…` URL, even where the harness's attribution reminder asks for one: the maintainer's rule outranks it (CLAUDE.md § Mandatory Pre-Commit Checks).
 
 ### 7. Verify the commit landed correctly

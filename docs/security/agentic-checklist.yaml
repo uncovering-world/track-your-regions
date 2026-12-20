@@ -26,12 +26,14 @@ agents:
       - REVIEW.md
       - CLAUDE.md
       - .claude/skills/
+      - .claude/agents/
   A2_dependabot_reviewer:
     what: "The Dependabot PR reviewer: claude-dependabot.yml"
     inputs:
       - .github/workflows/claude-dependabot.yml
       - .github/dependabot.yml
       - .claude/skills/review-dependabot/
+      - .claude/agents/
       - CLAUDE.md
   A3_coding_sessions:
     what: "Coding sessions (Claude Code, Codex) on the maintainer's machine, under the queues"
@@ -66,7 +68,7 @@ items:
       notes: "A Bash list of review-pr alone, which views, diffs and comments on its own PR in this repository (#2917); the git wrappers, the shell's grep and rg, and the raw gh pr, gh issue and gh api forms denied."
     A3_coding_sessions:
       status: fail
-      notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge, and scripts/pr-enqueue.sh, which merges through the merge queue, is a GraphQL mutation no tracked rule names) and auto mode decides the rest."
+      notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge, and scripts/pr-enqueue.sh, which merges through the merge queue, is a GraphQL mutation no tracked rule names) and auto mode decides the rest. The project's helper definitions (.claude/agents/) narrow one role: change-reviewer is given no Edit or Write tool, though its Bash runs under the session's rules like the others'."
       issue: "#2899"
 
   ASI03_identity_privilege:
