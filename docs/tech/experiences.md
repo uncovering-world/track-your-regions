@@ -367,10 +367,39 @@ of service in ruins (the Teton Dam, whose item names no failure of its own). No 
 place's state of use or conservation, and nothing writes one: the state is read from the item on
 every run.
 
+**Remains told change what an end is** (#3135, [ADR-0267](../decisions/0267-a-places-ruin-is-a-period-of-its-condition-it-stands-keeps-its-roles-and-is-shown-as-a-mark.md) decision 4).
+A kind with an end rule reads the place's remains too (`remainsTold`): a class under *ruins*, a
+state of *ruinous* or *ruins*, or a ruins tag on the OpenStreetMap object that carries the item,
+read off the local layer (`osm/ruinsTagged.ts`: `historic=ruins`, `building=ruins`, `ruins=*`
+other than `no`, or a `ruins:*` key). None are told where the item says the place was built
+again: a state of *restored*, *architectural reconstruction* or *restoration*, or a start after
+its last end (`rebuiltSinceItsEnd`), so the Church of Our Lady in Dresden, restored by 2005, is in
+ruins no longer whatever a tag says. Beside remains an end the rule reads from a statement that
+says nothing either way is no end of the place (`endBesideRemains`): St. Nicholas Church in
+Hamburg, ended in 1943 and tagged `ruins=yes`, stands, in ruins since 1943, where without the tag
+its end is asked. Where the item positively says the place was destroyed (a destroyed or lost
+class that is no ruin's, a destruction event, a state of *demolished or destroyed*, or out of
+service and ruinous), the remains do not decide alone, since about half the places so read have
+nothing to see: the end is asked, never written, and the question offers the ruin (the Colossus of
+Rhodes, a *destroyed building* the map tags `historic=ruins`; the Dura-Europos synagogue, a
+*synagogue ruin* whose state says demolished, moved to Damascus). With no layer read the map tells
+nothing, and only the item's classes and states do.
+
+The run reports the place's ruins beside its periods (`places/ruins.ts`, `withRuins`): one open
+ruin where remains are told and the end is not asked, from the start of the ruin class statement
+(`P31` with `P580` or `P585`, `ruinClassStart`: the ruined Cathedral of St Michael in Coventry,
+*ruins* since 14 November 1940), else from the end the item states that the rule did not take as
+the place's (`endStatedOf`, read apart from the use, which an opening in the same year leaves unsaid: St.
+Nicholas, 1943; Fountains Abbey, 1539; Basilica Aemilia, 410), else from a day not
+known (the Parthenon, the Genbaku Dome: *In ruins*). No ruin is read from age. Where no remains are
+told the run reports an empty list, which the gate weighs as any other; where only the map could
+tell and no layer was read it reports none, and the place's ruins and its record's view of them
+stay, so a curator's no to that view stands when a layer is read again (`writeLifetime`).
+
 | Rule | Kinds | Ends the place on | Example |
 |---|---|---|---|
 | `structureEnd` | Towers, Bridges & engineering marvels, Squares & streets, Skyscrapers | a destruction event, a destroyed class or an end beside a demolished state, and an end statement unless a ruin; a designation or a state of conservation that says what stands keeps it | the Francis Scott Key Bridge, ended 26 March 2024, with no word for how |
-| `buildingEnd` | Places of worship | a destroyed class; an end statement where its conservation says demolished, or, unless a ruin, where its state of use closed it; asked where the item says nothing either way | Old St. Peter's Basilica, 1505; the Babri Masjid, a *destroyed mosque*, 6 December 1992; St. Nicholas Church, Hamburg, ended 1943 with its tower standing, asked |
+| `buildingEnd` | Places of worship | a destroyed class; an end statement where its conservation says demolished, or, unless a ruin, where its state of use closed it; asked where the item says nothing either way and no remains are told | Old St. Peter's Basilica, 1505; the Babri Masjid, a *destroyed mosque*, 6 December 1992; St. Nicholas Church, Hamburg, ended 1943 with its tower standing, asked with no ruins tag read |
 | `siteEnd` | Archaeology | a demolished state, or a destroyed class on an item that does not name itself an *archaeological site* (`Q839954`), since a site is visited as the ruin its end left; on one that does, the destroyed class ends the building and the site stands as its remains (#3093) | Pompeii's 79 ends no site; the Temple of Antoninus and Faustina and Basilica Aemilia, each a *destroyed building* and an *archaeological site*, stand in Archaeology |
 | `workEnd` | Public art, Monuments & memorials | a destroyed or lost class, or an end the item does not say it outlived, read as *destroyed* or *removed* | Nelson's Pillar, destroyed; the Utah monolith, removed |
 | `venueEnd` | Art Museums | as `buildingEnd`, save that a museum's own end statement closes the museum, never the building | the World Trade Center, destroyed (its demolition ran to 31 May 2002); the Berlin Palace, 1950; the Rodin Gallery's building stands |
@@ -809,9 +838,15 @@ until the start after; a later gap of the same list was never asked and takes no
 answer. A gap from a BC day to an AD one counts no year zero: 31 December 50 BC to 1 January AD 51
 is 99 years and a day. Where the place's ruins or standing do not take it, the Odeon held as standing
 only from 1953, the no is saved without the ruin and the answer says so (`ruinWritten`), which the
-card's notice line reads. The curator picks one of the two answers, its day and how it ended where a
+card's notice line reads. A place's end has a third answer, *It stands, in ruins since* that end
+(`inRuinsSince`, ADR-0267 decision 4): the no, which writes an open ruin from the end the source
+states, as the curator's, beside the place's other ruins, or leaves it out as `ruinStood` does where
+the place's dates do not take it: the Colossus of Rhodes, *It stands, in ruins since 226 BC*. A
+source's ruins a run held back (the gate below) are asked as the two lists side by side, a ruin a
+row *In ruins* of its own, and a yes writes them as the place's, decided by the curator
+(`writeRuins`). The curator picks one of the answers, its day and how it ended where a
 yes gives them, and how they know from a pop-up list; one button records it and says what, *Save:
-gone since 6 June 2023* or *Save: its ruin stood* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
+gone since 6 June 2023*, *Save: its ruin stood* or *Save: in ruins since 226 BC* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
 `expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
 list as it stands, as the source's and decided by the curator, or, with the curator's own day or
 word, as the curator's, and unmarks it; a yes to a standing, the place's or a membership's, is
@@ -895,14 +930,26 @@ closes it (`bridgedStanding`): the Church of Our Lady, held as gone from 15 Febr
 October 2005, stands from 1726 once a curator says it was in ruins all that time, and a trip of
 1980 to it fits; a ruin whose start is not known closes no gap, since nothing says it spans one.
 `writeRuins` (`db/placePeriodsWriter.ts`) is the one writer, under the place's lock: it writes the
-list whole as the curator's, writes the closed standing as the curator's first where a ruin
-bridges a gap, and returns the rule's fault, writing nothing, where the list breaks it;
-`writePlacePeriods` refuses a `ruined` list. A change of the standing that would leave a ruin
+list whole as the curator's, as a source's a curator said yes to, or as a run's fill, writes the
+closed standing as the curator's first where a curator's ruin bridges a gap (a run's bridges
+none), and returns the rule's fault, writing nothing, where the list breaks it;
+`writePlacePeriods` refuses a `ruined` list. A curator's word claims the place's ruins (`ruined`
+in `curated_fields`) and settles a source's view of them held back (`refuseAsked`), so a list a
+curator emptied stays empty: the gate reads the claim as the curator's empty list
+(`placeStandingsOf`). A change of the standing that would leave a ruin
 outside it is the curator's to settle, as for a past position (`strandedPeriod`): the
 Kaiser-Wilhelm-Gedächtniskirche marked gone in 1961 while its ruin is open is refused with "This
 place has been in ruins since 22 November 1943. Those dates would leave its ruin outside the time it stood.
-Change or remove the ruin under Dates first" (`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held. A run writes no ruin yet;
-a curator writes one by answering a source's long gap *Yes, its ruin stood* (below).
+Change or remove the ruin under Dates first" (`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held.
+A run writes the ruins it reads (above) through the gate (`ruinsAction`, `lifetimeWrites.ts`): a
+ruin ends nothing, so the first a source reads, or a date it gives one, is a fill, written as the
+run's source's with nothing asked. A curator's list, an empty one included, is kept: only a run
+that reads the place in ruins where the curator's list has it in none asks, once, and a no stays
+(`setRecordAsked`). Another source's list is kept unless the run's only fills it, so two kinds that
+read one item alike never ask each other. A ruin the run wrote and no longer reads is asked on a
+place readers see under a gated source, and a list the place's standing cannot hold is never
+written. A curator also writes one by answering a source's long gap *Yes, its ruin stood*, or a
+place's end *It stands, in ruins since* (below).
 A curator adds one, dates or ends one, or takes one off in the curate dialog's Dates section
 (`RuinsRows`, under the earlier sites: *It stood in ruins…*, and *Change…* and *Remove* on each
 ruin, whose *In ruins until* offers *Still in ruins* for no end; the place's history reads the act
@@ -10020,7 +10067,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/state` | `{ membership: 'present' \| 'former', note?, regionId?, membershipId?, listingEnded?, expected: { membership, flagged } }` — whether the place's sources still list it, the place as a whole or, with `membershipId`, one kind; a listing verdict takes no reason. Whether the place still stands is its own answer, `/:id/standing` below. `regionId` is the region the curator has open, which the log names (`loggedRegion`). `expected` is **not** optional: it is the row as the caller saw it, compared under the write lock, and without it the server cannot tell a stale view from a deliberate correction |
 | POST | `/api/experiences/:id/standing` | `{ answer: 'gone' \| 'stands' \| 'founded', until?, ending?, founded?, reasonCode, note?, regionId?, expected: { gone, founded? } }` (#2649, `standingController.ts`) — whether the place still stands: `gone` closes its standing periods on the day given (a year before the common era negative; a day that exists and is not ahead) and in the word given, or changes the end of a place already gone; `stands` opens them again. The reason comes from `GONE_REASON_CODES`, `PERIOD_CORRECTION_REASON_CODES` on a place already gone, or `STANDS_REASON_CODES` (400 otherwise). `expected.gone` is compared under the place's lock (409 when another curator answered first), and an answer that moves nothing is refused (409). With `kindId` (#3093) the answer is the place's standing in that kind alone: `expected.gone` is the membership's, the scope is that kind's source's, and a kind the place is not offered in is 404 (§ A kind's *It still stands*). Answers `{ experienceId, gone }`, the place's. Records `marked_lost` or `state_restored`, naming the membership where a kind is named. `founded` (#3174) sets the founding of the institution the place is to the day given, or takes it off with null, as the curator's, against `expected.founded` (409 when another curator changed it first, or where nothing differs), with `PERIOD_CORRECTION_REASON_CODES`, never with a kind; it moves a standing the old founding started and records `edited` with the founding old and new, and the standing's start where it moved. Curator scope as `/state`; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/standing` | The place's standing periods for the curate dialog's Dates section (#2649): `{ gone, periods, kinds, source, item, byCurator, founded, foundingByCurator }` — the periods as the place holds them, each kind that holds a standing of its own with its periods, whether the place is gone there, whether a curator set them and whether the requester may answer it, its source in their scope (`kinds`, `canAnswer`, #3093), the source whose view they are and the item that source knows the place by (null where they are a curator's), and whether a curator set or confirmed them, and the institution's founding, or null, with whether a curator set it or took it off (#3174). Curator scope as `/state` |
-| POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see. The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone }`. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
+| POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, ruinStood?, inRuinsSince?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see, and on the place's own standing writes the ruin over its long gap (`ruinStood`) or from its end (`inRuinsSince`, #3135), each a no to the place's standing alone (400 otherwise). The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone, ruinWritten }`, null where no ruin was asked. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/past-positions` | The sites the place stood at before, for the curate dialog's Dates section (#2893, `pastPositionsController.ts`): `{ positions: [{ id, period, source }], today }`, each period's `at` with the region its site lies in, and where the place stands today. Curator scope as `/state` |
 | POST | `/api/experiences/:id/past-positions` | `{ act: 'add', latitude, longitude, from, until, reasonCode, note?, regionId? }` or `{ act: 'remove', positionId, reasonCode, note?, regionId? }` (#2893) — add a site the place stood at before, with its days, or take one off. The list is written whole through `writePastPositions`, as the curator's; one that overlaps another or lies outside the time the place stood is a 400, a position already gone a 409. Reasons from `PAST_POSITION_CONFIRM_REASON_CODES` or `PAST_POSITION_REFUSE_REASON_CODES`. Records `past_position_changed`. Curator scope as `/state`; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/ruins` | The place's ruins, for the curate dialog's Dates section (#3135, `ruinsController.ts`): `{ ruins: [{ id, period, source }] }`, in the order they are held, each with whose word it is. Curator scope as `/state` |
