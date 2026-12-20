@@ -21,6 +21,7 @@
  * the time is read as stated.
  */
 
+import { SOURCE_ID_SHAPES } from '@tyr/shared/identifiers';
 import {
   comparePlaceDates, EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
   type DateSpan, type PlaceDate,
@@ -36,6 +37,12 @@ export interface StatedDate {
   circa: boolean;
   /** The earliest date the statement bounds its time by (`P1319`), where it states one. */
   earliest?: StatedTime | null;
+}
+
+/** A statement's id in the shape the tables hold (`Q214944$899b…`), or null for one in any other. */
+export function statementId(id: string): string | null {
+  const upper = id.replace(/^q/, 'Q');
+  return SOURCE_ID_SHAPES['wikidata-statement'].test(upper) ? upper : null;
 }
 
 /** Wikidata's precisions coarser than a year, as spans; ten millennia and coarser read as a millennium. */

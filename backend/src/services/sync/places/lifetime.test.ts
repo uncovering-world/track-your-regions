@@ -692,6 +692,35 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
       .toEqual([until(on(1900, { property: 'P571' }), on(2010, { property: 'P576' }), 'closed')]);
   });
 
+  it('dates a ruin by its class statement\'s own start, as the subset reads it, and reads the map\'s tag where given (#3135)', async () => {
+    const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+    const lit = (value: string) => ({ type: 'literal', value });
+    const node = (id: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/statement/${id}` });
+    const sparql = vi.fn(async (query: string, options?: { kind?: string }) => {
+      if (options?.kind === 'classes') return /wd:Q109607/.test(query) ? [{ c: e('Q109607') }] : [];
+      // The ruined Cathedral Church of St Michael, Coventry: ruins since 14 November 1940, its class statement's start.
+      return [
+        { e: e('Q47250692'), known: lit('10') }, { e: e('Q47250692'), class: e('Q109607') },
+        { e: e('Q47250692'), classStatement: node('Q47250692-8f1258da-48aa-bae7-a145-821b47be48e7'), timedClass: e('Q109607'),
+          classQualifier: lit('P580'), classAt: lit('1940-11-14T00:00:00Z'), classAtPrecision: lit('11') },
+        // St. Nicholas Church, Hamburg: no ruin class, only the map's tag.
+        { e: e('Q425622'), known: lit('20') }, { e: e('Q425622'), class: e('Q16970') },
+      ];
+    });
+    const items = [{ key: 'coventry', qid: 'Q47250692' }, { key: 'nicholas', qid: 'Q425622' }];
+    const tagged = vi.fn(async () => new Set(['Q425622']));
+    const read = await readLifetimes(sparql, items, { end: buildingEnd }, tagged);
+    expect(read.get('coventry')?.place.ruined).toEqual([open(on(1940, {
+      month: 11, day: 14, property: 'P31', statement: 'Q47250692$8f1258da-48aa-bae7-a145-821b47be48e7',
+    }))]);
+    expect(read.get('nicholas')?.place.ruined).toEqual([open(null)]);
+    expect(tagged).toHaveBeenCalledWith(['Q47250692', 'Q425622']);
+    // A kind with no end rule reads no remains, and asks the map nothing.
+    tagged.mockClear();
+    expect((await readLifetimes(sparql, items, {}, tagged)).get('nicholas')?.place).not.toHaveProperty('ruined');
+    expect(tagged).not.toHaveBeenCalled();
+  });
+
   it('reads a ruin as standing, a failure event by its class and an unknown end by its point in time (#2683)', async () => {
     const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
     const lit = (value: string) => ({ type: 'literal', value });
@@ -736,10 +765,12 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     });
     const items = ['Q1703519', 'Q12204228', 'Q334303', 'Q100000001', 'Q1111481', 'Q381648', 'Q1431229', 'Q100000002', 'Q100000003'].map((qid) => ({ key: qid, qid }));
     const worship = await readLifetimes(sparql, items.slice(0, 5), { end: buildingEnd });
-    expect(worship.get('Q1703519')).toEqual({ place: {} });
+    // A ruin class says the place stands in ruins, since a day its item does not state (#3135).
+    expect(worship.get('Q1703519')).toEqual({ place: { ruined: [open(null)] } });
     expect(worship.get('Q12204228')).toEqual({ place: { stood: [until(null, null, 'destroyed')] } });
-    expect(worship.get('Q334303')).toEqual({ place: {} });
-    expect(worship.get('Q100000001')).toEqual({ place: { stood: [until(null, null, 'destroyed')] } });
+    expect(worship.get('Q334303')).toEqual({ place: { ruined: [open(null)] } });
+    // A ruin beside a class that says it was destroyed: its end is asked, and the place stands meanwhile (#3135).
+    expect(worship.get('Q100000001')).toEqual({ place: {}, asked: [until(null, null, 'destroyed')] });
     expect(worship.get('Q1111481')).toEqual({ place: { stood: [open(on(1633, { property: 'P571' }))] } });
     const bridges = await readLifetimes(sparql, items.slice(5), { end: structureEnd });
     expect(bridges.get('Q381648')?.place.stood).toEqual([until(null, on(1928, { month: 3, day: 12, property: 'P793' }), 'collapsed')]);

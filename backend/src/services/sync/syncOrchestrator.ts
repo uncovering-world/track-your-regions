@@ -43,6 +43,7 @@ import { passOf } from './passes.js';
 import { refreshRobotsForRun } from '../robots/robotsSignals.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
+import { ruinsTaggedInLayer } from './osm/ruinsTagged.js';
 import { wikidataReadDay, wikidataRunDoor } from './subset/runDoor.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from './wikidataUtils.js';
 
@@ -112,7 +113,7 @@ async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progres
       const door = wikidataDoor(progress, new WaitBudget(SPARQL_WAIT_BUDGET_MS), config.logPrefix);
       return (query) => door(query);
     });
-    return new Map([...empty, ...await readLifetimes(sparql, asked, config.lifetimeReading)]);
+    return new Map([...empty, ...await readLifetimes(sparql, asked, config.lifetimeReading, ruinsTaggedInLayer)]);
   } catch (error) {
     console.error('%s Could not read the places\' lifetimes; their records keep what they hold:', config.logPrefix, error);
     return new Map();

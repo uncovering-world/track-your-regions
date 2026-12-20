@@ -36,6 +36,13 @@ export interface StandingFacts {
   endedAt: StatedTime | null;
   /** What it is an instance of (`P31`), read for a class that says it went (`places/lifetime.ts`). */
   classes: readonly string[];
+  /**
+   * The classes the item dates (#3135): since when it has been one, by the
+   * class statement's own start time, else its point in time. A ruin's start
+   * is read from its ruin class's (`places/ruins.ts`): Coventry's old
+   * cathedral is *ruins* since 1940.
+   */
+  classTimes: readonly ClassTime[];
   /** The state of use (`P5817`). */
   use: readonly string[];
   /** The state of conservation (`P5816`). */
@@ -63,6 +70,19 @@ export interface StandingFacts {
    */
   coordinates: readonly StatedCoordinate[];
 }
+
+/** One best-rank class statement's time, with the statement it is read from. */
+export interface ClassTime {
+  cls: string;
+  time: StatedTime;
+  julian: boolean;
+  /** The class statement's id (`Q47250692$…`), as Wikidata's JSON gives it. */
+  statement: string;
+}
+
+/** The qualifiers a class statement is dated by, the first it carries read: its start time, then its point in time. */
+export const CLASS_TIME_QUALIFIERS = ['P580', 'P585'] as const;
+export type ClassTimeQualifier = (typeof CLASS_TIME_QUALIFIERS)[number];
 
 /** A time a coordinate's qualifier states, and whether it is a day of the Julian calendar. */
 export interface QualifierTime {
@@ -371,6 +391,15 @@ function coordinatesOf(statements: CompactStatement[] | undefined): StatedCoordi
   });
 }
 
+/** Each best-rank class statement that dates itself, by the first of `CLASS_TIME_QUALIFIERS` it carries. */
+function classTimesOf(statements: CompactStatement[] | undefined): ClassTime[] {
+  return bestStatements(statements).flatMap((statement) => {
+    const cls = itemOf(statement.value);
+    const dated = CLASS_TIME_QUALIFIERS.map((qualifier) => qualifierTime(statement.qualifiers?.[qualifier])).find((time) => time !== null);
+    return cls && dated ? [{ cls, ...dated, statement: statement.id }] : [];
+  });
+}
+
 /** What one item's statements say of whether it still stands, given the classes of the events it names. */
 export function standingFactsOf(
   claims: Record<string, CompactStatement[]>,
@@ -383,6 +412,7 @@ export function standingFactsOf(
     endedYear: ends.map((statement) => yearOf(statement.value)).find((year) => year !== null) ?? null,
     endedAt: timesOf(ends.map((statement) => statement.value))[0] ?? null,
     classes: itemsOf(bestStatements(claims.P31)),
+    classTimes: classTimesOf(claims.P31),
     use: itemsOf(bestStatements(claims.P5817)),
     conservation: itemsOf(bestStatements(claims.P5816)),
     heritage: designations.length > 0,

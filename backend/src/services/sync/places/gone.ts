@@ -57,6 +57,18 @@
  * and Bury St Edmunds Abbey's dissolution of 1539 ends the monastery's use,
  * not its ruin. What destroyed a place still ends it with its remains in sight: a
  * destroyed class that is no ruin, a destruction event, a demolished state.
+ *
+ * **Remains told change what an end is** (#3135, ADR-0267 decision 4,
+ * `endBesideRemains`). Remains are told by a class under *ruins*, a ruinous
+ * state, or a ruins tag on the OpenStreetMap object that carries the item,
+ * unless the item says the place was built again (`remainsTold`). Beside them,
+ * an end a kind's rule reads from a statement that says nothing either way is
+ * no end of the place: St. Nicholas Church in Hamburg, ended in 1943 and
+ * tagged `ruins=yes`, stands, in ruins since 1943 (`places/ruins.ts`). Where
+ * the item positively says the place was destroyed, the remains do not decide
+ * alone, since about half the places so read on 2026-12-17 have nothing to
+ * see (the Colossus of Rhodes): the end is asked, never written, and the
+ * question offers the ruin. With no remains told, every rule reads as above.
  */
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
@@ -66,9 +78,9 @@ import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import {
-  APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, eventWordOf, LIFETIME_PROPERTIES,
-  MAKER_PROPERTIES, earlierBound, subsetStandingFacts,
-  type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type QualifierTime, type StandingFacts,
+  APPLIES_TO_PART, CIRCA, CLASS_TIME_QUALIFIERS, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, EVENT_ENDINGS, eventWordOf,
+  LIFETIME_PROPERTIES, MAKER_PROPERTIES, earlierBound, subsetStandingFacts,
+  type ClassTime, type ClassTimeQualifier, type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type QualifierTime, type StandingFacts,
   type StatedCoordinate, type StatedTime,
 } from '../subset/standing.js';
 import { liveTimeOf } from '../wikidataYears.js';
@@ -94,6 +106,11 @@ export interface EndFacts extends StandingFacts {
    * membership, not the building.
    */
   house?: boolean;
+  /**
+   * An OpenStreetMap object that carries the item is tagged a ruin
+   * (`osm/ruinsTagged.ts`, #3135); absent or null where no layer was read.
+   */
+  ruinTagged?: boolean | null;
 }
 
 /** How a kind reads that a place ended: told how where the item says, or asked of a curator. */
@@ -205,8 +222,9 @@ export function structureEnd(facts: EndFacts): EndReading | null {
  * does an end statement where its state of conservation says *demolished or
  * destroyed* (Old St. Peter's Basilica, 1505; the Dura-Europos synagogue, a
  * synagogue ruin, 256) or, unless the building is a ruin, where its state of
- * use closed it; an end statement with nothing either way is asked (St.
- * Nicholas Church, Hamburg, 1943). A designation that holds, or a state of
+ * use closed it; an end statement with nothing either way is asked, unless
+ * the item tells remains, which make it no end (`endBesideRemains`: St.
+ * Nicholas Church, Hamburg, tagged a ruin on the map, in ruins since 1943). A designation that holds, or a state of
  * conservation that says what stands, keeps it standing: the end is then a
  * use's, as a ruin's is (Bury St Edmunds Abbey, dissolved in 1539).
  */
@@ -328,6 +346,60 @@ export function workEnd(facts: EndFacts): EndReading | null {
   return removedWorkEnd(facts);
 }
 
+/**
+ * A state of conservation that says the place was built again since what
+ * stood before (#3135): a ruins tag or a ruin class on its item may be what
+ * was there then. The Church of Our Lady in Dresden is *restored*, since 2005.
+ */
+const REBUILT_STATES: Readonly<Record<string, string>> = {
+  Q75505084: 'restored',
+  Q1370468: 'architectural reconstruction',
+  Q217102: 'restoration',
+};
+
+/**
+ * Whether the item tells remains of the place to see (#3135, ADR-0267
+ * decision 4): a class under *ruins*, a state of *ruinous* or *ruins*, or a
+ * ruins tag on the OpenStreetMap object that carries it. None where the item
+ * says the place was built again, by a state (`REBUILT_STATES`) or by a start
+ * after its last end (`rebuilt`, `places/lifetime.ts`): a tag that outlived the
+ * rebuild says nothing of what stands: the Odeon of Herodes Atticus, tagged a
+ * ruin, was restored by 1953 as its item states.
+ * Null where only the map could tell and no layer was read.
+ */
+export function remainsTold(facts: EndFacts, rebuilt: boolean): boolean | null {
+  if (rebuilt || named(facts.conservation, REBUILT_STATES).length > 0) return false;
+  if (isRuin(facts) || facts.ruinTagged) return true;
+  return facts.ruinTagged === false ? false : null;
+}
+
+/**
+ * The item says positively that the place was destroyed: a destroyed or lost
+ * class that is no ruin's, an event that ended it, a state of *demolished or
+ * destroyed*, or a work out of service in ruins (the Teton Dam).
+ */
+function saysDestroyed(facts: EndFacts): boolean {
+  return facts.destroyedClass || facts.lostClass
+    || facts.events.some((event) => EVENT_ENDINGS[event]) || facts.datedEvents.some((event) => EVENT_ENDINGS[event.event])
+    || facts.use.includes(DEMOLISHED_STATE) || facts.conservation.includes(DEMOLISHED_STATE)
+    || (facts.use.some((id) => OUT_OF_SERVICE.has(id)) && facts.conservation.includes(RUINOUS));
+}
+
+/**
+ * A kind's reading of a place's end beside remains told (#3135, ADR-0267
+ * decision 4). An end the rule reads from a statement that says nothing
+ * either way is no end of the place where remains are told: it stands, and
+ * its ruin starts there (`places/ruins.ts`). Where the item says positively
+ * that the place was destroyed, the end is asked, never written, and the
+ * question offers the ruin: the Colossus of Rhodes, a *destroyed building*
+ * with nothing to see, beside Basilica Aemilia, whose ruin is walked through.
+ * With no remains told, the rule's reading stands.
+ */
+export function endBesideRemains(reading: EndReading | null, facts: EndFacts, remains: boolean | null): EndReading | null {
+  if (!reading || !remains) return reading;
+  return saysDestroyed(facts) ? { ending: reading.ending, asked: true } : null;
+}
+
 const BATCH = 100;
 
 /** The standing facts of each of `qids`, from the subset or the live service; an item neither answers has none. */
@@ -361,7 +433,31 @@ interface LiveFacts {
   datedEvents: Map<string, DatedEvent>;
   /** By statement, so a coordinate the answer names twice counts once (#2893). */
   coordinates: Map<string, StatedCoordinate>;
+  /** By statement, each dated by the qualifiers it carries (#3135). */
+  classTimes: Map<string, { cls: string; by: Partial<Record<ClassTimeQualifier, StatedTime>> }>;
 }
+
+/**
+ * What one row of the live answer adds to its item's dated classes: one
+ * qualifier's time of one class statement. Which qualifier dates it is read
+ * once every row is in (`CLASS_TIME_QUALIFIERS`), as the subset reads it.
+ */
+function addClassTimeRow(facts: LiveFacts, row: SparqlBinding): void {
+  const qualifier = (CLASS_TIME_QUALIFIERS as readonly string[]).includes(row.classQualifier?.value ?? '')
+    ? row.classQualifier!.value as ClassTimeQualifier : null;
+  const time = liveTimeOf(row.classAt, row.classAtPrecision);
+  if (!qualifier || !time || !row.classStatement?.value || !row.timedClass?.value) return;
+  const statement = statementIdOf(row.classStatement.value);
+  const known = facts.classTimes.get(statement) ?? { cls: extractQid(row.timedClass.value), by: {} };
+  known.by[qualifier] ??= time;
+  facts.classTimes.set(statement, known);
+}
+
+/** The dated classes as the subset reads them: each statement by the first qualifier it carries, never Julian. */
+const classTimesOfLive = (times: LiveFacts['classTimes']): ClassTime[] => [...times].flatMap(([statement, { cls, by }]) => {
+  const time = CLASS_TIME_QUALIFIERS.map((qualifier) => by[qualifier]).find((one) => one !== undefined);
+  return time ? [{ cls, time, julian: false, statement }] : [];
+});
 
 /** The lifetime property a row's statement was read under, or null. */
 const lifetimePropertyOf = (value: string | undefined): LifetimeProperty | null =>
@@ -417,6 +513,7 @@ function addRow(facts: LiveFacts, row: SparqlBinding): void {
   addDatedRow(facts, row);
   addEventRow(facts, row);
   addCoordinateRow(facts, row);
+  addClassTimeRow(facts, row);
 }
 
 /** The globe the service names for a coordinate on this planet. */
@@ -483,6 +580,15 @@ const EVENT_BRANCHES = EVENT_DATE_QUALIFIERS.map((qualifier) => `
         OPTIONAL { ?datedEvent wdt:P31 ?eventClass }
         OPTIONAL { ?eventStatement pq:P1480 ?eventCirca . FILTER(?eventCirca = wd:${CIRCA}) } }`).join('');
 
+/**
+ * One branch per qualifier that dates a class statement (#3135), each by
+ * fixed predicates, as the event branches are: Coventry's old cathedral is
+ * *ruins* since 1940.
+ */
+const CLASS_TIME_BRANCHES = CLASS_TIME_QUALIFIERS.map((qualifier) => `
+      UNION { ?e p:P31 ?classStatement . ?classStatement a wikibase:BestRank ; ps:P31 ?timedClass ;
+          pqv:${qualifier} [ wikibase:timeValue ?classAt ; wikibase:timePrecision ?classAtPrecision ] . BIND("${qualifier}" AS ?classQualifier) }`).join('');
+
 /** The lifetime properties as the service's statement and value predicates, with each one's name. */
 const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:${property} psv:${property})`).join(' ');
 
@@ -510,7 +616,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca ?datedEarliest ?datedEarliestPrecision
            ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca
            ?coordStatement ?coordLat ?coordLon ?coordGlobe ?coordFrom ?coordFromPrecision ?coordEnded
-           ?coordUntil ?coordUntilPrecision WHERE {
+           ?coordUntil ?coordUntilPrecision ?classStatement ?timedClass ?classQualifier ?classAt ?classAtPrecision WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
         OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
@@ -539,7 +645,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
         ?coordStatement psv:P625 [ wikibase:geoLatitude ?coordLat ; wikibase:geoLongitude ?coordLon ; wikibase:geoGlobe ?coordGlobe ] .
         OPTIONAL { ?coordStatement pqv:P580 [ wikibase:timeValue ?coordFrom ; wikibase:timePrecision ?coordFromPrecision ] }
         OPTIONAL { ?coordStatement pq:P582 ?coordEnded }
-        OPTIONAL { ?coordStatement pqv:P582 [ wikibase:timeValue ?coordUntil ; wikibase:timePrecision ?coordUntilPrecision ] } }
+        OPTIONAL { ?coordStatement pqv:P582 [ wikibase:timeValue ?coordUntil ; wikibase:timePrecision ?coordUntilPrecision ] } }${CLASS_TIME_BRANCHES}
     }`, { kind: 'entities', label: `whether ${qids.length} places still stand` });
   const out = new Map<string, LiveFacts>();
   for (const row of rows) {
@@ -549,13 +655,13 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
       ended: false, endedYear: null, endedAt: null, classes: new Set<string>(), use: new Set<string>(), conservation: new Set<string>(),
       designations: new Map<string, StatedTime | null>(), inceptions: [], placedSince: [], events: new Set<string>(), made: false,
       dated: new Map<string, DatedStatement>(), datedEvents: new Map<string, DatedEvent>(),
-      coordinates: new Map<string, StatedCoordinate>(),
+      coordinates: new Map<string, StatedCoordinate>(), classTimes: new Map(),
     };
     addRow(facts, row);
     out.set(qid, facts);
   }
-  return new Map([...out].map(([qid, { designations, dated, datedEvents, coordinates, ...f }]) => [qid, {
-    ...f, classes: [...f.classes], use: [...f.use], conservation: [...f.conservation], events: [...f.events],
+  return new Map([...out].map(([qid, { designations, dated, datedEvents, coordinates, classTimes, ...f }]) => [qid, {
+    ...f, classes: [...f.classes], classTimes: classTimesOfLive(classTimes), use: [...f.use], conservation: [...f.conservation], events: [...f.events],
     heritage: designations.size > 0, designatedSince: [...designations.values()], dated: [...dated.values()],
     datedEvents: [...datedEvents.values()], coordinates: [...coordinates.values()],
   }]));
