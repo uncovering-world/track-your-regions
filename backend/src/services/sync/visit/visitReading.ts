@@ -26,6 +26,13 @@
  * Column of Justinian as gone, where the six-way one read all three as
  * nothing to see, and still reads the Rondanini Pietà as an object and the
  * Freedom Tunnel as nothing to see.
+ *
+ * A tunnel a traveller rides through is visited by riding through it, as a
+ * bridge is by crossing it (#3166): only a tunnel no traveller passes through
+ * is nothing to see. Re-asked on 2026-12-20 over the 62 tunnels with an open
+ * nothing question, the question reads 55 of them as a visit, the Lötschberg
+ * Base Tunnel among them, and keeps the Päijänne Water Tunnel and the
+ * unfinished Semmering Base Tunnel as nothing to see.
  */
 
 import { createHash } from 'node:crypto';
@@ -43,8 +50,9 @@ export type VisitReading = (typeof VISIT_READINGS)[number];
 
 /** Each reading, in the words Jev reads. */
 const CRITERIA: Record<VisitReading, string> = {
-  visit: 'A place a visitor goes to and finds something to see or enter today: a building, a monument, a sculpture, '
-    + 'a shrine in use, standing ruins, a cave or site open to visitors.',
+  visit: 'A place a visitor goes to and finds something to see or enter today. A building, a monument, a sculpture, '
+    + 'a shrine in use, standing ruins, a cave or site open to visitors. Also a bridge or tunnel a traveller crosses or '
+    + 'rides through.',
   part: 'A part of a larger place a visitor goes to as a whole, and sees only by going there: one building inside '
     + 'Pompeii, a gate of the Acropolis, a tomb under a basilica, a temple inside a forum, a carving on a temple wall, '
     + 'a hill or layer of a site with its own name.',
@@ -53,9 +61,10 @@ const CRITERIA: Record<VisitReading, string> = {
   gone: 'It stood there where visitors could see it, until it was demolished, destroyed, removed, toppled or taken '
     + 'away, and is not there today. A statue taken down, a building pulled down, a monument blown up, an '
     + 'installation dismantled, an ancient wonder that fell.',
-  nothing: 'Little or nothing for a visitor to see there, and it was never a sight. Buried or underground, built '
-    + 'over, under water, closed or off limits, a tunnel seen only from inside, or foundations nobody would go to '
-    + 'see. Not a thing that stood in view and was later taken away or destroyed: that is gone.',
+  nothing: 'Little or nothing to see, and never a sight: buried, built over, under water, closed or off limits, or '
+    + 'foundations nobody would go to see. Also a tunnel no traveller rides or walks through: one for water, service '
+    + 'or spying, or one never finished. Not a thing that stood in view and was later taken away or destroyed: that '
+    + 'is gone.',
   'not-a-place': "Not one place: a culture, a kingdom, a period, an institution, a city's ancient name under a living "
     + 'city, or a group of many sites.',
   'other-kind': 'A place a visitor does go to, but not for what the kinds listed offer: a temple still in worship '

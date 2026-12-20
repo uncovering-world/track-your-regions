@@ -29,7 +29,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/services/sync/subset/runDoor.ts': { breaches: 2, slice: '#2446' },
   'src/services/sync/syncPass.ts': { breaches: 1, slice: '#2446' },
   'src/services/sync/unescoImageRepair.ts': { breaches: 1, slice: '#2446' },
-  'src/services/sync/visit/visitReading.ts': { breaches: 4, slice: '#2446' },
+  'src/services/sync/visit/visitReading.ts': { breaches: 3, slice: '#2446' },
   'src/services/sync/wikidataUtils.ts': { breaches: 2, slice: '#2446' },
   // #2447: the backend's other screen text
   'src/controllers/admin/afterRun.ts': { breaches: 1, slice: '#2447' },
