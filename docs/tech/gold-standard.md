@@ -128,12 +128,12 @@ the two drift apart.
 ### Field classes
 
 The registry holds the snapshot's fields and the fields decided after it, which `scripts/gold-registry.mjs`
-adds with the decision that made each: `not_in_worship` (#3133). Each field has a class in the gold, which
+adds with the decision that made each: `ruined` (ADR-0267) and `not_in_worship` (#3133). Each field has a class in the gold, which
 the script states and the comparison reads:
 
 | class | fields | how the catalogue is held to it |
 | --- | --- | --- |
-| strict | names, shape, location, periods (`stood`, `construction`, `occurrence`, `season`, `closure`, `not_in_worship`), uses, access, the relations, kinds and types, World Heritage fields, maker, `iconic` | the gold states it whole. A catalogue value beyond it or other than it is an extraction error |
+| strict | names, shape, location, periods (`stood`, `construction`, `occurrence`, `season`, `closure`, `ruined`, `not_in_worship`), uses, access, the relations, kinds and types, World Heritage fields, maker, `iconic` | the gold states it whole. A catalogue value beyond it or other than it is an extraction error |
 | acceptable | alias, description, subtitle, picture, Wikipedia article, website, address, outline, line, length, stops, arrival points, buffer outline, what it depicts, commemorates or is dedicated to, classifications, season rule | several values are equally right. The gold states the ones it accepts or a rule. A catalogue value it says nothing of goes to review |
 | machinery | admission, tier, crowding, editions, readers, guide editions, OSM tags, component reference, list ordinal, kind answer, a source's named countries | a means of the pipeline, never stated. What it leads to, whether a place is shown, is asked of the screen |
 
@@ -238,6 +238,17 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
   demolition. Building that went on for centuries is never a reason to leave `construction` out: it is
   strict, so an empty one would count a right catalogue value as an error.
+- **A place that stands only as remains states its ruin.** A ruin is a period of the place (ADR-0267):
+  - `ruined` runs from the date a page gives, or from one not known, and stays open while the remains stand.
+    The Colosseum is in ruins since the earthquake of 1349, and Tusculum since the Romans destroyed it on
+    17 April 1191.
+  - A site of many ruined buildings is in ruins too: the Roman Forum, Ostia Antica, Hadrian's Villa.
+  - Remains built into a later building are still the ruin of what was built: the Theatre of Marcellus
+    under the Orsini residence, the Temple of Hadrian in the wall of the Chamber of Commerce. A temple whose
+    walls stand and serve a church that is roofed and in use is a building, not a ruin: the Temple of
+    Antoninus and Faustina, as the Pantheon.
+  - A building restored whole, a hill, a road still in use, a park, and a cemetery whose tombs stand are
+    not in ruins: the Curia Julia, the Palatine, the Appian Way, the catacombs.
 - **A place of worship states when it is not in worship, and its type is what it is today.** Being in worship
   is a condition, as a ruin is (#3133, ADR-0267), so the file writes what a traveller meets rather than the
   uses the model reads it from (ADR-0270 decision 7).
