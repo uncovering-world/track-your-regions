@@ -61,7 +61,7 @@ export interface StandingFacts {
   made: boolean;
   /** The best-rank statements a place's lifetime is read from, each with its time (#1719). */
   dated: readonly DatedStatement[];
-  /** The dated significant events that say the place was destroyed, stands again (#2578) or was given up unbuilt (#3173). */
+  /** The dated significant events that say the place was destroyed, stands again (#2578), was given up unbuilt (#3173) or was dedicated (#3133). */
   datedEvents: readonly DatedEvent[];
   /**
    * Every coordinate (`P625`) the item states at a rank not deprecated, with
@@ -78,6 +78,12 @@ export interface ClassTime {
   julian: boolean;
   /** The class statement's id (`Q47250692$…`), as Wikidata's JSON gives it. */
   statement: string;
+  /**
+   * The statement carries an end time (`P582`), dated or not: the item is no
+   * longer one (#3133). The Old State House in Hartford was a *war memorial*
+   * from 1921 to 1949.
+   */
+  ended: boolean;
 }
 
 /** The qualifiers a class statement is dated by, the first it carries read: its start time, then its point in time. */
@@ -198,10 +204,6 @@ export const CANCELLED_EVENTS: Readonly<Record<string, string>> = {
   Q21514702: 'abandoned project',
 };
 
-/** An event that is a word itself, read as it is stated and never by its classes. */
-const isEventWord = (event: string): boolean =>
-  Boolean(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event] ?? FAILURE_EVENTS[event] ?? CANCELLED_EVENTS[event]);
-
 /**
  * How an event that ends a place says it ended (#2666): a destruction
  * *destroyed* it, a demolition or a building implosion *demolished* it, and a
@@ -216,13 +218,34 @@ export const EVENT_ENDINGS: Readonly<Record<string, EventEnding>> = {
   ...Object.fromEntries(Object.keys(FAILURE_EVENTS).map((event) => [event, 'collapsed' as const])),
 };
 
+/**
+ * The significant events that say a place was opened or dedicated as what it
+ * is (#3133): the start of a memorial's membership in a building older than
+ * it. The Washington Monument states a *dedication* on 21 February 1885, the
+ * George Washington Carver National Monument an *inauguration* in 1953.
+ * A consecration is not among them: in a church it most often dates the end
+ * of works on a building that was in use before (St. Vitus Cathedral, 1929;
+ * the Sagrada Família, 2010).
+ */
+export const DEDICATION_EVENTS: Readonly<Record<string, string>> = {
+  Q1762010: 'dedication',
+  Q1417098: 'inauguration',
+  Q15051339: 'opening',
+  Q3010369: 'opening ceremony',
+  Q55651798: 'unveiling',
+};
+
+/** Whether an event item is one of the words a dated event is read as by itself. */
+const isEventWord = (event: string): boolean =>
+  Boolean(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event] ?? FAILURE_EVENTS[event] ?? CANCELLED_EVENTS[event] ?? DEDICATION_EVENTS[event]);
+
 /** The order an event item's classes are read in where it has two: a destruction before a failure. */
 const EVENT_PREFERENCE: readonly string[] = [...Object.keys(DESTROYED_EVENTS), ...Object.keys(FAILURE_EVENTS)];
 
 /**
  * The word a dated event is read as: the event itself where it is one of the
  * words (`DESTROYED_EVENTS`, `REBUILT_EVENTS`, `FAILURE_EVENTS`,
- * `CANCELLED_EVENTS`), the destruction or failure its item is an instance of
+ * `CANCELLED_EVENTS`, `DEDICATION_EVENTS`), the destruction or failure its item is an instance of
  * (`classes`, the event item's own `P31`) where it names one event, or null
  * for any other event.
  */
@@ -243,8 +266,8 @@ export const APPLIES_TO_PART = 'P518';
 
 /**
  * One date of a best-rank significant event (`P793`) read as one of
- * `DESTROYED_EVENTS`, `REBUILT_EVENTS` and `CANCELLED_EVENTS`, or as a failure
- * (`FAILURE_EVENTS`, `eventWordOf`), as the item states it. An event that names a part
+ * `DESTROYED_EVENTS`, `REBUILT_EVENTS`, `CANCELLED_EVENTS` and `DEDICATION_EVENTS`, or as a
+ * failure (`FAILURE_EVENTS`, `eventWordOf`), as the item states it. An event that names a part
  * (`P518`) is none: Hirano Shrine's *destruction* of 4 September 2018 is its
  * worship hall's, and the shrine was there to visit.
  */
@@ -362,7 +385,7 @@ function datedEventStatements(claims: Record<string, CompactStatement[]>): Compa
 
 /**
  * Every date of the best-rank events that say the place was destroyed, stands
- * again or was given up unbuilt, whole-place events only, each read as its word
+ * again, was given up unbuilt or was dedicated, whole-place events only, each read as its word
  * (`eventWordOf`, with each event item's classes in `eventClasses`).
  */
 function datedEventsOf(claims: Record<string, CompactStatement[]>, eventClasses: ReadonlyMap<string, readonly string[]>): DatedEvent[] {
@@ -416,7 +439,7 @@ function classTimesOf(statements: CompactStatement[] | undefined): ClassTime[] {
   return bestStatements(statements).flatMap((statement) => {
     const cls = itemOf(statement.value);
     const dated = CLASS_TIME_QUALIFIERS.map((qualifier) => qualifierTime(statement.qualifiers?.[qualifier])).find((time) => time !== null);
-    return cls && dated ? [{ cls, ...dated, statement: statement.id }] : [];
+    return cls && dated ? [{ cls, ...dated, statement: statement.id, ended: hasEnded(statement) }] : [];
   });
 }
 
