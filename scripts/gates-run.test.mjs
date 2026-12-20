@@ -211,14 +211,31 @@ describe('what the runner says it did', () => {
       .filter((gate) => gate.verdict === 'run here')
       .map((gate) => gate.command.join(' '));
     expect(verdict(['backend/src/a.ts'])['test:e2e:smoke']).toBe('CI runs it');
-    // A backend change owes the latency probe, which no CI job runs, and not
-    // Lighthouse; a web change owes Lighthouse on the real catalogue.
-    expect(owed(['backend/src/a.ts'])).toEqual(['npm run perf:api']);
+    // A change to what answers the probe's reads owes the latency probe, which
+    // no CI job runs, and not Lighthouse; a change to what a visitor's browser
+    // loads owes Lighthouse on the real catalogue (#3224). Both are read off
+    // the real tree's imports.
+    const hotHandler = 'backend/src/controllers/experience/worldPointsController.ts';
+    const entry = 'frontend/src/main.tsx';
+    expect(owed([hotHandler])).toEqual(['npm run perf:api']);
     expect(owed(['db/migrations/060-x.sql'])).toEqual(['npm run perf:api']);
-    expect(owed(['frontend/src/a.tsx'])).toEqual(['npm run perf:local']);
+    expect(owed([entry])).toEqual(['npm run perf:local']);
     // perf:local runs the probe as its last step, so it is not owed beside it.
-    expect(owed(['packages/shared/src/a.ts'])).toEqual(['npm run perf:local']);
-    expect(owed(['frontend/src/a.tsx', 'backend/src/a.ts'])).toEqual(['npm run perf:local']);
+    expect(owed(['packages/shared/src/pictures.ts'])).toEqual(['npm run perf:local']);
+    expect(owed([entry, hotHandler])).toEqual(['npm run perf:local']);
+    // What a route file wires around a probed handler — its rate limiter, the
+    // query schema it parses — owes the probe, though the controller imports
+    // the schema as a type alone.
+    expect(owed(['backend/src/middleware/rateLimiter.ts'])).toEqual(['npm run perf:api']);
+    expect(owed(['backend/src/types/regionGroundsSchema.ts'])).toEqual(['npm run perf:api']);
+    // A module no hot read imports, and a screen only an admin opens, owe
+    // neither, though their classes are the measurements' own.
+    expect(owed(['backend/src/services/ai/aiUsageLogger.ts'])).toEqual([]);
+    expect(owed(['frontend/src/components/admin/AdminDashboard.tsx'])).toEqual([]);
+    expect(owed(['backend/src/a.ts', 'frontend/src/a.tsx'])).toEqual([]);
+    // The build's own configuration and what it serves as it is owe Lighthouse.
+    expect(owed(['frontend/vite.config.ts'])).toEqual(['npm run perf:local']);
+    expect(owed(['frontend/public/fonts/x.woff2'])).toEqual(['npm run perf:local']);
     expect(owed(['scripts/test-stack.sh'])).toEqual([]);
     // A change to a measurement's own runner, which no CI job runs, owes it.
     expect(owed(['scripts/perf-api.mjs'])).toEqual(['npm run perf:api']);
@@ -226,7 +243,7 @@ describe('what the runner says it did', () => {
     // A change only every gate can answer for owes everything once.
     expect(stackVerdicts(decide({ paths: null })).filter((gate) => gate.verdict === 'run here')
       .map((gate) => gate.command.join(' '))).toEqual(['npm run perf:local']);
-    const listed = capture(decide({ paths: ['frontend/src/a.tsx'] }), 'stack', { spawn: fakeSpawn() });
+    const listed = capture(decide({ paths: [entry] }), 'stack', { spawn: fakeSpawn() });
     expect(listed.printed).toContain("where CI's lane weighs a fixture");
   });
 });

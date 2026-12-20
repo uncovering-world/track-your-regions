@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { LANES, loadsModules, readsText, selectSpecs } from './affected-specs.mjs';
 import { git, rootFile, rootScripts } from './gates-base.mjs';
+import { importClosure } from './import-closure.mjs';
 
 /**
  * The root npm scripts a gate runs: the one its command names, and every one
@@ -31,23 +32,51 @@ export function gateScripts(gate, scripts) {
   return seen;
 }
 
+let checkoutRoot;
+
+/** A file of the checkout as it is on disk, or null where there is none (a closure reads hundreds). */
+function repoText(path) {
+  checkoutRoot ??= git('rev-parse', '--show-toplevel').trim();
+  const file = `${checkoutRoot}/${path}`;
+  try {
+    return readFileSync(file, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Whether a changed path is one of the modules a measurement reads (#3224).
+ * The closure is walked only when a changed path could be in it at all.
+ */
+function reachesAny(reaches, changed, read) {
+  const candidates = changed.filter((path) => /\.(?:[cm]?[jt]sx?|css|json)$/.test(path));
+  if (!candidates.length) return false;
+  return reaches.some((spec) => {
+    const closure = importClosure({ ...spec, read });
+    return candidates.some((path) => closure.has(path));
+  });
+}
+
 /**
  * Where each stack lane of this decision is owed (#1379): `run here`, under the
- * command of each `local` entry whose classes or runner files the change
- * touches, less one another owed entry covers, `CI runs it`
+ * command of each `local` entry the change reaches — a class it `reads`, a
+ * module in one of the import closures it `reaches` (#3224), or one of its
+ * `files` — less one another owed entry covers, `CI runs it`
  * when it is asked for and CI answers for it alone, `skip` when nothing it
  * reads changed. A decision that runs everything owes every local entry.
  */
-export function stackVerdicts(decision) {
+export function stackVerdicts(decision, read = repoText) {
   return decision.gates
     .filter((gate) => gate.tier === 'stack')
     .flatMap((gate) => {
       if (!gate.applies) return [{ ...gate, verdict: 'skip', reason: gate.why }];
-      const changed = new Set(decision.paths ?? []);
+      const changed = decision.paths ?? [];
       const due = (gate.local ?? []).filter((entry) =>
         decision.everything
         || entry.reads.some((id) => decision.inputs.has(id))
-        || (entry.files ?? []).some((file) => changed.has(file)));
+        || (entry.files ?? []).some((file) => changed.some((path) => path === file || (file.endsWith('/') && path.startsWith(file))))
+        || (entry.reaches !== undefined && reachesAny(entry.reaches, changed, read)));
       // A measurement another owed one includes is not owed beside it:
       // perf:local runs the latency probe as its last step.
       const covered = new Set(due.map((entry) => entry.covers).filter(Boolean));

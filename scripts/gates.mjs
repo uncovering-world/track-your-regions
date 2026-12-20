@@ -329,9 +329,12 @@ const BASE_ALLOWANCES = "it compares each screen-text allowance with its count a
  * `local` on a stack gate lists what of it is owed by hand as well as by CI
  * (#1379): CI runs every stack lane the change asks for on every pushed head,
  * so a local run of one only repeats it, unless the run measures something CI
- * cannot hold. Each entry names the classes whose change owes it, the files of
- * its own runner (CI never runs them, so a change to one owes the measurement
- * too), the command that measures it, and why. `covers` names a command whose
+ * cannot hold. Each entry names the classes whose change owes it, the modules
+ * it measures as the import closures `reaches` lists, each from its `from`
+ * short of the trees in its `beyond` (`scripts/import-closure.mjs`), the files whose change owes
+ * it besides (its own runner, which CI never runs, and the configuration it
+ * builds with; a path ending in `/` is a tree), the command that measures it,
+ * and why. `covers` names a command whose
  * measurement this one includes, which is then not owed beside it.
  *
  * Both of perf's measure the dev stack, which serves the main checkout: they
@@ -339,15 +342,51 @@ const BASE_ALLOWANCES = "it compares each screen-text allowance with its count a
  */
 const PERF_LOCAL = [
   {
-    reads: ['web', 'shared'],
-    files: ['scripts/perf-local.sh', 'scripts/frontend-mode.sh'],
+    // What a visitor's browser loads: the entry's imports, lazy chunks
+    // included, short of the screens only a curator or an admin opens (#3224).
+    reads: [],
+    reaches: [{
+      from: ['frontend/src/main.tsx'],
+      beyond: ['frontend/src/components/admin/', 'frontend/src/components/curation/', 'frontend/src/components/WorldViewEditor/'],
+      aliases: { '@/': 'frontend/src/' },
+    }],
+    files: [
+      'scripts/perf-local.sh', 'scripts/frontend-mode.sh',
+      'frontend/index.html', 'frontend/vite.config.ts', 'frontend/package.json', 'frontend/package-lock.json', 'frontend/public/',
+    ],
     covers: 'npm run perf:api',
     command: 'npm run perf:local',
     why: "Lighthouse on the dev stack's real catalogue, where CI's lane weighs a fixture: a change to what the browser loads",
   },
   {
-    reads: ['backend', 'database', 'tiles', 'shared'],
-    files: ['scripts/perf-api.mjs', 'scripts/perf-api-report.mjs'],
+    // What answers the probe's reads (scripts/perf-api.mjs), through their
+    // imports (#3224): the controllers of its endpoints and the middleware the
+    // backend's entry puts before every request; and the two route files that
+    // declare those endpoints, with what they wire around each handler (the
+    // route machinery, the rate limiters, the query schemas), short of the
+    // other controllers they also mount. An endpoint the probe gains brings its
+    // controller here.
+    reads: ['database', 'tiles'],
+    reaches: [
+      {
+        from: [
+          'backend/src/controllers/experience/experienceQueryController.ts',
+          'backend/src/controllers/experience/experienceLocationController.ts',
+          'backend/src/controllers/experience/worldPointsController.ts',
+          'backend/src/controllers/worldView/regionCrud.ts',
+          'backend/src/middleware/compression.ts',
+          'backend/src/middleware/cors.ts',
+        ],
+      },
+      {
+        from: ['backend/src/routes/experienceRoutes.ts', 'backend/src/routes/worldViewRoutes.ts'],
+        beyond: ['backend/src/controllers/'],
+      },
+    ],
+    files: [
+      'scripts/perf-api.mjs', 'scripts/perf-api-report.mjs',
+      'backend/src/index.ts', 'backend/package.json', 'backend/package-lock.json',
+    ],
     command: 'npm run perf:api',
     why: "the latency probe over the hot reads and tiles, which no CI job runs: a change to what answers them",
   },

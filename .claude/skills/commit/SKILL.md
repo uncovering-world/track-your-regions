@@ -195,8 +195,10 @@ a slower machine and catches nothing CI does not. What is owed instead:
   CI answers for the slow lanes on that head while the first review round
   reads it.
 - **By hand, only what CI cannot measure:** `npm run gates -- run stack`
-  marks a measurement `run here` when a `local` entry of its lane in
-  `scripts/gates.mjs` names a class the change touches. Today those are
+  marks a measurement `run here` when the change reaches what a `local`
+  entry of its lane in `scripts/gates.mjs` measures: a class it reads, a
+  module in its import closure or one of its files (`docs/tech/gates.md`
+  § The tiers). Today those are
   perf's two: `npm run perf:local` (Lighthouse on the dev stack's real
   catalogue, where CI's lane weighs a fixture) on a change to what the
   browser loads, and `npm run perf:api` (the latency probe over the hot
