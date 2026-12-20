@@ -81,6 +81,11 @@
  *   of its membership from its building's dates: Bamberg Cathedral's 1081 is
  *   the fire of the church before it, and its building is read by the
  *   kind's rule (`venueEnd`) as any other place is.
+ * - **The start of a membership** (#3133, `membershipStartOf`): where the kind
+ *   reads one (`LifetimeReading.begins`), an opening or a dedication after
+ *   1900 and a year or more after the place's beginning starts the
+ *   membership's own standing, not the place's: the Valentin submarine pens
+ *   in Bremen stand from 1943 and are a memorial since 2015.
  * - **An opening still ahead**: where nothing has begun yet, an official
  *   opening dated ahead begins the place's standing on that day, so it is
  *   offered from then. Beside a sign that it is open already (a
@@ -146,6 +151,7 @@ import { LOST_WORK_ROOT } from '../museum/worksGather.js';
 import { REMAINS_ON_SHOW } from '../museum/worksCollector.js';
 import { endBesideRemains, fetchStandingFacts, remainsTold, type EndFacts, type EndReading, type EndRule } from './gone.js';
 import { institutionsOf } from './institutions.js';
+import { membershipStartOf, type BeginsRead } from './membershipStart.js';
 import { pastPositionsOf } from './pastPositions.js';
 import { ruinClassStart, withRuins, type RemainsRead } from './ruins.js';
 import type { RuinsTaggedReader } from '../osm/ruinsTagged.js';
@@ -472,16 +478,21 @@ function listsOf(dates: ItemDates, end: EndReading | null, today: CalendarDay): 
 const CONSECRATION = 'Q125375';
 
 /**
- * A museum's own standing as its item states it: the latest end statement
- * that no start follows closes the museum, not the building, from the
- * beginning the item gives (the Rodin Gallery, 1999 to 31 August 2016). None
- * where nothing closed it, or where the item is not the museum itself
- * (`house`): a cathedral's end is its building's, never a museum's closing.
+ * A membership's own standing as its item states it (`membershipStartOf` gives
+ * its `start`, #3133). A museum's: the latest end statement that no start
+ * follows closes the museum, not the building, from the membership's start
+ * where it began before that, else from the beginning the item gives (the
+ * Rodin Gallery, 1999 to 31 August 2016). No closing where the item is not the
+ * museum itself (`house`): a cathedral's end is its building's, never a
+ * museum's closing. Where nothing closed it, the membership stands from its
+ * start (the Valentin submarine pens, a memorial since 2015), or reads none.
  */
-function membershipOf(dates: ItemDates, house: boolean, today: CalendarDay): SourcedPeriod[] {
-  const closed = house ? latest(dates.statedEnds) : null;
-  if (!closed || dates.starts.some((start) => compare(start, closed) > 0)) return [];
-  const list = [{ from: dates.from?.date ?? null, ended: true, until: closed.date, ending: MEMBERSHIP_ENDING, what: null }];
+function membershipOf(dates: ItemDates, house: boolean, start: SourcedDate | null, today: CalendarDay): SourcedPeriod[] {
+  const latestEnd = house ? latest(dates.statedEnds) : null;
+  const closed = latestEnd && !dates.starts.some((one) => compare(one, latestEnd) > 0) ? latestEnd : null;
+  if (!closed) return start ? [{ from: start, ended: false, until: null, ending: null, what: null }] : [];
+  const from = start && comparePlaceDates(start, closed.date) < 0 ? start : dates.from?.date ?? null;
+  const list = [{ from, ended: true, until: closed.date, ending: MEMBERSHIP_ENDING, what: null }];
   return periodsFault('stood', list, today) === null ? list : [];
 }
 
@@ -504,7 +515,9 @@ export const rebuiltSinceItsEnd = (facts: StandingFacts, today: CalendarDay = la
  * A place's periods as its item states them, given how the kind's rule reads
  * its end (`EndRule`, null for a place it reads as standing), and the
  * membership's own standing where the kind reads one (`membership`, Art
- * Museums: `house` where the item is itself the museum). An end that a start follows wholly after it, or one whose day
+ * Museums: `house` where the item is itself the museum), or reads its start
+ * (`begins`, #3133: Monuments & memorials, and Art Museums on a building's
+ * item). An end that a start follows wholly after it, or one whose day
  * has not come, is no end of the place. A designation's item (`designation`, `designationsOf`) reports no
  * beginning; an institution's (`institution`, `institutionsOf`) reports its beginning as its founding too,
  * whether or not it is a designation's as well.
@@ -517,6 +530,7 @@ export function lifetimeOf(
   membership: 'house' | 'venue' | null = null,
   designation = false,
   institution = false,
+  begins: BeginsRead | null = null,
 ): LifetimeView {
   // An institution's beginning is its founding, even on the day it was listed: never a designation's.
   const dates = datesOf(facts, today, designation && !institution);
@@ -528,7 +542,8 @@ export function lifetimeOf(
     view.asked = view.place.stood ?? [];
     view.place = { ...view.place, stood: undefined };
   }
-  if (membership) view.membership = membershipOf(dates, membership === 'house', today);
+  const start = begins ? membershipStartOf(facts, view.place.stood ?? [], begins, today) : null;
+  if (membership || start) view.membership = membershipOf(dates, membership === 'house', start, today);
   const founded = institution ? foundingOf(dates, today) : [];
   if (founded.length > 0) view.place = { ...view.place, [PLACE_FOUNDED]: founded };
   const positions = pastPositionsOf(facts.coordinates, today);
@@ -553,6 +568,16 @@ export interface LifetimeReading {
    * end of its membership from its building's dates.
    */
   membership?: { houses: readonly string[] };
+  /**
+   * The kind reads its membership's own start (#3133, `membershipStartOf`):
+   * an official opening, a dated dedication where `dedications`, and the
+   * start of a dated class under `classRoots` that is no designation's
+   * (`DESIGNATION_ROOTS`: the National Memorial of the United States is the
+   * day of a listing). Where `buildingsOnly`, on no institution's item
+   * (`institutionsOf`): an institution's opening dates its founding, wherever
+   * the collection was kept then (#3105).
+   */
+  begins?: { dedications: boolean; classRoots: readonly string[]; buildingsOnly: boolean };
 }
 
 /**
@@ -592,11 +617,11 @@ const RUINS_CLASS_ROOT = 'Q109607';
  */
 const ARCHAEOLOGICAL_SITE = 'Q839954';
 
-/** The classes under each of a membership's house roots. */
-async function housesOf(sparql: SparqlFn, roots: readonly string[]): Promise<ReadonlySet<string>> {
-  const houses = new Set<string>();
-  for (const root of roots) for (const cls of await fetchClassTree(sparql, root, 'houses of a membership')) houses.add(cls);
-  return houses;
+/** The classes under each of `roots`: a membership's houses, or the classes of a kind's role. */
+async function classesUnder(sparql: SparqlFn, roots: readonly string[], label: string): Promise<Set<string>> {
+  const classes = new Set<string>();
+  for (const root of roots) for (const cls of await fetchClassTree(sparql, root, label)) classes.add(cls);
+  return classes;
 }
 
 /** How a run reads an item's membership: not at all where the kind reads none, as the museum's own where the item is the house. */
@@ -670,6 +695,33 @@ function beganWhenListed(facts: StandingFacts, today: CalendarDay): boolean {
 }
 
 /**
+ * What a kind reads a membership's start from on each item (`LifetimeReading.begins`): nothing where the kind reads
+ * none, nor on an institution's where `buildingsOnly`.
+ */
+async function beginsReader(
+  sparql: SparqlFn, begins: LifetimeReading['begins'], designated: ReadonlySet<string>, institutions: ReadonlySet<string>,
+): Promise<(qid: string) => BeginsRead | null> {
+  if (!begins) return () => null;
+  const classes = await roleClassesOf(sparql, begins.classRoots, designated);
+  return (qid) => (begins.buildingsOnly && institutions.has(qid) ? null : { dedications: begins.dedications, classes });
+}
+
+/** The classes under `DESIGNATION_ROOTS`, each root read with its tree. */
+async function designationClassesOf(sparql: SparqlFn): Promise<ReadonlySet<string>> {
+  const designated = new Set<string>();
+  for (const [root, label] of Object.entries(DESIGNATION_ROOTS)) {
+    for (const cls of await fetchClassTree(sparql, root, `${label} classes`)) designated.add(cls);
+  }
+  return designated;
+}
+
+/** The classes of a kind's role whose dated statement starts its membership (`LifetimeReading.begins`): none that is a designation's. */
+async function roleClassesOf(sparql: SparqlFn, roots: readonly string[], designated: ReadonlySet<string>): Promise<ReadonlySet<string>> {
+  const classes = await classesUnder(sparql, roots, 'classes of a role');
+  return new Set([...classes].filter((cls) => !designated.has(cls)));
+}
+
+/**
  * The items among `facts` whose stated beginning is a designation's: one that
  * names a class of `DESIGNATION_ROOTS`, or one that began on the day it was
  * listed (`beganWhenListed`), and is no built structure. Grand Canyon National
@@ -682,12 +734,8 @@ function beganWhenListed(facts: StandingFacts, today: CalendarDay): boolean {
  * which holds 19 226 classes in the subset of 2026-11-23.
  */
 async function designationsOf(
-  sparql: SparqlFn, facts: ReadonlyMap<string, StandingFacts>, today: CalendarDay,
+  sparql: SparqlFn, facts: ReadonlyMap<string, StandingFacts>, today: CalendarDay, designated: ReadonlySet<string>,
 ): Promise<ReadonlySet<string>> {
-  const designated = new Set<string>();
-  for (const [root, label] of Object.entries(DESIGNATION_ROOTS)) {
-    for (const cls of await fetchClassTree(sparql, root, `${label} classes`)) designated.add(cls);
-  }
   const asked = [...facts].filter(([qid, known]) => !FORMED_ON_ITS_INCEPTION[qid]
     && (known.classes.some((cls) => designated.has(cls)) || beganWhenListed(known, today)));
   const built = new Set((await fetchRootsOfClasses(sparql, asked.flatMap(([, known]) => known.classes), [BUILT_ROOT])).keys());
@@ -710,6 +758,9 @@ async function designationsOf(
  * holds on the object that carries the item (`ruinsTagged`, none read where it
  * is not given), which change what an end is (`endBesideRemains`) and give the
  * place's ruins (`withRuins`).
+ *
+ * A kind that reads its membership's start reads it on every item but, where
+ * `buildingsOnly`, an institution's (`LifetimeReading.begins`, #3133).
  */
 export async function readLifetimes(
   sparql: SparqlFn,
@@ -721,9 +772,11 @@ export async function readLifetimes(
   const classes = reading.end ? await goneClassesOf(sparql) : null;
   const tagged = reading.end && ruinsTagged ? await ruinsTagged(items.map((item) => item.qid)) : null;
   const today = latestDayOnEarth(new Date());
-  const houses = reading.membership ? await housesOf(sparql, reading.membership.houses) : null;
-  const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()));
+  const houses = reading.membership ? await classesUnder(sparql, reading.membership.houses, 'houses of a membership') : null;
+  const designated = await designationClassesOf(sparql);
+  const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()), designated);
   const institutions = await institutionsOf(sparql, facts);
+  const beginsOn = await beginsReader(sparql, reading.begins, designated, institutions);
   const out = new Map<string, LifetimeView>();
   for (const { key, qid } of items) {
     const known = facts.get(qid);
@@ -740,7 +793,9 @@ export async function readLifetimes(
       ruinTagged: tagged ? tagged.has(qid) : null,
     };
     const read = reading.end && classes ? endAndRemains(known, endFacts, reading.end, classes.ruins, today) : null;
-    const view = lifetimeOf(known, read?.end ?? null, today, membershipReading(houses, house), designations.has(qid), institutions.has(qid));
+    const view = lifetimeOf(
+      known, read?.end ?? null, today, membershipReading(houses, house), designations.has(qid), institutions.has(qid), beginsOn(qid),
+    );
     out.set(key, read ? withRuins(view, read.remains, today) : view);
   }
   return out;

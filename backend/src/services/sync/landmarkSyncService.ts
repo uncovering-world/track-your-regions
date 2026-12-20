@@ -34,6 +34,7 @@ import { categoryWhy, filedAsMonument, readMonumentCategories } from './publicAr
 import type { FiledAsMonument } from './publicArt/publicArtTest.js';
 import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type SurroundingsReader } from './places/surroundingsTier.js';
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
+import type { LifetimeReading } from './places/lifetime.js';
 import { attachMakers } from './places/makers.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { CLAUDE_LEAD_MODEL } from '../ai/leadDedicationModels.js';
@@ -95,6 +96,8 @@ export interface PlaceClassifier {
   contents?: PlaceContents;
   /** How the kind reads that a place ended: a structure's (`structureEnd`, #2649) unless it names its own. */
   end?: EndRule;
+  /** How the kind reads its membership's own start, where it reads one: Monuments & memorials' (#3133). */
+  begins?: LifetimeReading['begins'];
   /**
    * A type read from more than the classes, once the tiers and the never-built refusal have
    * decided: Towers files a broadcast mast as a mast from OpenStreetMap's layer (#2275).
@@ -114,7 +117,16 @@ interface ClassifierOptions {
    * (#2171), by its own frame with the category in place of a class.
    */
   monumentCategories?: boolean;
+  /**
+   * The kind offers a memorial from its opening or dedication, not from its
+   * building's beginning (#3133): the Valentin submarine pens, built from
+   * 1943, a memorial since 2015.
+   */
+  memorialStarts?: boolean;
 }
+
+/** Wikidata's *memorial*: a dated class under it starts a memorial's membership (#3133). */
+const MEMORIAL_ROOT = 'Q5003624';
 
 /** What Public art's or Monuments & memorials' rule reads in the surroundings tier beside a survivor's own facts. */
 interface SurroundingsContext {
@@ -179,7 +191,9 @@ export function publicArtSurroundings(rule: KindRule): SurroundingsKind<PublicAr
  * the public-art share, then the world bars over the kind's own pool
  * (ADR-0175), with the street-art places where the kind holds them.
  */
-function publicArtClassifier(rule: KindRule, { streetArt = false, monumentCategories = false }: ClassifierOptions = {}): PlaceClassifier {
+function publicArtClassifier(
+  rule: KindRule, { streetArt = false, monumentCategories = false, memorialStarts = false }: ClassifierOptions = {},
+): PlaceClassifier {
   return {
     // The places a kind outside these two offers a reader, so a work outdoors
     // on a venue no such kind offers stays public art rather than being
@@ -204,6 +218,7 @@ function publicArtClassifier(rule: KindRule, { streetArt = false, monumentCatego
     // A statue or a column houses nothing: its end of existence is its removal
     // unless the item says it stands again (#2280).
     end: workEnd,
+    ...(memorialStarts ? { begins: { dedications: true, classRoots: [MEMORIAL_ROOT], buildingsOnly: false } } : {}),
     ...(streetArt ? { contents: streetArtContents(LANDMARK_SOURCE_ID, LOG_PREFIX) } : {}),
   };
 }
@@ -211,7 +226,7 @@ function publicArtClassifier(rule: KindRule, { streetArt = false, monumentCatego
 /** The classifier each public-art source decides by: Public art alone holds the street-art places. */
 const PUBLIC_ART_CLASSIFIERS: Readonly<Record<number, PlaceClassifier>> = {
   [LANDMARK_SOURCE_ID]: publicArtClassifier(PUBLIC_ART_RULE, { streetArt: true }),
-  6: publicArtClassifier(MONUMENTS_RULE, { monumentCategories: true }),
+  6: publicArtClassifier(MONUMENTS_RULE, { monumentCategories: true, memorialStarts: true }),
 };
 
 /** The surroundings tier a public-art source decides by: its classifier's, the one its run reads. */
@@ -576,7 +591,7 @@ export function placeSource(
     processItem: (landmark, _progress, context) => upsertLandmarkExperience(sourceId, classifier, credits, landmark, context),
     // Each place's lifetime, from its own item, with the end the kind's rule reads (#1719, #2649).
     lifetimeItem: (lm) => lm.qid,
-    lifetimeReading: { end: classifier.end ?? structureEnd },
+    lifetimeReading: { end: classifier.end ?? structureEnd, ...(classifier.begins ? { begins: classifier.begins } : {}) },
     getItemName: (lm) => lm.label,
     getItemId: (lm) => lm.qid,
   };
