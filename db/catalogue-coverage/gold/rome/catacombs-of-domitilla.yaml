@@ -18,6 +18,7 @@ statements:
   outline: {osm: relation/1865367}
   visible: something
   website: http://www.domitilla.info/
+  stood: {from: "03XX", source: "https://it.wikipedia.org/wiki/Catacombe_di_Domitilla"}
 kinds:
   archaeology: {type: site}
 sources:

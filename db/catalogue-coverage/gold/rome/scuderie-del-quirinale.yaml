@@ -23,6 +23,7 @@ statements:
     - {value: coach house, until: "1938", source: https://it.wikipedia.org/wiki/Scuderie_del_Quirinale}
   website: https://scuderiequirinale.it/
   address: Via XXIV Maggio 16, 00187 Rome
+  stood: {from: "1732", source: "https://it.wikipedia.org/wiki/Scuderie_del_Quirinale"}
 kinds:
   art-museums: {}
 sources:

@@ -14,6 +14,7 @@ statements:
   outline: {osm: relation/18341565}
   construction: {until: "1835", source: https://it.wikipedia.org/wiki/Villa_Gregoriana, note: "Gregory XVI's works after the flood of 1826, solemnly inaugurated in 1835"}
   website: https://fondoambiente.it/luoghi/parco-villa-gregoriana
+  stood: {from: "1835", source: "https://it.wikipedia.org/wiki/Villa_Gregoriana"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

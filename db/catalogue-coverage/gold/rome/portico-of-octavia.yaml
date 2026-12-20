@@ -21,6 +21,7 @@ statements:
   outline: {osm: way/123530471}
   use: {value: fish market, until: "1885", source: https://it.wikipedia.org/wiki/Portico_di_Ottavia, note: "the market held in the propylaeum since the Middle Ages moved to Piazza San Teodoro in 1885"}
   visible: something
+  stood: {from: "-0131", source: "https://it.wikipedia.org/wiki/Portico_di_Ottavia"}
 kinds:
   archaeology: {type: site}
 sources:

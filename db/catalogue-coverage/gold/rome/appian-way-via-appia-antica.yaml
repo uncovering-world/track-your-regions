@@ -18,6 +18,7 @@ statements:
   picture: "Appian Way.jpg"
   line: {osm: relation/10787895}
   visible: something
+  stood: {from: "-0312", source: "https://en.wikipedia.org/wiki/Appian_Way"}
 kinds:
   world-heritage:
     type: cultural

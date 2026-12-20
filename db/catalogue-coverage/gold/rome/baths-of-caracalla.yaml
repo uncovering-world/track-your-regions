@@ -19,6 +19,7 @@ statements:
   picture: "Baths of Caracalla, facing Caldarium.jpg"
   outline: {osm: relation/13476232}
   visible: something
+  stood: {from: "0216", source: "https://en.wikipedia.org/wiki/Baths_of_Caracalla"}
 kinds:
   archaeology: {type: site}
 sources:

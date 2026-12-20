@@ -17,6 +17,7 @@ statements:
   picture: "Galleria nazionale d'arte moderna - Rome, Italy - DSC05142.jpg"
   outline: {osm: relation/2980622}
   website: https://gnamc.cultura.gov.it/
+  stood: {from: "1915", source: "https://en.wikipedia.org/wiki/Galleria_Nazionale_d%27Arte_Moderna"}
 kinds:
   art-museums: {}
 sources:

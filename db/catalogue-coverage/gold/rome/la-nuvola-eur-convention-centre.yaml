@@ -19,6 +19,7 @@ statements:
   picture: "Roma EUR nuovo centro congressi.jpg"
   outline: {osm: way/43664624}
   address: Viale Asia 6, Rome
+  stood: {from: "2016-10-29", source: "https://it.wikipedia.org/wiki/Nuovo_Centro_Congressi"}
 kinds:
   architecture: {}
 sources:

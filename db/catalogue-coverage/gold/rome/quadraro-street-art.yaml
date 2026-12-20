@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Quadraro
+  stood: {from: "2010", source: "https://www.turismoroma.it/it/luoghi/muro-museo-urban-di-roma"}
 kinds:
   public-art: {type: street-art}
 sources:

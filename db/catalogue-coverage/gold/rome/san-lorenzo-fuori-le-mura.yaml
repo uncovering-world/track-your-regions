@@ -21,6 +21,7 @@ statements:
   outline: {osm: relation/422911}
   dedicated_to: [Q17590]
   website: https://www.basilicasanlorenzofuorilemura.it/
+  stood: {from: "03XX", source: "https://it.wikipedia.org/wiki/Basilica_di_San_Lorenzo_fuori_le_mura"}
 kinds:
   places-of-worship: {type: church}
 sources:

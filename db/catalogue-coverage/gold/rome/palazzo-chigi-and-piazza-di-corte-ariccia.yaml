@@ -20,6 +20,7 @@ statements:
   outline: {osm: way/238469132}
   website: https://www.palazzochigiariccia.it/
   address: Piazza di Corte 14, Ariccia
+  stood: {from: "1672", source: "https://it.wikipedia.org/wiki/Palazzo_Chigi_(Ariccia)"}
 kinds:
   palaces-and-residences: {}
 sources:

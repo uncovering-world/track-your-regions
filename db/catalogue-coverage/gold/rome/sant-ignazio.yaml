@@ -17,6 +17,7 @@ statements:
   outline: {osm: way/23840659}
   dedicated_to: [Q44281]
   website: https://chiesasantignazio.it/
+  stood: {from: "1650", source: "https://en.wikipedia.org/wiki/Sant%27Ignazio,_Rome"}
 kinds:
   places-of-worship: {type: church}
 sources:

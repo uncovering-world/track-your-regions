@@ -19,6 +19,7 @@ statements:
   use:
     - {value: museum, from: "1997", source: https://it.wikipedia.org/wiki/Centrale_Montemartini, note: "the Capitoline Museums' second site"}
     - {value: power station, from: "1912-06-30", until: "1968", source: https://it.wikipedia.org/wiki/Centrale_Montemartini, note: "the page's text says 1968 twice, though one of the two links to the article on 1963"}
+  stood: {from: "1912-06-30", source: "https://it.wikipedia.org/wiki/Centrale_Montemartini"}
 kinds:
   archaeology: {type: museum}
 sources:

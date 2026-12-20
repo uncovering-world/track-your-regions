@@ -12,6 +12,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Capuchin_Crypt
   picture: "Capuchinos 3.jpg"
+  stood: true
 kinds:
   places-of-worship: {type: chapel}
 sources:

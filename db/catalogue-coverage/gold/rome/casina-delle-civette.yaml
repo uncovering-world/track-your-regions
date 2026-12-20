@@ -24,6 +24,7 @@ statements:
   outline: {osm: way/190389788}
   website: https://www.museivillatorlonia.it/
   address: Via Nomentana 70, Rome
+  stood: {from: "18XX", source: "https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette"}
 kinds:
   historic-houses: {}
 sources:

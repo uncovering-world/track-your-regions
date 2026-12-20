@@ -14,6 +14,7 @@ statements:
   picture: "Caffè Sant'Eustachio.JPG"
   website: https://caffesanteustachio.com/
   address: Piazza Sant'Eustachio 82, 00186 Rome
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

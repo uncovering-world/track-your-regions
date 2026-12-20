@@ -20,6 +20,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Fountain_of_Neptune,_Rome
   picture: "Fontana del Nettuno 3.jpg"
   depicts: [Q3954, Q40152, Q54230]
+  stood: {from: "15XX", source: "https://en.wikipedia.org/wiki/Fountain_of_Neptune,_Rome"}
 kinds:
   public-art: {type: fountain}
 sources:

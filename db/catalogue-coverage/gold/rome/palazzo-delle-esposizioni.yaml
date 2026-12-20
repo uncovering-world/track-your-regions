@@ -17,6 +17,7 @@ statements:
   outline: {osm: way/51930840}
   website: https://www.palazzoesposizioniroma.it/
   address: Via Nazionale 194, Rome
+  stood: {from: "1883", source: "https://en.wikipedia.org/wiki/Palazzo_delle_Esposizioni"}
 kinds:
   art-museums: {}
 sources:

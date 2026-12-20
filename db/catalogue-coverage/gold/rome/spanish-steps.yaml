@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Spanish_Steps
   picture: "Scalinata della Trinità dei Monti.jpg"
   outline: {osm: way/134400816}
+  stood: {from: "1725", source: "https://en.wikipedia.org/wiki/Spanish_Steps"}
 kinds:
   squares-and-streets: {type: stairway}
 sources:

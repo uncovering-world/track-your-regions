@@ -35,6 +35,7 @@ statements:
   picture: "Quirinale palazzo e obelisco con dioscuri Roma.jpg"
   outline: {osm: relation/2707110}
   website: https://www.quirinale.it/
+  stood: {from: "1585", source: "https://it.wikipedia.org/wiki/Palazzo_del_Quirinale"}
 kinds:
   palaces-and-residences: {}
 sources:

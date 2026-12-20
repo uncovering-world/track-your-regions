@@ -15,6 +15,7 @@ statements:
   picture: "The Canopus, Hadrian's Villa, Tivoli (14759103250).jpg"
   outline: {osm: way/55237287}
   visible: something
+  stood: {from: "0132", source: "https://it.wikipedia.org/wiki/Villa_Adriana"}
 kinds:
   archaeology: {type: site}
 sources:

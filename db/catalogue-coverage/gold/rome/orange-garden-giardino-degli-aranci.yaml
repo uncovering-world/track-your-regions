@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Orange_Garden,_Rome
   picture: "Ripa - giardino degli aranci 01.JPG"
   outline: {osm: relation/8437974}
+  stood: {from: "1932", source: "https://en.wikipedia.org/wiki/Orange_Garden,_Rome"}
 kinds:
   viewpoints: {}
   parks-and-gardens: {type: garden}

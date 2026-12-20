@@ -18,6 +18,7 @@ statements:
   outline: {osm: way/375936632}
   dedicated_to: [Q1698715]
   website: https://basilicassgiovanniepaolo.it/
+  stood: {from: "0398", source: "https://en.wikipedia.org/wiki/Santi_Giovanni_e_Paolo_al_Celio"}
 kinds:
   places-of-worship: {type: church}
 sources:

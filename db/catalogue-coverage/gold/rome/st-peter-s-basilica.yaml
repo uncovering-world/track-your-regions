@@ -25,6 +25,7 @@ statements:
   outline: {osm: way/244159210}
   dedicated_to: [Q33923]
   website: https://www.basilicasanpietro.va/
+  stood: {from: "03XX", source: "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica", note: "Old St Peter's, begun by Constantine between 319 and 333 and taken down only as the present basilica rose, so the church has stood since the 4th century"}
 kinds:
   places-of-worship: {type: church}
 sources:

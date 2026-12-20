@@ -16,6 +16,7 @@ statements:
   use:
     - {value: church, from: "0630", until: "193X", source: https://it.wikipedia.org/wiki/Curia_Iulia, note: "Sant'Adriano al Foro, under Honorius I; deconsecrated in the Forum excavations of 1930-1936"}
     - {value: senate house, from: "-0029", until: "", source: https://en.wikipedia.org/wiki/Curia_Julia}
+  stood: {from: "0305", source: "https://en.wikipedia.org/wiki/Curia_Julia"}
 kinds:
   archaeology: {type: site}
 sources:

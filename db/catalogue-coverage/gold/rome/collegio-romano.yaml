@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Roman_College
   picture: "Palazzo del Collegio romano in Rome (2).jpg"
   outline: {osm: way/130807586}
+  stood: {from: "1584", source: "https://it.wikipedia.org/wiki/Collegio_Romano"}
 kinds:
   historic-colleges: {}
 sources:

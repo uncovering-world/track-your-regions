@@ -16,6 +16,9 @@ statements:
   outline: {osm: way/52430153}
   dedicated_to: [Q345]
   website: https://santamariadelpopoloroma.it/
+  stood:
+    - {from: "1099", until: "1472~", reason: demolished, source: "https://en.wikipedia.org/wiki/Santa_Maria_del_Popolo", note: "Paschal II's chapel of 1099; the medieval church was entirely demolished for the rebuilding begun in 1472"}
+    - {from: "1477", source: "https://en.wikipedia.org/wiki/Santa_Maria_del_Popolo", note: "the year of completion on the façade's inscriptions"}
 kinds:
   places-of-worship: {type: church}
 sources:

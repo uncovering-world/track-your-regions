@@ -20,6 +20,7 @@ statements:
   outline: {osm: relation/2716050}
   website: https://barberinicorsini.org/
   address: Via delle Quattro Fontane 13, Rome
+  stood: {from: "1633", source: "https://en.wikipedia.org/wiki/Palazzo_Barberini"}
 kinds:
   art-museums: {}
 sources:

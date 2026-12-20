@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Venezia
   picture: "Piazza Venezia a Roma.jpg"
   outline: {osm: way/713360712}
+  stood: true
 kinds:
   squares-and-streets: {type: square}
 sources:

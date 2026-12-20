@@ -18,6 +18,7 @@ statements:
   picture: "Passetto2.jpg"
   line: {osm: relation/12043626}
   access: {value: restricted, source: https://turismoroma.it/it/luoghi/il-passetto-di-borgo, note: "walked only on guided visits run with Castel Sant'Angelo, booked on museiitaliani.it; seen at any time from the streets of Borgo"}
+  stood: {from: "1277", source: "https://en.wikipedia.org/wiki/Passetto_di_Borgo"}
 kinds:
   city-gates-and-walls: {}
 sources:

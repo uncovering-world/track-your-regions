@@ -12,6 +12,7 @@ statements:
   use: {value: covered market, from: "2012", source: https://en.wikipedia.org/wiki/Testaccio, note: "the market moved here from Piazza Testaccio in 2012"}
   access: open
   website: {value: http://www.mercatoditestaccio.it, source: https://www.turismoroma.it/it/luoghi/mercato-rionale-testaccio}
+  stood: {from: "2012", source: "https://www.turismoroma.it/it/luoghi/mercato-rionale-testaccio"}
 kinds:
   markets: {}
 sources:

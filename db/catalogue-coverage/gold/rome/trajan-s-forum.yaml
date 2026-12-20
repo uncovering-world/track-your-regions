@@ -16,6 +16,7 @@ statements:
   outline: {osm: relation/1754380}
   construction: {from: "010X", until: "0112", source: "https://en.wikipedia.org/wiki/Trajan%27s_Forum", note: "begun between 105 and 107, so the start is written as the decade; inaugurated in 112 by the Fasti Ostienses"}
   visible: something
+  stood: {from: "0112", source: "https://en.wikipedia.org/wiki/Trajan%27s_Forum"}
 kinds:
   archaeology: {type: site}
 sources:

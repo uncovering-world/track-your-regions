@@ -14,6 +14,7 @@ statements:
   picture: {rule: "A photograph of the museum's buildings on Piazza Guglielmo Marconi", note: "Wikidata's picture is an aerial view of EUR in which the museum cannot be told"}
   website: https://www.museodellecivilta.it/
   address: Piazza Guglielmo Marconi 14, Rome
+  stood: true
 kinds:
   history-museums: {}
 sources:

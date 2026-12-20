@@ -16,6 +16,7 @@ statements:
   outline: {osm: relation/5657594}
   website: https://www.bioparco.it/
   address: Viale del Giardino Zoologico 20, Rome
+  stood: {from: "1911-01-05", source: "https://en.wikipedia.org/wiki/Bioparco_di_Roma"}
 kinds:
   zoos-and-aquariums: {}
 sources:

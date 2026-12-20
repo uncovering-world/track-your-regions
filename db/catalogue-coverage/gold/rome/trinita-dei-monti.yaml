@@ -16,6 +16,7 @@ statements:
   outline: {osm: way/54044477}
   dedicated_to: [Q37090]
   website: https://trinitadeimonti.net/it/casa/
+  stood: {from: "1585", source: "https://en.wikipedia.org/wiki/Trinit%C3%A0_dei_Monti"}
 kinds:
   places-of-worship: {type: church}
 sources:

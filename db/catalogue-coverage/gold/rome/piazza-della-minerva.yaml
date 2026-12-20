@@ -8,6 +8,7 @@ statements:
   location: {lat: 41.89806, lon: 12.47750}
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  stood: true
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_della_Minerva
   outline: {osm: way/23840745}

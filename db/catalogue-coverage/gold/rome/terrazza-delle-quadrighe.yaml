@@ -10,6 +10,7 @@ statements:
   part_of: {value: vittoriano-victor-emmanuel-ii-monument, role: feature, source: https://www.turismoroma.it/it/luoghi/le-terrazze-del-vittoriano}
   access: open
   website: {value: https://vive.cultura.gov.it/it/terrazza-panoramica, source: https://www.turismoroma.it/it/luoghi/le-terrazze-del-vittoriano}
+  stood: true
 kinds:
   viewpoints: {}
 sources:

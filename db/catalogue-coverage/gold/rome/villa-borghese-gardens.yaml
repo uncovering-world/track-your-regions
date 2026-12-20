@@ -29,6 +29,7 @@ statements:
   outline: {osm: relation/2985896}
   use: {value: public park, from: "1903", source: https://en.wikipedia.org/wiki/Villa_Borghese_gardens, note: "bought by the state in 1901 and given to the city in 1903 to be open to the public"}
   website: https://www.sovraintendenzaroma.it/i_luoghi/ville_e_parchi_storici/ville_dei_nobili/villa_borghese
+  stood: {from: "16XX", source: "https://en.wikipedia.org/wiki/Villa_Borghese_gardens"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

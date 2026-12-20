@@ -10,6 +10,7 @@ statements:
   address: Via Vittorio Veneto 27, 00187 Roma
   website: https://www.museoecriptacappuccini.it/
   access: open
+  stood: true
 kinds:
   art-museums: {}
 sources:

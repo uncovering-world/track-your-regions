@@ -22,6 +22,7 @@ statements:
     - {value: keep of the Caetani castle, from: "1302", until: "", source: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella, note: "the Caetani built their castrum against it in 1302-1303; the Italian page puts the fortification at the end of the 13th century; no page read dates the end of its use as a keep"}
   website: https://www.parcoarcheologicoappiaantica.it/
   visible: something
+  stood: {from: "-0010?", source: "https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella"}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

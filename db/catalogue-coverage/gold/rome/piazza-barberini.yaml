@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Barberini
   picture: "1391RomaPzaBarberini.jpg"
   outline: {osm: way/1371637706}
+  stood: {from: "15XX", source: "https://en.wikipedia.org/wiki/Piazza_Barberini"}
 kinds:
   squares-and-streets: {type: square}
 sources:

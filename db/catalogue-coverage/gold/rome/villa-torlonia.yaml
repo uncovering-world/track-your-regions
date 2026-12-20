@@ -15,6 +15,7 @@ statements:
     - {value: public park, from: "1978", source: "https://it.wikipedia.org/wiki/Villa_Torlonia_(Roma)", note: "bought by the city in 1977 and a public park since 1978"}
     - {value: Mussolini's residence, from: "1925", until: "1943", source: "https://en.wikipedia.org/wiki/Villa_Torlonia,_Rome"}
   website: https://www.sovraintendenzaroma.it/i_luoghi/ville_e_parchi_storici/ville_dei_nobili/villa_torlonia
+  stood: {from: "18XX", source: "https://en.wikipedia.org/wiki/Villa_Torlonia,_Rome"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

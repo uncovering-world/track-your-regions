@@ -26,6 +26,7 @@ statements:
   outline: {osm: way/998191514}
   dedicated_to: [Q380356]
   website: http://www.santacroceroma.it/
+  stood: {from: "0320~", source: "https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme"}
 kinds:
   places-of-worship: {type: church}
 sources:

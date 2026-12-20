@@ -15,6 +15,7 @@ statements:
   outline: {osm: relation/15824763}
   visible: something
   website: https://www.ostiaantica.beniculturali.it/
+  stood: true
 kinds:
   archaeology: {type: site}
 sources:

@@ -20,6 +20,7 @@ statements:
   outline: {osm: way/152327656}
   visible: something
   website: https://villae.cultura.gov.it/
+  stood: {from: "0121", source: "https://it.wikipedia.org/wiki/Villa_Adriana"}
 kinds:
   world-heritage:
     type: cultural

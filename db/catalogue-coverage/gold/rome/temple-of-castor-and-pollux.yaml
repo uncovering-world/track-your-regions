@@ -18,6 +18,7 @@ statements:
     - {from: "-0117", until: "-0117", source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "rebuilt and enlarged by Lucius Caecilius Metellus Dalmaticus; his podium stands"}
     - {until: "0006", source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "Tiberius' rebuilding after the fire of 14 BC, dedicated in AD 6, whose remains are the ones visible today"}
   visible: something
+  stood: {from: "-0484-07-15", source: "https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux"}
 kinds:
   archaeology: {type: site}
   places-of-worship: {type: temple}

@@ -18,6 +18,7 @@ statements:
   picture: "Stadio Olimpico (Roma, ITA).jpg"
   outline: {osm: way/117457119}
   website: https://www.sportesalute.eu/stadioolimpicotour.html
+  stood: {from: "1953-05-17", source: "https://en.wikipedia.org/wiki/Stadio_Olimpico"}
 kinds:
   sports-venues: {}
 sources:

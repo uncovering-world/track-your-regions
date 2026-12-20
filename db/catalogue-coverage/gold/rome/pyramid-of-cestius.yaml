@@ -15,6 +15,7 @@ statements:
   picture: "Pyramide Caio Cestio - Rome (IT62) - 2021-08-29 - 3.jpg"
   outline: {osm: way/432946457}
   visible: something
+  stood: {from: "-0012", source: "https://it.wikipedia.org/wiki/Piramide_Cestia"}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

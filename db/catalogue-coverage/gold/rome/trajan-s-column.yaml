@@ -16,6 +16,7 @@ statements:
   commemorates: [Q723608]
   depicts: [Q723608]
   visible: something
+  stood: {from: "0113-05-12", source: "https://en.wikipedia.org/wiki/Trajan%27s_Column"}
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: column}

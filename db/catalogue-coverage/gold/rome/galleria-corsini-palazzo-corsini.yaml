@@ -18,6 +18,7 @@ statements:
   website: https://barberinicorsini.org/
   address: Via della Lungara 10, Rome
   use: {value: museum, from: "1883", source: https://it.wikipedia.org/wiki/Palazzo_Corsini_alla_Lungara, note: "Tommaso Corsini sold the palace to the state in 1883 and gave its gallery, set up then as the Galleria d'Arte Antica"}
+  stood: {from: "1740", source: "https://en.wikipedia.org/wiki/Palazzo_Corsini,_Rome"}
 kinds:
   art-museums: {}
 sources:

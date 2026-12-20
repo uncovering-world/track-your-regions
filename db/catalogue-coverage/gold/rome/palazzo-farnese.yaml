@@ -25,6 +25,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Farnese
   picture: "Palais Farnese.jpg"
   outline: {osm: relation/22289}
+  stood: {from: "1589", source: "https://en.wikipedia.org/wiki/Palazzo_Farnese"}
 kinds:
   palaces-and-residences: {}
 sources:

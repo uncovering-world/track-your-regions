@@ -12,6 +12,7 @@ statements:
   construction: {until: "2015"}
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Tor_Marancia
+  stood: {from: "2015", source: "https://it.wikipedia.org/wiki/Tor_Marancia"}
 kinds:
   public-art: {type: street-art}
 sources:

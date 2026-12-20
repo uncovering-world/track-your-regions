@@ -20,6 +20,7 @@ statements:
   picture: "Santa cecilia in trastevere, esterno 02.jpg"
   outline: {osm: way/86250354}
   dedicated_to: [Q80513]
+  stood: {from: "02XX?", source: "https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere"}
 kinds:
   places-of-worship: {type: church}
 sources:

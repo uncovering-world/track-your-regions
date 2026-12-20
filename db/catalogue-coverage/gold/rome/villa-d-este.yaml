@@ -18,6 +18,7 @@ statements:
   outline: {osm: way/977031435}
   use: {value: state museum, source: https://en.wikipedia.org/wiki/Villa_d%27Este, note: "the state's since 1918, which restored it in the 1920s and opened it to the public (Italian page)"}
   website: https://villae.cultura.gov.it/
+  stood: {from: "1572-09", source: "https://it.wikipedia.org/wiki/Villa_d%27Este_(Tivoli)"}
 kinds:
   world-heritage:
     type: cultural

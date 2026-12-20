@@ -16,6 +16,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Chiostro_del_Bramante
   picture: "Santa maria della pace, chiostro del bramante 01.JPG"
+  stood: {from: "1504", source: "https://en.wikipedia.org/wiki/Chiostro_del_Bramante"}
 kinds:
   architecture: {}
 sources:

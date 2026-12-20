@@ -15,6 +15,7 @@ statements:
   outline: {osm: relation/9909127}
   website: https://museicapitolini.org/
   address: Piazza del Campidoglio 1, Rome
+  stood: true
 kinds:
   art-museums: {}
   archaeology: {type: museum}

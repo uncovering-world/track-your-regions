@@ -15,6 +15,7 @@ statements:
     - {value: Giacomo della Porta, role: architect}
   access: open
   website: https://www.basilicasantamariamaggiore.va/it/basilica/storia-e-arte/cappelle/sforza.html
+  stood: {from: "15XX", source: "https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_Maggiore"}
 kinds:
   places-of-worship: {type: chapel}
 sources:

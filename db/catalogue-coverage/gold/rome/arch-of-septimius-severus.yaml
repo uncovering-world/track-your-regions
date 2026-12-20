@@ -16,6 +16,7 @@ statements:
   commemorates: [Q11893060]
   depicts: [Q11893060]
   visible: something
+  stood: {from: "0203", source: "https://en.wikipedia.org/wiki/Roman_Forum"}
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: arch}

@@ -20,6 +20,7 @@ statements:
   picture: "Tempietto di San Pietro in Montorio.jpg"
   outline: {osm: way/204936887}
   commemorates: [Q99702104]
+  stood: {from: "15XX", source: "https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio"}
 kinds:
   places-of-worship: {type: chapel}
 sources:

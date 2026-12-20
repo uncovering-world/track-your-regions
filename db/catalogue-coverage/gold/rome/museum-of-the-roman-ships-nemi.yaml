@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Museo_delle_navi_romane_di_Nemi
   picture: "2007-08-31 Nemi museo navi romane - ingresso BW.jpg"
   address: Via di Diana 13, Nemi
+  stood: {from: "1940", source: "https://it.wikipedia.org/wiki/Vittorio_Ballio_Morpurgo"}
 kinds:
   archaeology: {type: museum}
 sources:

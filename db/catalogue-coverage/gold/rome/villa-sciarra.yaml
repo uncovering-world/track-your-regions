@@ -12,6 +12,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Sciarra_(Rome)
   picture: "VillaSciarra.JPG"
   outline: {osm: way/35884332}
+  stood: {from: "16XX", source: "https://it.wikipedia.org/wiki/Villa_Sciarra_(Roma)"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

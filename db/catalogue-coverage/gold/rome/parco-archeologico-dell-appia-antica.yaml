@@ -10,6 +10,7 @@ statements:
   access: open
   website: https://www.parcoarcheologicoappiaantica.it/
   visible: something
+  stood: true
 kinds:
   archaeology: {type: site}
 sources:

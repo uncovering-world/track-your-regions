@@ -16,6 +16,7 @@ statements:
   picture: "Good shepherd 01 small.jpg"
   visible: something
   website: https://catacombepriscilla.com/
+  stood: {from: "04XX", source: "https://it.wikipedia.org/wiki/Catacombe_di_Priscilla"}
 kinds:
   archaeology: {type: site}
 sources:

@@ -17,6 +17,7 @@ statements:
   dedicated_to: [Q33923]
   construction: {until: "1500", source: https://en.wikipedia.org/wiki/San_Pietro_in_Montorio, note: "rebuilt with Ferdinand and Isabella's funds on the site of a 9th-century church and consecrated by Alexander VI in 1500; the start of the works is not given"}
   website: https://www.sanpietroinmontorio.it/home.html
+  stood: {from: "08XX", source: "https://en.wikipedia.org/wiki/San_Pietro_in_Montorio", note: "the 9th-century church on whose site the present one was rebuilt"}
 kinds:
   places-of-worship: {type: church}
 sources:

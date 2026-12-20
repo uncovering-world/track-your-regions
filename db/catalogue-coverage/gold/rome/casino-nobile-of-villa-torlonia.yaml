@@ -22,6 +22,7 @@ statements:
   website: https://www.museivillatorlonia.it/it/casino_nobile/il_casino_nobile
   address: Via Nomentana 70, Rome
   use: {value: residence of Benito Mussolini, from: "1925", until: "1943", source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia}
+  stood: {from: "1806", source: "https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia"}
 kinds:
   historic-houses: {}
 sources:

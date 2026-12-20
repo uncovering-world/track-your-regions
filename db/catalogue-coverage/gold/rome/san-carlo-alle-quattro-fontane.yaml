@@ -17,6 +17,7 @@ statements:
   outline: {osm: way/201374573}
   dedicated_to: [Q216946]
   website: https://www.sancarlino.es/
+  stood: {from: "1641", source: "https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane"}
 kinds:
   places-of-worship: {type: church}
 sources:

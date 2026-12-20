@@ -15,6 +15,7 @@ statements:
   outline: {osm: relation/8748353}
   website: https://www.maxxi.art/
   address: Via Guido Reni 4A, Rome
+  stood: {from: "2010", source: "https://en.wikipedia.org/wiki/MAXXI"}
 kinds:
   art-museums: {}
   architecture: {}

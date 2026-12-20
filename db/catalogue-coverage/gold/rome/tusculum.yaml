@@ -16,6 +16,7 @@ statements:
   outline: {osm: way/229696611}
   website: https://www.tuscolo.org/
   visible: something
+  stood: true
 kinds:
   archaeology: {type: site}
 sources:

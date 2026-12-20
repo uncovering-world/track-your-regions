@@ -19,6 +19,7 @@ statements:
   website: https://www.villadimassenzio.it/
   address: Via Appia Antica 153, 00179 Rome
   visible: something
+  stood: {from: "0312", source: "https://en.wikipedia.org/wiki/Circus_of_Maxentius"}
 kinds:
   archaeology: {type: site}
 sources:

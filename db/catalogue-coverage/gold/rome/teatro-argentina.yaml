@@ -17,6 +17,7 @@ statements:
   outline: {osm: way/125831637}
   website: https://www.teatrodiroma.net/la-fondazione/teatro-argentina/
   address: Largo di Torre Argentina, Rome
+  stood: {from: "1732-01-31", source: "https://en.wikipedia.org/wiki/Teatro_Argentina"}
 kinds:
   entertainment-venues: {}
 sources:

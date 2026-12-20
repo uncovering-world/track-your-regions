@@ -16,6 +16,7 @@ statements:
   picture: "Ingressostorico cinecitta.jpg"
   outline: {osm: way/55449942}
   website: https://cinecitta.com/
+  stood: {from: "1937-04-28", source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà"}
 kinds:
   theme-parks: {}
 sources:

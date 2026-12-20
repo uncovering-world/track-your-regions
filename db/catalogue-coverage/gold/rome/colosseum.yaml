@@ -17,6 +17,7 @@ statements:
   outline: {osm: relation/1834818}
   visible: something
   website: https://colosseo.it/en/area/the-colosseum/
+  stood: {from: "0080", source: "https://en.wikipedia.org/wiki/Colosseum"}
 kinds:
   archaeology: {type: site}
 sources:

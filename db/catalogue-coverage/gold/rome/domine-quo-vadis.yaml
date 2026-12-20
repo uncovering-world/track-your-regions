@@ -14,6 +14,7 @@ statements:
   picture: "Domine quo vadis (Santa Maria in Palmis) - esterno.jpg"
   outline: {osm: way/50773070}
   dedicated_to: [Q33923]
+  stood: {from: "08XX", source: "https://en.wikipedia.org/wiki/Santa_Maria_in_Palmis", note: "a sanctuary has stood here since the 9th century"}
 kinds:
   places-of-worship: {type: church}
 sources:

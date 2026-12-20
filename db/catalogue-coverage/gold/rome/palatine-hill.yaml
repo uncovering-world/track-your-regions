@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palatine_Hill
   picture: "Palatine Hill from across the Circus Maximus April 2019.jpg"
   visible: something
+  stood: true
 kinds:
   archaeology: {type: site}
 sources:

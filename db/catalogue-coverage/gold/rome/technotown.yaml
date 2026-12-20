@@ -11,6 +11,7 @@ statements:
   access: open
   website: {value: https://www.technotown.it/, source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia}
   location: {value: {lat: 41.913105, lon: 12.511029}, source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia, note: "Turismo Roma's point"}
+  stood: true
 kinds:
   science-and-nature-museums: {}
 sources:

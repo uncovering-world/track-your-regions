@@ -16,6 +16,7 @@ statements:
   picture: {rule: "A photograph of the café's rooms or its sign on Via dei Condotti", note: "Wikidata's picture is a 19th-century painting of the café's interior, not a photograph"}
   address: Via dei Condotti 86, Rome
   website: https://anticocaffegreco.eu/
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

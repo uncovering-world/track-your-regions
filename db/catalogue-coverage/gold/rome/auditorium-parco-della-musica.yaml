@@ -17,6 +17,7 @@ statements:
   outline: {osm: way/1466703738}
   address: Viale Pietro de Coubertin 30, Rome
   website: https://www.auditorium.com/
+  stood: {from: "2002-12-21", source: "https://en.wikipedia.org/wiki/Parco_della_Musica"}
 kinds:
   entertainment-venues: {}
   architecture: {}

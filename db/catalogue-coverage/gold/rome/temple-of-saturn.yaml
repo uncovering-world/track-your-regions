@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Saturn
   picture: "Tempio di Saturno.jpg"
   visible: something
+  stood: {from: "-0497?", source: "https://en.wikipedia.org/wiki/Temple_of_Saturn"}
 kinds:
   archaeology: {type: site}
   places-of-worship: {type: temple}

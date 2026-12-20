@@ -18,6 +18,7 @@ statements:
   picture: "Sistina-interno.jpg"
   dedicated_to: [Q162691, Q345]
   website: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html
+  stood: {from: "1480", source: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html"}
 kinds:
   places-of-worship: {type: chapel}
   art-museums: {}

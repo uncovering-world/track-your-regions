@@ -15,6 +15,7 @@ statements:
   visible: something
   construction: {until: "026X~", source: https://en.wikipedia.org/wiki/Monte_Testaccio, note: "built up as ordered terraces of broken amphorae, from a start no page settles: the Augustan period by the Italian page, possibly the 1st century BC by the English page, while the dated deposits found run from about 140 to 250 (144 to 251 by the Italian page); the dumping 'seems to have ceased after about the 260s', a decade"}
   access: {value: restricted, source: https://turismoroma.it/it/node/1052, note: "entered only by booking through 060608: groups with their own guide, at most 30 a visit, and single visitors on the Sovrintendenza's calendar of visits; the entrance is at Via Nicola Zabaglia 24"}
+  stood: {from: "026X~", source: "https://en.wikipedia.org/wiki/Monte_Testaccio"}
 kinds:
   archaeology: {type: site}
 sources:

@@ -14,6 +14,7 @@ statements:
   picture: "Tomb of Annia regilla2.JPG"
   outline: {osm: relation/2990870}
   website: https://www.caffarella.it/
+  stood: true
 kinds:
   parks-and-gardens: {type: park}
 sources:

@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Case_romane_del_Celio
   picture: "Celio - Clivo di Scauro - la casa romana ingresso 1765.JPG"
   visible: something
+  stood: {from: "0111", source: "https://it.wikipedia.org/wiki/Case_romane_del_Celio"}
 kinds:
   archaeology: {type: site}
 sources:

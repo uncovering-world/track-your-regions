@@ -21,6 +21,7 @@ statements:
     - {value: Rome stock exchange, from: "1831", until: "1874", source: https://it.wikipedia.org/wiki/Tempio_di_Adriano}
     - {value: papal customs house (Dogana di Terra), from: "1695", until: "1831", source: https://it.wikipedia.org/wiki/Tempio_di_Adriano}
   visible: something
+  stood: {from: "0145", source: "https://en.wikipedia.org/wiki/Temple_of_Hadrian"}
 kinds:
   archaeology: {type: site}
   places-of-worship: {type: temple}

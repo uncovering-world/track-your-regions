@@ -20,6 +20,7 @@ statements:
   outline: {osm: relation/326080}
   dedicated_to: [Q42887]
   visible: something
+  stood: {from: "03XX", source: "https://en.wikipedia.org/wiki/San_Clemente,_Rome", note: "the 4th-century basilica beneath the present one"}
 kinds:
   places-of-worship: {type: church}
   archaeology: {type: site}

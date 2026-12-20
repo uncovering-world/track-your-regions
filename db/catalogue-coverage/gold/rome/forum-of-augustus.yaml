@@ -16,6 +16,7 @@ statements:
   outline: {osm: relation/1899638}
   visible: something
   construction: {from: "-0042", until: "-0002", source: https://en.wikipedia.org/wiki/Forum_of_Augustus, note: "Octavian vowed the temple of Mars Ultor at Philippi in 42 BC; the forum and its temple were inaugurated, incomplete, in 2 BC"}
+  stood: {from: "-0002", source: "https://en.wikipedia.org/wiki/Forum_of_Augustus"}
 kinds:
   archaeology: {type: site}
 sources:

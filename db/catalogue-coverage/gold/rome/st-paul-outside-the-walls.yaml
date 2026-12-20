@@ -25,6 +25,9 @@ statements:
   outline: {osm: way/23370510}
   dedicated_to: [Q9200]
   website: https://www.vatican.va/various/basiliche/san_paolo/index_en.html
+  stood: 
+    - {from: "0324-11-18", until: "1823-07-15", reason: destroyed, source: "https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls"}
+    - {from: "1854", source: "https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls"}
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -18,6 +18,7 @@ statements:
   outline: {osm: relation/2985897}
   use: {value: public park, from: "1965", source: https://it.wikipedia.org/wiki/Villa_Doria_Pamphilj, note: "the western part opened to the public in 1965 and the rest on 22 May 1971"}
   website: https://www.villadoriapamphilj.it/
+  stood: {from: "164X", source: "https://en.wikipedia.org/wiki/Villa_Doria_Pamphili"}
 kinds:
   parks-and-gardens: {type: park}
 sources:

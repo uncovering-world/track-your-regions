@@ -20,6 +20,7 @@ statements:
   website: https://www.museodellemuraroma.it/
   address: Via di Porta San Sebastiano 18, Rome
   maker: {value: Luigi Moretti, role: architect, source: https://it.wikipedia.org/wiki/Museo_delle_mura, note: "the architect of the interior works of 1939-1943; Aurelian and Honorius, who had the gate built and rebuilt, are patrons"}
+  stood: {from: "0275~", source: "https://en.wikipedia.org/wiki/Porta_San_Sebastiano"}
 kinds:
   history-museums: {}
   city-gates-and-walls: {}

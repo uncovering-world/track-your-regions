@@ -22,6 +22,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma)
   picture: "Palais Sforza Cesarini.JPG"
   outline: {osm: way/337962936}
+  stood: {from: "15XX", source: "https://it.wikipedia.org/wiki/Palazzo_Sforza-Cesarini_(Genzano_di_Roma)"}
 kinds:
   palaces-and-residences: {}
 sources:

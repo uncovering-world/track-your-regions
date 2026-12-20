@@ -15,6 +15,7 @@ statements:
   outline: {osm: relation/11558912}
   website: https://www.parcoappiaantica.it/
   visible: something
+  stood: true
 kinds:
   parks-and-gardens: {type: park}
   archaeology: {type: site}

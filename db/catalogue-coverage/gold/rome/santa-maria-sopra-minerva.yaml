@@ -22,6 +22,7 @@ statements:
   outline: {osm: way/25400176}
   dedicated_to: [Q345]
   website: https://www.santamariasopraminerva.it/
+  stood: {from: "1453", source: "https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva"}
 kinds:
   places-of-worship: {type: church}
 sources:
