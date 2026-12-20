@@ -41,6 +41,8 @@ import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql } from '../../d
 import { referenceCarriersSql } from '../../db/componentItemSites.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 import type { ItemEvidence, ReferenceCarrier } from '../../services/sync/componentItemEvidence.js';
+import { componentKey } from '../../services/sync/componentItemNumbered.js';
+import { listRef, parseWhcRef } from '../../services/sync/unescoWikidata.js';
 
 interface CandidateRow {
   recordId: number;
@@ -71,14 +73,19 @@ interface CandidateRow {
  * is never forced into a yes or a no.
  */
 const CRITERIA: Record<Judgement, string> = {
-  same: 'The item is this component: the same fort, fortress, tower, church, estate or stretch, whatever language or '
-    + 'word order its name uses, the one place a traveller would stand at for this component',
+  same: 'The item is this component: the same fort, fortress, tower, church, estate, reserve or stretch under any of '
+    + 'its names (the list\'s, another name it goes by, or one in another language, spelling or word order), the one '
+    + 'place a traveller would stand at for this component',
   part_of: 'The item is a part inside this component: one of its gates, towers, buildings or rooms, a find spot '
-    + 'inside it, or one section of the stretch the component is',
+    + 'inside it, one section of the stretch the component is, or a later building standing inside the component\'s '
+    + 'ground, as a cathedral inside a Roman fortress or a palace inside the historic centre the component is',
   contains: 'The item is a wider place that holds this component: the fort where the component is one of its gates, '
-    + 'the town or Roman city it stands in, a protected area around it, or the World Heritage site as a whole',
-  other: 'The item is another place: a neighbouring monument, the town, river or parish it is named after without '
-    + 'holding it, a church or museum near it, or a record of finds rather than a place',
+    + 'the town or Roman city it stands in, a protected area wider than it, or the World Heritage site as a whole; '
+    + 'or a later building standing on or over the component\'s remains, as a church built on a Roman watchtower or '
+    + 'an abbey over a fortress\'s remains',
+  other: 'The item is another place, beside the component and not on or in its ground: a neighbouring monument, the '
+    + 'town, river or parish it is named after without holding it, a church or museum near it, or a record of finds '
+    + 'rather than a place',
   unsure: 'The facts given do not decide it: they are too thin, or they contradict each other',
 };
 
@@ -87,11 +94,32 @@ const CRITERIA: Record<Judgement, string> = {
  * modern place, a dash and what the component is, often in the country's
  * language — the words a fort, a fortress, a tower, a settlement or a small
  * fort go by along the Roman frontier are the ones a candidate's label uses.
+ * What makes a name the component's own (#3179): the list adds another name in
+ * brackets (Cro de Granville's "cro de Rouffignac", Rouffignac Cave) or the place
+ * along a longer work after a bar (Berg en Dal-aqueduct | Kerstendal), and a
+ * beech-forest component is the reserve of its name; without it, Jev read each as
+ * another place.
  */
 const NAMING = 'A component is listed as the modern place, a dash, and what it is, in the country\'s language '
   + '(Kastell: fort; Legionslager: legionary fortress; Wachtturm: watchtower; Vicus: civilian settlement; Burgus: '
-  + 'small fort; Kleinkastell: fortlet), so an item naming the same thing at the same place in another order or '
-  + 'language is this component.';
+  + 'small fort; Kleinkastell: fortlet), and its name may add in brackets or after a bar another name it goes by, '
+  + 'its commune, or the place along a longer work it lies at. An item naming the same thing at the component\'s '
+  + 'point, in another order, language or spelling or by one of those other names, is this component, and so is '
+  + 'the protected area of its name where the component is a reserve or a forest.';
+
+/**
+ * What a later building at the component is, for Jev (#3179): a cathedral inside Regensburg's
+ * legionary fortress, the church built on St. Johann im Mauerthale's watchtower, the
+ * Niedermünster over the fortress's remains and the ducal palace inside the Dijon centre that
+ * the climat is were each read as another place, sure of it, at 16 to 82 m.
+ */
+const GROUND = 'A later building can stand on the component\'s ground. A legionary fortress or a town\'s historic '
+  + 'centre reaches some 250 m from its point, a fort some 100 m, a small fort or a watchtower some 20 m. A church, '
+  + 'abbey or palace within that reach stands on or in the component and is no other place: a part of it where the '
+  + 'component is the larger, as a cathedral inside a fortress, and a wider place holding it where the building is, as '
+  + 'a church built on a watchtower. The reach tells a building on the component from one beside it, and nothing '
+  + 'more: an item that is the component itself often stands farther, its coordinate put elsewhere on the monument '
+  + 'or on the village.';
 
 const BASIS_WORDS: Record<CandidateRow['basis'], string> = {
   part_of: 'because the item says it is part of this World Heritage site, which is strong evidence; such an item\'s '
@@ -112,11 +140,30 @@ const quoted = (values: readonly string[]) => values.map(value => `"${value}"`).
 const namedIn = ([language, label]: readonly [string, string]) => `"${label}" (${language})`;
 
 /**
+ * A World Heritage reference the item carries, as Jev reads it beside the component's own
+ * `reference` (#3179): where it is the site's number under another of its inscriptions, it
+ * says so. An extension renumbers a site's parts, so Cro de Granville (`85bis-012`) is
+ * Rouffignac Cave carrying `85-012`, and the beech forest of Lumi i Gashit
+ * (`1133quinquies-012`) the reserve carrying `1133ter-016`: read bare, either number looked
+ * like another component's. A reference with no part number names the site as a whole, which
+ * the criteria call a wider place, and stands as it is with any other.
+ */
+function referenceWords(value: string, reference: string | null): string {
+  const own = reference ? parseWhcRef(listRef(reference)) : null;
+  const carried = parseWhcRef(value);
+  if (!own || !carried?.part || carried.site !== own.site || carried.variant === own.variant) return value;
+  return componentKey(value, false) === componentKey(reference!, true)
+    ? `${value} (this component's number under another inscription of the site)`
+    : `${value} (a number of this site under another of its inscriptions, whose parts an extension renumbers)`;
+}
+
+/**
  * What the item states of itself, for Jev (#1944): a description and its classes tell a
  * watchtower from the fort it watched, and what it says it is part of tells a gate from
- * its fort or a part from the whole site. Nothing where the item states nothing.
+ * its fort or a part from the whole site. Its World Heritage references are read beside
+ * the component's `reference` (`referenceWords`). Nothing where the item states nothing.
  */
-export function evidenceWords(evidence: ItemEvidence | null): string {
+export function evidenceWords(evidence: ItemEvidence | null, reference: string | null = null): string {
   if (!evidence) return '';
   const said = [
     evidence.description ? `it is described as "${evidence.description}"` : null,
@@ -125,7 +172,9 @@ export function evidenceWords(evidence: ItemEvidence | null): string {
     evidence.partOf.length ? `it says it is part of ${quoted(evidence.partOf)}` : null,
     evidence.designations.length ? `its heritage designations are ${quoted(evidence.designations)}` : null,
     evidence.locatedIn.length ? `it is in ${quoted(evidence.locatedIn)}` : null,
-    evidence.references.length ? `it carries the World Heritage references ${evidence.references.join(', ')}` : null,
+    evidence.references.length
+      ? `it carries the World Heritage references ${evidence.references.map(ref => referenceWords(ref, reference)).join(', ')}`
+      : null,
   ].filter((words): words is string => words !== null);
   return said.length ? `What Wikidata states of the item: ${said.join('; ')}. ` : '';
 }
@@ -165,7 +214,7 @@ export function questionFor(candidate: CandidateRow): JevChoiceAsked {
       + `World Heritage site is at ${at(candidate.lat, candidate.lon)}. The Wikidata item "${candidate.label}" `
       + `(${candidate.item}) was found ${BASIS_WORDS[candidate.basis]}; it ${distance} (its coordinate: `
       + `${at(candidate.itemLat, candidate.itemLon)}) and its name is ${Math.round(candidate.similarity * 100)} % like the `
-      + `component's. ${evidenceWords(candidate.evidence)}${carrierWords(candidate.pointRef, candidate.carriers, candidate.evidence)}${NAMING} Is the item this component itself, a part inside it, a wider `
+      + `component's. ${evidenceWords(candidate.evidence, candidate.pointRef)}${carrierWords(candidate.pointRef, candidate.carriers, candidate.evidence)}${NAMING} ${GROUND} Is the item this component itself, a part inside it, a wider `
       + 'place that holds it, or another place; or do these facts not decide it?',
     criteria: CRITERIA,
   };
@@ -301,8 +350,8 @@ export async function suggestComponentItems(
 
 /**
  * The most questions one *Find component items* pass asks Jev (#1408): about
- * 500,000 input tokens at the 507 a question measured on 2026-12-17, two cents
- * at $0.042 a million. The pass asks about every candidate that no curator
+ * a million input tokens at the 1,046 a question of version 6 measured on
+ * 2026-12-20 (#3179), four cents at $0.042 a million. The pass asks about every candidate that no curator
  * has opened since it was found, so their readings are on hand to measure and
  * to answer by.
  */

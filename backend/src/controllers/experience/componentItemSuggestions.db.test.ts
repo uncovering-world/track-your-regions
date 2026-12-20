@@ -28,6 +28,7 @@ import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
 import { readOpenCandidates, suggestComponentItems } from './componentItemSuggestionController.js';
+import { askedSql, COMPONENT_ITEM_QUESTION_VERSION } from './componentItemSuggestions.js';
 
 const mockedAsk = askJevChoices as unknown as ReturnType<typeof vi.fn>;
 
@@ -182,6 +183,34 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
     // Read already: neither a second pass nor the card asks again, and the pass says the answers were kept (#3138).
     expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 0, kept: 3 });
     expect((await ask()).suggestions).toHaveLength(3);
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks the pass again about every candidate whose reading answered the previous wording of the question (#3179)', async () => {
+    // Each candidate read under the question as it stands, save its version: the readings a pass
+    // kept before the question was worded anew.
+    await pool.query(
+      `INSERT INTO experience_component_item_suggestions
+              (record_id, wikidata_item, asked, judgement, confidence, probabilities, model, input_tokens)
+       SELECT p.record_id, p.wikidata_item, jsonb_set(${askedSql('p')}, '{question}', to_jsonb($2::int)),
+              'other', 0.95, '{}', 'jev-1.16.0', 300
+         FROM experience_component_item_proposals p WHERE p.id = ANY($1::int[])`,
+      [[proposals.fort, proposals.tower, proposals.buciumi], COMPONENT_ITEM_QUESTION_VERSION - 1],
+    );
+
+    const read = await readOpenCandidates(SITE, { isCancelled: () => false });
+
+    expect(read).toEqual({ read: 3, sites: 1, left: 0, kept: 0 });
+    expect(Object.keys(mockedAsk.mock.calls[0][1])).toEqual([FORT(), TOWER(), BUCIUMI()]);
+    const versions = await pool.query<{ question: number; judgement: string }>(
+      `SELECT (s.asked->>'question')::int AS question, s.judgement FROM experience_component_item_suggestions s
+         JOIN source_records rec ON rec.id = s.record_id WHERE rec.whole_id = $1 ORDER BY s.id`, [SITE],
+    );
+    // The old readings stay as the calls they were; the new ones answer the question as it stands.
+    expect(versions.rows.map(row => row.question)).toEqual([
+      ...Array(3).fill(COMPONENT_ITEM_QUESTION_VERSION - 1), ...Array(3).fill(COMPONENT_ITEM_QUESTION_VERSION),
+    ]);
+    expect((await ask()).suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.93 });
     expect(mockedAsk).toHaveBeenCalledTimes(1);
   });
 
