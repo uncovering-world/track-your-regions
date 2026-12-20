@@ -9,6 +9,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome > Tivoli, source: judgement, note: "the town of Tivoli, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: tivoli, source: judgement, note: "in the town of Tivoli"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Gregoriana
+  picture: "Detail from the Villa Gregoriana, 2015-05-19-4.jpg"
 kinds:
   parks-and-gardens: {type: park}
 sources:

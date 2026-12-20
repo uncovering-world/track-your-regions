@@ -8,6 +8,8 @@ statements:
   held_at: {value: museum-of-the-ara-pacis, from: "2006", source: https://en.wikipedia.org/wiki/Ara_Pacis}
   found_at_item: Q54863408
   iconic: true
+  wikipedia_url: https://en.wikipedia.org/wiki/Ara_Pacis
+  picture: "Ara Pacis (SW).jpg"
 kinds:
   notable-works: {}
 sources:

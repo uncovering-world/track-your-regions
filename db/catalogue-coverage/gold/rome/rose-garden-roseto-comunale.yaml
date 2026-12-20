@@ -17,6 +17,8 @@ statements:
     - {value: "open:10/11~", source: https://www.turismoroma.it/it/eventi/roseto-comunale-apertura-autunnale-2026}
   season_rule: {value: "Open for the spring flowering, traditionally from 21 April, the birthday of Rome, to mid-June, and for a short autumn flowering opening; the city announces the dates each year", source: https://www.turismoroma.it/it/eventi/apertura-primaverile-del-roseto-comunale-di-roma-0}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Rome_Rose_Garden
+  picture: "Roseto-di-roma-capitale---sito-di--il-cimitero-ebraico--dal-1645-fino-al-1934 9005796993 o 31.jpg"
 kinds:
   parks-and-gardens: {type: garden}
 sources:

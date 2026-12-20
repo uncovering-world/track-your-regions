@@ -11,6 +11,8 @@ statements:
   construction: {from: "1642", until: "1660"}
   maker: {value: Francesco Borromini, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Ivo_alla_Sapienza
+  picture: "Sant'Ivo alla Sapienza -Rome.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Domitilla"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Domitilla
+  picture: "Arcosolium (catacombe di Domitilla ).jpg"
 kinds:
   archaeology: {type: site}
 sources:

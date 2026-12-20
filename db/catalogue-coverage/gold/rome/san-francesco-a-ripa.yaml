@@ -13,6 +13,8 @@ statements:
     - {value: Onorio Longhi, role: architect}
     - {value: Mattia de Rossi, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa
+  picture: "San Francesco a Ripa - esterno.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

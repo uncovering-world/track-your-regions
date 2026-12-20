@@ -6,6 +6,8 @@ statements:
   name: St Peter's Baldachin
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: st-peter-s-basilica, from: "1634", source: https://en.wikipedia.org/wiki/St._Peter%27s_Baldachin}
+  wikipedia_url: https://en.wikipedia.org/wiki/St._Peter%27s_Baldachin
+  picture: "Basílica de San Pedro, Ciudad del Vaticano, 2022-09-17, DD 37-39 HDR.jpg"
 kinds:
   notable-works: {}
 sources:

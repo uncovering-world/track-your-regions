@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Basilica_di_Santo_Stefano_Rotondo_al_Celio, note: "\"sorge a Roma sul Celio\"; the subject is the hill, whichever rione claims the church"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio
+  picture: "RomaSStefanoRotIngresso.JPG"
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "in the Tiber between the rione Sant'Angelo and Trastevere, both inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Tiber_Island
+  picture: {rule: "A photograph of the island with its bridges and the Fatebenefratelli hospital or San Bartolomeo", note: "Wikidata's picture is the river bank with the island small in the distance"}
 kinds:
   natural-landmarks: {}
 sources:

@@ -6,6 +6,8 @@ statements:
   name: Tomb of Pope Alexander VII
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: st-peter-s-basilica, from: "1678", source: https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII}
+  wikipedia_url: https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII
+  picture: "0 Monument funéraire du pape Alexandre VII - St-Pierre - Vatican (1).jpg"
 kinds:
   notable-works: {}
 sources:

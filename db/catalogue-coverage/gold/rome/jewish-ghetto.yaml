@@ -11,6 +11,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "in the rione Sant'Angelo (en.wikipedia Roman Ghetto), inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   use: {value: Jewish ghetto, from: "1555", until: "1870", source: https://en.wikipedia.org/wiki/Roman_Ghetto}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Roman_Ghetto
+  picture: {rule: "A photograph of the quarter's streets, such as Via del Portico d'Ottavia", note: "Wikidata's picture is a 19th-century painting of the old ghetto"}
 kinds:
   neighbourhoods: {}
 sources:

@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: jewish-ghetto, source: https://it.wikipedia.org/wiki/Sant%27Angelo_(rione_di_Roma)}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Jewish_Museum_of_Rome
+  picture: "Great Synagogue of Rome.jpg"
 kinds:
   history-museums: {}
 sources:

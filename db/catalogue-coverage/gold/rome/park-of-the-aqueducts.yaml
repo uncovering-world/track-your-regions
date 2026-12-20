@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: appia-antica-regional-park, source: https://it.wikipedia.org/wiki/Parco_degli_Acquedotti, note: "a city park of about 240 ha that is part of the Appia Antica regional park"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Parco_degli_Acquedotti
+  picture: "The park of the aqueducts.jpg"
 kinds:
   parks-and-gardens: {type: park}
   archaeology: {type: site}

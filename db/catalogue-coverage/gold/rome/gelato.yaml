@@ -6,6 +6,8 @@ statements:
   name: Gelato
   shape: none
   placed_in: {value: Italy, source: https://en.wikipedia.org/wiki/Gelato, note: "the page: a type of ice cream of Italian origin; nothing makes it Rome's"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gelato
+  picture: "CafeMia.jpg"
 kinds:
   regional-food: {}
 sources:

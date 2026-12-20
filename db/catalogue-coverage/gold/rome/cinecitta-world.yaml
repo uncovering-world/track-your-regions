@@ -9,6 +9,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   use: {value: film and television theme park, from: "2014-07-24", source: "https://it.wikipedia.org/wiki/Cinecittà_World"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Cinecitt%C3%A0_World
+  picture: "Altair cinecitta world.jpg"
 kinds:
   theme-parks: {}
 sources:

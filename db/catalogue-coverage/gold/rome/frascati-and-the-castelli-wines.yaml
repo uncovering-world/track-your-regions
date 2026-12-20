@@ -7,6 +7,7 @@ statements:
   alias: [Frascati DOC, Frascati Superiore DOCG, Cannellino di Frascati]
   shape: none
   placed_in: {value: Italy > Lazio > Rome > Frascati, source: https://en.wikipedia.org/wiki/Frascati_DOC, note: "the town of Frascati, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree; the wine takes its name from the town, and its DOC area lies in the Castelli Romani, north of Lake Albano"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Frascati_DOC
 kinds:
   regional-drinks: {}
 sources:

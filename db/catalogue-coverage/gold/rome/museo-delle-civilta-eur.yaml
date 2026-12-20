@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: eur, source: judgement, note: "in the EUR quarter, in the Palazzo delle Scienze and its neighbours"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Museo_delle_Civilt%C3%A0
+  picture: {rule: "A photograph of the museum's buildings on Piazza Guglielmo Marconi", note: "Wikidata's picture is an aerial view of EUR in which the museum cannot be told"}
 kinds:
   history-museums: {}
 sources:

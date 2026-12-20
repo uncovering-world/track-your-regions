@@ -9,6 +9,8 @@ statements:
     - {value: capitoline-museums, from: "1816", source: https://en.wikipedia.org/wiki/Dying_Gaul}
     - {value: world/louvre, from: "1798-07", until: "1815-10", source: https://en.wikipedia.org/wiki/Dying_Gaul}
     - {value: capitoline-museums, from: "1734", until: "1797", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
+  wikipedia_url: https://en.wikipedia.org/wiki/Dying_Gaul
+  picture: "0 Galata Morente - Musei Capitolini (1).jpg"
 kinds:
   notable-works: {}
 sources:

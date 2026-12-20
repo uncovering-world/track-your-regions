@@ -15,6 +15,8 @@ statements:
     - {value: Carlo Fontana, role: architect}
   use: {value: Museo del Barocco Romano, source: https://en.wikipedia.org/wiki/Palazzo_Chigi_of_Ariccia}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Chigi_of_Ariccia
+  picture: "Palais Chigi d'Ariccia.JPG"
 kinds:
   palaces-and-residences: {}
 sources:

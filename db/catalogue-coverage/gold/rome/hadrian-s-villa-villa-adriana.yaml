@@ -11,6 +11,8 @@ statements:
   within: {value: tivoli, source: https://it.wikipedia.org/wiki/Tivoli, note: "one of the two World Heritage properties wholly inside the comune's territory"}
   construction: {from: "0118~", source: https://en.wikipedia.org/wiki/Hadrian%27s_Villa, note: "begun at the end of 118 or the beginning of 119; building went on into the late 130s"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Hadrian%27s_Villa
+  picture: "Villa adriana.jpg"
 kinds:
   world-heritage:
     type: cultural

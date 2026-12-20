@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.75194, lon: 12.73083}
   placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a group of comuni of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Roman_Castles
+  picture: {rule: "A view of the Alban Hills' towns or their crater lakes", note: "Wikidata's picture is a satellite image of Lake Albano, no traveller's view"}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Castles
   - https://it.wikipedia.org/wiki/Castelli_Romani

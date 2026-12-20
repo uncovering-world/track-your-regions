@@ -18,6 +18,8 @@ statements:
     - {value: Antonio Raggi, role: artist}
     - {value: Francesco Baratta, role: artist}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi
+  picture: "Obelisco Fontana dei Fiumi Piazza Navona Roma.jpg"
 kinds:
   public-art: {type: fountain}
 sources:

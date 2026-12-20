@@ -11,6 +11,8 @@ statements:
   part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the sanctuary stands on such a property (https://en.wikipedia.org/wiki/Scala_Sancta)"}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Scala_Sancta
+  picture: "Scala Santa (Rome) 01.jpg"
 kinds:
   places-of-worship: {type: shrine}
 sources:

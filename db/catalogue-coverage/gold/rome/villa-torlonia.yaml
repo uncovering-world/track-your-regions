@@ -8,6 +8,8 @@ statements:
   location: {lat: 41.91574, lon: 12.51128}
   placed_in: Italy > Lazio > Rome
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Torlonia,_Rome
+  picture: "Roma, Villa Torlonia.jpg"
 kinds:
   parks-and-gardens: {type: park}
 sources:

@@ -11,6 +11,8 @@ statements:
   part_of: {value: trajan-s-forum, role: component, source: https://en.wikipedia.org/wiki/Trajan%27s_Column}
   construction: {until: "0113-05-12"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Column
+  picture: "Trajan column (Rome) September 2015-2.jpg"
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: column}

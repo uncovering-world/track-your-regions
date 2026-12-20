@@ -11,6 +11,8 @@ statements:
   within: {value: nemi, source: judgement, note: "in the town of Nemi"}
   maker: {value: Vittorio Ballio Morpurgo, role: architect}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Museo_delle_navi_romane_di_Nemi
+  picture: "2007-08-31 Nemi museo navi romane - ingresso BW.jpg"
 kinds:
   archaeology: {type: museum}
 sources:

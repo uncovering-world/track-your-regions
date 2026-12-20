@@ -12,6 +12,8 @@ statements:
   construction: {from: "1506", until: "1510"}
   maker: {value: Baldassare Peruzzi, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Farnesina
+  picture: "Βίλα Φαρνεζίνα 2025-10-12 6129.jpg"
 kinds:
   art-museums: {}
 sources:

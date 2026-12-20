@@ -23,6 +23,8 @@ statements:
   access:
     - {value: open, from: "2016-10-21", until: "2026-07-05", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo, note: "the palace as a museum"}
     - {value: restricted, from: "2014-03", until: "2016-10-21", source: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo, note: "the Barberini Gardens opened to paid visitors on escorted tours, in the mornings every day but Sunday"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo
+  picture: "Pontifical Palace (Castel Gandolfo).jpg"
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

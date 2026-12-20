@@ -9,6 +9,7 @@ statements:
   placed_in:
     - {value: Italy > Lazio > Rome > Cerveteri, source: judgement, note: "the Banditaccia, north-west of Cerveteri in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
     - {value: Italy > Lazio > Viterbo > Tarquinia, source: judgement, note: "the Monterozzi, at Tarquinia in the province of Viterbo; the path's levels are the annotator's reading of the region tree"}
+  picture: "Cerveteri, necropoli della banditaccia, via sepolcrale principale, 02.jpg"
 kinds:
   world-heritage:
     type: cultural

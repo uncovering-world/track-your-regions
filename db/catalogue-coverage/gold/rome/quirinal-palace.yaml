@@ -30,6 +30,8 @@ statements:
     - {value: residence of the President of the Italian Republic, from: "1946", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale}
     - {value: royal palace of the Kings of Italy, from: "1870", until: "1946", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale}
     - {value: papal residence, from: "1583", until: "1870", source: https://it.wikipedia.org/wiki/Palazzo_del_Quirinale}
+  wikipedia_url: https://en.wikipedia.org/wiki/Quirinal_Palace
+  picture: "Quirinale palazzo e obelisco con dioscuri Roma.jpg"
 kinds:
   palaces-and-residences: {}
 sources:

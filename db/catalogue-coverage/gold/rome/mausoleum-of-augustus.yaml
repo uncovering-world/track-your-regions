@@ -12,6 +12,8 @@ statements:
   construction: {from: "-0028", source: https://it.wikipedia.org/wiki/Mausoleo_di_Augusto, note: "begun by Augustus in 28 BC on his return from Alexandria"}
   closure: {from: "2022-06-06", source: https://turismoroma.it/it/luoghi/mausoleo-di-augusto}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Mausoleum_of_Augustus
+  picture: "Photographs of the Mausoleum of Augustus 14 (cropped).jpg"
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

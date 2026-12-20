@@ -25,6 +25,8 @@ statements:
     - {value: Bartolomeo Pincellotti, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the Pleasantness of Gardens, on the upper front (1735)"}
     - {value: Paolo Benaglia, role: artist, source: https://it.wikipedia.org/wiki/Fontana_di_Trevi, note: "the two Fames holding up Clement XII's arms"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Trevi_Fountain
+  picture: "Trevi Fountain - Roma cropped.jpg"
 kinds:
   public-art: {type: fountain}
 sources:

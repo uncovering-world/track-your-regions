@@ -12,6 +12,8 @@ statements:
     - {value: trastevere, source: https://en.wikipedia.org/wiki/Trastevere, note: "the rione's page lists Palazzo Corsini, whose former garden the botanical garden is, and the Acqua Paola fountain above it among its sights; the rione runs from the Tiber to the Janiculum walls"}
     - {value: janiculum-hill, source: https://en.wikipedia.org/wiki/Orto_Botanico_dell%27Universit%C3%A0_di_Roma_%22La_Sapienza%22, note: "sited on the slopes of the Janiculum"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Orto_Botanico_dell%27Universit%C3%A0_di_Roma_%22La_Sapienza%22
+  picture: "Orto botanico - ingresso 2704.JPG"
 kinds:
   parks-and-gardens: {type: botanical-garden}
 sources:

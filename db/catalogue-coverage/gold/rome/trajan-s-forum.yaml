@@ -10,6 +10,8 @@ statements:
   part_of: {value: imperial-fora, role: component, source: https://en.wikipedia.org/wiki/Imperial_fora}
   within: {value: monti, source: https://it.wikipedia.org/wiki/Foro_di_Traiano, note: "the page files it under Roma R. I Monti, and OpenStreetMap's rione Monti holds its point"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Forum
+  picture: "IT-Rom-kaiserforen.jpg"
 kinds:
   archaeology: {type: site}
 sources:

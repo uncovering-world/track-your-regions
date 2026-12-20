@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the historic centre is made of the 22 rioni, all inside the Aurelian and Janiculum walls save Borgo and Prati; Monti is the 1st"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Monti_(rione_of_Rome)
+  picture: "Monti - via Panisperna 1040339.JPG"
 kinds:
   neighbourhoods: {}
 sources:

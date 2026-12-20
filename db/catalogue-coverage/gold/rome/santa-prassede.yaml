@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede, note: "\"nei pressi della basilica di Santa Maria Maggiore, nel rione Monti\""}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Santa_Prassede
+  picture: "Basilica di Santa Prassede - esterno.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

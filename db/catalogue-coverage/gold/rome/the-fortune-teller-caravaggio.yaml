@@ -7,6 +7,8 @@ statements:
   alias: [Buona ventura]
   maker: {value: Caravaggio, role: artist}
   held_at: {value: capitoline-museums, source: https://it.wikipedia.org/wiki/Buona_ventura_(Caravaggio_Roma)}
+  wikipedia_url: https://it.wikipedia.org/wiki/Buona_ventura_(Caravaggio_Roma)
+  picture: "The Fortune Teller-Caravaggio (Rome).jpg"
 kinds:
   notable-works: {}
 sources:

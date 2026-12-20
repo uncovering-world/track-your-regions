@@ -12,6 +12,8 @@ statements:
   construction: {from: "1627", until: "1629"}
   maker: {value: Pietro Bernini, role: artist}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Fontana_della_Barcaccia
+  picture: "Barcaccia e scalinata.jpg"
 kinds:
   public-art: {type: fountain}
 sources:

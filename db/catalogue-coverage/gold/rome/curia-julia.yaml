@@ -9,6 +9,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Curia_Julia
+  picture: {rule: "A photograph of the Curia's brick front in the Roman Forum", note: "Wikidata's picture is a 3D model of the senate house, not the building"}
 kinds:
   archaeology: {type: site}
 sources:

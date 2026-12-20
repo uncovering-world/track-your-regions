@@ -12,6 +12,8 @@ statements:
   construction: {from: "1932", until: "1932"}
   maker: {value: Raffaele De Vico, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Orange_Garden,_Rome
+  picture: "Ripa - giardino degli aranci 01.JPG"
 kinds:
   viewpoints: {}
   parks-and-gardens: {type: garden}

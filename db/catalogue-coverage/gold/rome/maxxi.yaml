@@ -11,6 +11,7 @@ statements:
   construction: {until: "2010"}
   maker: {value: Zaha Hadid, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/MAXXI
 kinds:
   art-museums: {}
   architecture: {}

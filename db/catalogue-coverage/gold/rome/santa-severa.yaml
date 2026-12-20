@@ -8,6 +8,8 @@ statements:
   location: {lat: 42.02528, lon: 11.94833}
   placed_in: {value: Italy > Lazio > Rome > Santa Marinella, source: judgement, note: "the only frazione of the comune of Santa Marinella, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Santa_Severa
+  picture: "Santa Severa - Castello.jpg"
 kinds:
   towns-and-villages: {}
   beaches-and-swimming: {}

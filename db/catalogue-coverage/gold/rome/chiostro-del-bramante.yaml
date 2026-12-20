@@ -14,6 +14,8 @@ statements:
   address: Via Arco della Pace 5, Roma
   website: https://www.chiostrodelbramante.it/
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Chiostro_del_Bramante
+  picture: "Santa maria della pace, chiostro del bramante 01.JPG"
 kinds:
   architecture: {}
 sources:

@@ -10,6 +10,7 @@ statements:
   placed_in: {value: Italy > Lazio > Rome > Frascati, source: judgement, note: "the town of Frascati, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
   within: {value: frascati, source: judgement, note: "in the town of Frascati"}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Museo_Tuscolano
 kinds:
   archaeology: {type: museum}
 sources:

@@ -7,6 +7,8 @@ statements:
   alias: [Bust of Medusa]
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: capitoline-museums, from: "1731", source: https://en.wikipedia.org/wiki/Medusa_(Bernini)}
+  wikipedia_url: https://en.wikipedia.org/wiki/Medusa_(Bernini)
+  picture: "Medusa head attributed to Gianlorenzo Bernini (Roma).jpg"
 kinds:
   notable-works: {}
 sources:

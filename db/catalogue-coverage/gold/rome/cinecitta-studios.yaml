@@ -12,6 +12,8 @@ statements:
   maker: {value: Gino Peressutti, role: architect, source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà"}
   use: {value: film and television studios, from: "1937-04-28", source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà"}
   access: {value: restricted, source: judgement, note: "working studios; the public sees them through the permanent exhibition Cinecittà si Mostra and the museum on the lot, not by walking in"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Cinecitt%C3%A0
+  picture: "Ingressostorico cinecitta.jpg"
 kinds:
   theme-parks: {}
 sources:

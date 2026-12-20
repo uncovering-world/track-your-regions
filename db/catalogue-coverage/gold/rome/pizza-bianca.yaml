@@ -7,6 +7,7 @@ statements:
   alias: [Pizza bianca romana]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Pizza_bianca, note: "the page: a flatbread originating in Rome"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Pizza_bianca
 kinds:
   regional-food: {}
 sources:

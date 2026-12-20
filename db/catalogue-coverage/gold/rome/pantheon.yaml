@@ -15,6 +15,8 @@ statements:
     - {value: church, from: "0609-05-13", source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
     - {value: temple, until: "0609-05-13", source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Pantheon,_Rome
+  picture: "Pantheon (Rome) - Right side and front.jpg"
 kinds:
   places-of-worship: {type: church}
   archaeology: {type: site}

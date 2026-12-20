@@ -6,6 +6,8 @@ statements:
   name: Gnocchi alla romana
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Gnocchi_alla_romana, note: "the page: a typical dish of Roman cuisine"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gnocchi_alla_romana
+  picture: "Gnocchi alla romana.jpeg"
 kinds:
   regional-food: {}
 sources:

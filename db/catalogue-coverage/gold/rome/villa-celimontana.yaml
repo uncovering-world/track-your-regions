@@ -11,6 +11,8 @@ statements:
   within: {value: caelian-hill-celio, source: https://en.wikipedia.org/wiki/Villa_Celimontana, note: "on the summit of the Caelian Hill, in the rione Celio"}
   maker: {value: Giacomo Del Duca, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Celimontana
+  picture: "Villa Celimontana (Rome) - Entrance in Via della Navicella.jpg"
 kinds:
   parks-and-gardens: {type: park}
 sources:

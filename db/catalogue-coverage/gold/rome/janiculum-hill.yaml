@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.89167, lon: 12.46111}
   placed_in: Italy > Lazio > Rome
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Janiculum
+  picture: {rule: "A photograph of the view over Rome from the Janiculum, or of the hill's Garibaldi square", note: "Wikidata's picture is low ruins in a garden, neither the hill nor its view"}
 kinds:
   viewpoints: {}
 sources:

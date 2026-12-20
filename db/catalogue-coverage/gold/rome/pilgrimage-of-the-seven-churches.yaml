@@ -9,6 +9,8 @@ statements:
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
   maker: {value: Philip Neri, role: creator}
   season_rule: {value: "Traditionally walked on the Wednesday of Holy Week", source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
+  wikipedia_url: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome
+  picture: {value: "Seven Churches of Rome - Giacomo Lauro - 1599.jpg", note: "Lauro's print shows the seven basilicas and the pilgrims' roads between them in one view, which is what a route is; a photograph of one basilica shows a single stop. A painting is refused elsewhere because it stands in for a place a photograph can show"}
 kinds:
   day-trips-and-itineraries: {}
 sources:

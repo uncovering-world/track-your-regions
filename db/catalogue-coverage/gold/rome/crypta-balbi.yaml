@@ -9,6 +9,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: museo-nazionale-romano, role: member, source: https://it.wikipedia.org/wiki/Crypta_Balbi}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  wikipedia_url: https://it.wikipedia.org/wiki/Crypta_Balbi
+  picture: "Pigna-s Angelo - via delle Botteghe oscure - crypta Balbi 00738.JPG"
 kinds:
   archaeology: {type: museum}
 sources:

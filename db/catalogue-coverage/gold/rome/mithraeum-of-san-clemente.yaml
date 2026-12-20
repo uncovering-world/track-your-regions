@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: basilica-of-san-clemente, role: feature, source: https://www.basilicasanclemente.com/}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente
+  picture: "San Clemente Mithraeum.jpg"
 kinds:
   archaeology: {type: site}
 sources:

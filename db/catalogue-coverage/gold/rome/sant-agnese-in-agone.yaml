@@ -14,6 +14,8 @@ statements:
     - {value: Carlo Rainaldi, role: architect}
     - {value: Francesco Borromini, role: architect}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone
+  picture: "Sant'Agnese in Agone (Rome) esterno.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

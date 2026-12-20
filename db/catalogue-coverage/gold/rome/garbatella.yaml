@@ -10,6 +10,8 @@ statements:
   within: {value: ostiense, source: https://it.wikipedia.org/wiki/Garbatella, note: "the zona urbanistica 11C, inside the quartiere Q. X Ostiense"}
   construction: {from: "1920-02-18"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Garbatella
+  picture: "Garbatella piazza.jpg"
 kinds:
   neighbourhoods: {}
 sources:

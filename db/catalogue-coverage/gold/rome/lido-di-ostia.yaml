@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.73324, lon: 12.27894}
   placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a seaside frazione of the comune of Rome, in its Municipio X; the path's levels are the annotator's reading of the region tree"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Ostia_(Rome)
+  picture: {rule: "A photograph of Ostia's beach or seafront", note: "Wikidata's picture is a town hall building, not the beach the survey names"}
 kinds:
   beaches-and-swimming: {}
 sources:

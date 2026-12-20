@@ -11,6 +11,7 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   use: {value: café, from: "1938", source: https://fr.wikipedia.org/wiki/Caff%C3%A8_Sant%27Eustachio}
   access: open
+  picture: "Caffè Sant'Eustachio.JPG"
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

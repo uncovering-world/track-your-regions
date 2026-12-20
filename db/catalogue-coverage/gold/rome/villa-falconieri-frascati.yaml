@@ -13,6 +13,8 @@ statements:
     - {value: Francesco Borromini, role: architect}
     - {value: Antonio da Sangallo the Younger, role: architect, source: https://it.wikipedia.org/wiki/Villa_Falconieri, note: "the pages name him among the villa's architects without saying what he built"}
   use: {value: Accademia Vivarium Novum, from: "2016", source: https://it.wikipedia.org/wiki/Villa_Falconieri}
+  wikipedia_url: https://en.wikipedia.org/wiki/Villa_Falconieri
+  picture: "Falconieri front.jpg"
 kinds:
   architecture: {}
 sources:

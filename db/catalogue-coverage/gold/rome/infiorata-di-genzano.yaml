@@ -11,6 +11,7 @@ statements:
   season: {value: "held:05/06~", source: https://service.exibart.com/wp-content/uploads/formidable/7/COMUNICATO_STAMPA_OPEN_CALL_INFIORATA_2026.docx, note: "held at Corpus Domini, a moveable feast whose Sunday falls between 24 May and 27 June; the 2026 edition was held 12-15 June"}
   season_rule: {value: "Held at the feast of Corpus Domini: the carpet is laid on the Saturday night and Sunday, and the children break it up on the Monday evening", source: https://it.wikipedia.org/wiki/Infiorata_di_Genzano}
   occurrence: {from: "2026-06-12", until: "2026-06-15", source: https://service.exibart.com/wp-content/uploads/formidable/7/COMUNICATO_STAMPA_OPEN_CALL_INFIORATA_2026.docx, note: "the municipality's press release for the 248th edition"}
+  wikipedia_url: https://it.wikipedia.org/wiki/Infiorata_di_Genzano
 kinds:
   festivals-and-events: {}
 sources:

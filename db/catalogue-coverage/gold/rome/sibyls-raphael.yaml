@@ -7,6 +7,8 @@ statements:
   alias: [Sibyls receiving instruction from Angels, Sibille e angeli]
   maker: {value: Raphael, role: artist}
   held_at: {value: santa-maria-della-pace, from: "1514", source: https://en.wikipedia.org/wiki/Sibyls_(Raphael)}
+  wikipedia_url: https://en.wikipedia.org/wiki/Sibyls_(Raphael)
+  picture: "Raphael Sibyls and Prophets frescos s Maria della Pace 03.jpg"
 kinds:
   notable-works: {}
 sources:

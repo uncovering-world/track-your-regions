@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.92278, lon: 12.51861}
   placed_in: Italy > Lazio > Rome
   part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Sant'Agnese"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Saint_Agnes
+  picture: "CatacombeSAflm.jpg"
 kinds:
   archaeology: {type: site}
 sources:

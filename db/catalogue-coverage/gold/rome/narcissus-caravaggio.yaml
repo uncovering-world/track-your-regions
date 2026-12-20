@@ -6,6 +6,8 @@ statements:
   name: Narcissus
   alias: [Narciso]
   held_at: {value: palazzo-barberini, source: https://en.wikipedia.org/wiki/Narcissus_(Caravaggio)}
+  wikipedia_url: https://en.wikipedia.org/wiki/Narcissus_(Caravaggio)
+  picture: "Caravaggio - Narciso (1597-1599).jpg"
 kinds:
   notable-works: {}
 sources:

@@ -17,6 +17,8 @@ statements:
     - {value: Antonio Della Bitta, role: artist}
     - {value: Gregorio Zappalà, role: artist}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Fountain_of_Neptune,_Rome
+  picture: "Fontana del Nettuno 3.jpg"
 kinds:
   public-art: {type: fountain}
 sources:

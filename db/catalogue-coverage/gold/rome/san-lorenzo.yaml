@@ -9,6 +9,7 @@ statements:
   location: {lat: 41.8971, lon: 12.51575}
   placed_in: Italy > Lazio > Rome
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Lorenzo_(Rome)
 kinds:
   neighbourhoods: {}
 sources:

@@ -11,6 +11,8 @@ statements:
   part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
   construction: {until: "0081~"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Arch_of_Titus
+  picture: "Arch Titus, Forum Romanum, Rome, Italy.jpg"
 kinds:
   archaeology: {type: site}
   monuments-and-memorials: {type: arch}

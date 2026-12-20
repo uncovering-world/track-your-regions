@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   construction: {until: "2015"}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Tor_Marancia
 kinds:
   public-art: {type: street-art}
 sources:

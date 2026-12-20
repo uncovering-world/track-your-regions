@@ -12,6 +12,8 @@ statements:
   construction: {from: "1626-08-02", until: "1650"}
   maker: {value: Orazio Grassi, role: architect, source: "https://en.wikipedia.org/wiki/Sant%27Ignazio,_Rome"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Ignazio,_Rome
+  picture: "Church of Sant'Ignazio di Loyola.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

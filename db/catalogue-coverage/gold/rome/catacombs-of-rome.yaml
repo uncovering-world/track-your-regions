@@ -7,6 +7,8 @@ statements:
   alias: [Catacombe di Roma]
   shape: none
   placed_in: Italy > Lazio > Rome
+  wikipedia_url: https://en.wikipedia.org/wiki/Catacombs_of_Rome
+  picture: {rule: "A photograph of a gallery or painted chamber of one of Rome's catacombs", note: "Wikidata's picture is a dark painting of a visit, not a photograph"}
 kinds:
   archaeology: {type: site}
 sources:

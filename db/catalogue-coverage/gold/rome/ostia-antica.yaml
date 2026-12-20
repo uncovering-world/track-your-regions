@@ -9,6 +9,8 @@ statements:
   location: {lat: 41.75583, lon: 12.29167}
   placed_in: Italy > Lazio > Rome
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Ostia_Antica
+  picture: "Frigidarium Terme del Foro Ostia Antica 2006-09-08.jpg"
 kinds:
   archaeology: {type: site}
 sources:

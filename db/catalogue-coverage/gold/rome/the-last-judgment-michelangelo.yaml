@@ -7,6 +7,8 @@ statements:
   maker: {value: Michelangelo, role: artist}
   held_at: {value: sistine-chapel, from: "1541", source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html}
   iconic: true
+  wikipedia_url: https://en.wikipedia.org/wiki/The_Last_Judgment_(Michelangelo)
+  picture: "Altarraum mit Jüngstem Gericht.jpg"
 kinds:
   notable-works: {}
 sources:

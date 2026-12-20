@@ -9,6 +9,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: appia-antica-regional-park, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica, note: "at the sixth mile of the Via Appia Antica, inside the 16 km of the road and its surroundings that the park holds"}
   construction: {until: "-0030~", source: https://en.wikipedia.org/wiki/Casal_Rotondo, note: "built about 30 BC"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Casal_Rotondo
+  picture: "Appia antica 2-7-05 046.jpg"
 kinds:
   archaeology: {type: site}
 sources:

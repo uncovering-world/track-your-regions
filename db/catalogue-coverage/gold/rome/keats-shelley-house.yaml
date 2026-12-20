@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Keats%E2%80%93Shelley_Memorial_House
+  picture: "Keats-Shelley House.jpg"
 kinds:
   famous-peoples-places: {}
   history-museums: {}

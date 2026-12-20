@@ -21,6 +21,8 @@ statements:
     - {value: residence of Francis II of the Two Sicilies, from: "1860", until: "1863", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma)}
     - {value: embassy of the Two Sicilies to the Holy See, until: "", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma), note: "after the palace passed to the Bourbons of Naples in 1731, on dates the page does not give"}
     - {value: palace of the Farnese, until: "1731", source: https://it.wikipedia.org/wiki/Palazzo_Farnese_(Roma), note: "built for Cardinal Alessandro Farnese; it passed to the Bourbons of Naples on the death of the last duke, Antonio Farnese, in 1731"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Farnese
+  picture: "Palais Farnese.jpg"
 kinds:
   palaces-and-residences: {}
 sources:

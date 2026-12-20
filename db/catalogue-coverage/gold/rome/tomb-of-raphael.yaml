@@ -5,6 +5,7 @@ ids: {wikidata: Q124048981}
 statements:
   name: Tomb of Raphael
   held_at: {value: pantheon, source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
+  picture: "Rome Pantheon 2020 P07 Raphael's grave.jpg"
 kinds:
   notable-works: {}
 sources:

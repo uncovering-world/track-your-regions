@@ -17,6 +17,8 @@ statements:
     - {value: seat of the Chamber of Deputies, from: "1918", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
     - {value: seat of the Chamber of Deputies, from: "1871-11", until: "1900", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
     - {value: papal law courts, from: "1696", until: "", source: https://it.wikipedia.org/wiki/Palazzo_Montecitorio}
+  wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Montecitorio
+  picture: "Palazzo Montecitorio - esterno.jpg"
 kinds:
   palaces-and-residences: {}
 sources:

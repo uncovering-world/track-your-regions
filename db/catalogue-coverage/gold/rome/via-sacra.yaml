@@ -8,6 +8,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Via_Sacra
+  picture: {rule: "A photograph of the ancient paving of the Via Sacra in the Roman Forum", note: "Wikidata's picture is a street sign, not the road"}
 kinds:
   archaeology: {type: site}
 sources:

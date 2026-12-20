@@ -13,6 +13,7 @@ statements:
     - {value: castel-sant-angelo, from: "1847-12", until: "1904", source: https://en.wikipedia.org/wiki/Janiculum, note: "the cannon of Castel Sant'Angelo gave the bell towers the signal to ring at noon from December 1847"}
   access: open
   season_rule: {value: "Fires once every day at noon, towards the Tiber, as a time signal", source: https://en.wikipedia.org/wiki/Janiculum}
+  picture: "Mezzogiorno di fuoco (12495822304).png"
 kinds:
   on-site-activities: {}
 sources:

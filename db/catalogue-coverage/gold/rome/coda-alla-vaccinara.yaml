@@ -7,6 +7,8 @@ statements:
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Coda_alla_vaccinara}
   part_of: {value: quinto-quarto-offal-dishes, role: member, source: https://en.wikipedia.org/wiki/Coda_alla_vaccinara, note: "the page: the tail is considered offal, nicknamed in Rome the quinto quarto"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Coda_alla_vaccinara
+  picture: "Coda alla vaccinara-01.jpg"
 kinds:
   regional-food: {}
 sources:

@@ -10,6 +10,8 @@ statements:
   placed_in: Vatican City
   part_of: {value: st-peter-s-basilica, role: feature, source: https://www.basilicasanpietro.va/it/products/la-necropoli}
   access: restricted
+  wikipedia_url: https://en.wikipedia.org/wiki/Vatican_Necropolis
+  picture: "Vatican Necropolis 01.jpg"
 kinds:
   archaeology: {type: site}
 sources:

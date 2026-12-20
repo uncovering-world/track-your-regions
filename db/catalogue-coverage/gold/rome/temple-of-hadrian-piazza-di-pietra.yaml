@@ -11,6 +11,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {until: "0145", source: https://en.wikipedia.org/wiki/Temple_of_Hadrian, note: "dedicated by Antoninus Pius in 145"}
   access: {value: open, source: judgement, note: "its eleven columns and cella wall stand as the front of a building on the open Piazza di Pietra"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Hadrian
+  picture: "Tempio di Adriano - esterno.jpg"
 kinds:
   archaeology: {type: site}
 sources:

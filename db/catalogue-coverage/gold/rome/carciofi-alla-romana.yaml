@@ -7,6 +7,8 @@ statements:
   alias: [Roman-style artichokes]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, months: "02/04~", source: https://en.wikipedia.org/wiki/Carciofi_alla_romana, note: "prepared in springtime in every Roman household and restaurant, with Romanesco artichokes harvested between February and April"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Carciofi_alla_romana
+  picture: "Carciofo alla romana.jpg"
 kinds:
   regional-food: {}
 sources:

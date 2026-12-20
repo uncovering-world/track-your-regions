@@ -9,6 +9,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Caesar
+  picture: {rule: "A photograph of the temple's remains in the Roman Forum, the altar under its shelter", note: "Wikidata's picture is a 3D reconstruction, not the remains"}
 kinds:
   archaeology: {type: site}
 sources:

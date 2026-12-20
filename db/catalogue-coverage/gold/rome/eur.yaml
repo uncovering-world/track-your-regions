@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   maker: {value: Marcello Piacentini, role: designer}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/EUR,_Rome
+  picture: "EUR Piazza Guglielmo Marconi.jpg"
 kinds:
   neighbourhoods: {}
 sources:

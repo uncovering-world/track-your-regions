@@ -11,6 +11,8 @@ statements:
   within: {value: eur, source: https://it.wikipedia.org/wiki/Parco_Centrale_del_Lago}
   maker: {value: Raffaele De Vico, role: designer}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Parco_Centrale_del_Lago
+  picture: "Roma EUR Laghetto vista dal basso.jpg"
 kinds:
   parks-and-gardens: {type: park}
 sources:

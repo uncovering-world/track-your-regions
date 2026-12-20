@@ -7,6 +7,8 @@ statements:
   alias: [Cicoria di catalogna, Cicoria asparago]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Puntarelle, note: "the shoots are the ingredient of the Roman salad of the same name; the Italian page on Roman cuisine lists them among its greens"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Puntarelle
+  picture: "Puntarelle.gif"
 kinds:
   regional-food: {}
 sources:

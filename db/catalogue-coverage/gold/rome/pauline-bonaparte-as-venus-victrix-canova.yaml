@@ -7,6 +7,8 @@ statements:
   alias: [Venus Victrix, Paolina Borghese]
   maker: {value: Antonio Canova, role: artist}
   held_at: {value: galleria-borghese, from: "1838~", source: https://en.wikipedia.org/wiki/Venus_Victrix_(Canova)}
+  wikipedia_url: https://en.wikipedia.org/wiki/Venus_Victrix_(Canova)
+  picture: "Paolina Borghese (Canova).jpg"
 kinds:
   notable-works: {}
 sources:

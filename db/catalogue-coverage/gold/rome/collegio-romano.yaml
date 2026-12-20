@@ -15,6 +15,8 @@ statements:
     - {value: Ministry of Culture, source: https://it.wikipedia.org/wiki/Collegio_Romano, note: "the east wing; the west wing holds the Liceo Ennio Quirino Visconti"}
     - {value: Liceo classico Ennio Quirino Visconti, from: "1871", source: https://it.wikipedia.org/wiki/Liceo_classico_Ennio_Quirino_Visconti, note: "the west wing; \"Venne istituito nel 1871 ... nella sede dell'antico Collegio Romano\""}
     - {value: barracks of the Bersaglieri, from: "1870-09-20", until: "", source: https://it.wikipedia.org/wiki/Collegio_Romano, note: "\"il collegio fu adibito a caserma dei bersaglieri\" on the capture of Rome; it became the liceo after, on a date the page does not give"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Roman_College
+  picture: "Palazzo del Collegio romano in Rome (2).jpg"
 kinds:
   historic-colleges: {}
 sources:

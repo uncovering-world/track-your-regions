@@ -7,6 +7,8 @@ statements:
   alias: [Arrabbiata, Sugo all'arrabbiata]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Arrabbiata_sauce, note: "the page: the sauce originates from the city of Rome"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Arrabbiata_sauce
+  picture: "Penne Arrabbiata.jpg"
 kinds:
   regional-food: {}
 sources:

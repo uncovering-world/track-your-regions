@@ -14,6 +14,8 @@ statements:
     - {value: venue for weddings and events, source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi, note: "\"viene spesso usato per ricevimenti, celebrare matrimoni e per altri eventi privati e culturali\"; since when is not stated"}
     - {value: seat of the Orsini and then the Odescalchi, from: "1485", until: "", source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi, note: "\"centro amministrativo e di rappresentanza\" of the families who owned it, the Odescalchi from 1696; when it stopped being their seat is not stated"}
   access: {value: open, from: "1952", source: https://it.wikipedia.org/wiki/Castello_Orsini-Odescalchi}
+  wikipedia_url: https://en.wikipedia.org/wiki/Castello_Orsini-Odescalchi
+  picture: "Castel Orsini-Odescalchi (Bracciano).jpg"
 kinds:
   castles-and-fortresses: {}
   palaces-and-residences: {}

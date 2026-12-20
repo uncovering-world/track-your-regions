@@ -12,6 +12,8 @@ statements:
   construction: {from: "1099~", until: "1120~"}
   access: open
   website: https://www.basilicasanclemente.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Clemente,_Rome
+  picture: "Basilica di San Clemente al Laterano - esterno.jpg"
 kinds:
   places-of-worship: {type: church}
   archaeology: {type: site}

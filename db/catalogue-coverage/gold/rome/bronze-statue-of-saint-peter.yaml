@@ -6,6 +6,8 @@ statements:
   name: Bronze statue of Saint Peter
   maker: {value: Arnolfo di Cambio, role: artist}
   held_at: {value: st-peter-s-basilica, source: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica}
+  wikipedia_url: https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro
+  picture: "Rome basilica st peter 011c.jpg"
 kinds:
   notable-works: {}
 sources:

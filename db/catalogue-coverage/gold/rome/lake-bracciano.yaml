@@ -9,6 +9,8 @@ statements:
   location: {lat: 42.12111, lon: 12.23194}
   placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "in the north of the metropolitan city of Rome, its waters shared between the comuni of Bracciano, Anguillara Sabazia and Trevignano Romano; the path's levels are the annotator's reading of the region tree"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Bracciano
+  picture: "Lago di bracciano.jpg"
 kinds:
   natural-landmarks: {}
 sources:

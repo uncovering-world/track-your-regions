@@ -8,6 +8,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   held_at: {value: st-peter-s-basilica, source: https://en.wikipedia.org/wiki/Feast_of_Saints_Peter_and_Paul}
   season: held:06-29/06-29
+  wikipedia_url: https://en.wikipedia.org/wiki/Feast_of_Saints_Peter_and_Paul
+  picture: {rule: "A photograph of the feast in Rome (the Mass in St Peter's, the infiorata or the fireworks at Castel Sant'Angelo)", note: "Wikidata's picture is an ancient carving of the two apostles, not the feast"}
 kinds:
   festivals-and-events: {}
 sources:

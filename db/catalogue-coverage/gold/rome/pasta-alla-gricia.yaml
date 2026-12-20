@@ -7,6 +7,8 @@ statements:
   alias: [Gricia, Amatriciana bianca]
   shape: none
   placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Cucina_romana, note: "listed among the pastas of Roman cuisine; the English page says it originates in Lazio"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Pasta_alla_gricia
+  picture: "Pasta alla Gricia.jpg"
 kinds:
   regional-food: {}
 sources:

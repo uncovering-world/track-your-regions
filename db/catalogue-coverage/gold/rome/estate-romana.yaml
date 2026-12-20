@@ -9,6 +9,7 @@ statements:
   maker: {value: Renato Nicolini, role: creator}
   season: {value: "held:06/10~", source: https://turismoroma.it/it/eventi/estate-romana-2025, note: "the 2025 edition ran from 15 June to 15 October"}
   occurrence: {from: "2025-06-15", until: "2025-10-15", source: https://turismoroma.it/it/eventi/estate-romana-2025}
+  wikipedia_url: https://it.wikipedia.org/wiki/Estate_romana
 kinds:
   festivals-and-events: {}
 sources:

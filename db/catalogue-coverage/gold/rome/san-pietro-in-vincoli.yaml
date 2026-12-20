@@ -10,6 +10,8 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "\"situato nel rione Monti, sul colle Oppio\""}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli
+  picture: "San Pietro in Vincoli - Roma, facciata.jpg"
 kinds:
   places-of-worship: {type: church}
 sources:

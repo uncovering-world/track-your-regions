@@ -11,6 +11,8 @@ statements:
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {until: "-0013", source: https://en.wikipedia.org/wiki/Theatre_of_Marcellus, note: "completed in 13 BC and inaugurated by Augustus in 12 BC"}
   access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Theatre_of_Marcellus
+  picture: "Teatro di Marcello intero.jpg"
 kinds:
   archaeology: {type: site}
 sources:

@@ -11,6 +11,8 @@ statements:
   within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette}
   maker: {value: Giuseppe Jappelli, role: architect}
   access: open
+  wikipedia_url: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette
+  picture: "Casina delle Civette.jpg"
 kinds:
   historic-houses: {}
 sources:
