@@ -107,14 +107,31 @@ machine and finds nothing CI would not. So:
   (`--base <head>`), which CI has already answered for, so its own edits are
   all it runs.
 - **By hand:** a measurement a stack lane lists in `local`, when the change
-  touches a class it names. `perf` lists two, each under its own command:
-  `perf:local`, Lighthouse on the dev stack's real catalogue where CI's lane
-  weighs a fixture, on a change to what the browser loads (`web`, `shared`);
-  and `perf:api`, the latency probe over the hot reads and tiles, which no CI
-  job runs, on a change to what answers them (`backend`, `database`, `tiles`,
-  `shared`). A change to a measurement's own runner (`scripts/perf-local.sh`,
-  `scripts/perf-api.mjs`), which no CI job runs, owes it too. `perf:local`
-  runs the probe as its last step, so the two are never owed side by side.
+  touches what it measures. `perf` lists two, each under its own command:
+  - `perf:local`, Lighthouse on the dev stack's real catalogue where CI's lane
+    weighs a fixture, on a change to what a visitor's browser loads: a module
+    `frontend/src/main.tsx` imports, statically or lazily, short of the screens
+    only a curator or an admin opens (`components/admin/`,
+    `components/curation/`, `components/WorldViewEditor/`), a shared module it
+    imports, or the build's configuration (`index.html`, `vite.config.ts`, the
+    manifest and lockfile, `public/`);
+  - `perf:api`, the latency probe over the hot reads and tiles, which no CI job
+    runs, on a change to what answers them: a module the controllers of the
+    probe's endpoints import, or the middleware the backend's entry puts
+    before every request; what the two route files that declare those
+    endpoints import around each handler (the route machinery, the rate
+    limiters, the query schemas), short of the other controllers they mount;
+    the backend's entry, its manifest and lockfile; or the `database` or
+    `tiles` class.
+
+  The modules are the import closure of each measurement's entries, computed
+  from the source when the gates run (`scripts/import-closure.mjs`, #3224), so a
+  hot handler that starts importing a module owes the measurement for it with
+  no list to update. A change to a sync, an import, a curator's endpoint or an
+  admin screen owes neither. A change to a measurement's own runner
+  (`scripts/perf-local.sh`, `scripts/perf-api.mjs`), which no CI job runs, owes
+  it too. `perf:local` runs the probe as its last step, so the two are never
+  owed side by side.
   Both measure the dev stack, which serves the main checkout, so they are run
   where the branch is what that checkout holds.
 - **On a red CI lane:** that lane alone, reproduced locally.
