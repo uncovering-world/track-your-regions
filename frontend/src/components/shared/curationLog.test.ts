@@ -670,6 +670,47 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
     expect(takeablePair(takenBack, [takenBack])).toBeNull();
   });
 
+  // Saint Basil's Cathedral answered two places by names beside Red Square, then said not to lie within it (#3206).
+  it("offers a curator's two places back once a no to lying within that replaced it is taken back", () => {
+    const pair = { proposalId: 71, otherId: 12204, otherName: "Saint Basil's Cathedral" };
+    const two = { id: 40, action: 'merge_proposal_answered', details: { ...pair, answer: 'two' } };
+    const replaced = { foundBy: 'words', answeredBy: 5, answeredAt: '2026-12-01T10:00:00Z', catalogue: false };
+    const no = {
+      id: 41, action: 'merge_proposal_answered',
+      details: { ...pair, answer: 'two', foundBy: 'within', innerId: 12204, outerId: 12203, replaced },
+    };
+    const noTakenBack = {
+      id: 42, action: 'merge_proposal_taken_back', details: { ...pair, answer: 'two', foundBy: 'within', innerId: 12204, outerId: 12203 },
+    };
+    // The no stands: it is the one to take back.
+    expect(takeablePair(two, [two, no])).toBeNull();
+    expect(takeablePair(no, [two, no])).toBe(71);
+    // Taken back, the no gives the names' answer back, which is then the one to take back.
+    expect(takeablePair(two, [noTakenBack, no, two])).toBe(71);
+    expect(takeablePair(no, [noTakenBack, no, two])).toBeNull();
+    expect(takeablePair(noTakenBack, [noTakenBack, no, two])).toBeNull();
+    // As often as a curator says no and takes it back.
+    const again = { ...no, id: 43 };
+    const againTakenBack = { ...noTakenBack, id: 44 };
+    expect(takeablePair(two, [two, no, noTakenBack, again])).toBeNull();
+    expect(takeablePair(two, [two, no, noTakenBack, again, againTakenBack])).toBe(71);
+    // The given-back answer taken back opens the pair: nothing is left to take back.
+    const twoTakenBack = { id: 45, action: 'merge_proposal_taken_back', details: { ...pair, answer: 'two' } };
+    const all = [two, no, noTakenBack, twoTakenBack];
+    expect(all.map(row => takeablePair(row, all))).toEqual([null, null, null, null]);
+    // A no that replaced nothing, or logged before it named what it replaced, is deleted when taken back.
+    for (const lone of [null, undefined]) {
+      const rows = [two, { ...no, details: { ...no.details, replaced: lone } }, noTakenBack];
+      expect(rows.map(row => takeablePair(row, rows))).toEqual([null, null, null]);
+    }
+  });
+
+  it('offers nothing once an answer is taken back directly', () => {
+    const two = { id: 50, action: 'merge_proposal_answered', details: { proposalId: 72, otherId: 15334, otherName: 'Sassi di Matera', answer: 'two' } };
+    const rows = [two, { id: 51, action: 'merge_proposal_taken_back', details: { ...two.details } }];
+    expect(rows.map(row => takeablePair(row, rows))).toEqual([null, null]);
+  });
+
   it("offers a series answer back until a later act of the place's own question, never a folded place's (#2126)", () => {
     const answered = { id: 20, action: 'series_question_answered', folded_id: null };
     expect(takeableSeriesAnswer(answered, [answered])).toBe(true);
@@ -752,6 +793,20 @@ describe("a near pair the World Heritage list answers two places (ADR-0272)", ()
       .toBe("Barranc de l'Infern Conj. 3, abrigo III (#4809): two places — taken back from the World Heritage list, asked again");
     expect(formatLogDetails(entry('merge_proposal_taken_back', { ...takenBack.details, catalogue: 'elsewhere' })))
       .toBe("Barranc de l'Infern Conj. 3, abrigo III (#4809): two places — taken back, asked again");
+  });
+
+  it("offers the list's answer back, still the list's, once a curator's no to lying within that replaced it is taken back (#3206)", () => {
+    const pair = { proposalId: 961, otherId: 4809, otherName: details.otherName };
+    const replaced = { foundBy: 'similar', answeredBy: null, answeredAt: '2026-12-20T03:50:00Z', catalogue: true };
+    const no = {
+      id: 33, action: 'merge_proposal_answered', details: { ...pair, answer: 'two', foundBy: 'within', innerId: 4808, outerId: 4809, replaced },
+    };
+    const noTakenBack = {
+      id: 34, action: 'merge_proposal_taken_back', details: { ...pair, answer: 'two', foundBy: 'within', innerId: 4808, outerId: 4809 },
+    };
+    const rows = [answered, no, noTakenBack];
+    expect(rows.map(row => takeablePair(row, rows))).toEqual([961, null, null]);
+    expect(catalogueActor(answered)).toBe('The catalogue, from the World Heritage list');
   });
 });
 

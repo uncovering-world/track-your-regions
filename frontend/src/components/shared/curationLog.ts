@@ -1192,12 +1192,26 @@ export function takeableItems(
 }
 
 /**
+ * Whether a pair's answer is one its take-back gives an earlier answer back
+ * for: a curator's no to lying within, whose row names the answer it replaced
+ * (#2125); one that replaced none, or was logged before the row named it, is
+ * deleted.
+ */
+function givesBackWhenTakenBack(answer: { details?: unknown } | undefined): boolean {
+  const replaced = (answer?.details as { replaced?: unknown } | null | undefined)?.replaced;
+  return typeof replaced === 'object' && replaced !== null;
+}
+
+/**
  * The pair a `merge_proposal_answered` row can still take back (#1991), or
- * null: a *part of* or *two places* with no later row for the same pair — a
- * take-back, or another answer, which is then the one to take back; later by
- * the log's id, since two rows can carry one timestamp. *One place* is undone
- * with its merge instead. Whether the take-back may run now is the server's
- * answer, as it is for a merge's undo.
+ * null: a *part of* or *two places* the pair's later rows leave standing, in
+ * the log's order by id, since two rows can carry one timestamp. Another
+ * answer is then the one to take back, and a take-back opens the pair, save
+ * the take-back of a no to lying within that replaced an answer: it gives
+ * that answer back, a curator's or the World Heritage list's, which is then
+ * the one to take back (#3206). *One place* is undone with its merge instead.
+ * Whether the take-back may run now is the server's answer, as it is for a
+ * merge's undo.
  */
 export function takeablePair(
   entry: { id: number; action: string; details?: unknown },
@@ -1207,10 +1221,15 @@ export function takeablePair(
   const details = entry.details as { proposalId?: unknown; answer?: unknown } | null | undefined;
   if (typeof details?.proposalId !== 'number' || (details.answer !== 'part_of' && details.answer !== 'two')) return null;
   const proposalId = details.proposalId;
-  const superseded = log.some(other => other.id > entry.id
-    && (other.action === 'merge_proposal_taken_back' || other.action === 'merge_proposal_answered')
-    && (other.details as { proposalId?: unknown } | null | undefined)?.proposalId === proposalId);
-  return superseded ? null : proposalId;
+  // The pair's answers from this one on, as its later rows leave them, the standing one last.
+  const standing: { id: number; action: string; details?: unknown }[] = [entry];
+  const later = log.filter(row => row.id > entry.id
+    && (row.details as { proposalId?: unknown } | null | undefined)?.proposalId === proposalId);
+  for (const row of later.sort((a, b) => a.id - b.id)) {
+    if (row.action === 'merge_proposal_answered') standing.push(row);
+    else if (row.action === 'merge_proposal_taken_back' && !givesBackWhenTakenBack(standing.pop())) standing.length = 0;
+  }
+  return standing.at(-1) === entry ? proposalId : null;
 }
 
 /**
