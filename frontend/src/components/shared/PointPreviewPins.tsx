@@ -174,7 +174,9 @@ export interface DrawnPoint { latitude: number; longitude: number; colour: strin
  * has loaded and the screen can be measured, each pin stands alone with its
  * label under it.
  */
-export function PinsOnMap({ pins, map, drawnElsewhere = [] }: {
+const AVOID_NONE: readonly { latitude: number; longitude: number }[] = [];
+
+export function PinsOnMap({ pins, map, drawnElsewhere = [], avoid = AVOID_NONE }: {
   pins: ReadonlyArray<MapPin & { colour: string }>;
   map: MapLike | null;
   /**
@@ -183,11 +185,16 @@ export function PinsOnMap({ pins, map, drawnElsewhere = [] }: {
    * it, its label beside the caller's pin (#2273).
    */
   drawnElsewhere?: readonly DrawnPoint[];
+  /**
+   * Points the caller draws with marks of its own that no pin joins: a site's
+   * other places (`SitePlacePins`, #3264). A label avoids them.
+   */
+  avoid?: readonly { latitude: number; longitude: number }[];
 }) {
   const all = [...drawnElsewhere, ...pins];
   const fixed = drawnElsewhere.length;
-  const screen = useScreenPoints(map, all);
-  const groups = screen ? pinGroups(screen.points) : all.map((_, index) => [index]);
+  const screen = useScreenPoints(map, [...all, ...avoid]);
+  const groups = screen ? pinGroups(screen.points.slice(0, all.length)) : all.map((_, index) => [index]);
   const shown = groups.map(group => {
     const at = all[group[0]];
     const named = group.filter(index => index >= fixed).map(index => pins[index - fixed]);
@@ -203,8 +210,13 @@ export function PinsOnMap({ pins, map, drawnElsewhere = [] }: {
     // A caller's pin stands there already; a second would cover it.
     return { at, drawn: group[0] >= fixed, first, label, rest, colours, size: { width, height: LABEL_HEIGHT } };
   });
+  // The avoided points stand last, unlabelled, so a label is placed around them and none is placed for them.
   const sides = screen
-    ? labelSides(groups.map(group => screen.points[group[0]]), shown.map(each => each.size), screen.bounds)
+    ? labelSides(
+      [...groups.map(group => screen.points[group[0]]), ...screen.points.slice(all.length)],
+      [...shown.map(each => each.size), ...avoid.map(() => ({ width: 0, height: 0 }))],
+      screen.bounds,
+    ).slice(0, groups.length)
     : shown.map((): LabelSide => 'bottom');
   return (
     <>

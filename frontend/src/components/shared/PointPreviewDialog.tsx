@@ -69,6 +69,12 @@
  * about the point carries it as the pin's `action` — the sources card's "keep this point" —
  * and the row offers it; the card answers, the dialog only hands the press on.
  *
+ * **A site's other places stand around the pins** (#3264). Where a caller hands in
+ * `sitePlaces` — the near-places card, one of whose places is a component of a serial
+ * site — they are drawn as the component-items map draws them (`SitePlacePins`): grey,
+ * named, never framed, and not among the rows under the map, which a line names instead.
+ * Whether another component stands near Pinnacle Point is read by zooming out.
+ *
  * In `shared/` because the same look is asked for from three places — the review
  * page's cards, the object's own screen and the places list on a map — and the rule
  * for where a place may be corrected is the same on all of them: wherever a curator
@@ -88,6 +94,7 @@ import {
 import { frameGeoJson, type MapLike } from '../../utils/mapUtils';
 import { OutlineCredits, OutlineLayers, useFrameWithOutlines, usePlaceOutlines } from './PointPreviewOutlines';
 import { ARTICLE_PIN_COLOUR, GroundCredit, useArticlePins, useGroundLabels } from './PointPreviewReferences';
+import { SitePlacePins, SitePlacesKey, sitePlacesDrawn, type SitePlace } from './SitePlacePins';
 import { moveLabel, moveView, movedBy, shortWayLongitudeDelta } from '../../utils/moveDescription';
 
 /** The pin readers see today, where the map also draws the one proposed: present, and plainly not the news. */
@@ -211,7 +218,7 @@ function viewOf(
  * is labelled pins, the claims and the articles' points together, so a place
  * and its article on one point are one pin (`PinsOnMap`, #2273).
  */
-function Drawn({ claims, references, move, movedTo, latitude, longitude, map }: {
+function Drawn({ claims, references, move, movedTo, latitude, longitude, map, avoid }: {
   claims: readonly ColouredPin[];
   references: readonly ColouredPin[];
   move: string | null;
@@ -219,6 +226,8 @@ function Drawn({ claims, references, move, movedTo, latitude, longitude, map }: 
   latitude: number;
   longitude: number;
   map: MapLike | null;
+  /** Points a label avoids and no pin joins: the site's other places. */
+  avoid: readonly { latitude: number; longitude: number }[];
 }) {
   if (movedTo && move) {
     return (
@@ -228,11 +237,11 @@ function Drawn({ claims, references, move, movedTo, latitude, longitude, map }: 
         <Marker latitude={movedTo.latitude} longitude={movedTo.longitude} />
         {/* The move's two points in the layout: an article's pin on the proposed point joins it
             rather than covering it, and its label avoids both. */}
-        <PinsOnMap pins={references} map={map} drawnElsewhere={claims} />
+        <PinsOnMap pins={references} map={map} drawnElsewhere={claims} avoid={avoid} />
       </>
     );
   }
-  return <PinsOnMap pins={[...claims, ...references]} map={map} />;
+  return <PinsOnMap pins={[...claims, ...references]} map={map} avoid={avoid} />;
 }
 
 type Ground = 'streets' | 'satellite';
@@ -252,8 +261,11 @@ function BasemapSwitch({ ground, onChange }: { ground: Ground; onChange: (ground
 }
 
 const NO_PLACES: readonly number[] = [];
+const NO_SITE_PLACES: readonly (readonly SitePlace[])[] = [];
 
-export function PointPreviewDialog({ open, onClose, name, latitude, longitude, movedTo, pins, correction, placesOf }: {
+export function PointPreviewDialog({
+  open, onClose, name, latitude, longitude, movedTo, pins, correction, placesOf, sitePlaces = NO_SITE_PLACES,
+}: {
   open: boolean;
   onClose: () => void;
   name: string;
@@ -285,6 +297,13 @@ export function PointPreviewDialog({ open, onClose, name, latitude, longitude, m
    * the dialog opens; a reader's dialog names none and asks nothing.
    */
   placesOf?: readonly number[];
+  /**
+   * The other places of each site the pins' places are components of, one list
+   * a site (#3264): drawn as the component-items map draws them
+   * (`SitePlacePins`), grey and named, under the pins, whose labels avoid them,
+   * and never framed nor listed under the map. Read by the look alone.
+   */
+  sitePlaces?: readonly (readonly SitePlace[])[];
 }) {
   const stored = { lon: longitude, lat: latitude };
   const several = pins && pins.length > 0 && !correction ? pins : null;
@@ -299,6 +318,8 @@ export function PointPreviewDialog({ open, onClose, name, latitude, longitude, m
   const drawn = [...claims, ...references].map((pin, index) => ({ ...pin, ground: grounds[index] }));
   const apart = several ? pinsApart(several) : null;
   const outlines = usePlaceOutlines(places, looking);
+  const around = useMemo(() => sitePlacesDrawn(sitePlaces.flat()), [sitePlaces]);
+  const sitesAround = sitePlaces.filter(places => sitePlacesDrawn(places).length > 0).length;
   const [loadedMap, setLoadedMap] = useState<MapLike | null>(null);
   const [ground, setGround] = useState<Ground>('streets');
   // A closed dialog's map is gone; the next opening loads its own, on the streets.
@@ -362,9 +383,11 @@ export function PointPreviewDialog({ open, onClose, name, latitude, longitude, m
                 }}
               >
                 <OutlineLayers outlines={outlines} />
+                {/* Before the pins, so a pin on a neighbour's point stands over the grey dot. */}
+                <SitePlacePins places={around} />
                 <Drawn
                   claims={claims} references={references} move={move} movedTo={movedTo}
-                  latitude={latitude} longitude={longitude} map={loadedMap}
+                  latitude={latitude} longitude={longitude} map={loadedMap} avoid={around}
                 />
                 {/* Inside the map, so it is offered as soon as the map exists — not after the
                     street tiles load, which may never happen when their server is down — and not
@@ -376,6 +399,13 @@ export function PointPreviewDialog({ open, onClose, name, latitude, longitude, m
             {move && <PinLegend entries={claims} />}
           </Box>
           <OutlineCredits outlines={outlines} />
+          {sitesAround > 0 && (
+            <Typography component="div" variant="body2" sx={{ px: 2.5, pt: 1.5 }}>
+              <SitePlacesKey
+                label={`${sitesAround > 1 ? 'The sites’' : 'The site’s'} other places. Zoom out to see those farther off.`}
+              />
+            </Typography>
+          )}
           <PinLinks pins={drawn} />
           <GroundCredit shown={grounds.some(Boolean)} />
         </DialogContent>

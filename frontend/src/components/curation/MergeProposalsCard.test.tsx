@@ -15,8 +15,17 @@ vi.mock('../../api/curation', () => ({ answerMergeProposals: vi.fn(), suggestMer
 const auth = vi.hoisted(() => ({ isAdmin: false }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => auth }));
 vi.mock('../shared/PointPreviewDialog', () => ({
-  PointPreviewDialog: ({ open, name, pins }: { open: boolean; name: string; pins?: readonly { label: string; own?: boolean; detail?: string }[] }) => (
-    open ? <div data-testid="the-map-dialog" data-name={name} data-pins={pins?.map(pin => [`${pin.label}${pin.own ? ' (this card)' : ''}`, pin.detail].filter(Boolean).join(' — ')).join(' | ')} /> : null
+  PointPreviewDialog: ({ open, name, pins, sitePlaces }: {
+    open: boolean; name: string; pins?: readonly { label: string; own?: boolean; detail?: string }[];
+    sitePlaces?: readonly (readonly { placeId: number; name: string | null; ref: string | null }[])[];
+  }) => (
+    open ? (
+      <div
+        data-testid="the-map-dialog" data-name={name}
+        data-pins={pins?.map(pin => [`${pin.label}${pin.own ? ' (this card)' : ''}`, pin.detail].filter(Boolean).join(' — ')).join(' | ')}
+        data-site-places={sitePlaces?.flat().map(one => one.name ?? one.ref).join(' | ')}
+      />
+    ) : null
   ),
 }));
 
@@ -53,6 +62,7 @@ const DZORDZOR_GROUP: Group = {
   pairs: [pair(61, CHAPEL, MAIN), pair(62, CHAPEL, VILLAGE)],
   spreadM: 21,
   commonRegion: 'West Azarbaijan',
+  wholes: [],
 };
 
 /** The same group with the village a place of its own, no line of the list: all three may be one place. */
@@ -140,6 +150,7 @@ describe('near places asked about as a group (#2829)', () => {
       })],
       spreadM: null,
       commonRegion: null,
+      wholes: [],
     };
     mockedAnswer.mockResolvedValue({ experienceId: FRONTIERS, merged: [], two: 0, partOf: 1, refused: [] });
     renderCard(item(group, { id: FRONTIERS, name: 'Frontiers of the Roman Empire' }));
@@ -174,6 +185,7 @@ describe('near places asked about as a group (#2829)', () => {
       pairs: [pair(1507, 602, 17774, { distanceM: 47 })],
       spreadM: 47,
       commonRegion: 'Western Cape',
+      wholes: [],
     };
     renderCard(item(pinnacle, { id: 602, name: 'Pinnacle Point Site Complex' }));
     const component = screen.getAllByRole('row').find(row => row.textContent?.includes('Pinnacle Point Site Complex'))!;
@@ -194,6 +206,33 @@ describe('near places asked about as a group (#2829)', () => {
     expect(dialog.getAttribute('data-pins')).not.toContain('(this card)');
     expect(dialog.getAttribute('data-pins')?.split(' | ').map(pin => pin.split(' — ')[0]))
       .toEqual(['Dzordzor Chapel', 'The main chapel (Dzordzor)', 'The Baran village (Dzordzor)']);
+  });
+
+  it("hands the map the other components of the site a place is a component of, never the group's own (#3264)", () => {
+    // Proposal 1507 on dev: Pinnacle Point Site Complex is line 1723-002; the site's other lines are
+    // Diepkloof Rock Shelter, 394 km off, and Sibudu Cave, 997 km off.
+    const SITE = { id: 599, name: 'The Emergence of Modern Human Behaviour: The Pleistocene Occupation Sites of South Africa', kinds: ['World Heritage Sites'] };
+    const sitePoint = (placeId: number, name: string, ref: string, latitude: number, longitude: number) => ({
+      placeId, name, ref, latitude, longitude, imageUrl: null, imageCredit: null,
+    });
+    const pinnacle: Group = {
+      places: [
+        place(602, 'Pinnacle Point Site Complex', { partOf: { ...SITE, ref: '1723-002' }, latitude: -34.208, longitude: 22.09 }),
+        place(17774, 'Pinnacle Point', { kinds: ['Archaeology'], latitude: -34.207863, longitude: 22.089515 }),
+      ],
+      pairs: [pair(1507, 602, 17774, { distanceM: 47 })],
+      spreadM: 47,
+      commonRegion: 'Western Cape',
+      wholes: [{ id: 599, otherPlaces: [
+        sitePoint(17607, 'Sibudu Cave', '1723-003', -29.5226, 31.0859),
+        sitePoint(601, 'Diepkloof Rock Shelter', '1723-001', -32.3868, 18.4527),
+      ] }],
+    };
+    renderCard(item(pinnacle, { id: 602, name: 'Pinnacle Point Site Complex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show the 2 places on the map' }));
+    const dialog = screen.getByTestId('the-map-dialog');
+    expect(dialog.getAttribute('data-pins')?.split(' | ').map(pin => pin.split(' — ')[0])).toEqual(['Pinnacle Point Site Complex', 'Pinnacle Point']);
+    expect(dialog.getAttribute('data-site-places')).toBe('Sibudu Cave | Diepkloof Rock Shelter');
   });
 
   it('keeps all apart, each pair written two places', async () => {
@@ -322,6 +361,7 @@ describe("Jev's readings on the group (#1249)", () => {
       pairs: [pair(71, 5829, 5857)],
       spreadM: 40,
       commonRegion: null,
+      wholes: [],
     };
     mockedSuggest.mockResolvedValue({ configured: true, suggestions: [{ proposalId: 71, judgement: 'two', confidence: 0.95 }] });
     renderCard(item(wall, { id: 5829, name: SECTION }));

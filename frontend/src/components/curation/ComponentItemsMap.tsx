@@ -9,9 +9,10 @@
  * short way across the antimeridian), so a cave 11 m from its component's
  * point is two pins rather than one; or on the point alone at street level
  * where the candidate has no position (#1691). The site's other places are drawn but
- * never framed: a far neighbour in the frame pushed the pair to the map's edge
- * (Prašuma Janj and its candidate 1.3 km off, on the Beech Forests), and a
- * curator who wants the neighbours zooms out to them.
+ * never framed (`SitePlacePins`, the near-places card's map draws them too): a
+ * far neighbour in the frame pushed the pair to the map's edge (Prašuma Janj and
+ * its candidate 1.3 km off, on the Beech Forests), and a curator who wants the
+ * neighbours zooms out to them.
  *
  * One map per card, on the card rather than behind a link — a curator wants the
  * distance at a look. The card mounts it only while it is near the screen
@@ -27,6 +28,7 @@ import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
 import { useNearViewport } from '../../hooks/useNearViewport';
 import { moveView, shortWayLongitudeDelta } from '../../utils/moveDescription';
 import { GuardedMap } from '../shared/GuardedMap';
+import { SitePlacePins, SitePlacesKey } from '../shared/SitePlacePins';
 
 export type SitePoint = NonNullable<ReviewQueueItem['site_points']>[number];
 
@@ -36,9 +38,8 @@ export interface MapFocus {
   candidate: { label: string; latitude: number; longitude: number; distance: string } | null;
 }
 
-/** The candidate's pin: neither the component's colour nor the site's grey. */
+/** The candidate's pin: neither the component's colour nor the site's grey (`SITE_PLACE_COLOUR`). */
 const CANDIDATE_PIN = '#5D4037';
-const SITE_PIN = '#9E9E9E';
 const DISTANCE_LINE = '#5D4037';
 /** How long the camera takes to move to a newly picked pair. */
 const EASE_MS = 600;
@@ -48,13 +49,6 @@ export const POINT_ALONE_ZOOM = 14;
 export const MAP_HEIGHT = 300;
 
 type Spot = { lat: number; lon: number };
-
-/** The site's other places that have a coordinate. */
-function othersOf(points: readonly SitePoint[], focus: MapFocus): Array<SitePoint & { latitude: number; longitude: number }> {
-  return points.filter((p): p is SitePoint & { latitude: number; longitude: number } => (
-    p.placeId !== focus.point.placeId && p.latitude != null && p.longitude != null
-  ));
-}
 
 /** Where the camera stands: on the pair's midpoint at the zoom its distance asks for, or on the point alone at street level. */
 export function pairView(focus: MapFocus): { longitude: number; latitude: number; zoom: number } {
@@ -70,20 +64,6 @@ function distanceLine(from: Spot, to: Spot): GeoJSON.Feature<GeoJSON.LineString>
     properties: {},
     geometry: { type: 'LineString', coordinates: [[from.lon, from.lat], [from.lon + shortWayLongitudeDelta(from, to), to.lat]] },
   };
-}
-
-/** A grey dot with the place's name — or its reference where the source names it none — beside it: present, named, and plainly not the question. */
-function SitePin({ name }: { name: string | null }) {
-  return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, pointerEvents: 'none' }}>
-      <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: SITE_PIN, border: '2px solid #fff', flexShrink: 0 }} />
-      {name && (
-        <Box component="span" sx={{ fontSize: 11, color: '#424242', textShadow: '0 0 3px #fff, 0 0 3px #fff', whiteSpace: 'nowrap' }}>
-          {name}
-        </Box>
-      )}
-    </Box>
-  );
 }
 
 /** A box in degrees, as a dashed outline: the whole minute a World Heritage point was given to (#1853). */
@@ -133,11 +113,7 @@ export function ComponentItemsMap({ sitePoints, focus, cell, noCandidate = 'The 
           unavailableCompact
           unavailableDetail="Each candidate's distance is written beside it; the rest of this card needs no map."
         >
-          {othersOf(sitePoints, focus).map(other => (
-            <Marker key={other.placeId} latitude={other.latitude} longitude={other.longitude} anchor="left" offset={[-5, 0]}>
-              <SitePin name={other.name ?? other.ref} />
-            </Marker>
-          ))}
+          <SitePlacePins places={sitePoints} except={[point.placeId]} />
           {cell && (
             <Source id="minute-cell" type="geojson" data={cellOutline(cell)}>
               <Layer id="minute-cell-line" type="line" paint={{ 'line-color': '#1565C0', 'line-width': 1.5, 'line-dasharray': [1, 1] }} />
@@ -174,7 +150,7 @@ export function ComponentItemsMap({ sitePoints, focus, cell, noCandidate = 'The 
           ? <Box><Box component="span" sx={{ color: CANDIDATE_PIN, fontWeight: 700 }}>●</Box> {candidate.label}</Box>
           : <Typography variant="caption" color="text.secondary">{noCandidate}</Typography>}
         {cell && <Box><Box component="span" sx={{ color: '#1565C0', fontWeight: 700 }}>⬚</Box> the whole minute the list gives</Box>}
-        <Box><Box component="span" sx={{ color: SITE_PIN, fontWeight: 700 }}>●</Box> the site’s other places</Box>
+        <SitePlacesKey />
       </Box>
     </Box>
   );
