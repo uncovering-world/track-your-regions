@@ -1,7 +1,7 @@
 # ADR-0273: A kind's membership begins at its opening or dedication, and a change of use pauses none
 
 **Date:** 2026-12-20
-**Status:** Accepted
+**Status:** Accepted — decision 3 narrowed by [ADR-0275](0275-a-monument-built-as-one-reads-no-later-membership-start.md): a monument built as one reads no later start, so none is asked
 **Narrows:** [ADR-0217](0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md)
 decision 2 (a membership's own standing may begin later than the place, and that says nothing of
 the building) and decision 3 (a membership's start later than what it stands as is never a fill)
