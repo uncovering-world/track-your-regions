@@ -13,7 +13,9 @@ import { outlineAssertions } from './outlineAssertions.js';
 const SITE = 9790;
 /** A part of the site whose own outline lies 795 m from its point (#2816). */
 const PART = 9791;
-const PLACES = [SITE, PART];
+/** A bridge of the Bridges kind, whose line the line check measures. */
+const BRIDGE = 9798;
+const PLACES = [SITE, PART, BRIDGE];
 const WORLD_HERITAGE = 1;
 const ARCHAEOLOGY = 5;
 /** About 54 ha around the point, the inscribed caves. */
@@ -145,6 +147,132 @@ describe('an outline away from its place', () => {
     expect(await rows('outline-away-from-its-place')).toEqual([
       expect.objectContaining({ source_name: 'Archaeology' }),
     ]);
+  });
+});
+
+describe('a line away from its place', () => {
+  /** The bridge's point, where its record reports it, on a river in Kosovo as Vushtrri's Stone Bridge stands. */
+  const HERE = 'ST_SetSRID(ST_MakePoint(20.9771, 42.8091), 4326)';
+  let record = 0;
+
+  /**
+   * A line `length` metres long running east and west, its middle `away`
+   * metres from the bridge's point on the bearing `bearing` (degrees). The two
+   * halves are geodesics from the middle, so the line passes through it.
+   */
+  const segment = (away: number, length: number, bearing = 0) => {
+    const middle = `ST_Project(${HERE}::geography, ${away}, radians(${bearing}))`;
+    return `ST_MakeLine(ST_Project(${middle}, ${length / 2}, radians(270))::geometry,
+                        ST_Project(${middle}, ${length / 2}, radians(90))::geometry)`;
+  };
+
+  /** The bridge's line, as a run writes it on its record: `geom` an SQL geometry. */
+  async function line(geom: string): Promise<void> {
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       VALUES ($1, $2, 'line', ST_Multi(${geom}), '{way/3}', 'local', now())
+       ON CONFLICT (record_id, role) DO UPDATE SET geom = EXCLUDED.geom`,
+      [record, BRIDGE],
+    );
+  }
+
+  const named = async () => (await pool.query<Record<string, unknown>>(byId('line-away-from-its-place').sql)).rows
+    .filter(row => Number(row.experience_id) === BRIDGE);
+
+  beforeEach(async () => {
+    await pool.query(`INSERT INTO experiences (id, name, location) VALUES ($1, 'Stone Bridge (fixture)', ${HERE})`, [BRIDGE]);
+    record = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state, published_at, reported_location)
+       SELECT $1, s.kind_id, s.id, 'Q9798001', 'bridge', 'auto', NOW(), ${HERE}
+         FROM experience_sources s WHERE s.name = 'Bridges & engineering marvels' RETURNING id`,
+      [BRIDGE],
+    )).rows[0].id;
+  });
+
+  it('names a short line 2 km from its point, with its source, record, objects, distance and span', async () => {
+    await line(segment(2000, 130));
+    const found = await named();
+    expect(found).toEqual([expect.objectContaining({ source_name: 'Bridges & engineering marvels', record_id: record, objects: 'way/3' })]);
+    expect(Number(found[0].metres)).toBeGreaterThanOrEqual(1999);
+    expect(Number(found[0].metres)).toBeLessThanOrEqual(2001);
+    expect(Number(found[0].span_metres)).toBeGreaterThanOrEqual(129);
+    expect(Number(found[0].span_metres)).toBeLessThanOrEqual(131);
+    expect(byId('line-away-from-its-place').describe({ ...found[0], metres: 2000, span_metres: 130 })).toBe(
+      `Stone Bridge (fixture): the line Bridges & engineering marvels gives it on record ${record}, way/3, lies 2 km `
+      + `from its point and spans 130 m (experience ${BRIDGE})`,
+    );
+  });
+
+  it('names nothing of a line that passes by its point', async () => {
+    await line(segment(20, 130));
+    expect(await named()).toEqual([]);
+  });
+
+  it('measures from the point the place was given, not from the pin it stands on along its own line', async () => {
+    // A 1.5 km bridge within 5 km is the place's own line: it gives up its coordinate and its pin stands on the
+    // line (ADR-0218 decision 6), as the Channel Tunnel's does. Measured from that pin, every line would be 0 m away.
+    await line(segment(2000, 1500));
+    const ground = (await pool.query<{ shape: string; location: string | null; pin_to_line: number }>(
+      `SELECT e.shape, e.location, ST_Distance(e.pin::geography, g.geom::geography) AS pin_to_line
+         FROM experiences e JOIN record_geometries g ON g.experience_id = e.id WHERE e.id = $1`,
+      [BRIDGE],
+    )).rows[0];
+    expect(ground).toMatchObject({ shape: 'line', location: null });
+    expect(ground.pin_to_line).toBeLessThan(1);
+    const found = await named();
+    expect(found).toHaveLength(1);
+    expect(Number(found[0].metres)).toBeGreaterThanOrEqual(1999);
+  });
+
+  it('measures a line of several pieces to its nearest piece', async () => {
+    // One piece 3 km north, the other 30 m south: the bridge's line passes by it.
+    await line(`ST_Collect(${segment(3000, 500)}, ${segment(30, 500, 180)})`);
+    expect(await named()).toEqual([]);
+    // Both pieces away: the distance is the nearer one's, 1.5 km south.
+    await line(`ST_Collect(${segment(3000, 500)}, ${segment(1500, 500, 180)})`);
+    const [row] = await named();
+    expect(Number(row.metres)).toBeGreaterThanOrEqual(1499);
+    expect(Number(row.metres)).toBeLessThanOrEqual(1501);
+  });
+
+  it('passes a long route whose point lies by its middle, 20 km from either end', async () => {
+    await line(segment(10, 40000));
+    expect(await named()).toEqual([]);
+  });
+
+  it('names a line spanning more than its distance only past 1 km', async () => {
+    await line(segment(990, 2000));
+    expect(await named()).toEqual([]);
+    await line(segment(1010, 2000));
+    expect(await named()).toHaveLength(1);
+  });
+
+  it('names a line nearer than 1 km only where it lies over 100 m away and farther than it spans', async () => {
+    await line(segment(95, 50));
+    expect(await named()).toEqual([]);
+    await line(segment(105, 50));
+    expect(await named()).toHaveLength(1);
+    await line(segment(300, 400));
+    expect(await named()).toEqual([]);
+    await line(segment(300, 250));
+    expect(await named()).toHaveLength(1);
+  });
+
+  it('names nothing of a place that holds no line, though another of its views lies away', async () => {
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       VALUES ($1, $2, 'outline', ST_Multi(ST_Buffer(ST_Project(${HERE}::geography, 5000, 0), 50)::geometry), '{way/4}', 'local', now())`,
+      [record, BRIDGE],
+    );
+    expect(await named()).toEqual([]);
+  });
+
+  it('names nothing of a place with no point to measure from', async () => {
+    await line(segment(2000, 130));
+    expect(await named()).toHaveLength(1);
+    await pool.query('UPDATE source_records SET reported_location = NULL WHERE id = $1', [record]);
+    await pool.query('UPDATE experiences SET location = NULL WHERE id = $1', [BRIDGE]);
+    expect(await named()).toEqual([]);
   });
 });
 

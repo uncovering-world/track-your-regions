@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { outlineAssertions, UNDER_THE_PROPERTY } from './outlineAssertions.js';
+import { LINE_AWAY_AT, outlineAssertions, SHORT_LINE_AWAY_AT, UNDER_THE_PROPERTY } from './outlineAssertions.js';
 
 const byId = (id: string) => {
   const assertion = outlineAssertions.find(a => a.id === id);
@@ -25,6 +25,37 @@ describe('an outline away from its place', () => {
   it('says whose outline lies how far, in the unit a curator reads', () => {
     expect(assertion.describe({ experience_id: 22747, experience_name: 'Pergamon Altar', source_name: 'Archaeology', metres: 1_826_900 }))
       .toBe('Pergamon Altar: the outline Archaeology gives it lies 1826.9 km from its point (experience 22747)');
+  });
+});
+
+describe('a line away from its place', () => {
+  const assertion = byId('line-away-from-its-place');
+  const sql = collapse(assertion.sql);
+
+  it('is a number to watch beside the outline check, since a line within 5 km still stands for its place (ADR-0218 decision 6)', () => {
+    expect(assertion).toMatchObject({ kind: 'watch', area: 'regions' });
+    expect(outlineAssertions.map(a => a.id).slice(0, 2)).toEqual(['outline-away-from-its-place', 'line-away-from-its-place']);
+  });
+
+  it('measures every source\'s whole line, on the spheroid, from the point the place was given and never from its pin', () => {
+    expect(sql).toContain("FROM record_geometries g");
+    expect(sql).toContain("WHERE g.role = 'line'");
+    expect(sql).toContain('COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point');
+    expect(sql).toContain('ST_Distance(g.geom::geography, here.point::geography) AS metres');
+    expect(sql).not.toMatch(/\bpin\b|ST_Centroid|ST_StartPoint|ST_EndPoint/);
+  });
+
+  it(`names a line past ${LINE_AWAY_AT} m, and a nearer one past ${SHORT_LINE_AWAY_AT} m that spans less than its distance`, () => {
+    expect(sql).toContain(`WHERE m.metres > ${LINE_AWAY_AT} OR (m.metres > ${SHORT_LINE_AWAY_AT} AND m.metres > m.span)`);
+    expect(sql).toContain('ST_Length(ST_LongestLine(g.geom, g.geom)::geography) AS span');
+  });
+
+  it('says whose line lies how far and how long it is, with the record a developer opens', () => {
+    expect(assertion.describe({
+      experience_id: 19896, experience_name: 'Puclaro Dam', source_name: 'Bridges & engineering marvels',
+      record_id: 22151, objects: 'way/204066194', metres: 4226, span_metres: 579,
+    })).toBe('Puclaro Dam: the line Bridges & engineering marvels gives it on record 22151, way/204066194, lies 4.2 km '
+      + 'from its point and spans 579 m (experience 19896)');
   });
 });
 
