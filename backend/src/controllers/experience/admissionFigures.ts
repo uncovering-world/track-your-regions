@@ -32,13 +32,14 @@
 
 import type { z } from 'zod/v4';
 import { nearbyTopKeys, type AdmissionCode, type AdmissionEvidence, type NearbySignal } from '@tyr/shared/admission';
+import { editionHost } from '@tyr/shared/wikipedia';
 import type { AdmissionFigures } from '../../api/responses/admissionFigures.js';
 import { pool } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
 import { FAME, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import { yearInWordsSql } from '../../services/sync/places/worldMemory.js';
-import { editionHost, editionUrl } from '../../services/wikipediaEditionNames.js';
+import { editionUrl } from '../../services/wikipediaEditionNames.js';
 import type { guideArticlesParamSchema } from '../../types/guideArticlesSchema.js';
 import { shownToCallerSql, type CallerParams } from './partRecordRead.js';
 import { admissionMinimums } from './admissionMinimums.js';

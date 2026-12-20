@@ -16,12 +16,12 @@
  */
 
 import type { z } from 'zod/v4';
+import { articleEdition } from '@tyr/shared/wikipedia';
 import type { WikipediaEditions } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import { failure } from '../../middleware/errorHandler.js';
-import { articleOf } from '../../services/wikipediaCoordinate.js';
 import type { wikipediaEditionsQuerySchema } from '../../types/index.js';
-import { editionUrl, wikiOfHost, wikiOfLanguage } from '../../services/wikipediaEditionNames.js';
+import { editionUrl, wikiOfLanguage } from '../../services/wikipediaEditionNames.js';
 
 export async function getWikipediaEditions(
   { query: { articles, languages } }: { query: z.output<typeof wikipediaEditionsQuerySchema> },
@@ -31,11 +31,11 @@ export async function getWikipediaEditions(
   // Two spellings of one article (`Altes_Museum`, `Altes%20Museum`) are one title, and each is answered.
   const titled = new Map<string, { wiki: string; title: string; spellings: string[] }>();
   for (const article of articles) {
-    const parsed = articleOf(article);
+    const parsed = articleEdition(article);
     if (!parsed) continue;
-    const wiki = wikiOfHost(parsed.wiki);
-    const key = `${wiki}|${parsed.title}`;
-    const linked = titled.get(key) ?? { wiki, title: parsed.title, spellings: [] };
+    const { wiki, title } = parsed;
+    const key = `${wiki}|${title}`;
+    const linked = titled.get(key) ?? { wiki, title, spellings: [] };
     linked.spellings.push(article);
     titled.set(key, linked);
   }

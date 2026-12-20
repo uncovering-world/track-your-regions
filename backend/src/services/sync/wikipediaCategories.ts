@@ -25,19 +25,17 @@
  * rule, one wording for a refusal.
  */
 
+import { articleEdition } from '@tyr/shared/wikipedia';
 import { actionApiFetch } from '../wikimediaApi.js';
 import {
   withRetries, abortOn, exponentialBackoff, backoffFromRetryAfter, RetrySignal, WaitBudget,
   type SourceWait,
 } from './sourceRetry.js';
-import { isStorableHttpUrl } from '../../types/urlSafety.js';
 import { assertRobotsAllow, RobotsRefusal } from '../robots/robotsSignals.js';
 
 /** Exported for the walk next door, so both questions log under one name. */
 export const LOG_PREFIX = '[Wikipedia]';
 const ENWIKI_API = 'https://en.wikipedia.org/w/api.php';
-const ENWIKI_HOST = 'en.wikipedia.org';
-const ARTICLE_PATH = '/wiki/';
 
 /** The API's documented ceiling for a titles list, and the whole of a batch's limit. */
 const TITLE_BATCH = 50;
@@ -444,28 +442,17 @@ export async function fetchWikipediaCategories(
 }
 
 /**
- * The enwiki title of a `https://en.wikipedia.org/wiki/…` article URL, decoded;
- * null for another wiki. That is the shape a Wikidata sitelink answers with and
- * the host is the only one that counts — a French article says nothing about
- * what an English category calls a museum. The path is read off `new URL`,
- * which drops the fragment a section link carries.
- *
- * Which protocols count is `isStorableHttpUrl`'s answer rather than a second
- * spelling of it: `http:` as well as `https:` is what a row is allowed to hold,
- * and an article URL a curator typed without the s is still that article —
- * refusing it here would be a museum with no categories, which is a museum the
- * rule refuses. Nothing is fetched from this URL; only the title is taken.
+ * The English Wikipedia title of an article URL, decoded; null for another
+ * wiki, Simple English's included. That is the shape a Wikidata sitelink
+ * answers with and the edition is the only one that counts — a French article
+ * says nothing about what an English category calls a museum. The address is
+ * read as `articleEdition` reads every article's (#1964): an article a curator
+ * typed without the s, or with a section after the title, is still that
+ * article, and refusing it here would be a museum with no categories, which is
+ * a museum the rule refuses. Nothing is fetched from this URL; only the title
+ * is taken.
  */
 export function enwikiTitleOf(articleUrl: string | null): string | null {
-  if (!articleUrl || !isStorableHttpUrl(articleUrl)) return null;
-  try {
-    const parsed = new URL(articleUrl);
-    if (parsed.hostname !== ENWIKI_HOST) return null;
-    if (!parsed.pathname.startsWith(ARTICLE_PATH)) return null;
-    return decodeURIComponent(parsed.pathname.slice(ARTICLE_PATH.length))
-      .replace(/_/g, ' ').trim() || null;
-  } catch {
-    // Not a URL at all, or a percent sign that is not an escape: not a title either way.
-    return null;
-  }
+  const article = articleEdition(articleUrl);
+  return article?.wiki === 'enwiki' ? article.title : null;
 }

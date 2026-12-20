@@ -9,7 +9,7 @@ vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 import { pool } from '../../db/index.js';
 import { getWikipediaEditions } from './wikipediaEditionsController.js';
-import { editionHost, editionUrl, wikiOfHost, wikiOfLanguage } from '../../services/wikipediaEditionNames.js';
+import { editionUrl, wikiOfLanguage } from '../../services/wikipediaEditionNames.js';
 import { wikipediaEditionsQuerySchema } from '../../types/index.js';
 
 const query = pool.query as unknown as ReturnType<typeof vi.fn>;
@@ -69,6 +69,22 @@ describe('getWikipediaEditions', () => {
   });
 });
 
+describe('an article in another language than English (#1964)', () => {
+  it('answers a Turkish article with the German edition its item has', async () => {
+    // The Petroglyphic Complexes of the Mongolian Altai (Q4361429) have no English article in the
+    // subset of 2026-12-07: their place links the Turkish one, and a reader of German reads theirs.
+    const turkish = 'https://tr.wikipedia.org/wiki/Mo%C4%9Fol_Altaylar%C4%B1_Petroglif_Kompleksi';
+    query.mockResolvedValue({ rows: [
+      { linked_wiki: 'trwiki', linked_title: 'Moğol Altayları Petroglif Kompleksi', wiki: 'dewiki', title: 'Petroglyphen des mongolischen Altai' },
+    ] });
+    const answer = await getWikipediaEditions({ query: { articles: [turkish], languages: ['de'] } });
+    expect(answer.editions).toEqual([{
+      article: turkish, url: 'https://de.wikipedia.org/wiki/Petroglyphen_des_mongolischen_Altai', language: 'de',
+    }]);
+    expect((query.mock.calls[0] as [string, unknown[]])[1]).toEqual([['trwiki'], ['Moğol Altayları Petroglif Kompleksi'], ['dewiki']]);
+  });
+});
+
 describe('two spellings of one article', () => {
   it('answers each spelling the reader\'s links carry', async () => {
     query.mockResolvedValue({ rows: [{ linked_wiki: 'enwiki', linked_title: 'Altes Museum', wiki: 'ruwiki', title: 'Старый музей' }] });
@@ -87,10 +103,6 @@ describe('the edition a language names', () => {
     expect(wikiOfLanguage('be-tarask')).toBe('be_x_oldwiki');
     expect(editionUrl('zh_classicalwiki', '長城')).toBe('https://zh-classical.wikipedia.org/wiki/%E9%95%B7%E5%9F%8E');
     expect(editionUrl('be_x_oldwiki', 'Мінск')).toBe('https://be-tarask.wikipedia.org/wiki/%D0%9C%D1%96%D0%BD%D1%81%D0%BA');
-    expect(editionHost('nowiki')).toBe('no');
-    expect(editionHost('ruwiki')).toBe('ru');
-    expect(wikiOfHost('be-tarask')).toBe('be_x_oldwiki');
-    expect(wikiOfHost('zh-classical')).toBe('zh_classicalwiki');
   });
 });
 
