@@ -7,8 +7,9 @@
  * work's name too), the kinds it is in or the whole it is a line of, its
  * picture, its point, its Wikidata item and whether it is the place's own,
  * how far it stands from the nearest other place of the group, and the
- * regions it counts in; and the group's smallest region holding every place,
- * which the card's head names (#3263). Each open
+ * regions it counts in; the group's smallest region holding every place,
+ * which the card's head names (#3263); and the other places of each whole a
+ * place of the group is part of, which its map draws (#3264). Each open
  * pair is read too, since an answer names pairs: how far apart and how alike,
  * whether *exact* (one and the same folded name within fifty metres), and the
  * reach the pass found it under. A pair one Wikidata item proposes is asked
@@ -32,6 +33,7 @@ import {
   answeringPlaceOfSql, partOfFactsSql, partOfNameSql, partOfReasonSql, shownNameSql, wholeOfSql,
 } from '../../db/placeWholes.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { sitePointsSql } from '../../db/placePins.js';
 import { objectContextSelectSql, visibleViewSql } from './reviewQueueContext.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
 import type { MergeGroupRow } from './reviewQueueItem.js';
@@ -233,6 +235,23 @@ const PLACES = `(SELECT jsonb_agg(jsonb_build_object(
          ORDER BY g.id)
        FROM experiences g WHERE g.id = ANY(grp.ids))`;
 
+/**
+ * Each whole a place of the group is a part of, with its places the group
+ * does not hold, as a jsonb array by id (#3264): read as the component-items
+ * card reads its site's (`sitePointsSql`), so the near-places card's map draws
+ * the same grey pins around the group. Pinnacle Point Site Complex is line
+ * 1723-002 of the Pleistocene Occupation Sites of South Africa, and the
+ * site's other lines, Diepkloof Rock Shelter 394 km off and Sibudu Cave
+ * 997 km off, say whether another component stands near the pair. Every
+ * whole of every place, so a group holding components of several sites draws
+ * each site's; a whole whose places are all the group's is left out.
+ */
+const WHOLES = `(SELECT jsonb_agg(jsonb_build_object('id', gw.id, 'otherPlaces', gw_points.points) ORDER BY gw.id)
+       FROM experiences gw
+       CROSS JOIN LATERAL (SELECT ${sitePointsSql('gw', 'grp.ids')} AS points) gw_points
+      WHERE gw.id IN (SELECT gw_part.whole_id FROM experience_parts gw_part WHERE gw_part.part_id = ANY(grp.ids) AND gw_part.reason <> 'copy')
+        AND gw_points.points IS NOT NULL)`;
+
 /** The farthest two pins of the group apart, in metres. */
 const SPREAD = `(SELECT round(max(ST_Distance(x.pin::geography, y.pin::geography)))::int
                    FROM experiences x JOIN experiences y ON y.id > x.id
@@ -287,6 +306,7 @@ interface BareGroup {
   spreadM: number | null;
   commonRegion: string | null;
   everyCommonRegion: string | null;
+  wholes: MergeGroup['wholes'];
 }
 
 /** Fill in each item's label and description from the local Wikidata subset, each item asked once. */
@@ -319,7 +339,8 @@ export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
            ${CARD_MEMBERSHIP} AS membership_id,
            jsonb_build_object('places', COALESCE(${PLACES}, '[]'::jsonb), 'pairs', COALESCE(${PAIRS}, '[]'::jsonb),
                               'spreadM', ${SPREAD}, 'commonRegion', ${commonRegionSql(visibleViewSql)},
-                              'everyCommonRegion', ${commonRegionSql(EVERY_VIEW)}) AS merge_group
+                              'everyCommonRegion', ${commonRegionSql(EVERY_VIEW)},
+                              'wholes', COALESCE(${WHOLES}, '[]'::jsonb)) AS merge_group
       FROM experiences e
       CROSS JOIN LATERAL ${GROUP_IDS} grp
       ${rowKindJoinSql('e', 'mk', 'kd')}

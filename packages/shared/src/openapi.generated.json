@@ -38426,13 +38426,42 @@
               "string",
               "null"
             ]
+          },
+          "wholes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "The whole: a serial site, or any other place a place of the group is a part of."
+                },
+                "otherPlaces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SitePoint"
+                  },
+                  "description": "Every place it is made of that is no place of the group, as the component-items card's map reads a site's places, in its list's order."
+                }
+              },
+              "required": [
+                "id",
+                "otherPlaces"
+              ],
+              "additionalProperties": false,
+              "description": "A whole a place of the group is a part of, with its other places (#3264)."
+            },
+            "description": "Each whole a place of the group is a part of, by id, with its places the group does not hold: what the card's map draws around the group and never frames (#3264). A whole with no other place is left out."
           }
         },
         "required": [
           "places",
           "pairs",
           "spreadM",
-          "commonRegion"
+          "commonRegion",
+          "wholes"
         ],
         "additionalProperties": false,
         "description": "A group of near places, joined by the open pairs between them (#2829)."

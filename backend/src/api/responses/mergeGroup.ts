@@ -8,6 +8,7 @@
 import { z } from 'zod/v4';
 import { ImageCredit } from './experiences.js';
 import { SharedItem } from './sharedItem.js';
+import { SitePoint } from './sitePoint.js';
 
 const timestamp = z.iso.datetime({ offset: true });
 
@@ -69,6 +70,13 @@ export const MergeGroupPair = z.strictObject({
 }).describe('An open pair: two places proposed as one place (#1249, ADR-0046 decision 2).');
 export type MergeGroupPair = z.infer<typeof MergeGroupPair>;
 
+const WholeOfGroup = z.strictObject({
+  id: z.number().int().describe('The whole: a serial site, or any other place a place of the group is a part of.'),
+  otherPlaces: z.array(SitePoint).describe(
+    "Every place it is made of that is no place of the group, as the component-items card's map reads a site's places, in its list's order.",
+  ),
+}).describe('A whole a place of the group is a part of, with its other places (#3264).');
+
 export const MergeGroup = z.strictObject({
   places: z.array(MergeGroupPlace).describe("The group's places by id; empty on a card that asks only about pairs one item proposes."),
   pairs: z.array(MergeGroupPair).describe(
@@ -77,6 +85,9 @@ export const MergeGroup = z.strictObject({
   spreadM: z.number().int().nullable().describe('The farthest two pins of the group apart, in metres; null for fewer than two pins.'),
   commonRegion: z.string().nullable().describe(
     'The narrowest region that holds every place of the group (each view\'s deepest such region, then the smallest by area), in the views the caller is shown; null where none holds them all (#3263).',
+  ),
+  wholes: z.array(WholeOfGroup).describe(
+    'Each whole a place of the group is a part of, by id, with its places the group does not hold: what the card\'s map draws around the group and never frames (#3264). A whole with no other place is left out.',
   ),
 }).describe('A group of near places, joined by the open pairs between them (#2829).');
 export type MergeGroup = z.infer<typeof MergeGroup>;

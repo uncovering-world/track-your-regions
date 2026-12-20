@@ -7203,6 +7203,20 @@ export interface MergeGroupPair {
 }
 
 /**
+ * A whole a place of the group is a part of, with its other places (#3264).
+ */
+export type MergeGroupWholesItem = {
+  /**
+     * The whole: a serial site, or any other place a place of the group is a part of.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /** Every place it is made of that is no place of the group, as the component-items card's map reads a site's places, in its list's order. */
+  otherPlaces: SitePoint[];
+};
+
+/**
  * A group of near places, joined by the open pairs between them (#2829).
  */
 export interface MergeGroup {
@@ -7217,6 +7231,8 @@ export interface MergeGroup {
      * @nullable
      */
   commonRegion: string | null;
+  /** Each whole a place of the group is a part of, by id, with its places the group does not hold: what the card's map draws around the group and never frames (#3264). A whole with no other place is left out. */
+  wholes: MergeGroupWholesItem[];
 }
 
 /**

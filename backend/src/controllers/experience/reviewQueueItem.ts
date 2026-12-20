@@ -12,10 +12,11 @@
 import type {
   ApproximatePoint, ChangedField, ComponentItemProposal, CountedWork, AnsweredPoint, HeldPart, PartOf,
   PendingPoint, PendingWork,
-  PinQuestion, ProposedField, QuietField, RefusedPoint, RefusedWork, ReviewQueueItem, SitePoint, SourceViewField,
+  PinQuestion, ProposedField, QuietField, RefusedPoint, RefusedWork, ReviewQueueItem, SourceViewField,
   HeldPeriod, TimeProposal, VisitQuestion, WithdrawnPoint,
 } from '../../api/responses/reviewQueue.js';
 import type { ImageCredit } from '../../api/responses/experiences.js';
+import type { SitePoint } from '../../api/responses/sitePoint.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { QueueItemKind } from './reviewQueueVocabulary.js';
 import { sameQuestion, type AdmissionWhy } from '@tyr/shared/admission';

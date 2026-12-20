@@ -26,7 +26,7 @@
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, recordsAnsweredUnderSql, rowKindJoinSql, siteMembershipSql } from '../../db/membership.js';
-import { pinNameSql, pinOfPartSql, pinReferenceSql, pinsShownSql } from '../../db/placePins.js';
+import { sitePointsSql } from '../../db/placePins.js';
 import { candidateHoldsSql } from '../../db/placeWholes.js';
 import { candidateOtherSitesSql, referenceCarriersSql } from '../../db/componentItemSites.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
@@ -63,25 +63,11 @@ const CANDIDATES = `(SELECT jsonb_agg(jsonb_build_object(
       WHERE ${openProposalSql('p', 'rec', 'pl')})`;
 
 /**
- * Every place the object is made of, the object's own pin and its leaves' a
- * curator in scope is shown (`pinsShownSql`), in the list's order: what its
- * map draws around the candidates, and around a component the list placed
- * only roughly (`reviewQueueApproximatePoints.ts`).
+ * Every place the card's object is made of (`sitePointsSql`): what its map
+ * draws around the candidates, and around a component the list placed only
+ * roughly (`reviewQueueApproximatePoints.ts`).
  */
-export const SITE_POINTS = `(SELECT jsonb_agg(jsonb_build_object(
-           'placeId', sp.id,
-           'name', ${pinNameSql('sp', 'e')},
-           'ref', ${pinReferenceSql('sp')},
-           'latitude', ST_Y(sp.pin),
-           'longitude', ST_X(sp.pin),
-           -- A part's picture is its own row's (ADR-0156 decision 3); the
-           -- object's own pin shows the object's picture on its card.
-           'imageUrl', CASE WHEN ${pinOfPartSql('sp')} THEN NULLIF(sp.image_url, '') END,
-           'imageCredit', CASE WHEN ${pinOfPartSql('sp')} THEN sp.metadata -> 'imageCredit' END)
-         ORDER BY sp.id = e.id DESC,
-                  (SELECT min(sp_rec.listing_ordinal) FROM ${MEMBERSHIPS} sp_rec
-                    WHERE sp_rec.experience_id = sp.id AND sp_rec.whole_id = e.id) NULLS LAST, sp.id)
-       FROM ${pinsShownSql('e.id', 'sp', 'pinned')})`;
+export const SITE_POINTS = sitePointsSql('e');
 
 /**
  * The World Heritage membership of the site a component with an open
