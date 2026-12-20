@@ -31,10 +31,12 @@ interface Reading {
   todayOnly?: true;
   /** the live model holds one value where the gold holds several (a name per language): it agrees when it is one of them */
   oneOf?: true;
+  /** a field whose gold values the catalogue's one value may also be: a name the gold lists among its aliases */
+  orOneOf?: string;
 }
 
 const READINGS: Record<string, Reading> = {
-  name: { noPeriods: true, oneOf: true },
+  name: { noPeriods: true, oneOf: true, orOneOf: 'alias' },
   location: { noPeriods: true, todayOnly: true },
   part_of: { noRoles: true, noPeriods: true },
   held_at: { noRoles: true },
@@ -109,12 +111,16 @@ function adjust(field: GoldField, reading: Reading, gold: GoldStatement[], catal
   return { field: reading.noPeriods ? { ...field, timed: false } : field, gold: once(kept.map(strip)), catalogue: once(catalogue.map(strip)) };
 }
 
-function verdictOf(name: string, field: GoldField, gold: GoldStatement[], catalogue: CatalogueStatement[]): FieldVerdict | null {
+function verdictOf(
+  name: string, field: GoldField, gold: GoldStatement[], catalogue: CatalogueStatement[], also: GoldStatement[] = [],
+): FieldVerdict | null {
   const reading = READINGS[name] ?? {};
   const adjusted = adjust(field, reading, gold, catalogue);
+  const accepted = [...adjusted.gold, ...adjust(field, reading, also, []).gold];
   const verdict = compareField(adjusted.field, adjusted.gold, adjusted.catalogue);
-  if (verdict && reading.oneOf && verdict.outcome === 'differ'
-    && adjusted.catalogue.every((held) => adjusted.gold.some((statement) => compareField(adjusted.field, [statement], [held])?.outcome === 'agree'))) {
+  // a subject the gold names by aliases alone is met by one of them too
+  if (verdict && reading.oneOf && (verdict.outcome === 'differ' || verdict.outcome === 'only in the catalogue') && accepted.length > 0
+    && adjusted.catalogue.every((held) => accepted.some((statement) => compareField(adjusted.field, [statement], [held])?.outcome === 'agree'))) {
     return { ...verdict, outcome: 'agree' };
   }
   return verdict;
@@ -168,7 +174,9 @@ export function compareCity(
       if (field.scope === 'membership') continue;
       const written = name === 'within' ? expectedWithin(gold, subjects) : statements[name];
       const goldSide = goldStatements(written, field, gold);
-      record(reports.get(name)!, label, verdictOf(name, field, goldSide, (catalogue.statements[name] ?? []).map(resolve)));
+      const also = READINGS[name]?.orOneOf;
+      const alsoSide = also && registry.fields[also] ? goldStatements(statements[also], registry.fields[also], gold) : [];
+      record(reports.get(name)!, label, verdictOf(name, field, goldSide, (catalogue.statements[name] ?? []).map(resolve), alsoSide));
     }
     compareKinds(gold, catalogue, liveKinds, kinds, label, (name, held, goldSide, catalogueSide) => {
       const field = registry.fields[name];
