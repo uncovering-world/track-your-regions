@@ -4,7 +4,7 @@ expectation: santa-maria-maggiore
 ids: {wikidata: Q186282}
 statements:
   name: Santa Maria Maggiore
-  alias: [Basilica of Saint Mary Major, Papal Basilica of Saint Mary the Great]
+  alias: [Basilica of Saint Mary Major, Papal Basilica of Saint Mary the Great, Basilica di Santa Maria Maggiore]
   shape: point
   location: {lat: 41.8975, lon: 12.49861}
   placed_in: Italy > Lazio > Rome

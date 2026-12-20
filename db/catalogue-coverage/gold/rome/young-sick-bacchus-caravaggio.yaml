@@ -4,7 +4,7 @@ expectation: young-sick-bacchus-caravaggio
 ids: {wikidata: Q2293936}
 statements:
   name: Young Sick Bacchus
-  alias: [Bacchino malato, Sick Bacchus]
+  alias: [Bacchino malato, Sick Bacchus, Self-Portrait as Bacchus]
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-borghese, source: https://en.wikipedia.org/wiki/Young_Sick_Bacchus}
   wikipedia_url: https://en.wikipedia.org/wiki/Young_Sick_Bacchus

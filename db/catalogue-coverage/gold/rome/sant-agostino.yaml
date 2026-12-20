@@ -4,7 +4,7 @@ expectation: sant-agostino
 ids: {wikidata: Q1424095}
 statements:
   name: Sant'Agostino
-  alias: [Basilica di Sant'Agostino in Campo Marzio]
+  alias: [Basilica di Sant'Agostino in Campo Marzio, Basilica of Saint Augustine in Campo Marzio]
   shape: point
   location: {lat: 41.9008, lon: 12.47426}
   placed_in: Italy > Lazio > Rome

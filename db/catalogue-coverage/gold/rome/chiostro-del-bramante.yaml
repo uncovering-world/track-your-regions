@@ -4,7 +4,7 @@ expectation: null
 ids: {wikidata: Q25100007}
 statements:
   name: Chiostro del Bramante
-  alias: [Cloisters of Bramante]
+  alias: [Cloisters of Bramante, Cloister of Bramante]
   shape: point
   location: {lat: 41.90007, lon: 12.4716}
   placed_in: Italy > Lazio > Rome

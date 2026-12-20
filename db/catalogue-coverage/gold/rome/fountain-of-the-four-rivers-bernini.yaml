@@ -4,7 +4,7 @@ expectation: fountain-of-the-four-rivers-bernini
 ids: {wikidata: Q655470}
 statements:
   name: Fountain of the Four Rivers
-  alias: [Fontana dei Quattro Fiumi, Fontana dei Fiumi]
+  alias: [Fontana dei Quattro Fiumi, Fontana dei Fiumi, Four Rivers Fountain]
   shape: point
   location: {lat: 41.89895, lon: 12.47308}
   placed_in: Italy > Lazio > Rome
