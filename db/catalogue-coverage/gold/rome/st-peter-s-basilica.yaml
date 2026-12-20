@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
   picture: "Basilica di San Pietro in Vaticano September 2015-1a.jpg"
   outline: {osm: way/244159210}
+  dedicated_to: [Q33923]
 kinds:
   places-of-worship: {type: church}
 sources:

@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Pantheon,_Rome
   picture: "Pantheon (Rome) - Right side and front.jpg"
   outline: {osm: relation/3374342}
+  dedicated_to: [Q345, Q107013]
 kinds:
   places-of-worship: {type: church}
   archaeology: {type: site}
@@ -29,3 +30,4 @@ notes: |
   Phocas gave it to Boniface IV, who consecrated it as a church of St Mary and the Martyrs on 13 May 609.
   The architect is not known: Apollodorus of Damascus is proposed on stylistic grounds only, so no maker
   is written. Raphael is buried here (tomb-of-raphael).
+  Consecrated as a church of St Mary (Q345) and the Martyrs (Q107013).

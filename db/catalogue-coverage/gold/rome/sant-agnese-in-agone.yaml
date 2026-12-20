@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone
   picture: "Sant'Agnese in Agone (Rome) esterno.jpg"
   outline: {osm: way/52333460}
+  dedicated_to: [Q210096]
 kinds:
   places-of-worship: {type: church}
 sources:

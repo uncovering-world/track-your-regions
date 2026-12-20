@@ -8,6 +8,8 @@ statements:
   held_at: {value: capitoline-museums, from: "1471", source: https://en.wikipedia.org/wiki/Capitoline_Wolf}
   wikipedia_url: https://en.wikipedia.org/wiki/Capitoline_Wolf
   picture: "Lupa Capitolina, Rome.jpg"
+  work_type: sculpture
+  depicts: [Q28136294, Q2186, Q1242632]
 kinds:
   notable-works: {}
 sources:
@@ -21,3 +23,5 @@ notes: |
   Sixtus IV to the people of Rome in 1471; it has been in the Palazzo dei Conservatori since. Its date and
   maker are disputed, and the twins are attributed, so no maker is written (gaps.yaml). The Lateran Palace,
   where it stood before, has no gold file.
+  Depicts the she-wolf suckling Romulus and Remus. No find spot is written: the English page does not say where
+  the bronze was found.

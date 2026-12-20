@@ -9,6 +9,8 @@ statements:
   held_at: {value: galleria-doria-pamphilj, source: https://en.wikipedia.org/wiki/Rest_on_the_Flight_into_Egypt_(Caravaggio)}
   wikipedia_url: https://en.wikipedia.org/wiki/Rest_on_the_Flight_into_Egypt_(Caravaggio)
   picture: "Rest on the Flight into Egypt-Caravaggio (c.1597).jpg"
+  work_type: painting
+  depicts: [Q3427290, Q345, Q128267, Q942467, Q235113]
 kinds:
   notable-works: {}
 sources:

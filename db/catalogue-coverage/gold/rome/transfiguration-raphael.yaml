@@ -11,6 +11,8 @@ statements:
     - {value: san-pietro-in-montorio, from: "1523", until: "1797", source: https://en.wikipedia.org/wiki/Transfiguration_(Raphael)}
   wikipedia_url: https://en.wikipedia.org/wiki/Transfiguration_(Raphael)
   picture: "Transfigurazione (Raffaello) September 2015-1a.jpg"
+  work_type: painting
+  depicts: [Q201201, Q302]
 kinds:
   notable-works: {}
 sources:

@@ -9,6 +9,8 @@ statements:
   held_at: {value: santa-maria-del-popolo, from: "1605-05-01", source: https://en.wikipedia.org/wiki/Crucifixion_of_Saint_Peter_(Caravaggio)}
   wikipedia_url: https://en.wikipedia.org/wiki/Crucifixion_of_Saint_Peter_(Caravaggio)
   picture: "Crucifixion of Saint Peter-Caravaggio (c.1600).jpg"
+  work_type: painting
+  depicts: [Q99702104, Q33923]
 kinds:
   notable-works: {}
 sources:

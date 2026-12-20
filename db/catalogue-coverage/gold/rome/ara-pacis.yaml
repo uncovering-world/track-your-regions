@@ -10,6 +10,9 @@ statements:
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Ara_Pacis
   picture: "Ara Pacis (SW).jpg"
+  work_type: altar
+  depicts: [Q1405]
+  dedicated_to: [Q1132674]
 kinds:
   notable-works: {}
 sources:
@@ -30,3 +33,8 @@ notes: |
   Vittorio Ballio Morpurgo, which has no file; Richard Meier's museum replaced the pavilion in 2006 on the same
   ground, so only the stay in the museum is written as a holding. It first stood in the north-east of the
   Campus Martius, west of the Via Flaminia, and was turned 90 degrees when reassembled.
+  Its processional friezes show "identifiable members of the imperial household (Augustus, ...)" (Q1405); the
+  sacrificing figure (Aeneas or Numa) and the seated female figure (Tellus, Pax, Italia or Venus) are disputed
+  on the English page, so they are not written. Dedicated to Pax, the goddess of peace (Q1132674): the Italian
+  page says "dedicato alla Pace (... Pax, nell'accezione di divinità)"; the English page links the Pax Romana,
+  the period, instead.

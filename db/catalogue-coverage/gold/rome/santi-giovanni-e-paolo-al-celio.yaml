@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santi_Giovanni_e_Paolo_al_Celio
   picture: "S John and PAul.jpg"
   outline: {osm: way/375936632}
+  dedicated_to: [Q1698715]
 kinds:
   places-of-worship: {type: church}
 sources:

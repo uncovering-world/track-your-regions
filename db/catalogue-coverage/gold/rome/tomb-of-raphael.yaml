@@ -6,6 +6,7 @@ statements:
   name: Tomb of Raphael
   held_at: {value: pantheon, source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
   picture: "Rome Pantheon 2020 P07 Raphael's grave.jpg"
+  work_type: tomb
 kinds:
   notable-works: {}
 sources:
@@ -16,3 +17,5 @@ notes: |
   Gregory XVI, under Pietro Bembo's epitaph; behind it stands the Madonna del Sasso, which Raphael
   commissioned and Lorenzetto made in 1524. No source read names the sarcophagus's maker or the year it
   was set, so the tomb has no maker and its placement no start.
+  A tomb: the English page on the Pantheon shows "the tomb of Raphael" in its third niche, a sarcophagus given
+  by Gregory XVI.

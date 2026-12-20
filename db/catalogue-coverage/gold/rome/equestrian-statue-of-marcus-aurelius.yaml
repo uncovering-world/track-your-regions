@@ -10,6 +10,8 @@ statements:
     - {value: capitoline-museums, from: "1990", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
   wikipedia_url: https://en.wikipedia.org/wiki/Equestrian_statue_of_Marcus_Aurelius
   picture: "Equestrian statue of Marcus Aurelius (Rome).jpg"
+  work_type: sculpture
+  depicts: [Q1430]
 kinds:
   notable-works: {}
 sources:
@@ -21,3 +23,5 @@ notes: |
   in for restoration, it was moved into the museum in 1990 and has stood since 2005 in the glass Exedra of
   Marcus Aurelius; a bronze replica, made from 1981, stands in the square. The Campus Lateranensis is no
   place of the gold, so only the stays in the square and in the museum are written as holdings.
+  No find spot is written: the statue was never lost, and the English page says its original place is debated
+  (the Roman Forum or Piazza Colonna). Its sculptor is not known, so no maker is written.

@@ -8,6 +8,8 @@ statements:
   held_at: {value: san-luigi-dei-francesi, from: "1600", source: https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew}
   wikipedia_url: https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew
   picture: "Caravaggio — The Calling of Saint Matthew.jpg"
+  work_type: painting
+  depicts: [Q43600, Q302]
 kinds:
   notable-works: {}
 sources:
@@ -16,3 +18,5 @@ sources:
 notes: |
   Commissioned in July 1599 with the Martyrdom for the Contarelli Chapel and completed in 1599-1600 (final
   payment July 1600); it has hung there since, on the chapel's left wall.
+  The "moment Jesus Christ calls on the tax collector Matthew to follow him" (English page): Matthew (Q43600)
+  and Jesus (Q302).

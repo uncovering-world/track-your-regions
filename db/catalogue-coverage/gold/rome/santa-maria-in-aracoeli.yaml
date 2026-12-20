@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_in_Ara_Coeli
   picture: "Santa Maria in Aracoeli (Rome) - Facade.jpg"
   outline: {osm: way/25640152}
+  dedicated_to: [Q345]
 kinds:
   places-of-worship: {type: church}
 sources:

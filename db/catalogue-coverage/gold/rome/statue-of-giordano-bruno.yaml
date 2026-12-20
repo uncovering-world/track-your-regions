@@ -15,6 +15,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Monument_to_Giordano_Bruno
   picture: "Bronze statue of Giordano Bruno by Ettore Ferrari , Campo de' Fiori, Roma.jpg"
+  depicts: [Q36330]
 kinds:
   monuments-and-memorials: {type: monument}
   public-art: {type: sculpture}
@@ -25,3 +26,5 @@ notes: |
   Ettore Ferrari's bronze of Giordano Bruno in the centre of Campo de' Fiori, on the spot where he was burnt on
   17 February 1600; paid for by a subscription the students of the University of Rome began, and unveiled on 9
   June 1889 against the Church's opposition. Each year on the anniversary a wreath is laid at its foot.
+  Erected "to commemorate the Italian philosopher Giordano Bruno" (Q36330), who was burned on the square
+  (English page); the statue is of him.

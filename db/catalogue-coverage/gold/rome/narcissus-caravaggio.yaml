@@ -8,6 +8,8 @@ statements:
   held_at: {value: palazzo-barberini, source: https://en.wikipedia.org/wiki/Narcissus_(Caravaggio)}
   wikipedia_url: https://en.wikipedia.org/wiki/Narcissus_(Caravaggio)
   picture: "Caravaggio - Narciso (1597-1599).jpg"
+  work_type: painting
+  depicts: [Q179256]
 kinds:
   notable-works: {}
 sources:

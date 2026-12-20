@@ -9,9 +9,15 @@ statements:
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling
   picture: "CAPPELLA SISTINA Ceiling.jpg"
+  work_type: fresco
+  depicts: [Q9184]
 kinds:
   notable-works: {}
 sources:
   - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html
+  - https://en.wikipedia.org/wiki/Sistine_Chapel
+  - https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling
 notes: |
   Painted from 1508 and finished in October 1512; the chapel reopened on 1 November 1512.
+  Painted "in fresco" (English page on the ceiling); "central to the ceiling decoration are nine scenes from the
+  Book of Genesis" (Q9184).

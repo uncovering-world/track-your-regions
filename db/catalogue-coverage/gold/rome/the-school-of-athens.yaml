@@ -9,6 +9,8 @@ statements:
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/The_School_of_Athens
   picture: "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg"
+  work_type: fresco
+  depicts: [Q859, Q868]
 kinds:
   notable-works: {}
 sources:
@@ -16,3 +18,5 @@ sources:
   - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanze-di-raffaello.html
 notes: |
   A fresco of 1509-1511 in the Stanza della Segnatura, the first of the Raphael Rooms to be painted.
+  "Plato and Aristotle featured in the center" (English page), Plato (Q859) and Aristotle (Q868), are written;
+  the page says the identities of most other figures are ambiguous.

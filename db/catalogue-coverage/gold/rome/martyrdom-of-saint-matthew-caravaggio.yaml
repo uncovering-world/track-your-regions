@@ -9,6 +9,8 @@ statements:
   held_at: {value: san-luigi-dei-francesi, from: "1600-07", source: https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Matthew_(Caravaggio)}
   wikipedia_url: https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Matthew_(Caravaggio)
   picture: "Caravaggio — The Martyrdom of Saint Matthew.jpg"
+  work_type: painting
+  depicts: [Q43600]
 kinds:
   notable-works: {}
 sources:

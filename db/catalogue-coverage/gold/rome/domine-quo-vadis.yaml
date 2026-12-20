@@ -13,12 +13,17 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_in_Palmis
   picture: "Domine quo vadis (Santa Maria in Palmis) - esterno.jpg"
   outline: {osm: way/50773070}
+  dedicated_to: [Q33923]
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Maria_in_Palmis
+  - https://it.wikipedia.org/wiki/Chiesa_del_Domine_quo_vadis
+  - https://www.wikidata.org/wiki/Q1081921
 notes: |
   A small church on the Appian Way about 800 m from Porta San Sebastiano, where the Via Ardeatina branches off,
   at the spot where by tradition Peter met Christ while fleeing Rome. A sanctuary has stood here since the 9th
   century; the present church is from 1637. The footprints in the floor are a copy; the original slab is in San
   Sebastiano fuori le mura.
+  Its titular is St Peter (Q33923), as the Italian page's infobox and the item state, though its name is Santa
+  Maria in Palmis.

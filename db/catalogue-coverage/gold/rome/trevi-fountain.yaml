@@ -27,6 +27,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Trevi_Fountain
   picture: "Trevi Fountain - Roma cropped.jpg"
+  depicts: [Q161419, Q148030]
 kinds:
   public-art: {type: fountain}
 sources:
@@ -39,3 +40,4 @@ notes: |
   sculptor Pietro Bracci, who carved Oceanus, completed it). Clement XIII inaugurated it on 22 May 1762. Since
   2 February 2026 non-residents pay 2 euros by day to go down to the basin; the fountain is seen freely from
   the square, so access stays open. The square in front, Piazza di Trevi, has no gold file.
+  Oceanus (Q161419) with Tritons (Q148030).

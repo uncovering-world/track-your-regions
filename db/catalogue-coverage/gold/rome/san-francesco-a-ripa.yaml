@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa
   picture: "San Francesco a Ripa - esterno.jpg"
   outline: {osm: way/198961070}
+  dedicated_to: [Q676555]
 kinds:
   places-of-worship: {type: church}
 sources:

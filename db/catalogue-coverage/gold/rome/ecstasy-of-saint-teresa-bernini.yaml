@@ -9,6 +9,8 @@ statements:
   held_at: {value: santa-maria-della-vittoria, from: "1652", source: https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa}
   wikipedia_url: https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa
   picture: "Ecstasy of Saint Teresa September 2015-2a.jpg"
+  work_type: sculpture
+  depicts: [Q174880, Q235113]
 kinds:
   notable-works: {}
 sources:

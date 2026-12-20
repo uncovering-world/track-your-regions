@@ -13,6 +13,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Elephant_and_Obelisk
   picture: "Elephant and Obelisk - Bernini.jpg"
+  depicts: [Q7378]
 kinds:
   monuments-and-memorials: {type: obelisk}
   public-art: {type: sculpture}

@@ -8,9 +8,13 @@ statements:
   held_at: {value: st-peter-s-basilica, from: "1678", source: https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII}
   wikipedia_url: https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII
   picture: "0 Monument funéraire du pape Alexandre VII - St-Pierre - Vatican (1).jpg"
+  work_type: tomb
+  depicts: [Q127254, Q456673, Q7949, Q1165788, Q6316865, Q161936]
 kinds:
   notable-works: {}
 sources:
   - https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII
 notes: |
   Built from 1671 to 1678.
+  The English page names its six figures: Alexander VII (Q127254) kneeling at the apex, Charity (Q456673), Truth
+  (Q7949), Prudence (Q1165788), Justice (Q6316865), and Death (Q161936) raising an hourglass.

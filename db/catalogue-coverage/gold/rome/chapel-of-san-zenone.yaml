@@ -8,14 +8,20 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: santa-prassede, role: feature, source: https://en.wikipedia.org/wiki/Santa_Prassede}
   access: open
+  dedicated_to: [Q141883341]
 kinds:
   places-of-worship: {type: chapel}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Prassede
   - https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede
+  - https://it.wikipedia.org/wiki/Sacello_di_San_Zenone
 notes: |
   The funerary chapel Pope Paschal I built for his mother Theodora, off the right aisle of Santa Prassede,
   famous for its mosaics. The survey lists it as a work; it is a room entered from the church, so the gold
   writes a place, a feature of Santa Prassede, and its mosaics have no file. The survey line holds no item:
   the one Wikidata item of the name found (Q55163981, "San Zenone Chapel") states nothing that ties it to Santa
   Prassede, so no id is written. No source read dates the chapel or gives its point.
+  Dedicated to St Zeno of Rome (Q141883341): the Italian page on the chapel says it "fu dedicato al martire
+  romano san Zenone", whose remains were brought here from the catacombs of Praetextatus, the martyr that item
+  describes ("martyr buried in the cemetery of Praetextatus"). Wikidata holds a second item of the name,
+  Q138000087, with no description, which is not taken.

@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio
   picture: "RomaSStefanoRotIngresso.JPG"
   outline: {osm: relation/1576101}
+  dedicated_to: [Q161775, Q177903]
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -22,3 +23,5 @@ notes: |
   455) and consecrated by Simplicius between 468 and 483; Innocent II rebuilt it in 1139-1143, abandoning the
   outer ambulatory, and Bernardo Rossellino restored it in the 1450s. No one construction period or maker is
   written.
+  Dedicated "to both Saint Stephen, the first Christian martyr, and Stephen I, the canonized first king of
+  Hungary" (English page).

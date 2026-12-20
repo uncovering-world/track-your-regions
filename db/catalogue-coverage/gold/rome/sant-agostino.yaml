@@ -14,12 +14,16 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome
   picture: "Sant'Agostino, Rome.jpg"
   outline: {osm: way/798082894}
+  dedicated_to: [Q8018, Q2456880]
 kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome
+  - https://it.wikipedia.org/wiki/Basilica_di_Sant%27Agostino_(Roma)
 notes: |
   The present basilica was begun in 1479 for Sixtus IV and paid for by Cardinal d'Estouteville, whose inscription dates it 1483. Restored by Luigi Vanvitelli (1763). St Monica is buried here;
   it holds Caravaggio's Madonna di Loreto and Raphael's Prophet Isaiah (1512). No maker is written: English
   Wikipedia names Baccio Pontelli, while Italian sources give the church to Giacomo da Pietrasanta and
   Sebastiano Fiorentino.
+  Dedicated to St Augustine of Hippo (Q8018) and St Tryphon of Campsada (Q2456880): the English page's infobox
+  names both, and the Italian page calls it the "basilica dei Santi Trifone e Agostino".

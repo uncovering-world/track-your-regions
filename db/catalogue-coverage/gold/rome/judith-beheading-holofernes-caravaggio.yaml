@@ -9,6 +9,8 @@ statements:
   held_at: {value: palazzo-barberini, source: https://en.wikipedia.org/wiki/Judith_Beheading_Holofernes_(Caravaggio)}
   wikipedia_url: https://en.wikipedia.org/wiki/Judith_Beheading_Holofernes_(Caravaggio)
   picture: "Judith Beheading Holofernes - Caravaggio.jpg"
+  work_type: painting
+  depicts: [Q26454627, Q625748]
 kinds:
   notable-works: {}
 sources:

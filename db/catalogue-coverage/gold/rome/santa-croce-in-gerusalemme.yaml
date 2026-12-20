@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme
   picture: "Santa croce di gerusalemme at Night.jpg"
   outline: {osm: way/998191514}
+  dedicated_to: [Q380356]
 kinds:
   places-of-worship: {type: church}
 sources:

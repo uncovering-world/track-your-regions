@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Collegiata_di_San_Tommaso_da_Villanova
   picture: "Castel Gandolfo 2014 by-RaBoe 018.jpg"
   outline: {osm: way/24231436}
+  dedicated_to: [Q2166628]
 kinds:
   places-of-worship: {type: church}
 sources:

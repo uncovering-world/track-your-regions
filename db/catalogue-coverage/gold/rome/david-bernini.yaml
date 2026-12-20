@@ -8,6 +8,8 @@ statements:
   held_at: {value: galleria-borghese, from: "1624", source: https://en.wikipedia.org/wiki/David_(Bernini)}
   wikipedia_url: https://en.wikipedia.org/wiki/David_(Bernini)
   picture: "Bernini's David 02.jpg"
+  work_type: sculpture
+  depicts: [Q41370]
 kinds:
   notable-works: {}
 sources:

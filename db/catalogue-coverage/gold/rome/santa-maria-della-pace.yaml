@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_della_Pace
   picture: "Ponte- Chiesa di S.Maria della Pace.jpg"
   outline: {osm: way/50884075}
+  dedicated_to: [Q19001811, Q345]
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -23,3 +24,5 @@ notes: |
   Baroque façade and semicircular portico in 1656-1667. Raphael's Sibyls are over the arch of the Chigi Chapel.
   The survey line names the church and the Chiostro del Bramante together; its item is the church's, and the
   cloister, which has its own door at Via Arco della Pace 5, has a file of its own (chiostro-del-bramante).
+  The church of Our Lady of Peace (Q19001811); the English page says it "was rededicated to the Virgin Mary"
+  (Q345).

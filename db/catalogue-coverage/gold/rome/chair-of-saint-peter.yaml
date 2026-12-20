@@ -8,9 +8,17 @@ statements:
   held_at: {value: st-peter-s-basilica, from: "1666", source: https://www.basilicasanpietro.va/it/san-pietro/la-cattedra-di-san-pietro}
   wikipedia_url: https://en.wikipedia.org/wiki/Chair_of_Saint_Peter
   picture: "Saint Peter's Basilica Papal Altar 2020 P03.jpg"
+  work_type: sculpture
+  depicts: [Q43689, Q8018, Q44024, Q43706, Q37302]
 kinds:
   notable-works: {}
 sources:
   - https://www.basilicasanpietro.va/it/san-pietro/la-cattedra-di-san-pietro
+  - https://en.wikipedia.org/wiki/Chair_of_Saint_Peter
+  - https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
 notes: |
   Completed in 1666 after ten years of work, for Alexander VII.
+  The English page on the chair names the four Doctors of the Church who hold up the throne, Ambrose (Q43689),
+  Augustine (Q8018), John Chrysostom (Q43706) and Athanasius (Q44024); the basilica's page names "the Dove of
+  the Holy Spirit" (Q37302) in the window above. The item's own depicts, Q13409860, is the feast of the Chair of
+  Saint Peter, a day, and is not taken.

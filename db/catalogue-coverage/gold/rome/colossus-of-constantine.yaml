@@ -9,6 +9,8 @@ statements:
   found_at_item: Q371921
   wikipedia_url: https://en.wikipedia.org/wiki/Colossus_of_Constantine
   picture: "Statua di Costantino ai musei capitolini.jpg"
+  work_type: sculpture
+  depicts: [Q8413]
 kinds:
   notable-works: {}
 sources:
@@ -20,3 +22,4 @@ notes: |
   Palazzo dei Conservatori; no page read dates the move, so the holding has no start. The full-size
   reconstruction set up in the gardens of Villa Caffarelli on 6 February 2024 is another object and is not
   written.
+  Its sculptor is not known, so no maker is written.

@@ -9,6 +9,8 @@ statements:
   held_at: {value: santa-maria-della-pace, from: "1514", source: https://en.wikipedia.org/wiki/Sibyls_(Raphael)}
   wikipedia_url: https://en.wikipedia.org/wiki/Sibyls_(Raphael)
   picture: "Raphael Sibyls and Prophets frescos s Maria della Pace 03.jpg"
+  work_type: fresco
+  depicts: [Q762835, Q539123, Q928835, Q2062262, Q235113]
 kinds:
   notable-works: {}
 sources:
@@ -17,3 +19,5 @@ sources:
 notes: |
   Painted in 1514 for Agostino Chigi in Santa Maria della Pace: the Cumaean, Persian, Phrygian and Tiburtine
   Sibyls with angels, over the arch of the Chigi Chapel.
+  Depicts the Cumaean (Q762835), Persian (Q539123), Phrygian (Q928835) and Tiburtine (Q2062262) Sibyls
+  "accompanied by attendant angels" (Q235113), as the English page says.

@@ -17,6 +17,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Monument_to_Garibaldi_(Rome)
   picture: "180MonumentoGaribaldi.JPG"
+  depicts: [Q539]
 kinds:
   monuments-and-memorials: {type: monument}
   public-art: {type: equestrian-statue}
@@ -33,3 +34,4 @@ notes: |
   noon cannon fires below it daily. The Janiculum Walls run along the hill's west side, so the top stands
   inside them, in the rione Trastevere, which runs to the same walls; it reaches the historic centre through the
   rione.
+  The monument to Giuseppe Garibaldi (Q539), an equestrian statue of him (English page).

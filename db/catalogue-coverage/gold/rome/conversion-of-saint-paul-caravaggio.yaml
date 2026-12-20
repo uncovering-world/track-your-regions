@@ -9,6 +9,8 @@ statements:
   held_at: {value: santa-maria-del-popolo, from: "1605-05-01", source: https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus}
   wikipedia_url: https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus
   picture: "Conversion on the Way to Damascus-Caravaggio (c.1600-1).jpg"
+  work_type: painting
+  depicts: [Q901397, Q9200]
 kinds:
   notable-works: {}
 sources:

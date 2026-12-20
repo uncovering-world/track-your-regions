@@ -20,11 +20,13 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi
   picture: "Obelisco Fontana dei Fiumi Piazza Navona Roma.jpg"
+  depicts: [Q3392, Q5089, Q1653, Q35827]
 kinds:
   public-art: {type: fountain}
 sources:
   - https://it.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi
   - https://en.wikipedia.org/wiki/Piazza_Navona
+  - https://en.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi
 unmodelled:
   - fact: "The obelisk on the Fountain of the Four Rivers, a Roman work of Domitian's time, lay in ruins in the Circus of Maxentius on the Appian Way, where it was found in 1647, and was raised on the fountain built in 1648-1651"
     missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
@@ -34,3 +36,5 @@ notes: |
   1648) and of the four river gods: the Nile (Fancelli), the Ganges (Poussin), the Danube (Raggi) and the Rio de
   la Plata (Baratta). It stands in the square, so it is written within piazza-navona, which carries the
   historic centre.
+  Its four river gods are the Nile (Q3392), the Ganges (Q5089), the Danube (Q1653) and the Rio de la Plata
+  (Q35827); the rivers' items are written.
