@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-18
 **Status:** Accepted
-**Built by:** #3135
+**Built by:** #3135, #3133
 **Narrows:** [ADR-0217](0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md)
 decision 2 (a sixth thing a period says, and a destruction that leaves remains people visit starts
 a condition rather than ending standing) and decision 3 (an end beside remains is the start of a

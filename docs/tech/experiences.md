@@ -417,6 +417,31 @@ page. The only refusal left is a place never built (`refuseNeverBuilt`: a propos
 abandoned project); `noGoneRefusal.test.ts` fails on a gone class or an end among any kind's
 refusals or in the facts any verdict reads.
 
+**A membership begins at its opening or dedication** (#3133,
+[ADR-0273](../decisions/0273-a-kinds-membership-begins-at-its-opening-or-dedication-and-a-change-of-use-pauses-none.md)).
+A memorial in an older building is a memorial from its dedication, not from its building's
+beginning: the Valentin submarine pens in Bremen were built from 1943 and have been a memorial
+since 2015. Monuments & memorials and Art Museums read their membership's own start
+(`LifetimeReading.begins`, `membershipStartOf` in `places/membershipStart.ts`), the earliest of:
+an official opening (`P1619`); in Monuments & memorials, a dated *dedication*, *inauguration*,
+*opening*, *opening ceremony* or *unveiling* (`DEDICATION_EVENTS` in `subset/standing.ts`), by its
+point in time, then its start, then its end time; and in Monuments & memorials, the start of a
+dated class under *memorial* (`Q5003624`) that is no designation's and has no end time (the
+Buddenbrookhaus in Lübeck, built in 1758, a *memorial* since 1993; the Old State House in Hartford,
+a *war memorial* from 1921 to 1949, reads none). A consecration is not read: in a church it most
+often dates works on a building already in use. Art Museums reads only the opening, and only on a
+building's item, never on an institution's (`institutionsOf`), whose opening is its founding or a
+reopening (the Musée Rodin's 2018). The earliest, because a later opening is often a part's or a
+reopening: the National September 11 Memorial opened on 12 September 2011 and its museum on
+21 May 2014. The start is read only where it says something the place's own beginning does not: a
+year or more after it (the Genbaku Dome, begun in April 1915 and opened in August 1915, reads none),
+after 1900 (`FIRST_VISIT_YEAR`: the Washington Monument's dedication of 1885 says nothing a trip
+can be held to), not ahead, and within the place's last standing period, which is still open. A
+place that reports no beginning (a designation's item) reads none. The run reports it as the
+membership's own standing, one open period from the start; a museum's closing (above) runs from it
+where it began before the closing. The place keeps its own beginning, so the bunker of 1943 stands
+whatever kind offers it.
+
 - The beginning is the earliest inception (`P571`) or official opening (`P1619`), so Notre-Dame's
   reopening of 7 December 2024 never reads as its beginning (1163).
 - An item that is a designation of ground has no beginning (#2850): its inception, opening or
@@ -648,6 +673,11 @@ third:
   since three of six museum end dates read on 2026-11-17 dated the prison or the station the museum
   is in, and written with the arrival on a place no reader sees yet, as Nelson's Pillar arrives
   with its end of 1966;
+- a membership's own standing that begins later than what the membership stands as, its own list
+  or the place's (#3133, `roleAction`), is never a fill either, since it takes the place off its
+  kind's lists for the years before: it is asked on a place a reader sees whatever the source, and
+  written with the arrival on a place no reader sees yet. The Valentin submarine pens, held in
+  Monuments & memorials as standing since 1943, are asked whether they became a memorial in 2015;
 - an end the kind's rule cannot settle (`LifetimeView.asked`, St. Nicholas Church in Hamburg) is never written:
   the run writes the place standing, its record holds the end, and it is asked on a place a reader
   sees;
@@ -700,7 +730,11 @@ in Archaeology, is a temple destroyed long ago and a ruin a traveller walks past
   building, and where no kind takes part, the place keeps its list (`placeStanding`,
   `lifetimeWrites.ts`): the Rodin Gallery's World Heritage run, which finds no item of it, keeps
   its building's 1998 beside the closed museum, and only a run whose own source wrote the place's
-  list and now reads no dates of it empties it. Each membership
+  list and now reads no dates of it empties it. A kind's start is the role's in the same way, never
+  the building's (#3133): a standing that begins later than the place takes part in the union from
+  the place's beginning, the place's own periods before the kind's start counted with it
+  (`fromTheBuilding`, `standingByRole.ts`), so the Valentin pens, a memorial since 2015, stand
+  from 1943 whether or not a kind that reads the bunker's dates offers them too. Each membership
   takes part by one standing whichever kind's run is going: the run's own by a curator's word on
   it, which the run does not move, else by what it reads it as (`ownStanding`: a museum's
   closing, else its reading of the place), every other by its own
@@ -833,7 +867,12 @@ membership), last in the queue's order. Its shape follows the list (`heldShape`)
 Dam gone?* with the day and how it ended to take or change; *Did Frick Madison close?* for a
 membership's closing; *Was anything of the Odeon of Herodes Atticus left to see from 267 to 1953?*
 for a gap certainly over a century by the rule the run asks it by (`longGapsOf`, `@tyr/shared/lifetime`:
-the century of 1800 to 1960 may be 60 years and is asked as dates); an opening still ahead; or the
+the century of 1800 to 1960 may be 60 years and is asked as dates); an opening still ahead;
+*Did Valentin submarine pens become a memorial in 2015?* for a membership's start later than what
+it stands as (#3133), its table "Built" and "A memorial" since each date, answered *No, since it
+was built* (a no), *Yes, in 2015* or *Another year…*, which sends the curator's year as the
+membership's start (`from`) and is refused where it falls wholly before the place's own beginning,
+moving nothing (`beginsBeforeThePlace`), or *Not sure*, which opens the next place; or the
 two lists side by side. A gap's ruin that stood answers no, and on the place's own standing writes
 a ruin over the gap the card asked, the list's first (`ruinStood`, #3135), from the end before it
 until the start after; a later gap of the same list was never asked and takes no ruin from this
