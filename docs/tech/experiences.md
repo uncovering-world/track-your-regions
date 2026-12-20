@@ -126,7 +126,7 @@ order:
 | `says` | what was so | example |
 |---|---|---|
 | `stood` | the place itself stood | the Cathedral of Christ the Saviour in Moscow: 1883 → 5 December 1931; 2000 → open |
-| `used` | what it housed or was used for | Göbekli Tepe: in use until about 7000 BC; Bath Abbey's monastery, dissolved in 1539 |
+| `used` | what it housed or was used for | Hagia Sophia: a mosque 1453 → 1931, not in worship 1935 → 2020, a mosque 2020 → open (#3133); Göbekli Tepe: in use until about 7000 BC |
 | `closed` | it could not be visited | the Pergamon Museum: October 2023 → 2027 |
 | `held` | an event took place there | Holy Week in Seville: 21 → 28 March 2027 |
 | `sited` | it stood at another site, held in `location` | the Arch of Neutrality in central Ashgabat: 12 December 1998 → 2010 |
@@ -163,7 +163,12 @@ Clacton Spear's 400,000 BC "about 400,000 BC"), and a year under 1000 with its e
 date, and an end may have no date either, for a place known gone with no date. A `stood` period
 that ended may say how (`ending`: `destroyed`, `demolished`, `removed`, `collapsed`, and `closed`
 for a membership's own standing only: Frick Madison closed as a museum), and a use or
-a closure may carry a curator's words (`what`). The row names the source its view was taken from
+a closure may carry words (`what`). A named use carries what the place was: a type of a kind it
+is in (`@tyr/shared/placeTypes`), or on a place of worship `not-in-worship` (`NOT_IN_WORSHIP`,
+`@tyr/shared/lifetime`), with the Wikidata class a run read it from (`use_class`, #3133; only on
+a named use, `place_periods_use_class_of_use` and `record_periods_use_class_of_use`), Hagia
+Sophia's museum of 1935 to 2020 `not-in-worship` and `Q33506`. A use a curator adds names no
+class. The row names the source its view was taken from
 (`source_id`, Curators with `decided_by` for a curator's).
 
 Beside its ends a period keeps the outer days it may cover: `from_first`, the first day its start
@@ -596,6 +601,59 @@ whatever kind offers it.
   millennium BC, is in use until the 7th; the Registan's 1420 ends a role.
 - An end before the beginning ends an earlier building and is dropped: Bath Abbey stands from
   1572, and its monastery's dissolution in 1539 is not its end.
+- A named use is read from every dated class (`P31`) and use (`P366`) statement not deprecated,
+  of any rank, with a start or an end time (`places/uses.ts`, `datedUses` in the subset's
+  `standingFactsOf` and the live `USE_BRANCHES`, #3133, ADR-0217 decision 2): Hagia Sophia's item
+  states, at normal rank under its preferred classes, a mosque from 1453 until 1931, a museum from
+  1935 until 2020, a mosque since 2020 and a museum since 2024. A use bears on the run's kind or it
+  is left alone: each class is read through the kind's own type rule (`UsesKind`; Places of
+  worship's `worshipUses` over its `TYPE_ROOTS` and `TYPE_OVERRIDES`, a declared kind's
+  `declaredUses` over its type roots and `minus`), so a class that is one of the kind's types says
+  that type (an *Eastern Orthodox church* a church, a *wat* a temple, a *railway bridge* a bridge),
+  and on Places of worship a class that is no worship at all (a museum, a warehouse) says
+  `not-in-worship`, while one of worship with no type (a *religious building*) or a part (a *bell
+  tower*) says nothing and still stands against a span not in worship. So on Places of worship any
+  class of no worship, a prison or a hospital as much as a museum, is a span not in worship, and on
+  every other kind a class outside the kind's types, a lighthouse or a museum on a bridge, is
+  neither read nor asked. Archaeology, Art Museums,
+  Public art and Monuments & memorials read no use: Archaeology's type is the door a place came
+  through, not a class rule. A class that says something else than a use is left
+  alone, by its tree or by itself (`LEFT_ALONE_ROOTS`, `LEFT_ALONE_CLASSES`): a church's title or
+  rank (a *minor basilica*, a *cathedral*, a *parish church*, a *pilgrimage site*), a designation
+  or status (the lifetime's designation roots, a *heritage site*, an *archaeological site*, a
+  *monument* or a *national museum* by itself), a settlement or an administrative unit, a ruin, a
+  ruinous state, a construction site, a *building*, and a former or secularized class, which says
+  an end. A use is left alone where its dates say something else: it ended before 1900, the
+  first year a visit is recorded in (Gloucester Cathedral's abbey until 1540), while one that
+  ended within 1900 held in it, and one that ended on a day not known is kept only where it began
+  in 1900 or later; it ended before the place began, or
+  on the day the place ended (Nelson's Pillar, a *victory column* until 1966); it holds today and
+  began with the place, by its standing or a day its item says it was begun (`P571`: the Trenčín
+  Synagogue, built in 1913 and a *synagogue* since 1913); it holds today on a place in ruins or
+  destroyed and began by 1900 (St. Augustine's Abbey, no *hospital* since 1165); it holds today
+  from a day not known; or it is dated ahead, ends before it begins, or states a date that cannot
+  be read, which leaves that statement alone and the place's other uses standing. Statements of
+  one class that meet are one use before these rules weigh it: a mosque from 1453 until 1700 and
+  from 1700 is a mosque since 1453, two that begin on the same day are one whichever of them the
+  item states first, and where two ends overlap the one whose last possible day is later is kept
+  (1950 stated to the year outlasts 1 January 1950); two classes of one type are one type, and a
+  railway bridge and a road bridge that meet are one bridge. A span not in worship that a use of
+  worship overlaps is no span (a museum beside a working church, Hagia Sophia's upper gallery a
+  museum since 2024 beside the mosque since 2020), each statement weighed before any is joined, so
+  a museum the Fethiye Mosque in Kars's mosque since 1985 overlaps takes no warehouse from 1923
+  until 1985 along with it; spans not in worship that follow one another, with no use of worship
+  between them, are then one, open where either is (the Tykocin Synagogue's warehouse from 1941
+  until 1957 and museum since 1976 are one span since 1941, `joinedSpans`), while a use of worship
+  between two keeps them apart, a *religious building* that names no type as well, though it is
+  never reported itself. The uses are held in time order as the order
+  rule asks it (`startOrder`, `@tyr/shared/lifetime`): by the year each start is stated under,
+  then by its first possible day, so a use since the century of 2000 follows one since 1950. A list
+  is reported only where it says something: where every use is the type the run files the place
+  under (`lifetimeType`) and none is a span not in worship, the place's type already says it and
+  nothing is asked. On the development subset of 2026-12-20, 41 offered places read a named use
+  that is asked, 37 of 8,457 places of worship (25 with a span not in worship, 13 with another
+  type), 2 of 1,315 bridges and 2 of 1,726 squares, and none of the towers or skyscrapers.
+  A named use is never a fill: the run reports it on its record and asks it (below).
 - Start and end times (`P580`, `P582`) are read only on an item that states none of the four
   above (Mohenjo-daro's end about 1700 BC); otherwise they time something else, such as the
   Dohány Street Synagogue's building.
@@ -678,6 +736,10 @@ third:
   kind's lists for the years before: it is asked on a place a reader sees whatever the source, and
   written with the arrival on a place no reader sees yet. The Valentin submarine pens, held in
   Monuments & memorials as standing since 1943, are asked whether they became a memorial in 2015;
+- a named use is never written by a run (`isNamedUse`, `namedUsesAsked`, #3133, ADR-0217 decisions
+  2 and 3): the run writes the rest of the use list as before, and asks the list on a place a
+  reader sees whose use list no curator answered, whatever the source, since a source's dated
+  classes mix uses with titles and stages. A use names no kind, so no list moves on its answer;
 - an end the kind's rule cannot settle (`LifetimeView.asked`, St. Nicholas Church in Hamburg) is never written:
   the run writes the place standing, its record holds the end, and it is asked on a place a reader
   sees;
@@ -872,8 +934,22 @@ the century of 1800 to 1960 may be 60 years and is asked as dates); an opening s
 it stands as (#3133), its table "Built" and "A memorial" since each date, answered *No, since it
 was built* (a no), *Yes, in 2015* or *Another year…*, which sends the curator's year as the
 membership's start (`from`) and is refused where it falls wholly before the place's own beginning,
-moving nothing (`beginsBeforeThePlace`), or *Not sure*, which opens the next place; or the
-two lists side by side. A gap's ruin that stood answers no, and on the place's own standing writes
+moving nothing (`beginsBeforeThePlace`), or *Not sure*, which opens the next place; a place's
+uses where the source or the place names one (`UsesQuestion`, a chunk of its own, #3133;
+`namesUse`, so another source's unnamed end of use beside the uses a curator confirmed is asked
+here and never replaces them unseen; a use list where neither names one is asked as dates), *Was
+Hagia Sophia each of these, in these years?*, a row per use in the kind's type word or *Not in
+worship* (*A mosque*, `wordsOfUse`), the place's own
+(*Readers see this*, answered *Yes* until the curator says no, each answer kept with the use it
+was given to, by its identity, `keyOfUse`, so a list that changes under the open card moves no answer
+to another use) and per use the source names that
+the place does not hold yet (`sameUse`, `@tyr/shared/lifetime`), each answered *Yes* or *No*,
+*Add a use…* for one the source does not name (*What it was*, a ▾ menu of the types of the kinds
+the named uses it shows are of and, beside a use of worship, *Not in worship*, `addableUses`,
+`@tyr/shared/placeTypes`, whichever membership asks, so Hagia Sophia's card asked for Archaeology
+still offers its worship types; from and until, *Still in use* where it holds), and one
+*Save: 4 uses*, enabled once every row is answered and the reason picked; or
+the two lists side by side. A gap's ruin that stood answers no, and on the place's own standing writes
 a ruin over the gap the card asked, the list's first (`ruinStood`, #3135), from the end before it
 until the start after; a later gap of the same list was never asked and takes no ruin from this
 answer. A gap from a BC day to an AD one counts no year zero: 31 December 50 BC to 1 January AD 51
@@ -895,7 +971,28 @@ the record's kind's standing, held on its membership as the curator's, and the p
 union of every kind's again
 (`writeStandingInKind`, #3093), so the Temple reopened by a yes to Archaeology's question stays
 gone in Places of worship, and the Serapeum is gone once both kinds' ends are said yes to (a day that leaves the list out of order is a 400, as on
-`/:id/standing`); a no keeps what readers see and marks the list refused
+`/:id/standing`); a yes to a place's uses (`uses: { current, confirmed, added }`) writes the place's uses said yes
+to, the source's said yes to, by their place in its list, and those added, in time order
+(`startOrder`), as the place's use list, the curator's (`writeUses`), which no run asks about
+again. Every use the place holds is answered, so none the curator did not see is dropped: the
+Registan's end of use of 1420, which another source read, stays beside the use since 1950 a
+second source names, and a church a curator added on one source's question stays when another
+source's is answered. Each use the place holds is answered by its identity (`keyOfUse`), and a 409
+refuses an answer whose uses are not the ones the place holds under the lock, though as many, or
+one past the end of the source's list; a 400 refuses a list `periodsFault` refuses, a list longer
+than `MOST_USES`, which no later answer could name, and an added use `addableUses` does not offer
+beside the uses the card shows (`addedOfAnotherKind`: a bridge beside Hagia Sophia's mosque), the
+body itself taking only a type of a kind's vocabulary or `not-in-worship`. A yes that leaves no use refuses
+the source's view too, since an empty list is no curator's to keep, and another source's asked
+uses whose every period, named or not, the list now holds are refused as settled
+(`settleOtherUses`), while one that holds another, or reports none, stays asked: source A's
+unnamed end of 1420 at the Registan stays asked when the curator answers source B's use,
+unless the list kept it. Keeping the place's own uses and none of the source's is the no. A yes
+to a use list where neither the source nor the place names a use, Göbekli Tepe's end of use, is a
+yes to its dates (`writeYes`), and the server, reading both lists under the lock, refuses a bare
+yes where either names a use, so another source's end of 1420 never replaces Hagia Sophia's
+mosque unseen, and uses where neither does (`usesMisfit`, 400). The log keeps each use the place held, kept or
+taken off, each of the source's uses the place did not hold, said yes or no to, and each added. A no keeps what readers see and marks the list refused
 (`record_period_questions.refused_at`), which a run clears once the source reports another view of that list, and only of that list (`writeRecordPeriods`). Each answer gives its
 reason from its own list (`PERIOD_CONFIRM_REASON_CODES`, `PERIOD_REFUSE_REASON_CODES`) and is
 logged as `held_period_answered`. A batch answer is refused: the day and the word are read off
@@ -9535,7 +9632,20 @@ founding says nothing more, and one that starts later is when it came here, "Fou
 In this building since 1998.", or "from 1998" where that building's standing ended. One that
 starts earlier is the building's own date: "Founded in 1830. Built in 1700." A ruin is one
 sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.", "In ruins from
-1945 until 2005.", or "In ruins." where its start is not known. It sits after the kind
+1945 until 2005.", or "In ruins." where its start is not known. The named uses (#3133) are each
+one that held at some time since `FIRST_VISIT_YEAR` (`@tyr/shared/visits`), in order, with its true
+dates, in the kind's type word or as a span not in worship, as the list holds them, the reader
+having joined the spans with no use of worship between them (`partsOfUses`, `wordsOfUse`): Hagia Sophia reads "A mosque 1453–1931. Not in worship 1935–2020.
+A mosque since 2020.", the Tykocin Synagogue "A synagogue 1642–1941. Not in worship since
+1941.", and the Fethiye Mosque in Kars "A church until 1923. Not in worship 1923–1985. A mosque
+since 1985.", the floor picking the uses and never their dates; a value no kind declares is never
+shown. A use that ended before it, the church
+of 537 to 1453, is left out; a use stated to a day reads "from 3 March 1935 until 2020". The use in
+force on the date the lists are read as of (`usePastYear`), the latest begun where several are, is
+marked (`datesLineParts`, drawn emphasised by `DatesLine`): the span not in worship as of 1950,
+the mosque since 2020 today. A past year is read whole and today is today's date, so a span that ended in March is
+listed but no longer marked in December. A use no source names says only its end, "In use until
+1943.". It sits after the kind
 chips and before the description, and is drawn only where the place holds a period.
 
 A moved place's card says where it stood before (#3044, `PastSitesLine` in `components/shared/`),
@@ -10129,7 +10239,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/state` | `{ membership: 'present' \| 'former', note?, regionId?, membershipId?, listingEnded?, expected: { membership, flagged } }` — whether the place's sources still list it, the place as a whole or, with `membershipId`, one kind; a listing verdict takes no reason. Whether the place still stands is its own answer, `/:id/standing` below. `regionId` is the region the curator has open, which the log names (`loggedRegion`). `expected` is **not** optional: it is the row as the caller saw it, compared under the write lock, and without it the server cannot tell a stale view from a deliberate correction |
 | POST | `/api/experiences/:id/standing` | `{ answer: 'gone' \| 'stands' \| 'founded', until?, ending?, founded?, reasonCode, note?, regionId?, expected: { gone, founded? } }` (#2649, `standingController.ts`) — whether the place still stands: `gone` closes its standing periods on the day given (a year before the common era negative; a day that exists and is not ahead) and in the word given, or changes the end of a place already gone; `stands` opens them again. The reason comes from `GONE_REASON_CODES`, `PERIOD_CORRECTION_REASON_CODES` on a place already gone, or `STANDS_REASON_CODES` (400 otherwise). `expected.gone` is compared under the place's lock (409 when another curator answered first), and an answer that moves nothing is refused (409). With `kindId` (#3093) the answer is the place's standing in that kind alone: `expected.gone` is the membership's, the scope is that kind's source's, and a kind the place is not offered in is 404 (§ A kind's *It still stands*). Answers `{ experienceId, gone }`, the place's. Records `marked_lost` or `state_restored`, naming the membership where a kind is named. `founded` (#3174) sets the founding of the institution the place is to the day given, or takes it off with null, as the curator's, against `expected.founded` (409 when another curator changed it first, or where nothing differs), with `PERIOD_CORRECTION_REASON_CODES`, never with a kind; it moves a standing the old founding started and records `edited` with the founding old and new, and the standing's start where it moved. Curator scope as `/state`; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/standing` | The place's standing periods for the curate dialog's Dates section (#2649): `{ gone, periods, kinds, source, item, byCurator, founded, foundingByCurator }` — the periods as the place holds them, each kind that holds a standing of its own with its periods, whether the place is gone there, whether a curator set them and whether the requester may answer it, its source in their scope (`kinds`, `canAnswer`, #3093), the source whose view they are and the item that source knows the place by (null where they are a curator's), and whether a curator set or confirmed them, and the institution's founding, or null, with whether a curator set it or took it off (#3174). Curator scope as `/state` |
-| POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, ruinStood?, inRuinsSince?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see, and on the place's own standing writes the ruin over its long gap (`ruinStood`) or from its end (`inRuinsSince`, #3135), each a no to the place's standing alone (400 otherwise). The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone, ruinWritten }`, null where no ruin was asked. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
+| POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, ruinStood?, inRuinsSince?, uses?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see, and on the place's own standing writes the ruin over its long gap (`ruinStood`) or from its end (`inRuinsSince`, #3135), each a no to the place's standing alone (400 otherwise). On a place's uses a yes carries `uses: { current, confirmed, added }` (#3133): each use the place holds, in its order, by its identity (`keyOfUse`), with a yes or no to it (`{ use, keep }`), the places in the source's list said yes to, and the uses the curator adds (`{ what, from, until }`, at most 20), carried by a yes to a `used` list where the source or the place names a use, whose bare yes is refused, and refused where neither does, on any other answer, beside `until`, `ending` or `from`, or answering nothing (400); a yes to a `used` list where neither names one is a yes to its dates, as on any other list; it writes them as the place's use list, the curator's, refuses with a 409 an answer whose uses are not the ones the place holds or that names a use the source no longer names, and with a 400 a list out of order. The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone, ruinWritten }`, null where no ruin was asked. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/past-positions` | The sites the place stood at before, for the curate dialog's Dates section (#2893, `pastPositionsController.ts`): `{ positions: [{ id, period, source }], today }`, each period's `at` with the region its site lies in, and where the place stands today. Curator scope as `/state` |
 | POST | `/api/experiences/:id/past-positions` | `{ act: 'add', latitude, longitude, from, until, reasonCode, note?, regionId? }` or `{ act: 'remove', positionId, reasonCode, note?, regionId? }` (#2893) — add a site the place stood at before, with its days, or take one off. The list is written whole through `writePastPositions`, as the curator's; one that overlaps another or lies outside the time the place stood is a 400, a position already gone a 409. Reasons from `PAST_POSITION_CONFIRM_REASON_CODES` or `PAST_POSITION_REFUSE_REASON_CODES`. Records `past_position_changed`. Curator scope as `/state`; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/ruins` | The place's ruins, for the curate dialog's Dates section (#3135, `ruinsController.ts`): `{ ruins: [{ id, period, source }] }`, in the order they are held, each with whose word it is. Curator scope as `/state` |
