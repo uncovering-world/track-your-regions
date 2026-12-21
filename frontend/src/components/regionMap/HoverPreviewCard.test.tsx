@@ -61,6 +61,7 @@ describe('HoverPreviewCard over a part of a serial site', () => {
     renderCard();
     act(() => actions.setHoverPreview({ ...preview, locationName: null, pictureOfObject: true }));
     expect(screen.queryByText(NOTE)).not.toBeInTheDocument();
+    expect(screen.queryByText('Primary location')).not.toBeInTheDocument();
   });
 });
 

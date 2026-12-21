@@ -63,7 +63,7 @@ import { movedPlaceIds, pinsWhereTheyStood, withoutMovedPlaces } from '../utils/
 import { useGroundsInView } from '../hooks/useGroundsInView';
 import { listedPinsBy, withShapes } from '../api/experiences';
 import type { Experience, ExperienceLocation, HeldGround } from '../api/experiences';
-import { locationLabel, locationLabelWithRef, pinLabel, pointOfRow } from '../utils/locationLabel';
+import { locationLabel, pinLabel, pointOfRow } from '../utils/locationLabel';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
 import { placeKindNames } from '../utils/placeKinds';
 import { pointPicture } from '../utils/pointPicture';
@@ -79,7 +79,8 @@ function tryHoverSpecificLocation(
   setHoverData: (data: GeoJSON.FeatureCollection) => void,
   grounds: Readonly<Record<number, HeldGround>>,
 ): boolean {
-  const loc = locationsByExp[expId]?.find(l => l.id === locId);
+  const places = locationsByExp[expId] ?? [];
+  const loc = places.find(l => l.id === locId);
   if (!loc) return false;
   // A part standing on its own ground is ringed at its pin, and only while its pin is drawn (ADR-0242).
   const ground = loc.id === expId ? undefined : grounds[loc.id];
@@ -90,7 +91,7 @@ function tryHoverSpecificLocation(
       experienceName: exp.name,
       subtitle: exp.subtitle,
       locationId: loc.id,
-      locationName: locationLabelWithRef(loc),
+      locationName: pinLabel(loc, places.length),
       kindName: placeKindNames(exp),
       kindId: exp.kind_id,
       treasureCount: exp.treasure_count,

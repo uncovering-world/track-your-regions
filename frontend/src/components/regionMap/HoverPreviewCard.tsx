@@ -153,9 +153,11 @@ function OnePlace({ preview: hoverPreview }: { preview: HoverPreview }) {
         {hoverPreview.experienceName}
       </Typography>
       <PlaceSubtitle subtitle={hoverPreview.subtitle} />
-      <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
-        {hoverPreview.locationName || 'Primary location'}
-      </Typography>
+      {hoverPreview.locationName && (
+        <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
+          {hoverPreview.locationName}
+        </Typography>
+      )}
       <HoverMarks marks={hoverPreview.marks} />
       {hoverPreview.castGroup && <SeenWorkLine experienceId={hoverPreview.experienceId} />}
       {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
