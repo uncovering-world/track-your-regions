@@ -13,12 +13,12 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { config } from 'dotenv';
 import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCoverage/files.js';
-import { align, goldPoint } from '../services/goldStandard/compare/align.js';
+import { align, goldPoint, type Alignment } from '../services/goldStandard/compare/align.js';
 import { placeNames, readCatalogue, type CatalogueScope } from '../services/goldStandard/compare/catalogue.js';
-import { compareCity, renderCityReport } from '../services/goldStandard/compare/report.js';
+import { compareCity, renderCityReport, type LiveKinds } from '../services/goldStandard/compare/report.js';
 import type { CatalogueSubject } from '../services/goldStandard/compare/types.js';
 import { statementsOf } from '../services/goldStandard/fileSchema.js';
-import { goldRegistry } from '../services/goldStandard/registry.js';
+import { goldRegistry, type GoldRegistry } from '../services/goldStandard/registry.js';
 import { validateGold, type GoldSubject } from '../services/goldStandard/validate.js';
 
 /** How far beyond the city's gold points the catalogue's places are read, in degrees. */
@@ -67,24 +67,41 @@ function relationTargets(catalogue: CatalogueSubject[]): number[] {
   return [...new Set(named)].filter((id) => !read.has(id));
 }
 
-async function main(): Promise<void> {
-  const city = cityArg(process.argv);
-  if (!city) {
-    console.error('Name the city: npm run gold:compare -- --city <slug>');
-    process.exit(2);
+/** What a city's comparison reads: the gold, the catalogue's subjects aligned with it, and the names relations need. */
+export interface CityRead {
+  city: string;
+  subjects: Map<string, GoldSubject>;
+  declared: Record<string, number>;
+  registry: GoldRegistry;
+  alignment: Alignment;
+  liveKinds: LiveKinds;
+  /** the coverage register's kind slug of each catalogue kind id */
+  kindSlugs: Map<number, string>;
+  names: Map<number, string>;
+}
+
+/** A city the comparison cannot read, with what to tell the person who asked. */
+export class CityReadError extends Error {
+  constructor(message: string, readonly exitCode: number) {
+    super(message);
   }
+}
+
+/**
+ * Read a city's gold and the catalogue around it, and align the two. The database is read in one `BEGIN READ ONLY`
+ * transaction, rolled back; the pool is ended, so a caller reads the database through this alone.
+ */
+export async function readCity(city: string): Promise<CityRead> {
   const coverageDir = defaultCoverageDir();
   const coverage = readCoverageFiles(coverageDir);
   const registry = goldRegistry();
   const gold = validateGold(join(coverageDir, 'gold'), registry, coverage);
   if (gold.problems.length > 0) {
-    console.error(`The gold standard has ${gold.problems.length} problem(s): run npm run gold:check first.`);
-    process.exit(1);
+    throw new CityReadError(`The gold standard has ${gold.problems.length} problem(s): run npm run gold:check first.`, 1);
   }
   const declared = gold.declared.get(city);
   if (!declared) {
-    console.error(`No gold city ${city}: the cities are the folders of db/catalogue-coverage/gold/ with a city.yaml.`);
-    process.exit(2);
+    throw new CityReadError(`No gold city ${city}: the cities are the folders of db/catalogue-coverage/gold/ with a city.yaml.`, 2);
   }
   const own = [...gold.subjects.values()].filter((subject) => subject.city === city);
   const kindSlugs = new Map(coverage.kinds.filter((kind) => kind.experience_kind_id !== null)
@@ -110,14 +127,33 @@ async function main(): Promise<void> {
   }
   for (const held of catalogue.filter((subject) => subject.sort === 'place')) names.set(held.id, held.name);
   const alignment = align(city, gold.subjects, catalogue);
-  const report = compareCity(city, gold.subjects, declared, registry, alignment, liveKinds,
-    (key) => names.get(Number(key.split(':')[1])) ?? key);
+  return { city, subjects: gold.subjects, declared, registry, alignment, liveKinds, kindSlugs, names };
+}
+
+/** The value of `--city`, or the process ended with how to name one. */
+export function cityOrExit(argv: string[], command: string): string {
+  const city = cityArg(argv);
+  if (!city) {
+    console.error(`Name the city: npm run ${command} -- --city <slug>`);
+    process.exit(2);
+  }
+  return city;
+}
+
+async function main(): Promise<void> {
+  const read = await readCity(cityOrExit(process.argv, 'gold:compare'));
+  const report = compareCity(read.city, read.subjects, read.declared, read.registry, read.alignment, read.liveKinds,
+    (key) => read.names.get(Number(key.split(':')[1])) ?? key);
   process.stdout.write(renderCityReport(report));
 }
 
 // Only run main() when invoked directly, not when imported by a spec.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
+    if (err instanceof CityReadError) {
+      console.error(err.message);
+      process.exit(err.exitCode);
+    }
     console.error(err);
     process.exit(1);
   });
