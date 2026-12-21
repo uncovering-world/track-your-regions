@@ -435,3 +435,46 @@ describe('a World Heritage record read as plain text', () => {
     });
   });
 });
+
+/** Three sites as the export of 2026-12-15 sends them (#1179). */
+describe("a World Heritage record's names read with its components' marks", () => {
+  it("writes SG̱ang Gwaay's letter in every language that names it as the English does", () => {
+    const read = recordAsText({
+      id_no: '157',
+      category: 'Cultural',
+      name_en: 'SGang Gwaay',
+      name_fr: 'SGang Gwaay',
+      name_es: 'SGang Gwaay',
+      name_ru: 'Остров Энтони',
+      components_list: '[{"name": "S<U>G</U>ang Gwaay", "ref": "157", "latitude": 52.095, "longitude": -131.2202778}]',
+    });
+    expect(read).toMatchObject({ name_en: 'SG̱ang Gwaay', name_fr: 'SG̱ang Gwaay', name_es: 'SG̱ang Gwaay', name_ru: 'Остров Энтони' });
+  });
+
+  it("writes Uluṟu-Kata Tjuṯa's letters in the English name, and leaves a translation as sent", () => {
+    const read = recordAsText({
+      id_no: '447',
+      category: 'Mixed',
+      name_en: 'Uluru-Kata Tjuta National Park',
+      name_fr: "Parc national d'Uluru-Kata Tjuta",
+      components_list: '[{"name": "Ulu<U>r</U>u-Kata Tju<U>t</U>a National Park", "ref": "447rev", "latitude": -25.33333333, "longitude": 131.0}]',
+    });
+    expect(read).toMatchObject({ name_en: 'Uluṟu-Kata Tjuṯa National Park', name_fr: "Parc national d'Uluru-Kata Tjuta" });
+  });
+
+  it('leaves a Spanish name that translates the word its component keeps in Portuguese', () => {
+    const read = recordAsText({
+      id_no: '1620',
+      category: 'Cultural',
+      name_en: 'Sítio Roberto Burle Marx',
+      name_es: 'Sitio Roberto Burle Marx',
+      components_list: '[{"name": "Sítio Roberto Burle Marx", "ref": "1620", "latitude": -23.0223777778, "longitude": -43.5462222222}]',
+    });
+    expect(read).toMatchObject({ name_en: 'Sítio Roberto Burle Marx', name_es: 'Sitio Roberto Burle Marx' });
+  });
+
+  it('reads a components list that is not the JSON the export writes as no component', () => {
+    const read = recordAsText({ id_no: '157', category: 'Cultural', name_en: 'SGang Gwaay', components_list: '{name: S<U>G</U>ang Gwaay, ref: 157}' });
+    expect(read.name_en).toBe('SGang Gwaay');
+  });
+});

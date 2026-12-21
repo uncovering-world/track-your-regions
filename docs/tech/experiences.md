@@ -3757,6 +3757,15 @@ through it as it reads the list (`readUnescoRecords`), and each component's name
 - A line break is a space: Auschwitz Birkenau's name runs on after one, in a `<small>`.
 - Every other tag (`em`, `i`, `small`, `sup`) goes, and the name is tidied (`tidyLabel`).
 
+Since the export of 2026-12-15 a site's own names come with no markup, and the underlined letters
+went with it: "SGang Gwaay", "Uluru-Kata Tjuta National Park". The components list still underlines
+them. So the English name takes the spelling its components give (`withComponentMarks`, #1179)
+where they spell it one way, of the same letters, only adding combining marks to it, and a name in
+another language follows only where it is the English name as sent. SGang Gwaay's French and Spanish
+names are the English one. The Spanish *Sitio Roberto Burle Marx* translates the Portuguese *Sítio*
+its component keeps, and stays as sent. On that export the rule writes SG̱ang Gwaay in three
+languages and Uluṟu-Kata Tjuṯa National Park in English, and nothing else.
+
 A site's short description is read by the same rule, a paragraph at a time (`feedParagraphs`,
 #1179), in the same place (`recordAsText`): a paragraph tag, a line break or a blank line ends a
 paragraph, and the stored text keeps the break as a blank line, which `DescriptionText` draws as
