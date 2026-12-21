@@ -16,6 +16,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Philosopher%27s_Walk
   picture: "Japan Kyoto philosophers walk DSC00297.jpg"
+  line: {osm: relation/18344117}
 kinds:
   hiking-trails-and-walks: {}
 sources:

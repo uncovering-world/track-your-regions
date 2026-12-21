@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kiyamachi_Street
   picture: "高瀬川2583.JPG"
   stood: {from: "1611", source: https://ja.wikipedia.org/wiki/木屋町通}
+  line: [{osm: way/28143798}, {osm: way/28412291}, {osm: way/190551088}, {osm: way/198690094}, {osm: way/828708947}, {osm: way/828708954}, {osm: way/828708958}, {osm: way/828708961}, {osm: way/1101850027}, {osm: way/1560802831}, {osm: way/1568536154}]
 kinds:
   squares-and-streets: {type: street}
 sources:

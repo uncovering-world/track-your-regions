@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=../schema.generated.json
 subject: place
 expectation: nijo-jinya
-ids: {wikidata: Q21019689}
+ids: {wikidata: Q21019689, osm: node/4828484324}
 statements:
   name: Nijo Jinya
   alias: [Nijō Jinya, Nijō Jin'ya, Ogawa family residence, 二条陣屋, 小川家住宅]
   shape: point
+  location: {value: {lat: 35.01031, lon: 135.74870}, source: judgement, note: "OpenStreetMap's node of the house"}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   use:
     - {value: house, source: https://ja.wikipedia.org/wiki/二条陣屋, note: "the Ogawa family's house, which they still live in (当住宅の居住者である小川家)"}
@@ -33,6 +34,6 @@ notes: |
   show. Built after the Tenmei fire of 1788; its shop wing on Ōmiya-dōri was pulled down for the Taishō
   enthronement. Designated in 1944 as 小川家住宅, the second farmhouse or townhouse so designated (main house and
   two storehouses), with its land added in 1980; an Important Cultural Property.
-  No point is written: Wikidata's item has none, no page read gives one, and OpenStreetMap is not read live.
+  Its point is OpenStreetMap's node: Wikidata's item has none and no page read gives one.
   The address is the Japanese page's, which gives the street and the chō and no lot number. The house's own
   English page: the Ogawas live in it, and it is seen only on the Japanese tour.

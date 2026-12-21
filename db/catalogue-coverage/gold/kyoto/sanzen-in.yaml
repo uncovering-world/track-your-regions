@@ -20,6 +20,7 @@ statements:
   picture: "Sanzen'in 01.JPG"
   address: 540 Ōhara Raigōin-chō, Sakyō-ku, Kyoto
   stood: {from: "11XX", source: https://ja.wikipedia.org/wiki/三千院, note: "the Ōjō Gokuraku-in, the Amida hall in its garden, stood in Ōhara from the 12th century; the Japanese page puts it at the end of the century, built by the nun Shinnyobō for her husband"}
+  outline: {osm: way/759390999}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

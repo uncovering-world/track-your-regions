@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/地主神社
   picture: "Jishu-jinja honden.jpg"
   stood: {source: https://ja.wikipedia.org/wiki/地主神社, note: "founded, by the shrine's tradition, in the age of the gods; the infobox gives the founding as unknown (不詳), so no start is written"}
+  outline: {osm: way/339352245}
 kinds:
   places-of-worship: {type: shrine}
 sources:

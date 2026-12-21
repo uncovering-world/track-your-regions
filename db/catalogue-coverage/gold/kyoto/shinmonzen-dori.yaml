@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/新門前通
   picture: "新門前4098.JPG"
   stood: true
+  line: [{osm: way/28368657}, {osm: way/190891721}, {osm: way/190891727}]
 kinds:
   squares-and-streets: {type: street}
 sources:

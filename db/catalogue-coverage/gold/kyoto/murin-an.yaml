@@ -23,6 +23,7 @@ statements:
   picture: "Murinan01r.jpg"
   address: 31 Nanzenji Kusakawa-chō, Sakyō-ku, Kyoto
   stood: {from: "1896", source: https://ja.wikipedia.org/wiki/無鄰菴, note: "finished in Meiji 29, 1896"}
+  outline: {osm: way/300891384}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

@@ -21,6 +21,7 @@ statements:
     - {from: "0794~", until: "0818", reason: destroyed, source: https://ja.wikipedia.org/wiki/広隆寺, note: "the prevailing view: founded in the early 7th century near the present Hirano Shrine and moved to Uzumasa about the time the capital moved to Heian-kyō (平安遷都前後); it burned entirely in Kōnin 9 (818) (全焼)"}
     - {from: "08XX", until: "1150", reason: destroyed, source: https://ja.wikipedia.org/wiki/広隆寺, note: "Dōshō, its abbot from 836, restored the burned halls; it burned entirely again in Kyūan 6 (1150)"}
     - {from: "1165", source: https://ja.wikipedia.org/wiki/広隆寺, note: "rebuilt in a short time and its halls dedicated in Eiman 1 (1165); the Lecture Hall of that year stands"}
+  outline: {osm: way/407472704}
 kinds:
   places-of-worship: {type: temple}
 sources:

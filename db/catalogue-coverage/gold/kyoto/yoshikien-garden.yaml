@@ -19,6 +19,7 @@ statements:
   picture: "Yoshiki-en.jpg"
   address: 60-1 Noborioji-chō, Nara
   stood: {from: "1919", source: https://ja.wikipedia.org/wiki/吉城園}
+  outline: {osm: way/97082273}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

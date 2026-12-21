@@ -16,6 +16,7 @@ statements:
   picture: "Giouji.JPG"
   address: 32 Saga Toriimoto Kosaka-chō, Ukyō-ku, Kyoto
   stood: {from: "1895", source: https://ja.wikipedia.org/wiki/祇王寺, note: "the temple was re-founded in 1895 with a teahouse from the Saga villa of Kitagaki Kunimichi, former governor of Kyoto, as its main hall, on the site of the Ōjō-in"}
+  outline: {osm: way/693279953}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

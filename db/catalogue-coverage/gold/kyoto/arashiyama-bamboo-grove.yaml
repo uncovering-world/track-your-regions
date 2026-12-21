@@ -6,12 +6,13 @@ statements:
   name: Arashiyama Bamboo Grove
   alias: [Sagano Bamboo Forest, Bamboo Forest, 嵐山竹林の小径, Chikurin-no-komichi, 嵯峨野竹林]
   shape: area
-  location: {lat: 35.009465, lon: 135.666772}
+  location: {value: {lat: 35.01738, lon: 135.67403}, source: judgement, note: "a point inside its outline; Wikidata's stands outside it"}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: arashiyama, source: https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto), note: "\"a natural bamboo forest in Arashiyama\"; the Japanese page: 京都市右京区嵐山にある"}
   access: {value: open, source: https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto), note: "free since 2015; before then a charge was made to enter"}
   wikipedia_url: https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto)
   picture: "2021 Sagano Bamboo forest in Arashiyama, Kyoto, Japan.jpg"
+  outline: {osm: relation/17656638}
 kinds:
   parks-and-gardens: {}
 sources:

@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/K%C5%8Dzan-ji
   picture: "Kozanji Kyoto Kyoto11s5s4592.jpg"
   stood: {from: "0774?", source: https://ja.wikipedia.org/wiki/高山寺, note: "by tradition founded in 774 under Emperor Kōnin, though the page says its actual origins are unclear; its real founding is Myōe's, given the land by Emperor Go-Toba in 1206"}
+  outline: {osm: way/358636058}
 kinds:
   places-of-worship: {type: temple}
 sources:

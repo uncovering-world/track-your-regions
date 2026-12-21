@@ -16,6 +16,7 @@ statements:
   website: https://www.kohfukuji.com/english/e008/
   picture: "Kofukuji kokuhokan.jpg"
   stood: {from: "1959-02", source: https://ja.wikipedia.org/wiki/興福寺}
+  outline: {osm: way/98093576}
 kinds:
   art-museums: {}
 sources:

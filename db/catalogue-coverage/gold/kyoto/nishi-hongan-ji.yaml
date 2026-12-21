@@ -22,6 +22,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Nishi_Hongan-ji
   picture: "170216 Nishi Honganji Kyoto Japan03s4.jpg"
   stood: {from: "1591", source: https://ja.wikipedia.org/wiki/西本願寺, note: "moved to its present site from Ōsaka Tenma in 1591 on land Toyotomi Hideyoshi gave"}
+  outline: {osm: way/372460724}
 kinds:
   places-of-worship: {type: temple}
 sources:

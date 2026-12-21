@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Ponto-chō
   picture: "Pontocho by Wolfiewolf in Nabeyacho, Kyoto.jpg"
   stood: {from: "1670", source: https://ja.wikipedia.org/wiki/先斗町}
+  line: [{osm: way/542888416}, {osm: way/619919303}]
 kinds:
   squares-and-streets: {type: street}
   neighbourhoods: {}

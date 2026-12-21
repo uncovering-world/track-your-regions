@@ -26,6 +26,7 @@ statements:
   picture: "Myoshinji-temple.jpg"
   address: 64 Hanazono Myōshinji-chō, Ukyō-ku, Kyoto
   stood: {from: "1342", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the palace became the temple in Kōei 1 (1342), with Kanzan Egen as founding abbot; no page dates the palace"}
+  outline: {osm: way/558026803}
 kinds:
   places-of-worship: {type: temple}
 sources:

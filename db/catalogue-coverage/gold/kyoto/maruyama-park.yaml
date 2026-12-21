@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Maruyama_Park_(Kyoto)
   picture: "251213 Maruyama Park Kyoto Japan08s3.jpg"
   stood: {from: "1886-12-25", source: https://ja.wikipedia.org/wiki/円山公園_(京都府), note: "opened as a park on 25 December of Meiji 19, 1886"}
+  outline: {osm: way/54170783}
 kinds:
   parks-and-gardens: {type: park}
 sources:

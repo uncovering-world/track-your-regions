@@ -27,6 +27,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Saih%C5%8D-ji_(Kyoto)
   picture: "Saihouji-kokedera01.jpg"
   stood: {from: "0731?", source: https://ja.wikipedia.org/wiki/西芳寺, note: "by tradition Gyōki made Prince Shōtoku's villa a temple in Tenpyō 3, 731, a date the page calls traditional; Musō Soseki restored it as a Zen temple in 1339"}
+  outline: {osm: way/218470281}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

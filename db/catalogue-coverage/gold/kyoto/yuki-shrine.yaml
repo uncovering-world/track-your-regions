@@ -18,6 +18,7 @@ statements:
   picture: "Yuki-jinja 20100605.jpg"
   address: 1073 Kurama Honmachi, Sakyō-ku, Kyoto
   stood: {from: "0940", source: https://ja.wikipedia.org/wiki/由岐神社, note: "the deity, once enshrined in the imperial palace, was moved to Mount Kurama on the 9th day of the 9th month of Tengyō 3 (940) by order of Emperor Suzaku, which the page calls the shrine's beginning; a day of the old calendar, so only the year is written"}
+  outline: {osm: way/319198861}
 kinds:
   places-of-worship: {type: shrine}
 sources:

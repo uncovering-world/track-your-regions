@@ -22,6 +22,7 @@ statements:
   stood:
     - {from: "1929-11-25", source: https://ja.wikipedia.org/wiki/南座, note: "the present building, opened on 25 November 1929"}
     - {from: "1610?", until: "1929-01", reason: demolished, source: https://en.wikipedia.org/wiki/Minami-za, note: "the English page: founded in 1610 as Shijō Minami-za; the Japanese page, the one with the dated history, gives only its origin in the Keichō era (1596-1615) and its licence in the Genna era, and says it has played on the same site ever since; the old theatre, rebuilt in wood in 1913, was replaced from January 1929 (建替えに着手)"}
+  outline: {osm: way/273471468}
 kinds:
   entertainment-venues: {}
 sources:

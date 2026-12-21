@@ -17,6 +17,7 @@ statements:
   picture: "Yoshida-jinja (Kyoto), keidaitorii.jpg"
   address: 30 Yoshida Kaguraoka-chō, Sakyō-ku, Kyoto
   stood: {from: "0859", source: https://ja.wikipedia.org/wiki/吉田神社, note: "Fujiwara no Yamakage brought the four Kasuga deities here, to Mount Yoshida (Kagura-oka), in the 4th month of Jōgan 1 (859), a month of the old calendar, so only the year is written; the English page: founded in 859 by the Fujiwara clan"}
+  outline: {osm: way/369017538}
 kinds:
   places-of-worship: {type: shrine}
 sources:

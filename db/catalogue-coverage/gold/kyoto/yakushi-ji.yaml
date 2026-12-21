@@ -27,6 +27,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Yakushi-ji
   picture: "Yakushiji Nara03s3s4350.jpg"
   stood: {from: "0718", source: https://ja.wikipedia.org/wiki/薬師寺, note: "moved to Heijō-kyō in Yōrō 2, 718, by the Yakushi-ji Engi (a tablet of 716 suggests building began earlier); begun in 680 for Emperor Tenmu at Fujiwara-kyō and largely complete there by 698; a temple brought from elsewhere starts when it was set up here"}
+  outline: {osm: way/208682432}
 kinds:
   places-of-worship: {type: temple}
 sources:

@@ -15,6 +15,7 @@ statements:
   picture: "Nonomiya-jinja haiden.jpeg"
   address: 1 Saga Nonomiya-chō, Ukyō-ku, Kyoto
   stood: {from: "0809?", source: https://ja.wikipedia.org/wiki/野宮神社, note: "founded, by tradition (伝), in Daidō 4 (809); from Princess Hitoko under Emperor Saga the Nonomiya, the hall where an imperial princess purified herself before serving at Ise, was built on this ground"}
+  outline: {osm: way/319336312}
 kinds:
   places-of-worship: {type: shrine}
 sources:

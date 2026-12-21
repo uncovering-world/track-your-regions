@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Katsura_Imperial_Villa
   picture: "Katsura Imperial Villa in Spring.jpg"
   stood: {from: "1615~", source: https://ja.wikipedia.org/wiki/桂離宮, note: "the Old Shoin of about 1615, the first building of the villa; the page says the villa has never burned since it was built"}
+  outline: {osm: way/1230302126}
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

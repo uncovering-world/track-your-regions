@@ -33,6 +33,7 @@ statements:
   stood:
     - {from: "1236", until: "1319", reason: destroyed, source: https://ja.wikipedia.org/wiki/東福寺, note: "founded by the regent Kujō Michiie in 1236 and built over more than thirty years, its Dharma hall finished in 1273; in the 2nd month of Gen'ō 1 (1319) a great fire burned the whole complex (伽藍は全焼) and its great Shaka"}
     - {from: "13XX", source: https://ja.wikipedia.org/wiki/東福寺, note: "rebuilt after 1319, in years the page does not give; an abbot's hall stood again to burn in 1334, and the Buddha hall was raised in 1346"}
+  outline: {osm: way/768987591}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

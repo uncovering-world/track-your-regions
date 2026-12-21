@@ -15,6 +15,7 @@ statements:
   picture: "Shin-Yakushiji 2002.JPG"
   address: 1352 Takabatake-chō, Nara
   stood: {from: "0747", source: https://en.wikipedia.org/wiki/Shin-Yakushi-ji, note: "founded in 747 by Empress Kōmyō for the recovery of Emperor Shōmu, by the Tōdai-ji Yōroku; the Japanese page holds only that it is an 8th-century official temple whose founding the official histories do not date"}
+  outline: {osm: way/343175186}
 kinds:
   places-of-worship: {type: temple}
 sources:

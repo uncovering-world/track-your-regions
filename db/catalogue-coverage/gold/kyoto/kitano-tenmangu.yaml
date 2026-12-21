@@ -19,6 +19,7 @@ statements:
   picture: "Kitano-tenmangu Kyoto Japan41s3s4592.jpg"
   address: Bakuro-chō, Kamigyō-ku, Kyoto
   stood: {from: "0947", source: https://ja.wikipedia.org/wiki/北野天満宮, note: "the hall raised to Sugawara no Michizane on the 9th day of the 6th month of Tenryaku 1 (947); the English page: first built in 947"}
+  outline: {osm: way/432120699}
 kinds:
   places-of-worship: {type: shrine}
 sources:

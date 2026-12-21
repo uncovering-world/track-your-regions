@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Ujigami_Shrine
   picture: "Ujigami-jinja, honden.jpg"
   stood: {from: "1060~", source: https://ja.wikipedia.org/wiki/宇治上神社, note: "its main hall, the oldest surviving shrine building, dated to about 1060 by a dendrochronological survey of 2004; the shrine's origins are not known"}
+  outline: {osm: way/332816179}
 kinds:
   places-of-worship: {type: shrine}
 sources:

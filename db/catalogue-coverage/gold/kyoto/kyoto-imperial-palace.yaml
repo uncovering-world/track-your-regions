@@ -25,6 +25,7 @@ statements:
   stood:
     - {from: "1337-09-26", until: "1854", reason: destroyed, source: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace, note: "the palace on this ground since 26 September 1337 (Kenmu 4, the second day of the ninth month); \"on April 6 to 7, 1854 (Kaei 7), a fire broke out ... and the Imperial Palace was destroyed\"; the Japanese page puts the fire in Kaei 7 and writes the year 1853"}
     - {from: "1855", source: https://ja.wikipedia.org/wiki/京都御所, note: "the Ansei palace, rebuilt in Ansei 2, 1855"}
+  outline: {osm: way/554879249}
 kinds:
   palaces-and-residences: {}
 sources:

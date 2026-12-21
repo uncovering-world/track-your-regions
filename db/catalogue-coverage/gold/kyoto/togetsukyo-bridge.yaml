@@ -17,6 +17,7 @@ statements:
   stood:
     - {from: "1606?", until: "1864", reason: destroyed, source: https://ja.wikipedia.org/wiki/渡月橋, note: "the merchant Suminokura Ryōi is said (とされる) to have rebuilt the bridge on its present site in Keichō 11, 1606, when he cut the Hozu River's channel; it burned with Hōrin-ji in the Kinmon incident (禁門の変で法輪寺とともに焼け), of 1864"}
     - {from: "1868~", source: https://ja.wikipedia.org/wiki/渡月橋, note: "a makeshift bridge put up about the first year of Meiji (明治初年頃), replaced by a wooden one about 1887, by that of 1909 and by the present one"}
+  line: {osm: way/519319727}
 kinds:
   bridges-and-engineering: {type: bridge}
 sources:
@@ -35,5 +36,4 @@ notes: |
   restored over six years from 1995. Its period of standing is split at the fire of 1864, which the page dates by the
   incident; the flood after 1887 is dated only by a count of years from an approximate one, so it is not split there.
   The English article named by Wikidata, Togetsukyo Bridge, is a redirect to a section of Arashiyama, so the Japanese
-  article is written. Shape: a 155 m bridge, so a point; its line, when the city's outline pass reads it, is a
-  drawing.
+  article is written. Shape: a 155 m bridge, so a point; its line is a drawing.

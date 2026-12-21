@@ -35,6 +35,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kasuga-taisha
   picture: "Kasuga-taisha, chumon-3.jpg"
   stood: {from: "0768", source: https://ja.wikipedia.org/wiki/春日大社, note: "in Jingo Keiun 2, 768, Fujiwara no Nagate enshrined the four kami at the foot of Mount Mikasa, by the shrine's tradition"}
+  outline: {osm: way/1134481286}
 kinds:
   places-of-worship: {type: shrine}
 sources:

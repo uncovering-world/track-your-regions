@@ -39,6 +39,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/T%C5%8Ddai-ji
   picture: "Daibutsu-den in Todaiji Nara02bs3200.jpg"
   stood: {from: "0733", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Tōdai-ji records date the founding of its forerunner, Konshō-ji, to 733; a hermitage was set up at the foot of Mount Wakakusa in 728"}
+  outline: {osm: way/1134669589}
 kinds:
   places-of-worship: {type: temple}
 sources:

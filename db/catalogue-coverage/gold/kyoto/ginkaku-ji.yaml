@@ -28,6 +28,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Ginkaku-ji
   picture: "Silver Pavilion (Ginkaku) 20260921.jpg"
   stood: {from: "1483", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Tsune-gosho, completed in Bunmei 15 (1483), the first building of Higashiyama-dono the page dates; the villa was begun in 1482. The fire of 1550 burned all but the Silver Pavilion and the Tōgu-dō, so the period is not split"}
+  outline: {osm: way/105817561}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

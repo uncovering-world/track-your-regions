@@ -25,6 +25,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Tenry%C5%AB-ji
   picture: "Tenryuji Kyoto.jpg"
   stood: {from: "1345", source: https://ja.wikipedia.org/wiki/天龍寺, note: "its opening ceremony (落慶供養) in Kōei 4, 1345; founded for Ashikaga Takauji in 1339 by tradition, 1343 in the infobox"}
+  outline: {osm: way/409723494}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

@@ -16,6 +16,7 @@ statements:
   picture: "Daisen-in-1999-100.jpg"
   address: 54-1 Murasakino Daitokuji-chō, Kita-ku, Kyoto
   stood: {from: "1509", source: https://ja.wikipedia.org/wiki/大仙院, note: "founded in Eishō 6 (1509) by Kogaku Sōkō, the 76th abbot of Daitoku-ji"}
+  outline: {osm: way/972811494}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

@@ -17,6 +17,7 @@ statements:
   picture: "貴船神社 Kibune Jinja (KYOTO-JAPAN) (4951368080).jpg"
   address: 180 Kurama Kibune-chō, Sakyō-ku, Kyoto
   stood: {from: "1055", source: https://ja.wikipedia.org/wiki/貴船神社, note: "the hall was rebuilt and the kami moved to the present main shrine's ground in Tengi 3 (1055), after a flood washed the hall away in 1046; the shrine's founding at its old site, now the inner shrine, is not dated (創建年代は不詳; unmodelled)"}
+  outline: {osm: way/343853160}
 kinds:
   places-of-worship: {type: shrine}
 sources:

@@ -24,6 +24,7 @@ statements:
   picture: "Eikan-do Zenrin-ji, November 2016 -03.jpg"
   address: 48 Eikandō-chō, Sakyō-ku, Kyoto
   stood: {from: "0853?", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "Shinshō bought the villa of Fujiwara no Sekio in the 10th month of Ninju 3 (853) and made it a temple, by the temple's tradition (伝); the English page: established 853"}
+  outline: {osm: way/859305371}
 kinds:
   places-of-worship: {type: temple}
 sources:

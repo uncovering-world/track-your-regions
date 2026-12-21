@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Nara_Park
   picture: "Nara Park, November 2016.jpg"
   stood: {from: "1880-02-14", source: https://ja.wikipedia.org/wiki/奈良公園, note: "opened on 14 February 1880 by a Grand Council of State notice, on 14 ha of Kōfuku-ji's former precinct, then government land"}
+  outline: {osm: way/456314269}
 kinds:
   parks-and-gardens: {type: park}
 sources:

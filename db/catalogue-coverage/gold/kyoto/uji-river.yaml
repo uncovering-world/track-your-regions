@@ -9,6 +9,7 @@ statements:
     - {value: Japan > Kyoto Prefecture > Uji, source: https://ja.wikipedia.org/wiki/淀川, note: "the river takes its name from Uji (「宇治川」は宇治), the town it runs through after it leaves the hills"}
     - {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/淀川, note: "below Uji it runs past Fushimi, where Toyotomi Hideyoshi turned it from the Ogura pond to make it the outer moat and port of Fushimi Castle"}
   access: open
+  line: [{osm: way/82721145}, {osm: way/82721978}, {osm: way/83327530}, {osm: way/83327723}, {osm: way/83328001}, {osm: way/83328006}, {osm: way/83328144}, {osm: way/83328170}, {osm: way/83328503}, {osm: way/83328890}, {osm: way/83331405}, {osm: way/743134304}]
 kinds:
   natural-landmarks: {}
 sources:

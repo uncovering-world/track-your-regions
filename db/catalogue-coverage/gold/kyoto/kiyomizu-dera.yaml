@@ -25,6 +25,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kiyomizu-dera
   picture: "Kiyomizu-dera, Kyoto, November 2016 -02.jpg"
   stood: {from: "0778?", source: https://ja.wikipedia.org/wiki/清水寺, note: "by tradition (伝) founded in Hōki 9, 778; the main hall is recorded as rebuilt by Sakanoue no Tamuramaro and Enchin in 798"}
+  outline: {osm: way/336641107}
 kinds:
   places-of-worship: {type: temple}
 sources:

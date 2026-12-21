@@ -20,6 +20,7 @@ statements:
   picture: "Kyoto Aquarium in 2013-5-2 No,27.JPG"
   address: 35-1 Kankiji-chō, Shimogyō-ku, Kyoto
   stood: {from: "2012-03-14", source: https://ja.wikipedia.org/wiki/京都水族館}
+  outline: {osm: way/279961174}
 kinds:
   zoos-and-aquariums: {}
 sources:

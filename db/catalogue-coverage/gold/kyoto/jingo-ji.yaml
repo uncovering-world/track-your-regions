@@ -22,6 +22,7 @@ statements:
   stood:
     - {from: "0781~", until: "15XX", reason: destroyed, source: https://ja.wikipedia.org/wiki/神護寺, note: "the Takaosan-ji stood on this site, built about the time Wake no Kiyomaro built the Jingan-ji in 781 (ほぼ同じ時期); the two merged as Jingo-ji in 824. It burned whole (全焼) in war in the Tenbun era (1532-1555), which the page gives as its only date (unmodelled)"}
     - {from: "1623", source: https://ja.wikipedia.org/wiki/神護寺, note: "rebuilt from Genna 9 (1623), its Kondō (now the Bishamon-dō) first, with the Kyoto deputy Itakura Katsushige as commissioner"}
+  outline: {osm: way/407730160}
 kinds:
   places-of-worship: {type: temple}
 sources:

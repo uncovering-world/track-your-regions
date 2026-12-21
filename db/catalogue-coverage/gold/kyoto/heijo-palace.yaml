@@ -26,6 +26,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Heij%C5%8D_Palace
   picture: "復元された第一次大極殿.jpg"
   stood: {from: "0710", source: https://ja.wikipedia.org/wiki/平城宮}
+  outline: {osm: way/426778267}
 kinds:
   archaeology: {type: site}
 sources:
@@ -41,3 +42,4 @@ notes: |
   None of its buildings has a file of its own, so its construction is the phases of what stands on it today, the
   reconstructions; the Nara-period palace, which stands only as remains, is dated by no page read. Its ruin stays
   written: the reconstructions stand on the remains of a palace that is gone.
+  The outline is OpenStreetMap's Heijō Palace Site Historical Park, about 120 ha.

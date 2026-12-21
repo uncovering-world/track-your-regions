@@ -23,6 +23,7 @@ statements:
   website: https://sagano-kanko.co.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Sagano_Scenic_Railway
   picture: "Sagano scenic railway hotsukyo.jpg"
+  line: {osm: relation/6092992}
 kinds:
   iconic-transport: {}
 sources:

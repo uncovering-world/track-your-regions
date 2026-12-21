@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/比叡山頂遊園地
   address: 4 Shimeigatake, Shakuragadani, Shūgakuin, Sakyō-ku, Kyoto
   stood: {from: "2001-04-25", source: https://ja.wikipedia.org/wiki/比叡山頂遊園地, note: "opened on 25 April 2001"}
+  outline: {osm: way/357067732}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

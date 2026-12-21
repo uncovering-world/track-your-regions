@@ -19,6 +19,7 @@ statements:
     - {from: "1191", until: "1291", reason: destroyed, source: https://ja.wikipedia.org/wiki/法観寺, note: "rebuilt with Minamoto no Yoritomo's aid in Kenkyū 2 (1191); burned by lightning in Shōō 4 (1291)"}
     - {from: "1309", until: "1436", reason: destroyed, source: https://ja.wikipedia.org/wiki/法観寺, note: "rebuilt with Emperor Go-Uda's aid in Enkyō 2 (1309); burned in the great Higashiyama fire of Eikyō 8 (1436)"}
     - {from: "1440", source: https://ja.wikipedia.org/wiki/法観寺}
+  outline: {osm: way/371717423}
 kinds:
   places-of-worship: {type: temple}
   towers: {type: pagoda}

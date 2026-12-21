@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Shimogamo_Shrine
   picture: "Shimogamo 01.jpg"
   stood: {from: "05XX?", source: https://en.wikipedia.org/wiki/Shimogamo_Shrine, note: "the English page dates the shrine \"to the 6th century\"; the Japanese page's infobox gives the mid-Nara period and cites a record of a shrine built in 677"}
+  outline: {osm: way/98106488}
 kinds:
   places-of-worship: {type: shrine}
 sources:

@@ -25,6 +25,7 @@ statements:
   stood:
     - {from: "1291", until: "1467", reason: destroyed, source: https://ja.wikipedia.org/wiki/南禅寺, note: "founded in 1291 on Emperor Kameyama's detached palace; in the street fighting of the Ōnin War in 1467 every building, the Dharma hall first, burned (伽藍をことごとく焼失)"}
     - {from: "1479~", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Dharma hall was rebuilt about 1479; the English page dates the rebuilding to 1597"}
+  outline: {osm: way/352013907}
 kinds:
   places-of-worship: {type: temple}
 sources:

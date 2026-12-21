@@ -22,6 +22,7 @@ statements:
   picture: "Okochi Sanso13n4410.jpg"
   address: Saga Ogurayama Tabuchiyama-chō, Ukyō-ku, Kyoto
   stood: {from: "193X", source: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D, note: "\"The main structures were built in the 1930s and 1940s\""}
+  outline: {osm: way/677236682}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

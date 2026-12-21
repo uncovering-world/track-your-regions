@@ -18,6 +18,7 @@ statements:
   picture: "JyakkouinHondo.jpg"
   address: 676 Ōhara Kusao-chō, Sakyō-ku, Kyoto
   stood: {from: "0594?", source: https://ja.wikipedia.org/wiki/寂光院, note: "by the temple's tradition (寺伝), founded by Prince Shōtoku in Suiko 2 (594); Edo-period gazetteers give Kūkai or Ryōnin (late 11th century) instead"}
+  outline: {osm: way/365835291}
 kinds:
   places-of-worship: {type: temple}
 sources:

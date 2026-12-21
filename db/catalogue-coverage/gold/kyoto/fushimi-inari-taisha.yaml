@@ -25,6 +25,7 @@ statements:
   stood:
     - {from: "0711?", until: "1468", reason: destroyed, source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "founded by tradition (伝) on the 7th day of the 2nd month of Wadō 4 (711), by the Hata clan; on the 21st day of the 3rd month of Ōnin 2 (1468) every building, those on the mountain included, burned in the Ōnin War (すべて焼きつくされた)"}
     - {from: "1499", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the main hall rebuilt in Meiō 8 (1499)"}
+  outline: {osm: way/96291583}
 kinds:
   places-of-worship: {type: shrine}
 sources:

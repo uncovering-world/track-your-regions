@@ -5,7 +5,7 @@ ids: {wikidata: Q20043881}
 statements:
   name: Gion Kobu Kaburenjo
   alias: [Gion Kōbu Kaburenjo, Gion Kobu Kaburen-jo, 祇園甲部歌舞練場]
-  shape: point
+  shape: area
   location: {lat: 35.001444, lon: 135.775583}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: gion, source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場, note: "the theatre of the Gion Kōbu geisha district, at Gion-machi Minamigawa off Hanamikōji"}
@@ -17,6 +17,7 @@ statements:
   picture: "都をどり4589.JPG"
   address: 570-2 Gion-machi Minamigawa, Higashiyama-ku, Kyoto
   stood: {from: "1913", source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場}
+  outline: {osm: way/547160229}
 kinds:
   entertainment-venues: {}
 sources:
@@ -33,3 +34,4 @@ notes: |
   of seismic works.
   The picture is the Japanese page's, of the main building's entrance; Wikidata's shows the Yasaka Kaikan.
   No use is written: it was built as a theatre.
+  Shape: its own ground is 1.4 ha in OpenStreetMap, so an area (ADR-0239).

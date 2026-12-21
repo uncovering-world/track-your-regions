@@ -14,6 +14,7 @@ statements:
   dedicated_to: [Q193849]
   picture: "Horyu-ji National Treasure World heritage 国宝・世界遺産法隆寺150.JPG"
   stood: {from: "0739", source: https://ja.wikipedia.org/wiki/法隆寺}
+  outline: {osm: way/43549800}
 kinds:
   places-of-worship: {type: temple}
 sources:

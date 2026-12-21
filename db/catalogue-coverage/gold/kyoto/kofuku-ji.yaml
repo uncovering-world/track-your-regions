@@ -26,6 +26,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/K%C5%8Dfuku-ji
   picture: "Kofukuji12st5s3200.jpg"
   stood: {from: "0710", source: https://ja.wikipedia.org/wiki/興福寺, note: "founded as Yamashina-dera in 669 by Kagami no Ōkimi, moved to Umayasaka, and rebuilt in Nara in 710 by Fujiwara no Fuhito as Kōfuku-ji; a temple brought from elsewhere starts when it was set up here"}
+  outline: {osm: way/1134439456}
 kinds:
   places-of-worship: {type: temple}
 sources:

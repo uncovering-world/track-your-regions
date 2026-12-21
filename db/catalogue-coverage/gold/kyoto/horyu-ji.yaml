@@ -25,6 +25,7 @@ statements:
   stood:
     - {from: "0607?", until: "0670", reason: destroyed, source: https://ja.wikipedia.org/wiki/法隆寺, note: "founded by tradition in Suiko 15, 607, for Empress Suiko and Prince Shōtoku; the Nihon Shoki records a fire in 670 that left \"not a building\" (一屋無余), and the excavation of the Wakakusa-garan in 1939 made its rebuilding the accepted view"}
     - {from: "0693", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the rebuilt Kondō was likely complete by 693, by a record of a Ninnō-e held there; a bound, not a date"}
+  outline: {osm: way/43549741}
 kinds:
   places-of-worship: {type: temple}
 sources:

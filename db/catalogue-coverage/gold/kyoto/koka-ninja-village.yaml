@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/甲賀の里忍術村
   picture: "Koga-no-sato Ninja village , 甲賀の里 忍術村 - panoramio (8).jpg"
   stood: {from: "1983", source: https://ja.wikipedia.org/wiki/甲賀の里忍術村}
+  outline: {osm: way/653297010}
 kinds:
   theme-parks: {}
 sources:

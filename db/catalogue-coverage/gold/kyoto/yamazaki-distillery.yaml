@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Yamazaki_distillery
   picture: "Suntory Yamazaki Distillery01.jpg"
   stood: {from: "1924-11-11", source: https://ja.wikipedia.org/wiki/山崎蒸溜所}
+  outline: {osm: relation/7030638}
 kinds:
   farms-and-workshops: {}
 sources:

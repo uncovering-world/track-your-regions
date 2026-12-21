@@ -26,6 +26,7 @@ statements:
   picture: "Kenninji01s1920.jpg"
   address: 584 Komatsu-chō, Yamatoōji-dōri Shijō-sagaru, Higashiyama-ku, Kyoto
   stood: {from: "1202", source: https://ja.wikipedia.org/wiki/建仁寺, note: "founded in 1202 by Eisai with the shogun Minamoto no Yoriie's gift of the ground; it claims to be the oldest Zen temple in Kyoto (the English page)"}
+  outline: {osm: way/760889100}
 kinds:
   places-of-worship: {type: temple}
 sources:

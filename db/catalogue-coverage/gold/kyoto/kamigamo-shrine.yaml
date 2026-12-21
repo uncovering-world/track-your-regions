@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kamigamo_Shrine
   picture: "Kamo-wakeikazuchi-jinja24n3200.jpg"
   stood: {from: "0677?", source: https://ja.wikipedia.org/wiki/賀茂別雷神社, note: "by tradition (伝) founded in the 6th year of Emperor Tenmu, 677; the English page: \"first founded in 678\""}
+  outline: {osm: way/98106482}
 kinds:
   places-of-worship: {type: shrine}
 sources:

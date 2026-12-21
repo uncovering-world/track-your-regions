@@ -15,6 +15,7 @@ statements:
   picture: "Hosenin (Kyoto) ac (3).jpg"
   address: 187 Ōhara Shōrin-in-chō, Sakyō-ku, Kyoto
   stood: {from: "157X", source: https://ja.wikipedia.org/wiki/宝泉院, note: "Kōen re-founded it as Hōsen-bō on the old site of the Ryōshō-bō, it is thought, in the early Genki era (1570-1573); it took the name Hōsen-in in the 5th month of Shōtoku 6 (1716)"}
+  outline: {osm: way/556023622}
 kinds:
   places-of-worship: {type: temple}
 sources:

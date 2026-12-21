@@ -21,6 +21,7 @@ statements:
   stood:
     - {from: "0772", until: "1667", reason: destroyed, source: https://ja.wikipedia.org/wiki/東大寺二月堂, note: "from the later bound of the first hall's completion, which the English page estimates between 756 and 772; burned in an accidental fire during the Shuni-e on the 13th day of the 2nd month of Kanbun 7 (1667), a day of the old calendar, so only the year is written"}
     - {from: "1669", source: https://ja.wikipedia.org/wiki/東大寺二月堂}
+  outline: {osm: way/354993353}
 kinds:
   places-of-worship: {type: temple}
 sources:

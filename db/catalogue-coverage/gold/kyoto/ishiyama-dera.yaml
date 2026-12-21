@@ -23,6 +23,7 @@ statements:
   picture: "Ishiyamadera45n4272.jpg"
   address: 1-1-1 Ishiyamadera, Ōtsu, Shiga
   stood: {from: "0747?", source: https://ja.wikipedia.org/wiki/石山寺, note: "by the temple's illustrated history (縁起), Rōben enshrined a Nyoirin Kannon here in Tenpyō 19 (747) at Emperor Shōmu's wish; the temple was enlarged by the state from 761 to 762"}
+  outline: {osm: way/1460649870}
 kinds:
   places-of-worship: {type: temple}
 sources:

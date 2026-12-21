@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Hokki-ji
   picture: "Hokiji02ds1920.jpg"
   stood: {from: "0638", source: https://ja.wikipedia.org/wiki/法起寺, note: "by tradition Yamashiro no Ōe made the Okamoto palace a temple; the Japanese page has its Kondō begun in Jomei 10, 638, and the English page a new main hall completed in 638"}
+  outline: {osm: way/218651765}
 kinds:
   places-of-worship: {type: temple}
 sources:

@@ -25,6 +25,7 @@ statements:
   picture: "Isuien and Nandaimon.JPG"
   address: 74 Suimon-chō, Nara
   stood: {from: "167X", source: https://isuien.or.jp/garden, note: "the Front Garden of the Enpō era, the 1670s by the garden's own page"}
+  outline: {osm: way/97082272}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

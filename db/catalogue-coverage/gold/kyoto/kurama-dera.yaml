@@ -21,6 +21,7 @@ statements:
   picture: "Kurama-dera sanmon.jpg"
   address: 1074 Kurama Honmachi, Sakyō-ku, Kyoto
   stood: {from: "0770?", source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "by the temple's founding legend (伝), Gantei, a disciple of Jianzhen, built a hut for Bishamonten here in Hōki 1 (770); the English page: \"Completed 770?\""}
+  outline: {osm: way/1243730752}
 kinds:
   places-of-worship: {type: temple}
 sources:

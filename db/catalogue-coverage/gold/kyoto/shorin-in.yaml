@@ -16,6 +16,7 @@ statements:
   picture: "Shorinin.jpg"
   address: 187 Ōhara Shōrin-in-chō, Sakyō-ku, Kyoto
   stood: {from: "0835?", source: https://ja.wikipedia.org/wiki/勝林院, note: "by the temple's tradition (寺伝), opened by Ennin in Jōwa 2 (835); restored as Shōrin-in by Jakugen in Chōwa 2 (1013), which some give as its founding"}
+  outline: {osm: way/481697824}
 kinds:
   places-of-worship: {type: temple}
 sources:
