@@ -2,6 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { PLACE_RUINED, PLACE_SECULAR } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from './index.js';
 import { lockExperience } from './experienceWriter.js';
+import { marksOf, marksOfPlace } from '../controllers/experience/closureMarks.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import {
   conditionsOf, heldPeriodsOf, setPlaceStanding, writeConditions, writePlacePeriods, type PeriodsBy, type SourcedDate, type SourcedPeriod,
@@ -135,6 +136,41 @@ describe('the Great Synagogue in Tykocin, not in worship since 1941', () => {
       const locked = await lockExperience(client, PLACE);
       await writePlacePeriods(client, locked!.lock, PLACE_SECULAR, [period(on(1941), null)], { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
     })).rejects.toThrow(/writeConditions/);
+  });
+});
+
+describe('the mark of Hagia Sophia, not in worship from 1935 until 2020 (ADR-0274 decision 5)', () => {
+  const since = (year: number) => ({ since: { year, month: null, day: null, span: null, circa: false } });
+  const marks = async (year?: number) => (await marksOf([PLACE], { year })).get(PLACE);
+
+  beforeEach(async () => {
+    await seed('Hagia Sophia', [period(on(537), null)]);
+    await written(PLACE_SECULAR, [period(on(1935), on(2020, 7, 24))]);
+  });
+
+  it('marks its row as of 1950 and as of 2020, the year its span ended, and not today, a mosque again', async () => {
+    expect(await marks(1950)).toEqual({ closure: null, season: null, ruin: null, secular: since(1935) });
+    expect((await marks(2020))?.secular).toEqual(since(1935));
+    expect(await marks(1934)).toBeUndefined();
+    expect(await marks()).toBeUndefined();
+  });
+
+  it('leaves the card to its dates line, as of no year', async () => {
+    await written(PLACE_SECULAR, [period(on(1935), null)]);
+    expect((await marks())?.secular).toEqual(since(1935));
+    expect((await marksOfPlace(PLACE)).secular).toBeNull();
+  });
+});
+
+describe('the marks of the Aegidienkirche in Hanover, in ruins since 1943 and a memorial since 1952', () => {
+  it('marks the ruin and the span side by side today, and the ruin alone as of 1950', async () => {
+    await seed('Aegidienkirche', [period(on(1347), null)]);
+    await written(PLACE_RUINED, [period(on(1943, 10, 9), null)]);
+    await written(PLACE_SECULAR, [period(on(1952), null)]);
+    const ruin = { since: { year: 1943, month: 10, day: 9, span: null, circa: false } };
+    const secular = { since: { year: 1952, month: null, day: null, span: null, circa: false } };
+    expect((await marksOf([PLACE])).get(PLACE)).toEqual({ closure: null, season: null, ruin, secular });
+    expect((await marksOf([PLACE], { year: 1950 })).get(PLACE)).toEqual({ closure: null, season: null, ruin, secular: null });
   });
 });
 

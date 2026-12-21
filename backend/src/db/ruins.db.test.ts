@@ -88,9 +88,12 @@ describe('the Church of Our Lady in Dresden, in ruins from 1945 until 2005', () 
     ]);
   });
 
-  it('shows no mark once the ruin has ended: the church stands whole today', async () => {
+  it('shows no mark once the ruin has ended: the church stands whole today, and stood in ruins in 1980 (#3254)', async () => {
     await written([period(DESTROYED, CONSECRATED)]);
     expect((await marksOf([PLACE])).get(PLACE)?.ruin ?? null).toBeNull();
+    // A list read as of a year reads the mark on that year's days.
+    expect((await marksOf([PLACE], { year: 1980 })).get(PLACE)?.ruin).toEqual({ since: { year: 1945, month: 2, day: 15, span: null, circa: false } });
+    expect((await marksOf([PLACE], { year: 1930 })).get(PLACE)?.ruin ?? null).toBeNull();
   });
 
   it('keeps the gap where the ruin\'s start is not known, since nothing says it spans it', async () => {
@@ -115,7 +118,7 @@ describe('the Kaiser-Wilhelm-Gedächtniskirche, in ruins since 1943', () => {
     expect((await marksOf([PLACE])).get(PLACE)?.ruin ?? null).toBeNull();
     await written([period(on(1943, 11, 22), null)]);
     const since = { year: 1943, month: 11, day: 22, span: null, circa: false };
-    expect((await marksOf([PLACE])).get(PLACE)).toEqual({ closure: null, season: null, ruin: { since } });
+    expect((await marksOf([PLACE])).get(PLACE)).toEqual({ closure: null, season: null, ruin: { since }, secular: null });
     // The card's dates line says it (`time.ruined`), so the card's marks read no ruin.
     expect((await marksOfPlace(PLACE)).ruin).toBeNull();
   });
