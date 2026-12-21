@@ -17,6 +17,7 @@ statements:
   picture: "Oharano jinja Chumon.JPG"
   address: 1152 Ōharano Minami-Kasuga-chō, Nishikyō-ku, Kyoto
   stood: {from: "0850", source: https://ja.wikipedia.org/wiki/大原野神社, note: "Emperor Montoku had its halls built on this ground in Kashō 3 (850)"}
+  outline: {osm: way/808232357}
 kinds:
   places-of-worship: {type: shrine}
 sources:

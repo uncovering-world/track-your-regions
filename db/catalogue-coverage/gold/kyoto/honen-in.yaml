@@ -5,7 +5,7 @@ ids: {wikidata: Q11555257}
 statements:
   name: Honen-in
   alias: [Hōnen-in, 法然院, Zenkizan Hōnen-in Manmu-kyōji]
-  shape: point
+  shape: area
   location: {lat: 35.02397, lon: 135.79742}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
@@ -17,6 +17,7 @@ statements:
   picture: "TEMPLE HONEN-IN KYOTO (16241836640).jpg"
   address: 30 Shishigatani Goshonodan-chō, Sakyō-ku, Kyoto
   stood: {from: "1680", source: https://ja.wikipedia.org/wiki/法然院, note: "re-founded in Enpō 8 (1680) by Manmu, 38th abbot of Chion-in, and his disciple Ninchō, at a place tied to Hōnen"}
+  outline: {osm: way/684381894}
 kinds:
   places-of-worship: {type: temple}
 sources:
@@ -32,4 +33,4 @@ notes: |
   after the persecution of 1207; no page dates that hermitage, so only the temple of 1680 is written. The main
   hall's month is one of the Japanese calendar, so its year alone is written.
   The main hall's interior is opened only on a few days in spring and autumn; the grounds are open daily.
-  Shape: a small precinct of halls in the woods, visited as one building, so a point.
+  Shape: a small precinct of halls in the woods, whose own ground is 1.1 ha in OpenStreetMap, so an area (ADR-0239).

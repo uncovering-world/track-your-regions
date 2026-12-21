@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Shugakuin_Imperial_Villa
   picture: "Shugaku-in Imperial Villa - Upper Garden pond.JPG"
   stood: {from: "1659", source: https://ja.wikipedia.org/wiki/修学院離宮, note: "the Upper and Lower Gardens finished in Manji 2, 1659"}
+  outline: {osm: way/552545536}
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

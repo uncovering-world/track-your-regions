@@ -19,6 +19,7 @@ statements:
   stood:
     - {from: "0730", until: "1411", reason: destroyed, source: https://ja.wikipedia.org/wiki/興福寺, note: "burned in 1411; the pages read date no earlier fire of the pagoda"}
     - {from: "1426", source: https://ja.wikipedia.org/wiki/興福寺}
+  outline: {osm: way/98093571}
 kinds:
   places-of-worship: {type: temple}
   towers: {type: pagoda}

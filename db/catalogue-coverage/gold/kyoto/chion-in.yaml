@@ -26,6 +26,7 @@ statements:
   picture: "Chion-in (7151259687).jpg"
   address: 400 Rinka-chō, Higashiyama-ku, Kyoto
   stood: {from: "1175", source: https://ja.wikipedia.org/wiki/知恩院, note: "Hōnen's hermitage at Yoshimizu, near the present Seishi-dō (勢至堂付近), in 1175 (the infobox's founding year); the English page dates the temple Genchi built in his master's memory, and named Chion-in, to 1234"}
+  outline: {osm: way/456122965}
 kinds:
   places-of-worship: {type: temple}
 sources:

@@ -24,6 +24,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Daigo-ji
   picture: "DaigojiPagoda3242.jpg"
   stood: {from: "0874", source: https://ja.wikipedia.org/wiki/醍醐寺, note: "founded by Shōbō in Jōgan 16, 874"}
+  outline: {osm: way/218066746}
 kinds:
   places-of-worship: {type: temple}
 sources:
@@ -41,3 +42,4 @@ notes: |
   The Reihōkan museum opened in 1935. The Sanbō-in and the Reihōkan are survey aliases and have no files of their
   own. Shape: precincts of many halls walked in the open, so an area. Its construction is the phases of its main
   buildings as the Japanese page dates them, in both precincts.
+  The outline is Shimo-Daigo's, the lower precinct; OpenStreetMap draws no area for Kami-Daigo.

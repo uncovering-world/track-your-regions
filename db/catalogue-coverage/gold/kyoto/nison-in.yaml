@@ -21,6 +21,7 @@ statements:
   stood:
     - {from: "0834?", until: "14XX", reason: destroyed, source: https://ja.wikipedia.org/wiki/二尊院, note: "founded, by tradition (伝わる), by Ennin at Emperor Saga's wish in the Jōwa era (834-848); the English page gives 834; its halls burned entirely (全焼) in the Ōnin War (1467-1477), in a year the page does not give"}
     - {from: "1521", source: https://ja.wikipedia.org/wiki/二尊院, note: "the main hall and the Chinese gate were rebuilt in Eishō 18 (1521) with funds Sanjōnishi Sanetaka gathered"}
+  outline: {osm: way/961234250}
 kinds:
   places-of-worship: {type: temple}
 sources:

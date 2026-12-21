@@ -6,12 +6,14 @@ statements:
   name: Kyoto Ramen Koji
   alias: [京都拉麺小路, Kyoto Ramen Kōji, ramen street in Kyoto Station]
   shape: point
+  location: {value: {lat: 34.98575, lon: 135.75774}, source: judgement, note: "a point inside its outline"}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: kyoto-station, source: https://ja.wikipedia.org/wiki/京都駅, note: "the page lists it among the station's facilities, with the Kyoto Station Building; it is on the building's tenth floor"}
   access: open
   website: https://www.kyoto-ramen-koji.com/
   picture: "Kyoto Train station (52383498360).jpg"
   stood: {from: "1997-09-11", source: https://www.kyoto-station-building.co.jp/about/, note: "the Kyoto Station Building it is in opened on 11 September 1997; the food court stands as its building does"}
+  outline: {osm: way/1025989887}
 kinds:
   markets: {}
 sources:

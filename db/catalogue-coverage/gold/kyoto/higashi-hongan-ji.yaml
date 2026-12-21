@@ -33,6 +33,7 @@ statements:
   stood:
     - {from: "1603", until: "1864", reason: destroyed, source: https://ja.wikipedia.org/wiki/東本願寺, note: "Tokugawa Ieyasu gave Kyōnyo the ground at Karasuma Shichijō in 1602, splitting the Hongan-ji in two, and the Amida hall was built in Keichō 8 (1603) and the Founder's hall in 1604; on the 20th day of the 7th month of Genji 1 (1864) the fire of the Kinmon incident burned the two halls and every other hall (両堂以下諸堂が全焼)"}
     - {from: "1867", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Great Entrance (Ōgenkan), rebuilt in 1867, is the oldest building standing in the precinct; the two great halls followed from 1880 to 1895"}
+  outline: {osm: way/619901207}
 kinds:
   places-of-worship: {type: temple}
 sources:

@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House
   picture: "Kyoto State Guest House Main Gate.JPG"
   stood: {from: "2005-04-17", source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House, note: "opened on 17 April 2005"}
+  outline: {osm: way/580521956}
 kinds:
   architecture: {}
 sources:

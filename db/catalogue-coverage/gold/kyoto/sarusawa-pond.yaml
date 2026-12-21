@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/猿沢池
   picture: "Sarusawaike01.jpg"
   stood: {from: "0749", source: https://ja.wikipedia.org/wiki/猿沢池}
+  outline: {osm: way/59465653}
 kinds:
   parks-and-gardens: {}
 sources:

@@ -25,6 +25,7 @@ statements:
   picture: "KyotoBotanicalGarden.jpg"
   address: Shimogamo Hangi-chō, Sakyō-ku, Kyoto
   stood: {from: "1923-11-10", source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "opened on 10 November 1923, the anniversary of the Taishō enthronement; from 1 January 1924 it was open for a fee, which the page's summary and the English page give as its opening"}
+  outline: {osm: way/98106475}
 kinds:
   parks-and-gardens: {type: botanical-garden}
 sources:

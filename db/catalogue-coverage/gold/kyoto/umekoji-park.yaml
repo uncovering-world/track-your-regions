@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/梅小路公園
   picture: "250503 Suzaku-no-niwa in Umekoji Park Kyoto Japan01s3.jpg"
   stood: {from: "1995-04-29", source: https://ja.wikipedia.org/wiki/梅小路公園, note: "opened on 29 April 1995"}
+  outline: {osm: way/121131295}
 kinds:
   parks-and-gardens: {type: park}
 sources:

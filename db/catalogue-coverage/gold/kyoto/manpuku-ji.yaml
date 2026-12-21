@@ -28,6 +28,7 @@ statements:
   picture: "260117 Manpuku-ji Uji Kyoto pref Japan01s3.jpg"
   address: 34 Gokashō Sanbanwari, Uji
   stood: {from: "1661", source: https://ja.wikipedia.org/wiki/萬福寺, note: "opened in Kanbun 1 (1661) by the Chinese monk Yinyuan (Ingen) and named after his temple at home in Fuzhou; its building went on, with the shōgun's and the lords' aid, until about 1679"}
+  outline: {osm: way/638624925}
 kinds:
   places-of-worship: {type: temple}
 sources:

@@ -23,6 +23,7 @@ statements:
   picture: "Yoshiminedera sanmon.jpg"
   address: 1372 Ōharano Oshio-chō, Nishikyō-ku, Kyoto
   stood: {from: "1029?", source: https://ja.wikipedia.org/wiki/善峯寺, note: "by the temple's Edo-period illustrated history, Genzan, a disciple of Genshin, built a small hall here in Chōgen 2 (1029); the English page: the origin is uncertain"}
+  outline: {osm: way/677361829}
 kinds:
   places-of-worship: {type: temple}
 sources:

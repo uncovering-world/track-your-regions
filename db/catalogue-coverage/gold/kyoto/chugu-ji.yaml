@@ -5,7 +5,7 @@ ids: {wikidata: Q1091232}
 statements:
   name: Chugu-ji
   alias: [Chūgū-ji, 中宮寺, Hōkōzan Chūgū-ji, Ikaruga Gosho]
-  shape: point
+  shape: area
   location: {lat: 34.61497, lon: 135.73958}
   placed_in: Japan > Nara Prefecture > Ikaruga
   construction: {until: "1968", source: https://ja.wikipedia.org/wiki/中宮寺, note: "the main hall, a modern building in the Japanese manner built in 1968 at the wish of Princess Takamatsu, designed by Yoshida Isoya; the guest hall (表御殿) is of the late Edo period, which the page does not date further"}
@@ -17,6 +17,7 @@ statements:
   picture: "Chuguji Hondo 2008.jpg"
   address: 1-1-2 Hōryūji Kita, Ikaruga, Ikoma District, Nara
   stood: {from: "159X", source: https://ja.wikipedia.org/wiki/中宮寺, note: "after it burned in the Sengoku period it took refuge in a sub-temple of Hōryū-ji on this ground and stayed; the move is estimated at about the end of the 16th century (16世紀末頃と推定), when it became a monzeki temple"}
+  outline: {osm: way/43549785}
 kinds:
   places-of-worship: {type: temple}
 sources:
@@ -35,4 +36,4 @@ notes: |
   (shown as a copy). Its main hall was repaired and reopened on 5 April 2021.
   Written beside Hōryū-ji (survey slug horyu-ji, block B1) with no relation: it is its own temple, not a part of
   the World Heritage property, and has its own gate and ticket.
-  Shape: a small nunnery visited as one hall, so a point.
+  Shape: a small nunnery whose own ground is 1.5 ha in OpenStreetMap, so an area (ADR-0239).

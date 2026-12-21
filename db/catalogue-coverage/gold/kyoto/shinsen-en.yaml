@@ -21,6 +21,7 @@ statements:
   picture: "Shinsenen Kyoto Japan07s3.jpg"
   address: 166 Monzen-chō, Oike-dōri Shinsen'en-chō Higashi-iru, Nakagyō-ku, Kyoto
   stood: {from: "0794~", source: https://ja.wikipedia.org/wiki/神泉苑, note: "the garden, laid out about 794"}
+  outline: {osm: way/377863812}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

@@ -22,6 +22,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/T%C5%8Dsh%C5%8Ddai-ji
   picture: "Toshodai-ji, Golden Hall 01.jpg"
   stood: {from: "0759", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "in Tenpyō Hōji 3, 759, Ganjin (Jianzhen) was given the former residence of Prince Niitabe and made it a temple"}
+  outline: {osm: way/218644927}
 kinds:
   places-of-worship: {type: temple}
 sources:

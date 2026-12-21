@@ -23,6 +23,7 @@ statements:
   picture: "Seiryōji No,1.JPG"
   address: 46 Saga Shakadō Fujinoki-chō, Ukyō-ku, Kyoto
   stood: {from: "0896~", source: https://ja.wikipedia.org/wiki/清凉寺, note: "as the temple Seika-ji; no page dates the villa before it"}
+  outline: {osm: way/702180554}
 kinds:
   places-of-worship: {type: temple}
 sources:

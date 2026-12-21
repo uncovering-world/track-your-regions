@@ -5,7 +5,7 @@ ids: {wikidata: Q147286, osm: way/31843043}
 statements:
   name: Kyoto National Museum
   alias: [Kyōto Kokuritsu Hakubutsukan, Kyohaku, 京都国立博物館]
-  shape: point
+  shape: area
   location: {lat: 34.98999, lon: 135.77312}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
@@ -48,3 +48,4 @@ notes: |
   phases on one site, so it states each phase; a purpose-built museum, so it states no use, as Rome's do.
   The address is the Japanese page's; the outline is OpenStreetMap's area of the museum's ground, which carries
   its Wikidata item.
+  Shape: its own ground is 5.2 ha, so an area (ADR-0239).

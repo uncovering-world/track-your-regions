@@ -19,6 +19,7 @@ statements:
   picture: "Shisendo DSC0480.jpg"
   address: 27 Ichijōji Monguchi-chō, Sakyō-ku, Kyoto
   stood: {from: "1641", source: https://ja.wikipedia.org/wiki/詩仙堂}
+  outline: {osm: way/503289189}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}

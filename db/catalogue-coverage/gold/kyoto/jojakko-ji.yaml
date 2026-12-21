@@ -20,6 +20,7 @@ statements:
   picture: "Jojakkoji01s3200.jpg"
   address: 3 Saga Ogurayama Ogura-chō, Ukyō-ku, Kyoto
   stood: {from: "1596", source: https://ja.wikipedia.org/wiki/常寂光寺, note: "founded in Bunroku 5 (1596) as the retreat of Nittei, 16th abbot of Honkoku-ji, with Enju-in as patron, on ground Suminokura Eika gave"}
+  outline: {osm: way/925807376}
 kinds:
   places-of-worship: {type: temple}
 sources:

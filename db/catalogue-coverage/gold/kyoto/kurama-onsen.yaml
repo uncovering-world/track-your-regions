@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/鞍馬温泉
   address: 520 Kurama Honmachi, Sakyō-ku, Kyoto
   stood: true
+  outline: {osm: way/319198717}
 kinds:
   baths-and-spas: {}
 sources:

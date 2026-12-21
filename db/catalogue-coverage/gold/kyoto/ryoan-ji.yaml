@@ -23,6 +23,7 @@ statements:
   stood:
     - {from: "1450", until: "1468", reason: destroyed, source: https://ja.wikipedia.org/wiki/龍安寺, note: "founded by Hosokawa Katsumoto in Hōtoku 2, 1450; burned in 1468 in the Ōnin War, Katsumoto being the Eastern Army's leader"}
     - {from: "1499", source: https://ja.wikipedia.org/wiki/龍安寺, note: "his son Masamoto began the rebuilding in 1488, and the abbot's quarters were raised in 1499"}
+  outline: {osm: way/98103477}
 kinds:
   places-of-worship: {type: temple}
 sources:

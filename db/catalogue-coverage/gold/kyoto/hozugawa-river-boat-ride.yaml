@@ -13,6 +13,7 @@ statements:
   season_rule: {value: "The boats run all year, heated in winter, save 29 December to 4 January, a few maintenance days, and days of bad weather or of water too high or too low", source: https://www.japan-guide.com/e/e3966.html}
   access: restricted
   website: https://www.hozugawakudari.jp/
+  line: {osm: way/683845361}
 kinds:
   tours-and-cruises: {}
 sources:
@@ -32,3 +33,4 @@ notes: |
   leaves; 6,000 yen (japan-guide). No Wikidata item: the gorge, Q10887680, is another thing than the ride. The
   Hozu River has no file, so no section is stated, and the line is not drawn. Often joined with the Sagano Scenic
   Railway, sagano-scenic-railway-torokko-train.
+  The line is OpenStreetMap's boat route, which measures 12.3 km against the 16 the pages give.

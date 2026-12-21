@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station
   picture: "130609 Kyoto Station Kyoto Japan03s3.jpg"
   stood: {from: "1877-02-05", source: https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station, note: "\"The first Kyoto Station opened for service by decree of Emperor Meiji on 5 February 1877\""}
+  outline: {osm: way/136243347}
 kinds:
   architecture: {}
 sources:

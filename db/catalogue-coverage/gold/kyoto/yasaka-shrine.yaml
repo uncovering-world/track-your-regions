@@ -31,6 +31,7 @@ statements:
   picture: "Kyoto Yasaka-jinja Bühne & Nebentor 2.jpg"
   address: 625 Gion-machi Kitagawa, Higashiyama-ku, Kyoto
   stood: {from: "0656?", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the shrine's tradition dates its founding to 656 (伝・斉明天皇2年); its other tradition, and Kubota Osamu's study the Japanese page cites, put the beginning in 876, when the monk En'nyo built a hall here"}
+  outline: {osm: way/328903218}
 kinds:
   places-of-worship: {type: shrine}
 sources:

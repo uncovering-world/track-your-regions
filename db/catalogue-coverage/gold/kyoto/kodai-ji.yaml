@@ -19,6 +19,7 @@ statements:
   picture: "170923 Kodaiji Kyoto Japan09n.jpg"
   address: 526 Shimokawara-chō, Higashiyama-ku, Kyoto
   stood: {from: "1605", source: https://ja.wikipedia.org/wiki/高台寺, note: "in Keichō 10 (1605) Kōdai-in moved the Kōtoku-ji to this ground and named it Kōdai-ji, and built its founder's hall and mausoleum; it was completed in 1606 as a Sōtō temple, with Kyūshin Zenkyō as founding abbot, the year the infobox gives as its founding"}
+  outline: {osm: way/759391880}
 kinds:
   places-of-worship: {type: temple}
 sources:

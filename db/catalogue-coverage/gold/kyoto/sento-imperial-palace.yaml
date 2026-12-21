@@ -6,7 +6,7 @@ statements:
   name: Kyoto Sentō Imperial Palace
   alias: [Sento Imperial Palace, Sentō Imperial Palace, Sento Gosho, 京都仙洞御所, 仙洞御所, Sakuramachi-dono]
   shape: area
-  location: {lat: 35.023303, lon: 135.763292}
+  location: {value: {lat: 35.02185, lon: 135.76455}, source: judgement, note: "a point inside its outline"}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: kyoto-gyoen-national-garden, source: https://ja.wikipedia.org/wiki/仙洞御所, note: "the page: 京都市上京区にある京都御苑内で、京都御所の南東に位置している, inside the Kyoto Gyoen, south-east of the Imperial Palace"}
   construction:
@@ -23,6 +23,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace
   picture: "Sento Imperial Palace - Seika-tei with beach.jpg"
   stood: {from: "1630", source: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace, note: "completed in 1630 for Go-Mizunoo's retirement"}
+  outline: {osm: way/551409599}
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

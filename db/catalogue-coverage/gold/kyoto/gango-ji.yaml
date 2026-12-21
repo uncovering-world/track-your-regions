@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Gang%C5%8D-ji
   picture: "Gangoji, hondou-3.jpg"
   stood: {from: "0718", source: https://ja.wikipedia.org/wiki/元興寺, note: "moved to Heijō-kyō in Yōrō 2, 718, from Asuka, where it was founded as Hōkō-ji (Asuka-dera) by Soga no Umako in 593; a temple brought from elsewhere starts when it was set up here"}
+  outline: {osm: way/218642880}
 kinds:
   places-of-worship: {type: temple}
 sources:

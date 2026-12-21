@@ -22,6 +22,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kinkaku-ji
   picture: "Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan.jpg"
   stood: {from: "1397", source: https://ja.wikipedia.org/wiki/鹿苑寺, note: "Yoshimitsu's Kitayama-dono, begun when he acquired the Saionji estate in 1397; the Saionji family's villa Kitayama-dai and temple had stood there since 1224"}
+  outline: {osm: way/98115917}
 kinds:
   places-of-worship: {type: temple}
 sources:

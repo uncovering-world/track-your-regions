@@ -5,7 +5,7 @@ ids: {wikidata: Q11658945}
 statements:
   name: Zuishin-in
   alias: [隨心院, 随心院, Gohizan Zuishin-in, Ono Monzeki]
-  shape: point
+  shape: area
   location: {lat: 34.95949, lon: 135.81629}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
@@ -18,6 +18,7 @@ statements:
   picture: "Zuishinin Kyoto03s3s4592.jpg"
   address: 35 Ono Goryō-chō, Yamashina-ku, Kyoto
   stood: {from: "1599", source: https://ja.wikipedia.org/wiki/随心院, note: "returned to the old ground of Mandala-ji in Keichō 4 (1599) under its 24th abbot Zōkō, when its main hall was rebuilt"}
+  outline: {osm: way/1272459717}
 kinds:
   places-of-worship: {type: temple}
 sources:
@@ -35,4 +36,4 @@ notes: |
   Komachi, the Heian poet said to have retired here: it keeps her well, a mound of the love letters she was sent,
   and in its Noh room the pink sliding screens of her life painted in 2009. Its plum garden, Ono Bairin, flowers
   in March. Only Zuishin-in was rebuilt; Mandala-ji, whose sub-temple it was, was not.
-  Shape: a walled temple of connected halls with its garden, visited as one building, so a point.
+  Shape: a walled temple of connected halls with its garden, whose own ground is 3.9 ha in OpenStreetMap, so an area (ADR-0239).

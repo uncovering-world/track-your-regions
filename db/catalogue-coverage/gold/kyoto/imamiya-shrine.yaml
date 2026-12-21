@@ -21,6 +21,7 @@ statements:
   picture: "251230 Imamiya-jinja Kita-ku Kyoto Japan07s3.jpg"
   address: 21 Murasakino Imamiya-chō, Kita-ku, Kyoto
   stood: {from: "1001", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "in Chōhō 3 (1001), in an epidemic, the court built a hall, fence and portable shrine for the plague god here and named it Imamiya-sha; a shrine to the plague god (now the Ekijinja within it) is said to have stood here before 794, and the English page gives 994 for a first rite"}
+  outline: {osm: way/1376744520}
 kinds:
   places-of-worship: {type: shrine}
 sources:

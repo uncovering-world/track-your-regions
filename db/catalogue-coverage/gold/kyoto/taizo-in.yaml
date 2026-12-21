@@ -21,6 +21,7 @@ statements:
   stood:
     - {until: "1467", reason: destroyed, source: https://ja.wikipedia.org/wiki/退蔵院, note: "moved into the Myōshin-ji precinct by Nippō Sōshun in a year no page gives, and burned with Myōshin-ji in the Ōnin War"}
     - {from: "1597", source: https://ja.wikipedia.org/wiki/退蔵院, note: "re-founded in Keichō 2 (1597) by Kinen Zen'yu; the abbot's hall (an Important Cultural Property) was finished in 1602 (the English page)"}
+  outline: {osm: way/1071942307}
 kinds:
   places-of-worship: {type: temple}
 sources:

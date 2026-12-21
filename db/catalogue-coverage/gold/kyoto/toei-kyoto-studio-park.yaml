@@ -18,6 +18,7 @@ statements:
   picture: "Toei Kyoto Studio Park from above.jpg"
   address: 10 Uzumasa Higashi-Hachioka-chō, Ukyō-ku, Kyoto
   stood: {from: "1975-11-01", source: https://ja.wikipedia.org/wiki/太秦映画村}
+  outline: {osm: relation/11500276}
 kinds:
   theme-parks: {}
 sources:

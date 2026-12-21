@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Sannenzaka
   picture: "Sanneizaka-kyoto.JPG"
   stood: true
+  line: [{osm: way/30882783}, {osm: way/30913263}, {osm: way/179116810}, {osm: way/526198271}, {osm: way/550360170}, {osm: way/1251544286}, {osm: way/1491152444}, {osm: way/1569088146}, {osm: way/1569088147}, {osm: way/1569088149}]
 kinds:
   squares-and-streets: {type: street}
 sources:

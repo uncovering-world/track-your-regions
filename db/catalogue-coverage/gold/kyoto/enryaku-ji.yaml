@@ -30,6 +30,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Enryaku-ji
   picture: "Enryakuji Konponchudo02s5s3200.jpg"
   stood: {from: "0788", source: https://ja.wikipedia.org/wiki/延暦寺, note: "Saichō's hermitage Ichijō-shikan-in, built in Enryaku 7, 788; the name Enryaku-ji was granted in 823"}
+  outline: [{osm: way/403296381}, {osm: way/405858914}, {osm: way/405868042}]
 kinds:
   places-of-worship: {type: temple}
 sources:
@@ -50,3 +51,4 @@ notes: |
   the phases of the main halls of its three precincts as the Japanese page dates them. The Ruri-dō, of the
   Muromachi period by its style, is the one hall the pages say survived 1571 (the English page: "only one minor
   building survived"), so the period of standing is not split.
+  The outline is OpenStreetMap's areas of the three precincts, Tōtō, Saitō and Yokawa.

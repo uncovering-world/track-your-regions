@@ -6,13 +6,14 @@ statements:
   name: Ryoan-ji rock garden
   alias: [Ryōan-ji stone garden, 龍安寺石庭, 方丈庭園]
   shape: point
-  location: {value: {lat: 35.03449, lon: 135.71825}, source: judgement, note: "the temple's point in the component list of the English World Heritage article; the garden lies south of the abbot's quarters at the heart of the precinct, and no page read gives its own point"}
+  location: {value: {lat: 35.0344, lon: 135.71818}, source: judgement, note: "a point inside its outline"}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: ryoan-ji, role: feature, source: https://ja.wikipedia.org/wiki/龍安寺, note: "the garden of the temple's abbot's quarters (方丈庭園)"}
   construction: {until: "1499?", source: https://ja.wikipedia.org/wiki/龍安寺, note: "dated by tradition to about 1499, when the abbot's quarters were raised; the page says its designer, date and intent are uncertain"}
   access: open
   picture: "250201 Ryoan-ji Kyoto Japan06s3.jpg"
   stood: {from: "1499?", source: https://ja.wikipedia.org/wiki/龍安寺}
+  outline: {osm: way/99449763}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

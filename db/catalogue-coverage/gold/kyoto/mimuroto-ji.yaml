@@ -20,6 +20,7 @@ statements:
   stood:
     - {from: "0770?", until: "1462", reason: destroyed, source: https://ja.wikipedia.org/wiki/三室戸寺, note: "founded, by the temple's tradition (寺伝), in Hōki 1 (770) by the monk Gyōhyō at Emperor Kōnin's wish; on the 13th day of the 12th month of Kanshō 3 (1462) a fire from the refectory burned the whole complex (大伽藍が悉く焼失)"}
     - {from: "1487", source: https://ja.wikipedia.org/wiki/三室戸寺, note: "the main hall was rebuilt in the 7th month of Bunmei 19 (1487) by imperial order"}
+  outline: {osm: way/1290236509}
 kinds:
   places-of-worship: {type: temple}
 sources:

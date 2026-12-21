@@ -6,6 +6,7 @@ statements:
   name: Teradaya
   alias: [Terada-ya, Teradaya Inn, 寺田屋]
   shape: point
+  location: {value: {lat: 34.9303, lon: 135.75955}, source: judgement, note: "a point inside its outline"}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: fushimi-sake-district, source: https://www.japan-guide.com/e/e3938.html, note: "the guide lists it among the district's sites: it stands near the sake breweries, by the canal's boat landing"}
   use:
@@ -20,6 +21,7 @@ statements:
   picture: "Terada-ya, gaikan.jpg"
   address: 263 Minamihama-chō, Fushimi-ku, Kyoto
   stood: {from: "1868?", source: https://ja.wikipedia.org/wiki/寺田屋, note: "the 2023 study: rebuilt on the present lot within the Keiō era, with parts of the old building; the City of Kyoto had concluded in 2008 that the old inn burned and this one was built later, and its registration is of 1905"}
+  outline: {osm: way/149171918}
 kinds:
   historical-sites: {}
 sources:

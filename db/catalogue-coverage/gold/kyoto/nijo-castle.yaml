@@ -32,6 +32,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Nij%C5%8D_Castle
   picture: "Nijo Castle.jpg"
   stood: {from: "1603", source: https://ja.wikipedia.org/wiki/二条城, note: "the main buildings finished in Keichō 8, 1603; Ieyasu decided to build it in 1601 and the palaces were begun in 1602"}
+  outline: {osm: way/57111281}
 kinds:
   castles-and-fortresses: {}
   palaces-and-residences: {}

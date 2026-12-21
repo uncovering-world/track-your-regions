@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Kamo_River
   picture: "Kamogawa sakura.jpg"
+  line: {osm: relation/7930691}
 kinds:
   natural-landmarks: {}
 sources:

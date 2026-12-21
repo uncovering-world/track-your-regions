@@ -17,6 +17,7 @@ statements:
   picture: "Otagi nenbutsuji08s3200.jpg"
   address: 2-5 Saga Toriimoto Fukatani-chō, Ukyō-ku, Kyoto
   stood: {from: "1922", source: https://ja.wikipedia.org/wiki/愛宕念仏寺, note: "the temple moved here from Higashiyama in Taishō 11 (1922), bringing its main hall"}
+  outline: {osm: way/1230442951}
 kinds:
   places-of-worship: {type: temple}
 sources:

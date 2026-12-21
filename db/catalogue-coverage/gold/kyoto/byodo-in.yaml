@@ -26,6 +26,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in
   picture: "Phoenix Hall, Byodo-in, November 2016 -01.jpg"
   stood: {from: "0998", source: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in, note: "the villa built in 998 (the English page), whose buildings Yorimichi made a temple in 1052; the place stands as its buildings do"}
+  outline: {osm: way/332883349}
 kinds:
   places-of-worship: {type: temple}
 sources:

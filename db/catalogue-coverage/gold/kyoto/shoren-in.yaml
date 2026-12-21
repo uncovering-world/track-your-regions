@@ -21,6 +21,7 @@ statements:
   picture: "251218 Shoren-in Kyoto Japan04s3.jpg"
   address: 69-1 Awadaguchi Sanjōbō-chō, Higashiyama-ku, Kyoto
   stood: {source: https://ja.wikipedia.org/wiki/青蓮院, note: "it moved to this site in the Kamakura period, in a year no page gives; see unmodelled"}
+  outline: {osm: way/456124860}
 kinds:
   places-of-worship: {type: temple}
 sources:

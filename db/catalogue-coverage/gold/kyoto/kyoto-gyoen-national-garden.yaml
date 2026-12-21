@@ -19,6 +19,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Gyoen_National_Garden
   picture: "KYOTO PARES HAMAGURIGOMON 1.jpg"
   stood: {from: "1877", source: https://ja.wikipedia.org/wiki/京都御苑, note: "the start of the Kyoto Gyoen by the page, when the clearing of the nobles' quarter round the palace began"}
+  outline: {osm: relation/7925368}
 kinds:
   parks-and-gardens: {type: park}
 sources:

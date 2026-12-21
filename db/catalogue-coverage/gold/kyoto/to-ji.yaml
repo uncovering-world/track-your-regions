@@ -24,6 +24,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/T%C5%8D-ji
   picture: "Toji 2015.JPG"
   stood: {from: "0796?", source: https://ja.wikipedia.org/wiki/東寺, note: "by tradition (伝) founded in Enryaku 15, 796, two years after the capital moved to Heian-kyō; the English page gives 796"}
+  outline: {osm: way/359896810}
 kinds:
   places-of-worship: {type: temple}
 sources:

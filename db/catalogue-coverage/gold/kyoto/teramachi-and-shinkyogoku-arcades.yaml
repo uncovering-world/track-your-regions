@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Shinkyōgoku_Street
   picture: "Shinkyogoku street by matsuyuki in Kyoto.jpg"
   stood: true
+  line: [{osm: way/37278116}, {osm: way/1568699671}, {osm: way/1568699672}, {osm: way/481603641}, {osm: way/625917360}, {osm: way/625917362}, {osm: way/625917363}, {osm: way/625917364}]
 kinds:
   markets: {}
 sources:
@@ -32,3 +33,4 @@ notes: |
   Teramachi is the Heian capital's Higashi-Kyōgoku-ōji, named for the temples Hideyoshi moved to it in 1590,
   and Shinkyōgoku was laid out in 1872: one period cannot hold both streets, so they stand without a date, and the construction holds only
   Shinkyōgoku's laying out.
+  The line is the two streets' stretches from Shijō-dōri to Oike-dōri and Sanjō-dōri, those the arcades cover.

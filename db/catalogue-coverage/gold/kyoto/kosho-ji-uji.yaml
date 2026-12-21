@@ -21,6 +21,7 @@ statements:
   picture: "Koshoji Uji Kyoto07n4440.jpg"
   address: 27 Uji Yamada, Uji
   stood: {from: "1648", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "re-founded at this site, the former Asahi tea garden, in Keian 1 (1648) by Nagai Naomasa, lord of Yodo, with Ban'an Eishu as its restorer (the infobox gives 1649)"}
+  outline: {osm: way/921340615}
 kinds:
   places-of-worship: {type: temple}
 sources:

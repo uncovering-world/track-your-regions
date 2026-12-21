@@ -14,6 +14,7 @@ statements:
   picture: "Le Temple Bouddhiste Kegon-ji - Le jardin1.jpg"
   address: 31 Matsumuro Jike-chō, Nishikyō-ku, Kyoto
   stood: {from: "1723", source: https://ja.wikipedia.org/wiki/華厳寺_(京都市), note: "moved in Kyōhō 8 (1723) to this ground in Matsumuro, the old site of the Tendai temple Saifuku-ji"}
+  outline: {osm: way/466952599}
 kinds:
   places-of-worship: {type: temple}
 sources:

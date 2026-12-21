@@ -26,6 +26,7 @@ statements:
   picture: "251230 Daitoku-ji Kyoto Japan01s3.jpg"
   address: 53 Murasakino Daitokuji-chō, Kita-ku, Kyoto
   stood: {from: "131X", source: https://ja.wikipedia.org/wiki/大徳寺, note: "Shūhō Myōchō built a small hall, the Daitoku-an, here in 1315 or in 1319 (正和4年もしくは元応元年); the temple was chartered in 1325"}
+  outline: {osm: way/969457939}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}
@@ -48,3 +49,4 @@ notes: |
   City's tourist page.
   Shape: a walled precinct of halls and sub-temples walked in the open, so an area. Its construction is the
   phases of the main halls on its axis as the Japanese page dates them; the sub-temples are left to their own files.
+  The outline is the main temple's own ground, 2.4 ha, without the sub-temples round it.

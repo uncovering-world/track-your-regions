@@ -23,6 +23,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Shosei-en_Garden
   picture: "Shoseien6.jpg"
   stood: {from: "1653", source: https://ja.wikipedia.org/wiki/渉成園, note: "made the retreat of Sennyo in Jōō 2, 1653, who named it"}
+  outline: {osm: way/31840918}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

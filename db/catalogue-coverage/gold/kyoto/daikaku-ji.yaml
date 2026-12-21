@@ -23,6 +23,7 @@ statements:
   picture: "Daigakuji.jpg"
   address: 4 Saga Ōsawa-chō, Ukyō-ku, Kyoto
   stood: {from: "0814", source: https://en.wikipedia.org/wiki/Daikaku-ji, note: "Emperor Saga's palace, the Saga-in, built on the site in 814; its Ōsawa Pond is of that palace"}
+  outline: {osm: way/1157357955}
 kinds:
   places-of-worship: {type: temple}
 sources:

@@ -29,6 +29,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Ninna-ji
   picture: "Ninnaji Kyoto07n4500.jpg"
   stood: {from: "0888", source: https://ja.wikipedia.org/wiki/仁和寺, note: "begun in 886 for Emperor Kōkō and completed by Emperor Uda in 888"}
+  outline: {osm: way/98103060}
 kinds:
   places-of-worship: {type: temple}
 sources:
