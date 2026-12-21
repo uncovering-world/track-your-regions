@@ -37,6 +37,41 @@ export function feedText(value: string): string {
   return tidyLabel(text.normalize('NFC'));
 }
 
+/** A text's letters, its combining marks gone. */
+function bareLetters(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '');
+}
+
+/** Whether `marked` is `plain` with combining marks added, and nothing else changed. */
+function addsOnlyMarks(plain: string, marked: string): boolean {
+  const letters = [...plain.normalize('NFD')];
+  let next = 0;
+  for (const character of marked.normalize('NFD')) {
+    if (next < letters.length && character === letters[next]) next += 1;
+    else if (!/\p{M}/u.test(character)) return false;
+  }
+  return next === letters.length;
+}
+
+/**
+ * A site's name with the marks its component's name keeps (#1179). Since
+ * 2026-12 the export writes a site's own names with no markup, and the letters
+ * an underline wrote went with it: "SGang Gwaay", "Uluru-Kata Tjuta National
+ * Park". Its components list still underlines them, `S<U>G</U>ang Gwaay`. So
+ * where the components read as text (`feedText`) spell the site's name in one
+ * way, of the same letters, and that spelling only adds combining marks to it,
+ * the site takes that spelling. Anything else leaves the name as it is: a
+ * component of other letters, components that spell the name two ways, or a
+ * component that drops a mark the name has.
+ */
+export function withComponentMarks(name: string, componentNames: readonly string[]): string {
+  const letters = bareLetters(name);
+  const spellings = new Set(componentNames.filter(component => bareLetters(component) === letters));
+  if (spellings.size !== 1) return name;
+  const [spelling] = spellings;
+  return spelling !== name && addsOnlyMarks(name, spelling) ? spelling : name;
+}
+
 /**
  * Where a description's paragraph ends: a paragraph tag, open or closed, a
  * line break, or a blank line.

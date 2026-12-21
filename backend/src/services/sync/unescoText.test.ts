@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { feedParagraphs, feedText } from './unescoText.js';
+import { feedParagraphs, feedText, withComponentMarks } from './unescoText.js';
 
 /**
  * The World Heritage feed's names, as the development catalogue held them on
@@ -70,5 +70,37 @@ describe('a World Heritage description read as plain text', () => {
 
   it('does not read a tag whose name only starts with a p as a paragraph', () => {
     expect(feedParagraphs('A <param>value and a <pre>block</pre>')).toBe('A value and a block');
+  });
+});
+
+/**
+ * A site's name with the marks its component's name keeps (#1179): the export
+ * of 2026-12-15 names two sites with the underlined letter gone, while their
+ * components list still underlines it.
+ */
+describe("a World Heritage name read with its component's marks", () => {
+  it('takes the letter the component writes and the name lost', () => {
+    expect(withComponentMarks('SGang Gwaay', [feedText('S<U>G</U>ang Gwaay')])).toBe('SG̱ang Gwaay');
+    expect(withComponentMarks('Uluru-Kata Tjuta National Park', [feedText('Ulu<U>r</U>u-Kata Tju<U>t</U>a National Park')]))
+      .toBe('Uluṟu-Kata Tjuṯa National Park');
+  });
+
+  it('takes nothing from a component of other letters', () => {
+    expect(withComponentMarks('SGang Gwaay', [feedText('S<U>G</U>ang Gwaay Llnagaay')])).toBe('SGang Gwaay');
+    expect(withComponentMarks('Białowieża Forest', ['Bialowieza Forest'])).toBe('Białowieża Forest');
+  });
+
+  it('takes nothing where two components spell the name two ways', () => {
+    expect(withComponentMarks('SGang Gwaay', [feedText('S<U>G</U>ang Gwaay'), 'SGang Gwaay'])).toBe('SGang Gwaay');
+    expect(withComponentMarks('Uluru', ['Uluṟu', 'Ulurú'])).toBe('Uluru');
+  });
+
+  it('takes the one spelling where several components agree, beside components of other names', () => {
+    expect(withComponentMarks('SGang Gwaay', ['SG̱ang Gwaay', 'Skedans', 'SG̱ang Gwaay'])).toBe('SG̱ang Gwaay');
+  });
+
+  it('takes nothing that drops a mark the name has, even while adding another', () => {
+    expect(withComponentMarks('Hortobágy', ['Hortobagy'])).toBe('Hortobágy');
+    expect(withComponentMarks('Hortobágy', ['Hortobag̱y'])).toBe('Hortobágy');
   });
 });

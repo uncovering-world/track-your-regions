@@ -47,7 +47,7 @@ import {
 } from './sourceRetry.js';
 import { waitMessage } from './wikidataUtils.js';
 import type { SyncProgress, UnescoApiRecord } from './types.js';
-import { feedParagraphs, feedText } from './unescoText.js';
+import { feedParagraphs, feedText, withComponentMarks } from './unescoText.js';
 
 const LOG_PREFIX = '[UNESCO Sync]';
 
@@ -198,18 +198,49 @@ export async function readUnescoRecords(
 /**
  * The record's names and short descriptions as plain text, the feed's inline
  * markup read once here for every reader after (#1610, #1179).
+ *
+ * The English name takes the marks its components' names keep
+ * (`withComponentMarks`), and a name in another language follows it only where
+ * it is the English name as sent: SGang Gwaay's French and Spanish names are
+ * the English one, while the Spanish *Sitio Roberto Burle Marx* translates the
+ * Portuguese *Sítio* its component keeps, and stays a translation.
  */
 export function recordAsText(record: UnescoApiRecord): UnescoApiRecord {
   const read = { ...record };
+  const english = typeof record.name_en === 'string' ? feedText(record.name_en) : null;
+  const marked = english === null ? null : withComponentMarks(english, componentNames(record.components_list));
   for (const field of NAME_FIELDS) {
     const value = read[field];
-    if (typeof value === 'string') read[field] = feedText(value);
+    if (typeof value !== 'string') continue;
+    const text = feedText(value);
+    read[field] = text === english && marked !== null ? marked : text;
   }
   for (const field of DESCRIPTION_FIELDS) {
     const value = read[field];
     if (typeof value === 'string') read[field] = feedParagraphs(value);
   }
   return read;
+}
+
+/**
+ * The names the components list gives, read as text. Nothing where the list is
+ * not the JSON the export writes: the run's own parser
+ * (`parseComponentsList`) says so for the site by name, and a name is no reason
+ * to fail the read here.
+ */
+function componentNames(componentsList: string | undefined): string[] {
+  if (!componentsList) return [];
+  let entries: unknown;
+  try {
+    entries = JSON.parse(componentsList);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(entries)) return [];
+  return entries
+    .map(entry => (entry !== null && typeof entry === 'object' && 'name' in entry ? entry.name : null))
+    .filter((name): name is string => typeof name === 'string')
+    .map(feedText);
 }
 
 const NAME_FIELDS = ['name_en', 'name_fr', 'name_es', 'name_ru', 'name_ar', 'name_zh'] as const;
