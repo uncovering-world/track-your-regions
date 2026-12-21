@@ -311,6 +311,26 @@ describe('registering a location write', () => {
 
     expect(assignRegionsForExperiences).toHaveBeenCalledWith([11], 5);
   });
+
+  it('leaves the places it moved on its entry, for the steps after the run to read their outlines (#3293)', async () => {
+    const config = makeConfig({
+      processItem: vi.fn().mockImplementation(async (_item, _progress, ctx) => {
+        ctx.onLocationsChanged(11);
+        ctx.onLocationsChanged(12);
+        return { outcome: 'updated', experienceId: 11 };
+      }),
+    });
+
+    await orchestrateSync(config, null);
+
+    expect(runningSyncs.get(TEST_SOURCE_ID)?.moved).toEqual([11, 12]);
+  });
+
+  it('leaves no moved places on a preview, which moves nothing', async () => {
+    await orchestrateSync(makeConfig(), null, { dryRun: true });
+
+    expect(runningSyncs.get(TEST_SOURCE_ID)?.moved).toBeUndefined();
+  });
 });
 
 describe('isCancellable', () => {

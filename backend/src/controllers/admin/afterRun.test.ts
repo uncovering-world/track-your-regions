@@ -36,11 +36,16 @@ vi.mock('../../services/ai/aiSettingsService.js', () => ({ jevComponentRunsOn: j
 vi.mock('../experience/equalItemMerges.js', () => ({
   joinPlacesClaimingOneItem: vi.fn(async () => ({ merged: [], refused: [] })),
 }));
+vi.mock('../../services/sync/osm/placesOutlines.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/sync/osm/placesOutlines.js')>()),
+  readPlacesOutlines: vi.fn(async () => ({ sites: [], parts: [2914], placed: [2914] })),
+}));
 
 import { pool } from '../../db/index.js';
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { runComponentItemSearch } from '../../services/sync/componentItemJob.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { readPlacesOutlines } from '../../services/sync/osm/placesOutlines.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
 import { runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
@@ -72,6 +77,7 @@ describe('the steps after a run', () => {
     vi.mocked(runComponentItemSearch).mockClear();
     vi.mocked(askSeriesQuestions).mockClear();
     vi.mocked(answerSeriesFromTheList).mockClear();
+    vi.mocked(readPlacesOutlines).mockClear();
     accept.mockClear();
     copies.release.mockClear();
   });
@@ -251,5 +257,76 @@ describe('the steps after a run', () => {
     expect(drainPairing).toHaveBeenCalledTimes(1);
     expect(run.status).toBe('complete');
     expect(run.statusMessage).toBe('Sync completed: 403; 2 new components left without an item, since the local Wikidata subset is not built: build it under Public Dumps, then Find component items; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
+  });
+});
+
+describe('the outlines of the places the runs moved (#3293)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    runningSyncs.clear();
+    mockedQuery.mockReset();
+    vi.mocked(readPlacesOutlines).mockClear();
+    vi.mocked(drainPairing).mockClear();
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('reads once for the pass, over every run\'s moved places, before the pairing', async () => {
+    const first = { ...ended(501), moved: [2914, 4100] };
+    const second = { ...ended(502), moved: [2914, 2909] };
+    runningSyncs.set(3, first);
+    runningSyncs.set(6, second);
+
+    await afterRun(3, [3, 6], accept);
+
+    expect(readPlacesOutlines).toHaveBeenCalledTimes(1);
+    expect(readPlacesOutlines).toHaveBeenCalledWith([2909, 2914, 4100]);
+    expect(vi.mocked(readPlacesOutlines).mock.invocationCallOrder[0])
+      .toBeLessThan(vi.mocked(drainPairing).mock.invocationCallOrder[0]);
+    expect(second.statusMessage).toMatch(/^Sync completed: 502; 1 outline of the moved places read again from the OpenStreetMap layer; 2 changed places paired again/);
+  });
+
+  it('reads nothing where no run moved a place, and says nothing of it', async () => {
+    const run = ended(503);
+    runningSyncs.set(4, { ...run, moved: [] });
+    runningSyncs.set(5, run);
+
+    await afterRun(4, [4, 5], accept);
+
+    expect(readPlacesOutlines).not.toHaveBeenCalled();
+    expect(run.statusMessage).not.toMatch(/outline/);
+  });
+
+  it('says the outlines wait where no layer is held, and still pairs', async () => {
+    const run = { ...ended(504), moved: [2914] };
+    runningSyncs.set(4, run);
+    vi.mocked(readPlacesOutlines).mockResolvedValueOnce(null);
+
+    await afterRun(4, [4], accept);
+
+    expect(drainPairing).toHaveBeenCalledTimes(1);
+    expect(run.statusMessage).toMatch(/^Sync completed: 504; no OpenStreetMap layer is held, so the moved places' outlines wait for its first build; 2 changed places/);
+  });
+
+  it('names a failed read and still pairs', async () => {
+    const run = { ...ended(505), moved: [2914] };
+    runningSyncs.set(4, run);
+    vi.mocked(readPlacesOutlines).mockRejectedValueOnce(new Error('the database went away'));
+
+    await afterRun(4, [4], accept);
+
+    expect(drainPairing).toHaveBeenCalledTimes(1);
+    expect(run.status).toBe('complete');
+    expect(run.statusMessage).toMatch(/^Sync completed: 505; the reading of the moved places' outlines failed; the server log has the cause; 2 changed places/);
+  });
+
+  it('reads after a World Heritage run\'s search, whose items the parts\' fourth tier reads', async () => {
+    const run = { ...ended(506), moved: [2914] };
+    runningSyncs.set(1, run);
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5001 }] });
+
+    await afterRun(1, [1], accept);
+
+    expect(vi.mocked(runComponentItemSearch).mock.invocationCallOrder.at(-1))
+      .toBeLessThan(vi.mocked(readPlacesOutlines).mock.invocationCallOrder[0]);
   });
 });
