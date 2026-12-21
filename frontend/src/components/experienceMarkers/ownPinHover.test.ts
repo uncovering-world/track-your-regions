@@ -50,9 +50,9 @@ function hoverOf(pins: Record<number, ExperienceLocation[]>) {
 }
 
 describe("an own pin's hover card (#657)", () => {
-  it('names and pictures the place as the full pin did', () => {
+  it('pictures the place as the full pin did, and names no part: the pin is the cathedral', () => {
     const joined = listedPinsBy({ 1175: SLIM }, id => (id === CATHEDRAL.id ? CATHEDRAL : undefined));
     expect(hoverOf(joined)).toEqual(hoverOf({ 1175: FULL }));
-    expect(hoverOf(joined)[0]).toMatchObject({ locationName: 'Seville Cathedral', picture: { imageUrl: PICTURE } });
+    expect(hoverOf(joined)[0]).toMatchObject({ locationName: null, picture: { imageUrl: PICTURE } });
   });
 });

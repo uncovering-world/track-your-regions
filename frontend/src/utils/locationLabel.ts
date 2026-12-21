@@ -26,6 +26,8 @@
  * nothing, "Prehistoric Pile Dwellings around the Alps — See (1363-061)" does.
  */
 
+import type { ExperienceLocation } from '../api/experiences';
+
 /** What a point needs to be named. `ordinal` is read nowhere; see the note above. */
 export interface NameablePoint {
   name?: string | null;
@@ -84,10 +86,15 @@ export function locationLabelWithRef(point: NameablePoint): string {
  * What a point's pin and dot on the map are called: its label with its
  * reference, except the one point of an object with no other, which is the
  * object itself and is called nothing of its own — the card reads the
- * museum's name, not a coordinate. Counted over the object's points, not the
+ * museum's name, not a coordinate. So is the object's own row among its
+ * places, which carries the place's name: the Pergamon Museum is no part of
+ * the Pergamon Museum. Counted over the object's points, not the
  * ones a region draws: one part of a serial site in view is still a part.
  */
-export function pinLabel(point: NameablePoint, objectPoints: number): string | null {
+export function pinLabel(
+  point: NameablePoint & Partial<Pick<ExperienceLocation, 'id' | 'experience_id'>>, objectPoints: number,
+): string | null {
+  if (point.id !== undefined && point.id === point.experience_id) return null;
   return point.name?.trim() || objectPoints > 1 ? locationLabelWithRef(point) : null;
 }
 

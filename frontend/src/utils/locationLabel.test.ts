@@ -76,6 +76,12 @@ describe('pinLabel', () => {
     expect(pinLabel({ name: null, external_ref: 'Q19675', latitude: 48.86061, longitude: 2.33764 }, 1)).toBeNull();
   });
 
+  it("leaves a museum's own row to the museum, though it carries the museum's name", () => {
+    // The Pergamon Museum's hover card called it a part with no picture of its own.
+    expect(pinLabel({ id: 16593, experience_id: 16593, name: 'Pergamon Museum', external_ref: 'Q157298' }, 1)).toBeNull();
+    expect(pinLabel({ id: 38553, experience_id: 552, name: 'Großsiedlung Britz', external_ref: '1239-003' }, 6)).toBe('Großsiedlung Britz (1239-003)');
+  });
+
   it('names a part of an object with several, by its name and reference or by the reference alone', () => {
     expect(pinLabel({ name: 'Villa Mairea, Pori', external_ref: '1752-013' }, 13)).toBe('Villa Mairea, Pori (1752-013)');
     expect(pinLabel({ name: null, external_ref: '1708-003' }, 21)).toBe('1708-003');
