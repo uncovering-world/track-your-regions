@@ -96,7 +96,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/admin/CvMatchDialog.tsx': { breaches: 2, slice: '#2445' },
   'src/components/admin/CvMatchMap.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/CvWaterReviewSection.tsx': { breaches: 2, slice: '#2445' },
-  'src/components/admin/DumpsPanel.tsx': { breaches: 4, slice: '#2445' },
+  'src/components/admin/DumpsPanel.tsx': { breaches: 3, slice: '#2445' },
   'src/components/admin/ExtractionRulesPanel.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/GapAnalysis.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/ImportTreeDialogs.tsx': { breaches: 1, slice: '#2445' },

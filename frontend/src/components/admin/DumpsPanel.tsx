@@ -31,7 +31,7 @@ import { DumpArchiveLine } from './DumpArchiveLine';
 import { DumpScheduleLine } from './DumpScheduleLine';
 import { BuildProgressDetails, compact, dumpDate, inFlight, size } from './DumpBuildProgress';
 import { CopyCard } from './CopyCard';
-import { InputOfLine, Kept, LocalCopy, OUTCOME, SampleLine } from './DumpRowLines';
+import { InputOfLine, Kept, LocalCopy, OUTCOME, REDERIVE_WORDS, SampleLine } from './DumpRowLines';
 import { formatDateTime, formatDuration, formatRelativeTime } from '../../utils/dateFormat';
 
 /** One column grid for every table on the page, so the groups and the earlier builds line up. */
@@ -48,8 +48,11 @@ function Columns() {
  */
 const readsTheDump = (build: DumpBuild) => (build.kind === 'verify' || build.kind === 'keep') && !build.broughtForward;
 
-/** What a build that ended well is called, by what it did; one that read the dump is verified. */
-const DONE: Partial<Record<DumpBuild['kind'], string>> = { rederive: 'Derived', sample: 'Cut', trial: 'Tried' };
+/** What a build that ended well is called, by what it did; one that read the dump is verified, and a re-derive says what it made (`REDERIVE_WORDS`). */
+const DONE: Partial<Record<DumpBuild['kind'], string>> = { sample: 'Cut', trial: 'Tried' };
+
+/** What a dump's re-derive makes again, which names it; undefined where the dump has none. */
+type Rederives = NonNullable<DumpsDumpsItem['keeps']>['rederives'] | undefined;
 
 /** What a verified build was checked against, in the words of the check; the other kinds read no file of the host's. */
 function checkedBy(build: DumpBuild): string {
@@ -58,8 +61,9 @@ function checkedBy(build: DumpBuild): string {
 }
 
 /** What a build's chip says: the kind's own word for one that ended well, *Built* for one that read no file of the host's. */
-function outcomeLabel(build: DumpBuild): string {
+export function outcomeLabel(build: DumpBuild, rederives?: Rederives): string {
   if (build.status !== 'success') return OUTCOME[build.status].label;
+  if (build.kind === 'rederive') return REDERIVE_WORDS[rederives ?? 'subset'].done;
   if (DONE[build.kind]) return DONE[build.kind]!;
   return readsTheDump(build) ? OUTCOME.success.label : 'Built';
 }
@@ -80,7 +84,7 @@ export function reasonBeyondChip(build: DumpBuild): string | null {
 }
 
 /** A build's chip and when it ended, and, under them, why it failed: the reason stays with the status it explains. */
-function Outcome({ build }: { build: DumpBuild }) {
+function Outcome({ build, rederives }: { build: DumpBuild; rederives?: Rederives }) {
   const when = build.finishedAt ?? build.startedAt;
   const reason = reasonBeyondChip(build);
   return (
@@ -88,7 +92,7 @@ function Outcome({ build }: { build: DumpBuild }) {
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <Chip
           size="small"
-          label={outcomeLabel(build)}
+          label={outcomeLabel(build, rederives)}
           color={OUTCOME[build.status].color}
         />
         <Tooltip title={formatDateTime(when)}>
@@ -150,8 +154,8 @@ function ProgressCells({ progress }: { progress: DumpBuildProgress }) {
   );
 }
 
-function howBuilt(build: DumpBuild): string {
-  if (build.kind === 'rederive') return 'Derived again from the subset in place';
+function howBuilt(build: DumpBuild, rederives: Rederives): string {
+  if (build.kind === 'rederive') return REDERIVE_WORDS[rederives ?? 'subset'].how;
   if (build.kind === 'sample') return 'Sample cut from the local copy';
   if (build.kind === 'trial') return 'Trial on the sample, kept nothing';
   if (build.broughtForward) return 'Brought forward from what is kept';
@@ -159,7 +163,7 @@ function howBuilt(build: DumpBuild): string {
   return build.mode === 'local' ? 'From a copy on disk' : 'Streamed from the host';
 }
 
-function EarlierBuilds({ builds, datedBy }: { builds: DumpBuild[]; datedBy: DumpsDumpsItem['datedBy'] }) {
+function EarlierBuilds({ builds, dump }: { builds: DumpBuild[]; dump: DumpsDumpsItem }) {
   return (
     <Table size="small" sx={{ mb: 1, tableLayout: 'fixed' }}>
       <Columns />
@@ -167,12 +171,12 @@ function EarlierBuilds({ builds, datedBy }: { builds: DumpBuild[]; datedBy: Dump
         {builds.map(build => (
           <TableRow key={build.id} sx={{ verticalAlign: 'top', '& > td': { color: 'text.secondary' } }}>
             <TableCell>
-              {howBuilt(build)}
+              {howBuilt(build, dump.keeps?.rederives)}
               {build.finishedAt && `${build.status === 'success' ? ' in' : ', ended after'} ${formatDuration(build.startedAt, build.finishedAt)}`}
               {build.outcome && <Typography variant="caption" display="block">{build.outcome}</Typography>}
             </TableCell>
-            <TableCell><Outcome build={build} /></TableCell>
-            <BuildFigures build={build} datedBy={datedBy} />
+            <TableCell><Outcome build={build} rederives={dump.keeps?.rederives} /></TableCell>
+            <BuildFigures build={build} datedBy={dump.datedBy} />
             <TableCell />
           </TableRow>
         ))}
@@ -218,10 +222,8 @@ export function rowActions(input: {
     });
   }
   if (dump.keeps?.built && dump.keeps.rederives) {
-    out.push({
-      label: 'Derive again', run: input.rederive, disabled: pending,
-      hint: 'Rebuild the claims, labels, links and class tree from the items the subset already holds, without reading the dump again: for a change to how they are made',
-    });
+    const { label, hint } = REDERIVE_WORDS[dump.keeps.rederives];
+    out.push({ label, hint, run: input.rederive, disabled: pending });
   }
   if (dump.keeps?.samples && copy) {
     out.push({
@@ -362,7 +364,7 @@ function DumpRow({ dump, readBy }: { dump: DumpsDumpsItem; readBy?: DumpsDumpsIt
         <TableRow>
           <TableCell colSpan={7} sx={{ p: 0 }}>
             <Collapse in={open}>
-              <EarlierBuilds builds={earlier} datedBy={dump.datedBy} />
+              <EarlierBuilds builds={earlier} dump={dump} />
             </Collapse>
           </TableCell>
         </TableRow>

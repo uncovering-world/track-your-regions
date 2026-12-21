@@ -18,7 +18,7 @@ const planet = (schedule: NonNullable<DumpsDumpsItem['keeps']>['schedule']): Dum
   progress: null, builds: [], localCopy: null, sample: null,
   keeps: {
     title: 'The OpenStreetMap layer', feeds: '', built: { dumpDate: '2026-10-22', swappedAt: '2026-10-22T14:00:00Z' }, needs: 'nothing',
-    newestDumpDate: '2026-10-19', newestChecked: 'answered', newestCheckedAt: null, writingDumpDate: null, rederives: false, samples: false, fromCopy: true, schedule, currentTo: true, followsInputs: false, inputsMoved: false, archives: [],
+    newestDumpDate: '2026-10-19', newestChecked: 'answered', newestCheckedAt: null, writingDumpDate: null, rederives: null, samples: false, fromCopy: true, schedule, currentTo: true, followsInputs: false, inputsMoved: false, archives: [],
   },
 });
 

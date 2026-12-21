@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { reasonBeyondChip, rowActions } from './DumpsPanel';
+import { outcomeLabel, reasonBeyondChip, rowActions } from './DumpsPanel';
 import type { DumpBuild, DumpsDumpsItem } from '../../api/admin/dumps';
 
 vi.mock('../../api/admin/dumps', () => ({}));
@@ -20,7 +20,7 @@ const entities = {
   key: 'wikidata-entities', source: 'Wikidata', title: 'All entities', datedBy: 'day', about: '', how: '', inputOf: null,
   progress: null, builds: [], sample: { fileName: 'sample.json.gz', bytes: 1 },
   localCopy: { date: '2026-10-05', bytes: 145_700_000_000, fileName: 'latest-all.json.gz' },
-  keeps: { built: { dumpDate: '2026-10-05' }, rederives: true, samples: true, fromCopy: true },
+  keeps: { built: { dumpDate: '2026-10-05' }, rederives: 'subset', samples: true, fromCopy: true },
 } as unknown as DumpsDumpsItem;
 
 const noop = () => {};
@@ -39,6 +39,37 @@ describe('rowActions', () => {
   it('has verifying as the only action of a dump nothing is built from', () => {
     const plain = { ...entities, keeps: null, localCopy: null, sample: null } as unknown as DumpsDumpsItem;
     expect(actionsOf(plain).map((a) => a.label)).toEqual(['Verify newest']);
+  });
+
+  it("offers the OpenStreetMap layer's outlines read again once a layer is built, and not before", () => {
+    const layer = {
+      ...entities, key: 'osm-planet', sample: null, localCopy: null,
+      keeps: { built: { dumpDate: '2026-12-14' }, rederives: 'outlines', samples: false, fromCopy: true },
+    } as unknown as DumpsDumpsItem;
+    const read = actionsOf(layer).find((a) => a.label === 'Read the outlines again');
+    expect(read?.hint).toBe('Read the outlines of the sites, their parts and the squares again from the layer, without cutting the planet');
+    expect(actionsOf(layer).map((a) => a.label)).not.toContain('Derive again');
+
+    const unbuilt = { ...layer, keeps: { ...layer.keeps!, built: null } } as unknown as DumpsDumpsItem;
+    expect(actionsOf(unbuilt).map((a) => a.label)).toEqual(['Build newest', 'Verify newest']);
+  });
+
+  it('offers no re-derive of a dump whose build holds nothing to derive again from', () => {
+    const redirects = { ...entities, keeps: { ...entities.keeps!, rederives: null } } as unknown as DumpsDumpsItem;
+    expect(actionsOf(redirects).map((a) => a.label)).not.toContain('Derive again');
+  });
+});
+
+describe('outcomeLabel', () => {
+  it("calls an outline read that ended well Read, and the Wikidata copy's re-derive Derived", () => {
+    const rederive = build({ kind: 'rederive', status: 'success' });
+    expect(outcomeLabel(rederive, 'outlines')).toBe('Read');
+    expect(outcomeLabel(rederive, 'subset')).toBe('Derived');
+  });
+
+  it('calls an outline read that did not end well by how it ended, not by what it made', () => {
+    expect(outcomeLabel(build({ kind: 'rederive', status: 'cancelled' }), 'outlines')).toBe('Cancelled');
+    expect(outcomeLabel(build({ kind: 'rederive', status: 'failed' }), 'outlines')).not.toBe('Read');
   });
 });
 
