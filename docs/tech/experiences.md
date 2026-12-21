@@ -3790,10 +3790,10 @@ path needs.
   site's (#2117). A part whose record names nothing is named by its own article
   (`component_part_name`), named anew whenever its article is written (`followTheirRecords`). The
   region feed carries it too, since a part's row links it (`PointArticleLink`, on Map mode's and
-  Discover's rows). The part's card links the stored article, and Wikidata's redirect for a part
-  with an item and none stored yet: one the next run has not reached, or one a curator confirmed
-  before the article was read with the item. The redirect cannot tell those from an item with no
-  English article, which the row therefore never links. A run writes a part's article only where
+  Discover's rows). The part's card links the stored article too, and shows no Wikipedia link
+  where none is stored: an address built from the item would land on Wikidata's "no page found"
+  form wherever the item has no English article (#1964). Every one of them names an article that
+  is not in English by its language (`wikipediaWords`). A run writes a part's article only where
   `isStorableHttpUrl` holds, and so does `claimRecordItem`.
 - **A component no item records the reference of is proposed one** (#1272,
   `componentItemFinder.ts`, rules in `componentItemMatching.ts`, reads of the local Wikidata
@@ -4502,8 +4502,11 @@ names the language it opens in, in that language's own name (`wikipediaWords`,
 `ownLanguageName`): *Wikipedia (Русский)*, and *Wikipedia (Deutsch)* for a work's stored German
 article where no edition of the reader's is found. The place card (`PlaceLinks`), a part's row
 (`PointArticleLink`), a work's row (`ArtworksList`) and a part's card (`PointCard`) read it; a
-work with no stored article shows no link. A curator's card keeps the stored article and offers
-the reader's edition beside it (`ReaderEditionBeside`, in `CardHead`); a curator's work surfaces
+place, a part or a work with no stored article shows no link. A curator's card keeps the stored
+article, named for its language where it is not English, and offers the reader's edition beside
+it (`ReaderEditionBeside`, in `CardHead` and the crowded-city screens), unless that edition is
+in the stored article's own language; the sources card, a part's item editor and a held change's
+Wikipedia row name the article by its title and its language (`wikipediaTitleWords`); a curator's work surfaces
 (the arrival table, the turned-down works, the works a refusal counted, the work dialog and a held
 part's heading) link the stored article through `safeHref`, named for its language
 (`wikipediaWords`).
@@ -10706,7 +10709,7 @@ selected) links its name to the item, and offers beside it the article its run s
 (`treasures.wikipedia_url`, § A written work's article), in its own edition and named for
 its language, *Wikipedia (Deutsch)*; a work with none shows no article link. Wikidata's
 `Special:GoToLinkedPage/enwiki/<QID>` redirect, which lands on its own "no page found" form
-for a work with no English article, is no work's link. The item link is built only from an
+for an item with no English article, is no work's link, and no place's or part's either (#1964). The item link is built only from an
 id that *is* a QID, which every work's is (`treasures.external_id` is the Wikidata item the
 works writer upserts by); a row whose id were not one would read as plain text, and so
 would a row an older server sends without the field. `utils/wikidataLinks.ts` is the one
