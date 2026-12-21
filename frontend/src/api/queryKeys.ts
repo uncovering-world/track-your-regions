@@ -208,6 +208,8 @@ export const queryKeys = {
      * the place's; a ruin's its standing too, which a ruin over a gap closes.
      */
     condition: (experienceId: Id, says: 'ruined' | 'secular') => ['curation', 'condition', experienceId, says] as const,
+    /** A place's uses (#3133). */
+    uses: (experienceId: Id) => ['curation', 'uses', experienceId] as const,
     /** A place's parts and the wholes it is a part of (#2118). A word on a pair invalidates every place's, since it moves two cards. */
     placePartsAll: ['curation', 'placeParts'] as const,
     placeParts: (experienceId: Id) => ['curation', 'placeParts', experienceId] as const,

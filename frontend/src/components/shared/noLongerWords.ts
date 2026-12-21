@@ -128,6 +128,9 @@ function heldSinceFloor(use: Dated, today: { first: number; last: number }): boo
   return usedIn(use, { first: FLOOR_DAY, last: today.last });
 }
 
+/** Whether the card's dates line shows a use: one held at some time since `FIRST_VISIT_YEAR`, as the line reads it today. */
+export const onTheDatesLine = (use: Dated): boolean => heldSinceFloor(use, readDays(null));
+
 /** Whether a date says its year alone, so a span of two reads "1642–1941". */
 const yearAlone = (date: EndDate): boolean => date.month === null && date.day === null && date.span === null && !date.circa;
 

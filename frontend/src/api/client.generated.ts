@@ -14161,6 +14161,141 @@ export type NotInWorshipChangeBody = {
   regionId?: number;
 };
 
+export type PlaceUsesChoicesItem = {
+  value: string;
+  label: string;
+};
+
+export interface PlaceUse {
+  /** Its identity (`keyOfUse`), which a curator dates, renames or takes it off by. */
+  use: string;
+  /**
+     * What the place was used as, a type of a kind (`mosque`); null on an end of use no source names.
+     * @nullable
+     */
+  what: string | null;
+  period: Period;
+}
+
+/**
+ * What a place was used as, for the curate dialog (#3133): the Mosque-Cathedral of Córdoba a mosque until 1236 and a cathedral since.
+ */
+export interface PlaceUses {
+  /** In time order: the one whose start is not known first. */
+  uses: PlaceUse[];
+  /**
+     * Whose word the list is: Curators, or the source a run read it from; null where none is held.
+     * @nullable
+     */
+  source: string | null;
+  /** What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out. */
+  choices: PlaceUsesChoicesItem[];
+}
+
+export type UseChangeBody = {
+  act: 'add';
+  /**
+     * A type of a kind the place is in (`mosque`), as `usesOfKinds` (`@tyr/shared/placeTypes`) lists them.
+     * @minLength 1
+     * @maxLength 40
+     */
+  what: string;
+  /** The first day of the use, or null where that is not known. */
+  from: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** The last day of the use; null while it still holds, or where it ended on a day not known. */
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Whether the use has ended: true with a null `until` where it ended on a day not known. A last day says it ended. */
+  ended?: boolean;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'change';
+  /**
+     * The use as the row showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`).
+     * @maxLength 400
+     */
+  use: string;
+  /**
+     * A type of a kind the place is in (`mosque`), as `usesOfKinds` (`@tyr/shared/placeTypes`) lists them.
+     * @minLength 1
+     * @maxLength 40
+     */
+  what: string;
+  /** The first day of the use, or null where that is not known. */
+  from: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** The last day of the use; null while it still holds, or where it ended on a day not known. */
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Whether the use has ended: true with a null `until` where it ended on a day not known. A last day says it ended. */
+  ended?: boolean;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'remove';
+  /**
+     * The use as the row showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`).
+     * @maxLength 400
+     */
+  use: string;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'own-website' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+};
+
 export type HandPlacementAnswerBodyAnswer = typeof HandPlacementAnswerBodyAnswer[keyof typeof HandPlacementAnswerBodyAnswer];
 
 
@@ -22173,6 +22308,71 @@ return apiFetch<ClosuresChanged>(getPostExperiencesByIdNotInWorshipUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(notInWorshipChangeBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdUsesUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/uses`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary What a place was used as, whose word that is, and what a use may be named, for the curate dialog
+ */
+export const getExperiencesByIdUses = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceUses> => {
+
+  return apiFetch<PlaceUses>(getGetExperiencesByIdUsesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdUsesUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/uses`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Add one of a place's uses, date or rename one, or take one off
+ */
+export const postExperiencesByIdUses = async (id: number,
+    useChangeBody: UseChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ClosuresChanged>(getPostExperiencesByIdUsesUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(useChangeBody)
   }
 );}
 

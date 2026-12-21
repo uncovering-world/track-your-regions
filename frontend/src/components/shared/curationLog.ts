@@ -35,8 +35,10 @@ import { fieldLabel } from '../curation/fieldMeaning';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
 import { formatCoordinates } from '../../utils/coordinateParser';
-import { dayWords } from './DayChoice';
+import { dayWords, type PickedDay } from './DayChoice';
 import { madeWords, periodDateWords, type PeriodDate } from './periodWords';
+import { daysOfUse } from './stayWords';
+import { wordsOfUse } from './noLongerWords';
 import type { MadeDate } from '../../api/experiences';
 import { creators } from '../../utils/creatorList';
 import { makersSentence } from '../../utils/makerList';
@@ -251,26 +253,37 @@ const FOUNDING_FIELDS: Record<string, string> = { founded: 'Founded', stoodFrom:
 /**
  * A dated value of an edit in the words its row reads, for the History's line
  * and the audit table alike: a work's made date ("16th century"), a kind's
- * start ("since 1966", "since it was built", #3133), a founding ("1830",
- * #3174); null for a value of another field.
+ * start ("since 1966", "since it was built", #3133), a place's use ("A
+ * mosque from 785 until 1236"), a founding ("1830", #3174); null for a value
+ * of another field.
  */
 export function datedValueWords(field: string, value: unknown): string | null {
   if (field === 'made') return madeWords(value as MadeDate | null) ?? 'not known';
   if (field === 'kindStart') return value ? `since ${periodDateWords(value as PeriodDate)}` : 'since it was built';
   if (field in FOUNDING_FIELDS) return value ? periodDateWords(value as PeriodDate) : 'none';
+  if (field === 'use') return loggedUseWords(value);
   return null;
 }
 
 /**
- * A work's made date, or a kind's start a curator changed in the Dates
- * section (#3133), in the words its row reads: "In Monuments & memorials:
- * "since it was built" → "since 1966""; null for another field.
+ * A work's made date, or a kind's start or a use a curator changed in the
+ * Dates section (#3133), in the words its row reads: "In Monuments & memorials: "since it was built" →
+ * "since 1966"", "Use: "none" → "A mosque from 786 until 1236""; null for
+ * another field.
  */
 function datesChangeWords(field: string, val: { kind?: unknown }, change: { old?: unknown; new?: unknown }): string | null {
   const words = (value: unknown) => datedValueWords(field, value);
   if (field === 'made') return `made: "${words(change.old)}" → "${words(change.new)}"`;
   if (field === 'kindStart') return `In ${String(val.kind ?? 'its kind')}: "${words(change.old)}" → "${words(change.new)}"`;
+  if (field === 'use') return `Use: "${words(change.old)}" → "${words(change.new)}"`;
   return null;
+}
+
+/** A use as the log keeps it (`usesController.ts`), in its Dates row's words, to the month and day it states, or "none". */
+function loggedUseWords(value: unknown): string {
+  const use = value as { what?: string | null; from?: PickedDay | null; until?: PickedDay | null; ended?: boolean } | null;
+  if (!use) return 'none';
+  return `${use.what ? wordsOfUse(use.what) ?? use.what : 'In use'} ${daysOfUse(use.from ?? null, use.ended === true, use.until ?? null)}`;
 }
 
 /**
