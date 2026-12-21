@@ -37,6 +37,12 @@ services:
     mem_limit: 20g
     memswap_limit: 22g
     oom_score_adj: -500
+    # A stop or a recreate lets Postgres finish its shutdown checkpoint (#3302).
+    # The image stops it with SIGINT, its fast shutdown, but Docker's default
+    # grace of 10 seconds then kills it mid-checkpoint when the dev stand's
+    # 6 GB of shared buffers hold many dirty pages, and the crash recovery that
+    # follows empties every UNLOGGED copy, hours of builds.
+    stop_grace_period: 2m
 
   backend:
     build:
