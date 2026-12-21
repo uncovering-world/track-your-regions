@@ -1,6 +1,7 @@
 /**
  * A place's own outline as OpenStreetMap draws it, read from the layer after
- * each swap and held on the record of the source that names the place
+ * each swap, and after a run for the places it moved (`placesOutlines.ts`,
+ * #3293), and held on the record of the source that names the place
  * (`record_geometries`, ADR-0232 decision 2): a World Heritage site's on its
  * World Heritage record, a square's on its Squares & streets record.
  *
@@ -72,12 +73,15 @@ export function objectRefSql(o: string): string {
  * seven estates, never one place's outline. A part by a Wikidata statement or
  * a curator's word does not make a site serial, as `shape_rule()` reads it:
  * Bremen's Roland is a place of its own and the site keeps its outline.
+ * `scope` is a condition on the site's record `m` that keeps the read to some
+ * places (`placesScopeSql`), or `TRUE`, which reads every site.
  */
-const SITE_AREAS_SQL = `
+function siteAreasSql(scope: string): string {
+  return `
   sites AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS whc
       FROM ${MEMBERSHIPS} m
-     WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'
+     WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$' AND ${scope}
        AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts
                         WHERE its_parts.whole_id = m.experience_id AND its_parts.reason = 'component')),
   own_areas AS MATERIALIZED (
@@ -93,6 +97,7 @@ const SITE_AREAS_SQL = `
      WHERE ${isAreaSql('member')}
        AND NOT EXISTS (SELECT 1 FROM own_areas own WHERE own.record_id = sites.record_id)),
   site_areas AS (SELECT * FROM own_areas UNION ALL SELECT * FROM member_areas)`;
+}
 
 /** The districts of a town an area may be drawn as (`place=…`), as a SQL list: never a square's own ground. */
 const DISTRICTS_SQL = `('neighbourhood', 'quarter', 'suburb', 'city_block', 'borough')`;
@@ -124,14 +129,16 @@ function squareGroundSql(o: string): string {
  * the reach in metres, measured from the place's coordinate, else from the
  * point it would take back, else from its pin; a square with none of them
  * has no surface, since nothing says which of its item's areas is its own.
+ * `scope` is a condition on the square's record `m`, as for the sites.
  */
-const SQUARE_AREAS_SQL = `
+function squareAreasSql(scope: string): string {
+  return `
   squares AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS item,
            COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS location
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
      WHERE m.source_id = $2 AND m.type = 'square' AND ${membershipAdmittedInKindSql('m')}
-       AND m.external_id ~ '${ITEM}' AND e.merged_into_id IS NULL),
+       AND m.external_id ~ '${ITEM}' AND e.merged_into_id IS NULL AND ${scope}),
   square_objects AS (
     SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, o.geom
       FROM squares JOIN osm_objects o ON o.wikidata = squares.item
@@ -143,15 +150,31 @@ const SQUARE_AREAS_SQL = `
       FROM square_objects s
      WHERE ${isAreaSql('s')} AND ${squareGroundSql('s')}
        AND ST_DWithin(s.geom::geography, s.location::geography, $3))`;
+}
 
-/** Every outline the layer in place draws for a site or a square, keyed by record: the statement the writer runs. */
-export const SITE_OUTLINES_SQL = `
-  WITH ${SITE_AREAS_SQL}, ${SQUARE_AREAS_SQL},
+/**
+ * The condition that keeps a read to the places `$n` names (#3293): the
+ * record `record` is of one of them. A run reads the outlines of the places it
+ * moved this way, never the whole world, which a layer build reads.
+ */
+export function placesScopeSql(record: string, n: number): string {
+  return `${record}.experience_id = ANY($${n}::int[])`;
+}
+
+/**
+ * The outlines the layer in place draws for a site or a square, keyed by
+ * record: the statement the writer runs, over every one, or with `scope` over
+ * those of some places only.
+ */
+function siteOutlinesSql(scope: string): string {
+  return `
+  WITH ${siteAreasSql(scope)}, ${squareAreasSql(scope)},
   areas AS (SELECT * FROM site_areas UNION ALL SELECT * FROM square_areas)
   SELECT areas.record_id, ST_Union(areas.geom) AS geom,
          array_agg(DISTINCT areas.ref ORDER BY areas.ref) AS object_refs, min(areas.tag) AS tag_read
     FROM areas
    GROUP BY areas.record_id`;
+}
 
 /**
  * Write the outline of every World Heritage site and every square the layer
@@ -159,14 +182,17 @@ export const SITE_OUTLINES_SQL = `
  * one, none where it no longer does or the kind refuses the place. A refused
  * record whose place another kind admits is left as it stands, its outline
  * the one last read (ADR-0236). Answers the places whose outline changed.
+ * With `places`, only the records of those places are read and written
+ * (#3293): every other record keeps the outline it holds.
  */
-export function writeSiteOutlines(layerInstant: Date): Promise<ViewsWritten> {
+export function writeSiteOutlines(layerInstant: Date, places?: readonly number[]): Promise<ViewsWritten> {
   return writeRecordViews(pool, {
     role: 'outline',
-    viewsSql: SITE_OUTLINES_SQL,
+    viewsSql: siteOutlinesSql(places ? placesScopeSql('m', 4) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
-                WHERE r.source_id IN ($1, $2) AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}`,
-    params: [WORLD_HERITAGE_SOURCE_ID, SQUARES_SOURCE_ID, SURFACE_REACH_M],
+                WHERE r.source_id IN ($1, $2) AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}
+                  AND ${places ? placesScopeSql('r', 4) : 'TRUE'}`,
+    params: [WORLD_HERITAGE_SOURCE_ID, SQUARES_SOURCE_ID, SURFACE_REACH_M, ...(places ? [[...places]] : [])],
     door: 'local',
     readAt: layerInstant,
   });

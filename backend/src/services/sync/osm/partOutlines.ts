@@ -2,7 +2,8 @@
  * Each part of a serial World Heritage site outlined as itself (ADR-0242),
  * read from the OpenStreetMap layer after each swap onto the part's record in
  * its site (source World Heritage components, ADR-0198), beside the site
- * outlines (`siteOutlines.ts`). A serial site holds no outline: the Berlin
+ * outlines (`siteOutlines.ts`), and after a run for the sites of the places
+ * it moved (`placesOutlines.ts`, #3293). A serial site holds no outline: the Berlin
  * Modernism Housing Estates are seven estates, each drawn, hovered and ticked
  * as itself.
  *
@@ -172,7 +173,21 @@ function holdsPinOfSql(geom: string, x: string): string {
 }
 
 /**
- * The statement's common part, over the layer in place. It yields `parts` (each part's record in its site, with the part's pin),
+ * The condition that keeps a read of the parts' outlines to the serial sites
+ * of the places `$n` names (#3293): the site `whole` is one of them, or holds
+ * one as a part. Every part of such a site is read, since a part's outline
+ * turns on its siblings' pins: a sibling moved into an area frees it for none.
+ */
+export function sitesOfPlacesSql(whole: string, n: number): string {
+  return `(${whole} = ANY($${n}::int[])
+           OR EXISTS (SELECT 1 FROM experience_parts touched
+                       WHERE touched.whole_id = ${whole} AND touched.part_id = ANY($${n}::int[])))`;
+}
+
+/**
+ * The statement's common part, over the layer in place, over every serial
+ * site, or with `scope`, a condition on the site's record `m`, over some
+ * (`sitesOfPlacesSql`). It yields `parts` (each part's record in its site, with the part's pin),
  * `judged` (each area tagged with a part's reference or carrying its item,
  * with what it holds of the other parts), `given` (each polygon of the
  * site's own areas, with the parts whose pins it holds and the parts within
@@ -180,12 +195,14 @@ function holdsPinOfSql(geom: string, x: string): string {
  * and `ringed` (each ring of the site's relation holding a part's pin, with
  * the parts whose pins it holds).
  */
-const PART_AREAS_SQL = `
+function partAreasSql(scope: string): string {
+  return `
   sites AS MATERIALIZED (
     SELECT DISTINCT ON (m.experience_id) m.experience_id AS whole_id, m.external_id AS whc, i.area_ha
       FROM ${MEMBERSHIPS} m LEFT JOIN record_heritage_inscriptions i ON i.record_id = m.id
      WHERE m.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'
        AND EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = m.experience_id)
+       AND ${scope}
      ORDER BY m.experience_id, m.id),
   pins AS MATERIALIZED (
     SELECT ep.whole_id, pe.id AS part_id, pe.pin,
@@ -255,16 +272,19 @@ const PART_AREAS_SQL = `
       FROM objects its
      WHERE its.by = 'item'
      ORDER BY its.record_id, ST_Distance(its.geom::geography, its.pin::geography), ST_Area(its.geom) DESC)`;
+}
 
 /**
  * Each part's areas at each tier, and the first tier that gives it one: rows
  * `(record_id, tier, ref, tag, geom)` of `kept`. Two parts about as near a
  * polygon holding neither pin are a tie, which gives it to neither: the
  * second's distance under one and a half times the first's plus 50 m
- * (Hronsek's church and belfry, 4 m and 24 m from one piece).
+ * (Hronsek's church and belfry, 4 m and 24 m from one piece). `scope` as for
+ * `partAreasSql`.
  */
-const PART_TIERS_SQL = `
-  ${PART_AREAS_SQL},
+function partTiersSql(scope: string): string {
+  return `
+  ${partAreasSql(scope)},
   candidates AS (
     SELECT j.record_id, 1 AS tier, j.ref, j.tag, j.geom FROM judged j
      WHERE j.by = 'ref' AND j.tag LIKE '% wikidata=%' AND j.others = 0
@@ -309,14 +329,20 @@ const PART_TIERS_SQL = `
      WHERE NOT outline_over_the_property(t.geom, s.area_ha)
      ORDER BY t.record_id, t.tier),
   kept AS (SELECT c.* FROM candidates c JOIN chosen USING (record_id, tier))`;
+}
 
-/** Every part's outline the layer in place draws, by record: the statement the writer runs. */
-export const PART_OUTLINES_SQL = `
-  WITH ${PART_TIERS_SQL}
+/**
+ * Each part's outline the layer in place draws, by record: the statement the
+ * writer runs, over every serial site, or with `scope` over some.
+ */
+function partOutlinesSql(scope: string): string {
+  return `
+  WITH ${partTiersSql(scope)}
   SELECT kept.record_id, ST_Union(kept.geom) AS geom,
          array_agg(DISTINCT kept.ref ORDER BY kept.ref) AS object_refs, min(kept.tag) AS tag_read
     FROM kept
    GROUP BY kept.record_id`;
+}
 
 /**
  * The areas held for a person, of the parts the layer gives no outline:
@@ -329,7 +355,7 @@ export const PART_OUTLINES_SQL = `
  * lists them.
  */
 export const PART_OUTLINES_HELD_SQL = `
-  WITH ${PART_TIERS_SQL},
+  WITH ${partTiersSql('TRUE')},
   held AS (
     SELECT j.record_id, j.ref, CASE WHEN j.others > 0 THEN 'several' ELSE 'far' END AS why
       FROM judged j
@@ -373,27 +399,33 @@ export const PART_POINTS_HELD_SQL = `
  * Write the outline of every part of a serial site the layer in place draws,
  * current to `layerInstant`, on the part's record in its site: an outline
  * where the layer draws one, none where it no longer does or the site's kind
- * refuses it. Answers the parts whose outline changed.
+ * refuses it. Answers the parts whose outline changed. With `places`, only
+ * the parts of the sites of those places are read and written
+ * (`sitesOfPlacesSql`, #3293): every other part keeps the outline it holds.
  */
-export function writePartOutlines(layerInstant: Date): Promise<ViewsWritten> {
+export function writePartOutlines(layerInstant: Date, places?: readonly number[]): Promise<ViewsWritten> {
   return writeRecordViews(pool, {
     role: 'outline',
-    viewsSql: PART_OUTLINES_SQL,
-    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${partRecordSql('r')}`,
-    params: [],
+    viewsSql: partOutlinesSql(places ? sitesOfPlacesSql('m.experience_id', 1) : 'TRUE'),
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
+                WHERE ${partRecordSql('r')} AND ${places ? sitesOfPlacesSql('r.whole_id', 1) : 'TRUE'}`,
+    params: places ? [[...places]] : [],
     door: 'local',
     readAt: layerInstant,
   });
 }
 
 /**
- * The parts not where the line each follows puts it (`partFollowsSql`): a
- * part a curator placed is where the claim puts it.
+ * The parts not where the line each follows puts it (`partFollowsSql`), of
+ * the records `recordFilter` keeps: a part a curator placed is where the claim
+ * puts it.
  */
-const PARTS_OFF_THEIR_LINE_SQL = `SELECT f.part_id
-     FROM (${partFollowsSql('TRUE')}) f
+function partsOffTheirLineSql(recordFilter: string): string {
+  return `SELECT f.part_id
+     FROM (${partFollowsSql(recordFilter)}) f
      JOIN experiences part ON part.id = f.part_id
     WHERE part.location IS DISTINCT FROM f.location`;
+}
 
 /**
  * Let the parts whose stand an outline decides follow it (`followTheirRecords`):
@@ -402,23 +434,25 @@ const PARTS_OFF_THEIR_LINE_SQL = `SELECT f.part_id
  * curator's kept outline whose object is gone names it no longer), and every part
  * not where its line puts it, so a part a stopped build left behind is moved
  * by the next. Each site's parts under the site's lock, one site at a time, as
- * the site's run writes them. Answers those parts, for placement.
+ * the site's run writes them. With `places`, only the parts of the sites of
+ * those places (`sitesOfPlacesSql`). Answers those parts, for placement.
  */
-export async function followPartOutlines(changed: readonly number[]): Promise<number[]> {
+export async function followPartOutlines(changed: readonly number[], places?: readonly number[]): Promise<number[]> {
+  const scope = (record: string) => (places ? sitesOfPlacesSql(`${record}.whole_id`, 2) : 'TRUE');
   const parts = await pool.query<{ whole_id: number; parts: number[] }>(
     `SELECT r.whole_id, array_agg(DISTINCT r.experience_id ORDER BY r.experience_id) AS parts
        FROM ${MEMBERSHIPS} r
-      WHERE ${partRecordSql('r')}
+      WHERE ${partRecordSql('r')} AND ${scope('r')}
         AND (r.experience_id = ANY($1::int[])
              OR EXISTS (SELECT 1 FROM record_geometries g
                          WHERE g.record_id = r.id AND g.role = 'outline' AND g.tag_read LIKE 'ref:whc=% wikidata=%'
                            AND g.missing_since IS NULL)
              -- A part not where the line it follows puts it: its object lost a
              -- tag, or a stopped build left it there, and this read brings it back.
-             OR r.experience_id IN (${PARTS_OFF_THEIR_LINE_SQL}))
+             OR r.experience_id IN (${partsOffTheirLineSql(scope('rec'))}))
       GROUP BY r.whole_id
       ORDER BY r.whole_id`,
-    [changed],
+    places ? [changed, [...places]] : [changed],
   );
   for (const { whole_id: site } of parts.rows) {
     await inTransaction(async (client) => {
@@ -452,20 +486,22 @@ export const PART_READ_PASSES = 4;
  * one, up to `PART_READ_PASSES`, since a part that now stands on an outline of
  * its own inside a larger area frees that area for the part around it (the
  * Wieliczka mine's area around the Saltworks Castle, once the castle stands on
- * its object), and let those follow too.
+ * its object), and let those follow too. With `places`, only the parts of
+ * the sites of those places are read and followed (#3293); a layer build
+ * reads every one.
  */
-export async function readPartOutlines(layerInstant: Date): Promise<PartOutlinesRead> {
+export async function readPartOutlines(layerInstant: Date, places?: readonly number[]): Promise<PartOutlinesRead> {
   const changed = new Set<number>();
   const followed = new Set<number>();
   let held = 0;
   for (let pass = 0; pass < PART_READ_PASSES; pass++) {
-    const written = await writePartOutlines(layerInstant);
+    const written = await writePartOutlines(layerInstant, places);
     held = written.held;
     for (const id of written.changed) changed.add(id);
     // The first pass follows every part an object names or left; a later one
     // only the parts it changed, and none once a pass changes nothing.
     if (pass > 0 && written.changed.length === 0) break;
-    for (const id of await followPartOutlines(written.changed)) followed.add(id);
+    for (const id of await followPartOutlines(written.changed, places)) followed.add(id);
   }
   const byId = (a: number, b: number) => a - b;
   return { held, changed: [...changed].sort(byId), followed: [...new Set([...changed, ...followed])].sort(byId) };
