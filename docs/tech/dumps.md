@@ -427,8 +427,9 @@ The worker also runs a world view's geometry computation
 #1658), queued from the panel in a ledger of its own (`geometry_computations`,
 `controllers/worldView/computationLedger.ts`) and taken by a second loop
 (`computationLoop` in `controllers/worldView/computationRun.ts`) beside the
-builds' loop, each loop one piece of work at a time. A computation never waits
-behind a build, nor a build behind a computation. Its row is followed, stopped
+builds' loop, each loop one piece of work at a time. A computation does not wait
+behind a build, nor a build behind a computation, unless the one holds the host's
+memory under the other's floor (§ A heavy job never runs beside a sync run). Its row is followed, stopped
 and closed after a crash the way a build's is, and a restart of the worker, or
 an admin's cancel, cancels the statement in flight in the database (ADR-0123). `docs/tech/world-views.md` § Geometry
 Computation has the rest.
@@ -567,13 +568,15 @@ main against a branch would not stand on the same inputs.
   keeps each month in its own step, so each month waits in the same way. English
   Wikivoyage's articles are read by the world-view extraction, not by a run, and
   their swap waits for nothing.
-- **One lock, `SWAP_LOCK`**, a session advisory lock that three parties take:
+- **One lock, `SWAP_LOCK`**, a session advisory lock that four parties take:
   - **A swap** takes it alone (`pg_try_advisory_lock`) and swaps only where no run is
     alive besides. Otherwise it lets the lock go and asks again every 30 seconds.
   - **A pass** holds it shared for as long as it runs (`holdCopiesForReading` in
     `syncPass.ts`), so no swap lands between one kind's run and the next's.
   - **A run's start** holds it shared while it writes its log row (`createSyncLog`,
     `openRunLog` in `runInputs.ts`), so no run starts in the middle of a swap.
+  - **A heavy job's start** takes it alone, as a swap does (§ A heavy job never runs beside a
+    sync run, below).
 
   A client that cannot let the lock go is closed rather than handed back to the pool
   holding it. A crashed pass's lock goes with its connection.
@@ -595,6 +598,55 @@ main against a branch would not stand on the same inputs.
   `revision`. The run history shows them on each row, readership with the dates of the redirects
   it was folded with (*folded with the redirects of 1 Oct (8 months) and 1 Nov (4)*), so a
   comparison across a swap or a refold shows as one.
+
+### A heavy job never runs beside a sync run
+
+A dump build or a world view's geometry computation does not start while a sync run, a dry run
+or a pass is alive. A run does not start while one of them works (`heavyJobs.ts`,
+[ADR-0276](../decisions/0276-a-heavy-job-and-a-sync-run-never-run-together-and-a-heavy-job-waits-for-memory.md),
+#3285). On 21 December 2026 a places pass and the OpenStreetMap layer's update ran together, and
+the host thrashed for nine hours. A verify is no heavy job: it reads and checksums the file and loads
+nothing into the database, so it starts at once, holds no work lock and waits for no memory.
+
+- **Whoever holds first goes on.** The worker takes the build or the computation (its row is
+  `running`) and then waits (`startWhenHostIsFree`). It takes `SWAP_LOCK` alone and, where no run
+  is alive, takes a work lock of its own: `pg_advisory_lock(BUILD_AT_WORK, <build id>)` or
+  `COMPUTATION_AT_WORK` with the computation's id, on a client it keeps until it ends. Then it lets
+  `SWAP_LOCK` go. While a run is alive or a pass holds the copies, it asks again every 30 seconds.
+- **A run's start** reads the work locks held in the database (`jobsAtWork`, from `pg_locks`) under
+  `SWAP_LOCK` shared, and writes no log row while one is held: `openRunLog` refuses with `HostBusy`.
+  The run asks again every 15 seconds (`openWhenHostIsFree`, `services/sync/runStartWait.ts`). Each
+  kind of a pass starts that way, and a pass holds `SWAP_LOCK` shared from its start, so no heavy
+  job starts between two of its kinds.
+- **A build lets its work lock go while its swap waits for a run** (`waitForRuns` in
+  `buildRun.ts`). A pass that waits for the build would otherwise hold that swap back for good. It
+  takes the lock again when the swap comes, holding `SWAP_LOCK` alone with no run alive, so
+  readership's build goes on to its next month without a run beside it.
+- **Memory.** Before `SWAP_LOCK`, the job reads `MemAvailable` from `/proc/meminfo`, which the
+  worker's container shares with the host, and waits while it is below the job's floor
+  (`MEMORY_FLOORS` in `hostMemory.ts`). The floors sit under what the idle development host had
+  available, 16.8 GB on 21 December 2026, so none waits for good:
+
+  | Job | Floor |
+  |---|---|
+  | A cut of the OpenStreetMap layer: a keep, a sample, a trial | 12 GB |
+  | A build of the Wikidata copy: a keep, a sample, a trial | 12 GB |
+  | Any other build | 6 GB |
+  | A geometry computation | 4 GB |
+
+  A system with no `/proc/meminfo` waits for no memory.
+- **What the wait says.** The build's row: *Waiting to start until the run of Monuments & memorials
+  ends*, *until the sync work under way ends* while a pass holds the copies, or *until the host has
+  12.0 GB of memory available. It has 7.9 GB now*. A computation's status, which anyone may read,
+  names no run and no figure: *until the host has enough memory available*. The run's card:
+  *Waiting to start until the dump worker finishes: OpenStreetMap layer (a build)*. Each log says
+  so when what is waited for changes: the worker's under `[Heavy jobs]`, with the memory figures,
+  and the backend's under the run's source prefix.
+- **A cancel ends the wait.** A build's or a computation's cancel reaches it through its heartbeat,
+  and the row closes as cancelled. A run's cancel ends its wait within a second, and the run leaves
+  no log row. A worker restarted during a wait closes the row as failed, as it closes any build it
+  ran.
+- **A crashed worker holds nothing.** A work lock goes with its client's connection.
 
 ## The local Wikidata subset
 
