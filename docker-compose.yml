@@ -22,6 +22,21 @@ services:
       timeout: 5s
       retries: 5
       start_period: 120s
+    # Memory (#3285, ADR-0276): each service `up` starts is held to a limit,
+    # so a runaway process is killed inside its own container rather than
+    # freezing the host. The limits add up past the host's RAM on purpose;
+    # what keeps two heavy jobs apart is ADR-0276's lock. The database's limit
+    # is sized for the dev stand's settings (its local override: 6 GB of
+    # shared buffers, /dev/shm of 2 GB) and a Wikidata copy's index phase,
+    # four statements at 1 GB of maintenance_work_mem each (INDEX_SESSION),
+    # about 13 GB in all; build 13 took the container to 16.6 GB, which is
+    # not yet split into its own memory and page cache, so 20 GB keeps room
+    # above it. The database is the last the kernel's OOM killer picks, since
+    # a crash of Postgres empties every UNLOGGED copy. A limit above a
+    # machine's RAM limits nothing.
+    mem_limit: 20g
+    memswap_limit: 22g
+    oom_score_adj: -500
 
   backend:
     build:
@@ -143,6 +158,9 @@ services:
       db:
         condition: service_healthy
     command: npm run dev
+    # About 1.5 GB during a places pass (#3285).
+    mem_limit: 10g
+    memswap_limit: 12g
 
   # The dump worker (ADR-0106): runs the public dump builds the admin panel
   # queues, in a process of its own with no file watcher, so an edit, a pull or
@@ -170,6 +188,10 @@ services:
       db:
         condition: service_healthy
     command: npm run worker
+    # Its own limit, not the backend's it extends: an osmium cut over the
+    # planet and a geometry computation live here (#3285).
+    mem_limit: 16g
+    memswap_limit: 18g
 
   frontend:
     build:
@@ -228,6 +250,9 @@ services:
       - ./frontend/tests:/app/tests:ro,z
     depends_on:
       - backend
+    # A preview rebuild runs `vite build` here (#3285).
+    mem_limit: 4g
+    memswap_limit: 4g
 
   # Martin Vector Tile Server
   # Serves MVT tiles directly from PostGIS for fast map rendering. Pinned by tag
@@ -247,6 +272,8 @@ services:
       db:
         condition: service_healthy
     command: ["--config", "/config.yaml"]
+    mem_limit: 2g
+    memswap_limit: 2g
     # No restart policy on purpose: with `unless-stopped`, a docker daemon
     # restart resurrects Martin without the db (which has no policy), causing
     # an endless crash-loop whose log backlog floods the next `compose up`.
@@ -271,6 +298,8 @@ services:
       - CV_LOG_LEVEL=${CV_LOG_LEVEL:-INFO}
       # Empty keeps the middleware's own cap (`DEFAULT_MAX_BODY_BYTES`, 100 MB).
       - CV_MAX_BODY_BYTES=${CV_MAX_BODY_BYTES:-}
+    mem_limit: 4g
+    memswap_limit: 4g
     # No restart policy on purpose — see the note on the martin service.
 
   # One-off GADM loader (GDAL + psycopg2 + shapely). Not started by
