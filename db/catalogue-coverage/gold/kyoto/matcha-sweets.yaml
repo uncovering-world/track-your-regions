@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matcha-sweets
+statements:
+  name: Matcha sweets
+  alias: [Green tea sweets]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Uji, source: https://www.japan-guide.com/e/e3977.html, note: "the guide: popular on the menus of Uji's restaurants are matcha-flavoured soba noodles, ice cream and sweets"}
+kinds:
+  regional-food: {}
+sources:
+  - https://www.japan-guide.com/e/e3977.html
+  - https://en.wikipedia.org/wiki/Matcha
+  - https://ja.wikipedia.org/wiki/抹茶
+notes: |
+  Sweets flavoured with matcha: ice cream, soft-serve, shaved ice, wagashi, parfaits, castella and the rest (the
+  Matcha pages, which say that much of the matcha in sweets is cheaper powdered tea). The guide puts them on the
+  menus of Uji, the home of Uji tea (matcha-and-uji-tea). The survey's aliases matcha ice cream and cha-dango are
+  sweets of the kind, not its names, so they are not written. No Wikidata item, and no Wikipedia article on the
+  sweets as such.

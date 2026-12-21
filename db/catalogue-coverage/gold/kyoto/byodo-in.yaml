@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 34.88944, lon: 135.80778}
   placed_in: Japan > Kyoto Prefecture > Uji
-  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the eighth component in the article's list, in Uji"}
+  part_of:
+    - {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the eighth component in the article's list, in Uji"}
+    - {value: day-trip-to-uji, role: member, source: https://www.japan-guide.com/e/e3975.html, note: "first of Uji's top attractions; no guide read gives the trip an order"}
   use:
     - {value: temple, from: "1052", source: https://ja.wikipedia.org/wiki/平等院, note: "Fujiwara no Yorimichi turned his villa into a temple in Eishō 7, 1052"}
     - {value: villa (Uji-dono), from: "0998", until: "1052", source: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in, note: "built in 998 as the rural villa of Minamoto no Shigenobu, whose widow sold it to Fujiwara no Michinaga (the English page); the Japanese page makes it Michinaga's villa Uji-dono from Chōtoku 4, 998, on a site that had held Minamoto no Tōru's villa and the retired emperors' Uji-in"}

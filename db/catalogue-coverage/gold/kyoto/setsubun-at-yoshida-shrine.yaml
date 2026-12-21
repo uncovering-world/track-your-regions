@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: setsubun-at-yoshida-shrine
+statements:
+  name: Setsubun Festival at Yoshida Shrine
+  alias: [吉田神社節分祭, 節分大祭, Yoshida Setsubun-sai]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://www.yoshidajinja.com/setubunsai.htm}
+  held_at: {value: yoshida-shrine, source: https://www.yoshidajinja.com/setubunsai.htm, note: "held at the main shrine and the Daigengū over three days, with about 800 stalls on the 2nd and 3rd"}
+  season: {value: "held:02-02/02-04", source: https://www.yoshidajinja.com/setubunsai.htm, note: "three days centred on Setsubun (節分の当日を中心に、前後３日間), which the shrine's page and the Japanese page give as 2, 3 and 4 February"}
+  season_rule: {value: "Three days centred on Setsubun: the Ekijin-sai and the Tsuina-shiki (oni-yarai) on the eve, the Karo-sai fire of old amulets in the afternoon of Setsubun, and a closing rite on the day after", source: https://www.yoshidajinja.com/setubunsai.htm}
+  occurrence: {from: "2027-02-02", until: "2027-02-04", source: https://www.yoshidajinja.com/, note: "the shrine's calendar for Reiwa 9: 節分大祭, 2-4 February"}
+  picture: {rule: "A photograph of the festival at Yoshida Shrine: the tsuina rite with its four-eyed demon queller, the fire of old amulets or the stalls on the approach"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://www.yoshidajinja.com/setubunsai.htm
+  - https://www.yoshidajinja.com/
+  - https://ja.wikipedia.org/wiki/吉田神社
+  - https://ja.wikipedia.org/wiki/節分
+unmodelled:
+  - fact: "Yoshida Shrine's Setsubun festival has been held since the Muromachi period; its tsuina rite, the court's demon expulsion of the Heian period, was revived by the people of Kagura-oka-chō in 1928"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A great event of the capital since the Muromachi period (京洛の一大行事), with about 500,000 visitors a year (the
+  shrine's page): on the eve the Ekijin-sai at the Daigengū's middle gate and, in the afternoon, the Tsuina-shiki, in
+  which the four-eyed Hōsōshi drives out the demons before the main shrine, as at the Heian court; in the afternoon
+  of Setsubun the Karo-sai burns the old amulets visitors bring in a great hearth before the main shrine's third
+  torii; and during the three days the inner court of the Daigengū is opened. The special amulets, dyed gardenia
+  yellow against evil, are given only in these days. Kyoto's custom of visiting the shrines of the four directions
+  at Setsubun takes Yoshida as the north-east one (the Japanese page of Setsubun). Kyoto University closes its main
+  gate on the festival days, when the street before it fills with visitors and stalls (the Japanese page of the
+  shrine). No Wikidata item for the festival was found.

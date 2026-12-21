@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shika-no-tsunokiri-deer-antler-cutting
+statements:
+  name: Shika no Tsunokiri
+  alias: [鹿の角きり, 鹿の角切り, Deer antler cutting, Koshiki Shika no Tsunokiri]
+  shape: none
+  placed_in: {value: Japan > Nara Prefecture > Nara, source: https://naradeer.com/event/tsunokiri.html}
+  held_at: {value: kasuga-taisha, from: "1929", source: https://naradeer.com/event/tsunokiri.html, note: "in the antler-cutting ring of the deer enclosure (鹿苑角きり場) in Kasuga Taisha's grounds, in Nara Park, used since 1929; before it the cutting was done on the shrine's approach and grounds from the mid-Meiji period"}
+  season:
+    - {value: "held:11/11~", from: "2025", source: https://naradeer.com/event/tsunokiri.html, note: "held in October until 2024 and in November from 2025 (例年10月に行っておりましたが2025年から11月になりました)"}
+    - {value: "held:10/10~", until: "2024", source: https://naradeer.com/event/tsunokiri.html}
+  occurrence: {from: "2026-11-07", until: "2026-11-08", source: https://naradeer.com/event/tsunokiri.html, note: "the 2026 cutting, on Saturday 7 and Sunday 8 November"}
+  website: https://naradeer.com/event/tsunokiri.html
+  picture: {rule: "A photograph of the seko catching a stag by the antlers in the ring at the Shika no Tsunokiri"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://naradeer.com/event/tsunokiri.html
+  - https://ja.wikipedia.org/wiki/奈良のシカ
+unmodelled:
+  - fact: "The antler cutting was begun in 1672 at the order of the Nara magistrate Mizoguchi Nobukatsu, who asked Kōfuku-ji, then the keeper of the deer, to cut the stags' antlers"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The yearly cutting of the stags' antlers by the Nara Deer Preservation Foundation, done so that the stags, rough in
+  the autumn rut, do not wound people or one another: seko in happi coats drive a stag round the ring with red flags,
+  catch its antlers with a rope on a tool called the jūji, bring it down and saw the antlers off, and the antlers are
+  offered before a Shinto priest of Kasuga Taisha, who opens the day with a prayer for its safety. It was suspended in
+  the early Meiji period and during the war, and not held in 2021. Its first year is the foundation's: the Japanese
+  page says only that Kōfuku-ji began it at the magistrate's request early in the Edo period.
+  No Wikidata item for the event was found.

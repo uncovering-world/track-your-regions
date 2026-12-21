@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tea-ceremony
+ids: {wikidata: Q202298}
+statements:
+  name: Tea ceremony
+  alias: [Japanese tea ceremony, Chadō, Sadō, 茶道, 茶の湯]
+  shape: none
+  placed_in: {value: Japan, source: https://en.wikipedia.org/wiki/Japanese_tea_ceremony, note: "a Japanese cultural activity, kept across the country; nothing makes it Kyoto's alone"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Japanese_tea_ceremony
+  picture: "Tea ceremony performing 2.jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Japanese_tea_ceremony
+  - https://ja.wikipedia.org/wiki/茶道
+  - https://en.wikivoyage.org/wiki/Kyoto/Higashiyama
+  - https://en.wikivoyage.org/wiki/Uji
+  - https://www.japan-guide.com/e/e3977.html
+unmodelled:
+  - fact: "The Japanese tea ceremony is a custom of the whole country that a traveller in Kyoto expects to take part in there"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+  - fact: "A tea ceremony for visitors is offered at many places in and around Kyoto: Camellia in a former geisha house near Kiyomizu-dera, Shōren-in's Kōbun-tei on set days, the municipal tea house Taihō-an in Uji, and Gion Corner's show among them"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The ceremonial preparation of matcha. Eisai of Kennin-ji brought the way of making powdered tea from China
+  in the Kamakura period, and the seeds he gave to Myōe were planted at Toganoo in Kyoto, the "true tea" until
+  Uji's tea fields rose (the Japanese page); Hideyoshi held his Great Kitano Tea Gathering at Kitano Tenmangū in
+  1587. A traveller takes part in one at a tea house or a temple: Wikivoyage names Camellia, five minutes from
+  Kiyomizu-dera, with sessions every hour, and the ceremony held in Shōren-in's Kōbun-tei on the vernal equinox,
+  5 May and through November; in Uji the city's tea house Taihō-an by Byōdō-in serves matcha with a lesson in
+  the etiquette (japan-guide, Wikivoyage). Gion Corner's show includes one. Since the venues are many and change,
+  none is stated (gaps.yaml).

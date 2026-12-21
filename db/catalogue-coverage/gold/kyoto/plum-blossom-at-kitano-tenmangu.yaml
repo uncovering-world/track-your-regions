@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plum-blossom-at-kitano-tenmangu
+statements:
+  name: Plum blossom at Kitano Tenmangū
+  alias: [北野天満宮の梅, 天神さんの梅, Baikasai, 梅花祭]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://kitanotenmangu.or.jp/event/}
+  held_at: {value: kitano-tenmangu, source: https://kitanotenmangu.or.jp/event/, note: "about 1,500 plum trees of 50 kinds in the shrine's grounds, with the plum garden opened each year from early February"}
+  season: {value: "held:02/03~", source: https://kitanotenmangu.or.jp/event/, note: "the early trees open gradually after the New Year, the best is from late February to mid-March, and the plum garden opens in early February (梅苑は例年2月初旬に公開を始めます)"}
+  season_rule: {value: "The blossom is at its best from late February to mid-March; the Baikasai, with its open-air tea ceremony served by the geiko and maiko of Kamishichiken, is held on 25 February", source: https://kitanotenmangu.or.jp/event/}
+  picture: {rule: "A photograph of the plum trees in blossom in the grounds of Kitano Tenmangū"}
+kinds:
+  seasonal-phenomena: {}
+sources:
+  - https://kitanotenmangu.or.jp/event/
+  - https://ja.wikipedia.org/wiki/北野天満宮
+  - https://en.wikipedia.org/wiki/Kitano_Tenmangū
+notes: |
+  Sugawara no Michizane loved the plum, and by legend the plum of his garden flew to him at Dazaifu in his exile; it
+  became the shrine's crest, and the shrine's 20,000 tsubo of grounds hold about 1,500 plum trees of 50 kinds, known
+  as Tenjin-san's plums. The plum garden, opened for the season with a teahouse, includes the Hana-no-niwa, a garden
+  of the shrine's former temple destroyed in the Meiji period and restored with its surviving stones in 2022 (the
+  Japanese page). On 25 February, Michizane's death day, the Baikasai of some 900 years is held, with special
+  offerings of rice and plum twigs, and the open-air tea ceremony served by the geiko and maiko of Kamishichiken,
+  begun in 1952 for the 1,050th year after his death; it falls on the day of the monthly market
+  (tenjin-san-market-at-kitano-tenmangu). The plums are picked in June and dried in the summer for the New Year's
+  Ōfuku-ume. A seasonal phenomenon at one place, so it is written as held there; no gap is filed.

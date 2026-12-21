@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sento-and-onsen-bathing
+ids: {wikidata: Q1046648}
+statements:
+  name: Sentō
+  alias: [Public bath, Public bathhouse, 銭湯, Sento and onsen bathing]
+  shape: none
+  is_class: true
+  placed_in: {value: Japan, source: https://en.wikipedia.org/wiki/Sentō, note: "the Japanese communal bathhouse, found across the country; Kyoto keeps over 140 of them (Wikivoyage), but the sentō is not Kyoto's alone"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Sentō
+  picture: "ゆ 銭湯 公衆電話 2016 (32647515726).jpg"
+kinds:
+  local-customs: {}
+sources:
+  - https://en.wikipedia.org/wiki/Sentō
+  - https://ja.wikipedia.org/wiki/銭湯
+  - https://en.wikivoyage.org/wiki/Kyoto
+unmodelled:
+  - fact: "The sentō is a public bath of the whole country that a traveller in Kyoto expects to bathe in there, at Funaoka Onsen among Kyoto's 140"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+  - fact: "Kyoto's first public baths were documented in the 13th century, and in the Muromachi period bathhouses multiplied in the city"
+    missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
+notes: |
+  The Japanese communal bathhouse, entered for a fee (the English page). Wikivoyage: Kyoto's first public baths
+  were documented in the 13th century, and over 140 bath houses remain, Funaoka Onsen the oldest of them and
+  dubbed "king of sentō"; the Japanese page tells how bathhouses multiplied in Muromachi Kyoto, steam baths then.
+  The survey line joins the sentō and the onsen. Throughout Kansai a sentō is often named onsen, as Funaoka Onsen
+  is, while an onsen proper has at least one bath of natural hot spring water (the English page): Kurama Onsen
+  is one in Kyoto's mountains. A class object, like the nasone: a tick on it is "I bathed at one". The places of
+  the gold where one is met would state it from their side (part_of of role seen_here); funaoka-onsen is the
+  one Wikivoyage names. The line's item is the sentō; the onsen is another item, Q655311.

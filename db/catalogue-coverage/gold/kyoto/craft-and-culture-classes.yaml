@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: craft-and-culture-classes
+statements:
+  name: Craft and culture classes
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: judgement, note: "the survey line is a hands-on class in one of Kyoto's crafts, taken in the city"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://www.kyotohandicraftcenter.com/about/
+  - https://nishijin.or.jp/nishijin_textile_center/
+  - https://www.japan-guide.com/e/e3977.html
+unmodelled:
+  - fact: "Hands-on classes in Kyoto's crafts are offered at many places, the Kyoto Handicraft Center's craft classes and the Nishijin Textile Center's making sessions and kimono classes among them"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The survey line gathers short classes for visitors in Kyoto's crafts and arts: calligraphy, dyeing, woodblock
+  printing and cloisonné. Two places of the gold hold them: the Kyoto Handicraft Center, whose hands-on craft
+  classes are taken by school trips and by families and friends between sights (its own page), and the Nishijin
+  Textile Center, with short making sessions beside its craftsmen's demonstrations and classes in kimono dressing
+  and sewing (its own page); in Uji, Fukujuen's workshop holds tea-grinding classes (japan-guide). No page
+  read describes the classes of the line as one thing, and since the places are many, none is stated (gaps.yaml).
+  No Wikidata item; no picture, as the classes are of many crafts.

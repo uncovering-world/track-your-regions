@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kimono-dressing-and-maiko-makeover-henshin
+statements:
+  name: Kimono dressing and maiko makeover
+  alias: [Henshin, Maiko makeover]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://en.wikivoyage.org/wiki/Kyoto/Higashiyama, note: "several studios in Kyoto provide the maiko or geisha photo session"}
+kinds:
+  costume-dressing: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Kyoto/Higashiyama
+  - https://nishijin.or.jp/nishijin_textile_center/
+unmodelled:
+  - fact: "Several studios in Kyoto, Yumekoubou in Gion among them, dress visitors as maiko, geisha or samurai for photographs and a stroll, a practice known as henshin"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Dressing in a kimono, or as a maiko or geisha with full make-up (or, for men, as a samurai), for photographs and a
+  walk in the old streets. Wikivoyage: several studios in Kyoto provide it at an affordable price, a practice
+  known as henshin; a session with make-up and a kimono lasts 1½ to 2 hours, with indoor or outdoor shots, the
+  outdoor ones strolling in Gion; it names Yumekoubou, off Hanamikōji in Gion. The Nishijin Textile Center, a
+  file of the gold, holds kimono dressing classes (its own page). No studio has a file, and since they are many
+  none is stated (gaps.yaml). No Wikidata item.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gion-matsuri
+ids: {wikidata: Q979873}
+statements:
+  name: Gion Matsuri
+  alias: [祇園祭, Gion Festival, Gion Goryō-e, 祇園御霊会]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/祇園祭}
+  held_at: {value: yasaka-shrine, source: https://ja.wikipedia.org/wiki/祇園祭, note: "the festival of Yasaka Shrine (八坂神社の祭礼), its patron shrine; the float processions of 17 and 24 July run through the streets of central Kyoto, which have no file, and the floats stand in the Yamaboko-chō neighbourhoods on the yoiyama evenings"}
+  season: {value: "held:07-01/07-31", source: https://en.wikipedia.org/wiki/Gion_Matsuri, note: "the whole of July, from the Kippuiri of 1-5 July to the closing service at Eki Shrine on 31 July; the processions on 17 July (sakimatsuri) and 24 July (atomatsuri), each after three yoiyama evenings"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gion_Matsuri
+  picture: "Gion Matsuri 2017-5.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Gion_Matsuri
+  - https://ja.wikipedia.org/wiki/祇園祭
+unmodelled:
+  - fact: "The Gion Matsuri is traced to the goryō-e of 869, when 66 halberds were raised to drive out the plague, and was held every year from 970"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Yasaka Shrine's festival, held through the whole of July and known above all for its two processions of yamaboko
+  floats, on 17 and 24 July, and the yoiyama evenings before them, when the downtown streets are closed to cars and
+  old houses show their folding screens. Called the Gion Goryō-e until the Meiji separation of Shinto and Buddhism.
+  The Yamahoko float ceremony became an Important Intangible Folk Cultural Property in 1979 and was inscribed on
+  UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2009 (the English page).
+  The pages differ on when it became annual: the Japanese page says from 970 (安和3年), the English page "by the year
+  1000"; the gap follows the Japanese page, which dates it. It was halted for 33 years by the Ōnin War and revived in
+  1500 (the Japanese page).

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-uji
+statements:
+  name: Day trip to Uji
+  shape: line
+  placed_in: {value: Japan > Kyoto Prefecture > Uji, source: https://en.wikivoyage.org/wiki/Uji, note: "the trains from Kyoto take 20 minutes on the JR Nara line"}
+  access: open
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Uji
+  - https://www.japan-guide.com/e/e3975.html
+  - https://www.japan-guide.com/e/e3977.html
+notes: |
+  The day out from Kyoto to Uji, 20 minutes by the JR Nara line (Wikivoyage), a small city between Kyoto and Nara
+  famous for its green tea (japan-guide). Wikivoyage: most sights lie along the river a short walk from either
+  station, and the town is compact enough to cover in a day strolling along the river. Japan-guide ranks first
+  Byōdō-in, Uji's tea, Manpuku-ji and Ujigami Shrine. The trip's stops by the guides read are Byōdō-in, Ujigami
+  Shrine and Uji's tea, drunk and bought in the tea shops on the Omotesandō approach to Byōdō-in, with the city's
+  tea house Taihō-an (japan-guide, Uji tea). Byōdō-in and Ujigami Shrine state their membership from their side,
+  without a place in the order, which no guide read gives. Uji's tea is held by matcha-and-uji-tea, a drink and no
+  place, and by tea-fields-of-uji, the growing fields across southern Kyoto Prefecture, which are not where the
+  day-tripper drinks it; neither states a membership, and the tea shops of the approach have no file. The line is
+  not drawn. No Wikidata item.

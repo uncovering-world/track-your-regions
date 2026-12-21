@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hanatoro-illuminations
+ids: {wikidata: Q11374838}
+statements:
+  name: Kyoto Arashiyama Hanatōro
+  alias: [京都・嵐山花灯路, Arashiyama Hanatoro, Arashiyama Hanatōro]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/京都・嵐山花灯路}
+  held_at: {value: arashiyama, source: https://ja.wikipedia.org/wiki/京都・嵐山花灯路, note: "about 2,500 lanterns along some 5 km of lanes in Saga and Arashiyama, from Hankyū Arashiyama station by the Togetsukyō bridge, Tenryū-ji and the bamboo grove north to Jōjakkō-ji and Nison-in, with night openings of the temples on the way"}
+  season: {value: "held:12-08/12-20~", until: "2021", source: https://ja.wikipedia.org/wiki/京都・嵐山花灯路, note: "about ten days in mid-December, from 2005; the series ended with the edition of 2021 (https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html)"}
+  occurrence: {from: "2021-12-10", until: "2021-12-19", source: https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html, note: "the last edition, lit from 17:00 to 20:30"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/京都・嵐山花灯路
+  picture: "Arashiyama Hanatōro, Nison-in 嵐山花灯路・二尊院 紅葉と月 DSCF5361.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京都・嵐山花灯路
+  - https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html
+unmodelled:
+  - fact: "The Arashiyama Hanatōro was first lit in December 2005, after the Higashiyama one of 2003"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  An illumination of the Saga-Arashiyama district in December, with lanterns and ikebana along the lanes and the
+  temples lit and opened at night, begun to bring visitors to Kyoto in winter; it passed a million visitors in 2011.
+  Kyoto Prefecture's page of December 2021 says that the Arashiyama and Higashiyama Hanatōro would end with that year's
+  editions, their twentieth year, since visitors now came all through the year and private illuminations had taken
+  their place. It is no longer held: the season's period ends in 2021.
+  The survey line joins two events, the Arashiyama one, whose item the line holds, and the Higashiyama one, a file of
+  its own (higashiyama-hanatoro). The item named Hanatoro alone is a disambiguation page (the survey's note).

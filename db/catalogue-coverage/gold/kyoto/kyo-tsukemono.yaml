@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyo-tsukemono
+ids: {wikidata: Q11374565}
+statements:
+  name: Kyō-tsukemono
+  alias: [Kyoto pickles, 京漬物, 京つけもの]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/京漬物, note: "the page: the pickles made in Kyoto from vegetables of Kyoto Prefecture, held with Kyō-ryōri a symbol of Kyoto's food culture"}
+  website: http://www.kyo-tsukemono.com/
+  wikipedia_url: https://ja.wikipedia.org/wiki/京漬物
+  picture: "Suguki.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京漬物
+  - https://www.pref.kyoto.jp/senshoku/dento.html
+  - https://www.japan-guide.com/e/e3931.html
+unmodelled:
+  - fact: "Kyō-tsukemono and Kyō-tsukemono in kana are regional collective trademarks of the Kyoto Prefecture Pickles Cooperative, registrations 5009700 and 5009699, and Kyō-tsukemono is a Kyōmono traditional food designated by Kyoto Prefecture"
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  The pickles of Kyoto, first salted to keep the season's vegetables. Suguki, shibazuke and senmaizuke are called
+  the three great Kyoto pickles, and suguki is made only in Kyoto; the damp cold of Kyoto's winter suits their
+  fermentation (the Japanese page). The survey's aliases suguki, shibazuke and senmaizuke are pickles of the
+  whole, not its names, so they are not written as aliases. Pickles are among the Kyoto specialties of Nishiki
+  Market (japan-guide), which a dish has no field to name. The website is the cooperative's, linked from the Japanese page.

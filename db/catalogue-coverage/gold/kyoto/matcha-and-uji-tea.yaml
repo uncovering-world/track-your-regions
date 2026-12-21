@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matcha-and-uji-tea
+ids: {wikidata: Q11449516}
+statements:
+  name: Uji tea
+  alias: [Uji-cha, 宇治茶]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Uji, source: https://ja.wikipedia.org/wiki/宇治茶, note: "the tea is named for Uji, where its cultivation began in the 13th century, and is the town's best-known souvenir, sold and drunk in the tea shops of Uji-bashi-dōri and Byōdō-in-dōri; it is grown in a dozen municipalities of southern Kyoto Prefecture (tea-fields-of-uji); the path's levels are the annotator's reading of the region tree"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Uji_tea
+kinds:
+  regional-drinks: {}
+sources:
+  - https://ja.wikipedia.org/wiki/宇治茶
+  - https://en.wikipedia.org/wiki/Uji_tea
+  - https://en.wikipedia.org/wiki/Matcha
+  - https://www.japan-guide.com/e/e3977.html
+unmodelled:
+  - fact: "Uji tea is grown in the tea fields of a dozen municipalities of southern Kyoto Prefecture, which the gold holds as one place, tea-fields-of-uji"
+    missing: "a drink tied to the place it is grown in; placed_in names a region of the region tree, and the tea fields are a place of the gold"
+  - fact: "The Kyoto Prefecture Tea Industry Chamber defined Uji tea on 25 March 2004 as tea of Kyoto, Nara, Shiga and Mie Prefectures finished in Kyoto Prefecture by the prefecture's firms by the Uji method, Kyoto's own tea first; a registration mark for Uji tea was registered in 1961"
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "The name Uji tea is first recorded in 1374 (Ōan 8), in the diary Nobuaki-ki"
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  The green tea of Uji, one of Japan's three great teas: matcha, sencha and gyokuro. Tea seeds from Eisai reached
+  Myōe at Kōzan-ji, who planted them at Toganoo and then at Uji (the Japanese page); fields were opened at
+  Byōdō-in and Kohata in the mid-13th century. Shaded cultivation (ōishita saibai), which gave modern matcha, was
+  developed in Uji, by the first half of the 15th century at the latest by soil analysis (the Matcha pages), and
+  Nagatani Sōen of Ujitawara established the sencha method in 1738; gyokuro followed in 1834 (the Japanese page;
+  the English page says only "the 19th century").
+  The survey line joins matcha and Uji tea; its item is Uji tea, and the file stands for Uji tea, matcha being one
+  of its kinds, the one a traveller drinks in a tea ceremony at Taihōan or Fukujuen's workshop in Uji
+  (japan-guide). Matcha itself (Q822331) is made across Japan, so its item is not this file's. No picture: the
+  item's P18 shows a tea field, not the tea.

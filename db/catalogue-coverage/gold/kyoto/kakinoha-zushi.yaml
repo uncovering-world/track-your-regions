@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kakinoha-zushi
+ids: {wikidata: Q10861386}
+statements:
+  name: Kakinoha-zushi
+  alias: [Kaki no ha zushi, 柿の葉寿司, 柿の葉すし]
+  shape: none
+  placed_in:
+    - {value: Japan > Nara Prefecture, source: https://ja.wikipedia.org/wiki/柿の葉寿司, note: "the page: said to have begun on the upper Kinokawa, it spread as a speciality above all of Gojō, Yoshino and Ōmine, and is sold at the main stations and in shops across the prefecture"}
+    - {value: Japan > Wakayama Prefecture, source: https://ja.wikipedia.org/wiki/柿の葉寿司, note: "the page: a speciality of the Ito district of northern Wakayama, where several shops make it"}
+    - {value: Japan > Ishikawa Prefecture, source: https://ja.wikipedia.org/wiki/柿の葉寿司, note: "the page: a dish of the Kaga region, made otherwise, the fish laid on an open leaf"}
+    - {value: Japan > Tottori Prefecture, source: https://ja.wikipedia.org/wiki/柿の葉寿司, note: "the page: a dish of the Chizu region, with vinegared trout"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/柿の葉寿司
+  picture: "Kakinohazusi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/柿の葉寿司
+unmodelled:
+  - fact: "Kakinoha-zushi is the dish a traveller in Nara expects, though it is a dish of Gojō, Yoshino and Ōmine in the south of Nara Prefecture, of northern Wakayama, and in other forms of Kaga and Chizu"
+    missing: "a dish of a wider region that a city's travellers expect: placed in Nara Prefecture it is not listed in Nara, and placing it in Nara would claim for the city a dish of the prefecture's south"
+notes: |
+  Bite-sized sushi of vinegared rice and a slice of salted mackerel or salmon, wrapped in a persimmon leaf and
+  pressed; the leaf, which keeps it and scents it, is not eaten. It is said to have begun in the Edo period, when
+  salted mackerel carried up the Kinokawa from Kishū was too salty by the time it reached Yamato and was sliced
+  thin with rice; vinegared rice came in the mid-Edo period, and salmon in the Meiji period (the Japanese page,
+  which gives this as one account). Tanizaki Jun'ichirō praised it in In Praise of Shadows. The Nara and
+  Wakayama form is the one the survey line means; the Kaga and Chizu forms share the item, so they are placed too,
+  as Rome's pecorino romano is placed in each area of its PDO. No English article.

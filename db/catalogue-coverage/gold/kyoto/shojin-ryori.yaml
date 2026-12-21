@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shojin-ryori
+ids: {wikidata: Q56317246}
+statements:
+  name: Shōjin ryōri
+  alias: [Shojin ryori, 精進料理]
+  shape: none
+  placed_in: {value: Japan, source: https://en.wikipedia.org/wiki/Shojin_ryori, note: "the Buddhist vegetarian cuisine of Japan's temples; nothing makes it Kyoto's alone"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Shojin_ryori
+  picture: "Japanese temple vegetarian dinner.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Shojin_ryori
+  - https://ja.wikipedia.org/wiki/精進料理
+unmodelled:
+  - fact: "Shōjin ryōri is the cooking of Japan's Buddhist temples that a traveller in Kyoto expects to eat there, served at temples such as Tenryū-ji, in the style developed around Daitoku-ji, and as fucha ryōri at Manpuku-ji in Uji"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's; nor can a dish name the places of the gold that serve it, since held_at places an event or a work and part_of of role seen_here answers only for a class"
+notes: |
+  The vegetarian cooking of Buddhist temples, without meat or fish, of vegetables, tofu, yuba, fu, konnyaku and
+  sesame tofu. Monks such as Eisai and Dōgen brought it from Song China in the Kamakura period, and Dōgen's
+  Tenzo kyōkun of 1237 sets out the temple cook's office; it developed above all from the Kamakura to the
+  Nanbokuchō period. Its main style grew around Daitoku-ji, and Ingen's founding of Manpuku-ji brought the
+  Chinese-style fucha ryōri (the Japanese page, which pictures a guest meal of Tenryū-ji and a yudōfu meal of
+  Ryōan-ji). Placed in Japan, as Rome's gelato is placed in Italy. The item has no Japanese sitelink; the
+  Japanese article 精進料理 is read as the Japanese page.

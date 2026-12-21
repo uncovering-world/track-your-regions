@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tenjin-san-market-at-kitano-tenmangu
+statements:
+  name: Tenjin-san
+  alias: [天神さん, 天神市, Tenjin-ichi, Tenjin-san market, Kitano Tenmangū flea market]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://kitanotenmangu.or.jp/event/}
+  held_at: {value: kitano-tenmangu, source: https://kitanotenmangu.or.jp/event/, note: "the shrine's monthly fair day (ご縁日): stalls line the approach all day (参道には終日露天商が所狭しと立ち並び)"}
+  season_rule: {value: "On the 25th of every month, the shrine's fair day; the busiest are Hatsu-Tenjin on 25 January and Shimai-Tenjin on 25 December, with about a thousand stalls", source: https://kitanotenmangu.or.jp/event/}
+  picture: {rule: "A photograph of the market's stalls on the approach to Kitano Tenmangū"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://kitanotenmangu.or.jp/event/
+  - https://en.wikipedia.org/wiki/Kitano_Tenmangū
+  - https://ja.wikipedia.org/wiki/北野天満宮
+notes: |
+  The monthly fair of Kitano Tenmangū on the 25th, the day of Sugawara no Michizane, who was born on 25 June and died
+  on 25 February (the shrine's page): plants, antiques, old clothes and food along the approach, and the precinct lit
+  from sunset. Hatsu-Tenjin in January, with about a thousand stalls and some 150,000 visitors, and Shimai-Tenjin in
+  December, with New Year's goods, are the largest. On 25 February the market falls on the Baikasai, the plum
+  festival (plum-blossom-at-kitano-tenmangu). No page read dates the market's beginning, so no gap is filed. Filed
+  under festivals and events only, as the Kōbō-san market is. No Wikidata item or article of its own was found.

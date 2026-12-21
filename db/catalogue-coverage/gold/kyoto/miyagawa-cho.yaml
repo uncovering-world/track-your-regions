@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q903868}
+statements:
+  name: Miyagawa-chō
+  alias: [Miyagawacho, Miyagawa-cho, 宮川町]
+  shape: area
+  location: {value: {lat: 34.999583, lon: 135.77125}, source: https://ja.wikipedia.org/wiki/宮川町}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Miyagawa-chō
+  picture: "宮川町 花街.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Miyagawa-chō
+  - https://ja.wikipedia.org/wiki/宮川町
+  - https://en.wikipedia.org/wiki/Hanamachi
+notes: |
+  One of Kyoto's five hanamachi, along Miyagawa-chō-dōri on the east bank of the Kamo River from Shijō to Gojō in
+  Higashiyama-ku, the blocks Miyagawa-suji 1-chōme to 8-chōme, of which 2-chōme to 6-chōme are the geisha
+  quarter (the Japanese page). It began in the time of Okuni's kabuki, with kabuki booths and teahouses on the
+  river bank, and was a licensed quarter until the Anti-Prostitution Law of 1958; buildings of that time remain.
+  Its geiko dance the Kyō Odori every spring; after Gion Kōbu it has the most maiko, more than twenty. Its
+  Kaburenjō reopened on 23 May 2025 after its rebuilding. Gion lies just north of it.
+  Written for the line seeing-geiko-and-maiko, which is held in the five quarters; it has no survey line of its
+  own. A district, so no stood.

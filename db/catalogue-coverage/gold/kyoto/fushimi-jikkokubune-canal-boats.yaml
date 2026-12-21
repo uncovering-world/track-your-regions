@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fushimi-jikkokubune-canal-boats
+ids: {wikidata: Q11381076}
+statements:
+  name: Fushimi Jikkokubune
+  alias: [Jikkoku-bune, 伏見十石舟, Jikkokubune, Fushimi sightseeing boat cruises]
+  shape: none
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  held_at: {value: fushimi-sake-district, source: https://ja.wikipedia.org/wiki/伏見十石舟, note: "the boats leave from the Benten bridge on the Horikawa canal behind the Gekkeikan Okura Sake Museum, run to the Misu lock museum and back"}
+  season: {value: "open:04/12~", source: https://ja.wikipedia.org/wiki/伏見十石舟, note: "no boats from late December through March, nor in late August, nor on Mondays save holidays; they leave about every 20 minutes from 10:00 to 16:20"}
+  access: restricted
+  website: https://kyoto-fushimi.or.jp/fune/
+  picture: "Kyoto Fushimi Horikawa01s4592.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - https://ja.wikipedia.org/wiki/伏見十石舟
+  - https://www.japan-guide.com/e/e3938.html
+unmodelled:
+  - fact: "The Jikkokubune and Sanjukkoku-bune carried sake, rice and travellers between Fushimi and Osaka from the Edo period until the end of the Meiji period, and the sightseeing boats were started again in 1998"
+    missing: "the year a route was first laid out; a route that is no building has no period of its own"
+notes: |
+  Sightseeing boats, with twenty seats, on the Horikawa canal of Fushimi's sake district, run by the NPO Fushimi
+  tourism association; the larger Sanjukkoku-bune (三十石船) runs on fewer days, by another route. In the Edo period such
+  boats carried Fushimi's sake and rice and travellers down to Osaka, until the end of the Meiji period; in 1998
+  the town-management company Fushimi Yume Kōbō, funded by Kyoto city and 55 bodies, Gekkeikan among them, began
+  them again as pleasure boats, and when it was dissolved in June 2012 the association took them over (the
+  Japanese page).
+  Japan-guide: flat-bottomed wooden boats once plied the rivers moving goods to and from the castle town, and now
+  carry cruise passengers. The survey line names the sake district as its venue. No English page.

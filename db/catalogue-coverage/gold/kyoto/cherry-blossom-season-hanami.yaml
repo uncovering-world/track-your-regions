@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cherry-blossom-season-hanami
+ids: {wikidata: Q210150}
+statements:
+  name: Cherry blossom season (hanami)
+  alias: [花見, Hanami, Cherry blossom viewing]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://www.japan-guide.com/e/e3951.html, note: "the line is the survey's for the cherry season in Kyoto; hanami itself is kept all over Japan"}
+  season: {value: "held:03-20/04-20~", source: https://www.japan-guide.com/e/e3951.html, note: "most of the city's spots are best in early April in an average year; Nijō Castle's many varieties bloom from late March to mid-April, and the weeping cherries of the Heian Shrine and Haradani-en in mid-April"}
+  season_rule: {value: "The blossom opens about the end of March and lasts no more than two weeks at a tree; its day moves each year with the weather and is forecast along the cherry blossom front", source: https://en.wikipedia.org/wiki/Hanami}
+  wikipedia_url: https://en.wikipedia.org/wiki/Hanami
+  picture: {rule: "A photograph of cherry trees in bloom at a Kyoto spot, such as the Philosopher's Path, Maruyama Park or Arashiyama"}
+kinds:
+  seasonal-phenomena: {}
+sources:
+  - https://www.japan-guide.com/e/e3951.html
+  - https://en.wikipedia.org/wiki/Hanami
+  - https://ja.wikipedia.org/wiki/花見
+unmodelled:
+  - fact: "Kyoto's cherry blossom is seen across the city, at the Philosopher's Path, Maruyama Park, Arashiyama, the Heian Shrine, Haradani-en, the Okazaki Canal, the Keage Incline, Daigo-ji, Nijō Castle, the Botanical Garden, Kiyomizu-dera, Ninna-ji, the Kamo River and Hirano Shrine among others; the guide's list is of its most popular spots, and no source gives a closed list"
+    missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+  - fact: "By the Nihon Kōki, Emperor Saga held a flower banquet at the Shinsen-en in Kyoto on the 12th day of the 2nd month of Kōnin 3 (812), held as the first recorded hanami; it became a regular court event from 831"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The viewing of the cherry blossom: parties under the trees with food and sake, and
+  evening illuminations at Nijō Castle and on the Okazaki Canal (the guide). The court's flower viewing moved from
+  the plum to the cherry in the Heian period, and the Higashiyama hills are thought to have become a place for it then
+  (the Japanese page). Kyoto's bloom has been recorded since 812, and its peak of 26 March 2021 was the earliest in
+  that record (the English page).
+  No venue is written: the season belongs to no one place, and the places a traveller goes to are an open set.
+  The item's picture is of Himeji Castle, outside the survey's circle, so the picture is a rule.

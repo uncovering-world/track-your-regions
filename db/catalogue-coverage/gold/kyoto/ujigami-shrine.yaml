@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 34.89209, lon: 135.81146}
   placed_in: Japan > Kyoto Prefecture > Uji
-  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the ninth component in the article's list, in Uji"}
+  part_of:
+    - {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the ninth component in the article's list, in Uji"}
+    - {value: day-trip-to-uji, role: member, source: https://www.japan-guide.com/e/e3975.html, note: "among Uji's top attractions; no guide read gives the trip an order"}
   access: open
   dedicated_to: [Q11619989, Q317997, Q313119]
   website: https://www.ujikamijinja.jp/

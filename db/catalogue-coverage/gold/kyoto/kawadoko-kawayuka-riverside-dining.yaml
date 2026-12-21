@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kawadoko-kawayuka-riverside-dining
+ids: {wikidata: Q11605361}
+statements:
+  name: Kawadoko and kawayuka riverside dining
+  alias: [Nōryō-yuka, Noryo-yuka, 納涼床, Kawadoko, 川床, Kawayuka, Kamogawa nōryō-yuka, 鴨川納涼床]
+  shape: none
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  held_at:
+    - {value: kamo-river, source: https://ja.wikipedia.org/wiki/納涼床, note: "the Kamogawa nōryō-yuka, over 90 restaurants' platforms on the west bank from Nijō to Gojō, in four stretches: Kami-Kiyamachi, Ponto-chō, Saisei-ishigaki and Shimo-Kiyamachi"}
+    - {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/納涼床, note: "the Kibune kawadoko, some twenty restaurants' platforms over the river on the way from Kibuneguchi station to Kifune Shrine"}
+    - {value: takao, source: https://ja.wikipedia.org/wiki/納涼床, note: "the Takao kawadoko, roofed platforms over the Kiyotaki River"}
+  season: {value: "held:05/09", source: https://ja.wikipedia.org/wiki/納涼床, note: "the Kamo River platforms stand from 1 May to 30 September, lunch served only in May and September; Kibune's from June to September (japan-guide); Takao's serve lunch from early May to the end of November and dinner from 1 June to about the end of September"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/納涼床
+  picture: "Noryo-yuka 2 at a Starbucks by MShades in Kyoto.jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - https://ja.wikipedia.org/wiki/納涼床
+  - https://www.japan-guide.com/e/e3921.html
+  - https://www.japan-guide.com/e/e3967.html
+unmodelled:
+  - fact: "The Takao kawadoko serves lunch until the end of November, two months after the Kamo River's platforms are taken down"
+    missing: "a venue that changes with the season; held_at is timed by dates, not by the months of each year"
+  - fact: "Dining platforms on the Kamo River became a yearly custom in the early 17th century, and until the end of the 18th century stood only between the two parades of the Gion festival"
+    missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+notes: |
+  Dining on raised wooden platforms over or beside a river in summer: yuka on the Kamo River, kawadoko in Kibune and
+  Takao, a summer sight of Kyoto and Osaka (the Japanese page). On the Kamo River the platforms of Ponto-chō and
+  Kiyamachi stand on the west bank from 1 May to 30 September, of kaiseki and Kyoto cooking but also Chinese,
+  Western, yakiniku and coffee shops; the seasons are named Satsuki no yuka (May), Hon-yuka (June to August) and Ato-suzumi
+  (September), and in June to August only dinner is served. Kyoto Prefecture's Kamo River ordinance defines them. By
+  Edo-period records the platforms became a yearly custom in the early 17th century, and until the end of the 18th
+  they stood only from the first to the second parade of the Gion festival; fixed platforms are known from the
+  early 19th century. In Kibune the platforms stand over the stream itself, covered (japan-guide); Takao, 3 to 5 °C
+  cooler than the city, has them roofed and higher, and its fireflies can be seen from mid-June to mid-July (the
+  Japanese page). Japan-guide: Ponto-chō's restaurants put up their kawayuka from May to September, and Kibune's
+  kaiseki on the river costs 3,000 to 20,000 yen. The season is the Kamo River's, the line's best-known venue;
+  Takao's longer one is filed (gaps.yaml). The picture is a platform on the Kamo River, of a Starbucks as its file
+  name says.

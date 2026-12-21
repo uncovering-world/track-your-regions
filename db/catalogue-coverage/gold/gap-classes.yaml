@@ -21,16 +21,18 @@
 - class: designation
   definition: >-
     A designation that is neither a membership of a kind nor a heritage listing, and when it was granted: a
-    protected designation of origin of a food or wine.
+    protected designation of origin of a food or wine, a regional collective trademark, or a state's or a
+    region's designation of a traditional craft.
 - class: extraterritorial
   definition: >-
     A jurisdiction granted on another state's territory, which is neither the region the place is placed in,
     a holding nor a claim.
 - class: belongs-elsewhere
   definition: >-
-    Ground a subject belongs to that placed_in cannot name: a quarter of a city, which is a place and not a
-    region, or a country or a wider region whose custom, dish or product a city's travellers expect, which
-    placing it in the city would claim as the city's.
+    Ground a subject belongs to that placed_in cannot name: a quarter of a city, a temple's neighbourhood or a
+    crop's fields, which are places and not regions, or the places that make or serve a dish; or a country or
+    a wider region whose custom, dish or product a city's travellers expect, which placing it in the city
+    would claim as the city's.
 - class: field-scope
   definition: >-
     A field one sort of subject holds that another sort needs: a work's making or its whole, which are a
@@ -48,11 +50,12 @@
     place's construction.
 - class: seasonal-relation
   definition: >-
-    A relation that changes with the months of each year, where a relation is timed by dates.
+    A relation that changes within each year, with its months or its days, where a relation is timed by dates.
 - class: one-of-many-places
   definition: >-
-    A subject kept in many places and celebrated in one, where the gold can name only one place for one
-    subject.
+    A subject kept, held or offered in many places, where the gold can name only one or a few of them: a
+    feast kept everywhere and celebrated in one place, or a practice such as zazen or a tea ceremony offered
+    at an open set of temples and tea houses, which held_at would have to state whole.
 - class: vocabulary
   definition: >-
     A free code where a closed vocabulary is needed, so one thing is written under several words.

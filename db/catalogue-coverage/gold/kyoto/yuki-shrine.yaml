@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q11577577, osm: way/319198861}
+statements:
+  name: Yuki Shrine
+  alias: [由岐神社, Yuki-jinja, Yuki Myōjin, 靫明神]
+  shape: point
+  location: {value: {lat: 35.116083, lon: 135.771417}, source: https://www.wikidata.org/wiki/Q11577577}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: kurama-dera, role: feature, source: https://ja.wikipedia.org/wiki/由岐神社, note: "the guardian shrine (鎮守社) of Kurama-dera, standing in its precinct on the approach: the shrine asks no fee, but the temple's entry fee (愛山料) is paid to reach it, and the cable car from inside the temple gate passes it by"}
+  construction:
+    - {until: "1607", source: https://ja.wikipedia.org/wiki/由岐神社, note: "the main hall and the worship hall rebuilt by Toyotomi Hideyori in Keichō 12; the worship hall, a split hall (割拝殿) in the Momoyama style, is an Important Cultural Property"}
+    - {until: "2023", source: https://ja.wikipedia.org/wiki/由岐神社, note: "the main hall rebuilt (改築) in Reiwa 5"}
+  access: {value: open, source: https://ja.wikipedia.org/wiki/由岐神社, note: "no fee of its own; Kurama-dera's entry fee applies"}
+  website: http://www.yukijinjya.jp/
+  wikipedia_url: https://ja.wikipedia.org/wiki/由岐神社
+  picture: "Yuki-jinja 20100605.jpg"
+  address: 1073 Kurama Honmachi, Sakyō-ku, Kyoto
+  stood: {from: "0940", source: https://ja.wikipedia.org/wiki/由岐神社, note: "the deity, once enshrined in the imperial palace, was moved to Mount Kurama on the 9th day of the 9th month of Tengyō 3 (940) by order of Emperor Suzaku, which the page calls the shrine's beginning; a day of the old calendar, so only the year is written"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://ja.wikipedia.org/wiki/由岐神社
+  - https://ja.wikipedia.org/wiki/鞍馬の火祭
+  - https://www.wikidata.org/wiki/Q11577577
+notes: |
+  The shrine of Ōnamuchi and Sukunahikona, called together the Yuki Daimyōjin, on the approach up Mount Kurama, set
+  here in 940 to guard the north of the capital; the Kurama Fire Festival (kurama-fire-festival) is its annual
+  festival of 22 October. Its sacred cedar, about 800 years old and some 53 m high, is a Kyoto City Natural
+  Monument. Its pair of stone guardian lions, an Important Cultural Property, is deposited with the Kyoto National
+  Museum. Not on the survey: written as the venue of the fire festival.
+  The English article "Yuki Shrine" redirects to the Yūki Shrine of Tsu, another shrine; no English article covers
+  this one.

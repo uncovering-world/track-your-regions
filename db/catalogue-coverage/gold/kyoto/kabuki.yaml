@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kabuki
+ids: {wikidata: Q199701}
+statements:
+  name: Kabuki
+  alias: [歌舞伎, Kabuki at Minami-za]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/南座, note: "the survey line is kabuki as a traveller sees it in Kyoto, at its one kabuki theatre"}
+  held_at: {value: minami-za, source: https://ja.wikipedia.org/wiki/南座, note: "Kyoto's kabuki theatre, the one of the Shijō-gawara theatres that remains, which plays kabuki above all"}
+  season_rule: {value: "The Kaomise, the year's great kabuki performance, runs from the last day of November to the end of December", source: https://ja.wikipedia.org/wiki/南座, note: "毎年11月末日から12月末まで行われる吉例顔見世興行; the theatre also stages plays, concerts and the geiko's dances, so kabuki is not on every month"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Kabuki
+  picture: {rule: "A photograph of a kabuki performance, or of Minami-za's front hung with the maneki boards of the Kaomise", note: "Wikidata's picture is a print of an Edo theatre of the 1790s"}
+kinds:
+  shows-and-performances: {}
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kabuki
+  - https://ja.wikipedia.org/wiki/歌舞伎
+  - https://ja.wikipedia.org/wiki/南座
+unmodelled:
+  - fact: "Kabuki began in Kyoto in 1603, when Izumo no Okuni's troupe danced the kabuki odori on a stage in the dry bed of the Kamo River"
+    missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+notes: |
+  The survey line names the art, whose Wikidata item it carries, and Minami-za as its venue: the file is kabuki
+  as a traveller sees it in Kyoto. Kabuki grew from the kabuki odori that Izumo no Okuni began in Kyoto; the
+  first record of the name is of a performance at the retired empress's palace on the 6th day of the 5th month
+  of Keichō 8 (1603) (the Japanese page), and the English page puts her stage in the dry bed of the Kamo River.
+  After women were banned from the stage in 1629 it became the all-male theatre of today. Kyoto's theatres stood
+  at Shijō-gawara; Minami-za, a file of this block written for this line, is the one left.

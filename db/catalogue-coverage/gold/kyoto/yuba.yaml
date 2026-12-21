@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yuba
+ids: {wikidata: Q2141977}
+statements:
+  name: Yuba
+  alias: [Tofu skin, 湯葉, ゆば]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/ゆば, note: "the page names Kyoto, with Nara, Nikkō and Minobu, as the known homes of yuba, its makers including Yubahan of 1716 and Yubakichi of 1790"}
+  part_of: {value: shojin-ryori, role: member, source: https://ja.wikipedia.org/wiki/ゆば, note: "the page: an ingredient shōjin ryōri cannot do without; the page on shōjin ryōri lists yuba among its foods"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Tofu_skin
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/ゆば
+  - https://en.wikipedia.org/wiki/Tofu_skin
+  - https://ja.wikipedia.org/wiki/精進料理
+notes: |
+  The film lifted from heated soy milk, eaten fresh like sashimi, in soups, or dried. Brought by Zen monks with
+  shōjin ryōri, most likely in the Kamakura period; the Japanese page rejects the tale that Saichō brought it.
+  Kyoto's yuba is lifted at its edge in one sheet and is thinner than Nikkō's, folded in two (the Japanese page).
+  The English page's first Japanese record is of 1587, in the tea diary of the Matsuya family. Yuba is also made in
+  Nara, Nikkō and Minobu, and the item is tofu skin of China and Japan alike; the survey line is Kyoto's. No picture:
+  the item's P18 shows dried Indonesian tofu skin, not the yuba a traveller in Kyoto is served.

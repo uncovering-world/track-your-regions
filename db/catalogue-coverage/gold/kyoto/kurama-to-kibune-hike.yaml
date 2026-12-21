@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kurama-to-kibune-hike
+statements:
+  name: Kurama to Kibune hike
+  alias: [Kinone-michi, Kurama-Kibune hike]
+  shape: line
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: kurama-and-kibune, source: https://www.japan-guide.com/e/e3933.html, note: "the trail runs over Mount Kurama from Kurama-dera to Kibune in the next valley"}
+  access: {value: restricted, source: https://www.japan-guide.com/e/e3967.html, note: "the trail crosses Kurama-dera's grounds, whose admission fee of 500 yen is paid at the trailhead on the Kibune side"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://www.japan-guide.com/e/e3933.html
+  - https://www.japan-guide.com/e/e3967.html
+notes: |
+  A mountain walk between the two villages north of Kyoto. Behind Kurama-dera's main hall the trail goes on
+  through the forest past other temple buildings to Kibune, about an hour, steep at times (japan-guide, Kurama);
+  from the Kibune side it is about an hour up to the temple's main buildings and some 30 minutes more down to
+  Kurama town (japan-guide, Kibune). Its stops, Kurama-dera first and Kifune Shrine second in the survey line's
+  direction, state their membership from their side. The walk is often joined with the kawadoko dining of Kibune
+  in summer. No Wikidata item and no Wikipedia page; the survey's alias Kinone-michi is on no page read.

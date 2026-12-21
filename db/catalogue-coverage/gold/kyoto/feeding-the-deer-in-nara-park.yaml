@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feeding-the-deer-in-nara-park
+statements:
+  name: Feeding the deer in Nara Park
+  alias: [Nara deer, 奈良の鹿, Shika senbei, 鹿せんべい, Deer crackers]
+  shape: none
+  placed_in: Japan > Nara Prefecture > Nara
+  held_at: {value: nara-park, source: https://www.japan-guide.com/e/e4103.html, note: "deer crackers are for sale around the park, home to hundreds of freely roaming deer"}
+  access: open
+  picture: {rule: "A photograph of a visitor feeding a deer cracker to one of Nara Park's deer", note: "the line has no Wikidata item"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - https://www.japan-guide.com/e/e4103.html
+  - https://ja.wikipedia.org/wiki/鹿せんべい
+  - https://ja.wikipedia.org/wiki/奈良の鹿
+  - https://en.wikipedia.org/wiki/Nara_Park
+unmodelled:
+  - fact: "Shika senbei, the crackers fed to Nara's deer, were already sold in the 1670s, and the Yamato meisho zue of 1791 shows the guests of a Kasuga tea house feeding the deer"
+    missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+notes: |
+  Nara's deer, about 1,300 sika deer in Nara Park in July 2024 (the Japanese page on the deer), are wild animals that
+  nobody owns, a national Natural Monument since 18 September 1957, revered as messengers of the god of Kasuga
+  Taisha, who came riding a white deer. Visitors buy shika senbei, crackers of rice bran and flour, at stalls in
+  the park; the name is a trademark of the Nara Deer Preservation Foundation, whose certificate paper has bound the
+  official crackers since July 1913, and a bundle has cost 200 yen since October 2019 (the Japanese page on the
+  crackers). Some deer bow to ask to be fed and can be aggressive if teased (japan-guide); the crackers are a snack,
+  the deer's food being grass. No Wikidata item for the activity; the deer themselves are another subject.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hozugawa-river-boat-ride
+statements:
+  name: Hozugawa river boat ride
+  alias: [Hozugawa Kudari, 保津川下り, Hozugawa River Cruise]
+  shape: line
+  placed_in:
+    - {value: Japan > Kyoto Prefecture > Kameoka, source: https://www.japan-guide.com/e/e3966.html, note: "the boats leave from a pier ten minutes' walk from JR Kameoka station"}
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: https://www.japan-guide.com/e/e3966.html, note: "they land in Arashiyama, a few hundred metres upstream of the Togetsukyō bridge"}
+  length_km: {value: 16, source: https://ja.wikipedia.org/wiki/保津峡, note: "about 16 km, taken in about two hours"}
+  closure: {from: "2023-03-28", until: "2023-07-17", source: https://ja.wikipedia.org/wiki/保津峡, note: "a boat capsized in the Takaiwa rapids on 28 March 2023 and two boatmen died; the boats ran again on 17 July 2023, after an inspection by the transport ministry"}
+  season: {value: "closed:12-29/01-04", source: https://www.japan-guide.com/e/e3966.html, note: "the boats run all year, heated in winter, save 29 December to 4 January, a few maintenance days, and days of bad weather or of water too high or too low"}
+  access: restricted
+  website: https://www.hozugawakudari.jp/
+kinds:
+  tours-and-cruises: {}
+sources:
+  - https://www.japan-guide.com/e/e3966.html
+  - https://ja.wikipedia.org/wiki/保津峡
+  - https://en.wikipedia.org/wiki/Hozu_River
+unmodelled:
+  - fact: "Sightseeing boats have run down the Hozu River from Kameoka to Arashiyama since 1885"
+    missing: "the year a route was first laid out; a route that is no building has no period of its own"
+notes: |
+  A ride of about two hours down the Hozu Gorge from Kameoka to Arashiyama in flat-bottomed wooden boats steered by
+  boatmen with oars and bamboo poles (japan-guide), run by the Hozugawa boat association (保津川遊船企業組合) since
+  Hankyū gave it up (the Japanese page). The river was cleared for boats in five months from the third month of
+  1606 (Keichō 11) by the Kyoto merchant Suminokura Ryōi, and carried Tanba's goods to the capital; tourist boats
+  began in 1885, at first from Yamamoto-hama near today's Torokko Kameoka station, and the pier moved 30 m
+  downstream on 1 February 2011 (the Japanese page). Busiest from mid-November to early December, for the autumn
+  leaves; 6,000 yen (japan-guide). No Wikidata item: the gorge, Q10887680, is another thing than the ride. The
+  Hozu River has no file, so no section is stated, and the line is not drawn. Often joined with the Sagano Scenic
+  Railway, sagano-scenic-railway-torokko-train.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yatsuhashi-and-kyoto-wagashi
+ids: {wikidata: Q1187912}
+statements:
+  name: Yatsuhashi
+  alias: [八ツ橋, 八橋, Nama yatsuhashi, 生八ツ橋]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/八ツ橋, note: "the page: one of the representative wagashi of Kyoto"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Yatsuhashi
+  picture: "Yatsuhashi 001.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/八ツ橋
+  - https://en.wikipedia.org/wiki/Yatsuhashi
+  - https://ja.wikipedia.org/wiki/京菓子
+unmodelled:
+  - fact: "Yatsuhashi's beginning is unclear; many sources give 1689 (Genroku 2), when it was said to be first sold in the woods of Shōgoin, a date the Japanese page calls unproven, and nama yatsuhashi was devised in the 1960s"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A thin, curved cracker of rice flour, sugar and cinnamon, shaped like a koto or a bridge, and its unbaked form,
+  nama yatsuhashi, often folded round red-bean paste; Kyoto's best-selling souvenir sweet (a city survey of 2006
+  put the two at 45.6% of the sweets bought). Its name is told either of the koto master Yatsuhashi Kengyō or of
+  the eight-plank bridge of the Tales of Ise. It was sold at Kyoto Station from the railway's coming, and became
+  known nationally with the enthronement of 1915; the makers have gone to court over who is oldest (the Japanese
+  page). The English page says it was created in 1689 or in 1805; the Japanese page, with its dated history, gives
+  1805 as the founding of the maker Izutsu Yatsuhashi Honpo, not of the sweet, and is followed.
+  The survey line joins yatsuhashi with Kyoto's wagashi; its item is yatsuhashi, and the file stands for it. The
+  Kyoto confectionery it belongs to, Kyōgashi or jōgashi, the sweets of the court and of the tea ceremony, has no
+  survey line of its own (the Japanese page on Kyōgashi).

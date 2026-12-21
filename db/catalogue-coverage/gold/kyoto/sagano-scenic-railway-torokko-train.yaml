@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sagano-scenic-railway-torokko-train
+ids: {wikidata: Q7399001, osm: relation/6092992}
+statements:
+  name: Sagano Scenic Railway
+  alias: [Sagano Scenic Line, Sagano Romantic Train, Torokko train, 嵯峨野観光鉄道, 嵯峨野観光線, 嵯峨野トロッコ列車]
+  shape: line
+  placed_in:
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "from Torokko Saga station in Ukyō-ku"}
+    - {value: Japan > Kyoto Prefecture > Kameoka, source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "to Torokko Kameoka station in Kameoka"}
+  length_km: {value: 7.3, source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線}
+  stood: {from: "1899-08-15", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "the old line between Saga and Sonobe opened by the Kyoto Railway, the track the scenic railway runs on along the Hozu River"}
+  use:
+    - {value: San'in Main Line, from: "1899-08-15", until: "1989-03-05", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "opened by the Kyoto Railway, nationalised on 1 August 1907 and made part of the San'in Main Line in 1912; its trains stopped on 5 March 1989, when the line between Saga and Umahori moved to a new double-tracked route"}
+    - {value: scenic railway, from: "1991-04-27", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "reopened between Torokko Saga and Torokko Kameoka by the Sagano Scenic Railway company, set up on 14 November 1990 as a wholly owned subsidiary of JR West; the Japanese page calls it Japan's first tourist railway"}
+  closure: {from: "2020-04-08", until: "2020-06-12", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "all trains stopped during the state of emergency for COVID-19"}
+  season: {value: "open:03-01/12-29", source: https://www.japan-guide.com/e/e3965.html, note: "closed from 30 December to the end of February, and on most Wednesdays outside the busy seasons; the Japanese page: no trains on Wednesdays save holidays and the busy seasons, nor in winter"}
+  access: restricted
+  website: https://sagano-kanko.co.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Sagano_Scenic_Railway
+  picture: "Sagano scenic railway hotsukyo.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - https://en.wikipedia.org/wiki/Sagano_Scenic_Railway
+  - https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線
+  - https://www.japan-guide.com/e/e3965.html
+notes: |
+  A tourist line of 7.3 km with four stations, from Torokko Saga in Arashiyama up the Hozu Gorge to Torokko Kameoka,
+  on the old track of the San'in Main Line, which a faster, straighter route replaced in 1989 (japan-guide); its
+  trains have wooden benches, in carriages made from open freight wagons and drawn by a diesel locomotive (the
+  Japanese page). The line is the survey line's subject; access is restricted to ticket holders, 880 yen one way
+  (japan-guide). Its tunnels and bridges were chosen as civil engineering heritage by the Japan Society of Civil
+  Engineers in 2019, and 18 of its structures became Registered Tangible Cultural Properties on 10 February 2026
+  (the Japanese page). Its carriages are to be replaced by new ones from 2027. The rides are often joined with a
+  boat down the Hozu River, the line hozugawa-river-boat-ride. Wikidata names the OpenStreetMap relation.

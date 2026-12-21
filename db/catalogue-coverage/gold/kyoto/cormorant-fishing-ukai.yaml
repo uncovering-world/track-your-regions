@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cormorant-fishing-ukai
+ids: {wikidata: Q1784476}
+statements:
+  name: Cormorant fishing
+  alias: [Ukai, 鵜飼, 鵜飼い]
+  shape: none
+  placed_in:
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/鵜飼い, note: "kept on the Ōi River in Kyoto city"}
+    - {value: Japan > Kyoto Prefecture > Uji, source: https://ja.wikipedia.org/wiki/鵜飼い, note: "kept on the Uji River in Uji"}
+  held_at:
+    - {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "on the Hozu River in Arashiyama, watched from sightseeing boats that leave from a pier near the Togetsukyō bridge; the Japanese page names the river there the Ōi"}
+    - {value: uji-river, source: https://www.japan-guide.com/e/e3980.html, note: "on the Uji River at dusk, from the boats that cruise it by day"}
+  season: {value: "held:07/09", source: https://www.japan-guide.com/e/e3912.html, note: "in Arashiyama from 1 July to 23 September, save 16 August; on the Uji River from July to September, save Wednesdays (japan-guide, e3980)"}
+  access: restricted
+  wikipedia_url: https://en.wikipedia.org/wiki/Cormorant_fishing
+  picture: {rule: "A photograph of a cormorant fishing boat at night on the river, its fire basket lit and the birds on their leashes", note: "Wikidata's picture is a print in the Rijksmuseum"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Cormorant_fishing
+  - https://ja.wikipedia.org/wiki/鵜飼い
+  - https://www.japan-guide.com/e/e3912.html
+  - https://www.japan-guide.com/e/e3980.html
+notes: |
+  The traditional way of catching ayu and other fish with trained cormorants, kept in China and Japan (the Japanese
+  page). Both pages list Kyoto's two rivers among the dozen in Japan where it is kept: the Uji River in Uji and the
+  Ōi River in Kyoto. Japan-guide: in Arashiyama the boats go out daily at 19:00 and 20:00 from 1 July to 15 August
+  and at 18:30 and 19:30 from 17 August to 23 September, 3,000 yen for an hour; on the Uji River they leave at
+  19:00 (18:30 in September), 2,700 yen, tickets at the pier only. On the Uji River the cormorants are sea
+  cormorants raised from the egg, in a plan to revive fishing with unleashed birds (the Japanese page). The
+  traveller watches from a boat beside the fishing boat. The Ōi River, the Hozu River's lower course, has no file,
+  so the Arashiyama fishing is held at Arashiyama.

@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 34.68321, lon: 135.8313}
   placed_in: Japan > Nara Prefecture > Nara
-  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the second component in the article's list"}
+  part_of:
+    - {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the second component in the article's list"}
+    - {value: day-trip-to-nara, role: member, ordinal: 1, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the first stop of the full-day walk: the Central and Eastern Golden Halls and the National Treasure Museum"}
   within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\"; the temple's former precinct was made part of the park in 1880 (the Japanese page)"}
   access: {value: open, source: https://www.japan-guide.com/e/e4101.html, note: "the grounds are free and open 24 hours; the Central and Eastern Golden Halls and the National Treasure Museum are ticketed"}
   dedicated_to: [Q9441]

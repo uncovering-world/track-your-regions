@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 35.11806, lon: 135.77074}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: kurama-to-kibune-hike, role: member, ordinal: 1, source: https://www.japan-guide.com/e/e3933.html, note: "behind the main hall the trail goes on through the forest to Kibune, the first stop in the survey line's direction"}
   within: {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "its address is Kurama Honmachi 1074, on Mount Kurama above the village"}
   access: open
   website: https://www.kuramadera.or.jp/

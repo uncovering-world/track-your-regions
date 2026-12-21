@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: autumn-geiko-dances-onshukai-kotobukikai-mizuekai
+statements:
+  name: Autumn dances of the geiko and maiko
+  alias: [Aki no Odori, Onshūkai, 温習会, Mizue-kai, みずゑ会, Suimei-kai, Kotobuki-kai, 寿会, Gion Odori, 祇園をどり]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/}
+  held_at:
+    - {value: gion-kobu-kaburenjo, source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/, note: "the Onshū-kai of Gion Kōbu, in its Kaburenjo theatre"}
+    - {value: miyagawa-cho, source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/, note: "the Mizue-kai of Miyagawa-chō, in the quarter's Kaburenjo theatre \"Mitsuwaza\", which has no file"}
+    - {value: pontocho, source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/, note: "the Suimei-kai of Pontochō, in the Pontochō Kaburenjo by the Kamo River, which has no file"}
+    - {value: kamishichiken, source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/, note: "the Kotobuki-kai of Kamishichiken, in the Kamishichiken Kaburenjo, normally closed to the public, which has no file"}
+    - {value: gion, source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/, note: "the Gion Odori of Gion Higashi, in the Gion Kaikan theatre, which has no file; Gion Higashi lies in Gion"}
+  season: {value: "held:10-01/11-18~", source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/, note: "the 2026 season, from the Onshū-kai on 1 October to the end of the Kotobuki-kai on 18 November"}
+  occurrence: {from: "2026-10-01", until: "2026-11-18", source: https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/, note: "Onshū-kai 1-6 October, Mizue-kai 8-11 October, Suimei-kai 15-20 October, Gion Odori 1-10 November, Kotobuki-kai 12-18 November"}
+  picture: {rule: "A photograph of geiko or maiko on stage at one of the autumn dances"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://kyoto.travel/en/travel-inspiration/maiko-autumn-dance/
+  - https://ja.wikipedia.org/wiki/祇園甲部
+  - https://ja.wikipedia.org/wiki/上七軒
+  - https://ja.wikipedia.org/wiki/宮川町
+unmodelled:
+  - fact: "Each geisha quarter holds its autumn dance in its own theatre on its own days: Gion Kōbu's Onshū-kai in early October, Miyagawa-chō's Mizue-kai and Pontochō's Suimei-kai in October, Gion Higashi's Gion Odori in early November and Kamishichiken's Kotobuki-kai in mid-November"
+    missing: "a venue that changes with the days of each year's season; held_at is timed by dates, not by the days of each year"
+notes: |
+  The autumn programmes of Kyoto's five geisha quarters (kagai), which the city's tourism site lists together as the
+  autumn dances: the Onshū-kai of Gion Kōbu, at first a review of the geiko's and maiko's training before their
+  teachers and patrons; the Mizue-kai of Miyagawa-chō, on classical pieces, ending with the Miyagawa Kouta; the
+  Suimei-kai of Pontochō, named for the clear water of the Kamo River beside its theatre; the Gion Odori of Gion
+  Higashi, the only one of the five quarters' main dances held in autumn; and the Kotobuki-kai of Kamishichiken.
+  The survey's line names three of them; the city's site, whose page gives the season, lists all five, and a
+  traveller looking for the autumn dances would go to any, so the file holds the five.
+  The Mizue-kai, halted while the quarter's theatre was rebuilt, was revived in 2006 after 31 years (the Japanese page
+  of Miyagawa-chō).
+  The 2026 dates are from the city's site; no page read dates when the dances began.

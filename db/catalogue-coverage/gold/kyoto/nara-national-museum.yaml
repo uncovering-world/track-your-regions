@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 34.6837, lon: 135.8364}
   placed_in: {value: Japan > Nara Prefecture > Nara, source: judgement, note: "the city of Nara; the path's levels are the annotator's reading of the region tree"}
+  part_of: {value: day-trip-to-nara, role: member, ordinal: 2, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the second stop of the full-day walk"}
   within: {value: nara-park, source: https://ja.wikipedia.org/wiki/奈良公園, note: "the page lists the museum among the park's main facilities and counts it in the park of about 660 ha a visitor knows; its ground lies outside the 502 ha of the prefectural urban park and outside the scenic-beauty designation, as Tōdai-ji's and Kasuga Taisha's precincts do"}
   construction:
     - {from: "1892", until: "1894", source: https://ja.wikipedia.org/wiki/奈良国立博物館, note: "the original building by Katayama Tōkuma, in the French Renaissance style, today's Nara Buddhist Sculpture Hall"}

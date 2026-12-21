@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: southern-higashiyama-walk-kiyomizu-dera-to-yasaka-shrine-and-on-to-ginkaku-ji
+statements:
+  name: Higashiyama walk
+  alias: [Southern Higashiyama walk]
+  shape: line
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://www.japan-guide.com/e/e3950_eastern_kyoto_full.html
+  - https://www.japan-guide.com/e/e3950_higashiyama_half.html
+notes: |
+  The walk along the foot of Kyoto's eastern mountains that the survey line names by three stops: Kiyomizu-dera,
+  Yasaka Shrine and Ginkaku-ji, which state their membership and order from their side. Japan-guide's full-day walk
+  through eastern Kyoto, about eight hours at an average pace, runs it the other way: Ginkaku-ji, the Philosopher's
+  Path, Nanzen-ji, the Keage Incline, Heian Shrine, Yasaka Shrine, Kōdai-ji, the streets of the Higashiyama district
+  past Ninenzaka and Sannenzaka, and Kiyomizu-dera; its half-day walk starts at Kiyomizu-dera and goes down
+  Sannenzaka through the Higashiyama district to Kōdai-ji, Kennin-ji and Gion. Chion-in and Shōren-in lie on the way
+  between Heian Shrine and Maruyama Park. The sights between the named stops are not stated as members, since the
+  survey line names three; the line is not drawn. No Wikidata item.

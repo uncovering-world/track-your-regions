@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moon-viewing-at-daikaku-ji
+statements:
+  name: Kangetsu no Yūbe at Daikaku-ji
+  alias: [観月の夕べ, Kangetsu no Yube, Moon viewing at Daikaku-ji]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/大覚寺}
+  held_at: {value: daikaku-ji, source: https://ja.wikipedia.org/wiki/大覚寺, note: "on the temple's Ōsawa Pond, a part with no file, where boats are floated each year at the harvest moon (大沢池に舟を浮かべて)"}
+  season: {value: "held:09-10/10-10~", source: https://ja.wikipedia.org/wiki/大覚寺, note: "about the mid-autumn full moon, the 15th night of the 8th month of the old calendar, which falls in September or early October; the temple gives 25 to 27 September for the latest evenings"}
+  season_rule: {value: "Three evenings about the harvest moon, the 15th night of the 8th month of the old calendar, with boats on the Ōsawa Pond; the full-moon service and the boats may be called off in bad weather", source: https://www.daikakuji.or.jp/}
+  occurrence: {from: "2026-09-25", until: "2026-09-27", source: https://www.daikakuji.or.jp/, note: "the temple's notice of the evenings of 25 to 27 September, held as planned on Sunday the 27th; 27 September falls on a Sunday in 2026"}
+  picture: {rule: "A photograph of the boats on the Ōsawa Pond under the moon at the Kangetsu no Yūbe"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://ja.wikipedia.org/wiki/大覚寺
+  - https://en.wikipedia.org/wiki/Daikaku-ji
+  - https://www.daikakuji.or.jp/
+notes: |
+  Daikaku-ji's moon-viewing evenings on the Ōsawa Pond, which Emperor Saga is said to have had dug on the model of
+  China's Dongting Lake and which was made for watching the moon rise from boats (the English page): over three
+  evenings about the harvest moon, boats with a dragon's and a waterbird's head (龍頭鷁首舟) carry visitors on the pond,
+  tea is served at the Godai-dō's moon-viewing seats and a full-moon service (満月法会) is held. The English page calls
+  it a moon-viewing party with costumed dancers and musicians and dragon boats in the Heian style. In the pandemic
+  years it was held on a smaller scale, and one year called off under a state of emergency (the temple's notices). No
+  page read dates its beginning, and no Wikidata item of its own was found.

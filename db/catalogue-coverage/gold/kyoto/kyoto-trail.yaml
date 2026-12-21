@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-trail
+ids: {wikidata: Q97181380}
+statements:
+  name: Kyoto Trail
+  alias: [Kyoto Isshu Trail, 京都一周トレイル]
+  shape: line
+  placed_in:
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/京都一周トレイル, note: "from Fushimi-Momoyama station in Fushimi-ku round the hills of the basin to Kami-Katsura station in Nishikyō-ku, with the Keihoku course in Kyoto city's Keihoku area"}
+    - {value: Japan > Shiga Prefecture > Otsu, source: judgement, note: "the Kitayama east course runs from the Cable Hiei station past the Shaka-dō of Enryaku-ji's Saitō precinct, which lies in Ōtsu (enryaku-ji's file), over Yokotakayama and Mizuiyama to the Ōgi pass"}
+  length_km: {value: 83.3, source: https://ja.wikipedia.org/wiki/京都一周トレイル, note: "the round from Fushimi-Momoyama to Kami-Katsura; the Keihoku course adds 41.6 km"}
+  access: open
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京都一周トレイル
+unmodelled:
+  - fact: "The Kyoto Trail was laid out in stages from the Higashiyama course, opened in May 1993, to the Nishiyama course, opened in March 2005; the Keihoku course was added in 2010 and the Fushimi-Fukakusa route on 15 November 2014"
+    missing: "the year a route was first laid out; a route that is no building has no period of its own"
+notes: |
+  A waymarked hiking course of 83.3 km round the hills that enclose the Kyoto basin, the Higashiyama, Kitayama and
+  Nishiyama, from Fushimi-Momoyama station to Kami-Katsura station (the Japanese page). Its courses: the
+  Fushimi-Fukakusa route, 9.5 km from Fushimi-Momoyama to the inner shrine of Fushimi Inari-taisha (2014); the
+  Higashiyama course, 24.6 km from Fushimi Inari past Sennyū-ji, Kiyomizu-yama, Shōgunzuka, Daimonji-yama and
+  Ginkaku-ji to the Cable Hiei station (1993); the Kitayama east course, 17.9 km past Enryaku-ji's Shaka-dō to Ōhara
+  and Kurama (1994); the Kitayama west course, 19.3 km from Kurama by Ninose to Takao (1995); and the Nishiyama
+  course, 12.3 km from Takao and Kiyotaki (2005); with the Keihoku course of 41.6 km (2010). Numbered signposts mark
+  the way. The sights it passes are not its stops, so no member is stated; the line is not drawn. The survey found
+  no item; Wikidata has one, named in the Japanese only. No English page.

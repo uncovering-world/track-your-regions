@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-inari-summit-loop
+statements:
+  name: Mount Inari summit loop
+  alias: [Oyama-meguri, お山めぐり, Mount Inari hike, 稲荷山]
+  shape: line
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: fushimi-inari-taisha, role: feature, source: https://www.japan-guide.com/e/e3915.html, note: "the torii-covered trails behind the shrine's main buildings lead into the forest of the sacred Mount Inari, 233 m, which belongs to the shrine grounds; the Japanese page: the shrine holds the whole mountain as its sacred precinct"}
+  access: {value: open, source: https://www.japan-guide.com/e/e3915.html, note: "always open, free"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://www.japan-guide.com/e/e3915.html
+  - https://ja.wikipedia.org/wiki/伏見稲荷大社
+notes: |
+  The pilgrims' circuit of Mount Inari behind Fushimi Inari-taisha. From the back of the main grounds the trail
+  begins with the two dense rows of the Senbon Torii; after a 30 to 45 minute climb it reaches the Yotsutsuji
+  crossing, halfway up, with views over Kyoto, where it splits into a loop to the summit; the walk to the top and
+  back takes two to three hours, and many turn back at Yotsutsuji (japan-guide). The Japanese page: the mountain,
+  the southernmost of the Higashiyama's thirty-six peaks, has three summits, Ichi-no-mine, Ni-no-mine and
+  San-no-mine, each once a round burial mound; along the paths that circle them stand the otsuka, the small stone
+  shrines carved with gods' names that worshippers dedicate, ten thousand or more, and some ten thousand torii
+  donated by the faithful stand on the mountain. The survey line found no Wikidata item: the Mount Inari it met lies
+  175 km away.
