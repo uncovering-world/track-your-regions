@@ -170,7 +170,10 @@ only on a named use, `place_periods_use_class_of_use` and `record_periods_use_cl
 Hagia Sophia's mosque of 1453 to 1931 `mosque` and `Q32815`. A use a curator adds names no
 class. A span not in worship is no use but a condition (`secular`), and a use that says
 `not-in-worship` is refused (`place_periods_worship_no_use`, `record_periods_worship_no_use`,
-#3254); migration 340 moved the ones a curator had written into `secular` periods. The row names the source its view was taken from
+#3254); migration 340 moved the ones a curator had written into `secular` periods. A source's view
+of a span not in worship carries the label of what it was read from (`record_periods.class_label`,
+`record_periods_class_label_of_secular`), for the curator it is asked of; the place's period names
+none. The row names the source its view was taken from
 (`source_id`, Curators with `decided_by` for a curator's).
 
 Beside its ends a period keeps the outer days it may cover: `from_first`, the first day its start
@@ -739,6 +742,23 @@ its start and a day ahead are refused (400), and so is a use already held with t
   cannot hold is neither set nor asked. On the development subset of 2026-12-20, 13 of 8,457
   places of worship have a span set, 9 of them in force today, and 11 a span asked, 8 in force
   today.
+- Where no span is read, an undated sign among the classes that hold today is asked, never set
+  (`places/secularSignals.ts`, ADR-0274 decision 3): one period on the record's view, open and with
+  no start, so readers see no mark until a curator answers. The classes are asked of their trees
+  alone (`fetchRootsOfClasses`). A sign is a class under *former entity* and under *church
+  building*, *mosque* or *synagogue* of the place's own faith, under neither *ruins* nor *destroyed
+  building or structure* (Sainte-Chapelle, a *secularized church*); or a museum class beside no
+  class of worship, typed or not, as the kind reads it (the Museo de Bellas Artes de Sevilla). A
+  former class of another faith says a conversion (Hagia Sophia's *former church*), and a museum
+  beside a class of worship holds services as often as not (Florence Cathedral, the California
+  missions). An item that dates a use of worship holding today gives no sign: the Selimiye Mosque
+  in Nicosia, a mosque since 1570; nor does a ruin, whether one of its classes or another layer
+  says so. The asked period carries the English label of the class it was
+  read from, and each span the label of its use (`classLabel`, `record_periods.class_label`, the
+  record's alone), for the curator's table. A label read anew changes no question. On the
+  development catalogue of 2026-12-21, 25 of 8,456 offered places of worship are asked a former
+  class and 9 a museum class, beside the 11 spans asked; none of Rome's 50 gold places of worship
+  is asked, and none of its six not in worship is found.
 - Start and end times (`P580`, `P582`) are read only on an item that states none of the four
   above (Mohenjo-daro's end about 1700 BC); otherwise they time something else, such as the
   Dohány Street Synagogue's building.
@@ -1046,8 +1066,17 @@ states, as the curator's, beside the place's other ruins, or leaves it out as `r
 the place's dates do not take it: the Colossus of Rhodes, *It stands, in ruins since 226 BC*. A
 source's ruins a run held back (the gate below) are asked as the two lists side by side, a ruin a
 row *In ruins* of its own, and a yes writes them as the place's, decided by the curator
-(`writeConditions`); a source's spans not in worship are asked the same way, a row *Not in
-worship* each (#3254). The curator picks one of the answers, its day and how it ended where a
+(`writeConditions`). A source's span not in worship that is open today, where readers see none,
+asks *Is Sainte-Chapelle in worship?* (#3254, `heldShape` `worship`), with what was read in a table of its own (`WorshipReadTable`):
+*Class · secularized church* and *Since · not stated* for an undated sign, *Used as · hospital
+since 1154* for a span a use states, each linked to the item read. Its answers come yes first,
+since readers see no mark until the answer: *Yes, services are held* is the no, which refuses the
+view so the same reading is not asked again; *No, not in worship…* is the yes, which asks since when. Another day or *Not known* is sent as `from`;
+the source's day sends none, so the source's statement stays, and a start it states by its century
+or decade is offered in its own words. *Not sure* opens
+the next place. Any other list not in worship is asked as dates: Hagia Sophia's ended 1935–2020, since a no to
+*in worship?* would write a span that says the place is in worship today, and one beside a span
+readers see, which the worship card does not show and its no would drop. The curator picks one of the answers, its day and how it ended where a
 yes gives them, and how they know from a pop-up list; one button records it and says what, *Save:
 gone since 6 June 2023*, *Save: its ruin stood* or *Save: in ruins since 226 BC* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
 `expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
