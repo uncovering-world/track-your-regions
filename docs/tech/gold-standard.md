@@ -269,6 +269,40 @@ steps:
 
 Every difference is adjudicated: a gold that was wrong is corrected with a source (decision 3).
 
+## The traveller's view
+
+```bash
+npm run gold:view -- --city rome > rome-view.md   # what the list and the card show, in Markdown
+```
+
+`gold:view` asks the third question of decision 5: does a traveller see on the region list and the place
+card what a good guide would show? `gold:compare` reads the catalogue's tables. This command reads the
+screens' own public reads, as a signed-out traveller's screen makes them, so a statement the tables hold
+but a screen loses is found here. It aligns the gold with the catalogue as `gold:compare` does
+(`readCity`), then reads each found place's card (`GET /api/experiences/:id`), the list and the tail of each
+region the card names as its own (`/by-region/:regionId`, `/by-region/:regionId/tail`), and the works on
+each venue's card (`/:id/treasures`). `GOLD_VIEW_API` names the backend, the dev stack's by default. The
+reads are paced under the public read limit, so Rome takes about three minutes. It never blocks a merge,
+and on the dev stack it runs in a slot the keeper gives, as `gold:compare` does.
+
+Every expectation is read from a statement the gold already holds (`backend/src/services/goldStandard/view/view.ts`):
+
+| check | read from | agrees when |
+| --- | --- | --- |
+| on its region's list | `stood` | a place that stands is on its region's list or in its tail, and one whose every period of standing has ended is under "no longer there" |
+| name on the card | `name`, `alias` | the card's name is one of them, folded |
+| picture on the card | `picture` | the card shows the gold's file |
+| the picture's credit | the rule of § Experience Images | a card that shows a picture carries its credit |
+| its whole on the card | `part_of` | the card names the whole as the place's whole or as a place it lies within |
+| a work on its venue's card | `held_at` | a work's venue today, or a whole the venue stands in, lists it on its card |
+| the Iconic badge | `iconic` | the work's row on that card is marked iconic exactly when the gold says so |
+
+A check is counted as agree, differ or missing, and has the class of the field it reads; the credit is
+strict. Whether a place belongs on the first screen or in the tail is not judged here. The coverage report
+asks it of each survey entry, as offered or shadowed, by the map's crowding rule (`catalogue-coverage.md`
+§ What a survey demands), and a gold subject names its survey entry in `expectation`. The report counts
+where the places stand, beside the check.
+
 ## Annotation guidelines
 
 The gold is written from the world and from independent sources. The catalogue is never opened while it is
