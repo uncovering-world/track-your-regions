@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-city-kyocera-museum-of-art
+ids: {wikidata: Q3330657, osm: way/302283151}
+statements:
+  name: Kyoto City KYOCERA Museum of Art
+  alias: [Kyoto Municipal Museum of Art, Kyoto City Museum of Art, Kyoto City Kyocera Museum of Art, 京都市京セラ美術館, 京都市美術館]
+  shape: point
+  location: {lat: 35.01284, lon: 135.78357}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1933", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the main building in the Imperial Crown style, worked up by the city's building section from Maeda Kenjirō's winning competition design; planned to mark the enthronement of 1928, opened in November 1933"}
+    - {until: "2000", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the annex for the open-call exhibitions, the year the page says it opened"}
+    - {from: "2018-01", until: "2019-10", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the renewal by Aoki Jun and Nishizawa Tetsuo: the sunken Kyocera Square and glass-ribbon entrance under the west front, the roofed north courtyard, and the storage wing by Kawasaki Kiyoshi rebuilt as the Higashiyama Cube"}
+  maker:
+    - {value: Maeda Kenjirō, role: architect, source: https://ja.wikipedia.org/wiki/京都市美術館, note: "his winning entry of the design competition; the city's building section drew the building from it"}
+    - {value: Aoki Jun, role: architect, source: https://ja.wikipedia.org/wiki/京都市美術館}
+    - {value: Nishizawa Tetsuo, role: architect, source: https://ja.wikipedia.org/wiki/京都市美術館}
+  closure: {from: "2017-04-10", until: "2020-05-26", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "closed for the renewal; the reopening planned for 21 March 2020 was put off to 26 May by the epidemic"}
+  access: open
+  website: https://kyotocity-kyocera.museum/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Municipal_Museum_of_Art
+  picture: "Kyoto Municipal Museum of Art 1933 ⅱ.jpg"
+  outline: {osm: way/302283151}
+  address: 124 Okazaki Enshōji-chō, Sakyō-ku, Kyoto
+  stood: {from: "1933", source: https://ja.wikipedia.org/wiki/京都市美術館}
+kinds:
+  art-museums: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京都市美術館
+  - https://en.wikipedia.org/wiki/Kyoto_Municipal_Museum_of_Art
+notes: |
+  The oldest standing public art museum building in Japan, in Okazaki Park, opposite the National Museum of
+  Modern Art, Kyoto. It opened in November 1933 as the Dai-rei Kinen Kyoto Museum of Art (大礼記念京都美術館), was
+  requisitioned by the occupation forces after the war, became the Kyoto Municipal Museum of Art in 1952, and
+  has used the name Kyoto City KYOCERA Museum of Art since 2019, Kyocera having bought the naming rights for fifty
+  years from the reopening. Behind it lies a Japanese garden by Ogawa Jihei VII, made in 1909 for the city's
+  Commercial Exhibition Hall and kept when the hall was cleared for the museum; it is a part of the museum's
+  ground with no file of its own.
+  The English page's text says it opened in 1928, its infobox 1933; the Japanese page dates the opening November
+  1933 and gives 1928 as the enthronement the museum was planned to mark.
+  The main building, its gates and the east gate are registered tangible cultural properties (2020).
+  Okazaki Park has no file in the gold, so no within is written. The address is both pages'.

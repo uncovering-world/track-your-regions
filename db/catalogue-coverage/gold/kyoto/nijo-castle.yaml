@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nijo-castle
+ids: {wikidata: Q1013399, whc: "688-017"}
+statements:
+  name: Nijo Castle
+  alias: [Nijō Castle, Nijo-jo, Nijō-jō, 二条城, 元離宮二条城, Former Imperial Villa Nijo Castle, Ninomaru Palace]
+  shape: area
+  location: {lat: 35.01417, lon: 135.7475}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the fifteenth component in the article's list, in Nakagyō-ku"}
+  use:
+    - {value: monument open to the public, from: "1940", source: https://ja.wikipedia.org/wiki/二条城, note: "given to the City of Kyoto on 25 October 1939 and opened in 1940 as Onshi Moto-Rikyū Nijō-jō"}
+    - {value: imperial detached palace (Nijō Rikyū), from: "1884", until: "1939-10-25", source: https://ja.wikipedia.org/wiki/二条城, note: "taken over by the Imperial Household Ministry in 1884"}
+    - {value: seat of the Imperial Cabinet, from: "1868", until: "", source: https://en.wikipedia.org/wiki/Nij%C5%8D_Castle, note: "the English page: \"In 1868, the Imperial Cabinet was installed in the castle\"; the end is not given"}
+    - {value: Kyoto residence of the Tokugawa shoguns, from: "1603", until: "1867", source: https://en.wikipedia.org/wiki/Nij%C5%8D_Castle, note: "built as their Kyoto residence; in 1867 Tokugawa Yoshinobu announced the return of authority to the Court in the Ninomaru Palace"}
+  maker:
+    - {value: Nakai Masakiyo, role: builder, source: https://ja.wikipedia.org/wiki/二条城, note: "the master carpenter (大工棟梁) of the castle built from 1602"}
+    - {value: Kobori Enshū, role: designer, source: https://en.wikipedia.org/wiki/Nij%C5%8D_Castle, note: "designed the Ninomaru garden; the Japanese page makes him the works commissioner (作事奉行) of the rebuilding of 1624-1626"}
+  access: open
+  website: https://nijo-jocastle.city.kyoto.lg.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nij%C5%8D_Castle
+  picture: "Nijo Castle.jpg"
+  stood: {from: "1603", source: https://ja.wikipedia.org/wiki/二条城, note: "the main buildings finished in Keichō 8, 1603; Ieyasu decided to build it in 1601 and the palaces were begun in 1602"}
+kinds:
+  castles-and-fortresses: {}
+  palaces-and-residences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nij%C5%8D_Castle
+  - https://ja.wikipedia.org/wiki/二条城
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "Nijo Castle's second keep came from Fushimi Castle, and its Honmaru Palace was moved in 1893-1894 from the former Katsura-no-miya residence in the Kyoto Imperial enclosure"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The Tokugawa shoguns' castle in Kyoto, about 500 m by 400 m within moats, 27.5 ha. Built from 1602 and finished
+  in 1603 (the keep in 1606), it was enlarged from 1624 for Emperor Go-Mizunoo's visit of 1626, when parts of
+  Fushimi Castle came with its second keep. Lightning burned that keep in 1750, and the Tenmei fire of 1788 the
+  Honmaru Palace, whose present buildings were moved here in 1893-1894. The Ninomaru Palace's six buildings are
+  National Treasures. Since September 2024 the Honmaru Palace is open all year on advance booking.
+  The survey files it as a castle and a palace, both proposed kinds. Shape: a walled compound of palaces and
+  gardens walked in the open, so an area; an area of many structures has no construction of its own.

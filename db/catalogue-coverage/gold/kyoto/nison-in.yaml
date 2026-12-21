@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nison-in
+ids: {wikidata: Q3096514}
+statements:
+  name: Nison-in
+  alias: [二尊院, Ogurayama Nison-kyōin Kedai-ji]
+  shape: area
+  location: {lat: 35.0212, lon: 135.668}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "the guide lists it among Arashiyama's temples, in the Sagano district north of the river"}
+  access: open
+  website: http://nisonin.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nison-in
+  picture: "Nisonin03s3200.jpg"
+  address: 27 Saga Nison-in Monzen Chōjin-chō, Ukyō-ku, Kyoto
+  stood:
+    - {from: "0834?", until: "14XX", reason: destroyed, source: https://ja.wikipedia.org/wiki/二尊院, note: "founded, by tradition (伝わる), by Ennin at Emperor Saga's wish in the Jōwa era (834-848); the English page gives 834; its halls burned entirely (全焼) in the Ōnin War (1467-1477), in a year the page does not give"}
+    - {from: "1521", source: https://ja.wikipedia.org/wiki/二尊院, note: "the main hall and the Chinese gate were rebuilt in Eishō 18 (1521) with funds Sanjōnishi Sanetaka gathered"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Nison-in
+  - https://ja.wikipedia.org/wiki/二尊院
+  - http://nisonin.jp/
+  - https://www.japan-guide.com/e/e3912.html
+unmodelled:
+  - fact: "Nison-in burned entirely in the Ōnin War (1467-1477), in a year the pages do not give"
+    missing: "a date known only by its bounds: the end of the first period is written as the century"
+notes: |
+  A Tendai temple at the foot of Mount Ogura, named for its two main images, Shaka and Amida (Important Cultural
+  Properties), and approached by the "maple riding ground", a long straight path under maples. Hōnen preached
+  here, and its hillside cemetery holds the graves of the Takatsukasa, Nijō, Sanjō and Sanjōnishi families and
+  others of the court, which it served as one of the four temples of the palace's Buddhist rites.
+  Shape: a precinct of halls and a hillside cemetery walked in the open, so an area; an area of many structures
+  has no construction of its own.

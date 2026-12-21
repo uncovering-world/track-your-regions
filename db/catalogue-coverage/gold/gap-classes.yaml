@@ -42,8 +42,9 @@
     A subject the register of kinds has no kind for, and none of its kinds fits without being stretched.
 - class: reused-part
   definition: >-
-    A part of a place made long before it and elsewhere, which has no time or origin of its own apart from
-    the place's construction.
+    A part of a place made apart from it, before it or elsewhere, and set into it later: a reused obelisk, a
+    gate or a hall moved from another temple or palace. Its time and origin have no field apart from the
+    place's construction.
 - class: seasonal-relation
   definition: >-
     A relation that changes with the months of each year, where a relation is timed by dates.

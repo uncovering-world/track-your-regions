@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ninna-ji
+ids: {wikidata: Q1202871, whc: "688-007"}
+statements:
+  name: Ninna-ji
+  alias: [仁和寺]
+  shape: area
+  location: {lat: 35.03111, lon: 135.71389}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the seventh component in the article's list, in Ukyō-ku"}
+  maker: {value: Kameoka Suekichi, role: architect, source: https://ja.wikipedia.org/wiki/仁和寺, note: "rebuilt the Goten's Shinden in 1914 after the fire of 1887"}
+  access: open
+  dedicated_to: [Q236242]
+  website: https://ninnaji.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ninna-ji
+  picture: "Ninnaji Kyoto07n4500.jpg"
+  stood: {from: "0888", source: https://ja.wikipedia.org/wiki/仁和寺, note: "begun in 886 for Emperor Kōkō and completed by Emperor Uda in 888"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/仁和寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "Ninna-ji's Kondō was built in 1613 as the Shishinden of the Kyoto Imperial Palace and moved to the temple in the Kan'ei era; its Miei-dō was rebuilt with timber of the palace's Seiryōden"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The head temple of the Omuro school of Shingon, whose abbots were imperial princes. Eastern troops burned it in
+  the Ōnin War (1467-1477), in a year the Japanese page does not give, and it was rebuilt from 1634 to 1646 for
+  Tokugawa Iemitsu: the Niōmon and the Miei-dō in 1641-1645, the five-storied pagoda in 1644, the Kondō moved from
+  the Imperial Palace's Shishinden. The burning is not dated, so the period of standing is not split. The Goten's
+  Shinden burned in 1887 and was rebuilt in 1914 by Kameoka Suekichi.
+  Its late-blooming Omuro cherries flower after 20 April, when the grounds are ticketed.
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

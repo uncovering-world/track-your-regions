@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heian-shrine
+ids: {wikidata: Q385141}
+statements:
+  name: Heian Shrine
+  alias: [Heian-jingū, Heian Jingu, 平安神宮]
+  shape: area
+  location: {lat: 35.01667, lon: 135.78222}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1893-09-03", until: "1895-03-15", source: https://ja.wikipedia.org/wiki/平安神宮, note: "from the groundbreaking ceremony to the founding; the halls copy the Chōdō-in of the Heian Palace at five-eighths of its size"}
+    - {until: "1940", source: https://ja.wikipedia.org/wiki/平安神宮, note: "the main sanctuary, the inner worship hall, the kagura hall and others were enlarged and rebuilt when Emperor Kōmei was added as a deity in 1940; the start of the work is not given"}
+    - {until: "1979-04", source: https://ja.wikipedia.org/wiki/平安神宮, note: "nine buildings, among them the main sanctuary and the inner worship hall, burned in an arson in January 1976 (on the 6th by the history section, on the 1st by the buildings section) and were rebuilt by April 1979; the Daigokuden was spared; the start of the work is not given"}
+  maker:
+    - {value: Itō Chūta, role: architect, source: https://ja.wikipedia.org/wiki/平安神宮}
+    - {value: Kigo Kiyoyoshi, role: architect, source: https://ja.wikipedia.org/wiki/平安神宮}
+    - {value: Sasaki Iwajirō, role: architect, source: https://ja.wikipedia.org/wiki/平安神宮}
+    - {value: Ogawa Jihei VII, role: designer, source: https://en.wikipedia.org/wiki/Heian_Shrine, note: "the garden (Shin'en), which he made over more than twenty years"}
+  access: open
+  website: http://www.heianjingu.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Heian_Shrine
+  picture: "Heian-jingu, keidai-1.jpg"
+  address: 97 Okazaki Nishitennō-chō, Sakyō-ku, Kyoto
+  stood: {from: "1895-03-15", source: https://ja.wikipedia.org/wiki/平安神宮}
+kinds:
+  places-of-worship: {type: shrine}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Heian_Shrine
+  - https://ja.wikipedia.org/wiki/平安神宮
+  - http://www.heianjingu.or.jp/
+notes: |
+  Founded on 15 March 1895 for the 1100th anniversary of the move of the capital to Heian-kyō, as the centrepiece of
+  the fourth National Industrial Exhibition, and dedicated to Emperor Kanmu, with Emperor Kōmei added in 1940.
+  The courtyard and its halls (the Ōtenmon, the Daigokuden, the Sōryūrō and Byakkorō) are entered free; the
+  Shin'en garden behind them, a national Place of Scenic Beauty fed by the Lake Biwa Canal, about half of the
+  ground, is ticketed. The survey's alias "Shin'en garden" names that garden, a part with no file here, and is not
+  written as the shrine's name. The great torii on the approach, of reinforced concrete, was finished on
+  12 October 1928.
+  Built in one campaign to one design, the shrine holds its construction as phases, unlike the older precincts.
+  The makers are the three architects the Japanese page credits with the 1895 halls, and the garden's maker.

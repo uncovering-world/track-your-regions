@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shoren-in
+ids: {wikidata: Q377386}
+statements:
+  name: Shoren-in
+  alias: [Shōren-in, 青蓮院, Shōren-in Monzeki, Awata Palace, Awata Gosho]
+  shape: area
+  location: {lat: 35.00731, lon: 135.7832}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use:
+    - {value: temple, source: https://en.wikipedia.org/wiki/Shōren-in}
+    - {value: temporary palace of the retired Empress Go-Sakuramachi, from: "1788", until: "", source: https://en.wikipedia.org/wiki/Shōren-in, note: "after the Great Kyoto Fire of 1788 burned the Imperial Palace; the end is not given"}
+    - {value: "hospital (the Ryōbyōin, now the Kyoto Prefectural University of Medicine Hospital)", from: "1872-11", until: "1880-07", source: https://en.wikipedia.org/wiki/Shōren-in}
+  access: open
+  website: https://www.shorenin.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Shōren-in
+  picture: "251218 Shoren-in Kyoto Japan04s3.jpg"
+  address: 69-1 Awadaguchi Sanjōbō-chō, Higashiyama-ku, Kyoto
+  stood: {source: https://ja.wikipedia.org/wiki/青蓮院, note: "it moved to this site in the Kamakura period, in a year no page gives; see unmodelled"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Shōren-in
+  - https://ja.wikipedia.org/wiki/青蓮院
+  - https://www.shorenin.com/
+unmodelled:
+  - fact: "Shōren-in moved to its present site, formerly the temple Jūraku-in, in the Kamakura period (1185-1333), in a year no page gives"
+    missing: "a start known only by its bounds: the place stood here from some year within a span"
+  - fact: "Shōren-in began as Saichō's Shōren-bō on Mount Hiei, came down to Sanjō Shirakawa and became a monzeki temple about 1150, before it moved to its present site"
+    missing: an institution's founding, apart from the construction of the building it is in
+  - fact: "Shōren-in's pond garden is said to be the work of Sōami, and its Kirishima garden the work of Kobori Enshū"
+    missing: a maker held as an attribution, apart from a maker known for certain
+notes: |
+  One of the three Tendai monzeki temples, whose abbots were princes; it holds the Blue Fudō (Ao Fudō), a National
+  Treasure. A great fire in 1893 took most of its buildings, which were rebuilt, the main hall by 1895; no page
+  says all were lost, so the period of standing is not split. Its halls are joined by corridors around the
+  gardens. Its detached precinct at the Shōgunzuka on the crest of the Higashiyama, with the Seiryūden of 2014,
+  is not part of this file.
+  Shape: a precinct of halls and pond gardens walked in the open, with the great camphor trees at its gate, so an
+  area; an area of many structures has no construction of its own.

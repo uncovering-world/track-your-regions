@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buddhist-monuments-in-the-horyu-ji-area
+ids: {wikidata: Q1333799, whc: "660"}
+statements:
+  name: Buddhist Monuments in the Horyu-ji Area
+  alias: [Buddhist Monuments in the Hōryū-ji Area, 法隆寺地域の仏教建造物]
+  shape: none
+  placed_in: Japan > Nara Prefecture > Ikaruga
+  wikipedia_url: https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area
+  picture: "Horyu-ji10s3200.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1993", source: https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area, note: "inscribed at the 17th session"}
+    criterion: [i, ii, iv, vi]
+    area_ha: {value: 15.03, source: https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area, note: "the article's infobox; UNESCO's page answers 403 to the fetch tool"}
+    buffer_ha: {value: 571, source: https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area, note: "the article's infobox"}
+sources:
+  - https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area
+  - https://www.wikidata.org/wiki/Q1333799
+notes: |
+  The World Heritage property 660, in Ikaruga, Nara Prefecture, inscribed in 1993 on criteria (i), (ii), (iv) and
+  (vi): two components, the Hōryū-ji area (21 buildings of the East Temple, 9 of the West Temple and 17 monasteries
+  and other buildings, as the English article counts them) and the Hokki-ji area, whose inscribed structure is its
+  pagoda. Each has a file of its own and names the property with the role component; Hokki-ji has no survey line.
+  Chūgū-ji, beside Hōryū-ji's East Precinct, is not named among the components by the page read. Its shape is
+  none, as a site of listed components (ADR-0255 decision 1). The area and buffer zone are the English article's
+  infobox's; UNESCO's page answered 403 to the fetch tool on 2026-12-21.

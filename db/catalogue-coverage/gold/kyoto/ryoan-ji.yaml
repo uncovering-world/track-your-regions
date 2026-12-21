@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ryoan-ji
+ids: {wikidata: Q587371, whc: "688-015"}
+statements:
+  name: Ryoan-ji
+  alias: [Ryōan-ji, 龍安寺, 竜安寺]
+  shape: area
+  location: {lat: 35.03444, lon: 135.71833}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the thirteenth component in the article's list, in Ukyō-ku"}
+  access: open
+  dedicated_to: [Q9441]
+  website: http://www.ryoanji.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ry%C5%8Dan-ji
+  picture: "250201 Ryoan-ji Kyoto Japan06s3.jpg"
+  stood:
+    - {from: "1450", until: "1468", reason: destroyed, source: https://ja.wikipedia.org/wiki/龍安寺, note: "founded by Hosokawa Katsumoto in Hōtoku 2, 1450; burned in 1468 in the Ōnin War, Katsumoto being the Eastern Army's leader"}
+    - {from: "1499", source: https://ja.wikipedia.org/wiki/龍安寺, note: "his son Masamoto began the rebuilding in 1488, and the abbot's quarters were raised in 1499"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/龍安寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  A sub-temple of Myōshin-ji outside its precinct (Rinzai, Myōshin-ji school), on ground that was part of the
+  imperial temple En'yū-ji (983) and then a villa of the Tokudaiji family, whose Kyōyō-chi pond garden it keeps.
+  The fire of 1797 destroyed the main halls; the present abbot's quarters, built in 1606 by Oda Nobukane, were
+  moved from the sub-temple Seigen-in.
+  Its rock garden and its tsukubai have files of their own; the tsukubai on the visitors' route is a replica, the
+  original being in the garden of the Zōroku-an tea room.
+  Shape: a precinct of halls and gardens walked in the open, so an area; an area of many structures has no
+  construction of its own.

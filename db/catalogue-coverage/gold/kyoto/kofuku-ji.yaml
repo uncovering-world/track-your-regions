@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kofuku-ji
+ids: {wikidata: Q1070863, whc: "870-002"}
+statements:
+  name: Kofuku-ji
+  alias: [Kōfuku-ji, 興福寺]
+  shape: area
+  location: {lat: 34.68321, lon: 135.8313}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the second component in the article's list"}
+  within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\"; the temple's former precinct was made part of the park in 1880 (the Japanese page)"}
+  access: {value: open, source: https://www.japan-guide.com/e/e4101.html, note: "the grounds are free and open 24 hours; the Central and Eastern Golden Halls and the National Treasure Museum are ticketed"}
+  dedicated_to: [Q9441]
+  website: https://www.kohfukuji.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/K%C5%8Dfuku-ji
+  picture: "Kofukuji12st5s3200.jpg"
+  stood: {from: "0710", source: https://ja.wikipedia.org/wiki/興福寺, note: "founded as Yamashina-dera in 669 by Kagami no Ōkimi, moved to Umayasaka, and rebuilt in Nara in 710 by Fujiwara no Fuhito as Kōfuku-ji; a temple brought from elsewhere starts when it was set up here"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/興福寺
+  - https://www.japan-guide.com/e/e4101.html
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+notes: |
+  The head temple of the Hossō school, the Fujiwara clan's temple. Taira no Shigehira's attack of 1180 burned most
+  of its main buildings, and a fire in 1717 the Central Golden Hall, several halls and the South Gate; neither
+  destroyed every building, so the period of standing is not split. The Northern Octagonal Hall of 1210 is the
+  oldest standing building; the Eastern Golden Hall was rebuilt in 1415, the Southern Octagonal Hall in 1789, and the
+  Central Golden Hall, the ninth, was dedicated in October 2018. After the separation of Shinto and Buddhism its
+  lands were confiscated (1870), and its former precinct became part of Nara Park in 1880. The five-storied pagoda
+  and the National Treasure Museum have files of their own, as features.
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

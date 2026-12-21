@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daitoku-ji
+ids: {wikidata: Q901256}
+statements:
+  name: Daitoku-ji
+  alias: [大徳寺, Ryūhōzan Daitoku Zenji]
+  shape: area
+  location: {lat: 35.04389, lon: 135.74611}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Daitoku-ji
+  picture: "251230 Daitoku-ji Kyoto Japan01s3.jpg"
+  address: 53 Murasakino Daitokuji-chō, Kita-ku, Kyoto
+  stood: {from: "131X", source: https://ja.wikipedia.org/wiki/大徳寺, note: "Shūhō Myōchō built a small hall, the Daitoku-an, here in 1315 or in 1319 (正和4年もしくは元応元年); the temple was chartered in 1325"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Daitoku-ji
+  - https://ja.wikipedia.org/wiki/大徳寺
+notes: |
+  The head temple of the Daitoku-ji branch of Rinzai Zen, founded by Shūhō Myōchō (Daitō Kokushi), and a centre of
+  the tea ceremony. The fire of 1453 and the Ōnin War took its Buddha hall and Dharma hall and its first
+  buildings, and Ikkyū restored it with the merchants of Sakai; no page says all of it was lost, so the period of
+  standing is not split. Its Sanmon (Kinmōkaku, with Sen no Rikyū's upper storey) and the other main halls stand
+  along one axis, with over twenty sub-temples around them.
+  The precinct is walked freely; the main temple (honbō) is closed to visitors save for a day each October, and
+  of the sub-temples Ryōgen-in, Zuihō-in, Daisen-in and Kōtō-in were open at all times in 2021 (the Japanese
+  page, § 拝観). Daisen-in and Kōtō-in are survey lines, each within this file.
+  No website is written: the temple has no site of its own; Wikidata names none, and the Japanese page links Kyoto
+  City's tourist page.
+  Shape: a walled precinct of halls and sub-temples walked in the open, so an area; an area of many structures has
+  no construction of its own.

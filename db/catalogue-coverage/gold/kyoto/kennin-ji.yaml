@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kennin-ji
+ids: {wikidata: Q1440954}
+statements:
+  name: Kennin-ji
+  alias: [建仁寺, Tōzan Kennin Zenji]
+  shape: area
+  location: {lat: 35.00099, lon: 135.77366}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://www.kenninji.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kennin-ji
+  picture: "Kenninji01s1920.jpg"
+  address: 584 Komatsu-chō, Yamatoōji-dōri Shijō-sagaru, Higashiyama-ku, Kyoto
+  stood: {from: "1202", source: https://ja.wikipedia.org/wiki/建仁寺, note: "founded in 1202 by Eisai with the shogun Minamoto no Yoriie's gift of the ground; it claims to be the oldest Zen temple in Kyoto (the English page)"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Kennin-ji
+  - https://ja.wikipedia.org/wiki/建仁寺
+  - https://www.kenninji.jp/
+notes: |
+  The head temple of the Kennin-ji branch of Rinzai Zen, third of the Five Mountains of Kyoto, at the south end of
+  Hanamikōji. It burned in 1246, 1247, 1256, 1397, in the Ōnin War, in 1481 and in the Tenbun fire, and none of
+  its first buildings stands (the Japanese page); no page says one of the fires took all of it, so the period of
+  standing is not split. It stands with its Sanmon, the abbot's quarters (an Important Cultural Property), the
+  Dharma hall with Koizumi Junsaku's twin dragons on its ceiling (2002) and the gardens Chōon-tei and ○△□
+  (Kitayama Yasuo, 2006). Its works, among them the twin dragons and Tawaraya Sōtatsu's Wind God and Thunder God
+  screens it owns and has deposited with the Kyoto National Museum, are written in their own files.
+  Kōdai-ji and the Hōkan-ji (the Yasaka Pagoda) are temples of its branch.
+  Shape: a precinct of halls and sub-temples walked in the open, so an area; an area of many structures has no
+  construction of its own.

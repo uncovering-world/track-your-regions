@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kurama-dera
+ids: {wikidata: Q608668}
+statements:
+  name: Kurama-dera
+  alias: [鞍馬寺, Kuramayama Kurama-dera, Kurama Temple]
+  shape: area
+  location: {lat: 35.11806, lon: 135.77074}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "its address is Kurama Honmachi 1074, on Mount Kurama above the village"}
+  access: open
+  website: https://www.kuramadera.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kurama-dera
+  picture: "Kurama-dera sanmon.jpg"
+  address: 1074 Kurama Honmachi, Sakyō-ku, Kyoto
+  stood: {from: "0770?", source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "by the temple's founding legend (伝), Gantei, a disciple of Jianzhen, built a hut for Bishamonten here in Hōki 1 (770); the English page: \"Completed 770?\""}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Kurama-dera
+  - https://ja.wikipedia.org/wiki/鞍馬寺
+  - https://www.kuramadera.or.jp/
+notes: |
+  A temple on Mount Kurama, where by legend the young Minamoto no Yoshitsune trained with the tengu. Once Tendai and
+  a dependency of Shōren-in, it has been the head temple of its own teaching, Kurama Kōkyō, since 1949. It burned
+  often, first in 1126, and was rebuilt each time; the main hall and others burned in 1945, so its halls are all
+  recent, while its Buddhist statues, among them the National Treasure Bishamonten, survive. The precinct runs
+  from the Niōmon up the mountain to the main hall and over to the Ōku-no-in and down to Kibune; the Yuki Shrine,
+  its guardian shrine since 940 and the seat of the Kurama Fire Festival, stands on the approach. The temple runs
+  its own cable car.
+  Shape: a mountain precinct of halls along its paths, walked in the open, so an area; an area of many structures
+  has no construction of its own.

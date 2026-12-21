@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kasuga-taisha
+ids: {wikidata: Q714559}
+statements:
+  name: Kasuga Taisha
+  alias: [Kasuga Grand Shrine, Kasuga-taisha, 春日大社]
+  shape: area
+  location: {lat: 34.68134, lon: 135.84835}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the third component in the article's list"}
+  within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\""}
+  access: open
+  dedicated_to: [Q1502690, Q1107286, Q2564508]
+  website: https://www.kasugataisha.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kasuga-taisha
+  picture: "Kasuga-taisha, chumon-3.jpg"
+  stood: {from: "0768", source: https://ja.wikipedia.org/wiki/春日大社, note: "in Jingo Keiun 2, 768, Fujiwara no Nagate enshrined the four kami at the foot of Mount Mikasa, by the shrine's tradition"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://ja.wikipedia.org/wiki/春日大社
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+notes: |
+  The Fujiwara clan's shrine, at the foot of Mount Mikasa, its sacred mountain, with the Kasugayama Primeval Forest,
+  its sacred precinct, to the east (a component of its own). Its four main halls, of Takemikazuchi, Futsunushi,
+  Amenokoyane and Himegami, were rebuilt in 1863 and are rebuilt or repaired about every twenty years, the 60th
+  time in 2015-2016; the South Gate dates from 1382-1385, the Heiden and Maidono from 1650-1652 and the Chūmon
+  from 1613. About 2,000 stone and 1,000 hanging lanterns line it, lit at the Mantōrō festivals (a survey line of
+  their own). Himegami has no Wikidata item found, so the dedications name the three that have. The Kokuhōden
+  museum reopened in its present form on 1 October 2016.
+  Shape: a precinct of halls and lantern-lined approaches walked in the open, so an area; an area of many
+  structures has no construction of its own.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shimogamo-shrine
+ids: {wikidata: Q701620, whc: "688-002"}
+statements:
+  name: Shimogamo Shrine
+  alias: [Kamo-mioya Shrine, Kamo-mioya-jinja, Shimogamo Jinja, 下鴨神社, 賀茂御祖神社, Tadasu no Mori]
+  shape: area
+  location: {lat: 35.03907, lon: 135.77301}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the second component in the article's list"}
+  access: open
+  dedicated_to: [Q11634939, Q3082751]
+  website: https://www.shimogamo-jinja.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Shimogamo_Shrine
+  picture: "Shimogamo 01.jpg"
+  stood: {from: "05XX?", source: https://en.wikipedia.org/wiki/Shimogamo_Shrine, note: "the English page dates the shrine \"to the 6th century\"; the Japanese page's infobox gives the mid-Nara period and cites a record of a shrine built in 677"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Shimogamo_Shrine
+  - https://ja.wikipedia.org/wiki/賀茂御祖神社
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  The shrine of Kamo Taketsunumi (west main hall) and his daughter Tamayori-hime (east main hall), at the
+  meeting of the Kamo and Takano rivers, reached through the Tadasu no Mori, a forest of 12.4 ha (the Japanese
+  page) that the survey names as an alias and that has no file of its own. The shrine was rebuilt every 21 years
+  from 1036 to 1322; the two main halls were last rebuilt in 1863, and much of the precinct in 1629 (the English
+  page). The Muroto typhoon of 1934 brought down the haiden.
+  Shape: a precinct of many halls and its forest walked in the open, so an area; an area of many structures has
+  no construction of its own.

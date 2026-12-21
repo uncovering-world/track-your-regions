@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tale-of-genji-museum
+ids: {wikidata: Q5677900, osm: node/1422963059}
+statements:
+  name: The Tale of Genji Museum
+  alias: [Tale of Genji Museum, Uji City Tale of Genji Museum, Genji Monogatari Museum, 宇治市源氏物語ミュージアム, 源氏物語ミュージアム]
+  shape: point
+  location: {value: {lat: 34.89406, lon: 135.81014}, source: https://ja.wikipedia.org/wiki/宇治市源氏物語ミュージアム, note: "the Japanese page's point, which OpenStreetMap's node of the museum matches within 10 m; the survey's lies about 50 m south-east"}
+  placed_in: {value: Japan > Kyoto Prefecture > Uji, source: judgement, note: "the city of Uji; the path's levels are the annotator's reading of the region tree"}
+  construction: {until: "1998", source: https://en.wikipedia.org/wiki/The_Tale_of_Genji_Museum, note: "the year the museum opened in its own building; no page read dates the building"}
+  access: open
+  website: https://www.city.uji.kyoto.jp/site/genji/
+  wikipedia_url: https://en.wikipedia.org/wiki/The_Tale_of_Genji_Museum
+  picture: "Genji museum09s3s4380.jpg"
+  address: 45-26 Uji Higashiuchi, Uji
+  stood: {from: "1998", source: https://en.wikipedia.org/wiki/The_Tale_of_Genji_Museum}
+kinds:
+  history-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/The_Tale_of_Genji_Museum
+  - https://ja.wikipedia.org/wiki/宇治市源氏物語ミュージアム
+  - https://www.city.uji.kyoto.jp/site/genji/
+notes: |
+  Uji City's museum of The Tale of Genji, east of the Uji River near Ujigami Shrine and Mimuroto-ji, telling the
+  novel's world and its last ten chapters, set in Uji, with models, a reconstructed ox carriage and films. Opened in 1998 and renewed for its tenth year in September 2008. It holds the Ōsawa manuscript of the tale.
+  The address is the museum's own page's (the city's site). Uji has no file in the gold, so no within is written.

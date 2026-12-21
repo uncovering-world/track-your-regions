@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kosho-ji-uji
+ids: {wikidata: Q11613456}
+statements:
+  name: Kosho-ji
+  alias: [Kōshō-ji, 興聖寺, Butsutokuzan Kannon Dōri Kōshō Hōrin Zenji, Kōshō-ji (Uji)]
+  shape: area
+  location: {lat: 34.8901, lon: 135.813}
+  placed_in: Japan > Kyoto Prefecture > Uji
+  access: open
+  website: https://www.uji-koushouji.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kōshō-ji_(Uji)
+  picture: "Koshoji Uji Kyoto07n4440.jpg"
+  address: 27 Uji Yamada, Uji
+  stood: {from: "1648", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "re-founded at this site, the former Asahi tea garden, in Keian 1 (1648) by Nagai Naomasa, lord of Yodo, with Ban'an Eishu as its restorer (the infobox gives 1649)"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Kōshō-ji_(Uji)
+  - https://ja.wikipedia.org/wiki/興聖寺_(宇治市)
+  - https://www.uji-koushouji.jp/
+unmodelled:
+  - fact: "Kōshō-ji was founded by Dōgen in 1233 at Fukakusa in Kyoto, the first Sōtō temple in Japan, and was abandoned after he left for Echizen in 1243, long before it was re-founded at Uji in 1648"
+    missing: an institution's founding, apart from the construction of the building it is in
+  - fact: "Kōshō-ji's main hall, founder's hall, monks' hall, kitchen, bell tower and gate are said to have been built in 1648 with the remains of the abandoned Fushimi Castle"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  A Sōtō Zen temple on the east bank of the Uji River, upstream of the Byōdō-in, reached up the Kotozaka, a
+  sloping approach lined with maples (with its garden a Kyoto Prefecture Place of Scenic Beauty). The survey line
+  names the town to tell it from Kōshō-ji temples elsewhere; the file's name is the temple's.
+  Shape: a precinct of halls at the head of its approach, walked in the open, so an area; an area of many
+  structures has no construction of its own.

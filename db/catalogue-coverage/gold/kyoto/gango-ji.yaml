@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1203099, whc: "870-004"}
+statements:
+  name: Gango-ji
+  alias: [Gangō-ji, 元興寺, Gokuraku-bō]
+  shape: area
+  location: {value: {lat: 34.67780, lon: 135.83136}, source: https://ja.wikipedia.org/wiki/元興寺, note: "the Gokuraku-bō, the World Heritage component, by the infobox"}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the fourth component in the article's list"}
+  within: {value: naramachi, source: https://ja.wikipedia.org/wiki/元興寺, note: "Naramachi stands largely on the temple's former precinct (元は元興寺の境内であった), and the temple in its midst"}
+  access: open
+  website: https://gangoji-tera.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Gang%C5%8D-ji
+  picture: "Gangoji, hondou-3.jpg"
+  stood: {from: "0718", source: https://ja.wikipedia.org/wiki/元興寺, note: "moved to Heijō-kyō in Yōrō 2, 718, from Asuka, where it was founded as Hōkō-ji (Asuka-dera) by Soga no Umako in 593; a temple brought from elsewhere starts when it was set up here"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/元興寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+unmodelled:
+  - fact: "Gangō-ji's Zenshitsu holds timber felled in 582, by a dendrochronological study of 2000, and its roofs are laid with tiles of the Asuka to Nara periods"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The temple Soga no Umako founded in Asuka in 593, moved to the new capital in 718. It declined in the Heian period;
+  a peasant uprising's fire in 1451 burned the Kondō and other main halls, and the Kondō, rebuilt, fell in a storm
+  in 1472 and was not rebuilt. The temple split into the Gokuraku-bō (now a Shingon Ritsu temple, the World
+  Heritage component, written here), the pagoda site and the Shōtō-in. Its main hall, the Gokuraku-dō, was
+  converted from a monks' residence in 1244; it enshrines the Chikō mandala, a painting, so no dedication is
+  written. The Hōrin-kan is a storehouse of 1965. Its Zenshitsu holds timber felled in 582 and its roofs tiles of the
+  Asuka to Nara periods, older than the temple's move. It has no survey line; it is written as a component
+  of the World Heritage property. Shape: a precinct of halls walked in the open, so an area; an area of many
+  structures has no construction of its own.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: suzumushi-dera-kegon-ji
+ids: {wikidata: Q11620048}
+statements:
+  name: Suzumushi-dera
+  alias: [Kegon-ji, 華厳寺, 鈴虫寺, Myōtokuzan Kegon-ji]
+  shape: point
+  location: {lat: 34.99363, lon: 135.68486}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://www.suzutera.or.jp/
+  wikipedia_url: https://ja.wikipedia.org/wiki/華厳寺_(京都市)
+  picture: "Le Temple Bouddhiste Kegon-ji - Le jardin1.jpg"
+  address: 31 Matsumuro Jike-chō, Nishikyō-ku, Kyoto
+  stood: {from: "1723", source: https://ja.wikipedia.org/wiki/華厳寺_(京都市), note: "moved in Kyōhō 8 (1723) to this ground in Matsumuro, the old site of the Tendai temple Saifuku-ji"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/華厳寺_(京都市)
+  - https://www.suzutera.or.jp/
+unmodelled:
+  - fact: "Kegon-ji began when the monk Hōtan entered the Anshō-ji at Matsuo Kamiyamada in 1709 and renamed it Kegon-ji in 1715, before it moved to its present ground in 1723"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  A small independent Rinzai temple in Matsuo, south of Matsunoo Taisha, called the "bell-cricket temple" for the
+  crickets it keeps singing all year. Visitors sit in its hall for tea, a sweet and a monk's sermon among the
+  crickets, and a straw-sandalled Jizō by the gate is said to grant one wish each. It was turned to Rinzai in 1868.
+  The survey's name is its common name; the temple's own name is Kegon-ji.
+  Shape: one small temple up a stair, visited as one hall, so a point.

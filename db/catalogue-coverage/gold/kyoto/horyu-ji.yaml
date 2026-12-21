@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: horyu-ji
+ids: {wikidata: Q261932}
+statements:
+  name: Horyu-ji
+  alias: [Hōryū-ji, 法隆寺, Hōryū Gakumonji, Kondo, Five-storied pagoda, Daihozoden]
+  shape: area
+  location: {lat: 34.61444, lon: 135.73417}
+  placed_in: Japan > Nara Prefecture > Ikaruga
+  part_of: {value: buddhist-monuments-in-the-horyu-ji-area, role: component, source: "https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area", note: "the Hōryū-ji area, the first of the two components"}
+  access: open
+  dedicated_to: [Q9441, Q854773]
+  website: https://www.horyuji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji
+  picture: "Horyu-ji45s2s4500.jpg"
+  stood:
+    - {from: "0607?", until: "0670", reason: destroyed, source: https://ja.wikipedia.org/wiki/法隆寺, note: "founded by tradition in Suiko 15, 607, for Empress Suiko and Prince Shōtoku; the Nihon Shoki records a fire in 670 that left \"not a building\" (一屋無余), and the excavation of the Wakakusa-garan in 1939 made its rebuilding the accepted view"}
+    - {from: "0693", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the rebuilt Kondō was likely complete by 693, by a record of a Ninnō-e held there; a bound, not a date"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/法隆寺
+  - https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji
+  - https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area
+unmodelled:
+  - fact: "Hōryū-ji was rebuilt after the fire of 670 with its Kondō complete by 693 and the pagoda's and middle gate's figures finished by 711; the period it stood again is known only to start before 693"
+    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+notes: |
+  The temple of Prince Shōtoku, head of the Shōtoku school since 1950. The first temple, the Wakakusa-garan, burned
+  in 670; the West Precinct that replaced it, its Kondō, five-storied pagoda, middle gate and cloister of the late
+  7th to early 8th century (timber felled from the late 650s to the 690s), holds the oldest wooden buildings
+  standing. The East Precinct's Yumedono, built in 739 on the site of Shōtoku's Ikaruga palace, has a file of its
+  own, as a feature. The Shōwa great repair ran from 1934 to 1985; a fire on 26 January 1949, during it, damaged
+  the Kondō's murals and led to the Law for the Protection of Cultural Properties. The Daihōzō-in treasure house,
+  completed in 1998, holds the Kudara Kannon (a work of its own). The infobox gives its principal image as
+  Śākyamuni and the English text says it was dedicated to Yakushi, so both are written. The survey's aliases Kondo,
+  Five-storied pagoda and Daihozoden name its buildings.
+  Shape: precincts of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

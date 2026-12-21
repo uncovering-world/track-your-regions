@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanzen-in
+ids: {wikidata: Q1072538}
+statements:
+  name: Sanzen-in
+  alias: [三千院, Sanzen-in Monzeki, Kajii Monzeki, Nashimoto Monzeki]
+  shape: area
+  location: {lat: 35.11972, lon: 135.83444}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: ohara, source: https://en.wikipedia.org/wiki/Sanzen-in, note: "\"a Tendai school monzeki temple in Ōhara\"; its address is Ōhara Raigōin-chō 540 (the Japanese page)"}
+  access: open
+  website: https://www.sanzenin.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Sanzen-in
+  picture: "Sanzen'in 01.JPG"
+  address: 540 Ōhara Raigōin-chō, Sakyō-ku, Kyoto
+  stood: {from: "11XX", source: https://ja.wikipedia.org/wiki/三千院, note: "the Ōjō Gokuraku-in, the Amida hall in its garden, stood in Ōhara from the 12th century; the Japanese page puts it at the end of the century, built by the nun Shinnyobō for her husband"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Sanzen-in
+  - https://ja.wikipedia.org/wiki/三千院
+  - https://www.sanzenin.or.jp/
+unmodelled:
+  - fact: "Sanzen-in traces its origin to Saichō's hall on Mount Hiei in the Enryaku era (782-806); its seat moved to Sakamoto, then within Kyoto, and settled at its Ōhara office only in 1871, when it took the name Sanzen-in"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  A Tendai monzeki temple, the main sight of Ōhara. The Kajii monzeki, as it was long called, set up an office in
+  Ōhara beside the Gokuraku-in in 1156; that office became its seat after the Ōnin War, lost it to a new seat near
+  the palace in 1698, and became the seat again, named Sanzen-in, in 1871. The place is the Ōhara precinct, so
+  its standing starts with the Ōjō Gokuraku-in, whose Amida triad is a National Treasure; the institution's older
+  history is a founding the model cannot hold (gaps.yaml). The Shinden is of 1926.
+  Shape: a precinct of halls and moss gardens walked in the open, so an area; an area of many structures has no
+  construction of its own.

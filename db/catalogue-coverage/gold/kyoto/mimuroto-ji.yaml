@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mimuroto-ji
+ids: {wikidata: Q11355140}
+statements:
+  name: Mimuroto-ji
+  alias: [三室戸寺, Myōjōzan Mimuroto-ji]
+  shape: area
+  location: {lat: 34.90048, lon: 135.81919}
+  placed_in: Japan > Kyoto Prefecture > Uji
+  maker: {value: Nakane Kinsaku, role: designer, source: https://ja.wikipedia.org/wiki/三室戸寺, note: "the Yoraku-en garden of 5,000 tsubo, made in 1989"}
+  access: open
+  website: https://www.mimurotoji.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Mimuroto-ji
+  picture: "Mimurotoji5544.JPG"
+  address: 21 Tōdō Shigatani, Uji
+  stood:
+    - {from: "0770?", until: "1462", reason: destroyed, source: https://ja.wikipedia.org/wiki/三室戸寺, note: "founded, by the temple's tradition (寺伝), in Hōki 1 (770) by the monk Gyōhyō at Emperor Kōnin's wish; on the 13th day of the 12th month of Kanshō 3 (1462) a fire from the refectory burned the whole complex (大伽藍が悉く焼失)"}
+    - {from: "1487", source: https://ja.wikipedia.org/wiki/三室戸寺, note: "rebuilding began in the 7th month of Bunmei 19 (1487) by imperial order"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Mimuroto-ji
+  - https://ja.wikipedia.org/wiki/三室戸寺
+  - https://www.mimurotoji.com/
+notes: |
+  A temple of the Honzan Shugen school in the hills east of Uji, the 10th temple of the Saigoku pilgrimage, known
+  as a temple of flowers: azaleas in May, about 10,000 hydrangeas in June, lotuses in July and maples in autumn,
+  in the Yoraku-en garden. Its main hall, holding a hidden Thousand-armed Kannon, was rebuilt in 1814.
+  Shape: a hillside precinct of halls, a three-storied pagoda and gardens walked in the open, so an area; an area
+  of many structures has no construction of its own.

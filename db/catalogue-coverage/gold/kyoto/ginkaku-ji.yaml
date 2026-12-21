@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ginkaku-ji
+ids: {wikidata: Q257473, whc: "688-014"}
+statements:
+  name: Ginkaku-ji
+  alias: [Silver Pavilion, Jisho-ji, Jishō-ji, 銀閣寺, 慈照寺, Kogetsudai, Ginshadan]
+  shape: area
+  location: {lat: 35.02667, lon: 135.79833}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of:
+    - {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the seventeenth component in the article's list, as Jishō-ji, in Sakyō-ku"}
+    - {value: southern-higashiyama-walk-kiyomizu-dera-to-yasaka-shrine-and-on-to-ginkaku-ji, role: member, ordinal: 3, source: judgement, note: "the last of the stops the survey line names the walk by"}
+  use:
+    - {value: temple, from: "1490", source: https://ja.wikipedia.org/wiki/慈照寺, note: "made a Zen temple, Jishō-in, after Yoshimasa's death in 1490, and renamed Jishō-ji the following year"}
+    - {value: retreat of the shogun Ashikaga Yoshimasa (Higashiyama-dono), from: "1482", until: "1490", source: https://ja.wikipedia.org/wiki/慈照寺}
+  access: open
+  dedicated_to: [Q9441]
+  website: https://www.shokoku-ji.jp/ginkakuji/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ginkaku-ji
+  picture: "Silver Pavilion (Ginkaku) 20260921.jpg"
+  stood: {from: "1486", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Tōgu-dō, Yoshimasa's private chapel, built in Bunmei 18, 1486, the first building of Higashiyama-dono the page dates; the villa was begun in 1482"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://ja.wikipedia.org/wiki/慈照寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  A sub-temple of Shōkoku-ji outside its precinct (Rinzai, Shōkoku-ji school), the Ashikaga shogun Yoshimasa's
+  retreat at the foot of the Higashiyama, begun in 1482. Its Kannon-den, the Silver Pavilion, had its pillars and
+  ridge raised in March 1489, and the Tōgu-dō was built in 1486, both National Treasures. The Hōjō was rebuilt in
+  1624, after a renovation of 1615; the sand mounds Ginshadan and Kōgetsudai took their present form in the late
+  Edo period. The Kannon-den was restored from February 2008 to March 2010. The Philosopher's Path ends at its
+  approach.
+  Shape: a garden with its pavilion and halls, walked in the open, so an area; an area of many structures has no
+  construction of its own.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gekkeikan-okura-sake-museum
+ids: {wikidata: Q11516157, osm: way/674180885}
+statements:
+  name: Gekkeikan Okura Sake Museum
+  alias: [Gekkeikan Ōkura Sake Museum, Gekkeikan Ōkura Memorial Hall, Ōkura Kinenkan, Gekkeikan, 月桂冠大倉記念館]
+  shape: point
+  location: {value: {lat: 34.92872, lon: 135.76158}, source: https://www.openstreetmap.org/way/674180885, note: "the centre of OpenStreetMap's outline of the museum, which carries its Wikidata item; the survey's point, Wikidata's, lies about 110 m north-east"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: fushimi-sake-district, source: judgement, note: "on the Horikawa canal at Minamihama-chō in Fushimi, among the brewery buildings the Japanese page names with it as Fushimi's sake-brewing heritage"}
+  construction: {until: "1909", source: https://ja.wikipedia.org/wiki/月桂冠大倉記念館, note: "the sake storehouse (酒蔵) at the birthplace of Gekkeikan; no start is given"}
+  use:
+    - {value: museum, from: "1987", source: https://ja.wikipedia.org/wiki/月桂冠大倉記念館, note: "opened for the company's 350th year"}
+    - {value: sake brewery, from: "1909", until: "", source: https://ja.wikipedia.org/wiki/月桂冠大倉記念館, note: "a storehouse of the Ōkura Tsunekichi shop, today's Gekkeikan; the page does not say when brewing in it stopped"}
+  access: open
+  website: https://www.gekkeikan.co.jp/enjoy/museum/
+  wikipedia_url: https://ja.wikipedia.org/wiki/月桂冠大倉記念館
+  picture: "Gekkeikan Okura Sake Museum01nt3200.jpg"
+  outline: {osm: way/674180885}
+  address: 247 Minamihama-chō, Fushimi-ku, Kyoto
+  stood: {from: "1909", source: https://ja.wikipedia.org/wiki/月桂冠大倉記念館}
+kinds:
+  specialty-museums: {}
+sources:
+  - https://ja.wikipedia.org/wiki/月桂冠大倉記念館
+  - https://en.wikipedia.org/wiki/Gekkeikan
+notes: |
+  The sake museum of Gekkeikan, the Fushimi brewer founded in 1637, in a brewery storehouse of 1909 on the Horikawa
+  canal, opened in 1987. Its route follows the brewing process with about 400 of its 6,120 brewing tools, a
+  city-designated tangible folk cultural property; the Sakamizu spring rises in its grounds, and the Jikkokubune
+  boats land behind it. The building and its tools are recognised, with the company's other brewery buildings, as
+  heritage of modern industrialisation.
+  No English article of the museum itself; the English page is the company's. The address is the Japanese page's.

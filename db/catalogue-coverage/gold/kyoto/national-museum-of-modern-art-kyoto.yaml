@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum-of-modern-art-kyoto
+ids: {wikidata: Q1055628, osm: way/100398402}
+statements:
+  name: National Museum of Modern Art, Kyoto
+  alias: ["The National Museum of Modern Art, Kyoto", MoMAK, Kyōto Kokuritsu Kindai Bijutsukan, 京都国立近代美術館]
+  shape: point
+  location: {lat: 35.01239, lon: 135.78194}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {until: "1986", source: https://ja.wikipedia.org/wiki/京都国立近代美術館, note: "the present building by Fumihiko Maki, kept lower than the great torii of Heian Shrine beside it, on the site of the old building taken down in 1984; no start is given"}
+  maker: {value: Fumihiko Maki, role: architect, source: "https://en.wikipedia.org/wiki/National_Museum_of_Modern_Art,_Kyoto"}
+  use:
+    - {value: museum, from: "1963-03-01", source: "https://en.wikipedia.org/wiki/National_Museum_of_Modern_Art,_Kyoto", note: "opened as the Kyoto annex of the National Museum of Modern Art in Tokyo, independent as the National Museum of Modern Art, Kyoto from 1 June 1967; the present building opened to the public on 26 October 1986"}
+    - {value: exhibition hall, until: "1962", source: https://ja.wikipedia.org/wiki/京都国立近代美術館, note: "the old building was the annex of the Kyoto Municipal Exhibition Hall for Industrial Affairs (京都市勧業館別館), refitted and handed to the state in 1962"}
+  access: open
+  website: https://www.momak.go.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/National_Museum_of_Modern_Art,_Kyoto
+  picture: "National Museum of Modern Art Kyoto 2010.jpg"
+  outline: {osm: way/100398402}
+  address: 26-1 Okazaki Enshōji-chō, Sakyō-ku, Kyoto
+  stood:
+    - {until: "1984", reason: demolished, source: https://ja.wikipedia.org/wiki/京都国立近代美術館, note: "the old building, the city's exhibition-hall annex, taken down in 1984; no page read dates its building"}
+    - {from: "1986", source: https://ja.wikipedia.org/wiki/京都国立近代美術館}
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/National_Museum_of_Modern_Art,_Kyoto
+  - https://ja.wikipedia.org/wiki/京都国立近代美術館
+notes: |
+  The national museum of 20th-century art in Okazaki Park, opposite the Kyoto City KYOCERA Museum of Art and
+  beside the great torii of Heian Shrine, with weight on Kyoto's nihonga and on crafts (Kawai
+  Kanjirō's pottery among them). It began in 1963 in the old exhibition-hall annex, which was taken down in 1984;
+  while Maki's building went up, its exhibitions were held at the municipal museum opposite. The same museum on
+  the same ground before and after, so the gap in its standing is the rebuilding, and the old building's start is
+  left unwritten, since no page read dates it.
+  Okazaki Park has no file in the gold, so no within is written.
+  The address is the Japanese page's.

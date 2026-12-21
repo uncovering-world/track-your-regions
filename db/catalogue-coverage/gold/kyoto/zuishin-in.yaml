@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zuishin-in
+ids: {wikidata: Q11658945}
+statements:
+  name: Zuishin-in
+  alias: [隨心院, 随心院, Gohizan Zuishin-in, Ono Monzeki]
+  shape: point
+  location: {lat: 34.95949, lon: 135.81629}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {until: "1599", source: https://ja.wikipedia.org/wiki/随心院, note: "the main hall, rebuilt in Keichō 4 (1599) in the shinden style of the Momoyama period"}
+  access: open
+  website: https://www.zuishinin.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Zuishin-in
+  picture: "Zuishinin Kyoto03s3s4592.jpg"
+  address: 35 Ono Goryō-chō, Yamashina-ku, Kyoto
+  stood: {from: "1599", source: https://ja.wikipedia.org/wiki/随心院, note: "returned to the old ground of Mandala-ji in Keichō 4 (1599) under its 24th abbot Zōkō, when its main hall was rebuilt"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Zuishin-in
+  - https://ja.wikipedia.org/wiki/随心院
+  - https://www.zuishinin.or.jp/
+unmodelled:
+  - fact: "Zuishin-in was built as a sub-temple of Mandala-ji, which Ningai founded here in 991, under that temple's fifth abbot; it became a monzeki temple in 1229, lost nearly all its buildings in the Jōkyū and Ōnin wars, and moved several times within Kyoto before it came back to this ground in 1599"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  The head temple of the Zentsū-ji branch of Shingon, in Ono, the ground of the Ono clan, and the temple of Ono no
+  Komachi, the Heian poet said to have retired here: it keeps her well, a mound of the love letters she was sent,
+  and in its Noh room the pink sliding screens of her life painted in 2009. Its plum garden, Ono Bairin, flowers
+  in March. Only Zuishin-in was rebuilt; Mandala-ji, whose sub-temple it was, was not.
+  Shape: a walled temple of connected halls with its garden, visited as one building, so a point.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matsunoo-taisha
+ids: {wikidata: Q710302}
+statements:
+  name: Matsunoo Taisha
+  alias: [Matsuo Taisha, Matsunoo-taisha, 松尾大社, Matsunoo Jinja, Matsuo-san]
+  shape: area
+  location: {lat: 34.99998, lon: 135.68501}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  maker: {value: Shigemori Mirei, role: designer, source: https://en.wikipedia.org/wiki/Matsunoo_Taisha, note: "the Shōfū-en gardens, finished in 1975; the Japanese page credits him with the Jōko and Kyokusui gardens"}
+  access: open
+  website: http://www.matsunoo.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Matsunoo_Taisha
+  picture: "Matsunoo-taisha honden-1.JPG"
+  address: 3 Arashiyama Miya-machi, Nishikyō-ku, Kyoto
+  stood: {from: "0701", source: https://ja.wikipedia.org/wiki/松尾大社, note: "by the Hata clan's genealogy, Hata no Tori built the hall at this site in Taihō 1 (701) by imperial order and moved the god here from the sacred rock on Mount Matsuo; the English page: established 701"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Matsunoo_Taisha
+  - https://ja.wikipedia.org/wiki/松尾大社
+  - http://www.matsunoo.or.jp/
+notes: |
+  One of the oldest shrines of the Kyoto basin, the Hata clan's, at the foot of Mount Matsuo and at the western end
+  of Shijō-dōri, revered by sake brewers as the god of sake. Its main hall, in the rare ryō-nagare style, was
+  rebuilt in 1397 after a fire of 1285 and largely remade in 1542. Its gardens are Shigemori Mirei's last work.
+  Its address is Arashiyama Miya-machi, but it stands about 1.3 km south of the Arashiyama district's centre,
+  which the guide's list of Arashiyama's sights leaves it out of, so no within is written.
+  Shape: a precinct of halls and gardens walked in the open, so an area; an area of many structures has no
+  construction of its own.

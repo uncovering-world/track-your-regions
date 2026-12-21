@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nintendo-museum
+ids: {wikidata: Q123124346, osm: way/263330850}
+statements:
+  name: Nintendo Museum
+  alias: [ニンテンドーミュージアム]
+  shape: point
+  location: {lat: 34.89278, lon: 135.78417}
+  placed_in: {value: Japan > Kyoto Prefecture > Uji, source: judgement, note: "the city of Uji; the path's levels are the annotator's reading of the region tree"}
+  construction:
+    - {until: "1969", source: https://www.nintendo.co.jp/corporate/release/2021/210602.html, note: "built as Nintendo's Uji plant"}
+    - {until: "2024", source: https://ja.wikipedia.org/wiki/ニンテンドーミュージアム, note: "the plant renovated into the museum; the Japanese page has it finished by the end of March 2024, the English page in May 2024"}
+  maker: {value: Nomura Co., role: designer, source: https://ja.wikipedia.org/wiki/ニンテンドーミュージアム, note: "the page: 乃村工藝社 designed, built and runs the facility"}
+  use:
+    - {value: museum, from: "2024-10-02", source: https://en.wikipedia.org/wiki/Nintendo_Museum}
+    - {value: factory, from: "1969", until: "2016-11", source: https://www.nintendo.co.jp/corporate/release/2021/210602.html, note: "making playing cards and hanafuda, and repairing game consoles as a service centre; the Uji plant, renamed the Uji Ogura plant in 1988, until its work moved to the Uji plant in November 2016"}
+  access: {value: restricted, source: https://museum.nintendo.com/en/, note: "the museum's page: tickets for a set date and time are sold by a random drawing, and only the drawn may buy them"}
+  website: https://museum.nintendo.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nintendo_Museum
+  picture: "Nintendo Museum Entrance.jpg"
+  outline: {osm: way/263330850}
+  address: 56 Kaguraden, Ogura-chō, Uji
+  stood: {from: "1969", source: https://www.nintendo.co.jp/corporate/release/2021/210602.html}
+kinds:
+  specialty-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nintendo_Museum
+  - https://ja.wikipedia.org/wiki/ニンテンドーミュージアム
+  - https://www.nintendo.co.jp/corporate/release/2021/210602.html
+  - https://museum.nintendo.com/en/
+notes: |
+  Nintendo's museum of its own products, from hanafuda cards to its game consoles, in its former Uji Ogura plant,
+  which Nintendo announced on 2 June 2021 it would renovate as a museum; it opened on 2 October 2024. The second
+  floor shows the products, the first holds play exhibits on giant controllers and toys of the past, with a
+  hanafuda workshop, a café and a shop for ticket holders. A walk from Kintetsu Ogura station.
+  The address is the museum's own page's.

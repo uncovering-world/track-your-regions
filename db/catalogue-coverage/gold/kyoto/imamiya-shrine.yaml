@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imamiya-shrine
+ids: {wikidata: Q500955}
+statements:
+  name: Imamiya Shrine
+  alias: [Imamiya-jinja, 今宮神社, Imamiya-sha]
+  shape: area
+  location: {lat: 35.04578, lon: 135.74205}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: http://www.imamiyajinja.org
+  wikipedia_url: https://en.wikipedia.org/wiki/Imamiya_Shrine
+  picture: "251230 Imamiya-jinja Kita-ku Kyoto Japan07s3.jpg"
+  address: 21 Murasakino Imamiya-chō, Kita-ku, Kyoto
+  stood: {from: "1001", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "in Chōhō 3 (1001), in an epidemic, the court built a hall, fence and portable shrine for the plague god here and named it Imamiya-sha; a shrine to the plague god (now the Ekijinja within it) is said to have stood here before 794, and the English page gives 994 for a first rite"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Imamiya_Shrine
+  - https://ja.wikipedia.org/wiki/今宮神社_(京都市)
+  - http://www.imamiyajinja.org
+notes: |
+  A shrine in Murasakino, north of Daitoku-ji, founded to calm epidemics, now prayed at for health and good
+  marriages (the "tama no koshi" of Keishōin, the greengrocer's daughter of Nishijin who became the shōgun's
+  mother and rebuilt it in 1694). It burned in the Ōnin War, in a year the page does not give, and was rebuilt in
+  1496; no page says all of it was lost, so the period of standing is not split. Its Yasurai Matsuri on the second
+  Sunday of April is an Important Intangible Folk Cultural Property, and the two grilled-rice-cake (aburi-mochi)
+  shops at its east gate face each other across the approach.
+  Shape: a precinct of halls walked in the open, so an area; an area of many structures has no construction of
+  its own.

@@ -387,3 +387,167 @@
   subject: rome/portico-of-octavia
   class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "To-ji's Nandaimon was built in 1601 as the west gate of Sanjusangen-do and moved to To-ji in 1895"
+  subject: kyoto/to-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Enryaku-ji's Shaka-dō was the Miroku-dō of Onjō-ji (Mii-dera), moved to Mount Hiei in 1595, and its Great Lecture Hall of 1634 was moved from a Tōshōgū in Sakamoto in 1964"
+  subject: kyoto/enryaku-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Daigo-ji's Kondō was moved from Mangan-ji in Kii Province, the move begun in 1598 for Toyotomi Hideyoshi and finished in 1600"
+  subject: kyoto/daigo-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Ninna-ji's Kondō was built in 1613 as the Shishinden of the Kyoto Imperial Palace and moved to the temple in the Kan'ei era; its Miei-dō was rebuilt with timber of the palace's Seiryōden"
+  subject: kyoto/ninna-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Kozan-ji's Kondō was moved from the Shinkō-in of Ninna-ji in the Kan'ei era (1624-1644)"
+  subject: kyoto/kozan-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Nijo Castle's second keep came from Fushimi Castle, and its Honmaru Palace was moved in 1893-1894 from the former Katsura-no-miya residence in the Kyoto Imperial enclosure"
+  subject: kyoto/nijo-castle
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "The first Nigatsu-dō is estimated to have been completed somewhere between 756 and 772"
+  subject: kyoto/nigatsu-do
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Gangō-ji's Zenshitsu holds timber felled in 582, by a dendrochronological study of 2000, and its roofs are laid with tiles of the Asuka to Nara periods"
+  subject: kyoto/gango-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Tōshōdai-ji's lecture hall is the East Court Assembly Hall of the Heijō Palace, moved and altered around 760"
+  subject: kyoto/toshodai-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Hōryū-ji was rebuilt after the fire of 670 with its Kondō complete by 693 and the pagoda's and middle gate's figures finished by 711; the period it stood again is known only to start before 693"
+  subject: kyoto/horyu-ji
+  class: bounded-date
+  missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+- fact: "Kodai-ji's garden is said to be the work of Kobori Enshū"
+  subject: kyoto/kodai-ji
+  class: uncertain
+  missing: a maker held as an attribution, apart from a maker known for certain
+- fact: "Nanzen-ji's Hōjō garden is said to be the work of Kobori Enshū"
+  subject: kyoto/nanzen-ji
+  class: uncertain
+  missing: a maker held as an attribution, apart from a maker known for certain
+- fact: "Sanzen-in traces its origin to Saichō's hall on Mount Hiei in the Enryaku era (782-806); its seat moved to Sakamoto, then within Kyoto, and settled at its Ōhara office only in 1871, when it took the name Sanzen-in"
+  subject: kyoto/sanzen-in
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Higashi Hongan-ji traces itself to the Ōtani Hongan-ji founded in 1321; the temple on this ground dates from 1602"
+  subject: kyoto/higashi-hongan-ji
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Kifune Shrine stood by 666, the year of the oldest record of a rebuilding of its hall; its founding is dated only by its tradition, to the reign of Emperor Hanzei"
+  subject: kyoto/kifune-shrine
+  class: bounded-date
+  missing: "a start known only by a bound: the place stood before a year, and when it began is not known"
+- fact: "Shōren-in moved to its present site, formerly the temple Jūraku-in, in the Kamakura period (1185-1333), in a year no page gives"
+  subject: kyoto/shoren-in
+  class: bounded-date
+  missing: "a start known only by its bounds: the place stood here from some year within a span"
+- fact: "Shōren-in began as Saichō's Shōren-bō on Mount Hiei, came down to Sanjō Shirakawa and became a monzeki temple about 1150, before it moved to its present site"
+  subject: kyoto/shoren-in
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Shōren-in's pond garden is said to be the work of Sōami, and its Kirishima garden the work of Kobori Enshū"
+  subject: kyoto/shoren-in
+  class: uncertain
+  missing: a maker held as an attribution, apart from a maker known for certain
+- fact: "Daisen-in's dry garden is held to be the work of its founder Kogaku Sōkō by the Japanese page, and its garden and screen paintings are attributed to Sōami by the English page"
+  subject: kyoto/daisen-in
+  class: uncertain
+  missing: a maker held as an attribution, apart from a maker known for certain
+- fact: "Jakkō-in's main hall was restored in the Keichō era (1596-1615), in a year the pages do not fix (one account gives 1603)"
+  subject: kyoto/jakko-in
+  class: bounded-date
+  missing: "a date known only by its bounds: the construction is written as the era's bounds"
+- fact: "Kōryū-ji was founded as the Hata clan's temple in 603 or 622, by its traditions, most likely on the site of the Kitano temple ruins in Kita-ku, before it moved to Uzumasa"
+  subject: kyoto/koryu-ji
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Kōshō-ji was founded by Dōgen in 1233 at Fukakusa in Kyoto, the first Sōtō temple in Japan, and was abandoned after he left for Echizen in 1243, long before it was re-founded at Uji in 1648"
+  subject: kyoto/kosho-ji-uji
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Kōshō-ji's main hall, founder's hall, monks' hall, kitchen, bell tower and gate are said to have been built in 1648 with the remains of the abandoned Fushimi Castle"
+  subject: kyoto/kosho-ji-uji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Taizō-in was founded in 1404 by Hatano Shigemichi at Senbon-dōri Matsubara and was moved into the Myōshin-ji precinct later by Nippō Sōshun, in a year no page gives"
+  subject: kyoto/taizo-in
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Taizō-in's dry garden, the Motonobu no Niwa, is said to be the work of the painter Kanō Motonobu"
+  subject: kyoto/taizo-in
+  class: uncertain
+  missing: a maker held as an attribution, apart from a maker known for certain
+- fact: "Nison-in burned entirely in the Ōnin War (1467-1477), in a year the pages do not give"
+  subject: kyoto/nison-in
+  class: bounded-date
+  missing: "a date known only by its bounds: the end of the first period is written as the century"
+- fact: "Otagi Nenbutsu-ji was founded, by tradition, by Empress Shōtoku in 766 near Rokuharamitsu-ji on today's Matsubara-dōri in Higashiyama, and was restored by Senkan under Emperor Daigo after a Kamo River flood had washed it away"
+  subject: kyoto/otagi-nenbutsu-ji
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Otagi Nenbutsu-ji's main hall, an Important Cultural Property rebuilt in the mid-Kamakura period, was moved from Higashiyama to Saga in 1922"
+  subject: kyoto/otagi-nenbutsu-ji
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Zuishin-in was built as a sub-temple of Mandala-ji, which Ningai founded here in 991, under that temple's fifth abbot; it became a monzeki temple in 1229, lost nearly all its buildings in the Jōkyū and Ōnin wars, and moved several times within Kyoto before it came back to this ground in 1599"
+  subject: kyoto/zuishin-in
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Chūgū-ji was founded as a nunnery in the first half of the 7th century, by tradition by Prince Shōtoku for his mother, about 500 m east of its present ground, where its first golden hall and pagoda were excavated from 1963 (the Chūgū-ji ruins, a Historic Site)"
+  subject: kyoto/chugu-ji
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Chūgū-ji moved to its present ground at about the end of the 16th century, in a year no page gives"
+  subject: kyoto/chugu-ji
+  class: bounded-date
+  missing: "a date known only by its bounds: the start is written as the decade the estimate points to"
+- fact: "Hōsen-in began as the Ryōshō-bō, founded by Sōkai in the Katei era (1235-1238) as a sub-temple of Shōrin-in, which is last recorded in 1466-1467 and is held to have lapsed after"
+  subject: kyoto/hosen-in
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Hōsen-in's corridor ceiling is made of the floorboards of Fushimi Castle on which Torii Mototada and his men killed themselves in 1600"
+  subject: kyoto/hosen-in
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Ōharano Shrine was founded, by tradition, in 784, when Empress Fujiwara no Otomuro brought the Kasuga god of the Fujiwara to Ōharano at the move of the capital to Nagaoka-kyō, most likely at the Irino Shrine elsewhere in Ōharano, before its halls were built on the present ground in 850"
+  subject: kyoto/oharano-shrine
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Seiryō-ji was made a temple in its own name after the monk Chōnen's death in 1016, when his disciple Jōsan set the Shaka statue Chōnen had had carved in China in 985 in Seika-ji's Shaka hall"
+  subject: kyoto/seiryo-ji
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "Shisen-dō became a temple in a year no page gives, after its builder Ishikawa Jōzan died in 1672"
+  subject: kyoto/shisen-do
+  class: bounded-date
+  missing: "a date known only by its bounds: the change of use is written without a date, and the hermitage's use with an end not known"
+- fact: "Kegon-ji began when the monk Hōtan entered the Anshō-ji at Matsuo Kamiyamada in 1709 and renamed it Kegon-ji in 1715, before it moved to its present ground in 1723"
+  subject: kyoto/suzumushi-dera-kegon-ji
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "The Imperial Museum of Kyoto was established as an institution in May 1889; its main hall was built in 1892-1895 and the museum opened in May 1897"
+  subject: kyoto/kyoto-national-museum
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "The Imperial Nara Museum was established as an institution in 1889; its building was built in 1892-1894 and the museum opened on 29 April 1895"
+  subject: kyoto/nara-national-museum
+  class: founding
+  missing: an institution's founding, apart from the construction of the building it is in
+- fact: "The Kyoto International Manga Museum's building, the former Tatsuike Elementary School, is dated only to the Showa era (1926-1989)"
+  subject: kyoto/kyoto-international-manga-museum
+  class: bounded-date
+  missing: "a construction known only by its bounds; a period holds a start and an end, not bounds on them"
+- fact: "The Kyoto Railway Museum's exit building is the old station building of Nijō Station, used there until March 1996, then taken down and re-erected at the museum, first as its entrance"
+  subject: kyoto/kyoto-railway-museum
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"

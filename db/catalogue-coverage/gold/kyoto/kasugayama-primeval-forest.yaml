@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q5367406}
+statements:
+  name: Kasugayama Primeval Forest
+  alias: [Kasugayama Genshirin, 春日山原始林]
+  shape: area
+  location: {value: {lat: 34.68431, lon: 135.86453}, source: https://ja.wikipedia.org/wiki/春日山原始林}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the eighth component in the article's list"}
+  access: {value: restricted, source: https://ja.wikipedia.org/wiki/春日山原始林, note: "the 9.4 km Kasugayama trail circles the forest, open only on some stretches; entering the forest itself, fire and taking plants or animals are forbidden"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kasugayama_Primeval_Forest
+  picture: "Kasugayama Primeval Forest 02.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - https://ja.wikipedia.org/wiki/春日山原始林
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+notes: |
+  About 250 ha of forest on Mount Kasuga, east of the city, held sacred as Kasuga Taisha's mountain and its sacred
+  precinct, where logging has been banned since 841; a Natural Monument since 1924 and a Special Natural Monument
+  since February 1955. A traveller walks it on the Kasugayama trail and the stone-paved Takisaka road beside it. It
+  has no survey line; it is written as a component of the World Heritage property, a part a traveller goes to. A
+  forest is no building, so no construction or period of standing is written. The national-parks-and-reserves kind
+  is the annotator's: a protected forest entered on a trail to be in nature.

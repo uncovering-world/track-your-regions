@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: to-ji
+ids: {wikidata: Q1046403, whc: "688-003"}
+statements:
+  name: To-ji
+  alias: [Tō-ji, Kyō-ō-gokoku-ji, Kyoo Gokoku-ji, 東寺, 教王護国寺]
+  shape: area
+  location: {lat: 34.98056, lon: 135.74778}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the third component in the article's list, as Kyōōgokoku-ji"}
+  access: open
+  dedicated_to: [Q854773]
+  website: https://toji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/T%C5%8D-ji
+  picture: "Toji 2015.JPG"
+  stood: {from: "0796?", source: https://ja.wikipedia.org/wiki/東寺, note: "by tradition (伝) founded in Enryaku 15, 796, two years after the capital moved to Heian-kyō; the English page gives 796"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/T%C5%8D-ji
+  - https://ja.wikipedia.org/wiki/東寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "To-ji's Nandaimon was built in 1601 as the west gate of Sanjusangen-do and moved to To-ji in 1895"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The head temple of the Tōji Shingon school, one of the two official temples flanking the Rashōmon of Heian-kyō,
+  given to Kūkai in 823. Its halls, by the Japanese page: the Lecture Hall begun in 825 and finished in 839, burned
+  in 1486 and rebuilt in 1491; the Miei-dō burned in 1379 and rebuilt in 1380 and 1390; the Kondō burned in 1486
+  and rebuilt in 1603; the five-storied pagoda, the fifth on the site, rebuilt in 1644 (the English page: 1643);
+  and the Nandaimon, built in 1601 as the west gate of Sanjūsangen-dō and moved here in 1895. No fire destroyed
+  the whole precinct, so the period of standing is not split.
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own. The Kōbō-san market fills the precinct on the 21st of each month; it is a subject of its own if the
+  survey lists it.

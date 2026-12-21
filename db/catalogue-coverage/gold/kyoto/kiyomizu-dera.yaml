@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kiyomizu-dera
+ids: {wikidata: Q221716, whc: "688-004"}
+statements:
+  name: Kiyomizu-dera
+  alias: [Otowa-san Kiyomizu-dera, 清水寺]
+  shape: area
+  location: {lat: 34.99483, lon: 135.785}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of:
+    - {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the fourth component in the article's list"}
+    - {value: southern-higashiyama-walk-kiyomizu-dera-to-yasaka-shrine-and-on-to-ginkaku-ji, role: member, ordinal: 1, source: judgement, note: "the first of the stops the survey line names the walk by"}
+  within: {value: higashiyama-district, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the component list places it in Higashiyama-ku, the ward the survey line names"}
+  access: open
+  dedicated_to: [Q10904910]
+  website: https://www.kiyomizudera.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kiyomizu-dera
+  picture: "Kiyomizu-dera, Kyoto, November 2016 -02.jpg"
+  stood: {from: "0778?", source: https://ja.wikipedia.org/wiki/清水寺, note: "by tradition (伝) founded in Hōki 9, 778; the main hall is recorded as rebuilt by Sakanoue no Tamuramaro and Enchin in 798"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Kiyomizu-dera
+  - https://ja.wikipedia.org/wiki/清水寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  The head temple of the Kita Hossō school, on the slope of Mount Otowa, whose main hall's stage stands on a
+  frame of wooden pillars. The precinct burned at least nine times between 1063 and 1629 (the Japanese page);
+  after the fire of 1629 Tokugawa Iemitsu had it rebuilt: the main hall in 1633, the west gate, sutra hall and
+  Oku-no-in in 1631-1633, the three-storied pagoda in 1632. The Niōmon of about 1500 and the bell tower of 1607
+  survived it, so no fire destroyed the whole precinct and the period of standing is not split.
+  Its principal image is an eleven-faced thousand-armed Kannon, a hidden image shown once in 33 years. The
+  Otowa waterfall under the main hall and Jishu Shrine behind it have files of their own, as features.
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

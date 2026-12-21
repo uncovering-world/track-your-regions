@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mii-dera
+ids: {wikidata: Q1756307}
+statements:
+  name: Mii-dera
+  alias: [Onjō-ji, Onjo-ji, 園城寺, 三井寺, Nagarasan Onjō-ji]
+  shape: area
+  location: {lat: 35.01333, lon: 135.85278}
+  placed_in: Japan > Shiga Prefecture > Otsu
+  access: open
+  website: http://www.shiga-miidera.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Mii-dera
+  picture: "Miidera-no-bansho-M2075.jpg"
+  address: 246 Onjōji-chō, Ōtsu, Shiga
+  stood: {from: "06XX", source: https://ja.wikipedia.org/wiki/園城寺, note: "founded in the 7th century as the Ōtomo clan's temple (創建年 7世紀); by tradition Emperor Tenmu licensed it and named it Onjō-ji in 686; the English page: established 672"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Mii-dera
+  - https://ja.wikipedia.org/wiki/園城寺
+  - http://www.shiga-miidera.or.jp/
+notes: |
+  The head temple of the Tendai Jimon school, at the foot of Mount Hiei above Lake Biwa in Ōtsu, restored by
+  Enchin in the 9th century and burned again and again by the monks of Enryaku-ji. In the 11th month of Bunroku 4
+  (1595) Toyotomi Hideyoshi confiscated its lands and had most halls pulled down or moved (its golden hall now
+  stands as the Shaka-dō of Enryaku-ji's Saitō); a few halls and sub-temples were left, so the period of standing
+  is not split. It was restored from 1598: the golden hall, given by Kōdai-in in 1599, the Kangaku-in and
+  Kōjō-in guest halls of 1600 and 1601 (National Treasures), and the great gate and three-storied pagoda moved
+  from Fushimi Castle in 1601. Its evening bell is one of the Eight Views of Ōmi, and its Kannon-dō is the 14th
+  temple of the Saigoku pilgrimage.
+  Shape: a hillside precinct of many halls and sub-temples walked in the open, so an area; an area of many
+  structures has no construction of its own.

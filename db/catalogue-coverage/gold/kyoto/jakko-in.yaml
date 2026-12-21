@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jakko-in
+ids: {wikidata: Q911985}
+statements:
+  name: Jakko-in
+  alias: [Jakkō-in, 寂光院, Seikōzan Jakkō-in Gyokusen-ji]
+  shape: point
+  location: {lat: 35.1241, lon: 135.82104}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: ohara, source: https://ja.wikipedia.org/wiki/寂光院, note: "its address is Ōhara Kusao-chō 676, in the village of Ōhara"}
+  construction:
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/寂光院, note: "the main hall was restored by Katagiri Katsumoto at the order of Yodo-dono and Toyotomi Hideyori in the Keichō era (1596-1615), or repaired in 1603; the bounds of the era, not a period of building (gaps.yaml)"}
+    - {until: "2005-06-02", source: https://ja.wikipedia.org/wiki/寂光院, note: "the main hall burned in an arson on 9 May 2000 and was rebuilt, finished on 2 June 2005"}
+  access: open
+  website: https://www.jakkoin.jp/
+  wikipedia_url: https://ja.wikipedia.org/wiki/寂光院
+  picture: "JyakkouinHondo.jpg"
+  address: 676 Ōhara Kusao-chō, Sakyō-ku, Kyoto
+  stood: {from: "0594?", source: https://ja.wikipedia.org/wiki/寂光院, note: "by the temple's tradition (寺伝), founded by Prince Shōtoku in Suiko 2 (594); Edo-period gazetteers give Kūkai or Ryōnin (late 11th century) instead"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/寂光院
+  - https://www.jakkoin.jp/
+unmodelled:
+  - fact: "Jakkō-in's main hall was restored in the Keichō era (1596-1615), in a year the pages do not fix (one account gives 1603)"
+    missing: "a date known only by its bounds: the construction is written as the era's bounds"
+notes: |
+  A Tendai nunnery in Ōhara, where Kenreimon-in, the mother of Emperor Antoku, lived out her life after the fall
+  of the Taira in 1185, and where the retired Emperor Go-Shirakawa visited her in 1186 (the Tale of the Heike's
+  Ōhara Gokō). The arson of 2000 took the main hall and burned its Jizō, which survives charred; the hall was
+  rebuilt to its old form in 2005. The rest of the temple was not lost, so the period of standing is not split.
+  Shape: a small hillside nunnery, visited as one hall with its garden, so a point.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saiho-ji-kokedera
+ids: {wikidata: Q1516753, whc: "688-011"}
+statements:
+  name: Saiho-ji
+  alias: [Saihō-ji, Kokedera, Koke-dera, Moss Temple, 西芳寺, 苔寺]
+  shape: area
+  location: {lat: 34.9925, lon: 135.68417}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the eleventh component in the article's list, in Nishikyō-ku"}
+  maker: {value: Musō Soseki, role: designer, source: https://ja.wikipedia.org/wiki/西芳寺, note: "designed the garden when he restored the temple in 1339"}
+  access:
+    - {value: restricted, from: "1977", source: https://ja.wikipedia.org/wiki/西芳寺, note: "since 1977 a visit is booked in advance, by return postcard or, since 1 June 2021, online, and includes sutra copying; ¥3,000 by postcard, ¥4,000 online"}
+    - {value: open, until: "1977", source: https://ja.wikipedia.org/wiki/西芳寺}
+  dedicated_to: [Q236242]
+  website: https://saihoji-kokedera.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Saih%C5%8D-ji_(Kyoto)
+  picture: "Saihouji-kokedera01.jpg"
+  stood: {from: "0731?", source: https://ja.wikipedia.org/wiki/西芳寺, note: "by tradition Gyōki made Prince Shōtoku's villa a temple in Tenpyō 3, 731, a date the page calls traditional; Musō Soseki restored it as a Zen temple in 1339"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://ja.wikipedia.org/wiki/西芳寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  The Moss Temple. Musō Soseki restored it in 1339 with Settsu Chikahide, laid out its garden, a dry landscape above
+  and a pond garden below, and renamed it Saihō-ji. It burned in 1469 in the Ōnin War and again in 1568, at
+  rebuildings the page does not date, so the period of standing is not split. The carpet of more than 120 mosses
+  grew only from the late Edo period. The main hall, Sairai-dō, was rebuilt in 1969; the Shōnan-tei tea house is
+  credited by tradition to Sen no Shōan. Independent (単立), of Rinzai lineage.
+  Shape: a precinct of halls and a large garden walked in the open, so an area; an area of many structures has no
+  construction of its own.

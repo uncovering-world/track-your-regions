@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-kyoto
+ids: {wikidata: Q11375592, osm: way/352042994}
+statements:
+  name: Museum of Kyoto
+  alias: [The Museum of Kyoto, Kyoto Bunka Hakubutsukan, Bunpaku, 京都文化博物館, 京都府京都文化博物館]
+  shape: point
+  location: {lat: 35.00917, lon: 135.76222}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1903", until: "1906", source: https://ja.wikipedia.org/wiki/京都文化博物館, note: "the annex, built as the Bank of Japan's Kyoto branch in brick, in the Tatsuno style"}
+    - {from: "1986-10", until: "1988-09", source: https://ja.wikipedia.org/wiki/京都文化博物館, note: "the main building, seven storeys and a basement, north of the annex"}
+  maker:
+    - {value: Tatsuno Kingo, role: architect, source: https://ja.wikipedia.org/wiki/京都文化博物館}
+    - {value: Nagano Uheiji, role: architect, source: https://ja.wikipedia.org/wiki/京都文化博物館}
+  use:
+    - {value: museum, from: "1988-10-01", source: https://ja.wikipedia.org/wiki/京都文化博物館, note: "the Museum of Kyoto, founded by Kyoto Prefecture for the 1200th year of the capital; the old bank is its annex"}
+    - {value: museum, from: "1968-05", until: "1986", source: https://en.wikipedia.org/wiki/Museum_of_Kyoto, note: "the Heian Museum of Ancient History, the private museum of the Paleological Association of Japan, in the old bank, which the association gave to the prefecture in 1986"}
+    - {value: bank, from: "1906", until: "1965", source: https://ja.wikipedia.org/wiki/京都文化博物館, note: "the Bank of Japan's Kyoto branch"}
+  access: open
+  website: https://www.bunpaku.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Museum_of_Kyoto
+  picture: "Museum of Kyoto 20101204-002.jpg"
+  outline: {osm: way/352042994}
+  address: Takakura-dōri Sanjō-agaru, Higashikata-chō, Nakagyō-ku, Kyoto
+  stood: {from: "1906", source: https://ja.wikipedia.org/wiki/京都文化博物館}
+kinds:
+  history-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Museum_of_Kyoto
+  - https://ja.wikipedia.org/wiki/京都文化博物館
+notes: |
+  The prefecture's museum of Kyoto's history and culture, on Sanjō-dōri at Takakura, opened on 1 October 1988.
+  Its main building holds the history galleries (with the Gion Festival's float hangings), a film theatre and the
+  special exhibitions, and a street of shops in the style of late-Edo town houses; the annex, the former Bank of
+  Japan Kyoto branch (an Important Cultural Property since 1969), holds a hall and shops, its old vault a café.
+  One museum on one ground, so it states the construction of both buildings. Its main building's architect is not
+  named by the pages read.
+  The Japanese page reports a renewal of about seven months, reopened on 9 July 2011, without saying the museum
+  was shut throughout, so no closure is written. The address is the Japanese page's.

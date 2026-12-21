@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fushimi-inari-taisha
+ids: {wikidata: Q714828}
+statements:
+  name: Fushimi Inari-taisha
+  alias: [Fushimi Inari Shrine, Fushimi Inari, 伏見稲荷大社, Oinari-san]
+  shape: area
+  location: {lat: 34.9672, lon: 135.77339}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://inari.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Fushimi_Inari-taisha
+  picture: "Fushimiinari-taisha, naihaiden-1.jpg"
+  address: 68 Fukakusa Yabunouchi-chō, Fushimi-ku, Kyoto
+  stood: {from: "0711?", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "founded by tradition (伝) on the 7th day of the 2nd month of Wadō 4 (711), by the Hata clan; the English page: \"traditionally dated to 711\""}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Fushimi_Inari-taisha
+  - https://ja.wikipedia.org/wiki/伏見稲荷大社
+  - https://inari.jp/
+notes: |
+  The head shrine of Inari, at the western foot of Mount Inari, whose three peaks are its object of worship.
+  Its precinct runs from the Rōmon gate Toyotomi Hideyoshi gave in 1588-1589 up the mountain along paths of
+  thousands of torii to the summit; the survey's alias Senbon Torii names the double row of gates near the main
+  hall, a part with no file here. The mountain circuit is a survey line of its own, the
+  route mount-inari-summit-loop.
+  Every building burned in the Ōnin War, in a year the pages do not give, and the main hall was rebuilt and
+  rededicated in 1499 (the Japanese page), so the period of standing is not split.
+  Shape: a precinct of many halls and the mountain's paths walked in the open, so an area; an area of many
+  structures has no construction of its own. The precinct is open at all hours and free.

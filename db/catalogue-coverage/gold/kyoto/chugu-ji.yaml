@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chugu-ji
+ids: {wikidata: Q1091232}
+statements:
+  name: Chugu-ji
+  alias: [Chūgū-ji, 中宮寺, Hōkōzan Chūgū-ji, Ikaruga Gosho]
+  shape: point
+  location: {lat: 34.61497, lon: 135.73958}
+  placed_in: Japan > Nara Prefecture > Ikaruga
+  access: open
+  website: http://www.chuguji.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Chūgū-ji
+  picture: "Chuguji Hondo 2008.jpg"
+  address: 1-1-2 Hōryūji Kita, Ikaruga, Ikoma District, Nara
+  stood: {from: "159X", source: https://ja.wikipedia.org/wiki/中宮寺, note: "after it burned in the Sengoku period it took refuge in a sub-temple of Hōryū-ji on this ground and stayed; the move is estimated at about the end of the 16th century (16世紀末頃と推定), when it became a monzeki temple"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Chūgū-ji
+  - https://ja.wikipedia.org/wiki/中宮寺
+  - http://www.chuguji.jp/
+unmodelled:
+  - fact: "Chūgū-ji was founded as a nunnery in the first half of the 7th century, by tradition by Prince Shōtoku for his mother, about 500 m east of its present ground, where its first golden hall and pagoda were excavated from 1963 (the Chūgū-ji ruins, a Historic Site)"
+    missing: an institution's founding, apart from the construction of the building it is in
+  - fact: "Chūgū-ji moved to its present ground at about the end of the 16th century, in a year no page gives"
+    missing: "a date known only by its bounds: the start is written as the decade the estimate points to"
+notes: |
+  A nunnery of the Shōtoku school beside the East Precinct (Tōin) of Hōryū-ji, which it has been at one with
+  since its founding. It holds the seated bodhisattva in meditation (by tradition Nyoirin Kannon), its main image
+  and a National Treasure, shown in a modern main hall set in a pond, and the remnants of the Tenjukoku
+  Shūchō, the oldest Japanese embroidery, also a National Treasure, rediscovered by the nun Shinnyo in 1274
+  (shown as a copy). Its main hall was repaired and reopened on 5 April 2021.
+  Written beside Hōryū-ji (survey slug horyu-ji, block B1) with no relation: it is its own temple, not a part of
+  the World Heritage property, and has its own gate and ticket.
+  Shape: a small nunnery visited as one hall, so a point.
