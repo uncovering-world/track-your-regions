@@ -119,10 +119,19 @@ describe('a point verdict in the object’s history', () => {
       .toBe('Founded: "1560" → "none"');
   });
 
-  it("words a kind's start the curator changed as its Dates row reads it (#3133)", () => {
+  it("words a kind's start and a use the curator changed as their Dates rows read them (#3133)", () => {
     const day = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
     expect(formatLogDetails(entry('edited', { kindStart: { kind: 'Monuments & memorials', old: null, new: day(1966) } })))
       .toBe('In Monuments & memorials: "since it was built" → "since 1966"');
+    const y = (year: number, month: number | null = null) => ({ year, month, day: null });
+    expect(formatLogDetails(entry('edited', { use: { old: null, new: { what: 'mosque', from: y(786), until: y(1236), ended: true } } })))
+      .toBe('Use: "none" → "A mosque from 786 until 1236"');
+    expect(formatLogDetails(entry('edited', { use: { old: { what: 'cathedral', from: y(1236), until: null, ended: false }, new: null } })))
+      .toBe('Use: "A cathedral since 1236" → "none"');
+    // A month-only correction shows; an end on a day not known reads as the card's dates line does.
+    expect(formatLogDetails(entry('edited', {
+      use: { old: { what: 'church', from: y(1920), until: null, ended: true }, new: { what: 'church', from: y(1920, 6), until: null, ended: true } },
+    }))).toBe('Use: "A church from 1920" → "A church from June 1920"');
   });
 
   it('leaves the other kinds of entry as they were', () => {

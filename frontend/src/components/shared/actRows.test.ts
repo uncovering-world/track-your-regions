@@ -35,6 +35,12 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(start(on(1966), null)).toMatchObject({ after: 'since it was built' });
   });
 
+  it("writes a place's use as its Dates row reads it (#3133)", () => {
+    const [use] = actRows(act('edited', { use: { old: null, new: { what: 'mosque', from: { year: 785, month: null, day: null }, until: { year: 1236, month: null, day: null }, ended: true } } }));
+    expect(use).toMatchObject({ before: 'none' });
+    expect(use.after).toMatch(/^A mosque from 785 until 1236$/);
+  });
+
   it("moves a place by its two coordinates, and keeps the edit's bookkeeping out of the facts", () => {
     const rows = actRows(act('location_edited', {
       location: { old: { lat: 34.006111111111, lon: 36.208611111111 }, new: { lat: 34.006440556697925, lon: 36.2065162893291 } },

@@ -25,6 +25,11 @@ export interface TypedDay { year: string; month: string; day: string; era: 'AD' 
 
 export const NOTHING_TYPED: TypedDay = { year: '', month: '', day: '', era: 'AD' };
 
+/** A held date as a form's typed fields, so *Change…* starts from it: its year, month and day, and its era. */
+export const typedOf = (date: { year: number; month: number | null; day: number | null } | null): TypedDay => (date
+  ? { year: String(Math.abs(date.year)), month: date.month ? String(date.month) : '', day: date.day ? String(date.day) : '', era: date.year < 0 ? 'BC' : 'AD' }
+  : NOTHING_TYPED);
+
 /**
  * The day the choice stands for: the source's, null where none is known, or
  * undefined while another day is not a day yet. A day exists and is not still

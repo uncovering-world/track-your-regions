@@ -21,6 +21,7 @@ vi.mock('../../api/pastPositions', async (original) => ({
   ...await original<typeof import('../../api/pastPositions')>(),
   fetchPastPositions: vi.fn(async () => ({ positions: [], today: null })),
 }));
+vi.mock('../../api/uses', () => ({ fetchUses: vi.fn(async () => ({ uses: [], source: null, choices: [] })), changeUse: vi.fn() }));
 
 import { fetchExperienceStanding, setExperienceStanding } from '../../api/curation';
 import { PlaceDatesSection } from './PlaceDatesSection';

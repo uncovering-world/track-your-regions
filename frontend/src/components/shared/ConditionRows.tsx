@@ -25,8 +25,7 @@ import {
 import { queryKeys } from '../../api/queryKeys';
 import { ApiError } from '../../api/fetchUtils';
 import { ReasonedButton, ReasonPick, saveLabel, type PickedReason } from './ReasonPick';
-import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type TypedDay } from './DayChoice';
-import type { PeriodDate } from './periodWords';
+import { chosenDay, DayChoice, NOTHING_TYPED, typedOf, type DayPick } from './DayChoice';
 import { conditionDays } from './stayWords';
 
 type Why = PickedReason<CurationReasonCode>;
@@ -62,10 +61,6 @@ interface Props {
   onAnswered: () => void;
 }
 
-/** A held date as the form's typed fields, so *Change…* starts from it. */
-const typedOf = (date: PeriodDate | null): TypedDay => (date
-  ? { year: String(Math.abs(date.year)), month: date.month ? String(date.month) : '', day: date.day ? String(date.day) : '', era: date.year < 0 ? 'BC' : 'AD' }
-  : NOTHING_TYPED);
 
 export function ConditionRows({ condition, experienceId, name, addable = true, regionId, onAnswered }: Props) {
   const terms = TERMS[condition];
