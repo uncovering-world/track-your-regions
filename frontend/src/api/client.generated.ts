@@ -7524,6 +7524,8 @@ export interface Period {
      * @nullable
      */
   useClass?: string | null;
+  /** On a source's span not in worship (#3254): the label of the class or the use it was read from (`secularized church`). */
+  classLabel?: string;
 }
 
 /**

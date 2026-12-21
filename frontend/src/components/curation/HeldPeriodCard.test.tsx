@@ -300,6 +300,89 @@ describe('a memorial that began later than its building (#3133)', () => {
   });
 });
 
+describe('a place of worship a source reads out of worship (#3254)', () => {
+  // Sainte-Chapelle: its item holds a secularized church and dates nothing.
+  const SAINTE_CHAPELLE = {
+    ...heldItem(307, 'Sainte-Chapelle', { ofMembership: false, says: 'secular', current: [], proposed: [{ ...open(null), classLabel: 'secularized church' }] }),
+    kind_id: 4, kind_name: 'Places of worship', kind_type: 'chapel',
+  } as ReviewQueueItem;
+  // I Gesuiti: a working church its item states a hospital since 1154, by a use statement.
+  const GESUITI = {
+    ...SAINTE_CHAPELLE, id: 308, name: 'I Gesuiti',
+    held_period: { ...SAINTE_CHAPELLE.held_period!, recordId: 3080, proposed: [{ ...open({ ...on(1154), property: 'P366' }), classLabel: 'hospital' }] },
+  } as ReviewQueueItem;
+
+  function showWithSkip(item: ReviewQueueItem, onSkip: () => void) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><HeldPeriodCard items={[item]} onDone={() => {}} onSkip={onSkip} /></QueryClientProvider>);
+  }
+
+  it('asks whether it is in worship, with what was read in a table, the yes of services first', () => {
+    const onSkip = vi.fn();
+    showWithSkip(SAINTE_CHAPELLE, onSkip);
+    expect(screen.getByRole('heading', { name: 'Is Sainte-Chapelle in worship?' })).toBeInTheDocument();
+    expect(screen.getByText('Readers see no mark until you answer.')).toBeInTheDocument();
+    expect(screen.getAllByRole('row').map((row) => row.textContent))
+      .toEqual(['ReadValueRead from', 'Classsecularized churchWikidata', 'Sincenot stated']);
+    const answers = within(screen.getByRole('group', { name: 'Is Sainte-Chapelle in worship?' })).getAllByRole('button').map((button) => button.textContent);
+    expect(answers).toEqual(['Yes, services are held', 'No, not in worship…', 'Not sure']);
+    fireEvent.click(screen.getByRole('button', { name: 'Not sure' }));
+    expect(onSkip).toHaveBeenCalled();
+  });
+
+  it('sends "No, not in worship" as the yes, with no year where none is known, and a year typed as its start', async () => {
+    show(SAINTE_CHAPELLE);
+    fireEvent.click(screen.getByRole('button', { name: 'No, not in worship…' }));
+    knowFrom(/website/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: not in worship' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(307, expect.objectContaining({
+      says: 'secular', answer: 'yes', reasonCode: 'own-website', from: null,
+    })));
+    cleanup();
+    mockedAnswer.mockClear();
+    show(SAINTE_CHAPELLE);
+    fireEvent.click(screen.getByRole('button', { name: 'No, not in worship…' }));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Not in worship since' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Another date…' }));
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '1803' } });
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: not in worship since 1803' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(307, expect.objectContaining({
+      answer: 'yes', from: { year: 1803, month: null, day: null },
+    })));
+  });
+
+  it('sends "Yes, services are held" as the no, and keeps a use statement\'s year as the source\'s', async () => {
+    show(GESUITI);
+    expect(screen.getAllByRole('row').map((row) => row.textContent)).toEqual(['ReadValueRead from', 'Used ashospital since 1154Wikidata']);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, services are held' }));
+    expect(screen.queryByRole('combobox', { name: 'Not in worship since' })).toBeNull();
+    knowFrom(/website/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: in worship' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(308, expect.objectContaining({ answer: 'no', reasonCode: 'own-website' })));
+    cleanup();
+    mockedAnswer.mockClear();
+    show(GESUITI);
+    fireEvent.click(screen.getByRole('button', { name: 'No, not in worship…' }));
+    knowFrom(/website/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: not in worship since 1154' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(308, expect.objectContaining({ answer: 'yes' })));
+    expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('from');
+  });
+
+  it("keeps a source's start stated by its century as it stands, in its own words", async () => {
+    // A warehouse since the 16th century, its use statement dated to the century.
+    const century = { ...on(1501), span: 'century' as const, property: 'P366' };
+    show({ ...GESUITI, held_period: { ...GESUITI.held_period!, proposed: [{ ...open(century), classLabel: 'warehouse' }] } } as ReviewQueueItem);
+    fireEvent.click(screen.getByRole('button', { name: 'No, not in worship…' }));
+    expect(screen.getByRole('combobox', { name: 'Not in worship since' })).toHaveTextContent('16th century');
+    knowFrom(/website/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: not in worship since 16th century' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(308, expect.objectContaining({ answer: 'yes' })));
+    expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('from');
+  });
+});
+
 describe('an answer on a card of two questions (#2718)', () => {
   // The Kakhovka Dam asked twice: its end, and a gap a second source reads in its standing.
   const GAP = { ...ODEON, id: 301, name: 'Kakhovka Dam' } as ReviewQueueItem;

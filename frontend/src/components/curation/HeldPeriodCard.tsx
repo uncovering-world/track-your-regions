@@ -9,8 +9,10 @@
  * kind's standing that begins later than the place asks when the place became
  * what the kind offers it as ("Did Valentin submarine pens become a memorial
  * in 2015?", #3133). A place's uses ask each use a source names ("Was Hagia
- * Sophia used as each of these?", #3133). Readers see the place as it stands
- * until a curator answers. The source is named as the page that was read
+ * Sophia used as each of these?", #3133). A place of worship a source reads
+ * out of worship asks whether it is in worship, with what was read in a
+ * table ("Is Sainte-Chapelle in worship?", #3254). Readers see the place as
+ * it stands until a curator answers. The source is named as the page that was read
  * (docs/tech/interface-writing.md, rules 8 and 10).
  */
 
@@ -34,6 +36,7 @@ import { conditionDays } from '../shared/stayWords';
 import { roleWords } from '../../utils/experienceTypes';
 import { heldShape, type DatesShape } from './heldPeriodShape';
 import { ItemHeader } from './queueCard';
+import { WorshipReadTable } from './WorshipReadTable';
 import { SAID } from './selection/answerWords';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
@@ -60,6 +63,8 @@ const KEEP_DATES = ['source-page', 'place-history', 'other'] as const satisfies 
 const IN_RUINS = ['place-history', 'other'] as const satisfies readonly Refuse[];
 const CONFIRM_START = ['own-website', 'official-notice', 'place-history', 'other'] as const satisfies readonly Confirm[];
 const KEEP_START = ['place-history', 'source-page', 'other'] as const satisfies readonly Refuse[];
+const IN_WORSHIP = ['own-website', 'place-history', 'other'] as const satisfies readonly Refuse[];
+const NOT_IN_WORSHIP = ['own-website', 'place-history', 'official-notice', 'other'] as const satisfies readonly Confirm[];
 
 /** A source's day as the pop-up list offers it: one stated to the day, month or year, not by its span. */
 const offerOf = (date: PeriodDate | null): PickedDay | null =>
@@ -93,6 +98,11 @@ export function heldQuestion(
       return { question: `Is ${name} open to visitors?`, line: `${held.source} gives an opening still ahead. Readers see it as it stands until you answer.` };
     case 'dates':
       return { question: `Do ${name}'s dates change?`, line: `${held.source} reads them otherwise. Readers see the current ones until you answer.` };
+    case 'worship':
+      return {
+        question: `Is ${name} in worship?`,
+        line: 'Readers see no mark until you answer.',
+      };
   }
 }
 
@@ -167,10 +177,17 @@ interface Answer {
   inRuinsSince?: true;
   /** The yes that gives another day than the source's, which the curator types (#3133). */
   anotherDay?: true;
+  /** The yes that says since when a place of worship is not in worship, the source's day or another (#3254). */
+  notSince?: true;
 }
 
 /** A day picked, as the button says it: "since 1945", "on 6 June 2023"; null while none is known. */
 const dayTail = (word: string, day: PickedDay | null | undefined): string => (day ? ` ${word} ${dayWords(day)}` : ', date not known');
+/** Since when a place is not in worship, where a day is given: nothing where it is not known. */
+const sinceTail = (day: PickedDay | null | undefined, words?: string): string => {
+  const said = words ?? (day ? dayWords(day) : null);
+  return said ? ` since ${said}` : '';
+};
 
 /**
  * The answers of a shape, the yes first as the card always drew them. A
@@ -180,9 +197,12 @@ const dayTail = (word: string, day: PickedDay | null | undefined): string => (da
  * it stands in ruins since that end (`inRuinsSince`, ADR-0267 decision 4),
  * a no that writes the ruin: "It stands, in ruins since 226 BC". A later
  * start's no comes first, since it is what readers see until the answer:
- * "No, since it was built", "Yes, in 2015", "Another year…".
+ * "No, since it was built", "Yes, in 2015", "Another year…". Whether a
+ * place is in worship asks the yes of services first, which is the no the
+ * server reads, since readers see no mark until the answer: "Yes, services
+ * are held", "No, not in worship…".
  */
-function answersOf(shape: DatesShape, day: PickedDay | null | undefined, role: string): Answer[] {
+function answersOf(shape: DatesShape, day: PickedDay | null | undefined, role: string, sourceWords?: string): Answer[] {
   const since = shape.shape === 'gone' && shape.until ? ` ${conditionDays(shape.until, null)}` : '';
   switch (shape.shape) {
     case 'gone':
@@ -217,16 +237,24 @@ function answersOf(shape: DatesShape, day: PickedDay | null | undefined, role: s
         { value: 'yes', label: 'Yes, take them', records: 'take the new dates', reasons: CONFIRM_DATES },
         { value: 'no', label: 'No, keep the current ones', records: 'keep the current dates', reasons: KEEP_DATES },
       ];
+    case 'worship':
+      return [
+        { value: 'no', label: 'Yes, services are held', records: 'in worship', reasons: IN_WORSHIP },
+        { value: 'yes', label: 'No, not in worship…', records: `not in worship${sinceTail(day, sourceWords)}`, reasons: NOT_IN_WORSHIP, notSince: true },
+      ];
   }
 }
 
 /** The fields a yes that gives a day shows: the day, and how a place that is gone ended. */
-function DayFields({ shape, offer, source, pick, onPick, typed, onType, ending, onEnding }: {
-  shape: DatesShape['shape']; offer: PickedDay | null; source: { href: string | null; name: string } | null;
+function DayFields({ shape, offer, offerLabel, source, pick, onPick, typed, onType, ending, onEnding }: {
+  shape: DatesShape['shape']; offer: PickedDay | null; offerLabel?: string; source: { href: string | null; name: string } | null;
   pick: DayPick; onPick: (pick: DayPick) => void; typed: TypedDay; onType: (typed: TypedDay) => void;
   ending: PlaceEndingChoice | ''; onEnding: (ending: PlaceEndingChoice | '') => void;
 }) {
   if (shape === 'opening') return <DayChoice label="Open since" offer={null} pick={pick} onPick={onPick} typed={typed} onType={onType} />;
+  if (shape === 'worship') {
+    return <DayChoice label="Not in worship since" offer={offer} offerLabel={offerLabel} source={source} pick={pick} onPick={onPick} typed={typed} onType={onType} />;
+  }
   if (shape === 'begins') {
     return <DayChoice label="Since" offer={null} listed={false} pick={pick} onPick={onPick} typed={typed} onType={onType} />;
   }
@@ -241,6 +269,13 @@ function DayFields({ shape, offer, source, pick, onPick, typed, onType, ending, 
   );
 }
 
+/** Since when it is not in worship, where a yes asks it: the source's start kept as it stands, or the curator's. */
+const sinceSent = (asksDay: boolean, pick: DayPick, day: PickedDay | null | undefined): Pick<HeldPeriodAnswerBody, 'from'> =>
+  (asksDay && pick !== 'source' ? { from: day ?? null } : {});
+
+/** A source's day in its own words, where the curator keeps it: the century or decade it is stated by. */
+const sourceWordsOf = (pick: DayPick, offerLabel: string | undefined): string | undefined => (pick === 'source' ? offerLabel : undefined);
+
 /** A later start's other year, as the curator typed it: the membership's start (`from`). */
 const anotherDaySent = (answer: Answer | null, day: PickedDay | null | undefined): Pick<HeldPeriodAnswerBody, 'from'> =>
   (answer?.anotherDay && day ? { from: day } : {});
@@ -248,7 +283,23 @@ const anotherDaySent = (answer: Answer | null, day: PickedDay | null | undefined
 /** A yes that gives a day shows its fields, and waits for a day: an unfinished one is no day yet. */
 function asksForDay(shape: DatesShape, answer: Answer | null): boolean {
   if (answer?.value !== 'yes') return false;
-  return shape.shape === 'gone' || shape.shape === 'closed' || shape.shape === 'opening' || !!answer.anotherDay;
+  return shape.shape === 'gone' || shape.shape === 'closed' || shape.shape === 'opening' || !!answer.anotherDay || !!answer.notSince;
+}
+
+/**
+ * The day a yes offers first, the source's end or a place of worship's start
+ * out of worship, and the pick where the source gives none. A start a source
+ * states by its century or decade is offered in its own words, and kept as it
+ * stands where picked.
+ */
+function dayOffered(shape: DatesShape): { offer: PickedDay | null; offerLabel?: string; firstPick: DayPick } {
+  if (shape.shape === 'worship') {
+    const { since } = shape;
+    if (!since) return { offer: null, firstPick: 'unknown' };
+    return { offer: { year: since.year, month: since.month, day: since.day }, ...(since.span === null ? {} : { offerLabel: periodDateWords(since) }), firstPick: 'unknown' };
+  }
+  const until = shape.shape === 'gone' || shape.shape === 'closed' ? shape.until : null;
+  return { offer: offerOf(until), firstPick: shape.shape === 'opening' ? 'unknown' : 'other' };
 }
 
 function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, onSend, onSkip }: {
@@ -268,9 +319,7 @@ function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, on
 }) {
   const role = roleWords(item.kind_id, item.kind_name, item.kind_type ?? null);
   const { question, line } = heldQuestion(item.name, held, shape, item.kind_name ?? null, role);
-  const until = shape.shape === 'gone' || shape.shape === 'closed' ? shape.until : null;
-  const offer = offerOf(until);
-  const firstPick: DayPick = shape.shape === 'opening' ? 'unknown' : 'other';
+  const { offer, offerLabel, firstPick } = dayOffered(shape);
   const [pick, setPick] = useState<DayPick>(offer ? 'source' : firstPick);
   const [typed, setTyped] = useState(NOTHING_TYPED);
   const proposedEnding = shape.shape === 'gone' ? shape.ending : null;
@@ -281,7 +330,7 @@ function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, on
   const [known, setKnown] = useState<Record<string, PickedReason<Confirm | Refuse> | null>>({});
   const day = chosenDay(pick, offer, typed);
   const href = safeHref(item.external_id ? wikidataItemUrl(item.external_id) : null);
-  const answers = answersOf(shape, day, role);
+  const answers = answersOf(shape, day, role, sourceWordsOf(pick, offerLabel));
   const answer = answers.find((a) => a.label === chosen) ?? null;
   const reason = answer ? known[answer.label] ?? null : null;
 
@@ -302,10 +351,11 @@ function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, on
   // The source's day is sent as nothing: the source's list is written as it stands.
   const endSent = pick === 'source' ? {} : { until: day ?? null };
   const endingSent = (ending || null) === (proposedEnding ?? null) ? {} : { ending: ending || null };
+  const asksDay = asksForDay(shape, answer);
   const extra: Pick<HeldPeriodAnswerBody, 'until' | 'ending' | 'from'> = {
     gone: { ...endSent, ...endingSent }, closed: endSent, opening: { from: day ?? null }, gap: {}, dates: {}, begins: anotherDaySent(answer, day),
+    worship: sinceSent(asksDay, pick, day),
   }[shape.shape];
-  const asksDay = asksForDay(shape, answer);
   const ready = !!answer && !!reason && !(asksDay && day === undefined);
   // A ruin is the place's condition, so only a gap in its own standing writes one; a kind's gap keeps its periods.
   const ruinStood = (chosenAnswer: Answer) => shape.shape === 'gap' && chosenAnswer.value === 'no' && !held.ofMembership;
@@ -326,13 +376,15 @@ function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, on
         <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{question}</Typography>
         <Typography variant="body2" color="text.secondary">{line}</Typography>
       </div>
-      <DatesTable held={held} rows={shape.shape === 'begins' ? beginsRows(shape, role) : undefined} />
+      {shape.shape === 'worship'
+        ? <WorshipReadTable held={held} href={href} />
+        : <DatesTable held={held} rows={shape.shape === 'begins' ? beginsRows(shape, role) : undefined} />}
       <AnswerChoice label={question} value={chosen} onChange={setChosen} disabled={busy}
         answers={answers.map((a) => ({ value: a.label, label: a.label }))}>
-        {shape.shape === 'begins' && <NotSure onSkip={onSkip} busy={busy} />}
+        {(shape.shape === 'begins' || shape.shape === 'worship') && <NotSure onSkip={onSkip} busy={busy} />}
       </AnswerChoice>
       {asksDay && (
-        <DayFields shape={shape.shape} offer={offer} source={offer ? { href, name: item.name } : null}
+        <DayFields shape={shape.shape} offer={offer} offerLabel={offerLabel} source={offer ? { href, name: item.name } : null}
           pick={pick} onPick={setPick} typed={typed} onType={setTyped} ending={ending} onEnding={setEnding} />
       )}
       {answer && (
