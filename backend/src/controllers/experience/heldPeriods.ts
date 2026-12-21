@@ -225,7 +225,7 @@ async function writeYesOfItsOwn(
 }
 
 /** What a curator reads where the year they gave a membership's start is before the place itself began. */
-const ROLE_BEFORE_THE_PLACE = 'That year is before the place itself began. Choose a later year';
+export const ROLE_BEFORE_THE_PLACE = 'That year is before the place itself began. Choose a later year';
 
 /**
  * Whether a membership's start the curator gave comes wholly before the

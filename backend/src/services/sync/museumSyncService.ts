@@ -22,6 +22,7 @@ import { clearPartsProposal } from './heldProposalPointer.js';
 import type { PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
 import { venueEnd } from './places/gone.js';
+import { ART_MUSEUMS_KIND_ID, START_READINGS } from './places/kindStarts.js';
 import type { SharedWorks } from './museum/worksGather.js';
 import type { ChangeSetResult } from './changeSet.js';
 import type {
@@ -648,7 +649,7 @@ export function museumSource(
     // and a museum's own closing as its Art Museums membership's (#1719, #2649),
     // and on a building's item its opening as the membership's start (#3133).
     lifetimeReading: {
-      end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS }, begins: { dedications: false, classRoots: [], buildingsOnly: true },
+      end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS }, begins: START_READINGS[ART_MUSEUMS_KIND_ID],
     },
     lifetimeItem: (m) => m.qid,
     getItemName: (m) => m.details?.museumLabel || m.label,

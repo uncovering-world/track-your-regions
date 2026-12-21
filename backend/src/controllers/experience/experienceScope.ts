@@ -202,3 +202,13 @@ export async function resolveEverySourceScope(
   }
   return { permitted: true, logRegionId, sourceIds };
 }
+
+/**
+ * Whether the curator's scope reaches a kind's source: what `canAnswer` tells
+ * the screen, asked again under the place's lock on the client that holds it,
+ * since a role or a scope may have changed between the read and the answer.
+ */
+export async function answersKind(client: PoolClient, userId: number, experienceId: number, sourceId: number): Promise<boolean> {
+  const { rows: [user] } = await client.query<{ role: UserRole }>('SELECT role FROM users WHERE id = $1', [userId]);
+  return user !== undefined && (await resolveExperienceScope(userId, user.role, experienceId, sourceId, client)).permitted;
+}

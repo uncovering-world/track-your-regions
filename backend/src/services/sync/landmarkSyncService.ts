@@ -35,7 +35,8 @@ import { categoryWhy, filedAsMonument, readMonumentCategories } from './publicAr
 import type { FiledAsMonument } from './publicArt/publicArtTest.js';
 import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type SurroundingsReader } from './places/surroundingsTier.js';
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
-import type { BuiltAsReading, LifetimeReading } from './places/lifetime.js';
+import type { LifetimeReading } from './places/lifetime.js';
+import { MONUMENTS_KIND_ID, START_READINGS } from './places/kindStarts.js';
 import { attachMakers } from './places/makers.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { CLAUDE_LEAD_MODEL } from '../ai/leadDedicationModels.js';
@@ -121,33 +122,14 @@ interface ClassifierOptions {
    */
   monumentCategories?: boolean;
   /**
-   * The kind offers a memorial from its opening or dedication, not from its
-   * building's beginning (#3133): the Valentin submarine pens, built from
-   * 1943, a memorial since 2015.
+   * What the kind reads its membership's own start from, where it reads one
+   * (`START_READINGS`, #3133): Monuments & memorials offers a memorial from
+   * its opening or dedication, not from its building's beginning, so the
+   * Valentin submarine pens, built from 1943, are a memorial since 2015.
    */
-  memorialStarts?: boolean;
+  begins?: LifetimeReading['begins'];
 }
 
-/** Wikidata's *memorial*: a dated class under it starts a memorial's membership (#3133). */
-const MEMORIAL_ROOT = 'Q5003624';
-
-/**
- * What says a monument was plainly built as one, so its later start is the
- * end of its works and is not asked (#3133, ADR-0275): Mount Rushmore was
- * begun in 1925 and dedicated in 1941. Its classes are under *monument*,
- * *memorial*, *statue*, *sculpture* or *war memorial*; none is under
- * *building*, *fortification*, *aerodrome* or *organisation* (a museum, an
- * institute), save a plain *building*; and the start is at most 20 years
- * after its beginning. Measured on the 34 later starts of the development
- * catalogue of 2026-12-20: it reads none on 21 monuments, and on none of the
- * 6 changes of use (the Valentin pens, the Buddenbrookhaus).
- */
-const BUILT_AS_MONUMENT: BuiltAsReading = {
-  classRoots: ['Q4989906', MEMORIAL_ROOT, 'Q179700', 'Q860861', 'Q575759'],
-  otherUseRoots: ['Q41176', 'Q57821', 'Q62447', 'Q43229'],
-  plainClasses: ['Q41176'],
-  years: 20,
-};
 
 /** What Public art's or Monuments & memorials' rule reads in the surroundings tier beside a survivor's own facts. */
 interface SurroundingsContext {
@@ -213,7 +195,7 @@ export function publicArtSurroundings(rule: KindRule): SurroundingsKind<PublicAr
  * (ADR-0175), with the street-art places where the kind holds them.
  */
 function publicArtClassifier(
-  rule: KindRule, { streetArt = false, monumentCategories = false, memorialStarts = false }: ClassifierOptions = {},
+  rule: KindRule, { streetArt = false, monumentCategories = false, begins }: ClassifierOptions = {},
 ): PlaceClassifier {
   return {
     // The places a kind outside these two offers a reader, so a work outdoors
@@ -239,7 +221,7 @@ function publicArtClassifier(
     // A statue or a column houses nothing: its end of existence is its removal
     // unless the item says it stands again (#2280).
     end: workEnd,
-    ...(memorialStarts ? { begins: { dedications: true, classRoots: [MEMORIAL_ROOT], buildingsOnly: false, builtAs: BUILT_AS_MONUMENT } } : {}),
+    ...(begins ? { begins } : {}),
     ...(streetArt ? { contents: streetArtContents(LANDMARK_SOURCE_ID, LOG_PREFIX) } : {}),
   };
 }
@@ -247,7 +229,7 @@ function publicArtClassifier(
 /** The classifier each public-art source decides by: Public art alone holds the street-art places. */
 const PUBLIC_ART_CLASSIFIERS: Readonly<Record<number, PlaceClassifier>> = {
   [LANDMARK_SOURCE_ID]: publicArtClassifier(PUBLIC_ART_RULE, { streetArt: true }),
-  6: publicArtClassifier(MONUMENTS_RULE, { monumentCategories: true, memorialStarts: true }),
+  6: publicArtClassifier(MONUMENTS_RULE, { monumentCategories: true, begins: START_READINGS[MONUMENTS_KIND_ID] }),
 };
 
 /** The surroundings tier a public-art source decides by: its classifier's, the one its run reads. */
