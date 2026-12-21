@@ -1,15 +1,17 @@
 # Which sites may be read
 
-One line per site a catalogue-coverage survey has looked at, with whether it may be read and
-why. The verdicts are an AI agent's, reading pages during a survey, and not a program's: a program
+One line per site a catalogue-coverage survey or a gold standard's annotation has looked at, with
+whether it may be read and why. The verdicts are an AI agent's, reading pages during a survey or an
+annotation, and not a program's: a program
 of the catalogue that calls an endpoint its operator documents for scripts is judged on that
 operator's documentation, the data's licence and the terms, and the `User-agent: *` group of
 `robots.txt` does not decide it
 ([ADR-0148](../decisions/0148-a-documented-api-is-used-under-its-operators-rules-and-page-reading-under-robots-txt.md)).
-A survey looks a site up here before it opens a page of it and takes the verdict it finds. A site
-the table does not hold is judged by the rules in
+A survey, or `/gold-annotate` writing a city's gold, looks a site up here before it opens a page of
+it and takes the verdict it finds. A site the table does not hold is judged by the rules in
 [`/coverage-survey`](../../.claude/skills/coverage-survey/SKILL.md) § Ground rules, and the
-survey adds its line, with the date it read the site, in the same change as its list. A site
+survey or the annotation adds its line, with the date it read the site, in the same change as its
+list or its gold. A site
 whose publisher has since opened or closed it is judged again and its line replaced.
 
 A **refused** site counts for nothing: no page of it is read, and a search result on it is not a
