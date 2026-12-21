@@ -21,8 +21,9 @@ export type DumpBuildRow = Omit<DumpBuildsRow, 'mode' | 'status' | 'checksum_kin
 
 /**
  * What a build does: `verify` reads and counts; `keep` runs the dump's
- * builder and keeps what it builds; `rederive` derives the kept build's
- * tables again from what it holds, reading no file (#1526); `sample` cuts a
+ * builder and keeps what it builds; `rederive` derives again from what the
+ * kept build holds, reading no file: the subset's tables (#1526) or the
+ * layer's outlines (#3293); `sample` cuts a
  * sample of the local copy, and `trial` runs the builder on that sample and
  * keeps nothing (#1527).
  */

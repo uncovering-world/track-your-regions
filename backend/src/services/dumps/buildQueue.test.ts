@@ -28,8 +28,8 @@ const kept = vi.hoisted(() => ({
 }));
 vi.mock('./keepers.js', () => ({
   keeperOf: (key: string) => {
-    if (key === 'wikidata-entities') return { title: 'subset', rederive: vi.fn(), latest: kept.latest, samples: true, fromCopy: true };
-    if (key === 'osm-planet') return { title: 'layer', update: vi.fn(), canUpdate: kept.canUpdate, latest: kept.latest, samples: false, fromCopy: true };
+    if (key === 'wikidata-entities') return { title: 'subset', rederive: { makes: 'subset', run: vi.fn() }, latest: kept.latest, samples: true, fromCopy: true };
+    if (key === 'osm-planet') return { title: 'layer', update: vi.fn(), canUpdate: kept.canUpdate, rederive: { makes: 'outlines', run: vi.fn() }, latest: kept.latest, samples: false, fromCopy: true };
     if (key === 'pageviews-user') return { title: 'readership', latest: kept.latest, refuseYearEnd: kept.refuseYearEnd, samples: false, fromCopy: false };
     return null;
   },
@@ -120,6 +120,17 @@ describe('queuing a dump build (ADR-0106)', () => {
     const progress = await startBuild('wikidata-entities', { startedBy: 7, kind: 'rederive', from: 'local' });
     expect(ledger.enqueueBuild).toHaveBeenCalledWith('wikidata-entities', 'local', { kind: 'rederive' }, 7);
     expect(progress).toMatchObject({ status: 'queued', kind: 'rederive' });
+  });
+
+  it("queues the layer's outlines read again, cutting nothing, once a layer is in place (#3293)", async () => {
+    kept.latest.mockResolvedValueOnce(null);
+    await expect(startBuild('osm-planet', { startedBy: 7, kind: 'rederive' })).rejects.toThrow(/build it from the dump first/);
+    expect(ledger.enqueueBuild).not.toHaveBeenCalled();
+
+    kept.latest.mockResolvedValue({ dumpDate: '2026-12-14' });
+    ledger.activeBuildOf.mockResolvedValue(queuedRow({ kind: 'rederive' }));
+    await startBuild('osm-planet', { startedBy: 7, kind: 'rederive' });
+    expect(ledger.enqueueBuild).toHaveBeenCalledWith('osm-planet', expect.any(String), { kind: 'rederive' }, 7);
   });
 
   it('refuses a build from a local copy that is not there', async () => {

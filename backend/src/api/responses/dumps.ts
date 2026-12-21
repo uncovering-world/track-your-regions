@@ -8,20 +8,21 @@ import { z } from 'zod/v4';
 import { OperationProgressAnswer } from './operation.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { DUMP_KEYS } from '../../services/dumps/catalog.js';
+import { REDERIVES } from '../../services/dumps/keepers.js';
 
 /** A timestamp as the wire carries it: the handler converts the driver's `Date`. */
 const timestamp = z.iso.datetime({ offset: true });
 
 
 const BuildKind = z.enum(['verify', 'keep', 'rederive', 'sample', 'trial']).describe(
-  'A verify build reads and counts; a keeping build runs the dump\'s builder and swaps in what it builds; a re-derive derives the kept build\'s tables again from what it holds, reading no file (#1526); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527).',
+  'A verify build reads and counts; a keeping build runs the dump\'s builder and swaps in what it builds; a re-derive derives again from what the kept build holds, reading no file: the subset\'s tables (#1526), or the layer\'s outlines (#3293); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527).',
 );
 
 export const DumpBuildProgress = z.strictObject({
   dump: z.enum(DUMP_KEYS),
   kind: BuildKind,
   status: z.enum(['queued', 'resolving', 'reading', 'deriving'])
-    .describe('Queued for the dump worker, finding its file, reading it (ADR-0106), or deriving the kept tables again, which reads no file (#1526).'),
+    .describe('Queued for the dump worker, finding its file, reading it (ADR-0106), or deriving again from what the kept build holds, which reads no file (#1526, #3293).'),
   message: z.string(),
   file: z.strictObject({
     fileName: z.string(),
@@ -102,7 +103,7 @@ export const Dumps = z.strictObject({
         .describe('When the dump worker last asked the host for its newest dump, answered or not (#2716); null while it never has.'),
       writingDumpDate: z.string().nullable()
         .describe('The date, YYYY-MM-DD, of a run newer than the newest complete dump that the host is still writing (#2716), as the dump worker last learnt it; null where none is known.'),
-      rederives: z.boolean().describe('Whether what is kept can be derived again without the dump, which decides whether "Derive again" is offered.'),
+      rederives: z.enum(REDERIVES).nullable().describe('What a re-derive makes again from what is kept, without the dump, which decides whether it is offered and in which words: the Wikidata subset\'s derived tables (`subset`, #1526), or the outlines read from the OpenStreetMap layer in place (`outlines`, #3293); null where nothing can be derived again.'),
       samples: z.boolean().describe('Whether a sample of the local copy can be cut and the build tried on it, which decides whether "Cut a sample" and "Try the build" are offered.'),
       fromCopy: z.boolean().describe('Whether a keeping build may start from the local copy rather than the newest file, which decides whether "Build <date> copy" is offered.'),
       schedule: DumpSchedule.describe('How often the dump worker brings the copy forward by itself (ADR-0195).'),

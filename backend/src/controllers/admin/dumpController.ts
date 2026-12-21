@@ -56,7 +56,7 @@ async function keepsOf(key: Dumps['dumps'][number]['key'], newest: Newest): Prom
     newestChecked: checkedOf(newest),
     newestCheckedAt: newest.askedAt?.toISOString() ?? null,
     writingDumpDate: newest.writing,
-    rederives: Boolean(keeper.rederive),
+    rederives: keeper.rederive?.makes ?? null,
     samples: keeper.samples,
     fromCopy: keeper.fromCopy,
     schedule: { ...await keeper.schedule.read(), defaultEveryDays: keeper.schedule.defaultEveryDays },

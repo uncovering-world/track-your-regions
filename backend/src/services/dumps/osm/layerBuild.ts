@@ -64,6 +64,7 @@ import { refillRegionShapes } from './layerShapes.js';
 import { placedByLines, writeLines } from '../../../db/pathWriter.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
 import { readPartOutlines } from '../../sync/osm/partOutlines.js';
+import { layerHeld } from '../../sync/osm/placesOutlines.js';
 import { placedByOutlines, writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { writeStreetLines } from '../../sync/osm/streetLines.js';
 import { assignRegionsForExperiences, worldViewsWithGeometry } from '../../sync/regionAssignmentService.js';
@@ -394,11 +395,15 @@ async function linesFrom(currentTo: string, options: LayerBuildOptions): Promise
  * succeeds, and a failure is a note on the build: outlines left as they were
  * are read again by the next build.
  */
-async function outlinesFrom(currentTo: string, options: LayerBuildOptions): Promise<string> {
+async function outlinesFrom(
+  currentTo: string, options: Pick<LayerBuildOptions, 'onPhase' | 'onNote'>,
+): Promise<{ said: string; stepsRead: number }> {
   options.onPhase('Reading the outlines of the World Heritage sites and the squares...');
   let read = '';
+  let stepsRead = 0;
   try {
     const written = await writeSiteOutlines(new Date(currentTo));
+    stepsRead += 1;
     read = `. ${written.held.toLocaleString('en')} World Heritage sites and squares hold an outline, `
       + `and ${written.changed.length.toLocaleString('en')} outlines changed`;
   } catch (error) {
@@ -409,6 +414,7 @@ async function outlinesFrom(currentTo: string, options: LayerBuildOptions): Prom
   try {
     const written = await readPartOutlines(new Date(currentTo));
     parts = written.followed;
+    stepsRead += 1;
     read += `. ${written.held.toLocaleString('en')} parts of serial sites hold an outline, `
       + `and ${written.changed.length.toLocaleString('en')} of them changed`;
   } catch (error) {
@@ -420,11 +426,35 @@ async function outlinesFrom(currentTo: string, options: LayerBuildOptions): Prom
     if (places.length > 0) {
       for (const worldView of await worldViewsWithGeometry()) await assignRegionsForExperiences(places, worldView);
     }
-    return `${read}. ${places.length.toLocaleString('en')} places were placed by their outlines`;
+    return { said: `${read}. ${places.length.toLocaleString('en')} places were placed by their outlines`, stepsRead };
   } catch (error) {
     options.onNote?.(`the places their outlines decide were not placed again: ${error instanceof Error ? error.message : String(error)}`);
-    return `${read}. The places their outlines decide were not placed again`;
+    return { said: `${read}. The places their outlines decide were not placed again`, stepsRead };
   }
+}
+
+/**
+ * Read the outlines again from the layer in place, cutting nothing (#3293):
+ * what a change to how an outline is read needs, or a curator's answers the
+ * after-steps did not reach, in the minutes the read takes rather than a
+ * build's hours. The same statements as a build (`outlinesFrom`). The read is
+ * a build of the layer's own, so no other build swaps a layer in under it. A
+ * cancel stops it between two of its steps; what a step wrote stands, and the
+ * next read or build reads the rest.
+ */
+export async function readOutlinesAgain(options: { signal: AbortSignal; onPhase: (message: string) => void; onNote?: (note: string) => void }): Promise<string> {
+  const currentTo = await layerHeld();
+  if (!currentTo) throw new Error('No OpenStreetMap layer with objects is in place to read the outlines from. Build the layer first.');
+  const { signal } = options;
+  const { said, stepsRead } = await outlinesFrom(currentTo.toISOString(), {
+    onNote: options.onNote,
+    onPhase: message => { signal.throwIfAborted(); options.onPhase(message); },
+  });
+  // A layer build stands on its swapped-in layer whatever its outlines did;
+  // this read is nothing but its outlines, so one that read none failed.
+  if (stepsRead === 0) throw new Error('No outline was read from the layer in place: the notes say why');
+  // The build's row already says what the build was: the line starts with the figures.
+  return said.startsWith('. ') ? said.slice(2) : said;
 }
 
 /** Cut the layer from the planet `planetOf` makes ready in the cut's directory, and swap it in. */
@@ -460,7 +490,7 @@ async function cutAndSwap(
     }, signal));
     const shapesSaid = await regionShapesFrom(items, options);
     const linesSaid = await linesFrom(current, options);
-    const outlinesSaid = await outlinesFrom(current, options);
+    const { said: outlinesSaid } = await outlinesFrom(current, options);
     const goneSaid = gone > 0 ? ` (${gone.toLocaleString('en')} of them no longer in the planet)` : '';
     return {
       bytes: planet.held?.bytes ?? planet.bytes, lines: 0, checksumActual: planet.held?.checksumActual ?? null,

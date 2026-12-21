@@ -16,7 +16,7 @@ import { dumpNamed, type DumpDescriptor, type DumpFile } from './catalog.js';
 import { fetchText, hostFailure, sizeOf } from './fetch.js';
 import { BEAT_EVERY_MS, beat, closeBuild, recordFile, recordUpdate, type BuildProgressRecord, type ClaimedBuild } from './ledger.js';
 import { dumpsDir } from './localCopies.js';
-import { keeperOf, type Keeper } from './keepers.js';
+import { keeperOf, type Keeper, type Rederives } from './keepers.js';
 import { PassClock } from './passClock.js';
 import { countLines, CutDownload, holdVerifiedCopy, isDamagedRead, readDump, sizeWords, type ReadOptions } from './read.js';
 import { withRecordedChecksum } from './recordedChecksums.js';
@@ -272,8 +272,8 @@ export async function runBuild(claimed: ClaimedBuild, stop: AbortSignal, pauses:
       holds.set(progress, hold);
     }
     if (kind === 'rederive') {
-      await rederive(claimed, descriptor, progress, controller.signal, notes, onPhase);
-      await close({ bytes: 0, lines: 0, checksumActual: null }, ['derived again and swapped in']);
+      const said = await rederive(claimed, descriptor, progress, controller.signal, notes, onPhase);
+      await close({ bytes: 0, lines: 0, checksumActual: null }, [said || 'derived again and swapped in']);
       return;
     }
     if (kind === 'sample') {
@@ -418,17 +418,26 @@ async function updateKept(
   return { result: built, said: [said, ...(built.summary ? [built.summary] : [])] };
 }
 
-/** Derive the kept build's tables again from what it holds (#1526): there is no file to verify. */
+/** The step a re-derive starts on, by what it makes again, until its own first step names itself. */
+const REDERIVING: Record<Rederives, string> = {
+  subset: 'Deriving the tables again from what is kept...',
+  outlines: 'Reading the outlines again from the layer in place...',
+};
+
+/**
+ * Derive again from what the build in place holds (#1526, #3293): there is no
+ * file to verify. Answers what the keeper says it did, if anything.
+ */
 async function rederive(
   claimed: ClaimedBuild, descriptor: DumpDescriptor, progress: BuildProgressRecord, signal: AbortSignal, notes: string[],
   onPhase: (message: string) => void,
-): Promise<void> {
+): Promise<string | void> {
   const keeper = keeperOf(descriptor.key);
   if (!keeper?.rederive) throw new Error(noBuilder(descriptor.key));
   progress.phase = 'deriving';
-  onPhase('Deriving the tables again from what is kept...');
+  onPhase(REDERIVING[keeper.rederive.makes]);
   await beat(claimed.id, progress);
-  await keeper.rederive({
+  return keeper.rederive.run({
     buildId: claimed.id,
     signal,
     onPhase,

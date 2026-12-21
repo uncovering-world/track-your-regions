@@ -28,7 +28,7 @@ vi.mock('./catalog.js', () => ({
 const recorded = vi.hoisted(() => ({ withRecordedChecksum: vi.fn(async (file: unknown) => file) }));
 vi.mock('./recordedChecksums.js', () => recorded);
 const keepers = vi.hoisted(() => ({
-  rederive: vi.fn(async (_options: { buildId: number; onNote?: (note: string) => void; onPhase: (m: string) => void }) => undefined),
+  rederive: vi.fn(async (_options: { buildId: number; signal: AbortSignal; onNote?: (note: string) => void; onPhase: (m: string) => void }): Promise<string | void> => undefined),
   build: vi.fn(),
   update: vi.fn(),
   canUpdate: vi.fn(async () => true),
@@ -37,8 +37,10 @@ const keepers = vi.hoisted(() => ({
 }));
 vi.mock('./keepers.js', () => ({
   keeperOf: (key: string) => {
-    if (key === 'wikidata-entities') return { rederive: keepers.rederive, build: keepers.build, latest: keepers.latest, schedule: keepers.schedule };
-    if (key === 'osm-planet') return { build: keepers.build, update: keepers.update, canUpdate: keepers.canUpdate, schedule: keepers.schedule };
+    if (key === 'wikidata-entities') return { rederive: { makes: 'subset', run: keepers.rederive }, build: keepers.build, latest: keepers.latest, schedule: keepers.schedule };
+    if (key === 'osm-planet') {
+      return { build: keepers.build, update: keepers.update, canUpdate: keepers.canUpdate, rederive: { makes: 'outlines', run: keepers.rederive }, schedule: keepers.schedule };
+    }
     if (key === 'pageviews-user') return { build: keepers.build, latest: keepers.latest, keepsAsItGoes: true };
     return null;
   },
@@ -572,6 +574,38 @@ describe('a build waits for the host (#3285)', () => {
     keepers.build.mockResolvedValueOnce({ bytes: 1, lines: 3, checksumActual: null });
     await runBuild(keep, new AbortController().signal);
     expect(host.start).toHaveBeenLastCalledWith({ kind: 'build', id: 9 }, expect.objectContaining({ floor: 12 * 1024 ** 3 }));
+  });
+
+  it("reads the layer's outlines again once the host is free, at a computation's floor, closing with what the read said (#3293)", async () => {
+    keepers.rederive.mockImplementationOnce(async ({ onPhase }) => {
+      onPhase('Reading the outlines of the World Heritage sites and the squares...');
+      return '12 World Heritage sites and squares hold an outline, and 1 outlines changed';
+    });
+    await runBuild({ id: 9, dump: 'osm-planet', request: { kind: 'rederive' } }, new AbortController().signal);
+
+    expect(host.start).toHaveBeenLastCalledWith({ kind: 'build', id: 9 }, expect.objectContaining({ floor: 4 * 1024 ** 3 }));
+    expect(host.start.mock.invocationCallOrder.at(-1)).toBeLessThan(keepers.rederive.mock.invocationCallOrder.at(-1)!);
+    expect(keepers.build).not.toHaveBeenCalled();
+    expect(keepers.update).not.toHaveBeenCalled();
+    expect(read.readDump).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({
+      status: 'success', outcome: expect.stringMatching(/^12 World Heritage sites and squares hold an outline/),
+    }));
+    expect(host.hold.release).toHaveBeenCalled();
+  });
+
+  it("does not read the outlines while the host waits, and ends as cancelled when an admin cancels the wait (#3293)", async () => {
+    host.start.mockImplementationOnce(async (_job, options) => {
+      await new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason)));
+      return host.hold;
+    });
+    ledger.beat.mockResolvedValueOnce({ cancelRequested: true });
+    vi.useFakeTimers();
+    const running = runBuild({ id: 9, dump: 'osm-planet', request: { kind: 'rederive' } }, new AbortController().signal);
+    await vi.advanceTimersByTimeAsync(5_000);
+    await running;
+    expect(keepers.rederive).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'cancelled' }));
   });
 
   it('says on its row what it waits for, and ends as cancelled when an admin cancels the wait', async () => {
