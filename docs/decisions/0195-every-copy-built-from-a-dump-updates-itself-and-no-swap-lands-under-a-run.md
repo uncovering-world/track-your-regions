@@ -1,7 +1,7 @@
 # ADR-0195: Every copy built from a dump updates itself, and no swap lands under a run
 
 **Date:** 2026-11-10
-**Status:** Accepted
+**Status:** Accepted — its consequence on a run's start narrowed by [ADR-0276](0276-a-heavy-job-and-a-sync-run-never-run-together-and-a-heavy-job-waits-for-memory.md)
 **Issue:** [#2415](https://github.com/uncovering-world/track-your-regions/issues/2415)
 **Follows:** [ADR-0106](0106-public-dump-builds-run-in-a-worker-process-queued-through-the-ledger.md),
 [ADR-0134](0134-openstreetmap-is-read-from-a-layer-cut-from-the-planet-and-a-miss-the-layer-cannot-vouch-for-is-asked-live.md) decision 6
