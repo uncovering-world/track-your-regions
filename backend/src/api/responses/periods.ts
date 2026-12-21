@@ -34,6 +34,9 @@ export const Period = z.strictObject({
   at: PastSite.optional().describe('On a past position (#2893): where the place stood in it.'),
   what: z.string().optional().describe('On a named use (#3133): what the place was used as, a type of a kind it is in (`mosque`).'),
   useClass: z.string().nullable().optional().describe('On a named use (#3133): the Wikidata class it was read from (`Q33506`); null on a use a curator named by hand.'),
+  classLabel: z.string().optional().describe(
+    "On a source's span not in worship (#3254): the label of the class or the use it was read from (`secularized church`).",
+  ),
 });
 export type Period = z.infer<typeof Period>;
 

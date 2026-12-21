@@ -21,7 +21,7 @@ vi.mock('../subset/entities.js', () => ({
 
 import { eventWordOf, standingFactsOf, subsetStandingFacts } from '../subset/standing.js';
 import { buildingEnd, siteEnd, structureEnd, venueEnd, workEnd, type EndReading, type EndRule, type StandingFacts } from './gone.js';
-import { endsSinceItBegan, lifetimeOf, readLifetimes } from './lifetime.js';
+import { endsSinceItBegan, lifetimeOf, readLifetimes, type UsesReading } from './lifetime.js';
 import type { UsesRead } from './uses.js';
 
 const JULIAN = 'http://www.wikidata.org/entity/Q1985786';
@@ -830,7 +830,7 @@ describe('a place\'s named uses beside its lifetime (#3133)', () => {
   const dated = (id: string, cls: string, from: number, to: number | null) =>
     ({ id, value: cls, qualifiers: { P580: [year(from)], ...(to !== null ? { P582: [year(to)] } : {}) } });
   const viewOf = (
-    claims: Record<string, unknown[]>, uses: { read: typeof READ; inRuins: boolean; type?: string } | null = { read: READ, inRuins: false },
+    claims: Record<string, unknown[]>, uses: UsesReading | null = { read: READ, inRuins: false },
   ) =>
     lifetimeOf(factsOf(claims), null, TODAY, null, false, false, null, uses);
   const withUses = (...args: Parameters<typeof viewOf>) => viewOf(...args).place;
@@ -865,6 +865,26 @@ describe('a place\'s named uses beside its lifetime (#3133)', () => {
     const both = viewOf({ P31: [dated('Q1$a', 'Q33506', 1958, null)], P366: [dated('Q1$b', 'Q33506', 1958, null)] });
     expect(brief(both.place.secular)).toEqual([[null, null, 1958, 'open']]);
     expect(both.secularAsked).toBeUndefined();
+  });
+
+  it('asks an undated sign as one period, open and with no start, with its class\'s label, where no span is read (#3254)', () => {
+    const secular = { undated: { sign: 'former' as const, cls: 'Q96371632' }, labels: new Map([['Q96371632', 'secularized church'], ['Q16917', 'hospital']]) };
+    // Sainte-Chapelle, begun in 1248, a *secularized church* that dates nothing: asked, and nothing set.
+    const sainte = viewOf({ P571: [{ id: 'Q193193$1', value: year(1248) }] }, { read: READ, inRuins: false, secular });
+    expect(sainte.place.secular).toEqual([]);
+    expect(sainte.secularAsked).toEqual([{ ...open(null), classLabel: 'secularized church' }]);
+    // A span read is the reading: the sign is not asked beside it, and an asked span carries its use's label.
+    const gesuiti = viewOf({ P366: [dated('Q46592$h', 'Q16917', 1154, null)] }, { read: READ, inRuins: false, secular });
+    expect(gesuiti.secularAsked?.map((span) => [span.from?.year, span.classLabel])).toEqual([[1154, 'hospital']]);
+    // A ruin, whichever layer says so: its sign is not asked.
+    expect(viewOf({ P571: [{ id: 'Q193193$1', value: year(1248) }] }, { read: READ, inRuins: true, secular }).secularAsked).toBeUndefined();
+    // A span set from a dated class carries its label too, for a curator later asked about it.
+    const museum = { undated: null, labels: new Map([['Q33506', 'museum']]) };
+    expect(viewOf(HAGIA_SOPHIA, { read: READ, inRuins: false, type: 'mosque', secular: museum }).place.secular?.map((span) => span.classLabel))
+      .toEqual(['museum']);
+    // No sign, nothing asked.
+    expect(viewOf({ P571: [{ id: 'Q1$1', value: year(1248) }] }, { read: READ, inRuins: false, secular: { ...secular, undated: null } }).secularAsked)
+      .toBeUndefined();
   });
 
   it('reads no span where the kind reads no worship, and none read is a reading on Places of worship', () => {

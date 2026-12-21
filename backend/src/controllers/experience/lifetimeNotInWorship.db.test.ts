@@ -5,9 +5,9 @@ import { claimedSql } from '../../db/claims.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  conditionsOf, refuseRecordPeriods, writeConditions, writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod,
+  conditionsOf, recordListOf, refuseRecordPeriods, writeConditions, writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
-import { answerHeldPeriodUnderLock } from './heldPeriods.js';
+import { answerHeldPeriodUnderLock, queryHeldPeriods } from './heldPeriods.js';
 import { writeLifetime, type LifetimeView } from '../../services/sync/lifetimeWrites.js';
 
 /**
@@ -20,12 +20,15 @@ import { writeLifetime, type LifetimeView } from '../../services/sync/lifetimeWr
  * sets the span, and a curator who takes it off keeps it off, the run asking
  * once. I Gesuiti in Venice, a working church its item states a hospital since
  * 1154 by a use statement alone: the run asks it and sets nothing, and a
- * curator's yes writes it as the place's. Ids are the fixture's own.
+ * curator's yes writes it as the place's. Sainte-Chapelle, whose item holds a
+ * *secularized church* and dates nothing: the run asks one period, open and
+ * with no start, and sets nothing. Ids are the fixture's own.
  */
 
 const OLD_SYNAGOGUE = 3254;
 const GESUITI = 3255;
-const PLACES = [OLD_SYNAGOGUE, GESUITI];
+const SAINTE_CHAPELLE = 3256;
+const PLACES = [OLD_SYNAGOGUE, GESUITI, SAINTE_CHAPELLE];
 const USER_UUID = '00000000-0000-4000-8000-000000003254';
 
 let userId = 0;
@@ -52,6 +55,9 @@ async function runReads(id: number, view: LifetimeView) {
 const KRAKOW_READ: LifetimeView = { place: { stood: [open(year(1407))], secular: [open(year(1958, 'P31'))] } };
 /** I Gesuiti as its item reads: a hospital since 1154 by a use statement alone, which the run asks. */
 const GESUITI_READ: LifetimeView = { place: { secular: [] }, secularAsked: [open(year(1154, 'P366'))] };
+/** Sainte-Chapelle as its item reads: standing from 1248, and a class that holds today, *secularized church*, that dates nothing. */
+const sainteRead = (classLabel: string): LifetimeView =>
+  ({ place: { stood: [open(year(1248))], secular: [] }, secularAsked: [{ ...open(null), classLabel }] });
 
 /** The place's spans not in worship: from which year, open or not, and whose word. */
 async function spans(id: number) {
@@ -96,6 +102,7 @@ beforeEach(async () => {
   for (const [id, name, lon, lat] of [
     [OLD_SYNAGOGUE, 'Old Synagogue, Kraków', 19.9488, 50.0513],
     [GESUITI, 'I Gesuiti, Venice', 12.3402, 45.4434],
+    [SAINTE_CHAPELLE, 'Sainte-Chapelle', 2.3450, 48.8554],
   ] as const) {
     await pool.query('INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))', [id, name, lon, lat]);
     await pool.query(
@@ -162,6 +169,53 @@ describe('the spans not in worship a run reads (#3254, ADR-0274 decision 3)', ()
     await runReads(OLD_SYNAGOGUE, KRAKOW_READ);
     expect(await spans(OLD_SYNAGOGUE)).toEqual([]);
     expect(await spanAsked(OLD_SYNAGOGUE)).toBeNull();
+  });
+});
+
+describe('an undated sign a run reads (#3254, ADR-0274 decision 3)', () => {
+  /** A curator's answer to the record's view of the place's spans, as the held-period card sends it. */
+  const answer = async (id: number, body: { answer: 'yes' | 'no'; reasonCode: 'own-website' | 'place-history'; from?: { year: number; month: null; day: null } }) =>
+    answerHeldPeriodUnderLock(id, userId, null, {
+      recordId: (await recordOf(id)).id, ofMembership: false, says: 'secular', expected: { askedAt: (await spanAsked(id))! }, ...body,
+    });
+
+  it('asks the sign with the label it was read from, and sets nothing', async () => {
+    const decision = await runReads(SAINTE_CHAPELLE, sainteRead('secularized church'));
+    expect(decision.write).not.toHaveProperty('secular');
+    expect(await spans(SAINTE_CHAPELLE)).toEqual([]);
+    expect(await spanAsked(SAINTE_CHAPELLE)).not.toBeNull();
+    const record = await recordOf(SAINTE_CHAPELLE);
+    expect(await recordListOf(pool, { recordId: record.id, ofMembership: false, says: 'secular' }))
+      .toEqual([{ ...open(null), classLabel: 'secularized church' }]);
+    const cards = await queryHeldPeriods([SAINTE_CHAPELLE], { params: [userId], membershipSourceFilter: '', membershipScopeFilter: 'TRUE' });
+    expect(cards.rows.map((row) => (row.held_period as { says: string; proposed: unknown[] })))
+      .toEqual([expect.objectContaining({ says: 'secular', proposed: [expect.objectContaining({ from: null, classLabel: 'secularized church' })] })]);
+  });
+
+  it('refuses the sign on "Yes, services are held", and asks it no more, even under a label read anew', async () => {
+    await runReads(SAINTE_CHAPELLE, sainteRead('secularized church'));
+    expect((await answer(SAINTE_CHAPELLE, { answer: 'no', reasonCode: 'own-website' })).result).toMatchObject({ experienceId: SAINTE_CHAPELLE });
+    expect(await spanAsked(SAINTE_CHAPELLE)).toBeNull();
+    await runReads(SAINTE_CHAPELLE, sainteRead('secularized church'));
+    await runReads(SAINTE_CHAPELLE, sainteRead('deconsecrated church'));
+    expect(await spanAsked(SAINTE_CHAPELLE)).toBeNull();
+    expect(await spans(SAINTE_CHAPELLE)).toEqual([]);
+    const record = await recordOf(SAINTE_CHAPELLE);
+    expect((await recordListOf(pool, { recordId: record.id, ofMembership: false, says: 'secular' }))[0].classLabel).toBe('deconsecrated church');
+  });
+
+  it('writes "No, not in worship" since the year the curator gives as the curator\'s', async () => {
+    await runReads(SAINTE_CHAPELLE, sainteRead('secularized church'));
+    const answered = await answer(SAINTE_CHAPELLE, { answer: 'yes', reasonCode: 'place-history', from: { year: 1803, month: null, day: null } });
+    expect(answered.result).toMatchObject({ experienceId: SAINTE_CHAPELLE });
+    expect(await spans(SAINTE_CHAPELLE)).toEqual([{ from: 1803, ended: false, sourceId: CURATOR_SOURCE_ID }]);
+    expect(await spanAsked(SAINTE_CHAPELLE)).toBeNull();
+  });
+
+  it('refuses a label on any list but a span not in worship', async () => {
+    const record = await recordOf(SAINTE_CHAPELLE);
+    await expect(asCurator(SAINTE_CHAPELLE, (client, lock) => writeRecordPeriods(client, lock, record.id, { ruined: [{ ...open(null), classLabel: 'ruins' }] })))
+      .rejects.toThrow(/only a span not in worship names what it was read from/);
   });
 });
 

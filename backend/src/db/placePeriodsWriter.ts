@@ -62,7 +62,7 @@
 import type { PoolClient } from 'pg';
 import {
   bridgedStanding, CLOSURE_REASONS, conditionOrder, conditionsFault, isCondition, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_CONDITIONS,
-  PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, positionOrder, positionsFault, samePlaceDate, standsBy, type CalendarDay, type PeriodSays,
+  PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_SITED, PLACE_STOOD, positionOrder, positionsFault, samePlaceDate, standsBy, type CalendarDay, type PeriodSays,
   type PlaceCondition, type PlaceDate, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { updateExperienceColumns, type LockedExperience } from './experienceWriter.js';
@@ -100,6 +100,12 @@ export interface SourcedPeriod {
    * a named use only; absent elsewhere, and on a use a curator named by hand.
    */
   useClass?: string | null;
+  /**
+   * The label of the class or the use a source's span not in worship was read
+   * from (#3254), for the curator it is asked of: Sainte-Chapelle's
+   * *secularized church*. On a record's view of a place's condition alone.
+   */
+  classLabel?: string | null;
   /**
    * The proposal a curator confirmed a closure from, which carries where it
    * was read (the Pergamon Museum: OpenStreetMap's way/313659704); absent
@@ -156,8 +162,9 @@ const PERIOD_COLUMNS = [
   ['ending', 'text'], ['what', 'text'], ['use_class', 'text'],
 ] as const;
 const COLUMN_NAMES = PERIOD_COLUMNS.map(([name]) => name);
-/** The columns of a period's JSON row: its ends and words, then a past position's point in degrees. */
-const COLUMN_TYPES = [...PERIOD_COLUMNS, ['lat', 'float8'], ['lon', 'float8']].map(([name, type]) => `${name} ${type}`).join(', ');
+/** The columns of a period's JSON row: its ends and words, then a past position's point in degrees, and a record's label. */
+const COLUMN_TYPES = [...PERIOD_COLUMNS, ['lat', 'float8'], ['lon', 'float8'], ['class_label', 'text']]
+  .map(([name, type]) => `${name} ${type}`).join(', ');
 /** A JSON row's point as the tables hold it, or NULL on a period that is no past position. */
 const pointOf = (prefix: string): string =>
   `CASE WHEN ${prefix}.lat IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint(${prefix}.lon, ${prefix}.lat), 4326) END`;
@@ -194,11 +201,19 @@ function checked(says: PeriodSays, periods: readonly SourcedPeriod[]): readonly 
   return periods;
 }
 
-/** Refuse a use's item on any period but a named use, and an item that is no Wikidata item (#3133). */
+/**
+ * Refuse a use's item on any period but a named use, and an item that is no
+ * Wikidata item (#3133); and a label of what it was read from on any period
+ * but a span not in worship, or one that says nothing (#3254).
+ */
 function checkedUse(says: PeriodSays, period: SourcedPeriod): void {
   const item = period.useClass ?? null;
   if (item !== null && (says !== 'used' || period.what === null || !/^Q[1-9]\d*$/.test(item))) {
     throw new RangeError('placePeriodsWriter: only a named use names the item it was read from');
+  }
+  const label = period.classLabel ?? null;
+  if (label !== null && (says !== PLACE_SECULAR || label.trim() === '')) {
+    throw new RangeError('placePeriodsWriter: only a span not in worship names what it was read from');
   }
 }
 
@@ -225,7 +240,7 @@ function rowsOf(says: PeriodSays, periods: readonly SourcedPeriod[]): Record<str
       until_span: until?.span ?? null, until_circa: until?.circa ?? false,
       until_property: until?.property ?? null, until_statement: until?.statement ?? null,
       ending: period.ending, what: period.what, use_class: period.useClass ?? null, proposal_id: period.proposalId ?? null,
-      lat: period.at?.lat ?? null, lon: period.at?.lon ?? null,
+      lat: period.at?.lat ?? null, lon: period.at?.lon ?? null, class_label: period.classLabel ?? null,
     };
   });
 }
@@ -500,15 +515,24 @@ export async function writeRecordPeriods(
   );
   const rows = lists.flatMap((list) => list.rows);
   const written = rows.length === 0 ? null : await client.query<{ says: PeriodSays }>(
-    `INSERT INTO record_periods (record_id, of_membership, says, ordinal, ${COLUMN_NAMES.join(', ')}, location)
-     SELECT $1, $3, p.says, p.ordinal, ${columnsOf('p')}, ${pointOf('p')}
+    `INSERT INTO record_periods (record_id, of_membership, says, ordinal, ${COLUMN_NAMES.join(', ')}, location, class_label)
+     SELECT $1, $3, p.says, p.ordinal, ${columnsOf('p')}, ${pointOf('p')}, p.class_label
        FROM ${recordset('$2')}
      ON CONFLICT (record_id, of_membership, says, ordinal) DO UPDATE
-        SET ${SET_FROM_EXCLUDED}, read_at = NOW()
+        SET ${SET_FROM_EXCLUDED}, class_label = EXCLUDED.class_label, read_at = NOW()
       WHERE ${differs('record_periods')}
      RETURNING says`,
     [recordId, JSON.stringify(rows), ofMembership],
   );
+  // A label read anew is no new view: it changes no question, and a curator's no to the view stands.
+  if (rows.some((row) => row.class_label !== null)) {
+    await client.query(
+      `UPDATE record_periods r SET class_label = p.class_label FROM ${recordset('$2')}
+        WHERE r.record_id = $1 AND r.of_membership = $3 AND r.says = p.says AND r.ordinal = p.ordinal
+          AND p.class_label IS NOT NULL AND r.class_label IS DISTINCT FROM p.class_label`,
+      [recordId, JSON.stringify(rows), ofMembership],
+    );
+  }
   const changed = [...new Set([...dropped.rows, ...(written?.rows ?? [])].map((row) => row.says))];
   if (changed.length === 0) return;
   await client.query(
@@ -676,7 +700,7 @@ interface PeriodRow {
   until_year: number | null; until_month: number | null; until_day: number | null; until_span: SourcedDate['span']; until_circa: boolean;
   until_property: string | null; until_statement: string | null;
   ending: SourcedPeriod['ending']; what: string | null; use_class: string | null;
-  lat: number | null; lon: number | null;
+  lat: number | null; lon: number | null; class_label?: string | null;
   source_id: number; decided_by: number | null; proposal_id?: number | null;
 }
 
@@ -697,6 +721,7 @@ const periodOfRow = (row: PeriodRow): SourcedPeriod => ({
   ending: row.ending,
   what: row.what,
   ...(row.use_class != null ? { useClass: row.use_class } : {}),
+  ...(row.class_label != null ? { classLabel: row.class_label } : {}),
   ...(row.proposal_id != null ? { proposalId: row.proposal_id } : {}),
   ...(row.lat != null && row.lon != null ? { at: { lat: row.lat, lon: row.lon } } : {}),
 });
@@ -762,7 +787,7 @@ export async function membershipStandingsOf(
 /** A record's view of one list, in time order: what a curator's yes to it writes onto the place. */
 export async function recordListOf(client: Pick<PoolClient, 'query'>, list: RecordList): Promise<SourcedPeriod[]> {
   const { rows } = await client.query<PeriodRow>(
-    `SELECT ${PERIOD_SELECT} FROM record_periods
+    `SELECT ${PERIOD_SELECT}, class_label FROM record_periods
       WHERE record_id = $1 AND of_membership = $2 AND says = $3 ORDER BY ordinal`,
     [list.recordId, list.ofMembership, list.says],
   );
