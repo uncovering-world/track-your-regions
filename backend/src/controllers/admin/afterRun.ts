@@ -20,14 +20,22 @@
  *    AI Settings (`jevComponentRunsOn`, #3138), Jev then reads the searched
  *    components' open candidates and the ones it is sure of are recorded
  *    (ADR-0264), as the card's pass does.
- * 3. The places whose pairing inputs the run changed — created, renamed,
+ * 3. The outlines of the places the runs created or moved, read from the
+ *    OpenStreetMap layer in place (#3293, `placesOutlines.ts`): each World
+ *    Heritage site's and square's among them, and every part's of the serial
+ *    sites they are or are parts of, with the parts following the outlines
+ *    they stand on, and the places whose outline changed placed again. A
+ *    place moved after the layer's build no longer waits for the next build.
+ *    After the search, whose items tier 4 reads, and before the pairing,
+ *    since a part may move onto its outline. No layer held, nothing is read.
+ * 4. The places whose pairing inputs the run changed — created, renamed,
  *    moved, admitted, refused — are paired again with near places of similar
  *    names (#1950, `drainPairing`), with every other place marked since.
- * 4. What a reader is shown in a crowded city is measured again (ADR-0172,
+ * 5. What a reader is shown in a crowded city is measured again (ADR-0172,
  *    `refreshCrowding`): every place's fame from the run's signals, then the
  *    places ten better-known neighbours of their type crowd out, beside the
  *    ones a curator keeps in the list or the shadow (ADR-0180).
- * 5. For a pass of the Wikidata place kinds, the series check asks which
+ * 6. For a pass of the Wikidata place kinds, the series check asks which
  *    places may be a group of places (#2126, `askSeriesQuestions`), after the
  *    joins and the pairing, which fold places it would otherwise ask about. It
  *    reads the local Wikidata subset, so it waits for it as the search does.
@@ -62,6 +70,7 @@ import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { runComponentItemSearch, type AcceptExact, type ReadOpen } from '../../services/sync/componentItemJob.js';
 import { jevComponentRunsOn } from '../../services/ai/aiSettingsService.js';
 import { crowdingSentence, refreshCrowding } from '../../services/sync/crowding.js';
+import { placesOutlinesSentence, readPlacesOutlines } from '../../services/sync/osm/placesOutlines.js';
 import { drainPairing, pairingSentence } from '../../services/sync/mergeProposalFinder.js';
 import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
 import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCandidates.js';
@@ -140,6 +149,30 @@ async function searchNewComponents(
   }
   operation.note(`${found.queries} requests to Wikidata's API`);
   return found.sentence;
+}
+
+/**
+ * The outlines of the places the runs created or moved, read from the
+ * OpenStreetMap layer in place (#3293, `placesOutlines.ts`): before the
+ * pairing, since a part may move onto its outline. One read for the pass,
+ * over every run's places; none where no run moved one, and none where no
+ * layer is held, which the log and the closing line say.
+ */
+async function readMovedOutlines(
+  shown: SyncProgress, operation: Operation, index: number, places: readonly number[],
+): Promise<string | null> {
+  operation.step(index, 'Reading the moved places\' outlines from the OpenStreetMap layer', 1);
+  if (places.length === 0) {
+    operation.note('No place moved: no outline to read');
+    return null;
+  }
+  if (shown.cancel) return 'the moved places\' outlines wait for the next layer build';
+  shown.statusMessage = 'Reading the moved places\' outlines from the OpenStreetMap layer...';
+  const read = await readPlacesOutlines(places);
+  operation.advance();
+  if (read === null) operation.note('No OpenStreetMap layer is held: no outline read');
+  else operation.note(`Read the outlines of ${places.length} moved places: ${read.sites.length + read.parts.length} changed, ${read.placed.length} placed again`);
+  return placesOutlinesSentence(read);
 }
 
 /**
@@ -240,7 +273,8 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   const searches = startedId === UNESCO_SOURCE_ID;
   const asksSeries = pass.some(sourceId => PLACE_KIND_SOURCES.includes(sourceId));
   const before = searches ? FINDER_STEPS : 0;
-  const steps = before + 2 + (asksSeries ? 1 : 0);
+  const steps = before + 3 + (asksSeries ? 1 : 0);
+  const moved = [...new Set(runs.flatMap(run => run.progress.moved ?? []))].sort((a, b) => a - b);
   const operation = new Operation(LOG_PREFIX, steps);
   for (const run of runs) run.progress.continues = true;
   shown.operation = operation;
@@ -270,9 +304,10 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     if (searches) {
       await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept, jev));
     }
-    await run('the pairing of near places', () => pairNearPlaces(shown, operation, before + 1));
-    await run('the display of crowded cities', () => recountCrowding(shown, operation, before + 2));
-    if (asksSeries) await run('the series check', () => askSeries(shown, operation, before + 3));
+    await run('the reading of the moved places\' outlines', () => readMovedOutlines(shown, operation, before + 1, moved));
+    await run('the pairing of near places', () => pairNearPlaces(shown, operation, before + 2));
+    await run('the display of crowded cities', () => recountCrowding(shown, operation, before + 3));
+    if (asksSeries) await run('the series check', () => askSeries(shown, operation, before + 4));
     operation.finish(said.join('; '));
   } finally {
     await releaseCopies?.();

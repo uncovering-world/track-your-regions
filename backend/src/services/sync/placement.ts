@@ -190,7 +190,8 @@ export async function recordPlacementFailure(
  * them together is what lets the caller's `finally` stay readable. A clean
  * placement empties the list of what is unplaced on this run's row and on the
  * rows it took over (`inheritedLogIds`); a failed one leaves every list
- * standing, for the next run to place again.
+ * standing, for the next run to place again. A real run's moved places are
+ * left on its entry (`SyncProgress.moved`) for the steps after the run.
  */
 export async function finishPlacement(
   config: { sourceId: number },
@@ -205,6 +206,9 @@ export async function finishPlacement(
   },
 ): Promise<PlacementOutcome> {
   const failures = await placeMovedExperiences(moved, opts.dryRun, opts.logPrefix);
+  // The steps after the run read these places' outlines from the
+  // OpenStreetMap layer (#3293, `afterRun.ts`).
+  if (!opts.dryRun) progress.moved = [...moved];
   const named = moved.size > 0 || opts.inheritedLogIds.length > 0;
   if (failures.length === 0 && !opts.dryRun && progress.logId !== null && named) {
     await clearPlaced([progress.logId, ...opts.inheritedLogIds], opts.logPrefix);
