@@ -38,7 +38,7 @@ vi.mock('../experience/equalItemMerges.js', () => ({
 }));
 vi.mock('../../services/sync/osm/placesOutlines.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/osm/placesOutlines.js')>()),
-  readPlacesOutlines: vi.fn(async () => ({ sites: [], parts: [2914], placed: [2914] })),
+  readPlacesOutlines: vi.fn(async () => ({ sites: [], parts: [2914], lines: [], placed: [2914] })),
 }));
 
 import { pool } from '../../db/index.js';
@@ -304,7 +304,7 @@ describe('the outlines of the places the runs moved or gave an item (#3293)', ()
     await afterRun(4, [4], accept);
 
     expect(drainPairing).toHaveBeenCalledTimes(1);
-    expect(run.statusMessage).toMatch(/^Sync completed: 504; no OpenStreetMap layer is held, so the outlines wait for its first build; 2 changed places/);
+    expect(run.statusMessage).toMatch(/^Sync completed: 504; no OpenStreetMap layer is held, so the outlines and lines wait for its first build; 2 changed places/);
   });
 
   it('names a failed read and still pairs', async () => {
@@ -316,7 +316,7 @@ describe('the outlines of the places the runs moved or gave an item (#3293)', ()
 
     expect(drainPairing).toHaveBeenCalledTimes(1);
     expect(run.status).toBe('complete');
-    expect(run.statusMessage).toMatch(/^Sync completed: 505; the reading of the places' outlines failed; the server log has the cause; 2 changed places/);
+    expect(run.statusMessage).toMatch(/^Sync completed: 505; the reading of the places' outlines and lines failed; the server log has the cause; 2 changed places/);
   });
 
   it('reads after a World Heritage run\'s search, whose items the parts\' fourth tier reads', async () => {

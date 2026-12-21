@@ -25,8 +25,10 @@
  *    OpenStreetMap layer in place (#3293, `placesOutlines.ts`): each World
  *    Heritage site's and square's among them, and every part's of the serial
  *    sites they are or are parts of, with the parts following the outlines
- *    they stand on, and the places whose outline changed placed again. A
- *    place moved after the layer's build no longer waits for the next build.
+ *    they stand on; each bridge's, street's and promenade's line among them,
+ *    by the rules the layer was cut by; and the places whose outline or line
+ *    changed placed again. A place moved after the layer's build no longer
+ *    waits for the next build, where the layer was cut for its item.
  *    After the search, whose items tier 4 reads, and before the pairing,
  *    since a part may move onto its outline. No layer held, nothing is read.
  * 4. The places whose pairing inputs the run changed — created, renamed,
@@ -155,9 +157,9 @@ async function searchNewComponents(
 }
 
 /**
- * The outlines of the places the runs created or moved, and of the parts the
- * search's answers gave an item, read from the OpenStreetMap layer in place
- * (#3293, `placesOutlines.ts`): before the pairing, since a part may move onto
+ * The outlines and lines of the places the runs created or moved, and the
+ * outlines of the parts the search's answers gave an item, read from the
+ * OpenStreetMap layer in place (#3293, `placesOutlines.ts`): before the pairing, since a part may move onto
  * its outline. One read for the pass, over every run's places; none where no
  * place moved or took an item, and none where no layer is held, which the log
  * and the closing line say.
@@ -165,17 +167,20 @@ async function searchNewComponents(
 async function readMovedOutlines(
   shown: SyncProgress, operation: Operation, index: number, places: readonly number[],
 ): Promise<string | null> {
-  operation.step(index, 'Reading the outlines of the places that moved or took an item', 1);
+  operation.step(index, 'Reading the outlines and lines of the places that moved or took an item', 1);
   if (places.length === 0) {
-    operation.note('No place moved or took an item: no outline to read');
+    operation.note('No place moved or took an item: no outline or line to read');
     return null;
   }
-  if (shown.cancel) return 'the outlines of the places that moved or took an item wait for the next layer build';
-  shown.statusMessage = 'Reading the outlines of the places that moved or took an item...';
+  if (shown.cancel) return 'the outlines and lines of the places that moved or took an item wait for the next layer build';
+  shown.statusMessage = 'Reading the outlines and lines of the places that moved or took an item...';
   const read = await readPlacesOutlines(places);
   operation.advance();
-  if (read === null) operation.note('No OpenStreetMap layer is held: no outline read');
-  else operation.note(`Read the outlines of ${places.length} places: ${read.sites.length + read.parts.length} changed, ${read.placed.length} placed again`);
+  if (read === null) operation.note('No OpenStreetMap layer is held: no outline or line read');
+  else {
+    operation.note(`Read the outlines and lines of ${places.length} places: ${read.sites.length + read.parts.length} outlines `
+      + `and ${read.lines.length} lines changed, ${read.placed.length} placed again`);
+  }
   return placesOutlinesSentence(read);
 }
 
@@ -311,7 +316,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
       await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept, jev, confirmed));
     }
     const outlined = [...new Set([...moved, ...confirmed])].sort((a, b) => a - b);
-    await run('the reading of the places\' outlines', () => readMovedOutlines(shown, operation, before + 1, outlined));
+    await run('the reading of the places\' outlines and lines', () => readMovedOutlines(shown, operation, before + 1, outlined));
     await run('the pairing of near places', () => pairNearPlaces(shown, operation, before + 2));
     await run('the display of crowded cities', () => recountCrowding(shown, operation, before + 3));
     if (asksSeries) await run('the series check', () => askSeries(shown, operation, before + 4));

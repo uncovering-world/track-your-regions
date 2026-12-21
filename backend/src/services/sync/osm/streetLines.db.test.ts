@@ -191,3 +191,23 @@ describe("a street's line from the layer (ADR-0240)", () => {
     expect(back.rows).toEqual([{ located: true }]);
   });
 });
+
+describe("a run's read of some places' street lines (#3293)", () => {
+  it("writes the lines of those places alone, as the build draws them, and reads no untouched street", async () => {
+    const written = await writeStreetLines(AT, CUT, [RAMBLA, SHAMBLES]);
+    expect(written.changed).toEqual([RAMBLA, SHAMBLES]);
+    expect((await lines()).map(row => row.experience_id)).toEqual([RAMBLA, SHAMBLES]);
+    expect(await refsOf(RAMBLA)).toEqual(['way/99630001', 'way/99630002', 'way/99630003', 'way/99630004']);
+    expect(await refsOf(SHAMBLES)).toEqual(['way/99630021']);
+  });
+
+  it("takes away no line of a place outside them, even one whose objects are gone", async () => {
+    await writeStreetLines(AT, CUT);
+    await pool.query('DELETE FROM osm_objects WHERE osm_id = 99630010');
+    // Nevsky's relation is gone, but the run did not touch Nevsky: its line stays for the build to judge.
+    expect((await writeStreetLines(AT, CUT, [RAMBLA])).changed).toEqual([]);
+    expect(await refsOf(NEVSKY)).toEqual(['relation/99630010']);
+    expect((await writeStreetLines(AT, CUT, [NEVSKY])).changed).toEqual([NEVSKY]);
+    expect(await refsOf(NEVSKY)).toBeUndefined();
+  });
+});

@@ -1,13 +1,16 @@
 /**
- * The outlines of the places a run moved, read from the OpenStreetMap layer
- * in place (#3293): kept to those places, never the whole world, and nothing
- * read where no layer is held.
+ * The outlines and lines of the places a run moved, read from the
+ * OpenStreetMap layer in place (#3293): kept to those places, never the whole
+ * world, and nothing read where no layer is held.
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() }, inTransaction: vi.fn() }));
-vi.mock('../../../db/recordGeometryWriter.js', () => ({ writeRecordViews: vi.fn(async () => ({ changed: [], held: 0 })) }));
+vi.mock('../../../db/recordGeometryWriter.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../../../db/recordGeometryWriter.js')>(),
+  writeRecordViews: vi.fn(async () => ({ changed: [], held: 0 })),
+}));
 vi.mock('../../dumps/osm/layerTables.js', () => ({ layerState: vi.fn() }));
 vi.mock('../regionAssignmentService.js', () => ({
   assignRegionsForExperiences: vi.fn(async () => 0),
@@ -15,12 +18,14 @@ vi.mock('../regionAssignmentService.js', () => ({
 }));
 
 import { pool } from '../../../db/index.js';
+import { LINE_REACH_M, writeLines } from '../../../db/pathWriter.js';
 import { writeRecordViews } from '../../../db/recordGeometryWriter.js';
 import { layerState } from '../../dumps/osm/layerTables.js';
 import { assignRegionsForExperiences } from '../regionAssignmentService.js';
 import { followPartOutlines, readPartOutlines, writePartOutlines } from './partOutlines.js';
 import { placesOutlinesSentence, readPlacesOutlines } from './placesOutlines.js';
 import { writeSiteOutlines } from './siteOutlines.js';
+import { writeStreetLines } from './streetLines.js';
 
 const query = pool.query as unknown as ReturnType<typeof vi.fn>;
 const views = vi.mocked(writeRecordViews);
@@ -84,6 +89,39 @@ describe('a read kept to some places', () => {
     expect(query.mock.calls[1][1]).toEqual([[]]);
   });
 
+  it('reads and owns the bridges\' lines of those places alone, and every one without them', async () => {
+    await writeLines(8, AT, [5100]);
+    const kept = asked();
+    expect(kept.role).toBe('line');
+    expect(kept.viewsSql).toContain('m.experience_id = ANY($3::int[])');
+    expect(kept.ownedSql).toContain('r.experience_id = ANY($3::int[])');
+    expect(kept.params).toEqual([8, LINE_REACH_M, [5100]]);
+
+    await writeLines(8, AT);
+    const every = asked(1);
+    expect(every.viewsSql).not.toContain('ANY($3');
+    expect(every.ownedSql).not.toContain('ANY($3');
+    expect(every.params).toEqual([8, LINE_REACH_M]);
+  });
+
+  it('reads and owns the streets\' lines of those places alone, by the same rules, and every one without them', async () => {
+    const cut = { highways: ['pedestrian', 'footway'], reachM: 1000 };
+    await writeStreetLines(AT, cut, [5200]);
+    const kept = asked();
+    expect(kept.role).toBe('line');
+    expect(kept.viewsSql).toContain('m.experience_id = ANY($5::int[])');
+    expect(kept.ownedSql).toContain('r.experience_id = ANY($5::int[])');
+    expect(kept.params).toEqual([expect.any(Number), ['pedestrian', 'footway'], 1000, expect.any(Number), [5200]]);
+
+    await writeStreetLines(AT, cut);
+    const every = asked(1);
+    expect(every.viewsSql).not.toContain('ANY($5');
+    expect(every.ownedSql).not.toContain('ANY($5');
+    expect(every.params).toHaveLength(4);
+    // The statement is the build's: only the scope differs.
+    expect(kept.viewsSql.replace(' AND m.experience_id = ANY($5::int[])', ' AND TRUE')).toBe(every.viewsSql);
+  });
+
   it('keeps every pass of the parts\' read to the places', async () => {
     query.mockResolvedValue({ rows: [] });
     views.mockResolvedValueOnce({ changed: [2914], held: 7 }).mockResolvedValueOnce({ changed: [], held: 7 });
@@ -118,34 +156,58 @@ describe('the read of the moved places\' outlines', () => {
       .mockResolvedValueOnce({ changed: [], held: 7 });
     query.mockResolvedValueOnce({ rows: [{ whole_id: 2908, parts: [2914] }] });
 
-    expect(await readPlacesOutlines([2914, 4100])).toEqual({ sites: [4100], parts: [2914], placed: [2914, 4100] });
+    expect(await readPlacesOutlines([2914, 4100])).toEqual({ sites: [4100], parts: [2914], lines: [], placed: [2914, 4100] });
     for (const [, write] of views.mock.calls) expect(write.readAt).toBe(AT);
     expect(asked(0).params).toContainEqual([2914, 4100]);
     expect(asked(1).params).toEqual([[2914, 4100]]);
+    // The bridges' and the streets' lines, kept to the same places.
+    expect(views).toHaveBeenCalledTimes(5);
+    expect(asked(3).params).toContainEqual([2914, 4100]);
+    expect(asked(4).params).toContainEqual([2914, 4100]);
     // Each world view with geometry, the changed places only: never every outline's place.
     expect(assignRegionsForExperiences).toHaveBeenCalledTimes(2);
     expect(assignRegionsForExperiences).toHaveBeenCalledWith([2914, 4100], 1);
     expect(assignRegionsForExperiences).toHaveBeenCalledWith([2914, 4100], 7);
   });
 
-  it('places nothing where no outline changed', async () => {
+  it('places again every place whose line changed, a bridge\'s or a street\'s', async () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValue({ rowCount: 1, rows: [] });
-    expect(await readPlacesOutlines([2914])).toEqual({ sites: [], parts: [], placed: [] });
+    // No outline changes; the bridge read then the street read each change one line.
+    views.mockResolvedValueOnce({ changed: [], held: 0 })
+      .mockResolvedValueOnce({ changed: [], held: 0 })
+      .mockResolvedValueOnce({ changed: [], held: 0 })
+      .mockResolvedValueOnce({ changed: [5200], held: 1 })
+      .mockResolvedValueOnce({ changed: [5100], held: 1 });
+
+    expect(await readPlacesOutlines([5100, 5200])).toEqual({ sites: [], parts: [], lines: [5100, 5200], placed: [5100, 5200] });
+    expect(assignRegionsForExperiences).toHaveBeenCalledWith([5100, 5200], 1);
+    expect(assignRegionsForExperiences).toHaveBeenCalledWith([5100, 5200], 7);
+  });
+
+  it('places nothing where no outline or line changed', async () => {
+    vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
+    query.mockResolvedValue({ rowCount: 1, rows: [] });
+    expect(await readPlacesOutlines([2914])).toEqual({ sites: [], parts: [], lines: [], placed: [] });
     expect(assignRegionsForExperiences).not.toHaveBeenCalled();
   });
 });
 
 describe('what the closing line says of the read', () => {
-  it('says the outlines wait for a layer where none is held', () => {
-    expect(placesOutlinesSentence(null)).toBe('no OpenStreetMap layer is held, so the outlines wait for its first build');
+  it('says the outlines and lines wait for a layer where none is held', () => {
+    expect(placesOutlinesSentence(null))
+      .toBe('no OpenStreetMap layer is held, so the outlines and lines wait for its first build');
   });
 
-  it('counts the outlines that changed, and says nothing where none did', () => {
-    expect(placesOutlinesSentence({ sites: [4100], parts: [2914, 2915], placed: [2914, 2915, 4100] }))
+  it('counts the outlines and the lines that changed, and says nothing where none did', () => {
+    expect(placesOutlinesSentence({ sites: [4100], parts: [2914, 2915], lines: [], placed: [2914, 2915, 4100] }))
       .toBe('3 outlines read again from the OpenStreetMap layer');
-    expect(placesOutlinesSentence({ sites: [], parts: [2914], placed: [2914] }))
+    expect(placesOutlinesSentence({ sites: [], parts: [2914], lines: [], placed: [2914] }))
       .toBe('1 outline read again from the OpenStreetMap layer');
-    expect(placesOutlinesSentence({ sites: [], parts: [], placed: [] })).toBeNull();
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [5100], placed: [5100] }))
+      .toBe('1 line read again from the OpenStreetMap layer');
+    expect(placesOutlinesSentence({ sites: [4100], parts: [], lines: [5100, 5200], placed: [4100, 5100, 5200] }))
+      .toBe('1 outline and 2 lines read again from the OpenStreetMap layer');
+    expect(placesOutlinesSentence({ sites: [], parts: [], lines: [], placed: [] })).toBeNull();
   });
 });

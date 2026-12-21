@@ -23,7 +23,7 @@
 import { pool } from './index.js';
 import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql } from './membership.js';
 import { hasPinSql } from './readerPredicates.js';
-import { writeRecordViews, type ViewsWritten } from './recordGeometryWriter.js';
+import { placesScopeSql, writeRecordViews, type ViewsWritten } from './recordGeometryWriter.js';
 
 /** How far from a place's point an object carrying its item may lie and still be its line: the Øresund Bridge's ways run 4 km from its point. */
 export const LINE_REACH_M = 5000;
@@ -64,8 +64,8 @@ function drawsTheStructureSql(o: string): string {
 
 /**
  * Every record's line as the layer in place draws it, keyed by record: the
- * statement the writer runs, kept apart so a measurement can run it against
- * another table of objects. `$1` is the source, `$2` the reach in metres.
+ * statement the writer runs, over every record, or with `scope` over those of
+ * some places only (#3293). `$1` is the source, `$2` the reach in metres.
  * The reach is measured from the place's coordinate, or, where its own line
  * took the coordinate away (the Øresund Bridge, ADR-0218 decision 5), from
  * the point it would take back (`place_reference_point()`,
@@ -78,12 +78,13 @@ function drawsTheStructureSql(o: string): string {
  * merges the records with the whole index: 18 s against 57 ms on the
  * development layer.
  */
-export const LINES_SQL = `
+function linesSql(scope: string): string {
+  return `
   WITH lined AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS item,
            COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS location
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
-     WHERE ${linedRecordsSql('m')} AND ${hasPinSql('e')} AND e.merged_into_id IS NULL),
+     WHERE ${linedRecordsSql('m')} AND ${hasPinSql('e')} AND e.merged_into_id IS NULL AND ${scope}),
   drawn AS (
     SELECT lined.record_id,
            CASE o.osm_type WHEN 'N' THEN 'node/' WHEN 'W' THEN 'way/' ELSE 'relation/' END || o.osm_id AS ref, o.geom
@@ -104,6 +105,7 @@ export const LINES_SQL = `
          NULL::text AS tag_read
     FROM pieces
    GROUP BY pieces.record_id`;
+}
 
 /**
  * The statement that lists the items of the places the source `$1` draws a
@@ -122,20 +124,23 @@ export async function linedItems(sourceId: number): Promise<string[]> {
  * place, current to `layerInstant`: a line where the layer draws one, none
  * where it no longer does or the kind refuses the place. A refused record
  * whose place another kind admits is left as it stands, its line the one last
- * read (ADR-0236). Every line
+ * read (ADR-0236). With `places`, only those places' records are read and
+ * written (#3293): what a run's after-step reads for the places it created
+ * or moved, which it then places itself. Every line
  * the source holds is stamped with the layer it was read from, and the places
  * whose line changed (a new one, another, or none any more) are answered. The
  * statement commits on its own; the build then places every place
  * `placedByLines` names, so a build stopped in between leaves nothing the
  * next one does not place.
  */
-export function writeLines(sourceId: number, layerInstant: Date): Promise<ViewsWritten> {
+export function writeLines(sourceId: number, layerInstant: Date, places?: readonly number[]): Promise<ViewsWritten> {
   return writeRecordViews(pool, {
     role: 'line',
-    viewsSql: LINES_SQL,
+    viewsSql: linesSql(places ? placesScopeSql('m', 3) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
-                WHERE r.source_id = $1 AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}`,
-    params: [sourceId, LINE_REACH_M],
+                WHERE r.source_id = $1 AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}
+                  AND ${places ? placesScopeSql('r', 3) : 'TRUE'}`,
+    params: [sourceId, LINE_REACH_M, ...(places ? [[...places]] : [])],
     door: 'local',
     readAt: layerInstant,
   });

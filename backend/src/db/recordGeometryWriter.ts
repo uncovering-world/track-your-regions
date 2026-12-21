@@ -56,6 +56,16 @@ export function viewGeometrySql(role: ViewRole, geom: string): string {
   return `ST_Multi(ST_CollectionExtract(ST_MakeValid(${geom}), ${role === 'outline' ? 3 : 2}))`;
 }
 
+/**
+ * The condition that keeps a writer's read to the places `$n` names (#3293):
+ * the record `record` is of one of them. A run's after-step reads the outlines
+ * and lines of the places it created or moved this way, never the whole world,
+ * which a layer build reads.
+ */
+export function placesScopeSql(record: string, n: number): string {
+  return `${record}.experience_id = ANY($${n}::int[])`;
+}
+
 /** What one write of a source's views did. */
 export interface ViewsWritten {
   /** The places one of whose views was added, changed or removed, in id order; a view a claim keeps changes nothing. */
