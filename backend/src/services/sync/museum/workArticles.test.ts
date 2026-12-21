@@ -23,7 +23,7 @@ vi.mock('../../dumps/readership/workReadership.js', () => ({
   editionViews: mocks.editionViews,
 }));
 
-import { chosenEdition, withArticles } from './workArticles.js';
+import { withArticles } from './workArticles.js';
 import type { ProcessedContent } from '../types.js';
 import type { QueryRunner } from '../wikidataQueries.js';
 
@@ -37,35 +37,8 @@ const HEAD_OF_PEASANT_VIEWS = new Map([
   ['itwiki', 1828], ['ruwiki', 1328], ['plwiki', 810], ['nlwiki', 722], ['frwiki', 672], ['dewiki', 624],
   ['jawiki', 582], ['eswiki', 303],
 ]);
-/** The year's counted editions, most read first, as `countedEditions` orders them. */
+/** The year's counted editions, most read first, as `countedEditions` orders them; the choice among them is `articleChoice.test.ts`'s. */
 const EDITIONS = ['enwiki', 'jawiki', 'dewiki', 'eswiki', 'ruwiki', 'frwiki', 'itwiki', 'plwiki', 'nlwiki'];
-
-describe('chosenEdition', () => {
-  it('keeps the English article where there is one, whatever is read most', () => {
-    expect(chosenEdition(MONA_LISA, { views: new Map([['frwiki', 1e7]]), editions: EDITIONS })).toBe('enwiki');
-  });
-
-  it('links a work written up only in German to its German article', () => {
-    expect(chosenEdition({ dewiki: 'Kopf einer alten Bäuerin' }, { views: new Map(), editions: EDITIONS })).toBe('dewiki');
-  });
-
-  it('takes the article read most among several editions and no English one, not the museum country\'s', () => {
-    // The Alte Pinakothek is in Germany; the Italian article is read three times as often (#2736).
-    expect(chosenEdition(HEAD_OF_PEASANT, { views: HEAD_OF_PEASANT_VIEWS, editions: EDITIONS })).toBe('itwiki');
-  });
-
-  it('takes the edition with the most readers where no article of the work was read', () => {
-    expect(chosenEdition(HEAD_OF_PEASANT, { views: new Map(), editions: EDITIONS })).toBe('jawiki');
-  });
-
-  it('falls back to the site where no readership year is built', () => {
-    expect(chosenEdition(HEAD_OF_PEASANT, { views: new Map(), editions: [] })).toBe('dewiki');
-  });
-
-  it('chooses nothing for a work with no article', () => {
-    expect(chosenEdition({}, { views: new Map(), editions: EDITIONS })).toBeNull();
-  });
-});
 
 describe('withArticles', () => {
   const run: QueryRunner = { sparql: vi.fn(), phase: vi.fn(), step: vi.fn(async () => {}) };
