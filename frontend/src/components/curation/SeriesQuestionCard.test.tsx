@@ -18,6 +18,7 @@ vi.mock('../../api/curation', async (original) => ({
 }));
 
 vi.mock('../../api/parts', () => ({ findPartCandidates: vi.fn() }));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false }) }));
 
 import { getSeriesCandidates, answerSeriesQuestion } from '../../api/curation';
 import { findPartCandidates, type PartCandidate } from '../../api/parts';
@@ -36,7 +37,7 @@ const catacomb = (id: number, name: string, item: string, distanceM: number, wai
 
 const CATACOMBS_QUESTION = {
   item: 'Q741051', askedAt: '2026-12-09T08:00:00Z', readAt: '2026-12-09T08:00:00Z', parts: 43, partsNamed: [],
-  partsSpreadM: 20100, nearestPartM: 952, ownSpreadM: null, groupClass: null,
+  partsSpreadM: 20100, nearestPartM: 952, ownSpreadM: null, groupClass: null, readAsGroup: null,
   members: [
     catacomb(56101, 'Catacombs of Domitilla', 'Q1050894', 3991, true),
     catacomb(56102, 'Catacomb of Priscilla', 'Q1050906', 4009, true),
@@ -58,7 +59,12 @@ const AIRLIFT = item(53204, 'Airlift Memorial', {
     { item: 'Q9880603', label: 'Celle Airlift Memorial' },
   ],
   partsSpreadM: 431100, nearestPartM: 1, ownSpreadM: null, groupClass: { item: 'Q19479037', label: 'sculpture series' },
-  members: [],
+  readAsGroup: null, members: [],
+});
+/** Asked because Jev reads it as a group: its item names no part, and the catalogue holds none (#3308). */
+const STONE_CIRCLES = item(16855, 'Senegambian stone circles', {
+  item: 'Q846901', askedAt: '2026-12-21T08:00:00Z', readAt: '2026-12-21T08:00:00Z', parts: 0, partsNamed: [],
+  partsSpreadM: null, nearestPartM: null, ownSpreadM: null, groupClass: null, readAsGroup: 0.99, members: [],
 });
 
 function show(one: ReviewQueueItem, onSkip?: () => void) {
@@ -89,10 +95,24 @@ describe('a place that may be a group of places', () => {
     expect(cells('In the catalogue')).toEqual(['In the catalogue', '4 of its parts', '']);
     expect(cells('Catacombs of Domitilla')).toEqual(['Catacombs of Domitilla', '4 km from its pin', 'Wikidata ↗']);
     expect(screen.queryByText('What it is')).toBeNull();
+    // Wikidata asks it: no reading of Jev's is shown.
+    expect(screen.queryByText(/^Jev reads it as/)).toBeNull();
     expect(screen.getByText(/Until you answer, visitors see it as one place with one pin\./)).toBeTruthy();
     const answers = within(screen.getByRole('group', { name: QUESTION })).getAllByRole('button').map((b) => b.textContent);
     expect(answers).toEqual(['A group of places', 'One place', 'The same place as …', 'Not sure']);
     expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
+  });
+
+  it("says a place is asked because Jev reads it as a group, and that Wikidata names none of its parts (#3308)", () => {
+    show(STONE_CIRCLES, vi.fn());
+    expect(screen.getByRole('note').textContent).toBe('Jev reads it as a group of separate places, each visited on its own');
+    expect(screen.queryByText(/99/)).toBeNull();
+    expect(cells('Its parts')).toEqual(['Its parts', 'None named', 'Wikidata ↗']);
+    expect(cells('In the catalogue')).toEqual(['In the catalogue', 'None of its parts', '']);
+    fireEvent.click(screen.getByRole('button', { name: 'A group of places' }));
+    expect(screen.getByText('Wikidata names none of its parts.')).toBeTruthy();
+    expect(screen.queryByText(/None of its 0 parts/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Save: a group, no part yet' })).toBeTruthy();
   });
 
   it('shows missing names, carries selection across pages and sends only the reviewed item keys', async () => {
@@ -230,7 +250,7 @@ describe('the same place as … (#2126)', () => {
   const NECROPOLIS = near(15331, 'Theban Necropolis', 'Monuments & memorials', 'necropolis on the west bank', 1500, { taken: 'loop' });
   const MEDINET_HABU = item(15323, 'Medinet Habu', {
     item: 'Q932622', askedAt: '2026-12-09T08:00:00Z', readAt: '2026-12-09T08:00:00Z', parts: 3, partsNamed: [],
-    partsSpreadM: 263, nearestPartM: 70, ownSpreadM: null, groupClass: null,
+    partsSpreadM: 263, nearestPartM: 70, ownSpreadM: null, groupClass: null, readAsGroup: null,
     members: [catacomb(14132, 'Mortuary Temple of Ramesses III', 'Q1361232', 70, false)],
   });
 

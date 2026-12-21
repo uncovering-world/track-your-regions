@@ -42,7 +42,7 @@ describe('an offered place with nothing to see', () => {
     show([EBORACUM]);
     expect(screen.getByText('None of the four witnesses says a visitor goes here.')).toBeTruthy();
     expect(screen.getByText(/^Missing: no travel guide lists it; too few photographs/)).toBeTruthy();
-    expect(screen.getByText('Jev reads it as not one place: a culture, a kingdom or a group of sites')).toBeTruthy();
+    expect(screen.getByText("Jev reads it as not a place: a culture, a kingdom, a period, an institution or a city's ancient name")).toBeTruthy();
     expect(screen.queryByText(/90 %/)).toBeNull();
     expect(screen.getByText('Suggested: refuse it from Archaeology.')).toBeTruthy();
   });
