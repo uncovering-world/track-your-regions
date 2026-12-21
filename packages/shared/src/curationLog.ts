@@ -387,6 +387,25 @@ export const WORSHIP_REMOVE_REASON_CODES = [
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 
+/**
+ * The reasons a curator gives for saying when a place became what a kind
+ * offers it as (#3133, ADR-0273): the Genbaku Dome a memorial since 1966, as
+ * its history says. The held-period card's yes to a later start asks the same.
+ */
+export const KIND_START_SET_REASON_CODES = [
+  'place-history',
+  'own-website',
+  'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/** The reasons a curator gives for saying a place was that since it was built, as the card's no says it. */
+export const KIND_START_REMOVE_REASON_CODES = [
+  'place-history',
+  'source-page',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
 /** The reasons a curator gives for an end date of their own, apart from the source's (#2649). */
 export const PERIOD_CORRECTION_REASON_CODES = [
   'source-page',
