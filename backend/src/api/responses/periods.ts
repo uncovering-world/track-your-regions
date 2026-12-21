@@ -46,6 +46,15 @@ export const KindStanding = z.strictObject({
   canAnswer: z.boolean().describe("Whether the requester may answer this kind's standing: its source is in their curator scope."),
 }).describe("One kind's standing of its own (#3093), a source's that differs from the place's or a curator's word on that kind: the Serapeum, no longer there in Places of worship.");
 
+export const KindStart = z.strictObject({
+  kindId: z.number().int(),
+  kindName: z.string(),
+  type: z.string().nullable().describe("The place's type in the kind (`memorial`), which names what it became."),
+  since: PeriodDate.nullable().describe('When the place became what the kind offers it as; null where that is since it was built.'),
+  source: z.string().nullable().describe('Whose word the start is: Curators, or the source a run read it from; null where none is held.'),
+  canAnswer: z.boolean().describe("Whether the requester may set it: the kind's source is in their curator scope."),
+}).describe('When a place became what a kind that reads a start offers it as (#3133, ADR-0273): the Valentin pens a memorial since 2015.');
+
 export const PlaceStanding = z.strictObject({
   gone: z.boolean().describe('Whether the place is gone: it has standing periods and none is open.'),
   periods: z.array(Period).describe('Its standing periods for every kind, in time order.'),
@@ -55,6 +64,7 @@ export const PlaceStanding = z.strictObject({
   byCurator: z.boolean().describe('Whether a curator set them, or decided the source\'s view.'),
   founded: PeriodDate.nullable().describe('When the institution the place is was founded (#3174); null where it holds no founding.'),
   foundingByCurator: z.boolean().describe('Whether a curator set the founding or took it off, so no run fills it (#3174).'),
+  starts: z.array(KindStart).describe('Each kind the place is in that reads a start of its own (`KINDS_READING_A_START`), with that start.'),
 }).describe("A place's standing as the curate dialog shows it (#2649).");
 export type PlaceStanding = z.infer<typeof PlaceStanding>;
 

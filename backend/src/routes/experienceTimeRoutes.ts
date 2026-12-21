@@ -36,7 +36,7 @@ export const experienceTimeRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/standing', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Record whether a place still stands, and when and how it ended, or take that back',
+    summary: 'Record whether a place still stands, and when and how it ended, or take that back; or when it became what a kind offers it as',
     params: idParamSchema,
     body: placeStandingBodySchema,
     response: ExperienceStandingResult,

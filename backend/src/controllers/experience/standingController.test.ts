@@ -194,6 +194,20 @@ describe('setExperienceStanding', () => {
     expect(parse({ answer: 'founded', founded: { year: 3000, month: null, day: null }, reasonCode: 'place-history', expected: saw })).toBe(false);
   });
 
+  it('takes a start only with a began answer, on a kind, with the start the curator saw (#3133)', () => {
+    const parse = (body: object) => postStanding.body!.safeParse(body).success;
+    const saw = { gone: false, began: null };
+    const day = { year: 1966, month: null, day: null };
+    // The Genbaku Dome a memorial since 1966, and since it was built again.
+    expect(parse({ answer: 'began', began: day, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(true);
+    expect(parse({ answer: 'began', began: null, kindId: 6, reasonCode: 'source-page', expected: { gone: false, began: { ...day, span: null, circa: false } } })).toBe(true);
+    expect(parse({ answer: 'began', began: day, reasonCode: 'place-history', expected: saw })).toBe(false);
+    expect(parse({ answer: 'began', began: day, kindId: 6, reasonCode: 'place-history', expected: { gone: false } })).toBe(false);
+    expect(parse({ answer: 'began', kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
+    expect(parse({ answer: 'stands', began: day, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
+    expect(parse({ answer: 'began', began: { year: 3000, month: null, day: null }, kindId: 6, reasonCode: 'place-history', expected: saw })).toBe(false);
+  });
+
   it('writes a founding as the curator\'s, claims it, settles the held view and logs it as an edit (#3174)', async () => {
     // The Gemäldegalerie, its founding read as 1930: the curator gives 1830, from the place's history.
     const FOUNDED_ROW = { ...STOOD_ROW, says: 'founded', from_year: 1930 };

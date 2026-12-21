@@ -26,7 +26,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
 import { standingReasons, type idParamSchema, type placeStandingBodySchema } from '../../types/index.js';
-import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
+import { answeredSourceId, answersKind, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
@@ -35,10 +35,10 @@ import {
 } from '../../db/placePeriodsWriter.js';
 import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { answerFoundingUnderLock } from './placeFounding.js';
+import { answerKindStartUnderLock, kindStartsOf } from './kindStart.js';
 import { decidedByCurator } from '../../services/sync/standingByRole.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { AnswerRefusal } from './lifecycleController.js';
-import type { UserRole } from '../../types/auth.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import { latestDayOnEarth, MEMBERSHIP_ENDING, periodsFault, PLACE_FOUNDED, PLACE_STOOD, samePlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
 
@@ -75,18 +75,38 @@ export async function setExperienceStanding(
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
 
   const regionId = await loggedRegion(caller, experienceId, body.regionId, logRegionId);
-  const { answer, founded, expected, ...said } = body;
-  const outcome = answer === 'founded'
-    // A founding is the place's own (#3174): written as the curator's, a standing it started moving with it.
-    ? await answerFoundingUnderLock(experienceId, caller.id, regionId, {
-      founded: founded ?? null, reasonCode: said.reasonCode, note: said.note, expected: { founded: expected.founded ?? null },
-    })
-    : await answerStandingUnderLock(experienceId, caller.id, regionId, { ...said, answer, expected: { gone: expected.gone } });
+  const { answer, until, ending, reasonCode, note, kindId, expected } = body;
+  const outcome = await answerOf(experienceId, caller.id, regionId, body)
+    ?? await answerStandingUnderLock(experienceId, caller.id, regionId, {
+      answer: answer as StandingVerdict['answer'], until, ending, reasonCode, note, kindId, expected: { gone: expected.gone },
+    });
   if (outcome.refusal) {
     const { status, ...payload } = outcome.refusal;
     throw new Refusal(status, payload);
   }
   return outcome.result!;
+}
+
+/**
+ * A founding or a kind's start, each written by its own writer: a founding is
+ * the place's own (#3174), written as the curator's, a standing it started
+ * moving with it; a start is a kind's (#3133). Null for a standing answer.
+ */
+async function answerOf(
+  experienceId: number, userId: number, regionId: number | null, body: z.output<typeof placeStandingBodySchema>,
+): Promise<{ result?: ExperienceStandingResult; refusal?: AnswerRefusal } | null> {
+  const { reasonCode, note, expected } = body;
+  if (body.answer === 'founded') {
+    return answerFoundingUnderLock(experienceId, userId, regionId, {
+      founded: body.founded ?? null, reasonCode, note, expected: { founded: expected.founded ?? null },
+    });
+  }
+  if (body.answer === 'began') {
+    return answerKindStartUnderLock(experienceId, userId, regionId, {
+      kindId: body.kindId!, began: body.began ?? null, reasonCode, note, expected: { began: expected.began ?? null },
+    });
+  }
+  return null;
 }
 
 /** The place's membership in a kind, by its id; null where the place holds none there. */
@@ -325,11 +345,6 @@ async function standsInItsKinds(
   return { refusal: stillGoneIn(goneElse.map((one) => one.name)) };
 }
 
-/** Whether the curator's scope reaches a kind's source: what `canAnswer` tells the screen, asked again under the lock. */
-async function answersKind(client: PoolClient, userId: number, experienceId: number, sourceId: number): Promise<boolean> {
-  const { rows: [user] } = await client.query<{ role: UserRole }>('SELECT role FROM users WHERE id = $1', [userId]);
-  return user !== undefined && (await resolveExperienceScope(userId, user.role, experienceId, sourceId, client)).permitted;
-}
 
 /** Why a place's *It still stands* waits: "Places of worship still holds this place as gone. A curator of that kind answers first." */
 function stillGoneIn(kinds: readonly string[]): string {
@@ -400,6 +415,7 @@ export async function getExperienceStanding(
       byCurator: decidedByCurator(held),
       founded: lists[PLACE_FOUNDED]?.periods[0]?.from ?? null,
       foundingByCurator: place.founding_claimed,
+      starts: await kindStartsOf(client, experienceId, caller, held?.periods ?? []),
     };
   } finally {
     client.release();

@@ -19028,7 +19028,7 @@
       },
       "post": {
         "operationId": "postExperiencesByIdStanding",
-        "summary": "Record whether a place still stands, and when and how it ended, or take that back",
+        "summary": "Record whether a place still stands, and when and how it ended, or take that back; or when it became what a kind offers it as",
         "tags": [
           "experiences"
         ],
@@ -36969,6 +36969,58 @@
         "additionalProperties": false,
         "description": "One kind's standing of its own (#3093), a source's that differs from the place's or a curator's word on that kind: the Serapeum, no longer there in Places of worship."
       },
+      "KindStart": {
+        "type": "object",
+        "properties": {
+          "kindId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "kindName": {
+            "type": "string"
+          },
+          "type": {
+            "description": "The place's type in the kind (`memorial`), which names what it became.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "since": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the place became what the kind offers it as; null where that is since it was built."
+          },
+          "source": {
+            "description": "Whose word the start is: Curators, or the source a run read it from; null where none is held.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "canAnswer": {
+            "type": "boolean",
+            "description": "Whether the requester may set it: the kind's source is in their curator scope."
+          }
+        },
+        "required": [
+          "kindId",
+          "kindName",
+          "type",
+          "since",
+          "source",
+          "canAnswer"
+        ],
+        "additionalProperties": false,
+        "description": "When a place became what a kind that reads a start offers it as (#3133, ADR-0273): the Valentin pens a memorial since 2015."
+      },
       "KindSuggestion": {
         "type": "object",
         "properties": {
@@ -44424,6 +44476,13 @@
           "foundingByCurator": {
             "type": "boolean",
             "description": "Whether a curator set the founding or took it off, so no run fills it (#3174)."
+          },
+          "starts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KindStart"
+            },
+            "description": "Each kind the place is in that reads a start of its own (`KINDS_READING_A_START`), with that start."
           }
         },
         "required": [
@@ -44434,7 +44493,8 @@
           "item",
           "byCurator",
           "founded",
-          "foundingByCurator"
+          "foundingByCurator",
+          "starts"
         ],
         "additionalProperties": false,
         "description": "A place's standing as the curate dialog shows it (#2649)."
@@ -44447,11 +44507,59 @@
             "enum": [
               "gone",
               "stands",
-              "founded"
+              "founded",
+              "began"
             ]
           },
           "founded": {
             "description": "With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "began": {
+            "description": "With began: the day the place became what the kind offers it as; null for since it was built, which takes the kind's own start off.",
             "anyOf": [
               {
                 "type": "object",
@@ -44571,9 +44679,10 @@
               "rebuilt",
               "source-page",
               "place-history",
-              "official-notice"
+              "official-notice",
+              "own-website"
             ],
-            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands."
+            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands, and with began a start's set or taken-off reasons (own-website and official-notice among them)."
           },
           "note": {
             "type": "string",
@@ -44606,6 +44715,73 @@
               },
               "founded": {
                 "description": "With founded: the founding as the curator saw it, null for none.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "span": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "decade",
+                              "century",
+                              "millennium"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "circa": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day",
+                      "span",
+                      "circa"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "began": {
+                "description": "With began: the kind's own start as the curator saw it, null for since it was built.",
                 "anyOf": [
                   {
                     "type": "object",

@@ -91,7 +91,8 @@ import { MUSEUM_CLASS_ROOTS } from '../museum/venueTest.js';
 import { subsetOnlyDoor } from '../subset/reader.js';
 import type { StandingFacts } from '../subset/standing.js';
 import { structureEnd, venueEnd } from './gone.js';
-import { readLifetimes, type BuiltAsReading, type LifetimeReading } from './lifetime.js';
+import { ART_MUSEUMS_KIND_ID, MONUMENTS_KIND_ID, START_READINGS } from './kindStarts.js';
+import { readLifetimes, type LifetimeReading } from './lifetime.js';
 import { membershipStartOf } from './membershipStart.js';
 
 const P31 = (qid: string, ...classes: string[]) => classes.map((cls, n) => ({ id: `${qid}$p31-${n}`, value: cls }));
@@ -304,20 +305,13 @@ const STATEMENTS: Record<string, Record<string, unknown>> = {
   },
 };
 
-/** Monuments & memorials' reading and Art Museums', as their runs name them (`BUILT_AS_MONUMENT` in `landmarkSyncService.ts`). */
-const BUILT_AS: BuiltAsReading = {
-  classRoots: ['Q4989906', 'Q5003624', 'Q179700', 'Q860861', 'Q575759'],
-  otherUseRoots: ['Q41176', 'Q57821', 'Q62447', 'Q43229'],
-  plainClasses: ['Q41176'],
-  years: 20,
-};
-const MONUMENTS: LifetimeReading = {
-  end: structureEnd, begins: { dedications: true, classRoots: ['Q5003624'], buildingsOnly: false, builtAs: BUILT_AS },
-};
+/** Monuments & memorials' reading and Art Museums', as their runs read them (`START_READINGS`). */
+const MONUMENTS: LifetimeReading = { end: structureEnd, begins: START_READINGS[MONUMENTS_KIND_ID] };
 /** Monuments & memorials' reading without the rule of a monument built as one (ADR-0275): every later start. */
-const EVERY_START: LifetimeReading = { end: structureEnd, begins: { dedications: true, classRoots: ['Q5003624'], buildingsOnly: false } };
+const { builtAs: _builtAs, ...everyStart } = START_READINGS[MONUMENTS_KIND_ID];
+const EVERY_START: LifetimeReading = { end: structureEnd, begins: everyStart };
 const ART_MUSEUMS: LifetimeReading = {
-  end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS }, begins: { dedications: false, classRoots: [], buildingsOnly: true },
+  end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS }, begins: START_READINGS[ART_MUSEUMS_KIND_ID],
 };
 
 const keyed = (qids: readonly string[]) => qids.map((qid) => ({ key: qid, qid }));

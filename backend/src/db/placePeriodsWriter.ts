@@ -611,6 +611,42 @@ export async function refuseAskedStanding(
 }
 
 /**
+ * A curator's word on when a place became what a kind offers it as (#3133,
+ * ADR-0273) settles the source's reading of that start, the membership's own
+ * view of its standing (`of_membership`), which the card asks as *Did it
+ * become a memorial in 2015?*. A start set refuses the view where it is
+ * asked: the curator's list is the one the runs keep. A start taken off
+ * refuses it whether or not it was asked (`unasked`), as the card's *No,
+ * since it was built* would, so the next run that reads the same start asks
+ * nothing. The kind's records' views of the place, an end asked among them,
+ * stay asked.
+ */
+export async function refuseMembershipStart(
+  client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number, kindId: number, { unasked }: { unasked: boolean },
+): Promise<void> {
+  if (unasked) {
+    await client.query(
+      `INSERT INTO record_period_questions (record_id, of_membership, says, refused_at, refused_by)
+       SELECT held.record_id, true, $3::varchar, clock_timestamp(), $2::int
+         FROM (SELECT DISTINCT r.record_id
+                 FROM record_periods r JOIN source_records s ON s.id = r.record_id
+                WHERE s.experience_id = $1 AND s.kind_id = $4 AND r.of_membership AND r.says = $3) held
+       ON CONFLICT (record_id, of_membership, says) DO UPDATE
+          SET refused_at = clock_timestamp(), refused_by = EXCLUDED.refused_by`,
+      [lock.id, decidedBy, PLACE_STOOD, kindId],
+    );
+    return;
+  }
+  await client.query(
+    `UPDATE record_period_questions q SET refused_at = clock_timestamp(), refused_by = $2
+       FROM source_records s
+      WHERE s.id = q.record_id AND s.experience_id = $1 AND s.kind_id = $4
+        AND q.of_membership AND q.says = $3 AND q.asked_at IS NOT NULL AND q.refused_at IS NULL`,
+    [lock.id, decidedBy, PLACE_STOOD, kindId],
+  );
+}
+
+/**
  * A curator's own founding of the place settles every source's held view of
  * it (#3174): each is refused, as a no on its card would be, until its run
  * reports another, which the place's claim then keeps out (`claimedLists` in `placeStandingsOf`, `lifetimeWrites.ts`).
