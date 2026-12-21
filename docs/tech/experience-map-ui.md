@@ -392,7 +392,7 @@ becomes the `FeatureCollection` MapLibre is handed.
 | where the features come from | `useRegionLocations`, one batch per region | `GET /api/experiences/points`, one read per kind, tier and box |
 | what decides the colour | `experienceColor`, per marker, as a property | `kindColorExpression`, the same rule as a MapLibre expression |
 | a place in several kinds | a split disc over its kinds whose groups are not folded (`kindColors`) | a split disc over every kind on the map of every kind (`worldSplitIconFor`), its plain pin's colour on a map of one |
-| the hover card | name, its subtitle (`PlaceSubtitle`, #1795), place, every kind, picture and credit — a part's own picture where it has one, else its site's, said beside the credit (`pointPicture`, #1270) | name, place, every kind; the picture and its credit once the pointer rests on the pin (`PICTURE_REST_MS`), from `GET /api/experiences/:id/picture?placeId=` — the same choice as a region's card, a part's own picture where it has one, else its site's, said beside the credit (`pointPicture`), cached per place; no subtitle, which the world points read does not carry |
+| the hover card | name, its subtitle (`PlaceSubtitle`, #1795), place, every kind, picture and credit — a part's own picture where it has one, else its site's, said beside the credit (`pointPicture`, #1270); the marks of its list row, "Closed until 2027", "In ruins since 1943", "Not in worship since 1958" (`HoverMarks`, #3309) | name, place, every kind; the picture and its credit once the pointer rests on the pin (`PICTURE_REST_MS`), from `GET /api/experiences/:id/picture?placeId=` — the same choice as a region's card, a part's own picture where it has one, else its site's, said beside the credit (`pointPicture`), cached per place; no subtitle and no marks, which the world points read does not carry |
 | a click | selects the object in the list | opens it where this world view holds it (ADR-0042) |
 
 **What is shared is the paint**, spread from `layers.ts` rather than restated
@@ -1005,7 +1005,7 @@ store (§ above).
 
 ## Hover preview card placement
 
-Both Map mode and Discover mode render hover cards as React `<Box>` overlays positioned absolutely over the map container — not as MapLibre native popups. This allows consistent styling, image loading, and animation across both surfaces.
+Both Map mode and Discover mode render hover cards as React `<Box>` overlays positioned absolutely over the map container — not as MapLibre native popups. This allows consistent styling, image loading, and animation across both surfaces. Both draw the marks of the place's list row under its name (`HoverMarks`, handed over as the preview's `marks`), so a list read as of a past year and its pins say the same; a card listing overlapping outlines names the places alone.
 
 Map mode (`regionMap/HoverPreviewCard.tsx`): positioned by marker screen location (left/right and top/bottom) to avoid covering the hovered marker. Its own component and its own subscriber to the hover store, so the map is not one: `RegionMapVT` used to read the preview and render this inline, which meant a mouse move across a list of places re-rendered the whole map. It still needs the map — only the map can say where on screen the described point currently is — and takes `mapRef`/`mapLoaded` as props for that.
 
