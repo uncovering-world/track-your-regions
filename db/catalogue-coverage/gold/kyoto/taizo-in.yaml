@@ -10,6 +10,9 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: myoshin-ji, source: https://en.wikipedia.org/wiki/Taizō-in, note: "\"one of the tatchū sub-temples of Myōshin-ji\", in its precinct at Hanazono Myōshinji-chō 35 (the Japanese page)"}
   maker: {value: Nakane Kinsaku, role: designer, source: https://en.wikipedia.org/wiki/Taizō-in, note: "the pond garden Yōkō-en, made in 1963-1966"}
+  construction:
+    - {until: "1602", source: https://en.wikipedia.org/wiki/Taizō-in, note: "the abbot's hall (hōjō), the main hall and an Important Cultural Property, \"completed in 1602\"; the Japanese page gives it no year"}
+    - {from: "1963", until: "1966", source: https://en.wikipedia.org/wiki/Taizō-in, note: "the pond garden Yōkō-en, designed by Nakane Kinsaku in 1963-1966; the Japanese page: three years' work from 1963"}
   access: open
   website: http://www.taizoin.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Taizō-in
@@ -23,10 +26,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Taizō-in
   - https://ja.wikipedia.org/wiki/退蔵院
-  - http://www.taizoin.com/
 unmodelled:
   - fact: "Taizō-in was founded in 1404 by Hatano Shigemichi at Senbon-dōri Matsubara and was moved into the Myōshin-ji precinct later by Nippō Sōshun, in a year no page gives"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Taizō-in's dry garden, the Motonobu no Niwa, is said to be the work of the painter Kanō Motonobu"
     missing: a maker held as an attribution, apart from a maker known for certain
 notes: |

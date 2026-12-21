@@ -12,6 +12,7 @@ statements:
   maker:
     - {value: Yamada Mamoru, role: architect, source: https://ja.wikipedia.org/wiki/京都タワー, note: "design and supervision"}
     - {value: Tanahashi Ryō, role: designer, source: https://ja.wikipedia.org/wiki/京都タワー, note: "the structural design, by the Kyoto University professor; the English page names him Makoto Tanahashi"}
+    - {value: Obayashi Corporation, role: builder, source: https://ja.wikipedia.org/wiki/京都タワー}
   closure: {from: "2012-12-02", until: "2013-04-01", source: https://ja.wikipedia.org/wiki/京都タワー, note: "the observation deck and the restaurants of the base closed for new lifts and repainting before the 50th anniversary, reopening on 1 April; the hotel and shops stayed open"}
   access: open
   website: https://www.keihanhotels-resorts.co.jp/kyoto-tower/

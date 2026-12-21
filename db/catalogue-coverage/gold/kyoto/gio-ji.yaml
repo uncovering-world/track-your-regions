@@ -9,6 +9,7 @@ statements:
   location: {lat: 35.02339, lon: 135.66675}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "the guide lists it among Arashiyama's temples, in the district north of the river also known as Sagano"}
+  construction: {until: "1895", source: https://ja.wikipedia.org/wiki/祇王寺, note: "the main hall: a teahouse that the former governor Kitagaki Kunimichi gave from his villa in Saga in 1895 and that was made the re-founded temple's main hall (unmodelled); its own building is not dated"}
   access: open
   website: https://www.giouji.or.jp/
   wikipedia_url: https://ja.wikipedia.org/wiki/祇王寺
@@ -20,8 +21,10 @@ kinds:
   parks-and-gardens: {type: garden}
 sources:
   - https://ja.wikipedia.org/wiki/祇王寺
-  - https://www.giouji.or.jp/
   - https://www.japan-guide.com/e/e3912.html
+unmodelled:
+  - fact: "Giō-ji's main hall is a teahouse of Kitagaki Kunimichi's villa in Saga, given and set up as the hall in 1895"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A small Shingon temple of the Daikaku-ji branch, known for its moss garden under maples and its thatched hall
   with a round window. By the Tale of the Heike, Giō, the dancer Taira no Kiyomori cast off, became a nun here with
@@ -29,6 +32,6 @@ notes: |
   disciple Ryōchin, which declined and was abandoned at the start of the Meiji era; neither its founding nor its
   end is dated, so its period is not written. The nun Chishō, once the Shinbashi geisha Teruha, restored the
   temple from 1935.
-  No construction is written: the main hall is a teahouse moved from Kitagaki's villa, and no page dates its
-  building.
+  Its construction is the setting up of its main hall in 1895, a teahouse moved from Kitagaki's villa, whose own
+  building no page dates.
   Shape: a thatched hall in its moss garden, visited as one building, so a point.

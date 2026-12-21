@@ -8,7 +8,9 @@ statements:
   shape: point
   location: {lat: 35.02397, lon: 135.79742}
   placed_in: Japan > Kyoto Prefecture > Kyoto
-  construction: {until: "1681-05", source: https://ja.wikipedia.org/wiki/法然院, note: "the main hall, built as a guest hall in the 5th month of Enpō 9 (1681), in the restoration Manmu and Ninchō began in 1680"}
+  construction:
+    - {until: "1681", source: https://ja.wikipedia.org/wiki/法然院, note: "the main hall, built as a guest hall in the 5th month of Enpō 9 (1681), in the restoration Manmu and Ninchō began in 1680"}
+    - {until: "1687", source: https://ja.wikipedia.org/wiki/法然院, note: "the abbot's hall (hōjō), the palace of a daughter of Emperor Go-Sai, built in Bunroku 4 (1595), moved here in Jōkyō 4 (1687) (unmodelled)"}
   access: open
   website: http://www.honen-in.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Hōnen-in
@@ -20,12 +22,14 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Hōnen-in
   - https://ja.wikipedia.org/wiki/法然院
-  - http://www.honen-in.jp/
+unmodelled:
+  - fact: "Hōnen-in's abbot's hall is the palace of a daughter of Emperor Go-Sai, built in 1595 and moved to the temple in 1687"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A small temple in the woods above the Philosopher's Path, independent since 1953, known for its thatched gate,
   the two raked sand mounds inside it, and the graves of Tanizaki Jun'ichirō and Kuki Shūzō. It traces itself to
   a hermitage where Hōnen and his disciples held the six-hour services in the early Kamakura period, left to ruin
-  after the persecution of 1207; no page dates that hermitage, so only the temple of 1680 is written. The month in
-  the construction is that of the Japanese calendar, as the page gives it.
+  after the persecution of 1207; no page dates that hermitage, so only the temple of 1680 is written. The main
+  hall's month is one of the Japanese calendar, so its year alone is written.
   The main hall's interior is opened only on a few days in spring and autumn; the grounds are open daily.
   Shape: a small precinct of halls in the woods, visited as one building, so a point.

@@ -11,7 +11,9 @@ statements:
   construction:
     - {until: "1969", source: https://www.nintendo.co.jp/corporate/release/2021/210602.html, note: "built as Nintendo's Uji plant"}
     - {until: "2024", source: https://ja.wikipedia.org/wiki/ニンテンドーミュージアム, note: "the plant renovated into the museum; the Japanese page has it finished by the end of March 2024, the English page in May 2024"}
-  maker: {value: Nomura Co., role: designer, source: https://ja.wikipedia.org/wiki/ニンテンドーミュージアム, note: "the page: 乃村工藝社 designed, built and runs the facility"}
+  maker:
+    - {value: Nomura Co., role: designer, source: https://ja.wikipedia.org/wiki/ニンテンドーミュージアム, note: "the page: 乃村工藝社 designed, built and runs the facility"}
+    - {value: Nomura Co., role: builder, source: https://ja.wikipedia.org/wiki/ニンテンドーミュージアム}
   use:
     - {value: museum, from: "2024-10-02", source: https://en.wikipedia.org/wiki/Nintendo_Museum}
     - {value: factory, from: "1969", until: "2016-11", source: https://www.nintendo.co.jp/corporate/release/2021/210602.html, note: "making playing cards and hanafuda, and repairing game consoles as a service centre; the Uji plant, renamed the Uji Ogura plant in 1988, until its work moved to the Uji plant in November 2016"}

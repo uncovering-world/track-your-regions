@@ -9,6 +9,11 @@ statements:
   location: {lat: 35.11972, lon: 135.83444}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: ohara, source: https://en.wikipedia.org/wiki/Sanzen-in, note: "\"a Tendai school monzeki temple in Ōhara\"; its address is Ōhara Raigōin-chō 540 (the Japanese page)"}
+  construction:
+    - {until: "11XX", source: https://ja.wikipedia.org/wiki/三千院, note: "the Ōjō Gokuraku-in, an Important Cultural Property, built at the end of the 12th century by the nun Shinnyobō for her late husband"}
+    - {until: "1926", source: https://ja.wikipedia.org/wiki/三千院, note: "the Shinden, the main hall, built in 1926 after the palace's Shishinden"}
+    - {until: "1989-04", source: https://ja.wikipedia.org/wiki/三千院, note: "the Konjiki Fudō-dō, built in April 1989"}
+    - {until: "1998", source: https://ja.wikipedia.org/wiki/三千院, note: "the Kannon-dō, built in 1998"}
   access: open
   website: https://www.sanzenin.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Sanzen-in
@@ -21,15 +26,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Sanzen-in
   - https://ja.wikipedia.org/wiki/三千院
-  - https://www.sanzenin.or.jp/
 unmodelled:
   - fact: "Sanzen-in traces its origin to Saichō's hall on Mount Hiei in the Enryaku era (782-806); its seat moved to Sakamoto, then within Kyoto, and settled at its Ōhara office only in 1871, when it took the name Sanzen-in"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   A Tendai monzeki temple, the main sight of Ōhara. The Kajii monzeki, as it was long called, set up an office in
   Ōhara beside the Gokuraku-in in 1156; that office became its seat after the Ōnin War, lost it to a new seat near
   the palace in 1698, and became the seat again, named Sanzen-in, in 1871. The place is the Ōhara precinct, so
   its standing starts with the Ōjō Gokuraku-in, whose Amida triad is a National Treasure; the institution's older
   history is a founding the model cannot hold (gaps.yaml). The Shinden is of 1926.
-  Shape: a precinct of halls and moss gardens walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a precinct of halls and moss gardens walked in the open, so an area. Its construction is the phases of
+  its main halls as the Japanese page dates them; the guest hall, of palace timber and
+  dated only to the Keichō era, is not a designated building and is left out.

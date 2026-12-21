@@ -9,7 +9,20 @@ statements:
   location: {lat: 35.03111, lon: 135.71389}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the seventh component in the article's list, in Ukyō-ku"}
-  maker: {value: Kameoka Suekichi, role: architect, source: https://ja.wikipedia.org/wiki/仁和寺, note: "rebuilt the Goten's Shinden in 1914 after the fire of 1887"}
+  maker:
+    - {value: Kameoka Suekichi, role: architect, source: https://ja.wikipedia.org/wiki/仁和寺, note: "rebuilt the Goten's Shinden in 1914 after the fire of 1887"}
+    - {value: Yasuda Tokihide, role: architect, source: https://ja.wikipedia.org/wiki/仁和寺, note: "the Kuro-shoin of 1909, altered to his design"}
+  construction:
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the front gate of the Honbō (the Goten), built in the Keichō era (1596-1615), the bounds the page gives (unmodelled)"}
+    - {from: "1641", until: "1645", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the rebuilding for Tokugawa Iemitsu: the Miei-dō (of timber from the palace's Seiryōden), the Kannon-dō, the Niōmon, the middle gate, the middle gate of the Miei-dō, the sutra house and the three halls of the shrine Kusho Myōjin, Kan'ei 18 (1641) to Shōho 2 (1645)"}
+    - {until: "1644", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the five-storied pagoda, 36.18 m high, and the bell tower, rebuilt in Kan'ei 21 (1644)"}
+    - {from: "1624", until: "1644", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the Kondō, a National Treasure, the palace's Shishinden of Keichō 18 (1613), moved here in the Kan'ei era (1624-1644), the bounds the page gives (unmodelled)"}
+    - {from: "1661", until: "1750", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the teahouse Ryōkaku-tei, moved from the house of the painter Ogata Kōrin between 1661 and 1750, the bounds the page gives (unmodelled)"}
+    - {from: "1830", until: "1867", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the teahouse Hitō-tei, built to the taste of Emperor Kōkaku between 1830 and 1867, the bounds the page gives (unmodelled)"}
+    - {until: "1909", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the Kuro-shoin, the hall of the former Yasui monzeki moved from Hanazono and altered to Yasuda Tokihide's design, built in 1909 (unmodelled)"}
+    - {until: "1911", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the Reimei-den of the Goten, built to Kameoka Suekichi's design in 1911"}
+    - {until: "1913", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the imperial messenger's gate, rebuilt to Kameoka Suekichi's design in 1913"}
+    - {until: "1914", source: https://ja.wikipedia.org/wiki/仁和寺, note: "the Shinden of the Goten, burned in 1887 and rebuilt to Kameoka Suekichi's design in 1914"}
   access: open
   dedicated_to: [Q236242]
   website: https://ninnaji.jp/
@@ -22,14 +35,21 @@ sources:
   - https://ja.wikipedia.org/wiki/仁和寺
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
-  - fact: "Ninna-ji's Kondō was built in 1613 as the Shishinden of the Kyoto Imperial Palace and moved to the temple in the Kan'ei era; its Miei-dō was rebuilt with timber of the palace's Seiryōden"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+  - fact: "Ninna-ji's Kondō was built in 1613 as the Shishinden of the Kyoto Imperial Palace and moved to the temple in the Kan'ei era; its Miei-dō was rebuilt with timber of the palace's Seiryōden, and its teahouse Ryōkaku-tei stood at the house of the painter Ogata Kōrin"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Ninna-ji's Kuro-shoin is the main hall of the former Yasui monzeki at Hanazono, moved and altered in 1909"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Ninna-ji burned whole (伽藍は全焼) in the Ōnin War (1467-1477), in a year the Japanese page does not give, and stood again by the Keichō era (1596-1615), when the front gate of its abbot's quarters was built; its rebuilding was finished in 1646"
+    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+  - fact: "Ninna-ji's Kondō was moved in the Kan'ei era (1624-1644), the front gate of its Honbō built in the Keichō era (1596-1615), its teahouse Ryōkaku-tei moved between 1661 and 1750 and its teahouse Hitō-tei built between 1830 and 1867, the only dates the Japanese page gives"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Omuro school of Shingon, whose abbots were imperial princes. Eastern troops burned it in
   the Ōnin War (1467-1477), in a year the Japanese page does not give, and it was rebuilt from 1634 to 1646 for
   Tokugawa Iemitsu: the Niōmon and the Miei-dō in 1641-1645, the five-storied pagoda in 1644, the Kondō moved from
-  the Imperial Palace's Shishinden. The burning is not dated, so the period of standing is not split. The Goten's
-  Shinden burned in 1887 and was rebuilt in 1914 by Kameoka Suekichi.
+  the Imperial Palace's Shishinden. The page calls the burning whole (全焼), but neither it nor the temple's
+  return is dated (unmodelled), so the period of standing is not split. The Goten's Shinden burned in 1887 and
+  was rebuilt in 1914 by Kameoka Suekichi.
   Its late-blooming Omuro cherries flower after 20 April, when the grounds are ticketed.
-  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own.
+  Shape: a precinct of many halls walked in the open, so an area. Its construction is the phases of its main
+  buildings as the Japanese page dates them.

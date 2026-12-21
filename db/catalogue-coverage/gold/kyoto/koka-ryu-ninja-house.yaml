@@ -16,7 +16,8 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/甲賀流忍術屋敷
   picture: "Koga-ryu Ninjya house , 甲賀流 忍術屋敷 - panoramio (3).jpg"
   address: 233 Ryūbōshi, Kōnan-chō, Kōka, Shiga
-  stood: true
+  construction: {from: "1688", until: "1704", source: https://ja.wikipedia.org/wiki/甲賀流忍術屋敷, note: "built in the Genroku era (元禄年間に建てられた) as the house of Mochizuki Izumo-no-kami; the years are the era's bounds, 1688-1704"}
+  stood: {from: "1704", source: https://ja.wikipedia.org/wiki/甲賀流忍術屋敷, note: "the end of the Genroku era, the end of the only building period a page gives"}
 kinds:
   historic-houses: {}
 sources:

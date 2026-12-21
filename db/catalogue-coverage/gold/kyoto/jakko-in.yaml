@@ -22,7 +22,6 @@ kinds:
   places-of-worship: {type: temple}
 sources:
   - https://ja.wikipedia.org/wiki/寂光院
-  - https://www.jakkoin.jp/
 unmodelled:
   - fact: "Jakkō-in's main hall was restored in the Keichō era (1596-1615), in a year the pages do not fix (one account gives 1603)"
     missing: "a date known only by its bounds: the construction is written as the era's bounds"

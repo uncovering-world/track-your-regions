@@ -9,6 +9,8 @@ statements:
   location: {lat: 35.03137, lon: 135.66112}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "the guide lists it among Arashiyama's temples, at the far end of the Saga-Toriimoto street"}
+  construction: {until: "1922", source: https://ja.wikipedia.org/wiki/愛宕念仏寺, note: "the main hall, an Important Cultural Property rebuilt in the mid-Kamakura period, moved here from Higashiyama in Taishō 11 (1922) (unmodelled); the Niōmon is dated only to the mid-Edo period"}
+  not_in_worship: {from: "1950", until: "1955", source: https://ja.wikipedia.org/wiki/愛宕念仏寺, note: "left without a priest in the war and wrecked by Typhoon Jane in 1950, it was declared abandoned (廃寺) until Nishimura Kōchō was made its priest to revive it in 1955"}
   access: open
   website: https://www.otagiji.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Otagi_Nenbutsu-ji
@@ -20,18 +22,17 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Otagi_Nenbutsu-ji
   - https://ja.wikipedia.org/wiki/愛宕念仏寺
-  - https://www.otagiji.com/
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
   - fact: "Otagi Nenbutsu-ji was founded, by tradition, by Empress Shōtoku in 766 near Rokuharamitsu-ji on today's Matsubara-dōri in Higashiyama, and was restored by Senkan under Emperor Daigo after a Kamo River flood had washed it away"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Otagi Nenbutsu-ji's main hall, an Important Cultural Property rebuilt in the mid-Kamakura period, was moved from Higashiyama to Saga in 1922"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A Tendai temple at the end of the Saga-Toriimoto road, known for its 1,200 small stone rakan, each carved and
   given since 1981 by a lay visitor, set over its hillside. Left without a priest in the war and wrecked by
   Typhoon Jane in 1950, it was declared abandoned; the sculptor-monk Nishimura Kōchō was sent to revive it in
   1955 and rebuilt it over decades. The years it stood abandoned are not written as a closure: no page dates its
-  reopening to visitors.
-  Shape: a hillside of halls and stone figures walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  reopening to visitors; they are written as the span it was not in worship, 1950-1955.
+  Shape: a hillside of halls and stone figures walked in the open, so an area. Its construction is its main hall,
+  moved here in 1922.

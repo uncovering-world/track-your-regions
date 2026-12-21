@@ -12,6 +12,7 @@ statements:
   construction: {from: "2002-03", until: "2005-02", source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House}
   maker:
     - {value: Nikken Sekkei, role: architect, source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House}
+    - {value: Nikken Space Design, role: architect, source: https://ja.wikipedia.org/wiki/京都迎賓館, note: "named as designer with Nikken Sekkei (設計者：日建設計　日建スペースデザイン)"}
     - {value: Sano Tōemon, role: designer, source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House, note: "the Japanese garden, made by Kyoto gardeners round Sano Tōemon, under the supervision of Amasaki Hiromasa"}
   access: {value: restricted, source: https://ja.wikipedia.org/wiki/京都迎賓館, note: "open to the public all year since July 2016 so far as receiving state guests allows; some rooms only on special openings"}
   website: https://www.geihinkan.go.jp/kyoto/

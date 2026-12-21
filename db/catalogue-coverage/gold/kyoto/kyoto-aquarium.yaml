@@ -12,7 +12,8 @@ statements:
   construction: {from: "2010-07-23", until: "2012-02", source: https://ja.wikipedia.org/wiki/京都水族館, note: "building began on 23 July 2010 and was finished at the end of February 2012"}
   maker:
     - {value: 東洋設計事務所, role: architect, source: https://ja.wikipedia.org/wiki/京都水族館, note: "named as designer with Taisei Corporation"}
-    - {value: Taisei Corporation, role: builder, source: https://ja.wikipedia.org/wiki/京都水族館, note: "大成建設, designer and builder; its filtration plant makes the artificial seawater"}
+    - {value: Taisei Corporation, role: architect, source: https://ja.wikipedia.org/wiki/京都水族館, note: "named as designer with 東洋設計事務所 (設計者：東洋設計事務所、大成建設)"}
+    - {value: Taisei Corporation, role: builder, source: https://ja.wikipedia.org/wiki/京都水族館, note: "大成建設; its filtration plant makes the artificial seawater"}
   access: open
   website: https://www.kyoto-aquarium.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Aquarium

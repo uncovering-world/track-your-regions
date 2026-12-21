@@ -8,26 +8,58 @@ statements:
   shape: area
   location: {lat: 35.01333, lon: 135.85278}
   placed_in: Japan > Shiga Prefecture > Otsu
+  construction:
+    - {until: "1347", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Shinra Zenshin-dō, a National Treasure, built in Jōwa 3 (1347) with the gift of Ashikaga Takauji"}
+    - {until: "1598", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Daishi-dō, Enchin's mausoleum hall in the Tō-in, and its Chinese gate, rebuilt in Keichō 3 (1598), the first after Hideyoshi broke the temple up"}
+    - {from: "1599", until: "1600", source: https://ja.wikipedia.org/wiki/園城寺, note: "the golden hall, a National Treasure, given by Kōdai-in: begun in the 2nd month of Keichō 4 (1599) and finished in the 3rd month of Keichō 5 (1600); the Akai-ya over the sacred spring is of 1600 too"}
+    - {until: "1600", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Kangaku-in guest hall, a National Treasure, built in Keichō 5 (1600) with Toyotomi Hideyori as patron and Mōri Terumoto's gift"}
+    - {until: "1601", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Kōjō-in guest hall, a National Treasure, built in Keichō 6 (1601) with Yamaoka Kagetomo's gift; the great gate and the three-storied pagoda, given by Tokugawa Ieyasu from Fushimi Castle, were set up the same year (unmodelled)"}
+    - {until: "1602", source: https://ja.wikipedia.org/wiki/園城寺, note: "the bell tower, rebuilt in Keichō 7 (1602), and the sutra house, moved that year from Kokusei-ji in Yamaguchi (unmodelled)"}
+    - {until: "1616", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Bishamon-dō, built in Genna 2 (1616) at the sub-temple Bizō-ji and moved within the precinct in 1910 and in 1956"}
+    - {until: "1621", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Shaka-dō (refectory), handed down as the palace's Seiryōden of the Tenshō era, given and moved here in Genna 7 (1621) (unmodelled), and the Sōmon gate, rebuilt the same year"}
+    - {until: "1624", source: https://ja.wikipedia.org/wiki/園城寺, note: "the four-legged gate of the Tō-in, rebuilt in Kan'ei 1 (1624) and given its present form in 1655"}
+    - {until: "1655", source: https://ja.wikipedia.org/wiki/園城寺, note: "the main hall of Suikan-ji, rebuilt in Meireki 1 (1655) and moved to its present place in 1988"}
+    - {until: "1666", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Chōjitsu Goma-dō, rebuilt in Kanbun 6 (1666) with the gift of the retired Emperor Go-Mizunoo"}
+    - {until: "1689", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Kannon-dō, the 14th temple of the Saigoku pilgrimage, burned in 1686 and rebuilt in Genroku 2 (1689)"}
+    - {until: "1725", source: https://ja.wikipedia.org/wiki/園城寺, note: "the stone bridge, rebuilt in Kyōhō 10 (1725)"}
+    - {until: "1727", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Gohō Zenshin-dō, the front gate of the Azukari-bō and the gatekeeper's lodge, rebuilt in Kyōhō 12 (1727)"}
+    - {until: "1734", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Honji-dō, moved to its present place in Kyōhō 19 (1734); its own building is not dated"}
+    - {until: "1753", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Hyakutai-dō, built in Hōreki 3 (1753)"}
+    - {until: "1801", source: https://ja.wikipedia.org/wiki/園城寺, note: "the votive picture hall (Ema-dō), rebuilt in Kansei 13 (1801)"}
+    - {until: "1814", source: https://ja.wikipedia.org/wiki/園城寺, note: "the bell tower beside the Kannon-dō, rebuilt in Bunka 11 (1814)"}
+    - {until: "1819", source: https://ja.wikipedia.org/wiki/園城寺, note: "the Jizō-dō on the stair to the Kannon-dō, rebuilt in Bunsei 2 (1819)"}
+    - {until: "1849", source: https://ja.wikipedia.org/wiki/園城寺, note: "the moon-viewing stage (Kangetsu-butai), built in Kaei 2 (1849)"}
+    - {until: "1881", source: https://ja.wikipedia.org/wiki/園城寺, note: "the water pavilion, rebuilt in 1881"}
   access: open
   website: http://www.shiga-miidera.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Mii-dera
   picture: "Miidera-no-bansho-M2075.jpg"
   address: 246 Onjōji-chō, Ōtsu, Shiga
-  stood: {from: "06XX", source: https://ja.wikipedia.org/wiki/園城寺, note: "founded in the 7th century as the Ōtomo clan's temple (創建年 7世紀); by tradition Emperor Tenmu licensed it and named it Onjō-ji in 686; the English page: established 672"}
+  stood:
+    - {from: "06XX", until: "1081", reason: destroyed, source: https://ja.wikipedia.org/wiki/園城寺, note: "founded in the 7th century as the Ōtomo clan's temple (創建年 7世紀); by tradition Emperor Tenmu licensed it and named it Onjō-ji in 686; the English page: established 672. Enryaku-ji's monks burned it in the 6th month of Eihō 1 (1081) and what was left in the 9th, the first of the seven burnings the page calls whole (全焼)"}
+    - {from: "1084", until: "1121", reason: destroyed, source: https://ja.wikipedia.org/wiki/園城寺, note: "its golden hall rebuilt in the 4th month of Eihō 4 (1084); burned whole by Enryaku-ji in Hōan 2 (1121)"}
+    - {from: "1134", until: "1140", reason: destroyed, source: https://ja.wikipedia.org/wiki/園城寺, note: "its golden hall rebuilt in the 8th month of Chōshō 3 (1134); burned whole by Enryaku-ji in Hōen 6 (1140)"}
+    - {from: "1148", until: "1214", reason: destroyed, source: https://ja.wikipedia.org/wiki/園城寺, note: "its golden hall's ridge raised in the 11th month of Kyūan 4 (1148); burned whole in Chōkan 1 (1163) and rebuilt at a date the page does not give (unmodelled), and burned whole again, 129 halls lost, in the 4th month of Kenpō 2 (1214)"}
+    - {from: "1216", source: https://ja.wikipedia.org/wiki/園城寺, note: "rebuilt on the orders of Hōjō Masako and Minamoto no Sanetomo and restored in Kenpō 4 (1216); burned whole in 1264 and 1319 and rebuilt at dates the page does not give (unmodelled)"}
 kinds:
   places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Mii-dera
   - https://ja.wikipedia.org/wiki/園城寺
-  - http://www.shiga-miidera.or.jp/
+unmodelled:
+  - fact: "Mii-dera burned whole in 1163, 1264 and 1319 and was rebuilt each time at a date the Japanese page does not give, known only to fall before the next burning"
+    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+  - fact: "Mii-dera's great gate, once the Rōmon of Jōraku-ji in Ōmi, and its three-storied pagoda, once the east pagoda of Hiso-dera in Yamato, were moved to Fushimi Castle and given to the temple in 1601, its sutra house of the early Muromachi period was moved from Kokusei-ji in Yamaguchi in 1602, and its Shaka-dō is handed down as the palace's Seiryōden, moved in 1621"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Tendai Jimon school, at the foot of Mount Hiei above Lake Biwa in Ōtsu, restored by
   Enchin in the 9th century and burned again and again by the monks of Enryaku-ji. In the 11th month of Bunroku 4
   (1595) Toyotomi Hideyoshi confiscated its lands and had most halls pulled down or moved (its golden hall now
   stands as the Shaka-dō of Enryaku-ji's Saitō); a few halls and sub-temples were left, so the period of standing
-  is not split. It was restored from 1598: the golden hall, given by Kōdai-in in 1599, the Kangaku-in and
+  is not split there. It was restored from 1598: the golden hall, given by Kōdai-in in 1599, the Kangaku-in and
   Kōjō-in guest halls of 1600 and 1601 (National Treasures), and the great gate and three-storied pagoda moved
-  from Fushimi Castle in 1601. Its evening bell is one of the Eight Views of Ōmi, and its Kannon-dō is the 14th
-  temple of the Saigoku pilgrimage.
-  Shape: a hillside precinct of many halls and sub-temples walked in the open, so an area; an area of many
-  structures has no construction of its own.
+  from Fushimi Castle in 1601. The Japanese page calls seven of Enryaku-ji's burnings whole (全焼); the period
+  of standing is split where it dates the rebuilding that followed. Its evening bell is one of the Eight Views
+  of Ōmi, and its Kannon-dō is the 14th temple of the Saigoku pilgrimage.
+  Shape: a hillside precinct of many halls and sub-temples walked in the open, so an area. Its construction is
+  the phases of its main buildings as the Japanese page dates them.

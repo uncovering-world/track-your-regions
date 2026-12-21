@@ -10,6 +10,7 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the tenth component in the article's list, in Ukyō-ku"}
   within: {value: takao, source: judgement, note: "on the wooded slopes of Toganoo, the northernmost of the three temple villages the guides walk as Takao (Takao, Makinoo, Toganoo)"}
+  construction: {from: "1624", until: "1644", source: https://ja.wikipedia.org/wiki/高山寺, note: "the Kondō, an old hall moved from the Shinkō-in of Ninna-ji in the Kan'ei era (1624-1644), the bounds the page gives (unmodelled); the Sekisui-in, a National Treasure, is dated only to the Kamakura period and the founder's hall to the Edo period"}
   access: open
   dedicated_to: [Q9441]
   website: https://kosanji.com/
@@ -23,7 +24,9 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Kozan-ji's Kondō was moved from the Shinkō-in of Ninna-ji in the Kan'ei era (1624-1644)"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Kōzan-ji's Kondō was set up in the Kan'ei era (1624-1644), its Sekisui-in built in the Kamakura period and its founder's hall rebuilt in the Edo period, the only dates the Japanese page gives"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Myōe's temple, named by the plaque Emperor Go-Toba gave him in 1206. War and fire burned it again and again in
   the Middle Ages, leaving the Sekisui-in, a Kamakura-period sutra house moved to its present spot in 1889, as its
@@ -31,5 +34,5 @@ notes: |
   standing is not split. Its tea garden claims to be Japan's oldest, a claim the Japanese page calls unverified.
   The Chōjū-jinbutsu-giga scrolls are its treasure; the temple shows copies, the originals being deposited with the
   Tokyo and Kyoto National Museums (the work's own file says where they are held).
-  Shape: a precinct of halls on a forested slope, walked in the open, so an area; an area of many structures has
-  no construction of its own.
+  Shape: a precinct of halls on a forested slope, walked in the open, so an area. Its construction is its one
+  building the Japanese page dates to within a reign era, the Kondō.

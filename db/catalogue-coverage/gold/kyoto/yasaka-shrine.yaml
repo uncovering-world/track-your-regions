@@ -10,6 +10,21 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: southern-higashiyama-walk-kiyomizu-dera-to-yasaka-shrine-and-on-to-ginkaku-ji, role: member, ordinal: 2, source: judgement, note: "the second of the stops the survey line names the walk by"}
   within: {value: gion, source: https://en.wikipedia.org/wiki/Yasaka_Shrine, note: "\"a Shinto shrine in the Gion District of Kyoto\", at the east end of Shijō-dōri; its address is Gion-machi Kitagawa 625 (the Japanese page)"}
+  construction:
+    - {from: "1496", until: "1497", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the West Gate (Rōmon), burned in the Ōnin War in 1467 and rebuilt from the 4th month of Meiō 5 (1496) to Meiō 6 (1497); moved 6 m east and 3 m north when Shijō-dōri was widened in 1913"}
+    - {until: "1591", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the subsidiary shrine Utsukushi-gozen-sha, built in Tenshō 19 (1591)"}
+    - {until: "1646", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the stone torii at the head of the main approach, set up in stone in Shōhō 3 (1646) and mended after the earthquake of 1662 in 1666; the subsidiary shrine Kitamuki Ebisu-sha was built the same year"}
+    - {until: "1654", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the main hall in the Gion style, a National Treasure, burned in 1646 and rebuilt by the shogunate (Tokugawa Ietsuna) in Jōō 3 (1654)"}
+    - {until: "1654~", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the subsidiary shrine Ōtoshi-sha, built about Jōō 3 (1654)"}
+    - {until: "1823~", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the subsidiary shrine Eki-jinja, built about Bunsei 6 (1823)"}
+    - {until: "1877", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the subsidiary shrine Jissha, ten shrines in one building, built in 1877"}
+    - {until: "1879", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the South Gate (Rōmon), rebuilt in 1879"}
+    - {until: "18XX", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the subsidiary shrine Hiyoshi-sha, built in the middle of the 19th century"}
+    - {until: "1903", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the dance stage (Buden), rebuilt in 1903"}
+    - {until: "1913", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the subsidiary shrine Ōta-sha, built in 1913"}
+    - {until: "1925", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the wing corridors of the West Gate, built in 1925"}
+    - {until: "1927", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the subsidiary shrine Go-sha, five shrines in one building, built in 1927"}
+    - {until: "1928", source: https://ja.wikipedia.org/wiki/八坂神社, note: "the sacred horse stable, built in 1928, and the mikoshi store, rebuilt in concrete the same year"}
   access: open
   website: https://www.yasaka-jinja.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Yasaka_Shrine
@@ -21,13 +36,12 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Yasaka_Shrine
   - https://ja.wikipedia.org/wiki/八坂神社
-  - https://www.yasaka-jinja.or.jp/
 notes: |
   The head shrine of the Gion faith, at the east end of Shijō-dōri, beside Maruyama Park. Until the separation of
   Shinto and Buddhism in 1868 it was the shrine-temple Gion-sha or Gion Kanshin-in; it was renamed Yasaka Shrine
   then and has been a Shinto shrine since, in worship throughout, so no use or not_in_worship is written.
   Its gates on four sides are never closed, and it is visited at night too (the Japanese page).
   Shape: a precinct of many halls (the main hall of 1654, a National Treasure since 2020, the dance stage, the
-  West Gate and 26 buildings listed as Important Cultural Properties) walked in the open, so an area; an area of
-  many structures has no construction of its own. The Gion Matsuri is its festival.
+  West Gate and 26 buildings listed as Important Cultural Properties) walked in the open, so an area. Its
+  construction is the phases of its main buildings as the Japanese page dates them. The Gion Matsuri is its festival.
   No outline is written yet: Wikidata names OpenStreetMap way/328903218, not checked here.

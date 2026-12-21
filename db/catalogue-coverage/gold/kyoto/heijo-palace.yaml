@@ -13,6 +13,13 @@ statements:
     - {value: historical park, from: "2018-03-24", source: https://ja.wikipedia.org/wiki/平城宮, note: "parts of the Heijō Palace Site Historical Park, a national park, opened on 24 March 2018"}
     - {value: imperial palace of Heijō-kyō, from: "0710", until: "0784", source: https://ja.wikipedia.org/wiki/平城宮, note: "the capital moved to Heijō-kyō in 710 and to Nagaoka-kyō in 784"}
   ruined: {source: https://ja.wikipedia.org/wiki/平城宮, note: "abandoned after the capital moved and gradually turned into farmland, at a date no page gives"}
+  construction:
+    - {until: "1998", source: https://ja.wikipedia.org/wiki/平城宮, note: "the Suzaku Gate, the palace's main gate, rebuilt in wood on its site (朱雀門 1998年竣工)"}
+    - {until: "2001", source: https://ja.wikipedia.org/wiki/平城宮, note: "the Imperial Household Ministry quarter and the East Palace Garden rebuilt (宮内省地区・東院庭園地区の復元（2001年）); the English page has the garden restored and opened in 1998"}
+    - {from: "2001", until: "2010-04", source: https://en.wikipedia.org/wiki/Heij%C5%8D_Palace, note: "the First Great Hall (第一次大極殿) rebuilt in Japanese cypress; the Japanese page has it finished in April 2010, celebrated on 23 April"}
+    - {until: "2022-03", source: https://ja.wikipedia.org/wiki/平城宮, note: "the Daigoku Gate rebuilt in wood"}
+    - {until: "2026-03", source: https://ja.wikipedia.org/wiki/平城宮, note: "the East Tower beside the Daigoku Gate rebuilt in wood; the West Tower was to be begun in the autumn of 2025"}
+  maker: {value: Takenaka Corporation, role: builder, source: https://en.wikipedia.org/wiki/Heij%C5%8D_Palace, note: "\"mainly responsible for the reconstruction\""}
   access: open
   visible: something
   website: https://www.heijo-park.jp/
@@ -31,5 +38,6 @@ notes: |
   Heritage. On its ground stand reconstructions: the Suzaku Gate (1998), the First Great Hall (April 2010), the
   Daigoku Gate (March 2022) and the East Tower (2026); the East Palace Garden was restored. The English article
   dates the abandonment to the move to Kyoto in 794; the Japanese page's 784 is the move to Nagaoka.
-  It is an area of many structures, so it has no construction of its own: each reconstruction is a building of
-  its own, with no file here.
+  None of its buildings has a file of its own, so its construction is the phases of what stands on it today, the
+  reconstructions; the Nara-period palace, which stands only as remains, is dated by no page read. Its ruin stays
+  written: the reconstructions stand on the remains of a palace that is gone.

@@ -9,21 +9,28 @@ statements:
   location: {lat: 35.00076, lon: 135.78111}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: higashiyama-district, source: https://www.japan-guide.com/e/e3959.html, note: "japan-guide's Higashiyama District lists Kodaiji among its sights, and its address, Shimokawara-chō, is one of the blocks of the Sannenzaka preservation district"}
+  construction:
+    - {until: "1605", source: https://ja.wikipedia.org/wiki/高台寺, note: "the founder's hall, Kōdai-in's own Buddha hall at first and enlarged in Kan'ei 2 (1625), and the mausoleum (Otamaya) of Hideyoshi and Kōdai-in, both built by Kōdai-in in Keichō 10 (1605)"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/高台寺, note: "the moon-viewing platform (Kangetsu-dai) and the teahouses Kasa-tei and Shigure-tei with the earthen-floored corridor between them, moved from Fushimi Castle by Kōdai-in in the Keichō era (1596-1615), the bounds the page gives (unmodelled)"}
+    - {until: "1912", source: https://ja.wikipedia.org/wiki/高台寺, note: "the abbot's hall (hōjō), the main hall, and the imperial messenger's gate in front of it, rebuilt in 1912"}
   access: open
   website: https://www.kodaiji.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Kōdai-ji
   picture: "170923 Kodaiji Kyoto Japan09n.jpg"
   address: 526 Shimokawara-chō, Higashiyama-ku, Kyoto
-  stood: {from: "1606", source: https://ja.wikipedia.org/wiki/高台寺, note: "completed in 1606 as a Sōtō temple, with Kyūshin Zenkyō as founding abbot"}
+  stood: {from: "1605", source: https://ja.wikipedia.org/wiki/高台寺, note: "in Keichō 10 (1605) Kōdai-in moved the Kōtoku-ji to this ground and named it Kōdai-ji, and built its founder's hall and mausoleum; it was completed in 1606 as a Sōtō temple, with Kyūshin Zenkyō as founding abbot, the year the infobox gives as its founding"}
 kinds:
   places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Kōdai-ji
   - https://ja.wikipedia.org/wiki/高台寺
-  - https://www.kodaiji.com/
 unmodelled:
   - fact: "Kodai-ji's garden is said to be the work of Kobori Enshū"
     missing: a maker held as an attribution, apart from a maker known for certain
+  - fact: "Kōdai-ji's teahouses Kasa-tei and Shigure-tei and its moon-viewing platform were built at Fushimi Castle and moved to the temple in the Keichō era (1596-1615), and its front gate, built at the castle in that era, was moved later, at a date the page does not give"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Kōdai-ji's moon-viewing platform and its teahouses Kasa-tei and Shigure-tei were moved to the temple at a date known only to fall in the Keichō era (1596-1615)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Built by Kita no Mandokoro (Kōdai-in), Toyotomi Hideyoshi's widow, to pray for him, with Tokugawa Ieyasu's
   support, on the site of Unko-ji, lost in the Ōnin War; it became a Rinzai temple of the Kennin-ji branch in
@@ -32,7 +39,8 @@ notes: |
   1912. The precinct is a national Historic Site and its garden a Place of Scenic Beauty, which the Japanese page
   says is "said to be" Kobori Enshū's work (小堀遠州作とされ) and the English page gives to him outright, so no
   maker is written (gaps.yaml).
-  Shape: a precinct of halls, ponds and teahouses on the hillside walked in the open, so an area; an area of many
-  structures has no construction of its own.
+  Shape: a precinct of halls, ponds and teahouses on the hillside walked in the open, so an area. Its construction is
+  the phases of its main buildings as the Japanese page dates them; the period of standing starts in 1605, when
+  the temple took its name on this ground and its first halls that still stand were built.
   Within the gold's higashiyama-district, the preserved historic district between Kiyomizu-dera and Yasaka
   Shrine (its survey line held the ward's item, Q1203862, before it was corrected).

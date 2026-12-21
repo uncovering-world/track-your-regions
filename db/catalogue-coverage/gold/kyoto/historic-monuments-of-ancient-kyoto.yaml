@@ -7,7 +7,7 @@ statements:
   alias: [Historic Monuments of Ancient Kyoto, Kyoto World Heritage Sites, 古都京都の文化財]
   shape: none
   placed_in:
-    - {value: Japan > Kyoto Prefecture > Kyoto, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "fifteen of the seventeen components stand in the city of Kyoto"}
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "fourteen of the seventeen components stand in the city of Kyoto"}
     - {value: Japan > Kyoto Prefecture > Uji, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "Byōdō-in and Ujigami Shrine"}
     - {value: Japan > Shiga Prefecture > Otsu, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "Enryaku-ji, on Mount Hiei in Ōtsu, Shiga Prefecture"}
   wikipedia_url: https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)

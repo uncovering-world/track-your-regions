@@ -12,6 +12,7 @@ statements:
     - {value: hermitage of Ishikawa Jōzan, from: "1641", until: "", source: https://ja.wikipedia.org/wiki/詩仙堂, note: "built in Kan'ei 18 (1641) as his retreat, where he lived until his death in 1672"}
     - {value: temple, source: https://ja.wikipedia.org/wiki/詩仙堂, note: "made a temple later (後に寺院化), named Jōzan-ji after him, in a year no page gives"}
   maker: {value: Ishikawa Jōzan, role: designer, source: https://ja.wikipedia.org/wiki/詩仙堂, note: "the garden Hyakka-u was designed by Jōzan himself (丈山自身により設計)"}
+  construction: {until: "1641", source: https://ja.wikipedia.org/wiki/詩仙堂, note: "the mountain retreat Ishikawa Jōzan built (造営) in Kan'ei 18 (1641), at 59, with the garden Hyakka-u he designed"}
   access: open
   website: https://kyoto-shisendo.net/
   wikipedia_url: https://en.wikipedia.org/wiki/Shisen-dō
@@ -24,7 +25,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Shisen-dō
   - https://ja.wikipedia.org/wiki/詩仙堂
-  - https://kyoto-shisendo.net/
 unmodelled:
   - fact: "Shisen-dō became a temple in a year no page gives, after its builder Ishikawa Jōzan died in 1672"
     missing: "a date known only by its bounds: the change of use is written without a date, and the hermitage's use with an end not known"

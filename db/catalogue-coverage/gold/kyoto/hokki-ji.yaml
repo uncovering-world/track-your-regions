@@ -9,6 +9,10 @@ statements:
   location: {value: {lat: 34.62297, lon: 135.74622}, source: https://ja.wikipedia.org/wiki/法起寺}
   placed_in: Japan > Nara Prefecture > Ikaruga
   part_of: {value: buddhist-monuments-in-the-horyu-ji-area, role: component, source: "https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area", note: "the Hokki-ji area, whose inscribed structure is its pagoda"}
+  construction:
+    - {from: "0684", until: "0706", source: https://ja.wikipedia.org/wiki/法起寺, note: "the three-storied pagoda, begun by the priest Ese in Tenmu 13 (684) and completed in Keiun 3 (706), by the finial inscription the page cites; its one building of the founding"}
+    - {until: "1694", source: https://ja.wikipedia.org/wiki/法起寺, note: "the lecture hall (main hall, Kannon-dō), rebuilt in the 3rd month of Genroku 7 (1694)"}
+    - {until: "1863", source: https://ja.wikipedia.org/wiki/法起寺, note: "the Shōten-dō, built on the site of the Kondō in Bunkyū 3 (1863)"}
   access: open
   dedicated_to: [Q11404731]
   website: https://www.horyuji.or.jp/hokiji/
@@ -27,4 +31,4 @@ notes: |
   was dismantled and repaired from 1970 to 1975. The lecture hall was rebuilt in 1694 and the Shōten-dō built in
   1863 on the site of the Kondō. Its principal image is a wooden eleven-faced Kannon. It has no survey line; it is
   written as a component of the World Heritage property. Shape: a precinct of halls walked in the open, so an
-  area; an area of many structures has no construction of its own.
+  area. Its construction is the phases of its three buildings as the Japanese page dates them.

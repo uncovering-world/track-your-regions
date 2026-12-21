@@ -9,6 +9,15 @@ statements:
   location: {lat: 34.98056, lon: 135.74778}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the third component in the article's list, as Kyōōgokoku-ji"}
+  construction:
+    - {until: "1198", source: https://ja.wikipedia.org/wiki/東寺, note: "the east great gate, the Fukaimon, rebuilt in Kenkyū 9 (1198) and greatly repaired in 1605"}
+    - {until: "1380", source: https://ja.wikipedia.org/wiki/東寺, note: "the Miei-dō (Daishi-dō), a National Treasure: its rear hall, rebuilt in 1380, the year after the fire of 1379"}
+    - {until: "1390", source: https://ja.wikipedia.org/wiki/東寺, note: "the front hall and the middle gate of the Miei-dō, added in Meitoku 1 (1390)"}
+    - {until: "1491", source: https://ja.wikipedia.org/wiki/東寺, note: "the Lecture Hall, burned in the uprising of 1486 and rebuilt in Entoku 3 (1491)"}
+    - {until: "1603", source: https://ja.wikipedia.org/wiki/東寺, note: "the Kondō, a National Treasure, rebuilt in Keichō 8 (1603) with Toyotomi Hideyori's gift, Katagiri Katsumoto as commissioner"}
+    - {until: "1644", source: https://ja.wikipedia.org/wiki/東寺, note: "the five-storied pagoda, 54.8 m, the fifth on the site, rebuilt in Kan'ei 21 (1644) with Tokugawa Iemitsu's gift; the English page: 1643"}
+    - {until: "1895", source: https://ja.wikipedia.org/wiki/東寺, note: "the Nandaimon, built in 1601 as the west great gate of Sanjūsangen-dō and moved here in 1895 (unmodelled)"}
+    - {until: "1933", source: https://ja.wikipedia.org/wiki/東寺, note: "the refectory (Jikidō), burned in 1930 and rebuilt in 1933"}
   access: open
   dedicated_to: [Q854773]
   website: https://toji.or.jp/
@@ -23,7 +32,7 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "To-ji's Nandaimon was built in 1601 as the west gate of Sanjusangen-do and moved to To-ji in 1895"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Tōji Shingon school, one of the two official temples flanking the Rashōmon of Heian-kyō,
   given to Kūkai in 823. Its halls, by the Japanese page: the Lecture Hall begun in 825 and finished in 839, burned
@@ -31,6 +40,6 @@ notes: |
   and rebuilt in 1603; the five-storied pagoda, the fifth on the site, rebuilt in 1644 (the English page: 1643);
   and the Nandaimon, built in 1601 as the west gate of Sanjūsangen-dō and moved here in 1895. No fire destroyed
   the whole precinct, so the period of standing is not split.
-  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own. The Kōbō-san market fills the precinct on the 21st of each month; it is a subject of its own if the
-  survey lists it.
+  Shape: a precinct of many halls walked in the open, so an area. Its construction is the phases of its main
+  buildings as the Japanese page dates them. The Kōbō-san market, which
+  fills the precinct on the 21st of each month, has a file of its own (kobo-san-market-at-to-ji).

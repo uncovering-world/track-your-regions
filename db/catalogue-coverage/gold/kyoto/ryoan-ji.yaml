@@ -9,6 +9,12 @@ statements:
   location: {lat: 35.03444, lon: 135.71833}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the thirteenth component in the article's list, in Ukyō-ku"}
+  construction:
+    - {until: "1499?", source: https://ja.wikipedia.org/wiki/龍安寺, note: "the stone garden, held to have been made (作庭されたとされている) when the abbot's hall was raised in Meiō 8 (1499)"}
+    - {until: "1755", source: https://ja.wikipedia.org/wiki/龍安寺, note: "the Sanmon, the main gate, rebuilt in Hōreki 5 (1755) after a flood broke it"}
+    - {from: "1797", until: "", source: https://ja.wikipedia.org/wiki/龍安寺, note: "the abbot's hall, also the main hall, built by Oda Nobukane in Keichō 11 (1606) as the abbot's hall of the sub-temple Seigen-in, and the imperial messenger's gate, once Seigen-in's Chinese gate, both moved here after the fire of 1797, at a date the page does not give (unmodelled)"}
+    - {until: "1977", source: https://ja.wikipedia.org/wiki/龍安寺, note: "the Shōdō (founder's hall), built in 1977"}
+    - {until: "1981", source: https://ja.wikipedia.org/wiki/龍安寺, note: "the Buddha hall, rebuilt in 1981, about 200 years after the fire of 1797"}
   access: open
   dedicated_to: [Q9441]
   website: http://www.ryoanji.jp/
@@ -22,6 +28,9 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/龍安寺
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "Ryōan-ji's abbot's hall was built in 1606 as the abbot's hall of its sub-temple Seigen-in, and it and the imperial messenger's gate, once Seigen-in's Chinese gate, were moved here after the fire of 1797"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A sub-temple of Myōshin-ji outside its precinct (Rinzai, Myōshin-ji school), on ground that was part of the
   imperial temple En'yū-ji (983) and then a villa of the Tokudaiji family, whose Kyōyō-chi pond garden it keeps.
@@ -29,5 +38,5 @@ notes: |
   moved from the sub-temple Seigen-in.
   Its rock garden and its tsukubai have files of their own; the tsukubai on the visitors' route is a replica, the
   original being in the garden of the Zōroku-an tea room.
-  Shape: a precinct of halls and gardens walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a precinct of halls and gardens walked in the open, so an area. Its construction is the phases of its
+  garden and main halls as the Japanese page dates them.

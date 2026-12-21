@@ -10,11 +10,14 @@ statements:
     - {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "from Torokko Saga station in Ukyō-ku"}
     - {value: Japan > Kyoto Prefecture > Kameoka, source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "to Torokko Kameoka station in Kameoka"}
   length_km: {value: 7.3, source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線}
+  construction: {until: "1899-08-15", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "the line from Saga to Sonobe built by the Kyoto Railway and opened on 15 August 1899; no start is given. Its reopening of 1991 renewed rails and sleepers on the old track, which built nothing new"}
   stood: {from: "1899-08-15", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "the old line between Saga and Sonobe opened by the Kyoto Railway, the track the scenic railway runs on along the Hozu River"}
   use:
     - {value: San'in Main Line, from: "1899-08-15", until: "1989-03-05", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "opened by the Kyoto Railway, nationalised on 1 August 1907 and made part of the San'in Main Line in 1912; its trains stopped on 5 March 1989, when the line between Saga and Umahori moved to a new double-tracked route"}
     - {value: scenic railway, from: "1991-04-27", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "reopened between Torokko Saga and Torokko Kameoka by the Sagano Scenic Railway company, set up on 14 November 1990 as a wholly owned subsidiary of JR West; the Japanese page calls it Japan's first tourist railway"}
-  closure: {from: "2020-04-08", until: "2020-06-12", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "all trains stopped during the state of emergency for COVID-19"}
+  closure:
+    - {from: "2013-09-16", until: "2013-09-19", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "the whole line stopped by the fallen trees and earth of typhoon 18; trains ran again on 19 September, passing Torokko Hozukyō station until 27 June 2014"}
+    - {from: "2020-04-08", until: "2020-06-12", source: https://ja.wikipedia.org/wiki/嵯峨野観光鉄道嵯峨野観光線, note: "all trains stopped during the state of emergency for COVID-19"}
   season: {value: "open:03-01/12-29", source: https://www.japan-guide.com/e/e3965.html, note: "closed from 30 December to the end of February, and on most Wednesdays outside the busy seasons; the Japanese page: no trains on Wednesdays save holidays and the busy seasons, nor in winter"}
   access: restricted
   website: https://sagano-kanko.co.jp/

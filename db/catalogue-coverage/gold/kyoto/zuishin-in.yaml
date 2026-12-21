@@ -8,7 +8,10 @@ statements:
   shape: point
   location: {lat: 34.95949, lon: 135.81629}
   placed_in: Japan > Kyoto Prefecture > Kyoto
-  construction: {until: "1599", source: https://ja.wikipedia.org/wiki/随心院, note: "the main hall, rebuilt in Keichō 4 (1599) in the shinden style of the Momoyama period"}
+  construction:
+    - {until: "1599", source: https://ja.wikipedia.org/wiki/随心院, note: "the main hall, rebuilt in Keichō 4 (1599) in the shinden style of the Momoyama period"}
+    - {from: "1624", until: "1631", source: https://ja.wikipedia.org/wiki/随心院, note: "the front study, the great entrance and the Yakui-mon gate, given by the nun Tenshin-in in the Kan'ei era, which the page gives as 1624-1631 (unmodelled)"}
+    - {until: "1753", source: https://ja.wikipedia.org/wiki/随心院, note: "the kitchen, once the Nijō family's office hall, and the outer gate, moved from the Nijō family in Hōreki 3 (1753) (unmodelled)"}
   access: open
   website: https://www.zuishinin.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Zuishin-in
@@ -20,10 +23,13 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Zuishin-in
   - https://ja.wikipedia.org/wiki/随心院
-  - https://www.zuishinin.or.jp/
 unmodelled:
   - fact: "Zuishin-in was built as a sub-temple of Mandala-ji, which Ningai founded here in 991, under that temple's fifth abbot; it became a monzeki temple in 1229, lost nearly all its buildings in the Jōkyū and Ōnin wars, and moved several times within Kyoto before it came back to this ground in 1599"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Zuishin-in's kitchen, once the office hall of the Nijō family's house, and its outer gate were moved from the Nijō family in 1753"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Zuishin-in's front study, great entrance and Yakui-mon gate are dated only to the Kan'ei era, which the Japanese page gives as 1624-1631"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Zentsū-ji branch of Shingon, in Ono, the ground of the Ono clan, and the temple of Ono no
   Komachi, the Heian poet said to have retired here: it keeps her well, a mound of the love letters she was sent,

@@ -10,6 +10,10 @@ statements:
   placed_in: Japan > Nara Prefecture > Nara
   part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the fourth component in the article's list"}
   within: {value: naramachi, source: https://ja.wikipedia.org/wiki/元興寺, note: "Naramachi stands largely on the temple's former precinct (元は元興寺の境内であった), and the temple in its midst"}
+  construction:
+    - {until: "1244", source: https://ja.wikipedia.org/wiki/元興寺, note: "the main hall (Gokuraku-dō), a National Treasure, made in Kangen 2 (1244) from the east end of the old monks' quarters, reusing Nara-period timbers, the year of its ridge tag"}
+    - {until: "1662", source: https://ja.wikipedia.org/wiki/元興寺, note: "the Shōshibō, the old kitchen, rebuilt in Kanbun 2 (1662) as small monks' quarters and later altered and moved, in a year the page does not give"}
+    - {until: "1965", source: https://ja.wikipedia.org/wiki/元興寺, note: "the storehouse that keeps and shows the temple's treasures (the Hōrin-kan), completed in 1965"}
   access: open
   website: https://gangoji-tera.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Gang%C5%8D-ji
@@ -21,15 +25,18 @@ sources:
   - https://ja.wikipedia.org/wiki/元興寺
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
 unmodelled:
-  - fact: "Gangō-ji's Zenshitsu holds timber felled in 582, by a dendrochronological study of 2000, and its roofs are laid with tiles of the Asuka to Nara periods"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+  - fact: "Gangō-ji's Zenshitsu holds timber felled in 582, by a dendrochronological study of 2000, and part of its main hall's roof is laid with tiles of the Asuka to Nara periods"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The temple Soga no Umako founded in Asuka in 593, moved to the new capital in 718. It declined in the Heian period;
   a peasant uprising's fire in 1451 burned the Kondō and other main halls, and the Kondō, rebuilt, fell in a storm
   in 1472 and was not rebuilt. The temple split into the Gokuraku-bō (now a Shingon Ritsu temple, the World
   Heritage component, written here), the pagoda site and the Shōtō-in. Its main hall, the Gokuraku-dō, was
   converted from a monks' residence in 1244; it enshrines the Chikō mandala, a painting, so no dedication is
-  written. The Hōrin-kan is a storehouse of 1965. Its Zenshitsu holds timber felled in 582 and its roofs tiles of the
-  Asuka to Nara periods, older than the temple's move. It has no survey line; it is written as a component
-  of the World Heritage property. Shape: a precinct of halls walked in the open, so an area; an area of many
-  structures has no construction of its own.
+  written. The Hōrin-kan is a storehouse of 1965. Its Zenshitsu holds timber felled in 582, and part of the main hall's roof
+  tiles of the Asuka to Nara periods, older than the temple's move. It has no survey line; it is written as a component
+  of the World Heritage property. Shape: a precinct of halls walked in the open, so an area. Its construction is
+  the phases the Japanese page dates: the main hall made in 1244 from the east end of the Nara-period monks'
+  quarters, the old kitchen of 1662 and the storehouse of 1965; the east gate, moved from Tōdai-ji, and the
+  Zenshitsu, remade from the same quarters in the Kamakura period, has
+  no year.

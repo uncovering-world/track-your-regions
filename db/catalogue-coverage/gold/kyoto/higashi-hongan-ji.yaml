@@ -8,29 +8,48 @@ statements:
   shape: area
   location: {lat: 34.99081, lon: 135.75844}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1867", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Great Entrance (Ōgenkan), rebuilt in Keiō 3 (1867), the oldest building standing in the precinct"}
+    - {until: "1868", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the great shinden (Ōshinden), rebuilt in Meiji 1 (1868)"}
+    - {until: "1894", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the bell tower, rebuilt in 1894"}
+    - {from: "1880", until: "1895", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Goei-dō and the Amida-dō, both begun in 1880 and rebuilt by 1895"}
+    - {until: "1895", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the water pavilion, rebuilt in 1895"}
+    - {until: "1901", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Miya-goten, a part of the Ōmiya palace built in 1867, given in 1880 and set up here in 1901 (unmodelled)"}
+    - {from: "1909", until: "1911-02", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Kiku-mon (imperial messengers' gate), designed by Kameoka Suekichi, built from 1909 and finished in February 1911 for the 650th anniversary of Shinran's death"}
+    - {until: "1911", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Goeidō-mon, the main gate, a two-storied gate about 27 m high, rebuilt in 1911; the Kuro-shoin, the Shiro-shoin, the Genkan-mon and the Amida-dō-mon were rebuilt the same year"}
+    - {until: "1923", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Western house of the household office, designed by Takeda Goichi, and the Japanese house beside it, both built in 1923"}
+    - {until: "1937", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Noh stage, built in 1880 and moved to its present place in 1937"}
+    - {until: "1939", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Ōkatei, a part of the villa built in 1909 at Kasumigaseki in Tokyo for the retired abbot Gennyo, moved here in 1939 (unmodelled)"}
+  maker:
+    - {value: Kameoka Suekichi, role: architect, source: https://ja.wikipedia.org/wiki/東本願寺, note: "designed the Kiku-mon of 1911"}
+    - {value: Suzuki Kōemon, role: builder, source: https://ja.wikipedia.org/wiki/東本願寺, note: "of Nagoya; built the Kiku-mon (施工は…鈴木幸右衛門)"}
+    - {value: Takeda Goichi, role: architect, source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Western building of the Naiji, 1923"}
+    - {value: Uchida Senji, role: builder, source: https://ja.wikipedia.org/wiki/東本願寺, note: "master carpenter (棟梁) of the Japanese building of the Naiji, 1923"}
   access: open
   website: https://www.higashihonganji.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Higashi_Hongan-ji
   picture: "170216 Higashi Honganji Kyoto Japan03bs5.jpg"
   address: 754 Tokiwa-chō, Karasuma-dōri Shichijō-agaru, Shimogyō-ku, Kyoto
   stood:
-    - {from: "1602", until: "1864-08", reason: destroyed, source: https://ja.wikipedia.org/wiki/東本願寺, note: "Tokugawa Ieyasu gave Kyōnyo the ground at Karasuma Shichijō in 1602, splitting the Hongan-ji in two; on the 20th day of the 7th month of Genji 1 (August 1864) the fire of the Kinmon incident burned the two halls and every other hall (両堂以下諸堂が全焼)"}
+    - {from: "1603", until: "1864", reason: destroyed, source: https://ja.wikipedia.org/wiki/東本願寺, note: "Tokugawa Ieyasu gave Kyōnyo the ground at Karasuma Shichijō in 1602, splitting the Hongan-ji in two, and the Amida hall was built in Keichō 8 (1603) and the Founder's hall in 1604; on the 20th day of the 7th month of Genji 1 (1864) the fire of the Kinmon incident burned the two halls and every other hall (両堂以下諸堂が全焼)"}
     - {from: "1867", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Great Entrance (Ōgenkan), rebuilt in 1867, is the oldest building standing in the precinct; the two great halls followed from 1880 to 1895"}
 kinds:
   places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Higashi_Hongan-ji
   - https://ja.wikipedia.org/wiki/東本願寺
-  - https://www.higashihonganji.or.jp/
 unmodelled:
   - fact: "Higashi Hongan-ji traces itself to the Ōtani Hongan-ji founded in 1321; the temple on this ground dates from 1602"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Higashi Hongan-ji's Miya-goten is a part of the Ōmiya palace of 1867, set up here in 1901, and its Ōkatei a part of the abbot's Tokyo villa of 1909, moved here in 1939"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Ōtani branch of Jōdo Shinshū, formally Shinshū Honbyō since 1987. Its Goei-dō (76 by
   58 m, 38 m high) is among the largest wooden buildings in the world; with the Amida Hall it was begun in 1880 and
-  finished in 1895, after the two halls burned in 1788, 1823, 1858 and 1864. The fires of 1788 to 1858 left some
-  buildings (in 1823 the drum tower and the treasury); that of 1864 burned every hall, so the period of standing
+  finished in 1895, after the two halls burned in 1788, 1823, 1858 and 1864. The fire of 1823 left the drum
+  tower and the treasury, and the page does not say that those of 1788 and 1858 took every building; that of
+  1864 burned every hall, so the period of standing
   is split there. The Kiku gate is of 1911 (Kameoka
   Suekichi). Its detached garden, Shōsei-en, a block to the east, is a survey line of its own.
-  Shape: a precinct of great halls and gates walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a precinct of great halls and gates walked in the open, so an area. Its construction is the
+  phases of its main halls and gates as the Japanese page dates them.

@@ -11,8 +11,12 @@ statements:
   part_of: {value: higashi-hongan-ji, role: component, source: https://ja.wikipedia.org/wiki/渉成園, note: "the page: 東本願寺（真宗本廟）の飛地境内, a detached precinct of Higashi Hongan-ji, about 150 m east of it, with a gate and an entrance of its own"}
   construction:
     - {from: "1653", until: "", source: https://ja.wikipedia.org/wiki/渉成園, note: "laid out as the retreat of the 13th head priest Sennyo when he retired in Jōō 2, on ground Tokugawa Iemitsu had given the temple in 1641; the garden keeps the form it was made in"}
-    - {from: "1865", until: "186X", source: https://ja.wikipedia.org/wiki/渉成園, note: "the present halls, rebuilt from Keiō 1 to the early Meiji era after the fires of 1858 and 1864"}
-    - {until: "1957", source: https://ja.wikipedia.org/wiki/渉成園, note: "the Onrin-dō, the Buddha hall, rebuilt"}
+    - {until: "1865~", source: https://ja.wikipedia.org/wiki/渉成園, note: "the great shoin Rōfū-tei and the teahouse Sōchin-kyo, the first of the present halls, rebuilt about Keiō 1 after the fires of 1858 and 1864"}
+    - {until: "1884", source: https://ja.wikipedia.org/wiki/渉成園, note: "the guest halls Rinchi-tei and Tekisui-ken, rebuilt in Meiji 17"}
+    - {until: "1884~", source: https://ja.wikipedia.org/wiki/渉成園, note: "the Kaitō-rō and the teahouse Shukuen-tei, rebuilt about Meiji 17, and the great entrance, moved here from the Ōmiya Palace about the same year"}
+    - {until: "1888", source: https://ja.wikipedia.org/wiki/渉成園, note: "the teahouse Tairitsu-seki, rebuilt in Meiji 21"}
+    - {until: "1892", source: https://ja.wikipedia.org/wiki/渉成園, note: "the Bōka-kaku, a pavilion in the form of a two-storeyed gate before the Onrin-dō, rebuilt in Meiji 25"}
+    - {until: "1957", source: https://ja.wikipedia.org/wiki/渉成園, note: "the Onrin-dō, the Buddha hall, and the teahouse Roan, rebuilt"}
   use: {value: retreat of the head priests of Higashi Hongan-ji, from: "1653", source: https://ja.wikipedia.org/wiki/渉成園, note: "東本願寺歴代門首の隠退所, the head priests' place of retirement; today the temple also holds events of its ceremonies in it"}
   access: {value: open, source: https://ja.wikipedia.org/wiki/渉成園, note: "open to the public all year"}
   website: https://www.higashihonganji.or.jp/english/tour/shosei-en/
@@ -24,11 +28,15 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/渉成園
   - https://en.wikipedia.org/wiki/Shosei-en_Garden
+unmodelled:
+  - fact: "Shōsei-en's great entrance was moved to it from the Ōmiya Palace about 1884"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The garden of Higashi Hongan-ji's head priests, a square of about 200 m, 3.4 ha, between Aino-machi and Kawaramachi
   streets, named Kikoku-tei for the trifoliate orange hedges once round it; Sennyo named it from Tao Yuanming. Round
   the Ingetsu pond, a sixth of the ground, stand the thirteen views chosen by Rai San'yō, the great shoin Rōfū-tei,
-  the teahouses Sōchin-kyo, Shukuen-tei and Tairyū-seki, and the Onrin-dō, with fusuma by Munakata Shikō. Its halls
+  the teahouses Sōchin-kyo, Shukuen-tei and Tairitsu-seki, and the Onrin-dō, with fusuma by Munakata Shikō. By tradition
+  Ishikawa Jōzan laid the garden out (石川丈山の作庭と伝えられる), so no maker is written. Its halls
   burned in the Ansei fire of 1858 and the Dondon-yaki of 1864; the garden survived, so its period of standing is
   not split. A Place of Scenic Beauty since 1936. The ground was long held to be the site of Minamoto no Tōru's
   Kawara-in, which historians now place elsewhere. Written as a component of Higashi Hongan-ji: the temple's own

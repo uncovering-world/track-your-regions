@@ -9,6 +9,9 @@ statements:
   location: {lat: 35.06051, lon: 135.75275}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the first of the seventeen components in the article's list, in Kita-ku"}
+  construction:
+    - {until: "1628", source: https://ja.wikipedia.org/wiki/賀茂別雷神社, note: "the Rōmon gate, the Tsuchiya, the offering hall, the middle gates and most of the corridors and halls round the sanctuary, built in Kan'ei 5 (1628); the English page gives 1628-1629 for the haiden; of the subsidiary shrines, the main and worship halls of Katayama-miko and Shingū and the main hall of Ōta, outside the precinct, were built the same year"}
+    - {until: "1863", source: https://ja.wikipedia.org/wiki/賀茂別雷神社, note: "the main sanctuary (honden) and the gonden, National Treasures, and the dance hall (Hashidono), rebuilt in Bunkyū 3 (1863)"}
   access: open
   dedicated_to: [Q11634943]
   website: https://www.kamigamojinja.jp/
@@ -27,5 +30,5 @@ notes: |
   Rōmon gate, the haiden (Hosodono) and the Tsuchiya date from 1628 (the Japanese page; the English page gives
   1628-1629 for the haiden). The main hall burned in 1476; a rebuilding every 21 years was set in 1036. No fire
   the pages read destroyed the whole precinct, so the period of standing is not split.
-  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own.
+  Shape: a precinct of many halls walked in the open, so an area. Its construction is the two phases of what
+  stands, 1628 and 1863, as the Japanese page dates them.

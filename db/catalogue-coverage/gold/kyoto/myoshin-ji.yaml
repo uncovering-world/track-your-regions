@@ -11,6 +11,15 @@ statements:
   use:
     - {value: detached palace of Emperor Hanazono (Hanazono Gosho), until: "1342", source: https://en.wikipedia.org/wiki/Myōshin-ji, note: "the grounds were formerly a palace of Emperor Hanazono, who gave it to found the temple in 1342"}
     - {value: temple, from: "1342", source: https://en.wikipedia.org/wiki/Myōshin-ji}
+  construction:
+    - {until: "1528", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the great kitchen (Ōkuri), rebuilt in Kyōroku 1 (1528) and altered in Jōō 2 (1653)"}
+    - {until: "1599", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the Sanmon, rebuilt in Keichō 4 (1599)"}
+    - {until: "1610", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the imperial messenger's gate and the north and south gates, built in Keichō 15 (1610)"}
+    - {until: "1654", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the great abbot's hall and its entrance (genkan), rebuilt in Jōō 3 (1654)"}
+    - {until: "1656", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the Shindō and the bath, built in Meireki 2 (1656), and the small abbot's hall, built in Keichō 8 (1603) as the palace of the sub-temple Gyokuhō-in and moved here the same year (unmodelled)"}
+    - {until: "1657", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the Dharma hall, with Kanō Tan'yū's dragon on its ceiling, rebuilt in Meireki 3 (1657)"}
+    - {until: "1674", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the sutra house, rebuilt in Enpō 2 (1674)"}
+    - {until: "1827", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the Buddha hall, the newest of the main halls, rebuilt in Bunsei 10 (1827)"}
   access: open
   website: https://www.myoshinji.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Myōshin-ji
@@ -22,7 +31,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Myōshin-ji
   - https://ja.wikipedia.org/wiki/妙心寺
-  - https://www.myoshinji.or.jp/
+unmodelled:
+  - fact: "Myōshin-ji's small abbot's hall was built in 1603 as the palace of its sub-temple Gyokuhō-in and moved in 1656"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Myōshin-ji branch, the largest school of Rinzai Zen (about 3,350 of Japan's 5,650 Rinzai
   temples), filling twelve blocks of the north-west of old Heian-kyō with its central halls and about forty
@@ -32,5 +43,5 @@ notes: |
   Dharma hall of 1657 has Kanō Tan'yū's dragon on its ceiling, and its bell, cast in 698, is a National Treasure.
   The precinct is walked freely; the Dharma hall is seen on guided visits, and sub-temples such as Taizō-in are
   ticketed. Taizō-in, a survey line, is written within this file.
-  Shape: a precinct of halls and sub-temples walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a precinct of halls and sub-temples walked in the open, so an area. Its construction is the phases of
+  its main halls and gates as the Japanese page dates them.

@@ -8,6 +8,16 @@ statements:
   shape: area
   location: {lat: 35.01453, lon: 135.79529}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1607", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Amida-dō, the main hall: the Mandala-dō built at Shitennō-ji in Osaka in Keichō 2 (1597), moved here by Toyotomi Hideyori in Keichō 12 (1607) (unmodelled); the English page: built at the beginning of the 17th century"}
+    - {until: "1627", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Shaka-dō (hōjō), which the temple's tradition dates to the Eishō era under Emperor Go-Kashiwabara but which was built in Kan'ei 4 (1627)"}
+    - {until: "1707", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the bell tower, rebuilt in Hōei 4 (1707)"}
+    - {until: "1713", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Chūmon (middle gate), rebuilt in Shōtoku 3 (1713); the English page dates the inner gate 1744, and the Japanese list of the precinct is followed"}
+    - {until: "1830", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Chokushimon (imperial messengers' gate), rebuilt in Bunsei 13 (1830)"}
+    - {until: "1840", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Sōmon (main gate) and the south gate, both rebuilt in Tenpō 11 (1840)"}
+    - {until: "1895", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Zuishi-den, rebuilt in 1895"}
+    - {until: "1912", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Miei-dō (Daiden), the largest hall, of keyaki wood, completed in 1912; the English page gives the same year"}
+    - {until: "1928", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "the Tahōtō behind the Shaka-dō, given in 1928 by the businessman Mujika Seiji"}
   access: open
   website: https://www.eikando.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Eikan-dō_Zenrin-ji
@@ -19,11 +29,13 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Eikan-dō_Zenrin-ji
   - https://ja.wikipedia.org/wiki/禅林寺_(京都市)
-  - https://www.eikando.or.jp/
+unmodelled:
+  - fact: "Eikan-dō's Amida-dō was built in 1597 as the Mandala-dō of Shitennō-ji in Osaka and moved to the temple in 1607"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Seizan Zenrin-ji branch of the Jōdo-shū, named for its seventh abbot Yōkan, known for its
   Mikaeri Amida (the Amida looking back) and its autumn maples. Begun as a Shingon temple, it was licensed
   as Zenrin-ji in 863 and turned to the nembutsu under Yōkan. The Ōnin War damaged the whole temple, which was
   rebuilt from about 1472 to about 1497; no page says it was wholly lost, so the period of standing is not split.
   Shape: a hillside precinct of halls joined by corridors, with its pond garden and the Tahōtō, walked in the
-  open, so an area; an area of many structures has no construction of its own.
+  open, so an area. Its construction is the phases of its main buildings as the Japanese page dates them.

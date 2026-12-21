@@ -11,7 +11,28 @@ statements:
   part_of:
     - {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the first of the eight components in the article's list"}
     - {value: day-trip-to-nara, role: member, ordinal: 3, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the third stop of the full-day walk: the Nandaimon and the Daibutsuden"}
-  within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\"; the Nara article: Tōdai-ji \"overlaps Nara Park\""}
+  within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\"; the article Historic Monuments of Ancient Nara: Tōdai-ji, Kōfuku-ji and the Kasugayama Primeval Forest \"overlap with Nara Park\""}
+  construction:
+    - {from: "0740", until: "0748", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Hokke-dō (Sangatsu-dō), a National Treasure, its building estimated (推定) at Tenpyō 12 (740) to Tenpyō 20 (748)"}
+    - {from: "0757", until: "0765", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Tengai-mon, a National Treasure, built in the Tenpyō-hōji era (757-765), the bounds the page gives (unmodelled); it survived the fires of 1181 and 1567"}
+    - {until: "1199", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Nandaimon, a National Treasure in the Daibutsu style, rebuilt in Shōji 1 (1199)"}
+    - {until: "11XX", source: https://ja.wikipedia.org/wiki/東大寺, note: "the bath house (Ōyuya), rebuilt by Chōgen at the end of the 12th century and greatly repaired in 1408-1409"}
+    - {until: "1199~", source: https://ja.wikipedia.org/wiki/東大寺, note: "the worship hall (Raidō) of the Hokke-dō, joined to the old hall about Shōji 1 (1199), a date the page says is disputed"}
+    - {until: "1200", source: https://ja.wikipedia.org/wiki/東大寺, note: "the inner sanctum of the founder's hall (Kaisan-dō), a National Treasure, built in Shōji 2 (1200)"}
+    - {from: "1207", until: "1211", source: https://ja.wikipedia.org/wiki/東大寺, note: "the bell tower, a National Treasure, rebuilt by Eisai in the Jōgen era (1207-1211), the bounds the page gives (unmodelled)"}
+    - {until: "1237", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Nenbutsu-dō, built in Katei 3 (1237)"}
+    - {until: "1240", source: https://ja.wikipedia.org/wiki/東大寺, note: "the north gate of the Hokke-dō, built in En'ō 2 (1240)"}
+    - {until: "1250", source: https://ja.wikipedia.org/wiki/東大寺, note: "the outer hall of the founder's hall (Kaisan-dō), built in Kenchō 2 (1250)"}
+    - {from: "1277", until: "1282", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Sanrōsho, the retreat house of the Nigatsu-dō, built from Kenji 3 (1277) to Kōan 5 (1282)"}
+    - {until: "1335", source: https://ja.wikipedia.org/wiki/東大寺, note: "the water house (Chōzuya) of the Hokke-dō, built in Kenmu 2 (1335)"}
+    - {until: "1681", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Shigatsu-dō (Sanmai-dō), built in Enpō 9 (1681)"}
+    - {until: "1709", source: https://ja.wikipedia.org/wiki/東大寺, note: "the Great Buddha Hall (Daibutsuden), a National Treasure, rebuilt in Hōei 6 (1709) at about two-thirds of the first hall's width"}
+    - {until: "1714", source: https://ja.wikipedia.org/wiki/東大寺, note: "the sutra repository of the Honbō, a National Treasure, a log storehouse of the Nara period moved within the temple from the oil store to the Tōnan-in in Shōtoku 4 (1714)"}
+    - {until: "1716", source: https://ja.wikipedia.org/wiki/東大寺, note: "the middle gate, rebuilt in the 9th month of Kyōhō 1 (1716)"}
+    - {until: "1719", source: https://ja.wikipedia.org/wiki/東大寺, note: "the west music gate (Nishi-gakumon), rebuilt in Kyōhō 4 (1719)"}
+    - {until: "1722", source: https://ja.wikipedia.org/wiki/東大寺, note: "the east music gate (Higashi-gakumon), rebuilt in Kyōhō 7 (1722)"}
+    - {until: "1733", source: https://ja.wikipedia.org/wiki/東大寺, note: "the ordination hall (Kaidan-dō), rebuilt in Kyōhō 18 (1733)"}
+    - {from: "1716", until: "1737", source: https://ja.wikipedia.org/wiki/東大寺, note: "the east and west corridors of the Great Buddha Hall, rebuilt from Kyōhō 1 (1716) to Genbun 2 (1737)"}
   access: open
   dedicated_to: [Q239847]
   website: https://www.todaiji.or.jp/
@@ -24,6 +45,9 @@ sources:
   - https://ja.wikipedia.org/wiki/東大寺
   - https://www.japan-guide.com/e/e4100.html
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+unmodelled:
+  - fact: "Tōdai-ji's Tengai-mon was built in the Tenpyō-hōji era (757-765) and its bell tower rebuilt in the Jōgen era (1207-1211), the only dates the Japanese page gives"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Kegon school, Emperor Shōmu's temple of the Great Buddha, whose casting he ordered in 743
   and whose eyes were opened in 752. Its Great Buddha Hall was completed in 758, burned by Taira no Shigehira in
@@ -33,5 +57,5 @@ notes: |
   their workshop; the Hokke-dō (Sangatsu-dō) is of about 740-748. The fires spared the Hokke-dō, so the period of
   standing is not split. The Great Buddha Hall and the Hokke-dō are ticketed; the Nigatsu-dō, a feature with a
   file of its own, is always open and free (japan-guide). The Great Buddha and the Niō guardians are works of their
-  own in the survey. Shape: a precinct of many halls walked in the open, so an area; an area of many structures
-  has no construction of its own.
+  own in the survey. Shape: a precinct of many halls walked in the open, so an area. Its construction is the
+  phases of its main buildings as the Japanese page dates them; the Nigatsu-dō's are in its own file.

@@ -10,7 +10,9 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
     - {from: "1893-09-03", until: "1895-03-15", source: https://ja.wikipedia.org/wiki/平安神宮, note: "from the groundbreaking ceremony to the founding; the halls copy the Chōdō-in of the Heian Palace at five-eighths of its size"}
-    - {until: "1940", source: https://ja.wikipedia.org/wiki/平安神宮, note: "the main sanctuary, the inner worship hall, the kagura hall and others were enlarged and rebuilt when Emperor Kōmei was added as a deity in 1940; the start of the work is not given"}
+    - {until: "1907", source: https://ja.wikipedia.org/wiki/平安神宮, note: "the east ritual-vessel store, built in 1907 and moved to its present place in 1940"}
+    - {until: "1929-03-25", source: https://ja.wikipedia.org/wiki/平安神宮, note: "the great torii over the approach, 24.4 m high, set up on 25 March 1929"}
+    - {until: "1940", source: https://ja.wikipedia.org/wiki/平安神宮, note: "the main sanctuary, the inner worship hall, the kagura hall and others were enlarged and rebuilt when Emperor Kōmei was added as a deity in 1940; the start of the work is not given; the rear gate, the east and west storehouses, the Gakuden, the east and west gates, the corridors and the west ritual-vessel store are of 1940 too"}
     - {until: "1979-04", source: https://ja.wikipedia.org/wiki/平安神宮, note: "nine buildings, among them the main sanctuary and the inner worship hall, burned in an arson in January 1976 (on the 6th by the history section, on the 1st by the buildings section) and were rebuilt by April 1979; the Daigokuden was spared; the start of the work is not given"}
   maker:
     - {value: Itō Chūta, role: architect, source: https://ja.wikipedia.org/wiki/平安神宮}
@@ -29,7 +31,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Heian_Shrine
   - https://ja.wikipedia.org/wiki/平安神宮
-  - http://www.heianjingu.or.jp/
 notes: |
   Founded on 15 March 1895 for the 1100th anniversary of the move of the capital to Heian-kyō, as the centrepiece of
   the fourth National Industrial Exhibition, and dedicated to Emperor Kanmu, with Emperor Kōmei added in 1940.

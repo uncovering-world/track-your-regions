@@ -8,6 +8,7 @@ statements:
   shape: line
   location: {lat: 35.00503, lon: 135.76614}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: shijo-kawaramachi, source: https://ja.wikipedia.org/wiki/四条河原町, note: "the page draws the Shijō-Kawaramachi area as the shopping streets between Shijō-dōri and Oike-dōri, from Kawaramachi-dōri and Teramachi west to Karasuma (田の字地区); the market runs from Teramachi-dōri to Takakura-dōri one block north of Shijō, inside those bounds"}
   length_km: {value: 0.39, source: https://www.kyoto-nishiki.or.jp/, note: "the market's own page: 390メートルの長い市場"}
   use: {value: market, from: "1615", source: https://www.kyoto-nishiki.or.jp/about/, note: "in Genna 1 (1615) the shogunate licensed Nishiki as one of Kyoto's three privileged fish wholesale markets (三店魚問屋), which the market counts as its beginning as a fish market"}
   access: open
@@ -24,7 +25,7 @@ sources:
   - https://www.japan-guide.com/e/e3931.html
 unmodelled:
   - fact: "Fish is said to have been sold on Nishikikōji from the Enryaku era (782-805), unrecorded; a record of 1311 shows a few fish shops there; the shogunate's licence of 1615 began the fish market"
-    missing: "an institution's founding, apart from the construction of the building it is in"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   "Kyoto's Kitchen": the food market along Nishikikōji-dōri, one block north of Shijō-dōri, from Teramachi-dōri
   west to Takakura-dōri, about 390 m under a red, green and yellow arcade, with about 130 shops of fish, Kyoto

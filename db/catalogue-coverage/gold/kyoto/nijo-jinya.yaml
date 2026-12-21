@@ -16,7 +16,8 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/二条陣屋
   picture: "Nijo Jinya residence (Kyoto) Minka hdsr S5 03.jpg"
   address: Sanbō-Ōmiya-chō, Ōmiya-dōri Oike-sagaru, Nakagyō-ku, Kyoto
-  stood: true
+  construction: {from: "1788", until: "1800~", source: https://ja.wikipedia.org/wiki/二条陣屋, note: "the main house, dated only by estimate: after the great fire of Tenmei 8, about the end of the 18th century (天明8年（1788年）の大火以後、18世紀末ごろと推定); the bounds are written as the period"}
+  stood: {from: "1800~", source: https://ja.wikipedia.org/wiki/二条陣屋, note: "the end of the estimated building period, about the end of the 18th century"}
 kinds:
   historic-houses: {}
 sources:

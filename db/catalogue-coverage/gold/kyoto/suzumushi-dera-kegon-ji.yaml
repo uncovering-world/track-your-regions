@@ -18,13 +18,13 @@ kinds:
   places-of-worship: {type: temple}
 sources:
   - https://ja.wikipedia.org/wiki/華厳寺_(京都市)
-  - https://www.suzutera.or.jp/
 unmodelled:
   - fact: "Kegon-ji began when the monk Hōtan entered the Anshō-ji at Matsuo Kamiyamada in 1709 and renamed it Kegon-ji in 1715, before it moved to its present ground in 1723"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   A small independent Rinzai temple in Matsuo, south of Matsunoo Taisha, called the "bell-cricket temple" for the
   crickets it keeps singing all year. Visitors sit in its hall for tea, a sweet and a monk's sermon among the
   crickets, and a straw-sandalled Jizō by the gate is said to grant one wish each. It was turned to Rinzai in 1868.
   The survey's name is its common name; the temple's own name is Kegon-ji.
+  The Japanese page dates none of its buildings, so no construction is written.
   Shape: one small temple up a stair, visited as one hall, so a point.

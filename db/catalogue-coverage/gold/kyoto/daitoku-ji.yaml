@@ -8,6 +8,19 @@ statements:
   shape: area
   location: {lat: 35.04389, lon: 135.74611}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1529", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the Sanmon's lower storey, finished in Kyōroku 2 (1529) with the gift of the renga poet Sōchō"}
+    - {until: "1583", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the bell tower, rebuilt in Tenshō 11 (1583)"}
+    - {until: "1589", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the Sanmon's upper storey, the Kinmōkaku, completed by Sen no Rikyū in Tenshō 17 (1589)"}
+    - {until: "1622", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the bath house (yokushitsu), rebuilt in Genna 8 (1622) with the gift of the merchant Haiya Jōyū"}
+    - {until: "1630", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the shindō, also called the tea hall, built in Kan'ei 7 (1630) by Masuda Motoyoshi, a chief retainer of the Chōshū domain"}
+    - {until: "1635", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the abbot's hall (hōjō), a National Treasure, rebuilt in Kan'ei 12 (1635) for the 300th anniversary of the founder's death"}
+    - {until: "1636", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the Dharma hall (hattō), rebuilt in Kan'ei 13 (1636) by Inaba Masakatsu and his son Masanori; the English page gives the same year"}
+    - {until: "1636", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the entrance (genkan) of the abbot's hall, a National Treasure, given in Kan'ei 13 (1636) by the merchant Gotō Masukatsu, and the sutra repository, rebuilt in the same year by Naba Sōtan"}
+    - {until: "1636~", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the kitchen (kuri), rebuilt about Kan'ei 13 (1636年頃) with timbers of the old abbot's hall (unmodelled)"}
+    - {until: "1640", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the Chokushimon, a palace gate of the Keichō era (1596-1614) given by the retired Emperor Go-Mizunoo and moved to its present place in Kan'ei 17 (1640) (unmodelled)"}
+    - {until: "1665", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the Buddha hall (butsuden), the main hall, rebuilt in Kanbun 5 (1665) with the gift of the merchant Nawa Jōyū; the English page gives the same year"}
+    - {until: "1886", source: https://ja.wikipedia.org/wiki/大徳寺, note: "the Karamon, a National Treasure, set up before the abbot's hall in 1886, when the gate that stood there was sold to Konchi-in (unmodelled)"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Daitoku-ji
   picture: "251230 Daitoku-ji Kyoto Japan01s3.jpg"
@@ -19,6 +32,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Daitoku-ji
   - https://ja.wikipedia.org/wiki/大徳寺
+unmodelled:
+  - fact: "Daitoku-ji's Chokushimon was built as a gate of the imperial palace in 1596-1614 and moved to the temple in 1640, its Karamon is said to come from the Jurakudai, and its kitchen of about 1636 reuses the timbers of the old abbot's hall"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Daitoku-ji branch of Rinzai Zen, founded by Shūhō Myōchō (Daitō Kokushi), and a centre of
   the tea ceremony. The fire of 1453 and the Ōnin War took its Buddha hall and Dharma hall and its first
@@ -30,5 +46,5 @@ notes: |
   page, § 拝観). Daisen-in and Kōtō-in are survey lines, each within this file.
   No website is written: the temple has no site of its own; Wikidata names none, and the Japanese page links Kyoto
   City's tourist page.
-  Shape: a walled precinct of halls and sub-temples walked in the open, so an area; an area of many structures has
-  no construction of its own.
+  Shape: a walled precinct of halls and sub-temples walked in the open, so an area. Its construction is the
+  phases of the main halls on its axis as the Japanese page dates them; the sub-temples are left to their own files.

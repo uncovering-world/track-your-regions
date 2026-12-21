@@ -9,7 +9,7 @@ statements:
   location: {lat: 34.99524, lon: 135.78514}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: kiyomizu-dera, role: feature, source: https://ja.wikipedia.org/wiki/清水寺, note: "it stands on the temple's grounds directly north of the main hall, independent of the temple since the Meiji separation of Shinto and Buddhism, and is part of the World Heritage listing with it"}
-  construction: {until: "1633", source: https://ja.wikipedia.org/wiki/地主神社, note: "its main hall and worship hall rebuilt in Kan'ei 10, 1633, under Tokugawa Iemitsu, with the temple's halls"}
+  construction: {until: "1633", source: https://ja.wikipedia.org/wiki/地主神社, note: "its main hall and worship hall rebuilt in Kan'ei 10, 1633, under Tokugawa Iemitsu, with the temple's halls; the main gate (Sōmon) was rebuilt the same year"}
   closure: {from: "2022-08-19", source: https://ja.wikipedia.org/wiki/地主神社, note: "closed (閉門中) for the restoration of its sanctuary since 19 August 2022; the three-year schedule became 工期未定, with completion expected about 2028"}
   access: open
   dedicated_to: [Q276944]

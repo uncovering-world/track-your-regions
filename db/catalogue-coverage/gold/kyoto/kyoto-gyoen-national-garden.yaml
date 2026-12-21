@@ -9,7 +9,7 @@ statements:
   location: {lat: 35.023289, lon: 135.763306}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
-    - {from: "1877", until: "", source: https://ja.wikipedia.org/wiki/京都御苑, note: "after Iwakura Tomomi proposed the palace's preservation in 1877, Kyoto Prefecture cleared about 140 empty houses of princes and court nobles round it and laid out the ground, at first only the earthworks and ditches round it; the page: これが、京都御苑の始まりである"}
+    - {from: "1877", until: "1880", source: https://ja.wikipedia.org/wiki/京都御苑, note: "after Iwakura Tomomi proposed the palace's preservation in 1877, Kyoto Prefecture cleared about 140 empty houses of princes and court nobles round it and laid out the ground, at first only the earthworks and ditches round it: from April 1878 the earthworks were raised and the nine gates moved to face outwards, the last of them in 1880; the page: これが、京都御苑の始まりである"}
     - {from: "1883", until: "1915", source: https://ja.wikipedia.org/wiki/京都御苑, note: "the works went on under the Imperial Household Ministry from 1883 and quickened for the Taishō enthronement, when the great avenue before the Kenrei Gate was rebuilt and the garden took nearly its present form; the year is the enthronement's, held at the Imperial Palace in Taishō 4, 1915, as the page says of the Nashinoki and Goō shrines"}
   use:
     - {value: national garden open to the public, from: "1949", source: https://ja.wikipedia.org/wiki/京都御苑, note: "made a national garden under the Ministry of Health and Welfare in Shōwa 24; the Ministry of the Environment's since 1971"}

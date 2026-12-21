@@ -7,6 +7,8 @@ statements:
   alias: [Shinkyōgoku, Shinkyogoku Street, 新京極, 新京極商店街, Teramachi Kyōgoku, 寺町京極商店街]
   shape: line
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: shijo-kawaramachi, source: https://ja.wikipedia.org/wiki/四条河原町, note: "the page counts the shopping streets of Teramachi-dōri and Shinkyōgoku-dōri from Shijō-dōri to Oike-dōri (四条通から御池通までの寺町通・新京極通などの商店街) in the one central shopping district of the Shijō-Kawaramachi area"}
+  construction: {from: "1872", until: "1872", source: https://ja.wikipedia.org/wiki/新京極通, note: "Shinkyōgoku-dōri laid out by the prefectural councillor Makimura Masanao on ground cleared from the precincts of the temples on Teramachi; Teramachi-dōri, the Heian capital's street, is not dated by any page read, nor are the arcades' roofs"}
   access: open
   website: {value: https://www.shinkyogoku.or.jp/, source: https://www.wikidata.org/wiki/Q11501300, note: "the Shinkyōgoku shopping street association's site"}
   wikipedia_url: https://en.wikipedia.org/wiki/Shinkyōgoku_Street
@@ -28,4 +30,5 @@ notes: |
   street from Kuramaguchi to Gojō and is not a second id. Neither page gives a point for the arcades, so no
   location is written. The survey's alias "Teramachi Street" names the whole street and is not copied.
   Teramachi is the Heian capital's Higashi-Kyōgoku-ōji, named for the temples Hideyoshi moved to it in 1590,
-  and Shinkyōgoku was laid out in 1872: one period cannot hold both streets, so they stand without a date.
+  and Shinkyōgoku was laid out in 1872: one period cannot hold both streets, so they stand without a date, and the construction holds only
+  Shinkyōgoku's laying out.

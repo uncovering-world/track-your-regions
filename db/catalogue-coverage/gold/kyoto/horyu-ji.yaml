@@ -9,6 +9,14 @@ statements:
   location: {lat: 34.61444, lon: 135.73417}
   placed_in: Japan > Nara Prefecture > Ikaruga
   part_of: {value: buddhist-monuments-in-the-horyu-ji-area, role: component, source: "https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area", note: "the Hōryū-ji area, the first of the two components"}
+  construction:
+    - {from: "0670", until: "0693", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the West Precinct's Kondō, rebuilt after the fire of 670 and complete by 693, when a Ninnō-e was held in it by the temple's record of assets; both are bounds (unmodelled); its timber was felled from the late 650s to 669"}
+    - {from: "0670", until: "0711", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the five-storied pagoda, the middle gate and the cloister, rebuilt after the fire of 670 and standing by about 711, when the pagoda's clay figures and the gate's guardian kings were finished; both are bounds (unmodelled)"}
+    - {until: "0990", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the Great Lecture Hall, rebuilt in Shōryaku 1 (990) after it burned in 925"}
+    - {until: "1284", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the Shōryō-in, the hall of Prince Shōtoku, remade in Kōan 7 (1284)"}
+    - {until: "1438", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the great south gate (Nandaimon), a National Treasure, the west great gate of the time moved here in Eikyō 10 (1438)"}
+    - {until: "1459", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the south gate of the East Precinct, built in Chōroku 3 (1459)"}
+    - {until: "1998", source: https://ja.wikipedia.org/wiki/法隆寺, note: "the Kudara Kannon hall and the Tōhōden of the Daihōzō-in treasure house, built in 1998"}
   access: open
   dedicated_to: [Q9441, Q854773]
   website: https://www.horyuji.or.jp/
@@ -36,5 +44,7 @@ notes: |
   completed in 1998, holds the Kudara Kannon (a work of its own). The infobox gives its principal image as
   Śākyamuni and the English text says it was dedicated to Yakushi, so both are written. The survey's aliases Kondo,
   Five-storied pagoda and Daihozoden name its buildings.
-  Shape: precincts of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own.
+  Shape: precincts of many halls walked in the open, so an area. Its construction is the phases of the main
+  buildings and of the treasure house as the Japanese page dates them, and the many halls it dates only to a period
+  (Nara, Heian or Kamakura) are left out; the rebuilding after 670
+  is written by its bounds, which the fact above records. The Yumedono states its own.

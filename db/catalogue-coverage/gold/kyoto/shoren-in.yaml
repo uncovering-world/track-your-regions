@@ -11,7 +11,10 @@ statements:
   use:
     - {value: temple, source: https://en.wikipedia.org/wiki/Shōren-in}
     - {value: temporary palace of the retired Empress Go-Sakuramachi, from: "1788", until: "", source: https://en.wikipedia.org/wiki/Shōren-in, note: "after the Great Kyoto Fire of 1788 burned the Imperial Palace; the end is not given"}
-    - {value: "hospital (the Ryōbyōin, now the Kyoto Prefectural University of Medicine Hospital)", from: "1872-11", until: "1880-07", source: https://en.wikipedia.org/wiki/Shōren-in}
+    - {value: "hospital (the Ryōbyōin, now the Kyoto Prefectural University of Medicine Hospital)", from: "1872", until: "1880-07", source: https://en.wikipedia.org/wiki/Shōren-in, note: "moved in in the 11th month of Meiji 5 (1872), a month of the old calendar, so only the year is written; it left in July 1880"}
+  construction:
+    - {until: "1895", source: https://en.wikipedia.org/wiki/Shōren-in, note: "the main hall, \"completed in 1895\" after the fire of 1893 that took most of the buildings; the Japanese page says the Shinden and the Ko-gosho were restored afterwards, the latter with a mid-Edo building moved here, without dates"}
+    - {until: "1995", source: https://ja.wikipedia.org/wiki/青蓮院, note: "the teahouse Kōbun-tei, burned by arson on 25 April 1993 and restored in 1995"}
   access: open
   website: https://www.shorenin.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Shōren-in
@@ -23,12 +26,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Shōren-in
   - https://ja.wikipedia.org/wiki/青蓮院
-  - https://www.shorenin.com/
 unmodelled:
   - fact: "Shōren-in moved to its present site, formerly the temple Jūraku-in, in the Kamakura period (1185-1333), in a year no page gives"
     missing: "a start known only by its bounds: the place stood here from some year within a span"
   - fact: "Shōren-in began as Saichō's Shōren-bō on Mount Hiei, came down to Sanjō Shirakawa and became a monzeki temple about 1150, before it moved to its present site"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Shōren-in's pond garden is said to be the work of Sōami, and its Kirishima garden the work of Kobori Enshū"
     missing: a maker held as an attribution, apart from a maker known for certain
 notes: |
@@ -38,4 +40,4 @@ notes: |
   gardens. Its detached precinct at the Shōgunzuka on the crest of the Higashiyama, with the Seiryūden of 2014,
   is not part of this file.
   Shape: a precinct of halls and pond gardens walked in the open, with the great camphor trees at its gate, so an
-  area; an area of many structures has no construction of its own.
+  area. Its construction is the main hall and the teahouse, the buildings the pages date.

@@ -11,6 +11,10 @@ statements:
   use:
     - {value: inn, from: "1906", source: https://ja.wikipedia.org/wiki/寺田屋, note: "reopened as a ryokan in 1906 after a large alteration; it takes overnight guests and shows its rooms by day (japan-guide)"}
     - {value: boat inn, from: "1868?", until: "", source: https://ja.wikipedia.org/wiki/寺田屋, note: "a funayado for the Yodo river boats, in business again soon after the battle of 1868 by two travellers' diaries"}
+  construction:
+    - {from: "1868?", until: "1868?", source: https://ja.wikipedia.org/wiki/寺田屋, note: "rebuilt on the lot west of the old inn within the Keiō era, which ended in 1868, partly of the old inn's timbers, by the 2023 study the page sets out; the City of Kyoto had concluded in 2008 that the present building was built later, and it was registered in 1905"}
+    - {until: "1906", source: https://ja.wikipedia.org/wiki/寺田屋, note: "the large alteration (大幅な改修), with a wide opening made on the east side, when it reopened as a ryokan in Meiji 39"}
+    - {until: "1908", source: https://ja.wikipedia.org/wiki/寺田屋, note: "the bath wing, registered as an extension (増築登記) in Meiji 41"}
   access: open
   wikipedia_url: https://ja.wikipedia.org/wiki/寺田屋
   picture: "Terada-ya, gaikan.jpg"
@@ -24,10 +28,12 @@ sources:
   - https://en.wikipedia.org/wiki/Teradaya_incident
   - https://www.japan-guide.com/e/e3938.html
 unmodelled:
-  - fact: "The Teradaya inn of the incidents of 1862 and 1866 stood on the lot east of the present building, a memorial garden owned by the city since 1914, and was burned or damaged in the battle of Toba-Fushimi in 1868"
-    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "The Teradaya inn of the incidents of 1862 and 1866 stood on the lot east of the present building, a memorial garden given in 1914 to the then town of Fushimi and now the city's, and was burned or damaged in the battle of Toba-Fushimi in 1868"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
   - fact: "Whether the present Teradaya was rebuilt in the Keiō era from the old inn's parts, as a 2023 study argues, or built later, as the City of Kyoto concluded in 2008, is disputed"
     missing: "a value held as attributed or probable, apart from one known for certain"
+  - fact: "The Teradaya's bath wing is dated only by its registration as an extension in 1908"
+    missing: "a construction known only to fall before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The boat inn at Fushimi's river port where Satsuma loyalists were cut down in 1862 and Sakamoto Ryōma escaped an
   attack in 1866. After press reports, the City of Kyoto concluded on 24 September 2008 that the old building

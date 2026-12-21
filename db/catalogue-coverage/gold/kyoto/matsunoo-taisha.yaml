@@ -9,6 +9,13 @@ statements:
   location: {lat: 34.99998, lon: 135.68501}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   maker: {value: Shigemori Mirei, role: designer, source: https://en.wikipedia.org/wiki/Matsunoo_Taisha, note: "the Shōfū-en gardens, finished in 1975; the Japanese page credits him with the Jōko and Kyokusui gardens"}
+  construction:
+    - {until: "1397", source: https://ja.wikipedia.org/wiki/松尾大社, note: "the main sanctuary, in the rare ryōnagare style, rebuilt in Ōei 4 (1397) after the fire of 1285"}
+    - {until: "1542", source: https://ja.wikipedia.org/wiki/松尾大社, note: "the main sanctuary's great renovation of Tenbun 11 (1542), from which most of its members date, so official records date it to 1542"}
+    - {until: "1667", source: https://ja.wikipedia.org/wiki/松尾大社, note: "the Rōmon gate on the approach, its ridge raised in Kanbun 7 (1667)"}
+    - {until: "1851", source: https://ja.wikipedia.org/wiki/松尾大社, note: "the corridors, the middle gate, the north and south gates and the tsuridono round the sanctuary, rebuilt in Kaei 4 (1851)"}
+    - {until: "1973", source: https://en.wikipedia.org/wiki/Matsunoo_Taisha, note: "a new set of buildings finished in 1973"}
+    - {until: "1975", source: https://ja.wikipedia.org/wiki/松尾大社, note: "the Shōfū-en gardens by Shigemori Mirei and his son Kanto, completed in 1975"}
   access: open
   website: http://www.matsunoo.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Matsunoo_Taisha
@@ -20,12 +27,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Matsunoo_Taisha
   - https://ja.wikipedia.org/wiki/松尾大社
-  - http://www.matsunoo.or.jp/
 notes: |
   One of the oldest shrines of the Kyoto basin, the Hata clan's, at the foot of Mount Matsuo and at the western end
   of Shijō-dōri, revered by sake brewers as the god of sake. Its main hall, in the rare ryō-nagare style, was
   rebuilt in 1397 after a fire of 1285 and largely remade in 1542. Its gardens are Shigemori Mirei's last work.
   Its address is Arashiyama Miya-machi, but it stands about 1.3 km south of the Arashiyama district's centre,
   which the guide's list of Arashiyama's sights leaves it out of, so no within is written.
-  Shape: a precinct of halls and gardens walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a precinct of halls and gardens walked in the open, so an area. Its construction is the phases of its
+  main buildings and gardens as the pages date them.

@@ -8,6 +8,15 @@ statements:
   shape: area
   location: {lat: 34.93817, lon: 135.6442}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1621", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the Tahōtō, an Important Cultural Property and the oldest building of the precinct, rebuilt by Kenkō in Genna 7 (1621)"}
+    - {until: "1673", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the Amida-dō, built in Kanbun 13 (1673) and altered with Keishōin's gift in Genroku 6 (1693)"}
+    - {until: "1685", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the founder's hall, built in Jōkyō 2 (1685)"}
+    - {until: "1686", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the bell tower, given by Keishōin in Jōkyō 3 (1686)"}
+    - {until: "1692", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the main hall (Kannon-dō), the goma hall and the four small halls of the guardian deities (Jūsanbutsu-dō, Benzaiten-dō, Bishamon-dō and Gohō-dō), given by Keishōin in Genroku 5 (1692)"}
+    - {until: "1701", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the Yakushi-dō, given by Keishōin in Genroku 14 (1701) and moved to its present place in 1988"}
+    - {until: "1705", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the sutra hall, given by Keishōin in Hōei 2 (1705)"}
+    - {until: "1716", source: https://ja.wikipedia.org/wiki/善峯寺, note: "the Sanmon (Niōmon), the main gate, built in Shōtoku 6 (1716)"}
   access: open
   website: http://www.yoshiminedera.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Yoshimine-dera
@@ -19,12 +28,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Yoshimine-dera
   - https://ja.wikipedia.org/wiki/善峯寺
-  - http://www.yoshiminedera.com/
 notes: |
   A mountain temple of the Yoshimine Kannon school on the western hills (Nishiyama), the 20th temple of the
   Saigoku pilgrimage, with views over the Kyoto basin. Most of its halls burned in the Ōnin War (no page says
   all), and it was rebuilt in the Edo period with Keishōin, mother of the shōgun Tsunayoshi, as patron; its
   Tahōtō of 1621 is the oldest building. Its Yūryū pine, a creeping five-needle pine of some 600 years, is a
   Natural Monument, cut back from about 50 m to 37 m after pine-wilt damage in 1994.
-  Shape: a hillside precinct of many halls walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a hillside precinct of many halls walked in the open, so an area. Its construction is the phases of its
+  main buildings as the Japanese page dates them.
