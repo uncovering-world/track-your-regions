@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zazen-meditation-at-a-temple
+ids: {wikidata: Q167894}
+statements:
+  name: Zazen meditation at a temple
+  alias: [Zazen, 坐禅, Zen meditation]
+  shape: none
+  placed_in: {value: Japan, source: https://en.wikipedia.org/wiki/Zazen, note: "the primary practice of Zen, sat in Zen temples across the country; nothing makes it Kyoto's alone"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Zazen
+  picture: "Kodo Sawaki Zazen.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Kyoto
+  - https://en.wikipedia.org/wiki/Zazen
+  - https://ja.wikipedia.org/wiki/坐禅
+unmodelled:
+  - fact: "Zazen is a practice of Zen temples across Japan that a traveller in Kyoto expects to take part in there"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+  - fact: "Zazen sessions for visitors are offered by many Zen temples in Kyoto, Taizō-in and Shunkō-in of Myōshin-ji among them, by reservation"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Seated meditation, typically the primary practice of Zen (the English page). Wikivoyage counts Buddhist
+  meditation sessions among the most popular of Kyoto's traditional experiences, with several options, and names
+  Taizō-in and Shunkō-in, both sub-temples of Myōshin-ji, for their Zen meditation with explanations of its
+  meaning; reservations are needed.
+  Taizō-in has a file; Shunkō-in has none. Since the temples that hold sittings are many, none is stated
+  (gaps.yaml). The picture is Kōdō Sawaki seated in zazen, as its file names him.

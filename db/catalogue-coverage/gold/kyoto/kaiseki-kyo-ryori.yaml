@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kaiseki-kyo-ryori
+ids: {wikidata: Q175595}
+statements:
+  name: Kaiseki
+  alias: [Kaiseki-ryōri, Kyō-ryōri, 懐石, 京料理]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/京料理, note: "the survey line is kaiseki as Kyoto serves it, Kyō-ryōri, which the Japanese page calls a genre or brand of Japanese cuisine; kaiseki itself is served across Japan"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kaiseki
+  picture: "Jisaku Kaiseki Ryori 01.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kaiseki
+  - https://ja.wikipedia.org/wiki/懐石
+  - https://ja.wikipedia.org/wiki/京料理
+notes: |
+  The traditional multi-course Japanese meal of small, seasonal dishes. The English page calls both the tea meal
+  (懐石, cha-kaiseki) and the banquet course (会席料理) kaiseki; the Japanese page holds them wholly distinct, the
+  first the light meal before tea, the second the course built for sake, served at ryōtei. The name 懐石 was put on
+  the tea meal in the Edo period, and the Nanpōroku is held its first record (the Japanese page).
+  Kyō-ryōri, the name for Kyoto's cooking since the Meiji period, joins court cuisine, shōjin ryōri, kaiseki and
+  obanzai in the definition of Takahashi Eiichi of the Hyōtei; the 1831 guide Akindo kaimono hitori annai already
+  lists Kyoto restaurants serving river fish, yudōfu and tea kaiseki (the Japanese page). A traveller eats it at a
+  ryōtei such as Kikunoi, which has its own file: a dish has no field for the places that serve it, so the
+  restaurant is named here only. The survey line's item is kaiseki, and the file holds it as Kyoto serves it,
+  the line being Kyoto's, as Rome's maritozzo is held for Rome.

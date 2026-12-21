@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shoso-in-exhibition
+ids: {wikidata: Q137292518}
+statements:
+  name: Exhibition of Shōsō-in Treasures
+  alias: [正倉院展, Shōsōin-ten, Shosoin Exhibition, Shōsō-in Exhibition]
+  shape: none
+  placed_in: {value: Japan > Nara Prefecture > Nara, source: https://ja.wikipedia.org/wiki/正倉院展}
+  held_at: {value: nara-national-museum, from: "1946", source: https://ja.wikipedia.org/wiki/正倉院展, note: "held every autumn at the Nara National Museum, then the Nara Imperial Household Museum, since the first exhibition of 1946; the 78th edition there in 2026 (https://shosoin-ten.jp/)"}
+  season: {value: "held:10-20/11-15~", source: https://ja.wikipedia.org/wiki/正倉院展, note: "every autumn, about three weeks from late October to mid-November; the first edition opened on 19 October 1946, the 2026 one ran from 24 October to 9 November"}
+  occurrence: {from: "2026-10-24", until: "2026-11-09", source: https://shosoin-ten.jp/, note: "the 78th exhibition, open daily from 8:00 to 18:00, to 20:00 on Fridays, weekends and holidays"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/正倉院展
+  website: https://shosoin-ten.jp/
+  picture: {rule: "A photograph of the exhibition at the Nara National Museum, or of a Shōsō-in treasure shown in it"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://ja.wikipedia.org/wiki/正倉院展
+  - https://shosoin-ten.jp/
+unmodelled:
+  - fact: "The first Shōsō-in exhibition opened on 19 October 1946 at the Nara Imperial Household Museum and ran for 22 days, a showing asked for when the treasures moved there during the war were to go back to the repository"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The yearly showing of some 60 to 70 of the Shōsō-in's treasures, chosen by the Shōsō-in office after the repository's
+  seals are opened each October; the main chance to see them, since viewing inside the repository stopped when the
+  treasures were moved to the new repositories of 1953 and 1962. It has been held every autumn since 1946, save the three years of the
+  Tokyo exhibitions (1949, 1959, 1981), when no Nara exhibition was held. Before each opening a service for its success
+  is held in Tōdai-ji's Great Buddha Hall, as since 1946 (the Japanese page).

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: obanzai
+ids: {wikidata: Q11262318}
+statements:
+  name: Obanzai
+  alias: [おばんざい, お番菜]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://en.wikipedia.org/wiki/Obanzai, note: "the page: a traditional style of Japanese cuisine native to Kyoto"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Obanzai
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Obanzai
+  - https://ja.wikipedia.org/wiki/おばんざい
+unmodelled:
+  - fact: "The word obanzai spread from a column of Kyoto home cooking under that title that the Asahi Shimbun's Kyoto bureau began on 4 January 1964; a menu book of 1849 (Kaei 2), the Nenjū bansairoku, already used the word bansai"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  The everyday home cooking of Kyoto: light simmered dishes of Kyoto vegetables, dried goods and tofu with dashi of
+  bonito, kelp and shiitake, as against the restaurant cooking of Kyō-ryōri (the Japanese page). The English page
+  says the word originated in 1964; the Japanese page, with its dates, gives the 1964 Asahi column as one account of
+  how the word spread, notes the 1849 menu book's 番菜, and says Kyoto people themselves mostly just say okazu.
+  Many small restaurants of the city now serve it. No picture: the item has none.

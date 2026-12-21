@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: philosopher-s-path
+ids: {wikidata: Q1510488, osm: relation/18344117}
+statements:
+  name: Philosopher's Path
+  alias: [Philosopher's Walk, Tetsugaku-no-michi, Path of Philosophy, 哲学の道]
+  shape: line
+  location: {value: {lat: 35.0251278, lon: 135.796167}, source: https://ja.wikipedia.org/wiki/哲学の道}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  length_km: {value: 1.5, source: https://ja.wikipedia.org/wiki/哲学の道, note: "about 1.5 km from the Nyakuōji bridge to the Ginkakuji bridge; japan-guide says about two kilometres"}
+  construction: {until: "1890", source: https://ja.wikipedia.org/wiki/哲学の道, note: "laid out as the maintenance road of the Lake Biwa Canal when the canal was completed in 1890; the English page: first opened in 1890 and extended in 1912, which the Japanese page, the one with the dated history, does not say"}
+  stood: {from: "1890", source: https://ja.wikipedia.org/wiki/哲学の道}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Philosopher%27s_Walk
+  picture: "Japan Kyoto philosophers walk DSC00297.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://ja.wikipedia.org/wiki/哲学の道
+  - https://en.wikipedia.org/wiki/Philosopher%27s_Walk
+  - https://www.japan-guide.com/e/e3906.html
+notes: |
+  A stone footpath along the west bank of a branch of the Lake Biwa Canal in Sakyō-ku, from the Nyakuōji bridge on
+  Reizei-dōri by Kumano Nyakuōji Shrine, near Eikan-dō, north to the Ginkakuji bridge on Imadegawa-dōri west of
+  Ginkaku-ji (the Japanese page). It began as the canal's service road in 1890, a strip of turf the walkers came to
+  use; known in Meiji as the writers' path, it was walked in thought by the Kyoto University philosophers Nishida
+  Kitarō and Tanabe Hajime, and in 1972 the residents of its preservation movement settled on the name Tetsugaku no
+  michi. That year it was laid as a gravel walk, later paved with the setts of Kyoto's tram lines, closed in 1978;
+  the city's asphalt paving of 1985 and 1996 met protest, which kept the southern and middle stretches gravel, and a
+  design council on its paving first met on 7 October 2024. Its cherries, the Kansetsu-zakura, began with 300
+  saplings given to the city in 1921 by the painter Hashimoto Kansetsu and his wife Yone; some 420 trees flower in
+  spring. It was chosen among Japan's 100 best roads on 10 August 1987. About 30 minutes on foot (the English page),
+  past Hōnen-in, Ōtoyo Shrine and Eikan-dō; busiest at the cherry blossom in early April (japan-guide). The temples
+  it passes are not its stops, so no member is stated. Wikidata names the OpenStreetMap relation; the line is not
+  drawn.

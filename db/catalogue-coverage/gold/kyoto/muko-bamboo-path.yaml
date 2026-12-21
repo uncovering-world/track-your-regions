@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: muko-bamboo-path
+statements:
+  name: Muko Bamboo Path
+  alias: [Take no Michi, Take-no-Michi, 竹の径, Bamboo Path]
+  shape: line
+  placed_in:
+    - {value: Japan > Kyoto Prefecture > Muko, source: https://www.japan-guide.com/e/e3957.html, note: "through the bamboo groves of the Muko Hills, between the cities of Muko and Kyoto"}
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: https://www.japan-guide.com/e/e3957.html, note: "on the southwestern outskirts of Kyoto; the Rakusai Bamboo Park halfway along is Kyoto city's"}
+  length_km: {value: 1.5, source: https://www.japan-guide.com/e/e3957.html, note: "about one and a half kilometres"}
+  access: {value: open, source: https://www.japan-guide.com/e/e3957.html, note: "the path is always open and free"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://www.japan-guide.com/e/e3957.html
+notes: |
+  A paved walking trail of about 1.5 km through the bamboo groves of the Muko Hills, a calmer alternative to the
+  bamboo grove of Arashiyama (japan-guide). Muko's groves have been famous for centuries for their bamboo shoots, a
+  Kyoto spring delicacy; along the path stand eight styles of bamboo fence, each with a sign explaining it. About
+  halfway lies the Rakusai Bamboo Park, with a small museum of bamboo and many varieties of the plant, which closes
+  on Wednesdays and from 29 December to 3 January. The northern start is a 20 minute walk from Rakusaiguchi station
+  on the Hankyu Kyoto line. No Wikidata item and no Wikipedia page was found; japan-guide is the only page read,
+  and no date of its laying out is known.

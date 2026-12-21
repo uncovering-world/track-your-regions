@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jidai-matsuri
+ids: {wikidata: Q912124}
+statements:
+  name: Jidai Matsuri
+  alias: [時代祭, Festival of the Ages]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/時代祭}
+  held_at:
+    - {value: heian-shrine, source: https://ja.wikipedia.org/wiki/時代祭, note: "the procession attached to the Heian Shrine's grand festival (例大祭) leads the shrine's two palanquins back to the shrine, where it ends"}
+    - {value: kyoto-gyoen-national-garden, source: https://ja.wikipedia.org/wiki/時代祭, note: "the procession sets out at noon from the temporary shrine before the Kenreimon of the Imperial Palace; it has assembled in the Kyoto Gyoen since 1932, and runs about 4.5 km by Karasuma, Oike, Kawaramachi and Sanjō streets"}
+  season: {value: "held:10-22/10-22", source: https://ja.wikipedia.org/wiki/時代祭, note: "22 October, the day Emperor Kanmu entered the new capital; put off to the 23rd in rain, and moved in 2019 to 26 October for the enthronement ceremony"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Jidai_Matsuri
+  picture: "JidaiMatsuri Gohouren.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Jidai_Matsuri
+  - https://ja.wikipedia.org/wiki/時代祭
+unmodelled:
+  - fact: "The first Jidai Matsuri procession was held on 25 October 1895, after the Heian Shrine was founded for the 1,100th year of the capital"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The Festival of the Ages, one of Kyoto's three great festivals: a costume procession of about 2,000 people in some
+  20 groups, from the Meiji Restoration back through the ages to the Enryaku period of the capital's founding,
+  followed by the palanquins of Emperors Kanmu and Kōmei. The Heian kōsha, the citizens' association of the
+  shrine, began it in 1895; it has been held on 22 October from its second year. A Muromachi-period group was added in
+  2007. It was not held in 1912, 1923, 1937, 1944-1949, 1988 and 2017, and the procession was cancelled in 2020 (the
+  Japanese page's table). The Kurama Fire Festival is held on the night of the same day.

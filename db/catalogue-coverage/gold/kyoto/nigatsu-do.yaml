@@ -8,7 +8,9 @@ statements:
   shape: point
   location: {lat: 34.68928, lon: 135.84428}
   placed_in: Japan > Nara Prefecture > Nara
-  part_of: {value: todai-ji, role: feature, source: https://www.japan-guide.com/e/e4100.html, note: "one of the halls of Tōdai-ji, on the hillside east of the Great Buddha Hall"}
+  part_of:
+    - {value: todai-ji, role: feature, source: https://www.japan-guide.com/e/e4100.html, note: "one of the halls of Tōdai-ji, on the hillside east of the Great Buddha Hall"}
+    - {value: day-trip-to-nara, role: member, ordinal: 4, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the fourth stop of the full-day walk, up the approach east of the Daibutsuden"}
   construction:
     - {from: "0756", until: "0772", source: https://en.wikipedia.org/wiki/Nigatsu-d%C5%8D, note: "the first hall, founded by tradition in 752 (the Japanese page: nothing certain is known), and \"estimated to have completed only somewhere between 756 and 772\" (the English page); the years are bounds on its completion, not a period of building"}
     - {until: "1669", source: https://ja.wikipedia.org/wiki/東大寺二月堂, note: "the present hall, completed in Kanbun 9, 1669, with the shogunate's support"}

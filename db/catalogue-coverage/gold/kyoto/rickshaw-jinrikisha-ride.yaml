@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rickshaw-jinrikisha-ride
+ids: {wikidata: Q182634}
+statements:
+  name: Rickshaw ride
+  alias: [Jinrikisha, 人力車, Ride in a rickshaw]
+  shape: none
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  held_at:
+    - {value: arashiyama, source: https://en.wikivoyage.org/wiki/Kyoto/Arashiyama, note: "rides start near the Togetsukyō bridge, with set and customised tours, about 5,000 to 20,000 yen"}
+    - {value: higashiyama-district, source: https://en.wikivoyage.org/wiki/Kyoto/Higashiyama, note: "the pullers act as guides to the area and its sights, 5,000 to 7,000 yen for a route"}
+  access: restricted
+  wikipedia_url: https://en.wikipedia.org/wiki/Rickshaw
+  picture: {value: "Rickshaw,_Arashiyama,_Japan_(52582765231).jpg", source: https://en.wikivoyage.org/wiki/Kyoto/Arashiyama, note: "the picture beside Wikivoyage's listing, a rickshaw in Arashiyama; Wikidata's is an old black-and-white photograph"}
+kinds:
+  iconic-transport: {}
+sources:
+  - https://ja.wikipedia.org/wiki/人力車
+  - https://en.wikipedia.org/wiki/Rickshaw
+  - https://en.wikivoyage.org/wiki/Kyoto/Arashiyama
+  - https://en.wikivoyage.org/wiki/Kyoto/Higashiyama
+unmodelled:
+  - fact: "The rickshaw was invented in Tokyo in 1869 and first plied its streets in 1870, and first served tourists in 1970 at Hida-Takayama, from where it spread to Kyoto and other old towns"
+    missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+notes: |
+  A ride in a two-wheeled cart pulled by a runner, today a sightseeing tour in old towns: the puller is a guide to
+  the sights and takes the riders' photograph (Wikivoyage). The English page has it invented in 1869 by Izumi
+  Yosuke, with Suzuki Tokujiro and Takayama Kosuke; the Japanese page has the three complete it in 1869 and start
+  plying from Nihonbashi in Tokyo in 1870 (Meiji 3). Its first use for sightseeing was in 1970 at Hida-Takayama, and
+  television made it known in Kyoto and Kamakura, from where it spread. It lists Kyoto's rides in Arashiyama,
+  Sakyō-ku and Higashiyama-ku, and Nara Park's; Sakyō-ku has no place of its own in the gold, so the rides there are
+  not stated. Wikivoyage names Ebisuya in both Arashiyama and Higashiyama. The class of vehicle is Wikidata's item;
+  the survey line is the ride.

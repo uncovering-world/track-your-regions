@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cycling
+statements:
+  name: Cycling in Kyoto
+  alias: [Cycling, Getting around by bicycle]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://en.wikivoyage.org/wiki/Kyoto}
+  access: open
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Kyoto
+notes: |
+  Getting around Kyoto by bicycle, rented for the day. Wikivoyage: an excellent option at any time of year,
+  particularly in spring and autumn; cycling is a major form of personal transport for locals, the grid of streets
+  makes the way easy to find, and the city is essentially flat save the lower slopes of the hills around it. It
+  names rental shops by Kyoto Station, by Demachiyanagi and by Sanjō. The activity is the city itself, not a
+  route or a venue, so nothing is held_at, and it is no gap: the city is its place. No Wikidata item.

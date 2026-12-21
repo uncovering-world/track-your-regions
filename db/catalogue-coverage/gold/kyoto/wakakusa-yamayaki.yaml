@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wakakusa-yamayaki
+statements:
+  name: Wakakusa Yamayaki
+  alias: [若草山焼き, Yamayaki, 山焼き]
+  shape: none
+  placed_in: {value: Japan > Nara Prefecture > Nara, source: https://ja.wikipedia.org/wiki/若草山}
+  held_at: {value: mount-wakakusa, source: https://www.pref.nara.lg.jp/yamayaki/index.html, note: "the grass of the hill is burned from about 18:00, after some ten minutes of fireworks from its lower slopes; it is watched from Nara Park near Kōfuku-ji's pagoda, the Ōike pond of Nishinokyō and the Heijō Palace site (the Japanese page)"}
+  season:
+    - {value: "held:01-22/01-28", from: "2009", source: https://www.pref.nara.lg.jp/yamayaki/index.html, note: "on the fourth Saturday of January (毎年1月の第4土曜日), which falls between 22 and 28 January; the Japanese page dates the change to 2009"}
+    - {value: "held:01-07/01-13", from: "2000", until: "2008", source: https://ja.wikipedia.org/wiki/若草山, note: "the Sunday before Coming of Age Day, the second Monday of January"}
+    - {value: "held:01-15/01-15", until: "1999", source: https://ja.wikipedia.org/wiki/若草山, note: "for long after the Pacific War on 15 January, then Coming of Age Day, at a start the page does not date; before the war on 11 February"}
+  season_rule: {value: "The fourth Saturday of January, from the evening: fireworks, then the burning of the hill; put off to a later day in bad weather", source: https://ja.wikipedia.org/wiki/若草山}
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Wakakusa#Yamayaki_festival
+  website: https://www.pref.nara.lg.jp/yamayaki/index.html
+  picture: {rule: "A photograph of Mount Wakakusa burning at night"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://www.pref.nara.lg.jp/yamayaki/index.html
+  - https://ja.wikipedia.org/wiki/若草山
+  - https://en.wikipedia.org/wiki/Mount_Wakakusa
+unmodelled:
+  - fact: "The burning of Mount Wakakusa was done by the end of the Edo period, with Tōdai-ji, Kōfuku-ji and the Nara magistrate present, became an official event only in the Meiji period, and has been held at night since the late Meiji period"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The yearly burning of the dead grass of Mount Wakakusa, at the east end of Nara Park, after a display of fireworks;
+  the hill burns for half an hour to an hour. Run by the Wakakusa Yamayaki committee, whose office is Nara
+  Prefecture's Nara Park office. The English page tells of a boundary dispute between Tōdai-ji and Kōfuku-ji settled
+  by burning the hill in 1760; the Japanese page, which gives the dated history, says the two temples' records do not
+  bear the story out and the likelier origin is the end-of-Edo burning, with both temples and the magistrate present,
+  in memory of the Uguisuzuka tomb on the top, after a ban on setting the hill alight in 1738 had failed; the gap
+  follows the Japanese page. The latest edition's day is not written: the prefecture's page gives the rule and no
+  day, and announces the 2027 edition's tickets.

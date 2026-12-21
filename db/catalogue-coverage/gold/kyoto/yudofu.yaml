@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yudofu
+ids: {wikidata: Q11264372}
+statements:
+  name: Yudōfu
+  alias: [Yudofu, 湯豆腐]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/湯豆腐, note: "the page: its birthplace is held to be the neighbourhood of Nanzen-ji in Kyoto; it is now eaten almost all over Japan"}
+  season_rule: {value: "Eaten above all in winter, of which it is a seasonal word in haiku; some eat it in summer too", source: https://ja.wikipedia.org/wiki/湯豆腐}
+  wikipedia_url: https://ja.wikipedia.org/wiki/湯豆腐
+  picture: "Yudōfu 001.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/湯豆腐
+  - https://ja.wikipedia.org/wiki/京料理
+unmodelled:
+  - fact: "Yudōfu is held to have begun around Nanzen-ji, in Kyoto"
+    missing: "a dish tied to the place it began at; placed_in names a region of the region tree, and the neighbourhood of Nanzen-ji is a place"
+notes: |
+  Tofu warmed in water over a sheet of kelp in an earthenware pot and eaten with a dipping sauce and condiments.
+  Tofu is one of the representative foods of Kyō-ryōri, and the 1831 guide to Kyoto's shops already lists
+  restaurants serving yudōfu (the Japanese page on Kyō-ryōri). No English article.

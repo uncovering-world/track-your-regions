@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyo-yuzen
+ids: {wikidata: Q11374240}
+statements:
+  name: Kyō-yūzen
+  alias: [Kyo-yuzen, Yūzen, Yūzen-zome, 京友禅]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/京友禅, note: "the page: one of Kyoto's traditional crafts; the cloth was once rinsed in the Kamo River, and the dyers have since moved to the outskirts"}
+  website: https://www.fashion-kyoto.or.jp/kyoyuzen/
+  wikipedia_url: https://ja.wikipedia.org/wiki/京友禅
+  picture: {value: "Kimono Forest at night, Arashiyama Station, Arashiyama, Kyoto, Japan.jpg", note: "the item's P18: the Kimono Forest of Arashiyama Station, pillars wrapped in Kyō-yūzen cloth, which the Japanese page also pictures"}
+kinds:
+  regional-crafts: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京友禅
+  - https://en.wikipedia.org/wiki/Yūzen
+  - https://www.pref.kyoto.jp/senshoku/dento.html
+unmodelled:
+  - fact: "Kyō-yūzen and Kyō-komon are a Kyōmono designated craft of Kyoto Prefecture"
+    missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "Yūzen dyeing arose in the 17th century; the pattern book Yūzen hiinagata was published in 1688"
+    missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
+  - fact: "Kyō-yūzen is said to have been perfected by the fan painter Miyazaki Yūzensai, while the textile historian Kitano Yūko holds that Kyoto's drapers and craftsmen refined the technique"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Kyoto's resist dyeing of silk for kimono: a sketch in dayflower ink, lines of rice-paste resist piped along it,
+  colours brushed between them and fixed by steaming; hand-drawn yūzen takes some 26 steps, so stencil and
+  printed yūzen are now the most common (the Japanese page). The stencilled kata-yūzen of the 1870s and 1880s is
+  credited to Hirose Jisuke of Kyoto (the English page). Kaga-yūzen of Kanazawa is a separate craft. The
+  website is the Kyō-yūzen promotion council's, which the Japanese page links.

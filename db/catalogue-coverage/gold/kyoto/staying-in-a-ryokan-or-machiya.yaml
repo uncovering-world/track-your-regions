@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: staying-in-a-ryokan-or-machiya
+ids: {wikidata: Q562930}
+statements:
+  name: Ryokan
+  alias: [旅館, Staying in a ryokan, Japanese inn]
+  shape: none
+  is_class: true
+  placed_in: {value: Japan, source: https://en.wikipedia.org/wiki/Ryokan, note: "the traditional Japanese inn, found across the country; Kyoto holds some of the most luxurious (Wikivoyage), but the ryokan is not Kyoto's alone"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Ryokan
+kinds:
+  traditional-stays: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Kyoto
+  - https://en.wikipedia.org/wiki/Ryokan
+  - https://ja.wikipedia.org/wiki/旅館
+  - https://ja.wikipedia.org/wiki/京町家
+unmodelled:
+  - fact: "The ryokan is an inn of the whole country that a traveller in Kyoto expects to stay at there, Kyoto holding the three great historic ones"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+notes: |
+  The traditional Japanese inn, with tatami-matted rooms and communal baths (the English page), and the elaborate
+  kaiseki dinner that Wikivoyage calls an essential part of a stay. Wikivoyage: Kyoto is home to some of Japan's
+  most luxurious ryokan, and to the three great historic ones, Tawaraya, Hiiragiya and Sumiya, close to each
+  other; most self-named ryokan of the budget range are in fact minshuku, and most ryokan take bookings only by
+  phone, in Japanese. A class object, like the nasone: a tick on it is "I stayed at one". None of Kyoto's ryokan
+  has a file of the gold. The survey line has no item; Q562930 is the ryokan, the class this file is.
+  The line also means a stay in a machiya: Kyoto's traditional wooden townhouses, deep and narrow, of which the
+  city counted 47,735 in 2010 (the Japanese page on Kyō-machiya), some converted and let to travellers, who stay
+  privately and can have meals delivered from a restaurant (Wikivoyage). That half of the line is a second class,
+  which no page read describes as one thing, so it is left in this note and has no file.

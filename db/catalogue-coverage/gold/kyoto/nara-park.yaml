@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 34.685453, lon: 135.843411}
   placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: day-trip-to-nara, role: member, source: https://en.wikivoyage.org/wiki/Nara, note: "with one day in Nara, focus on Nara Park; the ground the walk crosses, which holds its stops, and so without a place in the order"}
   access: {value: open, source: https://ja.wikipedia.org/wiki/奈良公園, note: "no walls, fences or gates and no fee, open 24 hours a day all year; the temples' and shrines' halls inside it are ticketed on their own"}
   website: https://www3.pref.nara.jp/park/
   wikipedia_url: https://en.wikipedia.org/wiki/Nara_Park

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noh-nogaku
+ids: {wikidata: Q1037119}
+statements:
+  name: Noh
+  alias: [Nōgaku, Nogaku, 能楽, 能, Noh and kyōgen]
+  shape: none
+  placed_in: {value: Japan, source: https://ja.wikipedia.org/wiki/能楽, note: "a theatre of the whole country, whose schools keep noh theatres in Tokyo, Nara, Kyoto and other large cities; nothing makes it Kyoto's alone"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Nōgaku
+  picture: {rule: "A photograph of a noh or kyōgen performance on a noh stage", note: "Wikidata's picture is a noh mask in the Tokyo National Museum"}
+kinds:
+  shows-and-performances: {}
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nōgaku
+  - https://ja.wikipedia.org/wiki/能楽
+  - https://www.japan-guide.com/e/e3902.html
+unmodelled:
+  - fact: "Noh is a theatre of the whole country that a traveller in Kyoto expects to see there"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+  - fact: "Noh is performed at several noh theatres in Kyoto, the Kongō school's among them, and kyōgen is part of Gion Corner's show"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Nōgaku, the traditional theatre made of the lyric drama noh and the comic kyōgen (the English page). Of the four
+  old troupes the Kanze and Hōshō moved from Nara to Kyoto, and of the five schools today the Kongō keeps its noh
+  theatre in Kyoto (the Japanese page). The Japanese page counsels seeing it live, and large cities have noh
+  theatres; none of Kyoto's has a file, so no venue is stated (gaps.yaml). Gion Corner's show for visitors
+  includes kyōgen (japan-guide).

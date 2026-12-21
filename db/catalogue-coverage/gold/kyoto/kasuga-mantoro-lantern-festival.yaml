@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kasuga-mantoro-lantern-festival
+statements:
+  name: Kasuga Mantōrō
+  alias: [春日万燈籠, 万燈籠, Setsubun Mantōrō, 節分万燈籠, Chūgen Mantōrō, 中元万燈籠, Kasuga Mantoro lantern festival]
+  shape: none
+  placed_in: {value: Japan > Nara Prefecture > Nara, source: https://www.kasugataisha.or.jp/calendar/}
+  held_at: {value: kasuga-taisha, source: https://www.kasugataisha.or.jp/calendar/, note: "all of the shrine's lanterns are lit at once: about 1,000 hanging lanterns in its cloisters and about 2,000 stone lanterns (the Japanese page)"}
+  season:
+    - {value: "held:02-02/02-04~", source: https://www.kasugataisha.or.jp/calendar/, note: "the Setsubun Mantōrō, on the day of Setsubun (節分の日) from 18:00; Setsubun falls on 2, 3 or 4 February"}
+    - {value: "held:08-14/08-15", source: https://www.kasugataisha.or.jp/calendar/, note: "the Chūgen Mantōrō, on 14 and 15 August from 19:00"}
+  season_rule: {value: "Twice a year: on the evening of Setsubun, the day before the beginning of spring, and on the evenings of 14 and 15 August, at Obon", source: https://www.kasugataisha.or.jp/calendar/}
+  picture: {rule: "A photograph of Kasuga Taisha's lanterns lit at night"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://www.kasugataisha.or.jp/calendar/
+  - https://en.wikipedia.org/wiki/Kasuga-taisha
+  - https://ja.wikipedia.org/wiki/春日大社
+notes: |
+  The two nights a year when Kasuga Taisha lights all its lanterns, given by worshippers over the centuries: the
+  Setsubun Mantōrō, at the turn from winter to spring, and the Chūgen Mantōrō of Obon, at the turn from summer to
+  autumn (the English page). The Fujinami-no-ya hall shows a re-creation of the lit lanterns all year with its 105
+  lanterns. The English page gives 3 February for the Setsubun one, the shrine's calendar the day of Setsubun, which
+  moves; the shrine is followed. No page read dates the festival's beginning, and no Wikidata item was found.

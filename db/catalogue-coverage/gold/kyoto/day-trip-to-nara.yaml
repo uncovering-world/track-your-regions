@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-nara
+statements:
+  name: Day trip to Nara
+  alias: [Nara full day walk]
+  shape: line
+  placed_in: {value: Japan > Nara Prefecture > Nara, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the walk covers Nara's major sights; the trains from Kyoto take 35 to 50 minutes by Kintetsu (Wikivoyage)"}
+  access: open
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - https://www.japan-guide.com/e/e4119_nara_full.html
+  - https://en.wikivoyage.org/wiki/Nara
+notes: |
+  The day out from Kyoto to the old capital, by the JR Nara line or the Kintetsu Kyoto line, whose Kintetsu Nara
+  station is closer to the sights (Wikivoyage). Wikivoyage: with one day in Nara, focus on Nara Park. Japan-guide's
+  full-day walk, about five kilometres from Kintetsu Nara station at an average pace, takes in, in order, Kōfuku-ji
+  (its Central and Eastern Golden Halls and National Treasure Museum), the Nara National Museum, Tōdai-ji (the
+  Nandaimon and the Daibutsuden), Nigatsu-dō and Kasuga Taisha, and returns to the station by bus. Those five state
+  their membership and order from their side, and Nara Park, the ground the walk crosses, which holds every stop,
+  states its membership without a place in the order. The line is not drawn. No Wikidata item.

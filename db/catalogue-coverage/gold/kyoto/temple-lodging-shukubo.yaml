@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-lodging-shukubo
+ids: {wikidata: Q11455614}
+statements:
+  name: Shukubō
+  alias: [Temple lodging, Shukubo, 宿坊]
+  shape: none
+  is_class: true
+  placed_in: {value: Japan, source: https://en.wikipedia.org/wiki/Shukubo, note: "a temple lodging in Japan; Mount Kōya, Ise and Mount Haguro are the page's examples, and nothing makes it Kyoto's alone"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Shukubo
+kinds:
+  traditional-stays: {}
+sources:
+  - https://en.wikipedia.org/wiki/Shukubo
+  - https://ja.wikipedia.org/wiki/宿坊
+  - https://en.wikivoyage.org/wiki/Kyoto
+  - https://en.wikivoyage.org/wiki/Kyoto/Arashiyama
+unmodelled:
+  - fact: "The shukubō is a temple lodging of the whole country that a traveller in Kyoto expects to stay at there, many of Kyoto's temples running one"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+notes: |
+  A lodging within a Buddhist temple where visitors may stay overnight; built for monks and worshippers, most now
+  take tourists too (the English page). The Japanese page says the first lodgers were monks alone, and that with
+  the spread of pilgrimage in the Heian period nobles, warriors and ordinary pilgrims came to stay. Wikivoyage:
+  many temples in Kyoto run their own shukubō on or near their grounds, most in the north of the city; guests are
+  often invited to the morning service, receptions seldom speak English, and curfews are strict. It names Rokuō-in
+  in Saga, Arashiyama, for women only. A class object, like the nasone: a tick on it is "I stayed at one". No
+  temple of the gold is known from a page read to take lodgers, so none states it from its side.

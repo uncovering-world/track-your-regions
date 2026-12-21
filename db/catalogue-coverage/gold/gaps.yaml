@@ -719,3 +719,295 @@
   subject: kyoto/funaoka-onsen
   class: bounded-date
   missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+- fact: "Uji tea is grown in the tea fields of a dozen municipalities of southern Kyoto Prefecture, which the gold holds as one place, tea-fields-of-uji"
+  subject: kyoto/matcha-and-uji-tea
+  class: belongs-elsewhere
+  missing: "a drink tied to the place it is grown in; placed_in names a region of the region tree, and the tea fields are a place of the gold"
+- fact: "The Kyoto Prefecture Tea Industry Chamber defined Uji tea on 25 March 2004 as tea of Kyoto, Nara, Shiga and Mie Prefectures finished in Kyoto Prefecture by the prefecture's firms by the Uji method, Kyoto's own tea first; a registration mark for Uji tea was registered in 1961"
+  subject: kyoto/matcha-and-uji-tea
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "The name Uji tea is first recorded in 1374 (Ōan 8), in the diary Nobuaki-ki"
+  subject: kyoto/matcha-and-uji-tea
+  class: first-date
+  missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+- fact: "Fushimi sake is brewed in the breweries of the Fushimi sake district along the Horikawa canal, where nearly 40 breweries stand and several are open with shops, tastings and museums"
+  subject: kyoto/fushimi-sake
+  class: belongs-elsewhere
+  missing: "a drink tied to the quarter of the city it is made in; placed_in names a region of the region tree, and the Fushimi sake district is a place"
+- fact: "The word obanzai spread from a column of Kyoto home cooking under that title that the Asahi Shimbun's Kyoto bureau began on 4 January 1964; a menu book of 1849 (Kaei 2), the Nenjū bansairoku, already used the word bansai"
+  subject: kyoto/obanzai
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Shōjin ryōri is the cooking of Japan's Buddhist temples that a traveller in Kyoto expects to eat there, served at temples such as Tenryū-ji, in the style developed around Daitoku-ji, and as fucha ryōri at Manpuku-ji in Uji"
+  subject: kyoto/shojin-ryori
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's; nor can a dish name the places of the gold that serve it, since held_at places an event or a work and part_of of role seen_here answers only for a class"
+- fact: "Yudōfu is held to have begun around Nanzen-ji, in Kyoto"
+  subject: kyoto/yudofu
+  class: belongs-elsewhere
+  missing: "a dish tied to the place it began at; placed_in names a region of the region tree, and the neighbourhood of Nanzen-ji is a place"
+- fact: "Yatsuhashi's beginning is unclear; many sources give 1689 (Genroku 2), when it was said to be first sold in the woods of Shōgoin, a date the Japanese page calls unproven, and nama yatsuhashi was devised in the 1960s"
+  subject: kyoto/yatsuhashi-and-kyoto-wagashi
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Kyō-tsukemono and Kyō-tsukemono in kana are regional collective trademarks of the Kyoto Prefecture Pickles Cooperative, registrations 5009700 and 5009699, and Kyō-tsukemono is a Kyōmono traditional food designated by Kyoto Prefecture"
+  subject: kyoto/kyo-tsukemono
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Kyō-takenoko is one of the Brand Kyō-yasai, the certification Kyoto Prefecture, the distributors and JA Kyoto set up in 1989"
+  subject: kyoto/kyoto-bamboo-shoots
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Kakinoha-zushi is the dish a traveller in Nara expects, though it is a dish of Gojō, Yoshino and Ōmine in the south of Nara Prefecture, of northern Wakayama, and in other forms of Kaga and Chizu"
+  subject: kyoto/kakinoha-zushi
+  class: belongs-elsewhere
+  missing: "a dish of a wider region that a city's travellers expect: placed in Nara Prefecture it is not listed in Nara, and placing it in Nara would claim for the city a dish of the prefecture's south"
+- fact: "Kyoto Prefecture's agriculture department defined the traditional Kyoto vegetables (Kyō no dentō yasai) in March 1988, and Kyoto Prefecture, the distributors and JA Kyoto have certified the Brand Kyō-yasai since 1989"
+  subject: kyoto/kyo-yasai
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Kyō-yasai are the vegetables a traveller in Kyoto expects, most of the traditional ones named for the city's districts (Kamo, Kujō, Shōgoin, Mibu, Horikawa, Shishigatani), though they are defined as the vegetables of the whole prefecture"
+  subject: kyoto/kyo-yasai
+  class: belongs-elsewhere
+  missing: "a product of a wider region that a city's travellers expect: placed in Kyoto Prefecture it is not listed in Kyoto, and placing it in Kyoto would claim for the city what the definition gives to the prefecture"
+- fact: "Kiyomizu-yaki is named for the kilns of Gojōzaka, the approach to Kiyomizu-dera, where the pottery fair is held from 8 to 10 August, and its pottery is sold in the shops of the Higashiyama district"
+  subject: kyoto/kiyomizu-yaki-kyo-yaki-pottery
+  class: belongs-elsewhere
+  missing: "a craft tied to the quarter of the city it is made and sold in; placed_in names a region of the region tree, and Gojōzaka and the Higashiyama district are places"
+- fact: "Kyō-yaki and Kiyomizu-yaki are a Traditional Craft designated by the Minister of Economy, Trade and Industry, and a Kyōmono designated craft of Kyoto Prefecture"
+  subject: kyoto/kiyomizu-yaki-kyo-yaki-pottery
+  class: designation
+  missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Kyō-yaki in its present line is thought to have begun by the late 1590s; Kiyomizu-yaki is attested by 1643; painted Omuro ware is recorded in 1650 (Keian 3), and Nonomura Ninsei first made red-enamelled Omuro ware a year or two later"
+  subject: kyoto/kiyomizu-yaki-kyo-yaki-pottery
+  class: first-date
+  missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
+- fact: "Nishijin-ori is woven in the Nishijin district of Kyoto, bounded roughly by Imadegawa-dōri, Kitaōji-dōri, Horikawa-dōri and Senbon-dōri, and shown at the Nishijin Textile Center (Nishijin-ori Kaikan), which the Japanese page pictures"
+  subject: kyoto/nishijin-ori
+  class: belongs-elsewhere
+  missing: "a craft tied to the quarter of the city it is made in; placed_in names a region of the region tree, and Nishijin is a place"
+- fact: "Nishijin-ori was designated a Traditional Craft of Japan on 26 February 1976, twelve of its weaving techniques under the designation, and is a Kyōmono designated craft of Kyoto Prefecture; Nishijin and Nishijin-ori are trademarks of the Nishijin Textile Industry Association"
+  subject: kyoto/nishijin-ori
+  class: designation
+  missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Nishijin weaving traces its origin to the sericulture and weaving of the Hata clan in the 5th and 6th centuries; the Nishijin brand was established in 1548, when 31 weavers of the Ōtoneri-za became officials of the Ashikaga"
+  subject: kyoto/nishijin-ori
+  class: first-date
+  missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
+- fact: "Kyō-yūzen and Kyō-komon are a Kyōmono designated craft of Kyoto Prefecture"
+  subject: kyoto/kyo-yuzen
+  class: designation
+  missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Yūzen dyeing arose in the 17th century; the pattern book Yūzen hiinagata was published in 1688"
+  subject: kyoto/kyo-yuzen
+  class: first-date
+  missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
+- fact: "Kyō-yūzen is said to have been perfected by the fan painter Miyazaki Yūzensai, while the textile historian Kitano Yūko holds that Kyoto's drapers and craftsmen refined the technique"
+  subject: kyoto/kyo-yuzen
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "Kyō-zōgan is a Kyōmono designated craft of Kyoto Prefecture"
+  subject: kyoto/kyoto-damascene
+  class: designation
+  missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Kyō-sensu and Kyō-uchiwa are a Kyōmono designated craft of Kyoto Prefecture"
+  subject: kyoto/kyo-sensu-folding-fans
+  class: designation
+  missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "The folding fan is thought to have been created in Kyoto at the beginning of the Heian period, derived from the wooden writing tablet; the oldest surviving fan, a cypress fan dated 877 (Gangyō 1), was found in the arm of a Thousand-armed Kannon at Tō-ji"
+  subject: kyoto/kyo-sensu-folding-fans
+  class: first-date
+  missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
+- fact: "Nishin soba was devised in Kyoto in 1882 (Meiji 15) by Matsuno Yosakichi, second master of the Matsuba, a theatre tea house of 1861 that then moved beside the Minamiza"
+  subject: kyoto/nishin-soba
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Kabuki began in Kyoto in 1603, when Izumo no Okuni's troupe danced the kabuki odori on a stage in the dry bed of the Kamo River"
+  subject: kyoto/kabuki
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "The Japanese tea ceremony is a custom of the whole country that a traveller in Kyoto expects to take part in there"
+  subject: kyoto/tea-ceremony
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "A tea ceremony for visitors is offered at many places in and around Kyoto: Camellia in a former geisha house near Kiyomizu-dera, Shōren-in's Kōbun-tei on set days, the municipal tea house Taihō-an in Uji, and Gion Corner's show among them"
+  subject: kyoto/tea-ceremony
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Ikebana is an art of the whole country, established in Kyoto, that a traveller in Kyoto expects to meet there"
+  subject: kyoto/ikebana
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "Kadō is held to have been established in the mid-Muromachi period by Ikenobō Senkei, a monk of Rokkaku-dō in Kyoto, whose temple gave the Ikenobō school its name"
+  subject: kyoto/ikebana
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "Ikebana is shown and taught at many places in Kyoto, Gion Corner's show among them, and no one place holds it"
+  subject: kyoto/ikebana
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Zazen is a practice of Zen temples across Japan that a traveller in Kyoto expects to take part in there"
+  subject: kyoto/zazen-meditation-at-a-temple
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "Zazen sessions for visitors are offered by many Zen temples in Kyoto, Taizō-in and Shunkō-in of Myōshin-ji among them, by reservation"
+  subject: kyoto/zazen-meditation-at-a-temple
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Noh is a theatre of the whole country that a traveller in Kyoto expects to see there"
+  subject: kyoto/noh-nogaku
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "Noh is performed at several noh theatres in Kyoto, the Kongō school's among them, and kyōgen is part of Gion Corner's show"
+  subject: kyoto/noh-nogaku
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Hands-on classes in Kyoto's crafts are offered at many places, the Kyoto Handicraft Center's craft classes and the Nishijin Textile Center's making sessions and kimono classes among them"
+  subject: kyoto/craft-and-culture-classes
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Several studios in Kyoto, Yumekoubou in Gion among them, dress visitors as maiko, geisha or samurai for photographs and a stroll, a practice known as henshin"
+  subject: kyoto/kimono-dressing-and-maiko-makeover-henshin
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "The sentō is a public bath of the whole country that a traveller in Kyoto expects to bathe in there, at Funaoka Onsen among Kyoto's 140"
+  subject: kyoto/sento-and-onsen-bathing
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "Kyoto's first public baths were documented in the 13th century, and in the Muromachi period bathhouses multiplied in the city"
+  subject: kyoto/sento-and-onsen-bathing
+  class: first-date
+  missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
+- fact: "The ryokan is an inn of the whole country that a traveller in Kyoto expects to stay at there, Kyoto holding the three great historic ones"
+  subject: kyoto/staying-in-a-ryokan-or-machiya
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "The kissaten is a coffee house of the whole country that a traveller in Kyoto expects to sit in there"
+  subject: kyoto/kissaten-coffee-houses
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "The tea house Tsūsentei, opened in Kyoto's Higashiyama in 1735 by Baisaō, is said to be Japan's first kissaten; the first coffee house, Kahī Sakan, opened in Tokyo on 13 April 1888"
+  subject: kyoto/kissaten-coffee-houses
+  class: first-date
+  missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
+- fact: "The shukubō is a temple lodging of the whole country that a traveller in Kyoto expects to stay at there, many of Kyoto's temples running one"
+  subject: kyoto/temple-lodging-shukubo
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
+- fact: "Sightseeing boats have run down the Hozu River from Kameoka to Arashiyama since 1885"
+  subject: kyoto/hozugawa-river-boat-ride
+  class: first-date
+  missing: "the year a route was first laid out; a route that is no building has no period of its own"
+- fact: "The Jikkokubune and Sanjukkoku-bune carried sake, rice and travellers between Fushimi and Osaka from the Edo period until the end of the Meiji period, and the sightseeing boats were started again in 1998"
+  subject: kyoto/fushimi-jikkokubune-canal-boats
+  class: first-date
+  missing: "the year a route was first laid out; a route that is no building has no period of its own"
+- fact: "The Takao kawadoko serves lunch until the end of November, two months after the Kamo River's platforms are taken down"
+  subject: kyoto/kawadoko-kawayuka-riverside-dining
+  class: seasonal-relation
+  missing: "a venue that changes with the season; held_at is timed by dates, not by the months of each year"
+- fact: "Dining platforms on the Kamo River became a yearly custom in the early 17th century, and until the end of the 18th century stood only between the two parades of the Gion festival"
+  subject: kyoto/kawadoko-kawayuka-riverside-dining
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "The rickshaw was invented in Tokyo in 1869 and first plied its streets in 1870, and first served tourists in 1970 at Hida-Takayama, from where it spread to Kyoto and other old towns"
+  subject: kyoto/rickshaw-jinrikisha-ride
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "Shika senbei, the crackers fed to Nara's deer, were already sold in the 1670s, and the Yamato meisho zue of 1791 shows the guests of a Kasuga tea house feeding the deer"
+  subject: kyoto/feeding-the-deer-in-nara-park
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "The Kyoto Trail was laid out in stages from the Higashiyama course, opened in May 1993, to the Nishiyama course, opened in March 2005; the Keihoku course was added in 2010 and the Fushimi-Fukakusa route on 15 November 2014"
+  subject: kyoto/kyoto-trail
+  class: first-date
+  missing: "the year a route was first laid out; a route that is no building has no period of its own"
+- fact: "The Aoi Matsuri traces its origin to a rite of 567, in the reign of Emperor Kinmei, and became a state festival in 819"
+  subject: kyoto/aoi-matsuri
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Gion Matsuri is traced to the goryō-e of 869, when 66 halberds were raised to drive out the plague, and was held every year from 970"
+  subject: kyoto/gion-matsuri
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The first Jidai Matsuri procession was held on 25 October 1895, after the Heian Shrine was founded for the 1,100th year of the capital"
+  subject: kyoto/jidai-matsuri
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The origin of the Gozan no Okuribi is unrecorded: it is placed variously in the Heian or the Edo period, and the sources that name the places and the act appear only in the early modern period"
+  subject: kyoto/gozan-no-okuribi-daimonji
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Kurama Fire Festival is traced to 940, when the villagers of Kurama met the Yuki deity, moved from the imperial palace, with bonfires of reeds from the Kamo River"
+  subject: kyoto/kurama-fire-festival
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Mieku service for Kūkai on the 21st of each month began at Tō-ji's Kanjō-in in 910, and the market grew round it over more than 700 years"
+  subject: kyoto/kobo-san-market-at-to-ji
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "By the Tōdaiji yōroku, Jitchū first held the Shuni-e at Tōdai-ji in 752, for fourteen days from the 1st day of the 2nd month; it has never lapsed since, and 2023 was its 1,272nd time"
+  subject: kyoto/omizutori-shuni-e-at-nigatsu-do
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Yoshida Shrine's Setsubun festival has been held since the Muromachi period; its tsuina rite, the court's demon expulsion of the Heian period, was revived by the people of Kagura-oka-chō in 1928"
+  subject: kyoto/setsubun-at-yoshida-shrine
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The burning of Mount Wakakusa was done by the end of the Edo period, with Tōdai-ji, Kōfuku-ji and the Nara magistrate present, became an official event only in the Meiji period, and has been held at night since the late Meiji period"
+  subject: kyoto/wakakusa-yamayaki
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Each geisha quarter holds its autumn dance in its own theatre on its own days: Gion Kōbu's Onshū-kai in early October, Miyagawa-chō's Mizue-kai and Pontochō's Suimei-kai in October, Gion Higashi's Gion Odori in early November and Kamishichiken's Kotobuki-kai in mid-November"
+  subject: kyoto/autumn-geiko-dances-onshukai-kotobukikai-mizuekai
+  class: seasonal-relation
+  missing: "a venue that changes with the days of each year's season; held_at is timed by dates, not by the days of each year"
+- fact: "The Miyako Odori was first staged from 20 April to 5 July 1872, as an entertainment beside the first Kyoto Exhibition, in the Matsunoya yose hall at Shinbashi in the quarter, and was held from 1873 in the new Gion Shinchi Kaburenjo"
+  subject: kyoto/miyako-odori
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The first Shōsō-in exhibition opened on 19 October 1946 at the Nara Imperial Household Museum and ran for 22 days, a showing asked for when the treasures moved there during the war were to go back to the repository"
+  subject: kyoto/shoso-in-exhibition
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Arashiyama Hanatōro was first lit in December 2005, after the Higashiyama one of 2003"
+  subject: kyoto/hanatoro-illuminations
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Hatsumōde is made at any shrine or temple the visitor chooses, Shinto or Buddhist alike, all over Japan; in Kyoto, Fushimi Inari-taisha alone had 2.7 million visitors in the first three days of January 2010, and no source gives a closed list of the places it is made at"
+  subject: kyoto/hatsumode
+  class: one-of-many-places
+  missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+- fact: "Hatsumōde as a New Year's visit to a famous shrine, apart from the lucky direction or the shrine's fair day, took shape in the mid-Meiji period with the railway companies' campaigns, and in Kansai settled from the end of the Taishō period"
+  subject: kyoto/hatsumode
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Sentō Kuyō began in the mid-Meiji period, when the local people gathered into the temple the stone Buddhas and stupas lying buried and scattered at Adashino and held a memorial for them"
+  subject: kyoto/sento-kuyo-at-adashino-nenbutsu-ji
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The antler cutting was begun in 1672 at the order of the Nara magistrate Mizoguchi Nobukatsu, who asked Kōfuku-ji, then the keeper of the deer, to cut the stags' antlers"
+  subject: kyoto/shika-no-tsunokiri-deer-antler-cutting
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Kyoto's cherry blossom is seen across the city, at the Philosopher's Path, Maruyama Park, Arashiyama, the Heian Shrine, Haradani-en, the Okazaki Canal, the Keage Incline, Daigo-ji, Nijō Castle, the Botanical Garden, Kiyomizu-dera, Ninna-ji, the Kamo River and Hirano Shrine among others; the guide's list is of its most popular spots, and no source gives a closed list"
+  subject: kyoto/cherry-blossom-season-hanami
+  class: one-of-many-places
+  missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+- fact: "By the Nihon Kōki, Emperor Saga held a flower banquet at the Shinsen-en in Kyoto on the 12th day of the 2nd month of Kōnin 3 (812), held as the first recorded hanami; it became a regular court event from 831"
+  subject: kyoto/cherry-blossom-season-hanami
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Kyoto's autumn colours are seen across the city and its hills, at Tōfuku-ji, Arashiyama, Kiyomizu-dera, Eikandō, Nanzen-ji, Sanzen-in in Ōhara, Kurama and Kibune and many other temples; the guide's list is of its most popular spots, and no source gives a closed list"
+  subject: kyoto/autumn-leaves-koyo
+  class: one-of-many-places
+  missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+- fact: "Admiring the autumn leaves is said to have begun in the Heian period, when the branches were broken off and held in the palm to be looked at"
+  subject: kyoto/autumn-leaves-koyo
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Higashiyama Hanatōro was first lit in March 2003, the first of Kyoto's Hanatōro"
+  subject: kyoto/higashiyama-hanatoro
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"

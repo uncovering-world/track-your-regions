@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kurama-fire-festival
+ids: {wikidata: Q11663900}
+statements:
+  name: Kurama Fire Festival
+  alias: [鞍馬の火祭, Kurama no Hi-matsuri, Kurama Himatsuri]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/鞍馬の火祭}
+  held_at:
+    - {value: yuki-shrine, source: https://ja.wikipedia.org/wiki/鞍馬の火祭, note: "one of the annual festivals of the Yuki Shrine (由岐神社例祭), whose two portable shrines are brought down its steep approach late in the night"}
+    - {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/鞍馬の火祭, note: "the parishioners carry torches through the village of Kurama, lit by bonfires before each house, to the steps of Kurama-dera's gate, and the palanquins rest overnight at the otabisho in the village"}
+  season: {value: "held:10-22/10-22", source: https://ja.wikipedia.org/wiki/鞍馬の火祭, note: "on the night of 22 October, the day of the Jidai Matsuri, from about 18:00 into the night; the palanquins return to the shrine the next morning"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/鞍馬の火祭
+  picture: "鞍馬の火祭4.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://ja.wikipedia.org/wiki/鞍馬の火祭
+  - https://ja.wikipedia.org/wiki/由岐神社
+unmodelled:
+  - fact: "The Kurama Fire Festival is traced to 940, when the villagers of Kurama met the Yuki deity, moved from the imperial palace, with bonfires of reeds from the Kamo River"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  One of Kyoto's three strange festivals: from about 18:00 the village lights bonfires before its houses, children
+  and then men carry torches through it with the cry "Sairei ya, sairyō", and from about 20:00 the great torches
+  gather on the steps below Kurama-dera's gate; the shrine's two palanquins then come down the steep approach, held
+  back by ropes the women pull, and are carried to the otabisho. Kurama-dera ran it until the Meiji separation of
+  Shinto and Buddhism. A Kyoto City registered Intangible Folk Cultural Property since 1 June 1983. The village is
+  small, so the railway stops selling tickets to Kurama when it is full, and visitors may not stop in front of the
+  temple gate. No English article covers it.

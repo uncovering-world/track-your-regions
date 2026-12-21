@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q919524}
+statements:
+  name: Minami-za
+  alias: [南座, Kyōto Shijō Minami-za, 京都四條南座, Shijō Minami-za]
+  shape: point
+  location: {value: {lat: 35.003518, lon: 135.772305}, source: https://en.wikipedia.org/wiki/Minami-za}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: gion, source: https://www.japan-guide.com/e/e3902.html, note: "the guide's Gion lies \"around Shijo Avenue between Yasaka Shrine in the east and the Kamo River in the west\"; the theatre's address is on Shijō-dōri west of Yamato-ōji, between the two (the Japanese page)"}
+  construction: {from: "1929-01", until: "1929-11", source: https://ja.wikipedia.org/wiki/南座, note: "the present building, begun in January 1929 and completed in November, opened with a ceremony on 25 November 1929; steel-framed reinforced concrete in a Momoyama-style design"}
+  maker:
+    - {value: 安立糺, role: architect, source: https://ja.wikipedia.org/wiki/南座, note: "the former head of Kyoto City's building section, who did the design work of the 1929 building; the page gives no reading of his name"}
+    - {value: 白波瀬工務店, role: builder, source: https://ja.wikipedia.org/wiki/南座, note: "the firm that designed and built the 1929 building (設計施工); the page gives no reading of its name"}
+  closure: {from: "2016-01-19", until: "2018-11-01", source: https://ja.wikipedia.org/wiki/南座, note: "closed after the New Year performance of 2016 when the building failed the seismic standard; after the seismic works it reopened with a ceremony on 27 October 2018 and its first performance, the Kaomise, on 1 November 2018"}
+  access: open
+  website: https://www.shochiku.co.jp/play/theater/minamiza/
+  wikipedia_url: https://en.wikipedia.org/wiki/Minami-za
+  picture: "Minami-za Theatre, Kyoto (Jan 2020).jpg"
+  address: 198 Nakanochō, Shijō-dōri Yamato-ōji nishi-iru, Higashiyama-ku, Kyoto
+  stood:
+    - {from: "1929-11-25", source: https://ja.wikipedia.org/wiki/南座, note: "the present building, opened on 25 November 1929"}
+    - {from: "1610?", until: "1929-01", reason: demolished, source: https://en.wikipedia.org/wiki/Minami-za, note: "the English page: founded in 1610 as Shijō Minami-za; the Japanese page, the one with the dated history, gives only its origin in the Keichō era (1596-1615) and its licence in the Genna era, and says it has played on the same site ever since; the old theatre, rebuilt in wood in 1913, was replaced from January 1929 (建替えに着手)"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - https://en.wikipedia.org/wiki/Minami-za
+  - https://ja.wikipedia.org/wiki/南座
+  - https://www.japan-guide.com/e/e3902.html
+notes: |
+  Kyoto's kabuki theatre, on the south side of Shijō-dōri, whence its name, run by Shochiku since it bought it in
+  1906. It is the last of the seven licensed theatres that stood at Shijō-gawara in the early Edo period: the West
+  theatre was not rebuilt after the fire of 1794 and the North theatre opposite closed in 1892 when Shijō-dōri was
+  widened, so the Japanese page calls it the oldest theatre in Japan in the sense of one that has played on the same
+  site to this day. The stone before it marks the birthplace of Okuni's kabuki. Its yearly Kaomise, from the end of
+  November to the end of December, with the actors' names on the maneki boards over the entrance, is a Kyoto
+  seasonal sight. The 1929 building was refitted inside in 1991 and given over 200 seismic walls in 2016-2018; it
+  has been a Registered Tangible Cultural Property since 1996, with 1,082 seats (the Japanese page; the English page
+  gives 1,086). The survey line kabuki names it as its venue; it has no survey line of its own. No use is written:
+  it was built as a theatre. The theatre burned several times in the Edo period (the Japanese page) on dates no page
+  read gives, so only the replacement of 1929 splits its period.

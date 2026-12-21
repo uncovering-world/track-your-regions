@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hatsumode
+ids: {wikidata: Q1032381}
+statements:
+  name: Hatsumōde
+  alias: [初詣, Hatsumode, first shrine visit of the year]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://en.wikipedia.org/wiki/Hatsumōde, note: "a custom of all Japan, met in Kyoto at its shrines and temples; the line is the survey's for Kyoto"}
+  season: {value: "held:01-01/01-03", source: https://en.wikipedia.org/wiki/Hatsumōde, note: "most visits fall on the first three days of January"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Hatsumōde
+  picture: {rule: "A photograph of the New Year crowds at a Kyoto shrine, such as Fushimi Inari-taisha or Yasaka Shrine"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Hatsumōde
+  - https://ja.wikipedia.org/wiki/初詣
+unmodelled:
+  - fact: "Hatsumōde is made at any shrine or temple the visitor chooses, Shinto or Buddhist alike, all over Japan; in Kyoto, Fushimi Inari-taisha alone had 2.7 million visitors in the first three days of January 2010, and no source gives a closed list of the places it is made at"
+    missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+  - fact: "Hatsumōde as a New Year's visit to a famous shrine, apart from the lucky direction or the shrine's fair day, took shape in the mid-Meiji period with the railway companies' campaigns, and in Kansai settled from the end of the Taishō period"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The first visit of the year to a shrine or temple, to make the year's wishes, buy new amulets and return the old,
+  and draw a fortune (omikuji); major shrines have long queues, and in Kyoto Fushimi Inari-taisha had 2.7 million
+  visitors over the first three days of 2010 (the English page). No venue is written: the custom belongs to no one
+  place, and naming one or a few of Kyoto's shrines would state a list no source closes. Kansai long made its
+  lucky-direction visit at Setsubun rather than on New Year's Day (the Japanese page).

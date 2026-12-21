@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q11374839}
+statements:
+  name: Kyoto Higashiyama Hanatōro
+  alias: [京都・東山花灯路, Higashiyama Hanatoro, Higashiyama Hanatōro]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/京都・東山花灯路}
+  held_at:
+    - {value: higashiyama-district, source: https://ja.wikipedia.org/wiki/京都・東山花灯路, note: "about 2,400 lanterns along some 4.6 km of lanes from Shōren-in to Kiyomizu-dera, by the Nene-no-michi, Ishibe-kōji and the Ninenzaka and Sannenzaka slopes"}
+    - {value: maruyama-park, source: https://ja.wikipedia.org/wiki/京都・東山花灯路, note: "the path ran through the park, where the bamboo-lantern and ikebana displays stood"}
+  season: {value: "held:03-03/03-21~", until: "2022", source: https://ja.wikipedia.org/wiki/京都・東山花灯路, note: "about ten days in mid-March; the series ended with the edition of 2022 (https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html)"}
+  occurrence: {from: "2022-03-04", until: "2022-03-13", source: https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html, note: "the last edition, lit from 18:00 to 21:30"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/京都・東山花灯路
+  picture: "Illuminated Yasakanoto Tower (Hokanji Temple) 2.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京都・東山花灯路
+  - https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html
+unmodelled:
+  - fact: "The Higashiyama Hanatōro was first lit in March 2003, the first of Kyoto's Hanatōro"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  An evening illumination of the lanes at the foot of the Higashiyama hills in early spring, with lanterns made in
+  Kyoto's crafts (Kiyomizu ware, Kitayama cedar, bamboo, stone and metal) and ikebana, and night openings of
+  Kiyomizu-dera, the Yasaka Pagoda, Kōdai-ji, Entoku-in, Yasaka Shrine, Chion-in and Shōren-in. It drew more than a
+  million visitors a year; in 2011 it ended early after the Great East Japan Earthquake, and
+  Kyoto Prefecture ended it with the edition of 2022, its twentieth year. The prefecture's page dates the start to
+  2002, the Japanese page and the item to March 2003, its first lighting; the gap follows the lighting.
+  Not on the survey as a line of its own: the survey's line hanatoro-illuminations joins it to the Arashiyama event,
+  whose item the line holds, so it is written as a file of its own.

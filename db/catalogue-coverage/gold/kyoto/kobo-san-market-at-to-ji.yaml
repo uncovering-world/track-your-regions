@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kobo-san-market-at-to-ji
+statements:
+  name: Kōbō-san
+  alias: [弘法市, 弘法さん, Kōbō-ichi, Kobo-san market, Tō-ji flea market]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://toji.or.jp/mieku/}
+  held_at: {value: to-ji, source: https://toji.or.jp/mieku/, note: "the temple's grounds fill with nearly 1,000 stalls on the 21st of each month (毎月21日、境内は1000店近くの露店で賑わい)"}
+  season_rule: {value: "On the 21st of every month, the day of the Mieku memorial service for Kūkai; the busiest are the first market of the year on 21 January and the last on 21 December", source: https://ja.wikipedia.org/wiki/東寺}
+  picture: {rule: "A photograph of the market's stalls in the grounds of Tō-ji"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://toji.or.jp/mieku/
+  - https://ja.wikipedia.org/wiki/東寺
+  - https://en.wikipedia.org/wiki/Tō-ji
+unmodelled:
+  - fact: "The Mieku service for Kūkai on the 21st of each month began at Tō-ji's Kanjō-in in 910, and the market grew round it over more than 700 years"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The monthly fair of Tō-ji on the 21st, the day of Kūkai (Kōbō Daishi), who died on the 21st day of the 3rd month of
+  835: antiques, old kimono, pottery, plants, food and second-hand goods, with nearly a thousand stalls. The first
+  (Hatsu-Kōbō, 21 January) and the last (Shimai-Kōbō, 21 December) of the year draw the largest crowds. A Kyoto saying
+  pairs it with Kitano Tenmangū's market on the 25th: fair weather at Tō-ji means rain at Tenjin. A smaller antique
+  market is held in the grounds on the first Sunday of each month (the English page), and is not this subject.
+  Filed under festivals and events only, a judgement: it is a fair held on set days with no ground of its own beyond
+  the temple's, and the markets kind holds places. No Wikidata item or article of its own was found.

@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 34.68134, lon: 135.84835}
   placed_in: Japan > Nara Prefecture > Nara
-  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the third component in the article's list"}
+  part_of:
+    - {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the third component in the article's list"}
+    - {value: day-trip-to-nara, role: member, ordinal: 5, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the fifth and last stop of the full-day walk, before the bus back to the station"}
   within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\""}
   access: open
   dedicated_to: [Q1502690, Q1107286, Q2564508]

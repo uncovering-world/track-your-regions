@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 35.12173, lon: 135.76299}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: kurama-to-kibune-hike, role: member, ordinal: 2, source: https://www.japan-guide.com/e/e3967.html, note: "the trail from Kurama-dera comes down to Kibune, the town grown round the shrine, the second stop in the survey line's direction"}
   within: {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/貴船神社, note: "its address is Kurama Kibune-chō 180, in the gorge between Mount Kibune and Mount Kurama"}
   access: open
   website: https://kifunejinja.jp/

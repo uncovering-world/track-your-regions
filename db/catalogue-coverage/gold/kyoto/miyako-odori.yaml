@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miyako-odori
+ids: {wikidata: Q1940917}
+statements:
+  name: Miyako Odori
+  alias: [都をどり, 都踊]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/都をどり}
+  held_at:
+    - {value: gion-kobu-kaburenjo, from: "2023", source: https://ja.wikipedia.org/wiki/都をどり, note: "back in the theatre after its seismic works, for the first time in seven years; the 2027 edition, the 153rd, is announced there (https://miyako-odori.jp/miyako/)"}
+    - {value: minami-za, from: "2022", until: "2022", source: https://ja.wikipedia.org/wiki/都をどり, note: "resumed at the Minami-za after the two years it was not held"}
+    - {value: minami-za, from: "2019", until: "2019", source: https://ja.wikipedia.org/wiki/都をどり}
+    - {value: gion-kobu-kaburenjo, from: "1953", until: "2016", source: https://ja.wikipedia.org/wiki/都をどり, note: "the theatre's seismic works moved it from 2017; the 2017 and 2018 editions were held at the Shunjūza of the Kyoto University of Art and Design, which has no file"}
+    - {value: minami-za, from: "1950", until: "1952", source: https://ja.wikipedia.org/wiki/都をどり, note: "resumed at the Minami-za after the war (the page's table), and back at the Kaburenjo in 1953"}
+    - {value: gion-kobu-kaburenjo, from: "1913", until: "1943", source: https://ja.wikipedia.org/wiki/都をどり, note: "first held in the newly built theatre in 1913; not held from 1944 to 1949"}
+  season: {value: "held:04-01/04-30", source: https://miyako-odori.jp/miyako/, note: "every April, from the 1st to the 30th; three performances a day in 2027"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Miyako_Odori
+  website: https://miyako-odori.jp/
+  picture: "Miyako Odori (cropped).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://ja.wikipedia.org/wiki/都をどり
+  - https://en.wikipedia.org/wiki/Miyako_Odori
+  - https://miyako-odori.jp/miyako/
+unmodelled:
+  - fact: "The Miyako Odori was first staged from 20 April to 5 July 1872, as an entertainment beside the first Kyoto Exhibition, in the Matsunoya yose hall at Shinbashi in the quarter, and was held from 1873 in the new Gion Shinchi Kaburenjo"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The spring dances of the geiko and maiko of Gion Kōbu, held every April since 1872: an ensemble dance in the Kyōmai
+  Inoue school, in eight scenes since the end of the Meiji period, opening on a stage lined with silver sliding doors
+  and showing famous places and the seasons, with a new programme each year and a tea ceremony before the
+  performance. It grew from Makimura Masanao's request to Sugiura Jirōemon of the Ichiriki teahouse for an
+  entertainment beside the first Kyoto Exhibition; Inoue Haruko choreographed it. It was not held in 2020 and 2021,
+  and passed its 150th edition in 2024 (the Japanese page); the 2027 edition is the 153rd (the official site).
+  The English page dates the first performance to 1875; the Japanese page and the official site (明治5年の創始) give
+  1872, and the Japanese page's dated history is followed. Its first two venues, the Matsunoya of 1872 and the Gion
+  Shinchi Kaburenjo of 1873-1912, have no files, nor has the Shunjūza.

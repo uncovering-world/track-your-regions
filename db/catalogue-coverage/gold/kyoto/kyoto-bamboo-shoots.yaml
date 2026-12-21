@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-bamboo-shoots
+statements:
+  name: Kyoto bamboo shoots
+  alias: [Kyō-takenoko, 京たけのこ, Takenoko]
+  shape: none
+  placed_in:
+    - {value: Japan > Kyoto Prefecture > Kyoto, months: "03/05~", source: https://ja.wikipedia.org/wiki/京野菜, note: "grown in the Rakusai hills and the foot of the Nishiyama in western Kyoto; in season from late March to early May"}
+    - {value: Japan > Kyoto Prefecture > Mukō, months: "03/05~", source: https://ja.wikipedia.org/wiki/タケノコ, note: "Otokuni, the old district of Mukō, Nagaokakyō, Ōyamazaki and part of south-western Kyoto, is the known home of the finest shoots, half of its 500 ha of fields being bamboo; the path's levels are the annotator's reading of the region tree"}
+    - {value: Japan > Kyoto Prefecture > Nagaokakyō, months: "03/05~", source: https://ja.wikipedia.org/wiki/タケノコ, note: "in Otokuni, as above; the path's levels are the annotator's reading of the region tree"}
+    - {value: Japan > Kyoto Prefecture > Ōyamazaki, months: "03/05~", source: https://ja.wikipedia.org/wiki/タケノコ, note: "in Otokuni, as above; the page pictures the harvest on Tennōzan in Ōyamazaki; the path's levels are the annotator's reading of the region tree"}
+  part_of: {value: kyo-yasai, role: member, source: https://ja.wikipedia.org/wiki/京野菜, note: "the page: Kyō-takenoko is one of the twelve brand products of the traditional Kyoto vegetables, whose 1988 definition includes bamboo shoots"}
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京野菜
+  - https://ja.wikipedia.org/wiki/タケノコ
+unmodelled:
+  - fact: "Kyō-takenoko is one of the Brand Kyō-yasai, the certification Kyoto Prefecture, the distributors and JA Kyoto set up in 1989"
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  The shoots of the mōsō bamboo from the clay hillsides of western Kyoto and Otokuni, tended so that they come up
+  soft and without bitterness; the best, dug at dawn as the tip just breaks the soil and sold the same morning
+  (asabori), are called shiroko. Mōsō bamboo came to Japan in 1736, and Ingen is said to have planted it at Ōbaku
+  in Uji in 1654; the Kyoto region spread it in the Kansei era (1789-1801) (the Japanese page on takenoko, which
+  gives both). The survey line names no item: Wikidata holds only the general one for bamboo shoots.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gozan-no-okuribi-daimonji
+ids: {wikidata: Q2914758}
+statements:
+  name: Gozan no Okuribi
+  alias: [五山送り火, Daimonji, 大文字の送り火, Kyoto Gozan Okuribi]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/五山送り火}
+  season: {value: "held:08-16/08-16", source: https://ja.wikipedia.org/wiki/五山送り火, note: "every 16 August, at the end of Obon; the Daimonji is lit at 20:00 and the others follow at five-minute intervals to 20:20"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gozan_no_Okuribi
+  picture: "Gozanokuribi Daimonji2.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Gozan_no_Okuribi
+  - https://ja.wikipedia.org/wiki/五山送り火
+unmodelled:
+  - fact: "The origin of the Gozan no Okuribi is unrecorded: it is placed variously in the Heian or the Edo period, and the sources that name the places and the act appear only in the early modern period"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The send-off fires of Obon: five giant figures lit on the hills round the city on 16 August to see the spirits of
+  the dead back to the other world. The Daimonji (大) on Nyoigatake (Daimonji-yama) in Sakyō-ku, the Myō and Hō of
+  Matsugasaki, the boat (Funagata) of Nishigamo, the Hidari Daimonji of Ōkitayama and the torii of Saga Toriimoto.
+  Each is kept by the hereditary families of a temple's former parishioners, save the torii, kept by volunteers. Not
+  lit in 1943-1945; in 1943 and 1944 schoolchildren in white shirts formed a human 大 on Nyoigatake instead (the
+  Japanese page).
+  No venue is written, a judgement: the fires burn on five hillsides, four of them closed to entry (入山禁止), and the
+  festival is met by watching them from the city below, the Kamo River banks among the places (the English page);
+  none of the hills has a gold file, and a traveller does not go to them to see it.

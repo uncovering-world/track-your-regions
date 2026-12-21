@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: autumn-leaves-koyo
+ids: {wikidata: Q1685566}
+statements:
+  name: Autumn leaves (kōyō)
+  alias: [紅葉, Kōyō, Koyo, 紅葉狩, Momijigari, autumn colours]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://www.japan-guide.com/e/e3953.html, note: "the line is the survey's for the autumn colours in Kyoto; leaf viewing is a custom of all Japan"}
+  season: {value: "held:11-10/12-10~", source: https://www.japan-guide.com/e/e3953.html, note: "usually best in the second half of November in an average year; the valleys and Ōhara north of the city from mid-November, a few days before the centre, and Arashiyama, Kiyomizu-dera and others until early December"}
+  season_rule: {value: "The leaves turn from mid-November in the hills north of the city and are at their best in the centre in the second half of November; the day moves each year with the weather", source: https://www.japan-guide.com/e/e3953.html}
+  picture: {rule: "A photograph of autumn maples at a Kyoto spot, such as Tōfuku-ji's Tsūtenkyō bridge, Eikandō or Arashiyama"}
+kinds:
+  seasonal-phenomena: {}
+sources:
+  - https://www.japan-guide.com/e/e3953.html
+  - https://ja.wikipedia.org/wiki/紅葉
+unmodelled:
+  - fact: "Kyoto's autumn colours are seen across the city and its hills, at Tōfuku-ji, Arashiyama, Kiyomizu-dera, Eikandō, Nanzen-ji, Sanzen-in in Ōhara, Kurama and Kibune and many other temples; the guide's list is of its most popular spots, and no source gives a closed list"
+    missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+  - fact: "Admiring the autumn leaves is said to have begun in the Heian period, when the branches were broken off and held in the palm to be looked at"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Momijigari, the outing to see the autumn leaves; the Japanese page names Kyoto's shrines and temples among the
+  places crowded in the season, and many deciduous trees have been planted in the city. Its places include the
+  temples of the Higashiyama hills (Nanzen-ji, Eikandō, Kiyomizu-dera, Tōfuku-ji), Arashiyama's Tenryū-ji,
+  Jōjakkō-ji, Nison-in and Giō-ji, Takagamine, Iwakura and Ichijōji, and the maple tunnel of the Eizan railway at
+  Kurama (the Japanese page and the guide).
+  No venue is written: the season belongs to no one place, and the places a traveller goes to are an open set.
+  The item has no picture, and no article in English or Japanese of its own: the Japanese 紅葉狩 and the English
+  Momijigari are pages of several meanings, and the custom is a section of the Japanese page 紅葉.

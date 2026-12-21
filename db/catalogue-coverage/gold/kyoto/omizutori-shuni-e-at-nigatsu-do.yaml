@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: omizutori-shuni-e-at-nigatsu-do
+ids: {wikidata: Q9302453}
+statements:
+  name: Omizutori
+  alias: [お水取り, 修二会, Shuni-e, Otaimatsu, お松明, Jūichimen keka]
+  shape: none
+  placed_in: {value: Japan > Nara Prefecture > Nara, source: https://ja.wikipedia.org/wiki/修二会}
+  held_at: {value: nigatsu-do, source: https://ja.wikipedia.org/wiki/お水取り, note: "the rite of Tōdai-ji's Nigatsu-dō before its eleven-headed Kannon; the water is drawn from the Wakasa well before the hall"}
+  season: {value: "held:03-01/03-14", source: https://ja.wikipedia.org/wiki/修二会, note: "from 1 to 14 March, once from the 1st to the 15th of the second month of the old calendar; the water is drawn late on the night of 12 March"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Omizutori
+  picture: "Omizutori.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Omizutori
+  - https://ja.wikipedia.org/wiki/お水取り
+  - https://ja.wikipedia.org/wiki/修二会
+unmodelled:
+  - fact: "By the Tōdaiji yōroku, Jitchū first held the Shuni-e at Tōdai-ji in 752, for fourteen days from the 1st day of the 2nd month; it has never lapsed since, and 2023 was its 1,272nd time"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The Shuni-e of Tōdai-ji's Nigatsu-dō, the Eleven-Faced Kannon repentance (十一面悔過), held by eleven monks for two
+  weeks in March to repent the sins of all and pray for the realm. Its best-known parts are the Otaimatsu, great
+  torches brandished at the hall each evening, and the Omizutori proper, the drawing of the sacred water from
+  the Wakasa well late on 12 March, which gives the whole rite its popular name. In Kansai spring is said to come when
+  the Omizutori ends. Its founding by Jitchū in 752 is the temple's tradition; Horiike Shunpō argued against it and
+  Yamagishi Tsuneto for it (the Japanese page), so the year is the tradition's.

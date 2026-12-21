@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fushimi-sake
+statements:
+  name: Fushimi sake
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/伏見区, note: "brewed in Fushimi-ku, the ward of Kyoto the Japanese page calls a known home of traditional sake, with eleven breweries listed"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://ja.wikipedia.org/wiki/伏見区
+  - https://en.wikipedia.org/wiki/Fushimi-ku,_Kyoto
+  - https://www.japan-guide.com/e/e3938.html
+unmodelled:
+  - fact: "Fushimi sake is brewed in the breweries of the Fushimi sake district along the Horikawa canal, where nearly 40 breweries stand and several are open with shops, tastings and museums"
+    missing: "a drink tied to the quarter of the city it is made in; placed_in names a region of the region tree, and the Fushimi sake district is a place"
+notes: |
+  The sake of Fushimi, in southern Kyoto, brewed with the soft groundwater the name is said to come from (fushimizu,
+  "hidden water"; the English page); with Kobe's Nada, a leading sake district of Japan for centuries, and today the
+  second in Japan by production (japan-guide, the English page). Fushimi grew as a brewing town below Hideyoshi's
+  Fushimi Castle, a river port with good water and the castle town's demand. Its brewers include Gekkeikan,
+  founded here in 1637, Kizakura, Takara (Shōchikubai), Tamanohikari, Shōtoku, Kinshi Masamune and Yamamoto
+  Honke (the Japanese page). The district has its own file, fushimi-sake-district, and the Gekkeikan Okura Sake
+  Museum shows the brewing. No Wikidata item and no Wikipedia article stand for the sake of Fushimi; the survey
+  line found none either. No protected designation is stated on a page read.

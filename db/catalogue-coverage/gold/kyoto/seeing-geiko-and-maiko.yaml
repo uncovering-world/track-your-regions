@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seeing-geiko-and-maiko
+statements:
+  name: Seeing geiko and maiko
+  alias: [Geiko and maiko, Geisha in Kyoto, 芸妓と舞妓]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/舞妓, note: "maiko are the apprentice geiko of Kyoto's five hanamachi"}
+  held_at:
+    - {value: gion, source: https://ja.wikipedia.org/wiki/舞妓, note: "Gion Kōbu and Gion Higashi, two of the five hanamachi with maiko; japan-guide: Kyoto's most famous geisha district, where geiko and maiko are glimpsed on their way to the ochaya"}
+    - {value: miyagawa-cho, source: https://ja.wikipedia.org/wiki/舞妓, note: "one of the five hanamachi with maiko"}
+    - {value: pontocho, source: https://ja.wikipedia.org/wiki/舞妓, note: "one of the five hanamachi with maiko"}
+    - {value: kamishichiken, source: https://ja.wikipedia.org/wiki/舞妓, note: "one of the five hanamachi with maiko"}
+  access: open
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://ja.wikipedia.org/wiki/舞妓
+  - https://en.wikipedia.org/wiki/Hanamachi
+  - https://www.japan-guide.com/e/e3902.html
+notes: |
+  Geiko, as Kyoto calls its geisha, and maiko, their apprentices, entertain at the ochaya of Kyoto's five
+  hanamachi: Gion Kōbu, Gion Higashi, Miyagawa-chō, Ponto-chō and Kamishichiken (the Japanese page on maiko;
+  the English page on hanamachi). A traveller sees them in the quarters' lanes in the evening, at a dinner with a
+  maiko that some agencies and hotels now offer, at Gion Corner's show, and at the quarters' yearly public
+  dances: the Kitano Odori of Kamishichiken in late March and early April, the Miyako Odori of Gion Kōbu through
+  April, the Kyō Odori of Miyagawa-chō in the first two weeks of April, the Kamogawa Odori of Ponto-chō through
+  most of May, and the Gion Odori of Gion Higashi in early November (the English page on hanamachi). The dances
+  are events of their own; the survey lists the Miyako Odori and the autumn dances apart. Japan-guide warns that
+  Gion has closed whole lanes to tourists, with no-photography signs, after complaints about visitors chasing
+  geiko for photographs. Miyagawa-chō has no survey line and is written for this file; Gion Higashi lies within
+  Gion's file.

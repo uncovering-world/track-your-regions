@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saba-zushi
+ids: {wikidata: Q10842725}
+statements:
+  name: Saba-zushi
+  alias: [Sabazushi, 鯖寿司]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/鯖寿司, note: "the page: one of the well-known dishes of Kyō-ryōri, made since old times in Kyoto homes for festival days"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/鯖寿司
+  picture: "Mackerel sushi (sabazushi).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/鯖寿司
+notes: |
+  A bar of sushi rice under salted, vinegared mackerel, wrapped in bamboo sheath. In Kyoto, far from the sea, it
+  was made with mackerel landed in Wakasa, lightly salted and carried over the mountains on the road called the
+  Saba Kaidō; specialist shops such as Izuu and Izujū made it beside the homes (the Japanese page). Mackerel sushi
+  is also eaten from Kyushu to Hokuriku, notably in Wakasa, San'in and Niimi in Okayama, which are not written:
+  the survey line is Kyoto's. No English article.

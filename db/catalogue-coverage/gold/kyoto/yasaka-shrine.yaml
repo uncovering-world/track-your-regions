@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 35.00365, lon: 135.77853}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: southern-higashiyama-walk-kiyomizu-dera-to-yasaka-shrine-and-on-to-ginkaku-ji, role: member, ordinal: 2, source: judgement, note: "the second of the stops the survey line names the walk by"}
   within: {value: gion, source: https://en.wikipedia.org/wiki/Yasaka_Shrine, note: "\"a Shinto shrine in the Gion District of Kyoto\", at the east end of Shijō-dōri; its address is Gion-machi Kitagawa 625 (the Japanese page)"}
   access: open
   website: https://www.yasaka-jinja.or.jp/

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q713177, osm: way/369017538}
+statements:
+  name: Yoshida Shrine
+  alias: [吉田神社, Yoshida-jinja]
+  shape: area
+  location: {value: {lat: 35.02535, lon: 135.784633}, source: https://www.wikidata.org/wiki/Q713177}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: {value: open, source: https://www.yoshidajinja.com/, note: "no admission fee (拝観料 無)"}
+  website: https://www.yoshidajinja.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Yoshida_Shrine
+  picture: "Yoshida-jinja (Kyoto), keidaitorii.jpg"
+  address: 30 Yoshida Kaguraoka-chō, Sakyō-ku, Kyoto
+  stood: {from: "0859", source: https://ja.wikipedia.org/wiki/吉田神社, note: "Fujiwara no Yamakage brought the four Kasuga deities here, to Mount Yoshida (Kagura-oka), in the 4th month of Jōgan 1 (859), a month of the old calendar, so only the year is written; the English page: founded in 859 by the Fujiwara clan"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Yoshida_Shrine
+  - https://ja.wikipedia.org/wiki/吉田神社
+  - https://www.yoshidajinja.com/
+notes: |
+  The shrine of the four Kasuga deities on Mount Yoshida, founded by Fujiwara no Yamakage as the Fujiwara clan's
+  guardian shrine in the capital, one of the Twenty-Two Shrines. From the Muromachi period it was the seat of Yoshida
+  Shinto, founded by Yoshida Kanetomo, who built its Saijōsho Daigengū in 1484: an octagonal hall with a hexagonal
+  rear room, enshrining all the gods of Japan, whose present building, estimated to be of 1601, is an Important
+  Cultural Property. Its Setsubun festival of 2-4 February is a survey line of its own (setsubun-at-yoshida-shrine).
+  Not on the survey: written as the venue of the Setsubun festival.
+  Shape: a hillside precinct of the main shrine, the Daigengū and many lesser shrines, walked in the open, so an
+  area; an area of many structures has no construction of its own. Its main halls are Kyoto Prefecture tangible
+  cultural properties.

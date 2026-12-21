@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nishin-soba
+ids: {wikidata: Q11274767}
+statements:
+  name: Nishin soba
+  alias: [にしんそば, 鰊蕎麦]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/にしんそば, note: "the page: a speciality of Hokkaido and of Kyoto Prefecture, devised in Kyoto at the Matsuba by Minamiza"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/にしんそば
+  picture: "Nishin soba.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://ja.wikipedia.org/wiki/にしんそば
+unmodelled:
+  - fact: "Nishin soba was devised in Kyoto in 1882 (Meiji 15) by Matsuno Yosakichi, second master of the Matsuba, a theatre tea house of 1861 that then moved beside the Minamiza"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Hot soba in a light Kansai broth of bonito, light soy and kelp, topped with sweet-simmered dried herring and
+  Kujō green onion. The dried herring came from Hokkaido by the Kitamae ships, and Kyoto, ringed by mountains,
+  made a cuisine of reconstituted dried foods; many Kyoto noodle shops serve it, and Kyoto people often eat it as
+  their New Year's Eve soba (the Japanese page). It is also a speciality of Esashi and other herring towns of
+  Hokkaido, which are not written: the survey line is Kyoto's. No English article.

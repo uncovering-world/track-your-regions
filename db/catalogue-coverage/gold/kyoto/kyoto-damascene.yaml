@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-damascene
+statements:
+  name: Kyoto damascene
+  alias: [Kyō-zōgan, 京象嵌, Nunome zōgan, 布目象嵌, Zogan]
+  shape: none
+  placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/象嵌, note: "the page: nunome zōgan is also called Kyō-zōgan because it flourished in Kyoto"}
+kinds:
+  regional-crafts: {}
+sources:
+  - https://ja.wikipedia.org/wiki/象嵌
+  - https://en.wikipedia.org/wiki/Damascening
+  - https://www.kyotohandicraftcenter.com/about/
+  - https://www.pref.kyoto.jp/senshoku/dento.html
+unmodelled:
+  - fact: "Kyō-zōgan is a Kyōmono designated craft of Kyoto Prefecture"
+    missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  Gold and silver inlaid into a fine cross-hatched iron ground, finished with lacquer so that the metals shine on
+  black (nunome zōgan). Metal inlay is said to have come to Japan by the Silk Road in the Asuka period; Kyoto's
+  inlayers decorated sword fittings and armour from the Muromachi to the Edo period, and when the sword ban of
+  1876 ended that trade they turned to vases, ornaments and jewellery for export, shown at the Paris exhibition of
+  1878; Komai Otojirō (駒井音二郎 on the Japanese page, 駒井音次郎 on the centre's) was among the Meiji masters (the Japanese page on zōgan, the Kyoto Handicraft Center's
+  page). The English page names Kyoto among the cities where damascening is still practised, and Fujii Yoshitoyo
+  of Kyoto among its makers. The craftsmen scattered by the war were gathered by the founder of the Kyoto
+  Handicraft Center, which has sold their work, made before the buyer's eyes, since 1967; the centre has its own
+  file, kyoto-handicraft-center, and a craft has no field to name it. No Wikidata item and no Wikipedia article
+  stand for Kyoto damascene; the survey line found only the general item for damascening.
