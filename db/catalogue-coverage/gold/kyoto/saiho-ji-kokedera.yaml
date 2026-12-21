@@ -9,7 +9,16 @@ statements:
   location: {lat: 34.9925, lon: 135.68417}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the eleventh component in the article's list, in Nishikyō-ku"}
-  maker: {value: Musō Soseki, role: designer, source: https://ja.wikipedia.org/wiki/西芳寺, note: "designed the garden when he restored the temple in 1339"}
+  maker:
+    - {value: Musō Soseki, role: designer, source: https://ja.wikipedia.org/wiki/西芳寺, note: "designed the garden when he restored the temple in 1339"}
+    - {value: Murata Jirō, role: architect, source: https://ja.wikipedia.org/wiki/西芳寺, note: "the main hall (Sairai-dō), rebuilt in 1969 to his design (村田治郎の設計により再建)"}
+    - {value: Kōsaka Asajirō, role: builder, source: https://ja.wikipedia.org/wiki/西芳寺, note: "the teahouse Shōan-dō of 1920, as its sukiya carpenter"}
+  construction:
+    - {until: "1339", source: https://ja.wikipedia.org/wiki/西芳寺, note: "the upper garden's dry rock arrangement, laid out by Musō Soseki in Ryakuō 2 (1339), held to be Japan's oldest karesansui; the moss that covers the lower garden grew only late in the Edo period"}
+    - {until: "1920", source: https://ja.wikipedia.org/wiki/西芳寺, note: "the teahouse Shōan-dō, built in 1920 by the sukiya carpenter Kōsaka Asajirō"}
+    - {until: "1928", source: https://ja.wikipedia.org/wiki/西芳寺, note: "the teahouse Tanboku-tei, given in 1928 by the potter Mashimizu Zōroku"}
+    - {until: "1969", source: https://ja.wikipedia.org/wiki/西芳寺, note: "the main hall (Sairai-dō), rebuilt in 1969 to the design of Murata Jirō"}
+    - {until: "1978", source: https://ja.wikipedia.org/wiki/西芳寺, note: "the three-storied sutra pagoda, built in 1978"}
   access:
     - {value: restricted, from: "1977", source: https://ja.wikipedia.org/wiki/西芳寺, note: "since 1977 a visit is booked in advance, by return postcard or, since 1 June 2021, online, and includes sutra copying; ¥3,000 by postcard, ¥4,000 online"}
     - {value: open, until: "1977", source: https://ja.wikipedia.org/wiki/西芳寺}
@@ -30,5 +39,5 @@ notes: |
   rebuildings the page does not date, so the period of standing is not split. The carpet of more than 120 mosses
   grew only from the late Edo period. The main hall, Sairai-dō, was rebuilt in 1969; the Shōnan-tei tea house is
   credited by tradition to Sen no Shōan. Independent (単立), of Rinzai lineage.
-  Shape: a precinct of halls and a large garden walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a precinct of halls and a large garden walked in the open, so an area. Its construction is the phases of
+  its garden and buildings as the Japanese page dates them; the Shōnan-tei teahouse is dated only by tradition.

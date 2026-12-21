@@ -9,6 +9,22 @@ statements:
   location: {lat: 34.97571, lon: 135.77368}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   maker: {value: Shigemori Mirei, role: designer, source: https://ja.wikipedia.org/wiki/東福寺, note: "the abbot's gardens, the Hassō no Niwa, made in November 1939 (a national Place of Scenic Beauty)"}
+  construction:
+    - {until: "1268?", source: https://ja.wikipedia.org/wiki/東福寺, note: "the Gekka-mon, the gate of the founder's precinct Jōraku-an, by tradition (伝えられる) the palace's Gekka-mon, given by Emperor Kameyama in Bun'ei 5 (1268) (unmodelled)"}
+    - {until: "1343", source: https://ja.wikipedia.org/wiki/東福寺, note: "the thirteen-storied stone pagoda, set up in Kōei 2 (1343); the page names Kujō Michiie, who died in 1252, as its maker"}
+    - {until: "1347", source: https://ja.wikipedia.org/wiki/東福寺, note: "the meditation hall (Zendō), rebuilt in Jōwa 3 (1347), the largest and oldest standing from the Middle Ages"}
+    - {from: "1384", until: "1425", source: https://ja.wikipedia.org/wiki/東福寺, note: "the Sanmon, a National Treasure and the oldest Zen gate in Japan: rebuilding begun in Shitoku 1 (1384) and finished in Ōei 32 (1425)"}
+    - {until: "1459", source: https://ja.wikipedia.org/wiki/東福寺, note: "the bath house, built in Chōroku 3 (1459), the oldest in Kyoto"}
+    - {until: "1597", source: https://ja.wikipedia.org/wiki/東福寺, note: "the Niōmon, built in Keichō 2 (1597) for the sub-temple Sanshō-ji and moved here at a date the page does not give (unmodelled)"}
+    - {until: "1603", source: https://ja.wikipedia.org/wiki/東福寺, note: "the Engetsu-kyō, the roofed bridge to the sub-temple Ryōgin-an, rebuilt in Keichō 8 (1603)"}
+    - {until: "1794", source: https://ja.wikipedia.org/wiki/東福寺, note: "the sutra house, rebuilt in Kansei 6 (1794)"}
+    - {until: "1826", source: https://ja.wikipedia.org/wiki/東福寺, note: "the founder's hall (Kaisan-dō) and Shō-dō of Jōraku-an, burned in 1819, and the guest hall and kitchen of Fumon-in, rebuilt by Bunsei 9 (1826)"}
+    - {until: "1890", source: https://ja.wikipedia.org/wiki/東福寺, note: "the abbot's hall (hōjō), rebuilt in 1890 after the fire of 1881"}
+    - {until: "1909", source: https://ja.wikipedia.org/wiki/東福寺, note: "the abbot's hall's Chinese gate, given by Empress Shōken and built in 1909"}
+    - {until: "1910", source: https://ja.wikipedia.org/wiki/東福寺, note: "the kitchen, rebuilt in 1910 with Empress Shōken's gift"}
+    - {from: "1917", until: "1934", source: https://ja.wikipedia.org/wiki/東福寺, note: "the main hall, Buddha hall and Dharma hall in one, 25.5 m high, built from 1917 and finished in 1934; the English page has it rebuilt in 1917, the year work began by the Japanese page, which gives the dated course"}
+    - {until: "1937", source: https://ja.wikipedia.org/wiki/東福寺, note: "the Aizen-dō, built for the sub-temple Sanshō-ji in the Nanbokuchō period and moved here from Manju-ji in 1937 (unmodelled)"}
+    - {until: "1961~", source: https://ja.wikipedia.org/wiki/東福寺, note: "the Tsūten-kyō bridge gallery over the Sengyokukan ravine, brought down by a typhoon in 1959 and rebuilt two years later with concrete piers"}
   access: open
   website: https://tofukuji.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Tōfuku-ji
@@ -23,7 +39,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Tōfuku-ji
   - https://ja.wikipedia.org/wiki/東福寺
-  - https://tofukuji.jp/
+unmodelled:
+  - fact: "Tōfuku-ji's Gekka-mon is by tradition a gate of the Kyoto palace, given in 1268, and its Niōmon of 1597 and its Aizen-dō of the Nanbokuchō period were built for the sub-temple Sanshō-ji and moved, the Aizen-dō in 1937"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Tōfuku-ji branch of Rinzai Zen, fourth of the Five Mountains of Kyoto, with Enni as
   founding abbot. The fire of 16 December 1881 took the Buddha hall, the Dharma hall and the abbot's quarters;
@@ -33,5 +51,5 @@ notes: |
   that part, which has no file here, and is not written as the temple's name. Of its 25 sub-temples, Kōmyō-in and
   Ryōgin-an, with gardens by Shigemori Mirei, are open.
   The maker is Shigemori Mirei, for the abbot's gardens, the one maker a page credits with a work of the precinct.
-  Shape: a precinct of halls, sub-temples and the ravine walked in the open, so an area; an area of many
-  structures has no construction of its own.
+  Shape: a precinct of halls, sub-temples and the ravine walked in the open, so an area. Its construction is the
+  phases of its main buildings as the Japanese page dates them.

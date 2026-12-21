@@ -7,6 +7,7 @@ statements:
   shape: none
   placed_in: {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/ハモ, note: "the page: an ingredient Kyō-ryōri cannot do without, and in Kyoto a food of everyday life"}
   season_rule: {value: "Eaten above all in summer, in the hot season of the Gion Matsuri in July, when it is in season in Kyoto", source: https://ja.wikipedia.org/wiki/ハモ}
+  picture: "Hamo.jpg"
 kinds:
   regional-food: {}
 sources:
@@ -14,7 +15,7 @@ sources:
   - https://en.wikipedia.org/wiki/Daggertooth_pike_conger
 notes: |
   The daggertooth pike conger, served in Kyoto after honekiri, the scoring of its many small bones in some 26 cuts
-  to the inch, the test of a Kyoto cook: blanched so that it opens like a white flower (botan hamo) and eaten with
+  to the sun (about 3 cm), the test of a Kyoto cook: blanched so that it opens like a white flower (botan hamo) and eaten with
   plum paste, or in soup, sushi, tempura and hot pot. It is said to have become Kyoto's because it stays alive
   long enough to be carried inland from Osaka Bay in summer. The Gion Matsuri is also called the hamo festival,
   hamo being the dish its hosts serve (the Japanese page). The survey line names no item; the fish's own item, a

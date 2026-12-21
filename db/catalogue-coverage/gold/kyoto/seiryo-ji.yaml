@@ -12,6 +12,11 @@ statements:
   use:
     - {value: "villa (Seikakan) of Minamoto no Tōru", until: "0896~", source: https://ja.wikipedia.org/wiki/清凉寺, note: "part of Emperor Saga's retirement palace, Saga-in, given to his son Minamoto no Tōru, who made it his villa"}
     - {value: temple, from: "0896~", source: https://ja.wikipedia.org/wiki/清凉寺, note: "the Amida triad finished in 895, or made by Tōru's son for the first anniversary of his death in 896, was enshrined here as Seika-ji; its Shaka hall became Seiryō-ji after 1016"}
+  construction:
+    - {until: "1703", source: https://ja.wikipedia.org/wiki/清凉寺, note: "the main hall (Shaka-dō), rebuilt in Genroku 16 (1703) by Sumitomo Kichizaemon Tomoyoshi at the wish of Tokugawa Tsunayoshi and Keishōin, and the Tahōtō, given at an exhibition in Edo and shipped here and rebuilt the same year"}
+    - {until: "1784", source: https://ja.wikipedia.org/wiki/清凉寺, note: "the Niōmon, the two-storied south gate, rebuilt in Tenmei 4 (1784)"}
+    - {until: "1863", source: https://ja.wikipedia.org/wiki/清凉寺, note: "the Amida-dō, rebuilt in Bunkyū 3 (1863)"}
+    - {until: "1885", source: https://ja.wikipedia.org/wiki/清凉寺, note: "the sutra house with its revolving case, rebuilt in 1885"}
   access: open
   website: http://seiryoji.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Seiryō-ji
@@ -23,16 +28,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Seiryō-ji
   - https://ja.wikipedia.org/wiki/清凉寺
-  - http://seiryoji.or.jp/
 unmodelled:
   - fact: "Seiryō-ji was made a temple in its own name after the monk Chōnen's death in 1016, when his disciple Jōsan set the Shaka statue Chōnen had had carved in China in 985 in Seika-ji's Shaka hall"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   A Jōdo temple in Saga, the "Saga Shaka-dō", holding the standing Shaka carved in Song China in 985 after an
   Indian image said to be a portrait of the living Buddha, a National Treasure, with the documents and objects
-  sealed inside it, found in 1954; the Amida triad of Seika-ji is in its Reihōkan. Its halls burned in the Ōnin War and were restored
-  from 1481; its main hall is of 1703, given by Sumitomo Tomoyoshi. Its Saga Dainenbutsu Kyōgen, silent masked
+  sealed inside it, found in 1954; the Amida triad of Seika-ji is in its Reihōkan. Its halls burned in the
+  Ōnin War and were restored from 1481; its main hall is of 1703, given by Sumitomo Tomoyoshi. Its Saga Dainenbutsu Kyōgen, silent masked
   plays given in spring and autumn, is an Important Intangible Folk Cultural Property, and its O-taimatsu fire
   rite is held on 15 March. The grave of Minamoto no Tōru, held to be a model for the Tale of Genji's hero, is here.
-  Shape: a precinct of halls walked in the open, so an area; an area of many structures has no construction of
-  its own.
+  Shape: a precinct of halls walked in the open, so an area. Its construction is the phases of its main
+  buildings as the Japanese page dates them.

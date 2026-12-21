@@ -8,7 +8,7 @@ statements:
   shape: point
   location: {lat: 35.12135, lon: 135.83401}
   placed_in: Japan > Kyoto Prefecture > Kyoto
-  within: {value: shorin-in, source: https://ja.wikipedia.org/wiki/宝泉院, note: "a sub-temple (塔頭) of Shōrin-in of the Gyozan Daigen-ji, at the same address in Ōhara"}
+  within: {value: ohara, source: https://www.japan-guide.com/e/e3932.html, note: "japan-guide's Ōhara page lists Hōsen-in among the town's temples; the Japanese page gives its address as Ōhara Shōrin-in-chō 187"}
   access: open
   website: http://www.hosenin.net/
   wikipedia_url: https://en.wikipedia.org/wiki/Hōsen-in
@@ -20,16 +20,20 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Hōsen-in
   - https://ja.wikipedia.org/wiki/宝泉院
-  - http://www.hosenin.net/
+  - https://www.japan-guide.com/e/e3932.html
 unmodelled:
   - fact: "Hōsen-in began as the Ryōshō-bō, founded by Sōkai in the Katei era (1235-1238) as a sub-temple of Shōrin-in, which is last recorded in 1466-1467 and is held to have lapsed after"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Hōsen-in's corridor ceiling is made of the floorboards of Fushimi Castle on which Torii Mototada and his men killed themselves in 1600"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A small sub-temple in Ōhara, visited for its "picture-frame garden", seen through the open pillars of the study
   with matcha, its 700-year-old five-needle pine (a City Natural Monument) and its "blood ceiling". The English page
   gives 1012 as its founding, which the Japanese page's dated history does not bear out; the Japanese is
-  followed. Its study is given as rebuilt in 1502 or in the mid-Edo period, so no construction is written.
-  Written within Shōrin-in, its temple, as the block's sub-temples are; see daisen-in.
+  followed. Its study, which is also its main hall, is given as rebuilt in Bunki 2 (1502) or in the mid-Edo
+  period, while the page's history ties Kōen's re-founding in the early Genki era (1570-1573) to the date the
+  study's rebuilding is handed down at; no reading is sure and the first stands before the temple's period, so
+  no construction is written.
+  Written within Ōhara, the area the guide counts it in. It is a sub-temple of Shōrin-in, but beside that hall,
+  not inside it: Shōrin-in is a point, a single hall, and no area of the gold.
   Shape: one small temple with its gardens, visited as one building, so a point.

@@ -8,6 +8,13 @@ statements:
   shape: area
   location: {lat: 35.04578, lon: 135.74205}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1694", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "the worship hall (haiden), rebuilt by Keishōin in Genroku 7 (1694) and altered in 1846; the water pavilion was rebuilt by her the same year"}
+    - {until: "1800", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "the votive picture hall (Emasha), rebuilt in Kansei 12 (1800)"}
+    - {until: "1839", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "the kagura hall, rebuilt in Tenpō 10 (1839) and altered late in the Meiji era"}
+    - {until: "1881", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "the east gate and its wall, rebuilt in 1881"}
+    - {until: "1902", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "the main sanctuary (honden), the offering hall, the corridor and the worship place, rebuilt in 1902 after the shrine buildings burned in 1896"}
+    - {until: "1926", source: https://ja.wikipedia.org/wiki/今宮神社_(京都市), note: "the Rōmon gate and its corridor, built in 1926"}
   access: open
   website: http://www.imamiyajinja.org
   wikipedia_url: https://en.wikipedia.org/wiki/Imamiya_Shrine
@@ -19,13 +26,14 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Imamiya_Shrine
   - https://ja.wikipedia.org/wiki/今宮神社_(京都市)
-  - http://www.imamiyajinja.org
 notes: |
   A shrine in Murasakino, north of Daitoku-ji, founded to calm epidemics, now prayed at for health and good
   marriages (the "tama no koshi" of Keishōin, the greengrocer's daughter of Nishijin who became the shōgun's
   mother and rebuilt it in 1694). It burned in the Ōnin War, in a year the page does not give, and was rebuilt in
-  1496; no page says all of it was lost, so the period of standing is not split. Its Yasurai Matsuri on the second
+  1496; no page says all of it was lost, so the period of standing is not split. The fire of 1896 burned the
+  shrine buildings, rebuilt in 1902, but spared the worship hall of 1694 and the kagura hall of 1839, so it does
+  not split the period either. Its Yasurai Matsuri on the second
   Sunday of April is an Important Intangible Folk Cultural Property, and the two grilled-rice-cake (aburi-mochi)
   shops at its east gate face each other across the approach.
-  Shape: a precinct of halls walked in the open, so an area; an area of many structures has no construction of
-  its own.
+  Shape: a precinct of halls walked in the open, so an area. Its construction is the phases of its main
+  buildings as the Japanese page dates them.

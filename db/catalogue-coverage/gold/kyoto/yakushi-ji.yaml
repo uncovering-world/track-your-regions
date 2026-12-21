@@ -10,6 +10,17 @@ statements:
   placed_in: Japan > Nara Prefecture > Nara
   part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the fifth component in the article's list"}
   maker: {value: Nishioka Tsunekazu, role: builder, source: https://ja.wikipedia.org/wiki/薬師寺, note: "the temple carpenter (宮大工) whose insistence on wood shaped the rebuilt Kondō of 1976 and West Pagoda of 1981"}
+  construction:
+    - {until: "0730", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the East Pagoda, a National Treasure, newly built at Heijō-kyō in Tenpyō 2 (730) by the Fusō ryakki, the prevailing view; its dismantling repair was finished in 2021"}
+    - {until: "1285", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the Tōin-dō, a National Treasure, rebuilt in Kōan 8 (1285) and turned to face west in 1733"}
+    - {until: "1512", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the south gate, built in Eishō 9 (1512) as a gate of the temple's West Precinct (Sai-in) and moved later to the site of the Nandaimon, at a date the page does not give"}
+    - {until: "1603", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the main hall and the north and south side halls of the shrine Yasumigaoka Hachiman-gū, rebuilt by Toyotomi Hideyori in Keichō 8 (1603) with Katagiri Katsumoto as commissioner"}
+    - {until: "1976", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the Kondō, rebuilt in 1976, the first of the Hakuhō halls raised by the sutra-copying campaign"}
+    - {until: "1981", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the West Pagoda, rebuilt in 1981"}
+    - {until: "1984", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the middle gate, rebuilt in 1984"}
+    - {until: "1991", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the Genjō Sanzō-in north of the main halls, with the octagonal Genjō-tō that holds a relic of Xuanzang, built in 1991"}
+    - {until: "2003-03-21", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the Great Lecture Hall, the largest building of the precinct, rebuilt on 21 March 2003"}
+    - {until: "2017", source: https://ja.wikipedia.org/wiki/薬師寺, note: "the refectory (Jikidō), rebuilt in 2017"}
   access: open
   dedicated_to: [Q854773]
   website: https://www.yakushiji.or.jp/
@@ -30,5 +41,5 @@ notes: |
   1976, the West Pagoda in 1981, the Chūmon in 1984, the Great Lecture Hall in 2003 and the refectory in 2017. The
   Genjō Sanzō-in precinct, north of it, dates from 1991 and holds Hirayama Ikuo's wall paintings of the Western
   Regions.
-  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own.
+  Shape: a precinct of many halls walked in the open, so an area. Its construction is the phases of its main
+  buildings as the Japanese page dates them.

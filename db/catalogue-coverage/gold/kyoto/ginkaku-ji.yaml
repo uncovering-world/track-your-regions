@@ -13,19 +13,30 @@ statements:
     - {value: southern-higashiyama-walk-kiyomizu-dera-to-yasaka-shrine-and-on-to-ginkaku-ji, role: member, ordinal: 3, source: judgement, note: "the last of the stops the survey line names the walk by"}
   use:
     - {value: temple, from: "1490", source: https://ja.wikipedia.org/wiki/慈照寺, note: "made a Zen temple, Jishō-in, after Yoshimasa's death in 1490, and renamed Jishō-ji the following year"}
-    - {value: retreat of the shogun Ashikaga Yoshimasa (Higashiyama-dono), from: "1482", until: "1490", source: https://ja.wikipedia.org/wiki/慈照寺}
+    - {value: retreat of the shogun Ashikaga Yoshimasa (Higashiyama-dono), from: "1483", until: "1490", source: https://ja.wikipedia.org/wiki/慈照寺, note: "Yoshimasa moved in when the Tsune-gosho was completed in Bunmei 15 (1483), the year after the villa was begun"}
+  construction:
+    - {from: "1482", until: "1483", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the villa Higashiyama-dono begun in Bunmei 14 (1482), its living hall (Tsune-gosho) completed in Bunmei 15 (1483); of its buildings only the two below stand"}
+    - {until: "1486", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Tōgu-dō, Yoshimasa's private chapel, a National Treasure, built in Bunmei 18 (1486)"}
+    - {until: "1489", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Kannon-den (Silver Pavilion), a National Treasure, whose pillars and ridge were raised in the 3rd month of Chōkyō 3 (1489); the page adds that the villa's building was finished only after Yoshimasa's death in 1490"}
+    - {until: "1624", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the abbot's hall (hōjō), the main hall, rebuilt in Kan'ei 1 (1624)"}
+    - {from: "1624", until: "1644", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the middle gate, rebuilt in the Kan'ei era (1624-1644), the bounds the page gives (unmodelled)"}
+    - {until: "1800", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the main gate (Sōmon), rebuilt in Kansei 12 (1800)"}
+    - {until: "1993-11", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the study hall (shoin), built in November 1993"}
   access: open
   dedicated_to: [Q9441]
   website: https://www.shokoku-ji.jp/ginkakuji/
   wikipedia_url: https://en.wikipedia.org/wiki/Ginkaku-ji
   picture: "Silver Pavilion (Ginkaku) 20260921.jpg"
-  stood: {from: "1486", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Tōgu-dō, Yoshimasa's private chapel, built in Bunmei 18, 1486, the first building of Higashiyama-dono the page dates; the villa was begun in 1482"}
+  stood: {from: "1483", source: https://ja.wikipedia.org/wiki/慈照寺, note: "the Tsune-gosho, completed in Bunmei 15 (1483), the first building of Higashiyama-dono the page dates; the villa was begun in 1482. The fire of 1550 burned all but the Silver Pavilion and the Tōgu-dō, so the period is not split"}
 kinds:
   places-of-worship: {type: temple}
   parks-and-gardens: {type: garden}
 sources:
   - https://ja.wikipedia.org/wiki/慈照寺
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "Ginkaku-ji's middle gate is dated only to the Kan'ei era (1624-1644)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A sub-temple of Shōkoku-ji outside its precinct (Rinzai, Shōkoku-ji school), the Ashikaga shogun Yoshimasa's
   retreat at the foot of the Higashiyama, begun in 1482. Its Kannon-den, the Silver Pavilion, had its pillars and
@@ -33,5 +44,5 @@ notes: |
   1624, after a renovation of 1615; the sand mounds Ginshadan and Kōgetsudai took their present form in the late
   Edo period. The Kannon-den was restored from February 2008 to March 2010. The Philosopher's Path ends at its
   approach.
-  Shape: a garden with its pavilion and halls, walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a garden with its pavilion and halls, walked in the open, so an area. Its construction is the
+  villa's making and the phases of its standing halls as the Japanese page dates them.

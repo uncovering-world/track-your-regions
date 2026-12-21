@@ -14,6 +14,11 @@ statements:
   use:
     - {value: temple, from: "1052", source: https://ja.wikipedia.org/wiki/平等院, note: "Fujiwara no Yorimichi turned his villa into a temple in Eishō 7, 1052"}
     - {value: villa (Uji-dono), from: "0998", until: "1052", source: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in, note: "built in 998 as the rural villa of Minamoto no Shigenobu, whose widow sold it to Fujiwara no Michinaga (the English page); the Japanese page makes it Michinaga's villa Uji-dono from Chōtoku 4, 998, on a site that had held Minamoto no Tōru's villa and the retired emperors' Uji-in"}
+  construction:
+    - {until: "1053-03-26", source: https://ja.wikipedia.org/wiki/平等院, note: "the Phoenix Hall, built as the Amida Hall and dedicated on the 4th day of the 3rd month of Tengi 1, which the page gives as 26 March 1053; the start of the work is not given"}
+    - {until: "1230~", source: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in, note: "the Kannon-dō, built on the site of the first main hall \"around 1230, during the Early Kamakura Period\"; the Japanese page says the early Kamakura period"}
+    - {until: "1640", source: https://ja.wikipedia.org/wiki/平等院, note: "the Rakan-dō, built in Kan'ei 17 (1640) by the tea master Hoshino Dōsai and his sons; it belongs to the sub-temple Jōdo-in"}
+    - {until: "2001-03-01", source: https://ja.wikipedia.org/wiki/平等院, note: "the Hōshōkan museum, by Kuriu Akira, opened on 1 March 2001 in place of the treasure house of 1965 (the English page)"}
   maker: {value: Kuriu Akira, role: architect, source: https://ja.wikipedia.org/wiki/平等院, note: "designed the Hōshōkan museum, opened on 1 March 2001"}
   access: open
   dedicated_to: [Q236242]
@@ -29,10 +34,11 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 notes: |
   The temple Fujiwara no Yorimichi made of his villa at Uji in 1052. Its Phoenix Hall, built as the Amida Hall in
-  1053, holds Jōchō's seated Amida, the only work securely his; it is the one building that survived the fire of
+  1053, holds Jōchō's seated Amida, the only work securely his; it is the only original building left after the fire of
   1336, set by Kusunoki Masashige's troops, which burned nearly all the rest. The Kannon-dō is of the early
   Kamakura period. The hall's roof and pillars were repaired from September 2012 to March 2014. The Hōshōkan
   museum, by Kuriu Akira, opened on 1 March 2001 and holds the original bell and phoenixes. Independent of any
   school, it is kept by two sub-temples in turn, the Tendai Saishō-in and the Jōdo-in.
-  Shape: a precinct of halls, a pond garden and a museum walked in the open, so an area; an area of many
-  structures has no construction of its own.
+  Shape: a precinct of halls, a pond garden and a museum walked in the open, so an area. Its construction is
+  the phases of its main buildings as the pages date them; the Yōrin-an study, moved from
+  Fushimi Castle, has no year and is left out.

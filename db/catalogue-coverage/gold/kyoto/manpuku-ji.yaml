@@ -8,6 +8,20 @@ statements:
   shape: area
   location: {lat: 34.91389, lon: 135.8075}
   placed_in: Japan > Kyoto Prefecture > Uji
+  construction:
+    - {until: "1661", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the west abbot's hall, built at the founding in Kanbun 1 (1661), one of the oldest buildings"}
+    - {until: "1662", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the Dharma hall (Hattō), a National Treasure, built in Kanbun 2 (1662)"}
+    - {until: "1663", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the meditation hall and the east abbot's hall, built in Kanbun 3 (1663); the Juzō, the hexagonal hall made for Ingen's tomb, and the Shōin-dō, first his hermitage, were built the same year, and the Shōin-dō was moved to its present place and enlarged in Genroku 7 (1694)"}
+    - {until: "1665", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the Tsūgen-mon, the gate of the founder's hall, built in Kanbun 5 (1665)"}
+    - {until: "1667", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the relic hall (Shari-den), given by the retired Emperor Go-Mizunoo, and the Hachiman shrine, built in Kanbun 7 (1667)"}
+    - {until: "1668", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the main hall (Daiyū Hōden) of teak and the Tennō-den, National Treasures, and the refectory and bell tower, built in Kanbun 8 (1668)"}
+    - {until: "1669", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the hall of the patriarchs (Soshi-dō) and the Garan-dō, a pair, built in Kanbun 9 (1669)"}
+    - {until: "1675", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the founder's hall (Kaisan-dō) and the Jikō-dō, built in Enpō 3 (1675)"}
+    - {until: "1678", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the Sanmon, built in Enpō 6 (1678)"}
+    - {until: "1679", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the drum tower, built in Enpō 7 (1679), the year about which the building of the temple was nearly complete"}
+    - {until: "1693", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the Sōmon, the outer gate in the Chinese style, of 1661 and rebuilt in Genroku 6 (1693)"}
+    - {until: "1701", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the Itoku-den, the hall of the Tokugawa shoguns' tablets, built in Genroku 14 (1701)"}
+    - {until: "1709", source: https://ja.wikipedia.org/wiki/萬福寺, note: "the Sekihi-tei, the pavilion over Ingen's memorial stone, built in Hōei 6 (1709)"}
   access: open
   website: http://www.obakusan.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Manpuku-ji
@@ -19,12 +33,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Manpuku-ji
   - https://ja.wikipedia.org/wiki/萬福寺
-  - http://www.obakusan.or.jp/
 notes: |
   The head temple of the Ōbaku school of Zen, in Uji, built in the style of a late-Ming Chinese monastery: its
   halls, statues by the Chinese sculptor Fan Daosheng, its rites and its sutra chanting are Chinese in form, and
   its vegetarian cuisine, fucha ryōri, is served at large shared dishes. Its Daiyūhōden of 1668, built of
   Siamese teak, and its Dharma hall of 1662 are National Treasures. Ingen is also credited with bringing the
   ingen bean and sencha tea culture to Japan.
-  Shape: a walled monastery of many halls joined by covered corridors and walked in the open, so an area; an area
-  of many structures has no construction of its own.
+  Shape: a walled monastery of many halls joined by covered corridors and walked in the open, so an area. Its
+  construction is the phases of its main buildings as the Japanese page dates them.

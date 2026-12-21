@@ -14,7 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Iwatayama_Monkey_Park
   picture: "Iwatayama Monkey Park, Kyoto 3-25 (26396971592).jpg"
   address: 61 Arashiyama Nakaoshita-chō, Nishikyō-ku, Kyoto
-  stood: {from: "1957-03", source: https://ja.wikipedia.org/wiki/嵐山モンキーパークいわたやま, note: "opened formally in March 1957 as the Iwatayama Shizen Yūenchi, after about a year of free opening from the spring of 1956"}
+  stood: {from: "1957-03-17", source: https://ja.wikipedia.org/wiki/嵐山モンキーパークいわたやま, note: "opened formally on 17 March 1957 as the Iwatayama Shizen Yūenchi, after about a year of free opening from the spring of 1956"}
 kinds:
   zoos-and-aquariums: {}
 sources:

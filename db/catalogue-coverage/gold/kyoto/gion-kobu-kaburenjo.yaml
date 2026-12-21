@@ -14,6 +14,7 @@ statements:
   access: open
   website: https://www.miyako-odori.jp/
   wikipedia_url: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場
+  picture: "都をどり4589.JPG"
   address: 570-2 Gion-machi Minamigawa, Higashiyama-ku, Kyoto
   stood: {from: "1913", source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場}
 kinds:
@@ -23,12 +24,12 @@ sources:
   - https://ja.wikipedia.org/wiki/ギオンコーナー
 unmodelled:
   - fact: "The Gion Kōbu Kaburenjo was founded for the Miyako Odori, first staged in 1872, and opened in 1873 in Seijū-in, a converted sub-temple of Kennin-ji, before it moved to its present theatre in 1913"
-    missing: "an institution's founding, apart from the construction of the building it is in"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   The theatre of the Gion Kōbu geisha district, built in the Japanese style for the Miyako Odori, the spring
   dances held there every year (the survey's miyako-odori), and for the geiko's other recitals; a Registered
-  Tangible Cultural Property since 2001. Its grounds also hold the Yasaka Kaikan of 1936, now a hotel, and since
+  Tangible Cultural Property since 2001. Its grounds also hold the Yasaka Kaikan, and since
   2023 its small theatre houses the Gion Corner show (gion-corner). It reopened in February 2023 after six years
   of seismic works.
-  No picture: Wikidata's photograph shows the Yasaka Kaikan and the gate to the grounds, not the theatre.
+  The picture is the Japanese page's, of the main building's entrance; Wikidata's shows the Yasaka Kaikan.
   No use is written: it was built as a theatre.

@@ -16,7 +16,7 @@ statements:
     - {value: Fuefuki Kaichirō, role: builder, source: https://ja.wikipedia.org/wiki/大河内山荘, note: "the sukiya carpenter who built the Daijōkaku to Ōkōchi's plan"}
   use:
     - {value: villa of the actor Ōkōchi Denjirō, from: "193X", until: "1962", source: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D}
-    - {value: garden open to the public, source: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D, note: "\"opened to the public after his death in 1962\", in a year the pages do not give"}
+    - {value: garden open to the public, from: "1962", source: https://ja.wikipedia.org/wiki/大河内山荘, note: "the page's year of opening (開園 1962年); the English page: \"opened to the public after his death in 1962\""}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D
   picture: "Okochi Sanso13n4410.jpg"
@@ -29,7 +29,7 @@ sources:
   - https://ja.wikipedia.org/wiki/大河内山荘
 unmodelled:
   - fact: "Ōkōchi Sansō's Jibutsudō is a Meiji-era building moved to the villa, by the English page"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The villa and stroll garden of the period-film actor Ōkōchi Denjirō, about 2 ha on the south-east face of Mount
   Ogura, borrowing Arashiyama, Mount Hiei in the distance and the Hozu gorge as scenery. Its Daijōkaku, Jibutsudō,

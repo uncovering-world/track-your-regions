@@ -8,6 +8,9 @@ statements:
   shape: point
   location: {lat: 34.61497, lon: 135.73958}
   placed_in: Japan > Nara Prefecture > Ikaruga
+  construction: {until: "1968", source: https://ja.wikipedia.org/wiki/中宮寺, note: "the main hall, a modern building in the Japanese manner built in 1968 at the wish of Princess Takamatsu, designed by Yoshida Isoya; the guest hall (表御殿) is of the late Edo period, which the page does not date further"}
+  maker: {value: Yoshida Isoya, role: architect, source: https://ja.wikipedia.org/wiki/中宮寺, note: "designed the main hall of 1968"}
+  closure: {until: "2021-04-05", source: https://ja.wikipedia.org/wiki/中宮寺, note: "closed while the main hall was repaired; visits began again on 5 April 2021, and the page gives no start"}
   access: open
   website: http://www.chuguji.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Chūgū-ji
@@ -19,16 +22,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Chūgū-ji
   - https://ja.wikipedia.org/wiki/中宮寺
-  - http://www.chuguji.jp/
 unmodelled:
   - fact: "Chūgū-ji was founded as a nunnery in the first half of the 7th century, by tradition by Prince Shōtoku for his mother, about 500 m east of its present ground, where its first golden hall and pagoda were excavated from 1963 (the Chūgū-ji ruins, a Historic Site)"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Chūgū-ji moved to its present ground at about the end of the 16th century, in a year no page gives"
     missing: "a date known only by its bounds: the start is written as the decade the estimate points to"
 notes: |
   A nunnery of the Shōtoku school beside the East Precinct (Tōin) of Hōryū-ji, which it has been at one with
   since its founding. It holds the seated bodhisattva in meditation (by tradition Nyoirin Kannon), its main image
-  and a National Treasure, shown in a modern main hall set in a pond, and the remnants of the Tenjukoku
+  and a National Treasure, shown in a modern main hall, and the remnants of the Tenjukoku
   Shūchō, the oldest Japanese embroidery, also a National Treasure, rediscovered by the nun Shinnyo in 1274
   (shown as a copy). Its main hall was repaired and reopened on 5 April 2021.
   Written beside Hōryū-ji (survey slug horyu-ji, block B1) with no relation: it is its own temple, not a part of

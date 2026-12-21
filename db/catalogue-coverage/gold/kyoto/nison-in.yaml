@@ -9,6 +9,10 @@ statements:
   location: {lat: 35.0212, lon: 135.668}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "the guide lists it among Arashiyama's temples, in the Sagano district north of the river"}
+  construction:
+    - {until: "1521", source: https://ja.wikipedia.org/wiki/二尊院, note: "the main hall and the Chinese gate (imperial messenger's gate), rebuilt in Eishō 18 (1521) with funds Sanjōnishi Sanetaka gathered"}
+    - {until: "1613?", source: https://ja.wikipedia.org/wiki/二尊院, note: "the outer gate, by tradition (伝わる) a gate of Fushimi Castle that Suminokura Ryōi obtained and gave in Keichō 18 (1613) (unmodelled)"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/二尊院, note: "the bell tower, rebuilt in the Keichō era (1596-1615), the bounds the page gives (unmodelled)"}
   access: open
   website: http://nisonin.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Nison-in
@@ -22,15 +26,18 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Nison-in
   - https://ja.wikipedia.org/wiki/二尊院
-  - http://nisonin.jp/
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
   - fact: "Nison-in burned entirely in the Ōnin War (1467-1477), in a year the pages do not give"
     missing: "a date known only by its bounds: the end of the first period is written as the century"
+  - fact: "Nison-in's outer gate is by tradition a gate of Fushimi Castle, moved to the temple in 1613"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Nison-in's bell tower is dated only to the Keichō era (1596-1615)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A Tendai temple at the foot of Mount Ogura, named for its two main images, Shaka and Amida (Important Cultural
   Properties), and approached by the "maple riding ground", a long straight path under maples. Hōnen preached
   here, and its hillside cemetery holds the graves of the Takatsukasa, Nijō, Sanjō and Sanjōnishi families and
   others of the court, which it served as one of the four temples of the palace's Buddhist rites.
-  Shape: a precinct of halls and a hillside cemetery walked in the open, so an area; an area of many structures
-  has no construction of its own.
+  Shape: a precinct of halls and a hillside cemetery walked in the open, so an area. Its construction is the
+  phases of its main hall, gates and bell tower as the Japanese page dates them.

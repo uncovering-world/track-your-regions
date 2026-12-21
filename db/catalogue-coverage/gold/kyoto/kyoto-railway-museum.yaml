@@ -10,32 +10,36 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: umekoji-park, source: https://ja.wikipedia.org/wiki/京都鉄道博物館, note: "the page: 梅小路公園内にある, it stands inside Umekōji Park"}
   construction:
-    - {until: "1914", source: https://ja.wikipedia.org/wiki/京都鉄道博物館, note: "the twenty-track roundhouse round its turntable, in reinforced concrete, an Important Cultural Property since 2004"}
+    - {until: "1914-11", source: https://ja.wikipedia.org/wiki/梅小路蒸気機関車館, note: "the twenty-track roundhouse round its turntable, in reinforced concrete, an Important Cultural Property since 2004"}
+    - {until: "1997-07-04", source: https://ja.wikipedia.org/wiki/梅小路蒸気機関車館, note: "the old station building of Nijō Station, moved here and set up again"}
     - {until: "2016-04", source: https://en.wikipedia.org/wiki/Kyoto_Railway_Museum, note: "the three-storey main hall, finished for the museum's opening on 29 April 2016"}
+  maker: {value: Watanabe Setsu, role: architect, source: https://ja.wikipedia.org/wiki/梅小路蒸気機関車館, note: "the roundhouse, designed as an architect of the Railway Agency (鉄道院)"}
   use:
     - {value: museum, from: "1972-10-10", source: https://en.wikipedia.org/wiki/Kyoto_Railway_Museum, note: "the Umekoji Steam Locomotive Museum until 2015, the Kyoto Railway Museum from 2016"}
     - {value: locomotive depot, from: "1914", source: https://ja.wikipedia.org/wiki/京都鉄道博物館, note: "the Umekoji engine shed; the roundhouse's tracks 1 to 7 are still the working maintenance shed of JR West's Umekōji depot (梅小路運転区) for the steam locomotives kept running"}
-  closure: {from: "2015-08", until: "2016-04-29", source: https://ja.wikipedia.org/wiki/京都鉄道博物館, note: "the Umekoji Steam Locomotive Museum closed on 30 August 2015 and reopened, enlarged, as the Kyoto Railway Museum"}
+  closure: {from: "2015-08-30", until: "2016-04-29", source: https://ja.wikipedia.org/wiki/京都鉄道博物館, note: "the Umekoji Steam Locomotive Museum closed on 30 August 2015 and reopened, enlarged, as the Kyoto Railway Museum"}
   access: open
   website: https://www.kyotorailwaymuseum.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Railway_Museum
   picture: "Kyoto Railway Museum, enkei.jpg"
   outline: {osm: way/290375264}
   address: Kankiji-chō, Shimogyō-ku, Kyoto
-  stood: {from: "1914", source: https://ja.wikipedia.org/wiki/京都鉄道博物館}
+  stood: {from: "1914-11", source: https://ja.wikipedia.org/wiki/梅小路蒸気機関車館, note: "the roundhouse, finished in November 1914"}
 kinds:
   science-and-nature-museums: {}
 sources:
   - https://en.wikipedia.org/wiki/Kyoto_Railway_Museum
   - https://ja.wikipedia.org/wiki/京都鉄道博物館
+  - https://ja.wikipedia.org/wiki/梅小路蒸気機関車館
 unmodelled:
-  - fact: "The Kyoto Railway Museum's exit building is the old station building of Nijō Station, used there until March 1996, then taken down and re-erected at the museum, first as its entrance"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+  - fact: "The Kyoto Railway Museum's exit building, closed for repairs from October 2026 to about January 2028, is the old station building of Nijō Station, used there until March 1996, then taken down and re-erected at the museum in 1997, first as its entrance"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   JR West's railway museum in Umekōji Park, opened on 29 April 2016 by enlarging the Umekoji Steam
   Locomotive Museum (opened 10 October 1972) and taking in part of the collection of the Modern Transportation
   Museum, closed in April 2014. A walk of some 3 ha in the open and under roofs: the Promenade of trains, the
   main hall, the 1914 roundhouse with its turntable, and the steam-hauled SL Steam ride; one entrance, and the exit
-  through the old Nijō Station building. Its outline is OpenStreetMap's area of the museum's ground, about 3.3 ha,
-  so it is an area.
+  through the old Nijō Station building, which has been closed for repairs since October 2026: until it reopens, about
+  January 2028, visitors leave by a temporary exit beside the entrance hall. Its outline is OpenStreetMap's area of
+  the museum's ground, about 3.3 ha, so it is an area.
   The address is the Japanese page's, which gives no lot number.

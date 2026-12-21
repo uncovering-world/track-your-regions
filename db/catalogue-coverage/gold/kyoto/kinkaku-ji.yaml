@@ -12,6 +12,10 @@ statements:
   use:
     - {value: temple, from: "1420", source: https://ja.wikipedia.org/wiki/鹿苑寺, note: "made a Zen temple under Yoshimitsu's will in Ōei 27, 1420, and named Rokuon-ji after his Buddhist name"}
     - {value: villa of the shogun Ashikaga Yoshimitsu (Kitayama-dono), from: "1397", until: "1420", source: https://ja.wikipedia.org/wiki/鹿苑寺, note: "Yoshimitsu acquired the Saionji estate in 1397 and built the Kitayama villa; he died in 1408"}
+  construction:
+    - {until: "1678", source: https://ja.wikipedia.org/wiki/鹿苑寺, note: "the abbot's hall (hōjō), the main hall, rebuilt in Enpō 6 (1678) with Emperor Go-Mizunoo's gift"}
+    - {until: "1874", source: https://ja.wikipedia.org/wiki/鹿苑寺, note: "the Sekka-tei tea house, burned early in the Meiji era and rebuilt in 1874"}
+    - {from: "1952-03-22", until: "1955-10-10", source: https://ja.wikipedia.org/wiki/鹿苑寺, note: "the Golden Pavilion (Shariden), rebuilt from 22 March 1952 to the plans of the repair of 1904-1906 after the arson of 2 July 1950, and dedicated on 10 October 1955"}
   access: open
   dedicated_to: [Q193849]
   website: https://www.shokoku-ji.jp/kinkakuji/
@@ -30,5 +34,6 @@ notes: |
   1987. The Hōjō dates from 1678 and the Yūka-tei tea house from 1874. The fire of 1950 destroyed the pavilion
   and not the temple, whose garden and halls stood, so the period of standing is not split. Its principal image is
   a Shō Kannon, the basic form of Avalokiteśvara (Q193849).
-  Shape: a pond garden with its pavilion and halls, walked in the open, so an area; an area of many structures
-  has no construction of its own.
+  Shape: a pond garden with its pavilion and halls, walked in the open, so an area. Its construction is the
+  phases of what stands as the Japanese page dates them; the Fudō-dō, its oldest building, and the kitchen,
+  dated only to the Tenshō era and to 1492-1504, are not designated buildings and are left out.

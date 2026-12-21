@@ -12,6 +12,14 @@ statements:
     - {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the second component in the article's list"}
     - {value: day-trip-to-nara, role: member, ordinal: 1, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the first stop of the full-day walk: the Central and Eastern Golden Halls and the National Treasure Museum"}
   within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\"; the temple's former precinct was made part of the park in 1880 (the Japanese page)"}
+  construction:
+    - {until: "1210", source: https://ja.wikipedia.org/wiki/興福寺, note: "the Northern Octagonal Hall, rebuilt in Jōgen 4 (1210), the oldest building of the temple standing"}
+    - {until: "1415", source: https://ja.wikipedia.org/wiki/興福寺, note: "the Eastern Golden Hall, a National Treasure, rebuilt in Ōei 22 (1415), its fifth"}
+    - {until: "1426", source: https://ja.wikipedia.org/wiki/興福寺, note: "the bath house (Ōyuya), rebuilt in Ōei 33 (1426)"}
+    - {from: "1741", until: "1789", source: https://ja.wikipedia.org/wiki/興福寺, note: "the Southern Octagonal Hall, its pillars raised in the 4th month of Kanpō 1 (1741) and rebuilt by Kansei 1 (1789), its fourth"}
+    - {until: "1974-11-23", source: https://ja.wikipedia.org/wiki/興福寺, note: "the temporary lecture hall, built in Keichō 5 (1600) by Mashita Nagamori as the Kondō of Yakushi-ji, set up here on 23 November 1974 as the temporary golden hall (unmodelled)"}
+    - {from: "2010-10", until: "2018-10", source: https://ja.wikipedia.org/wiki/興福寺, note: "the Central Golden Hall, its ninth, its rebuilding begun with the raising of the pillars in October 2010 and dedicated in October 2018 (7-11); the temporary hall of 1819 on its site was taken down in 2000"}
+  not_in_worship: {from: "1872", until: "1881-02-09", source: https://ja.wikipedia.org/wiki/興福寺, note: "its monks gone in the separation of Shinto and Buddhism, the temple was declared abandoned (廃寺) in the 9th month of Meiji 5 (1872), by the Nara city history the page cites, and its re-establishment was allowed on 9 February 1881"}
   access: {value: open, source: https://www.japan-guide.com/e/e4101.html, note: "the grounds are free and open 24 hours; the Central and Eastern Golden Halls and the National Treasure Museum are ticketed"}
   dedicated_to: [Q9441]
   website: https://www.kohfukuji.com/
@@ -24,6 +32,9 @@ sources:
   - https://ja.wikipedia.org/wiki/興福寺
   - https://www.japan-guide.com/e/e4101.html
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+unmodelled:
+  - fact: "Kōfuku-ji's temporary lecture hall was the Kondō of Yakushi-ji, built in 1600 and moved here in 1974"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Hossō school, the Fujiwara clan's temple. Taira no Shigehira's attack of 1180 burned most
   of its main buildings, and a fire in 1717 the Central Golden Hall, several halls and the South Gate; neither
@@ -32,5 +43,6 @@ notes: |
   Central Golden Hall, the ninth, was dedicated in October 2018. After the separation of Shinto and Buddhism its
   lands were confiscated (1870), and its former precinct became part of Nara Park in 1880. The five-storied pagoda
   and the National Treasure Museum have files of their own, as features.
-  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own.
+  Shape: a precinct of many halls walked in the open, so an area. Its construction is the phases of its main
+  halls as the Japanese page dates them; the five-storied pagoda's are in its own file, and the three-storied
+  pagoda, a National Treasure rebuilt early in the Kamakura period in a year not known, is left out.

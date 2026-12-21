@@ -9,11 +9,14 @@ statements:
   location: {lat: 35.012806, lon: 135.677722}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: arashiyama, source: https://ja.wikipedia.org/wiki/渡月橋, note: "the page: 史跡・名勝としての嵐山を象徴する建造物, the structure that stands for Arashiyama; it joins the Katsura River's left bank to the Nakanoshima park in Ukyō-ku"}
-  construction: {until: "1934", source: https://ja.wikipedia.org/wiki/渡月橋, note: "the present steel-framed reinforced-concrete girder bridge, finished in Shōwa 9 after the wooden bridge of 1909 rotted and part of it was carried away by the flood of 2 July 1932; 155 m long, with wooden railings that keep the old bridge's look"}
+  construction: {until: "1934-06-15", source: https://ja.wikipedia.org/wiki/渡月橋, note: "the present steel-framed reinforced-concrete girder bridge, finished on 15 June of Shōwa 9 after the wooden bridge of 1909 rotted and part of it was carried away by the flood of 2 July 1932; 155 m long, with wooden railings that keep the old bridge's look"}
+  maker: {value: Yokogawa Bridge Works, role: builder, source: https://ja.wikipedia.org/wiki/渡月橋, note: "maker of the bridge's girders (橋桁製作者：横河橋梁製作所)"}
   access: open
   wikipedia_url: https://ja.wikipedia.org/wiki/渡月橋
   picture: "Togetsukyo in Kyoto Arashiyama.jpg"
-  stood: {from: "1606?", source: https://ja.wikipedia.org/wiki/渡月橋, note: "the merchant Suminokura Ryōi is said (とされる) to have rebuilt the bridge on its present site in Keichō 11, 1606, when he cut the Hozu River's channel"}
+  stood:
+    - {from: "1606?", until: "1864", reason: destroyed, source: https://ja.wikipedia.org/wiki/渡月橋, note: "the merchant Suminokura Ryōi is said (とされる) to have rebuilt the bridge on its present site in Keichō 11, 1606, when he cut the Hozu River's channel; it burned with Hōrin-ji in the Kinmon incident (禁門の変で法輪寺とともに焼け), of 1864"}
+    - {from: "1868~", source: https://ja.wikipedia.org/wiki/渡月橋, note: "a makeshift bridge put up about the first year of Meiji (明治初年頃), replaced by a wooden one about 1887, by that of 1909 and by the present one"}
 kinds:
   bridges-and-engineering: {type: bridge}
 sources:
@@ -21,14 +24,16 @@ sources:
   - https://en.wikipedia.org/wiki/Arashiyama
 unmodelled:
   - fact: "Togetsukyō Bridge is said to have been first built by the monk Dōshō in 836, about 100 m upstream of its present site, as the Hōrin-ji bridge, before Suminokura Ryōi moved it to the present site in 1606"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   The 155 m bridge over the Katsura River (here the Ōi) at Arashiyama, part of Kyoto prefectural road 29. By
   tradition the monk Dōshō, who revived Hōrin-ji, first built a bridge here in 836 (承和3年), some 100 m upstream;
   it was called Hōrin-ji bridge, and Musō Soseki named it Togetsu-kyō in 1346 among Tenryū-ji's ten views. It was
   burned in the Ōnin War, moved to its present site about 1606, burned again with Hōrin-ji in the Kinmon incident of
-  1864 and replaced by a makeshift bridge early in Meiji; later wooden bridges were washed away, and the present one
-  was finished in 1934 and restored over six years from 1995. The pages give no date for the rebuildings after the
-  fires, so its period of standing is not split. The English article named by Wikidata, Togetsukyo Bridge, is a
-  redirect to a section of Arashiyama, so the Japanese article is written. Shape: a 155 m bridge, so a point; its
-  line, when the city's outline pass reads it, is a drawing.
+  1864 and replaced by a makeshift bridge about 1868; the sturdier wooden bridge of about 1887 was washed away five
+  years later, that of 1909 rotted and lost a part to the flood of 1932, and the present one was finished in 1934 and
+  restored over six years from 1995. Its period of standing is split at the fire of 1864, which the page dates by the
+  incident; the flood after 1887 is dated only by a count of years from an approximate one, so it is not split there.
+  The English article named by Wikidata, Togetsukyo Bridge, is a redirect to a section of Arashiyama, so the Japanese
+  article is written. Shape: a 155 m bridge, so a point; its line, when the city's outline pass reads it, is a
+  drawing.

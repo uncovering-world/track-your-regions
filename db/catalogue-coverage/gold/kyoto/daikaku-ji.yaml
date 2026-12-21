@@ -12,6 +12,11 @@ statements:
   use:
     - {value: detached palace of Emperor Saga (Saga-in), from: "0814", until: "0876", source: https://en.wikipedia.org/wiki/Daikaku-ji}
     - {value: temple, from: "0876", source: https://en.wikipedia.org/wiki/Daikaku-ji, note: "Princess Masako turned the complex into a temple in 876 (伝 on the Japanese page)"}
+  construction:
+    - {from: "1781", until: "1789", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Godai-dō, the main hall, built in the Tenmei era (1781-1789), the bounds the page gives (unmodelled); moved to its present place east of the precinct in 1925"}
+    - {from: "1848", until: "1854", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Chokushi-mon (Karamon), rebuilt in the Kaei era (1848-1854), the bounds the page gives (unmodelled)"}
+    - {until: "1925", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Shingyō-den, rebuilt in reinforced concrete in 1925 after the Yumedono of Hōryū-ji, and before it the Miei-dō, the banquet hall of Emperor Taishō's enthronement, given and moved here in 1925 for the 600th anniversary of Go-Uda's death (unmodelled)"}
+    - {until: "1967", source: https://ja.wikipedia.org/wiki/大覚寺, note: "the Shingyō Hōtō, a tahōtō by the Ōsawa Pond, built in 1967"}
   access: open
   website: https://www.daikakuji.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Daikaku-ji
@@ -23,8 +28,12 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Daikaku-ji
   - https://ja.wikipedia.org/wiki/大覚寺
-  - https://www.daikakuji.or.jp/
   - https://www.japan-guide.com/e/e3912.html
+unmodelled:
+  - fact: "Daikaku-ji's Godai-dō is dated only to the Tenmei era (1781-1789) and its Chokushi-mon to the Kaei era (1848-1854)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "Daikaku-ji's Miei-dō was the banquet hall of Emperor Taishō's enthronement, moved to the temple in 1925, and its Shinden is held to be the court lady's palace of Tōfukumon-in, given by Emperor Go-Mizunoo"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Daikaku-ji branch of Shingon, once the Saga Gosho, where retired emperors held court.
   Most of its halls burned in 1336, in the Ōnin War (1468) and again in 1536, and it was restored from 1589
@@ -33,5 +42,6 @@ notes: |
   The survey's alias "Osawa Pond" names the pond east of the halls (a national Place of Scenic Beauty), a part
   with no file here, and is not written as the temple's name. The temple area and the pond area are ticketed
   apart (the guide).
-  Shape: a precinct of halls joined by corridors and its great pond, walked in the open, so an area; an area of
-  many structures has no construction of its own.
+  Shape: a precinct of halls joined by corridors and its great pond, walked in the open, so an area. Its
+  construction is the phases of its main buildings as the Japanese page dates them; the Shinden and the
+  Shōshinden, moved or of the Momoyama period with no year, are left out.

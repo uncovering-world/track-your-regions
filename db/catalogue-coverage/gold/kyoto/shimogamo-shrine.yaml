@@ -9,6 +9,9 @@ statements:
   location: {lat: 35.03907, lon: 135.77301}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the second component in the article's list"}
+  construction:
+    - {until: "1629", source: https://en.wikipedia.org/wiki/Shimogamo_Shrine, note: "\"The majority of the shrine was reconstructed in once again 1629\", in its Heian form; the Japanese page dates its buildings no further"}
+    - {until: "1863", source: https://en.wikipedia.org/wiki/Shimogamo_Shrine, note: "the two main sanctuaries (East and West Honden), National Treasures, rebuilt \"once finally in 1863\"; since then the rebuilding every 21 years only repairs them"}
   access: open
   dedicated_to: [Q11634939, Q3082751]
   website: https://www.shimogamo-jinja.or.jp/
@@ -27,5 +30,5 @@ notes: |
   page) that the survey names as an alias and that has no file of its own. The shrine was rebuilt every 21 years
   from 1036 to 1322; the two main halls were last rebuilt in 1863, and much of the precinct in 1629 (the English
   page). The Muroto typhoon of 1934 brought down the haiden.
-  Shape: a precinct of many halls and its forest walked in the open, so an area; an area of many structures has
-  no construction of its own.
+  Shape: a precinct of many halls and its forest walked in the open, so an area. Its construction is the two
+  phases of what stands as the English page dates them.

@@ -8,6 +8,9 @@ statements:
   shape: area
   location: {value: {lat: 35.02535, lon: 135.784633}, source: https://www.wikidata.org/wiki/Q713177}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1601?", source: https://ja.wikipedia.org/wiki/吉田神社, note: "the main hall of the Saijōsho Daigengū, octagonal with a hexagonal rear room, rebuilt by estimate (推定) in Keichō 6 (1601); the Daigengū was first built on 24 November 1484 (Bunmei 16, a day of the old calendar)"}
+    - {until: "1648", source: https://ja.wikipedia.org/wiki/吉田神社, note: "the main hall of the Wakamiya shrine, rebuilt here in Keian 1 (1648)"}
   access: {value: open, source: https://www.yoshidajinja.com/, note: "no admission fee (拝観料 無)"}
   website: https://www.yoshidajinja.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Yoshida_Shrine
@@ -28,5 +31,5 @@ notes: |
   Cultural Property. Its Setsubun festival of 2-4 February is a survey line of its own (setsubun-at-yoshida-shrine).
   Not on the survey: written as the venue of the Setsubun festival.
   Shape: a hillside precinct of the main shrine, the Daigengū and many lesser shrines, walked in the open, so an
-  area; an area of many structures has no construction of its own. Its main halls are Kyoto Prefecture tangible
+  area. Its construction is the halls the Japanese page dates; it gives no year for the main shrine's halls. Its main halls are Kyoto Prefecture tangible
   cultural properties.

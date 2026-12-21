@@ -22,7 +22,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Daisen-in
   - https://ja.wikipedia.org/wiki/大仙院
-  - https://daisen-in.net/
 unmodelled:
   - fact: "Daisen-in's dry garden is held to be the work of its founder Kogaku Sōkō by the Japanese page, and its garden and screen paintings are attributed to Sōami by the English page"
     missing: a maker held as an attribution, apart from a maker known for certain

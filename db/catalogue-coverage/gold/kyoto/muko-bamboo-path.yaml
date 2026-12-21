@@ -10,6 +10,7 @@ statements:
     - {value: Japan > Kyoto Prefecture > Kyoto, source: https://www.japan-guide.com/e/e3957.html, note: "on the southwestern outskirts of Kyoto; the Rakusai Bamboo Park halfway along is Kyoto city's"}
   length_km: {value: 1.5, source: https://www.japan-guide.com/e/e3957.html, note: "about one and a half kilometres"}
   access: {value: open, source: https://www.japan-guide.com/e/e3957.html, note: "the path is always open and free"}
+  stood: true
 kinds:
   hiking-trails-and-walks: {}
 sources:
@@ -21,4 +22,4 @@ notes: |
   halfway lies the Rakusai Bamboo Park, with a small museum of bamboo and many varieties of the plant, which closes
   on Wednesdays and from 29 December to 3 January. The northern start is a 20 minute walk from Rakusaiguchi station
   on the Hankyu Kyoto line. No Wikidata item and no Wikipedia page was found; japan-guide is the only page read,
-  and no date of its laying out is known.
+  and no date of its laying out is known, so the path stands without a date.

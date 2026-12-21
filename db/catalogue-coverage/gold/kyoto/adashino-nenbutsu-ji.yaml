@@ -9,6 +9,9 @@ statements:
   location: {lat: 35.02681, lon: 135.66452}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "the guide lists it among Arashiyama's temples, in the district north of the river also known as Sagano"}
+  construction:
+    - {until: "1712", source: https://ja.wikipedia.org/wiki/化野念仏寺, note: "the main hall, rebuilt by Jakudō in Shōtoku 2 (1712); the start of the work is not given"}
+    - {until: "1969", source: https://ja.wikipedia.org/wiki/化野念仏寺, note: "the stupa (仏舎利塔), modelled on the Great Stupa of Sanchi, built in 1969"}
   access: open
   website: http://www.nenbutsuji.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Adashino_Nenbutsu-ji
@@ -19,11 +22,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Adashino_Nenbutsu-ji
   - https://ja.wikipedia.org/wiki/化野念仏寺
-  - http://www.nenbutsuji.jp/
 notes: |
   A Jōdo temple at the top of the Saga-Toriimoto street, on the old burial ground of Adashino. About 8,000 stone
   Buddhas and stupas of the Heian to Edo periods, dug up in the late 1890s and 1900s, stand in rows in its
   precinct; the Sentō Kuyō, the lighting of candles among them at the end of August, is a survey line of its own.
   The main hall was rebuilt in 1712 by Jakudō.
-  No construction is written: the precinct holds the hall of 1712 and the field of stone Buddhas of many periods.
+  Its construction is the phases of what stands: the main hall of 1712 and the stupa of 1969; the stone Buddhas
+  of many periods are no building.
   Shape: a small hillside precinct, so a point; its outline, when the city's pass reads one, decides (ADR-0239).

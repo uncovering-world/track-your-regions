@@ -9,13 +9,13 @@ statements:
   location: {lat: 34.68353, lon: 135.83255}
   placed_in: Japan > Nara Prefecture > Nara
   part_of: {value: kofuku-ji, role: feature, source: https://ja.wikipedia.org/wiki/興福寺, note: "the temple's museum, built in its precinct on the site of the former refectory"}
-  construction: {until: "1959", source: https://ja.wikipedia.org/wiki/興福寺, note: "built in Shōwa 34, 1959"}
-  closure: {from: "2017", until: "2018", source: https://ja.wikipedia.org/wiki/興福寺, note: "closed for seismic work in 2017 and reopened in 2018"}
+  construction: {until: "1959-02", source: https://ja.wikipedia.org/wiki/興福寺, note: "built in February of Shōwa 34, 1959"}
+  closure: {from: "2017-01", until: "2017-12", source: https://ja.wikipedia.org/wiki/興福寺, note: "closed for seismic work for the year from January to December 2017, and reopened in January 2018"}
   use: {value: museum, from: "1959", source: https://ja.wikipedia.org/wiki/興福寺}
   access: {value: open, source: https://www.japan-guide.com/e/e4101.html, note: "900 yen on its own, or on the 1600 yen ticket for the three paid buildings; 9:00 to 17:00"}
   website: https://www.kohfukuji.com/english/e008/
   picture: "Kofukuji kokuhokan.jpg"
-  stood: {from: "1959", source: https://ja.wikipedia.org/wiki/興福寺}
+  stood: {from: "1959-02", source: https://ja.wikipedia.org/wiki/興福寺}
 kinds:
   art-museums: {}
 sources:

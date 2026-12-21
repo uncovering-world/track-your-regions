@@ -18,6 +18,8 @@ statements:
   wikipedia_url: https://ja.wikipedia.org/wiki/ギオンコーナー
   picture: "雅樂“蘭陵王” Gagaku \" Prince of Lan Ling\" - panoramio.jpg"
   address: 570-2 Gion-machi Minamigawa, Higashiyama-ku, Kyoto
+  use: {value: theatre of traditional arts for visitors, from: "1962", source: https://ja.wikipedia.org/wiki/ギオンコーナー, note: "1962年、夜の観光施設として弥栄会館内に開設, opened in 1962 as a night attraction in the Yasaka Kaikan of 1936; since March 2023 in the Kaburenjo's small theatre"}
+  stood: true
 kinds:
   entertainment-venues: {}
 sources:
@@ -32,5 +34,6 @@ notes: |
   April 2003 by the Ōkini Foundation. Closed from 2020, it reopened in March 2023 in the small theatre of the
   Gion Kōbu Kaburenjo, where photography is no longer allowed. The Yasaka Kaikan reopened in March 2026 as the
   Imperial Hotel Kyoto.
-  The place is the show's theatre, so its point moved: one point for each theatre, timed. No use is written: it
-  was made as a venue. The picture is a gagaku performance from Wikidata's item, of the show before the move.
+  The place is the show's theatre, so its point moved: one point for each theatre, timed. It was made in
+  an older building, so its opening is its use. It stands as the building it is in does: the Yasaka Kaikan of
+  1936 until 2020, the Kaburenjo of 1913 since March 2023; no one period holds both, so it stands without a date. The picture is a gagaku performance from Wikidata's item, of the show before the move.

@@ -12,6 +12,23 @@ statements:
     - {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the third component in the article's list"}
     - {value: day-trip-to-nara, role: member, ordinal: 5, source: https://www.japan-guide.com/e/e4119_nara_full.html, note: "the fifth and last stop of the full-day walk, before the bus back to the station"}
   within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "the grounds of Tōdai-ji, Kōfuku-ji, Kasuga Grand Shrine and the Nara National Museum are \"either on the edge or surrounded by Nara Park\""}
+  construction:
+    - {from: "1382", until: "1385", source: https://ja.wikipedia.org/wiki/春日大社, note: "the South Gate and the treasury, rebuilt from Eitoku 2 (1382) to Shitoku 2 (1385); so were the Keiga-mon, Shōjō-mon and Naishi-mon gates"}
+    - {from: "1385", until: "1388", source: https://ja.wikipedia.org/wiki/春日大社, note: "the Utsushi-dono (Naishi-den), which houses the gods while the sanctuaries are renewed, rebuilt from Shitoku 2 (1385) to Kakei 2 (1388)"}
+    - {until: "1388", source: https://ja.wikipedia.org/wiki/春日大社, note: "the kitchen hall (Hettsui-dono), rebuilt in Kakei 2 (1388)"}
+    - {until: "1413", source: https://ja.wikipedia.org/wiki/春日大社, note: "the Chakutō-den, rebuilt in Ōei 20 (1413)"}
+    - {until: "1605", source: https://ja.wikipedia.org/wiki/春日大社, note: "the kagura hall of the Wakamiya, rebuilt in Keichō 10 (1605)"}
+    - {until: "1613", source: https://ja.wikipedia.org/wiki/春日大社, note: "the Chūmon (a two-storied gate) and the west, east and north corridors round the sanctuary, rebuilt in Keichō 18 (1613); the Chūmon's cusped gable was added in the Meiji era"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/春日大社, note: "the east, south and west outer corridors, rebuilt in the Keichō era (1596-1615), the bounds the page gives (unmodelled)"}
+    - {until: "1632", source: https://ja.wikipedia.org/wiki/春日大社, note: "the log storehouse (Itagura), the sake hall (Sakadono) and the carriage house (Kurumayadori), of Kan'ei 9 (1632)"}
+    - {from: "1632", until: "1633", source: https://ja.wikipedia.org/wiki/春日大社, note: "the water hall (Chōzuya) of the Wakamiya, rebuilt from Kan'ei 9 (1632) to Kan'ei 10 (1633)"}
+    - {until: "1634", source: https://ja.wikipedia.org/wiki/春日大社, note: "the first torii, 7.75 m high, rebuilt in Kan'ei 11, which is 1634; the page prints 1638 beside it"}
+    - {from: "1650", until: "1652", source: https://ja.wikipedia.org/wiki/春日大社, note: "the offering hall and dance hall (Heiden and Maidono) and the Naorai-den, rebuilt from Keian 3 (1650) to Keian 5 (1652)"}
+    - {from: "1707", until: "1709", source: https://ja.wikipedia.org/wiki/春日大社, note: "the Nejirō, the twisted corridor, rebuilt from Hōei 4 (1707) to Hōei 6 (1709)"}
+    - {until: "1863", source: https://ja.wikipedia.org/wiki/春日大社, note: "the four main sanctuaries, National Treasures, rebuilt in Bunkyū 3 (1863); they are rebuilt or repaired in place about every twenty years, most lately in 2015-2016, which no page counts as a new building; the main hall and worship building of the Wakamiya were rebuilt the same year"}
+    - {until: "1926-11-14", source: https://ja.wikipedia.org/wiki/春日大社, note: "the Kihinkan, built as the shrine office on 14 November 1926"}
+    - {until: "1973-05-19", source: https://ja.wikipedia.org/wiki/春日大社, note: "the treasure hall designed by Taniguchi Yoshirō, opened on 19 May 1973 and renewed as the Kokuhōden on 1 October 2016"}
+  maker: {value: Taniguchi Yoshirō, role: architect, source: https://ja.wikipedia.org/wiki/春日大社, note: "designed the treasure hall of 1973, the Kokuhōden since 2016"}
   access: open
   dedicated_to: [Q1502690, Q1107286, Q2564508]
   website: https://www.kasugataisha.or.jp/
@@ -23,6 +40,9 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/春日大社
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+unmodelled:
+  - fact: "Kasuga Taisha's east, south and west outer corridors are dated only to the Keichō era (1596-1615)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Fujiwara clan's shrine, at the foot of Mount Mikasa, its sacred mountain, with the Kasugayama Primeval Forest,
   its sacred precinct, to the east (a component of its own). Its four main halls, of Takemikazuchi, Futsunushi,
@@ -31,5 +51,5 @@ notes: |
   from 1613. About 2,000 stone and 1,000 hanging lanterns line it, lit at the Mantōrō festivals (a survey line of
   their own). Himegami has no Wikidata item found, so the dedications name the three that have. The Kokuhōden
   museum reopened in its present form on 1 October 2016.
-  Shape: a precinct of halls and lantern-lined approaches walked in the open, so an area; an area of many
-  structures has no construction of its own.
+  Shape: a precinct of halls and lantern-lined approaches walked in the open, so an area. Its construction is
+  the phases of its main buildings as the Japanese page dates them.

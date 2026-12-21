@@ -10,7 +10,7 @@ statements:
     - {value: Japan > Kyoto Prefecture > Kyoto, source: https://www.japan-guide.com/e/e3966.html, note: "they land in Arashiyama, a few hundred metres upstream of the Togetsukyō bridge"}
   length_km: {value: 16, source: https://ja.wikipedia.org/wiki/保津峡, note: "about 16 km, taken in about two hours"}
   closure: {from: "2023-03-28", until: "2023-07-17", source: https://ja.wikipedia.org/wiki/保津峡, note: "a boat capsized in the Takaiwa rapids on 28 March 2023 and two boatmen died; the boats ran again on 17 July 2023, after an inspection by the transport ministry"}
-  season: {value: "closed:12-29/01-04", source: https://www.japan-guide.com/e/e3966.html, note: "the boats run all year, heated in winter, save 29 December to 4 January, a few maintenance days, and days of bad weather or of water too high or too low"}
+  season_rule: {value: "The boats run all year, heated in winter, save 29 December to 4 January, a few maintenance days, and days of bad weather or of water too high or too low", source: https://www.japan-guide.com/e/e3966.html}
   access: restricted
   website: https://www.hozugawakudari.jp/
 kinds:

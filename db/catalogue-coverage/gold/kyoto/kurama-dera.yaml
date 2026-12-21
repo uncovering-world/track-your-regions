@@ -10,6 +10,11 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: kurama-to-kibune-hike, role: member, ordinal: 1, source: https://www.japan-guide.com/e/e3933.html, note: "behind the main hall the trail goes on through the forest to Kibune, the first stop in the survey line's direction"}
   within: {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "its address is Kurama Honmachi 1074, on Mount Kurama above the village"}
+  construction:
+    - {until: "1911", source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "the Niōmon, burned in 1891 and rebuilt in 1911; one leaf of its doors is held to be of the Juei era (1182-1184)"}
+    - {until: "1960", source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "the Tahōtō, burned late in the Edo period and rebuilt at a new place in 1960, after the cable car opened"}
+    - {until: "1969", source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "the Tenbōrin-dō, a concrete hall on a stage, rebuilt in 1969"}
+    - {until: "1971", source: https://ja.wikipedia.org/wiki/鞍馬寺, note: "the main hall (Honden Kondō), rebuilt in 1971 after the fire of 1945"}
   access: open
   website: https://www.kuramadera.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Kurama-dera
@@ -21,7 +26,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Kurama-dera
   - https://ja.wikipedia.org/wiki/鞍馬寺
-  - https://www.kuramadera.or.jp/
 notes: |
   A temple on Mount Kurama, where by legend the young Minamoto no Yoshitsune trained with the tengu. Once Tendai and
   a dependency of Shōren-in, it has been the head temple of its own teaching, Kurama Kōkyō, since 1949. It burned
@@ -30,5 +34,5 @@ notes: |
   from the Niōmon up the mountain to the main hall and over to the Ōku-no-in and down to Kibune; the Yuki Shrine,
   its guardian shrine since 940 and the seat of the Kurama Fire Festival, stands on the approach. The temple runs
   its own cable car.
-  Shape: a mountain precinct of halls along its paths, walked in the open, so an area; an area of many structures
-  has no construction of its own.
+  Shape: a mountain precinct of halls along its paths, walked in the open, so an area. Its construction is the
+  phases of its main buildings as the Japanese page dates them.

@@ -9,22 +9,24 @@ statements:
   location: {lat: 34.98789, lon: 135.77171}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
-    - {until: "1165-01", source: https://ja.wikipedia.org/wiki/三十三間堂, note: "Taira no Kiyomori built the hall for the retired Emperor Go-Shirakawa in his Hōjūji-dono palace; it was given to him on the 17th day of the 12th month of Chōkan 2, which the page gives as 30 January 1165"}
+    - {until: "1165", source: https://ja.wikipedia.org/wiki/三十三間堂, note: "Taira no Kiyomori built the hall for the retired Emperor Go-Shirakawa in his Hōjūji-dono palace; it was given to him on the 17th day of the 12th month of Chōkan 2, which the page gives as 30 January 1165; a day of the old calendar, so only the year is written"}
     - {until: "1266", source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the hall alone was rebuilt by the retired Emperor Go-Saga in Bun'ei 3 (1266); the start of the work is not given"}
+    - {until: "1600", source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the Nandaimon, built by Toyotomi Hideyori in Keichō 5 (1600); it stands outside the south-east corner of the present grounds"}
+    - {until: "1961", source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the Tōdaimon and the corridor beside it, built in 1961"}
+    - {until: "1988", source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the bell tower, rebuilt in 1988"}
   access: open
   website: https://www.sanjusangendo.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Sanjūsangen-dō
   picture: "Sanjusangendo temple01s1408.jpg"
   address: 657 Sanjūsangendō-mawari-chō, Higashiyama-ku, Kyoto
   stood:
-    - {from: "1165-01", until: "1249", reason: destroyed, source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the first hall, with its five-storied pagoda and other buildings, burned in the great fire of Kenchō 1 (1249); 124 of its statues were saved"}
+    - {from: "1165", until: "1249", reason: destroyed, source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the first hall, with its five-storied pagoda and other buildings, burned in the great fire of Kenchō 1 (1249); 124 of its statues were saved"}
     - {from: "1266", source: https://ja.wikipedia.org/wiki/三十三間堂}
 kinds:
   places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Sanjūsangen-dō
   - https://ja.wikipedia.org/wiki/三十三間堂
-  - https://www.sanjusangendo.jp/
 notes: |
   The main hall of the Rengeō-in, a Tendai hall that is a detached precinct of the temple Myōhō-in, which owns and
   runs it; it is visited on a ticket of its own, so Myōhō-in, which has no survey line, is not written as its

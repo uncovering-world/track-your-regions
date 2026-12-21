@@ -10,6 +10,7 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
     - {from: "1892-06", until: "1895-10", source: https://ja.wikipedia.org/wiki/京都国立博物館, note: "the main hall, today's Meiji Kotokan, and the main gate, designed by Katayama Tōkuma; planned with three storeys and built with one after the Nōbi earthquake of 1891"}
+    - {until: "1930", source: https://ja.wikipedia.org/wiki/京都国立博物館, note: "the Technical Archives Hall, built as the store of the museum's collection, a Registered Tangible Cultural Property"}
     - {until: "1965", source: https://ja.wikipedia.org/wiki/京都国立博物館, note: "the New Hall (Collections Hall) by Morita Keiichi, opened the next year; the English page dates it 1966. It was demolished for the Heisei Chishinkan"}
     - {until: "2001", source: https://ja.wikipedia.org/wiki/京都国立博物館, note: "the South Gate, by Yoshio Taniguchi, built for the museum's centenary project; the museum shop in it, also his, opened in 2009"}
     - {from: "2009-01-31", until: "2013-08", source: https://ja.wikipedia.org/wiki/京都国立博物館, note: "the Heisei Chishinkan collections wing by Yoshio Taniguchi, on the site of the New Hall; its galleries opened on 13 September 2014"}
@@ -17,6 +18,7 @@ statements:
     - {value: Katayama Tōkuma, role: architect, source: https://ja.wikipedia.org/wiki/京都国立博物館}
     - {value: Morita Keiichi, role: architect, source: https://en.wikipedia.org/wiki/Kyoto_National_Museum}
     - {value: Yoshio Taniguchi, role: architect, source: https://ja.wikipedia.org/wiki/京都国立博物館}
+  closure: {from: "2020-02-27", until: "2020-03-15", source: https://ja.wikipedia.org/wiki/京都国立博物館, note: "closed by the coronavirus epidemic"}
   access: open
   website: https://www.kyohaku.go.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_National_Museum
@@ -29,13 +31,15 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Kyoto_National_Museum
   - https://ja.wikipedia.org/wiki/京都国立博物館
+  - https://www.kyohaku.go.jp/eng/about/facilities/
 unmodelled:
   - fact: "The Imperial Museum of Kyoto was established as an institution in May 1889; its main hall was built in 1892-1895 and the museum opened in May 1897"
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   One museum on one walled ground in Higashiyama, on the former precinct of Hōkō-ji, across Shichijō-dōri from
-  Sanjūsangen-dō; one ticket for its grounds and galleries. The Meiji Kotokan holds the special exhibitions, the
-  Heisei Chishinkan the collections; the old main hall, the main gate and the ticket booth with its fence wall are
+  Sanjūsangen-dō; one ticket for its grounds and galleries. The Meiji Kotokan has been closed since 2015 before
+  its seismic works, and the Heisei Chishinkan holds the exhibitions (the museum's site; both Wikipedia pages
+  still give the special exhibitions to the Meiji Kotokan); the old main hall, the main gate and the ticket booth with its fence wall are
   an Important Cultural Property (1969). The ground also holds Rodin's Thinker, the two Umamachi thirteen-storey
   stone pagodas and the tea house Kan'an, which are the works block's.
   It opened in May 1897 as the Imperial Museum of Kyoto; renamed the Imperial Household Museum of Kyoto in 1900,
@@ -43,4 +47,4 @@ notes: |
   Museum: the Japanese page dates the return and the name April 1947, the English page 1952. A building of several
   phases on one site, so it states each phase; a purpose-built museum, so it states no use, as Rome's do.
   The address is the Japanese page's; the outline is OpenStreetMap's area of the museum's ground, which carries
-  its Wikidata item. The museum's own site was not read for this file.
+  its Wikidata item.

@@ -11,18 +11,19 @@ statements:
   within: {value: kyoto-gyoen-national-garden, source: https://ja.wikipedia.org/wiki/京都御所, note: "the page: 京都御苑（面積92ha）の北西寄り、筋塀で囲まれた11haの区域が京都御所である, the walled 11 ha in the north-west of the Kyoto Gyoen"}
   construction:
     - {until: "1855", source: https://ja.wikipedia.org/wiki/京都御所, note: "the Ansei palace (安政度内裏), rebuilt in Ansei 2 after the fire, on the Kansei palace's model, under Asano Nagayoshi and Kawaji Toshiakira; the buildings standing today are of it (現存する建物は概ね1855年に造営した安政度内裏)"}
-    - {until: "1915", source: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace, note: "the Shin-mikurumayose (New Carriage Porch), built for Emperor Taishō's enthronement in 1915, west of the Shishinden, for horse-drawn carriages"}
+    - {until: "1857", source: https://ja.wikipedia.org/wiki/京都御所, note: "the Chōsetsu, a tea house built in Ansei 4 to Emperor Kōmei's taste, a little after the other halls"}
+    - {until: "1915", source: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace, note: "the Shin-mikurumayose (New Carriage Porch), built for Emperor Taishō's enthronement in 1915, west of the Shishinden, for horse-drawn carriages, and the Shunkōden, built for it to house the Divine Mirror"}
     - {until: "1958", source: https://ja.wikipedia.org/wiki/京都御所, note: "the Kogosho, burned on 16 August 1954 by fireworks from the Kamo River and rebuilt four years later as a faithful copy of the Ansei hall"}
     - {until: "197X", source: https://ja.wikipedia.org/wiki/京都御所, note: "the corridors and other buildings taken down in 1945 to stop fires from air raids, partly restored up to the early 1970s (1970年代前半にかけて)"}
   use:
-    - {value: residence of the emperors (dairi), from: "1337", until: "1869", source: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace, note: "Emperor Kōmyō of the Northern Court moved into the Tsuchimikado Higashinotōin palace in Kenmu 4, 1337; Emperor Meiji left for Tokyo in 1869"}
+    - {value: residence of the emperors (dairi), from: "1337-09-26", until: "1869", source: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace, note: "Emperor Kōmyō of the Northern Court moved into the Tsuchimikado Higashinotōin palace on 26 September 1337, the second day of the ninth month of Kenmu 4 by the page's own conversion; Emperor Meiji left for Tokyo in 1869"}
     - {value: "former imperial palace kept by the Imperial Household, the site of the Taishō and Shōwa enthronements", from: "1877", source: https://ja.wikipedia.org/wiki/京都御所, note: "Emperor Meiji ordered its preservation in 1877, and in 1883 named Kyoto the place of the enthronement; today Imperial Household property (皇室用財産), run by the Agency's Kyoto office"}
   access: {value: open, source: https://ja.wikipedia.org/wiki/京都御所, note: "open all year without booking since 26 July 2016; closed on Mondays (or the next day after a holiday), from 28 December to 4 January and on days of court functions"}
   website: https://sankan.kunaicho.go.jp/english/guide/kyoto.html
   wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace
   picture: "Kyoto-gosho Kenreimon (open).JPG"
   stood:
-    - {from: "1337", until: "1854", reason: destroyed, source: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace, note: "the palace on this ground since Kenmu 4, 1337; \"on April 6 to 7, 1854 (Kaei 7), a fire broke out ... and the Imperial Palace was destroyed\"; the Japanese page puts the fire in Kaei 7 and writes the year 1853"}
+    - {from: "1337-09-26", until: "1854", reason: destroyed, source: https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace, note: "the palace on this ground since 26 September 1337 (Kenmu 4, the second day of the ninth month); \"on April 6 to 7, 1854 (Kaei 7), a fire broke out ... and the Imperial Palace was destroyed\"; the Japanese page puts the fire in Kaei 7 and writes the year 1853"}
     - {from: "1855", source: https://ja.wikipedia.org/wiki/京都御所, note: "the Ansei palace, rebuilt in Ansei 2, 1855"}
 kinds:
   palaces-and-residences: {}

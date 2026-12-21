@@ -9,6 +9,13 @@ statements:
   location: {lat: 34.99205, lon: 135.75161}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the fourteenth component in the article's list, in Shimogyō-ku"}
+  construction:
+    - {until: "1618", source: https://ja.wikipedia.org/wiki/西本願寺, note: "the audience hall (Taimensho) of the Shoin, a National Treasure, rebuilt in Genna 4 (1618) after the fire of 1617; turned and moved to its present place in Kan'ei 7 (1630), and the Shiro-shoin was joined to it in An'ei 6 (1777)"}
+    - {until: "1636", source: https://ja.wikipedia.org/wiki/西本願寺, note: "the Goei-dō (founder's hall), a National Treasure, rebuilt in Kan'ei 13 (1636) after the fire of 1617"}
+    - {until: "1657", source: https://ja.wikipedia.org/wiki/西本願寺, note: "the Kuro-shoin, a National Treasure, built in Meireki 3 (1657)"}
+    - {until: "1678", source: https://ja.wikipedia.org/wiki/西本願寺, note: "the sutra house, rebuilt in Enpō 6 (1678)"}
+    - {until: "1711", source: https://ja.wikipedia.org/wiki/西本願寺, note: "the outer gate (Sōmon) across Horikawa-dōri, built in Hōei 8 (1711) as the south outer gate and moved in 1898, 1911 and 1959"}
+    - {until: "1760", source: https://ja.wikipedia.org/wiki/西本願寺, note: "the Amida-dō, the main hall and a National Treasure, rebuilt in full in Hōreki 10 (1760) after the temporary hall of 1618, and the drum tower, of the same year"}
   access: open
   dedicated_to: [Q236242]
   website: https://www.hongwanji.kyoto/
@@ -28,5 +35,5 @@ notes: |
   and the Hiunkaku, often said to come from the Jurakudai or Fushimi Castle, are unproven (確証はない). Its north
   noh stage is probably the oldest standing. The fire of 1617 spared other buildings, so the period of standing is
   not split.
-  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own.
+  Shape: a precinct of many halls walked in the open, so an area. Its construction is the phases of its main
+  buildings as the Japanese page dates them; the Hiunkaku, the Karamon and the north Noh stage it does not date.

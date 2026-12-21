@@ -10,6 +10,7 @@ statements:
   placed_in: {value: Japan > Osaka Prefecture > Shimamoto, source: judgement, note: "the town of Shimamoto in Mishima District, Osaka Prefecture, on the border with Kyoto Prefecture; the path's levels are the annotator's reading of the region tree"}
   construction: {from: "1923-10", until: "1924-11-11", source: https://ja.wikipedia.org/wiki/山崎蒸溜所, note: "the site was bought on 1 October 1923 and building began that month; finished on 11 November 1924. The English page's \"Opened in 1923\" is the year of the start; the Japanese page's dated history is followed"}
   use: {value: whisky distillery, from: "1924", source: https://ja.wikipedia.org/wiki/山崎蒸溜所, note: "Japan's first malt whisky distillery, built by Kotobukiya (later Suntory) under its founder Torii Shinjirō, with Taketsuru Masataka in charge of the plant; the first whisky, Shirofuda, was sold in 1929, five years after operation began"}
+  closure: {from: "2023-05", until: "2023-11-01", source: https://ja.wikipedia.org/wiki/山崎蒸溜所, note: "visits stopped for the renewal of the distillery's centenary, and opened again on 1 November 2023"}
   access: {value: restricted, source: https://www.japan-guide.com/e/e3974.html, note: "the distillery is seen on tours booked in advance"}
   website: https://www.suntory.co.jp/factory/yamazaki/
   wikipedia_url: https://en.wikipedia.org/wiki/Yamazaki_distillery
@@ -24,6 +25,7 @@ sources:
 notes: |
   Suntory's malt whisky distillery at Yamazaki, between Kyoto and Osaka, where the Katsura, Uji and Kizu rivers
   meet: the site was chosen for its water, known since the Man'yōshū, and its nearness to the Osaka market.
+  Production stopped in 1931, when Kotobukiya's money ran out, and began again in 1932.
   It worked through the war as a designated army supplier and escaped the bombing. Its stills grew from two to
   sixteen (2013); a rebuilding of 1987-1989 brought wooden washbacks and direct-fired stills. The museum and the
   "Whisky Library" of some 7,000 bottles stand on the site. It lies just over the prefectural border in Osaka

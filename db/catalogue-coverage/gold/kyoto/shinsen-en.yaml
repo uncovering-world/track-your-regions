@@ -11,6 +11,10 @@ statements:
   use:
     - {value: imperial garden of the Heian palace, from: "0794~", until: "", source: https://ja.wikipedia.org/wiki/神泉苑, note: "built by Emperor Kanmu about the time the capital moved in 794 (平安京遷都とほぼ同時期) as the forbidden garden (禁苑) south of the palace, 500 m by 240 m, first named in 800; no page says when the court ceased to use it"}
     - {value: temple, from: "0824?", source: https://ja.wikipedia.org/wiki/神泉苑, note: "by tradition (伝) founded by Kūkai, whose rain prayer here in 824 made it a Shingon place of prayer under Tō-ji; restored by Kaiga in the Genna era (1615-1624)"}
+  construction:
+    - {until: "0794~", source: https://ja.wikipedia.org/wiki/神泉苑, note: "the garden, laid out by Emperor Kanmu about the time the capital moved in 794 round a pond left of the old lake; cut down to a small part of it when Tokugawa Ieyasu built Nijō Castle in 1602"}
+    - {until: "1813", source: https://ja.wikipedia.org/wiki/神泉苑, note: "the shrine of Zennyo Ryūō, rebuilt in Bunka 10 (1813) after the great fire of 1788; its worship place, middle gate and worship hall were altered (改築) the same year"}
+    - {until: "1847", source: https://ja.wikipedia.org/wiki/神泉苑, note: "the main hall (Rishō-den), Tō-ji's Daigensui-dō moved to the site of the goma hall in Kōka 4 (1847) (unmodelled)"}
   access: open
   website: http://www.shinsenen.org/
   wikipedia_url: https://en.wikipedia.org/wiki/Shinsenen
@@ -23,12 +27,14 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Shinsenen
   - https://ja.wikipedia.org/wiki/神泉苑
-  - http://www.shinsenen.org/
+unmodelled:
+  - fact: "Shinsen-en's main hall is the Daigensui-dō of Tō-ji, moved here in 1847"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The last remnant of the Heian palace's great pond garden, now a Tō-ji Shingon temple of a few halls around the
   Hōjōju pond, a National Historic Site, south of Nijō Castle, which took most of its ground in 1602. The goryō-e
   held here in 863 and 869 is held to be the origin of the Gion Matsuri. It decayed after a storm in 1180 and was
   restored several times; the Great Tenmei Fire of 1788 burned its pagoda and shrine halls, which were rebuilt
   over decades (the Zennyo Ryūō shrine in 1813, the main hall moved from Tō-ji in 1847).
-  Shape: a pond garden with its halls, walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a pond garden with its halls, walked in the open, so an area. Its construction is the garden's and its
+  main buildings' as the Japanese page dates them.

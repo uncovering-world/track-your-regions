@@ -8,6 +8,11 @@ statements:
   shape: area
   location: {lat: 35.0155, lon: 135.70731}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1165", source: https://ja.wikipedia.org/wiki/広隆寺, note: "the Lecture Hall (the Red Hall), held to be the hall finished in Eiman 1 (1165), much altered in the Eiroku era (1558-1570) and later"}
+    - {until: "1251~", source: https://ja.wikipedia.org/wiki/広隆寺, note: "the Keikyū-in main hall, a National Treasure: its year is not known, and a subscription list of Kenchō 3 (1251) for building it dates it to about then"}
+    - {until: "1702?", source: https://ja.wikipedia.org/wiki/広隆寺, note: "the Rōmon (south great gate), built by tradition (と伝える) in Genroku 15 (1702)"}
+    - {until: "1730", source: https://ja.wikipedia.org/wiki/広隆寺, note: "the Jōgū-ō-in Taishi-den, the main hall, built in Kyōhō 15 (1730)"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Kōryū-ji
   picture: "Kouryuji Taishiden.jpg"
@@ -23,12 +28,12 @@ sources:
   - https://ja.wikipedia.org/wiki/広隆寺
 unmodelled:
   - fact: "Kōryū-ji was founded as the Hata clan's temple in 603 or 622, by its traditions, most likely on the site of the Kitano temple ruins in Kita-ku, before it moved to Uzumasa"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   The Hata clan's temple, the oldest in Kyoto by its claim, in Uzumasa. Its Lecture Hall (Kōdō, the "Red Hall")
   of 1165 is among the few Heian buildings in the city, much altered; the Keikyū-in main hall is a National
   Treasure. Its Reihōden holds the Miroku Bosatsu in meditation (Hōkan Miroku), the first object designated a
   National Treasure, which is written in its own file, with the temple's other statues.
   No website is written: Wikidata names none, and the Japanese page links Kyoto City's tourist page.
-  Shape: a precinct of halls along its approach walked in the open, so an area; an area of many structures has no
-  construction of its own.
+  Shape: a precinct of halls along its approach walked in the open, so an area. Its construction is the phases of
+  its main buildings as the Japanese page dates them.

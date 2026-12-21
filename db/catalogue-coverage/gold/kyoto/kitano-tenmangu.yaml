@@ -8,6 +8,11 @@ statements:
   shape: area
   location: {lat: 35.0292, lon: 135.73501}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1607", source: https://ja.wikipedia.org/wiki/北野天満宮, note: "the main sanctuary, the stone room, the worship hall and the music rooms, one National Treasure building in the yatsumune style, and the east gate, rebuilt by Toyotomi Hideyori in Keichō 12 (1607) with Katagiri Katsumoto as commissioner"}
+    - {until: "1669", source: https://ja.wikipedia.org/wiki/北野天満宮, note: "the subordinate shrines, rebuilt in Kanbun 9 (1669) gathered into long rows on the shogunate's order"}
+    - {until: "1699", source: https://ja.wikipedia.org/wiki/北野天満宮, note: "the votive picture hall (ema-dokoro), rebuilt in Genroku 12 (1699)"}
+    - {until: "1921-10", source: https://ja.wikipedia.org/wiki/北野天満宮, note: "the first torii, set up in October 1921"}
   access: open
   website: https://www.kitanotenmangu.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Kitano_Tenmangū
@@ -19,10 +24,12 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Kitano_Tenmangū
   - https://ja.wikipedia.org/wiki/北野天満宮
-  - https://www.kitanotenmangu.or.jp/
 notes: |
   The shrine of Sugawara no Michizane as Tenjin, with Dazaifu one of the two centres of the Tenjin faith, built to
   appease his spirit. Its main hall, in the yatsumune style, was built by Toyotomi Hideyori in 1607 and is a
   National Treasure. Its plum grove and the market on the 25th of each month are survey lines of their own.
-  Shape: a precinct of halls, gates and the plum garden walked in the open, so an area; an area of many structures
-  has no construction of its own.
+  The shrine burned down in the shogunate's attack of 1444 and declined; the Japanese page dates no rebuilding
+  after it until Hideyori's of 1607, which is no rebuilding of a whole the page says was lost, so the period of
+  standing is not split.
+  Shape: a precinct of halls, gates and the plum garden walked in the open, so an area. Its construction is the
+  phases of its main buildings as the Japanese page dates them.

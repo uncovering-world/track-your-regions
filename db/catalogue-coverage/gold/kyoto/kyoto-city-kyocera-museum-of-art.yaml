@@ -9,13 +9,15 @@ statements:
   location: {lat: 35.01284, lon: 135.78357}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   construction:
+    - {until: "1931", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the annex, built as the east hall of the city's public hall to the city building section's design; opened as the museum's annex, for the open-call exhibitions, in 2000"}
     - {until: "1933", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the main building in the Imperial Crown style, worked up by the city's building section from Maeda Kenjirō's winning competition design; planned to mark the enthronement of 1928, opened in November 1933"}
-    - {until: "2000", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the annex for the open-call exhibitions, the year the page says it opened"}
-    - {from: "2018-01", until: "2019-10", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the renewal by Aoki Jun and Nishizawa Tetsuo: the sunken Kyocera Square and glass-ribbon entrance under the west front, the roofed north courtyard, and the storage wing by Kawasaki Kiyoshi rebuilt as the Higashiyama Cube"}
+    - {from: "2018-01", until: "2019-10", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the renewal by Aoki Jun and Nishizawa Tetsuo: the sunken Kyocera Square and glass-ribbon entrance under the west front, the roofed north courtyard, and the storage wing by Kawasaki Kiyoshi converted into the Higashiyama Cube"}
   maker:
     - {value: Maeda Kenjirō, role: architect, source: https://ja.wikipedia.org/wiki/京都市美術館, note: "his winning entry of the design competition; the city's building section drew the building from it"}
     - {value: Aoki Jun, role: architect, source: https://ja.wikipedia.org/wiki/京都市美術館}
     - {value: Nishizawa Tetsuo, role: architect, source: https://ja.wikipedia.org/wiki/京都市美術館}
+    - {value: Kawasaki Kiyoshi, role: architect, source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the storage wing, converted into the Higashiyama Cube"}
+    - {value: Ogawa Jihei VII, role: designer, source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the Japanese garden behind the museum, made in 1909 for the city's Commercial Exhibition Hall"}
   closure: {from: "2017-04-10", until: "2020-05-26", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "closed for the renewal; the reopening planned for 21 March 2020 was put off to 26 May by the epidemic"}
   access: open
   website: https://kyotocity-kyocera.museum/
@@ -23,7 +25,7 @@ statements:
   picture: "Kyoto Municipal Museum of Art 1933 ⅱ.jpg"
   outline: {osm: way/302283151}
   address: 124 Okazaki Enshōji-chō, Sakyō-ku, Kyoto
-  stood: {from: "1933", source: https://ja.wikipedia.org/wiki/京都市美術館}
+  stood: {from: "1933", source: https://ja.wikipedia.org/wiki/京都市美術館, note: "the main building's; the annex of 1931 joined the museum in 2000"}
 kinds:
   art-museums: {}
 sources:

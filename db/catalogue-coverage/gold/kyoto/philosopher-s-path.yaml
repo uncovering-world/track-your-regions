@@ -9,7 +9,9 @@ statements:
   location: {value: {lat: 35.0251278, lon: 135.796167}, source: https://ja.wikipedia.org/wiki/哲学の道}
   placed_in: Japan > Kyoto Prefecture > Kyoto
   length_km: {value: 1.5, source: https://ja.wikipedia.org/wiki/哲学の道, note: "about 1.5 km from the Nyakuōji bridge to the Ginkakuji bridge; japan-guide says about two kilometres"}
-  construction: {until: "1890", source: https://ja.wikipedia.org/wiki/哲学の道, note: "laid out as the maintenance road of the Lake Biwa Canal when the canal was completed in 1890; the English page: first opened in 1890 and extended in 1912, which the Japanese page, the one with the dated history, does not say"}
+  construction:
+    - {until: "1890", source: https://ja.wikipedia.org/wiki/哲学の道, note: "laid out as the maintenance road of the Lake Biwa Canal when the canal was completed in 1890; the English page: first opened in 1890 and extended in 1912, which the Japanese page, the one with the dated history, does not say"}
+    - {from: "1972", until: "1972", source: https://ja.wikipedia.org/wiki/哲学の道, note: "made a gravel walk (砂利道の散策路として整備); its later paving with the setts of the tram lines closed in 1978 is not dated"}
   stood: {from: "1890", source: https://ja.wikipedia.org/wiki/哲学の道}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Philosopher%27s_Walk

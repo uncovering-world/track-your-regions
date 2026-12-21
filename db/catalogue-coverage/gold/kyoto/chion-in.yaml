@@ -8,6 +8,18 @@ statements:
   shape: area
   location: {lat: 35.00521, lon: 135.7834}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1530", source: https://ja.wikipedia.org/wiki/知恩院, note: "the Seishi-dō, on the site of Hōnen's Ōtani hermitage, rebuilt in Kyōroku 3 (1530), the temple's oldest building; the start of the work is not given"}
+    - {until: "1613", source: https://ja.wikipedia.org/wiki/知恩院, note: "the mausoleum of Hōnen (Gobyō), rebuilt in Keichō 18 (1613) with the gift of Matsudaira Nobukazu"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/知恩院, note: "the black gate (Kuromon), a gate of Fushimi Castle moved here and given by Yamaoka Dōami in the Keichō era (1596-1615), the bounds the page gives (unmodelled)"}
+    - {from: "1619", until: "1621", source: https://ja.wikipedia.org/wiki/知恩院, note: "the Sanmon, begun in the 9th month of Genna 5 (1619) on Tokugawa Hidetada's order and nearly finished in the autumn of Genna 7 (1621), the year an inscription found in the repair of 1992 gives; the English page says built in 1619; the sutra hall was built the same year, Genna 7 (1621)"}
+    - {until: "1635", source: https://ja.wikipedia.org/wiki/知恩院, note: "the assembly hall (Shūe-dō), rebuilt by Tokugawa Iemitsu in Kan'ei 12 (1635)"}
+    - {until: "1639", source: https://ja.wikipedia.org/wiki/知恩院, note: "the main hall (Miei-dō), rebuilt by Tokugawa Iemitsu in Kan'ei 16 (1639) after the fire of 1633"}
+    - {until: "1641", source: https://ja.wikipedia.org/wiki/知恩院, note: "the great and small abbot's halls (Ōhōjō and Kohōjō), built in Kan'ei 18 (1641); the English page gives the same year; the Chinese gate (imperial messenger's gate) was built the same year"}
+    - {from: "1624", until: "1645", source: https://ja.wikipedia.org/wiki/知恩院, note: "the great and small kitchens (Ōguri and Koguri), rebuilt in the Kan'ei era, which the page gives as 1624-1645 (unmodelled)"}
+    - {until: "1678", source: https://ja.wikipedia.org/wiki/知恩院, note: "the great bell tower, rebuilt in Enpō 6 (1678); its bell was cast in 1636"}
+    - {until: "1710", source: https://ja.wikipedia.org/wiki/知恩院, note: "the worship hall of Hōnen's mausoleum, built in Hōei 7 (1710)"}
+    - {until: "1959", source: https://ja.wikipedia.org/wiki/知恩院, note: "the tahōtō pagoda, built in 1959"}
   access: open
   website: https://www.chion-in.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Chion-in
@@ -19,7 +31,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Chion-in
   - https://ja.wikipedia.org/wiki/知恩院
-  - https://www.chion-in.or.jp/
+unmodelled:
+  - fact: "Chion-in's great and small kitchens are dated only to the Kan'ei era (1624-1645) and its black gate only to the Keichō era (1596-1615)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "Chion-in's black gate was a gate of Fushimi Castle, moved to the temple in the Keichō era (1596-1615)"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Jōdo-shū, where Hōnen taught and died. Its great precinct is mostly of the 17th century:
   the Sanmon of 1621 survived the fire of 1633, after which Tokugawa Iemitsu had the temple rebuilt by 1639.
@@ -27,5 +43,5 @@ notes: |
   fire of 1633 spared the Sanmon, the sutra hall and the Seishi-dō, so no period of standing is split.
   The precinct is entered free; the Hōjō garden (a national Place of Scenic Beauty) and the Yūzen-en garden are
   ticketed (the Japanese page, § 拝観).
-  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
-  of its own.
+  Shape: a precinct of many halls walked in the open, so an area. Its construction is the phases of its main
+  buildings as the Japanese page dates them; the Amida-dō of 1910 and the other undesignated halls are left out.

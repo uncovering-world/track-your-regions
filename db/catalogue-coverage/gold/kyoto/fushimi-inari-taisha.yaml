@@ -8,25 +8,37 @@ statements:
   shape: area
   location: {lat: 34.9672, lon: 135.77339}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1499", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the main hall (honden), rebuilt in Meiō 8 (1499) after the Ōnin War"}
+    - {until: "1589", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the Rōmon gate, rebuilt by Toyotomi Hideyoshi in Tenshō 17 (1589), from the gift he made after his prayer of Tenshō 16 (1588) for his mother's recovery"}
+    - {until: "1635", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the Gonden, behind the main hall to its left, built in Kan'ei 12 (1635)"}
+    - {until: "1680", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the subsidiary shrine Fujio-sha, rebuilt in Enpō 8 (1680)"}
+    - {until: "1694", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the south and north corridors joined to the Rōmon, built in Genroku 7 (1694); of the subsidiary shrines, Kumano-sha was rebuilt, Kada-sha and Ryōgū-sha were set up again at their present places and Chōja-sha and Byakko-sha moved to theirs the same year (the page prints 1649 beside Genroku 7 for the first four); Kumano-sha was moved again, last in 1959"}
+    - {until: "1840", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the outer worship hall (Gehaiden, the dance hall), rebuilt in Tenpō 11 (1840)"}
+    - {until: "1917", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the Matsu-no-shitaya, built in 1917"}
+    - {until: "1919", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the teahouse Zuihōken, built in 1919"}
   access: open
   website: https://inari.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Fushimi_Inari-taisha
   picture: "Fushimiinari-taisha, naihaiden-1.jpg"
   address: 68 Fukakusa Yabunouchi-chō, Fushimi-ku, Kyoto
-  stood: {from: "0711?", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "founded by tradition (伝) on the 7th day of the 2nd month of Wadō 4 (711), by the Hata clan; the English page: \"traditionally dated to 711\""}
+  stood:
+    - {from: "0711?", until: "1468", reason: destroyed, source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "founded by tradition (伝) on the 7th day of the 2nd month of Wadō 4 (711), by the Hata clan; on the 21st day of the 3rd month of Ōnin 2 (1468) every building, those on the mountain included, burned in the Ōnin War (すべて焼きつくされた)"}
+    - {from: "1499", source: https://ja.wikipedia.org/wiki/伏見稲荷大社, note: "the main hall rebuilt in Meiō 8 (1499)"}
 kinds:
   places-of-worship: {type: shrine}
 sources:
   - https://en.wikipedia.org/wiki/Fushimi_Inari-taisha
   - https://ja.wikipedia.org/wiki/伏見稲荷大社
-  - https://inari.jp/
 notes: |
   The head shrine of Inari, at the western foot of Mount Inari, whose three peaks are its object of worship.
   Its precinct runs from the Rōmon gate Toyotomi Hideyoshi gave in 1588-1589 up the mountain along paths of
   thousands of torii to the summit; the survey's alias Senbon Torii names the double row of gates near the main
   hall, a part with no file here. The mountain circuit is a survey line of its own, the
   route mount-inari-summit-loop.
-  Every building burned in the Ōnin War, in a year the pages do not give, and the main hall was rebuilt and
-  rededicated in 1499 (the Japanese page), so the period of standing is not split.
-  Shape: a precinct of many halls and the mountain's paths walked in the open, so an area; an area of many
-  structures has no construction of its own. The precinct is open at all hours and free.
+  Every building burned in the Ōnin War in 1468, and the main hall was rebuilt and rededicated in 1499 (the
+  Japanese page), so the period of standing is split there.
+  Shape: a precinct of many halls and the mountain's paths walked in the open, so an area. Its construction is
+  the phases of the buildings at the foot of the mountain as the Japanese page dates them; the Okumiya, of the
+  Azuchi-Momoyama period with no year, and the torii, renewed by their donors, are left out. The precinct is
+  open at all hours and free.

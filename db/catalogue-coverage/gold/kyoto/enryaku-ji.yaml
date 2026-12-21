@@ -10,6 +10,20 @@ statements:
   placed_in: Japan > Shiga Prefecture > Otsu
   part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the fifth component in the article's list, in Ōtsu, Shiga"}
   within: {value: mount-hiei, source: https://ja.wikipedia.org/wiki/延暦寺, note: "the head temple of the Tendai school on Mount Hiei (比叡山), its three precincts Tōtō, Saitō and Yokawa spread over the mountain"}
+  maker: {value: Takeda Goichi, role: architect, source: https://ja.wikipedia.org/wiki/延暦寺, note: "the great study (Daishoin), designed as a part of a house in Tokyo and moved here in 1928"}
+  construction:
+    - {until: "1595", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Shaka-dō, the main hall of the Saitō: the Miroku-dō (Kondō) of Onjō-ji, built in Jōwa 3 (1347), moved here for Toyotomi Hideyoshi in Bunroku 4 (1595) (unmodelled)"}
+    - {until: "1595", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the twin Jōgyō-dō and Hokke-dō of the Saitō (Ninai-dō), rebuilt in Bunroku 4 (1595)"}
+    - {until: "1642", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Konpon Chūdō, the main hall, rebuilt for Tokugawa Iemitsu in Kan'ei 19 (1642) after the temporary hall of 1585-1589"}
+    - {until: "1652", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Shiki Kōdō (Ganzan Daishi-dō) at Yokawa, rebuilt in Jōō 1 (1652) by the wish of the retired Emperor Go-Mizunoo"}
+    - {from: "1668", until: "", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Monju-rō, the gate of the Tōtō, rebuilt after the fire of Kanbun 8 (1668); the page gives no year for the rebuilding"}
+    - {until: "1678", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Kaidan-in, the ordination hall, rebuilt in Enpō 6 (1678)"}
+    - {until: "1895", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Sōrintō, the bronze pillar pagoda of the Saitō, rebuilt in 1895"}
+    - {until: "1925", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Konpon Nyohō-tō, a tahōtō pagoda, rebuilt in 1925"}
+    - {until: "1928", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the great study (Daishoin), a part of Murai Kichibei's house in Akasaka, Tokyo, designed by Takeda Goichi and moved here in 1928 (unmodelled)"}
+    - {until: "1964", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Great Lecture Hall, built in Kan'ei 11 (1634) as a hall of the Tōshōgū at Sakamoto and moved here in 1964 after the earlier hall burned in 1956 (unmodelled)"}
+    - {until: "1971", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Yokawa Chūdō, rebuilt in reinforced concrete in 1971 after the old hall burned by lightning in 1942"}
+    - {until: "1980", source: https://ja.wikipedia.org/wiki/延暦寺, note: "the Hokke Sōji-in Tōtō, the pagoda of the Tōtō, rebuilt in 1980"}
   access: open
   dedicated_to: [Q854773]
   website: https://www.hieizan.or.jp/
@@ -22,15 +36,17 @@ sources:
   - https://ja.wikipedia.org/wiki/延暦寺
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
-  - fact: "Enryaku-ji's Shaka-dō was the Miroku-dō of Onjō-ji (Mii-dera), moved to Mount Hiei in 1595, and its Great Lecture Hall of 1634 was moved from a Tōshōgū in Sakamoto in 1964"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+  - fact: "Enryaku-ji's Shaka-dō was the Miroku-dō of Onjō-ji (Mii-dera), moved to Mount Hiei in 1595, its great study a part of Murai Kichibei's house in Tokyo, moved in 1928, and its Great Lecture Hall of 1634 was moved from a Tōshōgū in Sakamoto in 1964"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Tendai school, founded by Saichō on Mount Hiei, in three precincts (Tōtō, Saitō and
   Yokawa, the "three pagodas and sixteen valleys"). Oda Nobunaga burned it in 1571; the Japanese page says the
   halls burned to the last but that the scale of the burning is debated, so the period of standing is not split.
   The rebuilding, by the Japanese page: a temporary Konpon Chūdō in 1589 and the present one in 1642 for
-  Tokugawa Iemitsu; the Shaka-dō moved from Onjō-ji in 1595; the Monju-rō rebuilt in 1668 and the Kaidan-in in
-  1678; the Great Lecture Hall, of 1634, moved from Sakamoto in 1964 after the earlier hall burned in 1956; the
+  Tokugawa Iemitsu; the Shaka-dō moved from Onjō-ji in 1595; the Monju-rō rebuilt after the fire of 1668 and the
+  Kaidan-in in 1678; the Great Lecture Hall, of 1634, moved from Sakamoto in 1964 after the earlier hall burned in 1956; the
   Hokke Sōji-in Tōtō rebuilt in 1980. Its address is 4220 Sakamoto-honmachi, Ōtsu.
-  Shape: precincts of many halls over a mountain top walked in the open, so an area; an area of many structures
-  has no construction of its own.
+  Shape: precincts of many halls over a mountain top walked in the open, so an area. Its construction is
+  the phases of the main halls of its three precincts as the Japanese page dates them. The Ruri-dō, of the
+  Muromachi period by its style, is the one hall the pages say survived 1571 (the English page: "only one minor
+  building survived"), so the period of standing is not split.

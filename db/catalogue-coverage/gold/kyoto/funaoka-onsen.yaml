@@ -15,6 +15,7 @@ statements:
     - {value: restaurant inn, from: "1923", until: "", source: https://ja.wikipedia.org/wiki/船岡温泉, note: "built as the restaurant inn Funaoka-rō (舟岡楼); the page gives no date for its end"}
     - {value: public bath, from: "1933", source: https://ja.wikipedia.org/wiki/船岡温泉, note: "renamed Tokushu Funaoka Onsen in 1933, with Japan's first licensed electric bath; reopened as an ordinary public bath in 1947 after the hardship of the war years"}
   access: open
+  website: https://funaokaonsen.info/
   wikipedia_url: https://en.wikipedia.org/wiki/Funaoka_Onsen
   picture: "Funaoka-Onsen201307.JPG"
   address: 82-1 Murasakino Minami-Funaoka-chō, Kita-ku, Kyoto

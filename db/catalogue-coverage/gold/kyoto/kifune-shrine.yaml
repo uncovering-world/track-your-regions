@@ -10,27 +10,29 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   part_of: {value: kurama-to-kibune-hike, role: member, ordinal: 2, source: https://www.japan-guide.com/e/e3967.html, note: "the trail from Kurama-dera comes down to Kibune, the town grown round the shrine, the second stop in the survey line's direction"}
   within: {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/貴船神社, note: "its address is Kurama Kibune-chō 180, in the gorge between Mount Kibune and Mount Kurama"}
+  construction: {until: "2007", source: https://ja.wikipedia.org/wiki/貴船神社, note: "the main sanctuary (honden) and the worship hall of the main shrine, rebuilt in 2007"}
   access: open
   website: https://kifunejinja.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Kifune_Shrine
   picture: "貴船神社 Kibune Jinja (KYOTO-JAPAN) (4951368080).jpg"
   address: 180 Kurama Kibune-chō, Sakyō-ku, Kyoto
-  stood: {source: https://ja.wikipedia.org/wiki/貴船神社, note: "the founding is not dated (創建年代は不詳); see unmodelled"}
+  stood: {from: "1055", source: https://ja.wikipedia.org/wiki/貴船神社, note: "the hall was rebuilt and the kami moved to the present main shrine's ground in Tengi 3 (1055), after a flood washed the hall away in 1046; the shrine's founding at its old site, now the inner shrine, is not dated (創建年代は不詳; unmodelled)"}
 kinds:
   places-of-worship: {type: shrine}
 sources:
   - https://en.wikipedia.org/wiki/Kifune_Shrine
   - https://ja.wikipedia.org/wiki/貴船神社
-  - https://kifunejinja.jp/
 unmodelled:
   - fact: "Kifune Shrine stood by 666, the year of the oldest record of a rebuilding of its hall; its founding is dated only by its tradition, to the reign of Emperor Hanzei"
     missing: "a start known only by a bound: the place stood before a year, and when it began is not known"
+  - fact: "Kifune Shrine stood at the site of its inner shrine (Okumiya) until a flood washed its hall away in 1046, and was rebuilt at the present main shrine in 1055"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   A shrine of the water god Takaokami, at the head of the Kamo River, in the gorge of Kibune. A flood washed its
   hall away in the 7th month of Eishō 1 (1046), and in 1055 it was rebuilt where the main shrine (Hongū) stands
   today; the old site upstream became the inner shrine (Okumiya), with the Yui-sha between them. The file is the
   shrine whose point is the Hongū. The move is a past location the model could hold, but no page read gives the
-  Okumiya's point, so it is left out. It was a subordinate shrine of Kamigamo Shrine until it regained its
+  Okumiya's point, so it is left out; the period of standing starts at the Hongū in 1055. It was a subordinate shrine of Kamigamo Shrine until it regained its
   independence in 1871.
   Shape: the Hongū's small precinct up its stone steps lined with lanterns is visited as one building, and the
   other two shrines are separate sites along the road, so a point.

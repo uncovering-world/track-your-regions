@@ -8,6 +8,7 @@ statements:
   shape: line
   location: {value: {lat: 35.007969, lon: 135.771111}, source: https://en.wikipedia.org/wiki/Ponto-chō}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  length_km: {value: 0.5, source: https://ja.wikipedia.org/wiki/先斗町, note: "約500mの石畳の通り"}
   construction: {from: "1670", until: "1670", source: https://ja.wikipedia.org/wiki/先斗町, note: "a sandbank of the Kamo River, filled in by the embankment works of Kanbun 10 (寛文10年, 1670) and called Shin-Kawaramachi-dōri; the first teahouses came about Shōtoku 2 (1712)"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Ponto-chō

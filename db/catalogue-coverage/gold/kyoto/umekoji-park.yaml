@@ -11,6 +11,11 @@ statements:
   construction:
     - {until: "1995-04-29", source: https://ja.wikipedia.org/wiki/梅小路公園, note: "laid out for the 1,200th anniversary of Heian-kyō on the ground of JR Freight's Umekōji station, which moved away in March 1990; the 11th National Urban Greening Fair was held here in 1994, before the park opened"}
     - {until: "2014-03-08", source: https://ja.wikipedia.org/wiki/梅小路公園, note: "the Suzaku Yume Hiroba, with an open café and play equipment, and the Shiden Hiroba, which shows the city's old tramcars"}
+  maker:
+    - {value: 空間創研, role: designer, source: https://ja.wikipedia.org/wiki/梅小路公園, note: "the park (設計者：空間創研、植芳ほか)"}
+    - {value: 植芳, role: designer, source: https://ja.wikipedia.org/wiki/梅小路公園, note: "the park, with 空間創研 and others"}
+    - {value: 吉田昌弘, role: designer, source: https://ja.wikipedia.org/wiki/梅小路公園, note: "the Suzaku no Niwa garden"}
+    - {value: 井上剛宏, role: builder, source: https://ja.wikipedia.org/wiki/梅小路公園, note: "the landscaping (造園) of the Suzaku no Niwa garden"}
   access: open
   website: https://www.kyoto-ga.jp/umekouji/
   wikipedia_url: https://ja.wikipedia.org/wiki/梅小路公園

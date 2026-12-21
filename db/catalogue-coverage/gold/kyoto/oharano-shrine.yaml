@@ -8,6 +8,9 @@ statements:
   shape: area
   location: {lat: 34.96028, lon: 135.65611}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1701", source: https://ja.wikipedia.org/wiki/大原野神社, note: "the Wakamiya shrine, the oldest building of the precinct, dated to Genroku 14 (1701) by the ridge tag found in its repair of 2013"}
+    - {until: "1822", source: https://ja.wikipedia.org/wiki/大原野神社, note: "the four main sanctuaries in the Kasuga style, rebuilt or greatly repaired in Bunsei 5 (1822), the year on their railing knobs"}
   access: open
   website: https://oharano-jinja.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Ōharano_Shrine
@@ -19,14 +22,13 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Ōharano_Shrine
   - https://ja.wikipedia.org/wiki/大原野神社
-  - https://oharano-jinja.jp/
 unmodelled:
   - fact: "Ōharano Shrine was founded, by tradition, in 784, when Empress Fujiwara no Otomuro brought the Kasuga god of the Fujiwara to Ōharano at the move of the capital to Nagaoka-kyō, most likely at the Irino Shrine elsewhere in Ōharano, before its halls were built on the present ground in 850"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   The Kasuga shrine of the Fujiwara near the capital ("Kyō-Kasuga"), one of the Twenty-Two Shrines, at the foot of
   the western hills in Ōharano. Fujiwara daughters prayed here to become empress. It fell into ruin after the Ōnin
   War and was restored from the 17th century; its four main halls in the Kasuga style, like those of Kasuga
   Taisha, were rebuilt or remade about 1822. Deer, the Kasuga god's messengers, stand in place of komainu.
-  Shape: a wooded precinct with its pond and halls, walked in the open, so an area; an area of many structures
-  has no construction of its own.
+  Shape: a wooded precinct with its pond and halls, walked in the open, so an area. Its construction is the
+  phases of its shrines as the Japanese page dates them.

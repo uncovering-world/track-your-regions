@@ -8,6 +8,15 @@ statements:
   shape: area
   location: {lat: 35.01111, lon: 135.79417}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  maker: {value: Tanabe Sakurō, role: architect, source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Suirokaku, the aqueduct of 1888 through the precinct"}
+  construction:
+    - {until: "1601", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the middle gate, the gate of Matsui Yasuyuki's residence in Fushimi Castle, given as the imperial messenger's gate in Keichō 6 (1601) (unmodelled) and moved to its present place when the Hi-no-gomon came"}
+    - {until: "1611", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the great abbot's hall, a National Treasure: a hall of the old imperial palace Hideyoshi built in the Tenshō era, given to the temple in Keichō 16 (1611) (unmodelled)"}
+    - {until: "1628", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Sanmon, given by Tōdō Takatora in Kan'ei 5 (1628)"}
+    - {until: "1641", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the imperial messenger's gate, said to be the palace's Hi-no-gomon given by Empress Meishō in Kan'ei 18 (1641) and moved here (unmodelled)"}
+    - {from: "1624", until: "1645", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the small abbot's hall joined to the great one, a National Treasure with it, held to be the small study of Fushimi Castle, of the Kan'ei era, which the page gives as 1624-1645 (unmodelled)"}
+    - {until: "1888", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Suirokaku, the brick aqueduct of the Lake Biwa Canal through the precinct, built in 1888 to Tanabe Sakurō's design, a National Treasure since 2025"}
+    - {until: "1909", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Dharma hall, the main hall, burned in 1895 and rebuilt in 1909"}
   access: open
   website: https://nanzenji.or.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Nanzen-ji
@@ -21,10 +30,13 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Nanzen-ji
   - https://ja.wikipedia.org/wiki/南禅寺
-  - https://nanzenji.or.jp/
 unmodelled:
   - fact: "Nanzen-ji's Hōjō garden is said to be the work of Kobori Enshū"
     missing: a maker held as an attribution, apart from a maker known for certain
+  - fact: "Nanzen-ji's great abbot's hall is a hall of the imperial palace Hideyoshi built in the Tenshō era, given in 1611, its small abbot's hall a study of Fushimi Castle, its middle gate the gate of Matsui Yasuyuki's residence in that castle, given in 1601, and its imperial messenger's gate the palace's Hi-no-gomon, given in 1641"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Nanzen-ji's small abbot's hall is dated only to the Kan'ei era (1624-1645)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Nanzen-ji branch of Rinzai Zen, placed above the Five Mountains of Kyoto and Kamakura.
   The fires of 1393 and 1447 took its main buildings, which were soon rebuilt; that of 1467 took all of it.
@@ -32,9 +44,9 @@ notes: |
   Go-Yōzei), the Dharma hall rebuilt in 1909, and the brick aqueduct (Suirokaku) of the Lake Biwa Canal,
   built through the precinct in 1888 to Tanabe Sakurō's design. The precinct is a national Historic Site; its
   Hōjō garden, a Place of Scenic Beauty, is the English page's work of Kobori Enshū and the Japanese page's
-  "said to be" his (小堀遠州の作といわれる), so no maker is written (gaps.yaml).
+  "said to be" his (小堀遠州の作といわれる), so he is not written as a maker (gaps.yaml).
   The survey's aliases "Suirokaku aqueduct" and "Sanmon" name parts of the precinct, not the temple, and are not
   written as its names; neither has a file here. The precinct is entered free; the Sanmon, the abbot's quarters
   and the sub-temple Nanzen-in are ticketed.
-  Shape: a precinct of many halls and sub-temples walked in the open, so an area; an area of many structures has
-  no construction of its own.
+  Shape: a precinct of many halls and sub-temples walked in the open, so an area. Its construction is the phases
+  of its main buildings as the Japanese page dates them.

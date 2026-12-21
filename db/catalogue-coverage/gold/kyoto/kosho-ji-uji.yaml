@@ -8,6 +8,13 @@ statements:
   shape: area
   location: {lat: 34.8901, lon: 135.813}
   placed_in: Japan > Kyoto Prefecture > Uji
+  construction:
+    - {until: "1648", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "the Dharma hall (main hall), moved from Fushimi Castle and altered in Keian 1 (1648), its ceiling the castle's blood-stained floorboards, and the monks' hall, built in 1648 and altered in Genroku 15 (1702) (unmodelled)"}
+    - {until: "1651", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "the bell tower, built in Keian 4 (1651) with its bell"}
+    - {from: "1648", until: "1651", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "the front gate, called the stone gate, built in the Keian era, which the page gives as 1648-1651 (unmodelled)"}
+    - {until: "1750", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "the founder's hall (Rōbai-an), the Daihi-den of the sub-temple Tōzen-in moved here in Kan'en 3 (1750)"}
+    - {until: "1844", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "the Sanmon, in the Chinese dragon-palace style, rebuilt in Tenpō 15 (1844)"}
+    - {until: "1846", source: https://ja.wikipedia.org/wiki/興聖寺_(宇治市), note: "the Chūjaku-mon gate, built in Kōka 3 (1846)"}
   access: open
   website: https://www.uji-koushouji.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Kōshō-ji_(Uji)
@@ -19,15 +26,16 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Kōshō-ji_(Uji)
   - https://ja.wikipedia.org/wiki/興聖寺_(宇治市)
-  - https://www.uji-koushouji.jp/
 unmodelled:
   - fact: "Kōshō-ji was founded by Dōgen in 1233 at Fukakusa in Kyoto, the first Sōtō temple in Japan, and was abandoned after he left for Echizen in 1243, long before it was re-founded at Uji in 1648"
-    missing: an institution's founding, apart from the construction of the building it is in
+    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Kōshō-ji's main hall, founder's hall, monks' hall, kitchen, bell tower and gate are said to have been built in 1648 with the remains of the abandoned Fushimi Castle"
-    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Kōshō-ji's stone front gate is dated only to the Keian era (1648-1651)"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A Sōtō Zen temple on the east bank of the Uji River, upstream of the Byōdō-in, reached up the Kotozaka, a
   sloping approach lined with maples (with its garden a Kyoto Prefecture Place of Scenic Beauty). The survey line
   names the town to tell it from Kōshō-ji temples elsewhere; the file's name is the temple's.
-  Shape: a precinct of halls at the head of its approach, walked in the open, so an area; an area of many
-  structures has no construction of its own.
+  Shape: a precinct of halls at the head of its approach, walked in the open, so an area. Its construction is
+  the phases of its main buildings as the Japanese page dates them.

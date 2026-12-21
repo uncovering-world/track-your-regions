@@ -12,11 +12,13 @@ statements:
   within: {value: nara-park, source: https://ja.wikipedia.org/wiki/奈良公園, note: "the page lists the museum among the park's main facilities and counts it in the park of about 660 ha a visitor knows; its ground lies outside the 502 ha of the prefectural urban park and outside the scenic-beauty designation, as Tōdai-ji's and Kasuga Taisha's precincts do"}
   construction:
     - {from: "1892", until: "1894", source: https://ja.wikipedia.org/wiki/奈良国立博物館, note: "the original building by Katayama Tōkuma, in the French Renaissance style, today's Nara Buddhist Sculpture Hall"}
+    - {until: "1937", source: https://ja.wikipedia.org/wiki/奈良国立博物館, note: "the annex of the original building, once a storehouse, today's Ritual Bronzes Gallery (青銅器館)"}
     - {from: "1970-12-18", until: "1972-03-31", source: https://en.wikipedia.org/wiki/Nara_National_Museum, note: "the West Wing by Junzō Yoshimura, then called the New Wing"}
     - {until: "1997", source: https://ja.wikipedia.org/wiki/奈良国立博物館, note: "the East Wing by Junzō Yoshimura, with the entrance hall between the wings and the underground passage to the original building; the English page has it inaugurated in October 1997 and opened in April 1998"}
   maker:
     - {value: Katayama Tōkuma, role: architect, source: https://ja.wikipedia.org/wiki/奈良国立博物館}
     - {value: Junzō Yoshimura, role: architect, source: https://ja.wikipedia.org/wiki/奈良国立博物館}
+  closure: {from: "2020-02-27", until: "2020-03-15", source: https://ja.wikipedia.org/wiki/奈良国立博物館, note: "closed with the other national museums by the coronavirus"}
   access: open
   website: https://www.narahaku.go.jp/
   wikipedia_url: https://en.wikipedia.org/wiki/Nara_National_Museum
