@@ -101,7 +101,7 @@ items:
       notes: "No tool. The write without a curator's yes is the design (ADR-0201 decision 5), bounded as LLM01 says; a curator's claim on the line wins."
     S4_jev:
       status: pass
-      notes: "No tool; every answer is stored and shown (ADR-0087). The writes it drives are ADR-0264's and ADR-0271's: a component candidate read *same* at 0.9 or more, with nothing on its card against it, recorded as the catalogue's answer, and one read *other* at 0.9 or more by jev-1.16.0, standing 150 m or more from its component, with nothing on its card for it, refused as the catalogue's answer; each taken back by a curator from the history (answerSureReadings), and the refusals listed in Catalogue Checks. J6's visit question opens a curator's question and refuses nothing."
+      notes: "No tool; every answer is stored and shown (ADR-0087). The writes it drives are ADR-0264's and ADR-0271's: a component candidate read *same* at 0.9 or more, with nothing on its card against it, recorded as the catalogue's answer, and one read *other* at 0.9 or more by jev-1.16.0, standing 150 m or more from its component, with nothing on its card for it, refused as the catalogue's answer; each taken back by a curator from the history (answerSureReadings), and the refusals listed in Catalogue Checks. A part a sure *same* reading gives an item then reads its outline from the OpenStreetMap layer in place at the end of the search (#3293), the outline the layer's next build would read for that item anyway: no new judgement, and taken back with the item. J6's visit question opens a curator's question and refuses nothing."
 
   LLM04_supply_chain:
     desc: "The SDKs and the models a call uses are known, pinned and moved by review"

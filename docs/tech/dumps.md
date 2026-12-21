@@ -633,6 +633,11 @@ nothing into the database, so it starts at once, holds no work lock and waits fo
   | A build of the Wikidata copy: a keep, a sample, a trial | 12 GB |
   | Any other build | 6 GB |
   | A geometry computation | 4 GB |
+  | The OpenStreetMap layer's outlines read again (*Read the outlines again*) | 4 GB |
+
+  The outlines read again cuts nothing: its statements run in the database over the layer's
+  areas, one at a time, with no index built, no file read and nothing held in the worker. That is
+  a geometry computation's shape, so it asks a computation's floor.
 
   A system with no `/proc/meminfo` waits for no memory.
 - **What the wait says.** The build's row: *Waiting to start until the run of Monuments & memorials
@@ -1673,7 +1678,8 @@ command line.
 
    **Between builds** (#3293), a run reads the same statements from the
    layer in place for the places it created or moved, the set its own
-   placement read (`SyncProgress.moved`), as one of the steps after the run
+   placement read (`SyncProgress.moved`), and for the parts its search's
+   answers gave an item (`AcceptanceRun.onConfirmed`), as one of the steps after the run
    (`readPlacesOutlines`, `services/sync/osm/placesOutlines.ts`, called from
    `controllers/admin/afterRun.ts`): the outline of each site and square
    among them (`placesScopeSql`), and of every part of each serial site one
@@ -1710,8 +1716,29 @@ command line.
    and the read then takes the new layer's outlines, where skipping would
    leave the answer without its outline until the build after. The
    catalogue's own answers, `acceptExactCandidates` and `answerSureReadings`,
-   do not read: what a run's search confirms waits for the next build, as
-   does a record admitted or refused without moving.
+   tell the search the parts they gave an item (`AcceptanceRun.onConfirmed`):
+   a run's step reads them with its moved places, and the card's own *Find
+   component items* reads them once it ends (`readOutlinesAfterCommit`). A
+   part joined with another kind's place is told as the place that kept its
+   id. A search that fails has the parts of its committed answers read all the
+   same; one cancelled after its answers committed reads none of them: they
+   wait for the next build or *Read the outlines again*. A record admitted or
+   refused without moving reads nothing.
+
+   **Read the outlines again** (#3293), on the layer's row under *Public
+   Dumps*, reads step 9 again over the whole layer in place, cutting
+   nothing (`readOutlinesAgain` in `layerBuild.ts`): for a change to how an
+   outline is read, in the minutes the read takes rather than a cut's hours.
+   It is the layer's `rederive` build (`Keeper.rederive`, which says what it
+   makes, `outlines`, beside the subset's `subset`), so it runs in the dump
+   worker under the heavy-job rules (§ A heavy job never runs beside a sync
+   run), with its progress, its *Cancel* and its closing line on the row as
+   any build's; no layer build or swap runs beside it, since a dump has one
+   build at a time. It is refused where no layer is in place, and reads
+   nothing over a layer holding no object, as a crash of the database
+   leaves it, which would take every outline away. A cancel stops it between
+   two of its steps; a statement under way runs to its end, and what a step
+   wrote stands.
 
 **The schedule** (`layerSchedule.ts`, ADR-0134 decision 6). The dump worker
 brings the layer forward by itself. Between builds, at most every ten minutes
@@ -2062,15 +2089,19 @@ running. A dump something is built from (`keeps` in the list) also has *Build
 newest*, which starts a `keep` build, and, where a local copy exists
 (`localCopy` in the list, shown under the row's description with its date and
 size) and its builder builds from a copy (`keeps.fromCopy`: the subset's and the OpenStreetMap layer's), *Build \<date\> copy*, which starts one from that copy. Where a build
-is in place and its builder can derive again without the dump (`keeps.rederives`,
-the subset's), *Derive again* starts a `rederive` (#1526), which reads no file.
+is in place and its builder can derive again without the dump (`keeps.rederives`:
+`subset` for the Wikidata copy, `outlines` for the OpenStreetMap layer), *Derive
+again* (#1526) or *Read the outlines again* (#3293) starts a `rederive`, which
+reads no file.
 *Cut a sample* and *Try the build* are offered only where the builder can be
 tried on a sample (`keeps.samples`); readership keeps only whole files and has
 neither.
 The row's last build stays the last that read a file; the re-derive has a
-line of its own under what is built (*Last derived again …*, with its outcome
-when it did not succeed), and among the earlier builds it says *Derived* and
-*Derived again from the subset in place*. `recentBuilds` keeps the last three
+line of its own under what is built (*Last derived again …*, or *Outlines last
+read again …*, with its outcome when it did not succeed), and among the
+earlier builds it says *Derived* and *Derived again from the subset in place*,
+or *Read* and *Outlines read again from the layer in place*, with the read's
+figures and step times as its outcome. `recentBuilds` keeps the last three
 of each, so re-derives never push the file builds out. A re-derive is refused
 where the entities table is empty, as a crash of the database leaves it
 (unlogged) while the record of the build says a subset is in place, and a
