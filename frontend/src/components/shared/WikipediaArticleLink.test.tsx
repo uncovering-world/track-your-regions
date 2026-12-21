@@ -75,6 +75,18 @@ describe('a Wikipedia link in the reader\'s language', () => {
     await act(async () => { await fetchEdition.mock.results[0].value; });
     expect(container).toBeEmptyDOMElement();
   });
+
+  it('offers nothing beside a stored article whose edition the reader names by another code (nb for no.wikipedia.org)', async () => {
+    // The Vigeland Park, stored in Norwegian Bokmål's edition, for a reader whose browser asks for nb.
+    const stored = 'https://no.wikipedia.org/wiki/Vigelandsparken';
+    order.current = ['nb', 'en'];
+    fetchEdition.mockResolvedValue({ url: stored, language: 'nb' });
+    const { container } = render(<ReaderEditionBeside article={stored} />);
+
+    await vi.waitFor(() => expect(fetchEdition).toHaveBeenCalled());
+    await act(async () => { await fetchEdition.mock.results[0].value; });
+    expect(container).toBeEmptyDOMElement();
+  });
 });
 
 /** Bruegel's Head of an Old Peasant Woman in the Alte Pinakothek: no English article, a German and a French one among its editions. */
