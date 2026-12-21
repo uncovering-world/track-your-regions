@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-religioso
+ids: {wikidata: Q93893642}
+statements:
+  name: Museo de Arte Religioso
+  alias: [Museo de Arte Religioso del Cusco, Museo del Palacio Arzobispal, Palacio Arzobispal del Cusco, Museum of Religious Art]
+  shape: point
+  location: {lat: -13.51619, lon: -71.97643}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235", note: "on Calle Hatun Rumiyoc, a block from the Plaza de Armas"}
+  construction: {from: "15XX", until: "15XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235", note: "the Archbishop's Palace, a colonial house of the 16th century on the palace of Inca Roca"}
+  use:
+    - {value: bishop's palace, from: "15XX", until: '', source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Religioso_del_Cusco", note: "built for the first bishop, Vicente de Valverde"}
+    - {value: archbishop's palace, from: "19XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235"}
+    - {value: museum, from: "1969-06-24", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Religioso_del_Cusco"}
+  closure: {from: "2018", until: "2020-02-29", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Religioso_del_Cusco", note: "from late 2018, for works on the building and the exhibition"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235", note: "9:00-16:30, on the religious circuit's ticket"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Arte_Religioso_del_Cusco"
+  picture: "Museo de Arte Religioso del Arzobispado, Cusco, Perú, 2015-07-31, DD 62.JPG"
+  address: "Calle Hatun Rumiyoc, Cusco"
+  stood: {from: "15XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235
+  - https://es.wikipedia.org/wiki/Museo_de_Arte_Religioso_del_Cusco
+unmodelled:
+  - fact: "The Archbishop's Palace of Cusco was built in the 16th century; no page read gives the years of the work"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The lower walls of the Archbishop's Palace are those of the Inca palace of Inca Roca, with the twelve-angled stone among them"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  Paintings of the Cusco School in the Archbishop's Palace, a block east of the Plaza de Armas: the twelve canvases
+  of the Corpus Christi series and Diego Quispe Tito's nine of the Zodiac. Archbishop Ricardo Durand Flórez opened
+  it, with the collection José Orihuela Yábar gave.
+  The outer wall on Hatun Rumiyoc holds the twelve-angled stone, which has a file and is seen from the street
+  without a ticket.
+  The Museum Guide of 2023 lists it as the Museo del Palacio Arzobispal.

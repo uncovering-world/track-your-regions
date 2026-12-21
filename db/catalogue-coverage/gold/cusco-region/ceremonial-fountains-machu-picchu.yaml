@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ceremonial-fountains-machu-picchu
+statements:
+  name: Ceremonial fountains (Machu Picchu)
+  alias: [Fuentes ceremoniales, Escalinata de las fuentes, Stairway of the Fountains]
+  shape: point
+  location: {value: {lat: -13.16397, lon: -72.5448}, source: "https://commons.wikimedia.org/wiki/File:Machu_Picchu_site_map.svg", note: "the plan's ritual fountain, set on structures of known position; beside the Temple of the Sun and the Royal Residence, where the Spanish article puts the first and chief one"}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "beside the great stairway, inside the one gate"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: https://es.wikipedia.org/wiki/Machu_Picchu
+  picture: "Lascar Water fountains (4548732166).jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://commons.wikimedia.org/wiki/File:Machu_Picchu_site_map.svg
+notes: |
+  Sixteen falls of water, one below another, beside the great stairway that runs down across the city, fed from a spring
+  on Machu Picchu Mountain through a stone channel. Wikivoyage says they still run, so they are not written as a ruin.
+  The point is the uppermost, first fountain's; the row runs downhill from it to the east. Wikivoyage's own point
+  (-13.16331, -72.54455) lies 75 m north, beside the Temple of the Condor.
+  Wikidata has no item for them. No page dates them apart from the city, built about 1450-1470.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pisac-market
+ids: {wikidata: Q140827987}
+statements:
+  name: Pisac Market
+  alias: [Mercado Artesanal de Písac, Mercado de Pisac, Feria de Písac]
+  shape: point
+  location: {lat: -13.42008, lon: -71.85078}
+  placed_in: Peru > Cusco Region > Calca
+  within: {value: sacred-valley, source: "https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas", note: "the article counts Písac and its craft fair among the valley's towns"}
+  season_rule: {value: "Every day; the main market days are Tuesday, Thursday and Sunday, and Sunday is the largest, when the communities round about bring their produce", source: "https://en.wikivoyage.org/wiki/Pisac"}
+  access: open
+  wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_Artesanal_de_Písac"
+  picture: "Facade of the Mercado Artesanal de Pisac in Cusco, Peru.jpg"
+  address: {value: "Calle Intihuatana, Písac", source: "https://es.wikipedia.org/wiki/Mercado_Artesanal_de_Písac"}
+  stood: {from: "2021-06-07", source: "https://es.wikipedia.org/wiki/Mercado_Artesanal_de_Písac", note: "the market building, inaugurated by the infobox"}
+kinds:
+  markets: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Mercado_Artesanal_de_Písac"
+  - https://cosituc.gob.pe/pisac/
+  - https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas
+  - https://en.wikivoyage.org/wiki/Pisac
+notes: |
+  The largest and best-known craft market of the region: weaving, silver, ceramics and gourds, and on Sundays the
+  farmers' market of the Quechua communities, where some goods still change hands by barter.
+  It long filled the Plaza Constitución and the streets round it, and the town has since moved craftsmen into a
+  market building; the item and the picture are of that building, and its point is written.
+  The town announced the move in 2020 and the building was inaugurated on 7 June 2021.
+  The survey line has no item; Q140827987 is the market's.

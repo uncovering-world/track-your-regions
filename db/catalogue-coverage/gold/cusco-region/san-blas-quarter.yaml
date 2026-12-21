@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-blas-quarter
+statements:
+  name: San Blas
+  alias: [Barrio de San Blas, San Blas quarter, Barrio Tradicional de San Blas, Barrio de los Artesanos, "T'oqokachi"]
+  shape: area
+  location: {value: {lat: -13.51551, lon: -71.97447}, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3655"}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3655", note: "500 m north-east of the Plaza de Armas, in the historic centre"}
+  access: open
+  picture: "Plaza de San Blas, Cusco, Perú.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3655
+notes: |
+  The craftsmen's quarter on the hill north-east of the main square: steep cobbled lanes, adobe houses with
+  colonial balconies, workshops and small hotels round the Plazoleta de San Blas and its church. The Inca quarter
+  was T'oqokachi.
+  No Wikidata item and no Wikipedia article of its own; San Blas (Cusco) redirects to the church's article, and the
+  survey line found no item either. The point is the state inventory's.
+  The state inventory dates the colonial quarter to the 16th century, and its fountain wall, the Paccha de San
+  Blas, to the works of the 1980s. It is a neighbourhood, so it states no `stood`.

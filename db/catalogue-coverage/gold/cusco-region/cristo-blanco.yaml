@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cristo-blanco
+ids: {wikidata: Q107554678}
+statements:
+  name: Cristo Blanco
+  alias: [White Christ, Mirador Cristo Blanco, Cristo Blanco del Cusco]
+  shape: point
+  location: {lat: -13.50955, lon: -71.97813}
+  placed_in: Peru > Cusco Region > Cusco
+  construction: {from: "1945", until: "1945", source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "erected in 1945; one page has the first stone laid at Inti Raymi, without a year"}
+  maker:
+    - {value: Ernesto Olazo Allende, role: artist, source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "the author by the infobox, and the maker by the Brazil-Arab News Agency"}
+    - {value: Francisco Olazo Allende, role: artist, source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "named with Ernesto as the artist by the infobox; alone by two travel pages"}
+  access: {value: open, source: "https://terandes.com/en/blog/cusco/viewpoints/white-christ/", note: "free, from early morning to sunset"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cristo_Blanco"
+  picture: "CristoBlancoCuzco.jpg"
+  depicts: [Q302]
+  stood: {from: "1945", source: "https://es.wikipedia.org/wiki/Cristo_Blanco"}
+kinds:
+  public-art: {type: religious-statue}
+  viewpoints: {}
+sources:
+  - https://anba.com.br/en/the-white-christ-of-cuzco/
+  - https://www.iperu.org/cusco/cristo-blanco-del-cusco
+  - https://imachupicchu.com/representative-monuments-cusco/
+  - https://es.wikipedia.org/wiki/Cristo_Blanco
+  - https://terandes.com/en/blog/cusco/viewpoints/white-christ/
+unmodelled:
+  - fact: "The Cristo Blanco is given to Ernesto Olazo Allende, to his brother Francisco, or to both"
+    missing: "a maker that sources give differently, apart from a maker known for certain"
+notes: |
+  A white Christ 8 m high with open arms on the hill of Pukamuqu beside Sacsayhuamán, about 3,600 m up and seen
+  from the whole city; its foot is the widest view over Cusco. Of granite faced with marble and plaster.
+  A gift of the Palestinian Christian community of Cusco, on the initiative of the brothers Manuel and Federico
+  Jasaui Facuse, who were its patrons and not its makers.
+  Only the Spanish Wikipedia has an article. Its infobox is followed for the makers, since it alone accounts for
+  both names the other pages give one at a time. Iperú prints a third form, Ernesto Olazo Olivera.
+  The Spanish article calls it part of the World Heritage zone. That zone is the old town and three churches below,
+  so the file states no `within` the historic centre.

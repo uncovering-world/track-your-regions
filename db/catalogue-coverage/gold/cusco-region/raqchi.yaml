@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: raqchi
+ids: {wikidata: [Q2876258, Q42832952]}
+statements:
+  name: Raqchi
+  alias: ["Raqch'i", Racchi, Temple of Wiracocha, Templo de Viracocha]
+  shape: area
+  location: {lat: -14.175, lon: -71.36667}
+  placed_in: Peru > Cusco Region > Canchis
+  construction: {from: "1493?", until: "1527?", source: "https://en.wikipedia.org/wiki/Raqch'i", note: "bounds, not dates: by Inca tradition Huayna Cápac (1493-1527) ordered the great temple; the Incas built the rest at dates no page gives"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Raqch'i", note: "the temple was destroyed by the Spaniards; at a date no page gives"}
+  stood: {from: "1527?", source: "https://en.wikipedia.org/wiki/Raqch'i"}
+  access: {value: open, source: https://www.culturacusco.gob.pe/parques/raqchi/, note: "the Ministry gives the hours as 07:00 to 17:00"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/raqchi/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Raqch'i"
+  picture: "Raqchi 2006.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Raqch'i"
+  - https://es.wikipedia.org/wiki/Racchi
+  - https://en.wikipedia.org/wiki/Sacred_Valley
+  - https://www.culturacusco.gob.pe/parques/raqchi/
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "By Inca tradition the temple of Wiracocha at Raqchi was built on the order of Huayna Cápac, who reigned 1493-1527"
+    missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+notes: |
+  An Inca sanctuary and way station at 3,480 m by the Vilcanota, 117 km from Cusco on the road to Puno. What stands
+  of the temple is its middle wall of adobe on a stone base, 92 m long and 14 m high by the Ministry (18 to 20 m by the
+  articles), and the stumps of its columns. Beside it are twelve houses, a pool fed by a spring, and 152 round
+  storehouses.
+  Two items are written: Q2876258 has the articles, Q42832952 is a heritage-register record of the same site.
+  Wikivoyage's list of the places of the Cusco Tourist Ticket does not name it.

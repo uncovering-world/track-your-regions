@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hornos-coloniales-pisac
+statements:
+  name: Hornos coloniales of Pisac
+  alias: [Hornos coloniales, Colonial clay-oven bakeries of Pisac, Hornos coloniales de Pisac]
+  shape: none
+  is_class: true
+  placed_in: Peru > Cusco Region > Calca
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Pisac
+  - https://carta.menu/restaurants/pisac/runa-colonial
+  - https://antipode-bolivia.com/en-map-pisac-market
+unmodelled:
+  - fact: "Several bakeries of Pisac bake bread and empanadas in wood-fired clay ovens, the hornos coloniales"
+    missing: "a class of small places at an open set of addresses in one town; the gold can name only the town, and no page lists them"
+notes: |
+  The bakeries of Pisac that bake bread and empanadas in wood-fired clay ovens, a stop on every market day. A class
+  and not one house: Wikivoyage writes of them in the plural, and one that a page names is the Horno Colonial San
+  Francisco on Calle Mariscal Castilla. A tick on it is "I ate from one".
+  They still bake: a menu page with recent reviews and a travel map both send people to them.
+  The survey line names no single place, has no item and no point, so the file has no location. No page read that
+  may be read dates an oven; guests' claims of two hundred years are not taken.

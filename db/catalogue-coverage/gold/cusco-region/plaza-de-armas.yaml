@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-armas
+ids: {wikidata: Q9060929}
+statements:
+  name: Plaza de Armas
+  alias: [Plaza de Armas de Cusco, Plaza de Armas (Cusco), Huacaypata, Haukaypata, Aucaypata]
+  shape: area
+  location: {lat: -13.51671, lon: -71.97882}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Plaza_de_Armas_de_Cusco", note: "in the very middle of the historic centre"}
+  part_of: {value: qhapaq-nan, role: component, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo, note: "the article names the Plaza Hanan Hauk'aypata among the listed components of the Cusco region"}
+  construction:
+    - {from: "14XX", until: "14XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2600", note: "the Inca square, laid out in the 15th century by order of Pachacútec; it was larger than today's. The articles add that Sinchi Roca first dried the swamp here and Pachacútec finished it"}
+    - {from: "1555", until: '', source: "https://es.wikipedia.org/wiki/Plaza_de_Armas_de_Cusco", note: "the present square, cut out of the larger one when the corregidor Sebastián Garcilaso de la Vega allowed building in the middle of it; no page read says when the blocks were finished"}
+  access: open
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Cusco)"
+  picture: "Plaza de Armas, Cusco, Perú, 2015-07-31, DD 53-56 PAN.jpg"
+  stood: {from: "14XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2600"}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo
+  - "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Cusco)"
+  - https://es.wikipedia.org/wiki/Plaza_de_Armas_de_Cusco
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2600
+unmodelled:
+  - fact: "The Inca square of Cusco was laid out in the 15th century by order of Pachacútec; no page read gives the years of the work"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+notes: |
+  The square of the Inca capital, where its armies were received and its feasts held, and of the Spanish city,
+  under the cathedral and the Compañía, with arcades on every side. Túpac Amaru II was executed here in 1781. Inti
+  Raymi, Corpus Christi, the Señor de los Temblores on Holy Monday and the Santurantikuy fair all come here.
+  Scholars disagree on the Inca name, Aucaypata (the warrior's place) or Huacaypata (the place of weeping, or the
+  sacred place); each is an alias. The Inca square ran on over the river Saphy to today's Plaza Regocijo, then
+  Cusipata.
+  A bronze statue of Pachacútec was set at its centre in the 1990s, by the state inventory.
+  Both infoboxes put the square's founding in the 11th century, by the legend of Manco Cápac, and give 1535 for the
+  Spanish one; the state inventory's 15th century is followed.

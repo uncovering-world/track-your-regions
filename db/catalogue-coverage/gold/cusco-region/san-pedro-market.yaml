@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-pedro-market
+ids: {wikidata: Q26213804}
+statements:
+  name: San Pedro Market
+  alias: [Mercado Central de San Pedro, Mercado San Pedro, Mercado Frisancho]
+  shape: point
+  location: {lat: -13.521, lon: -71.98262}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro", note: "in the historic centre, facing the church of San Pedro"}
+  construction:
+    - {from: "1925", until: "1950", source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro", note: "opened on 7 June 1925 with its first part built; the article and its infobox have the whole finished in 1950"}
+    - {from: "1955", until: '', source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro", note: "the southern block pulled down and the market enlarged, after the earthquake of 1950"}
+  maker: {value: Gustave Eiffel, role: architect, source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro", note: "the older part, by the article and the state inventory; he died in 1923"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6899", note: "free, every day from about 6:00 to 16:00 or 18:00"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro"
+  picture: "San Pedro Market.jpg"
+  address: {value: "Calle Cascaparo s/n, Cusco", source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro"}
+  stood: {from: "1925-06-07", source: "https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro"}
+kinds:
+  markets: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://es.wikipedia.org/wiki/Mercado_Central_de_San_Pedro
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6899
+unmodelled:
+  - fact: "The older part of San Pedro Market is credited to Gustave Eiffel, who died in 1923, before it was built"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Cusco's oldest covered market, an iron hall of 1,180 stalls by San Pedro station: fruit, bread, cheese, juices,
+  cooked lunches, herbs for offerings and, more and more, things for tourists. Mayor Manuel Silvestre Frisancho
+  moved the open-air market off the squares to it, and for years it bore his name.
+  National monument since 27 November 2024. Wikivoyage gives 6:00-18:00 and 6:00-16:00 on Sundays, the state
+  inventory 6:30-16:00.

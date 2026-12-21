@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-historico-regional
+ids: {wikidata: Q54800990}
+statements:
+  name: Museo Histórico Regional del Cusco
+  alias: [Museo Histórico Regional, Casa del Inca Garcilaso de la Vega, Casa Garcilaso, Regional Historical Museum of Cusco]
+  shape: point
+  location: {lat: -13.5176, lon: -71.98038}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Plaza_Regocijo", note: "among the colonial houses round Plaza Regocijo, in the historic centre"}
+  construction: {from: "15XX", until: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=894", note: "bounds: the house is in the style of the end of the 16th century and the beginning of the 17th"}
+  use: {value: museum, from: "1946-04-30", source: "https://es.wikipedia.org/wiki/Museo_Histórico_Regional_del_Cusco", note: "the infoboxes of both language articles, the English one with its former name, the Viceregal Museum; the ministry that runs it dates the Museo Histórico Regional to 1 March 1967"}
+  access: {value: open, source: "https://museos.cultura.pe/museos/museo-hist%C3%B3rico-regional-de-cusco", note: "every day 8:00-17:00, on the Boleto Turístico"}
+  website: https://museogarcilaso.culturacusco.gob.pe/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Regional_Historical_Museum_of_Cusco"
+  picture: "Casa Garcilaso.jpg"
+  address: {value: "Calle Garcilaso, corner of Calle Heladeros, Cusco", source: "https://es.wikipedia.org/wiki/Museo_Histórico_Regional_del_Cusco"}
+  stood: {from: "15XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=894"}
+kinds:
+  history-museums: {}
+sources:
+  - https://es.wikipedia.org/wiki/Museo_Histórico_Regional_del_Cusco
+  - https://cosituc.gob.pe/museo-historico-regional/
+  - https://museogarcilaso.culturacusco.gob.pe/
+  - https://es.wikipedia.org/wiki/Plaza_Regocijo
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=894
+  - "https://museos.cultura.pe/museos/museo-hist%C3%B3rico-regional-de-cusco"
+unmodelled:
+  - fact: "The house of the Inca Garcilaso is dated only by its style, of the end of the 16th century and the beginning of the 17th"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The house of the Inca Garcilaso stands on Inca terraces of the square of Cusipata"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The house where the chronicler Inca Garcilaso de la Vega, son of a Spanish captain and an Inca princess, was born
+  and lived; thirteen rooms on the history of the region, from fossils to the Cusco School and Túpac Amaru.
+  The two dates are read as one house and two museums, by judgement: a museum since 30 April 1946, under its
+  present name since 1967. The Spanish article on the Casa del Almirante says instead that the university first set
+  up the Museo Histórico Regional there; no other page read does. The English article on the historic centre puts the
+  Viceregal Museum in the Casa de los Cuatro Bustos until it was renamed and moved in 1967, and yet has this house made
+  a museum in 1946, as both articles on the museum do.
+  The house's restoration was finished in 1975. Wikidata's address, on Hatun Rumiyoc, is another place's.
+  The state inventory gives Monday to Saturday 9:00-17:00; the ministry's page of open museums is newer and is
+  followed.

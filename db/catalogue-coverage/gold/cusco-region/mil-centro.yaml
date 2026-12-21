@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mil-centro
+ids: {wikidata: Q139771948}
+statements:
+  name: MIL Centro
+  alias: [MIL]
+  shape: point
+  location: {lat: -13.33254, lon: -72.19669}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: "https://milcentro.pe/docs/terms", note: "its own address is Valle Sagrado, Cusco; it stands by the ruins of Moray, on the plateau above the river"}
+  maker: {value: Estudio Rafael Freyre, role: architect, source: judgement, note: "the item's architect statement (P84, Q139790113); no page read names one"}
+  season_rule: {value: "Lunch only, Tuesday to Sunday, 12:00-14:30", source: "https://milcentro.pe/about"}
+  access: {value: open, source: "https://milcentro.pe/about", note: "by booking"}
+  website: https://milcentro.pe/
+  picture: {rule: "A photograph of the restaurant's building beside the terraces of Moray, its patio or its tables", note: "no picture of it was found on Commons in December 2026"}
+  stood: {from: "2018-03", source: "https://en.wikipedia.org/wiki/Virgilio_Martínez_Véliz", note: "\"In March 2018, he opened Mil\""}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Virgilio_Martínez_Véliz"
+  - https://milcentro.pe/en/
+  - https://milcentro.pe/docs/terms
+  - https://milcentro.pe/about
+notes: |
+  Virgilio Martínez and Pía León's restaurant and research centre beside the ruins of Moray, 3,568 m up, founded
+  with Malena Martínez of Mater: a tasting menu of eight Andean ecosystems, grown and gathered with the communities
+  of Mullak'as-Misminay and K'acllaraccay. Visits to the fields and workshops start at 9:30.
+  Open today: its site is of 2026 and gives its hours.
+  No Wikipedia article. No page read says whether the building is new or an older one made over, so no construction
+  is written.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-blas-church
+ids: {wikidata: Q5910016}
+statements:
+  name: Church of San Blas
+  alias: [Iglesia de San Blas, Templo de San Blas]
+  shape: point
+  location: {lat: -13.51501, lon: -71.97448}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: san-blas-quarter, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)", note: "on the Plazoleta de San Blas, the heart of the quarter"}
+  construction: {from: "1563~", until: "1563~", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=899", note: "\"built towards 1563\"; the Museum Guide of 2023 gives 1562"}
+  access: {value: open, source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "every day 8:00-18:00, by ticket, alone or on the religious circuit's; free for worship, by the state inventory"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"
+  picture: "Lascar Iglesia de San Blas (San Blas church) (Cuzco) (4578175980).jpg"
+  dedicated_to: [Q151967]
+  stood: {from: "1563~", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=899"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=899
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+notes: |
+  A plain parish church of adobe with a bell gable, about 430 m north-east of the Plaza de Armas, known for the
+  carved pulpit inside (a file of its own). One of the first five parishes for Indians in the city, founded under
+  Juan Polo de Ondegardo. By the Spanish article it stands on an Inca shrine to Illapa, the thunder; another
+  account there, marked as unsourced, dates it to 1544.
+  The earthquake of 1650 led to stone reinforcement of part of the walls. No page says the church was destroyed, so
+  the period it stood is not split.
+  Restored in 2024 by the regional office of culture (the state inventory).
+  No page names its builder. The state inventory describes stone walls and a single tower, against the Spanish
+  article's adobe and bell gable; the photographs show the bell gable.

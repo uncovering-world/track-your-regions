@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-residence-machu-picchu
+statements:
+  name: Royal Residence (Machu Picchu)
+  alias: [Royal Residence, Royal Palace, Residencia Real, Casa del Inka]
+  shape: point
+  location: {value: {lat: -13.16387, lon: -72.54486}, source: "https://commons.wikimedia.org/wiki/File:Machu_Picchu_site_map.svg", note: "the plan's Royal Palace, set on structures of known position; across the great stairway from the Temple of the Sun, as the Spanish article describes it"}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "in the upper town, inside the one gate"}
+  ruined: {source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "roofless walls; at a date no page gives"}
+  stood: true
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "on the designed route of Circuit 3 (3-B), as the House of the Inka"}
+  visible: something
+  wikipedia_url: https://es.wikipedia.org/wiki/Machu_Picchu
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://commons.wikimedia.org/wiki/File:Machu_Picchu_site_map.svg
+notes: |
+  The finest and largest dwelling of the city: two rooms with great single-stone lintels, a service room with a drain, a
+  yard for llamas and a private terrace over the eastern side. Its door faces the first fountain and, across the great
+  stairway, the Temple of the Sun.
+  Wikidata has no item for it, and its point is read off a plan.
+  No picture is written: no file found on Commons names the building with certainty.
+  No page dates it apart from the city, so it has no construction of its own; the city was built about 1450-1470.

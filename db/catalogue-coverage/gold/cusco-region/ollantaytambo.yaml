@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ollantaytambo
+ids: {wikidata: [Q916382, Q135702608]}
+statements:
+  name: Ollantaytambo
+  alias: [Ullantaytampu]
+  shape: area
+  location: {lat: -13.25806, lon: -72.26333}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: https://en.wikipedia.org/wiki/Ollantaytambo, note: "\"Ollantaytambo in the Sacred Valley of the Incas\""}
+  construction: {from: "145X~", until: "", source: https://en.wikipedia.org/wiki/Ollantaytambo, note: "about the middle of the 15th century Pachacútec razed the town that was here and built it anew with a ceremonial centre, whose temple was still under work when it was left"}
+  use:
+    - {value: royal estate, from: "145X~", source: https://en.wikipedia.org/wiki/Ollantaytambo, note: "Pachacútec's, and his family clan's after his death in 1471; in 1540 its people were assigned to Hernando Pizarro"}
+    - {value: capital of Manco Inca, from: "1536~", until: "1537~", source: https://en.wikipedia.org/wiki/Ollantaytambo, note: "for the months of his war on the Spaniards at Cusco; the years are the battle's and the one before it, by judgement"}
+  ruined: {source: https://en.wikipedia.org/wiki/Ollantaytambo, note: "the ceremonial centre on the hill west of the town, at a date no page gives; the old town below is still lived in"}
+  stood: {from: "145X~", source: https://en.wikipedia.org/wiki/Ollantaytambo}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Ollantaytambo, note: "the streets free; the ruins on the hill with the Cusco Tourist Ticket (boleto turístico), sold at the entrance, and the Ministry gives their hours as 07:00 to 16:30"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/ollantaytambo/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ollantaytambo
+  picture: "Ollantaytambo - Heiliges Tal.jpg"
+kinds:
+  archaeology: {type: site}
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ollantaytambo
+  - https://es.wikipedia.org/wiki/Ollantaytambo
+  - https://en.wikivoyage.org/wiki/Ollantaytambo
+  - https://www.culturacusco.gob.pe/parques/ollantaytambo/
+unmodelled:
+  - fact: "Garcilaso de la Vega gives the building of Ollantaytambo to Viracocha Inca, where Sarmiento de Gamboa gives it to Pachacútec"
+    missing: "a second, contested account of who built a place and when, beside the accepted one"
+notes: |
+  A living town on its Inca plan of walled blocks and straight lanes, and the terraced hill above it with the unfinished
+  Temple of the Sun. One file for both: the survey has one line with both kinds, and every article has one page. Its
+  aliases there, Qosqo Ayllu and the Temple of the Sun with the Baños de la Ñusta, name parts and are not copied.
+  It lies at 2,792 m where the Patakancha meets the Urubamba, 72 km from Cusco by road, and is the last town of the
+  valley before Machu Picchu, where many travellers take the train.
+  In 1537 Manco Inca beat a Spanish force here from the terraces, then withdrew to Vilcabamba.
+  Q916382 is the town and has the articles; Q135702608 is the archaeological park, 34,800 ha by the Ministry.

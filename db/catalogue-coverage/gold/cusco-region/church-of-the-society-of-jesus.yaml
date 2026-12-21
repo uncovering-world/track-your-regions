@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-the-society-of-jesus
+ids: {wikidata: Q10974742}
+statements:
+  name: Church of the Society of Jesus
+  alias: [Iglesia de la Compañía de Jesús, La Compañía, Templo de la Compañía de Jesús]
+  shape: point
+  location: {lat: -13.5174, lon: -71.9782}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús_(Cusco)", note: "on the south-east side of the Plaza de Armas"}
+  construction: {from: "1651-08-22", until: "1668", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús_(Cusco)", note: "17 years; the nave's vault was closed on 22 August 1653. The English article's opening and infobox give 1673 as the end, and its text quotes a diary of July 1668 on the new church's opening"}
+  maker:
+    - {value: Jean-Baptiste Gilles, role: architect, source: "https://en.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús,_Cusco", note: "a Flemish Jesuit, Juan Bautista Egidiano in Spanish"}
+    - {value: Diego Martínez de Oviedo, role: builder, source: "https://en.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús,_Cusco", note: "directed the works on the façade"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=897", note: "by ticket outside worship, alone or on the Andean Baroque Route's"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús,_Cusco"
+  picture: "Compañía de Jesus Décembre 2007 - Vue de Face.jpg"
+  dedicated_to: [Q201201]
+  stood:
+    - {from: "1576", until: "1650", reason: demolished, source: "https://en.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús,_Cusco", note: "the first church, which the earthquake of 1650 damaged so badly that it had to be pulled down whole. It is dated by its start alone: 1576 by the English article's opening and the state inventory, 1571 by both articles' history"}
+    - {from: "1668", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús_(Cusco)"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús_(Cusco)"
+  - "https://en.wikipedia.org/wiki/Iglesia_de_la_Compañía_de_Jesús,_Cusco"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=897
+notes: |
+  The Jesuits' church on the Plaza de Armas, on the ground of Amarucancha, the palace of Huayna Cápac; a leading
+  work of Andean Baroque, whose size next to the cathedral drew a formal protest in 1656. Its carved altarpiece is
+  over 21 m high.
+  The Jesuits were expelled in 1767 and the church served as the parish church of El Sagrario until they came back.
+  It stayed in worship.
+  The earthquake of 1950 threw down the east tower and split the dome; it was restored, and is not a new building.
+  The file is the church. The chapel of the Virgin of Loreto and the chapel of San Ignacio stand either side of it.
+  The dedication, the Transfiguration of the Lord, is the one the English article quotes from the diary of 1668.

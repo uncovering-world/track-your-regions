@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-qosqo-de-arte-nativo
+ids: {wikidata: [Q68591365, Q113663112]}
+statements:
+  name: Centro Qosqo de Arte Nativo
+  alias: [Centro Qosqo, Teatro del Centro Qosqo de Arte Nativo]
+  shape: point
+  location: {lat: -13.52194, lon: -71.9755}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: judgement, note: "on Avenida El Sol, three blocks from the Plaza de Armas and next to the Qorikancha's esplanade"}
+  construction: {from: "1956", until: "1973", source: "https://es.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo", note: "bounds: the ground was granted in 1956 and the hall was finished in 1973"}
+  season_rule: {value: "A show of music and dance every day", source: "https://es.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo"}
+  access: {value: open, source: "https://cosituc.gob.pe/centro-qosqo-de-arte-nativo/", note: "on the Boleto Turístico"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo"
+  picture: "Centro Qosqo 3.jpg"
+  address: {value: "Avenida El Sol 604, Cusco", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2705"}
+  stood: {from: "1973", source: "https://es.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - https://es.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo
+  - https://cosituc.gob.pe/centro-qosqo-de-arte-nativo/
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2705
+unmodelled:
+  - fact: "The Centro Qosqo de Arte Nativo was founded in 1924 and got its own hall on Avenida El Sol in 1973"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "The hall of the Centro Qosqo was built between 1956, when its ground was granted, and 1973, when it was finished"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+notes: |
+  The oldest folk music and dance society of Peru, recognised by the state in 1933, whose company of about seventy
+  dances and plays every day in its own theatre, from a repertoire of over fifty dances; it also keeps a small
+  museum of costumes. From 1952 it staged Inti Raymi.
+  Two items are written: Q68591365 is the society, with the articles, and Q113663112 its theatre, whose point is
+  taken.
+  The domain its pages once named now leads to a gambling site, so no website is written.

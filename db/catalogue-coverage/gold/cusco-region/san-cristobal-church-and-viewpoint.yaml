@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-cristobal-church-and-viewpoint
+ids: {wikidata: Q70759876}
+statements:
+  name: Church of San Cristóbal
+  alias: [Iglesia de San Cristóbal, Templo de San Cristóbal, Mirador de San Cristóbal, San Cristóbal church and viewpoint]
+  shape: point
+  location: {lat: -13.51336, lon: -71.98011}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)", note: "at the upper edge of the old town, on the way up to Sacsayhuamán"}
+  construction: {from: "1673", until: "1699", source: "https://es.wikipedia.org/wiki/Manuel_de_Mollinedo_y_Angulo", note: "the present church, rebuilt after the earthquake of 1650 at the cost of Bishop Mollinedo, whose arms are on the tower's base. The infobox puts the work at the end of the 17th century, and no page read gives its years: they are the bounds of his time as bishop, from 1673 to his death on 26 September 1699"}
+  maker: {value: Marcos Uscamayta, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)", note: "in charge of the rebuilding"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=926", note: "every day from 8:30 to 18:00, by ticket, alone or on the religious circuit's, with a ticket for the bell tower; the square before it, with the view, is free at any hour"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)"
+  picture: "Vista Iglesia San Cristóbal.jpg"
+  address: {value: "Calle Don Bosco s/n, Cusco", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)"}
+  dedicated_to: [Q193507]
+  stood:
+    - {from: "1546", until: "1650", reason: destroyed, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)", note: "the chapel built by Cristóbal Paullu Inca, dated 1546 by the infobox, a parish church by about 1560, destroyed by the earthquake of 1650"}
+    - {from: "16XX", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)"}
+kinds:
+  places-of-worship: {type: church}
+  viewpoints: {}
+sources:
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6018
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Cusco)"
+  - https://es.wikipedia.org/wiki/Manuel_de_Mollinedo_y_Angulo
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=926
+unmodelled:
+  - fact: "The present church of San Cristóbal was rebuilt after the earthquake of 1650 under Bishop Manuel de Mollinedo y Angulo; no page read gives the years of the work"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+notes: |
+  The highest church of the old town, on a terrace of Colcampata, the palace tradition gives to Manco Cápac, with a
+  wide view over the roofs of Cusco from its square and its bell tower. The church and the viewpoint are one stop,
+  so one file.
+  Its founder was Cristóbal Paullu Inca, a son of Huayna Cápac who sided with the Spanish; he took his name at his
+  baptism about 1543, and his remains were found under the church in 2007. He was its patron, not its builder.
+  The tower, the doors and the choir are of stone and the rest adobe. The state inventory says in one place that
+  the tower withstood the earthquake of 1650, and in another that the church was rebuilt after it; the Spanish
+  article has the tower built in the rebuilding, and is followed.

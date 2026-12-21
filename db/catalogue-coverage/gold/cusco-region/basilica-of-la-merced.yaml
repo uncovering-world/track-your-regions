@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-of-la-merced
+ids: {wikidata: Q1798947}
+statements:
+  name: Basilica of La Merced
+  alias: [Iglesia de la Merced, Basílica Menor de La Merced, Templo y Convento de La Merced, Basilica and convent of La Merced]
+  shape: point
+  location: {lat: -13.51843, lon: -71.97898}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)", note: "100 m south-west of the Plaza de Armas"}
+  construction:
+    - {from: "1651", until: "1670", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)", note: "the present church and convent, in the page's words \"must have been built\" in these years"}
+    - {from: "1692", until: "1696", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)", note: "the tower and, by the same page, the second cloister"}
+  maker: {value: Diego Martínez de Oviedo, role: architect, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=898", note: "the first cloister, built about 1660; no page read names the church's architect"}
+  use: {value: museum, from: "1982", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "in rooms of the convent"}
+  access: {value: open, source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "the convent's museum, Monday to Saturday 8:00-12:30 and 14:00-17:30, by ticket; the church at its hours of worship"}
+  season_rule: {value: "The museum is closed on Sundays", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)"
+  picture: "Iglesia La Merced Cuzco.jpg"
+  address: {value: "Calle Mantas 121, Cusco", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  stood:
+    - {from: "1538~", until: "1650", reason: destroyed, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)", note: "the first church, begun about 1538 and destroyed by the earthquake of 1650"}
+    - {from: "1670", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=898
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+unmodelled:
+  - fact: "The Mercedarians founded their house in Cusco in 1535-1536 and began its first church about 1538, when Pizarro gave them the ground"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The Mercedarians' church and convent, with a Renaissance and a Baroque cloister and a museum whose best-known
+  piece is a gold monstrance of 22 kg set with diamonds and pearls. Diego de Almagro, father and son, and Gonzalo
+  Pizarro are buried here. On Holy Monday the Señor de los Temblores stops here for an hour.
+  The state inventory calls the second cloister probably older than the earthquake of 1650, and the Spanish article
+  dates it with the tower.
+  Damaged in 1950 and 1986, it was reopened restored on 20 December 1996.
+  Its dedication, Our Lady of Mercy, is not written: no item was found for that title of the Virgin apart from an
+  image type.

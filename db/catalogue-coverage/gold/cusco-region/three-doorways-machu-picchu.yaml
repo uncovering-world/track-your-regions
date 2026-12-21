@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: three-doorways-machu-picchu
+statements:
+  name: Group of the Three Doorways (Machu Picchu)
+  alias: [Group of the Three Doorways, Tres Portadas, Grupo de las tres portadas]
+  shape: area
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "in the lower town, facing the main plaza, inside the one gate"}
+  ruined: {source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "roofless walls; at a date no page gives"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: https://es.wikipedia.org/wiki/Machu_Picchu
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+notes: |
+  A block of three large walled compounds, set out in symmetry and joined to one another, whose three like doorways
+  open on the main plaza; it held houses and workshops.
+  No location is written: Wikidata has no item for it, and neither the articles, Wikivoyage, the Ministry's route plans
+  nor the plan on Commons marks it. It is on the eastern side of the main plaza, so its place is to be drawn from a
+  survey plan.
+  No picture is written: no file found on Commons names the group.
+  No page dates it apart from the city, so it has no construction of its own; the city was built about 1450-1470.

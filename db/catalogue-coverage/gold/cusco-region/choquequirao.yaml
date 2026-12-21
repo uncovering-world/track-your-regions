@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: choquequirao
+ids: {wikidata: Q1076285}
+statements:
+  name: Choquequirao
+  alias: ["Choqek'iraw", "Choqe K'iraw", Choqequirau]
+  shape: area
+  location: {lat: -13.39278, lon: -72.87389}
+  placed_in:
+    - {value: Peru > Cusco Region > La Convención, source: https://en.wikipedia.org/wiki/Choquequirao, note: "the district of Santa Teresa"}
+    - {value: Peru > Cusco Region > Anta, source: https://es.wikipedia.org/wiki/Choquequirao, note: "the district of Mollepata"}
+  construction: {from: "1438", until: "1493", source: https://en.wikipedia.org/wiki/Choquequirao, note: "bounds, not dates: two stages, which would be Pachacútec's (1438-1471) and his son Túpac Yupanqui's (1471-1493); the infobox's 1536 is the year Manco Inca took refuge in the region"}
+  ruined: {from: "1590~", source: https://en.wikipedia.org/wiki/Choquequirao, note: "abandoned about 1590 by the infobox, in the late 16th century by the text, and grown over by forest"}
+  stood: {from: "1493", source: https://en.wikipedia.org/wiki/Choquequirao}
+  closure: {from: "2026-02-01", until: "2026-04", source: https://elperuano.pe/noticia/287295-choquequirao-ingreso-al-parque-arqueologico-se-suspendera-desde-el-1-de-febrero-por-lluvias, note: "every way in shut for the rains; Andina reported on 20 April that it would open again that week"}
+  access: {value: open, source: https://www.culturacusco.gob.pe/parques/choquequirao/, note: "on foot only, two days each way from Cachora in Apurímac or some three days, 42 km, from Huancacalle; with a ticket sold on the way in; the Ministry gives the hours as 07:00 to 16:00"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/choquequirao/
+  wikipedia_url: https://en.wikipedia.org/wiki/Choquequirao
+  picture: "Choquequirao.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Choquequirao
+  - https://es.wikipedia.org/wiki/Choquequirao
+  - https://en.wikipedia.org/wiki/Túpac_Inca_Yupanqui
+  - https://en.wikivoyage.org/wiki/Choquequirao
+  - https://www.culturacusco.gob.pe/parques/choquequirao/
+  - https://elperuano.pe/noticia/287295-choquequirao-ingreso-al-parque-arqueologico-se-suspendera-desde-el-1-de-febrero-por-lluvias
+  - https://andina.pe/INGLES/noticia-peru-tourists-will-be-able-to-visit-choquequirao-again-starting-this-week-1071975.aspx
+unmodelled:
+  - fact: "Choquequirao's two stages of building are dated only to the reigns of Pachacútec and Túpac Yupanqui, between 1438 and 1493"
+    missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the second one's end, which the statement gives as the years of building"
+notes: |
+  An Inca city on a levelled spur at about 3,050 m, some 1,600 m above the Apurímac, much like Machu Picchu and only a
+  third dug out.
+  The articles put it in different provinces: the English in Santa Teresa, La Convención, the Spanish in Mollepata,
+  Anta, whose bounds it quotes from the law of 1929. Andina says between the two, so both are written.
+  The point is the English article's, on the spur 25 m from Wikivoyage's main plaza. Wikidata's and the Spanish article's (-13.39474,
+  -72.87224) lies 280 m to the south-east.
+  A listed stretch of the Qhapaq Ñan runs from Vitkos to it. No page read says the ruin itself is among the components,
+  so no `part_of` is written.

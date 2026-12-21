@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sayhuite
+ids: {wikidata: Q2989639}
+statements:
+  name: Sayhuite
+  alias: [Saywite, Saywiti, Sahuite]
+  shape: area
+  location: {lat: -13.54722, lon: -72.80278}
+  placed_in: Peru > Apurímac Region > Abancay
+  ruined: {source: https://en.wikipedia.org/wiki/Sayhuite, note: "the temple the chroniclers describe is gone, at a date no page gives; the carved stone lies in the open"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Sayhuite
+  picture: "Sayhuite Archaeological site - rock sculpture.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Sayhuite
+  - https://es.wikipedia.org/wiki/Sayhuite
+notes: |
+  An Inca sanctuary at 3,500 m at km 45 of the road from Abancay to Cusco, in the district of Curahuasi, Apurímac. It is
+  known for one granite boulder, some 11 m round, carved on top with more than two hundred figures: animals, terraces,
+  stairs and channels.
+  No page dates it, so it has no construction. No page read gives its hours or its fee.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aguas-calientes
+ids: {wikidata: Q397990}
+statements:
+  name: Aguas Calientes
+  alias: [Machupicchu, Machupicchu Pueblo, Machu Picchu Pueblo, "Aguas Calientes (Machu Picchu Pueblo)"]
+  shape: area
+  location: {lat: -13.15483, lon: -72.52533}
+  placed_in: Peru > Cusco Region > Urubamba
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru", note: "by train from Cusco or Ollantaytambo, or on foot"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru"
+  picture: "Machu Picchu, Peru - Laslovarga (262).jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Aguas_Calientes_(Perú)"
+  - "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru"
+notes: |
+  The town at the foot of Machu Picchu, about 2,040 m up in the gorge of the Vilcanota, where the trains end and
+  the buses to the ruins start; 6 km from them, or 90 minutes on foot. It is named after its
+  hot springs, or by the Spanish article after the river that crosses it.
+  It grew from a camp of the railway's builders, Maquinachayoq, in the 1920s, on the ground of a few farms of 1901;
+  the line opened in 1931. A law of 1941 names it Machupicchu Pueblo, and travellers still say Aguas Calientes.
+  It stands outside the gate of the Inca city, and below the Sacred Valley as the valley's file bounds it, so it
+  states no `within`.

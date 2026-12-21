@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-inkariy
+ids: {wikidata: Q107184324}
+statements:
+  name: Museo Inkariy
+  alias: [Inkariy Museum]
+  shape: point
+  location: {lat: -13.31768, lon: -71.99266}
+  placed_in: Peru > Cusco Region > Calca
+  within: {value: sacred-valley, source: "https://es.wikipedia.org/wiki/Museo_Inkariy"}
+  access: {value: open, source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "every day 9:00-17:00, by ticket"}
+  website: https://museoinkariy.com/
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_Inkariy"
+  picture: "Representación de ritual frente a la Gran Huanca, Sala de Chavín, Museo Inkariy.jpg"
+  address: {value: "Carretera Cusco-Calca-Urubamba km 53, Calca", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  stood: {from: "2014-06", source: "https://es.wikipedia.org/wiki/Museo_Inkariy", note: "opened"}
+kinds:
+  history-museums: {}
+sources:
+  - https://www.iperu.org/cusco/museo-inkariy
+  - https://museoinkariy.com/
+  - https://es.wikipedia.org/wiki/Museo_Inkariy
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+notes: |
+  A private museum of nine halls, from Caral to the Incas, each with models, replicas and life-size scenes. The
+  Mérida family, children and grandchildren of the sculptor Edilberto Mérida, planned it from 2002.
+  It is purpose-built. No page read dates the building work or names its builder, so no construction is written.
+  In 2015 the ministry fined it for an 11 m statue raised without leave in the protected landscape of the valley.

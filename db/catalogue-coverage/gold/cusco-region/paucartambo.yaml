@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paucartambo
+ids: {wikidata: Q2989631}
+statements:
+  name: Paucartambo
+  shape: area
+  location: {lat: -13.31556, lon: -71.59167}
+  placed_in: Peru > Cusco Region > Paucartambo
+  access: open
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paucartambo,_Paucartambo"
+  picture: "4 - Paucartambo - Août 2008.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://es.wikipedia.org/wiki/Paucartambo
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12716
+notes: |
+  A colonial town of white houses with blue doors and balconies on the river Mapacho, 3,017 m up and 110 km from
+  Cusco, about two and a half hours, the old way in from Cusco to the jungle. It fills up in mid-July for the feast
+  of the Virgen del Carmen and its masked dancers.
+  Both infoboxes put it at 2,906 m. Its corregimiento was created in 1565. The square and streets have been
+  historic monuments since 23 July 1980.

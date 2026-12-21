@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tipon
+ids: {wikidata: Q2003624}
+statements:
+  name: Tipón
+  alias: [Tipon]
+  shape: area
+  location: {lat: -13.57083, lon: -71.78306}
+  placed_in: Peru > Cusco Region > Quispicanchi
+  part_of: {value: south-valley, role: member, ordinal: 1, source: https://en.wikivoyage.org/wiki/Cuzco, note: "the Valle Sur day trip from Cusco, \"Tipon and Pikillacta\""}
+  construction: {from: "14XX", until: "14XX", source: https://en.wikipedia.org/wiki/Tipón, note: "\"early fifteenth-century\", by the article's opening; its history has it most probably built in the time of Pachacútec or his son Túpac Yupanqui, who reigned 1438-1493"}
+  ruined: {source: https://en.wikipedia.org/wiki/Tipón, note: "ruins of houses and walls among terraces kept in working order; at a date no page gives"}
+  stood: {from: "14XX", source: https://en.wikipedia.org/wiki/Tipón}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance; the Ministry gives the hours as 07:00 to 16:30"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/tipon2/
+  wikipedia_url: https://en.wikipedia.org/wiki/Tipón
+  picture: "Tiponperu.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Tipón
+  - https://es.wikipedia.org/wiki/Tipón
+  - https://en.wikipedia.org/wiki/Túpac_Inca_Yupanqui
+  - https://www.culturacusco.gob.pe/parques/tipon2/
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "One reading of Garcilaso has Tipón built by Viracocha Inca as a refuge for his father Yawar Waqaq"
+    missing: "a second, contested account of who built a place and when, beside the accepted one"
+notes: |
+  Wide stone terraces watered by Inca canals and fountains that still run, above the village of Choquepata, in
+  the district of Oropesa; the archaeological park covers 239 ha. The Ministry puts it at 3,430 m, the articles
+  between 3,250 and 3,960 m and at 3,560 m.
+  It is 17.5 km from Cusco along the road to Sicuani, then 4 km up a paved road to the car park.
+  The place was lived in long before the Incas, from about 1000 BC.

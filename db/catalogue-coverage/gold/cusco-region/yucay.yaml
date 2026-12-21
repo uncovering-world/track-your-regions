@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yucay
+ids: {wikidata: Q8060160}
+statements:
+  name: Yucay
+  shape: area
+  location: {lat: -13.3167, lon: -72.0892}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: "https://en.wikipedia.org/wiki/Yucay"}
+  access: open
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yucay"
+  picture: "Yucay - panoramio.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://es.wikipedia.org/wiki/Yucay
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=14868
+  - https://en.wikivoyage.org/wiki/Sacred_Valley_of_the_Incas
+  - https://en.wikipedia.org/wiki/Yucay
+notes: |
+  A small town next to Urubamba, up the river, among Inca terraces, with two long squares joined end to end, old
+  pisonay trees and the church of Santiago Apóstol. In colonial papers the whole valley is the Valley of Yucay.
+  The English article puts it at 2,860 m and the Spanish one at 2,800. Its monumental zone has been national
+  heritage since March 1991.

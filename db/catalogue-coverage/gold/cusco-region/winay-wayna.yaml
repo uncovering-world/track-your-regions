@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: winay-wayna
+ids: {wikidata: Q1585056}
+statements:
+  name: Wiñay Wayna
+  alias: [Wiñaywayna, Huiñay Huayna, Winay Wayna]
+  shape: area
+  location: {lat: -13.19278, lon: -72.53639}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: inca-trail, role: feature, source: https://busquedas.elperuano.pe/dispositivo/NL/2392474-1, note: "a stop of routes 2 and 5 of the Inca road network, walked only with the trail's permit"}
+  season: {value: "closed:02/02", source: https://www.gob.pe/institucion/cultura/noticias/1359957-ministerio-de-cultura-reabrio-la-red-de-caminos-inka-hacia-machupicchu-con-visitantes-de-siete-paises, note: "the trail shuts each February for upkeep"}
+  closure:
+    - {from: "2025-03-01", until: "2025-03-31", source: https://busquedas.elperuano.pe/dispositivo/NL/2392474-1, note: "the trail's routes 1, 2, 3 and 5 kept shut after February for the rains and for works"}
+    - {from: "2026-08-18", until: "2026-09", source: https://www.gob.pe/institucion/cultura/noticias/1431926-ministerio-de-cultura-suspende-temporalmente-el-acceso-a-la-red-de-caminos-inka-de-machupicchu-por-intensas-lluvias, note: "landslides after unseasonal rain, at Wiñaywayna among other places; El Peruano reported the reopening on 6 September"}
+  ruined: {source: https://en.wikipedia.org/wiki/Wiñay_Wayna, note: "\"an Inca ruin\", as the page calls it; at a date no page gives"}
+  stood: true
+  access: {value: restricted, source: https://en.wikivoyage.org/wiki/Machu_Picchu, note: "only on the Inca Trail, which is walked with a licensed agency on one of its 500 permits a day"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Wiñay_Wayna
+  picture: "Peru Wiñay Wayna.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Wiñay_Wayna
+  - https://es.wikipedia.org/wiki/Huiñay_Huayna
+  - https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://busquedas.elperuano.pe/dispositivo/NL/2392474-1
+  - https://www.gob.pe/institucion/cultura/noticias/1359957-ministerio-de-cultura-reabrio-la-red-de-caminos-inka-hacia-machupicchu-con-visitantes-de-siete-paises
+  - https://www.gob.pe/institucion/cultura/noticias/1431926-ministerio-de-cultura-suspende-temporalmente-el-acceso-a-la-red-de-caminos-inka-de-machupicchu-por-intensas-lluvias
+  - https://elperuano.pe/noticia/304170-se-reinicio-ingreso-de-turistas-a-la-red-de-caminos-inka-con-visitantes-de-doce-paises
+notes: |
+  Two groups of Inca houses, joined by a long stairway with fountains, among steep terraces above the Urubamba, at
+  2,650 m; the last ruin of the trail before the Sun Gate and the usual last night's camp.
+  It stands in the Historic Sanctuary but outside the gate of Machu Picchu, whose ticket does not reach it, so it is no
+  feature of the city. It is some 3.3 km from the city in a straight line and 7 km on foot.
+  The Spanish infobox prints 18 km² for its area, the figure the articles on Choquequirao print too and far
+  too large for two groups of houses.
+  No page dates it, so it has no construction.

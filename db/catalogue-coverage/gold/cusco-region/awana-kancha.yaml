@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: awana-kancha
+statements:
+  name: Awana Kancha
+  alias: [Awanakancha, Museo Viviente Awana Kancha, Awana Kancha Living Museum]
+  shape: area
+  location: {value: {lat: -13.40386, lon: -71.83517}, source: judgement, note: "the camera point of a Commons photograph of its entrance"}
+  placed_in: {value: Peru > Cusco Region > Calca, source: judgement, note: "by its point, on the Cusco-Pisac road; no page read names the province"}
+  access: {value: open, source: "https://airial.travel/attractions/peru/cusco/awana-kancha-camelids-textiles-P7ExLfFM", note: "open daily, free"}
+  picture: "Vista de la Entrada del Museo AwanaKancha.jpg"
+  address: {value: "km 23 of the Cusco-Pisac road", source: "https://airial.travel/attractions/peru/cusco/awana-kancha-camelids-textiles-P7ExLfFM"}
+  stood: true
+kinds:
+  farms-and-workshops: {}
+sources:
+  - https://www.awanakancha.com/
+  - https://airial.travel/attractions/peru/cusco/awana-kancha-camelids-textiles-P7ExLfFM
+notes: |
+  A farm and workshop on the road from Cusco to Pisac, begun by a family and calling itself a living museum of the
+  Andes: llamas, alpacas, guanacos and vicuñas to feed, weavers from several communities at the loom, natural dyes,
+  and a shop.
+  No Wikidata item and no Wikipedia article. It is open grounds with pens and sheds that a visitor walks round, so
+  it is an area.
+  Its own site is a copy of an old one (2019), and says it was begun more than 17 years before, so no year is taken
+  from it and no website is written. That it is open today rests on one travel page of 2026, a weak source.

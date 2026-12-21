@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coricancha
+ids: {wikidata: [Q817594, Q3001637]}
+statements:
+  name: Coricancha
+  alias: [Qorikancha, Qurikancha, Korikancha, Convent of Santo Domingo, Church and Convent of Santo Domingo, Iglesia de Santo Domingo, Temple of the Sun, Templo del Sol]
+  shape: point
+  location: {lat: -13.52011, lon: -71.97572}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco", note: "in the historic centre of Cusco; its infobox makes it part of the property"}
+  construction:
+    - {from: "1438", until: "1471", source: https://en.wikipedia.org/wiki/Coricancha, note: "bounds, not dates: Pachacútec rebuilt the House of the Sun, and he reigned 1438-1471; the Spanish article has an older temple of 1200"}
+    - {from: "1538~", until: "1633", source: "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco", note: "the first convent and church: the ground passed to the Dominicans in 1538 (granted to Juan Pizarro in October 1534, by the Spanish article), and the church was consecrated in 1633"}
+    - {from: "1650", until: "1680", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Cusco)", note: "the rebuilding after the earthquake of 1650; the infobox says to 1681"}
+    - {from: "1956", until: "1976", source: https://es.wikipedia.org/wiki/Coricancha, note: "the rebuilding after the earthquake of 1950, with changes that leave the Inca walls in view; the end is the English article's on the church"}
+  maker: {value: Óscar Ladrón de Guevara, role: architect, source: "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco", note: "of the restoration finished in 1976"}
+  use:
+    - {value: temple of the Sun, until: "1533~", source: https://en.wikipedia.org/wiki/Coricancha, note: "the chief temple of the Incas, stripped of its gold for Atahualpa's ransom in 1533; the year is taken as its end by judgement"}
+    - {value: Dominican convent and church, from: "1538~", source: "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco", note: "in the convent, with Inca objects; the page gives no date for it"}
+  dedicated_to: [Q44091]
+  stood: {from: "1471", source: https://en.wikipedia.org/wiki/Coricancha, note: "four rooms and the curved wall of the Inca temple stand; the rest was pulled down for the convent"}
+  access: {value: open, source: https://www.theonlyperuguide.com/fr/peru-guide/cusco/que-faire-a-cusco/qorikancha/, note: "the temple and convent by ticket, Monday to Saturday 08:30 to 17:30 and Sunday 12:00 to 17:00; the church free by a door beside it, at its hours of worship; the Tourist Ticket does not cover it"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Coricancha
+  picture: "Coricancha, Cusco, Perú, 2015-07-31, DD 68.JPG"
+  address: {value: "Calle Santo Domingo, Cusco", source: https://www.theonlyperuguide.com/fr/peru-guide/cusco/que-faire-a-cusco/qorikancha/, note: "the entrance; the Spanish article gives the convent's address as Calle Arraniyoq s/n"}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Coricancha
+  - https://es.wikipedia.org/wiki/Coricancha
+  - "https://en.wikipedia.org/wiki/Church_and_Convent_of_Santo_Domingo,_Cusco"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Cusco)"
+  - https://en.wikipedia.org/wiki/Pachacuti
+  - https://www.theonlyperuguide.com/fr/peru-guide/cusco/que-faire-a-cusco/qorikancha/
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "Pachacútec, who reigned 1438-1471, rebuilt the Coricancha; no page dates the work by year"
+    missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+  - fact: "The convent of Santo Domingo is built on the foundations of the Inca temple of the Sun and holds four of its rooms in its cloister"
+    missing: "a part of the place made apart from it, before it, and kept inside it: the place holds its constructions in one list, and none says which part of the building it made"
+notes: |
+  The chief temple of the Inca Empire, and the Dominican church and convent that stand on it since the 16th century: one
+  place, with the Inca rooms round the convent's court. So one file, with both items.
+  Still a church in worship and a convent, so `not_in_worship` is not written; and a building roofed and in use, so
+  `ruined` is not either, though most of the Inca temple was pulled down after the 16th-century war.
+  The earthquakes of 1650 and 1950 broke the convent and left the Inca walls whole. The two articles on the temple say
+  the first destroyed the convent; the two on the convent speak of grave damage and repairs. `stood` is not split, since the
+  Inca rooms stood through both.
+  Its archaeological museum on the Avenida El Sol is another place (museo-de-sitio-qorikancha).
+  The point is Wikidata's for the temple. The English article on the convent gives one 750 m to the south, which is wrong.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: inti-punku-sun-gate
+ids: {wikidata: Q11120323}
+statements:
+  name: Inti Punku (Sun Gate)
+  alias: [Inti Punku, Intipunku, Intipunco, Intipuncu, Sun Gate, Puerta del Sol]
+  shape: point
+  location: {lat: -13.16974, lon: -72.53396}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "from the city it is reached by route 1-C of its ticket; the Inca Trail comes in through it"}
+  season_rule: {value: "From the city, in the high season only (route 1-C); on the Inca Trail, whenever the trail is open, which is every month but February", source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "the high season of 2026 was 1 January, 2-5 April, 19 June to 2 November and 30-31 December; the articles still say the path is open all year; the February closure is Wikivoyage's"}
+  ruined: {source: https://es.wikipedia.org/wiki/Inti_Punku, note: "roofless walls and stairs of a control post; at a date no page gives"}
+  stood: true
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "by the ticket of route 1-C, 3.4 km there and back from the gate, or on the Inca Trail with its own permit"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Inti_Punku
+  picture: "Intipunku (Sun Gate).jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Inti_Punku
+  - https://es.wikipedia.org/wiki/Inti_Punku
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://busquedas.elperuano.pe/dispositivo/NL/2454422-1
+  - https://andina.pe/agencia/noticia-iras-a-machu-picchu-2026-ten-cuenta-estas-medidas-para-una-optima-visita-1056293.aspx
+notes: |
+  The Inca control post on the ridge south-east of the city, at 2,745 m, some 290 m above it, where walkers of the Inca
+  Trail first see Machu Picchu. It was once the main way in from Cusco. From the city it is a climb of an hour to an hour
+  and a half each way.
+  No `season` is written: the season of route 1-C is only one of its two ways in.
+  No page dates it, so it has no construction.

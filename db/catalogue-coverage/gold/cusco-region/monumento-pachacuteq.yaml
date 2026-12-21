@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monumento-pachacuteq
+ids: {wikidata: Q136405998}
+statements:
+  name: Monumento a Pachacútec
+  alias: [Monumento a Pachacuteq, Monumento al Inca Pachacútec, Pachacútec Monument, Inca Pachacutec Monument]
+  shape: point
+  location: {lat: -13.53174, lon: -71.96839}
+  placed_in: Peru > Cusco Region > Cusco
+  construction: {from: "1991", until: "1992", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13639", note: "inaugurated in 1992, for the fifth centenary of 1492; COSITUC, which runs its ticket, says it was built in 1991, and the two years are read as the building and the opening, by judgement"}
+  maker: {value: Fausto Espinoza Farfán, role: artist, source: "https://www.theonlyperuguide.com/pt-br/cusco/destaques/monumento-pachacuteq-cusco/", note: "a sculptor of Cusco, who made the statue; no page read names the tower's architect"}
+  access: {value: open, source: "https://cosituc.gob.pe/monumento-a-pachacuteq/", note: "on the Boleto Turístico; the tower is climbed inside, through its museum, to the platform under the statue"}
+  picture: "Torre de Pachacutec.JPG"
+  address: "Óvalo Pachacútec, Avenida El Sol, Cusco"
+  commemorates: [Q213758]
+  depicts: [Q213758]
+  stood: {from: "1992", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13639"}
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+  viewpoints: {}
+sources:
+  - https://www.cuscoperu.com/en/travel/cusco/museums/inca-pachacutec-monument/
+  - https://imachupicchu.com/representative-monuments-cusco/
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13639
+  - https://www.theonlyperuguide.com/pt-br/cusco/destaques/monumento-pachacuteq-cusco/
+  - https://cosituc.gob.pe/monumento-a-pachacuteq/
+notes: |
+  A round stone tower 22.4 m high with a bronze of the ninth Inca, Pachacútec, 11.5 m high on its top, on the
+  roundabout at the lower end of Avenida El Sol. Inside, on its floors, is a museum of his life; the platform looks
+  over the valley of Cusco.
+  Neither language has a Wikipedia article on it. The dates differ from page to page: 1991 (COSITUC), 1992 (the
+  state inventory and a travel page, which has it remodelled in 2011).
+  It was raised under Mayor Daniel Estrada Pérez, its patron and not its maker.
+  It stands 2 km south-east of the Plaza de Armas, outside the historic centre.

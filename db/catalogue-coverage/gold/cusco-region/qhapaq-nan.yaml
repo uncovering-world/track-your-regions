@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qhapaq-nan
+ids: {wikidata: Q948975, whc: "1459"}
+statements:
+  name: "Qhapaq Ñan, Andean Road System"
+  alias: [Qhapaq Ñan, Inca road system, Cápac Ñan, Sistema Vial Andino, Red vial del Tahuantinsuyo]
+  shape: none
+  placed_in:
+    - {value: Peru, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo, note: "in the Cusco region the Plaza Hanan Hauk'aypata, the Q'eswachaka bridge and the stretches Ollantaytambo-Lares and Vitkos-Choquequirao; others in Puno, Piura, Junín, Lima, Huánuco, Áncash and La Libertad"}
+    - {value: Argentina, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo}
+    - {value: Bolivia, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo}
+    - {value: Chile, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo}
+    - {value: Colombia, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo}
+    - {value: Ecuador, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo}
+  wikipedia_url: https://en.wikipedia.org/wiki/Inca_road_system
+  picture: "Qapaq Nan at Mosollaqta lake DSC 2822.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2014-06-21", source: "https://www.gob.pe/institucion/cultura/noticias/1190409-ministerio-de-cultura-celebra-los-once-anos-de-inscripcion-del-qhapaq-nan-en-la-lista-del-patrimonio-mundial-de-la-unesco"}
+    criterion: [ii, iii, iv, vi]
+    area_ha: {value: 3642.8067, source: https://en.wikipedia.org/wiki/Inca_road_system, note: "the infobox; Wikidata has 11,406.95"}
+    buffer_ha: {value: 728448.256, source: https://en.wikipedia.org/wiki/Inca_road_system, note: "the infobox prints 728,448.256 ha, more than two hundred times the property; Wikidata has 663,069.68"}
+sources:
+  - https://en.wikipedia.org/wiki/Inca_road_system
+  - https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Peru
+  - https://www.gob.pe/institucion/cultura/noticias/1190409-ministerio-de-cultura-celebra-los-once-anos-de-inscripcion-del-qhapaq-nan-en-la-lista-del-patrimonio-mundial-de-la-unesco
+unmodelled:
+  - fact: "The great works of the Inca road network began under Pachacútec and his successors carried them on"
+    missing: "when a network of roads was begun: it is no building and is met only at its components, so no construction of the whole can be stated"
+notes: |
+  The World Heritage property 1459: the listed stretches of the Inca road network, in six countries, with the sites
+  on them. The Spanish article counts 274 components in 137 stretches, the English list 273 sites. A traveller meets
+  it at its components, so its shape is none and it holds no point.
+  The components of the Cusco region the Spanish article names are the Plaza Hanan Hauk'aypata, which is the Plaza de
+  Armas of Cusco, the Q'eswachaka bridge, and the stretches from Ollantaytambo to Lares, from Vitkos to Choquequirao
+  and from Cusco to Desaguadero.
+  The Inca Trail to Machu Picchu belonged to the network and is not among the stretches the article names.
+  The network was some 30,000 to 40,000 km long, and more by some counts; the listed stretches are a small part of
+  it, so no length is written.
+  The areas are the infobox's and differ from Wikidata's; the property's own page is not read
+  (docs/sources/site-access.md), so they wait for it.

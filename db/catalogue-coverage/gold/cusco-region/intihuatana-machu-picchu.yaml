@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: intihuatana-machu-picchu
+ids: {wikidata: Q76737966}
+statements:
+  name: Intihuatana (Machu Picchu)
+  alias: [Intihuatana, Intiwatana, Inti Watana, Hitching post of the Sun]
+  shape: point
+  location: {lat: -13.16306, lon: -72.54556}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "on a terraced hill in the urban sector, inside the one gate"}
+  construction: {from: "1450~", until: "1450~", source: "https://en.wikipedia.org/wiki/Intihuatana,_Urubamba", note: "the infobox: built c. 1450, with the city; the Spanish article says some hold it older"}
+  stood: {from: "1450~", source: "https://en.wikipedia.org/wiki/Intihuatana,_Urubamba"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Intihuatana,_Urubamba
+  picture: "Intihuatana in Machu Picchu.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Intihuatana,_Urubamba
+  - https://es.wikipedia.org/wiki/Intihuatana_de_Machu_Picchu
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+unmodelled:
+  - fact: "Some authors hold that the Intihuatana stood at Machu Picchu before Pachacútec's builders came"
+    missing: "a second, disputed date for the carving: the construction holds the accepted one, and nothing marks it as contested"
+notes: |
+  A carved outcrop of granite with an upright pillar, on top of a hill cut into terraces like a pyramid, at the
+  highest point of the city's sacred sector. It was carved from the bedrock and is whole, so it is not written as a
+  ruin; a crane broke some 8 cm off its tip on 8 September 2000, during the filming of a beer advertisement.
+  The routes of Circuit 2 pass its pyramid, by the Ministry's plan; the pages read do not say how near the stone a
+  visitor comes.
+  The point is Wikidata's and the Spanish article's, and Wikivoyage's agrees. The English article's (-13.1651, -72.5455)
+  lies 220 m further south, on the terraces, against its own text, which gives 13°9'48" S for the stone.
+  The Spanish infobox puts it in the province of Cusco; Machu Picchu is in Urubamba.
+  The English infobox has it abandoned about 1535.

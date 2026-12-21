@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vilcabamba-espiritu-pampa
+ids: {wikidata: Q827432}
+statements:
+  name: Vilcabamba (Espíritu Pampa)
+  alias: [Vilcabamba, Espíritu Pampa, Vilcabamba la Vieja, Vilcabamba la Grande, Willkapampa]
+  shape: area
+  location: {lat: -12.90278, lon: -73.20583}
+  placed_in: Peru > Cusco Region > La Convención
+  construction: {from: "1539", until: "", source: "https://en.wikipedia.org/wiki/Vilcabamba,_Peru", note: "the infobox: built 1539; the Spanish article has the town built for the most part under Manco Inca"}
+  use: {value: capital of the Neo-Inca State, from: "1539", until: "1572", source: "https://en.wikipedia.org/wiki/Vilcabamba,_Peru", note: "the Spanish article counts from 1536"}
+  ruined: {from: "1572", source: https://es.wikipedia.org/wiki/Espíritu_Pampa, note: "burnt and abandoned when the Spaniards took it; they marched in on 24 June 1572"}
+  stood: {from: "1539", source: "https://en.wikipedia.org/wiki/Vilcabamba,_Peru"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vilcabamba,_Peru"
+  picture: "Espiritu Pampa Archaeological site - overgrown house.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Vilcabamba,_Peru"
+  - https://es.wikipedia.org/wiki/Espíritu_Pampa
+unmodelled:
+  - fact: "Vilcabamba was a Wari settlement, dated about 700, long before the Incas made it their capital"
+    missing: "a settlement's earlier founding by another people, apart from the building of the town whose ruins stand"
+notes: |
+  The last capital of the Incas, in the wet forest at 1,450 m, some 150 km from Cusco in a straight line: a scatter of
+  low houses, courts and stairs, much of it under trees. It is not the town of Vilcabamba the New, 35 km to the
+  south-east.
+  Manco Inca, whom the English infobox names as builder, was the ruler who ordered it, so he is no maker.
+  The English article puts it in the district of Echarate, the Spanish one in Vilcabamba, both in La Convención. In
+  2013 no road reached it; neither article gives the state of the road today.

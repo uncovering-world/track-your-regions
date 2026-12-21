@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-popular
+ids: {wikidata: Q111367421}
+statements:
+  name: Museo de Arte Popular
+  alias: [Museo de Arte Popular del Instituto Americano de Arte, Museo de Arte Popular del Cusco, Folk Art Museum]
+  shape: point
+  location: {lat: -13.51822, lon: -71.97834}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: judgement, note: "at the top of Avenida El Sol, a block from the Plaza de Armas"}
+  access: {value: open, source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "Monday to Saturday 9:00-18:00; COSITUC has it on the Boleto Turístico, and the guide prints a ticket of 5 soles"}
+  season_rule: {value: "Closed on Sundays", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Arte_Popular_del_Instituto_Americano_de_Arte"
+  picture: {rule: "A photograph of the museum's rooms or of its entrance in the Galerías Turísticas", note: "no picture of it was found on Commons in December 2026"}
+  address: {value: "Avenida El Sol 103, basement of the Galerías Turísticas, Cusco", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  stood: true
+kinds:
+  art-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_de_Arte_Popular_del_Instituto_Americano_de_Arte"
+  - https://cosituc.gob.pe/museo-de-arte-popular-esculturas-ceramicos-fotografias/
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+unmodelled:
+  - fact: "The Museo de Arte Popular was created in 1940 by the Instituto Americano de Arte, itself founded in 1937; no page read says when it came to Avenida El Sol"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  Folk art of Cusco in the basement of the city's tourist galleries: the grotesque clay figures of Edilberto
+  Mérida, the long-necked saints of Hilario Mendívil, prize pieces of the Christmas Santurantikuy fair, and Martín
+  Chambi's photographs of the city before 1950.
+  Open today: COSITUC, which sells the Boleto Turístico, lists it in December 2026.
+  No page read dates the building or names its builder.
+  The Spanish infobox has the museum inaugurated in 1997 and the guide of 2023 has it created in 1940; neither says when it
+  came to this address, so no `use` is dated.

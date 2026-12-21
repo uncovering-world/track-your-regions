@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: urubamba
+ids: {wikidata: Q2304483}
+statements:
+  name: Urubamba
+  shape: area
+  location: {lat: -13.30417, lon: -72.11667}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: "https://en.wikipedia.org/wiki/Urubamba,_Peru", note: "the largest town in the Sacred Valley"}
+  access: open
+  wikipedia_url: "https://en.wikipedia.org/wiki/Urubamba,_Peru"
+  picture: "Urubambatown.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Urubamba_(ciudad)"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3690
+  - "https://en.wikipedia.org/wiki/Urubamba,_Peru"
+notes: |
+  The largest town of the Sacred Valley, about 2,870 m up under the snow peak of Chicón, with 13,942 people in 2017: the
+  valley's bus hub, a market, and the terraces and walls of Quispiguanca, the palace of Huayna Cápac. Capital of
+  its province, created on 21 June 1825.
+  57 km from Cusco by the state inventory and 67 by the Spanish article, by different roads.
+  The height is the state inventory's and the English article's; the Spanish text gives 2,687 m.

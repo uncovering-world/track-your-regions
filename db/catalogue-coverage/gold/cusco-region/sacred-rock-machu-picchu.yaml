@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sacred-rock-machu-picchu
+statements:
+  name: Sacred Rock (Machu Picchu)
+  alias: [Sacred Rock, Roca Sagrada]
+  shape: point
+  location: {value: {lat: -13.1617, lon: -72.5457}, source: https://www.machupicchu.gob.pe/wp-content/uploads/2024/05/C2-R2A.pdf, note: "number 8 on the Ministry's plan of route 2-A, set on four structures of known position; a photograph's own position on Commons is within 20 m"}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "the northern end of the city, where the path to Huayna Picchu starts"}
+  stood: true
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "on Circuit 2"}
+  visible: something
+  wikipedia_url: https://es.wikipedia.org/wiki/Machu_Picchu
+  picture: "Sankta roko en Maĉupikĉuo.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://www.machupicchu.gob.pe/wp-content/uploads/2024/05/C2-R2A.pdf
+  - https://en.wikipedia.org/wiki/Sacred_Valley
+notes: |
+  A flat-faced stone on a broad pedestal at the northern end of the city, beside the checkpoint of the path to Huayna
+  Picchu. The English article on the Sacred Valley says it draws the eye to the line of the mountains behind.
+  Wikidata has no item for it. Its point is read off a plan and good to some 20 m.
+  It is a stone set up whole, so it is no ruin. No page dates it.

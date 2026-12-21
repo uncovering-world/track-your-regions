@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chicha-restaurant
+statements:
+  name: Chicha
+  alias: [Chicha por Gastón Acurio, "Chicha por Gastón Acurio (restaurant)", Chicha Cusco]
+  shape: point
+  location: {value: {lat: -13.51706, lon: -71.98014}, source: "https://es.wikipedia.org/wiki/Plaza_Regocijo", note: "the point of Plaza Regocijo, on which the restaurant stands; no page read gives its own"}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Plaza_Regocijo", note: "on Plaza Regocijo, in the historic centre"}
+  use: {value: restaurant, source: "https://chicha.com.pe/", note: "no page read says since when"}
+  access: {value: open, source: "https://chicha.com.pe/"}
+  website: https://chicha.com.pe/
+  picture: {rule: "A photograph of the restaurant's dining room or open kitchen, or of its house on Plaza Regocijo", note: "no picture of it was found on Commons in December 2026"}
+  address: {value: "Plaza Regocijo 261, second floor, Cusco", source: "https://chicha.com.pe/"}
+  stood: true
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://es.wikipedia.org/wiki/Plaza_Regocijo
+  - https://chicha.com.pe/
+notes: |
+  Gastón Acurio's restaurant of regional cooking in Cusco, with dishes and produce of the province; it has a sister
+  in Arequipa.
+  Open today: its site takes bookings for the Cusco house.
+  No Wikidata item and no Wikipedia article. No page read dates the building.

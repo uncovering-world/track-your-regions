@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sacsayhuaman
+ids: {wikidata: Q828336}
+statements:
+  name: Sacsayhuamán
+  alias: [Saksaywaman, Saqsaywaman, Sacsahuamán, Sacsayhuaman]
+  shape: area
+  location: {lat: -13.50778, lon: -71.98222}
+  placed_in: Peru > Cusco Region > Cusco
+  construction: {from: "1438", until: "1527", source: https://www.culturacusco.gob.pe/parques/saqsaywaman/, note: "bounds, not dates: begun under Pachacútec (1438-1471) and carried on by Túpac Yupanqui and Huayna Cápac (to 1527), who finished it by the Spanish article; the Ministry adds Huáscar"}
+  ruined: {from: "1536~", source: https://en.wikipedia.org/wiki/Sacsayhuamán, note: "within a few years of the siege of Cusco the Spaniards took much of it apart for its stone"}
+  stood: {from: "1527", source: https://es.wikipedia.org/wiki/Sacsayhuamán}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance; the Ministry gives the hours as 07:00 to 17:30"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/saqsaywaman/
+  wikipedia_url: https://en.wikipedia.org/wiki/Sacsayhuamán
+  picture: "Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 27.JPG"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Sacsayhuamán
+  - https://es.wikipedia.org/wiki/Sacsayhuamán
+  - https://en.wikipedia.org/wiki/Sacred_Valley
+  - https://www.culturacusco.gob.pe/parques/saqsaywaman/
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "Sacsayhuamán's walls are dated only to the reigns of Pachacútec, Túpac Yupanqui and Huayna Cápac, between 1438 and 1527"
+    missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the last one's end, which the statement gives as the years of building"
+notes: |
+  The Inca citadel on the hill at Cusco's northern edge, at 3,700 m, 2 km from the main square: three zigzag walls of
+  giant blocks, some over 100 tonnes, before a wide plaza. Its three towers are gone to their foundations. The Inti
+  Raymi is held here each 24 June.
+  The file is the monument, not the Saqsaywaman archaeological park of 2,997 ha round it, which also holds Q'enqo,
+  Tambomachay, Puka Pukara, Amaru Marka Wasi and some ninety other sites.
+  People of the Killke culture used the hilltop from about 900.
+  Both the English article and its infobox count it in the World Heritage property of Cusco. The grounds of that property
+  are the old town and three squares, so it is not written as a part (city-of-cuzco-historic-centre).
