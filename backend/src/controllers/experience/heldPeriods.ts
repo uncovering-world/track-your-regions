@@ -81,17 +81,25 @@ import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 
-/** One period as JSON, from the columns both tables hold under `alias`. */
-function periodJsonSql(alias: string): string {
+/**
+ * One period as JSON, from the columns both tables hold under `alias`, and on
+ * a record's view (`record`) the label of what a span not in worship was read
+ * from (#3254).
+ */
+function periodJsonSql(alias: string, record = false): string {
   const date = (end: 'from' | 'until') => `CASE WHEN ${alias}.${end}_year IS NULL THEN NULL ELSE jsonb_build_object(
       'year', ${alias}.${end}_year, 'month', ${alias}.${end}_month, 'day', ${alias}.${end}_day,
       'span', ${alias}.${end}_span, 'circa', ${alias}.${end}_circa,
       'property', ${alias}.${end}_property, 'statement', ${alias}.${end}_statement) END`;
+  const label = record
+    ? `
+    || CASE WHEN ${alias}.class_label IS NOT NULL THEN jsonb_build_object('classLabel', ${alias}.class_label) ELSE '{}'::jsonb END`
+    : '';
   return `jsonb_build_object('from', ${date('from')}, 'ended', ${alias}.ended, 'until', ${date('until')}, 'ending', ${alias}.ending)
     || CASE WHEN ${alias}.says = '${PLACE_USED}' AND ${alias}.what IS NOT NULL
          THEN jsonb_build_object('what', ${alias}.what, 'useClass', ${alias}.use_class) ELSE '{}'::jsonb END
     || CASE WHEN ${alias}.says = '${PLACE_SITED}' THEN jsonb_build_object('at', jsonb_build_object(
-         'latitude', ST_Y(${alias}.location), 'longitude', ST_X(${alias}.location), 'region', NULL)) ELSE '{}'::jsonb END`;
+         'latitude', ST_Y(${alias}.location), 'longitude', ST_X(${alias}.location), 'region', NULL)) ELSE '{}'::jsonb END${label}`;
 }
 
 /** The filters every card statement of the page carries, and the parameters they bind. */
@@ -132,7 +140,7 @@ export async function queryHeldPeriods(ids: number[], ctx: HeldPeriodsContext): 
     JOIN LATERAL (
       -- A list the source no longer reports at all is asked too, against no period (#2865).
       SELECT q.record_id, q.of_membership, q.says, q.asked_at,
-             COALESCE((SELECT jsonb_agg(${periodJsonSql('rp')} ORDER BY rp.ordinal)
+             COALESCE((SELECT jsonb_agg(${periodJsonSql('rp', true)} ORDER BY rp.ordinal)
                  FROM record_periods rp
                 WHERE rp.record_id = q.record_id AND rp.of_membership = q.of_membership AND rp.says = q.says), '[]'::jsonb) AS proposed
         FROM record_period_questions q

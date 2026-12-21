@@ -1395,6 +1395,7 @@ export interface RecordPeriodsRow {
   read_at: Date;
   location: string | null;
   use_class: string | null;
+  class_label: string | null;
 }
 
 /** The table `record_rule_reads`. */

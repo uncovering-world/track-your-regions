@@ -310,6 +310,13 @@ ALTER TABLE record_periods ADD CONSTRAINT record_periods_use_class_of_use
     CHECK (use_class IS NULL OR (says = 'used' AND what IS NOT NULL AND source_id_fits_scheme('wikidata', use_class)));
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_worship_no_use;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_worship_no_use CHECK (says <> 'used' OR what IS DISTINCT FROM 'not-in-worship');
+-- What a source's span not in worship was read from (#3254, ADR-0274 decision 3), for the curator it
+-- is asked of: the English label of the class or the use, Sainte-Chapelle's secularized church. The
+-- record's alone: the place's condition names no words.
+ALTER TABLE record_periods ADD COLUMN IF NOT EXISTS class_label text;
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_class_label_of_secular;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_class_label_of_secular
+    CHECK (class_label IS NULL OR (says = 'secular' AND btrim(class_label) <> ''));
 
 COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, #2649, ADR-0217 decision 3, ADR-0084), written whole by the run. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 

@@ -105,7 +105,10 @@
  * - **Not in worship** (#3254, ADR-0274, `withSpans`): on Places of worship,
  *   the spans the same reader reads of no worship are a condition of the
  *   place, Hagia Sophia's from 1935 until 2020, which the run sets where a
- *   dated class states it and asks where only a use statement does.
+ *   dated class states it and asks where only a use statement does. Where it
+ *   reads none, an undated sign among the classes that hold today
+ *   (`places/secularSignals.ts`), Sainte-Chapelle's *secularized church*, is
+ *   asked as one period, open and with no start, and never set.
  *
  * A place with a beginning or an end stood in one period, or in one more than
  * its gaps; an item that states neither reports no standing period.
@@ -165,6 +168,7 @@ import { membershipStartOf, type BeginsRead, type BuiltAsRead } from './membersh
 import { pastPositionsOf } from './pastPositions.js';
 import { ruinClassStart, withRuins, type RemainsRead } from './ruins.js';
 import { NOT_IN_WORSHIP, usesOf, usesReader, type UseRead, type UsesKind, type UsesRead } from './uses.js';
+import { secularReader, type SecularRead, type UndatedSign } from './secularSignals.js';
 import type { RuinsTaggedReader } from '../osm/ruinsTagged.js';
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
@@ -544,7 +548,7 @@ export function lifetimeOf(
   designation = false,
   institution = false,
   begins: BeginsRead | null = null,
-  uses: { read: UsesRead; inRuins: boolean; type?: string | null } | null = null,
+  uses: UsesReading | null = null,
 ): LifetimeView {
   // An institution's beginning is its founding, even on the day it was listed: never a designation's.
   const dates = datesOf(facts, today, designation && !institution);
@@ -569,16 +573,31 @@ export function lifetimeOf(
 }
 
 /**
+ * How a run reads one item's uses: what it reads them by, whether the place
+ * is in ruins, the type it files the place under, and on Places of worship
+ * the item's undated sign of being out of worship with the labels of the
+ * classes its spans are read from (`places/secularSignals.ts`, #3254).
+ */
+export interface UsesReading {
+  read: UsesRead;
+  inRuins: boolean;
+  type?: string | null;
+  secular?: { undated: UndatedSign | null; labels: ReadonlyMap<string, string> };
+}
+
+/**
  * The place's named uses on its view (#3133), and on Places of worship its
  * spans not in worship, a condition of the place (#3254): none read is a
  * reading too.
  */
-function readUses(
-  view: LifetimeView, facts: StandingFacts, uses: { read: UsesRead; inRuins: boolean; type?: string | null }, today: CalendarDay,
-): void {
+function readUses(view: LifetimeView, facts: StandingFacts, uses: UsesReading, today: CalendarDay): void {
   const read = usesOf(facts, view.place.stood ?? [], uses.read, today, uses.inRuins, uses.type ?? null);
   view.place = withUses(view.place, read.filter((use) => use.what !== NOT_IN_WORSHIP), today);
-  if (uses.read.kind.worship) Object.assign(view, withSpans(view.place, read.filter((use) => use.what === NOT_IN_WORSHIP), today));
+  if (uses.read.kind.worship) {
+    // Nothing is read from a ruin (ADR-0274 decision 3), whichever layer says it is one: no undated sign of one is asked.
+    const secular = uses.inRuins && uses.secular ? { ...uses.secular, undated: null } : uses.secular;
+    Object.assign(view, withSpans(view.place, read.filter((use) => use.what === NOT_IN_WORSHIP), today, secular));
+  }
 }
 
 /**
@@ -599,17 +618,32 @@ function withUses(place: RecordPeriods, named: readonly SourcedPeriod[], today: 
  * from use statements alone, every span as the record reports it and a
  * curator is asked (`secularAsked`). I Gesuiti, a working church its item
  * states a hospital since 1154, is asked; the Old Synagogue in Kraków, a
- * museum since 1958 by its class, is set. A list the place's standing cannot
- * hold (`conditionsFault`) is no reading: the record keeps the view it held.
+ * museum since 1958 by its class, is set. Where no span is read, the item's
+ * undated sign (`secular.undated`) is asked as one period, open and with no
+ * start, and nothing is set: Sainte-Chapelle, a *secularized church*. An
+ * asked period carries the label of the class it was read from, for the
+ * curator. A list the place's standing cannot hold (`conditionsFault`) is no
+ * reading: the record keeps the view it held.
  */
 function withSpans(
-  place: RecordPeriods, spans: readonly UseRead[], today: CalendarDay,
+  place: RecordPeriods, spans: readonly UseRead[], today: CalendarDay, secular?: UsesReading['secular'],
 ): Pick<LifetimeView, 'place' | 'secularAsked'> {
+  const labelled = (cls: string | null | undefined) => {
+    const label = cls ? secular?.labels.get(cls) : undefined;
+    return label ? { classLabel: label } : {};
+  };
   const condition = (span: UseRead): SourcedPeriod => ({ from: span.from, ended: span.ended, until: span.until, ending: null, what: null });
   const read = spans.map(condition);
   if (conditionsFault(PLACE_SECULAR, read, place.stood ?? [], today)) return { place };
-  const set = spans.filter((span) => !span.fromUseOnly).map(condition);
-  return { place: { ...place, [PLACE_SECULAR]: set }, ...(set.length < read.length ? { secularAsked: read } : {}) };
+  // Each span carries the label it was read from, so a set span a curator is later asked about names it too.
+  const set = spans.filter((span) => !span.fromUseOnly).map((span) => ({ ...condition(span), ...labelled(span.useClass) }));
+  const sign = read.length === 0 ? secular?.undated : null;
+  const undated: SourcedPeriod[] = sign ? [{ from: null, ended: false, until: null, ending: null, what: null, ...labelled(sign.cls) }] : [];
+  if (undated.length > 0 && !conditionsFault(PLACE_SECULAR, undated, place.stood ?? [], today)) {
+    return { place: { ...place, [PLACE_SECULAR]: set }, secularAsked: undated };
+  }
+  const asked = spans.map((span) => ({ ...condition(span), ...labelled(span.useClass) }));
+  return { place: { ...place, [PLACE_SECULAR]: set }, ...(set.length < read.length ? { secularAsked: asked } : {}) };
 }
 
 /** An institution's founding, from its beginning, as one open period; none where it states no beginning. */
@@ -841,6 +875,21 @@ async function designationsOf(
   return new Set(asked.filter(([, known]) => !isBuilt(known)).map(([qid]) => qid));
 }
 
+/** On Places of worship, its places' undated signs and the labels of what their spans are read from (#3254); null elsewhere. */
+async function secularOf(
+  sparql: SparqlFn, facts: Map<string, StandingFacts>, uses: UsesRead | null, kind: UsesKind | undefined, today: CalendarDay,
+): Promise<SecularRead | null> {
+  if (!uses?.kind.worship || !kind) return null;
+  return secularReader(sparql, facts, uses, kind, [RUINS_CLASS_ROOT, DESTROYED_CLASS_ROOT], today);
+}
+
+/** How one item's uses are read: by the run's reading, with its undated sign and the labels on Places of worship (#3254). */
+function usesReadingOf(
+  read: UsesRead, secular: SecularRead | null, qid: string, inRuins: boolean, type: string | null,
+): UsesReading {
+  return { read, inRuins, type, ...(secular ? { secular: { undated: secular.undated.get(qid) ?? null, labels: secular.labels } } : {}) };
+}
+
 /**
  * Each run item's place's lifetime as its source sees it, read in one pass
  * before the run writes (#1719): `items` names, for each item, the key the run
@@ -878,6 +927,7 @@ export async function readLifetimes(
   const uses = reading.uses
     ? await usesReader(sparql, facts, { designations: Object.keys(DESIGNATION_ROOTS), remains: [RUINS_CLASS_ROOT, DESTROYED_CLASS_ROOT] }, reading.uses)
     : null;
+  const secular = await secularOf(sparql, facts, uses, reading.uses, today);
   const out = new Map<string, LifetimeView>();
   for (const { key, qid, type } of items) {
     const known = facts.get(qid);
@@ -887,7 +937,7 @@ export async function readLifetimes(
     const read = reading.end && classes ? endAndRemains(known, endFacts, reading.end, classes.ruins, today) : null;
     const view = lifetimeOf(
       known, read?.end ?? null, today, membershipReading(houses, house), designations.has(qid), institutions.has(qid), beginsOn(qid),
-      uses ? { read: uses, inRuins: read?.remains.remains === true, type: type ?? null } : null,
+      uses ? usesReadingOf(uses, secular, qid, read?.remains.remains === true, type ?? null) : null,
     );
     out.set(key, read ? withRuins(view, read.remains, today) : view);
   }
