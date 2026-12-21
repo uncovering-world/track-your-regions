@@ -647,6 +647,32 @@ nothing into the database, so it starts at once, holds no work lock and waits fo
   no log row. A worker restarted during a wait closes the row as failed, as it closes any build it
   ran.
 - **A crashed worker holds nothing.** A work lock goes with its client's connection.
+- **Every service `docker compose up` starts has a memory limit** (`docker-compose.yml`, #3285),
+  so a runaway process is
+  killed inside its own container rather than freezing the host. The lock keeps two heavy jobs
+  apart; the limits stop one that outgrows what it was given. They add up past the host's RAM on
+  purpose, and a limit above a machine's RAM limits nothing, as on a CI runner.
+
+  | Service | Limit | With swap |
+  |---|---|---|
+  | db | 20 GB | 22 GB |
+  | dump-worker | 16 GB | 18 GB |
+  | backend | 10 GB | 12 GB |
+  | frontend | 4 GB | none |
+  | cv-python | 4 GB | none |
+  | martin | 2 GB | none |
+
+  The database's limit is sized for the dev stand, whose local `docker-compose.override.yml` gives it
+  6 GB of shared buffers and 2 GB of `/dev/shm`, with a Wikidata copy's index phase on top: four
+  statements at a time, each with 1 GB of `maintenance_work_mem` for the statement as a whole
+  (`INDEX_SESSION`, `INDEX_LANES`), about 13 GB in all. Wikidata build 13 took the container to
+  16.6 GB (ADR-0276), a figure not yet split into the server's own memory and page cache, which a
+  limit reclaims; 20 GB keeps room above it until the keeper measures one. It is also the last the kernel's
+  OOM killer picks (`oom_score_adj: -500`): a crash of Postgres empties every UNLOGGED copy. The
+  dump worker carries its own limit, not the backend's it extends, for an `osmium` cut or a geometry
+  computation. The GADM loader (`db-loader`, the tools profile) runs only when a load asks for it and
+  has no limit. A limit changes only when the container is recreated (`npm run dev`), not on a
+  restart.
 
 ## The local Wikidata subset
 
