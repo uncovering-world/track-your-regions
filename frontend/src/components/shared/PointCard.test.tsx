@@ -102,15 +102,26 @@ describe('PointCard', () => {
     expect(screen.queryByText(/whole site's picture/)).not.toBeInTheDocument();
   });
 
-  it('links Wikidata\'s redirect for a part with an item and no article stored yet (#1963)', async () => {
+  it('offers no article for a part with an item and none stored, rather than a guess at one (#1964)', async () => {
     // A part a curator confirmed before the article was read with its item.
     const bourg = point({ id: 8195, name: 'Bourg', external_ref: '1363-016', wikidata_item: 'Q2108010' });
     mockedLocations.mockResolvedValue({
       experienceId: 418, experienceName: SITE.name, totalLocations: 2, regionId: null, locations: [RIESI, bourg],
     });
     renderCard(8195);
-    expect(await screen.findByRole('link', { name: 'Wikipedia' }))
-      .toHaveAttribute('href', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q2108010');
+    expect(await screen.findByRole('link', { name: 'Wikidata Q2108010' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Wikipedia/ })).not.toBeInTheDocument();
+  });
+
+  it('names the language of a stored article that is not in English (#1964)', async () => {
+    // A pile dwelling on Lake Constance whose article is in German alone.
+    const article = 'https://de.wikipedia.org/wiki/Hornstaad-H%C3%B6rnle';
+    const hornstaad = point({ id: 8196, name: 'Hornstaad-Hörnle', wikipedia_url: article });
+    mockedLocations.mockResolvedValue({
+      experienceId: 418, experienceName: SITE.name, totalLocations: 2, regionId: null, locations: [RIESI, hornstaad],
+    });
+    renderCard(8196);
+    expect(await screen.findByRole('link', { name: 'Wikipedia (Deutsch)' })).toHaveAttribute('href', article);
   });
 
   it('offers no article for a part with no item and none stored', async () => {

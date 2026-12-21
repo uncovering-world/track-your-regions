@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 
 const { order, fetchEdition } = vi.hoisted(() => ({ order: { current: ['ru', 'en'] }, fetchEdition: vi.fn() }));
 vi.mock('../../hooks/useReadingLanguages', () => ({
@@ -61,6 +61,18 @@ describe('a Wikipedia link in the reader\'s language', () => {
 
     order.current = ['en'];
     const { container } = render(<ReaderEditionBeside article={ALTES} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('offers nothing beside a stored article already in the reader\'s language (#1964)', async () => {
+    // Bruegel's Head of an Old Peasant Woman, stored in German, for a reader who reads German first.
+    order.current = ['de', 'en'];
+    const german = 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin';
+    fetchEdition.mockResolvedValue({ url: german, language: 'de' });
+    const { container } = render(<ReaderEditionBeside article={german} />);
+
+    await vi.waitFor(() => expect(fetchEdition).toHaveBeenCalled());
+    await act(async () => { await fetchEdition.mock.results[0].value; });
     expect(container).toBeEmptyDOMElement();
   });
 });

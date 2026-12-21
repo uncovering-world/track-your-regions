@@ -1,16 +1,15 @@
 /**
- * Where a Wikidata id can take a curator, built in one place.
+ * Where a Wikidata id and a stored article can take a curator or a reader,
+ * built in one place.
  *
  * Every museum, monument and work in the catalogue is known to its source by a
  * Wikidata item id, and the next move on a curator's screen is almost always to
  * open what the source actually says. Two pages answer that: the item itself,
- * and the Wikipedia article Wikidata links it to — which the catalogue stores
- * in English for a place, and for a work in the language its run chose
- * (`treasures.wikipedia_url`, #2717). Wikidata's own redirect answers for any
- * language without anything being stored:
- * `Special:GoToLinkedPage/<lang>wiki/<QID>` is a 302 to the article when the
- * sitelink exists, and Wikidata's own "no page found for that combination"
- * form when it does not — a page that says so, not a 404.
+ * and the Wikipedia article the catalogue stores for it, English where the item
+ * has one and otherwise in another language it links (#2717, #1964). A stored
+ * article is linked as it is stored, and its words name its language where it
+ * is not English. An item with no article stored gets no Wikipedia link: no
+ * address is built from the item to guess one.
  *
  * Built only from an id that *is* a QID. The other ids in the catalogue are a
  * World Heritage number (`738`) and a curator-created row's own, and a template
@@ -26,10 +25,6 @@ import { ownLanguageName } from './readingLanguages';
 
 const QID = /^Q\d+$/;
 
-/** A wiki's language code as it appears in a site id: `en`, `zh-min-nan`, `be-tarask`. */
-// eslint-disable-next-line security/detect-unsafe-regex -- every repeated group opens on a literal `-` that the class before it cannot match, so no input matches two ways and the match is linear
-const LANGUAGE_CODE = /^[a-z]+(-[a-z]+)*$/;
-
 /**
  * The item's own page, or nothing for an id that is not a Wikidata item.
  *
@@ -41,18 +36,9 @@ export function wikidataItemUrl(id: unknown): string | null {
   return typeof id === 'string' && QID.test(id) ? `https://www.wikidata.org/wiki/${id}` : null;
 }
 
-/**
- * The Wikipedia article for an item in a language, resolved by Wikidata at the
- * time of the click rather than stored: blind, since an item with no article in
- * that language lands on Wikidata's "no page found" form.
- *
- * Read by a point's card alone, for a point whose place stores no article. A
- * work never links it: its run stores the article it has, in its own language
- * (#2717), and a work with none shows no link.
- */
-export function wikipediaArticleUrl(id: unknown, lang = 'en'): string | null {
-  if (typeof id !== 'string' || !QID.test(id) || !LANGUAGE_CODE.test(lang)) return null;
-  return `https://www.wikidata.org/wiki/Special:GoToLinkedPage/${lang}wiki/${id}`;
+/** A language in its own name where it is not English: `tr` is "Türkçe"; null for English or none. */
+function languageWords(language: string | undefined): string | null {
+  return language && language !== 'en' ? ownLanguageName(language) : null;
 }
 
 /**
@@ -63,8 +49,21 @@ export function wikipediaArticleUrl(id: unknown, lang = 'en'): string | null {
  * only names a stored article does not load the hook with it.
  */
 export function wikipediaWords(edition: { language: string } | null, stored?: string | null): string {
-  const language = edition?.language ?? articleEdition(stored)?.language;
-  return language && language !== 'en' ? `Wikipedia (${ownLanguageName(language)})` : 'Wikipedia';
+  const language = languageWords(edition?.language ?? articleEdition(stored)?.language);
+  return language ? `Wikipedia (${language})` : 'Wikipedia';
+}
+
+/**
+ * A stored article as a curator weighs it: its title, and the language it is
+ * in where that is not English, the way its link's words name it. Ephesus's
+ * site article is "Efes (Dünya Mirası) · Türkçe", Riesi's "Riesi (Seengen)".
+ * The address itself where it names no article.
+ */
+export function wikipediaTitleWords(url: string): string {
+  const article = articleEdition(url);
+  if (!article) return url;
+  const language = languageWords(article.language);
+  return language ? `${article.title} · ${language}` : article.title;
 }
 
 /**

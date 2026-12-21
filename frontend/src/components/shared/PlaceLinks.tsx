@@ -1,5 +1,6 @@
 /**
  * A place's pages, in words: "Wikipedia", "Official website", "UNESCO page" (#1190).
+ * An article that is not in English says its language: "Wikipedia (Türkçe)" (#1964).
  *
  * Map mode's card drew them as a bare book and a bare globe, which a visitor
  * could open but not read without hovering, and Discover's panel spelled the
@@ -55,7 +56,7 @@ export function PlaceLinks({ metadata }: { metadata: Record<string, unknown> | n
   const unescoUrl = storedHref(metadata, 'unescoUrl');
   return (
     <>
-      <PlaceLink stored={edition?.url ?? wikiUrl} icon={<WikiIcon />} words={wikipediaWords(edition)} />
+      <PlaceLink stored={edition?.url ?? wikiUrl} icon={<WikiIcon />} words={wikipediaWords(edition, wikiUrl)} />
       <PlaceLink stored={websiteUrl !== wikiUrl && websiteUrl !== unescoUrl && !isWorldHeritageCentreUrl(websiteUrl ?? '') ? websiteUrl : null}
         icon={<WebsiteIcon />} words="Official website" />
       <PlaceLink stored={unescoUrl} icon={<HeritagePageIcon />} words="UNESCO page" />

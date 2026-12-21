@@ -31,6 +31,7 @@ import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { DescriptionCreditLine } from '../shared/DescriptionText';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import { ReaderEditionBeside } from '../shared/WikipediaArticleLink';
+import { wikipediaWords } from '../../utils/wikidataLinks';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { proposedPoint } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
@@ -244,8 +245,9 @@ export function CardHead({ item, kinds = [item] }: {
             {wikipediaHref && (
               <Entry>
                 {/* The article the card's first line is read from, where it read one (#2185). */}
-                <OutLink href={wikipediaHref}>Wikipedia</OutLink>
-                {/* The English article stays the reference; the reader's edition is offered beside it (#2209). */}
+                {/* Named by its language where it is not English (#1964). */}
+                <OutLink href={wikipediaHref}>{wikipediaWords(null, wikipediaHref)}</OutLink>
+                {/* The stored article stays the reference; the reader's edition is offered beside it (#2209). */}
                 <ReaderEditionBeside article={item.wikipedia_url} />
               </Entry>
             )}

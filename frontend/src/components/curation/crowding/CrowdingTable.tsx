@@ -20,6 +20,7 @@ import { alpha, Box, ButtonBase, Chip, Link, Stack, Tooltip, Typography } from '
 import type { Theme } from '@mui/material';
 import type { CrowdingGroupPlace } from '../../../api/crowding';
 import { safeHref } from '../../../utils/safeHref';
+import { wikipediaWords } from '../../../utils/wikidataLinks';
 import { DenseThumbnail } from '../../shared/DenseThumbnail';
 import { ReaderEditionBeside } from '../../shared/WikipediaArticleLink';
 import type { DrawnStanding } from './crowdingStaging';
@@ -208,8 +209,8 @@ export function CrowdingRow({
       {articleHref && (
         // A click on the article only opens the article.
         <Stack direction="row" spacing={1} component="span" onClick={event => event.stopPropagation()}>
-          <Link href={articleHref} target="_blank" rel="noopener noreferrer" variant="caption" underline="hover">Wikipedia</Link>
-          {/* The English article stays the reference; the reader's edition is offered beside it (#2209). */}
+          <Link href={articleHref} target="_blank" rel="noopener noreferrer" variant="caption" underline="hover">{wikipediaWords(null, articleHref)}</Link>
+          {/* The stored article stays the reference, named by its language (#1964); the reader's edition is offered beside it (#2209). */}
           <ReaderEditionBeside article={shown?.wikipediaUrl ?? null} />
         </Stack>
       )}

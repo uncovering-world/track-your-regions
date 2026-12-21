@@ -200,6 +200,14 @@ describe('CardHead', () => {
     expect(screen.queryByRole('link', { name: 'official site' })).not.toBeInTheDocument();
   });
 
+  it('names the language of an article that is not in English (#1964)', () => {
+    // Ephesus, the World Heritage site: its item links one article, in Turkish.
+    const efes = 'https://tr.wikipedia.org/wiki/Efes_(D%C3%BCnya_Miras%C4%B1)';
+    render(<CardHead item={item({ external_id: '1018', name: 'Ephesus', wikipedia_url: efes })} />);
+
+    expect(screen.getByRole('link', { name: 'Wikipedia (Türkçe)' })).toHaveAttribute('href', efes);
+  });
+
   it('draws the name and no link where the object carries none of it, or only a refused one', () => {
     // A refused link is not something the object has, and a landmark with no image, no
     // point and no links is ordinary: the head names the place and claims nothing more.

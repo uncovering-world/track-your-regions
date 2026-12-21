@@ -22,6 +22,7 @@ import { Box, ButtonBase, Chip, Link, Paper, Stack, Typography } from '@mui/mate
 import type { CrowdingAnswer, CrowdingGroupPlace, CrowdingPlaceView } from '../../../api/crowding';
 import { extractImageUrl, toThumbnailUrl } from '../../../utils/imageUrl';
 import { safeHref } from '../../../utils/safeHref';
+import { wikipediaWords } from '../../../utils/wikidataLinks';
 import { ImageCreditLine } from '../../shared/ImageCreditLine';
 import { PictureLightbox } from '../../shared/PictureLightbox';
 import { ReaderEditionBeside } from '../../shared/WikipediaArticleLink';
@@ -115,7 +116,7 @@ export function PlaceView({ view, places, rule, staging, columns, frozen = false
           </Stack>
           {articleHref && (
             <Stack direction="row" spacing={1}>
-              <Link href={articleHref} target="_blank" rel="noopener noreferrer" variant="body2" underline="hover">Wikipedia</Link>
+              <Link href={articleHref} target="_blank" rel="noopener noreferrer" variant="body2" underline="hover">{wikipediaWords(null, articleHref)}</Link>
               <ReaderEditionBeside article={place.wikipediaUrl} />
             </Stack>
           )}
