@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yumedono
+ids: {wikidata: Q107020517}
+statements:
+  name: Yumedono
+  alias: [Hall of Dreams, 夢殿]
+  shape: point
+  location: {lat: 34.61435, lon: 135.7389}
+  placed_in: Japan > Nara Prefecture > Ikaruga
+  part_of: {value: horyu-ji, role: feature, source: https://ja.wikipedia.org/wiki/法隆寺, note: "the central hall of Hōryū-ji's East Precinct (東院伽藍)"}
+  construction: {until: "0739", source: https://ja.wikipedia.org/wiki/法隆寺, note: "built in Tenpyō 11, 739, by the monk Gyōshin, on the site of Prince Shōtoku's Ikaruga palace"}
+  access: open
+  dedicated_to: [Q193849]
+  picture: "Horyu-ji National Treasure World heritage 国宝・世界遺産法隆寺150.JPG"
+  stood: {from: "0739", source: https://ja.wikipedia.org/wiki/法隆寺}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/法隆寺
+  - https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji
+notes: |
+  The octagonal hall of Hōryū-ji's East Precinct, built "to assuage the Prince's spirit" (the English page of
+  Hōryū-ji), and named Yumedono, the Hall of Dreams, in the Heian period. It houses the Kuse (Guze) Kannon, shown
+  only for about a month each spring and autumn. Its item has no Wikipedia article, so none is written. The monk
+  Gyōshin, who had it built, is its founder, not its builder, so no maker is written.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tofuku-ji
+ids: {wikidata: Q2166743}
+statements:
+  name: Tofuku-ji
+  alias: [Tōfuku-ji, 東福寺, Einichisan Tōfuku Zenji]
+  shape: area
+  location: {lat: 34.97571, lon: 135.77368}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  maker: {value: Shigemori Mirei, role: designer, source: https://ja.wikipedia.org/wiki/東福寺, note: "the abbot's gardens, the Hassō no Niwa, made in November 1939 (a national Place of Scenic Beauty)"}
+  access: open
+  website: https://tofukuji.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Tōfuku-ji
+  picture: "TofukujiSanmon.jpg"
+  address: 15-778 Honmachi, Higashiyama-ku, Kyoto
+  stood:
+    - {from: "1236", until: "1319", reason: destroyed, source: https://ja.wikipedia.org/wiki/東福寺, note: "founded by the regent Kujō Michiie in 1236 and built over more than thirty years, its Dharma hall finished in 1273; in the 2nd month of Gen'ō 1 (1319) a great fire burned the whole complex (伽藍は全焼) and its great Shaka"}
+    - {from: "13XX", source: https://ja.wikipedia.org/wiki/東福寺, note: "rebuilt after 1319, in years the page does not give; an abbot's hall stood again to burn in 1334, and the Buddha hall was raised in 1346"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Tōfuku-ji
+  - https://ja.wikipedia.org/wiki/東福寺
+  - https://tofukuji.jp/
+notes: |
+  The head temple of the Tōfuku-ji branch of Rinzai Zen, fourth of the Five Mountains of Kyoto, with Enni as
+  founding abbot. The fire of 16 December 1881 took the Buddha hall, the Dharma hall and the abbot's quarters;
+  the Sanmon, a National Treasure and the oldest Zen main gate in Japan, the latrine, the bath house and the
+  meditation hall survived it, and the present main hall was built from 1917 to 1934. It is known for the maples
+  of the Sengyokukan ravine, seen from the covered Tsūten-kyō bridge; the survey's alias "Tsutenkyo bridge" names
+  that part, which has no file here, and is not written as the temple's name. Of its 25 sub-temples, Kōmyō-in and
+  Ryōgin-an, with gardens by Shigemori Mirei, are open.
+  The maker is Shigemori Mirei, for the abbot's gardens, the one maker a page credits with a work of the precinct.
+  Shape: a precinct of halls, sub-temples and the ravine walked in the open, so an area; an area of many
+  structures has no construction of its own.

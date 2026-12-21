@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jingo-ji
+ids: {wikidata: Q1075034}
+statements:
+  name: Jingo-ji
+  alias: [神護寺, Takaosan Jingo-kokuso-shingon-ji, Takao Jingo-ji]
+  shape: area
+  location: {lat: 35.05502, lon: 135.67087}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: takao, source: https://en.wikipedia.org/wiki/Jingo-ji, note: "\"It stands on Mount Takao\"; its address is Umegahata Takao-chō 5"}
+  access: open
+  website: http://www.jingoji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Jingo-ji
+  picture: "Jingoji Kyoto Kyoto15s3s4500.jpg"
+  address: 5 Umegahata Takao-chō, Ukyō-ku, Kyoto
+  stood: {from: "0781~", source: https://ja.wikipedia.org/wiki/神護寺, note: "the Takaosan-ji stood on this site, built about the time Wake no Kiyomaro built the Jingan-ji in 781 (ほぼ同じ時期); the two merged as Jingo-ji in 824"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Jingo-ji
+  - https://ja.wikipedia.org/wiki/神護寺
+  - http://www.jingoji.or.jp/
+notes: |
+  A Shingon mountain temple on Mount Takao, reached by a long stair from the Kiyotaki River, known for its maples
+  and for throwing clay discs (kawarake) into the valley. Kūkai lived here before Tō-ji and Kōya-san. It burned in
+  994 and 1149 and declined, was restored by Mongaku from 1168 and again from 1623, and its main hall (Kondō),
+  Tahōtō and other halls were given by Yamaguchi Gendō in 1934-1935. It holds sixteen National Treasures, among
+  them its standing Yakushi and Kūkai's list of initiates of 812.
+  Shape: a mountain precinct of halls walked in the open, so an area; an area of many structures has no
+  construction of its own.

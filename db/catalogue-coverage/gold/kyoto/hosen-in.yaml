@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hosen-in
+ids: {wikidata: Q11452598}
+statements:
+  name: Hosen-in
+  alias: [Hōsen-in, 宝泉院]
+  shape: point
+  location: {lat: 35.12135, lon: 135.83401}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: shorin-in, source: https://ja.wikipedia.org/wiki/宝泉院, note: "a sub-temple (塔頭) of Shōrin-in of the Gyozan Daigen-ji, at the same address in Ōhara"}
+  access: open
+  website: http://www.hosenin.net/
+  wikipedia_url: https://en.wikipedia.org/wiki/Hōsen-in
+  picture: "Hosenin (Kyoto) ac (3).jpg"
+  address: 187 Ōhara Shōrin-in-chō, Sakyō-ku, Kyoto
+  stood: {from: "157X", source: https://ja.wikipedia.org/wiki/宝泉院, note: "Kōen re-founded it as Hōsen-bō on the old site of the Ryōshō-bō, it is thought, in the early Genki era (1570-1573); it took the name Hōsen-in in the 5th month of Shōtoku 6 (1716)"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Hōsen-in
+  - https://ja.wikipedia.org/wiki/宝泉院
+  - http://www.hosenin.net/
+unmodelled:
+  - fact: "Hōsen-in began as the Ryōshō-bō, founded by Sōkai in the Katei era (1235-1238) as a sub-temple of Shōrin-in, which is last recorded in 1466-1467 and is held to have lapsed after"
+    missing: an institution's founding, apart from the construction of the building it is in
+  - fact: "Hōsen-in's corridor ceiling is made of the floorboards of Fushimi Castle on which Torii Mototada and his men killed themselves in 1600"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  A small sub-temple in Ōhara, visited for its "picture-frame garden", seen through the open pillars of the study
+  with matcha, its 700-year-old five-needle pine (a City Natural Monument) and its "blood ceiling". The English page
+  gives 1012 as its founding, which the Japanese page's dated history does not bear out; the Japanese is
+  followed. Its study is given as rebuilt in 1502 or in the mid-Edo period, so no construction is written.
+  Written within Shōrin-in, its temple, as the block's sub-temples are; see daisen-in.
+  Shape: one small temple with its gardens, visited as one building, so a point.

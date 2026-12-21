@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eikan-do
+ids: {wikidata: Q2380134}
+statements:
+  name: Eikan-do
+  alias: [Eikan-dō, 永観堂, Zenrin-ji, 禅林寺, Eikan-dō Zenrin-ji, Shōju Raigōsan Muryōju-in Zenrin-ji]
+  shape: area
+  location: {lat: 35.01453, lon: 135.79529}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://www.eikando.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Eikan-dō_Zenrin-ji
+  picture: "Eikan-do Zenrin-ji, November 2016 -03.jpg"
+  address: 48 Eikandō-chō, Sakyō-ku, Kyoto
+  stood: {from: "0853?", source: https://ja.wikipedia.org/wiki/禅林寺_(京都市), note: "Shinshō bought the villa of Fujiwara no Sekio in the 10th month of Ninju 3 (853) and made it a temple, by the temple's tradition (伝); the English page: established 853"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Eikan-dō_Zenrin-ji
+  - https://ja.wikipedia.org/wiki/禅林寺_(京都市)
+  - https://www.eikando.or.jp/
+notes: |
+  The head temple of the Seizan Zenrin-ji branch of the Jōdo-shū, named for its seventh abbot Yōkan, known for its
+  Mikaeri Amida (the Amida looking back) and its autumn maples. Begun as a Shingon temple, it was licensed
+  as Zenrin-ji in 863 and turned to the nembutsu under Yōkan. The Ōnin War damaged the whole temple, which was
+  rebuilt from about 1472 to about 1497; no page says it was wholly lost, so the period of standing is not split.
+  Shape: a hillside precinct of halls joined by corridors, with its pond garden and the Tahōtō, walked in the
+  open, so an area; an area of many structures has no construction of its own.

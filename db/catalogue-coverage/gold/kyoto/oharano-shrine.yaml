@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oharano-shrine
+ids: {wikidata: Q3594020}
+statements:
+  name: Oharano Shrine
+  alias: [Ōharano Shrine, Ōharano-jinja, 大原野神社, Kyō-Kasuga]
+  shape: area
+  location: {lat: 34.96028, lon: 135.65611}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://oharano-jinja.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ōharano_Shrine
+  picture: "Oharano jinja Chumon.JPG"
+  address: 1152 Ōharano Minami-Kasuga-chō, Nishikyō-ku, Kyoto
+  stood: {from: "0850", source: https://ja.wikipedia.org/wiki/大原野神社, note: "Emperor Montoku had its halls built on this ground in Kashō 3 (850)"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Ōharano_Shrine
+  - https://ja.wikipedia.org/wiki/大原野神社
+  - https://oharano-jinja.jp/
+unmodelled:
+  - fact: "Ōharano Shrine was founded, by tradition, in 784, when Empress Fujiwara no Otomuro brought the Kasuga god of the Fujiwara to Ōharano at the move of the capital to Nagaoka-kyō, most likely at the Irino Shrine elsewhere in Ōharano, before its halls were built on the present ground in 850"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  The Kasuga shrine of the Fujiwara near the capital ("Kyō-Kasuga"), one of the Twenty-Two Shrines, at the foot of
+  the western hills in Ōharano. Fujiwara daughters prayed here to become empress. It fell into ruin after the Ōnin
+  War and was restored from the 17th century; its four main halls in the Kasuga style, like those of Kasuga
+  Taisha, were rebuilt or remade about 1822. Deer, the Kasuga god's messengers, stand in place of komainu.
+  Shape: a wooded precinct with its pond and halls, walked in the open, so an area; an area of many structures
+  has no construction of its own.

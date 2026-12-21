@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: historic-monuments-of-ancient-nara
+ids: {wikidata: Q1055749, whc: "870"}
+statements:
+  name: Historic Monuments of Ancient Nara
+  alias: [古都奈良の文化財]
+  shape: none
+  placed_in: Japan > Nara Prefecture > Nara
+  wikipedia_url: https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+  website: https://www.city.nara.lg.jp/site/world-heritage/
+  picture: "Todaiji18s3200.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1998", source: https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara, note: "inscribed at the 22nd session; the Japanese page of Heijō Palace says December 1998"}
+    criterion: [ii, iii, iv, vi]
+    area_ha: {value: 617, source: https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara, note: "the article's infobox; UNESCO's page answers 403 to the fetch tool"}
+    buffer_ha: {value: 1962.5, source: https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara, note: "the article's infobox"}
+sources:
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+  - https://ja.wikipedia.org/wiki/平城宮
+  - https://www.wikidata.org/wiki/Q1055749
+notes: |
+  The World Heritage property 870: eight sites in Nara, inscribed in 1998 on criteria (ii), (iii), (iv) and (vi):
+  Tōdai-ji, Kōfuku-ji, Kasuga-taisha, Kasugayama Primeval Forest, Gangō-ji, Yakushi-ji, Tōshōdai-ji and the
+  Nara Palace Site (Heijō Palace). Each has a file of its own and names the property with the role component;
+  Gangō-ji and the forest have no survey line. Its shape is none, as a site of listed components (ADR-0255
+  decision 1). The area and buffer zone are the English article's infobox's; UNESCO's page answered 403 to the
+  fetch tool on 2026-12-21. The website is the City of Nara's World Heritage page, the one Wikidata names; it was
+  not read.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yakushi-ji
+ids: {wikidata: Q945913, whc: "870-005"}
+statements:
+  name: Yakushi-ji
+  alias: [薬師寺, East Pagoda]
+  shape: area
+  location: {lat: 34.66836, lon: 135.78431}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the fifth component in the article's list"}
+  maker: {value: Nishioka Tsunekazu, role: builder, source: https://ja.wikipedia.org/wiki/薬師寺, note: "the temple carpenter (宮大工) whose insistence on wood shaped the rebuilt Kondō of 1976 and West Pagoda of 1981"}
+  access: open
+  dedicated_to: [Q854773]
+  website: https://www.yakushiji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Yakushi-ji
+  picture: "Yakushiji Nara03s3s4350.jpg"
+  stood: {from: "0718", source: https://ja.wikipedia.org/wiki/薬師寺, note: "moved to Heijō-kyō in Yōrō 2, 718, by the Yakushi-ji Engi (a tablet of 716 suggests building began earlier); begun in 680 for Emperor Tenmu at Fujiwara-kyō and largely complete there by 698; a temple brought from elsewhere starts when it was set up here"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/薬師寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+notes: |
+  A head temple of the Hossō school, whose principal image is the Yakushi triad (a work of its own). A fire in 973
+  burned the lecture hall, the monks' quarters and the south gate; the fighting of 1528 burned nearly everything
+  but the East Pagoda and the Tōin-dō. The East Pagoda, commonly dated to 730, is the only Nara-period building;
+  it was dismantled and repaired from 2009 to December 2020 and reconsecrated in April 2023. Neither fire destroyed
+  every building, so the period of standing is not split. The Hakuhō precinct was rebuilt from 1968: the Kondō in
+  1976, the West Pagoda in 1981, the Chūmon in 1984, the Great Lecture Hall in 2003 and the refectory in 2017. The
+  Genjō Sanzō-in precinct, north of it, dates from 1991 and holds Hirayama Ikuo's wall paintings of the Western
+  Regions.
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-international-manga-museum
+ids: {wikidata: Q783923, osm: way/314446153}
+statements:
+  name: Kyoto International Manga Museum
+  alias: [Kyoto Manga Museum, Kyōto Kokusai Manga Myūjiamu, 京都国際マンガミュージアム]
+  shape: point
+  location: {lat: 35.01169, lon: 135.75917}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1926", until: "1989", source: https://www.kyotomm.jp/en/about/, note: "the bounds of the Shōwa era: the museum's page calls its building the Showa-era building of the former Tatsuike Elementary School, and no page read gives its year"}
+    - {until: "2006", source: https://ja.wikipedia.org/wiki/京都国際マンガミュージアム, note: "the school's buildings refitted, with a partial extension, for the museum, which opened on 25 November 2006; designed by Rui Sekkei"}
+  maker: {value: Rui Sekkei, role: architect, source: https://ja.wikipedia.org/wiki/京都国際マンガミュージアム, note: "the page's 建物設計, the design of the refitted building"}
+  use:
+    - {value: museum, from: "2006-11-25", source: https://ja.wikipedia.org/wiki/京都国際マンガミュージアム}
+    - {value: primary school, until: "1995-03-31", source: https://ja.wikipedia.org/wiki/京都市立龍池小学校, note: "Tatsuike Primary School, founded in 1869 and closed when it merged with four neighbouring schools; no page read says when it moved into the present building"}
+  access: open
+  website: https://www.kyotomm.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_International_Manga_Museum
+  picture: "京都国際マンガミュージアム.jpg"
+  outline: {osm: way/314446153}
+  address: 452 Kanefuki-chō, Karasuma-dōri Oike-agaru, Nakagyō-ku, Kyoto
+  stood: {from: "19XX", source: https://www.kyotomm.jp/en/about/, note: "the Showa-era school building, dated only to the era, so the start is written at the century the era's bounds allow"}
+kinds:
+  specialty-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kyoto_International_Manga_Museum
+  - https://ja.wikipedia.org/wiki/京都国際マンガミュージアム
+  - https://ja.wikipedia.org/wiki/京都市立龍池小学校
+  - https://www.kyotomm.jp/en/about/
+unmodelled:
+  - fact: "The Kyoto International Manga Museum's building, the former Tatsuike Elementary School, is dated only to the Showa era (1926-1989)"
+    missing: "a construction known only by its bounds; a period holds a start and an end, not bounds on them"
+notes: |
+  Kyoto's manga museum and library, run by Kyoto Seika University with the city, which gave the former Tatsuike
+  Primary School at Karasuma-Oike. About 50,000 volumes stand on the 200 m "Wall of Manga", free to read inside and
+  on the lawn; the school's main building, auditorium, north building, gate and wall are registered tangible
+  cultural properties (2008), and a memorial room keeps the school's history.
+  The address is the Japanese page's.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamigamo-shrine
+ids: {wikidata: Q700448, whc: "688-001"}
+statements:
+  name: Kamigamo Shrine
+  alias: [Kamo-wakeikazuchi Shrine, Kamo-wakeikazuchi-jinja, Kamigamo Jinja, 上賀茂神社, 賀茂別雷神社]
+  shape: area
+  location: {lat: 35.06051, lon: 135.75275}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the first of the seventeen components in the article's list, in Kita-ku"}
+  access: open
+  dedicated_to: [Q11634943]
+  website: https://www.kamigamojinja.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kamigamo_Shrine
+  picture: "Kamo-wakeikazuchi-jinja24n3200.jpg"
+  stood: {from: "0677?", source: https://ja.wikipedia.org/wiki/賀茂別雷神社, note: "by tradition (伝) founded in the 6th year of Emperor Tenmu, 677; the English page: \"first founded in 678\""}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Kamigamo_Shrine
+  - https://ja.wikipedia.org/wiki/賀茂別雷神社
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  The shrine of Kamo-wakeikazuchi, the kami of thunder, one of the two Kamo shrines and with Shimogamo the chief
+  shrine of the old Yamashiro Province. Its main hall and the twin gonden were rebuilt in 1863 (Bunkyū 3); the
+  Rōmon gate, the haiden (Hosodono) and the Tsuchiya date from 1628 (the Japanese page; the English page gives
+  1628-1629 for the haiden). The main hall burned in 1476; a rebuilding every 21 years was set in 1036. No fire
+  the pages read destroyed the whole precinct, so the period of standing is not split.
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

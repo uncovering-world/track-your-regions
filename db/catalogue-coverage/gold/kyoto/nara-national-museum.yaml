@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nara-national-museum
+ids: {wikidata: Q147312, osm: way/921353198}
+statements:
+  name: Nara National Museum
+  alias: [Nara Kokuritsu Hakubutsukan, Narahaku, 奈良国立博物館]
+  shape: point
+  location: {lat: 34.6837, lon: 135.8364}
+  placed_in: {value: Japan > Nara Prefecture > Nara, source: judgement, note: "the city of Nara; the path's levels are the annotator's reading of the region tree"}
+  within: {value: nara-park, source: https://ja.wikipedia.org/wiki/奈良公園, note: "the page lists the museum among the park's main facilities and counts it in the park of about 660 ha a visitor knows; its ground lies outside the 502 ha of the prefectural urban park and outside the scenic-beauty designation, as Tōdai-ji's and Kasuga Taisha's precincts do"}
+  construction:
+    - {from: "1892", until: "1894", source: https://ja.wikipedia.org/wiki/奈良国立博物館, note: "the original building by Katayama Tōkuma, in the French Renaissance style, today's Nara Buddhist Sculpture Hall"}
+    - {from: "1970-12-18", until: "1972-03-31", source: https://en.wikipedia.org/wiki/Nara_National_Museum, note: "the West Wing by Junzō Yoshimura, then called the New Wing"}
+    - {until: "1997", source: https://ja.wikipedia.org/wiki/奈良国立博物館, note: "the East Wing by Junzō Yoshimura, with the entrance hall between the wings and the underground passage to the original building; the English page has it inaugurated in October 1997 and opened in April 1998"}
+  maker:
+    - {value: Katayama Tōkuma, role: architect, source: https://ja.wikipedia.org/wiki/奈良国立博物館}
+    - {value: Junzō Yoshimura, role: architect, source: https://ja.wikipedia.org/wiki/奈良国立博物館}
+  access: open
+  website: https://www.narahaku.go.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nara_National_Museum
+  picture: "140927 Nara National Museum Nara Japan03bs5.jpg"
+  outline:
+    - {osm: way/97666701}
+    - {osm: way/921353198}
+  address: 50 Noboriōji-chō, Nara
+  stood: {from: "1894", source: https://ja.wikipedia.org/wiki/奈良国立博物館}
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nara_National_Museum
+  - https://ja.wikipedia.org/wiki/奈良国立博物館
+  - https://ja.wikipedia.org/wiki/奈良公園
+unmodelled:
+  - fact: "The Imperial Nara Museum was established as an institution in 1889; its building was built in 1892-1894 and the museum opened on 29 April 1895"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The national museum of Buddhist art, on the former precinct of Kōfuku-ji at the west end of Nara Park. Its
+  galleries are the original building (the Nara Buddhist Sculpture Hall since 2010, an Important Cultural
+  Property since 1969), the Ritual Bronzes Gallery in its annex, and the West and East Wings, where the Shōsō-in
+  exhibition is held each autumn; a free underground passage joins them. The
+  Buddhist Art Library, in the former Nara Prefectural Commercial Museum, is for researchers and
+  is not written as a part. The tea house Hassōan, moved here from Kōfuku-ji's Daijō-in in 1892, stands in its
+  inner garden.
+  Named the Imperial Nara Museum at its opening in 1895, the Imperial Household Museum of Nara from 1900, a branch
+  of the national museum from 1947 and the Nara National Museum since 1952.
+  The outline is OpenStreetMap's original building and the wing building that carries the museum's Wikidata item.
+  The museum's own site answers 403 to its robots.txt, so it is refused and not read; the website is Wikidata's
+  P856 and the English page's. The address is the Japanese page's.

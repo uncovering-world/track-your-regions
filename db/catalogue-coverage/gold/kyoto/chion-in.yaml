@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chion-in
+ids: {wikidata: Q873645}
+statements:
+  name: Chion-in
+  alias: [知恩院, Kachō-zan Chion-kyōin Ōtani-dera, Chion-in Temple]
+  shape: area
+  location: {lat: 35.00521, lon: 135.7834}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://www.chion-in.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Chion-in
+  picture: "Chion-in (7151259687).jpg"
+  address: 400 Rinka-chō, Higashiyama-ku, Kyoto
+  stood: {from: "1175", source: https://ja.wikipedia.org/wiki/知恩院, note: "Hōnen's hermitage at Yoshimizu, near the present Seishi-dō (勢至堂付近), in 1175 (the infobox's founding year); the English page dates the temple Genchi built in his master's memory, and named Chion-in, to 1234"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Chion-in
+  - https://ja.wikipedia.org/wiki/知恩院
+  - https://www.chion-in.or.jp/
+notes: |
+  The head temple of the Jōdo-shū, where Hōnen taught and died. Its great precinct is mostly of the 17th century:
+  the Sanmon of 1621 survived the fire of 1633, after which Tokugawa Iemitsu had the temple rebuilt by 1639.
+  The fires of 1431 and 1517 the Japanese page names were followed by rebuildings it does not date, and the
+  fire of 1633 spared the Sanmon, the sutra hall and the Seishi-dō, so no period of standing is split.
+  The precinct is entered free; the Hōjō garden (a national Place of Scenic Beauty) and the Yūzen-en garden are
+  ticketed (the Japanese page, § 拝観).
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

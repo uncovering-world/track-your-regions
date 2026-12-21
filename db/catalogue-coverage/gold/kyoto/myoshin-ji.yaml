@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: myoshin-ji
+ids: {wikidata: Q376288}
+statements:
+  name: Myoshin-ji
+  alias: [Myōshin-ji, 妙心寺, Shōbōzan Myōshin Zenji]
+  shape: area
+  location: {lat: 35.02317, lon: 135.72018}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use:
+    - {value: detached palace of Emperor Hanazono (Hanazono Gosho), until: "1342", source: https://en.wikipedia.org/wiki/Myōshin-ji, note: "the grounds were formerly a palace of Emperor Hanazono, who gave it to found the temple in 1342"}
+    - {value: temple, from: "1342", source: https://en.wikipedia.org/wiki/Myōshin-ji}
+  access: open
+  website: https://www.myoshinji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Myōshin-ji
+  picture: "Myoshinji-temple.jpg"
+  address: 64 Hanazono Myōshinji-chō, Ukyō-ku, Kyoto
+  stood: {from: "1342", source: https://ja.wikipedia.org/wiki/妙心寺, note: "the palace became the temple in Kōei 1 (1342), with Kanzan Egen as founding abbot; no page dates the palace"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Myōshin-ji
+  - https://ja.wikipedia.org/wiki/妙心寺
+  - https://www.myoshinji.or.jp/
+notes: |
+  The head temple of the Myōshin-ji branch, the largest school of Rinzai Zen (about 3,350 of Japan's 5,650 Rinzai
+  temples), filling twelve blocks of the north-west of old Heian-kyō with its central halls and about forty
+  sub-temples. In 1399 Ashikaga Yoshimitsu confiscated it and gave its ground away, and it was restored as
+  Myōshin-ji in 1432; nearly all of it burned in the Ōnin War in 1467 and it was restored from 1477 (no page says
+  all of it was lost, so the period of standing is not split). Its main halls are of the 17th century; the
+  Dharma hall of 1657 has Kanō Tan'yū's dragon on its ceiling, and its bell, cast in 698, is a National Treasure.
+  The precinct is walked freely; the Dharma hall is seen on guided visits, and sub-temples such as Taizō-in are
+  ticketed. Taizō-in, a survey line, is written within this file.
+  Shape: a precinct of halls and sub-temples walked in the open, so an area; an area of many structures has no
+  construction of its own.

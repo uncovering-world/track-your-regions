@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nonomiya-shrine
+ids: {wikidata: Q501266}
+statements:
+  name: Nonomiya Shrine
+  alias: [Nonomiya-jinja, 野宮神社]
+  shape: point
+  location: {lat: 35.01778, lon: 135.67417}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://en.wikipedia.org/wiki/Nonomiya_Shrine, note: "\"a Shinto shrine in the Arashiyama district on the west side of the city of Kyoto, close to its bamboo forest\"; the guide's page on Arashiyama does not name it"}
+  access: open
+  website: http://www.nonomiya.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nonomiya_Shrine
+  picture: "Nonomiya-jinja haiden.jpeg"
+  address: 1 Saga Nonomiya-chō, Ukyō-ku, Kyoto
+  stood: {from: "0809?", source: https://ja.wikipedia.org/wiki/野宮神社, note: "founded, by tradition (伝), in Daidō 4 (809); from Princess Hitoko under Emperor Saga the Nonomiya, the hall where an imperial princess purified herself before serving at Ise, was built on this ground"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Nonomiya_Shrine
+  - https://ja.wikipedia.org/wiki/野宮神社
+  - http://www.nonomiya.com/
+notes: |
+  A small shrine on the bamboo path of Sagano, where the princesses chosen as the Saiō of Ise spent a year in
+  purification until the office ended in the 14th century; its torii of unbarked kuroki wood and its brushwood
+  fence recall that hall, and the Tale of Genji's Sakaki chapter is set here. It is prayed at for good marriages
+  and safe births; its Saigū procession is re-enacted each October since 1998.
+  Shape: a small shrine, visited as one place, so a point.

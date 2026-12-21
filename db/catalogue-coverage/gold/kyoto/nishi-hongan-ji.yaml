@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nishi-hongan-ji
+ids: {wikidata: Q1146038, whc: "688-016"}
+statements:
+  name: Nishi Hongan-ji
+  alias: [Ryūkoku-san Hongan-ji, Hongan-ji, Hongwan-ji, 西本願寺, 龍谷山本願寺, Onishi-san]
+  shape: area
+  location: {lat: 34.99205, lon: 135.75161}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the fourteenth component in the article's list, in Shimogyō-ku"}
+  access: open
+  dedicated_to: [Q236242]
+  website: https://www.hongwanji.kyoto/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nishi_Hongan-ji
+  picture: "170216 Nishi Honganji Kyoto Japan03s4.jpg"
+  stood: {from: "1591", source: https://ja.wikipedia.org/wiki/西本願寺, note: "moved to its present site from Ōsaka Tenma in 1591 on land Toyotomi Hideyoshi gave"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/西本願寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  The head temple of the Jōdo Shinshū Hongwanji-ha, Ryūkoku-san Hongan-ji, called Nishi (West) Hongan-ji beside
+  Higashi Hongan-ji, which has its own file. An accidental fire in 1617 burned the Amida Hall, the Founder's Hall
+  (Goei-dō) and the audience hall; the Goei-dō was rebuilt in 1636 and the Amida Hall in 1760, and the shoin was
+  moved and turned in 1630. The Goei-dō was dismantled and repaired from 1999 to 2009. The origins of the Karamon
+  and the Hiunkaku, often said to come from the Jurakudai or Fushimi Castle, are unproven (確証はない). Its north
+  noh stage is probably the oldest standing. The fire of 1617 spared other buildings, so the period of standing is
+  not split.
+  Shape: a precinct of many halls walked in the open, so an area; an area of many structures has no construction
+  of its own.

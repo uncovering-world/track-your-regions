@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heijo-palace
+ids: {wikidata: Q211585, whc: "870-007"}
+statements:
+  name: Heijo Palace
+  alias: [Heijō Palace, Heijō-kyū, Nara Palace Site, 平城宮, 平城宮跡]
+  shape: area
+  location: {lat: 34.69111, lon: 135.79556}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the seventh component in the article's list, the Nara Palace Site"}
+  use:
+    - {value: historical park, from: "2018-03-24", source: https://ja.wikipedia.org/wiki/平城宮, note: "parts of the Heijō Palace Site Historical Park, a national park, opened on 24 March 2018"}
+    - {value: imperial palace of Heijō-kyō, from: "0710", until: "0784", source: https://ja.wikipedia.org/wiki/平城宮, note: "the capital moved to Heijō-kyō in 710 and to Nagaoka-kyō in 784"}
+  ruined: {source: https://ja.wikipedia.org/wiki/平城宮, note: "abandoned after the capital moved and gradually turned into farmland, at a date no page gives"}
+  access: open
+  visible: something
+  website: https://www.heijo-park.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Heij%C5%8D_Palace
+  picture: "復元された第一次大極殿.jpg"
+  stood: {from: "0710", source: https://ja.wikipedia.org/wiki/平城宮}
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://ja.wikipedia.org/wiki/平城宮
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+notes: |
+  The imperial palace of Heijō-kyō, the capital from 710 to 784, used for about seventy years and rebuilt several
+  times; abandoned and farmed after the court left. Mapped in 1852 and excavated from the 1950s, it has been a
+  Special Historic Site since 1952, about 131 ha, and was the first archaeological site of Japan inscribed as World
+  Heritage. On its ground stand reconstructions: the Suzaku Gate (1998), the First Great Hall (April 2010), the
+  Daigoku Gate (March 2022) and the East Tower (2026); the East Palace Garden was restored. The English article
+  dates the abandonment to the move to Kyoto in 794; the Japanese page's 784 is the move to Nagaoka.
+  It is an area of many structures, so it has no construction of its own: each reconstruction is a building of
+  its own, with no file here.

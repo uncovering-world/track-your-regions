@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koryu-ji
+ids: {wikidata: Q3076920}
+statements:
+  name: Koryu-ji
+  alias: [Kōryū-ji, 広隆寺, Uzumasa Kōryū-ji, Hachiokadera, Hata no Kimidera, Uzumasa-dera]
+  shape: area
+  location: {lat: 35.0155, lon: 135.70731}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Kōryū-ji
+  picture: "Kouryuji Taishiden.jpg"
+  address: 32 Uzumasa Hachioka-chō, Ukyō-ku, Kyoto
+  stood:
+    - {from: "0794~", until: "0818", reason: destroyed, source: https://ja.wikipedia.org/wiki/広隆寺, note: "the prevailing view: founded in the early 7th century near the present Hirano Shrine and moved to Uzumasa about the time the capital moved to Heian-kyō (平安遷都前後); it burned entirely in Kōnin 9 (818) (全焼)"}
+    - {from: "08XX", until: "1150", reason: destroyed, source: https://ja.wikipedia.org/wiki/広隆寺, note: "Dōshō, its abbot from 836, restored the burned halls; it burned entirely again in Kyūan 6 (1150)"}
+    - {from: "1165", source: https://ja.wikipedia.org/wiki/広隆寺, note: "rebuilt in a short time and its halls dedicated in Eiman 1 (1165); the Lecture Hall of that year stands"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Kōryū-ji
+  - https://ja.wikipedia.org/wiki/広隆寺
+unmodelled:
+  - fact: "Kōryū-ji was founded as the Hata clan's temple in 603 or 622, by its traditions, most likely on the site of the Kitano temple ruins in Kita-ku, before it moved to Uzumasa"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  The Hata clan's temple, the oldest in Kyoto by its claim, in Uzumasa. Its Lecture Hall (Kōdō, the "Red Hall")
+  of 1165 is among the few Heian buildings in the city, much altered; the Keikyū-in main hall is a National
+  Treasure. Its Reihōden holds the Miroku Bosatsu in meditation (Hōkan Miroku), the first object designated a
+  National Treasure, which is written in its own file, with the temple's other statues.
+  No website is written: Wikidata names none, and the Japanese page links Kyoto City's tourist page.
+  Shape: a precinct of halls along its approach walked in the open, so an area; an area of many structures has no
+  construction of its own.

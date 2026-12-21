@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: otowa-waterfall
+ids: {wikidata: Q140571034}
+statements:
+  name: Otowa Waterfall
+  alias: [Otowa-no-taki, 音羽の滝]
+  shape: point
+  location: {lat: 34.99471, lon: 135.78521}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: kiyomizu-dera, role: feature, source: https://en.wikipedia.org/wiki/Kiyomizu-dera, note: "beneath the main hall, inside the temple's precinct"}
+  access: open
+  picture: "Japan 050416 Kiyomizu-dera 001.jpg"
+kinds:
+  places-of-worship: {type: holy site}
+sources:
+  - https://en.wikipedia.org/wiki/Kiyomizu-dera
+  - https://ja.wikipedia.org/wiki/清水寺
+notes: |
+  The spring that gives Kiyomizu-dera, the "pure water temple", its name: beneath the main hall three channels of
+  water fall into a pond, and visitors catch and drink the water, held to grant wishes (the English page). Its item
+  has no Wikipedia article, so none is written. A spring is no building, so no construction or period of standing
+  is written.

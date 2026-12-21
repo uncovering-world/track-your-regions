@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kifune-shrine
+ids: {wikidata: Q276779}
+statements:
+  name: Kifune Shrine
+  alias: [Kibune Shrine, Kifune-jinja, Kibune-jinja, 貴船神社]
+  shape: point
+  location: {lat: 35.12173, lon: 135.76299}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: kurama-and-kibune, source: https://ja.wikipedia.org/wiki/貴船神社, note: "its address is Kurama Kibune-chō 180, in the gorge between Mount Kibune and Mount Kurama"}
+  access: open
+  website: https://kifunejinja.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kifune_Shrine
+  picture: "貴船神社 Kibune Jinja (KYOTO-JAPAN) (4951368080).jpg"
+  address: 180 Kurama Kibune-chō, Sakyō-ku, Kyoto
+  stood: {source: https://ja.wikipedia.org/wiki/貴船神社, note: "the founding is not dated (創建年代は不詳); see unmodelled"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Kifune_Shrine
+  - https://ja.wikipedia.org/wiki/貴船神社
+  - https://kifunejinja.jp/
+unmodelled:
+  - fact: "Kifune Shrine stood by 666, the year of the oldest record of a rebuilding of its hall; its founding is dated only by its tradition, to the reign of Emperor Hanzei"
+    missing: "a start known only by a bound: the place stood before a year, and when it began is not known"
+notes: |
+  A shrine of the water god Takaokami, at the head of the Kamo River, in the gorge of Kibune. A flood washed its
+  hall away in the 7th month of Eishō 1 (1046), and in 1055 it was rebuilt where the main shrine (Hongū) stands
+  today; the old site upstream became the inner shrine (Okumiya), with the Yui-sha between them. The file is the
+  shrine whose point is the Hongū. The move is a past location the model could hold, but no page read gives the
+  Okumiya's point, so it is left out. It was a subordinate shrine of Kamigamo Shrine until it regained its
+  independence in 1871.
+  Shape: the Hongū's small precinct up its stone steps lined with lanterns is visited as one building, and the
+  other two shrines are separate sites along the road, so a point.
+  No outline is written yet: Wikidata names OpenStreetMap way/343853160, not checked here.

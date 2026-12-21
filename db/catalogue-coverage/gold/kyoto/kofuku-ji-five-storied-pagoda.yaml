@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kofuku-ji-five-storied-pagoda
+ids: {wikidata: Q107020475}
+statements:
+  name: Kofuku-ji Five-storied Pagoda
+  alias: [Five-storied Pagoda of Kōfuku-ji, 興福寺五重塔]
+  shape: point
+  location: {lat: 34.68245, lon: 135.8322}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: kofuku-ji, role: feature, source: https://www.japan-guide.com/e/e4101.html, note: "it stands in the temple's grounds"}
+  construction:
+    - {until: "0730", source: https://en.wikipedia.org/wiki/K%C5%8Dfuku-ji, note: "Empress Kōmyō \"ordered the construction of the Five-storied pagoda\" in 730"}
+    - {until: "1426", source: https://ja.wikipedia.org/wiki/興福寺, note: "the present pagoda, rebuilt in Ōei 33, 1426, after the fire of 1411"}
+  closure: {from: "2023-07", source: https://www.japan-guide.com/e/e4101.html, note: "covered for \"extensive renovation works\" from July 2023 until March 2034, by japan-guide's notice; the Japanese page plans the restoration through 2031"}
+  access: {value: open, source: https://www.japan-guide.com/e/e4101.html, note: "visitors cannot enter it; it is seen from the free grounds"}
+  website: https://www.kohfukuji.com/english/e006/
+  picture: "Five-storied Pagoda - Kofukuji - Nara, Japan - DSC07523.jpg"
+  stood:
+    - {from: "0730", until: "1411", reason: destroyed, source: https://ja.wikipedia.org/wiki/興福寺, note: "burned in 1411; the pages read date no earlier fire of the pagoda"}
+    - {from: "1426", source: https://ja.wikipedia.org/wiki/興福寺}
+kinds:
+  places-of-worship: {type: temple}
+  towers: {type: pagoda}
+sources:
+  - https://www.japan-guide.com/e/e4101.html
+  - https://ja.wikipedia.org/wiki/興福寺
+  - https://en.wikipedia.org/wiki/K%C5%8Dfuku-ji
+notes: |
+  Japan's second tallest wooden pagoda, 50 m high, about seven metres lower than Tō-ji's (japan-guide), a National
+  Treasure. Its item has no Wikipedia article, so none is written; the website is
+  the temple's English page that Wikidata names, not read. While it is covered by scaffolding the pagoda cannot be
+  seen, which is why its restoration is written as a closure. The type under places-of-worship is temple, the
+  vocabulary having no word for a pagoda, which the towers kind names.

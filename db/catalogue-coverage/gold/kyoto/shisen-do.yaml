@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shisen-do
+ids: {wikidata: Q3028486}
+statements:
+  name: Shisen-do
+  alias: [Shisen-dō, 詩仙堂, Rokurokusan Shisen-dō Jōzan-ji, Ōtotsuka]
+  shape: point
+  location: {lat: 35.04374, lon: 135.79624}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use:
+    - {value: hermitage of Ishikawa Jōzan, from: "1641", until: "", source: https://ja.wikipedia.org/wiki/詩仙堂, note: "built in Kan'ei 18 (1641) as his retreat, where he lived until his death in 1672"}
+    - {value: temple, source: https://ja.wikipedia.org/wiki/詩仙堂, note: "made a temple later (後に寺院化), named Jōzan-ji after him, in a year no page gives"}
+  maker: {value: Ishikawa Jōzan, role: designer, source: https://ja.wikipedia.org/wiki/詩仙堂, note: "the garden Hyakka-u was designed by Jōzan himself (丈山自身により設計)"}
+  access: open
+  website: https://kyoto-shisendo.net/
+  wikipedia_url: https://en.wikipedia.org/wiki/Shisen-dō
+  picture: "Shisendo DSC0480.jpg"
+  address: 27 Ichijōji Monguchi-chō, Sakyō-ku, Kyoto
+  stood: {from: "1641", source: https://ja.wikipedia.org/wiki/詩仙堂}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Shisen-dō
+  - https://ja.wikipedia.org/wiki/詩仙堂
+  - https://kyoto-shisendo.net/
+unmodelled:
+  - fact: "Shisen-dō became a temple in a year no page gives, after its builder Ishikawa Jōzan died in 1672"
+    missing: "a date known only by its bounds: the change of use is written without a date, and the hermitage's use with an end not known"
+notes: |
+  The hillside hermitage of Ishikawa Jōzan, a samurai of Tokugawa Ieyasu turned poet and scholar, in Ichijōji,
+  now a Sōtō temple and a National Historic Site. It is named for its room of the Thirty-six Immortal Poets of
+  China, whose portraits Kanō Tan'yū painted. Its garden is known for its azaleas in late May, its maples in late
+  November and its sōzu, a bamboo deer-scarer whose knock breaks the quiet.
+  Shape: one small house with its garden on the slope, visited as one place, so a point.

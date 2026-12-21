@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taizo-in
+ids: {wikidata: Q3514106}
+statements:
+  name: Taizo-in
+  alias: [Taizō-in, 退蔵院]
+  shape: point
+  location: {lat: 35.02222, lon: 135.71944}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: myoshin-ji, source: https://en.wikipedia.org/wiki/Taizō-in, note: "\"one of the tatchū sub-temples of Myōshin-ji\", in its precinct at Hanazono Myōshinji-chō 35 (the Japanese page)"}
+  maker: {value: Nakane Kinsaku, role: designer, source: https://en.wikipedia.org/wiki/Taizō-in, note: "the pond garden Yōkō-en, made in 1963-1966"}
+  access: open
+  website: http://www.taizoin.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Taizō-in
+  picture: "Myoshinji taizoin01n2040.jpg"
+  address: 35 Hanazono Myōshinji-chō, Ukyō-ku, Kyoto
+  stood:
+    - {until: "1467", reason: destroyed, source: https://ja.wikipedia.org/wiki/退蔵院, note: "moved into the Myōshin-ji precinct by Nippō Sōshun in a year no page gives, and burned with Myōshin-ji in the Ōnin War"}
+    - {from: "1597", source: https://ja.wikipedia.org/wiki/退蔵院, note: "re-founded in Keichō 2 (1597) by Kinen Zen'yu; the abbot's hall (an Important Cultural Property) was finished in 1602 (the English page)"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Taizō-in
+  - https://ja.wikipedia.org/wiki/退蔵院
+  - http://www.taizoin.com/
+unmodelled:
+  - fact: "Taizō-in was founded in 1404 by Hatano Shigemichi at Senbon-dōri Matsubara and was moved into the Myōshin-ji precinct later by Nippō Sōshun, in a year no page gives"
+    missing: an institution's founding, apart from the construction of the building it is in
+  - fact: "Taizō-in's dry garden, the Motonobu no Niwa, is said to be the work of the painter Kanō Motonobu"
+    missing: a maker held as an attribution, apart from a maker known for certain
+notes: |
+  A sub-temple of Myōshin-ji, one of the few open at all times, holding Josetsu's Catching a Catfish with a Gourd
+  (c. 1413), a National Treasure, shown in a copy. Its dry garden "Motonobu's garden", a Historic Site and Place
+  of Scenic Beauty, is said to be Kanō Motonobu's; the pond garden Yōkō-en is Nakane Kinsaku's.
+  Written within Myōshin-ji, its temple, as the block plan asks; see daisen-in for the alternative of a part.
+  Shape: one walled sub-temple with its gardens, visited as one place, so a point; its outline, when the city's
+  pass reads one, decides (ADR-0239).

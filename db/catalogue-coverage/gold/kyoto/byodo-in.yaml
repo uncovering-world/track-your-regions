@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: byodo-in
+ids: {wikidata: Q61094, whc: "688-008"}
+statements:
+  name: Byodo-in
+  alias: [Byōdō-in, 平等院, Phoenix Hall, Hoo-do, Hōō-dō, Hoshokan]
+  shape: area
+  location: {lat: 34.88944, lon: 135.80778}
+  placed_in: Japan > Kyoto Prefecture > Uji
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the eighth component in the article's list, in Uji"}
+  use:
+    - {value: temple, from: "1052", source: https://ja.wikipedia.org/wiki/平等院, note: "Fujiwara no Yorimichi turned his villa into a temple in Eishō 7, 1052"}
+    - {value: villa (Uji-dono), from: "0998", until: "1052", source: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in, note: "built in 998 as the rural villa of Minamoto no Shigenobu, whose widow sold it to Fujiwara no Michinaga (the English page); the Japanese page makes it Michinaga's villa Uji-dono from Chōtoku 4, 998, on a site that had held Minamoto no Tōru's villa and the retired emperors' Uji-in"}
+  maker: {value: Kuriu Akira, role: architect, source: https://ja.wikipedia.org/wiki/平等院, note: "designed the Hōshōkan museum, opened on 1 March 2001"}
+  access: open
+  dedicated_to: [Q236242]
+  website: https://www.byodoin.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in
+  picture: "Phoenix Hall, Byodo-in, November 2016 -01.jpg"
+  stood: {from: "0998", source: https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in, note: "the villa built in 998 (the English page), whose buildings Yorimichi made a temple in 1052; the place stands as its buildings do"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/平等院
+  - https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  The temple Fujiwara no Yorimichi made of his villa at Uji in 1052. Its Phoenix Hall, built as the Amida Hall in
+  1053, holds Jōchō's seated Amida, the only work securely his; it is the one building that survived the fire of
+  1336, set by Kusunoki Masashige's troops, which burned nearly all the rest. The Kannon-dō is of the early
+  Kamakura period. The hall's roof and pillars were repaired from September 2012 to March 2014. The Hōshōkan
+  museum, by Kuriu Akira, opened on 1 March 2001 and holds the original bell and phoenixes. Independent of any
+  school, it is kept by two sub-temples in turn, the Tendai Saishō-in and the Jōdo-in.
+  Shape: a precinct of halls, a pond garden and a museum walked in the open, so an area; an area of many
+  structures has no construction of its own.

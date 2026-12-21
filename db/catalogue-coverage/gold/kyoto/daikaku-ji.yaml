@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daikaku-ji
+ids: {wikidata: Q1157585}
+statements:
+  name: Daikaku-ji
+  alias: [大覚寺, Kyū Saga Gosho Daikaku-ji Monzeki, Saga Gosho]
+  shape: area
+  location: {lat: 35.02824, lon: 135.67774}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "the guide lists it among Arashiyama's temples, in the district north of the river also known as Sagano, which it says \"Arashiyama\" commonly names"}
+  use:
+    - {value: detached palace of Emperor Saga (Saga-in), from: "0814", until: "0876", source: https://en.wikipedia.org/wiki/Daikaku-ji}
+    - {value: temple, from: "0876", source: https://en.wikipedia.org/wiki/Daikaku-ji, note: "Princess Masako turned the complex into a temple in 876 (伝 on the Japanese page)"}
+  access: open
+  website: https://www.daikakuji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Daikaku-ji
+  picture: "Daigakuji.jpg"
+  address: 4 Saga Ōsawa-chō, Ukyō-ku, Kyoto
+  stood: {from: "0814", source: https://en.wikipedia.org/wiki/Daikaku-ji, note: "Emperor Saga's palace, the Saga-in, built on the site in 814; its Ōsawa Pond is of that palace"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Daikaku-ji
+  - https://ja.wikipedia.org/wiki/大覚寺
+  - https://www.daikakuji.or.jp/
+  - https://www.japan-guide.com/e/e3912.html
+notes: |
+  The head temple of the Daikaku-ji branch of Shingon, once the Saga Gosho, where retired emperors held court.
+  Most of its halls burned in 1336, in the Ōnin War (1468) and again in 1536, and it was restored from 1589
+  and largely in place by the 1640s; no fire took all of it, so no period of standing is split. Its halls
+  include the Momoyama Shōshinden.
+  The survey's alias "Osawa Pond" names the pond east of the halls (a national Place of Scenic Beauty), a part
+  with no file here, and is not written as the temple's name. The temple area and the pond area are ticketed
+  apart (the guide).
+  Shape: a precinct of halls joined by corridors and its great pond, walked in the open, so an area; an area of
+  many structures has no construction of its own.

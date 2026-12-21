@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manpuku-ji
+ids: {wikidata: Q576318}
+statements:
+  name: Manpuku-ji
+  alias: [Mampuku-ji, 萬福寺, 万福寺, Ōbakusan Manpuku-ji, Obaku-san]
+  shape: area
+  location: {lat: 34.91389, lon: 135.8075}
+  placed_in: Japan > Kyoto Prefecture > Uji
+  access: open
+  website: http://www.obakusan.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Manpuku-ji
+  picture: "260117 Manpuku-ji Uji Kyoto pref Japan01s3.jpg"
+  address: 34 Gokashō Sanbanwari, Uji
+  stood: {from: "1661", source: https://ja.wikipedia.org/wiki/萬福寺, note: "opened in Kanbun 1 (1661) by the Chinese monk Yinyuan (Ingen) and named after his temple at home in Fuzhou; its building went on, with the shōgun's and the lords' aid, until about 1679"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Manpuku-ji
+  - https://ja.wikipedia.org/wiki/萬福寺
+  - http://www.obakusan.or.jp/
+notes: |
+  The head temple of the Ōbaku school of Zen, in Uji, built in the style of a late-Ming Chinese monastery: its
+  halls, statues by the Chinese sculptor Fan Daosheng, its rites and its sutra chanting are Chinese in form, and
+  its vegetarian cuisine, fucha ryōri, is served at large shared dishes. Its Daiyūhōden of 1668, built of
+  Siamese teak, and its Dharma hall of 1662 are National Treasures. Ingen is also credited with bringing the
+  ingen bean and sencha tea culture to Japan.
+  Shape: a walled monastery of many halls joined by covered corridors and walked in the open, so an area; an area
+  of many structures has no construction of its own.

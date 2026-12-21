@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daigo-ji
+ids: {wikidata: Q1157535, whc: "688-006"}
+statements:
+  name: Daigo-ji
+  alias: [醍醐寺, Sanbo-in, Reihokan]
+  shape: area
+  location: {lat: 34.95111, lon: 135.81944}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the sixth component in the article's list, in Fushimi-ku"}
+  access: open
+  dedicated_to: [Q854773]
+  website: https://www.daigoji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Daigo-ji
+  picture: "DaigojiPagoda3242.jpg"
+  stood: {from: "0874", source: https://ja.wikipedia.org/wiki/醍醐寺, note: "founded by Shōbō in Jōgan 16, 874"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/醍醐寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "Daigo-ji's Kondō was moved from Mangan-ji in Kii Province, the move begun in 1598 for Toyotomi Hideyoshi and finished in 1600"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The head temple of the Daigo school of Shingon, in two precincts an hour's steep walk apart: Shimo-Daigo at the
+  foot of the hill and Kami-Daigo on its top, where Shōbō founded it. Its five-storied pagoda, completed in 951, is
+  the oldest building in Kyoto; the Ōnin War burned nearly all of Shimo-Daigo, but the pagoda survived, so the
+  period of standing is not split. The Kondō was moved from Mangan-ji in Kii from 1598 and finished under
+  Hideyori in 1600; Hideyoshi rebuilt the Sanbō-in and laid out its garden for his cherry-blossom party of 1598.
+  The Reihōkan museum opened in 1935. The Sanbō-in and the Reihōkan are survey aliases and have no files of their
+  own. Shape: precincts of many halls walked in the open, so an area; an area of many structures has no
+  construction of its own.

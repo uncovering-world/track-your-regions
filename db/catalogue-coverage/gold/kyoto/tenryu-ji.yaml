@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tenryu-ji
+ids: {wikidata: Q1759226, whc: "688-012"}
+statements:
+  name: Tenryu-ji
+  alias: [Tenryū-ji, 天龍寺]
+  shape: area
+  location: {lat: 35.01599, lon: 135.67379}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the sixteenth component in the article's list, in Ukyō-ku"}
+  within: {value: arashiyama, source: judgement, note: "in Saga, at the foot of Arashiyama, between the bamboo grove and the Ōi river; the guides walk it as the heart of Arashiyama"}
+  maker: {value: Musō Soseki, role: designer, source: https://ja.wikipedia.org/wiki/天龍寺, note: "designed the Sōgen-chi garden"}
+  access: open
+  dedicated_to: [Q9441]
+  website: https://www.tenryuji.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Tenry%C5%AB-ji
+  picture: "Tenryuji Kyoto.jpg"
+  stood: {from: "1345", source: https://ja.wikipedia.org/wiki/天龍寺, note: "its opening ceremony (落慶供養) in Kōei 4, 1345; founded for Ashikaga Takauji in 1339 by tradition, 1343 in the infobox"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://ja.wikipedia.org/wiki/天龍寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  The head temple of the Tenryū-ji school of Rinzai, built for Ashikaga Takauji with Musō Soseki as its first
+  abbot, on the site of Emperor Kameyama's detached palace Kameyama-dono and, before it, of Danrin-ji. It burned in
+  eight great fires, from 1358 to 1864, when the Hamaguri Gate Incident destroyed most of the main compound; the
+  Great Hōjō and the kitchen were rebuilt in 1899 and the Hattō assembled that year from a Zen hall moved from the
+  Unkyo-an; the Chokushi-mon was moved here in 1641, by tradition from Fushimi Castle. The page dates the
+  rebuildings but the fires spared parts, so the period of standing is not split. Musō Soseki's Sōgen-chi garden
+  was Japan's first Special Place of Scenic Beauty. The cloud dragon on the Hattō's ceiling is Kayama Matazō's of
+  1997, which replaced Suzuki Shōnen's of 1899.
+  Shape: a precinct of halls and its garden walked in the open, so an area; an area of many structures has no
+  construction of its own.

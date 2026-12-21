@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jishu-shrine
+ids: {wikidata: Q10928238}
+statements:
+  name: Jishu Shrine
+  alias: [Jishu-jinja, 地主神社]
+  shape: point
+  location: {lat: 34.99524, lon: 135.78514}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: kiyomizu-dera, role: feature, source: https://ja.wikipedia.org/wiki/清水寺, note: "it stands on the temple's grounds directly north of the main hall, independent of the temple since the Meiji separation of Shinto and Buddhism, and is part of the World Heritage listing with it"}
+  construction: {until: "1633", source: https://ja.wikipedia.org/wiki/地主神社, note: "its main hall and worship hall rebuilt in Kan'ei 10, 1633, under Tokugawa Iemitsu, with the temple's halls"}
+  closure: {from: "2022-08-19", source: https://ja.wikipedia.org/wiki/地主神社, note: "closed (閉門中) for the restoration of its sanctuary since 19 August 2022; the three-year schedule became 工期未定, with completion expected about 2028"}
+  access: open
+  dedicated_to: [Q276944]
+  website: https://www.jishujinja.or.jp/
+  wikipedia_url: https://ja.wikipedia.org/wiki/地主神社
+  picture: "Jishu-jinja honden.jpg"
+  stood: {source: https://ja.wikipedia.org/wiki/地主神社, note: "founded, by the shrine's tradition, in the age of the gods; the infobox gives the founding as unknown (不詳), so no start is written"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://ja.wikipedia.org/wiki/地主神社
+  - https://ja.wikipedia.org/wiki/清水寺
+  - https://en.wikipedia.org/wiki/Kiyomizu-dera
+notes: |
+  The shrine of Ōkuninushi, god of love and good matches, behind Kiyomizu-dera's main hall: the temple's guardian
+  shrine (地主権現社) until the Meiji separation of Shinto and Buddhism made it an independent shrine. Its two
+  love-fortune stones stand about 10 m apart; a visitor who walks from one to the other with eyes closed will find
+  love. Its item has only a Japanese article, which is written. Its rebuilding of 1633 is the only construction a
+  page dates, so it is written as a construction with no start; the shrine stood before it, so the period of
+  standing is written with no start rather than from 1633.

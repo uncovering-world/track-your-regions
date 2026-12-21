@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1351209, whc: "660-002"}
+statements:
+  name: Hokki-ji
+  alias: [Hōki-ji, Hokki-ji Temple, 法起寺, Okamoto-dera, Ikejiri-dera]
+  shape: area
+  location: {value: {lat: 34.62297, lon: 135.74622}, source: https://ja.wikipedia.org/wiki/法起寺}
+  placed_in: Japan > Nara Prefecture > Ikaruga
+  part_of: {value: buddhist-monuments-in-the-horyu-ji-area, role: component, source: "https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area", note: "the Hokki-ji area, whose inscribed structure is its pagoda"}
+  access: open
+  dedicated_to: [Q11404731]
+  website: https://www.horyuji.or.jp/hokiji/
+  wikipedia_url: https://en.wikipedia.org/wiki/Hokki-ji
+  picture: "Hokiji02ds1920.jpg"
+  stood: {from: "0638", source: https://ja.wikipedia.org/wiki/法起寺, note: "by tradition Yamashiro no Ōe made the Okamoto palace a temple; the Japanese page has its Kondō begun in Jomei 10, 638, and the English page a new main hall completed in 638"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/法起寺
+  - https://en.wikipedia.org/wiki/Hokki-ji
+  - https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area
+notes: |
+  A small temple north-east of Hōryū-ji, of the Shōtoku school since 1950. Its three-storied pagoda, begun in 684
+  and completed in 706 by the inscription on its finial, is its one original building and a National Treasure; it
+  was dismantled and repaired from 1970 to 1975. The lecture hall was rebuilt in 1694 and the Shōten-dō built in
+  1863 on the site of the Kondō. Its principal image is a wooden eleven-faced Kannon. It has no survey line; it is
+  written as a component of the World Heritage property. Shape: a precinct of halls walked in the open, so an
+  area; an area of many structures has no construction of its own.

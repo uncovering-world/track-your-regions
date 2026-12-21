@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: toshodai-ji
+ids: {wikidata: Q973175, whc: "870-006"}
+statements:
+  name: Toshodai-ji
+  alias: [Tōshōdai-ji, 唐招提寺]
+  shape: area
+  location: {lat: 34.67559, lon: 135.78483}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the sixth component in the article's list"}
+  access: open
+  dedicated_to: [Q239847]
+  website: https://www.toshodaiji.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/T%C5%8Dsh%C5%8Ddai-ji
+  picture: "Toshodai-ji, Golden Hall 01.jpg"
+  stood: {from: "0759", source: https://ja.wikipedia.org/wiki/唐招提寺, note: "in Tenpyō Hōji 3, 759, Ganjin (Jianzhen) was given the former residence of Prince Niitabe and made it a temple"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/唐招提寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
+unmodelled:
+  - fact: "Tōshōdai-ji's lecture hall is the East Court Assembly Hall of the Heijō Palace, moved and altered around 760"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The head temple of the Ritsu school, founded by the Chinese monk Ganjin. Its Kondō, built after 781 by the felling
+  date of its timber, is the only temple main hall of the 8th century to survive; it was dismantled and repaired from
+  2000 and rededicated in November 2009. The lecture hall came from the Heijō Palace about 760; the drum tower dates
+  from 1240 and the worship hall, converted from monks' quarters, from 1283. The fire of 1802 destroyed the
+  five-storied pagoda and other halls, not the whole precinct, so the period of standing is not split. The Miei-dō,
+  moved from Kōfuku-ji's Ichijō-in in 1964, holds Higashiyama Kaii's paintings made for Ganjin's statue.
+  Shape: a precinct of halls walked in the open, so an area; an area of many structures has no construction of
+  its own.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: higashi-hongan-ji
+ids: {wikidata: Q910281}
+statements:
+  name: Higashi Hongan-ji
+  alias: [東本願寺, Shinshū Honbyō, 真宗本廟, Otani-ha Hongan-ji, Ohigashi-san]
+  shape: area
+  location: {lat: 34.99081, lon: 135.75844}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://www.higashihonganji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Higashi_Hongan-ji
+  picture: "170216 Higashi Honganji Kyoto Japan03bs5.jpg"
+  address: 754 Tokiwa-chō, Karasuma-dōri Shichijō-agaru, Shimogyō-ku, Kyoto
+  stood:
+    - {from: "1602", until: "1864-08", reason: destroyed, source: https://ja.wikipedia.org/wiki/東本願寺, note: "Tokugawa Ieyasu gave Kyōnyo the ground at Karasuma Shichijō in 1602, splitting the Hongan-ji in two; on the 20th day of the 7th month of Genji 1 (August 1864) the fire of the Kinmon incident burned the two halls and every other hall (両堂以下諸堂が全焼)"}
+    - {from: "1867", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Great Entrance (Ōgenkan), rebuilt in 1867, is the oldest building standing in the precinct; the two great halls followed from 1880 to 1895"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Higashi_Hongan-ji
+  - https://ja.wikipedia.org/wiki/東本願寺
+  - https://www.higashihonganji.or.jp/
+unmodelled:
+  - fact: "Higashi Hongan-ji traces itself to the Ōtani Hongan-ji founded in 1321; the temple on this ground dates from 1602"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  The head temple of the Ōtani branch of Jōdo Shinshū, formally Shinshū Honbyō since 1987. Its Goei-dō (76 by
+  58 m, 38 m high) is among the largest wooden buildings in the world; with the Amida Hall it was begun in 1880 and
+  finished in 1895, after the two halls burned in 1788, 1823, 1858 and 1864. The fires of 1788 to 1858 left some
+  buildings (in 1823 the drum tower and the treasury); that of 1864 burned every hall, so the period of standing
+  is split there. The Kiku gate is of 1911 (Kameoka
+  Suekichi). Its detached garden, Shōsei-en, a block to the east, is a survey line of its own.
+  Shape: a precinct of great halls and gates walked in the open, so an area; an area of many structures has no
+  construction of its own.

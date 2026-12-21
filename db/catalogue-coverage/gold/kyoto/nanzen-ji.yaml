@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nanzen-ji
+ids: {wikidata: Q1089767}
+statements:
+  name: Nanzen-ji
+  alias: [南禅寺, Zuiryūsan Taihei Kōkoku Nanzen Zenji, Zuiryusan Nanzen-ji]
+  shape: area
+  location: {lat: 35.01111, lon: 135.79417}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://nanzenji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nanzen-ji
+  picture: "251213 Nanzen-ji Kyoto Japan01s3.jpg"
+  address: 86 Nanzenji Fukuchi-chō, Sakyō-ku, Kyoto
+  stood:
+    - {from: "1291", until: "1467", reason: destroyed, source: https://ja.wikipedia.org/wiki/南禅寺, note: "founded in 1291 on Emperor Kameyama's detached palace; in the street fighting of the Ōnin War in 1467 every building, the Dharma hall first, burned (伽藍をことごとく焼失)"}
+    - {from: "1479~", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Dharma hall was rebuilt about 1479; the English page dates the rebuilding to 1597"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Nanzen-ji
+  - https://ja.wikipedia.org/wiki/南禅寺
+  - https://nanzenji.or.jp/
+unmodelled:
+  - fact: "Nanzen-ji's Hōjō garden is said to be the work of Kobori Enshū"
+    missing: a maker held as an attribution, apart from a maker known for certain
+notes: |
+  The head temple of the Nanzen-ji branch of Rinzai Zen, placed above the Five Mountains of Kyoto and Kamakura.
+  The fires of 1393 and 1447 took its main buildings, which were soon rebuilt; that of 1467 took all of it.
+  It stands today with the Sanmon of 1628, the abbot's quarters (a National Treasure, given by Emperor
+  Go-Yōzei), the Dharma hall rebuilt in 1909, and the brick aqueduct (Suirokaku) of the Lake Biwa Canal,
+  built through the precinct in 1888 to Tanabe Sakurō's design. The precinct is a national Historic Site; its
+  Hōjō garden, a Place of Scenic Beauty, is the English page's work of Kobori Enshū and the Japanese page's
+  "said to be" his (小堀遠州の作といわれる), so no maker is written (gaps.yaml).
+  The survey's aliases "Suirokaku aqueduct" and "Sanmon" name parts of the precinct, not the temple, and are not
+  written as its names; neither has a file here. The precinct is entered free; the Sanmon, the abbot's quarters
+  and the sub-temple Nanzen-in are ticketed.
+  Shape: a precinct of many halls and sub-temples walked in the open, so an area; an area of many structures has
+  no construction of its own.

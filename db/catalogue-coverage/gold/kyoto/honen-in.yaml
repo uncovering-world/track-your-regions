@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: honen-in
+ids: {wikidata: Q11555257}
+statements:
+  name: Honen-in
+  alias: [Hōnen-in, 法然院, Zenkizan Hōnen-in Manmu-kyōji]
+  shape: point
+  location: {lat: 35.02397, lon: 135.79742}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {until: "1681-05", source: https://ja.wikipedia.org/wiki/法然院, note: "the main hall, built as a guest hall in the 5th month of Enpō 9 (1681), in the restoration Manmu and Ninchō began in 1680"}
+  access: open
+  website: http://www.honen-in.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Hōnen-in
+  picture: "TEMPLE HONEN-IN KYOTO (16241836640).jpg"
+  address: 30 Shishigatani Goshonodan-chō, Sakyō-ku, Kyoto
+  stood: {from: "1680", source: https://ja.wikipedia.org/wiki/法然院, note: "re-founded in Enpō 8 (1680) by Manmu, 38th abbot of Chion-in, and his disciple Ninchō, at a place tied to Hōnen"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Hōnen-in
+  - https://ja.wikipedia.org/wiki/法然院
+  - http://www.honen-in.jp/
+notes: |
+  A small temple in the woods above the Philosopher's Path, independent since 1953, known for its thatched gate,
+  the two raked sand mounds inside it, and the graves of Tanizaki Jun'ichirō and Kuki Shūzō. It traces itself to
+  a hermitage where Hōnen and his disciples held the six-hour services in the early Kamakura period, left to ruin
+  after the persecution of 1207; no page dates that hermitage, so only the temple of 1680 is written. The month in
+  the construction is that of the Japanese calendar, as the page gives it.
+  The main hall's interior is opened only on a few days in spring and autumn; the grounds are open daily.
+  Shape: a small precinct of halls in the woods, visited as one building, so a point.

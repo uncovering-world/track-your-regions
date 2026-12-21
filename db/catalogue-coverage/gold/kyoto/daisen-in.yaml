@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daisen-in
+ids: {wikidata: Q3012166}
+statements:
+  name: Daisen-in
+  alias: [大仙院]
+  shape: point
+  location: {lat: 35.04457, lon: 135.74595}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: daitoku-ji, source: https://en.wikipedia.org/wiki/Daisen-in, note: "\"a sub-temple of Daitoku-ji\", in its precinct at Murasakino Daitokuji-chō 54-1 (the Japanese page)"}
+  construction: {from: "1513", until: "1513", source: https://ja.wikipedia.org/wiki/大仙院, note: "the abbot's hall (hōjō), a National Treasure, which Kogaku Sōkō built in Eishō 10 (1513) as his retreat; after the hōjō of Ryōgin-an at Tōfuku-ji the oldest standing"}
+  access: open
+  website: https://daisen-in.net/
+  wikipedia_url: https://en.wikipedia.org/wiki/Daisen-in
+  picture: "Daisen-in-1999-100.jpg"
+  address: 54-1 Murasakino Daitokuji-chō, Kita-ku, Kyoto
+  stood: {from: "1509", source: https://ja.wikipedia.org/wiki/大仙院, note: "founded in Eishō 6 (1509) by Kogaku Sōkō, the 76th abbot of Daitoku-ji"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Daisen-in
+  - https://ja.wikipedia.org/wiki/大仙院
+  - https://daisen-in.net/
+unmodelled:
+  - fact: "Daisen-in's dry garden is held to be the work of its founder Kogaku Sōkō by the Japanese page, and its garden and screen paintings are attributed to Sōami by the English page"
+    missing: a maker held as an attribution, apart from a maker known for certain
+notes: |
+  The head sub-temple of the northern line of Daitoku-ji, known for its dry landscape garden around the hōjō, a
+  waterfall of stones becoming a river and a sea of white gravel (a Special Place of Scenic Beauty and Historic
+  Site), restored to white sand in 1953. The hōjō's entrance (genkan) is held to be the oldest in Japan.
+  Written within Daitoku-ji, its temple, as the block plan asks. It has its own gate and ticket inside the
+  precinct, which by § Annotation guidelines (a place of its own door and ticket in an ensemble) could instead be
+  a part of Daitoku-ji with the role component; see the block's report.
+  Shape: one hall with its gardens, visited as one building, so a point.

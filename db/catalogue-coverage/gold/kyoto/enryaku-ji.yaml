@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: enryaku-ji
+ids: {wikidata: Q917195, whc: "688-005"}
+statements:
+  name: Enryaku-ji
+  alias: [Hieizan Enryaku-ji, 延暦寺, 比叡山延暦寺, Konpon Chudo]
+  shape: area
+  location: {lat: 35.07056, lon: 135.84111}
+  placed_in: Japan > Shiga Prefecture > Otsu
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the fifth component in the article's list, in Ōtsu, Shiga"}
+  within: {value: mount-hiei, source: https://ja.wikipedia.org/wiki/延暦寺, note: "the head temple of the Tendai school on Mount Hiei (比叡山), its three precincts Tōtō, Saitō and Yokawa spread over the mountain"}
+  access: open
+  dedicated_to: [Q854773]
+  website: https://www.hieizan.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Enryaku-ji
+  picture: "Enryakuji Konponchudo02s5s3200.jpg"
+  stood: {from: "0788", source: https://ja.wikipedia.org/wiki/延暦寺, note: "Saichō's hermitage Ichijō-shikan-in, built in Enryaku 7, 788; the name Enryaku-ji was granted in 823"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/延暦寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "Enryaku-ji's Shaka-dō was the Miroku-dō of Onjō-ji (Mii-dera), moved to Mount Hiei in 1595, and its Great Lecture Hall of 1634 was moved from a Tōshōgū in Sakamoto in 1964"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The head temple of the Tendai school, founded by Saichō on Mount Hiei, in three precincts (Tōtō, Saitō and
+  Yokawa, the "three pagodas and sixteen valleys"). Oda Nobunaga burned it in 1571; the Japanese page says the
+  halls burned to the last but that the scale of the burning is debated, so the period of standing is not split.
+  The rebuilding, by the Japanese page: a temporary Konpon Chūdō in 1589 and the present one in 1642 for
+  Tokugawa Iemitsu; the Shaka-dō moved from Onjō-ji in 1595; the Monju-rō rebuilt in 1668 and the Kaidan-in in
+  1678; the Great Lecture Hall, of 1634, moved from Sakamoto in 1964 after the earlier hall burned in 1956; the
+  Hokke Sōji-in Tōtō rebuilt in 1980. Its address is 4220 Sakamoto-honmachi, Ōtsu.
+  Shape: precincts of many halls over a mountain top walked in the open, so an area; an area of many structures
+  has no construction of its own.

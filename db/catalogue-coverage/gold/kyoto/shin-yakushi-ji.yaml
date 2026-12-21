@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shin-yakushi-ji
+ids: {wikidata: Q3080305}
+statements:
+  name: Shin-Yakushi-ji
+  alias: [新薬師寺, Nichirinzan Shin-Yakushi-ji, Kōyaku-ji]
+  shape: point
+  location: {lat: 34.67588, lon: 135.84617}
+  placed_in: Japan > Nara Prefecture > Nara
+  construction: {from: "07XX", until: "07XX", source: https://ja.wikipedia.org/wiki/新薬師寺, note: "the main hall, a National Treasure, is a Nara-period building by its style (様式からみて奈良時代の建築), another hall turned to use as the main one; no page dates it closer"}
+  access: open
+  website: http://www.shinyakushiji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Shin-Yakushi-ji
+  picture: "Shin-Yakushiji 2002.JPG"
+  address: 1352 Takabatake-chō, Nara
+  stood: {from: "0747", source: https://en.wikipedia.org/wiki/Shin-Yakushi-ji, note: "founded in 747 by Empress Kōmyō for the recovery of Emperor Shōmu, by the Tōdai-ji Yōroku; the Japanese page holds only that it is an 8th-century official temple whose founding the official histories do not date"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Shin-Yakushi-ji
+  - https://ja.wikipedia.org/wiki/新薬師寺
+  - http://www.shinyakushiji.or.jp/
+notes: |
+  A Kegon temple in Takabatake, south of the Kasuga Taisha's second torii, once one of the ten great temples of
+  Nara with a precinct of 440 m a side. Lightning in 780 burned its west pagoda and a typhoon in 962 felled its
+  golden hall and main buildings; it was never restored to its old size. Its main hall holds the seated Yakushi
+  and the clay Twelve Heavenly Generals of the Nara period, National Treasures (one of them, Haira, a wooden
+  replacement of 1931).
+  Not written within the survey's nara-park or naramachi: it stands south of the park and east of the old town.
+  Shape: one hall in a small walled precinct, visited as one building, so a point.

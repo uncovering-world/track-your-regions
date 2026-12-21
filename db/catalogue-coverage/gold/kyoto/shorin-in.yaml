@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shorin-in
+ids: {wikidata: Q11400358}
+statements:
+  name: Shorin-in
+  alias: [Shōrin-in, 勝林院, Gyozan Daigen-ji Shōrin-in, Mondō-dera, Shōko-dō]
+  shape: point
+  location: {lat: 35.12122, lon: 135.83453}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: ohara, source: https://ja.wikipedia.org/wiki/勝林院, note: "its address is Ōhara Shōrin-in-chō 187, north of Sanzen-in"}
+  construction: {until: "1778", source: https://ja.wikipedia.org/wiki/勝林院, note: "the main hall, burned in the 1st month of Kyōhō 21 (1736) and rebuilt in An'ei 7 (1778)"}
+  access: open
+  website: https://www.shourinin.com/
+  wikipedia_url: https://ja.wikipedia.org/wiki/勝林院
+  picture: "Shorinin.jpg"
+  address: 187 Ōhara Shōrin-in-chō, Sakyō-ku, Kyoto
+  stood: {from: "0835?", source: https://ja.wikipedia.org/wiki/勝林院, note: "by the temple's tradition (寺伝), opened by Ennin in Jōwa 2 (835); restored as Shōrin-in by Jakugen in Chōwa 2 (1013), which some give as its founding"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/勝林院
+  - https://www.shourinin.com/
+notes: |
+  A Tendai temple in Ōhara, the lower hall of the Gyozan Daigen-ji, the centre of the Tendai chant (shōmyō) since
+  Ennin brought it from China. In 1186 Hōnen debated the scholars of Mount Hiei here (the Ōhara Mondō), so the
+  temple is also called the "temple of the debate". Its main hall, the Amida hall, is the one building visited.
+  Hōsen-in, a survey line, is one of its sub-temples and is written within this file.
+  Shape: one large hall, so a point.

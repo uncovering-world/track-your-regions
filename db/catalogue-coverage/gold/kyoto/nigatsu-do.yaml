@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nigatsu-do
+ids: {wikidata: Q3341341}
+statements:
+  name: Nigatsu-do
+  alias: [Nigatsu-dō, Hall of the Second Month, 二月堂, 東大寺二月堂]
+  shape: point
+  location: {lat: 34.68928, lon: 135.84428}
+  placed_in: Japan > Nara Prefecture > Nara
+  part_of: {value: todai-ji, role: feature, source: https://www.japan-guide.com/e/e4100.html, note: "one of the halls of Tōdai-ji, on the hillside east of the Great Buddha Hall"}
+  construction:
+    - {from: "0756", until: "0772", source: https://en.wikipedia.org/wiki/Nigatsu-d%C5%8D, note: "the first hall, founded by tradition in 752 (the Japanese page: nothing certain is known), and \"estimated to have completed only somewhere between 756 and 772\" (the English page); the years are bounds on its completion, not a period of building"}
+    - {until: "1669", source: https://ja.wikipedia.org/wiki/東大寺二月堂, note: "the present hall, completed in Kanbun 9, 1669, with the shogunate's support"}
+  access: {value: open, source: https://www.japan-guide.com/e/e4100.html, note: "\"Always open\", admission \"Free\""}
+  dedicated_to: [Q11404731]
+  wikipedia_url: https://en.wikipedia.org/wiki/Nigatsu-d%C5%8D
+  picture: "Nigatsu-dō at Todaiji 1.jpg"
+  stood:
+    - {from: "0772", until: "1667", reason: destroyed, source: https://ja.wikipedia.org/wiki/東大寺二月堂, note: "from the later bound of the first hall's completion, which the English page estimates between 756 and 772; burned in an accidental fire during the Shuni-e on the 13th day of the 2nd month of Kanbun 7 (1667), a day of the old calendar, so only the year is written"}
+    - {from: "1669", source: https://ja.wikipedia.org/wiki/東大寺二月堂}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/東大寺二月堂
+  - https://en.wikipedia.org/wiki/Nigatsu-d%C5%8D
+  - https://www.japan-guide.com/e/e4100.html
+unmodelled:
+  - fact: "The first Nigatsu-dō is estimated to have been completed somewhere between 756 and 772"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+notes: |
+  The hall of Tōdai-ji where the Shuni-e (Omizutori) is held each year, now from 1 to 14 March; its veranda looks
+  out over Nara across 180 degrees. Its principal images, a large and a small eleven-faced Kannon, are absolutely
+  hidden and never shown. A National Treasure since 27 December 2005. The Shuni-e, if the survey lists it, is a
+  subject of its own.

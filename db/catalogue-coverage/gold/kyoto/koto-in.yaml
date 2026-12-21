@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koto-in
+ids: {wikidata: Q3076987}
+statements:
+  name: Koto-in
+  alias: [Kōtō-in, 高桐院]
+  shape: point
+  location: {lat: 35.04306, lon: 135.74333}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: daitoku-ji, source: https://en.wikipedia.org/wiki/Kōtō-in, note: "\"a sub-temple of Daitoku-ji\", in its precinct at Murasakino Daitokuji-chō 73-1 (the Japanese page)"}
+  access: open
+  closure: {source: "https://ja.kyoto.travel/news/format.php?id=149", note: "Kyoto City's list of closed sights, as of 16 December 2026: closed for restoration works for the time being (修復工事のため、〜当面の間); no page read dates the start"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kōtō-in
+  picture: "Koto-in, Garden -2 (February 2016) - panoramio.jpg"
+  address: 73-1 Murasakino Daitokuji-chō, Kita-ku, Kyoto
+  stood: {from: "1602", source: https://ja.wikipedia.org/wiki/高桐院, note: "founded by Hosokawa Tadaoki for his father Yūsai in Keichō 7 (1602), dated by the verse Shun'oku Sōen gave at the founding; some give 1601"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Kōtō-in
+  - https://ja.wikipedia.org/wiki/高桐院
+  - https://ja.kyoto.travel/news/format.php?id=149
+notes: |
+  A sub-temple of Daitoku-ji, the Hosokawa family's temple, known for its maple-lined approach, the teahouse
+  Shōkō-ken (moved here in 1628) and the graves of Hosokawa Tadaoki and Gracia. Its main hall was destroyed in
+  the anti-Buddhist movement of the Meiji era and rebuilt in the Taishō era by Marquis Hosokawa Moritatsu. Its
+  buildings are of several periods and none dates the whole, so no construction is written.
+  Closed to visitors for restoration, with no date of reopening; its normal access is open.
+  Written within Daitoku-ji, its temple, as the block plan asks (see daisen-in for the alternative).
+  No website is written: Wikidata names none and no page read gives one.
+  Shape: a small enclosure of halls and gardens visited as one building, so a point.

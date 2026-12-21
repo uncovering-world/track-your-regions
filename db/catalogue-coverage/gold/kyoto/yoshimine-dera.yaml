@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yoshimine-dera
+ids: {wikidata: Q169621}
+statements:
+  name: Yoshimine-dera
+  alias: [善峯寺, 善峰寺, Nishiyama Yoshimine-dera, Nishiyama Monzeki]
+  shape: area
+  location: {lat: 34.93817, lon: 135.6442}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: http://www.yoshiminedera.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Yoshimine-dera
+  picture: "Yoshiminedera sanmon.jpg"
+  address: 1372 Ōharano Oshio-chō, Nishikyō-ku, Kyoto
+  stood: {from: "1029?", source: https://ja.wikipedia.org/wiki/善峯寺, note: "by the temple's Edo-period illustrated history, Genzan, a disciple of Genshin, built a small hall here in Chōgen 2 (1029); the English page: the origin is uncertain"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Yoshimine-dera
+  - https://ja.wikipedia.org/wiki/善峯寺
+  - http://www.yoshiminedera.com/
+notes: |
+  A mountain temple of the Yoshimine Kannon school on the western hills (Nishiyama), the 20th temple of the
+  Saigoku pilgrimage, with views over the Kyoto basin. Most of its halls burned in the Ōnin War (no page says
+  all), and it was rebuilt in the Edo period with Keishōin, mother of the shōgun Tsunayoshi, as patron; its
+  Tahōtō of 1621 is the oldest building. Its Yūryū pine, a creeping five-needle pine of some 600 years, is a
+  Natural Monument, cut back from about 50 m to 37 m after pine-wilt damage in 1994.
+  Shape: a hillside precinct of many halls walked in the open, so an area; an area of many structures has no
+  construction of its own.

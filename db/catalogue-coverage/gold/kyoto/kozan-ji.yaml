@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kozan-ji
+ids: {wikidata: Q986750, whc: "688-010"}
+statements:
+  name: Kozan-ji
+  alias: [Kōzan-ji, 高山寺]
+  shape: area
+  location: {lat: 35.06014, lon: 135.67856}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the tenth component in the article's list, in Ukyō-ku"}
+  within: {value: takao, source: judgement, note: "on the wooded slopes of Toganoo, the northernmost of the three temple villages the guides walk as Takao (Takao, Makinoo, Toganoo)"}
+  access: open
+  dedicated_to: [Q9441]
+  website: https://kosanji.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/K%C5%8Dzan-ji
+  picture: "Kozanji Kyoto Kyoto11s5s4592.jpg"
+  stood: {from: "0774?", source: https://ja.wikipedia.org/wiki/高山寺, note: "by tradition founded in 774 under Emperor Kōnin, though the page says its actual origins are unclear; its real founding is Myōe's, given the land by Emperor Go-Toba in 1206"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://ja.wikipedia.org/wiki/高山寺
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "Kozan-ji's Kondō was moved from the Shinkō-in of Ninna-ji in the Kan'ei era (1624-1644)"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  Myōe's temple, named by the plaque Emperor Go-Toba gave him in 1206. War and fire burned it again and again in
+  the Middle Ages, leaving the Sekisui-in, a Kamakura-period sutra house moved to its present spot in 1889, as its
+  one building of that age; no destruction the pages date is followed by a dated rebuilding, so the period of
+  standing is not split. Its tea garden claims to be Japan's oldest, a claim the Japanese page calls unverified.
+  The Chōjū-jinbutsu-giga scrolls are its treasure; the temple shows copies, the originals being deposited with the
+  Tokyo and Kyoto National Museums (the work's own file says where they are held).
+  Shape: a precinct of halls on a forested slope, walked in the open, so an area; an area of many structures has
+  no construction of its own.

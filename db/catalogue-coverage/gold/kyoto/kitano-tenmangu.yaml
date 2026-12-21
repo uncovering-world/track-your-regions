@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kitano-tenmangu
+ids: {wikidata: Q662176}
+statements:
+  name: Kitano Tenmangu
+  alias: [Kitano Tenmangū, 北野天満宮, Kitano Shrine, Kitano-jinja, Tenjin-san, Kitano-san]
+  shape: area
+  location: {lat: 35.0292, lon: 135.73501}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://www.kitanotenmangu.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kitano_Tenmangū
+  picture: "Kitano-tenmangu Kyoto Japan41s3s4592.jpg"
+  address: Bakuro-chō, Kamigyō-ku, Kyoto
+  stood: {from: "0947", source: https://ja.wikipedia.org/wiki/北野天満宮, note: "the hall raised to Sugawara no Michizane on the 9th day of the 6th month of Tenryaku 1 (947); the English page: first built in 947"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Kitano_Tenmangū
+  - https://ja.wikipedia.org/wiki/北野天満宮
+  - https://www.kitanotenmangu.or.jp/
+notes: |
+  The shrine of Sugawara no Michizane as Tenjin, with Dazaifu one of the two centres of the Tenjin faith, built to
+  appease his spirit. Its main hall, in the yatsumune style, was built by Toyotomi Hideyori in 1607 and is a
+  National Treasure. Its plum grove and the market on the 25th of each month are survey lines of their own.
+  Shape: a precinct of halls, gates and the plum garden walked in the open, so an area; an area of many structures
+  has no construction of its own.

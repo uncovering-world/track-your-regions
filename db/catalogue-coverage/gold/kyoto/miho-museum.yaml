@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miho-museum
+ids: {wikidata: Q1268542, osm: node/1422945982}
+statements:
+  name: Miho Museum
+  alias: [MIHO MUSEUM, ミホミュージアム]
+  shape: point
+  location: {value: {lat: 34.91495, lon: 136.0162}, source: https://www.openstreetmap.org/way/390944638, note: "the centre of OpenStreetMap's building named ミホミュージアム, at the west end of the approach's tunnel and bridge, which holds the museum's node; Wikidata's point and the survey's lie in it. The English page's point, about 600 m east, is the reception building"}
+  placed_in: {value: Japan > Shiga Prefecture > Kōka, source: judgement, note: "the city of Kōka, in the Shigaraki hills; the path's levels are the annotator's reading of the region tree"}
+  construction: {until: "1997", source: https://ja.wikipedia.org/wiki/MIHO_MUSEUM, note: "the museum opened in November 1997; no page read dates the building's completion"}
+  maker:
+    - {value: I. M. Pei, role: architect, source: https://en.wikipedia.org/wiki/Miho_Museum}
+    - {value: 紀萌館設計室, role: architect, source: https://ja.wikipedia.org/wiki/MIHO_MUSEUM, note: "the design office the page names beside Pei's; no romanised name was found"}
+    - {value: Shimizu Corporation, role: builder, source: https://ja.wikipedia.org/wiki/MIHO_MUSEUM}
+  season: {value: "open:03/12~", source: https://www.miho.jp/faq, note: "the museum's page: open only in its spring, summer and autumn seasons, and closed on every other day; the next season runs from 13 March to 13 June 2027"}
+  season_rule: {value: "Open only in its spring, summer and autumn exhibition seasons, closed between them and through the winter; closed on Mondays in the seasons, or the next weekday when Monday is a holiday", source: https://www.miho.jp/faq}
+  access: open
+  website: https://www.miho.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Miho_Museum
+  picture: "241119 MIHO MUSEUM Koga Shiga pref Japan08s3.jpg"
+  outline: {osm: way/390944638}
+  address: 300 Momodani, Shigaraki-chō Tashiro, Kōka, Shiga
+  stood: {from: "1997-11", source: https://ja.wikipedia.org/wiki/MIHO_MUSEUM}
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/Miho_Museum
+  - https://ja.wikipedia.org/wiki/MIHO_MUSEUM
+  - https://www.miho.jp/faq
+  - https://www.miho.jp/information
+notes: |
+  I. M. Pei's museum in the hills of Shigaraki, built for the collection of Mihoko Koyama, founder of Shinji
+  Shumeikai, and run by the Shumei Culture Foundation; about three quarters of its 17,400 m² lie under the
+  mountaintop, under glass and steel roofs. Visitors leave their cars at the reception building and walk, or ride
+  an electric shuttle, along a cherry avenue, through a tunnel and over a suspension bridge to the museum. Japanese
+  art in the North Wing, the ancient art of Egypt, the Near East, Gandhara and China in the South Wing.
+  It keeps seasons: the museum's own page says it is open only in spring, summer and autumn and closed on all
+  other days, with breaks between seasons for changing the exhibitions, and it was shut for the winter when read
+  in December 2026. The season is written wide enough for every year, from mid-March to mid-December; the rule
+  holds the rest.
+  The reception building, where the walk starts, is OpenStreetMap's way 1052717892 (about 34.91467, 136.02293),
+  beside the car parks; it is not written as an arrival point, a field the city has not declared.
+  The address is both pages'.

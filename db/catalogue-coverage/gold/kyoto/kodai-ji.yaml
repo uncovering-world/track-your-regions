@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kodai-ji
+ids: {wikidata: Q2702064}
+statements:
+  name: Kodai-ji
+  alias: [Kōdai-ji, 高台寺, Jubusan Kōdai Jushō Zenji]
+  shape: area
+  location: {lat: 35.00076, lon: 135.78111}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: https://www.kodaiji.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kōdai-ji
+  picture: "170923 Kodaiji Kyoto Japan09n.jpg"
+  address: 526 Shimokawara-chō, Higashiyama-ku, Kyoto
+  stood: {from: "1606", source: https://ja.wikipedia.org/wiki/高台寺, note: "completed in 1606 as a Sōtō temple, with Kyūshin Zenkyō as founding abbot"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Kōdai-ji
+  - https://ja.wikipedia.org/wiki/高台寺
+  - https://www.kodaiji.com/
+unmodelled:
+  - fact: "Kodai-ji's garden is said to be the work of Kobori Enshū"
+    missing: a maker held as an attribution, apart from a maker known for certain
+notes: |
+  Built by Kita no Mandokoro (Kōdai-in), Toyotomi Hideyoshi's widow, to pray for him, with Tokugawa Ieyasu's
+  support, on the site of Unko-ji, lost in the Ōnin War; it became a Rinzai temple of the Kennin-ji branch in
+  1624. Of the first buildings only the founder's hall, the mausoleum (Otamaya) with its maki-e lacquer and the
+  teahouses Kasa-tei and Shigure-tei stand; the main hall burned and was not rebuilt, and the abbot's hall is of
+  1912. The precinct is a national Historic Site and its garden a Place of Scenic Beauty, which the Japanese page
+  says is "said to be" Kobori Enshū's work (小堀遠州作とされ) and the English page gives to him outright, so no
+  maker is written (gaps.yaml).
+  Shape: a precinct of halls, ponds and teahouses on the hillside walked in the open, so an area; an area of many
+  structures has no construction of its own.
+  Not written within the survey's higashiyama-district: that line names the ward (Higashiyama-ku, Q1203862),
+  and whether the gold's district holds Kōdai-ji is the neighbourhood block's to say.

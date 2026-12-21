@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shinsen-en
+ids: {wikidata: Q11590468}
+statements:
+  name: Shinsen-en
+  alias: [Shinsenen, 神泉苑]
+  shape: area
+  location: {lat: 35.01138, lon: 135.74837}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use:
+    - {value: imperial garden of the Heian palace, from: "0794~", until: "", source: https://ja.wikipedia.org/wiki/神泉苑, note: "built by Emperor Kanmu about the time the capital moved in 794 (平安京遷都とほぼ同時期) as the forbidden garden (禁苑) south of the palace, 500 m by 240 m, first named in 800; no page says when the court ceased to use it"}
+    - {value: temple, from: "0824?", source: https://ja.wikipedia.org/wiki/神泉苑, note: "by tradition (伝) founded by Kūkai, whose rain prayer here in 824 made it a Shingon place of prayer under Tō-ji; restored by Kaiga in the Genna era (1615-1624)"}
+  access: open
+  website: http://www.shinsenen.org/
+  wikipedia_url: https://en.wikipedia.org/wiki/Shinsenen
+  picture: "Shinsenen Kyoto Japan07s3.jpg"
+  address: 166 Monzen-chō, Oike-dōri Shinsen'en-chō Higashi-iru, Nakagyō-ku, Kyoto
+  stood: {from: "0794~", source: https://ja.wikipedia.org/wiki/神泉苑, note: "the garden, laid out about 794"}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Shinsenen
+  - https://ja.wikipedia.org/wiki/神泉苑
+  - http://www.shinsenen.org/
+notes: |
+  The last remnant of the Heian palace's great pond garden, now a Tō-ji Shingon temple of a few halls around the
+  Hōjōju pond, a National Historic Site, south of Nijō Castle, which took most of its ground in 1602. The goryō-e
+  held here in 863 and 869 is held to be the origin of the Gion Matsuri. It decayed after a storm in 1180 and was
+  restored several times; the Great Tenmei Fire of 1788 burned its pagoda and shrine halls, which were rebuilt
+  over decades (the Zennyo Ryūō shrine in 1813, the main hall moved from Tō-ji in 1847).
+  Shape: a pond garden with its halls, walked in the open, so an area; an area of many structures has no
+  construction of its own.

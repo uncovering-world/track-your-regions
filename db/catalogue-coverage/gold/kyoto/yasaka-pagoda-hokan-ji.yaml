@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yasaka-pagoda-hokan-ji
+ids: {wikidata: Q11555353}
+statements:
+  name: Yasaka Pagoda
+  alias: [Yasaka-no-tō, Yasaka-no-to, 八坂の塔, Hōkan-ji, Hokan-ji, 法観寺, Reiōzan Hōkan Zenji, Yasaka-dera]
+  shape: point
+  location: {lat: 34.99855, lon: 135.77924}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {until: "1440", source: https://ja.wikipedia.org/wiki/法観寺, note: "the five-storied pagoda, 46 m high, rebuilt in Eikyō 12 (1440) with the aid of the shōgun Ashikaga Yoshinori, on the foundation stone of the first pagoda"}
+  access: {value: open, source: https://ja.wikipedia.org/wiki/法観寺, note: "seen at any time from Yasaka-dōri; its interior, up to the second storey, is opened on irregular days from 10:00 to 15:00, mostly at weekends in season, and not to children under junior-high age"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Yasaka_Pagoda
+  picture: "Hokanji Kyoto01n4272.jpg"
+  address: 388 Yasaka Kami-machi, Higashiyama-ku, Kyoto
+  stood:
+    - {from: "06XX", until: "1179", reason: destroyed, source: https://ja.wikipedia.org/wiki/法観寺, note: "the excavation of 2009 found 7th-century tiles and foundation stones (the temple's tradition says 589, by Prince Shōtoku); the pagoda burned in Jishō 3 (1179), in the strife between Kiyomizu-dera and the Gion shrine"}
+    - {from: "1191", until: "1291", reason: destroyed, source: https://ja.wikipedia.org/wiki/法観寺, note: "rebuilt with Minamoto no Yoritomo's aid in Kenkyū 2 (1191); burned by lightning in Shōō 4 (1291)"}
+    - {from: "1309", until: "1436", reason: destroyed, source: https://ja.wikipedia.org/wiki/法観寺, note: "rebuilt with Emperor Go-Uda's aid in Enkyō 2 (1309); burned in the great Higashiyama fire of Eikyō 8 (1436)"}
+    - {from: "1440", source: https://ja.wikipedia.org/wiki/法観寺}
+kinds:
+  places-of-worship: {type: temple}
+  towers: {type: pagoda}
+sources:
+  - https://en.wikipedia.org/wiki/Yasaka_Pagoda
+  - https://ja.wikipedia.org/wiki/法観寺
+notes: |
+  The five-storied pagoda of Hōkan-ji, a small Rinzai temple of the Kennin-ji branch, standing on the slope
+  between Yasaka Shrine and Kiyomizu-dera, the landmark of the Higashiyama streets; the temple's ground holds
+  little else. Its stood is the pagoda's: each of its four pagodas stood on the same foundation, and each burned
+  before the next. The temple took its present name in 1240.
+  No website is written: Wikidata names none, and the Japanese page links Kyoto City's tourist page.
+  Not written within the survey's gion or higashiyama-district: the first is the quarter north of it, and the
+  second is identified with the ward (Q1203862); the Sannenzaka-Ninenzaka streets around it are the place a
+  traveller would name.
+  Shape: one tower, so a point.

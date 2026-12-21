@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seiryo-ji
+ids: {wikidata: Q534101}
+statements:
+  name: Seiryo-ji
+  alias: [Seiryō-ji, 清凉寺, Saga Shaka-do, Saga Shaka-dō, 嵯峨釈迦堂, Godaisan Seiryō-ji]
+  shape: area
+  location: {lat: 35.02349, lon: 135.67429}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: judgement, note: "in Saga Shakadō, north of the Ōi River between Nison-in and Daikaku-ji, in the district the guide covers as \"Arashiyama and Sagano\" (https://www.japan-guide.com/e/e3912.html), which does not name it"}
+  use:
+    - {value: "villa (Seikakan) of Minamoto no Tōru", until: "0896~", source: https://ja.wikipedia.org/wiki/清凉寺, note: "part of Emperor Saga's retirement palace, Saga-in, given to his son Minamoto no Tōru, who made it his villa"}
+    - {value: temple, from: "0896~", source: https://ja.wikipedia.org/wiki/清凉寺, note: "the Amida triad finished in 895, or made by Tōru's son for the first anniversary of his death in 896, was enshrined here as Seika-ji; its Shaka hall became Seiryō-ji after 1016"}
+  access: open
+  website: http://seiryoji.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Seiryō-ji
+  picture: "Seiryōji No,1.JPG"
+  address: 46 Saga Shakadō Fujinoki-chō, Ukyō-ku, Kyoto
+  stood: {from: "0896~", source: https://ja.wikipedia.org/wiki/清凉寺, note: "as the temple Seika-ji; no page dates the villa before it"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Seiryō-ji
+  - https://ja.wikipedia.org/wiki/清凉寺
+  - http://seiryoji.or.jp/
+unmodelled:
+  - fact: "Seiryō-ji was made a temple in its own name after the monk Chōnen's death in 1016, when his disciple Jōsan set the Shaka statue Chōnen had had carved in China in 985 in Seika-ji's Shaka hall"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  A Jōdo temple in Saga, the "Saga Shaka-dō", holding the standing Shaka carved in Song China in 985 after an
+  Indian image said to be a portrait of the living Buddha, a National Treasure, with the documents and objects
+  sealed inside it, found in 1954; the Amida triad of Seika-ji is in its Reihōkan. Its halls burned in the Ōnin War and were restored
+  from 1481; its main hall is of 1703, given by Sumitomo Tomoyoshi. Its Saga Dainenbutsu Kyōgen, silent masked
+  plays given in spring and autumn, is an Important Intangible Folk Cultural Property, and its O-taimatsu fire
+  rite is held on 15 March. The grave of Minamoto no Tōru, held to be a model for the Tale of Genji's hero, is here.
+  Shape: a precinct of halls walked in the open, so an area; an area of many structures has no construction of
+  its own.

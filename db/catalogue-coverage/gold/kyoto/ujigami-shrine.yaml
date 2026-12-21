@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ujigami-shrine
+ids: {wikidata: Q583589, whc: "688-009"}
+statements:
+  name: Ujigami Shrine
+  alias: [Ujigami-jinja, 宇治上神社]
+  shape: area
+  location: {lat: 34.89209, lon: 135.81146}
+  placed_in: Japan > Kyoto Prefecture > Uji
+  part_of: {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the ninth component in the article's list, in Uji"}
+  access: open
+  dedicated_to: [Q11619989, Q317997, Q313119]
+  website: https://www.ujikamijinja.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ujigami_Shrine
+  picture: "Ujigami-jinja, honden.jpg"
+  stood: {from: "1060~", source: https://ja.wikipedia.org/wiki/宇治上神社, note: "its main hall, the oldest surviving shrine building, dated to about 1060 by a dendrochronological survey of 2004; the shrine's origins are not known"}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://ja.wikipedia.org/wiki/宇治上神社
+  - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+notes: |
+  A shrine on the east bank of the Uji, paired with Uji Shrine next to it until the two were parted in the Meiji
+  period, and made a guardian shrine of Byōdō-in when the temple was founded in 1052. It enshrines Uji no
+  Wakiiratsuko, Emperor Ōjin and Emperor Nintoku. Its main hall, three inner shrines under one roof, is of the
+  late Heian period, about 1060 by dendrochronology; its haiden, a remnant of shinden-style building, of the early
+  Kamakura period. Both are National Treasures.
+  Shape: a small precinct of two halls and a courtyard, walked in the open, so an area; an area of many structures
+  has no construction of its own.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ryukoku-museum
+ids: {wikidata: Q30933052, osm: way/569708632}
+statements:
+  name: Ryukoku Museum
+  alias: [Ryūkoku Museum, Ryukoku University Ryukoku Museum, 龍谷ミュージアム, 龍谷大学龍谷ミュージアム]
+  shape: point
+  location: {lat: 34.99111, lon: 135.75336}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {until: "2011", source: https://ja.wikipedia.org/wiki/龍谷ミュージアム, note: "no start is given; the museum opened on 5 April 2011"}
+  maker: {value: Nikken Sekkei, role: architect, source: https://en.wikipedia.org/wiki/Ry%C5%ABkoku_Museum}
+  access: open
+  website: https://museum.ryukoku.ac.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ry%C5%ABkoku_Museum
+  picture: "170128 Ryukoku Museum Kyoto Japan02n.jpg"
+  outline: {osm: way/569708632}
+  address: 117 Nishinakasuji-dōri Shōmen-sagaru, Shimogyō-ku, Kyoto
+  stood: {from: "2011", source: https://ja.wikipedia.org/wiki/龍谷ミュージアム}
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ry%C5%ABkoku_Museum
+  - https://ja.wikipedia.org/wiki/龍谷ミュージアム
+notes: |
+  Ryukoku University's museum of Buddhism and Buddhist art, across Horikawa-dōri from the Goei-dō gate of
+  Nishi Hongan-ji, opened on 5 April 2011 for the university's 370th year and the 750th memorial of Shinran.
+  Its second floor shows the Buddhism of Asia, with the Ōtani expeditions' finds and a full-size reconstruction
+  of the corridor of Cave 15 at Bezeklik; its third floor, the Buddhism of Japan. The façade is screened by some
+  four thousand ceramic louvres. It stands outside Nishi Hongan-ji's precinct, so no within is written.
+  The address is the English page's.
