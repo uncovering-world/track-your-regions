@@ -249,6 +249,31 @@ function isImageCredit(value: unknown): value is ImageCredit {
 const FOUNDING_FIELDS: Record<string, string> = { founded: 'Founded', stoodFrom: 'Standing from' };
 
 /**
+ * A dated value of an edit in the words its row reads, for the History's line
+ * and the audit table alike: a work's made date ("16th century"), a kind's
+ * start ("since 1966", "since it was built", #3133), a founding ("1830",
+ * #3174); null for a value of another field.
+ */
+export function datedValueWords(field: string, value: unknown): string | null {
+  if (field === 'made') return madeWords(value as MadeDate | null) ?? 'not known';
+  if (field === 'kindStart') return value ? `since ${periodDateWords(value as PeriodDate)}` : 'since it was built';
+  if (field in FOUNDING_FIELDS) return value ? periodDateWords(value as PeriodDate) : 'none';
+  return null;
+}
+
+/**
+ * A work's made date, or a kind's start a curator changed in the Dates
+ * section (#3133), in the words its row reads: "In Monuments & memorials:
+ * "since it was built" → "since 1966""; null for another field.
+ */
+function datesChangeWords(field: string, val: { kind?: unknown }, change: { old?: unknown; new?: unknown }): string | null {
+  const words = (value: unknown) => datedValueWords(field, value);
+  if (field === 'made') return `made: "${words(change.old)}" → "${words(change.new)}"`;
+  if (field === 'kindStart') return `In ${String(val.kind ?? 'its kind')}: "${words(change.old)}" → "${words(change.new)}"`;
+  return null;
+}
+
+/**
  * A value as text, and the shapes `String()` cannot render: a coordinate pair, a
  * creator list, a picture's credit.
  *
@@ -323,17 +348,15 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
       changes.push(`${fieldLabel(field)}: "${old}" → "${heritageValueText(field, change.new)}"`);
       continue;
     }
-    // A work's made date (#2651), in the words its row reads: "16th century" → "1503".
-    if (field === 'made') {
-      const words = (value: unknown) => madeWords(value as MadeDate | null) ?? 'not known';
-      changes.push(`made: "${words(change.old)}" → "${words(change.new)}"`);
+    const dates = datesChangeWords(field, val as { kind?: unknown }, change);
+    if (dates !== null) {
+      changes.push(dates);
       continue;
     }
     // An institution's founding (#3174), in the words the Dates section reads, "none" where it was taken off,
     // and the standing's start that moved with it.
     if (field in FOUNDING_FIELDS) {
-      const words = (value: unknown) => (value ? periodDateWords(value as PeriodDate) : 'none');
-      changes.push(`${FOUNDING_FIELDS[field]}: "${words(change.old)}" → "${words(change.new)}"`);
+      changes.push(`${FOUNDING_FIELDS[field]}: "${datedValueWords(field, change.old)}" → "${datedValueWords(field, change.new)}"`);
       continue;
     }
     changes.push(`${field}: "${logValue(change.old)}" → "${logValue(change.new)}"`);

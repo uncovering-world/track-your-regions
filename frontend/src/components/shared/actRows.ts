@@ -16,13 +16,13 @@ import { fieldLabel as fieldWord } from '../curation/fieldMeaning';
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
-import { datedEndLine, formatLogDetails, logValue as clippedValue, reconciledLines, releasedContents } from './curationLog';
+import { datedEndLine, datedValueWords, formatLogDetails, logValue as clippedValue, reconciledLines, releasedContents } from './curationLog';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
 const logValue = (value: unknown) => clippedValue(value, Number.POSITIVE_INFINITY);
 
-/** A fact's value as the History writes it: a World Heritage fact in words (#2648), any other whole. */
-const factValue = (field: string, value: unknown) => heritageValueText(field, value) ?? logValue(value);
+/** A fact's value as the History writes it: a World Heritage fact or a date in words (#2648, #3133), any other whole. */
+const factValue = (field: string, value: unknown) => heritageValueText(field, value) ?? datedValueWords(field, value) ?? logValue(value);
 
 /** One act as the table reads it: its action, what it wrote, and the kind its membership names. */
 export interface Act {
@@ -87,7 +87,11 @@ function kindOf(act: Act): string | null {
 function editRows(d: Record<string, unknown>, part = ''): ActRow[] {
   const rows: ActRow[] = Object.entries(d)
     .filter(([key, value]) => !NOT_FACTS.has(key) && changeOf(value)?.old !== undefined && changeOf(value)?.new !== undefined)
-    .map(([key, value]) => ({ fact: part + fieldLabel(key), before: factValue(key, changeOf(value)!.old), after: factValue(key, changeOf(value)!.new) }));
+    .map(([key, value]) => ({
+      // A kind's start names its kind (#3133): "Start in Monuments & memorials".
+      fact: part + (key === 'kindStart' ? `Start in ${String((value as { kind?: unknown }).kind ?? 'its kind')}` : fieldLabel(key)),
+      before: factValue(key, changeOf(value)!.old), after: factValue(key, changeOf(value)!.new),
+    }));
   for (const settled of entriesOf(d.heldSettled)) {
     if (settled.answer === 'refused' && typeof settled.field === 'string') {
       rows.push({ fact: fieldLabel(settled.field), note: `Turned down the run's: ${factValue(settled.field, settled.proposed)}` });

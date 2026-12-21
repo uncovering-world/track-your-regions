@@ -34,7 +34,7 @@ function standing(founded: number | null, from: number, foundingByCurator = fals
   return {
     gone: false, periods: [{ from: on(from), ended: false, until: null, ending: null }], kinds: [],
     source: 'Art Museums', item: 'Q165631', byCurator: false, founded: founded === null ? null : on(founded),
-    foundingByCurator,
+    foundingByCurator, starts: [],
   };
 }
 
