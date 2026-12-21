@@ -22,7 +22,15 @@ import {
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { DoorWork } from '../readershipDoor.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
-import { answeringWith, isWikipediaEditionsQuery } from '../wikipediaEditionsFixture.js';
+import { answeringWith, isWikipediaArticlesQuery, isWikipediaEditionsQuery } from '../wikipediaEditionsFixture.js';
+
+// A museum with no English article asks the year's readers and what the place
+// holds (`articleChoice.ts`, #1964); this world has a year nobody read in and no catalogue.
+vi.mock('../../dumps/readership/workReadership.js', () => ({
+  readershipYear: vi.fn(async () => ({ months: ['2026-11-01'], editions: ['enwiki', 'dewiki'], fold: '' })),
+  editionViews: vi.fn(async () => new Map()),
+}));
+vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn(async () => ({ rows: [] })) } }));
 
 const POOL_BAND_COUNT = POOL_BANDS.length;
 
@@ -94,6 +102,20 @@ describe('collectTier1Museums', () => {
     expect(works.find((a) => a.externalId === 'Q12418')?.wikipediaUrl).toBe('https://en.wikipedia.org/wiki/Mona_Lisa');
     // Every other work was asked about and has none in this world: no link, rather than the redirect.
     expect(works.filter((a) => a.externalId !== 'Q12418').every((a) => a.wikipediaUrl === null)).toBe(true);
+  });
+
+  it('hands a museum with no English article the one it has in another language, and one with none no article (#1964)', async () => {
+    // Print Museum C, in Vienna, is written up only in German in this test; the other venues nowhere.
+    const sparql = makeSparql();
+    const world = vi.fn(async (query: string): Promise<SparqlBinding[]> => (
+      isWikipediaArticlesQuery(query) && query.includes('wd:Q900403')
+        ? [{ e: uri('Q900403'), site: { value: 'https://de.wikipedia.org/' }, title: { value: 'Druckmuseum C' } }]
+        : sparql(query)
+    ));
+    const out = await collectTier1Museums({ sparql: world as unknown as SparqlFn, previousPlacements: {}, museumClasses: MUSEUM_CLASSES });
+
+    expect(out.items.find((i) => i.qid === 'Q900403')?.details?.articleUrl).toBe('https://de.wikipedia.org/wiki/Druckmuseum_C');
+    expect(out.items.find((i) => i.qid === 'Q900401')?.details?.articleUrl).toBeNull();
   });
 
   it('records why a venue an iconic work named was dropped', async () => {

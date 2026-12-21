@@ -74,6 +74,8 @@ vi.mock('./handOvers.js', () => ({
   readHandOvers: vi.fn().mockResolvedValue(new Map()),
 }));
 vi.mock('./admission.js', () => ({ admittedExternalIds: vi.fn().mockResolvedValue(new Set()) }));
+// The article a place with no English one stores is `articleChoice.test.ts`'s; here, that the writer stores it.
+vi.mock('./articleChoice.js', () => ({ withPlaceArticles: vi.fn(async () => undefined) }));
 // The module's own rules (its label languages, its picture choice) stay real;
 // only what reaches Wikidata or waits is replaced.
 vi.mock('./wikidataUtils.js', async importOriginal => ({
@@ -106,6 +108,7 @@ import { pool } from '../../db/index.js';
 import type { SyncServiceConfig, SyncRunContext } from './syncContract.js';
 import { upsertExperienceRecord } from './syncUtils.js';
 import { admittedExternalIds } from './admission.js';
+import { withPlaceArticles } from './articleChoice.js';
 import { collectPlacesOfWorship, type CollectedPlaceOfWorship } from './worship/pipeline.js';
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
 import { readsSubset } from './subset/reader.js';
@@ -379,6 +382,23 @@ describe('what the worship run writes', () => {
     // rule admitted it for already says whether a treasure opened one. A metadata key nothing reads
     // is a proposal a curator can be asked about.
     expect(params.metadata).not.toHaveProperty('door');
+  });
+
+  it('writes the article in another language the run chose for a place with no English one (#1964)', async () => {
+    // The Karakol Dungan Mosque (Q12823048) has no English article; its Russian one is read most.
+    const russian = 'https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_(%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB)';
+    const mosque = place({ qid: 'Q12823048', label: 'Karakol Dungan Mosque', articleUrl: null, type: 'mosque' });
+    vi.mocked(withPlaceArticles).mockImplementationOnce(async (_run, places) => {
+      for (const one of places) one.articleUrl = russian;
+    });
+    wrote();
+    const config = await afterFetch([mosque]);
+    // After the collection, which finds a place's holdings by its English article (ADR-0166).
+    expect(vi.mocked(withPlaceArticles).mock.calls[0][1]).toEqual([mosque]);
+    expect(vi.mocked(withPlaceArticles).mock.invocationCallOrder[0]).toBeGreaterThan(mockedCollect.mock.invocationCallOrder[0]);
+    const context: SyncRunContext = { dryRun: false, syncLogId: 51, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
+    await config.processItem(mosque, progress(), context);
+    expect(mockedUpsert.mock.calls[0][0].metadata).toMatchObject({ wikidataQid: 'Q12823048', wikipediaUrl: russian });
   });
 
   it('writes the readership door\'s question as its own kind\'s, for its membership', async () => {

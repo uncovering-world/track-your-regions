@@ -70,6 +70,7 @@
  * to ask what the fold filter does with the other answers a nature can give.
  */
 
+import { editionHost } from '@tyr/shared/wikipedia';
 import { isWikipediaArticlesQuery, isWikipediaEditionsQuery, wikipediaEditionsRows } from '../wikipediaEditionsFixture.js';
 import { LOST_WORK_ROOT } from '../museum/worksCollector.js';
 import { POOL_MIN_SITELINKS } from '../publicArt/queries.js';
@@ -216,6 +217,8 @@ export interface World {
   namedRuins?: Record<string, { ref: string; name: string }> | null;
   /** `lang:Title` → item, for the articles the enumeration carried. */
   articles?: Record<string, string>;
+  /** Every Wikipedia article of an item, by site (`dewiki` → its title), for the articles read (#1964). None unless a test says so. */
+  sitelinks?: Record<string, Record<string, string>>;
   /** What `?c wdt:P279* wd:<root>` answers. A root not named here answers with itself alone. */
   trees: Record<string, string[]>;
   /** Direct `P279` children, for the finds closure. */
@@ -844,8 +847,13 @@ export function answer(w: World, sent: string): SparqlBinding[] {
   const query = sent.trimStart();
   // The recount every pool, find and museum is held to (ADR-0082): this
   // world's own counts, so the lines read as they were written against.
-  // The Wikipedia articles of the works the run writes (#1608, #2717): this world knows none.
-  if (isWikipediaArticlesQuery(query)) return [];
+  // The Wikipedia articles of the works and the places the run writes (#1608, #2717, #1964):
+  // only those a test hands the world.
+  if (isWikipediaArticlesQuery(query)) {
+    return askedFor(query).flatMap((qid) => Object.entries(w.sitelinks?.[qid] ?? {}).map(([site, title]) => ({
+      e: uri(qid), site: { value: `https://${editionHost(site)}.wikipedia.org/` }, title: { value: title },
+    })));
+  }
   if (isWikipediaEditionsQuery(query)) {
     return wikipediaEditionsRows(query, (q) => w.finds[q]?.sitelinks ?? w.museums[q]?.sitelinks ?? w.sites[q]?.sitelinks);
   }

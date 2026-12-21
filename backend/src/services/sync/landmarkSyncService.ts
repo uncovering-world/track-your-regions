@@ -25,6 +25,7 @@ import type {
   CreatedCast, FetchResult, FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig,
 } from './syncContract.js';
 import { admittedExternalIds } from './admission.js';
+import { withPlaceArticles } from './articleChoice.js';
 import { placesOtherSourcesOffer } from './shownElsewhere.js';
 import {
   classifyPublicArt, monumentCategoryCandidates, noClassAdmits, PUBLIC_ART_KIND, publicArtVerdictOf, streetArtCandidates,
@@ -555,6 +556,9 @@ async function fetchLandmarkItems(
   // What the admitted places hold, read before the first is written, so the
   // coverage floor is measured over the whole run (ADR-0044).
   const held = await classifier.contents?.read(items, sparql, progress);
+  // The article a place with no English one stores (#1964), once every step
+  // that reads its English article, the leads and the categories, has read it.
+  await withPlaceArticles(run, items, (item) => item.qid);
 
   // After the decision, so the credit pass asks about the rows that will exist
   // rather than every candidate the pool named. Its own patience: the

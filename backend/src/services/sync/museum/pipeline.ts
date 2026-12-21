@@ -33,6 +33,7 @@ import {
   type WorksCollectorOptions,
 } from './worksCollector.js';
 import { withArticles } from './workArticles.js';
+import { withPlaceArticles } from '../articleChoice.js';
 import type { SharedWorks } from './worksGather.js';
 import { holdingWhy, keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver } from './venueSide.js';
 import { fetchMuseumClasses, type PoolWork, type RawStatement } from './queries.js';
@@ -507,6 +508,9 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   const unwritten = [...recorded].filter((venue) => !written.has(venue) && !EDITORIAL_OUT[venue])
     .map((venue) => ({ qid: venue, artworks: unwrittenAt(venue) }));
   await withArticles(run, [...items, ...unwritten].flatMap((venue) => venue.artworks));
+  // The article a museum with no English one stores (#1964), once the venue
+  // side has read the English articles it finds a collection's holdings by (ADR-0166).
+  await withPlaceArticles(run, items.flatMap((item) => (item.details ? [item.details] : [])), (details) => details.museumQid);
   const venues = new Set(Object.values(placed).flat());
   // A venue named once: the unseen losses come last, so a venue the resolver or the art test
   // already refused keeps that reason rather than being told its works cannot be seen.
