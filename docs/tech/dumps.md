@@ -1682,13 +1682,25 @@ command line.
    answers gave an item (`AcceptanceRun.onConfirmed`), as one of the steps after the run
    (`readPlacesOutlines`, `services/sync/osm/placesOutlines.ts`, called from
    `controllers/admin/afterRun.ts`): the outline of each site and square
-   among them (`placesScopeSql`), and of every part of each serial site one
+   among them (`placesScopeSql`, `db/recordGeometryWriter.ts`), and of every part of each serial site one
    of them is or is a part of (`sitesOfPlacesSql`), the parts following the
-   outlines they stand on as in a build; then it places again the places
-   whose outline changed and the parts that followed. Both the statements and
-   the records whose outline they decide are kept to those places, so a
-   record outside them keeps the outline the last build read, and nothing
-   is read over the whole world, which takes minutes on a busy host. A run
+   outlines they stand on as in a build; the line of each bridge, tunnel
+   and dam among them (`writeLines`) and of each street and promenade
+   (`writeStreetLines`), by step 8's rules and the street rules the layer is
+   cut by (`STREET_HIGHWAYS`, `STREET_REACH_M`); then it places again the places
+   whose outline or line changed and the parts that followed. Both the statements and
+   the records whose outline or line they decide are kept to those places, so a
+   record outside them keeps what the last build read, and nothing
+   is read over the whole world, which takes minutes on a busy host. The
+   layer draws a line only for an item it was cut for, kept whole
+   (`lined`, `streetLined`, `layerSelection.ts`): an arrival admitted after
+   the cut has its line from the next build (ADR-0194, ADR-0212), unless its
+   objects are kept whole by another rule, as a bridge's area tagged
+   `historic=bridge` is. On the development stack on 2026-12-21, of the
+   three bridges and streets admitted after build 11's cut, the read gives
+   the Million Dollar Bridge its 991 m line from its area (way 990104712) in
+   31 ms; the Benjamin Sheares Bridge and the South East Busway, whose
+   relations the layer holds only as points, wait for the next build. A run
    on a machine with no layer swapped in, or one holding no object, reads
    nothing and says so on its closing line. Every source's run asks, since
    a kind's run moves a part it offers: for a run that moved none of these
@@ -1703,7 +1715,8 @@ command line.
    or taken back from the history (`takeBackPointItem`), and a point moved:
    corrected (`correctPlace`), moved off a border (`answerBorderAsk`), put
    back on the source's coordinate (`acceptSourceUnderLock`) or published
-   from a run's held proposal (`placeWhatMoved`). The answer responds at
+   from a run's held proposal (`placeWhatMoved`). A bridge's or a street's
+   line is read with its moved point. The answer responds at
    once, and the read starts on the next turn of the event loop, one at a
    time, with the places answered meanwhile read together after it; a
    failure is logged and never reaches the curator. A turned-down candidate,
