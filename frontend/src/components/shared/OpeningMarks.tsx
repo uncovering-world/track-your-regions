@@ -1,8 +1,8 @@
 /**
  * The marks of a place's closure, conditions and season (#2649, mock V3,
  * ADR-0267 and ADR-0274, decision 5 of each) on a list's row, a Discover card
- * and a place's card: "Closed until 2027", "In ruins since 1943" and "Not in
- * worship since 1958" (on a row and a Discover card), "Open from May to
+ * a place's card and the map's hover card: "Closed until 2027", "In ruins since 1943" and "Not in
+ * worship since 1958" (everywhere but a place's card), "Open from May to
  * September". The closure is a reader's first question about going, so it
  * comes first and in the warning colour; a condition and a season are
  * information, since a ruin and a place not in worship are open to visit.
@@ -10,7 +10,7 @@
  */
 
 import { Box, Chip, Tooltip } from '@mui/material';
-import type { ClosureMark, ConditionMark, SeasonMark } from '../../api/experiences';
+import type { ClosureMark, ConditionMark, Experience, SeasonMark } from '../../api/experiences';
 import { closureLabel, closureReason, seasonLabel } from './closureWords';
 import { conditionLabel } from './noLongerWords';
 
@@ -21,11 +21,20 @@ interface OpeningMarksProps {
   secular?: ConditionMark | null;
 }
 
+/** The marks a list's row carries, as a hover card is handed them. */
+export type RowMarks = Pick<Experience, 'closure' | 'season' | 'ruin' | 'secular'>;
+
+/** The marks of a row, for the hover card of its place: what the row itself reads. */
+export function marksOfRow({ closure, season, ruin, secular }: RowMarks): RowMarks {
+  return { closure, season, ruin, secular };
+}
+
 const CHIP_SX = { height: 18, fontSize: '0.6rem', fontWeight: 700, '& .MuiChip-label': { px: 0.5 } } as const;
 
-export function OpeningMarks({ closure, season, ruin, secular }: OpeningMarksProps) {
+/** `withReason` is false where no pointer reaches the chip, so it takes no tooltip and no focus: a hover card. */
+export function OpeningMarks({ closure, season, ruin, secular, withReason = true }: OpeningMarksProps & { withReason?: boolean }) {
   if (!closure && !season && !ruin && !secular) return null;
-  const reason = closure ? closureReason(closure) : null;
+  const reason = closure && withReason ? closureReason(closure) : null;
   return (
     <>
       {closure && (
@@ -57,6 +66,20 @@ export function OpeningMarksLine({ closure, season }: Omit<OpeningMarksProps, 'r
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1 }}>
       <OpeningMarks closure={closure} season={season} />
+    </Box>
+  );
+}
+
+/**
+ * The marks on a line of their own on a map's hover card, in the words of the
+ * place's list row; nothing where the row carries none. The card has no dates
+ * line, so a condition is said here.
+ */
+export function HoverMarks({ marks }: { marks: RowMarks | undefined }) {
+  if (!marks || !Object.values(marks).some(Boolean)) return null;
+  return (
+    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+      <OpeningMarks {...marks} withReason={false} />
     </Box>
   );
 }

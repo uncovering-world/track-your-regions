@@ -32,6 +32,7 @@ import type { HoverPreview } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { placeKindNames } from '../../utils/placeKinds';
 import { pointPicture } from '../../utils/pointPicture';
+import { marksOfRow } from '../shared/OpeningMarks';
 
 /**
  * Popup body for a marker: the name as text, never as markup.
@@ -60,6 +61,7 @@ function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview
     kindId: marker.experience.kind_id,
     treasureCount: marker.experience.treasure_count,
     findsCount: marker.experience.finds_count,
+    marks: marksOfRow(marker.experience),
     castGroup: marker.experience.cast_group,
     ...pointPicture(marker.experience, marker.location),
     longitude: at[0],
@@ -79,6 +81,7 @@ function previewOfPlace(exp: Experience, at: [number, number]): HoverPreview {
     kindId: exp.kind_id,
     treasureCount: exp.treasure_count,
     findsCount: exp.finds_count,
+    marks: marksOfRow(exp),
     castGroup: exp.cast_group,
     imageUrl: exp.image_url,
     imageCredit: exp.image_credit ?? null,
@@ -294,6 +297,7 @@ export function useMarkerInteractions({
         kindId: exp.kind_id,
         treasureCount: exp.treasure_count,
         findsCount: exp.finds_count,
+        marks: marksOfRow(exp),
         castGroup: exp.cast_group,
         // The point as the region's batch holds it, whether or not a
         // pin draws it: the highlight shows the selected object's

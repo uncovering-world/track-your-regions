@@ -22,6 +22,7 @@ import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
+import { HoverMarks } from '../shared/OpeningMarks';
 import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
 import { GroundPlacesList } from '../experienceMarkers/GroundChooser';
 
@@ -155,6 +156,7 @@ function OnePlace({ preview: hoverPreview }: { preview: HoverPreview }) {
       <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
         {hoverPreview.locationName || 'Primary location'}
       </Typography>
+      <HoverMarks marks={hoverPreview.marks} />
       {hoverPreview.castGroup && <SeenWorkLine experienceId={hoverPreview.experienceId} />}
       {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>

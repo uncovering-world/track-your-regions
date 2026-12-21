@@ -67,6 +67,7 @@ import { locationLabel, locationLabelWithRef, pinLabel, pointOfRow } from '../ut
 import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
 import { placeKindNames } from '../utils/placeKinds';
 import { pointPicture } from '../utils/pointPicture';
+import { marksOfRow } from './shared/OpeningMarks';
 
 
 function tryHoverSpecificLocation(
@@ -94,6 +95,7 @@ function tryHoverSpecificLocation(
       kindId: exp.kind_id,
       treasureCount: exp.treasure_count,
       findsCount: exp.finds_count,
+      marks: marksOfRow(exp),
       castGroup: exp.cast_group,
       ...pointPicture(exp, loc),
       longitude: loc.longitude,
@@ -413,6 +415,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       kindId: exp.kind_id,
       treasureCount: exp.treasure_count,
       findsCount: exp.finds_count,
+      marks: marksOfRow(exp),
       castGroup: exp.cast_group,
       imageUrl: exp.image_url,
       imageCredit: exp.image_credit ?? null,

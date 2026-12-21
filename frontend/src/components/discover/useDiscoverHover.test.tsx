@@ -65,6 +65,15 @@ describe("useDiscoverHover's ground hover", () => {
   });
 });
 
+describe("useDiscoverHover's pin hover", () => {
+  it("carries the marks of the place's list row to the card (#3309)", () => {
+    const secular = { since: { year: 1958, month: null, day: null, span: null, circa: false } };
+    const { result } = renderDiscoverHover([{ id: 77, name: 'Old Synagogue', kind_id: 4, secular } as Experience]);
+    act(() => { result.current.mapHoverCallbackRef.current(77, [19.9483, 50.0514]); });
+    expect(actions.store.getState().hoverPreview).toMatchObject({ experienceId: 77, marks: { secular } });
+  });
+});
+
 describe("useDiscoverHover's highlight-dot callback", () => {
   it('names the selected object and the place on a dot hover, and clears its own hover on leave', () => {
     const { result } = renderDiscoverHover();
