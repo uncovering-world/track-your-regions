@@ -15,6 +15,11 @@
  * in Places of worship, and *It still stands* there opens that kind's dates
  * again, the place's left as they are; *It no longer stands* there ends them
  * again through the same form as the place's.
+ *
+ * A kind that reads a start of its own, Monuments & memorials or Art Museums,
+ * has its row: when the place became what the kind offers it as, which a
+ * curator sets, changes or takes off (`KindStarts`, #3133); its dates are not
+ * listed again under it where they are no more than that start.
  */
 
 import { useState } from 'react';
@@ -35,6 +40,7 @@ import { placeDateRows, standingRows } from './periodWords';
 import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
 import { ConditionRows } from './ConditionRows';
+import { KindStarts } from './KindStarts';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
 export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
@@ -65,6 +71,8 @@ interface Props {
   name: string;
   /** The kinds the place is offered in: an art museum's founding can be added (`FoundingEdit`). */
   kindIds: readonly number[];
+  /** Their names, which a kind's start lists the place's lists by (`KindStarts`). */
+  kindNames?: ReadonlyMap<number, string>;
   /** The region the curator has open, which the log names (#863). */
   regionId?: number | null;
   /** After an answer landed: the caller refreshes what shows the place. */
@@ -105,13 +113,21 @@ function KindStandings({ data, busy, onStands, onEnd }: {
   onStands: (kind: KindRow, reasonCode: (typeof STANDS_REASON_CODES)[number], note?: string) => void;
   onEnd: (kind: KindRow) => void;
 }) {
-  return data.kinds.map((kind) => (
-    <Box key={kind.kindId} sx={{ mt: 1.5 }}>
-      <Typography variant="body2" sx={{ fontWeight: 500 }}>
-        In {kind.kindName}{kind.gone ? ': no longer there' : ''}
-      </Typography>
-      <DateRows periods={kind.periods} of="kind" />
-      {kind.byCurator && <Typography variant="caption" color="text.secondary">Set by a curator</Typography>}
+  // A kind whose dates are one open period from its start says no more than its start's row
+  // (`KindStarts`): its dates are not listed again, but its end is still recorded here.
+  const startOnly = (kind: KindRow) => data.starts.some((one) => one.kindId === kind.kindId)
+    && kind.periods.length === 1 && !kind.periods[0].ended;
+  return data.kinds.filter((kind) => !startOnly(kind) || kind.canAnswer).map((kind) => (
+    <Box key={kind.kindId} sx={{ mt: startOnly(kind) ? 0.5 : 1.5 }}>
+      {!startOnly(kind) && (
+        <>
+          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            In {kind.kindName}{kind.gone ? ': no longer there' : ''}
+          </Typography>
+          <DateRows periods={kind.periods} of="kind" />
+          {kind.byCurator && <Typography variant="caption" color="text.secondary">Set by a curator</Typography>}
+        </>
+      )}
       {kind.canAnswer && kind.gone && (
         <Box sx={{ mt: 0.5 }}>
           <ReasonedButton
@@ -148,7 +164,7 @@ function endFormOf(data: PlaceStanding, endOf: KindRow | null, offer: PickedDay 
   };
 }
 
-export function PlaceDatesSection({ experienceId, name, kindIds, regionId, onAnswered }: Props) {
+export function PlaceDatesSection({ experienceId, name, kindIds, kindNames, regionId, onAnswered }: Props) {
   const queryClient = useQueryClient();
   const standing = useQuery({
     queryKey: queryKeys.curation.placeStanding(experienceId),
@@ -218,6 +234,9 @@ export function PlaceDatesSection({ experienceId, name, kindIds, regionId, onAns
       {!data.source && data.byCurator && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>Set by a curator</Typography>
       )}
+      <KindStarts
+        experienceId={experienceId} name={name} standing={data} kindNames={kindNames} regionId={regionId} onAnswered={onAnswered}
+      />
       <KindStandings
         data={data} busy={answer.isPending}
         onStands={(kind, reasonCode, note) => answer.mutate({

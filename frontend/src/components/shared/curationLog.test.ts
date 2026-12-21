@@ -119,6 +119,12 @@ describe('a point verdict in the object’s history', () => {
       .toBe('Founded: "1560" → "none"');
   });
 
+  it("words a kind's start the curator changed as its Dates row reads it (#3133)", () => {
+    const day = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
+    expect(formatLogDetails(entry('edited', { kindStart: { kind: 'Monuments & memorials', old: null, new: day(1966) } })))
+      .toBe('In Monuments & memorials: "since it was built" → "since 1966"');
+  });
+
   it('leaves the other kinds of entry as they were', () => {
     expect(formatLogDetails(entry('rejected', { reason: 'duplicate' }))).toBe('Reason: duplicate');
     expect(formatLogDetails(entry('added_to_region', { regionId: 4 }))).toBeNull();

@@ -13067,6 +13067,32 @@ export interface KindStanding {
 }
 
 /**
+ * When a place became what a kind that reads a start offers it as (#3133, ADR-0273): the Valentin pens a memorial since 2015.
+ */
+export interface KindStart {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kindId: number;
+  kindName: string;
+  /**
+     * The place's type in the kind (`memorial`), which names what it became.
+     * @nullable
+     */
+  type: string | null;
+  /** When the place became what the kind offers it as; null where that is since it was built. */
+  since: PeriodDate | null;
+  /**
+     * Whose word the start is: Curators, or the source a run read it from; null where none is held.
+     * @nullable
+     */
+  source: string | null;
+  /** Whether the requester may set it: the kind's source is in their curator scope. */
+  canAnswer: boolean;
+}
+
+/**
  * A place's standing as the curate dialog shows it (#2649).
  */
 export interface PlaceStanding {
@@ -13092,6 +13118,8 @@ export interface PlaceStanding {
   founded: PeriodDate | null;
   /** Whether a curator set the founding or took it off, so no run fills it (#3174). */
   foundingByCurator: boolean;
+  /** Each kind the place is in that reads a start of its own (`KINDS_READING_A_START`), with that start. */
+  starts: KindStart[];
 }
 
 export type PlaceStandingBodyAnswer = typeof PlaceStandingBodyAnswer[keyof typeof PlaceStandingBodyAnswer];
@@ -13101,12 +13129,26 @@ export const PlaceStandingBodyAnswer = {
   gone: 'gone',
   stands: 'stands',
   founded: 'founded',
+  began: 'began',
 } as const;
 
 /**
  * With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.
  */
 export type PlaceStandingBodyFounded = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * With began: the day the place became what the kind offers it as; null for since it was built, which takes the kind's own start off.
+ */
+export type PlaceStandingBodyBegan = {
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -13144,7 +13186,7 @@ export const PlaceStandingBodyEnding = {
 } as const;
 
 /**
- * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.
+ * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands, and with began a start's set or taken-off reasons (own-website and official-notice among them).
  */
 export type PlaceStandingBodyReasonCode = typeof PlaceStandingBodyReasonCode[keyof typeof PlaceStandingBodyReasonCode];
 
@@ -13157,6 +13199,7 @@ export const PlaceStandingBodyReasonCode = {
   'source-page': 'source-page',
   'place-history': 'place-history',
   'official-notice': 'official-notice',
+  'own-website': 'own-website',
 } as const;
 
 export type PlaceStandingBodyExpectedFoundedSpan = typeof PlaceStandingBodyExpectedFoundedSpan[keyof typeof PlaceStandingBodyExpectedFoundedSpan] | null;
@@ -13183,21 +13226,49 @@ export type PlaceStandingBodyExpectedFounded = {
   circa: boolean;
 } | null;
 
+export type PlaceStandingBodyExpectedBeganSpan = typeof PlaceStandingBodyExpectedBeganSpan[keyof typeof PlaceStandingBodyExpectedBeganSpan] | null;
+
+
+export const PlaceStandingBodyExpectedBeganSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * With began: the kind's own start as the curator saw it, null for since it was built.
+ */
+export type PlaceStandingBodyExpectedBegan = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: PlaceStandingBodyExpectedBeganSpan;
+  circa: boolean;
+} | null;
+
 export type PlaceStandingBodyExpected = {
   gone: boolean;
   /** With founded: the founding as the curator saw it, null for none. */
   founded?: PlaceStandingBodyExpectedFounded;
+  /** With began: the kind's own start as the curator saw it, null for since it was built. */
+  began?: PlaceStandingBodyExpectedBegan;
 };
 
 export interface PlaceStandingBody {
   answer: PlaceStandingBodyAnswer;
   /** With founded: the day the institution was founded, a year before the common era negative; null takes the founding off. */
   founded?: PlaceStandingBodyFounded;
+  /** With began: the day the place became what the kind offers it as; null for since it was built, which takes the kind's own start off. */
+  began?: PlaceStandingBodyBegan;
   /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
   until?: PlaceStandingBodyUntil;
   /** With gone: how it ended; null or absent where it is not known. closed only with a kind: a museum closes, its building does not. */
   ending?: PlaceStandingBodyEnding;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands. */
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands, and with began a start's set or taken-off reasons (own-website and official-notice among them). */
   reasonCode: PlaceStandingBodyReasonCode;
   /** @maxLength 1000 */
   note?: string;
@@ -21697,7 +21768,7 @@ export const getPostExperiencesByIdStandingUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Record whether a place still stands, and when and how it ended, or take that back
+ * @summary Record whether a place still stands, and when and how it ended, or take that back; or when it became what a kind offers it as
  */
 export const postExperiencesByIdStanding = async (id: number,
     placeStandingBody: PlaceStandingBody, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceStandingResult> => {

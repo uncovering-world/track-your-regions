@@ -27,6 +27,14 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(stays).toMatchObject({ before: 'None recorded', after: '2004 – 2006' });
   });
 
+  it("writes a kind's start set, changed and taken off in the History's words (#3133)", () => {
+    const on = (year: number, month: number | null = null) => ({ year, month, day: null, span: null, circa: false });
+    const start = (old: unknown, next: unknown) => actRows(act('edited', { kindStart: { kind: 'Monuments & memorials', old, new: next } }))[0];
+    expect(start(null, on(1966))).toEqual({ fact: 'Start in Monuments & memorials', before: 'since it was built', after: 'since 1966' });
+    expect(start(on(1966), on(1966, 6))).toMatchObject({ before: 'since 1966', after: 'since June 1966' });
+    expect(start(on(1966), null)).toMatchObject({ after: 'since it was built' });
+  });
+
   it("moves a place by its two coordinates, and keeps the edit's bookkeeping out of the facts", () => {
     const rows = actRows(act('location_edited', {
       location: { old: { lat: 34.006111111111, lon: 36.208611111111 }, new: { lat: 34.006440556697925, lon: 36.2065162893291 } },
