@@ -11,6 +11,8 @@ statements:
     - {value: Japan > Shiga Prefecture > Otsu, source: judgement, note: "the Kitayama east course runs from the Cable Hiei station past the Shaka-dō of Enryaku-ji's Saitō precinct, which lies in Ōtsu (enryaku-ji's file), over Yokotakayama and Mizuiyama to the Ōgi pass"}
   length_km: {value: 83.3, source: https://ja.wikipedia.org/wiki/京都一周トレイル, note: "the round from Fushimi-Momoyama to Kami-Katsura; the Keihoku course adds 41.6 km"}
   access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/京都一周トレイル
+  picture: "京都一周トレイル.jpg"
 kinds:
   hiking-trails-and-walks: {}
 sources:

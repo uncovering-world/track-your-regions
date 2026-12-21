@@ -8,6 +8,7 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: kurama-and-kibune, source: https://www.japan-guide.com/e/e3933.html, note: "the trail runs over Mount Kurama from Kurama-dera to Kibune in the next valley"}
   access: {value: restricted, source: https://www.japan-guide.com/e/e3967.html, note: "the trail crosses Kurama-dera's grounds, whose admission fee of 500 yen is paid at the trailhead on the Kibune side"}
+  picture: "Kurama-dera kinonemichi.jpg"
 kinds:
   hiking-trails-and-walks: {}
 sources:

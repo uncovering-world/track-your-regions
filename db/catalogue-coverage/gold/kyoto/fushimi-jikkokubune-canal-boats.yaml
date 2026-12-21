@@ -11,6 +11,7 @@ statements:
   season: {value: "open:04/12~", source: https://ja.wikipedia.org/wiki/伏見十石舟, note: "no boats from late December through March, nor in late August, nor on Mondays save holidays; they leave about every 20 minutes from 10:00 to 16:20"}
   access: restricted
   website: https://kyoto-fushimi.or.jp/fune/
+  wikipedia_url: https://ja.wikipedia.org/wiki/伏見十石舟
   picture: "Kyoto Fushimi Horikawa01s4592.jpg"
 kinds:
   tours-and-cruises: {}
