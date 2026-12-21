@@ -1671,6 +1671,27 @@ command line.
    how many of each changed and how many places were placed; a failure is a
    note, and the layer stays.
 
+   **Between builds** (#3293), a run reads the same statements from the
+   layer in place for the places it created or moved, the set its own
+   placement read (`SyncProgress.moved`), as one of the steps after the run
+   (`readPlacesOutlines`, `services/sync/osm/placesOutlines.ts`, called from
+   `controllers/admin/afterRun.ts`): the outline of each site and square
+   among them (`placesScopeSql`), and of every part of each serial site one
+   of them is or is a part of (`sitesOfPlacesSql`), the parts following the
+   outlines they stand on as in a build; then it places again the places
+   whose outline changed and the parts that followed. Both the statements and
+   the records whose outline they decide are kept to those places, so a
+   record outside them keeps the outline the last build read, and nothing
+   is read over the whole world, which takes minutes on a busy host. A run
+   on a machine with no layer swapped in, or one holding no object, reads
+   nothing and says so on its closing line. Every source's run asks, since
+   a kind's run moves a part it offers: for a run that moved none of these
+   places the statements find nothing to read. The read kept to the Berlin Modernism Housing
+   Estates (site 1239) on the development stack's layer takes 3.5 s.
+   What no run moves waits for the next build: a curator's corrected point,
+   a curator's answer to a component's item, a record admitted or refused
+   without moving.
+
 **The schedule** (`layerSchedule.ts`, ADR-0134 decision 6). The dump worker
 brings the layer forward by itself. Between builds, at most every ten minutes
 (`SCHEDULE_EVERY_MS` in `dumpWorker.ts`), it asks whether an update is due
