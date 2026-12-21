@@ -402,17 +402,18 @@ const loggedUse = (period: SourcedPeriod) => ({
  * holds a period the list does not, or reports none at all, stays asked, and
  * its card shows the list as it now stands beside it. Source A's end of use
  * of 1420 at the Registan stays asked when the curator answers source B's
- * museum, unless the list kept it.
+ * museum, unless the list kept it. A curator's own list from the Dates
+ * section (`usesController.ts`) answers no record, so it weighs every one.
  */
-async function settleOtherUses(
-  client: PoolClient, lock: LockedExperience, answered: RecordList, periods: readonly SourcedPeriod[], userId: number,
+export async function settleOtherUses(
+  client: PoolClient, lock: LockedExperience, answered: RecordList | null, periods: readonly SourcedPeriod[], userId: number,
 ): Promise<void> {
   const { rows } = await client.query<{ record_id: number }>(
     `SELECT q.record_id FROM record_period_questions q JOIN ${MEMBERSHIPS} m ON m.id = q.record_id
-      WHERE m.experience_id = $1 AND q.record_id <> $2 AND NOT q.of_membership AND q.says = $3
+      WHERE m.experience_id = $1 AND q.record_id IS DISTINCT FROM $2::int AND NOT q.of_membership AND q.says = $3
         AND ${heldPeriodOpenSql('q', 'm')}
       ORDER BY q.record_id`,
-    [lock.id, answered.recordId, PLACE_USED],
+    [lock.id, answered?.recordId ?? null, PLACE_USED],
   );
   for (const { record_id: recordId } of rows) {
     const other: RecordList = { recordId, ofMembership: false, says: PLACE_USED };

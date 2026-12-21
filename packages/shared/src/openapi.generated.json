@@ -19697,6 +19697,114 @@
         }
       }
     },
+    "/api/experiences/{id}/uses": {
+      "get": {
+        "operationId": "getExperiencesByIdUses",
+        "summary": "What a place was used as, whose word that is, and what a use may be named, for the curate dialog",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceUses"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postExperiencesByIdUses",
+        "summary": "Add one of a place's uses, date or rename one, or take one off",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UseChangeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosuresChanged"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/hand-placements": {
       "post": {
         "operationId": "postExperiencesByIdHandPlacements",
@@ -46164,6 +46272,77 @@
         "additionalProperties": false,
         "description": "A place's dates as its card's dates line writes them (#2649). Every list empty where it holds no period."
       },
+      "PlaceUse": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "type": "string",
+            "description": "Its identity (`keyOfUse`), which a curator dates, renames or takes it off by."
+          },
+          "what": {
+            "description": "What the place was used as, a type of a kind (`mosque`); null on an end of use no source names.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          }
+        },
+        "required": [
+          "use",
+          "what",
+          "period"
+        ],
+        "additionalProperties": false
+      },
+      "PlaceUses": {
+        "type": "object",
+        "properties": {
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceUse"
+            },
+            "description": "In time order: the one whose start is not known first."
+          },
+          "source": {
+            "description": "Whose word the list is: Curators, or the source a run read it from; null where none is held.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out."
+          }
+        },
+        "required": [
+          "uses",
+          "source",
+          "choices"
+        ],
+        "additionalProperties": false,
+        "description": "What a place was used as, for the curate dialog (#3133): the Mosque-Cathedral of Córdoba a mosque until 1236 and a cathedral since."
+      },
       "PlacementCount": {
         "type": "object",
         "properties": {
@@ -56483,6 +56662,336 @@
             "type": "boolean"
           }
         }
+      },
+      "UseChangeBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "add"
+              },
+              "what": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "description": "A type of a kind the place is in (`mosque`), as `usesOfKinds` (`@tyr/shared/placeTypes`) lists them."
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The first day of the use, or null where that is not known."
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The last day of the use; null while it still holds, or where it ended on a day not known."
+              },
+              "ended": {
+                "description": "Whether the use has ended: true with a null `until` where it ended on a day not known. A last day says it ended.",
+                "type": "boolean"
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "own-website",
+                  "official-notice",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "what",
+              "from",
+              "until",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "change"
+              },
+              "use": {
+                "type": "string",
+                "maxLength": 400,
+                "description": "The use as the row showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`)."
+              },
+              "what": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "description": "A type of a kind the place is in (`mosque`), as `usesOfKinds` (`@tyr/shared/placeTypes`) lists them."
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The first day of the use, or null where that is not known."
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The last day of the use; null while it still holds, or where it ended on a day not known."
+              },
+              "ended": {
+                "description": "Whether the use has ended: true with a null `until` where it ended on a day not known. A last day says it ended.",
+                "type": "boolean"
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "own-website",
+                  "official-notice",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "use",
+              "what",
+              "from",
+              "until",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "remove"
+              },
+              "use": {
+                "type": "string",
+                "maxLength": 400,
+                "description": "The use as the row showed it, by its identity (`keyOfUse`, `@tyr/shared/lifetime`)."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "own-website",
+                  "official-notice",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "use",
+              "reasonCode"
+            ]
+          }
+        ],
+        "type": "object"
       },
       "UserRole": {
         "type": "string",
