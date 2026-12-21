@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vinicunca-rainbow-mountain
+ids: {wikidata: Q28025526}
+statements:
+  name: Vinicunca (Rainbow Mountain)
+  alias: [Rainbow Mountain, Vinicunca, Winikunka, Montaña de Siete Colores, Montaña de Colores, Montaña Arcoíris]
+  shape: area
+  location: {lat: -13.86953, lon: -71.30296}
+  placed_in:
+    - {value: Peru > Cusco Region > Quispicanchi, source: https://es.wikipedia.org/wiki/Vinicunca, note: "the district of Cusipata"}
+    - {value: Peru > Cusco Region > Canchis, source: https://es.wikipedia.org/wiki/Vinicunca, note: "the district of Pitumarca"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13101", note: "all year from 06:00, with a ticket: S/30 for foreigners, S/15 for nationals"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Vinicunca
+  picture: "Montana de colores Cusco (Vinicunca) y Valle Rojo por Inka Time.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Vinicunca
+  - https://es.wikipedia.org/wiki/Vinicunca
+  - https://en.wikivoyage.org/wiki/Vinicunca
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13101
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=9278
+  - https://andina.pe/agencia/noticia-cusco-turistas-ingresan-a-montana-vinicunca-ruta-pitumarca-tras-colapso-puente-1054155.aspx
+  - https://www.gob.pe/institucion/municusipata/noticias/1359019-informamos-a-los-agentes-de-turismo-y-visitantes-que-el-acceso-a-la-montana-de-colores-vinicunca
+  - https://andina.pe/agencia/noticia-pcm-convoca-a-autoridades-y-comunidades-cusco-para-solucionar-conflicto-vinicunca-1065239.aspx
+  - https://busquedas.elperuano.pe/dispositivo/NL/2578606-3
+notes: |
+  A mountain banded in colours by its minerals, on the way to Ausangate. The figures differ by what is measured: the mountain is
+  5,036 m in both articles and in the Ministry's record of the Cusipata side, and the viewpoint above it about
+  5,200 m in the Ministry's other record.
+  There are two ways in, by Cusipata and by Pitumarca, and the pages give different walks: a road to the last stretch,
+  or about 5 km on foot. The Ministry calls the walk from Cusipata shorter and less hard, and that from Pitumarca the
+  harder one, where quad bikes can be had. On Wikivoyage it is a drive of three hours from Cusco and about three hours' walk;
+  horses can be hired. The dry months, April to October, are advised.
+  Open today, so far as pages say. The bridge on the Cusipata way fell in the first days of December 2025, and that way was
+  restored by 20 February 2026; the Pitumarca way stayed in use. A closure for rain was being weighed on
+  3 March 2026, and no page read says it was made, so none is written. The communities of the two sides
+  dispute the running of the site, a conflict that weighs on visits.
+  New mining petitions over it are not admitted, without term, by a decree published on 26 November 2026. It became a
+  mass attraction in the middle of the 2010s; its glacier cap had melted in 2013 (the English page).

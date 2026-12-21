@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: choclo-con-queso
+ids: {wikidata: Q108937365}
+statements:
+  name: Choclo con queso
+  alias: [Corn with cheese, Choclito con queso]
+  shape: none
+  placed_in: {value: Peru, source: judgement, note: "El Comercio calls Cusco one of the best places to eat it, so it is eaten elsewhere too"}
+  picture: "Puesto choclo con queso.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://elcomercio.pe/provecho/listas-y-rankings/viajas-a-cusco-5-bocados-callejeros-que-debes-probar-en-tu-proxima-visita-machu-picchu-turismo-gastronomico-comida-callejera-food-trucks-noticia/
+  - https://peru.info/es-pe/gastronomia/blogperu/2/12/alimento-de-los-incas--la-historia-y-beneficios-del-maiz-blanco-gigante
+unmodelled:
+  - fact: "Choclo con queso is a street food of Peru that Cusco, where the big white maize grows, is thought one of the best places for"
+    missing: "the place a street food is best eaten at, apart from the country it belongs to; placing it in Cusco would claim it as Cusco's own"
+  - fact: "The giant white maize of the Sacred Valley has had a denomination of origin since 2005, for eleven districts of Calca and Urubamba"
+    missing: "a denomination of origin of a crop, its year and the districts it covers"
+notes: |
+  A boiled cob of large tender grains with a piece of fresh cheese, sold from carts in Cusco and at Ollantaytambo's station on
+  the way to Machu Picchu (El Comercio, 2023). The Sacred Valley grows the giant white maize between San Salvador and
+  Chilca (PromPerú); no page read says that the cobs sold are always of that kind. No Wikipedia article.

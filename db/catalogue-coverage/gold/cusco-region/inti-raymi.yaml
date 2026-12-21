@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: inti-raymi
+ids: {wikidata: Q1165988}
+statements:
+  name: Inti Raymi
+  alias: [Festival of the Sun, Fiesta del Sol, Wawa Inti Raymi]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Cusco, source: https://es.wikipedia.org/wiki/Inti_Raymi, note: "the staging in the city of Cusco; the feast is also kept in other places of the Andes, in Ecuador and Bolivia among them"}
+  held_at:
+    - {value: coricancha, source: https://elperuano.pe/noticia/298765-inti-raymi-2026-miles-de-visitantes-llegaron-a-cusco-para-participar-en-la-gran-fiesta-del-sol, note: "the first stage, where the Inca calls on the Sun"}
+    - {value: plaza-de-armas, source: https://elperuano.pe/noticia/298765-inti-raymi-2026-miles-de-visitantes-llegaron-a-cusco-para-participar-en-la-gran-fiesta-del-sol, note: "the second stage"}
+    - {value: sacsayhuaman, source: https://elperuano.pe/noticia/298765-inti-raymi-2026-miles-de-visitantes-llegaron-a-cusco-para-participar-en-la-gran-fiesta-del-sol, note: "the last stage and the main act, on the esplanade"}
+  season: {value: "held:06-24/06-24", source: https://elperuano.pe/noticia/298765-inti-raymi-2026-miles-de-visitantes-llegaron-a-cusco-para-participar-en-la-gran-fiesta-del-sol, note: "every 24 June; the Inca feast was at the winter solstice, 21 June"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Inti_Raymi
+  picture: "Inti Raymi.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Inti_Raymi
+  - https://es.wikipedia.org/wiki/Inti_Raymi
+  - https://elperuano.pe/noticia/298765-inti-raymi-2026-miles-de-visitantes-llegaron-a-cusco-para-participar-en-la-gran-fiesta-del-sol
+  - https://elperuano.pe/noticia/298582-tv-peru-transmitira-desde-temprano-el-inti-raymi-y-reforzara-cobertura-de-principal-fiesta-cultural-del-cusco
+  - https://www.gob.pe/institucion/mincetur/noticias/1369092-presentan-fiestas-del-cusco-e-inti-raymi-2026-que-impulsara-turismo-nacional-e-internacional
+unmodelled:
+  - fact: "The Inti Raymi of today has been staged every year since 1944"
+    missing: "the year a feast was revived as a yearly staging; a season gives its day and an occurrence one edition, and neither says since when"
+  - fact: "The Inca feast is said to have been instituted by Pachacútec, in 1412 or in the 1430s, and was banned in 1572"
+    missing: "a feast's first life, begun by tradition and ended by a ban, apart from the revival that is kept now"
+notes: |
+  The feast of the Sun, played by hundreds of actors and dancers over three places in one day: the Coricancha, the Plaza de
+  Armas and the esplanade of Sacsayhuamán, in that order. It is a reconstruction: Humberto Vidal Unda had the
+  idea, and Faustino Espinoza Navarro wrote the Quechua script after Garcilaso de la Vega and played the Inca for many
+  years. The 24th was chosen because it was then the Day of the Indian and is St John's day, a holiday.
+  The Inca feast was held on the main square, today's Plaza de Armas. The English page says Pachacútec
+  began it in 1412, the Spanish in the 1430s, marked there as needing a source.
+  Peru made it cultural heritage of the nation in 2001.
+  No occurrence is written: the day does not move. The 2026 edition was held on 24 June.

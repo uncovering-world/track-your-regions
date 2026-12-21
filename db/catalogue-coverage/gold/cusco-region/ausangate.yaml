@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ausangate
+ids: {wikidata: Q777794}
+statements:
+  name: Ausangate
+  alias: [Auzangate, Ausanqati, Nevado Ausangate, Apu Ausangate]
+  shape: area
+  location: {lat: -13.78861, lon: -71.23111}
+  placed_in:
+    - {value: Peru > Cusco Region > Quispicanchi, source: https://en.wikipedia.org/wiki/Ausangate, note: "the district of Ocongate"}
+    - {value: Peru > Cusco Region > Canchis, source: https://en.wikipedia.org/wiki/Ausangate, note: "the district of Pitumarca"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2216", note: "all year; a fee of S/10 is taken at Tinke"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Ausangate
+  picture: "Ausangate.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ausangate
+  - https://es.wikipedia.org/wiki/Ausangate
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2216
+  - https://en.wikivoyage.org/wiki/Ausangate_circuit
+unmodelled:
+  - fact: "Ausangate lies in the regional conservation area of its name, by Supreme Decree 012-2019-MINAM"
+    missing: "a state's protected area declared over a mountain, which is neither a kind of the mountain nor a heritage listing"
+notes: |
+  The highest mountain of the Cusco region and the fifth of Peru, in the Cordillera de Vilcanota, a sacred mountain (apu)
+  of Andean tradition; llama and alpaca herders live in the country round it. Its height is 6,384 m in the English page,
+  6,385 m in the Spanish page's introduction and in the Ministry's record, 6,372 m in one of Wikidata's two values.
+  Wikidata's point is the summit, and both pages give the same.
+  The survey's alias "Ausangate circuit" is no name of the mountain: it is the trek round it, some 70 km, four to five
+  days from Tinqui over passes of up to 5,100 m, with an item of its own (Q136108901), so it is not copied.
+  The Qoyllur Rit'i pilgrimage is held on another mountain, some 20 km to the north by the English page.

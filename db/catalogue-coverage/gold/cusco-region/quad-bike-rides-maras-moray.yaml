@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quad-bike-rides-maras-moray
+statements:
+  name: Quad-bike rides to Maras and Moray
+  alias: [ATV tour to Maras and Moray]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Urubamba, source: judgement, note: "Cruzpata, Moray and the salt pans of Maras are in the province of Urubamba"}
+  access: {value: open, source: https://www.cuscoperu.com/en/tours/sacred-valley/atvs-tours-sacred-valley/, note: "sold as a tour, with a practice ride first"}
+  picture: {rule: "A photograph of quad bikes on the plains between Cruzpata and Moray", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.cuscoperu.com/en/tours/sacred-valley/atvs-tours-sacred-valley/
+notes: |
+  A half day out of Cusco, from 07:00 to about 14:00: by van to the base at Cruzpata, a practice, 40 minutes on a
+  quad bike to the terraces of Moray and back, and on to the salt pans of Maras by van, since for safety that road is not
+  ridden (cuscoperu.com, June 2026). The tour's price gives a view of both sites, and going in takes a
+  ticket of its own, so nothing is held_at them.

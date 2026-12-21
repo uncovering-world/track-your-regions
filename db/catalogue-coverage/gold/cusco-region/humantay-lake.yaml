@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: humantay-lake
+ids: {wikidata: Q113207967}
+statements:
+  name: Humantay Lake
+  alias: [Laguna Humantay]
+  shape: area
+  location: {lat: -13.379, lon: -72.585}
+  placed_in: {value: Peru > Cusco Region > Anta, source: https://es.wikipedia.org/wiki/Laguna_Humantay, note: "Soraypampa, in the district of Mollepata"}
+  part_of: {value: salkantay-trek, role: member, source: https://en.wikivoyage.org/wiki/Salkantay_trail, note: "a detour of 4 km and 300 m up from Soraypampa, where many groups spend the trek's first day"}
+  closure:
+    - {from: "2026-02-06", until: "2026-03-06", source: https://andina.pe/agencia/noticia-cusco-habilitan-camino-alterno-para-acceder-a-laguna-humantay-y-al-nevado-salkantay-1065807.aspx, note: "a geological fault on the road in; it reopened by another way"}
+    - {from: "2026-12-07", until: "2026-12-22", source: https://andina.pe/agencia/noticia-cusco-reabriran-ruta-a-laguna-humantay-al-nevado-salkantay-y-al-camino-a-machu-picchu-1104531.aspx, note: "suspended for the rains; the page, of 21 December 2026, announces the reopening for Tuesday 22 December, with safety measures"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=10308", note: "all year, with a ticket: S/10 for foreigners, S/5 for nationals"}
+  wikipedia_url: https://es.wikipedia.org/wiki/Laguna_Humantay
+  picture: "Laguna Humantay view.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://es.wikipedia.org/wiki/Laguna_Humantay
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=10308
+  - https://en.wikivoyage.org/wiki/Salkantay_trail
+  - https://andina.pe/agencia/noticia-cusco-habilitan-camino-alterno-para-acceder-a-laguna-humantay-y-al-nevado-salkantay-1065807.aspx
+  - https://andina.pe/agencia/noticia-instan-a-implementar-sistema-alerta-temprana-nevado-y-laguna-humantay-1086140.aspx
+  - https://andina.pe/agencia/noticia-cusco-confirma-suspension-del-ingreso-turistas-a-laguna-humantay-y-nevado-salkantay-1102934.aspx
+  - https://andina.pe/agencia/noticia-cusco-reabriran-ruta-a-laguna-humantay-al-nevado-salkantay-y-al-camino-a-machu-picchu-1104531.aspx
+notes: |
+  A turquoise glacial lake at the foot of the snow peak Humantay, near Salkantay, at 4,200 m: 618 by 164 m, 58,273 m². It is
+  walked up to from Soraypampa. Up to 1,500 people come on some weekend days (Andina, August 2026).
+  In 2026 a mass of snow came down from the peak in front of visitors, and the region's risk office asked for an early
+  warning system; it said that this did not mean the lake should not be visited.
+  Wikidata's altitude is 4,250 m; the article's and the Ministry's text are followed. No English page.

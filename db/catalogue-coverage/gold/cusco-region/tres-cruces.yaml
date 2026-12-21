@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tres-cruces
+statements:
+  name: Tres Cruces
+  alias: [Tres Cruces de Oro, Mirador de Tres Cruces]
+  shape: point
+  placed_in: {value: Peru > Cusco Region > Paucartambo, source: https://www.ytuqueplanes.com/destinos/cusco/provincia-de-paucartambo/mirador-de-tres-cruces}
+  within: {value: manu-national-park, source: https://andina.pe/agencia/noticia-aprueban-reglamento-uso-turistico-del-parque-nacional-manu-600909.aspx, note: "a sector of the park's Andean zone"}
+  season_rule: {value: "The sunrise effect is seen at the dawns of June and, less often, of July", source: https://www.ytuqueplanes.com/destinos/cusco/provincia-de-paucartambo/mirador-de-tres-cruces}
+  access: {value: open, source: https://andina.pe/agencia/noticia-aprueban-reglamento-uso-turistico-del-parque-nacional-manu-600909.aspx, note: "with or without a guide, after registering at the ranger post, with the park's entry ticket"}
+  picture: {rule: "A photograph of the sunrise seen from Tres Cruces", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  viewpoints: {}
+sources:
+  - https://www.ytuqueplanes.com/destinos/cusco/provincia-de-paucartambo/mirador-de-tres-cruces
+  - https://andina.pe/ingles/noticia-seven-mustsee-attractions-for-tourists-visiting-paucartambo-cusco-566241.aspx
+  - https://andina.pe/agencia/noticia-aprueban-reglamento-uso-turistico-del-parque-nacional-manu-600909.aspx
+  - https://elcomercio.pe/vamos/peru/ver-atardeceres-amaneceres-bellos-peru-398479-noticia/
+  - https://es.wikipedia.org/wiki/Fiesta_de_la_Virgen_del_Carmen_de_Paucartambo
+notes: |
+  A natural balcony at the edge of the Manu, at Akhanaku, about 3,739 m up, where the sun rises over the Amazon side.
+  In June the light bends in the wet air (the "Rayo Blanco"), and three suns, or a very small one, can be seen.
+  Those who keep the feast of the Virgen del Carmen in Paucartambo in July come up for the dawn.
+  It is 35 km from Paucartambo by Andina and 45 km by El Comercio. No page read gives its coordinates, so no location is
+  written. No Wikidata item; the park's rules, of 2016, are the only page read on entry.

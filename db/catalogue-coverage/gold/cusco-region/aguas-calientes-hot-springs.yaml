@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aguas-calientes-hot-springs
+statements:
+  name: Aguas Calientes hot springs
+  alias: [Baños Termales de Aguas Calientes, Aguas Termales de Machu Picchu, Thermal Baths of Aguas Calientes]
+  shape: point
+  location: {value: {lat: -13.15065, lon: -72.52091}, source: https://en.wikivoyage.org/wiki/Aguas_Calientes}
+  placed_in: {value: Peru > Cusco Region > Urubamba, source: https://andina.pe/agencia/noticia-para-recargar-energias-las-otras-maravillas-machu-picchu-pueblo-858890.aspx}
+  within: {value: aguas-calientes, source: https://andina.pe/agencia/noticia-para-recargar-energias-las-otras-maravillas-machu-picchu-pueblo-858890.aspx, note: "in the highest part of the town"}
+  stood: true
+  use: {value: thermal baths, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2684"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2684", note: "daily from 05:00 to 20:00 or 20:30, for 1 hour 30 minutes at most; S/20 for foreigners, S/10 for nationals"}
+  picture: "Horké prameny nad Aguas Calientes - Hot springs - panoramio.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2684
+  - https://en.wikivoyage.org/wiki/Aguas_Calientes
+  - https://es.wikipedia.org/wiki/Aguas_Calientes_(Perú)
+  - https://andina.pe/agencia/noticia-para-recargar-energias-las-otras-maravillas-machu-picchu-pueblo-858890.aspx
+unmodelled:
+  - fact: "By the tradition of the townspeople the hot springs of Aguas Calientes were used in Inca times"
+    missing: "a use known only by oral tradition: a use is stated as a fact, with no mark that it is told"
+notes: |
+  The springs that gave the town its name, up the hill about 800 m from it by the Spanish article: six pools, one cold and the others from 28 to
+  37 °C, run by the municipality at 2,164 m. Wikivoyage finds them much like a public pool, and often crowded.
+  They are open, by the Ministry's record. No page read tells of a flood that destroyed them or of a rebuilding, so nothing is split.
+  Wikidata's item "Baños Termales de Aguas Calientes" (Q139589767) is another place, in Huancavelica, and is not
+  written.

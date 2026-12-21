@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mandor-gardens
+statements:
+  name: Gardens of Mandor
+  alias: [Jardines de Mandor, Mandor Gardens, Mandor Falls, Cataratas de Mandor]
+  shape: area
+  location: {value: {lat: -13.14871, lon: -72.53999}, source: https://en.wikivoyage.org/wiki/Aguas_Calientes}
+  placed_in: {value: Peru > Cusco Region > Urubamba, source: https://andina.pe/agencia/noticia-para-recargar-energias-las-otras-maravillas-machu-picchu-pueblo-858890.aspx, note: "in the district of Machu Picchu"}
+  construction: {from: "1998", source: https://imachupicchu.com/machupicchu-mandor-gardens-waterfall/, note: "the project of the gardens began in 1998, on the initiative of Nelly Alagón, and was made with volunteers"}
+  stood: {from: "1998", source: https://imachupicchu.com/machupicchu-mandor-gardens-waterfall/}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Aguas_Calientes, note: "private land with an entrance fee: S/10 for foreigners by Wikivoyage, S/5-10 by imachupicchu.com, S/20 by airial.travel in 2026"}
+  address: "Railway km 114.5, between Aguas Calientes and Hidroeléctrica"
+  picture: "Los Jardines de Mandor, Aguas Calientes, Peru (36168179413).jpg"
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://www.perurail.com/news-releases/operations-machupicchu-hidroelectrica-section-update-1115-december-10-2026/"
+  - https://en.wikivoyage.org/wiki/Aguas_Calientes
+  - https://andina.pe/agencia/noticia-para-recargar-energias-las-otras-maravillas-machu-picchu-pueblo-858890.aspx
+  - https://imachupicchu.com/machupicchu-mandor-gardens-waterfall/
+  - https://airial.travel/attractions/peru/aguas-calientes/mandor-gardens-waterfall-0xN56GLU
+notes: |
+  A private garden of orchids and forest plants with a path to a waterfall of 30 m, at 2,040 m. One walks there from Aguas Calientes along
+  the railway towards Hidroeléctrica: 30 to 40 minutes by airial.travel; imachupicchu.com prints 2 km and two hours,
+  which goes to the falls.
+  The garden's own address, www.jardinesdemandor.com, which Wikivoyage links, now holds a gambling page, so it is not written as
+  the website. airial.travel's point is some 70 m from Wikivoyage's. No Wikidata item.
+  Trains on the rails beyond the town are suspended since a rockslide at km 111.8 on 8 December 2026 (PeruRail), on the way one
+  walks here; no page read says whether the walk is open. A second path climbs to a viewpoint of Machu Picchu (airial.travel).

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chiriuchu
+ids: {wikidata: Q138132161}
+statements:
+  name: Chiriuchu
+  alias: [Chiri uchu]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Cusco, source: https://es.wikipedia.org/wiki/Gastronomía_del_Cusco, note: "a dish typical of the city; Andina calls it the flagship dish of the region"}
+  season: {value: "held:06/06~", source: https://es.wikipedia.org/wiki/Gastronomía_del_Cusco, note: "eaten in June, at Corpus Christi, which can fall in late May, and at Inti Raymi"}
+  season_rule: {value: "A dish of the June feasts, above all Corpus Christi, and also Inti Raymi; the picanterías do not serve it the rest of the year", source: https://es.wikipedia.org/wiki/Gastronomía_del_Cusco}
+  wikipedia_url: https://es.wikipedia.org/wiki/Gastronomía_del_Cusco
+  picture: "Chiriuchu.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Gastronomía_del_Cusco
+  - https://andina.pe/agencia/noticia-conozca-los-secretos-del-chiriuchu-patrimonio-gastronomico-cusco-562304.aspx
+  - https://andina.pe/agencia/noticia-corpus-christi-cusco-por-es-maxima-expresion-del-sincretismo-catolico-andino-1078003.aspx
+  - https://peru.info/es-pe/gastronomia/blogperu/2/13/dejate-enamorar-por-la-gastronomia-cusquena
+unmodelled:
+  - fact: "Chiriuchu is said to come from Inca times"
+    missing: "an age of a dish, held as said by its cooks and by PromPerú; a dish has no period, and nothing marks a claim as unproven"
+notes: |
+  "Cold chilli" in Quechua: a cold plate of roast cuy, boiled hen, dried meat, sausage, cheese, a maize fritter, toasted
+  maize, fish roe, water weed and hot pepper, eaten a little of each in one mouthful. Andean and Spanish foods meet in it.
+  At Corpus Christi a chiriuchu fair is held on the Plaza San Francisco, on 3, 4 and 11 June in 2026.
+  The article linked is on the food of Cusco and has a section on the dish. No English page.

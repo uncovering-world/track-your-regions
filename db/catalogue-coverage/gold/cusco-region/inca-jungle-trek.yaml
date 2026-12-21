@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: inca-jungle-trek
+statements:
+  name: Inca Jungle trek
+  alias: [Jungle Trek, Inka Jungle Trek]
+  shape: line
+  placed_in:
+    - {value: Peru > Cusco Region > La Convención, source: judgement, note: "from the pass of Abra Málaga, on the border of the two provinces, down to Santa María and Santa Teresa"}
+    - {value: Peru > Cusco Region > Urubamba, source: judgement, note: "the last stretch, from Hidroeléctrica along the railway to Aguas Calientes, for Machu Picchu"}
+  access: {value: open, source: https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/, note: "no limited permit is needed; it is sold as a tour package"}
+  picture: {rule: "A photograph of the trek: the bicycle descent, the old Inca path above Santa Teresa or the walk along the rails", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.perurail.com/news-releases/operations-machupicchu-hidroelectrica-section-update-1115-december-10-2026/"
+  - https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/
+  - https://www.theonlyperuguide.com/inca-jungle-trek/
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://andina.pe/agencia/noticia-evaluan-cierre-ruta-amazonica-acceso-a-machu-picchu-y-a-laguna-humantay-1059179.aspx
+notes: |
+  An agency tour to Machu Picchu by the back way, usually of four days and three nights (three on Wikivoyage's Machu Picchu page, four or two on its Cuzco page): by
+  bicycle down from Abra Málaga (4,316 m) to Santa María (1,430 m), on foot along old Inca trails to Santa Teresa with a
+  soak at Cocalmayo, then by Hidroeléctrica and about three hours along the railway to Aguas Calientes. Rafting and a
+  zipline are extras. The best months are April to October; in the rains the bicycle descent is slippery
+  (Terandes) and the road is prone to slides (Andina, January 2026).
+  Abra Málaga and Cocalmayo state their membership from their side. The survey's alias "Selva inca" is on no page
+  read. The line is not drawn. No Wikidata item.
+  Trains beyond Machu Picchu Pueblo to Hidroeléctrica are suspended since a rockslide of 8 December 2026 (PeruRail); no page
+  read says whether the walk along the rails is open.

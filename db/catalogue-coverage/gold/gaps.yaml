@@ -1415,3 +1415,127 @@
   subject: cusco-region/centro-qosqo-de-arte-nativo
   class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Inca road to Machu Picchu is given to Pachacútec, who reigned about 1438-1471"
+  subject: cusco-region/inca-trail
+  class: bounded-date
+  missing: "a road's building known only by the reign it is given to; a construction needs its own start and end"
+- fact: "Weaving is shown to visitors in the textile centres of Chinchero and in the villages of the Patacancha valley"
+  subject: cusco-region/weaving-chinchero-awamaki
+  class: one-of-many-places
+  missing: "the many workshops and villages where a craft can be watched: held_at would have to name them all, and only a centre in Cusco has a file"
+- fact: "Pisco sour is a cocktail of Lima, Peru's national drink, that a visitor to Cusco finds on its menus"
+  subject: cusco-region/pisco-sour
+  class: belongs-elsewhere
+  missing: "a national drink that a city's visitors look for: it is Peru's, was born in another city, and nothing states that Cusco serves it"
+- fact: "The pisco sour was created in Lima by Victor Vaughen Morris, whose bar opened in 1916; it is first named in print in September 1920"
+  subject: cusco-region/pisco-sour
+  class: first-date
+  missing: "when a drink was first made and first named: a drink is no building, and has no period"
+- fact: "From January to April every PeruRail service to Machu Picchu from Cusco starts by bus, and the train is boarded at Ollantaytambo or Pachar"
+  subject: cusco-region/train-to-machu-picchu
+  class: part-state
+  missing: "a stretch of a line that has no train for four months of each year while the rest runs; a season opens or closes the whole"
+- fact: "The Inti Raymi of today has been staged every year since 1944"
+  subject: cusco-region/inti-raymi
+  class: first-date
+  missing: "the year a feast was revived as a yearly staging; a season gives its day and an occurrence one edition, and neither says since when"
+- fact: "The Inca feast is said to have been instituted by Pachacútec, in 1412 or in the 1430s, and was banned in 1572"
+  subject: cusco-region/inti-raymi
+  class: uncertain
+  missing: "a feast's first life, begun by tradition and ended by a ban, apart from the revival that is kept now"
+- fact: "By the Church's account the pilgrimage of Qoyllur Rit'i goes back to a miracle on Sinakara in the 1780s, on older Andean rites"
+  subject: cusco-region/qoyllur-rit-i
+  class: uncertain
+  missing: "when a pilgrimage began, known only by a tradition; no field holds a feast's start, nor marks it as told and not proven"
+- fact: "Cuy is eaten all over the Andes, from Colombia to Bolivia, and a visitor to Cusco expects it as the food of the region's feasts"
+  subject: cusco-region/cuy
+  class: belongs-elsewhere
+  missing: "a food of four countries that is a holiday food of one region: placed_in names the countries, and nothing says how much a Cusco traveller looks for it"
+- fact: "Coca tea is a drink of the whole Andes, and hotels in Cusco offer it to arriving guests against altitude sickness"
+  subject: cusco-region/coca-tea
+  class: belongs-elsewhere
+  missing: "a drink of six countries that greets the visitor to one city; no field ties it to Cusco without making it Cusco's"
+- fact: "Rafting trips from Cusco run on several stretches of the Vilcanota and on the Apurímac"
+  subject: cusco-region/rafting
+  class: one-of-many-places
+  missing: "the stretches of river an activity is offered on: they are no places of the gold, and the two provinces placed do not tell a gentle stretch from a hard one"
+- fact: "The feast of the Virgen del Carmen in Paucartambo goes back to the 17th century, when the Spanish Crown sent the image to the town"
+  subject: cusco-region/virgen-del-carmen-paucartambo
+  class: first-date
+  missing: "the century a town's feast began in; it is no building, and no field holds a start of a feast"
+- fact: "Pisac keeps the feast of the Virgen del Carmen too, in July"
+  subject: cusco-region/virgen-del-carmen-paucartambo
+  class: one-of-many-places
+  missing: "a second town that keeps the same feast, with its own procession; this file holds Paucartambo's, and a traveller has to choose between the two"
+- fact: "The procession of the Señor de los Temblores was instituted on 31 March 1650 and moved to Holy Monday in 1741"
+  subject: cusco-region/semana-santa
+  class: first-date
+  missing: "when a yearly procession was first held and when its day was changed; a season holds one rule with no years of its own"
+- fact: "Holy Week is kept all over the Catholic world, and Cusco keeps it with a procession of its own"
+  subject: cusco-region/semana-santa
+  class: one-of-many-places
+  missing: "a feast kept everywhere and celebrated in one place in its own way: the statements here are of Cusco's, and nothing says that it is one of many"
+- fact: "Pachamanca is a dish of Peru's central Andes that travellers in Cusco are told to try"
+  subject: cusco-region/pachamanca
+  class: belongs-elsewhere
+  missing: "a dish of other regions that a city's visitors expect to eat there: placed in Peru it is not listed in Cusco, and placing it in Cusco alone would claim it from the central Andes, though Cusco has a version of its own"
+- fact: "The bicycle tours from Cusco go over the plains of Chinchero to Maras or down from Abra Málaga to Santa María"
+  subject: cusco-region/mountain-biking
+  class: one-of-many-places
+  missing: "the rides an activity consists of: two routes among an open number, which held_at cannot name since they are no venues"
+- fact: "Alpaca meat is a food of all the high Andes that a visitor to Cusco finds on its menus"
+  subject: cusco-region/alpaca
+  class: belongs-elsewhere
+  missing: "a meat of a whole mountain range that a city's restaurants serve: it is Peru's here, and Cusco's part in it, the menus a traveller meets, is not stated"
+- fact: "Chiriuchu is said to come from Inca times"
+  subject: cusco-region/chiriuchu
+  class: uncertain
+  missing: "an age of a dish, held as said by its cooks and by PromPerú; a dish has no period, and nothing marks a claim as unproven"
+- fact: "Corpus Christi has been kept in Cusco for more than 400 years, since the saints took the place of the mummies of the Inca rulers in procession"
+  subject: cusco-region/corpus-christi
+  class: first-date
+  missing: "since when a feast has been kept, known only as a least number of years"
+- fact: "Chicha de jora is drunk from Bolivia to Costa Rica, and in Cusco it is the drink of the picanterías"
+  subject: cusco-region/chicha-de-jora
+  class: belongs-elsewhere
+  missing: "a drink of five countries with a home in one city's taverns: the countries are placed, and the picanterías of Cusco, where a traveller drinks it, are not"
+- fact: "Choclo con queso is a street food of Peru that Cusco, where the big white maize grows, is thought one of the best places for"
+  subject: cusco-region/choclo-con-queso
+  class: belongs-elsewhere
+  missing: "the place a street food is best eaten at, apart from the country it belongs to; placing it in Cusco would claim it as Cusco's own"
+- fact: "The giant white maize of the Sacred Valley has had a denomination of origin since 2005, for eleven districts of Calca and Urubamba"
+  subject: cusco-region/choclo-con-queso
+  class: designation
+  missing: "a denomination of origin of a crop, its year and the districts it covers"
+- fact: "Ayahuasca is a brew of the peoples of the Amazon, and its ceremonies are now offered to tourists in Pisac and Cusco"
+  subject: cusco-region/ayahuasca-and-san-pedro-ceremonies
+  class: belongs-elsewhere
+  missing: "the custom's own country, which is the forest and not the Andes: placing it where it is sold to visitors would claim it as Cusco's"
+- fact: "Ceremonies with ayahuasca or San Pedro are offered by many people and retreats in and round Pisac"
+  subject: cusco-region/ayahuasca-and-san-pedro-ceremonies
+  class: one-of-many-places
+  missing: "an open set of retreats and providers, none of which has a file; held_at would have to state them whole"
+- fact: "Ausangate lies in the regional conservation area of its name, by Supreme Decree 012-2019-MINAM"
+  subject: cusco-region/ausangate
+  class: designation
+  missing: "a state's protected area declared over a mountain, which is neither a kind of the mountain nor a heritage listing"
+- fact: "The Manu was a national forest from 1963, a national reserve from 1968 and a national park from 29 May 1973, enlarged on 14 July 2002"
+  subject: cusco-region/manu-national-park
+  class: founding
+  missing: "when a protected area was set up and enlarged: the land has no construction, and neither date is a listing by UNESCO"
+- fact: "UNESCO recognised the Manu as a Biosphere Reserve in 1977"
+  subject: cusco-region/manu-national-park
+  class: designation
+  missing: "a biosphere reserve and its year: UNESCO's other programme, apart from the World Heritage list the kind holds"
+- fact: "Floods and slides struck the Cocalmayo baths in 1998, 2010 and on 23 February 2020, and that of 1998 almost completely destroyed them"
+  subject: cusco-region/cocalmayo-hot-springs
+  class: bounded-date
+  missing: "a destruction whose rebuilding no page dates: stood needs the day the baths stood again, and without it a split would leave them gone"
+- fact: "By the tradition of the townspeople the hot springs of Aguas Calientes were used in Inca times"
+  subject: cusco-region/aguas-calientes-hot-springs
+  class: uncertain
+  missing: "a use known only by oral tradition: a use is stated as a fact, with no mark that it is told"
+- fact: "The trains between Machu Picchu Pueblo and Hidroeléctrica are suspended since the rockslide of 8 December 2026, while the rest of the line runs"
+  subject: cusco-region/train-to-machu-picchu
+  class: part-state
+  missing: "a closure of one stretch of a line: closure shuts the whole, and trains run from Cusco to Machu Picchu Pueblo"

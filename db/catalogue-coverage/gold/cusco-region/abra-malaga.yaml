@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abra-malaga
+ids: {wikidata: Q49127279}
+statements:
+  name: Abra Málaga
+  alias: [Málaga Pass]
+  shape: point
+  location: {lat: -13.13836, lon: -72.30183}
+  placed_in:
+    - {value: Peru > Cusco Region > La Convención, source: https://es.wikipedia.org/wiki/Abra_Málaga, note: "the pass is on the border of the two provinces"}
+    - {value: Peru > Cusco Region > Urubamba, source: https://es.wikipedia.org/wiki/Abra_Málaga}
+  part_of: {value: inca-jungle-trek, role: member, ordinal: 1, source: https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/, note: "the trek's bicycle descent to Santa María starts at the pass"}
+  access: open
+  wikipedia_url: https://es.wikipedia.org/wiki/Abra_Málaga
+  picture: "Abra Malaga - Veronica in background (5055240029).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.theonlyperuguide.com/inca-jungle-trek/"
+  - https://es.wikipedia.org/wiki/Abra_Málaga
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/
+notes: |
+  The highest point, 4,316 m, of the road from Cusco to Quillabamba, by the snow peak Verónica, known for its views and
+  for watching birds. Fog, hail and sleet are usual. Bicycle tours start their long descent to Santa María here.
+  The survey's second item, Q117260201, is another thing: the private conservation area Abra Málaga Thastayoc - Royal
+  Cinclodes, 70.6 ha about 1 km south of the pass, in the district of Ollantaytambo.
+  The descent is 75 km long in Wikivoyage, 60 in Terandes and 50 in theonlyperuguide.com.

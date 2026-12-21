@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chicha-de-jora
+ids: {wikidata: Q2963354}
+statements:
+  name: Chicha de jora
+  alias: [Chicha, Aqha, Corn beer]
+  shape: none
+  placed_in:
+    - {value: Peru, source: https://es.wikipedia.org/wiki/Chicha_de_jora}
+    - {value: Bolivia, source: https://es.wikipedia.org/wiki/Chicha_de_jora}
+    - {value: Ecuador, source: https://es.wikipedia.org/wiki/Chicha_de_jora}
+    - {value: Colombia, source: https://en.wikipedia.org/wiki/Chicha_de_jora, note: "still made in a few towns and villages"}
+    - {value: Costa Rica, source: https://en.wikipedia.org/wiki/Chicha_de_jora, note: "still made in a few towns and villages"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Chicha_de_jora
+  picture: "Chicha de jora en vaso.JPG"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Chicha_de_jora
+  - https://es.wikipedia.org/wiki/Chicha_de_jora
+  - https://es.wikipedia.org/wiki/Gastronomía_del_Cusco
+  - https://en.wikivoyage.org/wiki/Ollantaytambo
+unmodelled:
+  - fact: "Chicha de jora is drunk from Bolivia to Costa Rica, and in Cusco it is the drink of the picanterías"
+    missing: "a drink of five countries with a home in one city's taverns: the countries are placed, and the picanterías of Cusco, where a traveller drinks it, are not"
+notes: |
+  A cloudy, sourish beer of sprouted maize, 1 to 3% strong, drunk from half-litre glasses. In the Cusco area the first
+  drops are poured on the ground for Pachamama. Houses that sell it hang out a flag, often red, or plastic bags, red ones at
+  Ollantaytambo. The Incas drank it at their feasts, and the Inca toasted the Sun with it at Inti Raymi.
+  Chicha morada is another drink, of purple maize and without alcohol.

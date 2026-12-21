@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mountain-biking
+statements:
+  name: Mountain biking
+  alias: [Downhill mountain biking]
+  shape: none
+  placed_in:
+    - {value: Peru > Cusco Region > Urubamba, source: https://en.wikivoyage.org/wiki/Cuzco, note: "over the plains of Chinchero and down past Maras and its salt pans"}
+    - {value: Peru > Cusco Region > La Convención, source: https://en.wikivoyage.org/wiki/Cuzco, note: "the descent from Abra Málaga to Santa María, 75 km here, 60 in Terandes and 50 in theonlyperuguide.com"}
+  access: open
+  picture: {rule: "A photograph of a cyclist on the road down from Abra Málaga or on the plains round Maras", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.theonlyperuguide.com/inca-jungle-trek/"
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://en.wikivoyage.org/wiki/Maras
+  - https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/
+unmodelled:
+  - fact: "The bicycle tours from Cusco go over the plains of Chinchero to Maras or down from Abra Málaga to Santa María"
+    missing: "the rides an activity consists of: two routes among an open number, which held_at cannot name since they are no venues"
+notes: |
+  Downhill rides sold in Cusco. The two best known are over the plains of Chinchero, past Inca ruins and down by the salt pans of
+  Maras, some with a visit to Moray, and the road from the pass of Abra Málaga (4,316 m) to Santa María, which is
+  also the first day of the Inca Jungle trek and can be slippery in the rains, November to March. Wikivoyage advises going with experts, as many
+  of the cheap bicycles are not up to it.

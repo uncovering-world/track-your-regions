@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palccoyo
+statements:
+  name: Palccoyo
+  alias: [Palcoyo, Palccoyo Rainbow Mountain, Cordillera Arcoíris de Palccoyo]
+  shape: area
+  placed_in: {value: Peru > Cusco Region > Canchis, source: https://www.peru.travel/attractions/palccoyo, note: "near Checacupe"}
+  access: {value: open, source: https://andina.pe/agencia/noticia-cusco-impulsara-turismo-a-montana-colores-pallay-punchu-durante-temporada-alta-1072271.aspx, note: "promoted for the high season of 2026, when some 70 people a day reached it and Pallay Punchu together; the entry was S/10 in 2022"}
+  wikipedia_url: https://es.wikipedia.org/wiki/Palccoyo
+  picture: "02-Cordillera Arcoíris de Palccoyo-nX-25.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://es.wikipedia.org/wiki/Palccoyo
+  - https://www.peru.travel/attractions/palccoyo
+  - https://andina.pe/agencia/noticia-cusco-impulsara-turismo-a-montana-colores-pallay-punchu-durante-temporada-alta-1072271.aspx
+  - https://andina.pe/agencia/noticia-conoce-las-montanas-palcoyo-y-pallay-poncho-los-hermosos-destinos-naturales-cusco-888883.aspx
+notes: |
+  Three hills banded in colours, with a view of Ausangate, about 100 km south of Cusco: the easier alternative to
+  Vinicunca, with a walk of about 45 minutes.
+  The altitude is 4,900 m in PromPerú's page, 4,700-4,900 m in Andina of April 2026 and 5,200 m in Andina of 2022.
+  The district is Checacupe in the Spanish article, Pitumarca in Andina of 2022 and Combapata in Andina of 2026; all
+  three are in Canchis.
+  Wikidata's Q137183653, which the survey had, and the Spanish article are of the farming community on whose land the
+  hills stand; the article tells of the hills too, so it is linked, and no item of the hills was found. The coordinates the article gives
+  (14°2'39.97"S, 71°18'58.11"W, 4,134 m) are the community's and are not written. No page read gives the
+  hills' own point.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: virgen-del-carmen-paucartambo
+ids: {wikidata: Q60643381}
+statements:
+  name: Virgen del Carmen (Paucartambo)
+  alias: [Fiesta de la Virgen del Carmen de Paucartambo, Mamacha Carmen]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Paucartambo, source: https://es.wikipedia.org/wiki/Fiesta_de_la_Virgen_del_Carmen_de_Paucartambo}
+  held_at: {value: paucartambo, source: https://es.wikipedia.org/wiki/Fiesta_de_la_Virgen_del_Carmen_de_Paucartambo, note: "in the streets and squares of the town, its church, its cemetery and the Carlos III bridge"}
+  season: {value: "held:07-15/07-18", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2563", note: "the central day is 16 July; the image is put back on its altar on the 19th"}
+  wikipedia_url: https://es.wikipedia.org/wiki/Fiesta_de_la_Virgen_del_Carmen_de_Paucartambo
+  picture: "Virgen del Carmen - Paucartambo Peru.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://es.wikipedia.org/wiki/Fiesta_de_la_Virgen_del_Carmen_de_Paucartambo
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2563
+  - https://andina.pe/agencia/noticia-cusco-paucartambo-inicia-actos-centrales-de-festividad-de-virgen-del-carmen-1083558.aspx
+  - https://en.wikivoyage.org/wiki/Pisac
+unmodelled:
+  - fact: "The feast of the Virgen del Carmen in Paucartambo goes back to the 17th century, when the Spanish Crown sent the image to the town"
+    missing: "the century a town's feast began in; it is no building, and no field holds a start of a feast"
+  - fact: "Pisac keeps the feast of the Virgen del Carmen too, in July"
+    missing: "a second town that keeps the same feast, with its own procession; this file holds Paucartambo's, and a traveller has to choose between the two"
+notes: |
+  Four days of masked dance in a small town: some eighteen to twenty companies, each with its part and its band. On the 15th the
+  candles are brought and fires lit at night; on the 16th at 15:00 the Virgin goes out in procession while
+  the saqras, the demons, play and hide on the roofs; on the 17th come the blessing on the Carlos III bridge and the
+  "guerrilla", a mock battle on the square. People go up to Tres Cruces for a sunrise in these days.
+  Peru made the feast cultural heritage of the nation in 2006.
+  The 2026 edition was 15 to 18 July; the days do not move, so no occurrence is written. The survey had no item;
+  Wikidata's Q60643381 is this feast. No English page.

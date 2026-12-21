@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lares-trek
+ids: {wikidata: Q6488939}
+statements:
+  name: Lares trek
+  alias: [Caminata Lares]
+  shape: line
+  placed_in:
+    - {value: Peru > Cusco Region > Calca, source: judgement, note: "it starts at Lares, reached by way of Calca, in the province of Calca"}
+    - {value: Peru > Cusco Region > Urubamba, source: judgement, note: "it ends by Patacancha and Huilloc at Ollantaytambo, in the province of Urubamba"}
+  length_km: {value: 33, source: https://en.wikipedia.org/wiki/Lares_trek, note: "the classic route, the shortest of several"}
+  access: {value: open, source: https://en.wikipedia.org/wiki/Lares_trek, note: "no permit is required"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Lares_trek
+  picture: "Peru - Lares Trek 055 - rural boys watching the herds (7586240170).jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Lares_trek
+  - https://es.wikipedia.org/wiki/Caminata_Lares
+notes: |
+  A high walk of two or three days through the weaving and farming villages of the Lares valley: from Lares, with its
+  hot springs, to Huacahuasi (3,750 m), over the Ipsaycocha Pass (4,450 m) and down by Patacancha (3,700 m) and
+  Huilloc to Ollantaytambo (2,792 m), where there are trains to Aguas Calientes. It is quieter than the Inca Trail.
+  Both pages contradict themselves twice. The highest pass is 4,400 m in the introduction and 4,450 m in the route.
+  And the start is "a bus or van trip of approximately five hours from the village of Lares", though the route begins
+  at Lares; the route's own account, by road from Cusco to Calca and three hours more to Lares, is the one that fits.
+  The line is not drawn.

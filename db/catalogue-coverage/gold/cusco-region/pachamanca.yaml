@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pachamanca
+ids: {wikidata: Q726835}
+statements:
+  name: Pachamanca
+  alias: [Huatia, Watya]
+  shape: none
+  placed_in: {value: Peru, source: https://en.wikipedia.org/wiki/Pachamanca, note: "made above all in the central Andes, in Huánuco, Pasco, the Mantaro valley and Ayacucho; the Spanish page has it in all the Andes and their cities"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Pachamanca
+  picture: "Pachamanca Peru.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pachamanca
+  - https://es.wikipedia.org/wiki/Pachamanca
+  - https://andina.pe/agencia/noticia-tasteatlas-highlights-andeanspanish-fusion-in-cuscos-cuisine-947791.aspx
+unmodelled:
+  - fact: "Pachamanca is a dish of Peru's central Andes that travellers in Cusco are told to try"
+    missing: "a dish of other regions that a city's visitors expect to eat there: placed in Peru it is not listed in Cusco, and placing it in Cusco alone would claim it from the central Andes, though Cusco has a version of its own"
+notes: |
+  Meat marinated in herbs, with potatoes, broad beans, sweet potatoes and maize, baked on hot stones in a pit covered with
+  earth: "earth pot" in Quechua. The English page says it is uncommon in the southern Andes, which are Cusco's, for lack
+  of firewood and of the right stones; Andina, after TasteAtlas (2023), names it among the tastes of Cusco. Its
+  national day is the first Sunday of February, since 2015, and it has been cultural heritage of the nation since 2003.
+  The Spanish page gives Cusco a version of its own, of pork and mutton with maize, huacatay and chincho. The English one
+  says that it is made with small differences in other Andean countries, Ecuador among them.

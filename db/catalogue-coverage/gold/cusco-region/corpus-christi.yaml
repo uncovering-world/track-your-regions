@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: corpus-christi
+ids: {wikidata: Q5760074}
+statements:
+  name: Corpus Christi
+  alias: [Corpus Christi in Cusco, Corpus Christi Cusqueño, Celebración del Corpus Christi en el Cusco]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Cusco, source: https://es.wikipedia.org/wiki/Celebración_del_Corpus_Christi_en_el_Cusco}
+  held_at:
+    - {value: cusco-cathedral, source: https://andina.pe/agencia/noticia-corpus-christi-cusco-por-es-maxima-expresion-del-sincretismo-catolico-andino-1078003.aspx, note: "the fifteen saints and Virgins stay in it for a week, to the octave; the mass is on its steps"}
+    - {value: plaza-de-armas, source: https://andina.pe/agencia/noticia-cusco-vive-corpus-christi-con-procesion-virgenes-santos-y-consumo-del-chiriuchu-1034258.aspx, note: "the procession goes round the square"}
+  season: {value: "held:05/07~", source: https://es.wikipedia.org/wiki/Celebración_del_Corpus_Christi_en_el_Cusco, note: "a moveable feast, usually in June, with its octave a week later"}
+  season_rule: {value: "The central day is a Thursday, sixty days after Easter Sunday; the saints come in the day before, and the octave is the Thursday after", source: https://andina.pe/agencia/noticia-corpus-christi-cusco-por-es-maxima-expresion-del-sincretismo-catolico-andino-1078003.aspx}
+  occurrence: {from: "2026-06-03", until: "2026-06-11", source: https://andina.pe/agencia/noticia-corpus-christi-cusco-por-es-maxima-expresion-del-sincretismo-catolico-andino-1078003.aspx, note: "the entry of the saints on 3 June, the central day on 4 June, the octave on 11 June"}
+  wikipedia_url: https://es.wikipedia.org/wiki/Celebración_del_Corpus_Christi_en_el_Cusco
+  picture: "7 SANTIAGO.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://es.wikipedia.org/wiki/Celebración_del_Corpus_Christi_en_el_Cusco
+  - https://andina.pe/agencia/noticia-corpus-christi-cusco-por-es-maxima-expresion-del-sincretismo-catolico-andino-1078003.aspx
+  - https://andina.pe/agencia/noticia-cusco-inicia-celebracion-del-corpus-christi-con-tradicional-entrada-imagenes-1078006.aspx
+  - https://andina.pe/agencia/noticia-cusco-vive-corpus-christi-con-procesion-virgenes-santos-y-consumo-del-chiriuchu-1034258.aspx
+unmodelled:
+  - fact: "Corpus Christi has been kept in Cusco for more than 400 years, since the saints took the place of the mummies of the Inca rulers in procession"
+    missing: "since when a feast has been kept, known only as a least number of years"
+notes: |
+  Fifteen saints and Virgins are carried from their parishes, some from towns outside the city, to the cathedral, and on the
+  Thursday go round the Plaza de Armas behind the silver carriage of the Host, with bands and dancers. The
+  parishes vie with each other. The dish of the feast is chiriuchu, sold at a fair on the Plaza San Francisco, on 3, 4
+  and 11 June in 2026.
+  Peru made the feast cultural heritage of the nation on 6 August 2004.
+  The occurrence runs from the entry of the saints to the octave. The Catholic feast is kept in many countries; the item
+  and the file are of Cusco's. No English page of its own.
