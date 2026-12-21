@@ -85,9 +85,9 @@ export const INPUTS = [
   },
   {
     id: 'database',
-    // All of db/ but the coverage lists and the gold standard, which are data
-    // with classes of their own below. Anything else that lands beside them stays here.
-    paths: [/^db\/(?!catalogue-coverage\/.*\.jsonl$|catalogue-coverage\/gold\/)/],
+    // All of db/ but the coverage lists, the gold standard and its quality sheets, which are
+    // data with classes of their own below. Anything else that lands beside them stays here.
+    paths: [/^db\/(?!catalogue-coverage\/.*\.jsonl$|catalogue-coverage\/(?:gold|quality)\/)/],
     note:
       'The schema, the migrations and the loaders: what a database is built'
       + ' from. The backend unit lane reads db/ through repoFile() — the schema'
@@ -164,13 +164,14 @@ export const INPUTS = [
   },
   {
     id: 'gold',
-    paths: ['db/catalogue-coverage/gold/'],
+    paths: ['db/catalogue-coverage/gold/', 'db/catalogue-coverage/quality/'],
     note:
       'The reference cities\' gold standard (#3175): one YAML file per place or work in the target model\'s'
       + ' shape, the registry and the JSON Schema generated beside them. Its own gate, gold:check, holds each'
       + ' file to the schema and the files to each other; the backend unit lane\'s comparison spec reads Rome\'s'
-      + ' gold whole. The coverage reader and the load never read the folder, and Semgrep leaves YAML and JSON out'
-      + ' (.semgrepignore), so gitleaks alone reads it for a secret.',
+      + ' gold whole. Beside it, the quality sheets (#3286): one reviewed sample of a city\'s lists each, which'
+      + ' the backend unit lane\'s sheet spec parses whole. The coverage reader and the load never read either'
+      + ' folder, and Semgrep leaves YAML and JSON out (.semgrepignore), so gitleaks alone reads them for a secret.',
   },
   {
     id: 'schema',

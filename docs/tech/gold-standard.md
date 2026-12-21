@@ -345,7 +345,9 @@ from `--sha`, which takes the commit's whole 40 digits, so two draws at one comm
 ### The sheet
 
 `draw` writes `db/catalogue-coverage/quality/<city>/<date>.yaml`, and never over a sheet already there;
-the coverage reader and the load never read the folder.
+the coverage reader and the load never read the folder. A filled sheet is committed as the reading it
+is, and the backend unit lane parses every committed sheet (`quality/sheets.test.ts`), so one edited by
+hand that `score` would refuse fails there; the gate map files the folder with the gold.
 The backend serves no commit of its own, so `--sha` names the commit of main it was serving, and the
 sheet records it with the backend, the time of the read, the seed, the circle, the regions read and each
 stratum's population, sample and places with no point. Each place carries what the traveller meets: its
