@@ -45,7 +45,7 @@ describe('a swap waiting for the runs that read the copy (#2415)', () => {
     db.alive.push([], [{ id: 851, name: 'Public art', mode: 'preview' }], []);
     const told: unknown[] = [];
     const swap = vi.fn(async () => 'swapped');
-    await expect(swapWhenNoRunReads({ signal: new AbortController().signal, onWaitForRuns: wait => told.push(wait), askEveryMs: 1 }, swap))
+    await expect(swapWhenNoRunReads({ signal: new AbortController().signal, onWaitForRuns: wait => { told.push(wait); }, askEveryMs: 1 }, swap))
       .resolves.toBe('swapped');
     expect(swap).toHaveBeenCalledTimes(1);
     expect(told).toEqual([{ runs: [] }, { runs: [{ logId: 851, source: 'Public art', dryRun: true }] }, null]);

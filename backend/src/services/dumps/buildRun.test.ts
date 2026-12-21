@@ -52,6 +52,13 @@ vi.mock('./samples.js', () => ({
 const read = vi.hoisted(() => ({ readDump: vi.fn() }));
 vi.mock('./read.js', async (original) => ({ ...await original<typeof import('./read.js')>(), readDump: read.readDump, countLines: () => ({}) }));
 
+/** The host's hold (#3285): granted at once unless a case makes the start wait. */
+const host = vi.hoisted(() => {
+  const hold = { letGo: vi.fn(async () => undefined), retake: vi.fn(async () => undefined), release: vi.fn(async () => undefined) };
+  return { hold, start: vi.fn(async (_job: unknown, _options: { signal: AbortSignal; floor: number; onWait: (wait: unknown) => void }) => hold) };
+});
+vi.mock('./heavyJobs.js', async (original) => ({ ...await original<typeof import('./heavyJobs.js')>(), startWhenHostIsFree: host.start }));
+
 const { runBuild, waitForRuns } = await import('./buildRun.js');
 const { CutDownload } = await import('./read.js');
 
@@ -531,21 +538,77 @@ describe('a swap waiting for the runs that read the copy (#2415)', () => {
   const progress = () => ({ phase: 'reading', message: 'Reading...', downloaded: 0, read: 0, lines: 0, etaSeconds: 40 }) as never;
   const RUN = { logId: 859, source: 'Squares & streets', dryRun: true };
 
-  it('says which run it waits for, then that it swaps in once the run has ended', () => {
+  it('says which run it waits for, then that it swaps in once the run has ended', async () => {
     const shown = progress() as { message: string; waitsFor?: unknown; etaSeconds: number | null };
-    waitForRuns(shown as never, { runs: [RUN] });
+    await waitForRuns(shown as never, { runs: [RUN] });
     expect(shown.message).toBe('Waiting to swap in until the run of Squares & streets (a dry run) ends: a run reads the copy as it started');
     expect(shown.waitsFor).toEqual([RUN]);
     expect(shown.etaSeconds).toBeNull();
 
-    waitForRuns(shown as never, null);
+    await waitForRuns(shown as never, null);
     expect(shown.message).toBe('Swapping the new copy in...');
     expect(shown.waitsFor).toBeNull();
   });
 
-  it('leaves the message of a build that never waited', () => {
+  it('leaves the message of a build that never waited', async () => {
     const shown = progress() as { message: string };
-    waitForRuns(shown as never, null);
+    await waitForRuns(shown as never, null);
     expect(shown.message).toBe('Reading...');
+  });
+});
+
+describe('a build waits for the host (#3285)', () => {
+  const keep = { id: 9, dump: 'osm-planet', request: { kind: 'keep' as const, only: 'planet-261012.osm.pbf' } };
+
+  const readership = { id: 9, dump: 'pageviews-user', request: { kind: 'keep' as const } };
+
+  it("starts only once the host is free, at its kind's floor, and lets the host go at its end", async () => {
+    keepers.build.mockResolvedValueOnce({ bytes: 1, lines: 3, checksumActual: null });
+    await runBuild(readership, new AbortController().signal);
+    expect(host.start).toHaveBeenCalledWith({ kind: 'build', id: 9 }, expect.objectContaining({ floor: 6 * 1024 ** 3 }));
+    expect(host.start.mock.invocationCallOrder[0]).toBeLessThan(keepers.build.mock.invocationCallOrder[0]);
+    expect(host.hold.release).toHaveBeenCalledTimes(1);
+
+    keepers.build.mockResolvedValueOnce({ bytes: 1, lines: 3, checksumActual: null });
+    await runBuild(keep, new AbortController().signal);
+    expect(host.start).toHaveBeenLastCalledWith({ kind: 'build', id: 9 }, expect.objectContaining({ floor: 12 * 1024 ** 3 }));
+  });
+
+  it('says on its row what it waits for, and ends as cancelled when an admin cancels the wait', async () => {
+    host.start.mockImplementationOnce(async (_job, options) => {
+      options.onWait({ runs: [{ logId: 169, source: 'Monuments & memorials', dryRun: false }] });
+      await new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason)));
+      return host.hold;
+    });
+    ledger.beat.mockResolvedValueOnce({ cancelRequested: true });
+    vi.useFakeTimers();
+    const running = runBuild(readership, new AbortController().signal);
+    await vi.advanceTimersByTimeAsync(5_000);
+    await running;
+    expect(ledger.beat).toHaveBeenCalledWith(9, expect.objectContaining({ message: 'Waiting to start until the run of Monuments & memorials ends' }));
+    expect(keepers.build).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'cancelled' }));
+    expect(host.hold.release).not.toHaveBeenCalled();
+  });
+
+  it('reads and checksums a verify at once, holding nothing: it loads nothing into the database', async () => {
+    read.readDump.mockResolvedValue({ bytes: 1, lines: 3, checksumActual: 'a'.repeat(40) });
+    await runBuild(claimed, new AbortController().signal);
+    expect(host.start).not.toHaveBeenCalled();
+    expect(read.readDump).toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'success' }));
+  });
+
+  it('lets the host go while its swap waits for a run, and takes it again as it swaps', async () => {
+    keepers.build.mockImplementationOnce(async (_file: unknown, options: { onWaitForRuns: (wait: unknown) => Promise<void> }) => {
+      await options.onWaitForRuns({ runs: [] });
+      expect(host.hold.letGo).toHaveBeenCalledTimes(1);
+      expect(host.hold.retake).not.toHaveBeenCalled();
+      await options.onWaitForRuns(null);
+      expect(host.hold.retake).toHaveBeenCalledTimes(1);
+      return { bytes: 1, lines: 3, checksumActual: null };
+    });
+    await runBuild(keep, new AbortController().signal);
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'success' }));
   });
 });

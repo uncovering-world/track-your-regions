@@ -55,7 +55,9 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
 console.log(`[Dumps] Worker ${WORKER_RUNNER} started`);
 // The builds and the world views' geometry computations are taken by two
 // loops side by side, each one at a time (ADR-0122): a computation does not
-// wait hours behind a build, nor a build behind a computation.
+// wait hours behind a build, nor a build behind a computation, unless the one
+// holds the host's memory under the other's floor. Neither starts beside a
+// sync run (`heavyJobs.ts`, ADR-0276).
 await Promise.all([workLoop(stop.signal), computationLoop(stop.signal)]);
 await pool.end();
 console.log('[Dumps] Worker stopped');

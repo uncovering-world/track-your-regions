@@ -63,7 +63,7 @@ export interface ReadOptions {
   /** Something the build did beside reading that its admin should be told: an older copy removed. */
   onNote?: (note: string) => void;
   /** Told what a keeping build's swap waits for, and null once it swaps (`swapGuard.ts`, #2415). */
-  onWaitForRuns?: (wait: RunsWait | null) => void;
+  onWaitForRuns?: (wait: RunsWait | null) => void | Promise<void>;
   /** The grid a chunk consumer's pieces are cut on; `PIECE_BYTES` unless a spec needs small pieces. */
   pieceBytes?: number;
   /**

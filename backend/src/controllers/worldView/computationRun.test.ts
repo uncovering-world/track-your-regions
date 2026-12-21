@@ -16,6 +16,20 @@ vi.mock('./geometryComputeSingle.js', () => ({
 vi.mock('./computationScope.js', () => ({
   loadGroupsToCompute: vi.fn(async () => [{ id: 1, name: 'Adygea', depth: 2, parent_region_id: 2 }, { id: 2, name: 'Russia', depth: 1, parent_region_id: null }]),
 }));
+/** The host's hold (#3285): granted at once, unless the run was stopped first or a case makes it wait. */
+const host = vi.hoisted(() => {
+  const hold = { letGo: vi.fn(), retake: vi.fn(), release: vi.fn(async () => undefined) };
+  return {
+    hold,
+    start: vi.fn(async (_job: unknown, options: { signal: AbortSignal; floor: number; onWait: (wait: unknown) => void }) => {
+      options.signal.throwIfAborted();
+      return hold;
+    }),
+  };
+});
+vi.mock('../../services/dumps/heavyJobs.js', async (original) => ({
+  ...await original<typeof import('../../services/dumps/heavyJobs.js')>(), startWhenHostIsFree: host.start,
+}));
 vi.mock('./computationLedger.js', () => ({
   COMPUTATION_BEAT_EVERY_MS: 5_000,
   beatComputation: vi.fn(async () => ({ cancelRequested: false })),
@@ -166,5 +180,53 @@ describe("the worker's run of a world view's geometry computation", () => {
     vi.mocked(computeRegionGeometryCore).mockResolvedValueOnce({ computed: false, error: 'No geometries to merge' });
     await runComputation(claimed, new AbortController().signal);
     expect(closedWith()).toMatchObject({ status: 'success', outcome: '1 computed, 9 skipped, 0 errors' });
+  });
+});
+
+describe('a computation waits for the host (#3285)', () => {
+  it("starts once the host is free, at a computation's floor, and lets the host go at its end", async () => {
+    await runComputation(claimed, new AbortController().signal);
+    expect(host.start).toHaveBeenCalledWith({ kind: 'computation', id: 3 }, expect.objectContaining({ floor: 4 * 1024 ** 3 }));
+    expect(host.hold.release).toHaveBeenCalledTimes(1);
+  });
+
+  it('says it waits for the sync work without naming a run, and ends as cancelled when an admin cancels the wait', async () => {
+    host.start.mockImplementationOnce(async (_job, options) => {
+      options.onWait({ runs: [{ logId: 169, source: 'Monuments & memorials', dryRun: false }] });
+      await new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason)));
+      return host.hold;
+    });
+    vi.mocked(beatComputation).mockResolvedValueOnce({ cancelRequested: true });
+    vi.useFakeTimers();
+    try {
+      const running = runComputation(claimed, new AbortController().signal);
+      await vi.advanceTimersByTimeAsync(5_000);
+      await running;
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(vi.mocked(beatComputation)).toHaveBeenCalledWith(3, expect.objectContaining({ status: 'Waiting to start until the sync work under way ends' }));
+    expect(vi.mocked(computeRegionGeometryCore)).not.toHaveBeenCalled();
+    expect(closedWith()).toMatchObject({ status: 'cancelled', error: 'Cancelled.' });
+  });
+
+  it("says it waits for memory without the host's figures, which anyone may read", async () => {
+    host.start.mockImplementationOnce(async (_job, options) => {
+      options.onWait({ memory: { available: 2.1 * 1024 ** 3, floor: 4 * 1024 ** 3 } });
+      await new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason)));
+      return host.hold;
+    });
+    vi.mocked(beatComputation).mockResolvedValueOnce({ cancelRequested: true });
+    vi.useFakeTimers();
+    try {
+      const running = runComputation(claimed, new AbortController().signal);
+      await vi.advanceTimersByTimeAsync(5_000);
+      await running;
+    } finally {
+      vi.useRealTimers();
+    }
+    const said = vi.mocked(beatComputation).mock.calls[0][1].status;
+    expect(said).toBe('Waiting to start until the host has enough memory available');
+    expect(said).not.toMatch(/GB/);
   });
 });
