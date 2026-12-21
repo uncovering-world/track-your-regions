@@ -23,6 +23,7 @@
 
 import { createContext, useContext, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import type { ImageCredit } from '../api/experiences';
+import type { RowMarks } from '../components/shared/OpeningMarks';
 
 export interface HoverPreview {
   experienceId: number;
@@ -42,6 +43,11 @@ export interface HoverPreview {
   treasureCount?: number;
   /** Finds dug up at a site and on view in a museum, for `FindsOnViewChip` (#907). */
   findsCount?: number;
+  /**
+   * The marks of the place's list row: its closure, conditions and season
+   * (#3309). Absent on a pin of the world layer, whose tiles carry none.
+   */
+  marks?: RowMarks;
   imageUrl: string | null;
   /** Whose photograph it is. Carried with the picture, because the card shows one. */
   imageCredit: ImageCredit | null;

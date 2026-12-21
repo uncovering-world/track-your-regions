@@ -15,6 +15,7 @@ import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
+import { HoverMarks } from '../shared/OpeningMarks';
 import { GroundPlacesList } from '../experienceMarkers/GroundChooser';
 
 export function DiscoverHoverCard() {
@@ -79,6 +80,7 @@ export function DiscoverHoverCard() {
               {hoverPreview.experienceName}
             </Typography>
             <PlaceSubtitle subtitle={hoverPreview.subtitle} />
+            <HoverMarks marks={hoverPreview.marks} />
             {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
                 {hoverPreview.kindName && (

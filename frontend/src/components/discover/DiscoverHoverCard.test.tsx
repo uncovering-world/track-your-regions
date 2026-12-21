@@ -108,3 +108,37 @@ describe('DiscoverHoverCard finds-on-view chip', () => {
     expect(screen.queryByText('0')).not.toBeInTheDocument();
   });
 });
+
+describe("the marks of the place's list row (#3309, ADR-0274 decision 5)", () => {
+  const since = (year: number) => ({ since: { year, month: null, day: null, span: null, circa: false } });
+  const place = { ...basePreview, kindId: PLACES_OF_WORSHIP };
+
+  it('says the Pergamon Museum is closed, and St. Nicholas in Hamburg in ruins', () => {
+    renderCard();
+    act(() => actions.setHoverPreview({
+      ...place, experienceName: 'Pergamon Museum', marks: { closure: { until: { year: 2027, month: null, day: null }, why: 'renovation' } },
+    }));
+    expect(screen.getByText('Closed until 2027')).toBeInTheDocument();
+    act(() => actions.setHoverPreview({ ...place, experienceName: 'St. Nicholas', marks: { ruin: since(1943) } }));
+    expect(screen.getByText('In ruins since 1943')).toBeInTheDocument();
+    expect(screen.queryByText('Closed until 2027')).not.toBeInTheDocument();
+  });
+
+  it('says the Old Synagogue in Kraków is not in worship', () => {
+    renderCard();
+    act(() => actions.setHoverPreview({ ...place, experienceName: 'Old Synagogue', marks: { secular: since(1958) } }));
+    expect(screen.getByText('Not in worship since 1958')).toBeInTheDocument();
+  });
+
+  it('lists the names alone where outlines overlap', () => {
+    renderCard();
+    act(() => actions.setHoverPreview({
+      ...place, marks: { ruin: since(1943) },
+      placesHere: [
+        { experienceId: 1, name: 'Red Square', kindName: null, color: '#000' },
+        { experienceId: 2, name: 'Kremlin', kindName: null, color: '#000' },
+      ],
+    }));
+    expect(screen.queryByText('In ruins since 1943')).not.toBeInTheDocument();
+  });
+});

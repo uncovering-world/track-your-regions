@@ -30,6 +30,7 @@ import {
 } from '../experienceMarkers/scene';
 import { markHoveredGround, type GroundUnder } from '../experienceMarkers/groundPointer';
 import { pointInView } from '../../utils/viewBounds';
+import { marksOfRow } from '../shared/OpeningMarks';
 import { placeKindNames } from '../../utils/placeKinds';
 
 /**
@@ -132,6 +133,7 @@ function previewOf(exp: Experience, at: [number, number]): HoverPreview {
     kindId: exp.kind_id,
     treasureCount: exp.treasure_count,
     findsCount: exp.finds_count,
+    marks: marksOfRow(exp),
     imageUrl: rawImg ? toThumbnailUrl(rawImg, 250) : null,
     imageCredit: exp.image_credit ?? null,
     longitude: at[0],

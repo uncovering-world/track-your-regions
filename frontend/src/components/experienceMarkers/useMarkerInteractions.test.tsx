@@ -123,6 +123,20 @@ describe('useMarkerInteractions', () => {
     expect(toggleSelectedExperience).toHaveBeenCalledWith(11671);
   });
 
+  it("carries the marks of the place's list row, on a dot and on a pin (#3309)", () => {
+    const ruin = { since: { year: 391, month: null, day: null, span: null, circa: false } };
+    BY_ID.set(13926, { ...serapeum, ruin });
+    const { emit } = mount(() => [serapeumDot]);
+    emit('mousemove', LAYER_HIGHLIGHT_POINT, event);
+    BY_ID.set(13926, serapeum);
+    expect(setHoverPreview).toHaveBeenLastCalledWith(expect.objectContaining({ experienceId: 13926, marks: expect.objectContaining({ ruin }) }));
+
+    const closure = { until: null, why: null };
+    const pin = mount(() => [pillarPin], [{ ...markers[0], experience: { ...pillar, closure } }]);
+    pin.emit('mousemove', LAYER_MARKERS, event);
+    expect(setHoverPreview).toHaveBeenLastCalledWith(expect.objectContaining({ experienceId: 11671, marks: expect.objectContaining({ closure }) }));
+  });
+
   it("names no part on the dot of a one-point place, and reads the place in the popup (#1917)", () => {
     // The Serapeum's one point carries no name of its own: the card shows the
     // place, no part line and no "whole site's picture" note.

@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { OpeningMarks, OpeningMarksLine } from './OpeningMarks';
+import { HoverMarks, OpeningMarks, OpeningMarksLine } from './OpeningMarks';
 
 describe('OpeningMarks', () => {
   it("draws the Pergamon Museum's closure and a season beside it", () => {
@@ -59,5 +59,20 @@ describe('OpeningMarks', () => {
   it('draws nothing where the place holds neither', () => {
     const { container } = render(<OpeningMarksLine closure={null} season={null} />);
     expect(container.innerHTML).toBe('');
+  });
+});
+
+describe('HoverMarks, the marks of a row on a hover card (#3309)', () => {
+  it('draws the closure in the words of the row, with no focus: no pointer reaches a hover card', () => {
+    render(<HoverMarks marks={{ closure: { until: { year: 2027, month: null, day: null }, why: 'renovation' } }} />);
+    const chip = screen.getByText('Closed until 2027').closest('.MuiChip-root') as HTMLElement;
+    expect(chip.getAttribute('tabindex')).toBeNull();
+  });
+
+  it('draws nothing, no empty line, for a row with no marks and for a pin that carries none', () => {
+    const { container, rerender } = render(<HoverMarks marks={{}} />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<HoverMarks marks={undefined} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });
