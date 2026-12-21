@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teramachi-and-shinkyogoku-arcades
+ids: {wikidata: Q11501300}
+statements:
+  name: Teramachi and Shinkyogoku arcades
+  alias: [Shinkyōgoku, Shinkyogoku Street, 新京極, 新京極商店街, Teramachi Kyōgoku, 寺町京極商店街]
+  shape: line
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  website: {value: https://www.shinkyogoku.or.jp/, source: https://www.wikidata.org/wiki/Q11501300, note: "the Shinkyōgoku shopping street association's site"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Shinkyōgoku_Street
+  picture: "Shinkyogoku street by matsuyuki in Kyoto.jpg"
+  stood: true
+kinds:
+  markets: {}
+sources:
+  - https://ja.wikipedia.org/wiki/新京極通
+  - https://en.wikipedia.org/wiki/Shinkyōgoku_Street
+  - https://ja.wikipedia.org/wiki/寺町通
+notes: |
+  The two parallel covered shopping streets between Sanjō-dōri and Shijō-dōri in the centre of Kyoto, the
+  souvenir and school-trip shopping of the city: Shinkyōgoku, about 500 m, laid out in 1872 by the prefectural
+  councillor Makimura Masanao on land cleared from the temples' precincts, once a street of show booths and
+  theatres and the birthplace of Shōchiku; and, a block west, the Teramachi Kyōgoku arcade of Teramachi-dōri
+  over the same stretch, carried north to Oike-dōri by the Teramachi Senmontengai. Nishiki Market opens off
+  them at its east end. The item is Shinkyōgoku's; Teramachi-dōri's item (Q7701558) is the whole 4.6 km
+  street from Kuramaguchi to Gojō and is not a second id. Neither page gives a point for the arcades, so no
+  location is written. The survey's alias "Teramachi Street" names the whole street and is not copied.
+  Teramachi is the Heian capital's Higashi-Kyōgoku-ōji, named for the temples Hideyoshi moved to it in 1590,
+  and Shinkyōgoku was laid out in 1872: one period cannot hold both streets, so they stand without a date.

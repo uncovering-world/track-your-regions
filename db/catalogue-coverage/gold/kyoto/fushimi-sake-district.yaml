@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fushimi-sake-district
+statements:
+  name: Fushimi sake district
+  alias: [Fushimi, 伏見]
+  shape: area
+  location: {value: {lat: 34.929912, lon: 135.761581}, source: https://www.japan-guide.com/e/e3938.html, note: "the centre of the guide's map of the district"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  picture: {rule: "A photograph of the willow-lined Horikawa canal between the breweries' white-walled storehouses, or of the brewery buildings", note: "no Wikidata item for the district, so no P18"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://www.japan-guide.com/e/e3938.html
+  - https://ja.wikipedia.org/wiki/伏見区
+notes: |
+  The sake brewers' quarter of Fushimi, in southern Kyoto, along the willow-lined Horikawa canal, "home to
+  nearly 40 sake breweries" with Gekkeikan, founded here in 1637, among them; many of its buildings keep their
+  wood and white plaster. Fushimi grew in the Azuchi-Momoyama period below Hideyoshi's Fushimi Castle and was a
+  river port. A few breweries are open with shops, restaurants and museums; the rebuilt Teradaya inn stands near
+  them, and sightseeing boats on the canal start from docks by Gekkeikan and the Teradaya. The Gekkeikan Okura Sake Museum states its within.
+  There is no Wikidata item and no Wikipedia article for the quarter, the survey line found none either; the
+  ward Fushimi-ku is a much larger place. The survey's alias Fushimi is how the guides name it.

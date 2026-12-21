@@ -11,7 +11,7 @@ statements:
   part_of:
     - {value: historic-monuments-of-ancient-kyoto, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the fourth component in the article's list"}
     - {value: southern-higashiyama-walk-kiyomizu-dera-to-yasaka-shrine-and-on-to-ginkaku-ji, role: member, ordinal: 1, source: judgement, note: "the first of the stops the survey line names the walk by"}
-  within: {value: higashiyama-district, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)", note: "the component list places it in Higashiyama-ku, the ward the survey line names"}
+  within: {value: higashiyama-district, source: https://www.japan-guide.com/e/e3959.html, note: "japan-guide's Higashiyama District, the preserved historic district \"around Kiyomizudera\", lists the temple first among its sights"}
   access: open
   dedicated_to: [Q10904910]
   website: https://www.kiyomizudera.or.jp/

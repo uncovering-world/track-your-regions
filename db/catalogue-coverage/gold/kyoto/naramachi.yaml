@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: naramachi
+ids: {wikidata: Q11274524}
+statements:
+  name: Naramachi
+  alias: [ならまち]
+  shape: area
+  location: {lat: 34.67584, lon: 135.82998}
+  placed_in: Japan > Nara Prefecture > Nara
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/ならまち
+  picture: "Naramachii01n3200.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://ja.wikipedia.org/wiki/ならまち
+  - https://www.japan-guide.com/e/e4108.html
+notes: |
+  The former merchant quarter of Nara, south of National Route 369 and south-east of the city centre: narrow
+  lanes of machiya townhouses from the Edo period on, now shops, cafés, guest houses and small museums (the
+  Kōshi-no-Ie merchant house, the Karakuri toy museum). It grew from the Middle Ages on the former precinct of
+  Gangō-ji, whose remaining halls stand in its midst and state their within. The city made the old precinct and
+  its surroundings the Naramachi urban landscape district in 1990, about 48.1 ha, enlarged to about 49.3 ha in
+  2014. Written in kanji, 奈良町
+  takes in Kitamachi, Takabatake and Kyōbate-Kidera too, so it is not an alias of this file.

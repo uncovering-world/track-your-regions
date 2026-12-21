@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-station
+ids: {wikidata: Q801046, osm: relation/10242298}
+statements:
+  name: Kyoto Station
+  alias: [Kyōto Station, 京都駅, Kyoto Station Building, 京都駅ビル]
+  shape: area
+  location: {lat: 34.985556, lon: 135.758611}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1877-02-05", source: https://ja.wikipedia.org/wiki/京都駅, note: "the first station building, of red brick, opened on 5 February 1877 with Emperor Meiji present, a little north of the later ones; its site became the station square"}
+    - {until: "1914", source: https://ja.wikipedia.org/wiki/京都駅, note: "the second building, Renaissance-style, of cypress, by Watanabe Setsu, for the Taishō enthronement, built south of the first as the whole station moved south"}
+    - {from: "1951", until: "1952", source: https://ja.wikipedia.org/wiki/京都駅, note: "the third building, in reinforced concrete with an eight-storey tower, after the second burned on 18 November 1950"}
+    - {until: "1997-09-11", source: https://ja.wikipedia.org/wiki/京都駅, note: "the present building, the fourth, by Hara Hiroshi, whose design won the competition of 1990-1991; sixteen storeys above ground and three below, opened on 11 September 1997"}
+  maker:
+    - {value: Watanabe Setsu, role: architect, source: https://ja.wikipedia.org/wiki/京都駅, note: "the second building, of 1914"}
+    - {value: Hara Hiroshi, role: architect, source: https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station, note: "the present building, of 1997"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station
+  picture: "130609 Kyoto Station Kyoto Japan03s3.jpg"
+  stood: {from: "1877-02-05", source: https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station, note: "\"The first Kyoto Station opened for service by decree of Emperor Meiji on 5 February 1877\""}
+kinds:
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station
+  - https://ja.wikipedia.org/wiki/京都駅
+notes: |
+  Kyoto's main station since 1877, served by the Tōkaidō Shinkansen, JR West, Kintetsu and the subway. The survey
+  files it under architecture for its fourth building, Hara Hiroshi's Kyoto Station Building of 1997: 70 m high by
+  the English page and 60 m by the Japanese, 470 m long, with 238,000 m2 of floor holding a department store, a
+  hotel and a theatre under one glass roof. The station has stood on this ground since 1877; it moved a little south in
+  1914, and its second building burned to the ground on 18 November 1950 and was replaced in 1952. Trains served the
+  station through each rebuilding and no page says it closed, so its period of standing is not split: a traveller
+  who passed through in 1951 was at Kyoto Station. A purpose-built station, so no use is written. Shape: a building
+  470 m long, so an area. The OpenStreetMap relation is the one Wikidata names.

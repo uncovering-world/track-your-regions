@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koka-ninja-village
+ids: {wikidata: Q11577976}
+statements:
+  name: Koka Ninja Village
+  alias: [Kōka no Sato Ninjutsumura, 甲賀の里忍術村, Koga Ninja Village]
+  shape: area
+  location: {value: {lat: 34.91981278, lon: 136.20740667}, source: https://ja.wikipedia.org/wiki/甲賀の里忍術村}
+  placed_in: {value: Japan > Shiga Prefecture > Kōka, source: judgement, note: "the city of Kōka; the path's levels are the annotator's reading of the region tree"}
+  use: {value: theme park, from: "1983", source: https://ja.wikipedia.org/wiki/甲賀の里忍術村}
+  access: open
+  website: https://koka.ninpou.jp/
+  wikipedia_url: https://ja.wikipedia.org/wiki/甲賀の里忍術村
+  picture: "Koga-no-sato Ninja village , 甲賀の里 忍術村 - panoramio (8).jpg"
+  stood: {from: "1983", source: https://ja.wikipedia.org/wiki/甲賀の里忍術村}
+kinds:
+  theme-parks: {}
+sources:
+  - https://ja.wikipedia.org/wiki/甲賀の里忍術村
+  - https://www.japan-guide.com/e/e7028.html
+  - https://koka.ninpou.jp/
+unmodelled:
+  - fact: "The village's trick ninja house (からくり忍者屋敷) is the house of the family of Fujibayashi Yasutake, author of the Bansenshūkai, taken down and re-erected here"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  A ninja theme park in the forest outside Kōka, opened in 1983: old houses in a wooded compound, among them
+  the Kōka Ninjutsu Museum and the trick house of the Fujibayashi family, with its trapdoors and hidden rooms
+  shown by the staff, a shuriken range and an outdoor course of ninja skills such as walking on water and
+  scaling walls. The All-Japan Ninja Championship is held here each October. The old Okada house (the museum)
+  and the old Fujibayashi house became parts of the Japan Heritage story "Shinobi no Sato Iga and Kōka" in
+  2017. Closed on Mondays (its own page). japan-guide calls the compound "somewhat rundown". Not to be confused
+  with the Kōka-ryū Ninjutsu Yashiki in the town, a subject of its own.

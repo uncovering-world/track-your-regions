@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iwatayama-monkey-park
+ids: {wikidata: Q15229013, osm: way/1343714212}
+statements:
+  name: Iwatayama Monkey Park
+  alias: [Arashiyama Monkey Park Iwatayama, 嵐山モンキーパークいわたやま, 岩田山自然遊園地]
+  shape: area
+  location: {lat: 35.00894, lon: 135.67468}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://ja.wikipedia.org/wiki/嵐山モンキーパークいわたやま, note: "the page: on the side of Mount Iwata, a spur of Arashiyama; its entrance is in the precinct of the Ichitanimunakata shrine by the river"}
+  access: open
+  website: http://www.monkeypark.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Iwatayama_Monkey_Park
+  picture: "Iwatayama Monkey Park, Kyoto 3-25 (26396971592).jpg"
+  address: 61 Arashiyama Nakaoshita-chō, Nishikyō-ku, Kyoto
+  stood: {from: "1957-03", source: https://ja.wikipedia.org/wiki/嵐山モンキーパークいわたやま, note: "opened formally in March 1957 as the Iwatayama Shizen Yūenchi, after about a year of free opening from the spring of 1956"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - https://ja.wikipedia.org/wiki/嵐山モンキーパークいわたやま
+  - https://en.wikipedia.org/wiki/Iwatayama_Monkey_Park
+  - http://www.monkeypark.jp/
+notes: |
+  A park of wild Japanese macaques on the side of Mount Iwata, a spur of Arashiyama, at 160 m: about 120
+  monkeys, fed but free, stay around its grounds and are seen at close range. It began from a local plan after
+  the war, with Kyoto University's primatologists, who have identified every monkey and its
+  mother's line since it opened, and has been a field of Japanese primate research since. Entered from the
+  precinct of the Ichitanimunakata shrine; closed on 1 January (its own page).

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-tower
+ids: {wikidata: Q1201304, osm: relation/5333011}
+statements:
+  name: Kyoto Tower
+  alias: [Nidec Kyoto Tower, 京都タワー, Kyōto Tower]
+  shape: point
+  location: {lat: 34.9875, lon: 135.759167}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {from: "1963-02-07", until: "1964-12", source: https://ja.wikipedia.org/wiki/京都タワー, note: "the ground-breaking ceremony on 7 February 1963; the building beneath opened on 31 August 1964 and the tower on 28 December 1964"}
+  maker:
+    - {value: Yamada Mamoru, role: architect, source: https://ja.wikipedia.org/wiki/京都タワー, note: "design and supervision"}
+    - {value: Tanahashi Ryō, role: designer, source: https://ja.wikipedia.org/wiki/京都タワー, note: "the structural design, by the Kyoto University professor; the English page names him Makoto Tanahashi"}
+  closure: {from: "2012-12-02", until: "2013-04-01", source: https://ja.wikipedia.org/wiki/京都タワー, note: "the observation deck and the restaurants of the base closed for new lifts and repainting before the 50th anniversary, reopening on 1 April; the hotel and shops stayed open"}
+  access: open
+  website: https://www.keihanhotels-resorts.co.jp/kyoto-tower/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Tower
+  picture: "Kyoto Tower 2023-12 ac (1).jpg"
+  stood: {from: "1964-12-28", source: https://en.wikipedia.org/wiki/Kyoto_Tower, note: "first opened to the public on 28 December 1964"}
+kinds:
+  towers: {type: observation-tower}
+  viewpoints: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kyoto_Tower
+  - https://ja.wikipedia.org/wiki/京都タワー
+notes: |
+  The 131 m observation tower opposite Kyoto Station's Karasuma exit: a 100 m welded steel cylinder, on a 31 m
+  nine-storey building that holds a hotel and shops, on the site of the central post office;
+  the tallest structure in the city, with its observation deck at 100 m. Keihan Hotels & Resorts runs it, and it has
+  traded as Nidec Kyoto Tower since 1 April 2024. Its motif is a lighthouse shining over the roof-tiles of a city
+  without a sea, by the Japanese page; the English page and the guidebooks' long-told reading make it a candle. A
+  purpose-built tower, so no use is written.

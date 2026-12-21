@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tea-fields-of-uji
+statements:
+  name: Uji tea fields
+  alias: [Uji tea plantations, 宇治茶の茶園]
+  shape: area
+  placed_in: {value: Japan > Kyoto Prefecture, source: judgement, note: "the tea fields of Uji tea lie in a dozen municipalities of southern Kyoto Prefecture, Uji itself among the smallest; the path's levels are the annotator's reading of the region tree"}
+  access: open
+  picture: {value: "Tea Minami-yamashiro, Kyoto 01.jpg", source: https://en.wikipedia.org/wiki/Uji_tea, note: "the lead picture of the English page: \"A green tea plantation in Minamiyamashiro, Kyoto\""}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - https://ja.wikipedia.org/wiki/宇治茶
+  - https://en.wikipedia.org/wiki/Uji_tea
+  - https://www.japan-guide.com/e/e3977.html
+notes: |
+  The tea fields that grow Uji tea, in the hills of southern Kyoto Prefecture (old Yamashiro): Uji, Jōyō,
+  Yawata, Kyōtanabe, Kizugawa, Kumiyama, Ide, Ujitawara, Kasagi, Wazuka, Seika and Minamiyamashiro. The town of
+  Uji itself has only about 80 ha of tea fields; the main growing areas today are Wazuka and Minamiyamashiro in
+  Sōraku District, Ujitawara, Kyōtanabe and Yawata, where the fields in the hills are growing while those on the
+  plain give way to houses (the Japanese page). Southern Kyoto Prefecture is the Japan Heritage story "A Walk
+  through the 800-Year History of Japanese Tea" (2015), and a council of the prefecture studies a World
+  Heritage bid for "the cultural landscape of Uji tea", its tea fields and tea works.
+  The survey line ("Uji tea plantations, visits and tastings") names no field, and no source read names one
+  plantation as the place a traveller visits: japan-guide's Uji tea page sends the visitor to the tea houses and
+  workshops of Uji town (Taihoan, Fukujuen's workshop), not to a field. The file therefore holds the growing
+  country as one area, with no point and no item. Whether the line means that country, a single estate such as
+  Wazuka's fields, or the tastings of Uji town is for the survey to settle.

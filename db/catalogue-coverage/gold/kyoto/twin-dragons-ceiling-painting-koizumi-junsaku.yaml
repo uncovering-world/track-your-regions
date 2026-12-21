@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: twin-dragons-ceiling-painting-koizumi-junsaku
+statements:
+  name: Twin Dragons ceiling painting
+  alias: [Sōryū-zu, Twin Dragons of Kennin-ji, 双龍図]
+  maker: {value: Koizumi Junsaku, role: artist, source: https://www.kenninji.jp/property/}
+  held_at: {value: kennin-ji, from: "2002-04", source: https://www.kenninji.jp/property/, note: "on the ceiling of the Dharma Hall (法堂), finished and dedicated in April 2002 for the temple's 800th year"}
+  iconic: true
+  work_type: painting
+kinds:
+  notable-works: {}
+sources:
+  - https://www.kenninji.jp/property/
+  - https://ja.wikipedia.org/wiki/建仁寺
+  - https://en.wikipedia.org/wiki/Kennin-ji
+  - https://www.japan-guide.com/e/e3973.html
+unmodelled:
+  - fact: "The Twin Dragons were painted over one year and ten months and finished in April 2002"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  Two dragons, one open-mouthed and one closed (a-un), one grasping a jewel, in ink on paper over the whole ceiling
+  of the Dharma Hall, 11.4 by 15.7 m, the size of 108 tatami (the English page, quoting the temple's site).
+  Koizumi Junsaku (1924-2012) painted them over one year and ten months (the temple's page), in the sports hall of
+  a former elementary school (the English page), for the 800th year of the temple's founding; the temple says the
+  hall's ceiling had been left bare until then. The Japanese page does not describe the painting.
+  No Wikidata item was found, and no article of the painting, so no wikipedia_url and no picture.

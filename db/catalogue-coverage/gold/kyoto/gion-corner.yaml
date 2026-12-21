@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gion-corner
+ids: {wikidata: Q56692108}
+statements:
+  name: Gion Corner
+  alias: [ギオンコーナー]
+  shape: point
+  location:
+    - {value: {lat: 35.001444, lon: 135.775583}, from: "2023-03", source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場, note: "the Kaburenjo's point: since March 2023 the shows are held in its small theatre"}
+    - {value: {lat: 35.001139, lon: 135.775528}, from: "1962", until: "2020", source: https://ja.wikipedia.org/wiki/弥栄会館, note: "the Yasaka Kaikan's point: the theatre was on its ground floor, in the Kaburenjo's grounds"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: gion-kobu-kaburenjo, role: feature, from: "2023-03", source: https://ja.wikipedia.org/wiki/ギオンコーナー, note: "2023年からは祇園甲部歌舞練場・小劇場にて上演されている"}
+  within: {value: gion, source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場, note: "at Gion-machi Minamigawa, in the Gion Kōbu geisha district's own theatre grounds off Hanamikōji"}
+  closure: {from: "2020", until: "2023-03", source: https://ja.wikipedia.org/wiki/ギオンコーナー, note: "closed in 2020 by the epidemic and the partial demolition of the Yasaka Kaikan for the Kaburenjo's seismic works; it reopened in March 2023 with the Kaburenjo"}
+  access: open
+  website: https://www.kyoto-gioncorner.com/
+  wikipedia_url: https://ja.wikipedia.org/wiki/ギオンコーナー
+  picture: "雅樂“蘭陵王” Gagaku \" Prince of Lan Ling\" - panoramio.jpg"
+  address: 570-2 Gion-machi Minamigawa, Higashiyama-ku, Kyoto
+kinds:
+  entertainment-venues: {}
+sources:
+  - https://ja.wikipedia.org/wiki/ギオンコーナー
+  - https://ja.wikipedia.org/wiki/祇園甲部歌舞練場
+  - https://ja.wikipedia.org/wiki/弥栄会館
+  - https://www.japan-guide.com/e/e3902.html
+notes: |
+  A one-hour show of seven traditional arts for visitors (tea ceremony, flower arrangement, koto, gagaku, kyōgen,
+  Kyō-mai dance by maiko, and bunraku or noh by season), twice an evening at 18:00 and 19:00. It opened in 1962
+  as a night attraction on the ground floor of the Yasaka Kaikan (1936), run by the Kyoto Visitors Club and from
+  April 2003 by the Ōkini Foundation. Closed from 2020, it reopened in March 2023 in the small theatre of the
+  Gion Kōbu Kaburenjo, where photography is no longer allowed. The Yasaka Kaikan reopened in March 2026 as the
+  Imperial Hotel Kyoto.
+  The place is the show's theatre, so its point moved: one point for each theatre, timed. No use is written: it
+  was made as a venue. The picture is a gagaku performance from Wikidata's item, of the show before the move.

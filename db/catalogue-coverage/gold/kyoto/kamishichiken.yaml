@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamishichiken
+ids: {wikidata: Q735084}
+statements:
+  name: Kamishichiken
+  alias: [上七軒, Kamihichiken]
+  shape: area
+  location: {value: {lat: 35.029807, lon: 135.736728}, source: https://ja.wikipedia.org/wiki/上七軒}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: nishijin, source: https://en.wikipedia.org/wiki/Kamishichiken, note: "\"Kamishichiken is located in Kyoto's Nishijin area\"; the Japanese page ties its prosperity to Nishijin's patrons"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Kamishichiken
+  picture: "KamiShichiken.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kamishichiken
+  - https://ja.wikipedia.org/wiki/上七軒
+notes: |
+  The oldest of Kyoto's five hanamachi, just east of Kitano Tenmangū, from Shinsei-chō to Shake-nagaya-chō in
+  Kamigyō-ku. By tradition it began in the Muromachi period with seven teahouses built from the timber left
+  over from the shrine's rebuilding, which gave it its name ("seven upper houses"); its dango were praised at
+  Hideyoshi's great tea gathering at Kitano, and a ring of dango is its crest. The Kitano Odori is danced at its Kaburenjō in spring, and
+  its geiko serve the open-air tea of the shrine's plum festival on 25 February. Ten teahouses and 31 geiko
+  and maiko in 2015 (the Japanese page). Wikidata's inception of 1444 is on no page read.

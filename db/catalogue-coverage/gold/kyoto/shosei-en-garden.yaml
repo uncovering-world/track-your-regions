@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shosei-en-garden
+ids: {wikidata: Q795048, osm: way/31840918}
+statements:
+  name: Shōsei-en Garden
+  alias: [Shosei-en, Shoseien, 渉成園, Kikoku-tei, 枳殻邸]
+  shape: area
+  location: {lat: 34.991389, lon: 135.763222}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  part_of: {value: higashi-hongan-ji, role: component, source: https://ja.wikipedia.org/wiki/渉成園, note: "the page: 東本願寺（真宗本廟）の飛地境内, a detached precinct of Higashi Hongan-ji, about 150 m east of it, with a gate and an entrance of its own"}
+  construction:
+    - {from: "1653", until: "", source: https://ja.wikipedia.org/wiki/渉成園, note: "laid out as the retreat of the 13th head priest Sennyo when he retired in Jōō 2, on ground Tokugawa Iemitsu had given the temple in 1641; the garden keeps the form it was made in"}
+    - {from: "1865", until: "186X", source: https://ja.wikipedia.org/wiki/渉成園, note: "the present halls, rebuilt from Keiō 1 to the early Meiji era after the fires of 1858 and 1864"}
+    - {until: "1957", source: https://ja.wikipedia.org/wiki/渉成園, note: "the Onrin-dō, the Buddha hall, rebuilt"}
+  use: {value: retreat of the head priests of Higashi Hongan-ji, from: "1653", source: https://ja.wikipedia.org/wiki/渉成園, note: "東本願寺歴代門首の隠退所, the head priests' place of retirement; today the temple also holds events of its ceremonies in it"}
+  access: {value: open, source: https://ja.wikipedia.org/wiki/渉成園, note: "open to the public all year"}
+  website: https://www.higashihonganji.or.jp/english/tour/shosei-en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Shosei-en_Garden
+  picture: "Shoseien6.jpg"
+  stood: {from: "1653", source: https://ja.wikipedia.org/wiki/渉成園, note: "made the retreat of Sennyo in Jōō 2, 1653, who named it"}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://ja.wikipedia.org/wiki/渉成園
+  - https://en.wikipedia.org/wiki/Shosei-en_Garden
+notes: |
+  The garden of Higashi Hongan-ji's head priests, a square of about 200 m, 3.4 ha, between Aino-machi and Kawaramachi
+  streets, named Kikoku-tei for the trifoliate orange hedges once round it; Sennyo named it from Tao Yuanming. Round
+  the Ingetsu pond, a sixth of the ground, stand the thirteen views chosen by Rai San'yō, the great shoin Rōfū-tei,
+  the teahouses Sōchin-kyo, Shukuen-tei and Tairyū-seki, and the Onrin-dō, with fusuma by Munakata Shikō. Its halls
+  burned in the Ansei fire of 1858 and the Dondon-yaki of 1864; the garden survived, so its period of standing is
+  not split. A Place of Scenic Beauty since 1936. The ground was long held to be the site of Minamoto no Tōru's
+  Kawara-in, which historians now place elsewhere. Written as a component of Higashi Hongan-ji: the temple's own
+  ground with its own gate, a visit of its own.

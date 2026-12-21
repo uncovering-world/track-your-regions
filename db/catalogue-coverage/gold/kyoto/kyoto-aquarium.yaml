@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-aquarium
+ids: {wikidata: Q11375621, osm: way/279961174}
+statements:
+  name: Kyoto Aquarium
+  alias: [京都水族館, Kyōto Suizokukan]
+  shape: point
+  location: {lat: 34.98756, lon: 135.74761}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: umekoji-park, source: https://ja.wikipedia.org/wiki/京都水族館, note: "the page: 梅小路公園内にある, it stands in Umekōji Park, on part of the park and land beside it leased from the city"}
+  construction: {from: "2010-07-23", until: "2012-02", source: https://ja.wikipedia.org/wiki/京都水族館, note: "building began on 23 July 2010 and was finished at the end of February 2012"}
+  maker:
+    - {value: 東洋設計事務所, role: architect, source: https://ja.wikipedia.org/wiki/京都水族館, note: "named as designer with Taisei Corporation"}
+    - {value: Taisei Corporation, role: builder, source: https://ja.wikipedia.org/wiki/京都水族館, note: "大成建設, designer and builder; its filtration plant makes the artificial seawater"}
+  access: open
+  website: https://www.kyoto-aquarium.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Aquarium
+  picture: "Kyoto Aquarium in 2013-5-2 No,27.JPG"
+  address: 35-1 Kankiji-chō, Shimogyō-ku, Kyoto
+  stood: {from: "2012-03-14", source: https://ja.wikipedia.org/wiki/京都水族館}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - https://ja.wikipedia.org/wiki/京都水族館
+  - https://en.wikipedia.org/wiki/Kyoto_Aquarium
+  - https://www.japan-guide.com/e/e3971.html
+notes: |
+  An inland aquarium in Umekōji Park west of Kyoto Station, opened on 14 March 2012 by Orix Real Estate: Japan's
+  first aquarium to run wholly on artificial seawater. It shows about 250 species, from the giant salamanders of
+  the Kamo River to Cape penguins, spotted seals and bottlenose dolphins. One three-storey building of about
+  5,900 m² on the ground, so a point. Purpose-built, so no use is written.

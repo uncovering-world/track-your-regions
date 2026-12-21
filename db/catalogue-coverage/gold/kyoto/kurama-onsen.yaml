@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kurama-onsen
+ids: {wikidata: [Q52153500, Q111100329], osm: way/319198717}
+statements:
+  name: Kurama Onsen
+  alias: [鞍馬温泉, くらま温泉, Kurama-Spa]
+  shape: point
+  location: {lat: 35.11933, lon: 135.77653}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: kurama-and-kibune, source: https://www.japan-guide.com/e/e3933.html, note: "\"located at the upper end of the town of Kurama, a 10 minute walk from the train station\""}
+  closure: {from: "202X", until: "2024-11", source: https://www.japan-guide.com/e/e3933.html, note: "\"The complex closed during the pandemic, but finally reopened in November 2024\"; the Japanese page has it closed by 2021, with the Eizan line also cut by storm damage, then closed for good as its company was wound up, and reopened after a rebuilding by another company"}
+  access: open
+  website: https://kurama-spa.com/
+  wikipedia_url: https://ja.wikipedia.org/wiki/鞍馬温泉
+  address: 520 Kurama Honmachi, Sakyō-ku, Kyoto
+  stood: true
+kinds:
+  baths-and-spas: {}
+sources:
+  - https://ja.wikipedia.org/wiki/鞍馬温泉
+  - https://www.japan-guide.com/e/e3933.html
+  - https://kurama-spa.com/
+notes: |
+  The one hot-spring inn of Kurama, at the upper end of the village below Mount Kurama, with indoor baths, an
+  open-air bath on a rise apart from the main building, day bathing, rooms and meals; its own page calls the
+  water a naturally rising sulphur spring rich in iron. The survey's item (Q52153500, a hot-spring building
+  with the old website kurama-onsen.co.jp and the OpenStreetMap way) and the Japanese page's item (Q111100329)
+  are the same place, so the file holds both. Wikidata gives neither a picture; none is written, and a
+  photograph of the open-air bath or the inn would serve.
+  No page dates the building, so it stands without a date; its manager dates the spring's use
+  to the end of the Meiji era, from water rising in a tea field (the Japanese page).

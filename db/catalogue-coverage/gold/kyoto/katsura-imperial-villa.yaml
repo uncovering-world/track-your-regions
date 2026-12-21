@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: katsura-imperial-villa
+ids: {wikidata: Q1736808, osm: way/1230302126}
+statements:
+  name: Katsura Imperial Villa
+  alias: [Katsura Rikyu, Katsura Rikyū, 桂離宮, Katsura Detached Palace]
+  shape: area
+  location: {lat: 34.983889, lon: 135.709444}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1615~", until: "", source: https://ja.wikipedia.org/wiki/桂離宮, note: "the Old Shoin, built by Prince Hachijō Toshihito about Genna 1 (元和元年（1615年）頃と推定), soon after Shimo-Katsura village became his house's estate"}
+    - {from: "1641~", until: "", source: https://ja.wikipedia.org/wiki/桂離宮, note: "the Middle Shoin, built by Prince Toshitada about Kan'ei 18 (寛永18年（1641年）頃と推定), dated by the Kanō brothers' paintings in it"}
+    - {from: "1662~", until: "", source: https://ja.wikipedia.org/wiki/桂離宮, note: "the New Palace, the third building phase, about Kanbun 2, held to have been made ready for the retired Emperor Go-Mizunoo's visit of 1663"}
+    - {from: "1935", until: "1935", source: https://ja.wikipedia.org/wiki/桂離宮, note: "the Shōka-tei teahouse, destroyed by the Muroto typhoon of 1934, rebuilt of new timber"}
+  use:
+    - {value: villa of the Hachijō-no-miya princes, from: "1615~", until: "1881", source: https://ja.wikipedia.org/wiki/桂離宮, note: "the house, later Tokiwai-no-miya, Kyōgoku-no-miya and Katsura-no-miya, died out in 1881; called Katsura betsugyō before it became a detached palace"}
+    - {value: imperial detached palace (rikyū), from: "1883", source: https://ja.wikipedia.org/wiki/桂離宮, note: "under the Imperial Household Ministry from 1883, the Imperial Household Agency's Kyoto office since the war"}
+  access: {value: restricted, source: https://en.wikipedia.org/wiki/Katsura_Imperial_Villa, note: "the villa's rooms are not open; the gardens are seen on guided tours by appointment"}
+  website: https://sankan.kunaicho.go.jp/english/guide/katsura.html
+  wikipedia_url: https://en.wikipedia.org/wiki/Katsura_Imperial_Villa
+  picture: "Katsura Imperial Villa in Spring.jpg"
+  stood: {from: "1615~", source: https://ja.wikipedia.org/wiki/桂離宮, note: "the Old Shoin of about 1615, the first building of the villa; the page says the villa has never burned since it was built"}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Katsura_Imperial_Villa
+  - https://ja.wikipedia.org/wiki/桂離宮
+unmodelled:
+  - fact: "The garden of Katsura Imperial Villa is given by an old tradition to Kobori Enshū, which the Japanese page doubts; Nakanuma Sakyō and Gyokuenbō are named as possible makers"
+    missing: a maker held as an attribution, apart from a maker known for certain
+notes: |
+  The villa of the Hachijō-no-miya princes on the west bank of the Katsura River, in Nishikyō-ku: about 6.9 ha
+  with the land attached, of which the stroll garden round its pond is about 5.8 ha, with the Old Shoin, Middle
+  Shoin, Music Room and New Palace in a staggered row and the teahouses Shōkin-tei, Shōka-tei, Shōi-ken and
+  Geppa-rō. Built in three phases from about 1615 to about 1662, it has never burned and keeps its first gardens and
+  buildings. The phases are dated only as estimates (頃と推定), so their starts are written approximate and their ends
+  left out. No maker is written: the pages credit the princes as builders and the garden's maker is a tradition.
+  Shape: a walled garden with its buildings walked on a tour, so an area.

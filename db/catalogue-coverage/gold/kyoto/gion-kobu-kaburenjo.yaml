@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gion-kobu-kaburenjo
+ids: {wikidata: Q20043881}
+statements:
+  name: Gion Kobu Kaburenjo
+  alias: [Gion Kōbu Kaburenjo, Gion Kobu Kaburen-jo, 祇園甲部歌舞練場]
+  shape: point
+  location: {lat: 35.001444, lon: 135.775583}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: gion, source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場, note: "the theatre of the Gion Kōbu geisha district, at Gion-machi Minamigawa off Hanamikōji"}
+  construction: {until: "1913", source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場, note: "the present theatre, completed (竣工) in Taishō 2 when the Kaburenjo moved here; altered in a large renovation in 1953"}
+  closure: {from: "2016-10-07", until: "2023-02-07", source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場, note: "closed for a seismic survey and the renovation that followed; reopened with a ceremony on 7 February 2023"}
+  access: open
+  website: https://www.miyako-odori.jp/
+  wikipedia_url: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場
+  address: 570-2 Gion-machi Minamigawa, Higashiyama-ku, Kyoto
+  stood: {from: "1913", source: https://ja.wikipedia.org/wiki/祇園甲部歌舞練場}
+kinds:
+  entertainment-venues: {}
+sources:
+  - https://ja.wikipedia.org/wiki/祇園甲部歌舞練場
+  - https://ja.wikipedia.org/wiki/ギオンコーナー
+unmodelled:
+  - fact: "The Gion Kōbu Kaburenjo was founded for the Miyako Odori, first staged in 1872, and opened in 1873 in Seijū-in, a converted sub-temple of Kennin-ji, before it moved to its present theatre in 1913"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The theatre of the Gion Kōbu geisha district, built in the Japanese style for the Miyako Odori, the spring
+  dances held there every year (the survey's miyako-odori), and for the geiko's other recitals; a Registered
+  Tangible Cultural Property since 2001. Its grounds also hold the Yasaka Kaikan of 1936, now a hotel, and since
+  2023 its small theatre houses the Gion Corner show (gion-corner). It reopened in February 2023 after six years
+  of seismic works.
+  No picture: Wikidata's photograph shows the Yasaka Kaikan and the gate to the grounds, not the theatre.
+  No use is written: it was built as a theatre.

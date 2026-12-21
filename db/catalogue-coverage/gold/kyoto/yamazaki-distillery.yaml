@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yamazaki-distillery
+ids: {wikidata: Q1417541}
+statements:
+  name: Yamazaki Distillery
+  alias: [山崎蒸溜所, Yamazaki jōryūsho, Suntory Yamazaki Distillery]
+  shape: area
+  location: {lat: 34.89319, lon: 135.67456}
+  placed_in: {value: Japan > Osaka Prefecture > Shimamoto, source: judgement, note: "the town of Shimamoto in Mishima District, Osaka Prefecture, on the border with Kyoto Prefecture; the path's levels are the annotator's reading of the region tree"}
+  construction: {from: "1923-10", until: "1924-11-11", source: https://ja.wikipedia.org/wiki/山崎蒸溜所, note: "the site was bought on 1 October 1923 and building began that month; finished on 11 November 1924. The English page's \"Opened in 1923\" is the year of the start; the Japanese page's dated history is followed"}
+  use: {value: whisky distillery, from: "1924", source: https://ja.wikipedia.org/wiki/山崎蒸溜所, note: "Japan's first malt whisky distillery, built by Kotobukiya (later Suntory) under its founder Torii Shinjirō, with Taketsuru Masataka in charge of the plant; the first whisky, Shirofuda, was sold in 1929, five years after operation began"}
+  access: {value: restricted, source: https://www.japan-guide.com/e/e3974.html, note: "the distillery is seen on tours booked in advance"}
+  website: https://www.suntory.co.jp/factory/yamazaki/
+  wikipedia_url: https://en.wikipedia.org/wiki/Yamazaki_distillery
+  picture: "Suntory Yamazaki Distillery01.jpg"
+  stood: {from: "1924-11-11", source: https://ja.wikipedia.org/wiki/山崎蒸溜所}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - https://ja.wikipedia.org/wiki/山崎蒸溜所
+  - https://en.wikipedia.org/wiki/Yamazaki_distillery
+  - https://www.japan-guide.com/e/e3974.html
+notes: |
+  Suntory's malt whisky distillery at Yamazaki, between Kyoto and Osaka, where the Katsura, Uji and Kizu rivers
+  meet: the site was chosen for its water, known since the Man'yōshū, and its nearness to the Osaka market.
+  It worked through the war as a designated army supplier and escaped the bombing. Its stills grew from two to
+  sixteen (2013); a rebuilding of 1987-1989 brought wooden washbacks and direct-fired stills. The museum and the
+  "Whisky Library" of some 7,000 bottles stand on the site. It lies just over the prefectural border in Osaka
+  Prefecture, inside the survey's circle. Its own site was not read: its robots.txt answers 403 to the
+  project's client; the website is the one Wikidata names.

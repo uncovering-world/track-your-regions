@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shijo-kawaramachi
+ids: {wikidata: Q7496524}
+statements:
+  name: Shijo-Kawaramachi
+  alias: [Shijō Kawaramachi, 四条河原町]
+  shape: area
+  location: {lat: 35.00378, lon: 135.76928}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Shijō_Kawaramachi
+  picture: "Shijo Kawaramachi-2.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://ja.wikipedia.org/wiki/四条河原町
+  - https://en.wikipedia.org/wiki/Shijō_Kawaramachi
+notes: |
+  Kyoto's main shopping and nightlife district, named after the crossing of Shijō-dōri and Kawaramachi-dōri and
+  spread around it: the city's largest commercial quarter, with the Takashimaya and Daimaru department stores on
+  Shijō-dōri towards Karasuma, and the shopping streets of Kawaramachi-dōri, Teramachi and Shinkyōgoku to the
+  north. Kyoto-Kawaramachi Station of the Hankyu line lies under the crossing; Pontochō and, across the Kamo,
+  Gion border it. The survey's aliases name its streets and stores (Shijō-dōri, Kawaramachi, Takashimaya,
+  Daimaru) and are not copied. The survey files it under squares and streets; it is the district around a
+  crossing, not a street a traveller walks, so it is filed as a neighbourhood.

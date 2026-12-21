@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-botanical-garden
+ids: {wikidata: Q3106834, osm: way/98106475}
+statements:
+  name: Kyoto Botanical Garden
+  alias: [Kyoto Prefectural Botanical Garden, Kyoto Botanical Gardens, 京都府立植物園]
+  shape: area
+  location: {lat: 35.048333, lon: 135.761111}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1917-04-09", until: "1923-11-10", source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "built from the ground-breaking of 9 April 1917 as the Taiten Kinen Botanical Garden, for the Taishō enthronement, keeping the Nakaragi forest and its shrine as they were; designed by Terasaki Ryōsaku"}
+    - {from: "1957-12-12", until: "1961-04-24", source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "restored after the occupation forces, who had built 140 houses, a school and a fire station on it, gave all of it back on 12 December 1957; reopened on 24 April 1961 before a new domed greenhouse"}
+    - {until: "1970", source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "the Nihon no Mori area"}
+    - {until: "1992-03", source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "the conservatory, one of the largest in Japan then, of 4,694 m2, glass on iron frames, shaped after Kinkaku-ji and the northern hills (the English page)"}
+  maker: {value: Terasaki Ryōsaku, role: designer, source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "設計者は明治神宮を手がけた寺崎良策だった"}
+  closure: {from: "1946-10", until: "1961-04-24", source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "taken whole by the occupation forces in October 1946, given back in part in 1954 and whole on 12 December 1957, and reopened on 24 April 1961"}
+  access: open
+  website: https://www.kyotobotanicalgardens.jp/english
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Botanical_Garden
+  picture: "KyotoBotanicalGarden.jpg"
+  address: Shimogamo Hangi-chō, Sakyō-ku, Kyoto
+  stood: {from: "1923-11-10", source: https://ja.wikipedia.org/wiki/京都府立植物園, note: "opened on 10 November 1923, the anniversary of the Taishō enthronement; from 1 January 1924 it was open for a fee, which the page's summary and the English page give as its opening"}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - https://en.wikipedia.org/wiki/Kyoto_Botanical_Garden
+  - https://ja.wikipedia.org/wiki/京都府立植物園
+notes: |
+  Japan's first public botanical garden, 24 ha beside the Kamo River in Sakyō-ku, with about 120,000 plants of some
+  12,000 kinds in about twenty areas, the conservatory and, in its north half, the Nakaragi forest, a remnant of the
+  Yamashiro basin's old woodland, the grove of a shrine of Kamigamo that the occupation sent away in 1946. Open daily for a fee. Its ground was bought in 1913 for an exhibition for the Taishō enthronement,
+  which was held at Okazaki instead, and the garden was voted in 1915 with the Mitsui family's help. The opening is
+  written as the Japanese page's history gives it, 10 November 1923; its summary and the English page give 1924, the
+  year paid admission began. The Shōwa Memorial Hall, used as the American officers' club, burned on 24 February
+  1951. A garden made for the public, so no use is written.

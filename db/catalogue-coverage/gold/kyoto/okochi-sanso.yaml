@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: okochi-sanso
+ids: {wikidata: Q8081591}
+statements:
+  name: Ōkōchi Sansō
+  alias: [Okochi Sanso, 大河内山荘, Okochi Mountain Villa, Ōkōchi Sansō Garden]
+  shape: area
+  location: {lat: 35.017269, lon: 135.669347}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D, note: "\"the former home and garden of ... Denjirō Ōkōchi in Arashiyama\", on the slopes of Mount Ogura behind Tenryū-ji, next to Arashiyama Park and the bamboo grove"}
+  construction: {from: "1931", until: "1962", source: https://ja.wikipedia.org/wiki/大河内山荘, note: "begun by Ōkōchi Denjirō at 34 and built up over thirty years until his death at 64; the page writes Shōwa 9 (1931), and 1931, which Wikidata gives too, is written; the English page has the main buildings of the 1930s and 1940s"}
+  maker:
+    - {value: Ōkōchi Denjirō, role: designer, source: https://ja.wikipedia.org/wiki/大河内山荘, note: "自身で設計し, he designed the garden himself"}
+    - {value: Hirose Rihei, role: builder, source: https://ja.wikipedia.org/wiki/大河内山荘, note: "the gardener with whom he made the garden"}
+    - {value: Fuefuki Kaichirō, role: builder, source: https://ja.wikipedia.org/wiki/大河内山荘, note: "the sukiya carpenter who built the Daijōkaku to Ōkōchi's plan"}
+  use:
+    - {value: villa of the actor Ōkōchi Denjirō, from: "193X", until: "1962", source: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D}
+    - {value: garden open to the public, source: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D, note: "\"opened to the public after his death in 1962\", in a year the pages do not give"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D
+  picture: "Okochi Sanso13n4410.jpg"
+  address: Saga Ogurayama Tabuchiyama-chō, Ukyō-ku, Kyoto
+  stood: {from: "193X", source: https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D, note: "\"The main structures were built in the 1930s and 1940s\""}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/%C5%8Ck%C5%8Dchi_Sans%C5%8D
+  - https://ja.wikipedia.org/wiki/大河内山荘
+unmodelled:
+  - fact: "Ōkōchi Sansō's Jibutsudō is a Meiji-era building moved to the villa, by the English page"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The villa and stroll garden of the period-film actor Ōkōchi Denjirō, about 2 ha on the south-east face of Mount
+  Ogura, borrowing Arashiyama, Mount Hiei in the distance and the Hozu gorge as scenery. Its Daijōkaku, Jibutsudō,
+  Tekisui-an teahouse and middle gate were registered as tangible cultural properties in 2003; a small museum of the
+  actor stands in it. Entered for a fee, which once included matcha and a sweet. The Japanese page's date, Shōwa 9
+  (1931), mixes two years (Shōwa 9 is 1934); Wikidata gives 1931, which is written. The English page has the
+  Jibutsudō a Meiji building moved here, the Japanese page one of the villa's first buildings.

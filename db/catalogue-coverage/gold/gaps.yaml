@@ -551,3 +551,171 @@
   subject: kyoto/kyoto-railway-museum
   class: reused-part
   missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "The garden of Katsura Imperial Villa is given by an old tradition to Kobori Enshū, which the Japanese page doubts; Nakanuma Sakyō and Gyokuenbō are named as possible makers"
+  subject: kyoto/katsura-imperial-villa
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "Shugakuin Imperial Villa's Middle Garden was built about the same time as a palace for a daughter of Go-Mizunoo, became the temple Rinkyū-ji, and was joined to the villa only in 1885; its guest hall was moved there in 1678 from the palace of Tōfuku-mon'in"
+  subject: kyoto/shugakuin-imperial-villa
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Togetsukyō Bridge is said to have been first built by the monk Dōshō in 836, about 100 m upstream of its present site, as the Hōrin-ji bridge, before Suminokura Ryōi moved it to the present site in 1606"
+  subject: kyoto/togetsukyo-bridge
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Isuien's Front Garden is dated only to the Enpō era, 1673-1681"
+  subject: kyoto/isuien-garden
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The making of Isuien's Rear Garden is given to the 12th master of Urasenke, Yūmyōsai, by the Japanese page and to the garden maker Horitoku by the English page; the garden's own page names neither, and has Yūmyōsai guide only its Seishū-an teahouse"
+  subject: kyoto/isuien-garden
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "Isuien's Sanshū-tei was a building Kiyosu Dōsei moved here as his villa's main house, and its Yagyū-dō is the memorial hall of Hōtoku-ji, the Yagyū clan's temple, moved here in the Meiji era"
+  subject: kyoto/isuien-garden
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Ōkōchi Sansō's Jibutsudō is a Meiji-era building moved to the villa, by the English page"
+  subject: kyoto/okochi-sanso
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Garden Museum Hiei keeps the revolving observation tower of the Hieizan summit amusement park, which stood on the site from 1959 to 2000"
+  subject: kyoto/garden-museum-hiei
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "The Great Buddha of Nara was begun at its present site in 745 and its eyes were opened in 752; its head is of the Edo period and most of its body of the Kamakura repair"
+  subject: kyoto/great-buddha-of-nara-daibutsu
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Niō of Tōdai-ji's Nandaimon were carved in 69 days in 1203"
+  subject: kyoto/nio-guardians-of-the-nandaimon
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "Of Sanjūsangen-dō's 1,001 standing Kannon, 124 are of the hall's founding in 1164, saved from the fire of 1249, 876 of the rebuilding finished in 1266 and one of the Muromachi period"
+  subject: kyoto/1001-statues-of-the-thousand-armed-kannon
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The 1,001 standing Kannon of Sanjūsangen-dō were made by the sculptors of the Kei, En and In schools, of whom 504 statues name their maker and the Heian ones none; Tankei made nine"
+  subject: kyoto/1001-statues-of-the-thousand-armed-kannon
+  class: many-hands
+  missing: "the makers of a work made by many hands, most of them unnamed: maker lists people, and the named few would state the work's makers wrongly whole"
+- fact: "Tankei's seated Thousand-armed Kannon was begun in 1251 and finished in 1254"
+  subject: kyoto/thousand-armed-kannon-seated-sanjusangen-do
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "Jōchō's Amida of the Phoenix Hall was made for the hall's dedication in 1053"
+  subject: kyoto/amida-nyorai-by-jocho
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Kudara Kannon was made in the first half to the middle of the 7th century"
+  subject: kyoto/kudara-kannon
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Kudara Kannon was deposited with the Imperial Nara Museum from the late Meiji period to the early Shōwa period"
+  subject: kyoto/kudara-kannon
+  class: bounded-date
+  missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+- fact: "The Yakushi Triad is of the late 7th or early 8th century: either cast by 688 at the first Yakushi-ji in Fujiwara-kyō and moved, or cast new after the temple moved to Heijō-kyō; the question is not settled"
+  subject: kyoto/yakushi-triad
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Ashura of Kōfuku-ji was made in 734"
+  subject: kyoto/ashura-statue
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Ashura of Kōfuku-ji is attributed to the sculptor Shōgun Manpuku, with Hata no Ushikai as its painter"
+  subject: kyoto/ashura-statue
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "Of the Chōjū-jinbutsu-giga's four scrolls, the first two are of the late Heian period and the last two of the Kamakura period"
+  subject: kyoto/choju-jinbutsu-giga
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Chōjū-jinbutsu-giga is traditionally attributed to Toba Sōjō Kakuyū; other painters have been named, and none is proven"
+  subject: kyoto/choju-jinbutsu-giga
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "Kōzan-ji owns the Chōjū-jinbutsu-giga, which is kept in the Tokyo and Kyoto National Museums, while the temple shows reproductions"
+  subject: kyoto/choju-jinbutsu-giga
+  class: owner
+  missing: "a work's owner apart from the place that holds it: held_at names the holder, and an owner that has deposited the work elsewhere has no field"
+- fact: "The Twin Dragons were painted over one year and ten months and finished in April 2002"
+  subject: kyoto/twin-dragons-ceiling-painting-koizumi-junsaku
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "Sōtatsu's Wind God and Thunder God screens were painted in the early 17th century"
+  subject: kyoto/wind-god-and-thunder-god-screens-tawaraya-sotatsu
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "Kennin-ji owns Sōtatsu's Wind God and Thunder God screens and has deposited them with the Kyoto National Museum, while it shows a high-definition reproduction in its own rooms"
+  subject: kyoto/wind-god-and-thunder-god-screens-tawaraya-sotatsu
+  class: owner
+  missing: "a work's owner apart from the place that holds it: held_at names the holder, and an owner that has deposited the work elsewhere has no field"
+- fact: "The Ninomaru Palace's wall paintings were painted for the palace's rebuilding of 1624-1626"
+  subject: kyoto/kano-school-wall-paintings-of-the-ninomaru-palace
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Shiroshoin's paintings are given to Kanō Kōi by the castle's plan, against other scholars' attributions, and in 2019 the castle's research gave the Ōhiroma's pine and hawks to Kanō Sanraku rather than Tan'yū"
+  subject: kyoto/kano-school-wall-paintings-of-the-ninomaru-palace
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "The Hōkan Miroku of Kōryū-ji is of the 7th century, most likely brought from the Korean peninsula, perhaps the statue the Nihon Shoki says came from Silla in 623"
+  subject: kyoto/miroku-bosatsu-hokan-miroku
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "Ryōan-ji's Chisoku no tsukubai is said to have been given by Tokugawa Mitsukuni, lord of Mito"
+  subject: kyoto/ryoan-ji-tsukubai-original
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "The Shaka Triad of Hōryū-ji's Kondō was made in 623, by the inscription on its halo"
+  subject: kyoto/shaka-triad-of-horyu-ji
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "Chūgū-ji's bodhisattva in meditation is of the Asuka period"
+  subject: kyoto/bodhisattva-in-meditation-chugu-ji
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Twelve Heavenly Generals of Shin-Yakushi-ji are clay statues of the Tenpyō period, one of them a replacement made by Hosoya Jiraku in 1931"
+  subject: kyoto/twelve-heavenly-generals-of-shin-yakushi-ji
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The 21 statues of Tō-ji's Lecture Hall had their eye-opening in 839; the five Buddhas and the central bodhisattva are replacements of the Muromachi to Edo periods"
+  subject: kyoto/three-dimensional-mandala-of-to-ji
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The plan of Tō-ji's three-dimensional mandala is held to be Kūkai's"
+  subject: kyoto/three-dimensional-mandala-of-to-ji
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "The Gion Kōbu Kaburenjo was founded for the Miyako Odori, first staged in 1872, and opened in 1873 in Seijū-in, a converted sub-temple of Kennin-ji, before it moved to its present theatre in 1913"
+  subject: kyoto/gion-kobu-kaburenjo
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Nijō Jinya's main house was built after the great fire of 1788, towards the end of the 18th century"
+  subject: kyoto/nijo-jinya
+  class: bounded-date
+  missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+- fact: "The Kōka-ryū ninja house was built in the Genroku era (1688-1704)"
+  subject: kyoto/koka-ryu-ninja-house
+  class: bounded-date
+  missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+- fact: "The Teradaya inn of the incidents of 1862 and 1866 stood on the lot east of the present building, a memorial garden owned by the city since 1914, and was burned or damaged in the battle of Toba-Fushimi in 1868"
+  subject: kyoto/teradaya
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Whether the present Teradaya was rebuilt in the Keiō era from the old inn's parts, as a 2023 study argues, or built later, as the City of Kyoto concluded in 2008, is disputed"
+  subject: kyoto/teradaya
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "Fish is said to have been sold on Nishikikōji from the Enryaku era (782-805), unrecorded; a record of 1311 shows a few fish shops there; the shogunate's licence of 1615 began the fish market"
+  subject: kyoto/nishiki-market
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The village's trick ninja house (からくり忍者屋敷) is the house of the family of Fujibayashi Yasutake, author of the Bansenshūkai, taken down and re-erected here"
+  subject: kyoto/koka-ninja-village
+  class: reused-part
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "Funaoka Onsen fell on hard times in the war and after it, and reopened as an ordinary public bath in 1947; when it closed is not known"
+  subject: kyoto/funaoka-onsen
+  class: bounded-date
+  missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"

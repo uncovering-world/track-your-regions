@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-state-guest-house
+ids: {wikidata: Q26791586}
+statements:
+  name: Kyoto State Guest House
+  alias: [Kyoto Geihinkan, Kyōto Geihinkan, 京都迎賓館]
+  shape: area
+  location: {lat: 35.025, lon: 135.765833}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: kyoto-gyoen-national-garden, source: https://ja.wikipedia.org/wiki/京都迎賓館, note: "the page: 立地は、江戸時代に複数の公家の邸宅が建っていた京都御苑の北東部, in the north-east of the Kyoto Gyoen, where court nobles' houses stood in the Edo period"}
+  construction: {from: "2002-03", until: "2005-02", source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House}
+  maker:
+    - {value: Nikken Sekkei, role: architect, source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House}
+    - {value: Sano Tōemon, role: designer, source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House, note: "the Japanese garden, made by Kyoto gardeners round Sano Tōemon, under the supervision of Amasaki Hiromasa"}
+  access: {value: restricted, source: https://ja.wikipedia.org/wiki/京都迎賓館, note: "open to the public all year since July 2016 so far as receiving state guests allows; some rooms only on special openings"}
+  website: https://www.geihinkan.go.jp/kyoto/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House
+  picture: "Kyoto State Guest House Main Gate.JPG"
+  stood: {from: "2005-04-17", source: https://en.wikipedia.org/wiki/Kyoto_State_Guest_House, note: "opened on 17 April 2005"}
+kinds:
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kyoto_State_Guest_House
+  - https://ja.wikipedia.org/wiki/京都迎賓館
+notes: |
+  The government's Japanese-style state guest house, approved by the Cabinet in October 1994 for the 1,200th
+  anniversary of Heian-kyō, built from March 2002 to February 2005 to Nikken Sekkei's design and opened on 17 April
+  2005; the first state guest was Vietnam's president in November 2007. Public rooms to the south, guest rooms to the
+  north, round a great pond garden by Sano Tōemon's gardeners; the halls are works of Kyoto's crafts (the Fuji-no-ma,
+  the Kiri-no-ma). Shape: a walled lot of 20,140 m2 whose building, of 16,000 m2 of floor, stands round its garden
+  courts, walked through on a visit, so an area; the city's outline pass should confirm the building's own outline
+  reaches 1 ha. A purpose-built guest house, so no use is written.

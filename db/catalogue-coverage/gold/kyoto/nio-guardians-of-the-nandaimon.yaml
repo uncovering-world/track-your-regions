@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: nio-guardians-of-the-nandaimon
+ids: {wikidata: Q17635755}
+statements:
+  name: Niō guardians of the Nandaimon
+  alias: [Kongō Rikishi of the Nandaimon, Tōdai-ji Niō, 東大寺南大門金剛力士像]
+  maker:
+    - {value: Unkei, role: artist, source: https://ja.wikipedia.org/wiki/東大寺, note: "named with the others in the 東大寺別当次第 and on the inscriptions found in the 1988-1993 repair; Unkei led the work as chief sculptor"}
+    - {value: Kaikei, role: artist, source: https://ja.wikipedia.org/wiki/東大寺}
+    - {value: Jōkaku, role: artist, source: https://ja.wikipedia.org/wiki/東大寺}
+    - {value: Tankei, role: artist, source: https://ja.wikipedia.org/wiki/東大寺}
+  held_at: {value: todai-ji, source: https://ja.wikipedia.org/wiki/東大寺, note: "in the two side bays of the Nandaimon, the Great South Gate, rebuilt in 1199"}
+  iconic: true
+  picture: "Todaiji09.JPG"
+  work_type: sculpture
+  depicts: [Q539715]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/東大寺
+  - https://en.wikipedia.org/wiki/Tōdai-ji
+  - https://www.japan-guide.com/e/e4100.html
+unmodelled:
+  - fact: "The Niō of Tōdai-ji's Nandaimon were carved in 69 days in 1203"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  The pair of wooden Kongō Rikishi, about 8.4 m high, carved in 69 days in Kennin 3 (1203) for the Nandaimon of
+  Chōgen's rebuilding. The four sculptors are named by the records and by the inscriptions found inside the figures
+  in the 1988-1993 repair; how the two figures were shared between them is disputed, so no maker is tied to one
+  figure. The open-mouthed Agyō stands on the left and the closed-mouthed Ungyō on the right, the reverse of the
+  usual order, and they face each other across the passage rather than outward. A National Treasure.
+  One file for the pair, as the survey and Wikidata hold it. No English or Japanese article of the pair itself; the
+  temple's pages describe them, so no wikipedia_url.

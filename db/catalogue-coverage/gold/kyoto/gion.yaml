@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gion
+ids: {wikidata: Q926312, osm: relation/9541222}
+statements:
+  name: Gion
+  alias: [祇園]
+  shape: area
+  location: {lat: 35.00349, lon: 135.77505}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Gion
+  picture: "Gion.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Gion
+  - https://ja.wikipedia.org/wiki/祇園
+  - https://www.japan-guide.com/e/e3902.html
+notes: |
+  Kyoto's best-known geisha district, grown from the Kamakura period as the town before the gate of the Gion
+  shrine, today Yasaka Shrine. Its name is a common one with no fixed limits: by the Japanese page roughly
+  Yasaka Shrine on the east, Kennin-ji on the south, the Kamo River on the west and Shinbashi-dōri on the north,
+  around Shijō-dōri. It holds the hanamachi Gion Kōbu and Gion Higashi, Hanamikōji, the Minami-za and the
+  Shirakawa canal; the Shinbashi-dōri and Shirakawa streets in its north are a national Important Preservation
+  District for Groups of Traditional Buildings, and the blocks either side of Hanamikōji a city preservation
+  district. Yasaka Shrine and Shinmonzen-dōri (files of their own) state their within.
+  Kennin-ji is not written within it: japan-guide places it "just south of" Gion, and the Japanese page makes
+  it the quarter's southern limit. The survey's aliases name parts (Hanamikōji, Shinbashi, the Shirakawa canal,
+  the hanamachi Gion Higashi) and are not copied.

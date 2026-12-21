@@ -9,6 +9,7 @@ statements:
   location: {value: {lat: 34.68431, lon: 135.86453}, source: https://ja.wikipedia.org/wiki/春日山原始林}
   placed_in: Japan > Nara Prefecture > Nara
   part_of: {value: historic-monuments-of-ancient-nara, role: component, source: "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara", note: "the eighth component in the article's list"}
+  within: {value: nara-park, source: https://en.wikipedia.org/wiki/Nara_Park, note: "\"Within this 660-hectare area\" of the park, the Japanese page counts the Special Natural Monument among the park's cultural properties and sights"}
   access: {value: restricted, source: https://ja.wikipedia.org/wiki/春日山原始林, note: "the 9.4 km Kasugayama trail circles the forest, open only on some stretches; entering the forest itself, fire and taking plants or animals are forbidden"}
   wikipedia_url: https://en.wikipedia.org/wiki/Kasugayama_Primeval_Forest
   picture: "Kasugayama Primeval Forest 02.jpg"

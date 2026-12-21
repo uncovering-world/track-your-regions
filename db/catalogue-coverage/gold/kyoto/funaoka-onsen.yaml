@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: funaoka-onsen
+ids: {wikidata: Q11614050}
+statements:
+  name: Funaoka Onsen
+  alias: [船岡温泉]
+  shape: point
+  location: {lat: 35.03691, lon: 135.74458}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1923", source: https://ja.wikipedia.org/wiki/船岡温泉, note: "the wooden building of the restaurant inn Funaoka-rō, now the bath's entrance and dressing hall with its lacquered coffered ceiling and carved transoms; the English page also dates the building to 1923"}
+    - {until: "1932", source: https://ja.wikipedia.org/wiki/船岡温泉, note: "the bath hall behind the dressing hall, in reinforced concrete, since refitted inside with modern baths"}
+  use:
+    - {value: restaurant inn, from: "1923", until: "", source: https://ja.wikipedia.org/wiki/船岡温泉, note: "built as the restaurant inn Funaoka-rō (舟岡楼); the page gives no date for its end"}
+    - {value: public bath, from: "1933", source: https://ja.wikipedia.org/wiki/船岡温泉, note: "renamed Tokushu Funaoka Onsen in 1933, with Japan's first licensed electric bath; reopened as an ordinary public bath in 1947 after the hardship of the war years"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Funaoka_Onsen
+  picture: "Funaoka-Onsen201307.JPG"
+  address: 82-1 Murasakino Minami-Funaoka-chō, Kita-ku, Kyoto
+  stood: {from: "1923", source: https://ja.wikipedia.org/wiki/船岡温泉}
+kinds:
+  baths-and-spas: {}
+sources:
+  - https://ja.wikipedia.org/wiki/船岡温泉
+  - https://en.wikipedia.org/wiki/Funaoka_Onsen
+unmodelled:
+  - fact: "Funaoka Onsen fell on hard times in the war and after it, and reopened as an ordinary public bath in 1947; when it closed is not known"
+    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+notes: |
+  A neighbourhood public bath (sentō) of Kyoto at the south foot of Funaokayama, on the south side of
+  Kuramaguchi-dōri, in a former restaurant inn: an "onsen" by the old Kamigata custom of naming bathhouses, not
+  a hot spring. The outside keeps the look of the 1923 inn; the wooden dressing hall keeps its lacquered
+  coffered ceiling with carvings of a tengu and Minamoto no Yoshitsune, and its corridor reuses part of the old
+  Kikusui bridge. Its baths include an electric bath, a herb bath, a sauna and an open-air bath in the
+  courtyard. The dressing hall, the bath hall, the old Funaoka-rō and the old barber's shop have been Registered
+  Tangible Cultural Properties since July 2003. Its closing in the war years, which the page dates only by the
+  reopening of 1947, is in the gap register rather than written as a closure.

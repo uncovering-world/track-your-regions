@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nara-park
+ids: {wikidata: Q1186358, osm: way/456314269}
+statements:
+  name: Nara Park
+  alias: [Nara-koen, Nara Kōen, 奈良公園]
+  shape: area
+  location: {lat: 34.685453, lon: 135.843411}
+  placed_in: Japan > Nara Prefecture > Nara
+  access: {value: open, source: https://ja.wikipedia.org/wiki/奈良公園, note: "no walls, fences or gates and no fee, open 24 hours a day all year; the temples' and shrines' halls inside it are ticketed on their own"}
+  website: https://www3.pref.nara.jp/park/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nara_Park
+  picture: "Nara Park, November 2016.jpg"
+  stood: {from: "1880-02-14", source: https://ja.wikipedia.org/wiki/奈良公園, note: "opened on 14 February 1880 by a Grand Council of State notice, on 14 ha of Kōfuku-ji's former precinct, then government land"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Nara_Park
+  - https://ja.wikipedia.org/wiki/奈良公園
+notes: |
+  The gold writes the Nara Park a visitor knows, the area of about 660 ha, 4 km by 2 km, that the Nara Prefectural
+  Government counts as the park and that is usually called so (通常はこの周辺社寺を含めたエリアを"奈良公園"と呼ぶ): the
+  prefectural urban park of 502.38 ha (39.82 ha of open ground such as Sarusawa Pond, the Ara pond and Kasugano, and
+  462.56 ha of hills such as Mount Wakakusa), the Place of Scenic Beauty of 524 ha, which adds the precincts of
+  Tōdai-ji and Kōfuku-ji, and the grounds beside them: Kasuga Taisha, Mount Mikasa, the Nara National Museum and the
+  Shōsō-in. The official 502 ha leaves out every temple and shrine precinct, so it would split the ground a
+  traveller walks among the deer, from Kōfuku-ji to Tōdai-ji and Kasuga Taisha, along fences that are not there.
+  The park began in 1880 with 14 ha of Kōfuku-ji's precinct, took in Tōdai-ji's precinct, Kasugano and the hills in
+  1889 (535 ha), lost the temple precincts in 1949-1951 (500 ha) and was declared again under the Urban Park Act in
+  1960 at 502 ha. About 1,200 sika deer, a Natural Monument, roam it. The park was designated on temple ground and
+  hills rather than built, and holds many structures of many periods, each with its own file where the gold has one,
+  so no construction is written; nor a use, since it was made for the public.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sarusawa-pond
+ids: {wikidata: Q11572131, osm: way/59465653}
+statements:
+  name: Sarusawa Pond
+  alias: [Sarusawa-ike, 猿沢池, Sarusawa no Ike]
+  shape: area
+  location: {lat: 34.681389, lon: 135.830833}
+  placed_in: Japan > Nara Prefecture > Nara
+  within: {value: nara-park, source: https://ja.wikipedia.org/wiki/猿沢池, note: "the page: 奈良県奈良市の奈良公園にある周囲360メートルの池; its ground is one of the prefectural park's sections, the Sarusawa-ike enchi (ja.wikipedia 奈良公園)"}
+  construction: {until: "0749", source: https://ja.wikipedia.org/wiki/猿沢池, note: "an artificial pond made in Tenpyō 21, 749, as Kōfuku-ji's hōjō-ike, the pond where captured creatures are set free"}
+  access: open
+  website: http://nara-park.com/en/spot/sarusawaike/
+  wikipedia_url: https://ja.wikipedia.org/wiki/猿沢池
+  picture: "Sarusawaike01.jpg"
+  stood: {from: "0749", source: https://ja.wikipedia.org/wiki/猿沢池}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - https://ja.wikipedia.org/wiki/猿沢池
+  - https://ja.wikipedia.org/wiki/奈良公園
+notes: |
+  The pond of 360 m round below Kōfuku-ji's five-storied pagoda, whose reflection with the willows, Sarusawa-ike no
+  tsuki, is one of the Eight Views of Nara; the 52 steps lead up to Kōfuku-ji from its north side. Kōfuku-ji's
+  hōjō-e is held at it every April, and the Uneme festival at the Uneme shrine on its bank. Sanjō-dōri runs along
+  its north side, the way from the stations to Kasuga Taisha. It has no English article, so the Japanese one is
+  written. The survey files it under parks and gardens; it is a pond in a park and neither garden nor park, so no
+  type is written. A pond made for the temple, so no use is written.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sento-imperial-palace
+ids: {wikidata: Q123397607}
+statements:
+  name: Kyoto Sentō Imperial Palace
+  alias: [Sento Imperial Palace, Sentō Imperial Palace, Sento Gosho, 京都仙洞御所, 仙洞御所, Sakuramachi-dono]
+  shape: area
+  location: {lat: 35.023303, lon: 135.763292}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: kyoto-gyoen-national-garden, source: https://ja.wikipedia.org/wiki/仙洞御所, note: "the page: 京都市上京区にある京都御苑内で、京都御所の南東に位置している, inside the Kyoto Gyoen, south-east of the Imperial Palace"}
+  construction:
+    - {from: "1627", until: "1630", source: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace, note: "built from Kan'ei 4, 1627, on the site of the Kyōto Shinjō for the retired Emperor Go-Mizunoo (the Japanese page), completed in 1630 (the English page); its formal name was Sakuramachi-dono"}
+    - {from: "1684", until: "1688", source: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace, note: "the north pond extended and reworked"}
+    - {from: "1747", until: "1747", source: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace, note: "the north and south ponds linked by a short canal"}
+    - {until: "1808", source: https://ja.wikipedia.org/wiki/仙洞御所, note: "the Seika-tei teahouse, built in Bunka 5, one of the two buildings left"}
+  maker: {value: Kobori Enshū, role: designer, source: https://ja.wikipedia.org/wiki/仙洞御所, note: "the page: 初め小堀遠州によって築庭されたが、のちに後水尾上皇の意向により大きく改造されている; the English page: the gardens laid out in 1630 by Kobori Enshū"}
+  use:
+    - {value: palace of the retired emperors, from: "1630", until: "1840", source: https://ja.wikipedia.org/wiki/仙洞御所, note: "nine retired emperors lived here, from Go-Mizunoo to Kōkaku, after whose death in Tenpō 11, 1840, no emperor abdicated until 2019"}
+    - {value: garden of the Kyoto Ōmiya Palace, from: "1867", source: https://ja.wikipedia.org/wiki/仙洞御所, note: "from Keiō 3 joined to the neighbouring Ōmiya Palace, where the emperor stays in Kyoto, as one residence"}
+  access: {value: restricted, source: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace, note: "administered by the Imperial Household Agency and opened to visitors on its guided tours"}
+  website: https://sankan.kunaicho.go.jp/english/guide/sento.html
+  wikipedia_url: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace
+  picture: "Sento Imperial Palace - Seika-tei with beach.jpg"
+  stood: {from: "1630", source: https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace, note: "completed in 1630 for Go-Mizunoo's retirement"}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Sent%C5%8D_Imperial_Palace
+  - https://ja.wikipedia.org/wiki/仙洞御所
+notes: |
+  The garden of the palace built for the retired Emperor Go-Mizunoo in 1627-1630 in the south-east of the Kyoto
+  Imperial Palace's enclosure, 8.9 ha. The palace burned and was rebuilt several times (rebuilt in 1708 by Kinoshita
+  Kinsada, the Japanese page) until the fire of 1854 (Kaei 7, Ansei 1), after which its buildings were never rebuilt;
+  only the Seika-tei of 1808, the Yūshin-tei teahouse given by the Konoe family in the Meiji era, a small shrine, an
+  ice house and the garden remain. A traveller visits the garden, which stands, so its period of standing is not
+  split. Its pond garden, laid out by Kobori Enshū, was much reworked at Go-Mizunoo's wish. Renamed Kyoto Sentō
+  Imperial Palace in 2019, when the retired Emperor Akihito's residence in Tokyo took the name Sentō Imperial
+  Palace; the English page's title names both.
+  The survey line names Q909444, the title Sentō Imperial Palace that any retired emperor's residence bears, now the
+  one in Tokyo; the Kyoto palace is Q123397607 (Kyoto Sentō Imperial Palace, an instance of Q909444, with this
+  palace's point and the Imperial Household Agency's Kyoto page as its website), which is written.
+  Shape: a walled pond garden walked on a tour, so an area.

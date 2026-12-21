@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kiyamachi
+ids: {wikidata: Q6418956, osm: relation/11334115}
+statements:
+  name: Kiyamachi
+  alias: [Kiyamachi-dōri, Kiyamachi Street, 木屋町通, 木屋町]
+  shape: line
+  location: {lat: 35.00345, lon: 135.77055}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  length_km: {value: 2.8, source: https://ja.wikipedia.org/wiki/木屋町通, note: "from Nijō-dōri to Shichijō-dōri, 全長約2.8キロメートル"}
+  construction: {from: "1611", until: "1611", source: https://ja.wikipedia.org/wiki/木屋町通, note: "opened in Keichō 16 (1611) from Nijō with the digging of the Takase canal by Suminokura Ryōi, and first called Korikichō-dōri; the English page gives the same year"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Kiyamachi_Street
+  picture: "高瀬川2583.JPG"
+  stood: {from: "1611", source: https://ja.wikipedia.org/wiki/木屋町通}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://ja.wikipedia.org/wiki/木屋町通
+  - https://en.wikipedia.org/wiki/Kiyamachi_Street
+notes: |
+  The street along the east bank of the Takase canal, from Nijō to Shichijō, just west of Pontochō; the stretch
+  from Nijō to Gojō is what Kyoto calls Kiyamachi. It was laid out with the canal in 1611 and named for the
+  timber and charcoal merchants whose stores lined it once the Takase boats brought their goods up from Osaka
+  and Fushimi. From the 18th century it filled with restaurants, inns and bars; in the last years of the
+  shogunate loyalists met here, and stones among the bars mark where Sakamoto Ryōma and Katsura Kogorō hid and
+  where Ōmura Masujirō, Honma Seiichirō and Sakuma Shōzan fell. No maker is written: the pages credit Suminokura Ryōi with the canal, not the street.

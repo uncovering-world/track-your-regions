@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nishijin-textile-center
+ids: {wikidata: Q140070678}
+statements:
+  name: Nishijin Textile Center
+  alias: [西陣織会館, Nishijin-ori Kaikan]
+  shape: point
+  location: {lat: 35.02884, lon: 135.75171}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: nishijin, source: https://ja.wikipedia.org/wiki/西陣, note: "the Japanese page of Nishijin pictures the centre's entrance; it stands at Horikawa-Imadegawa, on Horikawa-dōri, the eastern limit of Nishijin in the 1717 bounds the page quotes"}
+  access: open
+  website: https://nishijin.or.jp/nishijin_textile_center/
+  picture: "西陣織会館 入口.jpg"
+  address: Horikawa-dōri Imadegawa Minami-iru, Kamigyō-ku, Kyoto
+kinds:
+  markets: {}
+sources:
+  - https://nishijin.or.jp/nishijin_textile_center/
+  - https://ja.wikipedia.org/wiki/西陣
+notes: |
+  The hall of the Nishijin Textile Industry Association (西陣織工業組合), on Horikawa-dōri just south of
+  Imadegawa: a standing display of Nishijin weaving and its records, craftsmen at their looms, short hands-on
+  weaving, kimono dressing and sewing classes, and a shop. Free entry; open 10:00 to 16:00 from October to
+  March and to 17:00 from April to September, closed on Mondays (its own page). No page read dates the
+  building or the centre's opening, so neither stood nor a use is written: the association's chronology ends in
+  1945, and there is no Wikipedia article on the centre. Filed under markets, as the survey does, for its shop
+  and the craftsmen's work on show; Wikidata calls it a craft museum.

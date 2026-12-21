@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: kudara-kannon
+ids: {wikidata: Q11244181}
+statements:
+  name: Kudara Kannon
+  alias: [Kudara Kannon of Hōryū-ji, 百済観音, 木造観音菩薩立像]
+  held_at:
+    - {value: horyu-ji, from: "1941", source: https://ja.wikipedia.org/wiki/百済観音, note: "moved into the temple's new Daihōzōden in 1941, and into the Kudara Kannon Hall of the Daihōzō-in when that was finished in 1998"}
+    - {value: world/louvre, role: loan, from: "1997", until: "1997", source: https://ja.wikipedia.org/wiki/百済観音, note: "shown at the Louvre in the Year of Japan in France"}
+    - {value: nara-national-museum, until: "1941", source: https://ja.wikipedia.org/wiki/百済観音, note: "deposited with the Imperial Nara Museum from the late Meiji period to the early Shōwa period (the museum opened in 1895); no page read dates the deposit's start"}
+    - {value: horyu-ji, from: "1698", until: "", source: https://ja.wikipedia.org/wiki/百済観音, note: "first recorded at the temple in 1698, in the Kondō; it went to the museum in the late Meiji period"}
+  iconic: true
+  wikipedia_url: https://ja.wikipedia.org/wiki/百済観音
+  picture: "Kudara kannon 1.JPG"
+  work_type: sculpture
+  depicts: [Q715162]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/百済観音
+  - https://en.wikipedia.org/wiki/Hōryū-ji
+  - https://www.japan-guide.com/e/e4104.html
+unmodelled:
+  - fact: "The Kudara Kannon was made in the first half to the middle of the 7th century"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "The Kudara Kannon was deposited with the Imperial Nara Museum from the late Meiji period to the early Shōwa period"
+    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+notes: |
+  A slender standing Kannon of camphor wood, 210.9 cm (209 cm on the English page), of the Asuka period; the wood shows it was made in Japan,
+  whatever the name says of Baekje (Kudara). Its maker is not known, and its first sure record is the temple's
+  inventory of 1698, as a Kokūzō (虚空蔵立像), so whether it was at Hōryū-ji from the start is disputed.
+  It stood in the Kondō until it was deposited with the Imperial Nara Museum (Watsuji Tetsurō saw it there,
+  Koji Junrei, 1919), came back to the temple's Daihōzōden in 1941 and has stood in its own hall of the Daihōzō-in
+  since 1998. Lent to the Louvre in 1997, in exchange for Delacroix's Liberty Leading the People.
+  The first period at Hōryū-ji is written from the 1698 record, with an end no page dates. A National Treasure.
+  Depicts Guanyin (Q715162), as Wikidata's item states.

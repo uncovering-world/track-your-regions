@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q653433}
+statements:
+  name: Tokyo National Museum
+  alias: [TNM, 東京国立博物館]
+  shape: area
+  location: {lat: 35.7189, lon: 139.7764}
+  placed_in: Japan > Tokyo > Taito
+  access: open
+  website: https://www.tnm.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Tokyo_National_Museum
+  picture: "Tokyo National Museum, Honkan 2010.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tokyo_National_Museum
+  - https://ja.wikipedia.org/wiki/東京国立博物館
+notes: |
+  In the gold for the works of Kyoto and Nara it holds or has shown: the Chōjū-jinbutsu-giga, deposited with it
+  and the Kyoto National Museum, and the Ashura of Kōfuku-ji, lent in 2009. The oldest national museum of Japan,
+  founded in 1872, in Ueno Park in Taitō, Tokyo. The point is the English page's.
+  Placed in the special ward of Taitō: Tokyo has no city level between the prefecture and its wards, which are
+  its municipalities.

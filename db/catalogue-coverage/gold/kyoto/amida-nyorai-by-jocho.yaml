@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: amida-nyorai-by-jocho
+ids: {wikidata: Q107046710}
+statements:
+  name: Amida Nyorai by Jōchō
+  alias: [Amida Buddha of the Phoenix Hall, Seated Amida Nyorai of Byōdō-in, 阿弥陀如来坐像]
+  maker: {value: Jōchō, role: artist, source: https://ja.wikipedia.org/wiki/平等院鳳凰堂, note: "the page: 仏師・定朝の確証ある現存唯一の作品, the only surviving work securely his"}
+  held_at: {value: byodo-in, source: https://ja.wikipedia.org/wiki/平等院鳳凰堂, note: "the principal image of the Phoenix Hall's central hall, set on its dais when the Amida hall was dedicated"}
+  iconic: true
+  picture: "Byodoin Monastery Amida of Howodo (313).jpg"
+  work_type: sculpture
+  depicts: [Q236242]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/平等院鳳凰堂
+  - https://en.wikipedia.org/wiki/Byōdō-in
+  - https://www.japan-guide.com/e/e3975.html
+unmodelled:
+  - fact: "Jōchō's Amida of the Phoenix Hall was made for the hall's dedication in 1053"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  The jōroku seated Amida of joined-block Japanese cypress, gilt, about 2.8 m, under a carved wooden canopy, made by
+  Jōchō for the Amida hall (the later Phoenix Hall) that Fujiwara no Yorimichi dedicated on Tengi 1.3.4 (1053).
+  It set the Japanese (wayō) style of Buddhist sculpture, and is the only work surviving that is securely Jōchō's.
+  A National Treasure. The 52 Bodhisattvas on Clouds on the hall's walls are works of their own, not written here.
+  Depicts Amitābha (Q236242), as the name says. No article of the statue itself, so no wikipedia_url.

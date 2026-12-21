@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q120568292}
+statements:
+  name: Three-dimensional mandala of Tō-ji
+  alias: [3D mandala of Tō-ji, Rittai mandala, 講堂立体曼荼羅, 立体曼荼羅]
+  held_at: {value: to-ji, source: https://ja.wikipedia.org/wiki/東寺, note: "the 21 statues on the dais of the Lecture Hall (講堂), rebuilt in 1491"}
+  iconic: true
+  picture: "Kyoto To-ji Kodo Innen 1.jpg"
+  work_type: sculpture
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/東寺
+  - https://en.wikipedia.org/wiki/Tō-ji
+  - https://www.japan-guide.com/e/e3919.html
+unmodelled:
+  - fact: "The 21 statues of Tō-ji's Lecture Hall had their eye-opening in 839; the five Buddhas and the central bodhisattva are replacements of the Muromachi to Edo periods"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "The plan of Tō-ji's three-dimensional mandala is held to be Kūkai's"
+    missing: "a value held as attributed or probable, apart from one known for certain"
+notes: |
+  Not a survey line: the 21 statues on the Lecture Hall's dais, five Buddhas round Dainichi at the centre, five
+  bodhisattvas to the east, five wisdom kings round Fudō to the west, Bonten and Taishakuten at the ends and the
+  Four Heavenly Kings at the corners: the oldest full group of esoteric sculpture in Japan and what travellers
+  go into To-ji's halls to see. Their eye-opening was held in 839, after Kūkai's death; the plan is held to be his
+  (全体の構想は空海によるものとされる), so no maker is written. Fifteen are of the hall's founding and survived the
+  fire of 1486; the hall was rebuilt in 1491 and first opened to the public in 1965.
+  No depicts is written: the group shows 21 deities, and Wikidata's item states its parts, not what it depicts.
+  No article of the group itself.

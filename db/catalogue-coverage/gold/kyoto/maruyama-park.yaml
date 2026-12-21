@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maruyama-park
+ids: {wikidata: Q1108695, osm: way/54170783}
+statements:
+  name: Maruyama Park
+  alias: [Maruyama Kōen, 円山公園, 圓山公園]
+  shape: area
+  location: {lat: 35.003333, lon: 135.781389}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: higashiyama-district, source: https://www.japan-guide.com/e/e3959.html, note: "japan-guide's Higashiyama District lists Maruyama Park, next to Yasaka Shrine, among its sights, at the district's northern end"}
+  construction:
+    - {until: "1886", source: https://ja.wikipedia.org/wiki/円山公園_(京都府), note: "a park of about 9 ha laid out in Meiji 19 on ground of Yasaka Shrine, Anyō-ji, Chōraku-ji and Sōrin-ji that the government took in 1871"}
+    - {until: "1912", source: https://ja.wikipedia.org/wiki/円山公園_(京都府), note: "the pond stroll garden by Ogawa Jihei VII, made in Taishō 1 after the mineral-spring inns and rented rooms that filled the park had burned, which gave it its present form"}
+    - {until: "1927", source: https://ja.wikipedia.org/wiki/円山公園_(京都府), note: "the open-air Maruyama Park music hall for about 3,000"}
+  maker:
+    - {value: Takeda Goichi, role: designer, source: https://ja.wikipedia.org/wiki/円山公園_(京都府), note: "the park's plan (園地計画は武田五一がまとめた), on a date the page does not give"}
+    - {value: Ogawa Jihei VII, role: designer, source: https://ja.wikipedia.org/wiki/円山公園_(京都府), note: "the garden of 1912"}
+  access: open
+  website: https://kyoto-maruyama-park.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Maruyama_Park_(Kyoto)
+  picture: "251213 Maruyama Park Kyoto Japan08s3.jpg"
+  stood: {from: "1886", source: https://ja.wikipedia.org/wiki/円山公園_(京都府), note: "made a park in Meiji 19; Wikidata dates it 25 December 1886, which the pages read do not"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Maruyama_Park_(Kyoto)
+  - https://ja.wikipedia.org/wiki/円山公園_(京都府)
+notes: |
+  Kyoto's first city park, handed to the city in 1887, at the foot of the Higashiyama hills between Yasaka Shrine,
+  whose grounds are its main entrance from the Gion end of Shijō Street, and Chion-in; a Place of Scenic Beauty and
+  the city's great place for cherry blossom, round its weeping cherry, the Gion shidarezakura, lit at night (the
+  first tree died in 1947 and its offspring stands today). It holds the statues of Sakamoto Ryōma and Nakaoka
+  Shintarō, and old sites such as Sōrin-ji and the Saigyō-an. It lies at the northern end of the gold's
+  higashiyama-district, the preserved historic district between Kiyomizu-dera and Yasaka Shrine. A park laid out
+  for the public, so no use is written.

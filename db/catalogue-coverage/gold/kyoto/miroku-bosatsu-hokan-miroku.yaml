@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: miroku-bosatsu-hokan-miroku
+ids: {wikidata: Q107046784}
+statements:
+  name: Miroku Bosatsu (Hōkan Miroku)
+  alias: [Hōkan Miroku, Crowned Maitreya, Miroku Bosatsu of Kōryū-ji, 宝冠弥勒, 弥勒菩薩半跏像]
+  held_at: {value: koryu-ji, source: https://ja.wikipedia.org/wiki/広隆寺, note: "at the centre of the Shin-Reihōden, the temple's treasure hall of 1982"}
+  iconic: true
+  picture: "Maitreya Koryuji.JPG"
+  work_type: sculpture
+  depicts: [Q193461]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/広隆寺
+  - https://en.wikipedia.org/wiki/Kōryū-ji
+unmodelled:
+  - fact: "The Hōkan Miroku of Kōryū-ji is of the 7th century, most likely brought from the Korean peninsula, perhaps the statue the Nihon Shoki says came from Silla in 623"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  The pensive half-seated Maitreya, right hand to its cheek, 123.3 cm (84.2 cm seated), carved from a single block
+  of red pine, a wood no other ancient Japanese statue is made of; once gilt, now bare wood. Of the 7th century;
+  the prevailing view is that it came from the Korean peninsula, against the views that it was made in Japan or
+  carved in Japan from wood brought over. The temple's inventory of the late 9th century (資財交替実録帳) names it
+  as the "太子本願御形". A finger broken by a student in 1960 was pieced back. A National Treasure (1951, the
+  item's designation). The temple's second half-seated Miroku, the Hōkei Miroku, is not written.
+  Depicts Maitreya (Q193461), as its name says. The Japanese sitelink 宝冠弥勒 leads to the temple's page, so
+  no wikipedia_url.

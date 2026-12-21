@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 35.00076, lon: 135.78111}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: higashiyama-district, source: https://www.japan-guide.com/e/e3959.html, note: "japan-guide's Higashiyama District lists Kodaiji among its sights, and its address, Shimokawara-chō, is one of the blocks of the Sannenzaka preservation district"}
   access: open
   website: https://www.kodaiji.com/
   wikipedia_url: https://en.wikipedia.org/wiki/Kōdai-ji
@@ -33,5 +34,5 @@ notes: |
   maker is written (gaps.yaml).
   Shape: a precinct of halls, ponds and teahouses on the hillside walked in the open, so an area; an area of many
   structures has no construction of its own.
-  Not written within the survey's higashiyama-district: that line names the ward (Higashiyama-ku, Q1203862),
-  and whether the gold's district holds Kōdai-ji is the neighbourhood block's to say.
+  Within the gold's higashiyama-district, the preserved historic district between Kiyomizu-dera and Yasaka
+  Shrine (its survey line held the ward's item, Q1203862, before it was corrected).
