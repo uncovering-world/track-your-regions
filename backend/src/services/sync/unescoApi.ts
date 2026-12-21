@@ -47,7 +47,7 @@ import {
 } from './sourceRetry.js';
 import { waitMessage } from './wikidataUtils.js';
 import type { SyncProgress, UnescoApiRecord } from './types.js';
-import { feedText } from './unescoText.js';
+import { feedParagraphs, feedText } from './unescoText.js';
 
 const LOG_PREFIX = '[UNESCO Sync]';
 
@@ -192,17 +192,25 @@ export async function readUnescoRecords(
   progress.total = records.length;
   progress.statusMessage = `Read ${records.length} records`;
   console.log(`${LOG_PREFIX} Read ${records.length} records`);
-  return records.map(namesAsText);
+  return records.map(recordAsText);
 }
 
-/** The record's names as plain text, the feed's inline markup read once here for every reader after (#1610). */
-export function namesAsText(record: UnescoApiRecord): UnescoApiRecord {
-  const named = { ...record };
+/**
+ * The record's names and short descriptions as plain text, the feed's inline
+ * markup read once here for every reader after (#1610, #1179).
+ */
+export function recordAsText(record: UnescoApiRecord): UnescoApiRecord {
+  const read = { ...record };
   for (const field of NAME_FIELDS) {
-    const value = named[field];
-    if (typeof value === 'string') named[field] = feedText(value);
+    const value = read[field];
+    if (typeof value === 'string') read[field] = feedText(value);
   }
-  return named;
+  for (const field of DESCRIPTION_FIELDS) {
+    const value = read[field];
+    if (typeof value === 'string') read[field] = feedParagraphs(value);
+  }
+  return read;
 }
 
 const NAME_FIELDS = ['name_en', 'name_fr', 'name_es', 'name_ru', 'name_ar', 'name_zh'] as const;
+const DESCRIPTION_FIELDS = ['short_description_en', 'short_description_fr'] as const;

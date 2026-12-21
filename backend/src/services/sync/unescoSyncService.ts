@@ -20,7 +20,7 @@ import type { SparqlFn } from './wikidataQueries.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type { ProcessItemResult, SyncRunContext } from './syncContract.js';
 import { readFixtureRecords } from './fixtureSource.js';
-import { readUnescoRecords, namesAsText } from './unescoApi.js';
+import { readUnescoRecords, recordAsText } from './unescoApi.js';
 import {
   creditToWrite,
   fetchCommonsCredits,
@@ -815,7 +815,7 @@ export function syncUnescoSites(
         // pictures.
         storedCredits = await readStoredCredits(UNESCO_SOURCE_ID);
         // A fixture saved from the feed carries its markup: read as the feed is (#1610).
-        const records = fixture.map(namesAsText);
+        const records = fixture.map(recordAsText);
         // Wikidata is not asked, so a silent site keeps the lines it holds.
         silentSites = new Set(records.filter(listGivesNoGround).map(record => String(record.id_no).trim()));
         const items = await withDelisted(records);

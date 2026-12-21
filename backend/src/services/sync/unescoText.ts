@@ -14,7 +14,9 @@
  *   `<small>` after it.
  * - Every other tag (`em`, `i`, `small`, `sup`) is presentation, and goes.
  *
- * Then the name is tidied as every stored name is (`tidyLabel`).
+ * Then the name is tidied as every stored name is (`tidyLabel`). A short
+ * description is read by the same rule, a paragraph at a time
+ * (`feedParagraphs`).
  */
 
 import { tidyLabel } from '@tyr/shared/labels';
@@ -33,4 +35,21 @@ export function feedText(value: string): string {
     text = text.replace(/<\/?[a-z][^<>]*>/gi, '');
   } while (text !== before);
   return tidyLabel(text.normalize('NFC'));
+}
+
+/**
+ * Where a description's paragraph ends: a paragraph tag, open or closed, a
+ * line break, or a blank line.
+ */
+const PARAGRAPH_BREAK = /<\/?p\b[^<>]*>|<br\s*\/?>|\n\s*\n/gi;
+
+/**
+ * A site's short description as plain text, by the names' rule paragraph by
+ * paragraph (#1179). A paragraph break stays one, written as a blank line
+ * between the two (`\n\n`, which `DescriptionText` draws as two paragraphs),
+ * where the names' rule would read it as a space. A paragraph left empty
+ * goes, so a `<p>` the feed opens and closes on nothing adds no gap.
+ */
+export function feedParagraphs(value: string): string {
+  return value.split(PARAGRAPH_BREAK).map(feedText).filter(paragraph => paragraph !== '').join('\n\n');
 }

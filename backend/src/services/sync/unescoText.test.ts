@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { feedText } from './unescoText.js';
+import { feedParagraphs, feedText } from './unescoText.js';
 
 /**
  * The World Heritage feed's names, as the development catalogue held them on
@@ -36,5 +36,39 @@ describe('a World Heritage name read as plain text', () => {
 
   it('drops a tag that dropping another one puts together', () => {
     expect(feedText('Bad <scr<em>ipt>name')).toBe('Bad name');
+  });
+});
+
+/**
+ * A site's short description, read by the names' rule a paragraph at a time
+ * (#1179). The export of 2026-12-15 sends none of its 1,273 descriptions with a
+ * tag, a blank line or an entity, so these are the cases the rule is held to
+ * before the feed sends one.
+ */
+describe('a World Heritage description read as plain text', () => {
+  it('leaves a plain description as it is, its signs that are not tags included', () => {
+    const alerce = 'The second longest living tree species in the world (>3,600 years). The Alerce forest in the property is';
+    expect(feedParagraphs(alerce)).toBe(alerce);
+    expect(feedParagraphs('Hôtel van Eetvelde, and Maison & Atelier Horta')).toBe('Hôtel van Eetvelde, and Maison & Atelier Horta');
+  });
+
+  it('drops the italics and writes the underlined letter, as in a name', () => {
+    expect(feedParagraphs('The village of S<U>G</U>ang Gwaay, on the <em>Haida Gwaii</em> islands.'))
+      .toBe('The village of SG̱ang Gwaay, on the Haida Gwaii islands.');
+  });
+
+  it('keeps a paragraph break as one, where a name reads it as a space', () => {
+    expect(feedParagraphs('<p>The first paragraph.</p><p>The second one.</p>')).toBe('The first paragraph.\n\nThe second one.');
+    expect(feedParagraphs('The first paragraph.<br /><br />The second one.')).toBe('The first paragraph.\n\nThe second one.');
+    expect(feedParagraphs('The first paragraph.\n\n  The second one.')).toBe('The first paragraph.\n\nThe second one.');
+    expect(feedText('The first paragraph.<br />The second one.')).toBe('The first paragraph. The second one.');
+  });
+
+  it('adds no gap for a paragraph the feed leaves empty, and collapses a single line\'s run of spaces', () => {
+    expect(feedParagraphs('<p></p><p>Only  this.</p>\n<p> </p>')).toBe('Only this.');
+  });
+
+  it('does not read a tag whose name only starts with a p as a paragraph', () => {
+    expect(feedParagraphs('A <param>value and a <pre>block</pre>')).toBe('A value and a block');
   });
 });
