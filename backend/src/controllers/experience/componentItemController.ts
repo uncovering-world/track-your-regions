@@ -33,6 +33,7 @@ import { candidateHoldsSql, itemHeldSql } from '../../db/placeWholes.js';
 import { candidateOtherSitesSql, referenceCarriersSql } from '../../db/componentItemSites.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { contentsOf } from '../../services/sync/componentItemQueries.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { fetchCommonsCredits, type ImageCredit } from '../../services/sync/imageCredit.js';
 import { WaitBudget } from '../../services/sync/wikidataUtils.js';
 import type { answerComponentItemsBodySchema, idParamSchema } from '../../types/index.js';
@@ -117,6 +118,7 @@ export async function readItemContents(
 /** The candidates of the components the locked place answers for that the curator named, as they stand under the lock. */
 interface NamedCandidate {
   record_id: number;
+  part_id: number;
   wikidata_item: string;
   item_label: string;
   point_name: string | null;
@@ -130,7 +132,7 @@ async function namedCandidates(
   client: PoolClient, lock: LockedExperience, keys: readonly CandidateKey[],
 ): Promise<NamedCandidate[]> {
   const result = await client.query<NamedCandidate>(
-    `SELECT p.record_id, p.wikidata_item, p.item_label, pl.name AS point_name,
+    `SELECT p.record_id, rec.experience_id AS part_id, p.wikidata_item, p.item_label, pl.name AS point_name,
             (${openProposalSql('p', 'rec', 'pl')}) AS open,
             (rec.wikidata_items[1] IS NOT NULL OR ${claimedSql('rec', 'wikidata_items')}) AS has_item,
             ${itemHeldSql('p.wikidata_item')} AS taken,
@@ -143,6 +145,11 @@ async function namedCandidates(
     [lock.id, keys.map(key => key.recordId), keys.map(key => key.item)],
   );
   return result.rows;
+}
+
+/** The parts a curator's confirmation gave an item, whose outlines it asks for; the catalogue's own answers ask none. */
+function curatorsParts(userId: number | null, confirmed: readonly NamedCandidate[]): number[] {
+  return userId === null ? [] : confirmed.map(candidate => candidate.part_id);
 }
 
 /** Why one named candidate is no longer open, in the words the card shows. */
@@ -208,6 +215,8 @@ export async function answerComponentItemsUnderLock(
   // pool: the join takes clients of its own, and an answer holding one while
   // its join waits for another could, twenty answers at once, hold them all.
   let toJoin: readonly string[] = [];
+  // The parts a curator gave an item, whose outlines are read once the answer is out.
+  let toOutline: readonly number[] = [];
   let answered: { result: ComponentItemsAnswered } | undefined;
   try {
     await client.query('BEGIN');
@@ -278,6 +287,7 @@ export async function answerComponentItemsUnderLock(
     });
     await client.query('COMMIT');
     toJoin = confirmedItems;
+    toOutline = curatorsParts(userId, confirmed);
     answered = { result: { experienceId, accepted: confirmed.length, refused: turnedDown.length, pictured } };
   } catch (error) {
     unusable = await rollbackQuietly(client);
@@ -290,6 +300,11 @@ export async function answerComponentItemsUnderLock(
   // places' own locks, as a run's items are joined once the run is over. A
   // join that fails leaves the pair for the catalogue check.
   if (toJoin.length > 0) await joinPlacesClaimingOneItem(toJoin);
+  // The item a curator confirmed may be the tag of the area a part stands in
+  // (ADR-0242): its outline is read from the layer in place, after the
+  // response (#3293). The catalogue's own answers are a run's, read with the
+  // layer's next build.
+  readOutlinesAfterCommit(toOutline);
   return answered!;
 }
 

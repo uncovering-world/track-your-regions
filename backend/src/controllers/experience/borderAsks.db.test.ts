@@ -1,13 +1,17 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BorderAsk } from '../../api/responses/borderAsk.js';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { borderAnswerBodySchema, correctPlaceBodySchema, reviewQueueQuerySchema } from '../../types/index.js';
 import { answerBorderAsk } from './borderAskAnswers.js';
 import { queryBorderAsks } from './borderAsks.js';
 import { correctPlace } from './placeCorrectionController.js';
 import { getReviewQueue } from './reviewQueueController.js';
+
+// The outline read a moved point asks for runs after the response (#3293); here, which places it asks.
+vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
 
 /**
  * A point near a border is asked which side it is on (#2999, ADR-0252),
@@ -185,6 +189,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  vi.mocked(readOutlinesAfterCommit).mockClear();
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [Object.values(PLACE)]);
   await place(PLACE.darresham, 'Darresham Chapel', [45.4522222, 38.99]);
   await place(PLACE.drobeta, 'Drobeta', [22.6666667, 44.6166667], 'shared');
@@ -327,6 +332,8 @@ describe('the three answers', () => {
       'SELECT answer, region_id, side_region_id FROM experience_border_answers WHERE experience_id = $1', [PLACE.darresham],
     );
     expect(report.rows).toEqual([{ answer: 'line', region_id: leaves.Nakhchivan, side_region_id: leaves['West Azarbaijan'] }]);
+    // A point left where it lies asks for no outline.
+    expect(readOutlinesAfterCommit).not.toHaveBeenCalled();
     const log = await pool.query(
       `SELECT action, details->>'sideRegionName' AS side FROM experience_curation_log WHERE experience_id = $1`, [PLACE.darresham],
     );
@@ -337,6 +344,8 @@ describe('the three answers', () => {
     await answer(PLACE.drobeta, { answer: 'moved', regionId: leaves.Borski, latitude: 44.6239, longitude: 22.6667 });
     expect(await placedIn(PLACE.drobeta)).toEqual(['Mehedinți']);
     expect(await card(PLACE.drobeta)).toBeUndefined();
+    // The outline at the castrum is asked for once the answer has committed (#3293).
+    expect(readOutlinesAfterCommit).toHaveBeenCalledWith([PLACE.drobeta]);
     const log = await pool.query<{ action: string }>(
       'SELECT action FROM experience_curation_log WHERE experience_id = $1 ORDER BY id', [PLACE.drobeta],
     );
@@ -399,6 +408,7 @@ describe('an answer the ask does not stand for is refused', () => {
 
   it('refuses a curator whose scope does not hold the place', async () => {
     await expect(answer(PLACE.darresham, { answer: 'stands', regionId: leaves.Nakhchivan }, scoped)).rejects.toMatchObject({ statusCode: 403 });
+    expect(readOutlinesAfterCommit).not.toHaveBeenCalled();
   });
 
   it('refuses a body that names a side without a line, a line without a side, or a move without a point', () => {

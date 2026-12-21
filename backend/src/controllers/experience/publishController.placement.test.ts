@@ -31,13 +31,23 @@ vi.mock('../../services/sync/mergeProposalFinder.js', () => ({
   drainPairing: vi.fn(async () => ({ places: 1, wholeCatalogue: false, open: 0, fromWikidata: 0, fromList: 0 })),
 }));
 
+// Mocked for the same reason: the outline read a moved ground asks for (#3293)
+// runs after the response, on a connection of its own.
+vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
+
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import {
   grantScope, makeClient, mockedPlace, mockedQuery, mockedWorldViews, none, only, publish,
   resetPublishMocks,
 } from './publishController.fixtures.js';
 import { partRecordsReachedSql } from './waitingCounts.js';
 
-beforeEach(resetPublishMocks);
+const outlinesRead = vi.mocked(readOutlinesAfterCommit);
+
+beforeEach(() => {
+  resetPublishMocks();
+  outlinesRead.mockClear();
+});
 
 describe('publishing does not re-place the object', () => {
   it('touches no region assignment', async () => {
@@ -82,6 +92,9 @@ describe('publishing a held coordinate places the object again', () => {
 
     expect(mockedPlace).toHaveBeenCalledWith([5], 1);
     expect(mockedPlace).toHaveBeenCalledWith([5], 4);
+    // And asks for its outline at the ground it moved to, once placed (#3293).
+    expect(outlinesRead).toHaveBeenCalledWith([5]);
+    expect(outlinesRead.mock.invocationCallOrder[0]).toBeGreaterThan(Math.max(...mockedPlace.mock.invocationCallOrder));
   });
 
   it('places after the commit, on a connection of its own', async () => {
@@ -211,6 +224,7 @@ describe('publishing a held coordinate places the object again', () => {
 
     // Two placement transactions per world view per works publish, for nothing.
     expect(mockedPlace).not.toHaveBeenCalled();
+    expect(outlinesRead).not.toHaveBeenCalled();
   });
 
   it('leaves a withdrawn part unread even when the caller names it', async () => {

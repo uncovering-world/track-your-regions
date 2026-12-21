@@ -41,6 +41,7 @@ import {
 } from '../../db/membership.js';
 import { partItemSettledSql, partsAnItemHoldsSql } from '../../db/placeWholes.js';
 import { notFound, Refusal } from '../../middleware/errorHandler.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import type { componentRecordParamsSchema, idParamSchema } from '../../types/index.js';
 import type { partItemBodySchema, partItemPreviewQuerySchema, partItemReleaseBodySchema } from '../../types/partSchemas.js';
 import { releaseRecordItem, reopenConfirmed, setPartRecordItem, type ClaimedItemContent } from './componentItemAnswers.js';
@@ -260,7 +261,10 @@ export async function setPartItem(
   // Read before the lock, as a confirmation reads its item: a save does not
   // wait on Wikidata under a site's lock.
   const content = await readItemContent(body.item);
-  return setPartItemUnderLock({ partId: id, recordId, answerer: record.answerer }, caller.id, logRegionId, body, content);
+  const set = await setPartItemUnderLock({ partId: id, recordId, answerer: record.answerer }, caller.id, logRegionId, body, content);
+  // The part's item may be the tag of the area it stands in (ADR-0242): read after the response (#3293).
+  readOutlinesAfterCommit([id]);
+  return set;
 }
 
 /**
@@ -280,6 +284,7 @@ export async function releasePartItem(
   const remaining = await readRemainingChoice(recordId, pool);
   const client = await pool.connect();
   let unusable: Error | undefined;
+  let released: PartItemSet;
   try {
     await client.query('BEGIN');
     const { record, lock } = await lockPartRecord(client, id, recordId, first.answerer);
@@ -305,11 +310,14 @@ export async function releasePartItem(
       },
     });
     await client.query('COMMIT');
-    return { recordId, item: null, was: shown, fields: cleared };
+    released = { recordId, item: null, was: shown, fields: cleared };
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;
   } finally {
     client.release(unusable);
   }
+  // An outline read off the item handed back goes with it, after the response (#3293).
+  readOutlinesAfterCommit([id]);
+  return released;
 }

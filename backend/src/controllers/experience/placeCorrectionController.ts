@@ -30,6 +30,7 @@ import { correctPlace as writeCorrection, lockPlaces, type PlaceCorrection } fro
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { userAgent } from '../../config/userAgent.js';
 import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 import { pinOfPartSql } from '../../db/placePins.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
@@ -171,6 +172,8 @@ export async function correctPlace(
   const placementFailures = moves
     ? await placeAfterRelease(placeId, 'A curator moved experience %d')
     : [];
+  // The outline the layer in place gives the point where it now stands, read after the response (#3293).
+  if (moves) readOutlinesAfterCommit([placeId]);
 
   return {
     success: true,

@@ -41,6 +41,7 @@ import { logCurationAct } from '../../db/curationLogWriter.js';
 import { claimedSql } from '../../db/claims.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { MEMBERSHIPS, componentRecordSql, recordAnswererSql, siteMembershipSql } from '../../db/membership.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import type { componentRecordParamsSchema, takeBackPointItemBodySchema } from '../../types/index.js';
 import { releaseRecordItem, reopenCatalogueRefusal, reopenConfirmed } from './componentItemAnswers.js';
 import { readRemainingChoice, refuseChangedChoice } from './partItemContent.js';
@@ -250,6 +251,9 @@ export async function takeBackPointItem(
     const { status, ...rest } = outcome.refusal;
     throw new Refusal(status, rest);
   }
+  // An outline read off the item taken back goes with it: the parts of the
+  // place the record answers under are read after the response (#3293).
+  readOutlinesAfterCommit([id]);
   return outcome.result!;
 }
 

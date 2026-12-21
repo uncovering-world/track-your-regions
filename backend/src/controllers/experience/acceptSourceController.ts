@@ -21,6 +21,7 @@ import { claimKeyFor, METADATA_CLAIM_PREFIX } from '../../services/sync/changeSe
 import { answeredHeldRows, heldRowKey, tidyNameValue } from './heldDecisions.js';
 import { acceptedWrites, type PictureCredit } from './acceptedWrites.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { userAgent } from '../../config/userAgent.js';
 import { placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
@@ -117,6 +118,8 @@ export async function acceptSourceUnderLock(
   const placementFailures = movesPlace
     ? await placeAfterRelease(experienceId, 'A curator accepted the source coordinate for experience %d')
     : [];
+  // The outline at the coordinate it is back on, read after the response (#3293).
+  if (movesPlace) readOutlinesAfterCommit([experienceId]);
 
   return { result: {
     experienceId,

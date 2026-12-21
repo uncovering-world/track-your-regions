@@ -11,6 +11,7 @@ import { readItemContent, readRemainingChoice } from './partItemContent.js';
 import { takeBackRecordItemUnderLock } from './pointItemTakeBackController.js';
 import { writeHeldLineFields, writePartPlaceFields } from '../../db/partFieldsWriter.js';
 import { getPartItems, releasePartItem, setPartItem, setPartItemUnderLock } from './partItemController.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 
 vi.mock('../../services/sync/componentItemQueries.js', async original => ({
   ...(await original<typeof import('../../services/sync/componentItemQueries.js')>()), contentsOf: vi.fn(),
@@ -18,6 +19,8 @@ vi.mock('../../services/sync/componentItemQueries.js', async original => ({
 vi.mock('../../services/sync/imageCredit.js', async original => ({
   ...(await original<typeof import('../../services/sync/imageCredit.js')>()), fetchOneCommonsCredit: vi.fn(),
 }));
+// The outline read a save asks for runs after the response (#3293); here, which places it asks.
+vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
 
 /**
  * A part's Wikidata item corrected on its own card (#1944), against
@@ -84,6 +87,7 @@ const OWN_CONTENT = { imageUrl: OWN_PICTURE, credit: CREDIT, description: null, 
 const caller = () => ({ id: curatorId, role: 'admin' }) as Express.User;
 
 beforeEach(async () => {
+  vi.mocked(readOutlinesAfterCommit).mockClear();
   await clear();
   curatorId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'admin') RETURNING id`, [CURATOR],
@@ -155,6 +159,8 @@ describe("a part's item named on its own card (#1944)", () => {
 
     expect(outcome).toEqual({ recordId: record, item: null, was: OWN, fields: ['image_url'] });
     expect(await stored()).toMatchObject({ item: null, chosen: false, image_url: null });
+    // The outline the item gave the part is read again once the release has committed (#3293).
+    expect(readOutlinesAfterCommit).toHaveBeenCalledWith([part]);
     await runPass();
     expect(await stored()).toEqual({
       item: WIDER, chosen: false, image_url: WIDER_PICTURE, subtitle: 'Roman colony', article: 'https://en.wikipedia.org/wiki/A_colony',
@@ -200,6 +206,15 @@ describe("a part's item named on its own card (#1944)", () => {
     vi.mocked(fetchOneCommonsCredit).mockResolvedValueOnce('missing');
     await setPartItem({ params: { id: part, recordId: record }, body: { item: OWN, shown: WIDER }, caller: caller() });
     expect(await stored()).toEqual({ item: OWN, chosen: true, image_url: null, subtitle: null, article: null });
+    // The area carrying the item named may be the part's outline: read once the save has committed (#3293).
+    expect(readOutlinesAfterCommit).toHaveBeenCalledWith([part]);
+  });
+
+  it('asks for no outline when a save is refused', async () => {
+    vi.mocked(contentsOf).mockResolvedValueOnce(new Map([[NEIGHBOUR, { image: null, description: null, article: null, label: 'Harbour', point: null }]]));
+    await expect(setPartItem({ params: { id: part, recordId: record }, body: { item: NEIGHBOUR, shown: WIDER }, caller: caller() }))
+      .rejects.toMatchObject({ statusCode: 409 });
+    expect(readOutlinesAfterCommit).not.toHaveBeenCalled();
   });
 
   it("leaves a candidate a curator refused in the queue refused when the item named on the card goes back to the run", async () => {

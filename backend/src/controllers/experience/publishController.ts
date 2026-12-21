@@ -59,6 +59,7 @@ import { publishHeritage } from '../../services/sync/heritageWrites.js';
 import { publishSubjects, type ReconciledLine } from '../../services/sync/subjectWrites.js';
 import { publishMakers } from '../../services/sync/makerWrites.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 
 /**
  * What the curator asked to be published.
@@ -444,8 +445,11 @@ async function placeWhatMoved(
   experienceId: number, applied: readonly string[], appliedParts: readonly AppliedPart[],
 ): Promise<Awaited<ReturnType<typeof placeAfterRelease>>> {
   const movesGround = applied.includes('location') || appliedParts.some(part => part.fields.includes('location'));
-  if (movesGround) return placeAfterRelease(experienceId, 'Publishing a coordinate of experience %d moved its ground');
-  return [];
+  if (!movesGround) return [];
+  const failures = await placeAfterRelease(experienceId, 'Publishing a coordinate of experience %d moved its ground');
+  // The outline at the ground the publish moved, read after the response (#3293).
+  readOutlinesAfterCommit([experienceId]);
+  return failures;
 }
 
 /**
