@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pisco-sour
+ids: {wikidata: Q673012}
+statements:
+  name: Pisco sour
+  alias: [Peruvian pisco sour]
+  shape: none
+  placed_in: {value: Peru, source: https://en.wikipedia.org/wiki/Pisco_sour, note: "of Peruvian origin, from Lima; Chile has a version of its own and claims it as its national drink too"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Pisco_sour
+  picture: "Pisco sour 20100613b.JPG"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pisco_sour
+  - https://es.wikipedia.org/wiki/Pisco_sour
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "Pisco sour is a cocktail of Lima, Peru's national drink, that a visitor to Cusco finds on its menus"
+    missing: "a national drink that a city's visitors look for: it is Peru's, was born in another city, and nothing states that Cusco serves it"
+  - fact: "The pisco sour was created in Lima by Victor Vaughen Morris, whose bar opened in 1916; it is first named in print in September 1920"
+    missing: "when a drink was first made and first named: a drink is no building, and has no period"
+notes: |
+  Pisco, the Peruvian grape brandy, shaken with lime juice, syrup, ice and egg white, with drops of Angostura bitters. Most
+  historians give it to the American barman Victor Vaughen Morris in Lima in the early 1920s; the year is
+  disputed, from 1915 to 1922. Peru keeps its day on the first Saturday of February, and made the drink
+  cultural heritage of the nation on 18 October 2007. The survey had no
+  item; Wikidata's is Q673012.

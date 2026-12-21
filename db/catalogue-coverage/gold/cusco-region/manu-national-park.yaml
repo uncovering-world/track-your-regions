@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manu-national-park
+ids: {wikidata: Q390264, whc: "402"}
+statements:
+  name: Manu National Park
+  alias: [Manú National Park, Parque Nacional del Manu, Manu]
+  shape: area
+  location: {value: {lat: -12.14, lon: -71.66}, source: https://es.wikipedia.org/wiki/Parque_nacional_del_Manu}
+  placed_in:
+    - {value: Peru > Cusco Region > Paucartambo, source: https://es.wikipedia.org/wiki/Parque_nacional_del_Manu, note: "the Andean side"}
+    - {value: Peru > Madre de Dios Region > Manu, source: https://es.wikipedia.org/wiki/Parque_nacional_del_Manu, note: "the Amazon side"}
+  access: {value: restricted, source: https://en.wikivoyage.org/wiki/Manú_National_Park, note: "the reserved zone only on a tour of a licensed operator, the core zone only for researchers; the cultural zone round the road is open to all, and the sector of Tres Cruces can be entered without a guide"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Manu_National_Park
+  picture: "Manu riverbank.jpg"
+kinds:
+  world-heritage:
+    type: natural
+    listed: {from: "1987", source: https://en.wikipedia.org/wiki/Manu_National_Park}
+    criterion: [ix, x]
+    area_ha: {value: 1716295.22, source: https://en.wikipedia.org/wiki/Manu_National_Park, note: "the World Heritage infobox and the park's own figure (Andina, 30 September 2026); the English list of Peru's sites prints 1,500,000"}
+  national-parks-and-reserves: {}
+sources:
+  - https://en.wikipedia.org/wiki/Manu_National_Park
+  - https://es.wikipedia.org/wiki/Parque_nacional_del_Manu
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Peru
+  - https://en.wikivoyage.org/wiki/Manú_National_Park
+  - https://andina.pe/agencia/noticia-el-manu-recibe-mas-20000-turistas-al-ano-y-supera-las-cifras-prepandemia-1093979.aspx
+  - https://andina.pe/agencia/noticia-aprueban-reglamento-uso-turistico-del-parque-nacional-manu-600909.aspx
+unmodelled:
+  - fact: "The Manu was a national forest from 1963, a national reserve from 1968 and a national park from 29 May 1973, enlarged on 14 July 2002"
+    missing: "when a protected area was set up and enlarged: the land has no construction, and neither date is a listing by UNESCO"
+  - fact: "UNESCO recognised the Manu as a Biosphere Reserve in 1977"
+    missing: "a biosphere reserve and its year: UNESCO's other programme, apart from the World Heritage list the kind holds"
+notes: |
+  The park runs from the high Andean grasslands, about 4,000 m up, through cloud forest to the lowland Amazon, with more than
+  1,000 kinds of birds, and jaguars and giant otters below. More than 20,000 people come each year to the park and the
+  biosphere reserve together, nine in ten from abroad, and about one in ten goes deep into the forest; the usual way is Cusco, Paucartambo, Manu (Andina, September 2026), and tours take four to ten days.
+  Most of the park lies in Madre de Dios. The biosphere reserve round it is larger, 2,438,956 ha.
+  The two articles give different points: -12.14, -71.66 in the Spanish, which Wikidata has too, and -11.8564,
+  -71.7214 in the English. Both are inside a park of this size. No World Heritage buffer is on a page read.
+  The English infobox prints the reference as 402bis, with an extension in 2009; the Spanish has 402 and none.

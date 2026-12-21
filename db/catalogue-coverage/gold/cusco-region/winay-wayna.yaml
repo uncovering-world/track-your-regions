@@ -15,13 +15,14 @@ statements:
     - {from: "2026-08-18", until: "2026-09", source: https://www.gob.pe/institucion/cultura/noticias/1431926-ministerio-de-cultura-suspende-temporalmente-el-acceso-a-la-red-de-caminos-inka-de-machupicchu-por-intensas-lluvias, note: "landslides after unseasonal rain, at Wiñaywayna among other places; El Peruano reported the reopening on 6 September"}
   ruined: {source: https://en.wikipedia.org/wiki/Wiñay_Wayna, note: "\"an Inca ruin\", as the page calls it; at a date no page gives"}
   stood: true
-  access: {value: restricted, source: https://en.wikivoyage.org/wiki/Machu_Picchu, note: "only on the Inca Trail, which is walked with a licensed agency on one of its 500 permits a day"}
+  access: {value: restricted, source: https://www.gob.pe/institucion/cultura/noticias/1447550, note: "only on the Inca Trail's network, walked with a licensed agency on a permit; the network takes 750 people a day, and the older figure of 500 counts guides and porters"}
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Wiñay_Wayna
   picture: "Peru Wiñay Wayna.jpg"
 kinds:
   archaeology: {type: site}
 sources:
+  - "https://www.gob.pe/institucion/cultura/noticias/1447550"
   - https://en.wikipedia.org/wiki/Wiñay_Wayna
   - https://es.wikipedia.org/wiki/Huiñay_Huayna
   - https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu

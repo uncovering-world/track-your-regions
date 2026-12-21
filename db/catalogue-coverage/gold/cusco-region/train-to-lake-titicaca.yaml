@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: train-to-lake-titicaca
+statements:
+  name: Train from Cusco to Lake Titicaca
+  alias: [PeruRail Titicaca, Titicaca train]
+  shape: line
+  placed_in:
+    - {value: Peru > Cusco Region > Cusco, source: https://www.perurail.com/train-services/perurail-titicaca/, note: "from Wanchaq station"}
+    - {value: Peru > Cusco Region > Quispicanchi, source: judgement, note: "up the Vilcanota valley"}
+    - {value: Peru > Cusco Region > Canchis, source: judgement, note: "by Sicuani, to the pass of La Raya"}
+    - {value: Peru > Puno Region > Melgar, source: judgement, note: "from La Raya down to Ayaviri"}
+    - {value: Peru > Puno Region > Lampa, source: judgement, note: "by Pucará, which the Spanish article names on the line"}
+    - {value: Peru > Puno Region > San Román, source: judgement, note: "by Juliaca, which the Spanish article names on the line"}
+    - {value: Peru > Puno Region > Puno, source: https://www.perurail.com/train-services/perurail-titicaca/, note: "to Puno, on the lake"}
+  construction: {from: "1872", until: "1908", source: "https://es.wikipedia.org/wiki/Ferrocarril_del_Sur_(Perú)", note: "the section from Juliaca to Cusco: stopped in 1875, taken up again in 1890, at Sicuani in 1894, at Cusco in 1908. The line from Arequipa to Puno was finished in 1876 by the English page and opened in January 1874 by the Spanish"}
+  stood: {from: "1908", source: "https://es.wikipedia.org/wiki/Ferrocarril_del_Sur_(Perú)", note: "the rails reached Cusco"}
+  use: {value: railway, source: https://en.wikipedia.org/wiki/Rail_transport_in_Peru, note: "PeruRail runs it since 1999; its tourist trains are the only passenger trains"}
+  maker: {value: Henry Meiggs, role: builder, source: "https://es.wikipedia.org/wiki/Ferrocarril_del_Sur_(Perú)", note: "the works began under him"}
+  access: {value: restricted, source: https://www.perurail.com/train-services/perurail-titicaca/, note: "only by a ticket of PeruRail"}
+  website: https://www.perurail.com/train-services/perurail-titicaca/
+  wikipedia_url: "https://es.wikipedia.org/wiki/Ferrocarril_del_Sur_(Perú)"
+  picture: "PeruRail Highest point.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - https://www.perurail.com/trains/perurail-titicaca/
+  - https://www.perurail.com/train-services/perurail-titicaca/
+  - https://www.perurail.com/news-releases/information-update-perurail-titicaca/
+  - https://en.wikipedia.org/wiki/Rail_transport_in_Peru
+  - https://es.wikipedia.org/wiki/Ferrocarril_del_Sur_(Perú)
+  - https://en.wikipedia.org/wiki/Belmond_Andean_Explorer
+notes: |
+  A day in a train with a restaurant car and an open-air balcony, about 10 hours 30 minutes from Cusco to Puno over
+  the pass of La Raya, 4,313 m by the English page, 4,319 m by the Spanish and 4,335 m by PeruRail.
+  On 8 August 2026 rockfalls shut the track at km 284-285 and the trip went on by bus and train; no page read says when the
+  whole way was opened again, so it is no closure here and a traveller should ask.
+  The survey's alias "Andean Explorer" names another train, the Belmond sleeper (Q24885932), which took over the name of the old day
+  train in May 2017 and goes on to Arequipa. It is not copied. The whole southern railway, 940 km from the coast,
+  has an item (Q18170611); this train has none.

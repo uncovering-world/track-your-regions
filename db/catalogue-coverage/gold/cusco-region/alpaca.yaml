@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alpaca
+statements:
+  name: Alpaca
+  alias: [Alpaca meat, Alpaca steak]
+  shape: none
+  placed_in: {value: Peru, source: https://es.wikipedia.org/wiki/Alpaca, note: "the Andes of Peru hold more than 80% of the world's alpacas; the animal is also herded in Bolivia, Chile, Argentina and Ecuador"}
+  picture: "Lunch with Alpaca steak - Hiram Bingham train by Perurail to Machu Picchu and Sacred Valley Peru (4875591227).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Alpaca
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://en.wikivoyage.org/wiki/Ollantaytambo
+  - https://andina.pe/agencia/noticia-tasteatlas-highlights-andeanspanish-fusion-in-cuscos-cuisine-947791.aspx
+unmodelled:
+  - fact: "Alpaca meat is a food of all the high Andes that a visitor to Cusco finds on its menus"
+    missing: "a meat of a whole mountain range that a city's restaurants serve: it is Peru's here, and Cusco's part in it, the menus a traveller meets, is not stated"
+notes: |
+  The meat of the alpaca, served in Cusco as steak and even on pizza, and in Ollantaytambo. Andean people have eaten it for
+  centuries (Andina, after TasteAtlas). Wikivoyage says that the animal is kept for its wool, so only
+  old ones are slaughtered.
+  The Wikipedia article is of the animal, so neither it nor an item is linked.

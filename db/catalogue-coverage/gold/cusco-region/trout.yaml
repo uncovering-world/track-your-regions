@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trout
+statements:
+  name: Trout
+  alias: [Trucha]
+  shape: none
+  placed_in:
+    - {value: Peru > Cusco Region > Cusco, source: https://en.wikivoyage.org/wiki/Cuzco, note: "on restaurant menus in the city"}
+    - {value: Peru > Cusco Region > Calca, source: https://en.wikivoyage.org/wiki/Pisac, note: "at the food stalls of the Pisac market"}
+    - {value: Peru > Cusco Region > Urubamba, source: https://en.wikivoyage.org/wiki/Ollantaytambo, note: "at Ollantaytambo"}
+    - {value: Peru > Cusco Region > Quispicanchi, source: https://andina.pe/agencia/noticia-conoce-las-montanas-palcoyo-y-pallay-poncho-los-hermosos-destinos-naturales-cusco-888883.aspx, note: "dishes of trout and silverside at Lucre, in the South Valley"}
+    - {value: Peru > Cusco Region > Anta, source: https://andina.pe/agencia/noticia-conoce-las-montanas-palcoyo-y-pallay-poncho-los-hermosos-destinos-naturales-cusco-888883.aspx, note: "the same dishes at the lagoon of Huaypo"}
+  picture: {rule: "A photograph of a trout dish served in the Cusco region", note: "the fried trout found on Commons in December 2026 was photographed in Bolivia"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://en.wikivoyage.org/wiki/Pisac
+  - https://en.wikivoyage.org/wiki/Ollantaytambo
+  - https://es.wikipedia.org/wiki/Trucha
+  - https://andina.pe/agencia/noticia-conoce-las-montanas-palcoyo-y-pallay-poncho-los-hermosos-destinos-naturales-cusco-888883.aspx
+notes: |
+  River and lake trout, with garlic, with rice or potatoes, a plain lunch of the region: at Pisac's market with the stallholders, at
+  Ollantaytambo, at Lucre and by the lagoon of Huaypo, about an hour from Cusco, above all in Holy Week. The trout is no native: anglers
+  brought it to Peru, where it drove out local fish (the Spanish page on trout). It is placed where the pages
+  read serve it. The article is of the fish, so it is not linked.

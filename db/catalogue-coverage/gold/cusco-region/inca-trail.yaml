@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: inca-trail
+ids: {wikidata: Q6014019}
+statements:
+  name: Inca Trail
+  alias: [Inca Trail to Machu Picchu, Classic Inca Trail, Camino Inca, Camino Inka, Camino Inca a Machu Picchu]
+  shape: line
+  placed_in: {value: Peru > Cusco Region > Urubamba, source: judgement, note: "from Piscacucho, km 82 of the railway below Ollantaytambo, to Machu Picchu, all in the province of Urubamba"}
+  length_km: {value: 45, source: https://en.wikivoyage.org/wiki/Inca_Trail, note: "the classic trail of four days and three nights; a short route of two days starts at km 104. The English infobox gives 42 km, after SERNANP"}
+  construction: {from: "1438", until: "1471", source: "https://es.wikipedia.org/wiki/Camino_Inca_a_Machu_Picchu", note: "bounds, not dates: built by Pachacútec, who reigned about 1438-1471"}
+  stood: {from: "1471", source: "https://es.wikipedia.org/wiki/Camino_Inca_a_Machu_Picchu"}
+  season: {value: "closed:02/02", source: https://www.gob.pe/institucion/cultura/noticias/1359957-ministerio-de-cultura-reabrio-la-red-de-caminos-inka-hacia-machupicchu-con-visitantes-de-siete-paises, note: "closed every February for maintenance, and the closure may be extended; in 2026 it reopened on 1 March"}
+  closure:
+    - {from: "2025-03-01", until: "2025-03-31", source: https://busquedas.elperuano.pe/dispositivo/NL/2392474-1, note: "kept shut after February for the rains and for works"}
+    - {from: "2026-08-18", until: "2026-09", source: https://www.gob.pe/institucion/cultura/noticias/1431926-ministerio-de-cultura-suspende-temporalmente-el-acceso-a-la-red-de-caminos-inka-de-machupicchu-por-intensas-lluvias, note: "routes 1, 2 and 3, for landslides after unseasonal rain; the short route 5 from km 104 stayed open. The reopening was announced for 26 August, and El Peruano reported the first groups on 6 September"}
+  access: {value: restricted, source: https://en.wikivoyage.org/wiki/Inca_Trail, note: "never walked alone: only with a group of an authorised operator and a licensed guide, on a permit issued against the walker's passport; the network takes 750 people a day (Ministry of Culture, 22 September 2026)"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu
+  picture: "Inca Trail Phuyupatamarka.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu
+  - https://es.wikipedia.org/wiki/Camino_Inca_a_Machu_Picchu
+  - https://en.wikipedia.org/wiki/Pachacuti
+  - https://en.wikivoyage.org/wiki/Inca_Trail
+  - https://andina.pe/ingles/noticia-traveling-to-cusco-in-february-tourists-can-visit-machu-picchu-sacred-valley-and-moray-1062656.aspx
+  - https://busquedas.elperuano.pe/dispositivo/NL/2392474-1
+  - https://www.gob.pe/institucion/sernanp/noticias/1340984-comunicado-red-de-caminos-inka-suspension-temporal-por-conservacion-y-mantenimiento-anual
+  - https://www.gob.pe/institucion/cultura/noticias/1359957-ministerio-de-cultura-reabrio-la-red-de-caminos-inka-hacia-machupicchu-con-visitantes-de-siete-paises
+  - https://www.gob.pe/institucion/sernanp/noticias/1424336-reapertura-de-la-ruta-5-tramo-chachabamba-winaywayna-de-la-red-de-caminos-inka
+  - https://www.gob.pe/institucion/cultura/noticias/1431926-ministerio-de-cultura-suspende-temporalmente-el-acceso-a-la-red-de-caminos-inka-de-machupicchu-por-intensas-lluvias
+  - https://www.gob.pe/institucion/cultura/noticias/1433486-ministerio-de-cultura-desde-el-26-de-agosto-se-reanuda-el-ingreso-a-las-rutas-1-2-y-3-de-la-red-de-caminos-inka
+  - https://elperuano.pe/noticia/304170-se-reinicio-ingreso-de-turistas-a-la-red-de-caminos-inka-con-visitantes-de-doce-paises
+  - https://www.gob.pe/institucion/cultura/noticias/1447550
+  - https://elperuano.pe/noticia/310370-machu-picchu-nuevo-sistema-permitira-comprar-entradas-hasta-con-un-ano-de-anticipacion
+unmodelled:
+  - fact: "The Inca road to Machu Picchu is given to Pachacútec, who reigned about 1438-1471"
+    missing: "a road's building known only by the reign it is given to; a construction needs its own start and end"
+notes: |
+  The walk to Machu Picchu along an Inca road, past Patallacta, Runkuraqay, Sayaqmarka, Phuyupatamarca, Intipata and
+  Wiñay Wayna, over Warmiwañusqa (Dead Woman's Pass, 4,215 m), its highest point, and in by the Sun Gate. The classic
+  trail starts at km 82 (Piscacucho) or km 88; a longer variant from Mollepata joins it at Wayllabamba. Pack animals and metal-tipped poles are not allowed beyond Wayllabamba. The stops with files state their membership from
+  their side.
+  The closure every February has not changed for 2026: routes 1, 2, 3, 5 and 6 were shut until 28 February and opened
+  on 1 March. Route 5's stretch from Chachabamba to Wiñaywayna stayed shut for works until 1 August 2026.
+  What changed in 2026 is the sale: since 22 September places are sold directly, with the payment confirmed at once,
+  and from 1 January 2027 they are on sale up to a year ahead. The capacity is 750 a day (the Ministry,
+  22 September 2026); both articles still print 500, of whom 200 are walkers.
+  Both articles' coordinates and Wikidata's (-13.2581, -72.2633) stand at Ollantaytambo and not on the trail, so
+  no point is written. The line is not drawn. "stood" is the road's; no page read says when
+  the walk began. The Spanish infobox gives the trail as part of Machu Picchu's inscription and the English one as part of
+  the Inca road system's; no page read lists it among the components of either, so neither is stated.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: semana-santa
+statements:
+  name: Semana Santa
+  alias: [Holy Week in Cusco, Semana Santa in Cusco]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Cusco, source: https://andina.pe/agencia/noticia-sagrada-imagen-del-senor-los-temblores-recorre-las-calles-y-bendice-a-fieles-del-cusco-1069086.aspx}
+  held_at:
+    - {value: cusco-cathedral, source: https://andina.pe/agencia/noticia-sagrada-imagen-del-senor-los-temblores-recorre-las-calles-y-bendice-a-fieles-del-cusco-1069086.aspx, note: "the Holy Monday procession sets out from it and comes back to its steps"}
+    - {value: plaza-de-armas, source: https://andina.pe/agencia/noticia-sagrada-imagen-del-senor-los-temblores-recorre-las-calles-y-bendice-a-fieles-del-cusco-1069086.aspx, note: "the last blessing, to more than 120,000 people"}
+    - {value: basilica-of-la-merced, source: https://andina.pe/agencia/noticia-sagrada-imagen-del-senor-los-temblores-recorre-las-calles-y-bendice-a-fieles-del-cusco-1069086.aspx, note: "the image is taken in, and its shroud changed"}
+  season: {value: "held:03/04~", source: judgement, note: "the week before Easter, which moves"}
+  season_rule: {value: "From Holy Monday, the day of the great procession, to Easter Sunday", source: https://es.wikipedia.org/wiki/Señor_de_los_Temblores}
+  occurrence: {from: "2026-03-30", until: "2026-04-05", source: https://andina.pe/agencia/noticia-sagrada-imagen-del-senor-los-temblores-recorre-las-calles-y-bendice-a-fieles-del-cusco-1069086.aspx, note: "the page dates Holy Monday; Easter Sunday is the sixth day after it"}
+  wikipedia_url: https://es.wikipedia.org/wiki/Señor_de_los_Temblores
+  picture: "SenorTembloresCuzcoMerced2010.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://es.wikipedia.org/wiki/Señor_de_los_Temblores
+  - https://en.wikipedia.org/wiki/Señor_de_los_Temblores
+  - https://andina.pe/agencia/noticia-sagrada-imagen-del-senor-los-temblores-recorre-las-calles-y-bendice-a-fieles-del-cusco-1069086.aspx
+unmodelled:
+  - fact: "The procession of the Señor de los Temblores was instituted on 31 March 1650 and moved to Holy Monday in 1741"
+    missing: "when a yearly procession was first held and when its day was changed; a season holds one rule with no years of its own"
+  - fact: "Holy Week is kept all over the Catholic world, and Cusco keeps it with a procession of its own"
+    missing: "a feast kept everywhere and celebrated in one place in its own way: the statements here are of Cusco's, and nothing says that it is one of many"
+notes: |
+  What Cusco is known for in Holy Week is Holy Monday, when the Señor de los Temblores, the dark crucifix of the cathedral,
+  goes out in the afternoon, by Santa Teresa and La Merced, and comes back to bless the crowd on the Plaza de
+  Armas; red ñukch'u petals are thrown on it from the balconies. The image has a file of its own. The
+  procession was not held in 2020 and 2021.
+  The survey's alias "Señor de los Temblores procession" names this one part of the week, so it is not copied. No page
+  read tells of the other days in Cusco. No Wikidata item; the article linked is of the image and its procession.

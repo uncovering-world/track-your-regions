@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: train-to-machu-picchu
+ids: {wikidata: Q100145062}
+statements:
+  name: Train to Machu Picchu
+  alias: [Ferrocarril Santa Ana, Tramo Sur Oriente del Ferrocarril del Sur]
+  shape: line
+  placed_in:
+    - {value: Peru > Cusco Region > Cusco, source: https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur, note: "from the stations of San Pedro and Poroy"}
+    - {value: Peru > Cusco Region > Anta, source: judgement, note: "the line runs by Huarocondo, in the province of Anta"}
+    - {value: Peru > Cusco Region > Urubamba, source: https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur, note: "by Ollantaytambo to the station of Aguas Calientes"}
+  length_km: {value: 110, source: https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur, note: "the whole line, to Hidroeléctrica; the English page gives 113 km to Aguas Calientes, the Spanish page on PeruRail 117"}
+  construction: {from: "1914", until: "1929", source: https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur, note: "as far as Machu Picchu, by way of Huarocondo (1920) and Pachar (1923); the English page has the first section open in the early 1920s and Aguas Calientes reached in 1928. The line went on to Quillabamba by 1978, and that part was lost to a mudslide in 1998"}
+  stood: {from: "1929", source: https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur, note: "the line reached Machu Picchu"}
+  use: {value: railway, source: https://incarail.com/en/machu-picchu/incarail-vs-perurail, note: "PeruRail runs it since 1999 and Inca Rail since 2009; the Spanish article has two companies since 2011"}
+  maker: {value: Mauro Valderrama, role: designer, source: https://en.wikipedia.org/wiki/Rail_transport_in_Peru, note: "the line's engineer"}
+  closure:
+    - {from: "2010-01", until: "", source: https://en.wikipedia.org/wiki/Rail_transport_in_Peru, note: "cut by landslides early in the year; no page read says when it reopened"}
+    - {from: "2025-12-30", until: "2026-01-01", source: https://andina.pe/agencia/noticia-peru-trains-to-machu-picchu-are-operating-normally-on-all-routes-and-schedules-1057781.aspx, note: "stopped between Ollantaytambo and Machu Picchu after an accident; the page prints 2015 for the year"}
+  access: {value: restricted, source: https://www.perurail.com/bimodal-service/, note: "only by a ticket of PeruRail or Inca Rail"}
+  wikipedia_url: https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur
+  picture: "Inca Rail 950.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.perurail.com/news-releases/operations-machupicchu-hidroelectrica-section-update-1115-december-10-2026/"
+  - https://es.wikipedia.org/wiki/Tramo_Sur_Oriente_del_Ferrocarril_del_Sur
+  - https://en.wikipedia.org/wiki/Rail_transport_in_Peru
+  - https://es.wikipedia.org/wiki/Ferrocarriles_del_Perú
+  - https://en.wikipedia.org/wiki/PeruRail
+  - https://es.wikipedia.org/wiki/PeruRail
+  - https://www.perurail.com/bimodal-service/
+  - https://www.perurail.com/news-releases/perurail-informs/
+  - https://incarail.com/en/machu-picchu/incarail-vs-perurail
+  - https://incarail.com/en/company
+  - https://andina.pe/agencia/noticia-peru-trains-to-machu-picchu-are-operating-normally-on-all-routes-and-schedules-1057781.aspx
+unmodelled:
+  - fact: "The trains between Machu Picchu Pueblo and Hidroeléctrica are suspended since the rockslide of 8 December 2026, while the rest of the line runs"
+    missing: "a closure of one stretch of a line: closure shuts the whole, and trains run from Cusco to Machu Picchu Pueblo"
+  - fact: "From January to April every PeruRail service to Machu Picchu from Cusco starts by bus, and the train is boarded at Ollantaytambo or Pachar"
+    missing: "a stretch of a line that has no train for four months of each year while the rest runs; a season opens or closes the whole"
+notes: |
+  The narrow-gauge line (914 mm) down the Urubamba to Aguas Calientes, which no road reaches. Two companies sell seats on the
+  same track, to the same station.
+  Where one boards depends on the season. PeruRail's page (14 December 2026): from January to April all its services from the city
+  of Cusco are bus and train, by bus from Wanchaq to Ollantaytambo or Pachar; in the other months some are too. In 2026
+  its trains left San Pedro and Poroy again from 1 May. Inca Rail's trains leave from Ollantaytambo, with a bus from
+  Cusco. Ollantaytambo has trains all year.
+  The survey's aliases Hiram Bingham and Vistadome are two of the services, not the train as a whole, so they are not copied. The
+  survey had no item; Q100145062 is the line. No English page of its own; the older one redirects to PeruRail.
+  Beyond Machu Picchu Pueblo a rockslide at km 111.8 stopped the trains to Hidroeléctrica on 2 November and again on
+  8 December 2026, until further notice (PeruRail, 10 December 2026).

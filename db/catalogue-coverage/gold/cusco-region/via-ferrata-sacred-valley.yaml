@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: via-ferrata-sacred-valley
+statements:
+  name: Vía ferrata in the Sacred Valley
+  alias: [Via Ferrata Sacred Valley, Natura Vive via ferrata]
+  shape: point
+  placed_in: {value: Peru > Cusco Region > Urubamba, source: https://naturavive.com/web/via-ferrata-in-cusco-everything-you-need-to-know-before-climbing-the-andes/, note: "on the cliffs of Pachar, by the road from Urubamba to Ollantaytambo"}
+  within: {value: sacred-valley, source: https://naturavive.com/web/via-ferrata-in-cusco-everything-you-need-to-know-before-climbing-the-andes/, note: "\"the granite mountain walls of Pachar in the Sacred Valley\""}
+  stood: true
+  access: {value: restricted, source: https://naturavive.com/web/via-ferrata-in-cusco-everything-you-need-to-know-before-climbing-the-andes/, note: "only with the operator's guides, booked ahead"}
+  address: "Urubamba-Ollantaytambo main road, km 82-84"
+  website: https://naturavive.com/
+  picture: {rule: "A photograph of climbers on the rungs at Pachar", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://naturavive.com/web/via-ferrata-in-cusco-everything-you-need-to-know-before-climbing-the-andes/
+notes: |
+  A climb of 400 m up a granite wall on metal rungs and a steel cable, for people who are no climbers, run by Natura Vive. The
+  climb takes 1.5 to 2 hours and the whole visit, with briefing and descent, some 3 to 4; one comes down on foot or by a circuit of
+  seven ziplines. The glass capsules of the Skylodge hotel hang on the same wall. The page advises booking two to four months ahead for
+  May to October. It prints 1,200 feet beside 400 m, which are 1,312.
+  The operator's page is the only one read. It dates nothing, so there is no construction, and gives no coordinates, so no
+  location is written.

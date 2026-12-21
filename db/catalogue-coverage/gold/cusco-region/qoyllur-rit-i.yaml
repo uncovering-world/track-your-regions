@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qoyllur-rit-i
+ids: {wikidata: Q2408955}
+statements:
+  name: Qoyllur Rit'i
+  alias: [Quyllurit'i, Qoyllur Riti, Señor de Qoyllur Rit'i, Lord of Qoyllur Rit'i]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Quispicanchi, source: https://andina.pe/agencia/noticia-caida-del-sagrado-akarapi-acompano-procesion-durante-festividad-del-senor-qoyllur-riti-1077996.aspx, note: "the sanctuary of Sinakara, in the district of Ocongate"}
+  season: {value: "held:05/06~", source: https://en.wikipedia.org/wiki/Quyllurit'i, note: "a moveable feast, in the days before Corpus Christi"}
+  season_rule: {value: "Kept in the days before Corpus Christi, from about Trinity Sunday; the central day of 2026 was the Tuesday before it", source: https://en.wikipedia.org/wiki/Quyllurit'i}
+  occurrence: {from: "2026-05-30", until: "2026-06-04", source: https://andina.pe/agencia/noticia-cusco-festividad-del-senor-qoyllur-riti-se-celebrara-del-30-mayo-al-4-junio-1072852.aspx, note: "the central day was 2 June"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Quyllurit'i
+  picture: "Qoyllur Rit'i dancers.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Quyllurit'i
+  - https://es.wikipedia.org/wiki/Quyllurit'i
+  - https://andina.pe/agencia/noticia-cusco-festividad-del-senor-qoyllur-riti-se-celebrara-del-30-mayo-al-4-junio-1072852.aspx
+  - https://andina.pe/agencia/noticia-caida-del-sagrado-akarapi-acompano-procesion-durante-festividad-del-senor-qoyllur-riti-1077996.aspx
+  - https://andina.pe/agencia/noticia-qoyllur-riti-donde-y-cuando-se-realiza-esta-fiesta-significa-y-como-se-celebra-986737.aspx
+unmodelled:
+  - fact: "By the Church's account the pilgrimage of Qoyllur Rit'i goes back to a miracle on Sinakara in the 1780s, on older Andean rites"
+    missing: "when a pilgrimage began, known only by a tradition; no field holds a feast's start, nor marks it as told and not proven"
+notes: |
+  A pilgrimage of tens of thousands, in eight "nations" of dancers, to a rock with the image of Christ at Sinakara,
+  4,700 to 4,800 m up, below the glaciers of Qolquepunku. The way on foot is some 8 km from Mahuayani
+  (4,221 m). The ukukus, dancers in the part of bears, keep order and climb to the glacier for the crosses. More than
+  120,000 came in 2026 (Andina). Peru made the feast its cultural heritage on 10 August 2004, and
+  UNESCO put the pilgrimage on its list of intangible heritage on 27 November 2011.
+  The sanctuary has no file, so nothing is held_at.

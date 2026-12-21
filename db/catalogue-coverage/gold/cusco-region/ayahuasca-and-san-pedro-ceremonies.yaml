@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ayahuasca-and-san-pedro-ceremonies
+statements:
+  name: Ayahuasca and San Pedro ceremonies
+  alias: [Ayahuasca ceremonies, San Pedro ceremonies, Huachuma ceremonies]
+  shape: none
+  placed_in:
+    - {value: Peru > Cusco Region > Calca, source: https://en.wikivoyage.org/wiki/Pisac, note: "offered in Pisac, which became popular for alternative medicine in the 2010s; the British government's advice names Cusco, northern Peru and the Amazon"}
+    - {value: Peru > Cusco Region > Urubamba, source: https://en.wikipedia.org/wiki/Ayahuasca, note: "retreats in the Sacred Valley"}
+    - {value: Peru > Cusco Region > Cusco, source: https://en.wikipedia.org/wiki/Ayahuasca}
+  access: {value: open, source: https://www.gov.uk/foreign-travel-advice/peru/safety-and-security, note: "offered to tourists; the advice says that the brew is not regulated, and that people have become seriously ill and in some cases died"}
+  picture: {rule: "A photograph of the brew, of the ayahuasca vine or of the San Pedro cactus"}
+kinds:
+  wellness: {}
+sources:
+  - https://www.gov.uk/foreign-travel-advice/peru/safety-and-security
+  - https://en.wikivoyage.org/wiki/Pisac
+  - https://en.wikipedia.org/wiki/Ayahuasca
+  - https://en.wikipedia.org/wiki/Trichocereus_macrogonus_var._pachanoi
+unmodelled:
+  - fact: "Ayahuasca is a brew of the peoples of the Amazon, and its ceremonies are now offered to tourists in Pisac and Cusco"
+    missing: "the custom's own country, which is the forest and not the Andes: placing it where it is sold to visitors would claim it as Cusco's"
+  - fact: "Ceremonies with ayahuasca or San Pedro are offered by many people and retreats in and round Pisac"
+    missing: "an open set of retreats and providers, none of which has a file; held_at would have to state them whole"
+notes: |
+  Gatherings led by shamans and others in which people drink a hallucinogenic brew, ayahuasca, or one of the San Pedro cactus
+  (huachuma). Travellers are offered them in the Cusco region, above all in Pisac.
+  The warning is part of the entry. Those who offer the ceremonies are not regulated by the state (Wikivoyage). The British government's advice: the brew holds DMT, is not regulated, and its effect on existing
+  medical conditions is not well understood; people have become seriously ill and in some cases died after taking part;
+  retreats are usually far from medical help; and there have been reports of sexual assault during ceremonies.
+  Ayahuasca is legal in Peru, which declared its traditional use by indigenous communities cultural heritage on 24 June 2008
+  (the English page). It is not legal everywhere: DMT is a Class A drug in the United Kingdom.
+  This file records that the ceremonies are offered and recommends none. No Wikidata item of the ceremonies is written.
+  Peru's reservation to the drugs convention of 1971 keeps San Pedro out of it as well as ayahuasca, and in 2022 the state
+  declared the traditional use of San Pedro in the north of the country cultural heritage (the English pages).

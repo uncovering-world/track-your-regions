@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cochahuasi-animal-sanctuary
+statements:
+  name: Cochahuasi Animal Sanctuary
+  alias: [Santuario Animal de Cochahuasi, Cochahuasi Wildlife Sanctuary]
+  shape: point
+  location: {value: {lat: -13.46694, lon: -71.89772}, source: https://airial.travel/attractions/peru/cusco/cochahuasi-animal-sanctuary-C8AfgGN9}
+  placed_in: {value: Peru > Cusco Region > Calca, source: judgement, note: "on the road from Cusco to Pisac, 1.5 km before Pisac, in the province of Calca"}
+  stood: true
+  access: {value: open, source: https://airial.travel/attractions/peru/cusco/cochahuasi-animal-sanctuary-C8AfgGN9, note: "daily, on a guided visit, about S/15"}
+  address: "Km 22, Cusco-Pisac road"
+  picture: "Condor in Cochahuasi, Pisac.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Pisac
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://airial.travel/attractions/peru/cusco/cochahuasi-animal-sanctuary-C8AfgGN9
+  - https://www.aaa.com/tripcanvas/attraction/cochahuasi-animal-sanctuary-santuario-animal-de-cochahuasi-VA27981
+notes: |
+  A rescue centre begun by a family of biologists for animals hurt or taken by poachers: Andean condors, pumas, bears, vicuñas,
+  llamas and macaws. Those that can be are set free again. The condors' flight sessions are what visitors come for.
+  Aaa.com's point is some 25 m from airial.travel's. No page dates its founding, and Wikivoyage marks its
+  website as dead. The only Wikidata item of the name (Q136574365) is a place on the coast near Lima.

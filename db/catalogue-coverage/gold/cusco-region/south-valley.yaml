@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: south-valley
+statements:
+  name: South Valley
+  alias: [Valle Sur, South Valley of Cusco]
+  shape: line
+  placed_in: {value: Peru > Cusco Region > Quispicanchi, source: https://imachupicchu.com/south-valley-cusco/, note: "a large part of the area is in the province of Quispicanchi; the tour starts and ends in Cusco"}
+  access: open
+  picture: {rule: "A photograph of Tipón, Pikillacta or the church of Andahuaylillas, or of the valley between them", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - https://imachupicchu.com/south-valley-cusco/
+  - https://www.cuscoperu.com/en/tours/cusco/south-of-cusco/
+  - https://en.wikivoyage.org/wiki/Cuzco
+notes: |
+  The half-day trip south-east of Cusco along the Vilcanota: the Inca terraces and water channels of Tipón, the Wari city of
+  Pikillacta and the painted church of San Pedro at Andahuaylillas, in that order. A tour leaves at about 09:00 and is
+  back at about 14:30, some five hours, with the entrance tickets in its price (cuscoperu.com, June 2026). The three stops
+  state their membership and order from their side.
+  The name is also the whole area's, with its lagoons, wetlands and colonial churches; the survey lists it as a day trip, so
+  the trip is what this file states. The survey's alias "Corredor Valle Sur" is on no page read. The line is not
+  drawn. No Wikidata item.

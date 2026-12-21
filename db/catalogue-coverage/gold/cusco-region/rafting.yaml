@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rafting
+statements:
+  name: Rafting
+  alias: [Whitewater rafting on the Vilcanota, Canotaje]
+  shape: none
+  placed_in:
+    - {value: Peru > Cusco Region > Quispicanchi, source: https://www.cuscoperu.com/en/tours/sacred-valley/river-rafting-vilcanota-urubamba-river/, note: "the Cusipata stretch of the Vilcanota, about two hours south of Cusco"}
+    - {value: Peru > Cusco Region > Urubamba, source: https://andina.pe/agencia/noticia-cusco-dispone-cierre-temporal-a-actividad-del-canotaje-turistico-ante-las-lluvias-intensas-1059401.aspx, note: "the Sacred Valley's own stretch, Pachar to Inkapintay"}
+  closure: {from: "2026-01", until: "2026-03-31", source: https://andina.pe/agencia/noticia-cusco-dispone-cierre-temporal-a-actividad-del-canotaje-turistico-ante-las-lluvias-intensas-1059401.aspx, note: "the region shut the rivers for the rains, save three stretches of the Vilcanota while the water stayed under a set level"}
+  access: {value: restricted, source: https://terandes.com/en/tours/cusco/rafting-cusipata/, note: "with an operator and its guides"}
+  picture: {rule: "A photograph of a raft on the Vilcanota or the Apurímac", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://www.cuscoperu.com/en/tours/sacred-valley/river-rafting-vilcanota-urubamba-river/
+  - https://terandes.com/en/tours/cusco/rafting-cusipata/
+  - https://andina.pe/agencia/noticia-cusco-dispone-cierre-temporal-a-actividad-del-canotaje-turistico-ante-las-lluvias-intensas-1059401.aspx
+unmodelled:
+  - fact: "Rafting trips from Cusco run on several stretches of the Vilcanota and on the Apurímac"
+    missing: "the stretches of river an activity is offered on: they are no places of the gold, and the two provinces placed do not tell a gentle stretch from a hard one"
+notes: |
+  A day on the Vilcanota, the upper Urubamba, some two hours of rapids from the Chuquicahuana or Cusipata stretches, with
+  transport from Cusco. The agency's page calls it fit for beginners, at class 3 in the dry months and up to 4+ from November to March; Wikivoyage says up to class 5, by the time of
+  year, and warns that the water in the Sacred Valley is polluted. The Apurímac takes three or four days, class 3
+  to 5, and accidents have happened there. No closure is announced for the rains of 2026-27 on a page read.

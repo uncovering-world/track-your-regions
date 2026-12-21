@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cocalmayo-hot-springs
+ids: {wikidata: Q105122163}
+statements:
+  name: Cocalmayo hot springs (Santa Teresa)
+  alias: [Cocalmayo hot springs, Baños Termales de Cocalmayo, Aguas Termales de Cocalmayo, Santa Teresa hot springs]
+  shape: point
+  location: {lat: -13.1096, lon: -72.60071}
+  placed_in: {value: Peru > Cusco Region > La Convención, source: https://es.wikipedia.org/wiki/Baños_termales_de_Cocalmayo, note: "in the district of Santa Teresa"}
+  part_of: {value: inca-jungle-trek, role: member, ordinal: 2, source: https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/, note: "the trek stops here to bathe before Hidroeléctrica and Aguas Calientes"}
+  stood: true
+  use: {value: thermal baths, source: https://es.wikipedia.org/wiki/Baños_termales_de_Cocalmayo}
+  closure: {from: "2020-02-23", until: "", source: https://andina.pe/agencia/noticia-cusco-reencauza-rio-vilcanota-para-proteger-balneario-turistico-cocalmayo-823069.aspx, note: "flooded by the river, and still being put right in late November 2020; no page read dates the reopening"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3628", note: "all year, 06:00-18:30, with shorter hours in the rains; S/10 for foreigners, S/5 for nationals"}
+  wikipedia_url: https://es.wikipedia.org/wiki/Baños_termales_de_Cocalmayo
+  picture: "AGUAS TERMALES COLCAMAYO.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.perurail.com/news-releases/operations-machupicchu-hidroelectrica-section-update-1115-december-10-2026/"
+  - https://es.wikipedia.org/wiki/Baños_termales_de_Cocalmayo
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3628
+  - https://www.cuscoperu.com/en/useful-information/data-for-traveler/cocalmayo-hot-springs-santa-teresa/
+  - https://andina.pe/agencia/noticia-cusco-reencauza-rio-vilcanota-para-proteger-balneario-turistico-cocalmayo-823069.aspx
+  - https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/
+unmodelled:
+  - fact: "Floods and slides struck the Cocalmayo baths in 1998, 2010 and on 23 February 2020, and that of 1998 almost completely destroyed them"
+    missing: "a destruction whose rebuilding no page dates: stood needs the day the baths stood again, and without it a split would leave them gone"
+notes: |
+  Clear warm pools on the bank of the Vilcanota, some 4 km from Santa Teresa, run by the town: four pools at about
+  37 °C by the Ministry's record, 32 to 44 °C by the text of the Spanish article and 38 to 44 °C by its infobox.
+  They are open today: the Ministry's record has them in good state, and cuscoperu.com, of 24 September 2026, gives prices and hours. In
+  the rains, slides on the road from Santa María can cut them off. After the flood of 2020 they were still being put right in late November of
+  that year, while the river was led into a new bed; no page says when they opened again.
+  No English page.
+  The train from Machu Picchu Pueblo to Hidroeléctrica, a usual way here, is suspended since 8 December 2026 (PeruRail).

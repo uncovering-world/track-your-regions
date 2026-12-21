@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: weaving-chinchero-awamaki
+statements:
+  name: Weaving (Chinchero, Awamaki)
+  alias: [Andean weaving, Traditional weaving of the Sacred Valley]
+  shape: none
+  placed_in: {value: Peru > Cusco Region > Urubamba, source: https://es.wikipedia.org/wiki/Chinchero, note: "Chinchero, and the villages of the Patacancha valley above Ollantaytambo that Awamaki works with"}
+  access: open
+  picture: "Sacred Valley NGOs 052 - Awamaki weaving tour (11265106825).jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://es.wikipedia.org/wiki/Chinchero
+  - https://en.wikipedia.org/wiki/Awamaki
+  - https://en.wikivoyage.org/wiki/Ollantaytambo
+unmodelled:
+  - fact: "Weaving is shown to visitors in the textile centres of Chinchero and in the villages of the Patacancha valley"
+    missing: "the many workshops and villages where a craft can be watched: held_at would have to name them all, and only a centre in Cusco has a file"
+notes: |
+  Weaving by Quechua women, with natural dyes, cochineal among them, and the chance to watch it and to learn. In Chinchero the
+  weavers' associations and textile centres show visitors how it is done. Awamaki, a non-profit founded at Ollantaytambo in January
+  2009, takes visitors to the weavers' communities of the Patacancha valley, holds workshops, and has a fair-trade shop at
+  Ollantaytambo.
+  Awamaki's own site was not used: its terms bar crawling and scraping.
+  The survey's line joins two places of one craft, so this file is of the craft. The Centro de Textiles Tradicionales in
+  Cusco, founded in 1996, has a file of its own. No Wikidata item of the craft was found; Awamaki has one (Q4829769).

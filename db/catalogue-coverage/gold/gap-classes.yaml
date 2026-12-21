@@ -21,8 +21,9 @@
 - class: designation
   definition: >-
     A designation that is neither a membership of a kind nor a heritage listing, and when it was granted: a
-    protected designation of origin of a food or wine, a regional collective trademark, or a state's or a
-    region's designation of a traditional craft.
+    protected designation of origin of a food or wine, a regional collective trademark, a state's or a
+    region's designation of a traditional craft, a protected area over a place, or a UNESCO biosphere
+    reserve.
 - class: extraterritorial
   definition: >-
     A jurisdiction granted on another state's territory, which is neither the region the place is placed in,
@@ -67,3 +68,7 @@
   definition: >-
     The makers of a work made by many hands, a workshop or several schools, most of them unnamed: maker lists
     people, and the named few would state the work's makers wrongly whole.
+- class: part-state
+  definition: >-
+    A closure, a ruin or another state of one part or stretch of a place that has no file of its own, lasting
+    or in some months of each year, while the rest of the place is open or stands.

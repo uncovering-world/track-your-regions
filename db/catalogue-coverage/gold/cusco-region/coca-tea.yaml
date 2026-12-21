@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coca-tea
+ids: {wikidata: Q969567}
+statements:
+  name: Coca tea
+  alias: [Mate de coca, Coca leaf tea, Té de coca]
+  shape: none
+  placed_in:
+    - {value: Peru, source: https://en.wikipedia.org/wiki/Coca_tea, note: "drunk all round the country"}
+    - {value: Bolivia, source: https://en.wikipedia.org/wiki/Coca_tea}
+    - {value: Argentina, source: https://en.wikipedia.org/wiki/Coca_tea}
+    - {value: Colombia, source: https://en.wikipedia.org/wiki/Coca_tea}
+    - {value: Ecuador, source: https://en.wikipedia.org/wiki/Coca_tea}
+    - {value: Chile, source: https://es.wikipedia.org/wiki/Mate_de_coca, note: "in the north"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Coca_tea
+  picture: "Mate de coca Peru.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Coca_tea
+  - https://es.wikipedia.org/wiki/Mate_de_coca
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "Coca tea is a drink of the whole Andes, and hotels in Cusco offer it to arriving guests against altitude sickness"
+    missing: "a drink of six countries that greets the visitor to one city; no field ties it to Cusco without making it Cusco's"
+notes: |
+  An infusion of coca leaves, greenish yellow and slightly bitter, offered in most hotels in Cusco against the height. Wikivoyage
+  calls the effect doubtful, and the English page says it has never been systematically studied.
+  It is legal in Peru, Bolivia, Colombia, Ecuador, Argentina and Uruguay, and illegal in the United States unless the cocaine is taken out. It
+  can show in a drug test: Wikivoyage tells those who expect one at home to avoid it. The survey had no item;
+  Wikidata's is Q969567.

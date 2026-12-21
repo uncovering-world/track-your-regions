@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cuy
+statements:
+  name: Cuy
+  alias: [Guinea pig, Roast guinea pig, Cuy al horno, Cuy chactado]
+  shape: none
+  placed_in:
+    - {value: Peru, source: https://en.wikipedia.org/wiki/Guinea_pig, note: "a large part of the diet above all in the highlands"}
+    - {value: Bolivia, source: https://en.wikipedia.org/wiki/Guinea_pig, note: "in the highlands"}
+    - {value: Ecuador, source: https://en.wikipedia.org/wiki/Guinea_pig, note: "mainly in the Sierra"}
+    - {value: Colombia, source: https://en.wikipedia.org/wiki/Guinea_pig, note: "mainly in the south-west, in Cauca and Nariño"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Guinea_pig
+  picture: "Cuy Chactado.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Guinea_pig
+  - https://es.wikipedia.org/wiki/Cavia_porcellus
+  - https://es.wikipedia.org/wiki/Cuy_chactado
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://andina.pe/agencia/noticia-tasteatlas-highlights-andeanspanish-fusion-in-cuscos-cuisine-947791.aspx
+unmodelled:
+  - fact: "Cuy is eaten all over the Andes, from Colombia to Bolivia, and a visitor to Cusco expects it as the food of the region's feasts"
+    missing: "a food of four countries that is a holiday food of one region: placed_in names the countries, and nothing says how much a Cusco traveller looks for it"
+notes: |
+  Guinea pig, roasted, spit-roasted or fried flat under a stone (chactado), and often brought to the table whole. Wikivoyage calls it the
+  "absolute traditional holiday food" of the Cusco region; a whole one cost S/60-70 round the Plaza de Armas in 2018, and less
+  at the cuyerías. The Last Supper painted in Cusco's cathedral has Christ and his disciples eat one.
+  It is an ingredient of chiriuchu too. The animal was tamed for food in the Andes as early as 5000 BC.
+  No Wikidata item is written: the articles are of the animal, and "Cuy chactado" (Q1146697) is only one way of
+  cooking it.
