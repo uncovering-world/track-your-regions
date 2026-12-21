@@ -170,6 +170,8 @@ CREATE INDEX IF NOT EXISTS idx_place_periods_begins ON place_periods (from_first
 CREATE INDEX IF NOT EXISTS idx_place_periods_closures ON place_periods (experience_id) WHERE says = 'closed';
 -- A list's ruin marks, read by the page's place ids beside the list (#3135, closureMarks.ts).
 CREATE INDEX IF NOT EXISTS idx_place_periods_ruins ON place_periods (experience_id) WHERE says = 'ruined';
+-- And its marks not in worship, beside the ruins in the same statement (#3254, closureMarks.ts).
+CREATE INDEX IF NOT EXISTS idx_place_periods_secular ON place_periods (experience_id) WHERE says = 'secular';
 CREATE INDEX IF NOT EXISTS idx_place_periods_decided_by ON place_periods (decided_by) WHERE decided_by IS NOT NULL;
 
 -- A closure says why the place is closed in a closed list (CLOSURE_REASONS in @tyr/shared/lifetime),

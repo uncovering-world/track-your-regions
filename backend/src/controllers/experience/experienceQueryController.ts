@@ -349,15 +349,16 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   // (ADR-0172): the counts the list offers its tail by; and each kind's
   // section of what is no longer there or no longer listed (ADR-0217
   // decision 7), which neither the list nor its count holds; and the page's
-  // marks (`marksOf`: its closures, seasons and ruins), by its ids, so the
-  // list's own plan does not move (#2649, #3135).
+  // marks (`marksOf`: its closures, seasons and conditions, the conditions on
+  // the year's days as of a past year), by its ids, so the list's own plan
+  // does not move (#2649, #3135, #3254).
   // As of a past year, the section of what a list kept outside the
   // catalogue named only later; the tail stays today's (ADR-0172).
   const [countResult, tailCounts, noLonger, marks, notYet] = await Promise.all([
     pool.query(countQuery, countParams),
     pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),
     pool.query(section.query, section.params),
-    marksOf(result.rows.map((row: { id: number }) => row.id)),
+    marksOf(result.rows.map((row: { id: number }) => row.id), { year }),
     notYetSection ? pool.query(notYetSection.query, notYetSection.params) : undefined,
   ]);
 

@@ -1,9 +1,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { PLACE_SECULAR } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writeListings, type StoredListing } from '../../db/listingWriter.js';
-import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { writeConditions, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { stoodAtLevelOnDaysSql, yearDaysSql } from '../../db/readerPredicates.js';
 import { readRegionCounts, readRegionList } from './experienceQueryController.js';
 import { markVisited } from './experienceVisitController.js';
@@ -31,6 +32,8 @@ import { addTrip } from './tripController.js';
  *
  * - the Euston Arch in London, built in 1837, whose demolition its source
  *   dates only to the 1960s: seeded by the spec that reads it alone.
+ * - Hagia Sophia, not in worship from 1935 until 2020: seeded by the spec
+ *   that reads its mark alone.
  *
  * Ids and record ids are the fixture's own. The register's time-008, -009 and
  * -011 are Liverpool's: listed in 2015 and in 2021, the year of its delisting,
@@ -46,6 +49,7 @@ const ARCH = 9866;
 const CASTLE = 9867;
 const PLACES = [LIVERPOOL, MACHU_PICCHU, OPERA_HOUSE, NELSON, SAVIOUR, ARCH, CASTLE];
 const EUSTON = 9868;
+const HAGIA = 9869;
 const TRAVELLER = '00000000-0000-4000-8000-000000009861';
 const NAMES: Record<number, string> = {
   [LIVERPOOL]: 'Liverpool – Maritime Mercantile City (past fixture)',
@@ -56,6 +60,7 @@ const NAMES: Record<number, string> = {
   [ARCH]: 'Arch of Reunification (past fixture)',
   [CASTLE]: 'Royal Castle in Warsaw (past fixture)',
   [EUSTON]: 'Euston Arch (past fixture)',
+  [HAGIA]: 'Hagia Sophia (past fixture)',
 };
 
 let region = { id: 0, worldViewId: 0, parentId: null as number | null };
@@ -80,7 +85,7 @@ async function sourceOf(name: string): Promise<Source> {
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [TRAVELLER]);
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[...PLACES, EUSTON]]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[...PLACES, EUSTON, HAGIA]]);
 }
 
 /** A place in one kind, published, placed in the region, with its standing, its listings and its standing in the kind. */
@@ -232,6 +237,26 @@ describe('a place whose dates do not settle the year (ADR-0217 decision 6)', () 
     const in1970 = await read(1970);
     expect(in1970.list).not.toContain(NAMES[EUSTON]);
     expect(in1970.noLonger).toContain(NAMES[EUSTON]);
+  });
+});
+
+describe("a place's marks on a list as of a past year (#3254, ADR-0274 decision 5)", () => {
+  it('marks Hagia Sophia "Not in worship since 1935" as of 1950, and not today, a mosque since 2020', async () => {
+    const worship = await sourceOf('Places of worship');
+    await seed(HAGIA, worship, [stood(on(537))]);
+    await inTransaction(async (client) => {
+      const locked = await lockExperience(client, HAGIA);
+      await writeConditions(client, locked!.lock, PLACE_SECULAR, [
+        { from: on(1935), ended: true, until: on(2020, 7, 24), ending: null, what: null },
+      ], { sourceId: worship.id, decidedBy: null });
+    });
+    const rowOf = async (year?: number) => (await readRegionList({
+      regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+    })).list.experiences.find(row => row.id === HAGIA);
+    expect((await rowOf(1950))?.secular?.since).toMatchObject({ year: 1935 });
+    const today = await rowOf();
+    expect(today).toBeDefined();
+    expect(today?.secular).toBeUndefined();
   });
 });
 

@@ -371,16 +371,14 @@ const EndDay = z.strictObject({
   circa: z.boolean(),
 });
 
-export const RuinMark = z.strictObject({
+export const ConditionMark = z.strictObject({
   since: EndDay.nullable().describe(
-    'Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg. Null where it is not known: "In'
-    + ' ruins".',
+    'Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg, "Not in worship since 1958" on'
+    + ' the Old Synagogue in Kraków. Null where it is not known: "In ruins", "Not in worship".',
   ),
-}).describe(
-  'A ruin in force today (ADR-0267 decision 5, #3135): the place stands and is open to visit, so the row is not greyed'
-  + ' and every count holds it. A place\'s own card says it in its dates line (`time.ruined`) instead.',
-);
-export type RuinMark = z.infer<typeof RuinMark>;
+}).describe('A ruin or a span not in worship on the list\'s date, today or a past year (ADR-0267, ADR-0274): the place is'
+  + ' open to visit, so its row is not greyed. Its own card says it in its dates line (`time.ruined`, `time.secular`).');
+export type ConditionMark = z.infer<typeof ConditionMark>;
 
 /**
  * One kind a place is offered in, as a region's list carries it: what its row,
@@ -457,7 +455,8 @@ export const Experience = z.strictObject({
     'Only on a place closed today, in every kind or in this row\'s: the row is greyed and still counted (#2649).',
   ),
   season: SeasonMark.optional().describe('Only on a place open in some months of the year (#2649).'),
-  ruin: RuinMark.optional().describe('Only on a place in ruins today (#3135).'),
+  ruin: ConditionMark.optional().describe('Only on a place in ruins on the list\'s date (#3135).'),
+  secular: ConditionMark.optional().describe('Only on a place not in worship on the list\'s date (#3254): Hagia Sophia as of 1950.'),
 }).describe("One object in a region's list.");
 export type Experience = z.infer<typeof Experience>;
 
