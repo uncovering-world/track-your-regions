@@ -447,7 +447,7 @@ can be held to), not ahead, and within the place's last standing period, which i
 place that reports no beginning (a designation's item) reads none. A place plainly built as a
 monument reads none in Monuments & memorials
 ([ADR-0275](../decisions/0275-a-monument-built-as-one-reads-no-later-membership-start.md),
-`builtAsItsRole`, `BUILT_AS_MONUMENT` in `landmarkSyncService.ts`): its start is the end of its
+`builtAsItsRole`, `BUILT_AS_MONUMENT` in `places/kindStarts.ts`): its start is the end of its
 works, and a curator would answer *No, since it was built*. That is a class under *monument*,
 *memorial*, *statue*, *sculpture* or *war memorial*, undated or dated the year the place began by a
 start time or a point in time (one dated later says it became one: a structure of 1980, a *memorial*
@@ -468,6 +468,32 @@ start its own source wrote with an unseen arrival goes, the membership following
 (`settledWithNoReading` in `lifetimeWrites.ts`); a curator's start, or another source's, stays. On a
 place other kinds offer too, the record's view of the membership is the place's reading (#3093). The place keeps its own beginning, so the bunker of 1943 stands
 whatever kind offers it.
+
+A curator sets, changes or takes off a kind's start unasked from the curate dialog's Dates section
+(`KindStarts`): a row per kind that reads one (`KINDS_READING_A_START` in `services/sync/places/kindStarts.ts`, the declaration the runs read their starts from too),
+"In Monuments & memorials · since it was built", with *Change…* where the curator answers for the
+kind. The Genbaku Dome, built in 1915, a memorial since 1966, whose record dates no start, is set
+there; its form tables the kind's list from the start and, where the dialog knows the place's
+kinds, the others from the beginning of its present standing. The answer goes through the
+standing's endpoint (`answer: 'began'`, `answerKindStartUnderLock` in
+`controllers/experience/kindStart.ts`). A start falls within the place's last standing period,
+which is still open: the Cathedral of Christ the Saviour, which stood from 1883 until 1931 and
+again from 2000, may be a memorial since 2005, never since 1990. It is written as the
+membership's own list, the curator's (`writePlacePeriods` with the kind), the place's list with
+its last period started later, so the run keeps it; the place's own list never moves, and a place
+that dates no beginning keeps dating none. Setting one refuses the source's asked reading of the
+membership's start (`refuseMembershipStart`), and leaves an end asked of the place standing.
+*Since it was built*, offered where a start is held, means what the card's *No, since it was
+built* means: the membership's own list is taken off, so the kind follows the place again, and
+the source's reading of a later start is refused whether or not it was asked, so it is not asked
+again until the source says something else. A start on the day the present standing began, the
+Genbaku Dome's 1915, is read the same way: the kind shows no start later than the place's. It is
+logged as `edited` on the membership, with the start before and after (`kindStart`), and the
+History and the audit table word it alike (`datedValueWords`). The server asks again, under the lock, whether the curator
+answers for the membership's source (403), and refuses a kind that reads no start, a kind the
+place is not in (404), a start outside the place's present standing or on a place or kind that
+has ended, a start the curator did not see, and one that changes nothing; and where the kind's
+dates are one open period from its start, the section lists them only as the start's row.
 
 - The beginning is the earliest inception (`P571`) or official opening (`P1619`), so Notre-Dame's
   reopening of 7 December 2024 never reads as its beginning (1163).
