@@ -648,6 +648,17 @@ export const DumpsDumpsItemKeepsNewestChecked = {
 } as const;
 
 /**
+ * What a re-derive makes again from what is kept, without the dump, which decides whether it is offered and in which words: the Wikidata subset's derived tables (`subset`, #1526), or the outlines read from the OpenStreetMap layer in place (`outlines`, #3293); null where nothing can be derived again.
+ */
+export type DumpsDumpsItemKeepsRederives = typeof DumpsDumpsItemKeepsRederives[keyof typeof DumpsDumpsItemKeepsRederives] | null;
+
+
+export const DumpsDumpsItemKeepsRederives = {
+  subset: 'subset',
+  outlines: 'outlines',
+} as const;
+
+/**
  * How often the dump worker queues an update of what is kept by itself (ADR-0134 decision 6). A self-queued update waits 30 minutes as a queued build before the worker takes it.
  */
 export interface DumpSchedule {
@@ -689,8 +700,8 @@ export type DumpsDumpsItemKeeps = {
      * @nullable
      */
   writingDumpDate: string | null;
-  /** Whether what is kept can be derived again without the dump, which decides whether "Derive again" is offered. */
-  rederives: boolean;
+  /** What a re-derive makes again from what is kept, without the dump, which decides whether it is offered and in which words: the Wikidata subset's derived tables (`subset`, #1526), or the outlines read from the OpenStreetMap layer in place (`outlines`, #3293); null where nothing can be derived again. */
+  rederives: DumpsDumpsItemKeepsRederives;
   /** Whether a sample of the local copy can be cut and the build tried on it, which decides whether "Cut a sample" and "Try the build" are offered. */
   samples: boolean;
   /** Whether a keeping build may start from the local copy rather than the newest file, which decides whether "Build <date> copy" is offered. */
@@ -757,7 +768,7 @@ export const DumpBuildProgressDump = {
 } as const;
 
 /**
- * A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives the kept build's tables again from what it holds, reading no file (#1526); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527).
+ * A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives again from what the kept build holds, reading no file: the subset's tables (#1526), or the layer's outlines (#3293); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527).
  */
 export type DumpBuildProgressKind = typeof DumpBuildProgressKind[keyof typeof DumpBuildProgressKind];
 
@@ -771,7 +782,7 @@ export const DumpBuildProgressKind = {
 } as const;
 
 /**
- * Queued for the dump worker, finding its file, reading it (ADR-0106), or deriving the kept tables again, which reads no file (#1526).
+ * Queued for the dump worker, finding its file, reading it (ADR-0106), or deriving again from what the kept build holds, which reads no file (#1526, #3293).
  */
 export type DumpBuildProgressStatus = typeof DumpBuildProgressStatus[keyof typeof DumpBuildProgressStatus];
 
@@ -819,9 +830,9 @@ export type DumpBuildProgressRetry = {
  */
 export interface DumpBuildProgress {
   dump: DumpBuildProgressDump;
-  /** A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives the kept build's tables again from what it holds, reading no file (#1526); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527). */
+  /** A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives again from what the kept build holds, reading no file: the subset's tables (#1526), or the layer's outlines (#3293); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527). */
   kind: DumpBuildProgressKind;
-  /** Queued for the dump worker, finding its file, reading it (ADR-0106), or deriving the kept tables again, which reads no file (#1526). */
+  /** Queued for the dump worker, finding its file, reading it (ADR-0106), or deriving again from what the kept build holds, which reads no file (#1526, #3293). */
   status: DumpBuildProgressStatus;
   message: string;
   file: DumpBuildProgressFile;
@@ -860,7 +871,7 @@ export interface DumpBuildProgress {
 }
 
 /**
- * A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives the kept build's tables again from what it holds, reading no file (#1526); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527).
+ * A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives again from what the kept build holds, reading no file: the subset's tables (#1526), or the layer's outlines (#3293); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527).
  */
 export type DumpBuildKind = typeof DumpBuildKind[keyof typeof DumpBuildKind];
 
@@ -920,7 +931,7 @@ export interface DumpBuild {
      * @maximum 9007199254740991
      */
   id: number;
-  /** A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives the kept build's tables again from what it holds, reading no file (#1526); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527). */
+  /** A verify build reads and counts; a keeping build runs the dump's builder and swaps in what it builds; a re-derive derives again from what the kept build holds, reading no file: the subset's tables (#1526), or the layer's outlines (#3293); a sample build cuts the first part of the local copy, and a trial runs the builder on that sample and keeps nothing (#1527). */
   kind: DumpBuildKind;
   /**
      * Null for a build that ended before it found its file.
@@ -7047,7 +7058,7 @@ export const getPostAdminDumpsByDumpRederiveUrl = (dump: 'wikidata-entities' | '
 
 /**
  * Requires an admin.
- * @summary Start deriving the tables kept from a dump again from what the build in place holds, without reading the dump, swapping them in whole
+ * @summary Start deriving again from what the build in place holds, without reading the dump: the Wikidata subset's tables, swapped in whole, or the outlines read from the OpenStreetMap layer
  */
 export const postAdminDumpsByDumpRederive = async (dump: 'wikidata-entities' | 'enwiki-page' | 'enwiki-page-props' | 'enwiki-linktarget' | 'enwiki-categorylinks' | 'pageviews-user' | 'wikipedia-redirects' | 'wikidata-redirects' | 'wikivoyage-usage' | 'wikivoyage-pages' | 'osm-planet' | 'gadm' | 'unesco-whc001', options?: Parameters<typeof apiFetch>[1]): Promise<DumpBuildStarted> => {
 

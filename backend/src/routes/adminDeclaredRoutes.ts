@@ -182,10 +182,11 @@ export const adminDeclaredRoutes = [
     response: DumpBuildStarted,
     handler: startDumpKeep,
   }),
-  // Reads no file, but rewrites tables of tens of gigabytes: the same limiter.
+  // Reads no file, but rewrites tables of tens of gigabytes, or reads every
+  // outline of the OpenStreetMap layer again: the same limiter.
   defineRoute({
     ...ADMIN, method: 'post', path: '/dumps/:dump/rederive', limiter: expensiveAdminLimiter,
-    summary: 'Start deriving the tables kept from a dump again from what the build in place holds, without reading the dump, swapping them in whole',
+    summary: 'Start deriving again from what the build in place holds, without reading the dump: the Wikidata subset\'s tables, swapped in whole, or the outlines read from the OpenStreetMap layer',
     params: dumpKeyParamSchema,
     response: DumpBuildStarted,
     handler: startDumpRederive,

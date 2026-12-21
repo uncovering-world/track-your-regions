@@ -11,7 +11,7 @@
  */
 
 import type { DumpFile, DumpKey } from './catalog.js';
-import { buildLayer, hasCurrentPlanet, updateLayer } from './osm/layerBuild.js';
+import { buildLayer, hasCurrentPlanet, readOutlinesAgain, updateLayer } from './osm/layerBuild.js';
 import { keptLayer } from './osm/layerRules.js';
 import { DEFAULT_EVERY_DAYS } from './osm/layerSchedule.js';
 import { scheduleOf, setScheduleOf, type CopySchedule } from './copySchedule.js';
@@ -111,8 +111,14 @@ export interface Keeper {
     read(): Promise<CopySchedule>;
     set(everyDays: number | null, adminId: number): Promise<CopySchedule>;
   };
-  /** Derive the build in place's tables again from what it holds, without the dump (#1526). */
-  rederive?(options: RederiveOptions): Promise<void>;
+  /**
+   * Derive again from the build in place, without the dump: the Wikidata
+   * subset's tables (#1526), or the outlines read from the OpenStreetMap layer
+   * (#3293). `makes` says which, for the panel's words; `run` answers what it
+   * did for the build's closing line, or nothing where the tables were
+   * derived again and swapped in.
+   */
+  rederive?: { makes: Rederives; run(options: RederiveOptions): Promise<string | void> };
   /** The build now in place, if any. */
   latest(): Promise<Kept | null>;
   /**
@@ -149,13 +155,17 @@ const scheduled = (dump: DumpKey, defaultEveryDays: number): Keeper['schedule'] 
   set: (everyDays, adminId) => setScheduleOf(dump, everyDays, adminId),
 });
 
+/** What a re-derive makes again from the build in place: the subset's derived tables, or the layer's outlines. */
+export const REDERIVES = ['subset', 'outlines'] as const;
+export type Rederives = typeof REDERIVES[number];
+
 /** The interval a copy follows its dump at where no admin chose one. */
 const WEEKLY = 7;
 const MONTHLY = 30;
 
 const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
   'wikidata-entities': {
-    title: 'Wikidata copy', feeds: 'Every sync reads Wikidata from this copy, not from the live service.', build: buildSubset, rederive: rederiveSubset, latest: latestSubset, samples: true, fromCopy: true,
+    title: 'Wikidata copy', feeds: 'Every sync reads Wikidata from this copy, not from the live service.', build: buildSubset, rederive: { makes: 'subset', run: rederiveSubset }, latest: latestSubset, samples: true, fromCopy: true,
     schedule: scheduled('wikidata-entities', MONTHLY),
   },
   'pageviews-user': {
@@ -188,6 +198,8 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
   // one from the local copy with no weekly copy cuts the current planet as it stands.
   'osm-planet': {
     title: 'OpenStreetMap layer', feeds: 'The syncs read OpenStreetMap from this layer: a site\'s outline, the named ruins near it, the food and drink around a place.', build: buildLayer, update: updateLayer, canUpdate: hasCurrentPlanet, latest: keptLayer,
+    // The outlines read again from the layer in place, without cutting the planet (#3293).
+    rederive: { makes: 'outlines', run: readOutlinesAgain },
     schedule: scheduled('osm-planet', DEFAULT_EVERY_DAYS),
     samples: false, fromCopy: true,
   },

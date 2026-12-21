@@ -37,6 +37,13 @@ export const MEMORY_FLOORS = {
   build: 6 * GB,
   /** A world view's geometry computation: the unions run in the database, one region at a time. */
   computation: 4 * GB,
+  /**
+   * The OpenStreetMap layer's outlines read again from the layer in place
+   * (#3293): a computation's shape, statements in the database over the
+   * layer's areas one at a time, with no index built, no file read and
+   * nothing held in the worker.
+   */
+  outlines: 4 * GB,
 } as const;
 
 /** The build kinds that make a copy or cut the layer; a verify only reads the file. */
@@ -44,6 +51,7 @@ const LAYER_CUTS: ReadonlySet<string> = new Set(['keep', 'sample', 'trial']);
 
 /** The floor of a build of `dump` of the `kind` asked for; a verify asks none (`runBuild`). */
 export function buildFloor(dump: string, kind: string): number {
+  if (dump === 'osm-planet' && kind === 'rederive') return MEMORY_FLOORS.outlines;
   if (!LAYER_CUTS.has(kind)) return MEMORY_FLOORS.build;
   if (dump === 'osm-planet') return MEMORY_FLOORS.layerCut;
   return dump === 'wikidata-entities' ? MEMORY_FLOORS.wikidataCopy : MEMORY_FLOORS.build;

@@ -32,6 +32,11 @@ describe("each job's floor (#3285)", () => {
     expect(buildFloor('wikipedia-redirects', 'keep')).toBe(6 * GB);
   });
 
+  it("asks a computation's floor of the layer's outlines read again, and a build's of the subset derived again (#3293)", () => {
+    expect(buildFloor('osm-planet', 'rederive')).toBe(4 * GB);
+    expect(buildFloor('wikidata-entities', 'rederive')).toBe(6 * GB);
+  });
+
   it('holds every floor under what the idle development host had available, so none waits for good', () => {
     const idle = memAvailableOf(MEMINFO) as number;
     for (const floor of Object.values(MEMORY_FLOORS)) expect(floor).toBeLessThan(idle);
