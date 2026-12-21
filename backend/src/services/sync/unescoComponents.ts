@@ -9,7 +9,7 @@
  * `writeLineItems`), and keeps a count for its own log: how many components of
  * each site resolved, and which references more than one item carries, read
  * where an admin reads the run. What the item says about the component — its
- * picture, its description and its English article — becomes its part's own
+ * picture, its description and its article — becomes its part's own
  * (#1270, #1963, `writeComponentContents`).
  */
 

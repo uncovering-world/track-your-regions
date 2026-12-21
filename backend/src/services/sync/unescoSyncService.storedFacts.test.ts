@@ -12,7 +12,7 @@ vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 import { pool } from '../../db/index.js';
 import { factsForSite } from './unescoWikidata.js';
-import { indexOfWhatIsStored } from './unescoSyncService.js';
+import { indexOfWhatIsStored, readingsOf } from './unescoSyncService.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const COMMONS = 'http://commons.wikimedia.org/wiki/Special:FilePath/Sydney%20Opera%20House%20Sails.jpg';
@@ -106,5 +106,21 @@ describe('indexOfWhatIsStored', () => {
     ] });
 
     expect(factsForSite((await indexOfWhatIsStored()).facts, '1501')).toEqual({ article: null, picture: null });
+  });
+});
+
+describe('readingsOf', () => {
+  it('dates an article read from the subset by its dump, and leaves an article read live to the run (#1964)', () => {
+    const efes = 'https://tr.wikipedia.org/wiki/Efes_(D%C3%BCnya_Miras%C4%B1)';
+    expect(readingsOf({ article: efes, articleItem: 'Q64699469', articleReadAt: '2026-12-07', picture: null })['metadata.wikipediaUrl'])
+      .toEqual({ of: 'Q64699469', statement: 'sitelink', readAt: '2026-12-07' });
+    expect(readingsOf({ article: 'https://en.wikipedia.org/wiki/Venice', articleItem: 'Q641', picture: null })['metadata.wikipediaUrl'])
+      .toEqual({ of: 'Q641', statement: 'sitelink' });
+  });
+
+  it('names no reading for an article held unread, so the stored one stands (#1964)', () => {
+    const tyre = 'https://it.wikipedia.org/wiki/Tiro_(citt%C3%A0_antica)';
+    expect(readingsOf({ article: tyre, articleItem: 'Q3991738', articleUnread: true, picture: null }))
+      .not.toHaveProperty(['metadata.wikipediaUrl']);
   });
 });

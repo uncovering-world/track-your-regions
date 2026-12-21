@@ -10,6 +10,7 @@
  * person.
  */
 
+import { otherLanguageArticles } from './articleChoice.js';
 import { articleUrl } from './subset/values.js';
 import { askWikipediaOnce } from './wikipediaCategories.js';
 import { delay, SPARQL_DELAY_MS, WIKIDATA_USER_AGENT, type SourceWait, type WaitBudget } from './wikidataUtils.js';
@@ -87,7 +88,10 @@ export interface ItemContent {
   /** The item's picture as a Commons file address, or null where it states none. */
   image: string | null;
   description: string | null;
-  /** The item's English Wikipedia article (#1963), or null where it has none. */
+  /**
+   * The item's English Wikipedia article (#1963), else the one in another
+   * language the chooser keeps (#1964), or null where it has none.
+   */
   article: string | null;
   /** The item's English label, else its label for every language, for a curator to see which item it is. */
   label: string | null;
@@ -143,10 +147,13 @@ function contentOf(entity: Entity): ItemContent {
 }
 
 /**
- * The picture, the English description, the label and the coordinate of each
- * item, read when a curator confirms a candidate or names a part's item: the run's index knows only the items that carry a
- * World Heritage reference the reader matched, and a candidate is read here
- * whatever it carries. One
+ * The picture, the English description, the article, the label and the
+ * coordinate of each item, read when a curator confirms a candidate or names a
+ * part's item: the run's index knows only the items that carry a World
+ * Heritage reference the reader matched, and a candidate is read here whatever
+ * it carries. An item with no English article takes the one in another
+ * language the chooser keeps for it out of the local subset
+ * (`otherLanguageArticles`), as the run gives a part (#1964). One
  * picture per item, the first by its address (ADR-0085's rule), from the
  * statements that are not deprecated. Through the same API and at the same
  * pace as the labels.
@@ -174,6 +181,17 @@ export async function contentsOf(items: readonly string[], hooks: QueryHooks): P
       // An id Wikidata does not have comes back marked missing, not left out.
       if (entity.missing === undefined) contents.set(item, contentOf(entity));
     }
+  }
+  // A chooser that cannot read drops only the articles in other languages,
+  // never the pictures and descriptions Wikidata already answered.
+  try {
+    const others = await otherLanguageArticles([...contents].flatMap(([item, content]) => (content.article ? [] : [item])));
+    for (const [item, article] of others) {
+      const content = contents.get(item);
+      if (content && article) contents.set(item, { ...content, article });
+    }
+  } catch (error) {
+    console.warn('[Component items] The articles in other languages could not be chosen:', error);
   }
   return contents;
 }

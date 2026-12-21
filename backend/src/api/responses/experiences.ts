@@ -150,7 +150,7 @@ export const ExperienceLocationDetail = ExperienceLocation.extend({
     'The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected.',
   ),
   wikipedia_url: z.string().nullable().describe(
-    "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the"
+    "A part's own Wikipedia article (English, else the one in another language the chooser keeps, #1964), read off its Wikidata item (#1963). Never the whole's. Null where the"
     + ' part holds none and on any other pin.',
   ),
   region_path: z.string().nullable().describe(

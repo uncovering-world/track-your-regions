@@ -152,7 +152,7 @@ export interface ClaimedItemContent {
   imageUrl: string | null;
   credit: ImageCredit | null;
   description: string | null;
-  /** The item's English Wikipedia article (#1963). */
+  /** The item's Wikipedia article, English or the one the chooser takes (#1963, #1964). */
   articleUrl: string | null;
 }
 
@@ -237,7 +237,7 @@ function followedFields(row: RecordHeld, content: ClaimedItemContent): PartPlace
  * on the field. The picture only with its credit, as a curator's own picture
  * edit writes one (ADR-0043): an item whose photograph nobody could credit
  * gives the part its identity and no picture — and only a Commons file, as
- * every writer of a picture refuses anything else. The item's English article
+ * every writer of a picture refuses anything else. The item's article
  * goes with it (#1963), only a web address, since the run's content writer
  * leaves a part whose item a curator chose alone. A site's record of its own
  * line takes the item alone (ADR-0200): the site holds its own picture and

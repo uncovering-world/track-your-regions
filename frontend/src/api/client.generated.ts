@@ -4763,7 +4763,7 @@ export interface ExperienceLocationDetail {
   /** The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected. */
   curated_fields: string[];
   /**
-     * A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.
+     * A part's own Wikipedia article (English, else the one in another language the chooser keeps, #1964), read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.
      * @nullable
      */
   wikipedia_url: string | null;
@@ -12022,7 +12022,7 @@ export interface PartItemPreview {
   /** The picture's credit, as Commons gives it; null only with no picture. A file Commons no longer holds is read as no picture, and a credit Commons did not answer for refuses the preview. */
   imageCredit: ImageCredit | null;
   /**
-     * The item's English Wikipedia article.
+     * The item's Wikipedia article: its English one, else the one in another language the item links that the chooser takes (#1964).
      * @nullable
      */
   articleUrl: string | null;

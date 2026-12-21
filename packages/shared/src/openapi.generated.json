@@ -31651,7 +31651,7 @@
             "description": "The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected."
           },
           "wikipedia_url": {
-            "description": "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.",
+            "description": "A part's own Wikipedia article (English, else the one in another language the chooser keeps, #1964), read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.",
             "type": [
               "string",
               "null"
@@ -41287,7 +41287,7 @@
             "description": "The picture's credit, as Commons gives it; null only with no picture. A file Commons no longer holds is read as no picture, and a credit Commons did not answer for refuses the preview."
           },
           "articleUrl": {
-            "description": "The item's English Wikipedia article.",
+            "description": "The item's Wikipedia article: its English one, else the one in another language the item links that the chooser takes (#1964).",
             "type": [
               "string",
               "null"

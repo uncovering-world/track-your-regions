@@ -6,10 +6,12 @@
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('./wikipediaCategories.js', () => ({ askWikipediaOnce: vi.fn() }));
+vi.mock('./articleChoice.js', () => ({ otherLanguageArticles: vi.fn(async () => new Map()) }));
 
 const { WaitBudget } = await import('./wikidataUtils.js');
 const { contentsOf, labelsOf } = await import('./componentItemQueries.js');
 const { askWikipediaOnce } = await import('./wikipediaCategories.js');
+const { otherLanguageArticles } = await import('./articleChoice.js');
 
 const hooks = () => ({ budget: new WaitBudget(1000) });
 
@@ -56,6 +58,28 @@ describe('contentsOf', () => {
     });
     expect(contents.get('Q98502')).toEqual({ image: null, description: null, article: null, label: null, point: null });
     expect(contents.has('Q98503')).toBe(false);
+    // Only the item with no English article asks the chooser.
+    expect(vi.mocked(otherLanguageArticles)).toHaveBeenLastCalledWith(['Q98502']);
+  });
+
+  it('gives an item with no English article the one in another language the chooser keeps (#1964)', async () => {
+    // Fujisan's 1418-006, the Fuji Sengen-jinja Shrine, links a Japanese article alone.
+    const shrine = 'https://ja.wikipedia.org/wiki/%E6%9D%B1%E5%8F%A3%E6%9C%AC%E5%AE%AE%E5%86%A8%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE';
+    vi.mocked(askWikipediaOnce).mockResolvedValueOnce({ entities: { Q11526304: { claims: {} } } } as never);
+    vi.mocked(otherLanguageArticles).mockResolvedValueOnce(new Map([['Q11526304', shrine]]));
+    expect((await contentsOf(['Q11526304'], hooks())).get('Q11526304')?.article).toBe(shrine);
+  });
+
+  it('keeps what Wikidata answered when the articles in other languages cannot be chosen', async () => {
+    vi.mocked(askWikipediaOnce).mockResolvedValueOnce({
+      entities: { Q11526304: { claims: {}, descriptions: { en: { value: 'Shinto shrine in Japan' } } } },
+    } as never);
+    vi.mocked(otherLanguageArticles).mockRejectedValueOnce(new Error('the subset could not be read'));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const shrine = (await contentsOf(['Q11526304'], hooks())).get('Q11526304');
+    expect(shrine).toMatchObject({ article: null, description: 'Shinto shrine in Japan' });
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
   });
 });
 

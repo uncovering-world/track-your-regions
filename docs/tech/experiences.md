@@ -2901,9 +2901,11 @@ read it through (`wikidata`, `unesco` or `openstreetmap`), the item or object (`
 Heritage number, `way/123`), the statement (`P625`, a `whc001` column, the outline's way) and the
 day it was read. A run that reads the Wikidata subset names the subset's dump date
 (`wikidataReadDay`), since that is the day the statement said what it says; a live read names the
+run's day. A site's article in another language comes from the subset even on a live run, and names
+the subset's dump date (`articleReadAt`, #1964), while its English article and its picture name the
 run's day. A field read off an item the run's record does not hold names that item, as the run
 gives it (`readFrom` on the record): the World Heritage run reads a site's picture, its credit and
-its English article off the item that carries the site's World Heritage id (`factsForSite`,
+its article off the item that carries the site's World Heritage id (`factsForSite`,
 `unescoWikidata.ts`), so the Maison Carrée's picture names Q677659's `P18`; where the answer states
 no picture or no article, the item read as the property is where it is no longer stated. On a run
 Wikidata did not answer, a held picture or article the run offers back from the rows keeps the item
@@ -3592,7 +3594,7 @@ wrong, as "The " for the Roman villa of Centcelles and Els Munts (875-012, 875-0
 as written: the record is the list's view of the component. The part is named for what it is
 (`component_part_name()`, #2065): where the record's name names nothing (`names_nothing()`: empty,
 or the lone article *The*, the only one the catalogue holds; a wider list would take Die in the
-Drôme for an article), the title of the part's English Wikipedia article
+Drôme for an article), the title of the part's stored Wikipedia article, in whatever language it is
 (`wikipedia_article_title()`, which decodes `El_M%C3%A8dol` as *El Mèdol*), else the site's name
 with the reference, *Via Appia. Regina Viarum (1708-003)*, which a link to the part carries as its
 slug (`useFoldedCard`).
@@ -3824,15 +3826,17 @@ path needs.
   `wikidata_item` (#1271, the part's card links to it). The map's hover card shows a part's picture
   and, for a part without one, its site's, saying so beside the credit (`pointPicture`,
   `docs/tech/experience-map-ui.md`).
-- **A component carries its own English article** (#1963). The item a component resolves to gives
-  its part its English Wikipedia article too (`componentContents`, read off the same query as the
-  picture), stored on the part row as `metadata.wikipediaUrl`, where every place keeps its own. The
+- **A component carries its own article** (#1963, #1964). The item a component resolves to gives
+  its part its Wikipedia article too (`componentContents`): its English one, read off the same query
+  as the picture, and where it has none the one in another language the chooser keeps for it
+  (`withOtherArticles`, § *A World Heritage site or part whose item has no English article*), stored on the part row as `metadata.wikipediaUrl`, where every place keeps its own. The
   run writes it with the picture and the subtitle (`writeComponentContents`), through the same gate:
   a part that showed none is filled, a change to the article a reader sees is held for the card
   (`metadata.wikipediaUrl` in `HELD_LINE_FIELDS`), a claim is never written over, and a value that
-  is no web address is no article. An item with no English article takes the stored one away from a
-  part nobody has passed. A curator who confirms a component's item writes its article on its part
-  with its picture and subtitle (`claimRecordItem`, read with them by `contentsOf`), and taking the
+  is no web address is no article. An item with no article in any language takes the stored one away
+  from a part nobody has passed. A curator who confirms a component's item writes its article on its part
+  with its picture and subtitle (`claimRecordItem`, read with them by `contentsOf`, which asks the same
+  chooser about an item with no English article), and the part's item editor previews it; taking the
   item back takes the article off unless a curator claimed it (`releaseRecordItem`, reported as
   `metadata.wikipediaUrl` in what came off). A part that holds a kind of its own is only filled by
   the confirmation, and the take-back takes nothing off it. The site keeps its own item's article
@@ -4532,17 +4536,55 @@ article (a lead, a Wikipedia category, a museum's collection) has read it: the p
 kinds (`fetchLandmarkItems`, `landmarkSyncService.ts`: Public art, Monuments & memorials, Towers,
 Bridges & engineering marvels, Squares & streets, Skyscrapers), Places of worship
 (`fetchWorshipItems`), Art Museums (`museum/pipeline.ts`) and Archaeology's museums and sites
-(`archaeology/pipeline.ts`). A place with an English article keeps it as read. World Heritage sites
-and their parts still store their English article alone (`factsForSite`, `componentContents`). On
+(`archaeology/pipeline.ts`). A place with an English article keeps it as read. On
 the development catalogue on 2026-12-21, 1,575 of the 16,407 places those runs admit had no English
 article and an article in another language: 898 places of worship, 271 squares and streets, 97
 monuments, 93 archaeological places, 88 bridges, 59 works of public art, 57 towers, 8 skyscrapers
 and 4 art museums, most of them in Russian (307), German (291), Italian (174), French (169) and
 Spanish (140).
 
+**A World Heritage site or part whose item has no English article stores one in another language**
+(#1964, `unescoArticles.ts`). The run reads each item's English article live with its picture
+(`fetchWorldHeritageFacts`), and a site whose own item has none takes an English stand-in where a
+widely known carrier of its number has one (`factsForSite`, `ARTICLE_STAND_IN_MIN_SITELINKS`): Venice
+for "Venice and its Lagoon", whose own item links a Hungarian and a Japanese article. Only an item
+left with neither asks the chooser, through `otherLanguageArticles` (`articleChoice.ts`): a site's own
+item and every component's, once per run (`withOtherArticles`), out of its articles in the local
+subset, so nothing more is asked of the query service. The answer rides on the run's index
+(`otherArticles`), which `factsForSite` and `componentContents` read after the English article and the
+stand-in. A site's holding is read through its World Heritage record, since a serial site's own item
+identifies no place (Ephesus's Q64699469); a part's, through its component record too, since two
+parts that carry one item identify no place by it. So a place both
+World Heritage and a Wikidata kind know by one item is given one article by both runs, and neither
+view contests the other's (`contestedFields`): Tyre (Q3991738), which Archaeology knows too, and the
+Church of the Ascension in Kolomenskoye (Q220951), which Places of worship knows. Where no subset is
+held, an item keeps the article in another language its place holds and takes no new one, since empty
+tables would read as items with no article; that article is held, not read, so the run names no reading
+for it and the place's stored one stands (`articleUnread`). A part whose list line names nothing is named by the title
+of its article in whatever language it is stored (`component_part_name`); on dev on 2026-12-21 the
+two such parts with an item, Tarraco's villas of Centcelles and Els Munts, both have English articles.
+On the development catalogue on 2026-12-21, with the subset of 2026-12-07, the items with no English
+article that link another are:
+
+| | Sites | Parts |
+|---|---:|---:|
+| Linking one article in another language | 67 | 306 |
+| Linking several | 188 | 437 |
+| Holding no article today | 226 | 743 |
+| Keeping an English stand-in | 29 | – |
+
+Of those holding none, the 55 sites and 306 parts linking a single article gain it with or without a
+readership year, since nothing is chosen: most in French (4 sites, 82 parts),
+Japanese (9, 30), Catalan (1, 32), Spanish (4, 29), German (9, 22) and Chinese (0, 24). Ephesus takes
+the Turkish "Efes (Dünya Mirası)", the Fuji Sengen-jinja Shrine of Fujisan its Japanese article, and
+Huaiyuan Lou of the Fujian Tulou its Chinese one. The ones linking several wait for a readership year,
+as a place does (`waitForReaders`). Some stand-ins kept are a part of the site rather than the whole:
+the Hevsel Gardens for Diyarbakır Fortress and Hevsel Gardens, whose own item links a Portuguese
+article about the whole, and the Château de Chambord for the Loire Valley.
+
 **Every edition of those articles is kept for readers** (#2209). A place, a part or a work links
 one article, English where its item has one and otherwise the one its run chose (`articleChoice.ts`:
-a work's, #2717, and a place's other than a World Heritage site or part, #1964), while the
+a work's, #2717, and a place's, a World Heritage site's and a part's, #1964), while the
 item behind it is written about in about 27 Wikipedia editions. Those
 are in the subset's `wikidata_sitelinks`, which no reader route reads (ADR-0124), so the end of every
 real run copies them into the serving table `wikipedia_editions` (`item`, `wiki`, `title`, keyed on

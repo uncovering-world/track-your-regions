@@ -48,10 +48,24 @@ export interface SitePicture {
 }
 
 export interface SiteFacts {
-  /** The English Wikipedia article about the property itself. */
+  /**
+   * The Wikipedia article about the property itself: English, else an English
+   * stand-in, else the article in another language its own item links (#1964).
+   */
   article: string | null;
-  /** The Wikidata item whose English sitelink `article` is, which a curator's card names (#2695). */
+  /** The Wikidata item whose sitelink `article` is, which a curator's card names (#2695). */
   articleItem?: string;
+  /**
+   * The day `article` was read, where it is not the run's: an article in
+   * another language comes from the subset, read as of its dump (#1964).
+   */
+  articleReadAt?: string;
+  /**
+   * `article` is the one in another language the place already holds, kept
+   * unread because no subset was held: it names no reading, so the place's
+   * stored one stands (#1964).
+   */
+  articleUnread?: true;
   picture: SitePicture | null;
   /**
    * The item read as the property itself, where one carries its id: where a
@@ -151,6 +165,17 @@ interface SiteCandidates {
 
 export interface WorldHeritageIndex {
   bySite: Map<string, SiteCandidates>;
+  /**
+   * The article in another language the chooser keeps for each item with no
+   * English one, null where it keeps none (`withOtherArticles`, #1964): a
+   * site's own item and a component's. Absent from an index read back from the
+   * rows, which carries the articles they hold.
+   */
+  otherArticles?: ReadonlyMap<string, string | null>;
+  /** The dump date of the subset `otherArticles` were read from; absent where none was held. */
+  otherArticlesReadAt?: string;
+  /** `otherArticles` are the places' holdings, kept unread because no subset was held. */
+  otherArticlesUnread?: true;
 }
 
 /**
@@ -349,6 +374,25 @@ const ANSWERS_TO_THE_NAME = 0.5;
 export const ARTICLE_STAND_IN_MIN_SITELINKS = 10;
 
 /**
+ * A site's article and the item it was read off: the English one or a
+ * stand-in, else the one in another language the chooser kept for the site's
+ * own item (`otherArticles`, #1964).
+ */
+function articleOf(
+  index: WorldHeritageIndex, articled: Candidate | undefined, siteItem: string | null,
+): Pick<SiteFacts, 'article' | 'articleItem' | 'articleReadAt' | 'articleUnread'> {
+  if (articled) {
+    const item = itemId(articled.item);
+    return { article: articled.article, ...(item ? { articleItem: item } : {}) };
+  }
+  const other = siteItem ? index.otherArticles?.get(siteItem) ?? null : null;
+  if (!other || !siteItem) return { article: null };
+  if (index.otherArticlesUnread) return { article: other, articleItem: siteItem, articleUnread: true };
+  const readAt = index.otherArticlesReadAt;
+  return { article: other, articleItem: siteItem, ...(readAt ? { articleReadAt: readAt } : {}) };
+}
+
+/**
  * What Wikidata states about one site of the catalogue.
  *
  * The two facts are looked for in different places, and the difference is the
@@ -366,7 +410,10 @@ export const ARTICLE_STAND_IN_MIN_SITELINKS = 10;
  * named (`asTheProperty`) — for both facts, so the article and the picture are
  * the same item's wherever it states both. Where it has no article, the
  * best-known other carrier stands in if it is known widely enough
- * (`ARTICLE_STAND_IN_MIN_SITELINKS`); where it has no picture, the others are
+ * (`ARTICLE_STAND_IN_MIN_SITELINKS`), and with no English article at all the
+ * site takes the one in another language the chooser kept for its own item
+ * (`otherArticles`, #1964): Venice keeps the English Venice, Ephesus takes its
+ * own item's Turkish article; where it has no picture, the others are
  * asked in order of renown, and then the components — after the components,
  * where an item is named as the property, a carrier whose label hardly answers
  * to the name (`ANSWERS_TO_THE_NAME`).
@@ -405,12 +452,10 @@ export function factsForSite(index: WorldHeritageIndex, idNo: string, name?: str
   ).find((c) => c.image);
 
   // Each fact names the item it was read off, where the answer named one (#2695).
-  const articleItem = itemId(articled?.item ?? null);
   const pictureItem = itemId(pictured?.item ?? null);
   const siteItem = itemId((named[0] ?? property[0]?.own)?.item ?? null);
   return {
-    article: articled?.article ?? null,
-    ...(articleItem ? { articleItem } : {}),
+    ...articleOf(index, articled, siteItem),
     ...(siteItem ? { item: siteItem } : {}),
     picture: pictured?.image
       ? {
@@ -577,6 +622,30 @@ export function resolveComponents(index: WorldHeritageIndex, site: string, refs:
   return { items, points: refs.length, resolved: refs.filter(ref => itemOf.get(ref) != null).length, ambiguous };
 }
 
+/**
+ * The items the index holds that link no English article and could give one:
+ * each site's own item where neither it nor a stand-in has one
+ * (`factsForSite`, named by the site and its name) and every component's. What
+ * the run asks the chooser about (`withOtherArticles`, #1964).
+ */
+export function itemsWithoutArticle(
+  index: WorldHeritageIndex, sites: ReadonlyArray<{ site: string; name?: string | null }>,
+): { bySite: Map<string, string>; components: string[] } {
+  const bySite = new Map<string, string>();
+  for (const { site, name } of sites) {
+    const facts = factsForSite(index, site, name);
+    if (!facts.article && facts.item) bySite.set(site, facts.item);
+  }
+  const components = new Set<string>();
+  for (const { component } of index.bySite.values()) {
+    for (const candidate of component) {
+      const item = itemId(candidate.item);
+      if (item && !candidate.deprecated && !candidate.article) components.add(item);
+    }
+  }
+  return { bySite, components: [...components] };
+}
+
 /** A component reference the run resolved to its one item. */
 export interface ResolvedComponent {
   ref: string;
@@ -601,13 +670,14 @@ export interface ComponentContent {
   /** The item's picture, a Commons file, or null where it states none. */
   image: string | null;
   description: string | null;
-  /** The item's English Wikipedia article, or null where it has none (#1963). */
+  /** The item's English Wikipedia article, else the one in another language the chooser kept (#1963, #1964), or null. */
   article: string | null;
 }
 
 /**
- * The picture, the description and the English article each component's item
- * gives it (#1270, #1963): the
+ * The picture, the description and the article each component's item gives it
+ * (#1270, #1963): its English article, else the one in another language the
+ * chooser kept for the item (`otherArticles`, #1964). The
  * item a reference resolved to (`resolveComponents`), read off the same index.
  * One picture per item, the first by its Commons URL (`MIN(?img)`), which is
  * ADR-0085's rule for a value Wikidata states several times at one rank. Only
@@ -627,7 +697,10 @@ export function componentContents(
   return items.map(({ ref, item }) => {
     const candidate = byItem.get(item);
     return {
-      ref, image: candidate?.image ?? null, description: candidate?.description ?? null, article: candidate?.article ?? null,
+      ref,
+      image: candidate?.image ?? null,
+      description: candidate?.description ?? null,
+      article: candidate?.article ?? index.otherArticles?.get(item) ?? null,
     };
   });
 }

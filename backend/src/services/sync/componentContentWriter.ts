@@ -1,11 +1,12 @@
 /**
  * A serial site's part's own picture, the picture's credit, its subtitle
- * (#1270) and its English Wikipedia article (#1963).
+ * (#1270) and its Wikipedia article (#1963, #1964).
  *
  * A component of a serial site showed its object's photograph, because a point
  * had nothing else: twelve pile dwellings on one lake, one picture between
  * them. Once the run has resolved a component to its Wikidata item (#1269), the
- * item's picture, its English description and its English article are the
+ * item's picture, its English description and its article (English, else the
+ * one in another language the chooser keeps, `componentContents`) are the
  * part's own, written here on the part row (ADR-0156 decision 3) for the
  * site's parts, found by their records in it — after the line writer, so the
  * parts exist, and in a transaction of its own under the site's lock. The
@@ -49,7 +50,7 @@ export interface ComponentContent {
   imageCredit: ImageCredit | null;
   /** The item's English description, the line under a place's name. */
   subtitle: string | null;
-  /** The item's English Wikipedia article (#1963), or null where it has none. */
+  /** The item's Wikipedia article (#1963, #1964), or null where it has none. */
   articleUrl: string | null;
 }
 

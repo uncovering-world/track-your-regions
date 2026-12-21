@@ -4518,8 +4518,9 @@ END;
 $$ LANGUAGE plpgsql IMMUTABLE;
 
 -- What a component's part is called (ADR-0100, #2065): its point's name; where
--- that names nothing (names_nothing), the title of the point's English
--- Wikipedia article ("Roman villa of Centcelles" for Tarraco's "The "); where
+-- that names nothing (names_nothing), the title of the point's Wikipedia
+-- article, English where its item has one and otherwise in the language the
+-- run chose (#1964) ("Roman villa of Centcelles" for Tarraco's "The "); where
 -- the point has none either, the site's name with the component's reference
 -- ("Via Appia. Regina Viarum (1708-003)"), so a part never reads as a bare
 -- reference or an article. Every writer of what a part is named for names it
