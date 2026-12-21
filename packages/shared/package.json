@@ -25,6 +25,7 @@
     "./links": "./src/links.ts",
     "./makers": "./src/makers.ts",
     "./moves": "./src/moves.ts",
+    "./paragraphs": "./src/paragraphs.ts",
     "./openapi": "./src/openapi.generated.json",
     "./pictures": "./src/pictures.ts",
     "./precision": "./src/precision.ts",

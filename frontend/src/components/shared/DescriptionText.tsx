@@ -16,6 +16,7 @@
 
 import { Box, Link, Typography } from '@mui/material';
 import type { TypographyProps } from '@mui/material';
+import { paragraphsOf } from '@tyr/shared/paragraphs';
 import { TEXT_CREDITS, type TextSource } from '@tyr/shared/textCredits';
 import { safeHref } from '../../utils/safeHref';
 
@@ -57,11 +58,6 @@ interface DescriptionTextProps {
   /** The space under the block, as the screen spaces its other lines. */
   mb?: number;
   variant?: TypographyProps['variant'];
-}
-
-/** A text's paragraphs: a blank line ends one, as a stored description writes the break (#1179). */
-function paragraphsOf(text: string | null | undefined): string[] {
-  return (text ?? '').split(/\n\s*\n/).map(paragraph => paragraph.trim()).filter(paragraph => paragraph !== '');
 }
 
 export function DescriptionText({ text, source, adapted, mb = 1.5, variant = 'body2' }: DescriptionTextProps) {

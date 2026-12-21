@@ -20,6 +20,7 @@
  */
 
 import { tidyLabel } from '@tyr/shared/labels';
+import { joinParagraphs } from '@tyr/shared/paragraphs';
 
 /** U+0331, combining macron below. */
 const MACRON_BELOW = '̱';
@@ -86,5 +87,5 @@ const PARAGRAPH_BREAK = /<\/?p\b[^<>]*>|<br\s*\/?>|\n\s*\n/gi;
  * goes, so a `<p>` the feed opens and closes on nothing adds no gap.
  */
 export function feedParagraphs(value: string): string {
-  return value.split(PARAGRAPH_BREAK).map(feedText).filter(paragraph => paragraph !== '').join('\n\n');
+  return joinParagraphs(value.split(PARAGRAPH_BREAK).map(feedText));
 }
