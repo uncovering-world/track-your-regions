@@ -4433,31 +4433,64 @@ and the OpenStreetMap entrance's count (`fetchSitelinksByIds`, `archaeology/quer
 below the world tier's line (22 to enter, 18 to stay)". A test world answers the recount with its
 own counts (`wikipediaEditionsFixture.ts`).
 
+**A place's or a work's article is chosen by one rule** (`articleChoice.ts`, #1964, #2717, #2736),
+out of every Wikipedia article its item has, read by `fetchWikipediaArticles` (`wikidataQueries.ts`)
+from the subset's `wikidata_sitelinks` (`subsetWikipediaArticles`), or `schema:about` live
+(`chosenArticles`, `chosenArticle`):
+
+1. the item's English article;
+2. an English stand-in the place's source reads for it from another item, where the caller hands
+   one (`standIn`);
+3. the article the place holds, while the item still links one in that edition, under the title
+   the item links today (`held`, read by `heldArticles` off the place the item identifies in
+   `place_identifiers`): a chosen article is not swapped for another language because a month's
+   readers moved, and an English article the item gains replaces it at step 1;
+4. else the article read most over the readership year (`editionViews`, `workReadership.ts`), and
+   among articles read alike the one in the edition with the most readers that year, then by site;
+   with no year built, the site decides a work's (`chosenEdition`; a work is chosen anew every run),
+   while a place takes no new article in another language until a year is built (`waitForReaders`),
+   since step 3 would keep from then on what the site picked.
+
+Only an item with articles and no English one asks its readers and its holding. The country of the
+place is not read (#2736): the language a place's public reads is its region's (#1905), not one fact
+of a country, which would pick Spanish in Barcelona, Italian in Bolzano and Russian in Kazan. No article's size is
+read. Bolzano's Waltherplatz (Q17505282) has no English article and is read 5,224 times a year in
+German against 452 in Italian, so it links the German one. An item with no article gets none. The
+address is built as the live service names it (`articleUrl`, `subset/values.ts`), so its host is its
+edition and the language a screen labels it with; nothing else is stored.
+
 **A written work's article is chosen once the admitted venues are settled** (#1608, #2717):
-`withArticles` (`museum/workArticles.ts`) asks `fetchWikipediaArticles` (`wikidataQueries.ts`)
-for every Wikipedia article of the contents of every admitted place — the works a card will
-show, the objects the venue-side read brought (#890) included, and nothing else in the pool —
-reading the subset's `wikidata_sitelinks` (`subsetWikipediaArticles`), or `schema:about` live, and
-sets each content's `wikipediaUrl` to the one it keeps (`chosenEdition`): the English article;
-else the article read most over the readership year (`editionViews`, `workReadership.ts`), and
-among articles read alike the one in the edition with the most readers that year, then by site;
-with no year built, the site decides. Only a work with articles and no English one asks its
-readers. Bruegel's *Head of an Old Peasant Woman* in the Alte Pinakothek (Q3985190) has eight
-editions and no English one; read most in Italian (1,828 views a year against 624 in German), it
-links the Italian article. The country of the place that holds a work is not read (#2736): the
-language a place's public reads is its region's (#1905), not one fact of a country, which would
-pick Spanish in Barcelona, Italian in Bolzano and Russian in Kazan; the region's reader languages
-come between the two steps once #809 gives them. A work with no article gets `null`.
-The address is built as the live service names it (`articleUrl`, `subset/values.ts`), so its host
-is its edition and the language a screen labels it with; nothing else is stored. The four works
-pipelines call it on the items they write (`museum/pipeline.ts`, `worship/pipeline.ts`,
-`archaeology/pipeline.ts`, and `publicArt/streetArtWorks.ts` on the works of a street-art place).
-The writer stores it as it stores `sitelinks_count`, a measurement outside any claim or hold
-(`treasures.wikipedia_url`); a run that did not ask keeps what the row holds. A test world answers
-the articles read with the articles it knows (`isWikipediaArticlesQuery`).
+`withArticles` (`museum/workArticles.ts`) asks the chooser about the contents of every admitted
+place — the works a card will show, the objects the venue-side read brought (#890) included, and
+nothing else in the pool — and sets each content's `wikipediaUrl` to the one it keeps. A work's
+article is chosen anew on every run, with no held article and no stand-in, so steps 1 and 4 decide
+it: Bruegel's *Head of an Old Peasant Woman* in the Alte Pinakothek (Q3985190) has eight editions and
+no English one; read most in Italian (1,828 views a year against 624 in German), it links the
+Italian article. The four works pipelines call it on the items they write (`museum/pipeline.ts`,
+`worship/pipeline.ts`, `archaeology/pipeline.ts`, and `publicArt/streetArtWorks.ts` on the works of
+a street-art place). The writer stores it as it stores `sitelinks_count`, a measurement outside any
+claim or hold (`treasures.wikipedia_url`); a run that did not ask keeps what the row holds. A test
+world answers the articles read with the articles it knows (`isWikipediaArticlesQuery`).
+
+**A place whose source read no English article stores one in another language** (#1964):
+`withPlaceArticles` gives each such place the chooser's article as its `articleUrl`, which its
+writer stores as `metadata.wikipediaUrl` behind the gate and a curator's claim as before. Each
+Wikidata place run calls it once its places are settled and every step that reads their English
+article (a lead, a Wikipedia category, a museum's collection) has read it: the place pass's point
+kinds (`fetchLandmarkItems`, `landmarkSyncService.ts`: Public art, Monuments & memorials, Towers,
+Bridges & engineering marvels, Squares & streets, Skyscrapers), Places of worship
+(`fetchWorshipItems`), Art Museums (`museum/pipeline.ts`) and Archaeology's museums and sites
+(`archaeology/pipeline.ts`). A place with an English article keeps it as read. World Heritage sites
+and their parts still store their English article alone (`factsForSite`, `componentContents`). On
+the development catalogue on 2026-12-21, 1,575 of the 16,407 places those runs admit had no English
+article and an article in another language: 898 places of worship, 271 squares and streets, 97
+monuments, 93 archaeological places, 88 bridges, 59 works of public art, 57 towers, 8 skyscrapers
+and 4 art museums, most of them in Russian (307), German (291), Italian (174), French (169) and
+Spanish (140).
 
 **Every edition of those articles is kept for readers** (#2209). A place, a part or a work links
-one article, English where its item has one and a work's the one its run chose (#2717), while the
+one article, English where its item has one and otherwise the one its run chose (`articleChoice.ts`:
+a work's, #2717, and a place's other than a World Heritage site or part, #1964), while the
 item behind it is written about in about 27 Wikipedia editions. Those
 are in the subset's `wikidata_sitelinks`, which no reader route reads (ADR-0124), so the end of every
 real run copies them into the serving table `wikipedia_editions` (`item`, `wiki`, `title`, keyed on
@@ -10700,10 +10733,10 @@ which is the row's `metadata.unescoUrl` on every UNESCO row (the card hands it i
 page's path carries the id as a segment (`sourceIdHref`, through `safeHref`) — with the
 copy as an icon beside it (`CopyButton`); an id nothing names, a curator-created row's say,
 stays selectable text with the copy beside it. The Wikipedia link on an object's card is the **stored** article and nothing
-else: all five experience syncs store the English sitelink, so a museum with a QID and no
-stored article is one whose object has *no* English article (Wikidata, 2026-09-05: 0 of the
-7 such museums on the development catalogue; 5 have an article in another language), and a
-link resolved from the QID there would dead-end on every row it applied to. A **work** is
+else: a place run stores the item's English article, and where it has none the one in another
+language that `articleChoice.ts` chooses (#1964), so a place with a QID and no stored article is
+one whose item has no Wikipedia article at all, or one no readership year has yet chosen among,
+and a link resolved from the QID there would dead-end on every row it applied to. A **work** is
 held the same way (#2717): every surface that shows a work to a curator (`WorkCard`, the
 contents card's rows, for which `pending_works[].externalId` and `wikipediaUrl` are
 selected) links its name to the item, and offers beside it the article its run stored
