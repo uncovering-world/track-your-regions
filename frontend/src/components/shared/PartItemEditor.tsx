@@ -20,7 +20,7 @@ import type { ImageCredit } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { safeHref } from '../../utils/safeHref';
-import { wikidataItemUrl, wikipediaArticleTitle } from '../../utils/wikidataLinks';
+import { wikidataItemUrl, wikipediaTitleWords } from '../../utils/wikidataLinks';
 import { heldPartsSentence } from './heldPartsWords';
 import { DenseThumbnail } from './DenseThumbnail';
 
@@ -95,8 +95,8 @@ function NowAndAfter({ shown, after, keeps, from }: {
         <FieldRow
           label="Wikipedia"
           kept={kept('metadata.wikipediaUrl')}
-          now={text(shown.wikipediaUrl ? wikipediaArticleTitle(shown.wikipediaUrl) : null)}
-          after={later(text(after?.articleUrl ? wikipediaArticleTitle(after.articleUrl) : null, after ? 'none in English' : 'none'))}
+          now={text(shown.wikipediaUrl ? wikipediaTitleWords(shown.wikipediaUrl) : null)}
+          after={later(text(after?.articleUrl ? wikipediaTitleWords(after.articleUrl) : null, after ? 'none in English' : 'none'))}
         />
       </TableBody>
     </Table>

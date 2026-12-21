@@ -17,6 +17,14 @@ describe('PlaceLinks', () => {
     expect(screen.queryByRole('link', { name: 'UNESCO page' })).toBeNull();
   });
 
+  it('names the language of an article that is not in English (#1964)', () => {
+    // Ephesus, the World Heritage site: its item links one article, in Turkish.
+    const efes = 'https://tr.wikipedia.org/wiki/Efes_(D%C3%BCnya_Miras%C4%B1)';
+    render(<PlaceLinks metadata={{ wikipediaUrl: efes }} />);
+
+    expect(screen.getByRole('link', { name: 'Wikipedia (Türkçe)' })).toHaveAttribute('href', efes);
+  });
+
   it("offers a World Heritage site's UNESCO page, and not its site again where that is the same page", () => {
     const unesco = 'https://whc.unesco.org/en/list/943';
     render(<PlaceLinks metadata={{ unescoUrl: unesco, website: unesco }} />);

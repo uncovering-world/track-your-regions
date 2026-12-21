@@ -31,7 +31,7 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { distanceLabel } from '../../utils/moveDescription';
 import { safeHref } from '../../utils/safeHref';
-import { wikidataItemUrl, wikipediaArticleTitle } from '../../utils/wikidataLinks';
+import { wikidataItemUrl, wikipediaTitleWords } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { PictureWithCredit } from '../shared/PictureWithCredit';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
@@ -148,10 +148,10 @@ function ViewValue({ field, view, experienceId }: { field: SourceViewField['fiel
       </>
     );
   }
-  // The title is what a curator weighs, linked to the article itself.
+  // The title is what a curator weighs, with its language where it is not English (#1964), linked to the article itself.
   if (field === 'wikipediaUrl') {
     const href = safeHref(view.value);
-    const title = view.value ? wikipediaArticleTitle(view.value) : '';
+    const title = view.value ? wikipediaTitleWords(view.value) : '';
     return href ? <Link href={href} target="_blank" rel="noopener noreferrer" underline="hover">{title}</Link> : <>{title}</>;
   }
   return <>{view.value}</>;

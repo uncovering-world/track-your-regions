@@ -195,6 +195,12 @@ describe('values as readers see them', () => {
   it('says tags as a list of words', () => {
     expect(said('tags', ['criterion_ii', 'in_danger'])).toBe('Exchange of influences, in danger');
   });
+
+  it("names an article by its title, and by its language where it is not English (#1964)", () => {
+    expect(said('metadata.wikipediaUrl', 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan')).toBe('Buddhas of Bamiyan');
+    // Ephesus, the World Heritage site: its item links one article, in Turkish.
+    expect(said('metadata.wikipediaUrl', 'https://tr.wikipedia.org/wiki/Efes_(D%C3%BCnya_Miras%C4%B1)')).toBe('Efes (Dünya Mirası) · Türkçe');
+  });
 });
 
 /**

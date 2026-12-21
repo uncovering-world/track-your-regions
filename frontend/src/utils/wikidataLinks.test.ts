@@ -1,15 +1,15 @@
 /**
- * Where a Wikidata id can take a curator.
+ * Where a Wikidata id and a stored article can take a curator.
  *
- * The id is the one identifier every catalogue row carries, and the two pages it
- * opens are built here and nowhere else: the item, and the article Wikidata's own
- * redirect resolves for it. Both are built only from an id that *is* a QID — a
- * template literal over `external_id` would send a UNESCO row's `738` to
- * `wikidata.org/wiki/738`, which is not a page.
+ * The item's page is built here and nowhere else, only from an id that *is* a
+ * QID: a template literal over `external_id` would send a UNESCO row's `738` to
+ * `wikidata.org/wiki/738`, which is not a page. A stored article is named by its
+ * title and, where it is not English, by its language in that language's own
+ * name (#1964).
  */
 
 import { describe, it, expect } from 'vitest';
-import { wikidataItemUrl, wikipediaArticleTitle, wikipediaArticleUrl } from './wikidataLinks';
+import { wikidataItemUrl, wikipediaArticleTitle, wikipediaTitleWords, wikipediaWords } from './wikidataLinks';
 
 describe('wikidataItemUrl', () => {
   it('opens the item for a QID', () => {
@@ -25,25 +25,29 @@ describe('wikidataItemUrl', () => {
   });
 });
 
-describe('wikipediaArticleUrl', () => {
-  it('asks Wikidata to resolve the English article by default', () => {
-    // Checked on 2026-09-05: this address answers 302 to en.wikipedia.org/wiki/Pera_Museum.
-    expect(wikipediaArticleUrl('Q1662392'))
-      .toBe('https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q1662392');
+describe('wikipediaWords', () => {
+  // Ephesus, the World Heritage site: its item links one article, in Turkish (#1964).
+  const EFES = 'https://tr.wikipedia.org/wiki/Efes_(D%C3%BCnya_Miras%C4%B1)';
+
+  it("names a stored article's language where it is not English", () => {
+    expect(wikipediaWords(null, EFES)).toBe('Wikipedia (Türkçe)');
+    // Simple English is English.
+    expect(wikipediaWords(null, 'https://simple.wikipedia.org/wiki/Ephesus')).toBe('Wikipedia');
   });
 
-  it('takes the language it is given', () => {
-    expect(wikipediaArticleUrl('Q1370397', 'et'))
-      .toBe('https://www.wikidata.org/wiki/Special:GoToLinkedPage/etwiki/Q1370397');
+  it("names the reader's edition ahead of the stored article's", () => {
+    expect(wikipediaWords({ language: 'de' }, EFES)).toBe('Wikipedia (Deutsch)');
+  });
+});
+
+describe('wikipediaTitleWords', () => {
+  it('names an article by its title, and by its language where it is not English', () => {
+    expect(wikipediaTitleWords('https://tr.wikipedia.org/wiki/Efes_(D%C3%BCnya_Miras%C4%B1)')).toBe('Efes (Dünya Mirası) · Türkçe');
+    expect(wikipediaTitleWords('https://en.wikipedia.org/wiki/Riesi_(Seengen)')).toBe('Riesi (Seengen)');
   });
 
-  it('answers nothing for an id that is not a QID, or a language that is not a code', () => {
-    expect(wikipediaArticleUrl('738')).toBeNull();
-    expect(wikipediaArticleUrl(null)).toBeNull();
-    // The language is a path segment of a URL we build; only a wiki language code may
-    // become one, so a value that is not one answers nothing rather than a broken address.
-    expect(wikipediaArticleUrl('Q1662392', 'en/../')).toBeNull();
-    expect(wikipediaArticleUrl('Q1662392', '')).toBeNull();
+  it('gives back an address that names no article as it is', () => {
+    expect(wikipediaTitleWords('https://en.wikipedia.org/w/index.php?curid=1')).toBe('https://en.wikipedia.org/w/index.php?curid=1');
   });
 });
 

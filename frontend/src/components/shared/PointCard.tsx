@@ -11,11 +11,10 @@
  * the object's, said to be the whole site's (`pointPicture`); its name and its
  * component reference, with the full name to copy; its description as Wikidata
  * gives it, shown as it is (the product decision on #1271); links to its
- * Wikidata item, to its own article where a run stored one (#1963) or through
- * Wikidata's redirect where none is stored yet, and to the object's own page;
- * and whether the
- * visitor has been there. The way back is to the object, and the steps go
- * through the object's parts in the source's order.
+ * Wikidata item, to its own article where a run stored one (#1963), named by
+ * its language where it is not English (#1964), and to the object's own page;
+ * and whether the visitor has been there. The way back is to the object, and
+ * the steps go through the object's parts in the source's order.
  *
  * The part is read from the object's own pins (`fetchExperienceLocations`),
  * keyed by the part's place (ADR-0232 decision 3), the read the card's list of
@@ -36,7 +35,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { experienceDetailsQuery } from '../../api/experienceCardQueries';
 import { locationLabel, pointFullName } from '../../utils/locationLabel';
 import { pointPicture } from '../../utils/pointPicture';
-import { wikidataItemUrl, wikipediaArticleUrl, wikipediaWords } from '../../utils/wikidataLinks';
+import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
 import { safeHref } from '../../utils/safeHref';
 import { CopyNameButton } from './CopyButton';
 import { OpenInMapsLink } from './OpenInMapsLink';
@@ -157,10 +156,10 @@ export function PointCard({
   // page: the rule is declared once, and `urlSafety.test.ts` reads every href in
   // a module that carries a stored link as going through it.
   const wikidata = safeHref(wikidataItemUrl(point.wikidata_item));
-  // The part's own article as a run stored it (#1963); for a point with an item
-  // and none stored yet — one the next run has not reached, or one a curator
-  // confirmed before the article was read with the item — Wikidata's redirect.
-  const article = safeHref(edition?.url ?? point.wikipedia_url ?? wikipediaArticleUrl(point.wikidata_item));
+  // The part's own article as a run stored it (#1963), and none where none is
+  // stored: an address guessed from the item lands on a "no page found" form
+  // wherever the item has no English article (#1964).
+  const article = safeHref(edition?.url ?? point.wikipedia_url ?? null);
   const unescoPage = safeHref(unescoUrl);
   // Some items give UNESCO's page as their official website, under any scheme
   // or page of it: never a second link to it (`isWorldHeritageCentreUrl`, #1851).
@@ -257,7 +256,7 @@ export function PointCard({
 
         <Stack direction="row" alignItems="center" sx={{ gap: 2, flexWrap: 'wrap', '&:empty': { display: 'none' } }}>
           {article && (
-            <Link href={article} target="_blank" rel="noopener noreferrer" variant="body2">{wikipediaWords(edition)}</Link>
+            <Link href={article} target="_blank" rel="noopener noreferrer" variant="body2">{wikipediaWords(edition, point.wikipedia_url)}</Link>
           )}
           {wikidata && (
             <Link href={wikidata} target="_blank" rel="noopener noreferrer" variant="body2">

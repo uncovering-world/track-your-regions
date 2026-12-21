@@ -36,7 +36,7 @@ import type { ChangedField } from '../../api/reviewQueue';
 import { criterionLabel } from '../../utils/unescoCriteria';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { safeHref } from '../../utils/safeHref';
-import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { wikidataItemUrl, wikipediaTitleWords } from '../../utils/wikidataLinks';
 import { creators } from '../../utils/creatorList';
 import { makersSentence } from '../../utils/makerList';
 import { typeVocabularyOf } from '../../utils/experienceTypes';
@@ -226,6 +226,13 @@ function urlLabel(value: unknown): ReactNode {
   if (typeof value !== 'string') return String(value ?? '');
   const href = safeHref(value);
   return href ? <ExternalLink href={href}>{value}</ExternalLink> : value;
+}
+
+/** A Wikipedia article by its title and, where it is not English, its language (#1964), linked to it. */
+function articleLabel(value: unknown): ReactNode {
+  if (typeof value !== 'string') return String(value ?? '');
+  const href = safeHref(value);
+  return href ? <ExternalLink href={href}>{wikipediaTitleWords(value)}</ExternalLink> : value;
 }
 
 /** An official website, with whether it still answers beside it (#2165); a part's row asks nothing. */
@@ -614,9 +621,9 @@ const MEANINGS: Record<string, FieldMeaning> = {
   },
   'metadata.wikipediaUrl': {
     label: 'Wikipedia',
-    what: 'The English Wikipedia article the source matched to the object.',
+    what: 'The Wikipedia article the source matched to the object. It is in English where the item has an English article, and otherwise in a language the item links.',
     whenItChanges: 'A different article can be a rename — or a different subject. Open it and check it is this place.',
-    render: urlLabel,
+    render: articleLabel,
   },
   'metadata.imageCredit': {
     label: 'picture credit',

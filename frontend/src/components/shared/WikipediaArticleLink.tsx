@@ -1,11 +1,10 @@
 /**
  * A Wikipedia link in the reader's language (#2209).
  *
- * The catalogue links one article per place, part and work: English for a
- * place, and for a work the one its run chose, English where it has one and
- * otherwise in another language (#2717). A reader who reads another language
- * first is offered the same item's article in the first of their languages it
- * has: `useReaderEdition` asks for it. The link's words say which language it
+ * The catalogue links one article per place, part and work: English where the
+ * item has one, and otherwise an article in another language (#2717, #1964).
+ * A reader who reads another language first is offered the same item's article
+ * in the first of their languages it has: `useReaderEdition` asks for it. The link's words say which language it
  * opens in, in that language's own name — "Wikipedia (Русский)", "Wikipedia
  * (Deutsch)" — since a reader who chose Russian and German should see which
  * one they got, and whoever follows a German article reads German. Where the
@@ -14,8 +13,8 @@
  * address is left as it is.
  *
  * A curator's screens keep the stored article as the reference, since that is
- * what the catalogue holds and what a review row proposes, and offer the
- * reader's edition beside it (`ReaderEditionBeside`).
+ * what the catalogue holds and what a review row proposes, named by its own
+ * language, and offer the reader's edition beside it (`ReaderEditionBeside`).
  */
 
 import { useEffect, useState } from 'react';
@@ -59,11 +58,15 @@ export function useReaderEdition(article: string | null | undefined): ReaderEdit
   return answer && answer.key === key ? answer.edition : null;
 }
 
-/** The reader's edition of an English article, as a small link beside it on a curator's screen; nothing where it is English. */
+/**
+ * The reader's edition of a stored article, as a small link beside it on a
+ * curator's screen. Nothing where the reader reads English first, nor where the
+ * reader's edition is the stored article's own language, already named on it.
+ */
 export function ReaderEditionBeside({ article }: { article: string | null | undefined }) {
   const edition = useReaderEdition(article);
   const href = safeHref(edition?.url ?? null);
-  if (!edition || !href) return null;
+  if (!edition || !href || edition.language === articleEdition(article)?.language) return null;
   return (
     <Link href={href} target="_blank" rel="noopener noreferrer" variant="caption" underline="hover"
       aria-label={`The same article in ${ownLanguageName(edition.language)}`}>
