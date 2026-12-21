@@ -1,292 +1,389 @@
 - fact: "The Pietà was made in 1498-1499"
   subject: rome/pieta-michelangelo
+  class: field-scope
   missing: a work's date of making, which every work has; construction is a place's field, and a work has no period of its own
   proposal: a timed field of a work for its making, from and until in the EDTF subset
 - fact: "The Vatican Museums date their beginning to 1506; the Pinacoteca's gallery is older than its 1932 building"
   subject: rome/vatican-museums
+  class: founding
   missing: an institution's founding, apart from the construction of the building it is in
 - fact: "The general audience is held in the square in the warm months and in the Paul VI Audience Hall in the cold ones"
   subject: rome/papal-general-audience
+  class: seasonal-relation
   missing: "a venue that changes with the season; held_at is timed by dates, not by the months of each year"
 - fact: "The bronze St Peter is attributed to Arnolfo di Cambio, and some date it to the 5th century"
   subject: rome/bronze-statue-of-saint-peter
+  class: uncertain
   missing: a maker held as an attribution, apart from a maker known for certain
 - fact: "The Apollo Belvedere is a Roman copy of a lost Greek bronze attributed to Leochares"
   subject: rome/apollo-belvedere
+  class: lost-original
   missing: a copy of an original that no longer exists, whose maker is known only by attribution
 - fact: "The feast of 29 June is kept by the whole Church, and Rome celebrates it as its patrons' day"
   subject: rome/feast-of-saints-peter-and-paul
+  class: one-of-many-places
   missing: "a celebration in one place of a feast kept everywhere; the gold can name only one place for one subject"
 - fact: "The design of Trajan's Market is attributed to Apollodorus of Damascus"
   subject: rome/trajan-s-market
+  class: uncertain
   missing: a maker held as an attribution, apart from a maker known for certain
 - fact: "The design of Trajan's Column is attributed to Apollodorus of Damascus"
   subject: rome/trajan-s-column
+  class: uncertain
   missing: a maker held as an attribution, apart from a maker known for certain
 - fact: "St John Lateran stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
   subject: rome/basilica-of-st-john-lateran
+  class: extraterritorial
   missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 - fact: "The Scala Santa's sanctuary stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status"
   subject: rome/scala-santa
+  class: extraterritorial
   missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 - fact: "Michelangelo's Moses is the centrepiece of the tomb of Pope Julius II in San Pietro in Vincoli, a monument with other figures of its own"
   subject: rome/moses-michelangelo
+  class: field-scope
   missing: "a work that is part of another work; part_of is a place's field, and a work's parts and wholes cannot be stated"
 - fact: "Santa Maria Maggiore stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
   subject: rome/santa-maria-maggiore
+  class: extraterritorial
   missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 - fact: "St Paul Outside the Walls stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
   subject: rome/st-paul-outside-the-walls
+  class: extraterritorial
   missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 - fact: "The obelisk Bernini's elephant carries was raised by Pharaoh Apries at Sais about 580 BC and found in 1665 beside Santa Maria sopra Minerva; the monument was unveiled in 1667"
   subject: rome/elephant-and-obelisk-bernini
+  class: reused-part
   missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
 - fact: "The Capitoline Museums date their beginning to 1471, when Sixtus IV gave the Lateran bronzes to the people of Rome, and opened to the public in 1734"
   subject: rome/capitoline-museums
+  class: founding
   missing: "an institution's founding, apart from the construction of the building it is in"
 - fact: "The Capitoline Venus is an Antonine marble copy of a lost late Hellenistic statue that derives from Praxiteles' Aphrodite of Knidos"
   subject: rome/capitoline-venus
+  class: lost-original
   missing: "a copy of an original that no longer exists"
 - fact: "The Capitoline Wolf was long held an Etruscan bronze of the 5th century BC, and radiocarbon dating puts it in the 11th-12th century; its twins were added in the late 15th century, probably by Antonio del Pollaiuolo"
   subject: rome/capitoline-wolf
+  class: uncertain
   missing: "a maker held as an attribution, apart from a maker known for certain"
 - fact: "The Dying Gaul is a Roman marble copy of a lost Hellenistic bronze, perhaps from Attalus I's monument at Pergamon"
   subject: rome/dying-gaul
+  class: lost-original
   missing: "a copy of an original that no longer exists"
 - fact: "Explora is a children's museum, where children learn through play"
   subject: rome/explora-the-children-s-museum
+  class: no-kind
   missing: "a kind of the register for a children's museum; the survey line files it under no kind, and none of the register's museum kinds fits it"
 - fact: "The Museo Nazionale Romano was established by a law of 7 March 1889 and opened the following year"
   subject: rome/museo-nazionale-romano
+  class: founding
   missing: "an institution's founding, apart from the construction of the building it is in"
 - fact: "The Ara Pacis was made in 13-9 BC"
   subject: rome/ara-pacis
+  class: field-scope
   missing: a work's date of making, which every work has; construction is a place's field, and a work has no period of its own
 - fact: "Narcissus was attributed to Caravaggio by Roberto Longhi in 1916, and others give it to Spadarino"
   subject: rome/narcissus-caravaggio
+  class: uncertain
   missing: "a maker held as an attribution, apart from a maker known for certain"
 - fact: "The Barcaccia is Pietro Bernini's, and his son Gian Lorenzo Bernini possibly helped him and probably finished it after his death in August 1629"
   subject: rome/fontana-della-barcaccia
+  class: uncertain
   missing: "a maker held as an attribution, apart from a maker known for certain"
 - fact: "The Turtle Fountain's design is given to Giacomo della Porta, as only probable on the Italian page, and its bronze turtles, added when it was restored in 1658 or 1659, are attributed to Gian Lorenzo Bernini or Andrea Sacchi"
   subject: rome/fontana-delle-tartarughe
+  class: uncertain
   missing: "a maker held as an attribution, apart from a maker known for certain"
 - fact: "The obelisk on the Fountain of the Four Rivers, a Roman work of Domitian's time, lay in ruins in the Circus of Maxentius on the Appian Way, where it was found in 1647, and was raised on the fountain built in 1648-1651"
   subject: rome/fountain-of-the-four-rivers-bernini
+  class: reused-part
   missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
 - fact: "Vasari gives the design of Ponte Sisto to Baccio Pontelli, an attribution scholars now doubt for want of documents"
   subject: rome/ponte-sisto
+  class: uncertain
   missing: "a maker held as an attribution, apart from a maker known for certain"
 - fact: "The Papal Palace and the Pontifical Villas of Castel Gandolfo stand on Italian territory but, as properties of the Holy See, enjoy extraterritorial status under the Lateran Treaty of 1929"
   subject: rome/papal-palace-of-castel-gandolfo
+  class: extraterritorial
   missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 - fact: "The Roman College was founded by Ignatius of Loyola on 18 February 1551 and taught in rented houses before its building on Piazza del Collegio Romano was built in 1582-1584"
   subject: rome/collegio-romano
+  class: founding
   missing: "an institution's founding, apart from the construction of the building it is in"
 - fact: "Giolitti was founded in 1890 by Giuseppe and Bernardina Giolitti, whose first creamery was in Salita del Grillo; the parlour a traveller visits is in Via degli Uffici del Vicario"
   subject: rome/giolitti
+  class: founding
   missing: "an institution's founding, apart from the construction of the building it is in"
 - fact: "Babington's was founded in 1893 by Isabel Cargill and Anna Maria Babington in Via dei Due Macelli and moved later to Piazza di Spagna 23"
   subject: rome/babington-s-tea-rooms
+  class: founding
   missing: "an institution's founding, apart from the construction of the building it is in"
 - fact: "The Fassi business began in 1880 as Giacomo Fassi's ice and beer shop in Via delle Quattro Fontane, moved to Piazza Navona in 1907 and Via Piave in 1910, and reached Via Principe Eugenio 65 in May 1928 (other sources say 1924 or the early 1930s)"
   subject: rome/palazzo-del-freddo-giovanni-fassi
+  class: founding
   missing: "an institution's founding, apart from the construction of the building it is in"
 - fact: "The Testaccio market, the rione's historic municipal market, stood in Piazza Testaccio until 2012, when it moved to its new building in Via Galvani"
   subject: rome/testaccio-market
+  class: founding
   missing: "an institution's founding, apart from the construction of the building it is in"
 - fact: "The Canopus of Hadrian's Villa was built before 132, the year of Hadrian's stay in Egypt, as the brick stamps suggest"
   subject: rome/canopus-of-hadrian-s-villa
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The Villa of the Quintilii was built in Hadrian's reign (117-138) by the brothers Quintilius, as brick stamps of the reception rooms show"
   subject: rome/villa-of-the-quintilii
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Abbacchio is protected by the European Union with the PGI mark, as Abbacchio Romano IGP"
   subject: rome/abbacchio
+  class: designation
   missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 - fact: "The aperitivo, a drink before dinner, is an Italian custom that a traveller in Rome expects to keep there"
   subject: rome/aperitivo
+  class: belongs-elsewhere
   missing: "a custom of a whole country that a city's travellers expect: placed in Italy it is not listed in Rome, and placing it in Rome too would claim it as Rome's"
 - fact: "Amatriciana is a prodotto agroalimentare tradizionale (PAT) of Lazio, and amatriciana tradizionale is registered as a traditional speciality guaranteed (STG) in the EU and the UK"
   subject: rome/bucatini-all-amatriciana
+  class: designation
   missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 - fact: "The earliest known recipe named amatriciana is Amedeo Pettini's of 1914; the name is attested in 1911 for a dish without tomato"
   subject: rome/bucatini-all-amatriciana
+  class: first-date
   missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 - fact: "Carciofi alla giudia is a speciality of the Roman Ghetto, served by its Jewish restaurants in the springtime"
   subject: rome/carciofi-alla-giudia
+  class: belongs-elsewhere
   missing: "a dish tied to the quarter of the city it is a speciality of; placed_in names a region of the region tree, and the Ghetto is a place"
 - fact: "The Estate Romana was conceived by the architect Renato Nicolini and began on 25 August 1977 with film screenings in the Basilica of Maxentius"
   subject: rome/estate-romana
+  class: first-date
   missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 - fact: "The religious feast of the Madonna del Carmine in Trastevere is traced to 1535, and the popular Festa de' Noantri to the 1920s"
   subject: rome/festa-de-noantri
+  class: first-date
   missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 - fact: "Frascati gained DOC status in 1966, among Italy's first DOC wines, and Frascati Superiore and Cannellino di Frascati qualified for DOCG on 20 September 2011"
   subject: rome/frascati-and-the-castelli-wines
+  class: designation
   missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 - fact: "Gelato is an Italian ice cream that a traveller in Rome expects to eat there, at parlours such as Giolitti and the Palazzo del Freddo Giovanni Fassi"
   subject: rome/gelato
+  class: belongs-elsewhere
   missing: "a dish of a whole country that a city's travellers expect: placed in Italy it is not listed in Rome, and placing it in Rome too would claim it as Rome's; nor can a dish name the places of the gold that serve it, since held_at places an event or a work and part_of of role seen_here answers only for a class"
 - fact: "The Gruppo Storico Romano runs a gladiator school on the Via Appia Antica, a two-hour class of sword training with a tour of its museum"
   subject: rome/gladiator-school-on-the-appian-way
+  class: no-kind
   missing: "a kind of the register for a class in historical re-enactment; the survey line files it under no kind, and none of the register's activity kinds fits it"
 - fact: "The first Infiorata of Genzano is dated by some to 1778 and by others to 6 June 1782; it has been laid in Via Italo Belardi since 1875"
   subject: rome/infiorata-di-genzano
+  class: first-date
   missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 - fact: "The Concerto del Primo Maggio has been organised every year since 1990 by the trade unions CGIL, CISL and UIL"
   subject: rome/may-day-concert-at-san-giovanni-concerto-del-primo-maggio
+  class: first-date
   missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 - fact: "Claudius was the first to have the anniversary of Rome celebrated, in 47, and the Natale di Roma became a national holiday from 21 April 1924 until after 1945"
   subject: rome/natale-di-roma-21-april
+  class: first-date
   missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 - fact: "Pane casareccio di Genzano is a protected geographical indication (IGP), registered by Regulation (EC) No 2325/97 in 1997, its production area limited to the comune of Genzano di Roma"
   subject: rome/pane-casareccio-di-genzano
+  class: designation
   missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 - fact: "Pecorino romano has had a protected designation of origin (PDO) since 1996, under which it must be made in Sardinia, Lazio or the province of Grosseto"
   subject: rome/pecorino-romano
+  class: designation
   missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 - fact: "Pecorino romano is the grating cheese of Roman pasta that a traveller in Rome expects, though its PDO is made in Lazio, Sardinia and the province of Grosseto"
   subject: rome/pecorino-romano
+  class: belongs-elsewhere
   missing: "a product of a wider region that a city's travellers expect: placed in Lazio it is not listed in Rome, and placing it in Rome would claim for the city what its PDO gives to three areas"
 - fact: "Arrabbiata sauce was invented in Rome in the 1950s and 1960s, when spicy food was in fashion in Roman cuisine"
   subject: rome/penne-all-arrabbiata
+  class: first-date
   missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 - fact: "Philip Neri began the walk to the seven churches around 1553"
   subject: rome/pilgrimage-of-the-seven-churches
+  class: first-date
   missing: "the date a route or itinerary was first laid out; construction is a building's period"
 - fact: "Pizza Bianca Romana alla Pala del Fornaio was declared a traditional agri-food product (PAT) by the Italian government in 2019"
   subject: rome/pizza-bianca
+  class: designation
   missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 - fact: "Porchetta di Ariccia has been a protected geographical indication (IGP) of the European Union since 14 June 2011, its production area the whole comune of Ariccia"
   subject: rome/porchetta-di-ariccia
+  class: designation
   missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 - fact: "Roman Jewish cuisine is served in the restaurants of the former Ghetto, among them its specialities carciofi alla giudia and filled courgette flowers"
   subject: rome/roman-jewish-cuisine
+  class: belongs-elsewhere
   missing: "a dish tied to the quarter of the city it is a speciality of; placed_in names a region of the region tree, and the Ghetto is a place"
 - fact: "The Sagra dell'Uva of Marino was established in 1925 by the poet Leone Ciprelli, its first edition held on 4 October 1925"
   subject: rome/sagra-dell-uva-di-marino
+  class: first-date
   missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 - fact: "The municipal archives of Nemi first record the strawberry festival in 1922"
   subject: rome/sagra-delle-fragole-di-nemi
+  class: first-date
   missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 - fact: "The name spaghetti alla carbonara first appears in print in 1939, of a restaurant in Trastevere; the first recipe was published in Chicago in 1952, and the first in Italy in 1954"
   subject: rome/spaghetti-alla-carbonara
+  class: first-date
   missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 - fact: "The name supplì is first attested in the 19th century, a corruption of the French en surprise"
   subject: rome/suppli
+  class: first-date
   missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 - fact: "The trapizzino was created in 2008 by Stefano Callegari at 00100, his shop in Testaccio"
   subject: rome/trapizzino
+  class: first-date
   missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 - fact: "The Castelli Romani, the towns of the Alban Hills, are visited as one destination, a day trip from Rome"
   subject: rome/castelli-romani
+  class: no-kind
   missing: "a kind of the register for a district of several towns visited as one destination; towns-and-villages holds a single town or village, and day-trips-and-itineraries is a route, and this is ground"
 - fact: "The city of Rome began installing nasoni in the 1870s, the first in 1872 or 1874"
   subject: rome/water-from-the-nasoni
+  class: first-date
   missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
 - fact: "The Apollo Belvedere seems to have been found in 1489 at Anzio, and Grottaferrata is named as another candidate"
   subject: rome/apollo-belvedere
+  class: uncertain
   missing: "a find spot held as probable, apart from one known for certain"
 - fact: "The Dying Gaul very likely came from the Gardens of Sallust, dug up when the Villa Ludovisi was built in the early 17th century"
   subject: rome/dying-gaul
+  class: uncertain
   missing: "a find spot held as probable, apart from one known for certain"
 - fact: "The Apollo Belvedere is a statue, which sources and Wikidata classes name statue, sculpture or marble sculpture"
   subject: rome/apollo-belvedere
+  class: vocabulary
   missing: "a vocabulary of work types; work_type is a free code, so one form goes under several words. The gold writes one plain English noun for a work's form, the one its page uses, such as painting, fresco or sculpture"
 - fact: "Pasquino was found in 1501 in digging for the rebuilding of Palazzo Orsini, now Palazzo Braschi (Q1090910)"
   subject: rome/pasquino
+  class: field-scope
   missing: "a find spot on a place; found_at is a work's field, and a sculpture the survey files as a place cannot hold it"
 - fact: "The Chapel of San Zenone was built by Pope Paschal I, who reigned 817-824; no page read gives the years of its building"
   subject: rome/chapel-of-san-zenone
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The present Temple of Saturn was rebuilt after a fire in 360, at a date not known more closely"
   subject: rome/temple-of-saturn
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The Lateran's apse for Nicholas IV, its rebuilding for Sixtus V and Borromini's renewal for Innocent X are dated only by their popes' pontificates"
   subject: rome/basilica-of-st-john-lateran
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Palazzo Altemps's first building is dated only by bounds: designed in the 15th century and not finished before 1480"
   subject: rome/palazzo-altemps
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Martino Longhi's enlargement of Palazzo Altemps is dated only from Cardinal Altemps's purchase of the palace in 1568"
   subject: rome/palazzo-altemps
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Palazzo Madama's original core was built between 1479, when the land was given, and January 1503, when it was bequeathed; no closer date is known"
   subject: rome/palazzo-madama
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Alexander VII's completion of the Papal Palace of Castel Gandolfo is dated only by his pontificate, 1655-1667"
   subject: rome/papal-palace-of-castel-gandolfo
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Piazza Colonna was laid out by Sixtus V, and only his pontificate, 1585-1590, dates it"
   subject: rome/piazza-colonna
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Piazza della Rotonda was cleared and paved by order of Eugenius IV, and only his pontificate, 1431-1447, dates it"
   subject: rome/piazza-della-rotonda
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Piazza Navona's Baroque remaking is dated only by Innocent X's pontificate, 1644-1655"
   subject: rome/piazza-navona
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Pelagius II's church of San Lorenzo is dated only by its commission in the 580s and the end of his pontificate in 590"
   subject: rome/san-lorenzo-fuori-le-mura
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Santa Croce's late Baroque rebuilding is dated by Benedict XIV's pontificate, 1740-1758"
   subject: rome/santa-croce-in-gerusalemme
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Santa Maria in Aracoeli's Romanesque-Gothic church is dated only from its gift to the Franciscans in 1249-1250"
   subject: rome/santa-maria-in-aracoeli
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Nicholas I's additions to Santa Maria in Cosmedin are dated only by his papacy, 858-867"
   subject: rome/santa-maria-in-cosmedin
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Santo Stefano Rotondo is dated only by Leo I's commission (440-461) and Simplicius's consecration (468-483), and Rossellino's work by Nicholas V's pontificate (1447-1455)"
   subject: rome/santo-stefano-rotondo
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Julius II's re-landscaping of the Vatican Gardens is dated only by his pontificate, 1503-1513"
   subject: rome/vatican-gardens
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Pius IX's completion of the Verano is dated only from his election in 1846"
   subject: rome/verano-cemetery
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Via dei Coronari was paved by Sixtus IV, and only his reign, 1471-1484, dates it"
   subject: rome/via-dei-coronari
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Leo X's work on Via Giulia is dated only by his reign, 1513-1521"
   subject: rome/via-giulia
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The rebuilding of St Paul Outside the Walls after the fire of 1823 is dated from Leo XII's appeal of 1825, a bound on its start"
   subject: rome/st-paul-outside-the-walls
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Paschal I's rebuilding of Santa Prassede is dated only by its start in 817 and his pontificate, which ended in 824"
   subject: rome/santa-prassede
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Carlo Fontana's completion of Palazzo Montecitorio is dated only by Innocent XII's pontificate, from 1691"
   subject: rome/palazzo-montecitorio
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The Portico of Metellus is dated only by bounds: after Metellus' triumph of 146 BC, with its temple dedicated by 131 BC"
   subject: rome/portico-of-octavia
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The basilica of Saints Nereus and Achilleus in the Catacombs of Domitilla is dated only by bounds: inscriptions place it between 390 and 395"
   subject: rome/catacombs-of-domitilla
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The Circus Maximus's rebuilding of the starting gates under Caracalla is dated only by his reign, 198-217"
   subject: rome/circus-maximus
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The Mithraeum of San Clemente was made in the second quarter of the 3rd century, written as that quarter's years, 225-250"
   subject: rome/mithraeum-of-san-clemente
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "Cardinal Gonzaga's enlargement of Villa Falconieri is dated only from his purchase in 1587, and Borromini's renovation only from Orazio Falconieri's purchase in 1628"
   subject: rome/villa-falconieri-frascati
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The straightening of Via del Corso under Paul III is dated only by the visit of Charles V it was made for, in 1536"
   subject: rome/via-del-corso
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The walled New Cemetery of the Non-Catholic Cemetery is dated only from the Pope's grant of its land in 1821"
   subject: rome/protestant-cemetery
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The works at Villa Medici are dated only from the purchases of 1564 and 1576, bounds on their start"
   subject: rome/villa-medici
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 - fact: "The arch of the Portico of Octavia is dated only from the earthquake of 442, a bound on its start"
   subject: rome/portico-of-octavia
+  class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"

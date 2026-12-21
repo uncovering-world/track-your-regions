@@ -82,20 +82,21 @@ sources: [https://www.berlin.de/en/food-and-drink/]
 
 let dir: string;
 
-function write(files: Record<string, string>, gaps = '[]\n'): void {
+function write(files: Record<string, string>, gaps = '[]\n', classes = '[]\n'): void {
   mkdirSync(join(dir, 'berlin'), { recursive: true });
   writeFileSync(join(dir, 'gaps.yaml'), gaps);
+  writeFileSync(join(dir, 'gap-classes.yaml'), classes);
   for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, 'berlin', name), text);
 }
 
 /** The problems of Berlin with `name` replaced by `text` (or removed, for null), and other files added. */
-function problemsWith(changes: Record<string, string | null>, gaps?: string): string[] {
+function problemsWith(changes: Record<string, string | null>, gaps?: string, classes?: string): string[] {
   const files = { ...BERLIN };
   for (const [name, text] of Object.entries(changes)) {
     if (text === null) delete files[name];
     else files[name] = text;
   }
-  write(files, gaps);
+  write(files, gaps, classes);
   return validateGold(dir, registry, coverage).problems;
 }
 
@@ -215,14 +216,28 @@ describe('validateGold', () => {
     expect(problemsWith({ 'bust-of-nefertiti.yaml': judged }).join('\n')).toMatch(/a judgement carries its note/);
   });
 
+  it('refuses a gap whose class is not defined, a class defined twice, and a class no gap is in', () => {
+    const unlisted = `${BERLIN['bust-of-nefertiti.yaml'] ?? ''}unmodelled:\n  - {fact: "the bust lacks its left eye", missing: "a work's state"}\n`;
+    const gap = (name: string): string => `- {fact: "the bust lacks its left eye", subject: berlin/bust-of-nefertiti, class: ${name}, missing: "a work's state"}\n`;
+    const defined = (...names: string[]): string => names.map((name) => `- {class: ${name}, definition: "a definition"}\n`).join('');
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, gap('work-state'), defined('work-state'))).toEqual([]);
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, gap('work-sate'), defined('work-state')))
+      .toEqual(['gaps.yaml: berlin/bust-of-nefertiti: work-sate is no class of gap-classes.yaml', 'gap-classes.yaml: work-state holds no gap; remove it with its last entry']);
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, gap('work-state'), defined('work-state', 'work-state')))
+      .toEqual(['gap-classes.yaml: work-state is defined twice']);
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, `- {fact: "the bust lacks its left eye", subject: berlin/bust-of-nefertiti, missing: "a work's state"}\n`, defined('work-state')).join('\n'))
+      .toMatch(/gaps\.yaml/);
+  });
+
   it('refuses a folder no survey region names, a city with no city.yaml, and a gap naming no subject', () => {
     expect(problemsWith({ 'city.yaml': null }).join('\n')).toMatch(/berlin\/city\.yaml: the file is missing/);
-    const gaps = '- {fact: "the bust is shown under a glass of its own", subject: berlin/glass-case, missing: "a work inside a work"}\n';
-    expect(problemsWith({}, gaps).join('\n')).toMatch(/gaps\.yaml: berlin\/glass-case is no gold file/);
+    const classes = '- {class: work-state, definition: "the state a work is in"}\n';
+    const gaps = '- {fact: "the bust is shown under a glass of its own", subject: berlin/glass-case, class: work-state, missing: "a work inside a work"}\n';
+    expect(problemsWith({}, gaps, classes).join('\n')).toMatch(/gaps\.yaml: berlin\/glass-case is no gold file/);
     const unlisted = `${BERLIN['bust-of-nefertiti.yaml'] ?? ''}unmodelled:\n  - {fact: "the bust lacks its left eye", missing: "a work's state"}\n`;
     expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }).join('\n')).toMatch(/unmodelled "the bust lacks its left eye" is not in gaps\.yaml under berlin\/bust-of-nefertiti/);
-    const listed = '- {fact: "the bust lacks its left eye", subject: berlin/bust-of-nefertiti, missing: "a work\'s state"}\n';
-    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, listed)).toEqual([]);
+    const listed = '- {fact: "the bust lacks its left eye", subject: berlin/bust-of-nefertiti, class: work-state, missing: "a work\'s state"}\n';
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, listed, classes)).toEqual([]);
     mkdirSync(join(dir, 'atlantis'));
     expect(validateGold(dir, registry, coverage).problems.join('\n')).toMatch(/atlantis\/: no survey region has this slug/);
   });

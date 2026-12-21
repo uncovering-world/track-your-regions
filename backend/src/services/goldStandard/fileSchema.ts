@@ -281,12 +281,19 @@ export const cityFileSchema = z.strictObject({
   notes: z.string().optional(),
 });
 
-/** One fact the model could not hold, where it was met, and what would hold it. */
+/** One fact the model could not hold, where it was met, the class of what it lacks, and what would hold it. */
 export const gapsFileSchema = z.array(z.strictObject({
   fact: z.string().min(1),
   subject: z.string().regex(SUBJECT_REF),
+  class: z.string().regex(SLUG),
   missing: z.string().min(1),
   proposal: z.string().optional(),
+}));
+
+/** The classes a gap is filed under, each with the definition an annotator applies to the next fact. */
+export const gapClassesFileSchema = z.array(z.strictObject({
+  class: z.string().regex(SLUG),
+  definition: z.string().min(1),
 }));
 
 /** A statement's value as written, short or whole: a point or an OpenStreetMap reference is a value itself. */
