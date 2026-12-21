@@ -190,3 +190,30 @@ export function addableUses(shown: readonly (string | null | undefined)[]): read
   }))];
   return kinds.flatMap((kind): readonly PlaceTypeEntry[] => TYPE_VOCABULARIES[kind]);
 }
+
+/**
+ * The kinds that file a place under types, by the kind's row id as
+ * `experience_kinds` seeds them (`db/init/01-schema.sql`). Parks & gardens is
+ * a proposed kind with no row yet.
+ */
+const TYPED_KIND_IDS: Readonly<Record<number, TypedKindSlug>> = {
+  1: 'world-heritage', 3: 'public-art', 4: 'places-of-worship', 5: 'archaeology', 6: 'monuments-and-memorials',
+  7: 'towers', 8: 'bridges-and-engineering', 9: 'squares-and-streets', 10: 'skyscrapers',
+};
+
+/**
+ * What a curator may name a place's use as by hand (#3133, ADR-0274 decision
+ * 2): the types of the kinds the place is offered in, each kind's in its
+ * order. World Heritage's types say which criteria a site meets, never what
+ * it was used as, so they are none. The Mosque-Cathedral of Córdoba, in
+ * Places of worship alone, may be a mosque or a cathedral, never a bridge.
+ * The Dates section's menu offers these, and the server takes a use only
+ * among them.
+ */
+export function usesOfKinds(kindIds: readonly number[]): readonly PlaceTypeEntry[] {
+  const kinds = [...new Set(kindIds.flatMap((id) => {
+    const kind = TYPED_KIND_IDS[id];
+    return kind && kind !== 'world-heritage' ? [kind] : [];
+  }))];
+  return kinds.flatMap((kind): readonly PlaceTypeEntry[] => TYPE_VOCABULARIES[kind]);
+}

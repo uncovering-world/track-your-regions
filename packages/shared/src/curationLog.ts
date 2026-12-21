@@ -406,6 +406,18 @@ export const KIND_START_REMOVE_REASON_CODES = [
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 
+/**
+ * The reasons a curator gives for adding, dating or taking off one of a
+ * place's uses by hand (#3133): the Mosque-Cathedral of Córdoba was a mosque
+ * until 1236, as its history says.
+ */
+export const USE_CHANGE_REASON_CODES = [
+  'place-history',
+  'own-website',
+  'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
 /** The reasons a curator gives for an end date of their own, apart from the source's (#2649). */
 export const PERIOD_CORRECTION_REASON_CODES = [
   'source-page',

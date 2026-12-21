@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addableUses, TYPE_VOCABULARIES, typeKindOf, typeLabelOf, typeValues } from './placeTypes.js';
+import { addableUses, TYPE_VOCABULARIES, typeKindOf, typeLabelOf, typeValues, usesOfKinds } from './placeTypes.js';
 
 describe("the kinds' type vocabularies", () => {
   it('give no two kinds the same value, so a value names its kind', () => {
@@ -51,5 +51,16 @@ describe("the kinds' type vocabularies", () => {
     expect(values(['bridge'])).toEqual(typeValues('bridges-and-engineering'));
     // Nothing named, or a value no kind declares, offers nothing.
     expect(addableUses([null, 'prison'])).toEqual([]);
+  });
+
+  it("offer a curator's hand edit the types of the place's kinds, and never World Heritage's criteria (#3133)", () => {
+    const values = (kindIds: number[]) => usesOfKinds(kindIds).map((entry) => entry.value);
+    // The Mosque-Cathedral of Córdoba: Places of worship (4) and World Heritage (1).
+    expect(values([4, 1])).toEqual(typeValues('places-of-worship'));
+    expect(values([1])).toEqual([]);
+    // The Genbaku Dome: Archaeology (5) and Monuments & memorials (6), each kind's types in turn.
+    expect(values([6, 5])).toEqual([...typeValues('monuments-and-memorials'), ...typeValues('archaeology')]);
+    // Art Museums (2) files no types, and an id no kind holds names none.
+    expect(values([2, 999])).toEqual([]);
   });
 });
