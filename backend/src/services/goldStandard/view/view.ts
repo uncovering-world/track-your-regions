@@ -50,6 +50,7 @@ export interface ViewCheck {
   field: string;
   goldClass: string;
   counts: Record<ViewOutcome, number>;
+  /** every subject's outcome, an agreement too: the report prints the others, the quality sheet reads them all */
   cases: ViewCase[];
   /** what the check saw beside its outcomes */
   notes: string[];
@@ -98,7 +99,7 @@ class Check {
 
   add(gold: string, outcome: ViewOutcome, goldSays: string, viewShows: string): void {
     this.counts[outcome] += 1;
-    if (outcome !== 'agree') this.cases.push({ gold, outcome, goldSays, viewShows });
+    this.cases.push({ gold, outcome, goldSays, viewShows });
   }
 
   result(): ViewCheck {
@@ -243,14 +244,15 @@ export function viewWants(city: string, subjects: Map<string, GoldSubject>, alig
   return { places: own, venues: [...venues] };
 }
 
-/** The report in Markdown: one row a check, then the cases that did not agree. */
+/** The report in Markdown: one row a check, then the cases that did not agree; an agreement is counted, not listed. */
 export function renderView(checks: ViewCheck[], header: string): string {
   const rows = checks.map((check) => [check.name, check.field, check.goldClass, ...(['agree', 'differ', 'missing'] as const).map((outcome) => String(check.counts[outcome]))]);
-  const sections = checks.filter((check) => check.cases.length > 0 || check.notes.length > 0).map((check) => [
+  const shown = (check: ViewCheck): ViewCase[] => check.cases.filter((entry) => entry.outcome !== 'agree');
+  const sections = checks.filter((check) => shown(check).length > 0 || check.notes.length > 0).map((check) => [
     `## ${check.name}`,
     '',
     ...check.notes.flatMap((note) => [note, '']),
-    check.cases.length === 0 ? '' : table(['gold', 'outcome', 'the gold says', 'the traveller sees'], check.cases.map((entry) => [entry.gold, entry.outcome, entry.goldSays, entry.viewShows])),
+    shown(check).length === 0 ? '' : table(['gold', 'outcome', 'the gold says', 'the traveller sees'], shown(check).map((entry) => [entry.gold, entry.outcome, entry.goldSays, entry.viewShows])),
   ].join('\n'));
   return [header, '', table(['check', 'gold field', 'class', 'agree', 'differ', 'missing'], rows), '', ...sections.flatMap((section) => [section, ''])].join('\n');
 }

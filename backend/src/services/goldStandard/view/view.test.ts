@@ -194,9 +194,13 @@ describe('viewCity', () => {
   it('renders one row a check, the cases that did not agree, and where on the list the places stand', () => {
     const reads = agreeing();
     reads.cards.set(3, card(3, 'Palace of the Republic'));
-    const text = renderView(viewCity('berlin', gold.subjects, registry, alignment, reads), '# Berlin');
+    const checks = viewCity('berlin', gold.subjects, registry, alignment, reads);
+    const text = renderView(checks, '# Berlin');
     expect(text).toContain('| name on the card | name | strict | 2 | 1 | 0 |');
     expect(text).toContain('| palast-der-republik | differ | Palast der Republik | Palace of the Republic |');
+    // every subject's outcome is recorded, an agreement too, and the report lists only the rest
+    expect(checks.find((check) => check.field === 'name')!.cases.map((entry) => entry.outcome).sort()).toEqual(['agree', 'agree', 'differ']);
+    expect(text).not.toMatch(/\n\| [^|]+ \| agree \|/);
     expect(text).toContain('On the first screen 2, in the tail 0, under "no longer there" 1.');
   });
 });

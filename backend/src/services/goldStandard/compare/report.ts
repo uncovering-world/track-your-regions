@@ -50,6 +50,7 @@ const READINGS: Record<string, Reading> = {
 };
 
 export interface Case { gold: string; outcome: Outcome; goldSays: string; catalogueSays: string }
+/** A field's outcomes: every subject's case, an agreement too; the report prints the others, the quality sheet reads them all. */
 export interface FieldReport { name: string; goldClass: string; counts: Record<Outcome, number>; cases: Case[] }
 
 export interface CityReport {
@@ -210,7 +211,6 @@ export function compareCity(
   const record = (report: FieldReport, subject: string, verdict: FieldVerdict | null): void => {
     if (!verdict) return;
     report.counts[verdict.outcome] += 1;
-    if (verdict.outcome === 'agree') return;
     report.cases.push({
       gold: subject, outcome: verdict.outcome,
       goldSays: verdict.gold.map((statement) => said(statement, nameOf)).join('; ') || '—',
@@ -257,7 +257,7 @@ function compareKinds(
   const outcome = kindsOutcome(goldKinds, held);
   if (outcome) {
     report.counts[outcome] += 1;
-    if (outcome !== 'agree') report.cases.push({ gold: label, outcome, goldSays: goldKinds.join(', ') || '—', catalogueSays: held.join(', ') || '—' });
+    report.cases.push({ gold: label, outcome, goldSays: goldKinds.join(', ') || '—', catalogueSays: held.join(', ') || '—' });
   }
   if (gold.data.subject !== 'place') return;
   for (const slug of goldKinds.filter((kind) => held.includes(kind))) {
@@ -313,9 +313,11 @@ export function renderCityReport(report: CityReport): string {
   out.push('## Fields, on the subjects found', '', table(['field', 'class', ...OUTCOMES], fields.map((field) => [
     field.name, field.goldClass, ...OUTCOMES.map((outcome) => String(field.counts[outcome])),
   ])), '');
-  for (const field of fields.filter((entry) => entry.cases.length > 0)) {
+  // an agreement is counted, not listed
+  const differences = (field: FieldReport): Case[] => field.cases.filter((entry) => entry.outcome !== 'agree');
+  for (const field of fields.filter((entry) => differences(entry).length > 0)) {
     out.push(`### ${field.name}`, '', table(['gold', 'outcome', 'the gold says', 'the catalogue says'],
-      field.cases.map((entry) => [entry.gold, entry.outcome, entry.goldSays, entry.catalogueSays])), '');
+      differences(field).map((entry) => [entry.gold, entry.outcome, entry.goldSays, entry.catalogueSays])), '');
   }
   out.push('## Not compared', '', `**Not annotated in ${report.city}:** ${report.notAnnotated.join(', ') || 'none'}.`, '');
   out.push('**Declared, and not in the live model yet:**', '', table(['field', 'why'], report.notLive.map((entry) => [entry.name, entry.note ?? '—'])), '');

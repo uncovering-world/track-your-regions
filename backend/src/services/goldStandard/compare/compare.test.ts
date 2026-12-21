@@ -17,7 +17,7 @@ import { validateGold, type GoldRead, type GoldSubject } from '../validate.js';
 import { align, foldName, goldPoint, nameSimilarity } from './align.js';
 import { commonsFile, edtfEnd, periodOf } from './catalogue.js';
 import { compareField } from './fields.js';
-import { compareCity, expectedWithin, renderCityReport, table } from './report.js';
+import { compareCity, expectedWithin, renderCityReport, table, type Case, type FieldReport } from './report.js';
 import type { CatalogueSubject } from './types.js';
 
 const coverage = readCoverageFiles(repoFile('db', 'catalogue-coverage'));
@@ -206,15 +206,17 @@ describe('compareCity', () => {
     return compareCity('berlin', gold.subjects, gold.declared.get('berlin')!, registry, alignment, LIVE, (key) => key);
   };
   const field = (name: string) => report().fields.find((entry) => entry.name === name)!;
+  const differences = (entry: FieldReport): Case[] => entry.cases.filter((held) => held.outcome !== 'agree');
 
   it('judges a strict field whole, a name as one of the gold\'s, and a work\'s maker and venue without the roles the live model lacks', () => {
     expect(field('shape').counts).toMatchObject({ agree: 1, differ: 1 });
-    expect(field('shape').cases).toEqual([{ gold: 'museum-island', outcome: 'differ', goldSays: 'area', catalogueSays: 'point' }]);
+    expect(differences(field('shape'))).toEqual([{ gold: 'museum-island', outcome: 'differ', goldSays: 'area', catalogueSays: 'point' }]);
+    expect(field('shape').cases.filter((entry) => entry.outcome === 'agree').map((entry) => entry.gold)).toEqual(['neues-museum']);
     expect(field('name').counts).toMatchObject({ agree: 2, differ: 1 });
     expect(field('maker').counts.agree).toBe(1);
     expect(field('held_at').counts.agree).toBe(1);
     expect(field('iconic').counts.agree).toBe(1);
-    expect(field('part_of').cases).toEqual([{ gold: 'neues-museum', outcome: 'only in the gold', goldSays: 'museum-island', catalogueSays: '—' }]);
+    expect(differences(field('part_of'))).toEqual([{ gold: 'neues-museum', outcome: 'only in the gold', goldSays: 'museum-island', catalogueSays: '—' }]);
   });
 
   it('takes the catalogue\'s one name when the gold lists it as an alias, and not otherwise', () => {
@@ -252,7 +254,7 @@ describe('compareCity', () => {
 
   it('compares the live kinds and each kind\'s statements, and lists what it could not compare', () => {
     const result = report();
-    expect(result.kinds.cases).toEqual([{ gold: 'neues-museum', outcome: 'differ', goldSays: 'archaeology', catalogueSays: 'archaeology, art-museums' }]);
+    expect(differences(result.kinds)).toEqual([{ gold: 'neues-museum', outcome: 'differ', goldSays: 'archaeology', catalogueSays: 'archaeology, art-museums' }]);
     expect(result.fields.find((entry) => entry.name === 'type')?.counts.agree).toBe(1);
     expect(result.fields.find((entry) => entry.name === 'listed')?.counts.agree).toBe(1);
     expect(result.notLive.map((entry) => entry.name)).toContain('construction');
@@ -262,6 +264,10 @@ describe('compareCity', () => {
     const text = renderCityReport(result);
     expect(text).toMatch(/\| found by name and point \| 1 \| 0 \| 0 \|/);
     expect(text).toMatch(/\| pergamon-museum \| held only as its whole, Museumsinsel \|/);
+    // an agreement is counted and recorded, and the report lists only the rest
+    expect(result.kinds.cases.some((entry) => entry.outcome === 'agree')).toBe(true);
+    expect(text).toContain('| neues-museum | differ | archaeology | archaeology, art-museums |');
+    expect(text).not.toMatch(/\n\| [^|]+ \| agree \|/);
   });
 
   it('expects a place within every place it reaches through within and part_of, save its direct whole', () => {
