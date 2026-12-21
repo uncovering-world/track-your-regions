@@ -66,7 +66,7 @@ export function useReaderEdition(article: string | null | undefined): ReaderEdit
 export function ReaderEditionBeside({ article }: { article: string | null | undefined }) {
   const edition = useReaderEdition(article);
   const href = safeHref(edition?.url ?? null);
-  if (!edition || !href || edition.language === articleEdition(article)?.language) return null;
+  if (!edition || !href || articleEdition(edition.url)?.language === articleEdition(article)?.language) return null;
   return (
     <Link href={href} target="_blank" rel="noopener noreferrer" variant="caption" underline="hover"
       aria-label={`The same article in ${ownLanguageName(edition.language)}`}>
