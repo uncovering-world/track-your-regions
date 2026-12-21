@@ -104,7 +104,7 @@ export function expectedWithin(subject: GoldSubject, subjects: Map<string, GoldS
 }
 
 /** Every gold subject a subject stands in through `part_of`, at any depth. */
-function wholesAbove(key: string, subjects: Map<string, GoldSubject>): Set<string> {
+export function wholesAbove(key: string, subjects: Map<string, GoldSubject>): Set<string> {
   const reached = new Set<string>();
   const queue = [key];
   while (queue.length > 0) {
