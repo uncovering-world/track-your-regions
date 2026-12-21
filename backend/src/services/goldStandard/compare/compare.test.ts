@@ -171,6 +171,7 @@ describe('align', () => {
     const alignment = align('berlin', gold.subjects, merged);
     expect(alignment.found.filter((entry) => entry.catalogue.sort === 'place' && entry.catalogue.id === 1).map((entry) => entry.gold.slug)).toEqual(['neues-museum']);
     expect(alignment.otherShape.find((entry) => entry.gold.slug === 'pergamon-museum')?.why).toBe('held as one place with neues-museum');
+    expect(alignment.shared.map((entry) => [entry.gold.slug, entry.with.slug, entry.catalogue.id])).toEqual([['pergamon-museum', 'neues-museum', 1]]);
   });
 
   it('knows the catalogue place a subject of world/ is, for a relation to name, without counting it', () => {
