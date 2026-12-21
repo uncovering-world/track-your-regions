@@ -21,6 +21,8 @@ import { answerVisitQuestionUnderLock } from './visitQuestionController.js';
  */
 
 const EBORACUM = 9771;
+/** A place made a part of the fixture, as Seven Sisters holds its buildings. */
+const A_PART = 9772;
 const QID = 'Q9771001';
 const NAME = 'Eboracum (visit question fixture)';
 const ADMIN = '00000000-0000-4000-8000-000000009771';
@@ -29,7 +31,7 @@ let adminId = 0;
 let membershipId = 0;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1', [EBORACUM]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[A_PART, EBORACUM]]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
 }
 
@@ -85,6 +87,26 @@ describe("a run's question about a place with nothing to see, in the queue", () 
       id: EBORACUM, membership_id: membershipId, kind_name: 'Archaeology',
       visit_question: expect.objectContaining({ witnesses: [], reading: 'not-a-place', confidence: 0.9 }),
     })]);
+  });
+
+  it('asks nothing once the place holds a part, as Seven Sisters holds its buildings: a whole is never refused (#3308)', async () => {
+    await pool.query(
+      "INSERT INTO experiences (id, name, location) VALUES ($1, 'A part of it (fixture)', ST_SetSRID(ST_MakePoint(-1.08, 53.96), 4326))",
+      [A_PART],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curated_fields, curation_state, published_at)
+       VALUES ($1, $2, 11, 'curator-9771-9772', 'admitted', ARRAY['admission']::varchar[], 'verified', NOW())`,
+      [A_PART, EBORACUM],
+    );
+    expect((await queue()).visitQuestions).toEqual([]);
+    expect((await answer('refuse')).refusal).toMatchObject({ status: 409 });
+    expect(await state()).toMatchObject({ admission: 'admitted', answer: null });
+  });
+
+  it('asks nothing once a curator confirmed it a group of places with no part yet (#3308)', async () => {
+    await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [EBORACUM, adminId]);
+    expect((await queue()).visitQuestions).toEqual([]);
   });
 
   it('asks nothing once a curator pinned the admission another way', async () => {

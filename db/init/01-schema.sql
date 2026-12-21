@@ -5488,7 +5488,7 @@ CREATE TABLE IF NOT EXISTS experience_visit_suggestions (
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     asked JSONB NOT NULL,
     article_lead TEXT,
-    reading VARCHAR(12) CONSTRAINT experience_visit_suggestions_reading_check CHECK (reading IN ('visit', 'part', 'object', 'gone', 'nothing', 'not-a-place', 'other-kind')),
+    reading VARCHAR(12) CONSTRAINT experience_visit_suggestions_reading_check CHECK (reading IN ('visit', 'part', 'object', 'gone', 'nothing', 'not-a-place', 'group', 'other-kind')),
     confidence NUMERIC(4, 3) NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
     probabilities JSONB NOT NULL,
     model VARCHAR(40) NOT NULL,
@@ -5497,7 +5497,7 @@ CREATE TABLE IF NOT EXISTS experience_visit_suggestions (
 );
 CREATE INDEX IF NOT EXISTS idx_experience_visit_suggestions_place
     ON experience_visit_suggestions(experience_id, asked_at DESC);
-COMMENT ON TABLE experience_visit_suggestions IS 'Jev''s reading of what a visitor finds at a place (#1768, ADR-0087): visit, something to see or enter; part, a part of a larger place; object, a thing kept elsewhere; gone, a place that stood and was taken down (#3085); nothing, little or nothing visible, and never a sight; not-a-place, a culture, a kingdom or a group; other-kind, a place visited for something its kinds do not offer; null, an answer the client refused. One row per call, each for the place as recorded in asked and stale once it changes. Never applied.';
+COMMENT ON TABLE experience_visit_suggestions IS 'Jev''s reading of what a visitor finds at a place (#1768, ADR-0087): visit, something to see or enter; part, a part of a larger place; object, a thing kept elsewhere; gone, a place that stood and was taken down (#3085); nothing, little or nothing visible, and never a sight; not-a-place, a culture, a kingdom, a period, an institution or a city''s ancient name; group, a group of separate places known under one name, kept as a whole and asked as one, never refused (#3308); other-kind, a place visited for something its kinds do not offer; null, an answer the client refused. One row per call, each for the place as recorded in asked and stale once it changes. Never applied.';
 COMMENT ON COLUMN experience_visit_suggestions.asked IS 'The place as the question was built from it: its name, countries and kinds, the map''s tag and its article, and the fingerprint of the question asked, as askedSql states them.';
 COMMENT ON COLUMN experience_visit_suggestions.article_lead IS 'The lead of the place''s Wikipedia article Jev read, as it was when asked; null where none could be read.';
 COMMENT ON COLUMN experience_visit_suggestions.input_tokens IS 'What the call cost: Jev is priced per input token, output free.';
@@ -6974,11 +6974,12 @@ CREATE TABLE IF NOT EXISTS experience_series_proposals (
     experience_id integer NOT NULL CONSTRAINT experience_series_proposals_experience_id_key UNIQUE CONSTRAINT experience_series_proposals_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
     -- The first signal that asked, in this order: far_parts (Wikidata parts with coordinates of their
     -- own over 3 km apart), ensemble_class (a group class stated directly), part_claims (catalogue
-    -- places whose items name it as their whole). second_point (a second coordinate of its own over
+    -- places whose items name it as their whole), read_as_group (Jev reads it as a group of separate
+    -- places, #3308). second_point (a second coordinate of its own over
     -- 1 km off) is asked no more, an item's coordinates being the run's to choose among (ADR-0204),
     -- and stays on the answered questions it asked.
     found_by      varchar(14) NOT NULL
-                  CONSTRAINT experience_series_proposals_found_by_check CHECK (found_by IN ('far_parts', 'second_point', 'ensemble_class', 'part_claims')),
+                  CONSTRAINT experience_series_proposals_found_by_check CHECK (found_by IN ('far_parts', 'second_point', 'ensemble_class', 'part_claims', 'read_as_group')),
     proposed_at   timestamptz NOT NULL DEFAULT now(),
     -- What the check read of the item in the local Wikidata subset, as it last asked: the card shows
     -- it, and a reader's route reads no workbench table (ADR-0124). Kept as it was once answered.

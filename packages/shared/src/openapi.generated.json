@@ -52852,6 +52852,13 @@
             ],
             "description": "The group class its item states directly: a sculpture series, a group of buildings."
           },
+          "readAsGroup": {
+            "description": "Jev's confidence that the place is a group of separate places, where the check asks it by that reading alone (#3308): no signal of Wikidata asks it. Null where Wikidata asks it, or the reading no longer stands.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "members": {
             "type": "array",
             "items": {
@@ -52905,6 +52912,7 @@
           "nearestPartM",
           "ownSpreadM",
           "groupClass",
+          "readAsGroup",
           "members"
         ],
         "additionalProperties": false,
@@ -57481,9 +57489,10 @@
                       "gone",
                       "nothing",
                       "not-a-place",
+                      "group",
                       "other-kind"
                     ],
-                    "description": "`visit`: something to see or enter; `part`: a part of a larger place; `object`: a thing kept elsewhere; `nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom or a group of sites; `other-kind`: visited for something the place's kinds do not offer."
+                    "description": "`visit`: something to see or enter; `part`: a part of a larger place; `object`: a thing kept elsewhere; `gone`: it stood and was taken down; `nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom, a period, an institution or a city's ancient name; `group`: a group of separate places known under one name; `other-kind`: visited for something the place's kinds do not offer."
                   },
                   "confidence": {
                     "type": "number",

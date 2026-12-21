@@ -24,7 +24,7 @@ import {
   membershipStandsTodaySql, placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql, recordsAnsweredUnderSql,
 } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
-import { ASKS_THE_END, answeredStandsSql } from '../../services/sync/visit/visitSuggestions.js';
+import { ASKS_THE_END, answeredStandsSql, keptAsAWholeSql } from '../../services/sync/visit/visitSuggestions.js';
 import { openViewFieldsSql } from '../../db/sourceViews.js';
 import { CHANGESET_LANDED_SQL } from '../../services/sync/syncLogMarkers.js';
 import {
@@ -468,13 +468,17 @@ export function pinQuestionOpenSql(m = 'm'): string {
  * the question or another way. A gone question is closed too once a
  * curator said the place still stands on another kind's question of the same
  * reading (`answeredStandsSql`): a kind whose run asked before that answer
- * would otherwise ask it again. The keys phase, the hydration
- * (`reviewQueueVisitQuestions.ts`) and the answer (`visitQuestionController.ts`)
- * read it alike.
+ * would otherwise ask it again. A place kept as a whole asks nothing either
+ * (`keptAsAWholeSql`, #3308): once it holds a part or a curator confirmed it a
+ * group, what a visitor finds is asked of its parts, and a question raised on
+ * it before, Seven Sisters' "not one place" among them, is answered by that.
+ * The keys phase, the hydration (`reviewQueueVisitQuestions.ts`) and the
+ * answer (`visitQuestionController.ts`) read it alike.
  */
 export function visitQuestionOpenSql(q = 'q', m = 'm', e = 'e'): string {
   return `${q}.answer IS NULL AND ${q}.membership_id = ${m}.id
     AND ${membershipOfferedSql(m)} AND NOT ${admissionPinnedSql(m)} AND ${membershipStandsTodaySql(m)}
     AND ${e}.missing_since IS NULL
-    AND NOT (${q}.reading = '${ASKS_THE_END}' AND ${answeredStandsSql(e)})`;
+    AND NOT (${q}.reading = '${ASKS_THE_END}' AND ${answeredStandsSql(e)})
+    AND NOT ${keptAsAWholeSql(e)}`;
 }

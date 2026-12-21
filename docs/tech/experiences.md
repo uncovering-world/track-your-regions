@@ -6347,9 +6347,9 @@ Jev is not very sure of, draws nothing but is still stored and counted. So where
 `JEV_API_KEY` is set, an arrival's section on the review card
 (`VisitReadingLine`, under the run's question in `GatedSection`) asks
 `POST /api/experiences/:id/visit-suggestion` (`visitSuggestionController.ts`). Jev is asked one
-`choice` over seven readings (`services/sync/visit/visitReading.ts`): *visit*, something to see or
+`choice` over eight readings (`services/sync/visit/visitReading.ts`): *visit*, something to see or
 enter; *part*, a part of a larger place; *object*, a thing kept elsewhere; *gone*, a place that stood
-and was demolished, destroyed or removed (#3085); *nothing*, never a sight; *not-a-place*, a culture, a kingdom or a group of sites; *other-kind*, a place
+and was demolished, destroyed or removed (#3085); *nothing*, never a sight; *not-a-place*, a culture, a kingdom, a period, an institution or a city's ancient name; *group*, a group of separate places known under one name (#3308); *other-kind*, a place
 visited for something its kinds do not offer. The question carries the place's name, countries and
 kinds, the map's tag (`metadata.osm.tag`) and the first 1,500 characters of its English Wikipedia
 article's lead (`articleLead`), read through the run's MediaWiki transport in one ask of at most five
@@ -6382,7 +6382,7 @@ are places a visitor goes to whose traces the sources miss (Saqqara, Cloud Gate)
 together picked 46, and 45 of them are not places to offer. So once its changeset is kept, every run of
 Art Museums, Public art, Monuments & memorials, Places of worship, Archaeology, Towers, Bridges & engineering marvels, Squares & streets and Skyscrapers (`ASKING_SOURCES`; UNESCO is the
 authority for World Heritage) reads its source's offered memberships that have a Wikidata item, no
-admission pin and no question yet (`offeredPlaces`, `services/sync/visit/visitQuestions.ts`):
+admission pin, no question yet and not kept as a whole (`offeredPlaces`, `services/sync/visit/visitQuestions.ts`):
 - **The witnesses, in order of cost** (`witnessesOfPlaces`). The guide and Wikidata's statements are
   read for every place. The map, through the QLever mirror for tags alone, is read for the places
   still short of two. The photographs are read only for a place one witness short, where they decide.
@@ -6395,12 +6395,13 @@ admission pin and no question yet (`offeredPlaces`, `services/sync/visit/visitQu
   never again, lost 48 of its 240 places to Wikipedia's 429, Eboracum among them.
 - **The question.** It is raised where the reading is *nothing*, *not-a-place* or *object* at
   `VISIT_QUESTION_SURE` (0.7) or more, and a refusal is suggested; or where it is *gone* at that level,
-  and the place's end is asked instead (`ASKS_THE_END`, #3085). One row per membership in
+  and the place's end is asked instead (`ASKS_THE_END`, #3085). A *group* raises none: the series
+  check asks it whether it is one place or a group of places (below). One row per membership in
   `experience_visit_questions`, with the witnesses it had and the reading, written by the run alone
   (`VISIT_QUESTION_WRITE_RULES`).
 
 **A place that stood and is gone is asked when it went, never offered a refusal** (#3085, ADR-0217
-decision 5, ADR-0228). Jev's seven readings (`visitReading.ts`) tell *gone* — it stood, visitors saw
+decision 5, ADR-0228). Jev's readings (`visitReading.ts`) tell *gone* — it stood, visitors saw
 it, and it was demolished, destroyed, removed, toppled or taken away — from *nothing*, a place that
 was never a sight: buried, built over, under water, off limits, a tunnel no traveller rides or walks
 through. A
@@ -6422,6 +6423,35 @@ the two wordings gave every place the same reading. A stored reading
 answers only the question it was asked: `askedSql` carries the question's fingerprint
 (`VISIT_QUESTION_KEY`, a hash of the instructions and readings), so a reading of an older question
 is asked again, by the run and by the arrival's card.
+
+**A group of separate places is asked as a group, never refused** (#3308, #1723, ADR-0218).
+Seven Sisters, Moscow's seven skyscrapers, the Catacombs of Rome and the Senegambian stone circles
+are one sight a traveller names, kept as a whole above the places they hold. So *not-a-place*
+names only what is no place at all (a culture, a kingdom, a period, an institution, a city's ancient
+name under a living one), and *group* names a group of separate places known under one name, each a
+visit of its own, apart from one site whose buildings or ruins stand together. A *group* reading
+raises no visit question. At `VISIT_QUESTION_SURE` it is the series check's fourth signal
+(`readAsGroupSql`, `found_by` *read_as_group*), which asks the place on the card a curator confirms
+a group and adds its members on (§ Review Queue, **One place, or a group of places?**). The series
+check reads the place kinds alone (`PLACE_KIND_SOURCES`), so a place only Art Museums offers, read as
+a group, is asked nothing. A place kept
+as a whole (`keptAsAWholeSql` in `visitSuggestions.ts`: it holds a part, or a curator confirmed it a
+group) is not read by a run, and a question raised on it before is closed (`visitQuestionOpenSql`):
+what a visitor finds there is asked of its parts. Re-asked twice on 2026-12-21 with the stored places
+and leads of the 51 open questions read *not-a-place* on the development database, the eight-way
+question reads:
+
+| Of the 51 | Asked now | First run | Second run | Examples |
+|-----------|-----------|----------:|-----------:|----------|
+| The 17 groups | As a group, at the bar | 14 | 13 | Seven Sisters, the Catacombs of Rome (twice), Senegambian stone circles |
+| The 17 groups | Nothing, under the bar | 3 | 4 | Girnar Jain temples, Puquios; the Mahakuta temples read as one visit |
+| The 34 others | A refusal, as before | 16 | 13 | Badari culture, Alodia, Königsberg, Classical Athens |
+| The 34 others | Nothing, under the bar | 13 | 15 | Thebes, Chalcedon, Vindobona |
+| The 34 others | As a group, at the bar | 5 | 6 | Pedra Furada, Rathcroghan, the Bujang Valley, Badami Shivalaya: groups of sites by their articles; the Svanetian tower, a type of tower; the Aqua Augusta, an aqueduct, in the second run |
+
+None of 32 places read as a visit, the 20 of a random sample and 12 monasteries and temple complexes,
+moves. Migration 341 takes back the open questions read *not-a-place*, unanswered, so each kind's
+next run asks them under this wording.
 
 **A tunnel a traveller rides through is visited by riding through it** (#3166, the maintainer's
 decision of 2026-12-20). The Bridges & engineering marvels kind lists a tunnel as it lists a bridge.
@@ -10628,7 +10658,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/merge-proposals` | `{ answers: [{ proposalId, answer: 'one' \| 'two' \| 'part_of' \| 'one_with_part', partId?, withPartId? }] (1–100, each pair once; partId with part_of and only then, withPartId with one_with_part and only then) }` — a curator's answer to the pairs asked on this place's card (`pairOnCardSql`): the pairs of near places with similar names of the group whose lowest id this place is (#1249, #2829, `mergeProposalController.ts`), and a kind's place's pair with a place made of parts that holds its item (#2126). Admitted to a curator of any source of either place of an open pair (`mergeProposalsScope`), as the queue admits the row, and then held pair by pair: each pair is checked against the sources of its own two places, a serial site's part with no kind of its own by its site's (`pairMembershipSql`, #1250) (`answerLockedPair`), and one neither place of which is in a source the caller curates is refused with nothing written. Each pair is its own act: the answers are written two places first, then part of, then the merges; *one place* runs `mergePlaces` between the pair's two places as the request's earlier merges left them, the lower id staying, with `reason: 'curator'` — its own transaction and both places' locks — and then records the answer with the merge's id, while a pair an earlier merge already made one is written nothing; *two places* records the answer, and the pair is never proposed again; *part of* records which place is the part and merges nothing. The answer is written under both places' locks (`mergeProposalAnswers.ts`) and is one log row (`merge_proposal_answered`) on the pair's lower place, naming both, beside the `merged` row the merge writes. A pair answered meanwhile, a part that is neither place, or a merge the catalogue refuses (both places in one kind) is reported in `refused` with why while the other pairs stand; a request every pair of which was refused is 409 with the first reason. A pair one Wikidata item proposed (§ Review Queue, **A kind's place and a place made of parts that hold one Wikidata item**) is answered on the kind's place's card: *one* folds it into the place made of parts under `reason: 'same_group'`, *part_of* names the kind's place as the part, and *one_with_part* names one of the whole's parts, which it merges with the kind's place, the lower id staying; *one_with_part* on any other pair is refused. Answers `MergeProposalsAnswered`: `{ experienceId, merged: [{ proposalId, mergeId }], two, partOf, refused: [{ proposalId, error }] }`. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/lies-within/:outerId/refuse` | — a curator's no to the place lying within `outerId` (#2125, `liesWithinController.ts`, ADR-0246 decision 1), in the `place` scope of both places: the pair must stand in `experience_lies_within`, and is answered *two places* found by `within` under both places' locks, derived again at once and logged as `merge_proposal_answered` on the lower id. A pair gone or answered meanwhile is 409. Answers `LiesWithinRefused`: `{ proposalId, innerId, outerId }`; the history's take-back deletes the answer, or gives back the names' answer it replaced, and derives the pair again (§ What lies within what). `authenticatedLimiter` |
 | POST | `/api/experiences/:id/merge-proposal-suggestions` | Jev's judgement of this place's open pairs of near places (#1249, `mergeProposalSuggestionController.ts`), in the same scope as the answer (`mergeProposalsScope`). For each open pair, the stored judgement made for the pair as it stands (`askedPairSql`, the key § Review Queue's *Jev's judgement on the near-places card* states), or a new one: the pairs not yet judged go to Jev together, in one call or in as many as Jev's context needs (`callsFor`, #2398), a `choice` question per pair — *one*, the two are one place; *two*, neighbours that stand apart; *part_of*, one lies within the other — and every answer is recorded in `experience_merge_suggestions` with its confidence, one row per question carrying its share of the call's input tokens, a refused answer with no judgement so the pair is not paid for again. Answers `MergeProposalSuggestions`: `{ configured, suggestions: [{ proposalId, judgement, confidence }] }`; `configured: false` and no suggestions on a deployment without `JEV_API_KEY`; a failed call answers the stored judgements alone. Never applied: the card shows it beside the pair and a curator decides. `authenticatedLimiter` |
-| POST | `/api/experiences/:id/visit-suggestion` | Jev's reading of what a visitor finds at an arriving place (#1768, `visitSuggestionController.ts`), in the scope of an arriving membership's source (`resolveExperienceScope`). The stored reading made for the place as it stands (`askedSql`: name, countries, the kinds it is admitted to, the map's tag, the article and the question's fingerprint, `VISIT_QUESTION_KEY`), or a new one: the lead of the place's English Wikipedia article is read (`articleLead`), Jev is asked one `choice` over seven readings — *visit*, *part*, *object*, *gone*, *nothing*, *not-a-place*, *other-kind* — and the answer is recorded in `experience_visit_suggestions` with its confidence, the lead and what it cost, a refused answer with no reading so the place is not paid for again. Answers `VisitSuggestion`: `{ configured, suggestion: { reading, confidence } \| null }`; `configured: false` on a deployment without `JEV_API_KEY`; no suggestion for a place with no open arrival, a place on the World Heritage list (nothing asked or stored, #1926), a lead that could not be read (nothing asked or recorded), a failed call, or an answer about a place a run changed, or a curator answered, meanwhile. Never applied: the arrival's card shows it and a curator decides. `authenticatedLimiter` |
+| POST | `/api/experiences/:id/visit-suggestion` | Jev's reading of what a visitor finds at an arriving place (#1768, `visitSuggestionController.ts`), in the scope of an arriving membership's source (`resolveExperienceScope`). The stored reading made for the place as it stands (`askedSql`: name, countries, the kinds it is admitted to, the map's tag, the article and the question's fingerprint, `VISIT_QUESTION_KEY`), or a new one: the lead of the place's English Wikipedia article is read (`articleLead`), Jev is asked one `choice` over eight readings — *visit*, *part*, *object*, *gone*, *nothing*, *not-a-place*, *group*, *other-kind* — and the answer is recorded in `experience_visit_suggestions` with its confidence, the lead and what it cost, a refused answer with no reading so the place is not paid for again. Answers `VisitSuggestion`: `{ configured, suggestion: { reading, confidence } \| null }`; `configured: false` on a deployment without `JEV_API_KEY`; no suggestion for a place with no open arrival, a place on the World Heritage list (nothing asked or stored, #1926), a lead that could not be read (nothing asked or recorded), a failed call, or an answer about a place a run changed, or a curator answered, meanwhile. Never applied: the arrival's card shows it and a curator decides. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/kind-suggestion` | Jev's reading of which kind, live or planned, an arriving place belongs to (#2342, `kindSuggestionController.ts`), in the scope of an arriving membership's source. The stored reading made for the place and the kinds offered as they stand (`askedSql`: name, countries, description, the map's tag, the article and a digest of the kinds), or a new one: the lead is read (`articleLead`), Jev is asked one `choice` over the real kinds but World Heritage Sites, the register's planned place kinds and *none*, each with the register's definition (`kindReading.ts`), and the answer is recorded in `experience_kind_suggestions`, a refused one with no reading. Answers `KindSuggestion`: `{ configured, suggestion: { reading, kind, plannedKind, confidence } \| null }`, `plannedKind` carrying the register's issue and the curator's answer about it. No suggestion for a place with no open arrival, a lead that could not be read, a failed call, or an answer about a place changed or answered meanwhile. Never applied. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/planned-kind-answer` | `{ plannedKind, belongs }` — a curator's answer whether an arriving place belongs to a kind the register plans (#2342), in the scope of an arriving membership's source, written under the place's lock into `experience_planned_kind_answers` (`plannedKindAnswers.ts`), replacing an earlier answer about the same kind. A place no longer arriving is 409, a slug the register does not plan as a place kind 400. Answers `PlannedKindAnswered`. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/component-items/:recordId/take-back` | The way back from a confirmed component item (#1317, `pointItemTakeBackController.ts`), in the site's scope, the component's record named under the place that answers for it (`recordAnswererSql`, #2652), the body naming the item the history showed (`{ item }`). Under the object's lock: the item and its claim come off the component's record (`releaseRecordItem`), with what the item gave its part where no curator has claimed the field — the picture, its credit, the subtitle and the article off the part row, since a part with no kind of its own has no other writer of them, while a part that holds a kind of its own loses nothing, its kind writing the same fields (ADR-0156), and a part whose record in another site holds a curator's choice takes that item's fields, read before the lock (#1944) — the candidate's row is open again and marked `taken_back_at` (`reopenConfirmed`, #1336), so the card asks about the component with that candidate at once — a no or a second yes there is the answer on record, while neither batch confirmation (every exact match, every candidate Jev is very sure of) takes it a second time: the batch's accept (`openCandidates`, `exact`) and the card's two buttons skip a marked candidate, which the card shows with a *taken back* chip, and the finder's next pass rewrites a marked candidate it finds again with its measures, mark kept, and keeps one it no longer finds, as last measured, until a curator answers it — while that pass searches the component again, and the act is one log row (`component_item_taken_back`, naming the record, the item and what came off). A record with no item, one whose item a run recorded off the component's reference (no claim), and one holding a different item than the body names — a history read before another curator took that item back and confirmed another — are 409 with nothing written. Answers `PointItemTakenBack`: `{ recordId, item, cleared }`. Offered from the place's curation history, on the row that confirmed the item (`takeableItems`, `curationLog.ts`), as a merge's undo is. `authenticatedLimiter` |
@@ -12975,8 +13005,8 @@ person's answer to one row (ADR-0067, ADR-0096), so `reviewAnswerDispatch.ts` re
 
 **An offered place with nothing to see** (#1770) — the `visit-question` row: a question a kind's
 run raised (§ Archaeology's **A kind's run asks a curator** paragraph) that nobody has answered,
-about a membership the kind still offers unpinned, of a place some source still lists
-(`visitQuestionOpenSql`, composed by the keys phase, the hydration `reviewQueueVisitQuestions.ts`
+about a membership the kind still offers unpinned, of a place some source still lists and not kept as
+a whole (`visitQuestionOpenSql`, composed by the keys phase, the hydration `reviewQueueVisitQuestions.ts`
 and the answer alike). One card per place, a question per membership, in scope by each
 membership's source, under the run that asked and dated by when it asked; after every other class,
 since no source disputes the place and the question is a suggestion. The card (`VisitQuestionCard`)
@@ -13033,7 +13063,7 @@ whole: the series check asks and a curator answers, unless the list itself answe
   for one where none is built. It reads every place with an admitted record in a Wikidata place
   kind, no part, not folded, no shape a curator pinned and no class item, whose item no whole
   holds (a shared item is a question of its own, ADR-0218 decision 14: Khajuraho in Places of
-  worship, whose item the World Heritage site holds). Three signals, the first that holds naming
+  worship, whose item the World Heritage site holds). Four signals, the first that holds naming
   the question (`found_by`):
   - *far parts*: two or more of the item's parts (P527 on it, P361 on them) with coordinates of
     their own over 3 km apart (`FAR_PARTS_M`). The Catacombs of Rome: 43 parts, 20.1 km. Under it
@@ -13043,7 +13073,14 @@ whole: the series check asks and a curator answers, unless the list itself answe
     the class closure those classes would catch every monastery and shopping street;
   - *part claims*: a catalogue place among its parts over 1 km from its pin: Angkor, the Theban
     Necropolis. Catalogue places nearer are a site's own buildings, however many: Pompeii's five,
-    the Acropolis's eight, the Tower of London's two.
+    the Acropolis's eight, the Tower of London's two;
+  - *read as a group* (#3308): none of the three holds, and Jev's newest reading of the place as it
+    stands is *group* at `VISIT_QUESTION_SURE` (`readAsGroupSql` in `visit/visitQuestions.ts`, § A
+    kind's run asks, **A group of separate places is asked as a group**): Senegambian stone circles,
+    whose item names no part. A run never offers such a place a refusal, so this question is the one
+    it is asked. Its card says why in one quiet line under the table, "Jev reads it as a group of
+    separate places, each visited on its own" (`readAsGroup`, drawn through `JevReading`), and a
+    group whose item names no part reads *None named* under *Its parts*.
 
   **The item's own coordinates ask nothing** (#3165). Two coordinates of its own far apart are
   what the run chooses the place's coordinate among

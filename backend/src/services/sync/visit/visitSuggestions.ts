@@ -16,6 +16,7 @@ import type { LockedExperience } from '../../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, membershipAdmittedSql } from '../../../db/membership.js';
 import { VISIT_QUESTION_KEY, type VisitReading } from './visitReading.js';
 import { placeCountryNamesSql } from '../../../db/placeRegionNames.js';
+import { confirmedSeriesSql } from '../../../db/readerPredicates.js';
 
 /**
  * The place as a question is built from it, off its row `e`, and the question
@@ -105,6 +106,17 @@ export async function recordVisitSuggestion(
       JSON.stringify(suggestion.probabilities), suggestion.model, suggestion.inputTokens],
   );
   return inserted.rows[0]?.current === true;
+}
+
+/**
+ * The place `e` is kept as a whole above its parts (#1723, ADR-0218, #3308):
+ * it holds a part, or a curator confirmed it a group of places
+ * (`confirmedSeriesSql`). What a visitor finds there is asked of each part,
+ * so no run reads the whole and no question on it stays open: Seven Sisters,
+ * with its seven buildings, is never suggested for refusal as "not one place".
+ */
+export function keptAsAWholeSql(e = 'e'): string {
+  return `(EXISTS (SELECT 1 FROM experience_parts wx WHERE wx.whole_id = ${e}.id) OR ${confirmedSeriesSql(e)})`;
 }
 
 /** The reading that says the place stood and is gone: what its end is asked for. */

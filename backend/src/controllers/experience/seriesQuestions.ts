@@ -17,6 +17,8 @@ import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { CURATOR_SCOPED_REGIONS_CTE, canCurateExperienceSql } from '../../middleware/auth.js';
 import { seriesItemSql } from '../../services/sync/seriesCandidates.js';
+import { READ_AS_GROUP } from '../../services/sync/visit/visitQuestions.js';
+import { newestReadingSql } from '../../services/sync/visit/visitSuggestions.js';
 import { partPlaceSql, placeOf, wikidataPartsOfferedSql, type PartPlaceRow } from './partRecordRead.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { seriesQuestionOpenSql } from './seriesQuestionPredicates.js';
@@ -52,6 +54,10 @@ export async function querySeriesQuestions(ids: number[], ctx: SeriesQuestionsCo
              'partsSpreadM', q.parts_spread_m, 'nearestPartM', q.nearest_part_m, 'ownSpreadM', q.own_spread_m,
              'groupClass', CASE WHEN q.group_class IS NOT NULL
                                 THEN jsonb_build_object('item', q.group_class, 'label', q.group_class_label) END,
+             -- The reading the check asked it by, where it asked by that alone, as the place stands.
+             'readAsGroup', CASE WHEN q.found_by = 'read_as_group' THEN (
+               SELECT (r.n->>'confidence')::float8 FROM (SELECT ${newestReadingSql('e')} AS n) r
+                WHERE r.n->>'reading' = '${READ_AS_GROUP}') END,
              'members', COALESCE((
                  SELECT jsonb_agg(jsonb_build_object(
                           'place', ${partPlaceSql('o', 'e.id')}, 'item', ${wikidataItemSql('o')},

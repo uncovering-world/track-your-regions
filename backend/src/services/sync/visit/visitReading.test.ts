@@ -12,7 +12,7 @@ const answering = (body: unknown) => vi.fn(async () => new Response(JSON.stringi
 })) as unknown as typeof fetch;
 
 describe("Jev's reading of what a visitor finds (#1768)", () => {
-  it('asks over the seven readings, with the lead and the tag where there are any, and never sends the question key', () => {
+  it('asks over the eight readings, with the lead and the tag where there are any, and never sends the question key', () => {
     const question = visitQuestion(LUPANAR, 'The Lupanar is a ruined building in Pompeii.');
 
     expect(Object.keys(question.criteria)).toEqual([...VISIT_READINGS]);
@@ -30,6 +30,19 @@ describe("Jev's reading of what a visitor finds (#1768)", () => {
     expect(criteria.visit).toMatch(/bridge or tunnel a traveller crosses or\s+rides through/);
     expect(criteria.nothing).toMatch(/a tunnel no traveller rides or walks through/);
     expect(criteria.nothing).not.toMatch(/seen only from inside/);
+  });
+
+  it('tells a group of separate places from what is not a place at all (#3308)', () => {
+    const { criteria } = visitQuestion(LUPANAR, null);
+
+    // Not a place: a culture, a kingdom, a period, an institution, a city's ancient name; never a group.
+    for (const what of ['a culture', 'a kingdom', 'a period', 'an institution', "a city's ancient name"]) {
+      expect(criteria['not-a-place']).toContain(what);
+    }
+    expect(criteria['not-a-place']).not.toMatch(/group|sites/);
+    // A group is its own reading, kept apart from one site whose buildings stand together.
+    expect(criteria.group).toMatch(/^A group of separate places under one name/);
+    expect(criteria.group).toMatch(/visited as a whole is not a group but a visit/);
   });
 
   it('tells a place that stood and was taken down from one that was never a sight (#3085)', () => {

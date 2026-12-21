@@ -4,7 +4,7 @@
  * part of a larger place, an object kept elsewhere or a culture from a place
  * one goes to. ADR-0087 keeps it a suggestion a curator applies.
  *
- * One `choice` over seven readings, asked with the place's name, countries and
+ * One `choice` over eight readings, asked with the place's name, countries and
  * kinds, the map's tag and the lead of its English Wikipedia article. The
  * lead is what Jev reads a place by: over the 150 places judged by a person
  * for #1718 and dry run 178 (2026-10-21, #1768), Jev asked as this module
@@ -33,6 +33,22 @@
  * nothing question, the question reads 55 of them as a visit, the Lötschberg
  * Base Tunnel among them, and keeps the Päijänne Water Tunnel and the
  * unfinished Semmering Base Tunnel as nothing to see.
+ *
+ * A group of separate places known under one name is read apart from what is
+ * not a place at all (#3308): a group is kept as a whole above its parts
+ * (#1723, ADR-0218), and is asked whether it is one (`readAsGroupSql`), never
+ * offered a refusal; a culture, a kingdom, a period, an institution or a
+ * city's ancient name is not a place. Re-asked twice on 2026-12-21 with the
+ * stored places and leads of the 51 open questions read not a place, the
+ * eight-way question reads none of the 17 groups among them as not a place:
+ * 14 and 13 are a group at `VISIT_QUESTION_SURE`, the Catacombs of Rome and
+ * Seven Sisters among them, and the rest raise nothing. Of the 34 others, 16
+ * and 13 keep the refusal (Badari culture, Alodia, Königsberg), 13 and 15
+ * fall under the bar (Thebes, Chalcedon), and 5 and 6 read as a group, four
+ * of them groups by their article (Pedra Furada, "a collection of over 800
+ * archaeological sites"; Rathcroghan; the Bujang Valley), one a type of tower
+ * and, in the second run, one an aqueduct. None of 32 places read as a visit, 12 of them monasteries and
+ * temple complexes, moved.
  */
 
 import { createHash } from 'node:crypto';
@@ -45,7 +61,7 @@ import { userAgent } from '../../../config/userAgent.js';
 import type { JevChoiceQuestion } from '../../jev/jevClient.js';
 
 /** What Jev can read a place as, in the options it is given. */
-export const VISIT_READINGS = ['visit', 'part', 'object', 'gone', 'nothing', 'not-a-place', 'other-kind'] as const;
+export const VISIT_READINGS = ['visit', 'part', 'object', 'gone', 'nothing', 'not-a-place', 'group', 'other-kind'] as const;
 export type VisitReading = (typeof VISIT_READINGS)[number];
 
 /** Each reading, in the words Jev reads. */
@@ -65,8 +81,11 @@ const CRITERIA: Record<VisitReading, string> = {
     + 'foundations nobody would go to see. Also a tunnel no traveller rides or walks through: one for water, service '
     + 'or spying, or one never finished. Not a thing that stood in view and was later taken away or destroyed: that '
     + 'is gone.',
-  'not-a-place': "Not one place: a culture, a kingdom, a period, an institution, a city's ancient name under a living "
-    + 'city, or a group of many sites.',
+  'not-a-place': "Not one place: a culture, a kingdom, a period, an institution, or a city's ancient name under a living "
+    + 'city.',
+  group: 'A group of separate places under one name, each visited on its own, such as catacombs, temples, churches, '
+    + 'caves or stones across a region. Also a series of buildings, towers, shrines or statues standing in several places. '
+    + 'One site whose buildings or ruins stand together and are visited as a whole is not a group but a visit.',
   'other-kind': 'A place a visitor does go to, but not for what the kinds listed offer: a temple still in worship '
     + 'listed as ruins, a castle, an observatory, a memorial or a monument in a street listed as an ancient site.',
 };
@@ -99,7 +118,7 @@ export interface VisitAsked {
   question: string;
 }
 
-/** The question for one place: the place as data, its lead where one was read, and the seven readings. */
+/** The question for one place: the place as data, its lead where one was read, and the readings it chooses from. */
 export function visitQuestion(place: VisitAsked, lead: string | null): JevChoiceQuestion {
   return {
     state: {

@@ -7875,6 +7875,11 @@ export interface SeriesQuestion {
   ownSpreadM: number | null;
   /** The group class its item states directly: a sculpture series, a group of buildings. */
   groupClass: SeriesQuestionGroupClass;
+  /**
+     * Jev's confidence that the place is a group of separate places, where the check asks it by that reading alone (#3308): no signal of Wikidata asks it. Null where Wikidata asks it, or the reading no longer stands.
+     * @nullable
+     */
+  readAsGroup: number | null;
   /** The catalogue places among those parts, nearest first: what a group of places is offered as its parts. */
   members: SeriesQuestionMembersItem[];
 }
@@ -12232,7 +12237,7 @@ export interface MergeProposalSuggestions {
 }
 
 /**
- * `visit`: something to see or enter; `part`: a part of a larger place; `object`: a thing kept elsewhere; `nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom or a group of sites; `other-kind`: visited for something the place's kinds do not offer.
+ * `visit`: something to see or enter; `part`: a part of a larger place; `object`: a thing kept elsewhere; `gone`: it stood and was taken down; `nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom, a period, an institution or a city's ancient name; `group`: a group of separate places known under one name; `other-kind`: visited for something the place's kinds do not offer.
  */
 export type VisitSuggestionSuggestionReading = typeof VisitSuggestionSuggestionReading[keyof typeof VisitSuggestionSuggestionReading];
 
@@ -12244,6 +12249,7 @@ export const VisitSuggestionSuggestionReading = {
   gone: 'gone',
   nothing: 'nothing',
   'not-a-place': 'not-a-place',
+  group: 'group',
   'other-kind': 'other-kind',
 } as const;
 
@@ -12251,7 +12257,7 @@ export const VisitSuggestionSuggestionReading = {
  * None where the place is not arriving, or Jev could not read it.
  */
 export type VisitSuggestionSuggestion = {
-  /** `visit`: something to see or enter; `part`: a part of a larger place; `object`: a thing kept elsewhere; `nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom or a group of sites; `other-kind`: visited for something the place's kinds do not offer. */
+  /** `visit`: something to see or enter; `part`: a part of a larger place; `object`: a thing kept elsewhere; `gone`: it stood and was taken down; `nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom, a period, an institution or a city's ancient name; `group`: a group of separate places known under one name; `other-kind`: visited for something the place's kinds do not offer. */
   reading: VisitSuggestionSuggestionReading;
   /** Its confidence, 0 to 1. */
   confidence: number;
