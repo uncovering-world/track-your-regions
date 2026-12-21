@@ -6,6 +6,7 @@ statements:
   alias: [Chisoku no tsukubai, Ware tada taru wo shiru basin, 知足の蹲踞, 吾唯足知]
   held_at: {value: ryoan-ji, source: https://ja.wikipedia.org/wiki/龍安寺, note: "on the visitors' route, north of the abbot's hall"}
   copy_of: {value: ryoan-ji-tsukubai-original, source: https://ja.wikipedia.org/wiki/龍安寺, note: "the page: 見学コースで方丈北側にある蹲踞は精密な複製である, a precise replica"}
+  picture: "Ryōan-ji , 龍安寺 知足の蹲踞（つくばい） - panoramio.jpg"
   work_type: water basin
 kinds:
   notable-works: {}
