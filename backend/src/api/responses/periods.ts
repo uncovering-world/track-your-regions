@@ -92,6 +92,20 @@ export const PlaceCondition = z.strictObject({
 }).describe('When a place stood in ruins, or was not in worship, for the curate dialog: the Church of Our Lady in Dresden in ruins 1945 until 2005, the Old Synagogue in Kraków not in worship since 1958.');
 export type PlaceCondition = z.infer<typeof PlaceCondition>;
 
+export const PlaceUse = z.strictObject({
+  use: z.string().describe('Its identity (`keyOfUse`), which a curator dates, renames or takes it off by.'),
+  what: z.string().nullable().describe('What the place was used as, a type of a kind (`mosque`); null on an end of use no source names.'),
+  period: Period,
+});
+
+export const PlaceUses = z.strictObject({
+  uses: z.array(PlaceUse).describe('In time order: the one whose start is not known first.'),
+  source: z.string().nullable().describe('Whose word the list is: Curators, or the source a run read it from; null where none is held.'),
+  choices: z.array(z.strictObject({ value: z.string(), label: z.string() }))
+    .describe("What a use may be named: the types of the kinds the place is in, World Heritage's criteria left out."),
+}).describe('What a place was used as, for the curate dialog (#3133): the Mosque-Cathedral of Córdoba a mosque until 1236 and a cathedral since.');
+export type PlaceUses = z.infer<typeof PlaceUses>;
+
 /** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */
 const ReadFrom = z.strictObject({
   osmRef: z.string().describe('The OpenStreetMap object, `way/313659704`.'),
