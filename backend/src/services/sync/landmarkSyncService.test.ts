@@ -124,6 +124,8 @@ vi.mock('./handOvers.js', () => ({
   readHandOvers: vi.fn().mockResolvedValue(new Map()),
 }));
 vi.mock('./admission.js', () => ({ admittedExternalIds: vi.fn() }));
+// The article a place with no English one stores is `articleChoice.test.ts`'s; here, that the writer stores it.
+vi.mock('./articleChoice.js', () => ({ withPlaceArticles: vi.fn(async () => undefined) }));
 vi.mock('./shownElsewhere.js', () => ({ placesOtherSourcesOffer: vi.fn().mockResolvedValue(new Set(['Q19675'])) }));
 // The pass's shared steps are made in every test, with no key to keep them under (#2424).
 vi.mock('./places/keptGather.js', async (importOriginal) => ({
@@ -168,6 +170,7 @@ import { WORSHIP_KIND } from './worship/places.js';
 import { ARCHAEOLOGY_SITE_KIND } from './archaeology/sites.js';
 import { gatherPlaces } from './places/gather.js';
 import { admittedExternalIds } from './admission.js';
+import { withPlaceArticles } from './articleChoice.js';
 import { placesOtherSourcesOffer } from './shownElsewhere.js';
 import { syncPlacePass } from './places/placePass.js';
 import { publicArtSurroundings } from './landmarkSyncService.js';
@@ -454,6 +457,23 @@ describe('public art in the place pass', () => {
     // A place the monuments categories named keeps them with its membership, for a run that cannot read them (#2171).
     await config.processItem(landmark({ qid: 'Q83497', wikipediaCategories: ['Monuments and memorials in South Dakota'] }), progress(), context);
     expect(mockedUpsert.mock.calls[1][0].ruleReads).toMatchObject({ wikipediaCategories: ['Monuments and memorials in South Dakota'] });
+  });
+
+  it('stores the article in another language the run chose for a place with no English one, once its lead was read (#1964)', async () => {
+    // The Korkyt Ata Memorial (Q12575884) has no English article; its Kazakh one is read most.
+    const kazakh = 'https://kk.wikipedia.org/wiki/%D2%9A%D0%BE%D1%80%D2%9B%D1%8B%D1%82_%D0%90%D1%82%D0%B0_%D0%B5%D1%81%D0%BA%D0%B5%D1%80%D1%82%D0%BA%D1%96%D1%88%D1%96';
+    mockedCollect.mockReturnValue({ items: [landmark({ qid: 'Q12575884', label: 'Korkyt Ata Memorial' })], fetched: 1, filtered: [] });
+    vi.mocked(withPlaceArticles).mockImplementationOnce(async (_run, places) => {
+      for (const place of places) place.articleUrl = kazakh;
+    });
+    const config = await configOf();
+    const fetched = await config.fetchItems(progress(), []);
+    expect(withPlaceArticles).toHaveBeenCalledWith(expect.anything(), fetched.items, expect.any(Function));
+    // After the lead, which reads the English article alone (`enwikiTitleOf`).
+    expect(vi.mocked(withPlaceArticles).mock.invocationCallOrder[0]).toBeGreaterThan(readCommemorates.mock.invocationCallOrder[0]);
+    const context: SyncRunContext = { dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
+    await config.processItem(fetched.items[0], progress(), context);
+    expect(mockedUpsert.mock.calls[0][0].metadata).toMatchObject({ wikidataQid: 'Q12575884', wikipediaUrl: kazakh });
   });
 
   it('reads whom each admitted place commemorates through the gather\'s door, and sends it as the place\'s line (#2144)', async () => {

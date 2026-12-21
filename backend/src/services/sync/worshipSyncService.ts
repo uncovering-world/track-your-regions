@@ -21,6 +21,7 @@ import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig 
 import type { SyncProgress, ContentsDelta, SyncRunOptions } from './types.js';
 import { withCache, type CacheDescriptor } from './wikidataCache.js';
 import { admittedExternalIds } from './admission.js';
+import { withPlaceArticles } from './articleChoice.js';
 import { contentsLine, readSourceLine, type LinePair } from './sourceLine.js';
 import { collectPlacesOfWorship, type CollectedPlaceOfWorship } from './worship/pipeline.js';
 // The museum run's reader, taking the source as an argument since the day the
@@ -290,6 +291,9 @@ async function fetchWorshipItems(
   const heldStatements = statementsThrough(sparql, shareOf(gathered, WORSHIP_KIND).facts, readsSubset(sparql) ? undefined : () => delay(SPARQL_DELAY_MS));
   await refuseHeldInMuseums(items, filtered, heldStatements, await readAdmittedMuseums(),
     { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
+  // The article a place with no English one stores (#1964), once the collection
+  // has read the English article it finds a place's holdings by (ADR-0166).
+  await withPlaceArticles(run, items, (place) => place.qid);
 
   // Whether the run saw enough of what the catalogue holds to be believed about
   // what left it (ADR-0044) — measured here, before a single place is written,

@@ -80,6 +80,7 @@ import {
   type WorksCollectorOptions,
 } from '../museum/worksCollector.js';
 import { withArticles } from '../museum/workArticles.js';
+import { withPlaceArticles } from '../articleChoice.js';
 import type { SharedWorks } from '../museum/worksGather.js';
 import { holdingWhy, keptElsewhere, refusedHoldingWhy, type HandOver } from '../museum/venueSide.js';
 import { fetchWorksByIds } from '../museum/venueSideQueries.js';
@@ -623,6 +624,9 @@ export async function collectArchaeology(
       refused: side.refused.length,
     },
   });
+  // The article a museum or a site with no English one stores (#1964), once the
+  // doors have read the English articles they find categories and holdings by.
+  await withPlaceArticles(run, union.items, (item) => item.qid);
   return {
     items: union.items,
     // Distinct: a row two doors named is one entity fetched, not two. The
