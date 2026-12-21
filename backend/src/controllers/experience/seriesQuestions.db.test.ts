@@ -2,6 +2,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 import { SeriesQuestion } from '../../api/responses/seriesQuestion.js';
 import { pool } from '../../db/index.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
+import { askedSql } from '../../services/sync/visit/visitSuggestions.js';
 import { addPart, takeOutPart } from './partRecordController.js';
 import { listPlaceParts } from './partRecordRead.js';
 import { getSeriesCandidates } from './seriesAdditions.js';
@@ -197,6 +198,21 @@ async function answerRow(id: number): Promise<number> {
 const takeBack = async (id: number, answerLogId?: number) =>
   takeBackSeriesAnswer({ params: { id }, body: { answerLogId: answerLogId ?? await answerRow(id) }, caller: admin() });
 
+/**
+ * Jev's reading of what a visitor finds at the place, recorded for the place
+ * as it stands, as a run's read records it; `question` overrides the question
+ * it answered.
+ */
+async function readAs(id: number, reading: string, confidence: number, question?: string): Promise<void> {
+  await pool.query(
+    `INSERT INTO experience_visit_suggestions (experience_id, asked, reading, confidence, probabilities, model)
+     SELECT e.id, CASE WHEN $4::text IS NULL THEN ${askedSql('e')} ELSE jsonb_set(${askedSql('e')}, '{question}', to_jsonb($4::text)) END,
+            $2, $3, '{}', 'fixture'
+       FROM experiences e WHERE e.id = $1`,
+    [id, reading, confidence, question ?? null],
+  );
+}
+
 /** The questions among the fixture's places, as the check wrote them. */
 async function questions(): Promise<Array<{ experience_id: number; found_by: string; offered_ids: number[]; answer: string | null }>> {
   return (await pool.query(
@@ -268,6 +284,39 @@ describe('the series check (#2126)', () => {
     await ask();
     const asked = (await questions()).map(q => q.experience_id);
     for (const id of [KHAJURAHO, KHAJURAHO_SITE, MAMAN, OSTIA, ...MEMBERS]) expect(asked).not.toContain(id);
+  });
+
+  it('asks a place Jev reads as a group by that reading, where Wikidata gives no signal (#3308)', async () => {
+    // Ostia's parts lie close: no signal of Wikidata's asks it. Jev reads it as a group, surely, as it stands.
+    await readAs(OSTIA, 'group', 0.93);
+    // Maman is a whole already: no reading asks it.
+    await readAs(MAMAN, 'group', 0.99);
+
+    await ask();
+
+    expect((await questions()).filter(q => q.found_by === 'read_as_group'))
+      .toEqual([{ experience_id: OSTIA, found_by: 'read_as_group', offered_ids: [OSTIA_THEATRE, OSTIA_FORUM].sort(), answer: null }]);
+    expect(await card(OSTIA)).toMatchObject({ readAsGroup: 0.93 });
+    // A question Wikidata asks shows no such reading.
+    expect(await card(CATACOMBS)).toMatchObject({ readAsGroup: null });
+  });
+
+  it('asks no place by a group reading under the bar, of another question, or older than its newest reading (#3308)', async () => {
+    await readAs(OSTIA, 'group', 0.65);
+    await ask();
+    expect((await questions()).map(q => q.experience_id)).not.toContain(OSTIA);
+
+    await readAs(OSTIA, 'group', 0.95, 'an-older-question');
+    await ask();
+    expect((await questions()).map(q => q.experience_id)).not.toContain(OSTIA);
+
+    // Asked by a sure reading, and taken back once the newest reading of the place says otherwise.
+    await readAs(OSTIA, 'group', 0.95);
+    await ask();
+    expect((await questions()).map(q => q.experience_id)).toContain(OSTIA);
+    await readAs(OSTIA, 'visit', 0.9);
+    expect(await ask()).toMatchObject({ withdrawn: 1 });
+    expect((await questions()).map(q => q.experience_id)).not.toContain(OSTIA);
   });
 
   it('measures parts on the ground, across the antimeridian and near the pole, and reads no coordinate off the Earth', async () => {

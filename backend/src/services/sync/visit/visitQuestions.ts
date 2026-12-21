@@ -15,6 +15,14 @@
  * membership that no longer stands in its kind is not read at all: its end is
  * already the answer, and it stays under "No longer there".
  *
+ * A group of separate places known under one name is not offered a refusal
+ * (#3308, #1723): it is kept as a whole above its parts (ADR-0218). Jev's
+ * *group* raises no question here; the series check asks a place it reads so
+ * whether it is one place or a group of places (`readAsGroupSql`,
+ * `seriesCandidates.ts`), the card a curator confirms a group and adds its
+ * members on (#3157). A place already kept as a whole, holding a part or
+ * confirmed a group by a curator, is not read at all (`keptAsAWholeSql`).
+ *
  * Neither signal alone is enough. Over the 2,269 items the four kinds offered
  * outside World Heritage on 2026-10-21, 299 had fewer than two witnesses, and
  * about two thirds of those are places a visitor goes to whose traces the
@@ -55,8 +63,10 @@ import {
 import { commonsPhotoDoor, photographed, type PhotoPlace, type PhotoSend } from './commonsPhotos.js';
 import { readVisit, type Reading } from './readVisit.js';
 import { fetchVisitFacts } from './visitFacts.js';
-import { articleLeads, type VisitAsked, type VisitReading } from './visitReading.js';
-import { ASKS_THE_END, answeredStandsSql, askedSql, newestReadingSql, onWorldHeritageListSql } from './visitSuggestions.js';
+import { VISIT_QUESTION_KEY, articleLeads, type VisitAsked, type VisitReading } from './visitReading.js';
+import {
+  ASKS_THE_END, answeredStandsSql, askedSql, keptAsAWholeSql, newestReadingSql, onWorldHeritageListSql,
+} from './visitSuggestions.js';
 import { WITNESSES_NEEDED, mapWitness, witnessesOf, type Witness } from './witnesses.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 
@@ -67,9 +77,29 @@ export const VISIT_QUESTION_SURE = 0.7;
 
 /**
  * The readings that say a visitor finds nothing to visit there and never did,
- * or finds the object kept elsewhere: what a refusal is suggested for.
+ * finds the object kept elsewhere, or finds no place at all: what a refusal is
+ * suggested for. A group is none of them (`readAsGroupSql`).
  */
 export const NOT_A_VISIT: ReadonlySet<VisitReading> = new Set<VisitReading>(['nothing', 'not-a-place', 'object']);
+
+/** The reading that says the place is a group of separate places: asked as one, never refused (#3308). */
+export const READ_AS_GROUP: VisitReading = 'group';
+
+/**
+ * The place `e`'s newest reading, of this question and the place as it
+ * stands (`newestReadingSql`), is a group at `VISIT_QUESTION_SURE` or more:
+ * what the series check asks a place by when Wikidata gives it no signal of
+ * its own (#3308). Only a place with such a reading of this question is read
+ * as it stands, so the check does not build the asked place of every place.
+ */
+export function readAsGroupSql(e = 'e'): string {
+  return `CASE WHEN EXISTS (SELECT 1 FROM experience_visit_suggestions rg
+                            WHERE rg.experience_id = ${e}.id AND rg.reading = '${READ_AS_GROUP}'
+                              AND rg.asked->>'question' = '${VISIT_QUESTION_KEY}')
+               THEN coalesce((SELECT n->>'reading' = '${READ_AS_GROUP}' AND (n->>'confidence')::numeric >= ${VISIT_QUESTION_SURE}
+                                FROM (SELECT ${newestReadingSql(e)} AS n) newest), false)
+               ELSE false END`;
+}
 
 /** The sources whose runs ask: every kind but World Heritage. */
 export const ASKING_SOURCES: ReadonlySet<number> = new Set([2, 3, 4, 5, 6, 7, 8, 9, 13]);
@@ -108,7 +138,7 @@ export interface VisitQuestionDoors {
 /**
  * The source's offered memberships standing today that no question was ever
  * raised on, with a Wikidata item, of a place no curator said still stands
- * (`answeredStandsSql`).
+ * (`answeredStandsSql`) and not kept as a whole (`keptAsAWholeSql`).
  */
 export async function offeredPlaces(sourceId: number): Promise<OfferedPlace[]> {
   const result = await pool.query<{
@@ -125,6 +155,7 @@ export async function offeredPlaces(sourceId: number): Promise<OfferedPlace[]> {
         AND e.missing_since IS NULL AND m.external_id ~ '^Q[0-9]+$'
         AND NOT EXISTS (SELECT 1 FROM experience_visit_questions q WHERE q.membership_id = m.id)
         AND NOT ${answeredStandsSql('e')}
+        AND NOT ${keptAsAWholeSql('e')}
         -- A place on the World Heritage list is not asked about, whichever kind
         -- the run fills: the inscription answers the question (#1926).
         AND NOT ${onWorldHeritageListSql('e')}

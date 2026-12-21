@@ -27,6 +27,9 @@ export const SeriesQuestion = z.strictObject({
   ownSpreadM: metres.describe('How far apart its own coordinates lie at their best rank, none ended, where it states two or more and none names the part it applies to.'),
   groupClass: z.strictObject({ item, label: z.string().nullable() }).nullable()
     .describe('The group class its item states directly: a sculpture series, a group of buildings.'),
+  readAsGroup: z.number().nullable().describe(
+    "Jev's confidence that the place is a group of separate places, where the check asks it by that reading alone "
+    + '(#3308): no signal of Wikidata asks it. Null where Wikidata asks it, or the reading no longer stands.'),
   members: z.array(z.strictObject({
     place: PartPlace,
     item: item.nullable().describe('The Wikidata item this place is known by.'),

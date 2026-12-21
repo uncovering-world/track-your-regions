@@ -755,7 +755,8 @@ export const VisitSuggestion = z.strictObject({
   suggestion: z.strictObject({
     reading: z.enum(CHECK_VALUES.experience_visit_suggestions.reading)
       .describe('`visit`: something to see or enter; `part`: a part of a larger place; `object`: a thing kept elsewhere; '
-        + '`nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom or a group of sites; '
+        + '`gone`: it stood and was taken down; `nothing`: little or nothing visible; `not-a-place`: a culture, a kingdom, '
+        + 'a period, an institution or a city\'s ancient name; `group`: a group of separate places known under one name; '
         + '`other-kind`: visited for something the place\'s kinds do not offer.'),
     confidence: z.number().describe('Its confidence, 0 to 1.'),
   }).nullable().describe('None where the place is not arriving, or Jev could not read it.'),

@@ -18,6 +18,8 @@ import { askVisitQuestions, type VisitQuestionDoors } from './visitQuestions.js'
 import { askedSql } from './visitSuggestions.js';
 
 const EBORACUM = 9770;
+/** A place made a part of the fixture, as Seven Sisters holds its buildings. */
+const A_PART = 9773;
 let logId = 0;
 
 const doors = (): VisitQuestionDoors => ({
@@ -29,7 +31,7 @@ const doors = (): VisitQuestionDoors => ({
 });
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1', [EBORACUM]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[A_PART, EBORACUM]]);
   if (logId) await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [logId]);
 }
 
@@ -195,6 +197,33 @@ describe('a run asks a curator about an offered place with nothing to see (#1770
     await askVisitQuestions(6, progressOf(), { doors: reread });
     expect(reread.read).toHaveBeenCalledTimes(1);
     expect((await questions()).map((q) => q.answer)).toEqual(expect.arrayContaining(['stands', null]));
+  });
+
+  it('raises no question on a place Jev reads as a group, and the series check asks it as one (#3308)', async () => {
+    const group = doors();
+    group.read = vi.fn(async () => ({ reading: 'group' as const, confidence: 0.99 }));
+    const progress = progressOf();
+    await askVisitQuestions(5, progress, { doors: group });
+
+    expect(group.read).toHaveBeenCalledTimes(1);
+    expect(await questions()).toEqual([]);
+    expect(progress.visitQuestions).toMatchObject({ read: 1, short: 1, asked: 0 });
+  });
+
+  it('reads no place that holds a part: what a visitor finds is asked of its parts (#3308)', async () => {
+    await pool.query(
+      "INSERT INTO experiences (id, name, location) VALUES ($1, 'A part of it (fixture)', ST_SetSRID(ST_MakePoint(-1.08, 53.96), 4326))",
+      [A_PART],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curated_fields, curation_state, published_at)
+       VALUES ($1, $2, 11, 'curator-9770-9773', 'admitted', ARRAY['admission']::varchar[], 'verified', NOW())`,
+      [A_PART, EBORACUM],
+    );
+    const whole = doors();
+    await askVisitQuestions(5, progressOf(), { doors: whole });
+    expect(whole.read).not.toHaveBeenCalled();
+    expect(await questions()).toEqual([]);
   });
 
   it('asks nothing of a place another kind offers that is also on the World Heritage list (#1926)', async () => {

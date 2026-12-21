@@ -8,7 +8,7 @@
  * It reads the local Wikidata subset (ADR-0105) for the places with no part,
  * not folded, whose shape no curator pinned, holding no class item, and whose
  * item no whole holds (a shared item is a question of its own, ADR-0218
- * decision 14). Three signals, each calibrated on the development catalogue,
+ * decision 14). Four signals, each calibrated on the development catalogue,
  * the first that holds naming the question:
  *
  * - **far parts:** two or more of the item's parts (P527 out, P361 in) with
@@ -21,7 +21,14 @@
  *   Memorial, a sculpture series of three memorials;
  * - **part claims:** a catalogue place among its parts over 1 km from its
  *   pin: Angkor, the Theban Necropolis. Catalogue places nearer are a site's
- *   own buildings, however many: Pompeii's five, the Acropolis's eight.
+ *   own buildings, however many: Pompeii's five, the Acropolis's eight;
+ * - **read as a group:** Jev reads the place, as it stands, as a group of
+ *   separate places known under one name, at the bar a visit question is
+ *   raised at (`readAsGroupSql`, #3308): Senegambian stone circles, whose
+ *   item names no part with a coordinate. Such a place is never offered a
+ *   refusal for being a group: this question is what it is asked instead. The
+ *   check reads the place kinds alone (`PLACE_KIND_SOURCES`), so a place only
+ *   Art Museums offers, read as a group, is asked nothing.
  *
  * The item's own coordinates ask nothing (#3165): several far apart are what
  * the run chooses the place's coordinate among (ADR-0204), and what nothing
@@ -51,6 +58,7 @@ import { PLACE_KIND_SOURCES } from './passes.js';
 import { statementKeySql } from './statementPairs.js';
 import { BEST, STANDING } from './subset/entities.js';
 import { onEarthSql } from './subset/kit.js';
+import { readAsGroupSql } from './visit/visitQuestions.js';
 
 /** Parts spread over this many metres make a group: Ostia's and Pompeii's spread under it. */
 export const FAR_PARTS_M = 3000;
@@ -176,7 +184,8 @@ function seriesSignalsCte(ids: string): string {
            CASE WHEN op.n >= 2 THEN op.spread_m END AS own_spread_m, coalesce(op.for_a_part, false) AS own_for_a_part,
            gc.item AS group_class, ${labelSql('gc.item')} AS group_class_label,
            coalesce(cl.far, 0)::int AS far_claims,
-           ARRAY(SELECT mb.member FROM series_members mb WHERE mb.id = p.id ORDER BY mb.member) AS offered_ids
+           ARRAY(SELECT mb.member FROM series_members mb WHERE mb.id = p.id ORDER BY mb.member) AS offered_ids,
+           (SELECT ${readAsGroupSql('ge')} FROM experiences ge WHERE ge.id = p.id) AS read_as_group
       FROM series_places p
       LEFT JOIN series_part_points pp ON pp.id = p.id
       LEFT JOIN series_own_points op ON op.id = p.id
@@ -200,6 +209,7 @@ export interface SeriesSignals {
   group_class_label: string | null;
   far_claims: number;
   offered_ids: number[];
+  read_as_group: boolean;
 }
 
 /** The first signal that asks the place, in the table's order, or null where none does. */
@@ -207,6 +217,7 @@ function foundByOf(row: SeriesSignals): SeriesQuestion['foundBy'] | null {
   if (row.parts_spread_m !== null && Number(row.parts_spread_m) > FAR_PARTS_M) return 'far_parts';
   if (row.group_class !== null) return 'ensemble_class';
   if (row.far_claims >= 1) return 'part_claims';
+  if (row.read_as_group) return 'read_as_group';
   return null;
 }
 

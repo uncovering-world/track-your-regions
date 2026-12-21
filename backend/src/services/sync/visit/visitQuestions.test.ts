@@ -4,7 +4,8 @@ import type { SparqlBinding } from '../wikidataUtils.js';
 import { OSM_BATCH, type OsmDoor } from '../osm/readOsmObjects.js';
 import type { SyncProgress } from '../types.js';
 import {
-  mapOfWhatAnswered, visitQuestionsOf, visitReadsLayer, VISIT_QUESTION_SURE, type OfferedPlace, type VisitQuestionDoors,
+  mapOfWhatAnswered, NOT_A_VISIT, READ_AS_GROUP, visitQuestionsOf, visitReadsLayer, VISIT_QUESTION_SURE, type OfferedPlace,
+  type VisitQuestionDoors,
 } from './visitQuestions.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 
@@ -30,7 +31,7 @@ const SAQQARA = place('Q35102', 'Saqqara');
 
 const entity = (qid: string) => ({ value: `http://www.wikidata.org/entity/${qid}` });
 
-function doors(readings: Record<string, { reading: 'visit' | 'gone' | 'nothing' | 'not-a-place' | 'object'; confidence: number }>) {
+function doors(readings: Record<string, { reading: 'visit' | 'gone' | 'nothing' | 'not-a-place' | 'object' | 'group'; confidence: number }>) {
   const facts: SparqlBinding[] = [
     { e: entity('Q2540426'), formal: { value: 'Q1' } },
     { e: entity('Q1093044'), category: { value: 'Cloud Gate' } },
@@ -62,6 +63,21 @@ describe('the places a run asks a curator about (#1770)', () => {
     ]);
     // Two witnesses vouch for the Roman Baths: Jev is not asked.
     expect(open.read.mock.calls.map(([asked]) => asked.qid)).not.toContain('Q2540426');
+  });
+
+  it('offers no refusal to a place Jev reads as a group, however sure, where one not a place is asked (#3308)', async () => {
+    const catacombs = place('Q741051', 'Catacombs of Rome');
+    const open = doors({
+      Q741051: { reading: 'group', confidence: 1 },
+      Q958954: { reading: 'not-a-place', confidence: 0.9 },
+    });
+
+    const { short, questions } = await visitQuestionsOf([catacombs, EBORACUM], open);
+
+    expect(short).toBe(2);
+    expect(questions.map((q) => [q.place.name, q.reading.reading])).toEqual([['Eboracum', 'not-a-place']]);
+    expect(NOT_A_VISIT.has(READ_AS_GROUP)).toBe(false);
+    expect(NOT_A_VISIT.has('not-a-place')).toBe(true);
   });
 
   it('reads the map only for the places still short, and the photographs only where they decide', async () => {

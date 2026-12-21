@@ -2710,7 +2710,7 @@ export const CHECK_VALUES = {
   },
   experience_series_proposals: {
     answer: ["series", "not_series", "same_place"],
-    found_by: ["far_parts", "second_point", "ensemble_class", "part_claims"],
+    found_by: ["far_parts", "second_point", "ensemble_class", "part_claims", "read_as_group"],
   },
   experience_shape_regions: {
     basis: ["point", "area", "line", "nearest", "record", "named"],
@@ -2777,7 +2777,7 @@ export const CHECK_VALUES = {
     witnesses: ["guide", "photos", "formal", "map"],
   },
   experience_visit_suggestions: {
-    reading: ["visit", "part", "object", "gone", "nothing", "not-a-place", "other-kind"],
+    reading: ["visit", "part", "object", "gone", "nothing", "not-a-place", "group", "other-kind"],
   },
   experiences: {
     curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers", "founded", "ruined", "secular"],
