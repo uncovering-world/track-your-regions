@@ -127,7 +127,8 @@ notes: |
 
   A work is filed under its kinds and holds no membership statement.
 - **`sources`** are the pages the file was written from. A statement can name its own `source`.
-  `judgement` stands for the annotator's word, and its `note` says why.
+  `judgement` stands for the annotator's word, and its `note` says why. The place's `website` is among the
+  `sources` only if it was read.
 - **`unmodelled`** lists the facts about this subject that the model could not hold, each with what it
   lacks. The same fact goes into `gaps.yaml`, word for word, and the check refuses a file whose fact is missing there.
 
@@ -453,13 +454,22 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   Francesi. A work of the venue's second rank is not iconic, however fine: Bernini's tomb of Alexander VII
   in the same basilica, Caravaggio's Fortune Teller in the Capitoline picture gallery. Being in the gold is
   no reason by itself, and the count of Wikipedia languages is the catalogue's measure, never the gold's.
+- **A work deposited with a museum is `held_at` the museum.** Japan's temples deposit their treasures
+  (寄託) with the national museums and keep owning them: Kennin-ji's Wind God and Thunder God screens are
+  held at the Kyoto National Museum. The owner is a gap of the class `owner`. A deposited work the museum
+  shows only in its special exhibitions is not iconic.
+- **A copy the survey names is the copy's file**, with `copy_of` the original, which has a file of its own:
+  Ryōan-ji's tsukubai on the visitors' route is a replica of the basin in the closed tea garden. Where the
+  survey names the original, a copy shown in its place gets no file, and the original's notes say where it
+  stands: Kennin-ji's reproduction of the Wind God and Thunder God screens.
 - **A place's shape is the one the model gives it** (ADR-0218 decision 1, ADR-0232, ADR-0239, ADR-0255):
   - **A building a traveller goes to is a `point`**: a church, a museum, a palace, a tomb, a theatre, a
     catacomb, the Pantheon. Its outline, where the gold names one, is a drawing on its pin.
   - **A building whose own outline covers 1 ha or more is an `area`** (ADR-0239 decision 1): the Colosseum
     (1.93 ha), St Peter's Basilica, the Vatican Museums, the Stadio Olimpico, the Louvre. The outline is the
     OpenStreetMap object the gold names, measured whole; a building OpenStreetMap maps only as a node, as the
-    Galleria Borghese, is a point.
+    Galleria Borghese, is a point. Where OpenStreetMap's object of the place is its walled ground, the ground
+    is what is measured: the Kyoto National Museum (5.2 ha) and Sanjūsangen-dō (2.5 ha) are areas.
   - **An `area` is also ground a traveller moves about in the open**: a square, a park, a hill, a district, a
     town, or an archaeological site of many structures such as the Roman Forum, Ostia Antica or the Baths of
     Caracalla.
@@ -483,13 +493,35 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   `refresh_lies_within()` leaves out. So the Colosseum stands within the historic centre through the park,
   the Arch of Titus within the park through the Roman Forum, and the Arch of Constantine within the World
   Heritage property 91 through the historic centre, its first component.
+- **An area is drawn as travellers know it**, where its official bounds leave out what stands inside it.
+  Nara Park's official 502 ha leave out every temple and shrine precinct in it. The park is written as
+  the 660 ha that travellers and the prefecture call Nara Park, with the official figures in its notes, so
+  Tōdai-ji, Kōfuku-ji and Kasuga Taisha stand within it.
 - **An imprecise date is written at its precision, never filled in.** "About 1345 BC" is `-1345~`, "the
   1960s" `196X`, and "in the 19th century" `18XX`. A day is written only when a source gives it.
+- **A day of a lunisolar calendar is written as its year.** Japan counted months by the moon until 1873, so
+  "the 13th day of the 2nd month of Kanbun 7" is `1667`, and the note keeps the Japanese date. A Gregorian
+  day is written only where the page gives its own conversion.
 - **A place built in phases states each phase as a construction period of its own.** The Quirinal Palace
   has eight, from Mascherino's wing of 1583–1585 to Fuga's end of the Manica Lunga in 1730–1732. A phase
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
   demolition. Building that went on for centuries is never a reason to leave `construction` out: it is
   strict, so an empty one would count a right catalogue value as an error.
+- **A temple's or a shrine's precinct takes the phases of its present main buildings**, one entry per dated
+  rebuilding, as the page's list of the precinct's buildings dates them. Tō-ji's Kondō of 1603 and its pagoda
+  of 1644 are two.
+  - The main buildings are the main hall, the principal gates, the pagodas and the bell tower, and every other
+    building or structure of the list that is a designated or registered cultural property: Daitoku-ji's bath
+    house of 1622, Nanzen-ji's aqueduct of 1888. Buildings of one year share one entry, whose note names each.
+  - Left out are an undesignated minor hall, a small subsidiary shrine that is no National Treasure or
+    Important Cultural Property, a building of a sub-temple, and a building with a file of its own. A building
+    dated only by a long period, such as the Kamakura, is named in the notes.
+  - A ritual rebuilding cycle is no phase, and a move within the precinct does not redate a building.
+  - Where a page prints an era year beside a Western year that does not match it, the era year is followed and
+    the note says so: Jōjakkō-ji's bell tower, of Kan'ei 18, is `1641`, though the page prints 1642.
+  - A hall moved in from a palace, a castle or another temple ends its phase in the year it was set up here
+    (Tō-ji's Nandaimon, built in 1601 for Sanjūsangen-dō and moved in 1895, is `until: "1895"`), and its own
+    making is a gap of the class `reused-part`.
 - **A place states the period it stood (`stood`).** A traveller's dated tick must fall inside it, and a
   place whose period has ended is listed under "no longer there" (ADR-0217).
   - It is the period of the place's ground, not of what the ground is used for. A building, a bridge, a
@@ -504,6 +536,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     square, not with the redesign. Only a destruction that a page dates, followed by a rebuilding, splits
     the period: St Paul Outside the Walls burnt on 15 July 1823 and was reconsecrated in 1854.
   - A thing brought from elsewhere starts when it was set up here: the Lateran obelisk in 1588.
+  - It starts at the present site. A temple founded elsewhere and moved, or lapsed and founded again on
+    the same ground, starts here; its earlier history is a gap of the class `founding`.
   - The date comes from a page, at its precision. Where no page dates the completion, the end of the
     earliest construction period the file states is used. If that period has no known end, the start is
     written at the precision the period's start allows. Where no page dates the start at all,
@@ -543,7 +577,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     church of San Lorenzo in Miranda built into it.
 - **An area of many structures has no construction of its own.** The Roman Forum, Ostia Antica or an
   archaeological park holds buildings of many periods, and each building carries its own construction in
-  its own file. The same holds for a museum spread over several buildings. The file's note says so, so a
+  its own file. The same holds for a museum spread over several buildings. Where the structures have no
+  files of their own, what stands is the area's construction: the Suzaku Gate and the First Great Hall
+  rebuilt on the Heijō Palace site are written in its file. The file's note says so, so a
   reader can tell a deliberate absence from a forgotten one. A catacomb is one structure: its digging is
   its construction.
 - **A phase known only by its bounds is written as those bounds, and recorded as a gap.** A pope's
@@ -565,6 +601,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **A recurrence is a season rule, not a gap.** `season_rule` is text, so it holds what months cannot: a
   day of the week, an hour of each day, a day fixed by a moveable feast. The Porta Portese market is held
   every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
+  A closure of a few days at the New Year is a season rule too, not a `season`: it is opening hours.
 - **What the model cannot hold** goes into the file's `unmodelled` and into `gaps.yaml`: the fact, the
   subject, and what is missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
   - Each gap names its `class` from `gap-classes.yaml`, whose definitions say what the model lacks in
