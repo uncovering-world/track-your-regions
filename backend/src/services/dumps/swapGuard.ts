@@ -15,7 +15,10 @@
  *   in the middle of a swap;
  * - **the steps after a run and the component search** hold it shared for as
  *   long as they read (`afterRun.ts`, `componentItemJob.ts`): they read the
- *   copies with no run's row alive.
+ *   copies with no run's row alive;
+ * - **a heavy job's start**, a dump build's or a geometry computation's, takes
+ *   it alone the way a swap does, and starts only where no run is alive
+ *   (`heavyJobs.ts`, #3285): the two would run the host out of memory together.
  *
  * A run outside a pass holds no lock once started: its row says it is alive,
  * while it is `running` and its progress was written in the last five minutes
@@ -48,13 +51,19 @@ export interface RunsWait {
 
 export interface QuietOptions {
   signal: AbortSignal;
-  /** Told what a swap waits for each time it asks, and null once it swaps. */
-  onWaitForRuns?: (wait: RunsWait | null) => void;
+  /**
+   * Told what a swap waits for each time it asks, and null once it swaps, and
+   * awaited: a build lets the host go while its swap waits for a run, and
+   * takes it again on null, which comes holding the lock alone with no run
+   * alive (`heavyJobs.ts`).
+   */
+  onWaitForRuns?: (wait: RunsWait | null) => void | Promise<void>;
   /** How often a waiting swap asks again; `ASK_EVERY_MS` unless a spec needs it shorter. */
   askEveryMs?: number;
 }
 
-async function aliveRuns(client: PoolClient): Promise<AliveRun[]> {
+/** The runs alive now, read on `client`. */
+export async function aliveRuns(client: PoolClient): Promise<AliveRun[]> {
   const result = await client.query<{ id: number; name: string; mode: string }>(
     `SELECT l.id, s.name, l.mode
        FROM experience_sync_logs l JOIN experience_sources s ON s.id = l.source_id
@@ -65,7 +74,7 @@ async function aliveRuns(client: PoolClient): Promise<AliveRun[]> {
 }
 
 /** Let the lock go on `client`, and close the client where that fails: a session lock outlives its query. */
-async function unlock(client: PoolClient, shared: boolean): Promise<boolean> {
+export async function unlock(client: PoolClient, shared: boolean): Promise<boolean> {
   const call = shared ? 'pg_advisory_unlock_shared' : 'pg_advisory_unlock';
   return client.query(`SELECT ${call}($1)`, [SWAP_LOCK]).then(() => true, () => false);
 }
@@ -134,7 +143,7 @@ export async function swapWhenNoRunReads<T>(options: QuietOptions, swap: () => P
         try {
           runs = await aliveRuns(client);
           if (runs.length === 0) {
-            options.onWaitForRuns?.(null);
+            await options.onWaitForRuns?.(null);
             return await swap();
           }
         } finally {
@@ -144,7 +153,7 @@ export async function swapWhenNoRunReads<T>(options: QuietOptions, swap: () => P
         runs = await aliveRuns(client);
       }
       if (broken) throw new Error('The swap could not let its lock go, so it stops rather than hold it');
-      options.onWaitForRuns?.({ runs });
+      await options.onWaitForRuns?.({ runs });
       await sleep(options.askEveryMs ?? ASK_EVERY_MS, undefined, { signal: options.signal }).catch((error: unknown) => {
         options.signal.throwIfAborted();
         throw error;
@@ -155,10 +164,15 @@ export async function swapWhenNoRunReads<T>(options: QuietOptions, swap: () => P
   }
 }
 
+/** The runs named by source, with the verb: "the run of Public art (a dry run) ends". */
+export function runsEnd(runs: readonly AliveRun[]): string {
+  const named = runs.map(run => `${run.source}${run.dryRun ? ' (a dry run)' : ''}`);
+  const list = named.length > 2 ? `${named.slice(0, -1).join(', ')} and ${named.at(-1)}` : named.join(' and ');
+  return `the run of ${list} ${runs.length > 1 ? 'end' : 'ends'}`;
+}
+
 /** What a build waiting for runs says on its row: which runs, by source, or the work that holds the copies with no run alive. */
 export function waitWords(runs: readonly AliveRun[]): string {
   if (runs.length === 0) return 'Waiting to swap in until the sync work reading the copies ends: a run reads the copy as it started';
-  const named = runs.map(run => `${run.source}${run.dryRun ? ' (a dry run)' : ''}`);
-  const list = named.length > 2 ? `${named.slice(0, -1).join(', ')} and ${named.at(-1)}` : named.join(' and ');
-  return `Waiting to swap in until the run of ${list} ${runs.length > 1 ? 'end' : 'ends'}: a run reads the copy as it started`;
+  return `Waiting to swap in until ${runsEnd(runs)}: a run reads the copy as it started`;
 }

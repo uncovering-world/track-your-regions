@@ -16,6 +16,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { pool } from '../../db/index.js';
 import { Operation } from '../../services/operationProgress.js';
 import { WORKER_RUNNER } from '../../services/dumps/dumpWorker.js';
+import { startWaitWords, startWhenHostIsFree, type HostHold } from '../../services/dumps/heavyJobs.js';
+import { MEMORY_FLOORS } from '../../services/dumps/hostMemory.js';
 import { clearRegionGeometry, computeRegionGeometryCore } from './geometryComputeSingle.js';
 import { loadGroupsToCompute, type GroupRow } from './computationScope.js';
 import {
@@ -236,7 +238,24 @@ export async function runComputation(claimed: ClaimedComputation, stop: AbortSig
     beat().catch(error => console.error('[Geometry] Computation %d could not beat:', claimed.id, error));
   }, COMPUTATION_BEAT_EVERY_MS);
 
+  let hold: HostHold | null = null;
   try {
+    // No computation works beside a sync run or short of memory (#3285). Its
+    // status is read by anyone, so it names no run and none of the host's
+    // figures, which the worker's log keeps. A cancel or the worker's stop
+    // ends the wait, and the row is closed as either closes it.
+    hold = await startWhenHostIsFree({ kind: 'computation', id: claimed.id }, {
+      signal: halt.signal,
+      floor: MEMORY_FLOORS.computation,
+      onWait: wait => { progressState.status = wait ? startWaitWords(wait, false) : 'Starting...'; },
+    }).catch((error: unknown) => {
+      if (halt.signal.aborted) return null;
+      throw error;
+    });
+    if (!hold) {
+      await closeComputation(claimed.id, endOf(progressState, stop));
+      return;
+    }
     const groups = await loadGroupsToCompute(worldViewId, claimed.force);
     const totalCount = await pool.query<{ count: number }>(
       'SELECT COUNT(*)::int as count FROM regions WHERE world_view_id = $1',
@@ -261,6 +280,7 @@ export async function runComputation(claimed: ClaimedComputation, stop: AbortSig
   } finally {
     clearInterval(heartbeat);
     stop.removeEventListener('abort', stopAsked);
+    await hold?.release();
   }
 }
 

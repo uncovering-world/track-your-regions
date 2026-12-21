@@ -253,7 +253,7 @@ export interface RederiveOptions {
   signal: AbortSignal;
   onPhase: (message: string) => void;
   onNote?: (note: string) => void;
-  onWaitForRuns?: (wait: RunsWait | null) => void;
+  onWaitForRuns?: (wait: RunsWait | null) => void | Promise<void>;
 }
 
 /**

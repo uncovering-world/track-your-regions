@@ -23,6 +23,8 @@ import { withRecordedChecksum } from './recordedChecksums.js';
 import { cutSample, SAMPLE_JSON_BYTES, sampleFile, sampleIn } from './samples.js';
 import { StepTimes } from './stepTimes.js';
 import { waitWords, type RunsWait } from './swapGuard.js';
+import { startWaitWords, startWhenHostIsFree, type HostHold } from './heavyJobs.js';
+import { buildFloor } from './hostMemory.js';
 
 function verifiedMessage(file: DumpFile, lines: number, checksumActual: string | null): string {
   const how = checksumWords(file, checksumActual);
@@ -87,11 +89,21 @@ function readOptions(
 }
 
 /**
+ * The work lock of the build whose progress this is (`heavyJobs.ts`), which
+ * its swap lets go while it waits for a run and takes again as it swaps.
+ * Found by the progress, which the swap's callbacks (`readOptions`,
+ * `rederive`) hand to `waitForRuns`.
+ */
+const holds = new WeakMap<BuildProgressRecord, HostHold>();
+
+/**
  * Say on the row which runs the swap waits for (#2415), so a build behind a
  * long pass reads as waiting, not as stuck. Null ends the wait: a build that
  * waited says it is swapping in, which the subset's swap takes minutes to do.
+ * The build lets the host go while it waits, so a pass that waits for the
+ * build to end starts (#3285), and holds it again as it swaps.
  */
-export function waitForRuns(progress: BuildProgressRecord, wait: RunsWait | null): void {
+export async function waitForRuns(progress: BuildProgressRecord, wait: RunsWait | null): Promise<void> {
   const waited = !!progress.waitsFor;
   progress.waitsFor = wait ? wait.runs : null;
   if (wait) {
@@ -100,6 +112,8 @@ export function waitForRuns(progress: BuildProgressRecord, wait: RunsWait | null
   } else if (waited) {
     progress.message = 'Swapping the new copy in...';
   }
+  const hold = holds.get(progress);
+  await (wait ? hold?.letGo() : hold?.retake());
 }
 
 /** Why a build stopped short: an admin's cancel, or the worker stopping. */
@@ -241,10 +255,22 @@ export async function runBuild(claimed: ClaimedBuild, stop: AbortSignal, pauses:
     console.log(`[Dumps] ${claimed.dump}: ${outcome}`);
     await closeBuild(claimed.id, { status: 'success', ...result, error: null, outcome });
   };
+  let hold: HostHold | null = null;
   try {
     const descriptor = dumpNamed(claimed.dump);
     if (!descriptor) throw new Error(`No dump named ${claimed.dump}`);
     const { kind, only } = claimed.request;
+    // No build works beside a sync run or short of memory (#3285); a cancel ends the wait.
+    // A verify reads and checksums the file and loads nothing into the database, so it waits for neither.
+    if (kind !== 'verify') {
+      const opening = progress.message;
+      hold = await startWhenHostIsFree({ kind: 'build', id: claimed.id }, {
+        signal: controller.signal,
+        floor: buildFloor(claimed.dump, kind),
+        onWait: wait => { progress.message = wait ? startWaitWords(wait, true) : opening; },
+      });
+      holds.set(progress, hold);
+    }
     if (kind === 'rederive') {
       await rederive(claimed, descriptor, progress, controller.signal, notes, onPhase);
       await close({ bytes: 0, lines: 0, checksumActual: null }, ['derived again and swapped in']);
@@ -272,6 +298,7 @@ export async function runBuild(claimed: ClaimedBuild, stop: AbortSignal, pauses:
   } finally {
     clearInterval(heart);
     stop.removeEventListener('abort', onStop);
+    await hold?.release();
   }
 }
 
