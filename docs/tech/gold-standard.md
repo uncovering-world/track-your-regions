@@ -424,6 +424,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   own, even when it shares an island or an inscription with others. It is `part_of` that ensemble with the
   role `component`: the Neues Museum on Museum Island.
 
+  A museum beside or under a sight, with its own door and ticket, is no component of the sight: a tick on the
+  site museum of Cusco's Coricancha is no tick on the temple. It is `within` the quarter or the city, and the
+  note says whose finds it shows.
+
   What a traveller should see of a feature (the maintainer, 2026-12-19) is the same whatever its fame:
   - search finds it, and it has a card of its own;
   - the lists and the map show it inside its whole ("Sistine Chapel, in the Vatican Museums"), never as a
@@ -554,10 +558,13 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     The Colosseum is in ruins since the earthquake of 1349, and Tusculum since the Romans destroyed it on
     17 April 1191.
   - A site of many ruined buildings is in ruins too: the Roman Forum, Ostia Antica, Hadrian's Villa.
+  - A site in ruins in one part and lived in in another is one place, and its `ruined` says in the note which part:
+    Ollantaytambo, whose terraces and temple are remains and whose Inca streets are the town.
   - Remains built into a later building are still the ruin of what was built: the Theatre of Marcellus
     under the Orsini residence, the Temple of Hadrian in the wall of the Chamber of Commerce. A temple whose
     walls stand and serve a church that is roofed and in use is a building, not a ruin: the Temple of
-    Antoninus and Faustina, as the Pantheon.
+    Antoninus and Faustina, as the Pantheon. The same holds of older rooms a later building was raised round:
+    the Coricancha, whose Inca halls stand inside the convent of Santo Domingo, starts with the temple.
   - A building restored whole, a hill, a road still in use, a park, and a cemetery whose tombs stand are
     not in ruins: the Curia Julia, the Palatine, the Appian Way, the catacombs.
 - **A place of worship states when it is not in worship, and its type is what it is today.** Being in worship
@@ -590,6 +597,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **Uses, makers and access are stated whole.**
   - A place's earlier uses are written beside its current one: Palazzo Chigi's embassies and ministries
     before the government.
+  - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
+    it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
+  - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
   - Every architect or builder a source credits with a phase is a maker.
   - Patrons and assistants are not makers.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
