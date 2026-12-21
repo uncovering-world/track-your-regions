@@ -397,7 +397,7 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
   not_in_worship: {
     datatype: 'none', scope: 'place', many: true, timed: true,
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
-    live: null, note: 'a period that says secular, which the run of Places of worship sets from a dated class (#3254); not built yet',
+    live: 'place_periods of says \'secular\'', note: 'a curator sets it; the run of Places of worship sets none (#3254)',
   },
 };
 

@@ -102,7 +102,7 @@ const PERIOD_COLUMNS = `from_year, from_span, from_circa, ended, until_year, unt
 const DAY_COLUMNS = `from_month, from_day, until_month, until_day`;
 
 /** The place periods a field reads, by what each says. */
-const PERIOD_FIELDS: Record<string, string> = { stood: 'stood', closed: 'closure', held: 'occurrence', used: 'use', ruined: 'ruined' };
+const PERIOD_FIELDS: Record<string, string> = { stood: 'stood', closed: 'closure', held: 'occurrence', used: 'use', ruined: 'ruined', secular: 'not_in_worship' };
 
 async function rows<T>(client: PoolClient, sql: string, params: unknown[]): Promise<T[]> {
   return (await client.query(sql, params)).rows as T[];
@@ -147,7 +147,7 @@ async function readIdentifiers(client: PoolClient, ids: number[], at: At): Promi
 async function readPeriods(client: PoolClient, ids: number[], at: At, kindSlugs: Map<number, string>): Promise<void> {
   for (const row of await rows<PeriodRow & { experience_id: number; kind_id: number | null; says: string; what: string | null }>(client,
     `SELECT experience_id, kind_id, says, what, ${PERIOD_COLUMNS}, ${DAY_COLUMNS} FROM place_periods
-      WHERE experience_id = ANY($1::int[]) AND says IN ('stood', 'closed', 'held', 'used', 'ruined') ORDER BY experience_id, says, ordinal`, [ids])) {
+      WHERE experience_id = ANY($1::int[]) AND says IN ('stood', 'closed', 'held', 'used', 'ruined', 'secular') ORDER BY experience_id, says, ordinal`, [ids])) {
     const statement: CatalogueStatement = { ...periodOf(row), ...(row.says === 'used' && row.what ? { value: row.what } : {}) };
     const field = PERIOD_FIELDS[row.says]!;
     const place = at(row.experience_id);
