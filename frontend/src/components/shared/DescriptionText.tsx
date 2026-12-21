@@ -59,14 +59,22 @@ interface DescriptionTextProps {
   variant?: TypographyProps['variant'];
 }
 
+/** A text's paragraphs: a blank line ends one, as a stored description writes the break (#1179). */
+function paragraphsOf(text: string | null | undefined): string[] {
+  return (text ?? '').split(/\n\s*\n/).map(paragraph => paragraph.trim()).filter(paragraph => paragraph !== '');
+}
+
 export function DescriptionText({ text, source, adapted, mb = 1.5, variant = 'body2' }: DescriptionTextProps) {
-  const paragraph = text?.trim();
-  if (!paragraph) return null;
+  const paragraphs = paragraphsOf(text);
+  if (paragraphs.length === 0) return null;
   return (
     <Box sx={{ mb }}>
-      <Typography variant={variant} color="text.secondary">
-        {paragraph}
-      </Typography>
+      {paragraphs.map((paragraph, index) => (
+        // By position: two paragraphs alike may follow each other, and the list is never reordered.
+        <Typography key={index} variant={variant} color="text.secondary" sx={index > 0 ? { mt: 1 } : undefined}>
+          {paragraph}
+        </Typography>
+      ))}
       <DescriptionCreditLine source={source} adapted={adapted} />
     </Box>
   );

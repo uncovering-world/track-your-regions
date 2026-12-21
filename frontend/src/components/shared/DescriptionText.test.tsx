@@ -29,8 +29,16 @@ describe('DescriptionText', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 
+  it('draws a paragraph break as two paragraphs under one credit', () => {
+    render(<DescriptionText text={`${ROME}\n\nIt then became the capital of the Empire.`} source="unesco" />);
+
+    expect(screen.getByText(ROME)).toBeInTheDocument();
+    expect(screen.getByText('It then became the capital of the Empire.')).toBeInTheDocument();
+    expect(screen.getAllByText('UNESCO World Heritage Centre')).toHaveLength(1);
+  });
+
   it('draws no credit where there is no text to credit', () => {
-    const { container } = render(<DescriptionText text="   " source="unesco" />);
+    const { container } = render(<DescriptionText text={'   \n\n  '} source="unesco" />);
 
     expect(container).toBeEmptyDOMElement();
   });
