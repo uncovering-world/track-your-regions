@@ -75,7 +75,8 @@ export function renderScore(sheet: Sheet, scores: CheckScore[]): string {
     `# The catalogue's quality in ${sheet.city}`,
     '',
     `Read from ${sheet.api} at ${sheet.read_at}, main at ${sheet.sha}, seed ${sheet.seed}; the circle of ${sheet.circle.radius_km} km`
-      + ` around ${sheet.circle.lat}, ${sheet.circle.lon} in ${sheet.regions.map((region) => region.name).join(', ')}.`,
+      + ` around ${sheet.circle.lat}, ${sheet.circle.lon}, taken from the lists of ${sheet.regions.map((region) => region.name).join(', ')},`
+      + ' the regions the cards of the city\'s gold places name.',
     '',
     '## Strata',
     '',
