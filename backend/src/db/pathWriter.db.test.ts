@@ -265,3 +265,29 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     expect(await line(BRIDGE)).toMatchObject({ missing: false, metres: 21953 });
   });
 });
+
+describe("a run's read of some places' lines (#3293)", () => {
+  it('writes the line of the places named alone, as the build draws it, and reads no untouched crossing', async () => {
+    await bridge(DAM, 10.45, 50.0, 'pending');
+    await layer(BRIDGE);
+    await layer(DAM, OBJECTS.slice(0, 1).map(([t, id, tags, wkt]) => [t, id + 100, tags, wkt]));
+
+    const kept = await writeLines(sourceId, AT, [DAM]);
+    expect(kept.changed).toEqual([DAM]);
+    expect(await line(DAM)).toMatchObject({ refs: ['way/98340101'], missing: false });
+    // The bridge's objects are in the layer, but the run did not touch it.
+    expect(await line(BRIDGE)).toEqual(NO_LINE);
+  });
+
+  it('takes away no line of a place outside them, even one whose objects are gone', async () => {
+    await bridge(DAM, 10.45, 50.0, 'pending');
+    await layer(BRIDGE);
+    await written();
+    await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 98340001 AND 98349999');
+
+    expect((await writeLines(sourceId, AT, [DAM])).changed).toEqual([]);
+    expect((await line(BRIDGE)).refs).toEqual(['relation/98340003', 'way/98340001', 'way/98340002']);
+    expect((await writeLines(sourceId, AT, [BRIDGE])).changed).toEqual([BRIDGE]);
+    expect(await line(BRIDGE)).toEqual(NO_LINE);
+  });
+});

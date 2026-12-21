@@ -42,7 +42,7 @@
 
 import { pool } from '../../../db/index.js';
 import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
-import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
+import { placesScopeSql, writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
 import { SQUARES_SOURCE_ID } from '../squares/source.js';
 
 /** How far from a square's point an area carrying its item may lie and still be its surface: an outline's reach (`outline_reaches_place()`). */
@@ -150,15 +150,6 @@ function squareAreasSql(scope: string): string {
       FROM square_objects s
      WHERE ${isAreaSql('s')} AND ${squareGroundSql('s')}
        AND ST_DWithin(s.geom::geography, s.location::geography, $3))`;
-}
-
-/**
- * The condition that keeps a read to the places `$n` names (#3293): the
- * record `record` is of one of them. A run reads the outlines of the places it
- * moved this way, never the whole world, which a layer build reads.
- */
-export function placesScopeSql(record: string, n: number): string {
-  return `${record}.experience_id = ANY($${n}::int[])`;
 }
 
 /**

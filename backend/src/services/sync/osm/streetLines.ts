@@ -47,7 +47,7 @@
 
 import { pool } from '../../../db/index.js';
 import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql } from '../../../db/membership.js';
-import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
+import { placesScopeSql, writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
 import { SQUARES_SOURCE_ID } from '../squares/source.js';
 
 /**
@@ -81,18 +81,20 @@ function streetRecordsSql(alias: string): string {
 
 /**
  * Every street's line as the layer in place draws it, keyed by record: the
- * statement the writer runs. `$1` is the source, `$2` the street highway
+ * statement the writer runs, over every street, or with `scope` over those of
+ * some places only (#3293). `$1` is the source, `$2` the street highway
  * types, `$3` the reach in metres, `$4` the gap in degrees. The reach is
  * measured from the place's coordinate, else from the point it would take
- * back, else from its pin, as a bridge's is (`LINES_SQL`). The items are
+ * back, else from its pin, as a bridge's is (`linesSql`). The items are
  * handed to the layer's indexes as one array, as the bridges' are.
  */
-export const STREET_LINES_SQL = `
+function streetLinesSql(scope: string): string {
+  return `
   WITH streets AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS item,
            COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS location
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
-     WHERE ${streetRecordsSql('m')} AND e.merged_into_id IS NULL),
+     WHERE ${streetRecordsSql('m')} AND e.merged_into_id IS NULL AND ${scope}),
   carried AS (
     SELECT s.record_id, s.location, o.osm_type, o.osm_id, o.tags, o.geom, true AS tagged
       FROM streets s JOIN osm_objects o ON o.wikidata = s.item
@@ -138,6 +140,7 @@ export const STREET_LINES_SQL = `
          NULL::text AS tag_read
     FROM grouped JOIN near USING (record_id, street)
    GROUP BY grouped.record_id`;
+}
 
 /**
  * The street rules the layer was cut by (`STREET_HIGHWAYS`, `STREET_REACH_M`,
@@ -155,16 +158,20 @@ export interface StreetCut {
  * current to `layerInstant` and read by the rules it was cut by (`cut`): a line where the layer draws one, none where it
  * no longer does, the kind refuses the place or the record is no longer of a
  * line type. A refused record whose place another kind admits is left as it
- * stands, its line the one last read (ADR-0236). Answers the places whose
- * line changed; placing them is `placedByLines`'s, as for the bridges.
+ * stands, its line the one last read (ADR-0236). With `places`, only those
+ * places' streets are read and written (#3293): what a run's after-step reads
+ * for the places it created or moved. Answers the places whose line changed;
+ * placing them is `placedByLines`'s after a build, as for the bridges, and
+ * the after-step's for the places it read.
  */
-export function writeStreetLines(layerInstant: Date, cut: StreetCut): Promise<ViewsWritten> {
+export function writeStreetLines(layerInstant: Date, cut: StreetCut, places?: readonly number[]): Promise<ViewsWritten> {
   return writeRecordViews(pool, {
     role: 'line',
-    viewsSql: STREET_LINES_SQL,
+    viewsSql: streetLinesSql(places ? placesScopeSql('m', 5) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
-                WHERE r.source_id = $1 AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}`,
-    params: [SQUARES_SOURCE_ID, [...cut.highways], cut.reachM, STREET_GAP_DEG],
+                WHERE r.source_id = $1 AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}
+                  AND ${places ? placesScopeSql('r', 5) : 'TRUE'}`,
+    params: [SQUARES_SOURCE_ID, [...cut.highways], cut.reachM, STREET_GAP_DEG, ...(places ? [[...places]] : [])],
     door: 'local',
     readAt: layerInstant,
   });
