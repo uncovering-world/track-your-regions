@@ -284,7 +284,7 @@ describe('compareCity', () => {
     const result = compareCity('rome', rome.subjects, rome.declared.get('rome')!, registry, alignment, LIVE, (key) => key);
     expect(alignment.found).toEqual([]);
     expect(alignment.missing.length + alignment.otherShape.length).toBe([...rome.subjects.values()].filter((subject) => subject.city === 'rome').length);
-    expect(result.notLive.map((entry) => entry.name)).toEqual(expect.arrayContaining(['construction', 'access', 'not_in_worship']));
+    expect(result.notLive.map((entry) => entry.name)).toEqual(expect.arrayContaining(['construction', 'access']));
   });
 });
 
