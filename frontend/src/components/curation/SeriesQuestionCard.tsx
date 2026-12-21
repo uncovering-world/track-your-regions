@@ -20,6 +20,11 @@
  * into which, the older entry staying, and that the merge is undone from its
  * history; "Save: the same place as Mortuary Temple of Ramesses III". "Not
  * sure" writes nothing and moves on.
+ *
+ * A place asked because Jev reads it as a group (#3308), with no signal of
+ * Wikidata's, says so in one quiet line under the table, drawn through
+ * `JevReading`: Senegambian stone circles, whose item names no part, reads
+ * "Jev reads it as a group of separate places, each visited on its own".
  */
 
 import { useState } from 'react';
@@ -42,11 +47,13 @@ import { worldViewList } from '../../utils/worldViewList';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
+import { JevReading } from './JevReading';
 import { ProgressChoice } from './parts/GroupProgress';
 import { PartSearch } from './parts/PartSearch';
 import { placeLine } from './parts/partWords';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { ItemHeader } from './queueCard';
+import { readingWords } from './VisitReadingLine';
 
 type OnDone = (message?: string) => void;
 type Picked = 'series' | 'not_series' | 'same_place';
@@ -79,6 +86,7 @@ function places(n: number): string {
 
 /** Its parts in the table's words: named, each linked, where Wikidata names five or fewer. */
 function PartsCell({ question }: { question: SeriesQuestion }) {
+  if (question.parts === 0) return <Box component="span" sx={{ color: 'text.disabled' }}>None named</Box>;
   if (question.partsNamed.length === 0) return <>{places(question.parts)}</>;
   return (
     <>
@@ -192,7 +200,11 @@ function GroupStep({ question, ticked, busy, onTick }: {
     return (
       <>
         <Box sx={{ border: 1, borderStyle: 'dashed', borderColor: 'divider', borderRadius: 1, p: 1.5 }}>
-          <Typography sx={STEP_TEXT}>None of its {question.parts.toLocaleString()} parts is in the catalogue yet.</Typography>
+          <Typography sx={STEP_TEXT}>
+            {question.parts === 0
+              ? 'Wikidata names none of its parts.'
+              : `None of its ${question.parts.toLocaleString()} parts is in the catalogue yet.`}
+          </Typography>
           <Typography sx={{ ...STEP_TEXT, mt: 0.75 }}>
             It stays in lists, but nothing is drawn on the map until a part is added. Its pin goes.
           </Typography>
@@ -370,6 +382,12 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
       <CardContent>
         <ItemHeader item={item} />
         <ReadTable question={question} />
+        {question.readAsGroup !== null && (
+          <Typography variant="body2" color="text.secondary" display="block" role="note" sx={{ mt: 1, fontSize: 13 }}>
+            <JevReading confidence={question.readAsGroup}
+              words={readingWords({ reading: 'group', confidence: question.readAsGroup })} />
+          </Typography>
+        )}
         {question.hasCandidates && picked !== 'series' && (
           <>
             <Button onClick={() => setBrowse(!browse)}>{browse ? 'Hide parts' : `View all ${question.parts} parts`}</Button>

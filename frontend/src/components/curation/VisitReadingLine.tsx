@@ -29,7 +29,8 @@ const READING_WORDS: Record<Reading['reading'], string> = {
   object: 'an object kept elsewhere, not a place',
   gone: 'a place that stood and is gone: taken down, demolished or destroyed',
   nothing: 'a place with little or nothing to see, and never a sight',
-  'not-a-place': 'not one place: a culture, a kingdom or a group of sites',
+  'not-a-place': "not a place: a culture, a kingdom, a period, an institution or a city's ancient name",
+  group: 'a group of separate places, each visited on its own',
   'other-kind': 'a place visited for something other than its kind',
 };
 
