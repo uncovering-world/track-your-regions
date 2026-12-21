@@ -62,7 +62,7 @@ export interface LocationRowData {
   hasPicture?: boolean;
   /** Why the source placed it only roughly, which the row says (#1912). */
   approximate?: ExperienceLocation['approximate'];
-  /** The part's own English Wikipedia article, which the row links (#1963). */
+  /** The part's own Wikipedia article, which the row links (#1963). */
   articleUrl?: string | null;
 }
 
