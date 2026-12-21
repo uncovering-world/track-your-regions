@@ -136,6 +136,20 @@ export async function joinPlacesClaimingOneItem(only?: readonly string[]): Promi
   return report;
 }
 
+/**
+ * The place an id stands for once `merged` is done. A join of several items may
+ * fold a place into one that a later item folds in its turn, so the folds are
+ * followed to the place that kept its id; each place folds at most once.
+ */
+export function placeAfterJoins(merged: ReadonlyArray<{ survivorId: number; foldedId: number }>): (id: number) => number {
+  const keptAs = new Map(merged.map(join => [join.foldedId, join.survivorId]));
+  return (id) => {
+    let place = id;
+    for (let next = keptAs.get(place); next !== undefined; next = keptAs.get(place)) place = next;
+    return place;
+  };
+}
+
 /** Merge one place into the one its item keeps, and write the outcome into the report. */
 async function mergeOnePair(
   report: EqualItemJoins,

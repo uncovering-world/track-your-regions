@@ -32,9 +32,10 @@ export interface PlacesOutlinesRead {
 
 /**
  * The instant the layer in place is current to, or null where no layer is
- * held: none was ever swapped in, or the one in place holds no object.
+ * held: none was ever swapped in, or the one in place holds no object. A read
+ * over a layer holding nothing would take every outline away.
  */
-async function layerHeld(): Promise<Date | null> {
+export async function layerHeld(): Promise<Date | null> {
   const state = await layerState();
   if (!state) return null;
   const objects = await pool.query('SELECT 1 FROM osm_objects LIMIT 1');
@@ -59,12 +60,12 @@ export async function readPlacesOutlines(places: readonly number[]): Promise<Pla
 }
 
 /**
- * What the read of the moved places' outlines did, as a clause of the run's
+ * What the read of the places' outlines did, as a clause of the run's
  * closing line: null where no outline changed, which says nothing.
  */
 export function placesOutlinesSentence(read: PlacesOutlinesRead | null): string | null {
-  if (read === null) return 'no OpenStreetMap layer is held, so the moved places\' outlines wait for its first build';
+  if (read === null) return 'no OpenStreetMap layer is held, so the outlines wait for its first build';
   const changed = read.sites.length + read.parts.length;
   if (changed === 0) return null;
-  return `${changed} outline${changed === 1 ? '' : 's'} of the moved places read again from the OpenStreetMap layer`;
+  return `${changed} outline${changed === 1 ? '' : 's'} read again from the OpenStreetMap layer`;
 }

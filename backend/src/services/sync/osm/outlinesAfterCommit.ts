@@ -1,6 +1,7 @@
 /**
- * The outlines a curator's answer asks for, read after the answer has
- * committed and off its request (#3293): a part given its Wikidata item, or
+ * The outlines an answer asks for, read after the answer has committed and
+ * off its request (#3293). The answer is a curator's, or the catalogue's own
+ * on the card's *Find component items*: a part given its Wikidata item, or
  * one whose item is changed or taken off, and a place or part whose point a
  * curator moved, take the outline the OpenStreetMap layer in place gives them
  * by the layer build's rules (`readPlacesOutlines`), rather than wait for the
@@ -38,7 +39,7 @@ async function readHoldingTheLayer(places: readonly number[]): Promise<void> {
       if (read === null) {
         console.log('[Outlines] No OpenStreetMap layer is held: the outlines of places %s wait for its first build', places.join(', '));
       } else if (read.sites.length + read.parts.length > 0) {
-        console.log('[Outlines] A curator\'s answer on places %s changed the outlines of sites %s and parts %s',
+        console.log('[Outlines] An answer on places %s changed the outlines of sites %s and parts %s',
           places.join(', '), read.sites.join(', ') || 'none', read.parts.join(', ') || 'none');
       }
     } finally {
@@ -46,7 +47,7 @@ async function readHoldingTheLayer(places: readonly number[]): Promise<void> {
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.error('[Outlines] The outlines of places %s could not be read after a curator\'s answer: %s', places.join(', '), message);
+    console.error('[Outlines] The outlines of places %s could not be read after an answer: %s', places.join(', '), message);
   }
 }
 

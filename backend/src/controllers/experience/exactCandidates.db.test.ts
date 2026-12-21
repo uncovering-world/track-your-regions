@@ -108,6 +108,21 @@ describe("the catalogue's own answer to an exact candidate", () => {
     expect(log).toEqual([{ curator_id: null, catalogue: 'exact' }]);
   });
 
+  it('tells the run the part it gave an item, whose outline the run reads next, and none where it accepted nothing (#3293)', async () => {
+    const nagatsuka = await line('1593-030', 'Nagatsuka Kofun', 135.48);
+    await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
+    const part = (await pool.query<{ id: number }>('SELECT experience_id AS id FROM source_records WHERE id = $1', [nagatsuka])).rows[0].id;
+    const confirmed: number[] = [];
+    const onConfirmed = (parts: readonly number[]) => { confirmed.push(...parts); };
+
+    await accept({ readContents, onConfirmed });
+    expect(confirmed).toEqual([part]);
+
+    confirmed.length = 0;
+    await accept({ readContents, onConfirmed });
+    expect(confirmed).toEqual([]);
+  });
+
   it('leaves a component with two exact candidates, and an item proposed for two components, to a curator', async () => {
     const twice = await line('1593-031', 'Twin Kofun', 135.481);
     const shared = await line('1593-032', 'Shared Kofun', 135.482);

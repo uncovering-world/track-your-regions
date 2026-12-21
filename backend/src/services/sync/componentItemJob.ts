@@ -26,6 +26,7 @@ import { WaitBudget } from './sourceRetry.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from './types.js';
 import { SPARQL_WAIT_BUDGET_MS, sayWait } from './wikidataUtils.js';
 import { holdCopiesForReading } from '../dumps/swapGuard.js';
+import { readOutlinesAfterCommit } from './osm/outlinesAfterCommit.js';
 
 const UNESCO_SOURCE_ID = 1;
 const LOG_PREFIX = '[Component items]';
@@ -43,7 +44,9 @@ export interface CatalogueAnswers {
 }
 
 /** The catalogue's own answer to the candidates its rule answers (ADR-0141, ADR-0264, ADR-0271), the controller's. */
-export type AcceptExact = (siteId: number | undefined, run: { isCancelled: () => boolean }) => Promise<CatalogueAnswers>;
+export type AcceptExact = (
+  siteId: number | undefined, run: { isCancelled: () => boolean; onConfirmed?: OnConfirmed },
+) => Promise<CatalogueAnswers>;
 
 /**
  * What the pass read with Jev of its open candidates (#1408): the answers
@@ -68,6 +71,13 @@ export interface SearchScope {
   recordIds?: readonly number[];
 }
 
+/**
+ * Told the parts each committed answer of the catalogue gave an item, exact or
+ * on Jev's sure reading, whose outlines the caller reads (#3293). Told as each
+ * site commits, so a search that fails later loses none of them.
+ */
+type OnConfirmed = (parts: readonly number[]) => void;
+
 /** What one search came to: its closing sentence, the candidates it proposed, and what it cost. */
 export interface SearchOutcome {
   sentence: string;
@@ -87,7 +97,7 @@ export interface SearchOutcome {
 export async function runComponentItemSearch(
   progress: SyncProgress,
   operation: Operation,
-  scope: SearchScope,
+  scope: SearchScope & { onConfirmed?: OnConfirmed },
   accept?: AcceptExact,
   read?: ReadOpen,
   answerRead?: AcceptExact,
@@ -109,14 +119,15 @@ export async function runComponentItemSearch(
     },
   });
   if (progress.cancel) return null;
+  const answering = { isCancelled: () => progress.cancel, onConfirmed: scope.onConfirmed };
   progress.statusMessage = 'Recording the exact candidates nothing contradicts...';
-  const taken = accept ? await accept(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
+  const taken = accept ? await accept(scope.site?.id, answering) : null;
   if (progress.cancel) return null;
   progress.statusMessage = 'Asking Jev about the open candidates...';
   const readings = read ? await read(scope.site?.id, { isCancelled: () => progress.cancel }, scope.recordIds) : null;
   if (progress.cancel) return null;
   progress.statusMessage = 'Answering the candidates Jev is sure of...';
-  const sure = answerRead ? await answerRead(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
+  const sure = answerRead ? await answerRead(scope.site?.id, answering) : null;
   if (progress.cancel) return null;
   return {
     sentence: sentenceOf(report, scope.site) + acceptedSentence(taken) + readSentence(readings) + sureSentence(sure),
@@ -164,10 +175,12 @@ export async function findUnescoComponentItems(
   // The search reads the local Wikidata subset with no run's row to say so: it
   // holds the copies as a pass does, so no swap lands under it (#2415).
   let releaseCopies: (() => Promise<void>) | null = null;
+  const confirmed = new Set<number>();
 
   try {
     releaseCopies = await holdCopiesForReading();
-    const found = await runComponentItemSearch(progress, operation, { site }, accept, read, answerRead);
+    const onConfirmed = (parts: readonly number[]) => { for (const part of parts) confirmed.add(part); };
+    const found = await runComponentItemSearch(progress, operation, { site, onConfirmed }, accept, read, answerRead);
     if (found === null) {
       progress.status = 'cancelled';
       progress.statusMessage = 'Cancelled.';
@@ -198,6 +211,13 @@ export async function findUnescoComponentItems(
     throw err;
   } finally {
     await releaseCopies?.();
+    // The items the catalogue's answers gave may be the tags of the areas the
+    // parts stand in (ADR-0242): their outlines are read from the layer in
+    // place once the job is over and the copies are let go (#3293), after one
+    // that failed too, since its earlier answers stand, and never after one
+    // that was cancelled. As a step of a run, the run reads them with its
+    // moved places.
+    if (progress.status !== 'cancelled') readOutlinesAfterCommit([...confirmed]);
     // The captured reference, so a later run's entry is never the one deleted.
     const thisProgress = progress;
     setTimeout(() => {

@@ -51,6 +51,8 @@ export interface AcceptanceRun {
   readContents?: (items: readonly string[]) => Promise<ItemContents>;
   /** Asked between sites: a cancelled pass writes no further site. */
   isCancelled?: () => boolean;
+  /** Told the parts each site's answer gave an item, once it has committed: the run's step reads their outlines (#3293). */
+  onConfirmed?: (parts: readonly number[]) => void;
 }
 
 /** The open candidates the rule accepts, by the place that answers for their components (`recordAnswererSql`). */
@@ -144,6 +146,7 @@ export async function answerBySite(
       site, null, null, ready, contents, rule, client => answersOf(candidates, site, client),
     );
     if (outcome.result) {
+      if (outcome.parts?.length) run.onConfirmed?.(outcome.parts);
       accepted += outcome.result.accepted;
       refused += outcome.result.refused;
       sites += 1;

@@ -20,7 +20,8 @@
  *    AI Settings (`jevComponentRunsOn`, #3138), Jev then reads the searched
  *    components' open candidates and the ones it is sure of are recorded
  *    (ADR-0264), as the card's pass does.
- * 3. The outlines of the places the runs created or moved, read from the
+ * 3. The outlines of the places the runs created or moved, and of the parts
+ *    the search's answers gave an item, read from the
  *    OpenStreetMap layer in place (#3293, `placesOutlines.ts`): each World
  *    Heritage site's and square's among them, and every part's of the serial
  *    sites they are or are parts of, with the parts following the outlines
@@ -124,7 +125,7 @@ export interface JevSteps {
  * null where there is nothing to say.
  */
 async function searchNewComponents(
-  shown: SyncProgress, operation: Operation, logId: number, accept: AcceptExact, jev?: JevSteps,
+  shown: SyncProgress, operation: Operation, logId: number, accept: AcceptExact, jev: JevSteps | undefined, confirmed: number[],
 ): Promise<string | null> {
   const records = await newItemlessComponents(logId);
   if (records.length === 0) {
@@ -142,7 +143,9 @@ async function searchNewComponents(
   }
   shown.statusMessage = `Looking for the items of ${records.length} components this run left without one...`;
   const asksJev = jev && await jevComponentRunsOn() ? jev : undefined;
-  const found = await runComponentItemSearch(shown, operation, { recordIds: records }, accept, asksJev?.read, asksJev?.answerRead);
+  const found = await runComponentItemSearch(
+    shown, operation, { recordIds: records, onConfirmed: parts => { confirmed.push(...parts); } }, accept, asksJev?.read, asksJev?.answerRead,
+  );
   if (found === null) {
     operation.note('Cancelled during the search');
     return null;
@@ -152,26 +155,27 @@ async function searchNewComponents(
 }
 
 /**
- * The outlines of the places the runs created or moved, read from the
- * OpenStreetMap layer in place (#3293, `placesOutlines.ts`): before the
- * pairing, since a part may move onto its outline. One read for the pass,
- * over every run's places; none where no run moved one, and none where no
- * layer is held, which the log and the closing line say.
+ * The outlines of the places the runs created or moved, and of the parts the
+ * search's answers gave an item, read from the OpenStreetMap layer in place
+ * (#3293, `placesOutlines.ts`): before the pairing, since a part may move onto
+ * its outline. One read for the pass, over every run's places; none where no
+ * place moved or took an item, and none where no layer is held, which the log
+ * and the closing line say.
  */
 async function readMovedOutlines(
   shown: SyncProgress, operation: Operation, index: number, places: readonly number[],
 ): Promise<string | null> {
-  operation.step(index, 'Reading the moved places\' outlines from the OpenStreetMap layer', 1);
+  operation.step(index, 'Reading the outlines of the places that moved or took an item', 1);
   if (places.length === 0) {
-    operation.note('No place moved: no outline to read');
+    operation.note('No place moved or took an item: no outline to read');
     return null;
   }
-  if (shown.cancel) return 'the moved places\' outlines wait for the next layer build';
-  shown.statusMessage = 'Reading the moved places\' outlines from the OpenStreetMap layer...';
+  if (shown.cancel) return 'the outlines of the places that moved or took an item wait for the next layer build';
+  shown.statusMessage = 'Reading the outlines of the places that moved or took an item...';
   const read = await readPlacesOutlines(places);
   operation.advance();
   if (read === null) operation.note('No OpenStreetMap layer is held: no outline read');
-  else operation.note(`Read the outlines of ${places.length} moved places: ${read.sites.length + read.parts.length} changed, ${read.placed.length} placed again`);
+  else operation.note(`Read the outlines of ${places.length} places: ${read.sites.length + read.parts.length} changed, ${read.placed.length} placed again`);
   return placesOutlinesSentence(read);
 }
 
@@ -274,7 +278,9 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   const asksSeries = pass.some(sourceId => PLACE_KIND_SOURCES.includes(sourceId));
   const before = searches ? FINDER_STEPS : 0;
   const steps = before + 3 + (asksSeries ? 1 : 0);
-  const moved = [...new Set(runs.flatMap(run => run.progress.moved ?? []))].sort((a, b) => a - b);
+  const moved = runs.flatMap(run => run.progress.moved ?? []);
+  // The parts the search's answers gave an item, whose fourth tier reads it.
+  const confirmed: number[] = [];
   const operation = new Operation(LOG_PREFIX, steps);
   for (const run of runs) run.progress.continues = true;
   shown.operation = operation;
@@ -302,9 +308,10 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     }
     await run('the joining of places claiming one item', async () => { await joinPlacesClaimingOneItem(); return null; });
     if (searches) {
-      await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept, jev));
+      await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept, jev, confirmed));
     }
-    await run('the reading of the moved places\' outlines', () => readMovedOutlines(shown, operation, before + 1, moved));
+    const outlined = [...new Set([...moved, ...confirmed])].sort((a, b) => a - b);
+    await run('the reading of the places\' outlines', () => readMovedOutlines(shown, operation, before + 1, outlined));
     await run('the pairing of near places', () => pairNearPlaces(shown, operation, before + 2));
     await run('the display of crowded cities', () => recountCrowding(shown, operation, before + 3));
     if (asksSeries) await run('the series check', () => askSeries(shown, operation, before + 4));
