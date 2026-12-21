@@ -21,6 +21,15 @@
  *   of use beside the uses the place holds is asked there too, so a yes never
  *   replaces them unseen. A use list where neither names one, Göbekli Tepe's
  *   end of use, is asked as dates;
+ * - `worship`: whether a place of worship is in worship (#3254), where a
+ *   source reads it is not: a span its item dates by a use alone (I Gesuiti,
+ *   a hospital since 1154), or a class that holds today and dates nothing
+ *   (Sainte-Chapelle, a secularized church). Asked only where the source's
+ *   last span is open and readers see none, so "Yes, services are held"
+ *   refuses it and "No, not in worship…" writes it with a start, dropping
+ *   nothing the curator did not see; any other list not in worship (Hagia
+ *   Sophia's ended 1935–2020, or one beside a span readers see) is asked as
+ *   dates;
  * - `dates`: any other difference a gated source reports of a standing.
  */
 
@@ -35,6 +44,7 @@ export type HeldShape =
   | { shape: 'opening' }
   | { shape: 'begins'; from: PeriodDate; built: PeriodDate | null; since: PeriodDate }
   | { shape: 'uses' }
+  | { shape: 'worship'; since: PeriodDate | null }
   | { shape: 'dates' };
 
 /** The shapes the dates question asks (`HeldPeriodQuestion`); a place's uses ask their own. */
@@ -62,6 +72,9 @@ export function heldShape(held: Pick<HeldPeriod, 'ofMembership' | 'says' | 'curr
   const last = held.proposed.at(-1);
   const standsNow = held.current.length === 0 || held.current.some((period) => !period.ended);
   if (held.says === 'used' && [...held.proposed, ...held.current].some(namesUse)) return { shape: 'uses' };
+  if (held.says === 'secular' && last && !last.ended && held.current.length === 0) {
+    return { shape: 'worship', since: last.from };
+  }
   if (held.says !== 'stood' || !last) return { shape: 'dates' };
   if (last.ended && standsNow) {
     return held.ofMembership

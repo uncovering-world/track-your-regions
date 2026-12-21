@@ -77,4 +77,21 @@ describe('heldShape', () => {
     expect(heldShape({ placeStood: [], ofMembership: false, says: 'used', current: [mosque], proposed: [ended(null, on(1420))] }))
       .toEqual({ shape: 'uses' });
   });
+
+  it('asks whether a place of worship a source reads out of worship today is in worship, and any other such list as dates (#3254)', () => {
+    const since = on(1154);
+    expect(heldShape({ ofMembership: false, says: 'secular', current: [], proposed: [open(since)], placeStood: [] }))
+      .toEqual({ shape: 'worship', since });
+    expect(heldShape({ ofMembership: false, says: 'secular', current: [], proposed: [open(null)], placeStood: [] }))
+      .toEqual({ shape: 'worship', since: null });
+    // Hagia Sophia's 1935–2020: a no to "in worship?" would write a span that says it is in worship today.
+    expect(heldShape({ ofMembership: false, says: 'secular', current: [], proposed: [ended(on(1935), on(2020))], placeStood: [] }))
+      .toEqual({ shape: 'dates' });
+    // Readers see one open already: "Yes, services are held" would keep it.
+    expect(heldShape({ ofMembership: false, says: 'secular', current: [open(on(1958))], proposed: [open(on(1947))], placeStood: [] }))
+      .toEqual({ shape: 'dates' });
+    // Readers see an ended one: the worship card shows none, and its no would drop it unseen.
+    expect(heldShape({ ofMembership: false, says: 'secular', current: [ended(on(1790), on(1803))], proposed: [open(on(1905))], placeStood: [] }))
+      .toEqual({ shape: 'dates' });
+  });
 });
