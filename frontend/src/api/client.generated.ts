@@ -2386,19 +2386,19 @@ export interface SeasonMark {
 /**
  * A decade, century or millennium stated by one of its years.
  */
-export type RuinMarkSinceSpan = typeof RuinMarkSinceSpan[keyof typeof RuinMarkSinceSpan] | null;
+export type ConditionMarkSinceSpan = typeof ConditionMarkSinceSpan[keyof typeof ConditionMarkSinceSpan] | null;
 
 
-export const RuinMarkSinceSpan = {
+export const ConditionMarkSinceSpan = {
   decade: 'decade',
   century: 'century',
   millennium: 'millennium',
 } as const;
 
 /**
- * Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg. Null where it is not known: "In ruins".
+ * Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg, "Not in worship since 1958" on the Old Synagogue in Kraków. Null where it is not known: "In ruins", "Not in worship".
  */
-export type RuinMarkSince = {
+export type ConditionMarkSince = {
   /**
      * A year before the common era is negative.
      * @minimum -9007199254740991
@@ -2408,16 +2408,16 @@ export type RuinMarkSince = {
   month: number | null;
   day: number | null;
   /** A decade, century or millennium stated by one of its years. */
-  span: RuinMarkSinceSpan;
+  span: ConditionMarkSinceSpan;
   circa: boolean;
 } | null;
 
 /**
- * A ruin in force today (ADR-0267 decision 5, #3135): the place stands and is open to visit, so the row is not greyed and every count holds it. A place's own card says it in its dates line (`time.ruined`) instead.
+ * A ruin or a span not in worship on the list's date, today or a past year (ADR-0267, ADR-0274): the place is open to visit, so its row is not greyed. Its own card says it in its dates line (`time.ruined`, `time.secular`).
  */
-export interface RuinMark {
-  /** Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg. Null where it is not known: "In ruins". */
-  since: RuinMarkSince;
+export interface ConditionMark {
+  /** Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg, "Not in worship since 1958" on the Old Synagogue in Kraków. Null where it is not known: "In ruins", "Not in worship". */
+  since: ConditionMarkSince;
 }
 
 /**
@@ -2520,8 +2520,10 @@ export interface Experience {
   closure?: ClosureMark;
   /** Only on a place open in some months of the year (#2649). */
   season?: SeasonMark;
-  /** Only on a place in ruins today (#3135). */
-  ruin?: RuinMark;
+  /** Only on a place in ruins on the list's date (#3135). */
+  ruin?: ConditionMark;
+  /** Only on a place not in worship on the list's date (#3254): Hagia Sophia as of 1950. */
+  secular?: ConditionMark;
 }
 
 export type NoLongerExperienceSourceMembership = typeof NoLongerExperienceSourceMembership[keyof typeof NoLongerExperienceSourceMembership];
@@ -2705,8 +2707,10 @@ export interface NoLongerExperience {
   closure?: ClosureMark;
   /** Only on a place open in some months of the year (#2649). */
   season?: SeasonMark;
-  /** Only on a place in ruins today (#3135). */
-  ruin?: RuinMark;
+  /** Only on a place in ruins on the list's date (#3135). */
+  ruin?: ConditionMark;
+  /** Only on a place not in worship on the list's date (#3254): Hagia Sophia as of 1950. */
+  secular?: ConditionMark;
   no_longer: NoLongerMark;
 }
 
@@ -2852,8 +2856,10 @@ export interface NotYetExperience {
   closure?: ClosureMark;
   /** Only on a place open in some months of the year (#2649). */
   season?: SeasonMark;
-  /** Only on a place in ruins today (#3135). */
-  ruin?: RuinMark;
+  /** Only on a place in ruins on the list's date (#3135). */
+  ruin?: ConditionMark;
+  /** Only on a place not in worship on the list's date (#3254): Hagia Sophia as of 1950. */
+  secular?: ConditionMark;
   not_yet: NotYetExperienceNotYet;
 }
 
