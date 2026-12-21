@@ -4461,10 +4461,11 @@ links: the item each kind knows a place by (`source_records.external_id` of a me
 kind), so the admission card lists a place's languages even where it links no English article
 (#2179: 13 % of the pending arrivals on dev on 2026-12-02), and the items a World Heritage site's
 record and a part's record resolve to (`source_records.wikidata_items`), so the editions of a site
-or a part with no English article are read by its item (#1964): Ephesus's site item (Q64699469)
-links one article, in Turkish. On dev on 2026-12-21 those records name 5,851 items, 1,159 of them
-with a Wikipedia article and not held before, 1,108 of those with no English one. A reader's link
-is found by its own title, so these add no language a reader switches among. A failure is logged and leaves the table as the last run left it; a dry run writes
+or a part with no English article are held by its item (#1964): Ephesus's site item (Q64699469)
+links one article, in Turkish. No reader asks for these rows by item; a reader's link is found by
+the article's own edition and title. On dev on 2026-12-21 those records name 5,851 items, 1,159 of them
+with a Wikipedia article and not held before, 1,108 of those with no English one. They add no
+language a reader switches among. A failure is logged and leaves the table as the last run left it; a dry run writes
 nothing; a subset holding no `enwiki` sitelink leaves it as it is. On dev on 2026-11-02: 6,573
 items, 163,843 editions, 5,124 of them Russian; the read takes about 4 s.
 
