@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q107046741}
+statements:
+  name: Seated Thousand-armed Kannon of Sanjūsangen-dō
+  alias: [Senju Kannon Zazō, 千手観音坐像, 木造千手観音坐像]
+  maker:
+    - {value: Tankei, role: artist, source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the inscription on the pedestal's core names 大仏師法印湛慶, aged 82, with the assistant sculptors Kōen and Kōsei"}
+    - {value: Kōen, role: artist, source: https://ja.wikipedia.org/wiki/三十三間堂}
+    - {value: Kōsei, role: artist, source: https://ja.wikipedia.org/wiki/三十三間堂}
+  held_at: {value: sanjusangen-do, source: https://ja.wikipedia.org/wiki/三十三間堂}
+  iconic: true
+  picture: "1363 Sanjiu Sangendo (cropped).jpg"
+  work_type: sculpture
+  depicts: [Q10904910]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/三十三間堂
+  - https://en.wikipedia.org/wiki/Sanjūsangen-dō
+unmodelled:
+  - fact: "Tankei's seated Thousand-armed Kannon was begun in 1251 and finished in 1254"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  Not a survey line: the principal image at the centre of the hall, between the two banks of the 1,001 standing
+  Kannon, which guides name with them. Cypress, joined-block, lacquered
+  and gilt, with crystal eyes; 334.8 cm, over 7 m with pedestal and
+  halo, which are original. The pedestal's inscription, copied in the 1651 repair from the original one inside the
+  statue, gives Kenchō 3-6 (1251-1254). A National Treasure. Wikidata's item has an English label and no article.

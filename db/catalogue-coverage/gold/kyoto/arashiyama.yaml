@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arashiyama
+ids: {wikidata: Q2859566}
+statements:
+  name: Arashiyama
+  alias: [嵐山]
+  shape: area
+  location: {value: {lat: 35.015096, lon: 135.670667}, source: https://en.wikipedia.org/wiki/Arashiyama, note: "the district's point on the English page; the survey's point, Wikidata's, is the summit of the mountain Arashiyama across the river"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Arashiyama
+  picture: "Arashiyama (8741759830).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Arashiyama
+  - https://ja.wikipedia.org/wiki/嵐山
+  - https://www.japan-guide.com/e/e3912.html
+notes: |
+  The district on the western edge of Kyoto, at the Togetsukyō bridge over the Ōi River. The name is properly the 382 m mountain south of the river, and by the Japanese page
+  it is also the name of the area of the mountains either side and their foot; japan-guide covers the district
+  north of the bridge, also called Sagano, under it, as "Arashiyama ... is commonly used to name the entire
+  district". The gold takes that reading: the Sagano temples (Tenryū-ji, Nonomiya Shrine, Jōjakkō-ji, Nison-in,
+  Giō-ji, Daikaku-ji, Seiryō-ji, Adashino and Otagi Nenbutsu-ji), the Saga-Toriimoto street and the Iwatayama
+  Monkey Park state their within. The mountain's gorge has been a national Historic Site and Place of Scenic
+  Beauty (嵐山峡) since 1927.

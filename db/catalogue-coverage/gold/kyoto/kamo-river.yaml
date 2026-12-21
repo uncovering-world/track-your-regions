@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamo-river
+ids: {wikidata: Q27218, osm: relation/7930691}
+statements:
+  name: Kamo River
+  alias: [Kamogawa, Kamo-gawa, 鴨川, 賀茂川]
+  shape: line
+  location: {value: {lat: 35.009072, lon: 135.771736}, source: https://ja.wikipedia.org/wiki/三条大橋, note: "Sanjō Bridge, in the middle of the city reach a traveller walks, from the bridge's article; Wikidata's points are the river's mouth at the Katsura River and a point upstream"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Kamo_River
+  picture: "Kamogawa sakura.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kamo_River
+  - https://ja.wikipedia.org/wiki/鴨川_(京都府)
+notes: |
+  The river that crosses Kyoto from north to south, a class A river of the Yodo system: from its source at Kumogahata
+  in Kita-ku it enters the basin at Kamigamo, passes Kamigamo and Shimogamo shrines, takes in the Takano River at
+  Demachi, below which its name is written 鴨川 rather than 賀茂川, runs south through the centre past Sanjō and Shijō,
+  takes in the Shirakawa, and joins the Katsura River at Shimotoba in Fushimi-ku. Its banks are walked and sat on by
+  residents and travellers; from May to September the restaurants between Nijō and Gojō bridges build their noryō-yuka
+  platforms over its west bank. The flood of 29 June 1935 swept away fifteen of its 26 bridges. Shape: a river a traveller goes along, a line; its
+  OpenStreetMap line, when the city's outline pass reads it, is the relation Wikidata names. A river is no building,
+  so no construction or period of standing is written.

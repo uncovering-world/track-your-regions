@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: takao
+ids: {wikidata: Q11673228}
+statements:
+  name: Takao
+  alias: [高雄, 高尾]
+  shape: area
+  location: {lat: 35.05464, lon: 135.67044}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/高雄_(京都市)
+  picture: "Kiyotaki stream.jpg"
+  website: {value: https://www.kyo-takao.com/, source: https://www.wikidata.org/wiki/Q11673228}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://ja.wikipedia.org/wiki/高雄_(京都市)
+  - https://www.japan-guide.com/e/e3940.html
+notes: |
+  A sparsely settled mountain valley of Ukyō-ku, on the Kiyotaki River about an hour's bus ride north of
+  central Kyoto: Umegahata Takao-chō, named with its neighbours Makinoo and Toganoo the "three o" (三尾). Its
+  three temples, Jingo-ji, Saimyō-ji and Kōzan-ji, are visited above all for the autumn leaves; the guides walk
+  the three villages as Takao, so Jingo-ji and Kōzan-ji state their within. The location is the survey's, by
+  Jingo-ji's approach; japan-guide's map centre lies about 300 m east.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: ryoan-ji-tsukubai
+statements:
+  name: Ryōan-ji tsukubai
+  alias: [Chisoku no tsukubai, Ware tada taru wo shiru basin, 知足の蹲踞, 吾唯足知]
+  held_at: {value: ryoan-ji, source: https://ja.wikipedia.org/wiki/龍安寺, note: "on the visitors' route, north of the abbot's hall"}
+  copy_of: {value: ryoan-ji-tsukubai-original, source: https://ja.wikipedia.org/wiki/龍安寺, note: "the page: 見学コースで方丈北側にある蹲踞は精密な複製である, a precise replica"}
+  work_type: water basin
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/龍安寺
+  - https://en.wikipedia.org/wiki/Ryōan-ji
+  - https://www.japan-guide.com/e/e3909.html
+notes: |
+  The stone water basin travellers see and photograph at Ryōan-ji, north of the abbot's hall, is a precise
+  replica of the Chisoku no tsukubai, which stands in the tea garden of the Zōroku-an, a tea house not open to
+  visitors. Its four characters read with the square basin as their common 口: 吾唯足知, "I only know
+  contentment". The survey's line is the basin on the route, so this file is the copy, a work of its own
+  (copy_of), and the original has its own file. Not iconic: the guides name it after the rock garden, in passing
+  (japan-guide: "a round stone trough that cleverly incorporates its square water basin into a Zen inscription").
+  No page read dates the replica or names its maker. No Wikidata item of either basin was found; the search
+  found only the general item for a tsukubai.

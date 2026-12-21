@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-biwa
+ids: {wikidata: Q200239, osm: relation/63499}
+statements:
+  name: Lake Biwa
+  alias: [Biwa-ko, Biwako, 琵琶湖, Ōmi no Umi, Mother Lake]
+  shape: area
+  location: {lat: 35.255, lon: 136.08}
+  placed_in: {value: Japan > Shiga Prefecture, source: https://ja.wikipedia.org/wiki/琵琶湖, note: "wholly in Shiga Prefecture, a sixth of its area, its shores shared by many of its cities, Ōtsu at its southern end among them; written at the prefecture, which holds it whole"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Biwa
+  picture: "Top view of Lake Biwa.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Lake_Biwa
+  - https://ja.wikipedia.org/wiki/琵琶湖
+notes: |
+  Japan's largest lake, 669.26 km2 and 27.5 billion m3, north-east of Kyoto in the Ōmi basin, an ancient lake of
+  about 4.4 million years: the large North Lake and, south of the Biwako Bridge at its 1.35 km narrows, the shallow
+  South Lake, at whose southern end Ōtsu stands. It is 63.49 km long and 104.1 m deep at most. Its only river
+  outflow is the Seta, which becomes the Uji and then the Yodo; the two Lake Biwa Canals, the first built in the
+  1890s, carry its water to Kyoto, and it gives drinking water to about 15 million people in Kansai. A Ramsar wetland
+  since 1993. A lake is no building, so no construction or period of standing is written.

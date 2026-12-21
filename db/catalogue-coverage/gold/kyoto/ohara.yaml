@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ohara
+ids: {wikidata: Q3594017}
+statements:
+  name: Ohara
+  alias: [Ōhara, 大原]
+  shape: area
+  location: {lat: 35.12111, lon: 135.82919}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/大原_(京都市)
+  picture: "大原 - panoramio - kajikawa.jpg"
+  website: {value: https://kyoto-ohara-kankouhosyoukai.net/, source: https://www.wikidata.org/wiki/Q3594017}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://ja.wikipedia.org/wiki/大原_(京都市)
+  - https://www.japan-guide.com/e/e3932.html
+notes: |
+  A rural town in the mountains of north-eastern Kyoto City (Sakyō-ku), in the basin of the upper Takano River
+  at the north-west foot of Mount Hiei, about an hour from Kyoto Station; the former village of Ōhara in Otagi
+  District, a stage of the Wakasa road. Visitors come for Sanzen-in and the small Tendai temples around it on the
+  east side of the valley, Shōrin-in and Raigō-in among them, and for Jakkō-in on the other side; the temples
+  of the survey state their within. The location is the survey's, which japan-guide's map
+  matches. The website is the Ōhara tourist association's, which Wikidata names.

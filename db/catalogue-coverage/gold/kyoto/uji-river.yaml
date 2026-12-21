@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: uji-river
+statements:
+  name: Uji River
+  alias: [Uji-gawa, Ujigawa, 宇治川]
+  shape: line
+  placed_in:
+    - {value: Japan > Kyoto Prefecture > Uji, source: https://ja.wikipedia.org/wiki/淀川, note: "the river takes its name from Uji (「宇治川」は宇治), the town it runs through after it leaves the hills"}
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/淀川, note: "below Uji it runs past Fushimi, where Toyotomi Hideyoshi turned it from the Ogura pond to make it the outer moat and port of Fushimi Castle"}
+  access: open
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://ja.wikipedia.org/wiki/淀川
+  - https://en.wikipedia.org/wiki/Yodo_River
+notes: |
+  The middle reach of the Yodo River: the river that leaves Lake Biwa at Ōtsu as the Seta River is called the Uji
+  River from about where it enters Kyoto Prefecture, and the Yodo River below its confluence with the Katsura and
+  Kizu rivers near the Osaka border at Shimamoto. In law the whole of it is the Yodo River's main stream, and no
+  article and no Wikidata item is this reach alone, so no identifier, article, picture or location is written: the
+  Japanese 宇治川 page is a disambiguation page whose line for it says only 淀川の京都府内での名称, and the English
+  "Uji River" leads to the Yodo River. It is the river of the "Uji chapters" of The Tale of Genji, a river a
+  traveller goes along, so a line, like Rome's Tiber; Uji's sights, the Byōdō-in, Kōshō-ji and Ujigami Shrine among
+  them, stand along its banks. A river is no building, so no construction or period of standing is written.

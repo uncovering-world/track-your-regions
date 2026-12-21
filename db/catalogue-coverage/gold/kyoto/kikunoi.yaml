@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kikunoi
+ids: {wikidata: [Q85218876, Q11619500]}
+statements:
+  name: Kikunoi
+  alias: [Kikunoi Honten, 菊乃井, 菊乃井本店]
+  shape: point
+  location: {lat: 35.0015, lon: 135.7821}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use: {value: ryōtei, from: "1912", source: https://kikunoi.jp/restaurant/, note: "the house's page: 大正元年、料理屋として創業; the family had kept the Kikusui well that Kita no Mandokoro drew tea water from"}
+  access: open
+  website: https://kikunoi.jp/restaurant/
+  wikipedia_url: https://ja.wikipedia.org/wiki/菊乃井
+  address: 459 Shimogawara-chō, Shimogawara-dōri Yasaka-torii-mae-sagaru, Higashiyama-ku, Kyoto
+  stood: true
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://kikunoi.jp/restaurant/
+  - https://ja.wikipedia.org/wiki/菊乃井
+  - https://en.wikipedia.org/wiki/Yoshihiro_Murata
+notes: |
+  The kaiseki ryōtei founded in 1912 below Kōdai-ji, near Yasaka Shrine, by a family that had served as tea
+  attendants keeping Kita no Mandokoro's Kikusui well; run by Murata Yoshihiro, its third generation, and given
+  three stars by the Michelin guide (its own page names the 2026 Kyoto-Osaka edition). The company also runs a
+  branch in Akasaka, Tokyo, and the Muge Sanbō café, which are not this place.
+  The place is the main restaurant, Kikunoi Honten (Q85218876, with the point and the 1912 founding); the survey's
+  item, Q11619500, is the company with the articles, listed with it. Its use is written as the place's: the
+  restaurant is the reason it is a place. No page read dates the building, so stood carries no period. Not
+  written within higashiyama-district, the preserved historic district between Kiyomizu-dera and Yasaka Shrine:
+  no page read places the restaurant in it.
+  No picture: neither item has one.

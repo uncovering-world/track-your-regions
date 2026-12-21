@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miyama
+ids: {wikidata: Q11264280}
+statements:
+  name: Kayabuki no Sato
+  alias: [Miyama thatched village, Kayabuki-no-Sato Kita, かやぶきの里, かやぶきの里・北村, Kita]
+  shape: area
+  location: {value: {lat: 35.3142861, lon: 135.6226167}, source: https://ja.wikipedia.org/wiki/かやぶきの里・北村}
+  placed_in: {value: Japan > Kyoto Prefecture > Nantan, source: judgement, note: "the city of Nantan, into which the town of Miyama was merged on 1 January 2006; the path's levels are the annotator's reading of the region tree"}
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/かやぶきの里・北村
+  picture: "Kayabukinosato01.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://ja.wikipedia.org/wiki/かやぶきの里・北村
+  - https://ja.wikipedia.org/wiki/美山町_(京都府)
+  - https://en.wikipedia.org/wiki/Miyama,_Kyoto
+  - https://www.japan-guide.com/e/e3985.html
+notes: |
+  The mountain hamlet of Kita (北) in the former town of Miyama, now Nantan, in the mountains about 30 km north
+  of central Kyoto (japan-guide): about fifty houses of which 38 keep their thatched roofs (nearly 40 by
+  japan-guide), most of them private homes, most built from the middle to
+  the end of the Edo period in the tall Kitayama style. The whole village, 127.5 ha with its fields and woods,
+  has been a national Important Preservation District for Groups of Traditional Buildings since 1993. The
+  residents run it as a company with a folk museum, an exchange hall, a restaurant and a shop. The survey line
+  names the Miyama thatched village with the alias Kayabuki no Sato and found no item; it is this one, the
+  village japan-guide calls the main attraction among Miyama's hamlets and the English page its "top tourist
+  attraction". The former town of Miyama itself, 340 km² of valleys with over 200 thatched houses scattered in
+  them, is the wider setting, not the place a traveller walks.

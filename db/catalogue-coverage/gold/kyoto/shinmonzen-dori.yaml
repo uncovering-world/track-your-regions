@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shinmonzen-dori
+ids: {wikidata: Q11504256}
+statements:
+  name: Shinmonzen-dori
+  alias: [Shinmonzen Street, Shinmonzen-dōri, 新門前通]
+  shape: line
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: gion, source: https://ja.wikipedia.org/wiki/新門前通, note: "the page: 祇園のほぼ北縁に位置する, it runs almost along Gion's northern edge"}
+  length_km: {value: 0.4, source: https://ja.wikipedia.org/wiki/新門前通, note: "from Higashiōji-dōri to Yamato-ōji-dōri, 延長およそ400m"}
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/新門前通
+  picture: "新門前4098.JPG"
+  stood: true
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://ja.wikipedia.org/wiki/新門前通
+notes: |
+  An east-west street of Higashiyama-ku, about 400 m from Higashiōji-dōri to Yamato-ōji-dōri, along the
+  northern edge of Gion, with more antique and old-art dealers than any other street in Kyoto, most of all
+  between Higashiōji and Hanamikōji. No source gives it a point, so no location is written. The survey's alias
+  Furumonzen-dori names another street, and is not copied. The picture is the item's,
+  a quiet stretch of the street with its wooden houses (its Commons page: 新門前, Higashiyama-ku).
+  No page dates its laying out, so it stands without a date.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shugakuin-imperial-villa
+ids: {wikidata: Q2223611, osm: way/552545536}
+statements:
+  name: Shugakuin Imperial Villa
+  alias: [Shugaku-in Rikyu, Shugaku-in Rikyū, 修学院離宮, Shugaku-in Imperial Villa, Shugaku-in Detached Palace]
+  shape: area
+  location: {lat: 35.0537, lon: 135.80174}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1655", until: "1659", source: https://ja.wikipedia.org/wiki/修学院離宮, note: "the Upper and Lower Gardens, built by the shogunate at the retired Emperor Go-Mizunoo's direction from Meireki 1 to Manji 2; the English page gives the same years, while the Japanese page's lead writes 1653-1655"}
+    - {until: "1824", source: https://ja.wikipedia.org/wiki/修学院離宮, note: "the Jugetsu-kan of the Lower Garden, rebuilt in Bunsei 7 when Tokugawa Ienari had the villa renovated for the retired Emperor Kōkaku; its first building was lost in the Kyōhō era"}
+    - {from: "1885", until: "", source: https://ja.wikipedia.org/wiki/修学院離宮, note: "after the Middle Garden was joined to the villa in 1885, the paths between the three gardens were widened and planted with pines for Emperor Meiji's visit"}
+  use:
+    - {value: detached palace of the retired Emperor Go-Mizunoo, from: "1659", until: "", source: https://en.wikipedia.org/wiki/Shugakuin_Imperial_Villa, note: "after his death the gardens and buildings fell into disrepair"}
+    - {value: imperial detached palace (rikyū), from: "1884", source: https://ja.wikipedia.org/wiki/修学院離宮, note: "the Upper and Lower Gardens under the Imperial Household Ministry from 1884 (the English page: 1883), the Middle Garden from 1885; Imperial Household property run by the Agency's Kyoto office"}
+  access: {value: restricted, source: https://ja.wikipedia.org/wiki/修学院離宮, note: "seen only with leave applied for in advance from the Imperial Household Agency's Kyoto office, by post, in person or online"}
+  website: https://sankan.kunaicho.go.jp/english/guide/shugakuin.html
+  wikipedia_url: https://en.wikipedia.org/wiki/Shugakuin_Imperial_Villa
+  picture: "Shugaku-in Imperial Villa - Upper Garden pond.JPG"
+  stood: {from: "1659", source: https://ja.wikipedia.org/wiki/修学院離宮, note: "the Upper and Lower Gardens finished in Manji 2, 1659"}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Shugakuin_Imperial_Villa
+  - https://ja.wikipedia.org/wiki/修学院離宮
+unmodelled:
+  - fact: "Shugakuin Imperial Villa's Middle Garden was built about the same time as a palace for a daughter of Go-Mizunoo, became the temple Rinkyū-ji, and was joined to the villa only in 1885; its guest hall was moved there in 1678 from the palace of Tōfuku-mon'in"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  The retired Emperor Go-Mizunoo's villa at the foot of Mount Hiei in Sakyō-ku: three gardens, the Lower, Middle
+  and Upper Teahouses (御茶屋), joined by pine-lined paths through rice fields the Agency bought in 1964 and has
+  farmed, about 54 ha in all with the forest round them. The Upper Garden's great pond, the Yokuryū-chi, is made by
+  an earthen dam across a ravine and borrows the hills as its scenery. The site was the Enshō-ji nunnery's, moved to
+  Nara for the villa. There were never large buildings, as at Katsura. The English page's 1883 for its transfer to
+  the Imperial Household is written as the Japanese page's 1884. No maker is written: the pages name Go-Mizunoo as its
+  designer only by a tale the Japanese page calls unconfirmed. Shape: gardens and fields walked on a tour, so an area.

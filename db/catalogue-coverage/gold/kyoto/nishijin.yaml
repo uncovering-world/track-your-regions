@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nishijin
+ids: {wikidata: Q11629958}
+statements:
+  name: Nishijin
+  alias: [西陣, Nishijin weaving district]
+  shape: area
+  location: {lat: 35.02967, lon: 135.75189}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Nishijin
+  picture: "Kyoto Nishijin Daikoku-cho 2013-08A.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nishijin
+  - https://ja.wikipedia.org/wiki/西陣
+notes: |
+  The weavers' quarter of north-western Kyoto, across Kamigyō-ku and Kita-ku, the home of the Nishijin-ori silk
+  brocade; there is no administrative area of the name. It is named for the western camp (西陣) of Yamana Sōzen
+  in the Ōnin War (1467-1477), after which the scattered weavers came back here. A handbook of about 1717 bounds
+  it by Horikawa-dōri, Shichihon-matsu-dōri, Kuramaguchi-dōri and Ichijō-dōri. Kamishichiken and the Nishijin
+  Textile Center state their within. The largest air raid Kyoto suffered in the war fell here on 26 June 1945
+  (the Japanese page).

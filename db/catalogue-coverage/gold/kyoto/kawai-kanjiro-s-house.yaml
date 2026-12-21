@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kawai-kanjiro-s-house
+ids: {wikidata: Q140274313}
+statements:
+  name: Kawai Kanjiro's House
+  alias: [Kawai Kanjirō's House, Kawai Kanjiro Memorial Museum, Kawai Kanjirō Memorial Hall, 河井寬次郎記念館]
+  shape: point
+  location: {lat: 34.99357, lon: 135.77441}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {until: "1937", source: https://ja.wikipedia.org/wiki/河井寛次郎, note: "designed by Kawai himself after the Muroto typhoon of 1934 damaged his Gojōzaka house, and built with his family of carpenters"}
+  maker: {value: Kawai Kanjirō, role: architect, source: https://ja.wikipedia.org/wiki/河井寛次郎, note: "自ら設計し"}
+  use:
+    - {value: museum, from: "1973?", source: https://en.wikipedia.org/wiki/Kawai_Kanjirō, note: "the English page: restored in 1973 and now a museum run by his relatives; no page read dates the opening"}
+    - {value: home and pottery workshop, from: "1937", until: "1966", source: https://ja.wikipedia.org/wiki/河井寛次郎, note: "his house and workplace (自宅兼仕事場) with its climbing kiln, until his death on 18 November 1966"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Kawai_Kanjirō
+  stood: {from: "1937", source: https://ja.wikipedia.org/wiki/河井寛次郎}
+  commemorates: [Q6379524]
+kinds:
+  famous-peoples-places: {}
+sources:
+  - https://ja.wikipedia.org/wiki/河井寛次郎
+  - https://en.wikipedia.org/wiki/Kawai_Kanjirō
+notes: |
+  The house and workshop the potter Kawai Kanjirō (1890-1966) designed on the model of the farmhouses of his
+  native Shimane, finished in 1937 near Gojōzaka, with its climbing kiln behind; kept as he left it, with his
+  ceramics, carvings and furniture, by his family, who opened it as a memorial museum. The film Tora-san's
+  Lovesick Hydrangea (1982) was shot there.
+  The museum's own site, www.kanjiro.jp, was not read: its robots.txt could not be fetched (the certificate
+  failed), which the access rules count as a refusal. No address is written, since no page read gives it. No
+  articles of the house itself; the wikipedia_url is the potter's English page, which describes it. Commemorates
+  Kawai Kanjirō (Q6379524). Not written within higashiyama-district, the preserved historic district
+  between Kiyomizu-dera and Yasaka Shrine: no page read places the house in it.
+  No picture: the item has none.

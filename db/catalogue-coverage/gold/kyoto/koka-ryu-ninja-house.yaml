@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koka-ryu-ninja-house
+ids: {wikidata: Q11577998}
+statements:
+  name: Koka-ryu Ninja House
+  alias: [Kōka-ryū Ninjutsu Yashiki, Koka Ninja Estate, Koka Ninja House, Mochizuki residence, 甲賀流忍術屋敷, 甲賀望月氏本家旧邸]
+  shape: point
+  location: {lat: 34.918444, lon: 136.167361}
+  placed_in: Japan > Shiga Prefecture > Koka
+  use:
+    - {value: museum, from: "1955~", source: https://www.kouka-ninjya.com/, note: "the house's site: 1955年頃より、一般公開させていただいております, open to the public since about 1955"}
+    - {value: house, until: "", source: https://ja.wikipedia.org/wiki/甲賀流忍術屋敷, note: "the residence of Mochizuki Izumo-no-kami, head of the Kōka 53 families"}
+  access: open
+  website: https://www.kouka-ninjya.com/
+  wikipedia_url: https://ja.wikipedia.org/wiki/甲賀流忍術屋敷
+  picture: "Koga-ryu Ninjya house , 甲賀流 忍術屋敷 - panoramio (3).jpg"
+  address: 233 Ryūbōshi, Kōnan-chō, Kōka, Shiga
+  stood: true
+kinds:
+  historic-houses: {}
+sources:
+  - https://ja.wikipedia.org/wiki/甲賀流忍術屋敷
+  - https://www.kouka-ninjya.com/
+  - https://www.japan-guide.com/e/e7025.html
+unmodelled:
+  - fact: "The Kōka-ryū ninja house was built in the Genroku era (1688-1704)"
+    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+notes: |
+  The former house of the Mochizuki, the leading family of the Kōka ninja, built in the Genroku era and standing
+  where it was built (the house's site: not moved or rebuilt for tourists), with its revolving doors, pitfall,
+  hidden ladder and rooms. Shown to the public since about 1955. The Mochizuki crest (丸に九曜) is on its tiles.
+  In Kōka, Shiga, about an hour from Kyoto by train: in the survey circle as a day trip, placed in Kōka.

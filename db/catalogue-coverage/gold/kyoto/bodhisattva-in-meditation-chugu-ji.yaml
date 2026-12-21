@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q107046113}
+statements:
+  name: Bodhisattva in meditation of Chūgū-ji
+  alias: [Miroku of Chūgū-ji, Nyoirin Kannon of Chūgū-ji, 木造菩薩半跏像, 伝如意輪観音像]
+  held_at: {value: chugu-ji, source: https://ja.wikipedia.org/wiki/中宮寺, note: "the principal image of the main hall, built in 1968"}
+  iconic: true
+  picture: "Bodhisattva Chuguji.JPG"
+  work_type: sculpture
+  depicts: [Q193461]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/中宮寺
+  - https://en.wikipedia.org/wiki/Chūgū-ji
+unmodelled:
+  - fact: "Chūgū-ji's bodhisattva in meditation is of the Asuka period"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  Not a survey line: the half-seated pensive bodhisattva of camphor wood, 132 cm (87 cm seated), black-lacquered
+  where it was once painted, the reason travellers walk on from Hōryū-ji to Chūgū-ji; always compared with
+  Kōryū-ji's Hōkan Miroku. The temple calls it Nyoirin Kannon, a name of the Heian period on; it was most likely
+  made as a Maitreya, and its National Treasure name says only 木造菩薩半跏像. First recorded in 1275.
+  It was lent with the temple's treasures to the Miyagi Museum of Art and the Kyushu National Museum while the
+  main hall was repaired, until April 2021; noted only, as the gold holds no file of either museum.
+  Depicts Maitreya (Q193461), the first of the two items Wikidata states; Cintāmaṇicakra, the temple's name for
+  it, is not written. No article of the statue itself.

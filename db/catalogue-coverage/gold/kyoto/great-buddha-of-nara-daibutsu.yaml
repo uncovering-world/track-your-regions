@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: great-buddha-of-nara-daibutsu
+ids: {wikidata: Q11526469}
+statements:
+  name: Great Buddha of Nara
+  alias: [Daibutsu, Nara Daibutsu, Tōdai-ji Daibutsu, Rushana Buddha, 東大寺盧舎那仏像, 奈良の大仏]
+  maker:
+    - {value: Kuninaka no Muraji Kimimaro, role: artist, source: https://ja.wikipedia.org/wiki/東大寺盧舎那仏像, note: "the page: 大仏師として国中連公麻呂"}
+    - {value: Takechi no Ōkuni, role: builder, source: https://ja.wikipedia.org/wiki/東大寺盧舎那仏像, note: "named as a caster (鋳師)"}
+    - {value: Takechi no Mamaro, role: builder, source: https://ja.wikipedia.org/wiki/東大寺盧舎那仏像, note: "named as a caster (鋳師)"}
+  held_at: {value: todai-ji, source: https://ja.wikipedia.org/wiki/東大寺盧舎那仏像, note: "the principal image of the Great Buddha Hall (大仏殿, the Kondō), cast where it sits"}
+  iconic: true
+  wikipedia_url: https://ja.wikipedia.org/wiki/東大寺盧舎那仏像
+  picture: "Nara, todai-ji 03.JPG"
+  work_type: sculpture
+  depicts: [Q17193861]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/東大寺盧舎那仏像
+  - https://en.wikipedia.org/wiki/Tōdai-ji
+  - https://www.japan-guide.com/e/e4100.html
+unmodelled:
+  - fact: "The Great Buddha of Nara was begun at its present site in 745 and its eyes were opened in 752; its head is of the Edo period and most of its body of the Kamakura repair"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  A gilt-bronze seated Vairocana (Rushana) about 14.7 m high, the principal image of Tōdai-ji's Great Buddha Hall.
+  Emperor Shōmu vowed it in 743 for a site near the Shigaraki palace; the work began again at the present site
+  on Tenpyō 17.8.23 (745), it was cast in eight lifts from 747 to 749, and its eyes were opened on Tenpyō Shōhō
+  4.4.9 (26 May 752), though the finishing went on to 755. It burned with the hall in 1180 and was recast under
+  Chōgen, with the Song caster Chen Heqing, its eyes opened again in 1185; it burned again in 1567, and Kōkei's
+  restoration was finished with an eye-opening in 1692. The pedestal, parts of the sleeves and thighs and the
+  engraved lotus petals are of the Tenpyō period. A National Treasure since 1958 as 銅造盧舎那仏坐像.
+  No English article of the statue itself; the English page is the temple's. It gives 14.98 m and says the
+  statue was "repaired after suffering significant damage in 1692"; the Japanese page, with the dated history,
+  is followed: about 14.7 m, and 1692 is the eye-opening that ended Kōkei's restoration.
+  Depicts Vairocana (Q17193861), as Wikidata's item states and the Japanese page names it (盧舎那仏).

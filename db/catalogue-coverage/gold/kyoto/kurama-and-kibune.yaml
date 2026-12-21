@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kurama-and-kibune
+ids: {wikidata: Q3196329}
+statements:
+  name: Kurama and Kibune
+  shape: area
+  location: {value: {lat: 35.12167, lon: 135.76278}, source: https://www.wikidata.org/wiki/Q3196329, note: "the point of Kibune's item, which the survey line holds; Kurama village lies about 1.5 km east"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/貴船
+  picture: "Kibune Kawadoko01s5s4272.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://ja.wikipedia.org/wiki/貴船
+  - https://www.japan-guide.com/e/e3933.html
+  - https://www.japan-guide.com/e/e3967.html
+notes: |
+  Two villages in the northern mountains of Kyoto City, in Sakyō-ku, which the guides treat as one outing:
+  Kurama, below the mountain temple Kurama-dera at the end of the Eizan line, with the Yuki Shrine, whose fire
+  festival is held on 22 October, and Kurama Onsen; and Kibune, in the gorge of the Kibune River between Mount
+  Kibune and Mount Kurama, grown round Kifune Shrine, with its ryokan and summer kawadoko platforms over the
+  river. A trail over Mount Kurama joins them in about an hour (japan-guide). Kibune's addresses are Kurama
+  Kibune-chō, Kurama's Kurama Honmachi. The file is one area for the two villages and the mountain between; the
+  survey's aliases Kurama and Kibune name its two parts and are not copied. Kurama-dera, Kifune Shrine and
+  Kurama Onsen state their within. No English article covers either village; the Japanese article is Kibune's,
+  the item the survey line holds.

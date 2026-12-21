@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garden-museum-hiei
+statements:
+  name: Garden Museum Hiei
+  alias: [ガーデンミュージアム比叡, Garden Museum Mount Hiei]
+  shape: area
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: mount-hiei, source: https://ja.wikipedia.org/wiki/比叡山頂遊園地, note: "on the summit of Mount Hiei, at 840 m, on the site of the Hieizan summit amusement park; the Eizan ropeway's Hieizan-chō station, at the top of Shimeigatake (ja.wikipedia 比叡山), is beside its Rose Gate"}
+  construction: {until: "2001-04-25", source: https://ja.wikipedia.org/wiki/比叡山頂遊園地, note: "built on the site of the summit amusement park, which closed on 24 January 2000"}
+  season: {value: "open:04-18/12-06~", source: https://www.hieizan.gr.jp/hieizan/garden-museum-hiei, note: "the regular season from 18 April to 31 October and the autumn season from 1 November to 6 December; the dates are this year's"}
+  season_rule: {value: "Closed on Wednesdays and on 28 April, save some holidays", source: https://www.hieizan.gr.jp/hieizan/garden-museum-hiei}
+  access: open
+  website: http://www.garden-museum-hiei.co.jp/
+  wikipedia_url: https://ja.wikipedia.org/wiki/比叡山頂遊園地
+  address: 4 Shimeigatake, Shakuragadani, Shūgakuin, Sakyō-ku, Kyoto
+  stood: {from: "2001-04-25", source: https://ja.wikipedia.org/wiki/比叡山頂遊園地, note: "opened on 25 April 2001"}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://ja.wikipedia.org/wiki/比叡山頂遊園地
+  - https://www.hieizan.gr.jp/hieizan/garden-museum-hiei
+unmodelled:
+  - fact: "Garden Museum Hiei keeps the revolving observation tower of the Hieizan summit amusement park, which stood on the site from 1959 to 2000"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  A garden museum of 17,000 m2 on Mount Hiei's summit, at 840 m, opened on 25 April 2001 on the site of the Hieizan
+  summit amusement park (1959-2000): gardens on the themes of the French Impressionists' paintings, laid out by a
+  French designer whom the sources read do not name, so no maker is written; among them a water-lily garden, a garden
+  of scents after the hills of Provence and a rose garden of about 180 kinds, with 45 paintings by twelve
+  Impressionists reproduced full size on ceramic panels, and views over Lake Biwa and Kyoto. Keihan Electric Railway
+  bought it in 2005. It has
+  no Wikidata item and no article of its own: the Japanese article of the amusement park describes it in a section,
+  and is written. The address is the local tourism organisation's (比叡山・びわ湖DMO), 京都市左京区修学院尺羅ヶ谷四明ヶ嶽4番地.
+  The website is the one that page names; it did not answer a secure request. No picture is written: there is no item
+  to read one from. Shape: gardens of 1.7 ha walked in the open, so an area; no point is written, since no source
+  read gives one.

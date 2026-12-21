@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: isuien-garden
+ids: {wikidata: Q2745677, osm: way/97082272}
+statements:
+  name: Isuien Garden
+  alias: [Isui-en, Isuien, 依水園]
+  shape: area
+  location: {lat: 34.685791, lon: 135.837742}
+  placed_in: Japan > Nara Prefecture > Nara
+  within: {value: nara-park, source: judgement, note: "at Suimon-chō 74, between Tōdai-ji's Nandaimon, which it borrows as scenery, and Kōfuku-ji, on ground that was Kōfuku-ji's sub-temple Manishu-in: inside the 660 ha Nara Park a visitor knows, which takes in the precincts and the ground beside them (ja.wikipedia 奈良公園), though outside the 502 ha urban park"}
+  construction:
+    - {from: "1673", until: "1681", source: https://isuien.or.jp/garden, note: "the Front Garden, made by the Nara bleached-linen merchant Kiyosu Dōsei in the Enpō era (延宝年間, the 1670s) round the Sanshū-tei, moved here, and the Teishū-ken; the years are the era's bounds, as the English page writes them; the Japanese page dates it Kanbun 12 and writes 1673"}
+    - {until: "1899", source: https://en.wikipedia.org/wiki/Isui-en, note: "the larger Rear Garden, made for the businessman Seki Tōjirō; the Japanese page and the garden's own page date it only to the Meiji era"}
+    - {from: "1939", until: "", source: https://ja.wikipedia.org/wiki/依水園, note: "the Nakamura family, shipowners, bought both gardens in 1939 and made them one"}
+    - {until: "1969", source: https://ja.wikipedia.org/wiki/依水園, note: "the Neiraku Museum, built to show the Nakamura family's collection"}
+  use:
+    - {value: villa garden of Nara merchants, from: "167X", until: "1969", source: https://isuien.or.jp/garden, note: "Kiyosu Dōsei's villa, then Seki Tōjirō's garden for tea and poetry gatherings, then the Nakamura family's"}
+    - {value: garden and museum open to the public, from: "1969", source: https://ja.wikipedia.org/wiki/依水園, note: "the Neiraku Museum built in 1969 and opened to the public with the garden (寧楽美術館を建設して一般公開している)"}
+  access: open
+  website: https://isuien.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Isui-en
+  picture: "Isuien and Nandaimon.JPG"
+  address: 74 Suimon-chō, Nara
+  stood: {from: "167X", source: https://isuien.or.jp/garden, note: "the Front Garden of the Enpō era, the 1670s by the garden's own page"}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://isuien.or.jp/garden
+  - https://en.wikipedia.org/wiki/Isui-en
+  - https://ja.wikipedia.org/wiki/依水園
+unmodelled:
+  - fact: "Isuien's Front Garden is dated only to the Enpō era, 1673-1681"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The making of Isuien's Rear Garden is given to the 12th master of Urasenke, Yūmyōsai, by the Japanese page and to the garden maker Horitoku by the English page; the garden's own page names neither, and has Yūmyōsai guide only its Seishū-an teahouse"
+    missing: a maker held as an attribution, apart from a maker known for certain
+  - fact: "Isuien's Sanshū-tei was a building Kiyosu Dōsei moved here as his villa's main house, and its Yagyū-dō is the memorial hall of Hōtoku-ji, the Yagyū clan's temple, moved here in the Meiji era"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  A Place of Scenic Beauty of two stroll gardens fed by the Yoshiki River: the enclosed Front Garden of the early Edo
+  period, round its thatched Sanshū-tei, and the larger Meiji Rear Garden, a hill garden that borrows Mount
+  Wakakusa, Mount Kasuga, Mount Mikasa and the roof of Tōdai-ji's Nandaimon, with the Hyōshin-tei teahouse of about
+  1900 and the Yagyū-dō, a memorial hall moved from Hōtoku-ji. About 1.35 ha (the English page). The Neiraku
+  Museum's collection of Chinese bronzes and Korean and Japanese ceramics is seen on the same ticket. Closed on
+  Tuesdays (the garden's own page). The pages differ on who made the Rear Garden, so no maker is written.

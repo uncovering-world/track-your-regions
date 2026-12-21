@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: toei-kyoto-studio-park
+ids: {wikidata: Q11103541}
+statements:
+  name: Uzumasa Kyoto Village
+  alias: [Toei Kyoto Studio Park, Toei Uzumasa Eigamura, 東映太秦映画村, 太秦映画村, Uzumasa Eigamura]
+  shape: area
+  location: {lat: 35.01639, lon: 135.70833}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use: {value: theme park, from: "1975-11-01", source: https://ja.wikipedia.org/wiki/太秦映画村, note: "part of Toei's Kyoto film studio, with its open sets, separated and opened to the public on 29,000 m² as Tōei Uzumasa Eigamura; the English page gives the same date"}
+  closure:
+    - {from: "2020-04", until: "2020-05", source: https://ja.wikipedia.org/wiki/太秦映画村, note: "closed for about a month in April 2020 by the coronavirus"}
+    - {from: "2026-02-24", until: "2026-03-28", source: https://en.wikipedia.org/wiki/Toei_Kyoto_Studio_Park, note: "closed to prepare the first phase of its renewal, reopened on 28 March 2026 under its new name"}
+  access: open
+  website: https://eigamura.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Toei_Kyoto_Studio_Park
+  picture: "Toei Kyoto Studio Park from above.jpg"
+  address: 10 Uzumasa Higashi-Hachioka-chō, Ukyō-ku, Kyoto
+  stood: {from: "1975-11-01", source: https://ja.wikipedia.org/wiki/太秦映画村}
+kinds:
+  theme-parks: {}
+sources:
+  - https://ja.wikipedia.org/wiki/太秦映画村
+  - https://en.wikipedia.org/wiki/Toei_Kyoto_Studio_Park
+  - https://www.japan-guide.com/e/e3934.html
+  - https://eigamura.com/
+notes: |
+  A film set and theme park in Uzumasa, on the grounds of Toei's Kyoto studio, where period dramas are still
+  filmed: streets of an Edo-period town, a replica of the old Nihonbashi bridge, a court house, a Meiji police
+  box and part of the Yoshiwara quarter, with sword-fight and character shows, costume dressing and visits to
+  shoots. Toei's president Okada Shigeru set it up in place of a plan to sell the studio; it opened on
+  1 November 1975 and is called one of Japan's first theme parks. Renamed on 28 March 2026 from Tōei Uzumasa
+  Eigamura (Toei Kyoto Studio Park) to Uzumasa Eigamura (Uzumasa Kyoto Village): the file takes the current
+  name, the old one, the survey's, stays as an alias. The website is the park's current one; the one Wikidata
+  names (toei-eigamura.com) now forwards to it. No construction is written: the park is the studio's open sets,
+  whose dates no page gives, and the studio is older than the park; the park stood from its opening, as a zoo
+  or park does.

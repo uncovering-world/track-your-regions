@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: higashiyama-district
+statements:
+  name: Higashiyama district
+  alias: [Higashiyama]
+  shape: area
+  location: {value: {lat: 34.99859, lon: 135.78081}, source: https://www.wikidata.org/wiki/Q80622906, note: "Ninenzaka's point, in the middle of the district between Kiyomizu-dera and Yasaka Shrine; the district has no item and japan-guide's page draws no map"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  access: open
+  picture: {rule: "A photograph of the district's preserved streets, such as Sannenzaka or Ninenzaka, or the Yasaka Pagoda above them", note: "the ward's item, which the survey line held, pictures the Shirakawa canal in Gion"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://www.japan-guide.com/e/e3959.html
+  - https://ja.wikipedia.org/wiki/産寧坂
+  - https://en.wikipedia.org/wiki/Sannenzaka
+notes: |
+  The preserved historic district on the lower slopes of the Higashiyama hills, "around Kiyomizudera" and
+  "especially between Kiyomizudera and Yasaka Shrine" (japan-guide): narrow lanes of wooden buildings and old
+  shops, a walk of about two kilometres. The Sannenzaka and Ninenzaka slopes carry it from the temple north to
+  Kōdai-ji, the Yasaka Pagoda and the shrine (the Japanese page of Sannenzaka). Its core is the Sannenzaka
+  Important Preservation District for Groups of Traditional Buildings (京都市産寧坂伝統的建造物群保存地区),
+  selected in 1976 with about 5.3 ha and enlarged in 1996 by the Ishibe-kōji lanes to about 8.2 ha, over parts
+  of Gion-machi Minamigawa, Kiyomizu 2- and 3-chōme, Shimokawara-chō, Yasaka Kami-machi and other blocks.
+  Kiyomizu-dera, Kōdai-ji, the Yasaka Pagoda and the Sannenzaka and Ninenzaka streets state their within.
+  japan-guide also names Yasaka Shrine and Maruyama Park, at the district's northern end; Yasaka Shrine is
+  written within Gion, whose eastern limit it is.
+  The survey line held Q1203862, the ward Higashiyama-ku, which also holds Gion, Sanjūsangen-dō and Tōfuku-ji,
+  none of which a traveller counts in this district. The line is corrected to no item, with japan-guide's page
+  as its source: no Wikidata item was found for the historic district or its preservation district (the
+  designation is stated on Sannenzaka's item, Q11574990, a street).

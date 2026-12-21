@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: ashura-statue
+ids: {wikidata: Q123247717}
+statements:
+  name: Ashura statue of Kōfuku-ji
+  alias: [Youthful Ashura, Ashura of Kōfuku-ji, 阿修羅像]
+  held_at:
+    - {value: kofuku-ji-national-treasure-hall, from: "1959", source: https://en.wikipedia.org/wiki/Youthful_Ashura, note: "on permanent display since 1959"}
+    - {value: world/tokyo-national-museum, role: loan, from: "2009", until: "2009", source: https://en.wikipedia.org/wiki/Youthful_Ashura, note: "the 2009 Ashura exhibition, which went on to the Kyushu National Museum"}
+    - {value: kofuku-ji, from: "0734", until: "1959", source: https://ja.wikipedia.org/wiki/興福寺, note: "made for the Western Golden Hall's Shaka group of 734; the hall burned in 1717"}
+  iconic: true
+  wikipedia_url: https://en.wikipedia.org/wiki/Youthful_Ashura
+  picture: "Kofukuji Ashura 4.jpg"
+  work_type: sculpture
+  depicts: [Q1637262]
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Youthful_Ashura
+  - https://ja.wikipedia.org/wiki/興福寺
+  - https://www.japan-guide.com/e/e4101.html
+unmodelled:
+  - fact: "The Ashura of Kōfuku-ji was made in 734"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "The Ashura of Kōfuku-ji is attributed to the sculptor Shōgun Manpuku, with Hata no Ushikai as its painter"
+    missing: "a value held as attributed or probable, apart from one known for certain"
+notes: |
+  The three-faced, six-armed Ashura of hollow dry lacquer, 153.4 cm, one of the Eight Legions (Hachibushū) made in
+  734 for Empress Kōmyō's Western Golden Hall around its Shaka. The hall burned in 1717; the statues survived, and
+  the National Treasure Hall has shown it since 1959. Where it stood between 1717 and 1959 is not dated by the
+  pages read, so the temple's period runs to 1959. A National Treasure since 1952, the year of its three weeks at
+  Mitsukoshi; in 2009 it drew 946,172 visitors in Tokyo and 1.656 million with Kyushu. Those two loans are noted,
+  not written: the gold holds no file of the Kyushu National Museum or the Mitsukoshi store.
+  Depicts an asura (Q1637262), as Wikidata's item states.

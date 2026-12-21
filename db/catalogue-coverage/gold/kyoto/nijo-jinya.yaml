@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nijo-jinya
+ids: {wikidata: Q21019689}
+statements:
+  name: Nijo Jinya
+  alias: [Nijō Jinya, Nijō Jin'ya, Ogawa family residence, 二条陣屋, 小川家住宅]
+  shape: point
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use:
+    - {value: house, source: https://ja.wikipedia.org/wiki/二条陣屋, note: "the Ogawa family's house, which they still live in (当住宅の居住者である小川家)"}
+    - {value: rice money-changer and medicine merchant, until: "", source: https://ja.wikipedia.org/wiki/二条陣屋, note: "the family traded as Yorozuya Heiemon, changing rice for money from 1670 and dealing in medicines from the seventh Heiemon; the house was built as a merchant's house"}
+    - {value: lodging for daimyo, until: "", source: https://ja.wikipedia.org/wiki/二条陣屋, note: "a kujiyado (公事宿), where lords with business at the offices near Nijō Castle stayed, hence 陣屋"}
+  access: {value: restricted, source: https://www.japan-guide.com/e/e3926.html, note: "seen only on guided tours, in Japanese, at 10:00 and 11:00, booked online in advance"}
+  website: https://nijyojinya.net/
+  wikipedia_url: https://ja.wikipedia.org/wiki/二条陣屋
+  picture: "Nijo Jinya residence (Kyoto) Minka hdsr S5 03.jpg"
+  address: Sanbō-Ōmiya-chō, Ōmiya-dōri Oike-sagaru, Nakagyō-ku, Kyoto
+  stood: true
+kinds:
+  historic-houses: {}
+sources:
+  - https://ja.wikipedia.org/wiki/二条陣屋
+  - https://www.japan-guide.com/e/e3926.html
+  - https://nijyojinya.net/english/
+unmodelled:
+  - fact: "Nijō Jinya's main house was built after the great fire of 1788, towards the end of the 18th century"
+    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
+notes: |
+  One of the largest machiya of Kyoto, south of Nijō Castle: a merchant's house that also lodged daimyo, with
+  plastered fireproof walls, a warriors' loft over the great room, hidden stairs and trap doors, which the tours
+  show. Built after the Tenmei fire of 1788; its shop wing on Ōmiya-dōri was pulled down for the Taishō
+  enthronement. Designated in 1944 as 小川家住宅, the second farmhouse or townhouse so designated (main house and
+  two storehouses), with its land added in 1980; an Important Cultural Property.
+  No point is written: Wikidata's item has none, no page read gives one, and OpenStreetMap is not read live.
+  The address is the Japanese page's, which gives the street and the chō and no lot number. The house's own
+  English page: the Ogawas live in it, and it is seen only on the Japanese tour.

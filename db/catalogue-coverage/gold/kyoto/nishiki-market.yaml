@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nishiki-market
+ids: {wikidata: Q11650434, osm: way/772134672}
+statements:
+  name: Nishiki Market
+  alias: [Nishiki Ichiba, 錦市場, Kyoto's Kitchen]
+  shape: line
+  location: {lat: 35.00503, lon: 135.76614}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  length_km: {value: 0.39, source: https://www.kyoto-nishiki.or.jp/, note: "the market's own page: 390メートルの長い市場"}
+  use: {value: market, from: "1615", source: https://www.kyoto-nishiki.or.jp/about/, note: "in Genna 1 (1615) the shogunate licensed Nishiki as one of Kyoto's three privileged fish wholesale markets (三店魚問屋), which the market counts as its beginning as a fish market"}
+  access: open
+  website: https://www.kyoto-nishiki.or.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Nishiki_Market
+  picture: "Nishiki ichiba kyoto.jpg"
+  stood: true
+kinds:
+  markets: {}
+sources:
+  - https://www.kyoto-nishiki.or.jp/about/
+  - https://ja.wikipedia.org/wiki/錦市場
+  - https://en.wikipedia.org/wiki/Nishiki_Market
+  - https://www.japan-guide.com/e/e3931.html
+unmodelled:
+  - fact: "Fish is said to have been sold on Nishikikōji from the Enryaku era (782-805), unrecorded; a record of 1311 shows a few fish shops there; the shogunate's licence of 1615 began the fish market"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  "Kyoto's Kitchen": the food market along Nishikikōji-dōri, one block north of Shijō-dōri, from Teramachi-dōri
+  west to Takakura-dōri, about 390 m under a red, green and yellow arcade, with about 130 shops of fish, Kyoto
+  vegetables, pickles, tofu and yuba, sweets and ready food. The sale of fish here is put by tradition in the
+  Heian period, fed by cold groundwater close to the palace; the market dates its beginning to the shogunate's
+  licence of 1615 (the use is from then), and japan-guide's "first shop opening around 1310" is the 1311 record.
+  Its present stone paving dates from 1984 and its arcade canopy from 1993 (the English page): renewals of an
+  old street, so not written as its construction. Eating while walking is now forbidden in the market (the
+  Japanese page, 2025).
+  Nishikikōji is a street of the Heian capital, Gusoku-kōji until it was renamed in 1054 by the market's
+  account; no page dates its laying out, so the street stands without a date.

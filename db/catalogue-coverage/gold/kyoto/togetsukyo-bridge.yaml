@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: togetsukyo-bridge
+ids: {wikidata: Q11561923, osm: way/519319727}
+statements:
+  name: Togetsukyō Bridge
+  alias: [Togetsukyo Bridge, Togetsukyō, Togetsu-kyō, 渡月橋, Moon Crossing Bridge]
+  shape: point
+  location: {lat: 35.012806, lon: 135.677722}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://ja.wikipedia.org/wiki/渡月橋, note: "the page: 史跡・名勝としての嵐山を象徴する建造物, the structure that stands for Arashiyama; it joins the Katsura River's left bank to the Nakanoshima park in Ukyō-ku"}
+  construction: {until: "1934", source: https://ja.wikipedia.org/wiki/渡月橋, note: "the present steel-framed reinforced-concrete girder bridge, finished in Shōwa 9 after the wooden bridge of 1909 rotted and part of it was carried away by the flood of 2 July 1932; 155 m long, with wooden railings that keep the old bridge's look"}
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/渡月橋
+  picture: "Togetsukyo in Kyoto Arashiyama.jpg"
+  stood: {from: "1606?", source: https://ja.wikipedia.org/wiki/渡月橋, note: "the merchant Suminokura Ryōi is said (とされる) to have rebuilt the bridge on its present site in Keichō 11, 1606, when he cut the Hozu River's channel"}
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - https://ja.wikipedia.org/wiki/渡月橋
+  - https://en.wikipedia.org/wiki/Arashiyama
+unmodelled:
+  - fact: "Togetsukyō Bridge is said to have been first built by the monk Dōshō in 836, about 100 m upstream of its present site, as the Hōrin-ji bridge, before Suminokura Ryōi moved it to the present site in 1606"
+    missing: an institution's founding, apart from the construction of the building it is in
+notes: |
+  The 155 m bridge over the Katsura River (here the Ōi) at Arashiyama, part of Kyoto prefectural road 29. By
+  tradition the monk Dōshō, who revived Hōrin-ji, first built a bridge here in 836 (承和3年), some 100 m upstream;
+  it was called Hōrin-ji bridge, and Musō Soseki named it Togetsu-kyō in 1346 among Tenryū-ji's ten views. It was
+  burned in the Ōnin War, moved to its present site about 1606, burned again with Hōrin-ji in the Kinmon incident of
+  1864 and replaced by a makeshift bridge early in Meiji; later wooden bridges were washed away, and the present one
+  was finished in 1934 and restored over six years from 1995. The pages give no date for the rebuildings after the
+  fires, so its period of standing is not split. The English article named by Wikidata, Togetsukyo Bridge, is a
+  redirect to a section of Arashiyama, so the Japanese article is written. Shape: a 155 m bridge, so a point; its
+  line, when the city's outline pass reads it, is a drawing.

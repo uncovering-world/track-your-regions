@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saga-toriimoto
+ids: {wikidata: Q11054653}
+statements:
+  name: Saga-Toriimoto
+  alias: [Saga Toriimoto, 嵯峨鳥居本, Toriimoto]
+  shape: line
+  location: {value: {lat: 35.0270444, lon: 135.6655694}, source: https://ja.wikipedia.org/wiki/嵯峨鳥居本}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://www.japan-guide.com/e/e3912.html, note: "japan-guide covers the Sagano district north of the river, to its far north-west end, under Arashiyama"}
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/嵯峨鳥居本
+  picture: "Toriimoto03s3200.jpg"
+  stood: true
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://ja.wikipedia.org/wiki/嵯峨鳥居本
+  - https://www.japan-guide.com/e/e3912.html
+notes: |
+  The preserved street of the old Atago road in Ukyō-ku, at the far end of Sagano, once called Adashino and a
+  burial ground of Kyoto: the town grew before the first torii of Atago Shrine on Mount Atago, as a town of the
+  shrine's pilgrims from the middle of the Edo period. Adashino Nenbutsu-ji divides it: below, town houses under tiled roofs; above, thatched farmhouses,
+  up to the torii. A national Important Preservation District for Groups of
+  Traditional Buildings since 1979. Filed as the street a traveller walks, so a line.
+  No page dates the laying out of the Atago road here, so the street stands without a date.

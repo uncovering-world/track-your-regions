@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: murin-an
+ids: {wikidata: Q3328153, osm: way/300891384}
+statements:
+  name: Murin-an
+  alias: [Murinan, 無鄰菴, 無隣庵, Murin-an Garden]
+  shape: area
+  location: {lat: 35.0116, lon: 135.7872}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1894", until: "1896", source: https://ja.wikipedia.org/wiki/無鄰菴, note: "Yamagata Aritomo's villa, prepared from about 1892, begun in Meiji 27 and finished in Meiji 29; the English page has the work stopped by the Sino-Japanese War and resumed with Ogawa Jihei"}
+    - {until: "1898", source: https://en.wikipedia.org/wiki/Murin-an, note: "the two-storey brick Western-style house, designed by Niinomi Takamasa; the Japanese page gives 1898 too, though it pairs it with Meiji 30, which is 1897"}
+  maker:
+    - {value: Ogawa Jihei VII, role: designer, source: https://ja.wikipedia.org/wiki/無鄰菴, note: "the garden, made for Yamagata by the seventh Ueji"}
+    - {value: Niinomi Takamasa, role: architect, source: https://ja.wikipedia.org/wiki/無鄰菴, note: "the Western-style house (洋館の設計は新家孝正)"}
+  use:
+    - {value: villa of Yamagata Aritomo, from: "1896", until: "", source: https://ja.wikipedia.org/wiki/無鄰菴, note: "the setting of the Murin-an conference (無鄰菴会議); given to the city in 1941"}
+    - {value: municipal garden, from: "1941", source: https://ja.wikipedia.org/wiki/無鄰菴, note: "given in 1941 and run by the City of Kyoto since"}
+  access: open
+  website: https://murin-an.jp/
+  wikipedia_url: https://en.wikipedia.org/wiki/Murin-an
+  picture: "Murinan01r.jpg"
+  address: 31 Nanzenji Kusakawa-chō, Sakyō-ku, Kyoto
+  stood: {from: "1896", source: https://ja.wikipedia.org/wiki/無鄰菴, note: "finished in Meiji 29, 1896"}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Murin-an
+  - https://ja.wikipedia.org/wiki/無鄰菴
+notes: |
+  The third villa of the statesman Yamagata Aritomo to bear the name, beside the Lake Biwa Canal just west of
+  Nanzen-ji, a triangle of about 3,100 m2: a sukiya main house, a teahouse after the Yabunouchi school's En'an, a
+  brick Western-style house and the garden of 3,135 m2, a stroll garden of lawn and shallow streams fed by the canal
+  that borrows the Higashiyama hills, one of the first of the modern Japanese garden and the first of the villas
+  round Nanzen-ji that Ogawa Jihei made. A Place of Scenic Beauty since 9 June 1951. The English page's 1894-1898
+  is written as the Japanese page's 1894-1896 for the villa and garden, and 1898 for the Western-style house.

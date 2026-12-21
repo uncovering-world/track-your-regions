@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yoshikien-garden
+ids: {wikidata: Q23825091, osm: way/97082273}
+statements:
+  name: Yoshikien Garden
+  alias: [Yoshiki-en, Yoshikien, 吉城園]
+  shape: area
+  location: {lat: 34.685181, lon: 135.837331}
+  placed_in: Japan > Nara Prefecture > Nara
+  within: {value: nara-park, source: judgement, note: "at Noborioji-chō 60-1, beside Isuien, south-west of Tōdai-ji's Nandaimon, on ground that was Kōfuku-ji's sub-temple Manishu-in: inside the 660 ha Nara Park a visitor knows, which takes in the precincts and the ground beside them (ja.wikipedia 奈良公園), though its own page lists the park among its surroundings"}
+  construction: {until: "1919", source: https://ja.wikipedia.org/wiki/吉城園, note: "the present house and gardens, made in Taishō 8 on ground that had become private in the Meiji era"}
+  use:
+    - {value: residence of the Shōhōin family, from: "1919", until: "", source: https://en.wikipedia.org/wiki/Yoshiki-en, note: "the Taishō-period Former Shōhōin Family Residence, a Prefectural Cultural Property since 2011"}
+    - {value: prefectural garden open to the public, from: "1989-04-01", source: https://ja.wikipedia.org/wiki/吉城園, note: "Nara Prefecture's, opened on 1 April 1989; free since April 2020"}
+  access: open
+  website: https://www.pref.nara.jp/39910.htm
+  wikipedia_url: https://en.wikipedia.org/wiki/Yoshiki-en
+  picture: "Yoshiki-en.jpg"
+  address: 60-1 Noborioji-chō, Nara
+  stood: {from: "1919", source: https://ja.wikipedia.org/wiki/吉城園}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://ja.wikipedia.org/wiki/吉城園
+  - https://en.wikipedia.org/wiki/Yoshiki-en
+notes: |
+  Three gardens beside the Yoshiki River, immediately south-west of Isuien: a pond garden made on the land's old
+  contours to be one with the house to its west, a moss garden round a thatched detached teahouse, and a garden of
+  flowers for the tea ceremony. The house, the Former Shōhōin Family Residence, twelve structures with its detached
+  teahouse, arbour and gate, became a Prefectural Cultural Property in March 2011. Kōfuku-ji's sub-temple Manishu-in
+  is said to have stood here until the Edo period. No maker is written: no page names one.

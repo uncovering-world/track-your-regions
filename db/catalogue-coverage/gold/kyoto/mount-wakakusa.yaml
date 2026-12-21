@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-wakakusa
+ids: {wikidata: Q2428328, osm: node/1427600061}
+statements:
+  name: Mount Wakakusa
+  alias: [Wakakusa-yama, 若草山, Mikasa-yama, Uguisu-yama]
+  shape: area
+  location: {lat: 34.691111, lon: 135.854444}
+  placed_in: Japan > Nara Prefecture > Nara
+  within: {value: nara-park, source: https://ja.wikipedia.org/wiki/若草山, note: "the page: 奈良公園の東端に位置する, at the east end of Nara Park, and among the hills of the prefectural park; the English page has it east of the park"}
+  season: {value: "open:03/12~", source: https://ja.wikipedia.org/wiki/若草山, note: "the grassy slopes, the first and second tiers, open for a fee from the third Saturday of March to the second Sunday of December, as of April 2016; the English page closes the mountain from 12 December to 17 March"}
+  season_rule: {value: "The slopes open from the third Saturday of March to the second Sunday of December; the summit is reached all year by the toll Shin-Wakakusayama Driveway or the Kasugayama path", source: https://ja.wikipedia.org/wiki/若草山}
+  access: {value: open, source: https://ja.wikipedia.org/wiki/若草山, note: "the climbing path is entered for a fee at the north and south gates at its foot"}
+  website: http://www.pref.nara.jp/6553.htm
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Wakakusa
+  picture: "MtWakakusa Nara Japan.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - https://en.wikipedia.org/wiki/Mount_Wakakusa
+  - https://ja.wikipedia.org/wiki/若草山
+notes: |
+  A grass-covered hill of 342 m and 33 ha at the east end of Nara Park, in three tiers (270, 308 and 342 m) that give
+  it the popular name Mikasa-yama, the "three hats", long confused with Mount Mikasa (御蓋山) by Kasuga Taisha; the
+  Uguisuzuka kofun on its top gives it the name Uguisu-yama. Its native noshiba grass is kept by the park's deer.
+  From the top the view runs over the Nara basin to the Kyoto basin, and Nara's night view from it is one of the
+  New Three Great Night Views of Japan. Its grass is burned every January in the Wakakusa Yamayaki, a festival with a
+  file of its own where the gold has one. A hill is no building, so no construction or period of standing is
+  written; the OpenStreetMap node is the peak Wikidata names.

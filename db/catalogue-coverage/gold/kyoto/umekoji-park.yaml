@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: umekoji-park
+ids: {wikidata: Q11538444}
+statements:
+  name: Umekōji Park
+  alias: [Umekoji Park, 梅小路公園]
+  shape: area
+  location: {lat: 34.986528, lon: 135.745556}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {until: "1995-04-29", source: https://ja.wikipedia.org/wiki/梅小路公園, note: "laid out for the 1,200th anniversary of Heian-kyō on the ground of JR Freight's Umekōji station, which moved away in March 1990; the 11th National Urban Greening Fair was held here in 1994, before the park opened"}
+    - {until: "2014-03-08", source: https://ja.wikipedia.org/wiki/梅小路公園, note: "the Suzaku Yume Hiroba, with an open café and play equipment, and the Shiden Hiroba, which shows the city's old tramcars"}
+  access: open
+  website: https://www.kyoto-ga.jp/umekouji/
+  wikipedia_url: https://ja.wikipedia.org/wiki/梅小路公園
+  picture: "250503 Suzaku-no-niwa in Umekoji Park Kyoto Japan01s3.jpg"
+  stood: {from: "1995-04-29", source: https://ja.wikipedia.org/wiki/梅小路公園, note: "opened on 29 April 1995"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://ja.wikipedia.org/wiki/梅小路公園
+  - https://ja.wikipedia.org/wiki/京都鉄道博物館
+notes: |
+  The city's general park west of Kyoto Station, over Kankiji-chō, Hachijō-bōmon-chō and
+  Umekōji-kashira-chō, run by the Kyoto City Greenery Association: lawns, the Inochi no Mori woodland, the Suzaku no
+  Niwa garden (a Japanese Society of Landscape Architecture prize), the Midori no Yakata and the square where a Meiji
+  tramcar runs at weekends. Its south part is the site of Taira no Kiyomori's mansion Nishi-Hachijō-dai. Under the
+  park's replanning of 2009-2010 the Kyoto Aquarium (2012) and the Kyoto Railway Museum (2016) were built in and
+  beside it; the railway museum's page puts the museum inside the park (梅小路公園内にある), and the gold's park is
+  that whole ground, though the park's page places the old steam locomotive museum across the San'in line. It has no
+  English article, so the Japanese one is written. A park made for the public, so no use is written.

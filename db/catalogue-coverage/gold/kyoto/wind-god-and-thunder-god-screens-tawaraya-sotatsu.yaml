@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: wind-god-and-thunder-god-screens-tawaraya-sotatsu
+ids: {wikidata: Q105086910}
+statements:
+  name: Wind God and Thunder God screens
+  alias: [Fūjin Raijin-zu, Fujin Raijin-zu, Wind God and Thunder God, 風神雷神図屏風]
+  maker: {value: Tawaraya Sōtatsu, role: artist, source: https://www.kenninji.jp/property/, note: "the temple: no signature or seal, but held to be Sōtatsu's own work and the masterpiece of his late years; the Japanese page says the same"}
+  held_at: {value: kyoto-national-museum, source: https://www.kenninji.jp/property/, note: "the temple: 現在は京都国立博物館に寄託, deposited with the museum, which shows it in its exhibitions; no page read dates the deposit"}
+  wikipedia_url: https://ja.wikipedia.org/wiki/風神雷神図屏風_(俵屋宗達)
+  picture: "Wind God and Thunder God Screens by Tawaraya Sotatsu hi-res.png"
+  work_type: painting
+  depicts: [Q1483957, Q12808082]
+kinds:
+  notable-works: {}
+sources:
+  - https://www.kenninji.jp/property/
+  - https://ja.wikipedia.org/wiki/風神雷神図屏風_(俵屋宗達)
+  - https://en.wikipedia.org/wiki/Tawaraya_Sōtatsu
+unmodelled:
+  - fact: "Sōtatsu's Wind God and Thunder God screens were painted in the early 17th century"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "Kennin-ji owns Sōtatsu's Wind God and Thunder God screens and has deposited them with the Kyoto National Museum, while it shows a high-definition reproduction in its own rooms"
+    missing: "a work's owner apart from the place that holds it: held_at names the holder, and an owner that has deposited the work elsewhere has no field"
+notes: |
+  A pair of two-fold screens on gold leaf, about 154.5 by 169.8 cm each, the Wind God on the right and the
+  Thunder God on the left; a National Treasure since 1952. Unsigned and unsealed, held to be Sōtatsu's, of the
+  early 17th century (the Japanese page dates it no closer). Kōrin's and Hōitsu's copies follow it.
+  Not iconic: the museum shows it only in its exhibitions, and the screens a traveller sees at Kennin-ji, where
+  the guides send them, are a reproduction, noted here and not written as a work (Rome's practice for a copy in
+  place of its original). Depicts Fūjin (Q1483957) and Raijin (Q12808082), as Wikidata's item states.

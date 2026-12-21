@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: 1001-statues-of-the-thousand-armed-kannon
+ids: {wikidata: Q107046743}
+statements:
+  name: 1,001 statues of the Thousand-armed Kannon
+  alias: [Thousand-armed Kannon of Sanjūsangen-dō, 千体千手観音立像, 木造千手観音立像]
+  held_at: {value: sanjusangen-do, source: https://ja.wikipedia.org/wiki/三十三間堂}
+  iconic: true
+  picture: "Sanjusangendo 1979.1.55P01B.jpg"
+  work_type: sculpture
+  depicts: [Q10904910]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/三十三間堂
+  - https://en.wikipedia.org/wiki/Sanjūsangen-dō
+unmodelled:
+  - fact: "Of Sanjūsangen-dō's 1,001 standing Kannon, 124 are of the hall's founding in 1164, saved from the fire of 1249, 876 of the rebuilding finished in 1266 and one of the Muromachi period"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "The 1,001 standing Kannon of Sanjūsangen-dō were made by the sculptors of the Kei, En and In schools, of whom 504 statues name their maker and the Heian ones none; Tankei made nine"
+    missing: "the makers of a work made by many hands, most of them unnamed: maker lists people, and the named few would state the work's makers wrongly whole"
+notes: |
+  A thousand life-size standing Thousand-armed (eleven-headed) Kannon in ten tiers, five hundred on either side of
+  Tankei's seated Kannon, with one more behind it: 1,001. Of cypress, joined-block or split-and-joined, lacquered
+  and gilt, about 166 cm high each. 124 are Chōkan-period statues of the founding of 1164, saved from the fire of
+  1249; 876 were made for the rebuilding; one, No. 32, is Muromachi. Some had been deposited with the Tokyo,
+  Kyoto and Nara National Museums; they came back in 2018, when the 1,001 were designated a National Treasure,
+  after a restoration of 45 years finished in 2017.
+  No maker is written: Tankei made nine of them (Nos. 10-40 and 520-560), and 504 Kamakura statues name sculptors of
+  the Kei, En and In schools; the work of many hands is filed (gaps.yaml). The seated principal image is a work of its own (thousand-armed-kannon-seated-sanjusangen-do).
+  No article of the statues themselves; the temple's Japanese page describes them, so no wikipedia_url.

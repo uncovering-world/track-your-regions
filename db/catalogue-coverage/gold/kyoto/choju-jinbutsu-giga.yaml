@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: choju-jinbutsu-giga
+ids: {wikidata: Q736832}
+statements:
+  name: Chōjū-jinbutsu-giga
+  alias: [Choju-giga, Scrolls of Frolicking Animals, Chōjū-giga, 鳥獣人物戯画, 鳥獣戯画]
+  held_at:
+    - {value: world/tokyo-national-museum, source: https://en.wikipedia.org/wiki/Chōjū-jinbutsu-giga, note: "the English page's present location names the Tokyo and Kyoto National Museums; no page read says which scrolls are in which"}
+    - {value: kyoto-national-museum, source: https://en.wikipedia.org/wiki/Chōjū-jinbutsu-giga}
+    - {value: kozan-ji, from: "1519", until: "", source: https://ja.wikipedia.org/wiki/鳥獣人物戯画, note: "first recorded in the temple's inventory of treasures of 1519; the 1253 colophon suggests it was not yet there; no page read dates the deposit with the museums"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Chōjū-jinbutsu-giga
+  picture: "Chouju 1st scroll-01.jpg"
+  work_type: painting
+  depicts: [Q9394, Q1367, Q53636]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/鳥獣人物戯画
+  - https://en.wikipedia.org/wiki/Chōjū-jinbutsu-giga
+  - https://kosanji.com/chojujinbutsugiga/
+unmodelled:
+  - fact: "Of the Chōjū-jinbutsu-giga's four scrolls, the first two are of the late Heian period and the last two of the Kamakura period"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "The Chōjū-jinbutsu-giga is traditionally attributed to Toba Sōjō Kakuyū; other painters have been named, and none is proven"
+    missing: "a value held as attributed or probable, apart from one known for certain"
+  - fact: "Kōzan-ji owns the Chōjū-jinbutsu-giga, which is kept in the Tokyo and Kyoto National Museums, while the temple shows reproductions"
+    missing: "a work's owner apart from the place that holds it: held_at names the holder, and an owner that has deposited the work elsewhere has no field"
+notes: |
+  Four ink handscrolls (甲乙丙丁), about 30 cm high and 9 to 12 m long, the first with its rabbits, frogs and monkeys
+  at play the best known: the first and second late Heian, the third and fourth Kamakura (the temple's page and the
+  Japanese page). Kōzan-ji says it is by tradition Toba Sōjō Kakuyū's, that other names have been put forward, and
+  that the maker is unknown, so none is written. A National Treasure as 紙本墨画 鳥獣人物戯画 四巻 since 1952;
+  taken apart and repaired in 2009-2013. Five fragments cut from it are elsewhere, one in the Tokyo National
+  Museum and one kept at the MIHO Museum among them.
+  Not iconic: the museums show it in exhibitions only, and the scrolls a traveller sees at Kōzan-ji's Sekisui-in
+  are reproductions (noted, not written as a work: Rome's practice for a copy in place of its original). The
+  survey's venue, Kōzan-ji, is the owner. Depicts rabbits (Q9394), monkeys (Q1367) and frogs (Q53636) among the
+  animals Wikidata's item states; the bow and arrow it also states are not written.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pontocho
+ids: {wikidata: Q536881, osm: relation/11576233}
+statements:
+  name: Pontocho
+  alias: [Ponto-chō, Pontochō, 先斗町]
+  shape: line
+  location: {value: {lat: 35.007969, lon: 135.771111}, source: https://en.wikipedia.org/wiki/Ponto-chō}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction: {from: "1670", until: "1670", source: https://ja.wikipedia.org/wiki/先斗町, note: "a sandbank of the Kamo River, filled in by the embankment works of Kanbun 10 (寛文10年, 1670) and called Shin-Kawaramachi-dōri; the first teahouses came about Shōtoku 2 (1712)"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Ponto-chō
+  picture: "Pontocho by Wolfiewolf in Nabeyacho, Kyoto.jpg"
+  stood: {from: "1670", source: https://ja.wikipedia.org/wiki/先斗町}
+kinds:
+  squares-and-streets: {type: street}
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ponto-chō
+  - https://ja.wikipedia.org/wiki/先斗町
+  - https://www.japan-guide.com/e/e3921.html
+notes: |
+  A hanamachi and dining quarter built along one long, narrow alley from Shijō-dōri to the street a block south
+  of Sanjō-dōri, between the Kamo River and Kiyamachi-dōri; the restaurants on its east side build their summer
+  platforms (納涼床) over the river, and the Pontochō Kaburenjō stands near its north end. "Chō" though it is
+  called, there is no place name Pontochō in the address system. Teahouses date from about 1712, geisha were
+  licensed in 1859, and the Kamogawa Odori has been danced here since 1872. Filed as the alley a traveller
+  walks and as the quarter it makes, so a line. Wikidata's inception of 1674 is not followed: the Japanese page
+  dates the filling of the river bank to 1670.

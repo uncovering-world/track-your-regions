@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teradaya
+ids: {wikidata: Q123356815}
+statements:
+  name: Teradaya
+  alias: [Terada-ya, Teradaya Inn, 寺田屋]
+  shape: point
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: fushimi-sake-district, source: https://www.japan-guide.com/e/e3938.html, note: "the guide lists it among the district's sites: it stands near the sake breweries, by the canal's boat landing"}
+  use:
+    - {value: inn, from: "1906", source: https://ja.wikipedia.org/wiki/寺田屋, note: "reopened as a ryokan in 1906 after a large alteration; it takes overnight guests and shows its rooms by day (japan-guide)"}
+    - {value: boat inn, from: "1868?", until: "", source: https://ja.wikipedia.org/wiki/寺田屋, note: "a funayado for the Yodo river boats, in business again soon after the battle of 1868 by two travellers' diaries"}
+  access: open
+  wikipedia_url: https://ja.wikipedia.org/wiki/寺田屋
+  picture: "Terada-ya, gaikan.jpg"
+  address: 263 Minamihama-chō, Fushimi-ku, Kyoto
+  stood: {from: "1868?", source: https://ja.wikipedia.org/wiki/寺田屋, note: "the 2023 study: rebuilt on the present lot within the Keiō era, with parts of the old building; the City of Kyoto had concluded in 2008 that the old inn burned and this one was built later, and its registration is of 1905"}
+kinds:
+  historical-sites: {}
+sources:
+  - https://ja.wikipedia.org/wiki/寺田屋
+  - https://ja.wikipedia.org/wiki/寺田屋事件
+  - https://en.wikipedia.org/wiki/Teradaya_incident
+  - https://www.japan-guide.com/e/e3938.html
+unmodelled:
+  - fact: "The Teradaya inn of the incidents of 1862 and 1866 stood on the lot east of the present building, a memorial garden owned by the city since 1914, and was burned or damaged in the battle of Toba-Fushimi in 1868"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "Whether the present Teradaya was rebuilt in the Keiō era from the old inn's parts, as a 2023 study argues, or built later, as the City of Kyoto concluded in 2008, is disputed"
+    missing: "a value held as attributed or probable, apart from one known for certain"
+notes: |
+  The boat inn at Fushimi's river port where Satsuma loyalists were cut down in 1862 and Sakamoto Ryōma escaped an
+  attack in 1866. After press reports, the City of Kyoto concluded on 24 September 2008 that the old building
+  burned in the battle of 1868 and that the present one, at lot 263, was built later on the lot to the west
+  (registered in 1905, its bath wing added in 1908); the shown "sword cuts" and "Oryō's bath" cannot be of 1866.
+  A 2023 study, from diaries and later records, holds that it was rebuilt within the Keiō era (to 1868) with the
+  old parts and much altered in 1906, so not a reconstruction. The stood period follows the study, with "?"; the
+  inn's earlier years on the next lot are filed (gaps.yaml).
+  No point is written: Wikidata's item has none, no page read gives one, and OpenStreetMap is not read live.

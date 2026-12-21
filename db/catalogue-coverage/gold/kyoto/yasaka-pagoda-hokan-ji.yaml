@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 34.99855, lon: 135.77924}
   placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: higashiyama-district, source: https://www.japan-guide.com/e/e3959.html, note: "japan-guide's Higashiyama District names the Yasaka Pagoda \"one of the most visible and recognizable landmarks in the district\""}
   construction: {until: "1440", source: https://ja.wikipedia.org/wiki/法観寺, note: "the five-storied pagoda, 46 m high, rebuilt in Eikyō 12 (1440) with the aid of the shōgun Ashikaga Yoshinori, on the foundation stone of the first pagoda"}
   access: {value: open, source: https://ja.wikipedia.org/wiki/法観寺, note: "seen at any time from Yasaka-dōri; its interior, up to the second storey, is opened on irregular days from 10:00 to 15:00, mostly at weekends in season, and not to children under junior-high age"}
   wikipedia_url: https://en.wikipedia.org/wiki/Yasaka_Pagoda
@@ -30,7 +31,6 @@ notes: |
   little else. Its stood is the pagoda's: each of its four pagodas stood on the same foundation, and each burned
   before the next. The temple took its present name in 1240.
   No website is written: Wikidata names none, and the Japanese page links Kyoto City's tourist page.
-  Not written within the survey's gion or higashiyama-district: the first is the quarter north of it, and the
-  second is identified with the ward (Q1203862); the Sannenzaka-Ninenzaka streets around it are the place a
-  traveller would name.
+  Within the gold's higashiyama-district, the preserved historic district between Kiyomizu-dera and Yasaka
+  Shrine, which japan-guide counts it a landmark of; not within gion, the quarter north of it.
   Shape: one tower, so a point.

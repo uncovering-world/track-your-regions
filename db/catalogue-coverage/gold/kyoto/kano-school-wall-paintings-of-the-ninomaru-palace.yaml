@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: kano-school-wall-paintings-of-the-ninomaru-palace
+statements:
+  name: Kanō-school wall paintings of the Ninomaru Palace
+  alias: [Ninomaru Palace wall paintings, 二条城二之丸御殿障壁画, 二の丸御殿障壁画]
+  maker:
+    - {value: Kanō Tan'yū, role: artist, source: https://ja.wikipedia.org/wiki/二条城, note: "the Shikidai and the Ōhiroma, by the plan 二条御城御指図"}
+    - {value: Kanō Naonobu, role: artist, source: https://ja.wikipedia.org/wiki/二条城, note: "the Kuroshoin, by the same plan; the castle's page gives him the Kuroshoin's sliding doors too"}
+  held_at: {value: nijo-castle, from: "1626", source: https://nijo-jocastle.city.kyoto.lg.jp/introduction/tenji/, note: "painted for the Kan'ei rebuilding of the palace, finished in 1626; the originals are kept in the castle's Exhibition and Storage Hall, opened in October 2005, and reproductions stand in the rooms"}
+  iconic: true
+  work_type: painting
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/二条城
+  - https://en.wikipedia.org/wiki/Nijō_Castle
+  - https://nijo-jocastle.city.kyoto.lg.jp/introduction/tenji/
+  - https://nijo-jocastle.city.kyoto.lg.jp/introduction/highlights/ninomaru/
+  - https://www.japan-guide.com/e/e3918.html
+unmodelled:
+  - fact: "The Ninomaru Palace's wall paintings were painted for the palace's rebuilding of 1624-1626"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "The Shiroshoin's paintings are given to Kanō Kōi by the castle's plan, against other scholars' attributions, and in 2019 the castle's research gave the Ōhiroma's pine and hawks to Kanō Sanraku rather than Tan'yū"
+    missing: "a value held as attributed or probable, apart from one known for certain"
+notes: |
+  The 1,016 panels (954 and 62 appended) of gold-ground and ink paintings on the sliding doors, walls and alcoves
+  of the six buildings of the Ninomaru Palace, painted by Kanō Tan'yū and the Kanō workshop for the rebuilding of
+  1624-1626 before Emperor Go-Mizunoo's visit; the Ōhiroma's giant pines and the Tōzamurai's tigers among bamboo
+  are the best known. An Important Cultural Property since 1982.
+  What a visitor walks past in the rooms are reproductions: the castle swaps the originals out panel by panel as
+  its copyists finish each, and keeps the originals in the Exhibition and Storage Hall in the castle grounds
+  (opened 10 October 2005, a separate 100-yen ticket), which shows about 30 of them at a time, four times a year.
+  The reproductions are noted here and not written as works of their own: they stand where the originals hung,
+  in the same castle that holds the originals (Rome's practice for a copy in place of its original). No page read
+  dates when the swapping began. No Wikidata item was found for the set, and no article of it, so no wikipedia_url.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-handicraft-center
+statements:
+  name: Kyoto Handicraft Center
+  alias: [京都ハンディクラフトセンター]
+  shape: point
+  location: {value: {lat: 35.0176914, lon: 135.7802672}, source: https://www.kyotohandicraftcenter.com/access/, note: "the point of the map on the centre's access page"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  use: {value: shop, from: "1967", source: https://www.kyotohandicraftcenter.com/about/, note: "opened in 1967 as an international shopping centre for Kyoto crafts, damascene (京象嵌) first among them, made before the buyer's eyes; its late founder 網田新太郎 gathered the damascene craftsmen scattered by the war"}
+  access: open
+  website: https://www.kyotohandicraftcenter.com/
+  address: 17 Shōgoin Entomi-chō, Sakyō-ku, Kyoto
+  stood: true
+  picture: {rule: "A photograph of the centre's building on Marutamachi-dōri, or of its craft floor", note: "the centre has no Wikidata item, so no P18"}
+kinds:
+  markets: {}
+sources:
+  - https://www.kyotohandicraftcenter.com/about/
+  - https://www.kyotohandicraftcenter.com/access/
+notes: |
+  A large crafts and souvenir store for visitors in Shōgoin, on the north side of Marutamachi-dōri across from
+  the Okazaki area of museums, the zoo and Heian Shrine: Kyoto damascene, woodblock prints, dolls and other crafts and things of "Japan" and
+  "Kyoto", two restaurants, and hands-on craft classes for school trips and tourists. A Visit Japan tourist
+  information desk licensed by JNTO since October 2007. Open 10:00 to 19:00. No Wikidata item and no
+  Wikipedia article; the survey line found none either.
+  No page read dates its building, so it stands without a date.

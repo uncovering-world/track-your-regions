@@ -16,7 +16,8 @@
     spot held as probable.
 - class: founding
   definition: >-
-    An institution's founding, apart from the construction of the building it is in.
+    An institution's or a place's founding, apart from the construction of what stands: a founding before the
+    present building, or at another site before the place came to its present one.
 - class: designation
   definition: >-
     A designation that is neither a membership of a kind nor a heritage listing, and when it was granted: a
@@ -55,3 +56,11 @@
 - class: vocabulary
   definition: >-
     A free code where a closed vocabulary is needed, so one thing is written under several words.
+- class: owner
+  definition: >-
+    Who owns a work, apart from the place that holds it: a temple's treasure deposited with a museum, which
+    held_at names, while the temple still owns it and often shows a reproduction in its place.
+- class: many-hands
+  definition: >-
+    The makers of a work made by many hands, a workshop or several schools, most of them unnamed: maker lists
+    people, and the named few would state the work's makers wrongly whole.

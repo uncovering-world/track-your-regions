@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sannenzaka-and-ninenzaka
+ids: {wikidata: [Q11574990, Q80622906], osm: [way/179116810, way/30913263]}
+statements:
+  name: Sannenzaka and Ninenzaka
+  alias: [Sannen-zaka, Ninen-zaka, Sannenzaka, Ninenzaka, 産寧坂, 三年坂, 二年坂, 二寧坂]
+  shape: line
+  location: {value: {lat: 34.996472, lon: 135.7809306}, source: https://ja.wikipedia.org/wiki/産寧坂, note: "Sannenzaka's point; Ninenzaka runs on north of it"}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: higashiyama-district, source: https://ja.wikipedia.org/wiki/産寧坂, note: "the two slopes are the streets of the Sannenzaka Important Preservation District, the core of the historic district between Kiyomizu-dera and Yasaka Shrine"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Sannenzaka
+  picture: "Sanneizaka-kyoto.JPG"
+  stood: true
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://ja.wikipedia.org/wiki/産寧坂
+  - https://en.wikipedia.org/wiki/Sannenzaka
+  - https://en.wikipedia.org/wiki/Ninenzaka
+  - https://www.japan-guide.com/e/e3959.html
+notes: |
+  Two stone-paved slopes below Kiyomizu-dera, walked as one: Sannenzaka (産寧坂, also 三年坂) steps down north
+  from Kiyomizu-zaka, the temple's approach, and the gentler Ninenzaka (二年坂), about 150 m, carries on north
+  towards Kōdai-ji, the Yasaka Pagoda and Yasaka Shrine. Both are lined with souvenir and pottery shops and
+  restaurants in old wooden buildings. Officially the name Sannenzaka covers the way as far as
+  Ninenzaka (the Japanese page). The Important Preservation District named after Sannenzaka (1976, enlarged
+  1996) is wider than the streets and is the core of the gold's higashiyama-district. The survey line names
+  both slopes with Sannenzaka's item and notes Ninenzaka's (Q80622906); the file holds both items and both
+  OpenStreetMap ways Wikidata names.
+  The English page calls Ninenzaka "an ancient" road; no page dates the laying out of either slope, so they
+  stand without a date.

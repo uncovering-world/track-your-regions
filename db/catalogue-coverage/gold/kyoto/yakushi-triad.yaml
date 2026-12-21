@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: yakushi-triad
+ids: {wikidata: Q107045996}
+statements:
+  name: Yakushi Triad
+  alias: [Yakushi Triad of Yakushi-ji, 薬師三尊像, 銅造薬師如来及両脇侍像]
+  held_at: {value: yakushi-ji, source: https://ja.wikipedia.org/wiki/薬師寺, note: "the principal image of the Kondō, rebuilt in 1976"}
+  iconic: true
+  picture: "Triad of Yakushi Nyorai.JPG"
+  work_type: sculpture
+  depicts: [Q3936251]
+kinds:
+  notable-works: {}
+sources:
+  - https://ja.wikipedia.org/wiki/薬師寺
+  - https://en.wikipedia.org/wiki/Yakushi-ji
+  - https://www.japan-guide.com/e/e4105.html
+unmodelled:
+  - fact: "The Yakushi Triad is of the late 7th or early 8th century: either cast by 688 at the first Yakushi-ji in Fujiwara-kyō and moved, or cast new after the temple moved to Heijō-kyō; the question is not settled"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  Three gilt-bronze figures, the Healing Buddha Yakushi (254.7 cm) between the bodhisattvas Nikkō (317.3 cm) and
+  Gakkō (315.3 cm), the principal image of the Kondō; counted among the summits of Japanese sculpture of the
+  7th-8th centuries. Whether it was made for the first Yakushi-ji in Fujiwara-kyō and moved, or cast new at
+  Heijō-kyō, has been argued since Meiji. The Kondō burned in 1528, was rebuilt in 1600 and again, in its Hakuhō
+  form, in 1976. A National Treasure (銅造薬師如来及両脇侍像 3躯).
+  The Japanese page, with the designation's name, says bronze; the English page's section calls later Yakushi
+  sculptures wooden and does not say this triad is. No maker is known. Depicts the Three Sages of the East
+  (Q3936251), Yakushi with Nikkō and Gakkō, as Wikidata's item states. No article of the triad itself.

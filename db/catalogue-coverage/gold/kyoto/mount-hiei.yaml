@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-hiei
+ids: {wikidata: Q748040, osm: node/6392004805}
+statements:
+  name: Mount Hiei
+  alias: [Hiei-zan, Hieizan, 比叡山, Eizan, Mount Hiei-zan]
+  shape: area
+  location: {lat: 35.066667, lon: 135.838333}
+  placed_in:
+    - {value: Japan > Shiga Prefecture > Otsu, source: https://ja.wikipedia.org/wiki/比叡山, note: "the eastern peak, Ōhiei, 848.3 m, on the border of Ōtsu and Sakyō-ku, with the first-order triangulation point named Hieizan; Enryaku-ji on its slopes (大比叡の中腹)"}
+    - {value: Japan > Kyoto Prefecture > Kyoto, source: https://ja.wikipedia.org/wiki/比叡山, note: "the western peak, Shimeigatake, 838 m, in Sakyō-ku, where the ropeway's summit station and the Garden Museum stand"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Hiei
+  picture: "Sakura MtHiei.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Mount_Hiei
+  - https://ja.wikipedia.org/wiki/比叡山
+notes: |
+  The twin-peaked mountain north-east of Kyoto on the border of Kyoto and Shiga prefectures: Ōhiei (848 m) on the
+  border and Shimeigatake (838 m) in Sakyō-ku, the "Fuji of the capital" that Kyoto sees as one triangle. Held
+  sacred since the Kojiki names it, the mountain of Hiyoshi Taisha and of Enryaku-ji, founded on it by Saichō in 788;
+  standing north-east of the capital, it was held to guard it. Its top
+  looks over Lake Biwa and the city. Climbed on old paths such as the Kirara-zaka, or by the Eizan cable car and
+  ropeway from the Kyoto side and the Sakamoto cable car from the Shiga side. The OpenStreetMap node is the peak
+  Wikidata names. A mountain is no building, so no construction or period of standing is written.

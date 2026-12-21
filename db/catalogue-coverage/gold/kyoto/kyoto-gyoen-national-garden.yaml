@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyoto-gyoen-national-garden
+ids: {wikidata: Q843854, osm: [relation/7925368, relation/7997841]}
+statements:
+  name: Kyoto Gyoen National Garden
+  alias: [Kyoto Gyoen, Kyōto-gyoen, 京都御苑]
+  shape: area
+  location: {lat: 35.023289, lon: 135.763306}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  construction:
+    - {from: "1877", until: "", source: https://ja.wikipedia.org/wiki/京都御苑, note: "after Iwakura Tomomi proposed the palace's preservation in 1877, Kyoto Prefecture cleared about 140 empty houses of princes and court nobles round it and laid out the ground, at first only the earthworks and ditches round it; the page: これが、京都御苑の始まりである"}
+    - {from: "1883", until: "1915", source: https://ja.wikipedia.org/wiki/京都御苑, note: "the works went on under the Imperial Household Ministry from 1883 and quickened for the Taishō enthronement, when the great avenue before the Kenrei Gate was rebuilt and the garden took nearly its present form; the year is the enthronement's, held at the Imperial Palace in Taishō 4, 1915, as the page says of the Nashinoki and Goō shrines"}
+  use:
+    - {value: national garden open to the public, from: "1949", source: https://ja.wikipedia.org/wiki/京都御苑, note: "made a national garden under the Ministry of Health and Welfare in Shōwa 24; the Ministry of the Environment's since 1971"}
+    - {value: grounds of the Imperial Palace under the Imperial Household Ministry, from: "1883", until: "1949", source: https://ja.wikipedia.org/wiki/京都御苑, note: "皇宮付属地, handed from Kyoto Prefecture to the ministry in Meiji 16"}
+  access: {value: open, source: https://ja.wikipedia.org/wiki/京都御苑, note: "open at all times as a national garden; the walled palaces inside it are the Imperial Household Agency's and the State Guest House the Cabinet Office's"}
+  website: https://fng.or.jp/kyoto/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyoto_Gyoen_National_Garden
+  picture: "KYOTO PARES HAMAGURIGOMON 1.jpg"
+  stood: {from: "1877", source: https://ja.wikipedia.org/wiki/京都御苑, note: "the start of the Kyoto Gyoen by the page, when the clearing of the nobles' quarter round the palace began"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://ja.wikipedia.org/wiki/京都御苑
+  - https://en.wikipedia.org/wiki/Kyoto_Gyoen_National_Garden
+  - https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace
+notes: |
+  The walled rectangle round the Kyoto Imperial Palace, about 700 m east to west and 1,300 m north to south, between
+  Teramachi, Karasuma, Marutamachi and Imadegawa streets, with nine gates and six openings kept from the Edo period
+  and some 50,000 trees. Here the court nobles' houses, once scattered through the city, were gathered round the
+  palace, a quarter widened after the Hōei fire of 1708; when the nobles moved to Tokyo the houses were cleared and
+  the ground made a garden. The gold writes the whole enclosure of 92 ha that a visitor walks into, within which stand
+  the Imperial Palace, the Sentō and Ōmiya palaces and the State Guest House: the national garden the Ministry of the
+  Environment runs is the 65 ha outside their walls (the English page's 65 ha). About four million visits a year.
+  The two OpenStreetMap relations are the ones Wikidata names.

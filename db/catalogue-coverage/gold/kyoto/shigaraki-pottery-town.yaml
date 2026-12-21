@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shigaraki-pottery-town
+ids: {wikidata: Q3482045}
+statements:
+  name: Shigaraki
+  alias: [信楽, 信楽町, Shigaraki-chō]
+  shape: area
+  location: {lat: 34.878, lon: 136.05858}
+  placed_in: {value: Japan > Shiga Prefecture > Kōka, source: judgement, note: "the city of Kōka, into which the town of Shigaraki was merged on 1 October 2004; the path's levels are the annotator's reading of the region tree"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Shigaraki,_Shiga
+  picture: "Shigaraki.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Shigaraki,_Shiga
+  - https://ja.wikipedia.org/wiki/信楽町
+notes: |
+  The pottery town of southern Shiga, one of Japan's old kiln centres, known for its Shigaraki ware fired in
+  wood-burning anagama kilns from the local clay, and for the tanuki figures made there. It was
+  a town of Kōka District, formed in its last shape in 1954, and was merged into the city of Kōka in 2004; the
+  name lives on in the addresses of Kōka-shi Shigaraki-chō. Shigaraki Palace was briefly the capital in 745.
+  The picture is the one the English page shows, pottery stacked in the town: Wikidata gives the item none.
+  The survey's alias Shigaraki is the file's name.

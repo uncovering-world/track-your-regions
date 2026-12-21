@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arashiyama-bamboo-grove
+ids: {wikidata: Q23579173, osm: relation/17656638}
+statements:
+  name: Arashiyama Bamboo Grove
+  alias: [Sagano Bamboo Forest, Bamboo Forest, 嵐山竹林の小径, Chikurin-no-komichi, 嵯峨野竹林]
+  shape: area
+  location: {lat: 35.009465, lon: 135.666772}
+  placed_in: Japan > Kyoto Prefecture > Kyoto
+  within: {value: arashiyama, source: https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto), note: "\"a natural bamboo forest in Arashiyama\"; the Japanese page: 京都市右京区嵐山にある"}
+  access: {value: open, source: https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto), note: "free since 2015; before then a charge was made to enter"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto)
+  picture: "2021 Sagano Bamboo forest in Arashiyama, Kyoto, Japan.jpg"
+kinds:
+  parks-and-gardens: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto)
+  - https://ja.wikipedia.org/wiki/竹林_(京都市)
+notes: |
+  The grove of mōsō bamboo near Tenryū-ji and Nonomiya Shrine, backing onto Arashiyama Park, walked on a main path of
+  about 500 m, the Chikurin-no-komichi; chosen in 1996 among the Ministry of the Environment's hundred soundscapes of
+  Japan. A grove is no building and no page dates its planting, so no construction or period of
+  standing is written. It is filed under parks and gardens with no type: a grove kept for walking in is in the kind,
+  and neither garden nor park is what it is. The Japanese page's area of 16 km2 cannot be the grove's and is not
+  written.
