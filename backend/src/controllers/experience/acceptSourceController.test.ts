@@ -21,6 +21,7 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 vi.mock('./publishContents.js', () => ({ placeAfterRelease: vi.fn(async () => []) }));
+vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
 // Commons is never asked from a unit test; a spec that needs its answer says what it was.
 vi.mock('../../services/sync/imageCredit.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/imageCredit.js')>()),
@@ -29,6 +30,7 @@ vi.mock('../../services/sync/imageCredit.js', async (importOriginal) => ({
 
 import { pool } from '../../db/index.js';
 import { placeAfterRelease } from './publishContents.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { CHANGESET_LANDED_SQL } from '../../services/sync/syncLogMarkers.js';
@@ -41,6 +43,7 @@ const postAcceptSource = routeAt(experienceCurationRoutes, '/:id/accept-source',
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
 const mockedPlace = placeAfterRelease as unknown as ReturnType<typeof vi.fn>;
+const outlinesRead = vi.mocked(readOutlinesAfterCommit);
 
 function makeRes() {
   return { json: vi.fn(), status: vi.fn().mockReturnThis() };
@@ -91,6 +94,7 @@ describe('acceptSourceValue', () => {
     mockedConnect.mockReset();
     mockedPlace.mockReset();
     mockedPlace.mockResolvedValue([]);
+    outlinesRead.mockClear();
   });
 
   it('refuses a curator whose scope does not reach the experience', async () => {
@@ -104,6 +108,7 @@ describe('acceptSourceValue', () => {
     );
 
     expect(res.status).toHaveBeenCalledWith(403);
+    expect(outlinesRead).not.toHaveBeenCalled();
   });
 
   it('says so when the source never proposed anything', async () => {
@@ -406,6 +411,10 @@ describe('acceptSourceValue', () => {
     expect(placeWrite?.params).toEqual(expect.arrayContaining([2, 1]));
     // A place that moved is a region fact.
     expect(mockedPlace).toHaveBeenCalledWith(5, expect.stringContaining('accepted the source coordinate'));
+    // And its outline is asked for at the coordinate it is back on, after the commit (#3293).
+    expect(outlinesRead).toHaveBeenCalledWith([5]);
+    const committed = client.query.mock.invocationCallOrder[queries.findIndex(q => q.sql === 'COMMIT')];
+    expect(outlinesRead.mock.invocationCallOrder[0]).toBeGreaterThan(committed);
   });
 
   it('releases the credit with the picture, and drops the stored one', async () => {

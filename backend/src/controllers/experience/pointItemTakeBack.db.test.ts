@@ -1,9 +1,13 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
 import { writeComponentLines, writeLineItems } from '../../services/sync/componentLineWriter.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { answerComponentItemsUnderLock, openCandidates } from './componentItemController.js';
-import { takeBackCatalogueRefusalUnderLock, takeBackRecordItemUnderLock } from './pointItemTakeBackController.js';
+import { takeBackCatalogueRefusalUnderLock, takeBackPointItem, takeBackRecordItemUnderLock } from './pointItemTakeBackController.js';
+
+// The outline read an answer asks for runs after the response (#3293); here, which places it asks.
+vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
 
 /**
  * A confirmed component item taken back (#1317), against PostgreSQL, by the
@@ -73,6 +77,7 @@ async function proposalFor(recordId: number, item: string, label: string): Promi
 }
 
 beforeEach(async () => {
+  vi.mocked(readOutlinesAfterCommit).mockClear();
   await clear();
   curatorId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
@@ -105,6 +110,21 @@ afterAll(async () => {
 });
 
 describe('a confirmed component item taken back (#1317)', () => {
+  it('asks for the outlines of the part given its item, and of the place the record answers under once the item is taken back (#3293)', async () => {
+    const outlines = vi.mocked(readOutlinesAfterCommit);
+    await confirm();
+    expect(outlines).toHaveBeenCalledWith([bologaPart]);
+    outlines.mockClear();
+
+    const admin = { id: curatorId, role: 'admin' } as Express.User;
+    const params = { id: SITE, recordId: bologa };
+    await expect(takeBackPointItem({ params, body: { item: 'Q98702' }, caller: admin })).rejects.toMatchObject({ statusCode: 409 });
+    expect(outlines).not.toHaveBeenCalled();
+
+    await takeBackPointItem({ params, body: { item: BOLOGA_FORT }, caller: admin });
+    expect(outlines).toHaveBeenCalledWith([SITE]);
+  });
+
   it("takes the item, its claim and what the confirmation wrote off the component's record and part, reopens the candidate and logs it", async () => {
     await confirm();
     expect(await stored(bologa)).toMatchObject({

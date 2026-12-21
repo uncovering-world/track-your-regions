@@ -33,6 +33,7 @@ import type { borderAnswerBodySchema, idParamSchema } from '../../types/index.js
 import { borderAskOpenSql } from './borderAskPredicates.js';
 import { correctionScope, correctUnderLock } from './placeCorrectionController.js';
 import { placeAfterRelease } from './publishContents.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { placementReport } from './placementReport.js';
 
 type Body = z.output<typeof borderAnswerBodySchema>;
@@ -143,5 +144,7 @@ export async function answerBorderAsk(
   const failures = body.answer === 'moved'
     ? await placeAfterRelease(placeId, 'A curator moved experience %d off a border')
     : [];
+  // The outline at the point where it now stands, read after the response (#3293).
+  if (body.answer === 'moved') readOutlinesAfterCommit([placeId]);
   return { experienceId: placeId, answer: body.answer, ...placementReport(failures) };
 }

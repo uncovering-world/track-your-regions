@@ -16,12 +16,14 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 vi.mock('./publishContents.js', () => ({ placeAfterRelease: vi.fn(async () => []) }));
+vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
 // Commons is somebody else's server: the credit a picture is named by is
 // answered here.
 vi.mock('../../services/sync/imageCredit.js', () => ({ creditForOneImage: vi.fn(async () => null) }));
 
 import { pool } from '../../db/index.js';
 import { placeAfterRelease } from './publishContents.js';
+import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
 import { correctPlaceBodySchema } from '../../types/index.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -32,6 +34,7 @@ const patchPlace = routeAt(experienceCurationRoutes, '/:id/place', 'patch');
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
 const mockedPlace = placeAfterRelease as unknown as ReturnType<typeof vi.fn>;
+const outlinesRead = vi.mocked(readOutlinesAfterCommit);
 
 function makeRes() {
   return { json: vi.fn(), status: vi.fn().mockReturnThis() };
@@ -75,6 +78,7 @@ describe('correctPlace', () => {
     mockedConnect.mockReset();
     mockedPlace.mockClear();
     mockedPlace.mockResolvedValue([]);
+    outlinesRead.mockClear();
     (creditForOneImage as unknown as ReturnType<typeof vi.fn>).mockClear();
   });
 
@@ -93,6 +97,7 @@ describe('correctPlace', () => {
     await answerRoute(patchPlace, { params: { id: String(LUXOR) }, body: { name: 'Anywhere' }, user: CURATOR } as never, res as never);
     expect(res.status).toHaveBeenCalledWith(403);
     expect(mockedConnect).not.toHaveBeenCalled();
+    expect(outlinesRead).not.toHaveBeenCalled();
   });
 
   it('writes the place, claims what it changed, and logs it under the site with only those keys', async () => {
@@ -114,14 +119,19 @@ describe('correctPlace', () => {
       placeId: LUXOR, location: { old: { lon: 32.639, lat: 25.6995 }, new: { lon: 32.6391, lat: 25.6996 } },
     });
     expect(mockedPlace).toHaveBeenCalledWith(LUXOR, expect.any(String));
+    // The moved part's outline is asked for once the correction has committed (#3293).
+    expect(outlinesRead).toHaveBeenCalledWith([LUXOR]);
+    const committed = client.query.mock.invocationCallOrder[queries.findIndex(q => q.sql === 'COMMIT')];
+    expect(outlinesRead.mock.invocationCallOrder[0]).toBeGreaterThan(committed);
   });
 
-  it('places nothing again after a rename', async () => {
+  it('places nothing again after a rename, and reads no outline', async () => {
     found({ is_part: true });
     const { client } = makeClient();
     mockedConnect.mockResolvedValue(client);
     await answerRoute(patchPlace, { params: { id: String(LUXOR) }, body: { name: 'Temple of Luxor' }, user: CURATOR } as never, makeRes() as never);
     expect(mockedPlace).not.toHaveBeenCalled();
+    expect(outlinesRead).not.toHaveBeenCalled();
   });
 
   describe('a place that is no part holds its picture and description in its own dialog (#2117)', () => {
