@@ -1313,13 +1313,22 @@ closure is in force from its first day (or always, with none) to its last day, r
 write. A closure never hides a place and never changes a count. A ruin in force (ADR-0267
 decision 5) reads "In ruins since 1943" on St. Nicholas in Hamburg, or "In ruins" where its start
 is not known, beside the closure on a list's row and a Discover card, in the plain colour and with
-the name not greyed, since a ruin is open to visit; it is in force by the same rule. A place's own
-card does not repeat it as a chip: its dates line right below says it to the day ("In ruins since
-22 Nov 1943"), from `time.ruined`, so the card's answer carries no ruin mark. The region read and
-the tail read the marks in three statements of their own over the page's ids (`marksOf`, over
-`idx_place_periods_closures`, `idx_place_periods_ruins` and `idx_place_seasons_of`), and the
-place's card in two, without the ruins (`marksOfPlace`), so the list's own statement is
-untouched; a place with none carries no field on a list's row and null on its card.
+the name not greyed, since a ruin is open to visit; it is in force by the same rule. A span not in
+worship (ADR-0274 decision 5, #3254) is marked the same way after the ruin: the Old Synagogue in
+Kraków reads "Not in worship since 1958", and the Aegidienkirche in Hanover carries both chips, "In
+ruins since 1943" and "Not in worship since 1952" (`ruin` and `secular` on a row, one
+`ConditionMark` each, worded by `conditionLabel`). A list read as of a past year reads the two
+conditions on that year's days (`period_meets` over `yearDaysSql`), the one begun last where two
+meet the year, so Hagia Sophia as of 1950 reads "Not in worship since 1935" and today, a mosque
+since 2020, no mark; a closure and a season stay today's on every read. A place's own card does
+not repeat a condition as a chip: its dates line right below says it to the day ("In ruins since
+22 Nov 1943", "Not in worship 1935–2020"), from `time.ruined` and `time.secular`, so the card's
+answer carries no condition mark. The region read and the tail read the marks in three statements
+of their own over the page's ids (`marksOf`: the closures over `idx_place_periods_closures`, the
+seasons over `idx_place_seasons_of`, and the conditions in one statement with a branch per
+condition, over `idx_place_periods_ruins` and `idx_place_periods_secular`), and the place's card
+in two, without the conditions (`marksOfPlace`), so the list's own statement is untouched; a
+place with none carries no field on a list's row and null on its card.
 
 **A closure with no end is checked again.** One with an end stops showing on its own; one with
 none stays until a curator ends it. Catalogue Checks' `closure-with-no-end-unchecked` lists every
