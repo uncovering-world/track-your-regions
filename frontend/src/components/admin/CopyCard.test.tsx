@@ -30,7 +30,7 @@ const dump = (keeps: Partial<Keeps>, progress: DumpsDumpsItem['progress'] = null
     newestChecked: 'answered',
     newestCheckedAt: null,
     writingDumpDate: null,
-    rederives: true,
+    rederives: 'subset',
     samples: true,
     fromCopy: true,
     schedule: { everyDays: 30, chosen: false, defaultEveryDays: 30 },

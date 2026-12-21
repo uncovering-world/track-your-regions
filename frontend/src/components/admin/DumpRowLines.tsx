@@ -46,10 +46,36 @@ export function SampleLine({ dump, tried }: { dump: DumpsDumpsItem; tried: DumpB
   );
 }
 
+/** What a re-derive makes again from the build in place, as the dump's row offers it. */
+type Rederives = NonNullable<NonNullable<DumpsDumpsItem['keeps']>['rederives']>;
+
+/**
+ * A re-derive's words, by what it makes again: the Wikidata subset's tables,
+ * or the outlines read from the OpenStreetMap layer. The action, its hint, the
+ * history row, the chip of one that ended well and the line under the dump's
+ * title.
+ */
+export const REDERIVE_WORDS: Record<Rederives, { label: string; hint: string; how: string; last: string; done: string }> = {
+  subset: {
+    label: 'Derive again',
+    hint: 'Rebuild the claims, labels, links and class tree from the subset\'s items, without reading the dump again',
+    how: 'Derived again from the subset in place',
+    last: 'Last derived again',
+    done: 'Derived',
+  },
+  outlines: {
+    label: 'Read the outlines again',
+    hint: 'Read the outlines of the sites, their parts and the squares again from the layer, without cutting the planet',
+    how: 'Outlines read again from the layer in place',
+    last: 'Outlines last read again',
+    done: 'Read',
+  },
+};
+
 /** What is built from the dump, from which dump the build in place was made, and when it was last derived again (#1526). */
 export function Kept({ dump, derived }: { dump: DumpsDumpsItem; derived: DumpBuild | undefined }) {
   if (!dump.keeps) return null;
-  const { title, built } = dump.keeps;
+  const { title, built, rederives } = dump.keeps;
   return (
     <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
       {built
@@ -57,7 +83,7 @@ export function Kept({ dump, derived }: { dump: DumpsDumpsItem; derived: DumpBui
         : <>{title}: not built yet</>}
       {derived && (
         <Box component="span" display="block">
-          Last derived again {formatRelativeTime(derived.finishedAt ?? derived.startedAt)}
+          {REDERIVE_WORDS[rederives ?? 'subset'].last} {formatRelativeTime(derived.finishedAt ?? derived.startedAt)}
           {derived.status !== 'success' && ` (${ended(derived.status)})`}
         </Box>
       )}
