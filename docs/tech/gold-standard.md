@@ -395,6 +395,10 @@ A filled sheet is committed in its folder as measurement data, and the reading i
 The gold is written from the world and from independent sources. The catalogue is never opened while it is
 written: a gold copied from the catalogue would agree with it and catch nothing.
 
+A city's gold is written with `/gold-annotate <city>` (`.claude/skills/gold-annotate/SKILL.md`): the order
+of its blocks and field passes, the checks before its pull request, and the rules below, which the skill
+points to rather than repeats.
+
 An item's id is taken from the survey line or from a lookup, never from memory. What Wikidata states of an
 item, with each statement's qualifiers and references, is read with
 `./scripts/catalogue-coverage.sh lookup statements <Qid>...`: a statement with no reference, or one only
