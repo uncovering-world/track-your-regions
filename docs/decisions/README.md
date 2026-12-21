@@ -355,6 +355,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0274](0274-a-place-of-worship-not-in-worship-is-a-period-of-its-condition-and-is-shown-as-a-mark.md) | A place of worship not in worship is a period of its condition, and is shown as a mark | Accepted | 2026-12-20 |
 | [0275](0275-a-monument-built-as-one-reads-no-later-membership-start.md) | A monument built as one reads no later membership start | Accepted | 2026-12-20 |
 | [0276](0276-a-heavy-job-and-a-sync-run-never-run-together-and-a-heavy-job-waits-for-memory.md) | A heavy job and a sync run never run together, and a heavy job waits for memory | Accepted | 2026-12-21 |
+| [0277](0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md) | A marker of a famous person's life enters on the person's fame | Accepted | 2026-12-22 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

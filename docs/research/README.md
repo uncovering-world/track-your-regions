@@ -45,3 +45,4 @@ and says so in its first lines.
 | [2026-11-28 — The catalogue's target model, frozen as a reference map](2026-11-28-catalogue-target-model/README.md) | #2634, ADR-0226 |
 | [2026-12-16 — The fresh catalogue against the old one](2026-12-16-the-fresh-catalogue-against-the-old-one.md) | #2130 |
 | [2026-12-18 — The surroundings floor in thin groups](2026-12-18-the-surroundings-floor-in-thin-groups.md) | #3094, ADR-0266 |
+| [2026-12-22 — Whose life places a traveller would look for](2026-12-22-whose-life-places-a-traveller-would-look-for.md) | #1884, ADR-0277 |
