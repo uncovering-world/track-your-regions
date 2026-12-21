@@ -43,6 +43,19 @@ describe('OpeningMarks', () => {
     expect(screen.getByText('Closed for now')).toBeTruthy();
   });
 
+  it('draws a span not in worship after the ruin, plain like it (#3254)', () => {
+    const since = (year: number) => ({ since: { year, month: null, day: null, span: null, circa: false } });
+    // The Aegidienkirche in Hanover, a ruin since 1943 and a memorial since 1952: two facts, each its own chip.
+    const { container, rerender } = render(<OpeningMarks ruin={since(1943)} secular={since(1952)} />);
+    const chips = [...container.querySelectorAll('.MuiChip-root')];
+    expect(chips.map((chip) => chip.textContent)).toEqual(['In ruins since 1943', 'Not in worship since 1952']);
+    // Open to visit, as a museum or a ruin is: neither the warning colour nor greyed out.
+    expect(chips[1].className).not.toMatch(/colorWarning|disabled/i);
+    // Sainte-Chapelle, with no ruin and no known start, holds the one chip.
+    rerender(<OpeningMarks secular={{ since: null }} />);
+    expect(screen.getByText('Not in worship')).toBeTruthy();
+  });
+
   it('draws nothing where the place holds neither', () => {
     const { container } = render(<OpeningMarksLine closure={null} season={null} />);
     expect(container.innerHTML).toBe('');

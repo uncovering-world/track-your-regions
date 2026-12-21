@@ -10,10 +10,10 @@
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import { periodOf, startOrder, type PlaceEnding } from '@tyr/shared/lifetime';
+import { periodOf, startOrder, type PlaceCondition, type PlaceEnding } from '@tyr/shared/lifetime';
 import { typeLabelOf } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
-import type { NoLongerMark, PlaceTime, RuinMark, WorkLeft } from '../../api/experiences';
+import type { ConditionMark, NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
 import { kindNoun, withArticle } from '../../utils/experienceTypes';
 import { besideFounding, dateCoreWords, endingWord } from './periodWords';
@@ -150,6 +150,9 @@ function sentenceOfUse(use: Dated, words: string): string {
 /** One sentence of the dates line, and whether it names the use in force on the date shown, which the card marks. */
 export interface DatesPart { text: string; inForce?: boolean }
 
+/** What each condition of a place is called, on its chip and in the dates line (ADR-0267, ADR-0274). */
+const CONDITION_WORDS: Record<PlaceCondition, string> = { ruined: 'In ruins', secular: 'Not in worship' };
+
 /**
  * What a place was used as (#3133), and when a place of worship was not in
  * worship, a condition (#3254, ADR-0274): every named use and span that held
@@ -167,7 +170,7 @@ function partsOfUses(used: readonly Use[], secular: readonly Period[], year: num
       const words = wordsOfUse(use.what as string);
       return words === null ? [] : [{ use: use as Dated, words }];
     });
-  const spans = secular.map((span) => ({ use: span as Dated, words: 'Not in worship' }));
+  const spans = secular.map((span) => ({ use: span as Dated, words: CONDITION_WORDS.secular }));
   // The writer's order (`startOrder`), a stable sort: two begun on the same day stay as their lists hold them, the uses first.
   const named = [...uses, ...spans].sort((a, b) => startOrder(a.use, b.use));
   const inForce = named.filter(({ use }) => usedIn(use, readDays(year))).at(-1);
@@ -179,13 +182,16 @@ function partsOfUses(used: readonly Use[], secular: readonly Period[], year: num
 const yearOf = (date: EndDate): EndDate => (date.span ? date : { ...date, month: null, day: null });
 
 /**
- * A ruin in force as its chip on a list's row reads it (ADR-0267 decision 5):
- * "In ruins since 1943" by its year, which a chip has room for, "In ruins
- * since around 1700" as the dates line says it, and "In ruins" where its start
- * is not known. A place's card says it once, in its dates line, to the day.
+ * A condition on the list's date as its chip on a list's row reads it
+ * (ADR-0267 and ADR-0274, decision 5 of each): "In ruins since 1943" and "Not
+ * in worship since 1958" by their year, which a chip has room for, "In ruins
+ * since around 1700" as the dates line says it, and "In ruins" or "Not in
+ * worship" where the start is not known. A place's card says it once, in its
+ * dates line, to the day.
  */
-export function ruinLabel(mark: RuinMark): string {
-  return mark.since ? `In ruins ${afterWord('since', yearOf(mark.since))}` : 'In ruins';
+export function conditionLabel(condition: PlaceCondition, mark: ConditionMark): string {
+  const words = CONDITION_WORDS[condition];
+  return mark.since ? `${words} ${afterWord('since', yearOf(mark.since))}` : words;
 }
 
 /** What one place of the kind is called: "an art museum", or the kind's name where it has no noun. */

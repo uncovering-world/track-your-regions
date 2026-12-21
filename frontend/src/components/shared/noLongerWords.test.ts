@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { NoLongerMark, PlaceTime } from '../../api/experiences';
 import { formatApproximateDate } from '../../utils/dateFormat';
-import { datesLine, datesLineParts, noLongerSectionWords, noLongerWords, ruinLabel, ruinSentence, workLeftWords } from './noLongerWords';
+import { datesLine, datesLineParts, noLongerSectionWords, noLongerWords, conditionLabel, ruinSentence, workLeftWords } from './noLongerWords';
 
 type Day = NonNullable<NoLongerMark['until']>;
 const on = (year: number, rest: Partial<Day> = {}): Day => ({ year, month: null, day: null, span: null, circa: false, ...rest });
@@ -331,22 +331,28 @@ describe('workLeftWords', () => {
   });
 });
 
-describe('ruinLabel (#3135)', () => {
+describe('conditionLabel (#3135, #3254)', () => {
   const day = (year: number, rest: Partial<{ month: number; day: number; span: 'decade' | 'century' | 'millennium'; circa: boolean }> = {}) =>
     ({ year, month: rest.month ?? null, day: rest.day ?? null, span: rest.span ?? null, circa: rest.circa ?? false });
   const line = (from: ReturnType<typeof day>) => ruinSentence({ from, ended: false, until: null, ending: null });
 
   it('says the year a ruin began, whatever day the dates line holds', () => {
-    expect(ruinLabel({ since: day(1943, { month: 11, day: 22 }) })).toBe('In ruins since 1943');
-    expect(ruinLabel({ since: null })).toBe('In ruins');
-    expect(ruinLabel({ since: day(-146) })).toBe('In ruins since 146 BC');
+    expect(conditionLabel('ruined', { since: day(1943, { month: 11, day: 22 }) })).toBe('In ruins since 1943');
+    expect(conditionLabel('ruined', { since: null })).toBe('In ruins');
+    expect(conditionLabel('ruined', { since: day(-146) })).toBe('In ruins since 146 BC');
+  });
+
+  it('says a span not in worship by its year, and "Not in worship" where its start is not known', () => {
+    // The Old Synagogue in Kraków, a museum since 1958; Sainte-Chapelle, secularized on no date its item states.
+    expect(conditionLabel('secular', { since: day(1958, { month: 4, day: 1 }) })).toBe('Not in worship since 1958');
+    expect(conditionLabel('secular', { since: null })).toBe('Not in worship');
   });
 
   it('words an approximate or spanned start as the dates line does', () => {
     // "c." on the chip and "around" on the line would say one date two ways.
     for (const since of [day(1700, { circa: true }), day(1150, { span: 'century', circa: true }), day(1880, { span: 'decade' })]) {
-      expect(`${ruinLabel({ since })}.`).toBe(line(since));
+      expect(`${conditionLabel('ruined', { since })}.`).toBe(line(since));
     }
-    expect(ruinLabel({ since: day(1700, { circa: true }) })).toBe('In ruins since around 1700');
+    expect(conditionLabel('ruined', { since: day(1700, { circa: true }) })).toBe('In ruins since around 1700');
   });
 });

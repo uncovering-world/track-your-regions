@@ -68,7 +68,9 @@ export const KindIcon = styled(ListItemIcon)({ minWidth: 32 });
 
 export const PlacePin = styled(PlaceIcon)({ fontSize: 20, color: 'var(--tyr-row-color)' });
 
-export const TitleRow = styled(Box)({ display: 'flex', alignItems: 'center', gap: 8 });
+// The marks wrap under the name where a narrow list has no room for them beside it:
+// "In ruins since 1943" and "Not in worship since 1952" on a phone (#3254).
+export const TitleRow = styled(Box)({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2 });
 
 export const TitleText = styled(Typography)(({ theme }) => ({
   fontWeight: 500,

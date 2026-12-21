@@ -251,7 +251,7 @@ export function ExperienceCard({
             />
           )}
           {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
-          <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} />
+          <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} secular={experience.secular} />
           <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
           <FindsOnViewChip count={experience.finds_count} />
           {count && (
