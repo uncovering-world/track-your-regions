@@ -6828,7 +6828,9 @@ part freed by its neighbour's own outline is outlined in the same build (`readPa
 places every part that followed. A run reads them the same way at its end for every part of each
 site among the places it created or moved, or holding one of them as a part (`sitesOfPlacesSql`,
 `readPlacesOutlines`, #3293): a part's outline turns on its siblings' pins, so the read is the
-site's, never the moved part's alone. On the development catalogue (layer build 85, 2026-12-06) 1,145
+site's, never the moved part's alone. A curator's answer that gives a part its item, changes it or
+takes it off, or moves a point, asks the same read after it commits, off its request
+(`readOutlinesAfterCommit`, `docs/tech/dumps.md`, step 9). On the development catalogue (layer build 85, 2026-12-06) 1,145
 parts of 280 serial sites hold an outline, 443 by their reference and item, 180 by their
 reference, 250 by the site's areas and 272 by their item; with the parts' items' areas kept
 whole, an estimate on the same objects gives 1,430, 245 by the site's areas and 562 by their

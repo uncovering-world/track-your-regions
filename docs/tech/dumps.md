@@ -1688,9 +1688,30 @@ command line.
    a kind's run moves a part it offers: for a run that moved none of these
    places the statements find nothing to read. The read kept to the Berlin Modernism Housing
    Estates (site 1239) on the development stack's layer takes 3.5 s.
-   What no run moves waits for the next build: a curator's corrected point,
-   a curator's answer to a component's item, a record admitted or refused
-   without moving.
+
+   A curator's answer reads the same way, after it commits and off its
+   request (`readOutlinesAfterCommit`, `services/sync/osm/outlinesAfterCommit.ts`):
+   a component's item confirmed on the card or the review row
+   (`answerComponentItemsUnderLock`, the parts given an item), a part's item
+   named or handed back on its own card (`setPartItem`, `releasePartItem`)
+   or taken back from the history (`takeBackPointItem`), and a point moved:
+   corrected (`correctPlace`), moved off a border (`answerBorderAsk`), put
+   back on the source's coordinate (`acceptSourceUnderLock`) or published
+   from a run's held proposal (`placeWhatMoved`). The answer responds at
+   once, and the read starts on the next turn of the event loop, one at a
+   time, with the places answered meanwhile read together after it; a
+   failure is logged and never reaches the curator. A turned-down candidate,
+   a refused answer and a point left where it lies read nothing, and the
+   scope check stays before the write, so a curator reaches the read only
+   through a write the scope allowed. The read holds the swap lock shared, as
+   the steps after a run do (`holdCopiesForReading`), so no layer is swapped
+   in under it (#3290): a swap under way is waited for, since a swap holds the
+   lock alone only while it renames the new layer in and never queues for it,
+   and the read then takes the new layer's outlines, where skipping would
+   leave the answer without its outline until the build after. The
+   catalogue's own answers, `acceptExactCandidates` and `answerSureReadings`,
+   do not read: what a run's search confirms waits for the next build, as
+   does a record admitted or refused without moving.
 
 **The schedule** (`layerSchedule.ts`, ADR-0134 decision 6). The dump worker
 brings the layer forward by itself. Between builds, at most every ten minutes
