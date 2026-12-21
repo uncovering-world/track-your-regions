@@ -74,7 +74,7 @@ export type PanelLocation = Pick<ExperienceLocation, 'id' | 'name' | 'longitude'
   inRegion?: boolean;
   /** It has a picture of its own, which the "with a photo" filter keeps. */
   hasPicture?: boolean;
-  /** The part's own English Wikipedia article, which the row links (#1963). */
+  /** The part's own Wikipedia article, which the row links (#1963). */
   articleUrl?: string | null;
 };
 

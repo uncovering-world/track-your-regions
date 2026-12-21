@@ -96,7 +96,7 @@ function NowAndAfter({ shown, after, keeps, from }: {
           label="Wikipedia"
           kept={kept('metadata.wikipediaUrl')}
           now={text(shown.wikipediaUrl ? wikipediaTitleWords(shown.wikipediaUrl) : null)}
-          after={later(text(after?.articleUrl ? wikipediaTitleWords(after.articleUrl) : null, after ? 'none in English' : 'none'))}
+          after={later(text(after?.articleUrl ? wikipediaTitleWords(after.articleUrl) : null))}
         />
       </TableBody>
     </Table>

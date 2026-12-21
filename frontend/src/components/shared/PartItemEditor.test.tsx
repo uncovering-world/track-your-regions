@@ -92,7 +92,10 @@ describe('PartItemEditor', () => {
     // The old item's subtitle and article do not stay beside the new item's picture.
     const table = screen.getByRole('table');
     expect(within(table).getByText('Roman colony, today Cologne in Germany')).toBeInTheDocument();
-    expect(within(table).getAllByText('none in English')).toHaveLength(2);
+    // The item's description is read in English only; its article in any language, so none is none in any.
+    expect(within(table).getByText('none in English')).toBeInTheDocument();
+    const articleRow = within(table).getByText('Wikipedia').closest('tr') as HTMLElement;
+    expect(within(articleRow).getAllByRole('cell')[2]).toHaveTextContent(/^none$/);
     expect(screen.getByText('Kept as your choice: the next run does not put Q23048 back.')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Save: this part is Q111511952' }));
