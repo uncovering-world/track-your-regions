@@ -40,7 +40,7 @@ import type { answerComponentItemsBodySchema, idParamSchema } from '../../types/
 import {
   answerProposals, claimRecordItem, clearMootProposals, type CandidateKey, type ClaimedItemContent, type ProposalAnswer,
 } from './componentItemAnswers.js';
-import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
+import { joinPlacesClaimingOneItem, placeAfterJoins } from './equalItemMerges.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 
@@ -147,9 +147,13 @@ async function namedCandidates(
   return result.rows;
 }
 
-/** The parts a curator's confirmation gave an item, whose outlines it asks for; the catalogue's own answers ask none. */
-function curatorsParts(userId: number | null, confirmed: readonly NamedCandidate[]): number[] {
-  return userId === null ? [] : confirmed.map(candidate => candidate.part_id);
+/**
+ * The parts a curator's confirmation gave an item, whose outlines it asks for
+ * after the answer; the catalogue's own answers are read by the search they
+ * are a step of (`afterRun.ts`, `componentItemJob.ts`).
+ */
+function curatorsParts(userId: number | null, parts: readonly number[]): number[] {
+  return userId === null ? [] : [...parts];
 }
 
 /** Why one named candidate is no longer open, in the words the card shows. */
@@ -208,16 +212,14 @@ export async function answerComponentItemsUnderLock(
   contents: ItemContents,
   rule: CatalogueRule = 'exact',
   ruleStillTakes?: (client: PoolClient) => Promise<ReadonlyMap<string, ProposalAnswer>>,
-): Promise<{ result?: ComponentItemsAnswered; refusal?: AnswerRefusal }> {
+): Promise<{ result?: ComponentItemsAnswered; refusal?: AnswerRefusal; parts?: number[] }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
   // The items the answer confirmed, joined once the client is back in the
   // pool: the join takes clients of its own, and an answer holding one while
   // its join waits for another could, twenty answers at once, hold them all.
   let toJoin: readonly string[] = [];
-  // The parts a curator gave an item, whose outlines are read once the answer is out.
-  let toOutline: readonly number[] = [];
-  let answered: { result: ComponentItemsAnswered } | undefined;
+  let answered: { result: ComponentItemsAnswered; parts: number[] } | undefined;
   try {
     await client.query('BEGIN');
     const refuse = async (status: number, error: string): Promise<{ refusal: AnswerRefusal }> => {
@@ -287,8 +289,10 @@ export async function answerComponentItemsUnderLock(
     });
     await client.query('COMMIT');
     toJoin = confirmedItems;
-    toOutline = curatorsParts(userId, confirmed);
-    answered = { result: { experienceId, accepted: confirmed.length, refused: turnedDown.length, pictured } };
+    answered = {
+      result: { experienceId, accepted: confirmed.length, refused: turnedDown.length, pictured },
+      parts: confirmed.map(candidate => candidate.part_id),
+    };
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;
@@ -299,12 +303,13 @@ export async function answerComponentItemsUnderLock(
   // place one place (ADR-0046 decision 2): joined after the commit, under both
   // places' own locks, as a run's items are joined once the run is over. A
   // join that fails leaves the pair for the catalogue check.
-  if (toJoin.length > 0) await joinPlacesClaimingOneItem(toJoin);
+  // A part that folded into that place is answered as the place that kept its id.
+  const { merged } = toJoin.length > 0 ? await joinPlacesClaimingOneItem(toJoin) : { merged: [] };
+  answered!.parts = answered!.parts.map(placeAfterJoins(merged));
   // The item a curator confirmed may be the tag of the area a part stands in
   // (ADR-0242): its outline is read from the layer in place, after the
-  // response (#3293). The catalogue's own answers are a run's, read with the
-  // layer's next build.
-  readOutlinesAfterCommit(toOutline);
+  // response (#3293). The parts are answered too, for a run's step to read.
+  readOutlinesAfterCommit(curatorsParts(userId, answered!.parts));
   return answered!;
 }
 

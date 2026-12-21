@@ -279,6 +279,8 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
 
       expect(outcome.result).toMatchObject({ accepted: 1 });
       expect((await parts())[0]).toMatchObject({ external_ref: '87-001', part_id: COMPLEX });
+      // The part whose outline is read next is the place that kept its id, not the one that folded (#3293).
+      expect(outcome.parts).toEqual([COMPLEX]);
     });
   });
 

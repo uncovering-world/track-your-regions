@@ -138,14 +138,14 @@ describe('the read of the moved places\' outlines', () => {
 
 describe('what the closing line says of the read', () => {
   it('says the outlines wait for a layer where none is held', () => {
-    expect(placesOutlinesSentence(null)).toBe('no OpenStreetMap layer is held, so the moved places\' outlines wait for its first build');
+    expect(placesOutlinesSentence(null)).toBe('no OpenStreetMap layer is held, so the outlines wait for its first build');
   });
 
   it('counts the outlines that changed, and says nothing where none did', () => {
     expect(placesOutlinesSentence({ sites: [4100], parts: [2914, 2915], placed: [2914, 2915, 4100] }))
-      .toBe('3 outlines of the moved places read again from the OpenStreetMap layer');
+      .toBe('3 outlines read again from the OpenStreetMap layer');
     expect(placesOutlinesSentence({ sites: [], parts: [2914], placed: [2914] }))
-      .toBe('1 outline of the moved places read again from the OpenStreetMap layer');
+      .toBe('1 outline read again from the OpenStreetMap layer');
     expect(placesOutlinesSentence({ sites: [], parts: [], placed: [] })).toBeNull();
   });
 });

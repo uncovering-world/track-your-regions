@@ -169,7 +169,7 @@ describe('the steps after a run', () => {
 
     await afterRun(1, [1], accept, jev);
 
-    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001, 5002] }, accept, jev.read, jev.answerRead);
+    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, expect.objectContaining({ recordIds: [5001, 5002] }), accept, jev.read, jev.answerRead);
     expect(run.statusMessage).toBe('Sync completed: 201; 2 of 3 components without an item have a candidate; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
     // World Heritage is no place kind of Wikidata's: its sites are wholes by their list.
     expect(askSeriesQuestions).not.toHaveBeenCalled();
@@ -184,7 +184,7 @@ describe('the steps after a run', () => {
 
     await afterRun(1, [1], accept, jev);
 
-    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001] }, accept, undefined, undefined);
+    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, expect.objectContaining({ recordIds: [5001] }), accept, undefined, undefined);
   });
 
   it('skips the search when the run left no new component without an item', async () => {
@@ -260,7 +260,7 @@ describe('the steps after a run', () => {
   });
 });
 
-describe('the outlines of the places the runs moved (#3293)', () => {
+describe('the outlines of the places the runs moved or gave an item (#3293)', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     runningSyncs.clear();
@@ -282,7 +282,7 @@ describe('the outlines of the places the runs moved (#3293)', () => {
     expect(readPlacesOutlines).toHaveBeenCalledWith([2909, 2914, 4100]);
     expect(vi.mocked(readPlacesOutlines).mock.invocationCallOrder[0])
       .toBeLessThan(vi.mocked(drainPairing).mock.invocationCallOrder[0]);
-    expect(second.statusMessage).toMatch(/^Sync completed: 502; 1 outline of the moved places read again from the OpenStreetMap layer; 2 changed places paired again/);
+    expect(second.statusMessage).toMatch(/^Sync completed: 502; 1 outline read again from the OpenStreetMap layer; 2 changed places paired again/);
   });
 
   it('reads nothing where no run moved a place, and says nothing of it', async () => {
@@ -304,7 +304,7 @@ describe('the outlines of the places the runs moved (#3293)', () => {
     await afterRun(4, [4], accept);
 
     expect(drainPairing).toHaveBeenCalledTimes(1);
-    expect(run.statusMessage).toMatch(/^Sync completed: 504; no OpenStreetMap layer is held, so the moved places' outlines wait for its first build; 2 changed places/);
+    expect(run.statusMessage).toMatch(/^Sync completed: 504; no OpenStreetMap layer is held, so the outlines wait for its first build; 2 changed places/);
   });
 
   it('names a failed read and still pairs', async () => {
@@ -316,7 +316,7 @@ describe('the outlines of the places the runs moved (#3293)', () => {
 
     expect(drainPairing).toHaveBeenCalledTimes(1);
     expect(run.status).toBe('complete');
-    expect(run.statusMessage).toMatch(/^Sync completed: 505; the reading of the moved places' outlines failed; the server log has the cause; 2 changed places/);
+    expect(run.statusMessage).toMatch(/^Sync completed: 505; the reading of the places' outlines failed; the server log has the cause; 2 changed places/);
   });
 
   it('reads after a World Heritage run\'s search, whose items the parts\' fourth tier reads', async () => {
@@ -328,5 +328,45 @@ describe('the outlines of the places the runs moved (#3293)', () => {
 
     expect(vi.mocked(runComponentItemSearch).mock.invocationCallOrder.at(-1))
       .toBeLessThan(vi.mocked(readPlacesOutlines).mock.invocationCallOrder[0]);
+  });
+
+  it('reads the parts the search\'s answers gave an item with the moved places, though the run moved none of them', async () => {
+    const run = { ...ended(507), moved: [4100] };
+    runningSyncs.set(1, run);
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5001 }, { id: 5002 }] });
+    vi.mocked(runComponentItemSearch).mockImplementationOnce(async (_shown, _operation, scope) => {
+      scope.onConfirmed?.([2914]);
+      scope.onConfirmed?.([2909]);
+      return { sentence: '2 components took an item', candidates: 2, queries: 7 };
+    });
+
+    await afterRun(1, [1], accept);
+
+    expect(readPlacesOutlines).toHaveBeenCalledWith([2909, 2914, 4100]);
+  });
+
+  it('reads the parts a search gave an item before it failed: their answers are committed', async () => {
+    const run = ended(509);
+    runningSyncs.set(1, run);
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5001 }] });
+    vi.mocked(runComponentItemSearch).mockImplementationOnce(async (_shown, _operation, scope) => {
+      scope.onConfirmed?.([2914]);
+      throw new Error('Wikidata went away');
+    });
+
+    await afterRun(1, [1], accept);
+
+    expect(readPlacesOutlines).toHaveBeenCalledWith([2914]);
+  });
+
+  it('reads nothing for a search whose answers gave no part an item, where no place moved', async () => {
+    const run = ended(508);
+    runningSyncs.set(1, run);
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5001 }] });
+    vi.mocked(runComponentItemSearch).mockResolvedValueOnce({ sentence: 'no candidate', candidates: 0, queries: 3 });
+
+    await afterRun(1, [1], accept);
+
+    expect(readPlacesOutlines).not.toHaveBeenCalled();
   });
 });
