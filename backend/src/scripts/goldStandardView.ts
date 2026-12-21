@@ -11,49 +11,32 @@
  * commit of its own, so a reading posted on the epic names the commit the dev stack was serving.
  */
 import { pathToFileURL } from 'node:url';
-import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { goldApi, reader, readCards, readRegionList, type PublicGet, type RegionList } from '../services/goldStandard/publicReads.js';
 import { ownRegions, renderView, viewCity, viewWants, type CardRead, type ListRead, type ViewReads, type WorkRead } from '../services/goldStandard/view/view.js';
 import { cityOrExit, CityReadError, readCity } from './goldStandardCompare.js';
 
-const DEFAULT_API = 'http://localhost:3001/api';
-
-/** Between two reads: the public read limit is sixty a minute from one address. */
-const PACE_MS = 1100;
-
-const pause = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
-
-/** A paced reader of the backend's public reads. */
-function reader(api: string): <T>(path: string) => Promise<T | null> {
-  let last = 0;
-  return async <T>(path: string): Promise<T | null> => {
-    await pause(Math.max(0, last + PACE_MS - Date.now()));
-    last = Date.now();
-    const response = await fetch(`${api}${path}`);
-    if (response.status === 404) return null;
-    if (!response.ok) throw new Error(`GET ${path}: ${response.status}`);
-    return await response.json() as T;
-  };
+/** A region's list as the view's checks read it: which places each part of it shows. */
+export function listIds(list: RegionList): ListRead {
+  const ids = (rows: { id: number }[]): Set<number> => new Set(rows.map((row) => row.id));
+  return { name: list.name, head: ids(list.head), tail: ids(list.tail), noLonger: ids(list.noLonger) };
 }
 
-interface ListResponse { region: { name: string }; experiences: { id: number }[]; noLonger: { id: number }[] }
+/** The lists of each region the cards name as their own, by region id. */
+export async function readOwnLists(get: PublicGet, cards: Map<number, CardRead>): Promise<Map<number, RegionList>> {
+  const lists = new Map<number, RegionList>();
+  const regions = new Set([...cards.values()].flatMap((card) => ownRegions(card).map((region) => region.id)));
+  for (const id of regions) {
+    const list = await readRegionList(get, id);
+    if (list) lists.set(id, list);
+  }
+  return lists;
+}
 
 async function readAll(api: string, places: number[], venues: number[], log: (line: string) => void): Promise<ViewReads> {
   const get = reader(api);
-  const reads: ViewReads = { cards: new Map(), lists: new Map(), works: new Map() };
-  for (const [at, id] of places.entries()) {
-    const card = await get<CardRead>(`/experiences/${id}`);
-    if (card) reads.cards.set(id, card);
-    if ((at + 1) % 50 === 0) log(`read ${at + 1} of ${places.length} cards`);
-  }
-  const regions = new Set([...reads.cards.values()].flatMap((card) => ownRegions(card).map((region) => region.id)));
-  for (const id of regions) {
-    const head = await get<ListResponse>(`/experiences/by-region/${id}?limit=${WHOLE_REGION_LIMIT}`);
-    const tail = await get<{ experiences: { id: number }[] }>(`/experiences/by-region/${id}/tail?limit=${WHOLE_REGION_LIMIT}`);
-    if (!head) continue;
-    const ids = (rows: { id: number }[] | undefined): Set<number> => new Set((rows ?? []).map((row) => row.id));
-    const list: ListRead = { name: head.region.name, head: ids(head.experiences), tail: ids(tail?.experiences), noLonger: ids(head.noLonger) };
-    reads.lists.set(id, list);
-  }
+  const cards = await readCards(get, places, log);
+  const lists = await readOwnLists(get, cards);
+  const reads: ViewReads = { cards, lists: new Map([...lists].map(([id, list]) => [id, listIds(list)])), works: new Map() };
   for (const id of venues) {
     const held = await get<{ treasures: WorkRead[] }>(`/experiences/${id}/treasures`);
     if (held) reads.works.set(id, held.treasures);
@@ -63,7 +46,7 @@ async function readAll(api: string, places: number[], venues: number[], log: (li
 
 async function main(): Promise<void> {
   const read = await readCity(cityOrExit(process.argv, 'gold:view'));
-  const api = process.env.GOLD_VIEW_API ?? DEFAULT_API;
+  const api = goldApi();
   const wants = viewWants(read.city, read.subjects, read.alignment);
   const reads = await readAll(api, wants.places, wants.venues, (line) => console.error(line));
   const checks = viewCity(read.city, read.subjects, read.registry, read.alignment, reads);

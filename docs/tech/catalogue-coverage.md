@@ -16,8 +16,9 @@ not hold.
 
 ## The files
 
-`db/catalogue-coverage/` is the source of truth. Every file is JSON Lines: one record per
-line, changed through a pull request.
+`db/catalogue-coverage/` is the source of truth. Every file is JSON Lines, one record per
+line, changed through a pull request, save the YAML of `gold/` and `quality/`, which the reader
+and the load never read.
 
 ```
 db/catalogue-coverage/
@@ -26,7 +27,9 @@ db/catalogue-coverage/
 ├── expectations/<region>.jsonl  ← what a traveller expects in that region
 ├── judgements.jsonl             ← why each gap between the lists and the catalogue stands, judged once (ADR-0116)
 ├── calibration-sources.jsonl    ← the reference lists a kind's tops are named by (#1864)
-└── calibration/<kind>.jsonl     ← the tops a traveller expects of that kind: what its fame line is checked on
+├── calibration/<kind>.jsonl     ← the tops a traveller expects of that kind: what its fame line is checked on
+├── gold/<city>/<subject>.yaml   ← how each expectation of a reference city is laid out (§ `gold/`)
+└── quality/<city>/<date>.yaml   ← a reviewed sample of what a reference city's lists show (§ `quality/`)
 ```
 
 No directory is named `coverage/`: `.gitignore` ignores that name, and a file under it is
@@ -241,6 +244,13 @@ is what the line is checked against afterwards.
 The survey lines say what a traveller expects; the gold standard beside them says how each is laid out in
 the catalogue's model, one YAML file per place or work (ADR-0270, #3175). The reader and the load never read
 that folder. Its format, its gate and its annotation guidelines are in `docs/tech/gold-standard.md`.
+
+### `quality/`: what a reference city's lists show, reviewed
+
+A sheet is one review of the catalogue's quality in a reference city: every place on its region lists'
+first screens and a stratified sample of the rest, each judged on what a traveller meets (ADR-0270, #3286).
+`npm run gold:quality` draws and scores it; the reader and the load never read the folder. The draw, the
+checks and the score are in `docs/tech/gold-standard.md` § Catalogue quality.
 
 ## What the reader refuses
 

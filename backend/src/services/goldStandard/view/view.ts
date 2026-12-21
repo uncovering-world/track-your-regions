@@ -187,6 +187,17 @@ function checkWork(
   }
 }
 
+/** The checks' names, which the report prints and the quality sheet finds a check by. */
+export const VIEW_CHECKS = {
+  listed: 'on its region\'s list',
+  name: 'name on the card',
+  picture: 'picture on the card',
+  credit: 'the picture\'s credit',
+  whole: 'its whole on the card',
+  works: 'a work on its venue\'s card',
+  iconic: 'the Iconic badge',
+} as const;
+
 /** The gold class of a field the check reads, from the field table. */
 function classOf(registry: GoldRegistry, field: string): string {
   return registry.fields[field]?.goldClass ?? 'strict';
@@ -196,13 +207,13 @@ function classOf(registry: GoldRegistry, field: string): string {
 export function viewCity(
   city: string, subjects: Map<string, GoldSubject>, registry: GoldRegistry, alignment: Alignment, reads: ViewReads,
 ): ViewCheck[] {
-  const listed = new Check('on its region\'s list', 'stood', classOf(registry, 'stood'));
-  const name = new Check('name on the card', 'name', classOf(registry, 'name'));
-  const picture = new Check('picture on the card', 'picture', classOf(registry, 'picture'));
-  const credit = new Check('the picture\'s credit', 'picture', 'strict');
-  const whole = new Check('its whole on the card', 'part_of', classOf(registry, 'part_of'));
-  const works = new Check('a work on its venue\'s card', 'held_at', classOf(registry, 'held_at'));
-  const iconic = new Check('the Iconic badge', 'iconic', classOf(registry, 'iconic'));
+  const listed = new Check(VIEW_CHECKS.listed, 'stood', classOf(registry, 'stood'));
+  const name = new Check(VIEW_CHECKS.name, 'name', classOf(registry, 'name'));
+  const picture = new Check(VIEW_CHECKS.picture, 'picture', classOf(registry, 'picture'));
+  const credit = new Check(VIEW_CHECKS.credit, 'picture', 'strict');
+  const whole = new Check(VIEW_CHECKS.whole, 'part_of', classOf(registry, 'part_of'));
+  const works = new Check(VIEW_CHECKS.works, 'held_at', classOf(registry, 'held_at'));
+  const iconic = new Check(VIEW_CHECKS.iconic, 'iconic', classOf(registry, 'iconic'));
   const { places, works: workIds } = foundIds(alignment);
   const tally = new Map<string, number>();
   for (const [key, id] of places) {

@@ -9,7 +9,8 @@ in a city. The gold standard says how each of those things is laid out in the ca
 - its periods and seasons.
 
 The catalogue is measured against it (ADR-0270, #3175). This document covers the field table, the format,
-how a file is checked, how the catalogue is compared with it, and the annotation guidelines.
+how a file is checked, how the catalogue is compared with it, how the catalogue's quality in a city is
+reviewed, and the annotation guidelines.
 
 ## The files
 
@@ -302,6 +303,87 @@ strict. Whether a place belongs on the first screen or in the tail is not judged
 asks it of each survey entry, as offered or shadowed, by the map's crowding rule (`catalogue-coverage.md`
 § What a survey demands), and a gold subject names its survey entry in `expectation`. The report counts
 where the places stand, beside the check.
+
+## Catalogue quality
+
+```bash
+npm run gold:quality -- --city rome draw --sha <sha>   # draw the review sheet, from the dev stack's screens
+npm run gold:quality -- --city rome score              # score the city's latest filled sheet, in Markdown
+```
+
+`gold:quality` asks the fourth question of decision 5: how good is what a traveller is shown in a city,
+place by place, the places no gold subject names included? Every place on a region's first screen is
+reviewed, and a stratified random sample of the rest, with a confidence interval. The code is
+`backend/src/services/goldStandard/quality/`, each part pure: the draw (`draw.ts`), the sheet's format
+(`sheet.ts`) and the score (`score.ts`). It never blocks a merge: a draw reads the dev stack's screens,
+which every run changes, so it runs in a measurement slot the keeper gives, as `gold:view` does, and the
+reading goes into the report before a release (decision 3).
+
+### The draw
+
+`draw` aligns the gold with the catalogue (`readCity`) and reads the screens as `gold:view` does, through
+the same paced public reads (`backend/src/services/goldStandard/publicReads.ts`): each found gold place's
+card, then the list and the tail of each region those cards name as their own. The population is the
+places of those lists that stand in the city's survey circle (`regions.jsonl`, ADR-0081):
+- a place is taken once, in the first part of a list that shows it: the first screen, then the tail, then
+  "no longer there"; one any list shows under "no longer there" is marked so;
+- a whole has no point of its own, and stands where the frame of its places is anchored;
+- a row with neither a point nor a frame is kept, since nothing places it outside the circle, and each
+  stratum counts such places apart.
+
+The places fall into strata:
+- `head`, every place on a first screen: a census, all of it on the sheet;
+- `tail:<kind>` and `noLonger:<kind>`, the rest, by the part of the list and the row's kind.
+
+A stratum of N places is sampled so that its 95% interval is no wider than ±15 points at the widest
+share: n0 = z²·p(1−p)/e², with z 1.96, p 0.5 and e 0.15; n = n0 / (1 + (n0 − 1)/N), rounded up. A stratum
+no larger than its sample is drawn whole. The sample is seeded: each stratum's ids are sorted, and a
+partial Fisher–Yates shuffle draws n of them with Mulberry32, seeded from the draw's seed and the
+stratum's name. The same lists and seed give the same sheet. `--seed` sets the seed; by default it is read
+from `--sha`, which takes the commit's whole 40 digits, so two draws at one commit are one draw.
+
+### The sheet
+
+`draw` writes `db/catalogue-coverage/quality/<city>/<date>.yaml`, and never over a sheet already there;
+the coverage reader and the load never read the folder.
+The backend serves no commit of its own, so `--sha` names the commit of main it was serving, and the
+sheet records it with the backend, the time of the read, the seed, the circle, the regions read and each
+stratum's population, sample and places with no point. Each place carries what the traveller meets: its
+name, region, kind, point, picture (the Commons file), what its card names as its whole, and whether it is
+shown under "no longer there"; and the gold subject it was found as, if any. Each place is judged on what a
+traveller meets, as `right`, `wrong` or `cant_tell`, with the source of the verdict and a note:
+
+| check | right when | a gold place's verdict from |
+| --- | --- | --- |
+| `one_place` | it is one real place to visit: not a duplicate, a part listed twice or a class | `gold:compare`: found as one subject is right; one that holds two gold subjects (`Alignment.shared`) is wrong |
+| `name` | its name is the place's | `gold:view`, the name on the card |
+| `pin` | its pin stands at the place | `gold:compare`, `location`; a point only one side holds is left to the reviewer, since the catalogue holds no point for a place it draws by its outline |
+| `picture` | its picture shows it | `gold:view`, the picture on the card |
+| `kind` | its kinds are the place's | `gold:compare`, the live kinds |
+| `whole` | its whole is the place's | `gold:view`, its whole on the card |
+| `no_longer_there` | it is shown under "no longer there" exactly when it no longer stands | `gold:view`, on its region's list |
+
+A report's agreement is `right`; a difference, a missing value and a value only one side holds are
+`wrong`, save a pin's, as the table says; a review is `cant_tell`. A check with several cases for one
+subject, a place with two wholes, takes the worst. Where a report says nothing of a check, a gold place with no picture statement, or of a place,
+one the city's gold does not hold, the verdict is left null for the reviewer, a person or an agent working
+from sources, who names the source of each verdict. The sheet's format refuses a verdict it does not know,
+and a place added, dropped or moved between strata.
+
+### The score
+
+`score` reads a filled sheet, the city's latest unless `--sheet` names one, and prints per check:
+- the head's right, wrong, can't tell and not judged, and its error share: a census, so no interval;
+- the rest's error rate: each stratum's share with its Wilson 95% interval, combined by the strata's
+  weights W = N_h / N, as Σ W·p, from Σ W·L to Σ W·U.
+
+An error share is the wrong of the places judged right or wrong: a can't tell and a null are counted
+beside it, never in it. The combined interval is wider than an interval of the combined estimate would
+be, and leaves out the finite population correction, so it errs on the side of saying less. A stratum
+with no place judged right or wrong counts as the whole range, and the rest has no estimate until every
+stratum is judged.
+
+A filled sheet is committed in its folder as measurement data, and the reading is posted on the epic.
 
 ## Annotation guidelines
 

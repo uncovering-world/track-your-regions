@@ -33,6 +33,8 @@ export interface Alignment {
   found: Found[];
   otherShape: OtherShape[];
   missing: Missing[];
+  /** gold subjects the catalogue holds as one subject another gold subject was found as; each is in `otherShape` too */
+  shared: Shared[];
   /** a catalogue subject's key to the gold subject it was found as */
   goldOf: Map<string, string>;
 }
@@ -175,7 +177,7 @@ export function align(city: string, subjects: Map<string, GoldSubject>, catalogu
   knowElsewhere(city, subjects, index, goldOf);
   const rest = notFound(stillLeft, own, found, index, unclaimed());
   const sharedShapes = shared.map(({ gold, with: first }) => ({ gold, why: `held as one place with ${first.slug}` }));
-  return { found, goldOf, ...rest, otherShape: [...sharedShapes, ...rest.otherShape] };
+  return { found, goldOf, shared, ...rest, otherShape: [...sharedShapes, ...rest.otherShape] };
 }
 
 /** A relation may name a subject of world/ or of another city: its catalogue subject is known by it, and not counted. */

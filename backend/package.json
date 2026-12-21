@@ -24,6 +24,7 @@
     "gold:check": "tsx src/scripts/goldStandardCheck.ts",
     "gold:compare": "tsx src/scripts/goldStandardCompare.ts",
     "gold:view": "tsx src/scripts/goldStandardView.ts",
+    "gold:quality": "tsx src/scripts/goldStandardQuality.ts",
     "pins:release-batch": "tsx src/scripts/releaseBatchPins.ts",
     "subset:parity": "tsx src/scripts/subsetParity.ts",
     "surroundings:dry-run": "tsx src/scripts/surroundingsDryRun.ts",

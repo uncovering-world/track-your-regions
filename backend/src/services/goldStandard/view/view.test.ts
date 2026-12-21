@@ -98,7 +98,7 @@ beforeAll(() => {
       found('palast-der-republik', held('place', 3, 'Palast der Republik')),
       found('nefertiti-bust', held('work', 1, 'Nefertiti Bust')),
     ],
-    otherShape: [], missing: [], goldOf: new Map(),
+    otherShape: [], missing: [], shared: [], goldOf: new Map(),
   };
 });
 afterAll(() => {
