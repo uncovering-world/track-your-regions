@@ -14,6 +14,7 @@ import {
   componentPicturesToCredit, finishComponentReport, newComponentReport, recordWikidataComponents, resolveSiteComponents,
 } from './unescoComponents.js';
 import { readSiteComponentLines, type WikidataLine } from './unescoWikidataComponents.js';
+import { withOtherArticles } from './unescoArticles.js';
 import { subsetOnlyDoor, wikidataReaderOf } from './subset/reader.js';
 import type { SparqlFn } from './wikidataQueries.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
@@ -501,7 +502,12 @@ export function readingsOf(facts: SiteFacts): Record<string, WikidataReading> {
     readings['metadata.imageCredit'] = { of: pictureItem, statement: 'P18' };
   }
   const articleItem = facts.article ? facts.articleItem : facts.item;
-  if (articleItem) readings['metadata.wikipediaUrl'] = { of: articleItem, statement: 'sitelink' };
+  // An article held unread names no reading, so the place's stored one stands.
+  if (articleItem && !facts.articleUnread) {
+    readings['metadata.wikipediaUrl'] = {
+      of: articleItem, statement: 'sitelink', ...(facts.articleReadAt ? { readAt: facts.articleReadAt } : {}),
+    };
+  }
   return readings;
 }
 
@@ -838,7 +844,12 @@ export function syncUnescoSites(
       const answered = await fetchWorldHeritageFacts(progress, budget);
       factsAnswered = answered !== null;
       if (answered) {
-        facts = answered;
+        // A site or a part whose item has no English article and no stand-in
+        // takes one in another language, chosen as every place's is (#1964).
+        progress.statusMessage = 'Choosing the articles of the sites and parts with no English one...';
+        facts = await withOtherArticles(answered, items.map((item) => ({
+          site: itemId(item).trim(), name: 'listed' in item ? item.listed.name_en : item.delisted.name,
+        })));
         credits = await creditsForNewPictures(records, facts, progress, budget, items);
         readings = new Map();
         // The site's items come from the index, so only an answered one asks about its components.

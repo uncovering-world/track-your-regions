@@ -1,7 +1,8 @@
 /**
  * What a part's Wikidata item gives the part, read before a write's lock
- * (#1944): the item's label, description, picture with its credit and English
- * article, as a curator's save, its preview and a release that hands the part
+ * (#1944): the item's label, description, picture with its credit and
+ * Wikipedia article (English, else the one in another language the chooser
+ * takes, #1964), as a curator's save, its preview and a release that hands the part
  * to another record's choice read them. Wikidata or Commons not answering
  * refuses the write rather than writing the part empty, since no run writes a
  * part a curator chose an item for.

@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   fetchWikipediaArticles: vi.fn(),
   readershipYear: vi.fn(),
   editionViews: vi.fn(),
+  heldSubset: vi.fn(),
   query: vi.fn(),
 }));
 vi.mock('./wikidataQueries.js', async (importOriginal) => ({
@@ -28,9 +29,11 @@ vi.mock('../dumps/readership/workReadership.js', () => ({
   readershipYear: mocks.readershipYear,
   editionViews: mocks.editionViews,
 }));
+vi.mock('../dumps/wikidata/subsetTables.js', () => ({ heldSubset: mocks.heldSubset }));
 vi.mock('../../db/index.js', () => ({ pool: { query: mocks.query } }));
 
-import { chosenArticle, chosenEdition, withPlaceArticles } from './articleChoice.js';
+import { chosenArticle, chosenEdition, otherLanguageArticles, withPlaceArticles } from './articleChoice.js';
+import { readsSubset } from './subset/reader.js';
 import type { QueryRunner } from './wikidataQueries.js';
 
 const MONA_LISA: Record<string, string> = { enwiki: 'Mona Lisa', dewiki: 'Mona Lisa', frwiki: 'La Joconde' };
@@ -208,5 +211,43 @@ describe('withPlaceArticles', () => {
     expect(unwritten.articleUrl).toBeNull();
     expect(mocks.readershipYear).not.toHaveBeenCalled();
     expect(mocks.query).not.toHaveBeenCalled();
+  });
+});
+
+describe('otherLanguageArticles', () => {
+  beforeEach(() => {
+    for (const mock of Object.values(mocks)) mock.mockReset();
+    mocks.heldSubset.mockResolvedValue({ dumpDate: '2026-12-07' });
+    mocks.fetchWikipediaArticles.mockResolvedValue(new Map([['Q17505282', WALTHERPLATZ], ['Q12575884', KORKYT_ATA]]));
+    mocks.readershipYear.mockResolvedValue({ months: ['2026-11-01'], editions: EDITIONS, fold: '' });
+    mocks.editionViews.mockResolvedValue(new Map([['Q17505282', WALTHERPLATZ_VIEWS], ['Q12575884', KORKYT_ATA_VIEWS]]));
+    mocks.query.mockResolvedValue({ rows: [] });
+  });
+
+  it('chooses out of the articles the local subset holds, as a place of a Wikidata kind is chosen', async () => {
+    const chosen = await otherLanguageArticles(['Q17505282', 'Q12575884']);
+    expect(chosen.get('Q17505282')).toBe('https://de.wikipedia.org/wiki/Waltherplatz');
+    expect(chosen.get('Q12575884')).toMatch(/^https:\/\/kk\.wikipedia\.org\/wiki\//);
+    // Read from the subset, never from the live service.
+    expect(readsSubset(mocks.fetchWikipediaArticles.mock.calls[0][0])).toBe(true);
+  });
+
+  it('keeps the held article in another language, unread, and takes no new one where no subset is held', async () => {
+    mocks.heldSubset.mockResolvedValue(null);
+    mocks.query.mockResolvedValue({
+      rows: [
+        { item: 'Q17505282', article: 'https://it.wikipedia.org/wiki/Piazza_Walther' },
+        // An English article the run's own reading did not find is not kept on trust.
+        { item: 'Q12575884', article: 'https://en.wikipedia.org/wiki/Korkyt_Ata' },
+      ],
+    });
+    const chosen = await otherLanguageArticles(['Q17505282', 'Q12575884']);
+    expect([...chosen]).toEqual([['Q17505282', 'https://it.wikipedia.org/wiki/Piazza_Walther'], ['Q12575884', null]]);
+    expect(mocks.fetchWikipediaArticles).not.toHaveBeenCalled();
+  });
+
+  it('asks nothing for no item', async () => {
+    expect((await otherLanguageArticles([])).size).toBe(0);
+    expect(mocks.heldSubset).not.toHaveBeenCalled();
   });
 });

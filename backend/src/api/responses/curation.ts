@@ -692,7 +692,7 @@ export const PartItemPreview = z.strictObject({
   description: z.string().nullable().describe("The item's English description: the subtitle it would give the part."),
   imageUrl: z.string().nullable().describe("The item's picture, a Commons file address."),
   imageCredit: ImageCredit.nullable().describe("The picture's credit, as Commons gives it; null only with no picture. A file Commons no longer holds is read as no picture, and a credit Commons did not answer for refuses the preview."),
-  articleUrl: z.string().nullable().describe("The item's English Wikipedia article."),
+  articleUrl: z.string().nullable().describe("The item's Wikipedia article: its English one, else the one in another language the item links that the chooser takes (#1964)."),
   metres: z.number().int().nullable().describe("How far the item's coordinate is from the part's point on the World Heritage List."),
   heldBy: z.strictObject({ id: z.number().int(), name: z.string() }).nullable()
     .describe('The part or place the item already is, which refuses it here; null where none is.'),

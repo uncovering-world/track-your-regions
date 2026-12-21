@@ -1,6 +1,6 @@
 /**
  * The fields of a serial site's part that its component's item gives it: the
- * picture and its credit, the subtitle and the English article (ADR-0156
+ * picture and its credit, the subtitle and the article (ADR-0156
  * decision 3, #1426). They are the part row's own, as every place's are, and
  * this module is their one writer: the World Heritage run's content writer, a
  * confirmed or taken-back component item and a published held proposal all
@@ -152,7 +152,7 @@ export async function writePartPlaceFields(
  * `rec`, as rows `(part_id, name, location)` of what each part is to hold
  * (ADR-0100, ADR-0156): the name the part is called for its line
  * (`component_part_name`: the list's name; where that names nothing, the
- * part's own English article, then its site's name with the reference), named
+ * part's own article, in whatever language, then its site's name with the reference), named
  * apart from its site where the two read the same (`component_part_name_apart`:
  * "Białowieża Forest (Poland)" beside "Białowieża Forest (Belarus)", #2122),
  * unless a curator named the part (`name` in its claims); and where the line
