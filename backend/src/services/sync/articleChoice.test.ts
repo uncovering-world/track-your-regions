@@ -137,6 +137,14 @@ describe('chosenArticle', () => {
       .toBe('https://hu.wikipedia.org/wiki/Velence_%C3%A9s_lag%C3%BAn%C3%A1ja');
   });
 
+  it('takes an item\'s only article before a readership year is built, but no pick among several', () => {
+    // Ephesus's site item links one article, in Turkish: there is nothing for readers to decide.
+    expect(chosenArticle({ trwiki: 'Efes (Dünya Mirası)' }, {
+      views: new Map(), editions: [], waitForReaders: true,
+    })).toBe('https://tr.wikipedia.org/wiki/Efes_(D%C3%BCnya_Miras%C4%B1)');
+    expect(chosenArticle(WALTHERPLATZ, { views: new Map(), editions: [], waitForReaders: true })).toBeNull();
+  });
+
   it('stores nothing for an item with no article and nothing standing in', () => {
     expect(chosenArticle({}, { ...read, held: 'https://de.wikipedia.org/wiki/Waltherplatz' })).toBeNull();
   });

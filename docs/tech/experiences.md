@@ -4499,8 +4499,9 @@ from the subset's `wikidata_sitelinks` (`subsetWikipediaArticles`), or `schema:a
 4. else the article read most over the readership year (`editionViews`, `workReadership.ts`), and
    among articles read alike the one in the edition with the most readers that year, then by site;
    with no year built, the site decides a work's (`chosenEdition`; a work is chosen anew every run),
-   while a place takes no new article in another language until a year is built (`waitForReaders`),
-   since step 3 would keep from then on what the site picked.
+   while a place whose item links several takes none of them until a year is built
+   (`waitForReaders`), since step 3 would keep from then on what the site picked; an item's only
+   article is no pick, and is taken.
 
 Only an item with articles and no English one asks its readers and its holding. The country of the
 place is not read (#2736): the language a place's public reads is its region's (#1905), not one fact

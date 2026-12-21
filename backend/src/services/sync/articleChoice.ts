@@ -18,9 +18,9 @@
  *    (`editionViews`), and among articles read alike the one in the edition
  *    with the most readers (the year's counted editions, most read first),
  *    then by site; with no year built, the site decides for a work, which is
- *    chosen anew every run, while a place stores no new article in another
- *    language until a year is built, since the third step would keep a pick
- *    the site made.
+ *    chosen anew every run, while a place whose item links several stores
+ *    none of them until a year is built, since the third step would keep a
+ *    pick the site made; an item's only article is no pick, and is taken.
  *
  * The country of the place is not read: the language a place's public reads is
  * its region's (#1905, #809), not one fact of a country, and a country picks
@@ -59,13 +59,17 @@ export interface ArticleChoice extends EditionChoice {
   held?: string | null;
   /** The address of an English article of another item the place's source reads for it, taken ahead of the item's own articles in other languages. */
   standIn?: string | null;
-  /** A place's choice: with no readership year built it keeps a held article but takes no new one in another language, since the held one is kept from then on. */
+  /** A place's choice: with no readership year built it keeps a held article and takes an item's only one, but no pick among several, since the held one is kept from then on. */
   waitForReaders?: boolean;
 }
 
+/** The sites of an item's articles that a link can be made to. */
+const editionsOf = (articles: Readonly<Record<string, string>>): string[] =>
+  Object.keys(articles).filter((site) => articles[site] && EDITION_HOST.test(editionHost(site)));
+
 /** The site of the article an item links by English first, then by its readers, out of its articles by site, or null where it has none. */
 export function chosenEdition(articles: Readonly<Record<string, string>>, { views, editions }: EditionChoice): string | null {
-  const sites = Object.keys(articles).filter((site) => articles[site] && EDITION_HOST.test(editionHost(site)));
+  const sites = editionsOf(articles);
   if (sites.includes(ENGLISH)) return ENGLISH;
   const rank = (site: string) => (editions.includes(site) ? editions.indexOf(site) : editions.length);
   return sites.sort((a, b) => (views.get(b) ?? 0) - (views.get(a) ?? 0) || rank(a) - rank(b) || a.localeCompare(b))[0] ?? null;
@@ -82,9 +86,9 @@ export function chosenArticle(articles: Readonly<Record<string, string>>, choice
   if (choice.standIn) return choice.standIn;
   const held = articleEdition(choice.held)?.wiki;
   if (held && articles[held]) return articleUrl(articles[held], editionHost(held));
-  if (choice.waitForReaders && !choice.editions.length) return null;
   const site = chosenEdition(articles, choice);
-  return site ? articleUrl(articles[site], editionHost(site)) : null;
+  if (!site || (choice.waitForReaders && !choice.editions.length && editionsOf(articles).length > 1)) return null;
+  return articleUrl(articles[site], editionHost(site));
 }
 
 /** The year's readers of `items`, by item and site, and the editions the year counts. */
