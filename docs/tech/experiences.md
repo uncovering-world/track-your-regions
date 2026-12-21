@@ -495,6 +495,31 @@ place is not in (404), a start outside the place's present standing or on a plac
 has ended, a start the curator did not see, and one that changes nothing; and where the kind's
 dates are one open period from its start, the section lists them only as the start's row.
 
+The place's named uses are edited the same way, unasked, under the kinds' starts (`UseRows`):
+"A mosque · from AD 786 until 1236 (Curators)", with *Change…* and *Remove*, and *Add a use…*, whose
+*What it was* offers the types of the kinds the place is offered in (`usesOfKinds` in
+`@tyr/shared/placeTypes`), World Heritage's criteria never among them, so the Mosque-Cathedral of
+Córdoba, in Places of worship as a cathedral, may be given its mosque of 786 to 1236. The form
+says whether a reader sees the use: the card's dates line shows those held since
+`FIRST_VISIT_YEAR`, so Córdoba's mosque is kept and not shown. Its *Until* offers a day,
+*Still in use*, or *Ended, date not known*, and a use is worded as the card's dates line words it:
+one that ended on a day not known reads "from 1920", never "since 1920", and stays ended through a
+change. `GET /api/experiences/:id/uses`
+lists the uses, whose word they are and the choices; `POST` adds one, dates or renames one, or
+takes one off (`changePlaceUse` in `controllers/experience/usesController.ts`), each named by its
+identity (`keyOfUse`), so an act on a use another curator changed meanwhile is refused (409). The
+list is written whole as the curator's (`writePlacePeriods`). A change keeps what the curator
+left as it was: a source's "c. 786" or century on a day not retyped, and, where the type stays, the
+Wikidata class it was read as. A use keeps its name through a change of its years even where no
+kind of the place offers it now (a museum the place has left), and the form's menu holds it. A source's asked uses are settled as an answer on the
+card settles another source's (`settleOtherUses`): refused where the curator's list holds every
+use it proposes, asked still where it holds one the list leaves out, so the review page goes on
+showing it. The act is logged as `edited` with the use before and after (`use`), each day to the
+month and day it states, so a correction of a month alone reads before and after. The form says
+whether readers see the use by the dates line's own rule (`onTheDatesLine`). A use no kind of the place names (a hospital, World Heritage's *Cultural*), an end before
+its start and a day ahead are refused (400), and so is a use already held with the same years
+(409). A use names no kind, so no list moves.
+
 - The beginning is the earliest inception (`P571`) or official opening (`P1619`), so Notre-Dame's
   reopening of 7 December 2024 never reads as its beginning (1163).
 - An item that is a designation of ground has no beginning (#2850): its inception, opening or
