@@ -19,6 +19,7 @@ const recorded = vi.hoisted(() => ({ newest: vi.fn() }));
 vi.mock('./recordedChecksums.js', () => ({ newestRecordedCopies: recorded.newest }));
 
 const { openRunLog } = await import('./runInputs.js');
+const { HostBusy } = await import('./heavyJobs.js');
 
 /** The statements the client was sent, by their first word. */
 const sent = () => client.query.mock.calls.map(([sql]) => String(sql).trim().split(/\s+/)[0]);
@@ -39,7 +40,21 @@ const copiesWritten = (): Record<string, string> => {
 describe("a run's row and the copies it reads (#2415)", () => {
   it('writes both in one transaction and hands the client back', async () => {
     expect(await openRunLog(async () => 859)).toBe(859);
-    expect(sent()).toEqual(['SELECT', 'BEGIN', 'UPDATE', 'COMMIT', 'SELECT']);
+    // The lock, the heavy jobs at work, the row and its copies, the lock let go.
+    expect(sent()).toEqual(['SELECT', 'SELECT', 'BEGIN', 'UPDATE', 'COMMIT', 'SELECT']);
+    expect(client.release).toHaveBeenCalledWith(false);
+  });
+
+  it('writes no row while a heavy job works, and names the copy it builds (#3285)', async () => {
+    client.query.mockImplementation(async (sql: string) => (String(sql).includes('FROM pg_locks')
+      ? { rows: [{ class: '3285001', id: '12', name: 'osm-planet' }] }
+      : { rows: [] }));
+    const insert = vi.fn(async () => 859);
+    const refused = await openRunLog(insert).catch((error: unknown) => error);
+    expect(refused).toBeInstanceOf(HostBusy);
+    expect((refused as Error).message).toBe('Waiting to start until the dump worker finishes: osm-planet (a build)');
+    expect(insert).not.toHaveBeenCalled();
+    expect(sent()).not.toContain('BEGIN');
     expect(client.release).toHaveBeenCalledWith(false);
   });
 

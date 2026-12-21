@@ -7,11 +7,14 @@
  * The row is written holding the swap lock shared (`swapGuard.ts`), so no copy
  * is swapped in between the dates read here and the run's start: a swap under
  * way is waited for, and one that comes after sees the run and waits for it.
+ * Under the same lock the start is refused while a heavy job works
+ * (`heavyJobs.ts`, #3285), and a heavy job that comes after sees the run.
  */
 
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { DUMPS, dumpNamed } from './catalog.js';
+import { HostBusy, jobsAtWork } from './heavyJobs.js';
 import { keeperOf } from './keepers.js';
 import { newestRecordedCopies } from './recordedChecksums.js';
 import { underReadLock } from './swapGuard.js';
@@ -51,20 +54,27 @@ export async function buildsWaitingFor(logId: number): Promise<string[]> {
     `SELECT dump FROM dump_builds WHERE status = 'running' AND progress->'waitsFor' @> $1::jsonb ORDER BY dump`,
     [JSON.stringify([{ logId }])],
   );
-  return result.rows.map(row => {
-    const descriptor = dumpNamed(row.dump);
-    return (descriptor && keeperOf(descriptor.key)?.title) ?? row.dump;
-  });
+  return result.rows.map(row => copyTitle(row.dump));
+}
+
+/** A dump's copy by its keeper's title, or the dump's key where it has none. */
+function copyTitle(dump: string): string {
+  const descriptor = dumpNamed(dump);
+  return (descriptor && keeperOf(descriptor.key)?.title) ?? dump;
 }
 
 /**
  * Write a run's log row with `insert`, holding the swap lock, and name on it
  * the copies the run will read. Answers the row's id. The row and its copies
  * are one transaction: a row written without them would stand `running` with
- * no run behind it, holding swaps back until it went stale.
+ * no run behind it, holding swaps back until it went stale. While a heavy job
+ * works, no row is written and the start is refused with `HostBusy`, naming
+ * the jobs, for the run to wait and ask again.
  */
 export function openRunLog(insert: (client: PoolClient) => Promise<number>): Promise<number> {
   return underReadLock(async (client, discard) => {
+    const jobs = await jobsAtWork(client);
+    if (jobs.length > 0) throw new HostBusy(jobs.map(job => (job.kind === 'build' ? { ...job, name: copyTitle(job.name) } : job)));
     try {
       await client.query('BEGIN');
       const id = await insert(client);

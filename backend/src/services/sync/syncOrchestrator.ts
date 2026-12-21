@@ -11,6 +11,7 @@
  */
 
 import { createSyncLog, updateSyncLog } from './syncUtils.js';
+import { openWhenHostIsFree } from './runStartWait.js';
 import { startProgressWriter } from './syncProgressWriter.js';
 import type { ChangeRecord } from './changeRecorder.js';
 import { finishPlacement, enterAssigningPhase, takeOverUnplaced, terminalStatus } from './placement.js';
@@ -302,7 +303,8 @@ export async function orchestrateSync<T>(
   const skipped: GuardSkips = { detection: null, withdrawal: null, admissionSweep: null };
 
   try {
-    progress.logId = await createSyncLog(sourceId, triggeredBy, dryRun, pass?.firstLogId ?? null);
+    // A run starts only while no dump build or geometry computation works (#3285).
+    progress.logId = await openWhenHostIsFree(progress, logPrefix, () => createSyncLog(sourceId, triggeredBy, dryRun, pass?.firstLogId ?? null));
     console.log(`${logPrefix} Started sync (log ID: ${progress.logId})${dryRun ? ' [DRY RUN]' : ''}`);
     inheritedLogIds = await takeOverUnplaced(sourceId, progress.logId, dryRun, movedExperiences, logPrefix);
     await progressWriter.flush(true);
