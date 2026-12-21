@@ -62,7 +62,8 @@ vi.mock('./missingDetection.js', () => ({
   countSeenAmongActive: vi.fn().mockResolvedValue(0),
 }));
 
-import { orchestrateSync } from './syncOrchestrator.js';
+import { cancelSync, orchestrateSync } from './syncOrchestrator.js';
+import { HostBusy } from '../dumps/heavyJobs.js';
 import { runningSyncs } from './types.js';
 import { createSyncLog, updateSyncLog, writeSyncLogProgress } from './syncUtils.js';
 import { recordSyncChanges } from './changeRecorder.js';
@@ -324,5 +325,19 @@ describe('orchestrateSync progress on the log row', () => {
     expect(progressWrite).toHaveBeenCalledWith(
       42, expect.objectContaining({ phase: 'fetching', statusMessage: 'Initializing preview...' }),
     );
+  });
+
+  it('opens no log while a heavy job works, says which on its card, and ends as cancelled with no log on a cancel (#3285)', async () => {
+    vi.mocked(createSyncLog).mockRejectedValueOnce(new HostBusy([{ kind: 'build', id: 12, name: 'OpenStreetMap layer' }]));
+    const config = makeConfig();
+    const running = orchestrateSync(config, 1).catch((error: unknown) => error);
+    await vi.waitFor(() => expect(runningSyncs.get(TEST_SOURCE_ID)?.statusMessage)
+      .toBe('Waiting to start until the dump worker finishes: OpenStreetMap layer (a build)'));
+    expect(cancelSync(TEST_SOURCE_ID)).toBe(true);
+    await running;
+    expect(createSyncLog).toHaveBeenCalledTimes(1);
+    expect(config.fetchItems).not.toHaveBeenCalled();
+    expect(updateSyncLog).not.toHaveBeenCalled();
+    expect(runningSyncs.get(TEST_SOURCE_ID)).toMatchObject({ status: 'cancelled', statusMessage: 'Sync cancelled.' });
   });
 });
