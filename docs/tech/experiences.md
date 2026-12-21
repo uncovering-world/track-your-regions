@@ -3757,6 +3757,13 @@ through it as it reads the list (`readUnescoRecords`), and each component's name
 - A line break is a space: Auschwitz Birkenau's name runs on after one, in a `<small>`.
 - Every other tag (`em`, `i`, `small`, `sup`) goes, and the name is tidied (`tidyLabel`).
 
+A site's short description is read by the same rule, a paragraph at a time (`feedParagraphs`,
+#1179), in the same place (`recordAsText`): a paragraph tag, a line break or a blank line ends a
+paragraph, and the stored text keeps the break as a blank line, which `DescriptionText` draws as
+two paragraphs under one credit. None of the 1,273 descriptions of the export of 2026-12-15
+carried a tag, an entity or a line break, nor any of the 1,272 stored on the development
+catalogue on 2026-12-21, so the rule changed no stored text.
+
 Migration 128 brought the stored names to the rule, the memberships' views of them included: 21
 places' names, 23 places' local names and 8 points' names on the development catalogue on
 2026-10-18. It read the change records the same way, as migration 047 did for whitespace, so a

@@ -9,6 +9,8 @@
  * `/exports` asking for named fields: the paginated shape it replaced spent
  * thirteen of a 10 000-a-day allowance. And the portal is allowed to have a
  * bad day: one 502 from its front end waits rather than ends the run.
+ * Beside them, a record's names and short descriptions are read as plain
+ * text once, as the list is read (#1179).
  */
 
 import { createHash } from 'node:crypto';
@@ -66,7 +68,7 @@ vi.mock('../dumps/runInputs.js', () => ({
   recordCopyRead: async (logId: number, dump: string, date: string) => { ledger.copiesRead.push([logId, dump, date]); },
 }));
 
-const { readUnescoRecords } = await import('./unescoApi.js');
+const { readUnescoRecords, recordAsText } = await import('./unescoApi.js');
 
 const RECORDS = JSON.stringify([
   { id_no: '208', name_en: 'Bamiyan Valley', criteria_txt: '(i)(ii)(iii)(iv)' },
@@ -412,5 +414,24 @@ describe('the World Heritage list read from the portal where no copy is kept', (
     await expect(runWithTimers(readUnescoRecords(makeProgress(), budget)))
       .rejects.toThrow(/min of waiting is spent/);
     expect(budget.remainingMs).toBeLessThan(20000);
+  });
+});
+
+describe('a World Heritage record read as plain text', () => {
+  it('reads its names and its short descriptions, and leaves the rest as sent', () => {
+    const read = recordAsText({
+      id_no: '157',
+      category: 'Cultural',
+      name_en: 'S<U>G</U>ang Gwaay',
+      short_description_en: '<p>The remains of a <em>Haida</em> village.</p><p>Totem poles.</p>',
+      short_description_fr: 'Les vestiges d\'un village <em>haïda</em>.',
+      components_list: '[{"name": "S<U>G</U>ang Gwaay"}]',
+    });
+    expect(read).toMatchObject({
+      name_en: 'SG̱ang Gwaay',
+      short_description_en: 'The remains of a Haida village.\n\nTotem poles.',
+      short_description_fr: 'Les vestiges d\'un village haïda.',
+      components_list: '[{"name": "S<U>G</U>ang Gwaay"}]',
+    });
   });
 });
