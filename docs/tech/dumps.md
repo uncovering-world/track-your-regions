@@ -668,7 +668,10 @@ nothing into the database, so it starts at once, holds no work lock and waits fo
   (`INDEX_SESSION`, `INDEX_LANES`), about 13 GB in all. Wikidata build 13 took the container to
   16.6 GB (ADR-0276), a figure not yet split into the server's own memory and page cache, which a
   limit reclaims; 20 GB keeps room above it until the keeper measures one. It is also the last the kernel's
-  OOM killer picks (`oom_score_adj: -500`): a crash of Postgres empties every UNLOGGED copy. The
+  OOM killer picks (`oom_score_adj: -500`): a crash of Postgres empties every UNLOGGED copy. For the
+  same reason a stop or a recreate gives it two minutes to finish its shutdown checkpoint
+  (`stop_grace_period`, #3302): with Docker's default of ten seconds, the recreate that took these
+  limits on 2026-12-21 killed it mid-checkpoint and emptied every copy. The
   dump worker carries its own limit, not the backend's it extends, for an `osmium` cut or a geometry
   computation. The GADM loader (`db-loader`, the tools profile) runs only when a load asks for it and
   has no limit. A limit changes only when the container is recreated (`npm run dev`), not on a
