@@ -7,7 +7,9 @@
  * for the lines of Bridges & engineering marvels (`db/pathWriter.ts`) and of
  * Squares & streets' streets and promenades (`services/sync/osm/streetLines.ts`,
  * ADR-0240), and the layer build for a World Heritage site's and a square's own
- * outline (`services/sync/osm/siteOutlines.ts`).
+ * outline (`services/sync/osm/siteOutlines.ts`) and a serial site's parts'
+ * (`services/sync/osm/partOutlines.ts`), which a run's after-step also reads
+ * for the places it moved (`services/sync/osm/placesOutlines.ts`, #3293).
  *
  * A writer states what its source reads now, one view per record, and the
  * records whose view it decides; this module writes the difference. A view the
