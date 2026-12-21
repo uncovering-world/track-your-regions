@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-contemporaneo
+ids: {wikidata: Q112961429}
+statements:
+  name: Museo Municipal de Arte Contemporáneo
+  alias: [Museo de Arte Contemporáneo, Museo de Arte Contemporáneo de Cusco, Municipal Museum of Contemporary Art]
+  shape: point
+  location: {value: {lat: -13.51662, lon: -71.98035}, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8213", note: "the Palacio Municipal on Plaza Regocijo; the item's and the article's point, 280 m to the south-east, is the Museo de Arte Popular's"}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8213", note: "in the Palacio Municipal on Plaza Regocijo, in the middle of the historic centre"}
+  construction: {from: "1848", until: "1848", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Cusco", note: "the Palacio del Cabildo, \"built in 1848\""}
+  use:
+    - {value: town hall, source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Cusco", note: "the mayor's office is still here; no page dates its coming"}
+    - {value: museum, from: "1995", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Cusco"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8213", note: "Monday to Saturday from 9:00, on the Boleto Turístico by COSITUC; the inventory prints a closing hour of 17:00 in one place and 18:30 in another"}
+  season_rule: {value: "Closed on Sundays", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8213"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Cusco"
+  picture: "Cusco - Peru (20751186472).jpg"
+  address: "Plaza Regocijo, Palacio Municipal, Cusco"
+  stood: {from: "1848", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Cusco"}
+kinds:
+  art-museums: {}
+sources:
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8213
+  - https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Cusco
+  - https://cosituc.gob.pe/museo-de-arte-contemporaneo/
+notes: |
+  The city's collection of modern art, over 280 works, begun with a hundred that Luis Rivera Dávalos gave under
+  Mayor Daniel Estrada Pérez, and changing shows by artists of Cusco.
+  Open today: COSITUC, which sells the Boleto Turístico, lists it in December 2026.
+  The picture shows the Palacio Municipal, the building it is in.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinchero-market
+statements:
+  name: Chinchero Market
+  alias: [Mercado de Chinchero, Feria de Chinchero, Mercado Artesanal de Chinchero]
+  shape: area
+  location: {value: {lat: -13.39606, lon: -72.05689}, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2686"}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: "https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas", note: "the article counts Chinchero and its weavers among the valley's towns, though the town lies on the plateau above the river"}
+  season_rule: {value: "Held on Sundays", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2686"}
+  access: open
+  picture: "Chinchero market.jpg"
+  stood: true
+kinds:
+  markets: {}
+sources:
+  - https://es.wikipedia.org/wiki/Distrito_de_Chinchero
+  - https://en.wikivoyage.org/wiki/Chinchero
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2686
+  - https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas
+notes: |
+  The Sunday market of the weavers' town of Chinchero, on ground the town runs near the car park of the tour buses:
+  cloth, crafts, and the old barter of potatoes, salt, coca and fruit between villages, the chalay, which mostly
+  older people keep up.
+  No Wikidata item and no Wikipedia article. The point is the state inventory's.
+  The picture is of the market on the church square in 1984.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-san-pedro-andahuaylillas
+ids: {wikidata: Q5911056}
+statements:
+  name: Church of San Pedro Apóstol de Andahuaylillas
+  alias: [Church of San Pedro Andahuaylillas, Iglesia de San Pedro de Andahuaylillas, Iglesia de San Pedro Apóstol de Andahuaylillas, Templo de San Pedro Apóstol de Andahuaylillas]
+  shape: point
+  location: {lat: -13.6744, lon: -71.6778}
+  placed_in: Peru > Cusco Region > Quispicanchi
+  part_of: {value: south-valley, role: member, ordinal: 3, source: judgement, note: "the last stop of the South Valley day trip, after Tipón and Pikillacta, as the road from Cusco meets them; Andina names the church among the temples of the Valle Sur"}
+  construction: {from: "15XX", until: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=944", note: "from the end of the 16th century to the beginning of the 17th, over a small chapel; the Spanish article and the Museum Guide say the same, and Andina's page of 2025 alone begins it in 1610"}
+  maker: {value: Luis de Riaño, role: artist, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Pedro_(Andahuaylillas)", note: "most of the murals, one of them signed and dated 1626"}
+  closure: {from: "2024-05", until: '', source: "https://andina.pe/agencia/noticia-temblor-cusco-iglesia-colonial-andahuaylillas-reabriria-al-turismo-dos-semanas-984732.aspx", note: "closed for a time after earthquakes damaged it; its priest hoped to reopen it in two weeks if they stopped. No page read gives the day it reopened, and the state inventory has it open again and in very good repair"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=944", note: "every day 7:30-17:30, by ticket, alone or on the Andean Baroque Route's"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_San_Pedro_(Andahuaylillas)"
+  picture: "Saint Peter the Apostle of Andahuaylillas.jpg"
+  address: Plaza de Armas, Andahuaylillas
+  dedicated_to: [Q33923]
+  stood: {from: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=944", note: "finished early in the 17th century"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - https://andina.pe/agencia/noticia-joya-del-sur-por-es-famoso-andahuaylillas-y-de-circuito-turistico-forma-parte-1050727.aspx
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Pedro_(Andahuaylillas)"
+  - https://andina.pe/agencia/noticia-temblor-cusco-iglesia-colonial-andahuaylillas-reabriria-al-turismo-dos-semanas-984732.aspx
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=944
+unmodelled:
+  - fact: "The walls and tower of the church of Andahuaylillas stand on cut stones of an Inca temple, reused as its foundations"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  A village church of adobe, plain outside, whose murals, gilded altarpieces and painted Mudéjar ceiling have
+  earned it the name of the Sistine Chapel of the Americas. The murals were commissioned by its priest Juan Pérez
+  Bocanegra, patron and not maker; the best known are the ways to heaven and to hell either side of the door. The
+  arch of the baptistery carries the words of baptism in five languages.
+  At 3,121 m, 35 km south-east of Cusco by Andina and 40.4 km by road by the state inventory; the Spanish article says
+  no more than 45.
+  The Spanish article still opens by saying that it was closed after the earthquakes of 2024. Andina's page of
+  November 2025 recommends the visit and the state inventory prints its hours, so it is open.

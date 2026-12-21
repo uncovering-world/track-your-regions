@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: last-supper-marcos-zapata
+ids: {wikidata: Q136029633}
+statements:
+  name: The Last Supper
+  alias: [La Última Cena, "The Last Supper (Marcos Zapata)"]
+  maker: {value: Marcos Zapata, role: artist, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=896", note: "the English article's section on the painting says it is attributed to him; its opening and the state inventory name him without doubt"}
+  held_at: {value: cusco-cathedral, source: "https://en.wikipedia.org/wiki/Marcos_Zapata", note: "\"currently in the Cuzco Cathedral\"; no page read says since when"}
+  work_type: painting
+  depicts: [Q51633]
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Marcos_Zapata"
+  picture: "Zapata-última cena.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=896
+  - https://en.wikipedia.org/wiki/Marcos_Zapata
+unmodelled:
+  - fact: "Marcos Zapata's Last Supper was painted in 1753"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  A large oil of the Cusco School whose table holds the food of the Andes: a roast cuy, or guinea pig, before
+  Christ, and by the state inventory chicha and rocoto peppers. The English article allows that the animal may be a
+  viscacha.
+  Dated 1753 by the state inventory and in the English article's text, about 1753 in its opening and its section heading,
+  and about 1748 in its infobox. No article of
+  its own, so the painter's, which has a section on the painting, is accepted.

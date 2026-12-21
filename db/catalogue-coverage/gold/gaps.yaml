@@ -1207,3 +1207,211 @@
   subject: kyoto/shosei-en-garden
   class: reused-part
   missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "Salt has been drawn at Maras since before the Incas, by finds of Chanapata pottery from about 700 BC"
+  subject: cusco-region/maras-salt-pans
+  class: first-date
+  missing: "when the working of a site began: it is no building's construction, and the ponds in use are renewed all the time"
+- fact: "Garcilaso de la Vega gives the building of Ollantaytambo to Viracocha Inca, where Sarmiento de Gamboa gives it to Pachacútec"
+  subject: cusco-region/ollantaytambo
+  class: uncertain
+  missing: "a second, contested account of who built a place and when, beside the accepted one"
+- fact: "The Inca complex at Písac is dated by its text as no earlier than 1440 and to Pachacútec, who died in 1471"
+  subject: cusco-region/pisac-ruins
+  class: bounded-date
+  missing: "bounds on a construction no page dates by year: its from and until are the earliest year and the end of the reign, which the statement gives as the years of building"
+- fact: "Pachacútec, who reigned 1438-1471, rebuilt the Coricancha; no page dates the work by year"
+  subject: cusco-region/coricancha
+  class: bounded-date
+  missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+- fact: "The convent of Santo Domingo is built on the foundations of the Inca temple of the Sun and holds four of its rooms in its cloister"
+  subject: cusco-region/coricancha
+  class: reused-part
+  missing: "a part of the place made apart from it, before it, and kept inside it: the place holds its constructions in one list, and none says which part of the building it made"
+- fact: "Sacsayhuamán's walls are dated only to the reigns of Pachacútec, Túpac Yupanqui and Huayna Cápac, between 1438 and 1527"
+  subject: cusco-region/sacsayhuaman
+  class: bounded-date
+  missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the last one's end, which the statement gives as the years of building"
+- fact: "One reading of Garcilaso has Tipón built by Viracocha Inca as a refuge for his father Yawar Waqaq"
+  subject: cusco-region/tipon
+  class: uncertain
+  missing: "a second, contested account of who built a place and when, beside the accepted one"
+- fact: "The palaces of Chinchero were built on the order of Túpac Yupanqui, who reigned 1471-1493"
+  subject: cusco-region/chinchero-ruins
+  class: bounded-date
+  missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+- fact: "Choquequirao's two stages of building are dated only to the reigns of Pachacútec and Túpac Yupanqui, between 1438 and 1493"
+  subject: cusco-region/choquequirao
+  class: bounded-date
+  missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the second one's end, which the statement gives as the years of building"
+- fact: "Puka Pukara is held to have been probably built in the reign of Pachacútec, 1438-1471"
+  subject: cusco-region/puka-pukara
+  class: bounded-date
+  missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+- fact: "By Inca tradition the temple of Wiracocha at Raqchi was built on the order of Huayna Cápac, who reigned 1493-1527"
+  subject: cusco-region/raqchi
+  class: bounded-date
+  missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+- fact: "A bridge of grass rope has hung at Q'eswachaka for more than 600 years, renewed every year by the communities on both banks"
+  subject: cusco-region/q-eswachaka-bridge
+  class: first-date
+  missing: "when a place began that is made anew every year: no construction can be stated, since none of the fabric is older than the last renewal"
+- fact: "Some authors hold that the Intihuatana stood at Machu Picchu before Pachacútec's builders came"
+  subject: cusco-region/intihuatana-machu-picchu
+  class: uncertain
+  missing: "a second, disputed date for the carving: the construction holds the accepted one, and nothing marks it as contested"
+- fact: "The great works of the Inca road network began under Pachacútec and his successors carried them on"
+  subject: cusco-region/qhapaq-nan
+  class: first-date
+  missing: "when a network of roads was begun: it is no building and is met only at its components, so no construction of the whole can be stated"
+- fact: "Amaru Marka Wasi was possibly the residence of Amaru Yupanqui, Pachacútec's eldest son"
+  subject: cusco-region/amaru-marka-wasi
+  class: uncertain
+  missing: "a use held as possible: a use states what the place was, and nothing marks it as a conjecture"
+- fact: "The Temple of the Moon is said to date back 1,500 years, some nine centuries before the Inca city it belongs to"
+  subject: cusco-region/temple-of-the-moon-machu-picchu
+  class: uncertain
+  missing: "a construction date marked as doubtful: the statement would hold the figure as if it were established"
+- fact: "Vilcabamba was a Wari settlement, dated about 700, long before the Incas made it their capital"
+  subject: cusco-region/vilcabamba-espiritu-pampa
+  class: founding
+  missing: "a settlement's earlier founding by another people, apart from the building of the town whose ruins stand"
+- fact: "The bishop's church of Cusco was the first church of El Triunfo from 1538 until the present cathedral was opened in 1654"
+  subject: cusco-region/cusco-cathedral
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Cusco Cathedral is built largely of red granite and andesite taken from the Inca walls of Sacsayhuamán"
+  subject: cusco-region/cusco-cathedral
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The Mercedarians founded their house in Cusco in 1535-1536 and began its first church about 1538, when Pizarro gave them the ground"
+  subject: cusco-region/basilica-of-la-merced
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Francisco Domínguez Chávez is named as the architect of San Francisco by some and as its chief mason by others, who hold the architect unknown"
+  subject: cusco-region/san-francisco-church-and-convent
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The Franciscans settled in San Blas in 1534, moved to the Inca palace of Qasana on the main square in 1538, and came to their present ground in 1549"
+  subject: cusco-region/san-francisco-church-and-convent
+  class: founding
+  missing: "an institution's founding at another site before the place came to its present one"
+- fact: "The Dominican nuns of Santa Catalina were founded in Cusco in 1601, by the state inventory, or opened their house in 1605 on ground bought in 1603, by the Spanish article"
+  subject: cusco-region/santa-catalina-convent
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Santa Catalina stands on the bases of the Inca Acllahuasi, the house of the chosen women"
+  subject: cusco-region/santa-catalina-convent
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The present church of San Cristóbal was rebuilt after the earthquake of 1650 under Bishop Manuel de Mollinedo y Angulo; no page read gives the years of the work"
+  subject: cusco-region/san-cristobal-church-and-viewpoint
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The walls and tower of the church of Andahuaylillas stand on cut stones of an Inca temple, reused as its foundations"
+  subject: cusco-region/church-of-san-pedro-andahuaylillas
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The church of Chinchero was ordered by Viceroy Toledo, who was in Cusco in 1570-1572, and was finished in 1607; no page read gives the year it was begun"
+  subject: cusco-region/chinchero-church
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The church of Chinchero stands on Inca walls of the palace of Túpac Yupanqui, which serve as its foundations"
+  subject: cusco-region/chinchero-church
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "Marcos Zapata's Last Supper was painted in 1753"
+  subject: cusco-region/last-supper-marcos-zapata
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The Señor de los Temblores was made in the Cusco region about 1570"
+  subject: cusco-region/senor-de-los-temblores
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "By popular tradition the Señor de los Temblores was carved in Spain on the order of Philip II, or by an Indian carver near Mollepata in the place of the Spanish image; studies of its materials show local work"
+  subject: cusco-region/senor-de-los-temblores
+  class: uncertain
+  missing: "an origin or a maker held by tradition, apart from one known for certain"
+- fact: "The pulpit of San Blas was carved in the 17th century"
+  subject: cusco-region/pulpit-of-san-blas
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The pulpit of San Blas is attributed to the Indian architect and sculptor Juan Tomás Tuyro Túpac, and the state inventory gives it to an unknown Indian artist"
+  subject: cusco-region/pulpit-of-san-blas
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The museum of the University of Cusco was established in 1920, and opened in the Casa del Almirante in 1960"
+  subject: cusco-region/museo-inka
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Casa del Almirante is a house of the end of the 16th century or the 17th; no page read gives the years of its building"
+  subject: cusco-region/museo-inka
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Casa del Almirante stands on walls of the Inca palace of Huáscar"
+  subject: cusco-region/museo-inka
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "Casa Cabrera was built between 1534, when its plot was given out, and 1558, when it became a convent; no page read gives the years of the work"
+  subject: cusco-region/museo-de-arte-precolombino
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "Casa Cabrera keeps remains of an Inca building in its entrance, held to have been a yachaywasi, a school for the sons of nobles"
+  subject: cusco-region/museo-de-arte-precolombino
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The Archbishop's Palace of Cusco was built in the 16th century; no page read gives the years of the work"
+  subject: cusco-region/museo-de-arte-religioso
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The lower walls of the Archbishop's Palace are those of the Inca palace of Inca Roca, with the twelve-angled stone among them"
+  subject: cusco-region/museo-de-arte-religioso
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "Casa Concha stands on Inca walls of Puka Marka, the palace of Túpac Yupanqui, through which its doors were cut"
+  subject: cusco-region/museo-machu-picchu-casa-concha
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The house of the Inca Garcilaso is dated only by its style, of the end of the 16th century and the beginning of the 17th"
+  subject: cusco-region/museo-historico-regional
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The house of the Inca Garcilaso stands on Inca terraces of the square of Cusipata"
+  subject: cusco-region/museo-historico-regional
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The Museo de Arte Popular was created in 1940 by the Instituto Americano de Arte, itself founded in 1937; no page read says when it came to Avenida El Sol"
+  subject: cusco-region/museo-de-arte-popular
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Centro de Textiles Tradicionales del Cusco was founded in 1996, before it bought and rebuilt its house on Avenida El Sol"
+  subject: cusco-region/centro-de-textiles-tradicionales
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Inca square of Cusco was laid out in the 15th century by order of Pachacútec; no page read gives the years of the work"
+  subject: cusco-region/plaza-de-armas
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The wall of Hatun Rumiyoc with the twelve-angled stone is dated only to the 14th century, the time of Inca Roca"
+  subject: cusco-region/twelve-angled-stone
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Cristo Blanco is given to Ernesto Olazo Allende, to his brother Francisco, or to both"
+  subject: cusco-region/cristo-blanco
+  class: uncertain
+  missing: "a maker that sources give differently, apart from a maker known for certain"
+- fact: "The older part of San Pedro Market is credited to Gustave Eiffel, who died in 1923, before it was built"
+  subject: cusco-region/san-pedro-market
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "Several bakeries of Pisac bake bread and empanadas in wood-fired clay ovens, the hornos coloniales"
+  subject: cusco-region/hornos-coloniales-pisac
+  class: one-of-many-places
+  missing: "a class of small places at an open set of addresses in one town; the gold can name only the town, and no page lists them"
+- fact: "The Centro Qosqo de Arte Nativo was founded in 1924 and got its own hall on Avenida El Sol in 1973"
+  subject: cusco-region/centro-qosqo-de-arte-nativo
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The hall of the Centro Qosqo was built between 1956, when its ground was granted, and 1973, when it was finished"
+  subject: cusco-region/centro-qosqo-de-arte-nativo
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: twelve-angled-stone
+ids: {wikidata: Q16618903}
+statements:
+  name: Twelve-angled stone
+  alias: [Piedra de los Doce Ángulos, Twelve-Angled Stone of Hatun Rumiyoc]
+  shape: point
+  location: {lat: -13.51611, lon: -71.97639}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2230", note: "in the wall of Calle Hatun Rumiyoc, 150 m from the Plaza de Armas"}
+  construction: {from: "13XX", until: "13XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2230", note: "the wall, dated to the 14th century, in the time of Inca Roca, who is said to have ordered his palace here"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2230", note: "free, in a pedestrian street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Twelve-angled_stone"
+  picture: "Cusco Piedra de los doce angulos.jpg"
+  address: "Calle Hatun Rumiyoc, Cusco"
+  visible: something
+  ruined: {source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235", note: "part of the palace of Inca Roca was pulled down to build the first bishop's house, and its walls carry the Archbishop's Palace; no page dates it"}
+  stood: {from: "13XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2230"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://es.wikipedia.org/wiki/Piedra_de_los_doce_ángulos
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2230
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235
+unmodelled:
+  - fact: "The wall of Hatun Rumiyoc with the twelve-angled stone is dated only to the 14th century, the time of Inca Roca"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+notes: |
+  A block of green diorite about 1.2 m high and near 6 tonnes, cut with twelve angles to fit its neighbours without
+  mortar; it is the best known of many such stones, and others have as many corners or more.
+  It is a stone of the wall under the Archbishop's Palace, whose museum has a file. It is met in the street,
+  without the museum's ticket, so it is not written as the museum's part.
+  It was daubed with paint on 8 March 2014, which could not be cleaned off whole.
+  A man struck it with a hammer on 18 February 2025 and broke pieces off it.
+  The survey files it under squares and streets, for the street, Hatun Rumiyoc, which it names as an alias. The
+  file is the stone's, as the item and both articles are: a piece of an Inca wall, so its kind is archaeology.

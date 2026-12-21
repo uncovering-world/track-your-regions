@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-inka
+ids: {wikidata: Q40159162}
+statements:
+  name: Museo Inka
+  alias: [Inka Museum, Museo Inca, Casa del Almirante, Palacio del Almirante]
+  shape: point
+  location: {value: {lat: -13.51558, lon: -71.97815}, source: "https://es.wikipedia.org/wiki/Casa_del_Almirante_(Cuzco)", note: "the house it is in, with which the state inventory's point agrees; the museum's item and its English article stand about 45 m north of it"}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=885", note: "in the heart of the historic centre, steps from the Plaza de Armas"}
+  construction: {from: "16XX", until: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=885", note: "the Casa del Almirante, a colonial house of the 17th century; the museum's own page puts its origins in the manner that began in the 1580s, and the Spanish article speaks of ceilings of the 16th century"}
+  use:
+    - {value: bishop's palace, from: "1779", until: "1784", source: "https://es.wikipedia.org/wiki/Casa_del_Almirante_(Cuzco)"}
+    - {value: viceroy's palace, from: "1824", until: '', source: "https://es.wikipedia.org/wiki/Casa_del_Almirante_(Cuzco)", note: "of José de la Serna, the last viceroy of Peru"}
+    - {value: government house, from: "1835", until: '', source: "https://es.wikipedia.org/wiki/Casa_del_Almirante_(Cuzco)", note: "of Andrés de Santa Cruz, Protector of the Peru-Bolivian Confederation"}
+    - {value: museum, from: "1960", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=885", note: "the museum's opening here; the museum's page says the house was restored in 1957"}
+  access: {value: open, source: "https://museoinka.unsaac.edu.pe/informacion.php", note: "by ticket, Monday to Friday 9:15-16:00 and Saturday 8:45-13:45"}
+  season_rule: {value: "Closed on Sundays; the Saturday opening runs from April to December", source: "https://museoinka.unsaac.edu.pe/informacion.php"}
+  website: https://museoinka.unsaac.edu.pe/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Inka_Museum"
+  picture: "Museo Inka Peru 147.jpg"
+  address: {value: "Cuesta del Almirante 103, Cusco", source: "https://museoinka.unsaac.edu.pe/informacion.php"}
+  stood: {from: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=885"}
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://en.wikipedia.org/wiki/Inka_Museum
+  - https://es.wikipedia.org/wiki/Museo_Inka
+  - https://museoinka.unsaac.edu.pe/resena.php
+  - https://www.gob.pe/institucion/unsaac/normas-legales/7739996-cu-054-2026-unsaac
+  - "https://es.wikipedia.org/wiki/Casa_del_Almirante_(Cuzco)"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=885
+  - https://museoinka.unsaac.edu.pe/informacion.php
+unmodelled:
+  - fact: "The museum of the University of Cusco was established in 1920, and opened in the Casa del Almirante in 1960"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "The Casa del Almirante is a house of the end of the 16th century or the 17th; no page read gives the years of its building"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The Casa del Almirante stands on walls of the Inca palace of Huáscar"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The university's museum of the Incas and of the cultures before them, one block north of the cathedral: ceramics,
+  textiles, gold work, mummies and a large collection of painted wooden cups, the qeros. The house is named after
+  Admiral Francisco Alderete Maldonado, whose arms are over the door.
+  Open in 2026: the university's resolution of February 2026 names it as the place its pieces are shown.

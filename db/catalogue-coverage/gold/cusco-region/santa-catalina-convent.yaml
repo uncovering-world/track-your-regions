@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-catalina-convent
+ids: {wikidata: Q71896434}
+statements:
+  name: Santa Catalina Convent
+  alias: [Iglesia y Convento de Santa Catalina, Museo y Convento de Santa Catalina, Monasterio de Santa Catalina de Siena, Santa Catalina convent and museum]
+  shape: point
+  location: {lat: -13.5175, lon: -71.97727}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)", note: "100 m south-east of the Plaza de Armas"}
+  construction: {from: "1651", until: "1669~", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)", note: "the rebuilding after the earthquake of 1650, which \"must have ended towards 1669\""}
+  maker: {value: Francisco de la Cueva, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)", note: "the first church, of 1610-1612; no page read names an architect of the rebuilding"}
+  use: {value: museum, from: "1971", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=902", note: "in part of the convent; the Museum Guide of 2023 gives 1971 too, the Spanish article 1975"}
+  access: {value: open, source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "the museum, Monday to Saturday 8:30-17:30, by ticket; the nuns' enclosure is closed, and the church opens for Mass at 7:00"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)"
+  picture: "Iglesia y convento de Santa Catalina, Cusco, Perú, 2015-07-31, DD 72.JPG"
+  address: {value: "Calle Santa Catalina 401, Cusco", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  dedicated_to: [Q229190]
+  stood:
+    - {from: "1605", until: "1650", reason: destroyed, source: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)", note: "the convent, opened in 1605, and its first church, of 1610-1612, destroyed by the earthquake of 1650"}
+    - {from: "1669~", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)"}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Catalina_(Cusco)"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=902
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+unmodelled:
+  - fact: "The Dominican nuns of Santa Catalina were founded in Cusco in 1601, by the state inventory, or opened their house in 1605 on ground bought in 1603, by the Spanish article"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "Santa Catalina stands on the bases of the Inca Acllahuasi, the house of the chosen women"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  A convent of enclosed Dominican nuns, still theirs, with a museum of monastic life and of the Cusco School in
+  part of it: Juan Espinoza de los Monteros's series on Saint Catherine of 1669, and 19th-century murals by Tadeo
+  Escalante in the chapter house.
+  The state inventory has the museum open to 17:00 and every day, the guide of 2023 to 17:30 and not on Sundays;
+  the guide's hours are the museum's own return and are followed.
+  The convent and its church are one place; the type is the convent's.

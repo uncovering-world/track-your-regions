@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: q-eswachaka-bridge
+ids: {wikidata: Q21002400}
+statements:
+  name: Q'eswachaka bridge
+  alias: ["Q'eswachaka", Queshuachaca, "Puente Inca de Q'eswachaka", "Q'ichwa Chaka"]
+  shape: point
+  location: {lat: -14.38132, lon: -71.48401}
+  placed_in: Peru > Cusco Region > Canas
+  part_of: {value: qhapaq-nan, role: component, source: https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo, note: "the article names the bridge among the listed components of the Cusco region"}
+  maker: {value: Victoriano Arizapana, role: builder, source: https://en.wikipedia.org/wiki/Queshuachaca, note: "\"the lead bridge engineer\", with the families of Huinchiri, Chaupibanda, Choccayhua and Ccollana Quehue"}
+  stood:
+    - {until: "2021-03", reason: collapsed, source: https://en.wikipedia.org/wiki/Queshuachaca, note: "renewed every year until the pandemic; it was not in 2020 and fell in March 2021"}
+    - {from: "2021-04~", until: "2025-05-17", reason: destroyed, source: https://es.wikipedia.org/wiki/Puente_Queshuachaca, note: "rebuilt in the weeks after the fall; cut down by unknown hands in the early hours of 17 May 2025"}
+    - {from: "2025-06-07", source: https://andina.pe/agencia/noticia-cusco-comunidades-reconstruyen-puente-inca-qeswachaca-y-entregaran-este-sabado-7-1032372.aspx, note: "handed over on Saturday 7 June 2025"}
+  season_rule: {value: "Four days each June the old bridge is taken down and a new one hung in its place", source: https://es.wikipedia.org/wiki/Puente_Queshuachaca, note: "from the first Sunday of June as a rule, the second week by the English article; in 2026 put off to early July by a dispute between the communities, since settled"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Queshuachaca
+  picture: "Inka suspension bridge Qeswachaka DSC 2730.jpg"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - https://en.wikipedia.org/wiki/Queshuachaca
+  - https://es.wikipedia.org/wiki/Puente_Queshuachaca
+  - https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo
+  - https://andina.pe/agencia/noticia-cusco-comunidades-reconstruyen-puente-inca-qeswachaca-y-entregaran-este-sabado-7-1032372.aspx
+  - https://andina.pe/ingles/noticia-cusco-puente-qeswachaka-ya-puede-ser-visitado-turistas-tras-su-renovacion-ancestral-1032813.aspx
+  - https://andina.pe/agencia/noticia-qeswachaka-fascinante-cruce-del-ultimo-puente-inca-la-fiesta-del-senor-exaltacion-1090898.aspx
+unmodelled:
+  - fact: "A bridge of grass rope has hung at Q'eswachaka for more than 600 years, renewed every year by the communities on both banks"
+    missing: "when a place began that is made anew every year: no construction can be stated, since none of the fabric is older than the last renewal"
+notes: |
+  The last Inca rope bridge, 28 m long and 1.2 m wide, of twisted ichu grass over the gorge of the Apurímac, at 3,700 m. A
+  modern bridge stands nearby.
+  The yearly renewal is the way it is kept and no phase of its standing. The two falls are written, since pages date
+  both and the bridge was gone until it was rebuilt.
+  The knowledge and rites of the renewal are on UNESCO's list of intangible heritage since 2013; that is the
+  rite's listing, not the bridge's.
+  Andina's page of 11 September 2026 has it renewed and open to cross.

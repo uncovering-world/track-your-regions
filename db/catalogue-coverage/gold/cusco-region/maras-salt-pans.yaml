@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maras-salt-pans
+ids: {wikidata: Q31386827}
+statements:
+  name: Maras salt pans
+  alias: [Salineras de Maras, Salt Mines of Maras, Salinas de Maras, Salineras]
+  shape: area
+  location: {lat: -13.30173, lon: -72.15549}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas, note: "the article counts Maras, with its salt pans, among the places of the valley"}
+  stood: true
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Maras, note: "with a ticket of its own; the Tourist Ticket does not cover it. Since 2019 visitors may not walk among the ponds, by the English article on Maras"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Salt_Mines_of_Maras
+  picture: "Salineras de Maras, Maras, Perú, 2015-07-30, DD 12.JPG"
+kinds:
+  cultural-landscapes: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maras,_Peru"
+  - https://en.wikipedia.org/wiki/Salt_Mines_of_Maras
+  - https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas
+  - https://en.wikivoyage.org/wiki/Maras
+unmodelled:
+  - fact: "Salt has been drawn at Maras since before the Incas, by finds of Chanapata pottery from about 700 BC"
+    missing: "when the working of a site began: it is no building's construction, and the ponds in use are renewed all the time"
+notes: |
+  Some 4,500 shallow ponds of stone and clay on a slope at 3,200 m, fed by one salt spring and still worked by
+  about 400 families of Maras and Pichingoto. Wikivoyage counts 3,000.
+  It is a walk of 2 km from Maras, or a climb from the road between Urubamba and Ollantaytambo. The best
+  salt comes in the dry season, May to October.
+  Peru put the place on its tentative list for the World Heritage List in 2019, which is no listing.

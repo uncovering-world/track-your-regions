@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huayna-picchu
+ids: {wikidata: Q845427}
+statements:
+  name: Huayna Picchu
+  alias: [Wayna Pikchu, Wayna Picchu, Waynapicchu]
+  shape: area
+  location: {lat: -13.1575, lon: -72.54722}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "climbed only by route 3-A of the city's ticket; the path leaves from the city's northern end"}
+  closure:
+    - {from: "2025-03-05", until: "2025-04-11", source: https://busquedas.elperuano.pe/dispositivo/NL/2392474-1, note: "route 3-A closed for the rains and for works"}
+    - {from: "2026-06-01", until: "2026-06-30", source: https://busquedas.elperuano.pe/dispositivo/NL/2459029-1, note: "route 3-A closed for conservation; the Ministry announced the reopening for 1 July"}
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "by the ticket of route 3-A, 2.4 km there and back from the city; 400 people a day, as both articles give it"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Huayna_Picchu
+  picture: "Peru Machu Picchu Sunrise.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - https://en.wikipedia.org/wiki/Huayna_Picchu
+  - https://es.wikipedia.org/wiki/Huayna_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://busquedas.elperuano.pe/dispositivo/NL/2392474-1
+  - https://busquedas.elperuano.pe/dispositivo/NL/2459029-1
+  - https://www.gob.pe/institucion/cultura/noticias/1412861-ministerio-de-cultura-anuncia-la-reapertura-de-la-montana-waynapicchu-desde-el-1-de-julio
+notes: |
+  The peak behind the city in every photograph of it, 2,693 m by the English article and 2,667 m by the Spanish
+  one, some 260 m above the ruins. The climb takes 45 to 60 minutes, steep, on Inca steps with steel cables in
+  places, and is slippery in the rains from November to April. Inca terraces and small buildings crown it.
+  The point is Wikidata's and both articles'. Wikivoyage's (-13.15608, -72.54547) lies 250 m to the north-east.
+  Its shape is an area, as a hill's; it is a mountain, so it states no `stood`.
+  The Temple of the Moon stands on its northern flank and has a route of its own, 3-C, which does not climb the peak.

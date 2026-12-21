@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quillabamba
+ids: {wikidata: Q2534936}
+statements:
+  name: Quillabamba
+  shape: area
+  location: {lat: -12.86333, lon: -72.69306}
+  placed_in: Peru > Cusco Region > La Convención
+  access: open
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quillabamba"
+  picture: "Centro de la ciudad de Quillabamba, Cusco, Perú 02.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://es.wikipedia.org/wiki/Quillabamba
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3596
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3595
+notes: |
+  The warm town of the coffee, cacao and coca country at the edge of the jungle, 1,050 m up, 214 km and about five
+  hours from Cusco; capital of La Convención province and the way in to the Megantoni sanctuary.
+  The province was created on 25 July 1857. The state inventory and the Spanish infobox give the same day for the
+  town, and the Spanish article's text 29 November 1857. The land it is built on was given by Nicanor Larrea and Martín
+  Pío Concha on 20 June 1881.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amaru-marka-wasi
+ids: {wikidata: Q16827793}
+statements:
+  name: Amaru Marka Wasi (Temple of the Moon)
+  alias: [Amaru Marka Wasi, Amarumarcahuasi, Amaro-Markawasi, Salumpunku, Salunpunku, Salonpunku, Laqu, "Laq'u", Templo de la Luna, Temple of the Moon]
+  shape: area
+  location: {lat: -13.5056, lon: -71.9647}
+  placed_in: Peru > Cusco Region > Cusco
+  ruined: {source: "https://es.wikipedia.org/wiki/Amarumarcahuasi", note: "the infobox: \"en ruinas\"; low walls and fallen blocks, at a date no page gives"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Amaru_Marka_Wasi
+  picture: "Amaru Markawasi 7.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Amaru_Marka_Wasi
+  - https://es.wikipedia.org/wiki/Amarumarcahuasi
+  - https://www.culturacusco.gob.pe/parques/saqsaywaman/
+unmodelled:
+  - fact: "Amaru Marka Wasi was possibly the residence of Amaru Yupanqui, Pachacútec's eldest son"
+    missing: "a use held as possible: a use states what the place was, and nothing marks it as a conjecture"
+notes: |
+  A rock outcrop with Inca walls at its foot, on the plateau above Cusco, between Q'enqo and Puka Pukara,
+  inside the Saqsaywaman archaeological park. It is another place than the Temple of the Moon of Huayna Picchu, at
+  Machu Picchu.
+  The Spanish article makes it the residence of Túpac Yupanqui and calls him the eldest son; the English one names Amaru
+  Yupanqui, after whom the site is called.
+  Neither the pages of the Tourist Ticket nor the articles name a ticket for it. No page dates it, so it has no
+  construction.

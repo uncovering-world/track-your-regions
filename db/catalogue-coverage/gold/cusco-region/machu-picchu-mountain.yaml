@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: machu-picchu-mountain
+ids: {wikidata: Q45776914}
+statements:
+  name: Machu Picchu Mountain
+  alias: [Montaña Machu Picchu, Montaña Machupicchu, Cerro Machu Picchu]
+  shape: area
+  location: {lat: -13.17448, lon: -72.54197}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "climbed only by route 1-A of the city's ticket"}
+  closure: {from: "2025-03-08", until: "2025-04-26", source: https://busquedas.elperuano.pe/dispositivo/NL/2392474-1, note: "route 1-A closed for the rains and for works"}
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "by the ticket of route 1-A, 3.8 km there and back from the city"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Machu_Picchu_(montaña)"
+  picture: "Machu Picchu a příjezdová cesta - panoramio.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Machu_Picchu_(montaña)"
+  - https://es.wikipedia.org/wiki/Huayna_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://busquedas.elperuano.pe/dispositivo/NL/2392474-1
+notes: |
+  The mountain south of the city that gave it its name, higher and less steep than Huayna Picchu. Its own article puts
+  the top at 3,082 m, Wikivoyage at 3,040 m and the Spanish article on Huayna Picchu at 3,200 m, some 650 m above the
+  ruins by the first. Wikivoyage allows two and a half to three hours there and back; the path leaves the one to the
+  Sun Gate.
+  The point is the summit's, as Wikidata and the Spanish article give it, and Wikivoyage's is within 30 m.
+  Its shape is an area, as a hill's; it is a mountain, so it states no `stood`.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-the-condor
+ids: {wikidata: Q65490709}
+statements:
+  name: Temple of the Condor
+  alias: [Templo del Cóndor, Grupo del cóndor]
+  shape: point
+  location: {lat: -13.16359, lon: -72.54454}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "in the lower town, inside the one gate"}
+  ruined: {source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "roofless walls; at a date no page gives"}
+  stood: true
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "on Circuit 2 and on the designed route of Circuit 3"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Machu_Picchu
+  picture: "MachuPicchu - Condor.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+notes: |
+  A wide courtyard with a large carved stone in which many see a condor, and Wikivoyage its outstretched wings in the
+  rocks behind, with caves around it that show signs of ritual use. The Spanish article calls the whole block of buildings the
+  group of the condor. Wikivoyage's tale of a prison with manacles is on no other page read.
+  No page dates it apart from the city, so it has no construction of its own; the city was built about 1450-1470.
+  It has no article of its own: the link is the city's.

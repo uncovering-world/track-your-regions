@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-machu-picchu-casa-concha
+ids: {wikidata: Q137917347}
+statements:
+  name: Museo Machu Picchu
+  alias: [Casa Concha, Museo Machu Picchu de la Casa Concha, Museo Machupicchu, "Museo Machu Picchu (Casa Concha)"]
+  shape: point
+  location: {lat: -13.51721, lon: -71.97688}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8387", note: "160 m from the Plaza de Armas"}
+  construction: {from: "1710", until: '', source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8387", note: "the present house, begun in 1710; the Spanish article says it was built in 1710"}
+  use:
+    - {value: police station, until: '', source: "https://es.wikipedia.org/wiki/Casa_Concha", note: "the Comisaría del Cusco, for many years before 2001; no page dates it"}
+    - {value: museum, from: "2011-11-10", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8387"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8387", note: "Monday to Saturday 9:00-17:00, by ticket"}
+  season_rule: {value: "Closed on Sundays", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8387"}
+  website: https://www.museomachupicchu.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casa_Concha"
+  picture: "Casa Concha 2.jpg"
+  address: {value: "Calle Santa Catalina Ancha 320, Cusco", source: "https://www.museomachupicchu.com/"}
+  stood: {from: "1710", source: "https://es.wikipedia.org/wiki/Casa_Concha"}
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - https://www.ytuqueplanes.com/destinos/cusco/ciudad-de-cusco/museo-machu-picchu-de-la-casa-concha
+  - https://es.wikipedia.org/wiki/Casa_Concha
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=8387
+  - https://www.museomachupicchu.com/
+unmodelled:
+  - fact: "Casa Concha stands on Inca walls of Puka Marka, the palace of Túpac Yupanqui, through which its doors were cut"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The finds of Hiram Bingham's expeditions to Machu Picchu, which Yale University gave back to Peru a century
+  later, shown in a colonial house of the University of Cusco: about 350 pieces, with the rest in store.
+  The museum and the house are one stop. The item written is the museum's; the house has its own (Q42833930), whose
+  article both languages have and the museum lacks.
+  The university was given the house in 2001. The museum's own site gives Monday to Saturday too, so it is open
+  today.
+  The Spanish infobox gives the house as the municipal library and its completion as the 17th century; the article's
+  own text and the state inventory give 1710, which is followed.

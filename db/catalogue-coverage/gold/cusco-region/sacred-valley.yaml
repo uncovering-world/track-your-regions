@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sacred-valley
+ids: {wikidata: Q2237464}
+statements:
+  name: Sacred Valley of the Incas
+  alias: [Sacred Valley, Valle Sagrado, Valle Sagrado de los Incas, Urubamba Valley, Willka Qhichwa]
+  shape: area
+  location: {lat: -13.33333, lon: -72.08333}
+  placed_in:
+    - {value: Peru > Cusco Region > Calca, source: https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas, note: "the eastern half, from Písac"}
+    - {value: Peru > Cusco Region > Urubamba, source: https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas, note: "the western half, to Ollantaytambo"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Sacred_Valley
+  picture: "Urubamba - Valle Sagrado 3.JPG"
+kinds:
+  cultural-landscapes: {}
+sources:
+  - https://en.wikipedia.org/wiki/Sacred_Valley
+  - https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas
+notes: |
+  The valley of the Urubamba (Vilcanota) north of Cusco, from Písac to Ollantaytambo, with its Inca terraces, ruins
+  and market towns; about 3,000 m at Písac and lower downstream. The Spanish article bounds it so; the English one says
+  the same in its opening and then runs the valley on to Machu Picchu, 100 km from Písac. The narrower bounds are
+  followed: both articles on Machu Picchu put it above the valley, not in it.
+  The towns and sites the pages place in it state `within` it: Písac, Ollantaytambo, Moray, the salt pans of Maras and
+  Chinchero, which lie on the plateau above the river and which the Spanish article counts in the valley.
+  The same article lists Sacsayhuamán, Q'enqo and Tambomachay among the valley's sights. They stand on the plateau
+  above Cusco, on the Cusco side of the pass, so their files do not state it.
+  Peru declared the valley a cultural landscape of its heritage on 22 June 2006. The declaration also reaches into the
+  provinces of Paucartambo, Anta and Quispicanchi, outside the stretch from Písac to Ollantaytambo.
+  Entry is free; the sites in it sell their own tickets.
+  It is a valley, so it states no `stood`.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huchuy-picchu
+ids: {wikidata: Q135917746}
+statements:
+  name: Huchuy Picchu
+  alias: [Huchuypicchu, Huchu'ypicchu, Uña Picchu]
+  shape: area
+  location: {lat: -13.16102, lon: -72.5467}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "climbed only by route 3-D of the city's ticket"}
+  season: {value: "open:06-19/11-02~", source: https://busquedas.elperuano.pe/dispositivo/NL/2454422-1, note: "the route is sold in the high season only, which in 2026 was 1 January, 2-5 April, 19 June to 2 November and 30-31 December"}
+  season_rule: {value: "Sold in the high season only, which also takes in a few days at the New Year and at Easter", source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/}
+  closure: {from: "2026-06-19", until: "2026-06-30", source: https://busquedas.elperuano.pe/dispositivo/NL/2459029-1, note: "route 3-D closed for conservation"}
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "by the ticket of route 3-D, 1.7 km there and back from the city"}
+  visible: something
+  picture: "Machu Picchu (1981) 10.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://busquedas.elperuano.pe/dispositivo/NL/2454422-1
+  - https://busquedas.elperuano.pe/dispositivo/NL/2459029-1
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+notes: |
+  The small peak between the city and Huayna Picchu, and much the lower of the two. Its path starts at the same
+  checkpoint at the city's northern end.
+  The point is Wikidata's, the only one found. It has no article in either language.
+  Its shape is an area, as a hill's; it is a mountain, so it states no `stood`.
+  Wikidata's picture is an upright view of Huayna Picchu, so another is written: Huchuy Picchu in the foreground, with
+  Huayna Picchu behind on the right.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-de-textiles-tradicionales
+ids: {wikidata: Q30594928}
+statements:
+  name: Centro de Textiles Tradicionales del Cusco
+  alias: [Center for Traditional Textiles of Cusco, CTTC, Museo del Centro de Textiles Tradicionales]
+  shape: point
+  location: {value: {lat: -13.52121, lon: -71.97546}, source: "https://en.wikivoyage.org/wiki/Cuzco"}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://www.textilescusco.org/", note: "\"in the heart of Cusco, exactly next to the Qoricancha\", which the historic centre takes in"}
+  access: {value: open, source: "https://www.textilescusco.org/", note: "the museum is free; Monday to Friday 8:30-18:00, Saturday 9:30-17:00"}
+  use: {value: museum and weaving centre, from: "2001~", source: "https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco", note: "until 2001 it was run from a basement; it then bought and remodelled this house, in a year the page does not give"}
+  season_rule: {value: "Closed on Sundays", source: "https://www.textilescusco.org/"}
+  website: https://www.textilescusco.org/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco"
+  picture: {rule: "A photograph of the centre on Avenida El Sol: its weavers at work, its museum or its shop", note: "no picture of it was found on Commons in December 2026"}
+  address: "Avenida El Sol 603, Cusco"
+  stood: true
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco"
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://www.textilescusco.org/
+unmodelled:
+  - fact: "The Centro de Textiles Tradicionales del Cusco was founded in 1996, before it bought and rebuilt its house on Avenida El Sol"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The weavers' own centre, which works with ten communities of the region: a small museum of how the cloth is made,
+  "Weaving Lives", weavers at the loom, and a shop that pays them.
+  Wikivoyage prints other hours, every day 8:00-19:00; the centre's own are followed.
+  No page read dates the house.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waqrapukara
+ids: {wikidata: Q15949935}
+statements:
+  name: Waqrapukara
+  alias: [Waqra Pukara, Huacrapucará]
+  shape: area
+  location: {lat: -14.01988, lon: -71.69382}
+  placed_in: Peru > Cusco Region > Acomayo
+  ruined: {source: https://es.wikipedia.org/wiki/Waqrapukara, note: "remains of a sanctuary on terraces; at a date no page gives"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Waqrapukara
+  picture: "Waqrapukara.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Waqrapukara
+  - https://es.wikipedia.org/wiki/Waqrapukara
+  - https://andina.pe/agencia/noticia-nueva-joya-cusco-conoce-waqrapukara-impresionante-fortaleza-atrae-mas-turistas-1050325.aspx
+notes: |
+  Terraces and walls round an outcrop whose horns of rock gave it its name, near the Apurímac, at some 4,300 m (4,140 by the English
+  infobox), in the district of Acos. The Canchis built it and the Incas took it over and made it a sanctuary; no page
+  dates either, so it has no construction.
+  It is reached on foot from the end of a track above the community of Campi; Andina's page of November 2025 names that
+  as the shortest way.
+  The point is Wikidata's and the Spanish article's. The English one's lies 330 m to the south.

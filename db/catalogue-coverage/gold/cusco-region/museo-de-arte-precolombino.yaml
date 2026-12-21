@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-precolombino
+ids: {wikidata: Q4306262}
+statements:
+  name: Museo de Arte Precolombino
+  alias: [MAP, MAP Cusco, Pre-Columbian Art Museum, Casa Cabrera]
+  shape: point
+  location: {lat: -13.515, lon: -71.9775}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: judgement, note: "on Plaza de las Nazarenas, two blocks from the Plaza de Armas"}
+  construction: {from: "1534", until: "1558", source: "https://mapcusco.pe/museo/", note: "Casa Cabrera: the bounds, from the year the plot was given to Alonso Díaz to the year the mansion became a convent. The English article has him acquire it in 1580 and build after that"}
+  use:
+    - {value: convent, from: "1558", until: '', source: "https://mapcusco.pe/museo/", note: "of Santa Clara, for orphaned girls"}
+    - {value: house, from: "16XX", until: '', source: "https://mapcusco.pe/museo/", note: "of Jerónimo Luis de Cabrera, who gave it its name"}
+    - {value: school, from: "1906", until: "1981", source: "https://mapcusco.pe/museo/", note: "for 75 years, until the Banco Continental bought it"}
+    - {value: museum, from: "2003-06", source: "https://en.wikipedia.org/wiki/Museo_de_Arte_Precolombino,_Cusco"}
+  access: {value: open, source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "every day 8:00-22:00, by ticket"}
+  website: https://mapcusco.pe/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_de_Arte_Precolombino,_Cusco"
+  picture: "Casa Cabrera Cusco.jpg"
+  address: {value: "Plaza de las Nazarenas 231, Cusco", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  stood: {from: "15XX", source: "https://mapcusco.pe/museo/", note: "a mansion by 1558"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_de_Arte_Precolombino_(Perú)"
+  - https://mapcusco.pe/museo/
+  - "https://en.wikipedia.org/wiki/Museo_de_Arte_Precolombino,_Cusco"
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+unmodelled:
+  - fact: "Casa Cabrera was built between 1534, when its plot was given out, and 1558, when it became a convent; no page read gives the years of the work"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "Casa Cabrera keeps remains of an Inca building in its entrance, held to have been a yachaywasi, a school for the sons of nobles"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  About 450 pieces of the Museo Larco of Lima, shown as art in ten rooms, from the Formative cultures to the Incas.
+  Run by the Fundación BBVA, which restored the house.
+  The museum's page posts its shorter hours for 24 and 31 December, so it is open today.
+  The English article places the square in the San Blas district. San Blas centres on its own square up the hill,
+  and the museum's page places the house by the Plaza de Armas, so the file states only the historic centre.

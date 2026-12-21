@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pikillacta
+ids: {wikidata: Q2665757}
+statements:
+  name: Pikillacta
+  alias: [Pikillaqta, Piquillacta, Piquillaqta, Piki Llacta]
+  shape: area
+  location: {lat: -13.61667, lon: -71.71472}
+  placed_in: Peru > Cusco Region > Quispicanchi
+  part_of: {value: south-valley, role: member, ordinal: 2, source: https://en.wikivoyage.org/wiki/Cuzco, note: "the Valle Sur day trip from Cusco, \"Tipon and Pikillacta\""}
+  construction: {from: "0550~", until: "", source: https://en.wikipedia.org/wiki/Pikillaqta, note: "occupied from about 550, and still being built when it was left; the same page also has it erected about 650, its infobox in 500, and the Spanish one in the last decades of the 6th century"}
+  ruined: {from: "1100~", source: https://en.wikipedia.org/wiki/Pikillaqta, note: "abandoned about 1100 and then burnt; the infobox says 1200, and the Spanish article the 9th century"}
+  stood: {from: "0550~", source: https://en.wikipedia.org/wiki/Pikillaqta}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance; the Ministry gives the hours as 07:00 to 16:30"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/pikillaqta/
+  wikipedia_url: https://en.wikipedia.org/wiki/Pikillaqta
+  picture: "Piquillacta Archaeological site - street.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Pikillaqta
+  - https://es.wikipedia.org/wiki/Piquillacta
+  - https://www.culturacusco.gob.pe/parques/pikillaqta/
+  - https://en.wikivoyage.org/wiki/Cuzco
+notes: |
+  A planned city of the Wari, not of the Incas: a grid of some 700 buildings and 200 courts between straight streets,
+  with walls up to 12 m high, at about 3,200 m. The road from Cusco to Puno crosses its park, 31.8 km from Cusco.
+  The city itself covers 25 to 50 ha by the articles; the archaeological park round it 4,464 ha by the Ministry.
+  The Inca gate of Rumicolca stands less than 2 km away and is another place.
+  Its pages disagree by up to a century and a half on its start and some three centuries on its end; the dates written
+  are those of the English article's text on the excavations.

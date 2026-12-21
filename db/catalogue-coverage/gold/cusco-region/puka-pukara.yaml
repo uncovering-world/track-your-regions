@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: puka-pukara
+ids: {wikidata: Q2390374}
+statements:
+  name: Puka Pukara
+  alias: [Pukapukara, Puca Pucara, Pucapucara, Red Fortress]
+  shape: area
+  location: {lat: -13.48336, lon: -71.96181}
+  placed_in: Peru > Cusco Region > Cusco
+  construction: {from: "1438?", until: "1471?", source: https://en.wikipedia.org/wiki/Puka_Pukara, note: "bounds, not dates: probably built in the reign of Pachacútec (1438-1471), by one theory"}
+  ruined: {source: https://en.wikipedia.org/wiki/Puka_Pukara, note: "\"military ruins\", as the page calls it; at a date no page gives"}
+  stood: {from: "1471?", source: https://en.wikipedia.org/wiki/Puka_Pukara}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Puka_Pukara
+  picture: "Puka Pukara Inca site, Peru.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Puka_Pukara
+  - https://es.wikipedia.org/wiki/Puca_Pucara
+  - https://en.wikipedia.org/wiki/Sacred_Valley
+  - https://www.culturacusco.gob.pe/parques/saqsaywaman/
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "Puka Pukara is held to have been probably built in the reign of Pachacútec, 1438-1471"
+    missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+notes: |
+  Walls, terraces and stairs of rough stone, red at dusk, on a rise by the road to Písac, some 7 km from Cusco, above
+  Tambomachay. It is called a fort, and served as a checkpoint on the road and an administrative centre too. It stands inside the Saqsaywaman archaeological park.

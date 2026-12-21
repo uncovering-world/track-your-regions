@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-the-three-windows
+ids: {wikidata: Q65490599}
+statements:
+  name: Temple of the Three Windows
+  alias: [Templo de las Tres Ventanas]
+  shape: point
+  location: {lat: -13.16352, lon: -72.54534}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "in the upper town, inside the one gate"}
+  within: {value: sacred-plaza-machu-picchu, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "on the eastern side of the Sacred Plaza"}
+  ruined: {source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "roofless walls; at a date no page gives"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Machu_Picchu
+  picture: "MachuPicchu - 3 fenêtres.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+notes: |
+  A hall open to the Sacred Plaza, with three trapezoidal windows in its wall of great polygonal blocks of white
+  granite. Agustín Lizárraga wrote his name and the year 1902 on it in charcoal, nine years before Bingham.
+  No page dates it apart from the city, so it has no construction of its own; the city was built about 1450-1470.
+  The Spanish article reports signs that the group round the plaza was never finished.
+  It has no article of its own: the link is the city's, which has a section on it.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pisac-ruins
+ids: {wikidata: Q106298850}
+statements:
+  name: Pisac (ruins)
+  alias: ["P'isaq", Pisaq, Inca complex at Písac, Pisac Archaeological Park]
+  shape: area
+  location: {lat: -13.408886, lon: -71.842872}
+  placed_in: Peru > Cusco Region > Calca
+  within: {value: sacred-valley, source: "https://es.wikipedia.org/wiki/Písac_(sitio_arqueológico)", note: "one of the most visited sites of the valley"}
+  construction: {from: "1440", until: "1471", source: https://en.wikipedia.org/wiki/Inca_complex_at_Písac, note: "bounds, not dates: \"it is unknown when the complex was built\", but no earlier than 1440, and by Pachacútec, who died in 1471; the infobox prints about 1450"}
+  use: {value: royal estate, until: "153X", source: https://www.culturacusco.gob.pe/parques/pisaq/, note: "Pachacútec's and his family clan's; the end is the destruction's, by judgement"}
+  ruined: {from: "153X", source: https://en.wikipedia.org/wiki/Písac, note: "destroyed by Pizarro's Spaniards in the early 1530s"}
+  stood: {from: "1471", source: https://en.wikipedia.org/wiki/Inca_complex_at_Písac}
+  closure: {from: "2016-02", until: "2016-09-01", source: https://en.wikipedia.org/wiki/Inca_complex_at_Písac, note: "after a rock fall killed a visitor on 12 February"}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance; the Ministry gives the hours as 07:00 to 16:30"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/pisaq/
+  wikipedia_url: https://en.wikipedia.org/wiki/Inca_complex_at_Písac
+  picture: "15-Pisac-nX-3.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Inca_complex_at_Písac
+  - https://en.wikipedia.org/wiki/Písac
+  - "https://es.wikipedia.org/wiki/Písac_(sitio_arqueológico)"
+  - https://en.wikivoyage.org/wiki/Pisac
+  - https://www.culturacusco.gob.pe/parques/pisaq/
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "The Inca complex at Písac is dated by its text as no earlier than 1440 and to Pachacútec, who died in 1471"
+    missing: "bounds on a construction no page dates by year: its from and until are the earliest year and the end of the reign, which the statement gives as the years of building"
+notes: |
+  Terraces, a walled quarter, tombs in a cliff and a temple with its own Intihuatana, strung along a ridge above the
+  town of Pisac at some 3,400 m, 33 km from Cusco and 9 km more by road to the upper gate. The buildings and terraces
+  cover 65.5 ha; the archaeological park round them 9,063 ha.
+  Many travellers take a taxi to the upper entrance and walk down to the town.
+  The survey's item, Q950398, is the town. The ruins are Q106298850, whose point is on the ridge.

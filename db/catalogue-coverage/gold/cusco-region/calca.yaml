@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calca
+ids: {wikidata: Q3344215}
+statements:
+  name: Calca
+  alias: [Villa de Zamora]
+  shape: area
+  location: {lat: -13.32214, lon: -71.95416}
+  placed_in: Peru > Cusco Region > Calca
+  within: {value: sacred-valley, source: "https://en.wikivoyage.org/wiki/Sacred_Valley_of_the_Incas", note: "one of the valley's three largest towns, with Pisac and Urubamba"}
+  access: open
+  wikipedia_url: "https://en.wikipedia.org/wiki/Calca,_Peru"
+  picture: "CALCA.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://es.wikipedia.org/wiki/Calca
+  - https://en.wikivoyage.org/wiki/Sacred_Valley_of_the_Incas
+notes: |
+  The capital of Calca province, 2,925 m up in the Sacred Valley between Pisac and Urubamba, made a city on 19
+  September 1898. Travellers pass through it to the ruins of Huchuy Qosqo and the hot springs of Machacancha.

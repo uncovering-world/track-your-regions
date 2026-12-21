@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: senor-de-los-temblores
+ids: {wikidata: Q10858554}
+statements:
+  name: Señor de los Temblores
+  alias: [Lord of the Earthquakes, Cristo de los Temblores, Taytacha Temblores, Taytacha de los Temblores]
+  held_at: {value: cusco-cathedral, source: "https://es.wikipedia.org/wiki/Señor_de_los_Temblores", note: "venerated in the cathedral; it was there, neglected on its altar, when it was carried out in the earthquake of 1650, and no page dates its coming"}
+  work_type: sculpture
+  depicts: [Q302]
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Señor_de_los_Temblores"
+  picture: "SenorTembloresCuzcoMerced2010.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Señor_de_los_Temblores
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=896
+  - https://es.wikipedia.org/wiki/Señor_de_los_Temblores
+unmodelled:
+  - fact: "The Señor de los Temblores was made in the Cusco region about 1570"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "By popular tradition the Señor de los Temblores was carved in Spain on the order of Philip II, or by an Indian carver near Mollepata in the place of the Spanish image; studies of its materials show local work"
+    missing: "an origin or a maker held by tradition, apart from one known for certain"
+notes: |
+  The dark crucifix of the cathedral, sworn patron of Cusco since 1720. The people carried it round the square in
+  the earthquake of 31 March 1650 and it was believed to have stilled it. It goes out in procession every Holy
+  Monday, under a rain of red ñukch'u flowers.
+  Made of cloth, maguey and paste over a hollow body, by a hand no page names, so no maker is written. The black is
+  the soot of candles.
+  Its date is about 1570 in the text of both language pages and in the state inventory; the Spanish infobox and
+  Wikidata print 1620, and are not followed.
+  The item says it depicts Christ crucified (Q20460, the crucifix); the subject written is Jesus (Q302), whom both
+  articles name.
+  The picture is of the procession of 2010, at La Merced.

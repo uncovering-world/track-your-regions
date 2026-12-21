@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cicciolina-restaurant
+statements:
+  name: Cicciolina
+  alias: [Cicciolina Restaurant]
+  shape: point
+  location: {value: {lat: -13.51572, lon: -71.97658}, source: "https://en.wikivoyage.org/wiki/Cuzco"}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: judgement, note: "on Calle Palacio, two blocks from the Plaza de Armas"}
+  use: {value: restaurant, source: "https://www.cicciolinacuzco.com/restaurant.html", note: "on the upper floor of a colonial house; no page read says since when"}
+  access: {value: open, source: "https://www.cicciolinacuzco.com/restaurant.html", note: "every day 12:30-21:30"}
+  website: https://www.cicciolinacuzco.com/
+  picture: {rule: "A photograph of the restaurant's dining room or bar, or of its house on Calle Palacio", note: "no picture of it was found on Commons in December 2026"}
+  address: {value: "Calle Palacio 110, second floor, Cusco", source: "https://www.cicciolinacuzco.com/contact.html"}
+  stood: true
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://www.cicciolinacuzco.com/restaurant.html
+  - https://www.cicciolinacuzco.com/contact.html
+notes: |
+  A tapas bar and dining room on the upper floor of a colonial house: Mediterranean cooking with Andean produce.
+  Open today: its own site is of 2026, and Wikivoyage listed its hours in September 2025.
+  No Wikidata item and no Wikipedia article. No page read dates the house, which its site calls colonial.

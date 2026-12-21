@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-artesanal-cusco
+statements:
+  name: Centro Artesanal Cusco
+  alias: [Mercado Artesanal, Mercado Artesanal del Cusco, Artisan Market]
+  shape: point
+  location: {value: {lat: -13.52483, lon: -71.97231}, source: "https://en.wikivoyage.org/wiki/Cuzco"}
+  placed_in: Peru > Cusco Region > Cusco
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cuzco", note: "Sunday to Thursday 8:00-21:00, Friday and Saturday 7:00-21:00"}
+  picture: "Artisan Market, Cusco.jpg"
+  address: {value: "Avenida El Sol 1226, at Avenida Tullumayo, Cusco", source: "https://en.wikivoyage.org/wiki/Cuzco"}
+  stood: true
+kinds:
+  markets: {}
+sources:
+  - https://www.iperu.org/cusco/centro-artesanal-cusco
+  - https://en.wikivoyage.org/wiki/Cuzco
+notes: |
+  A big red hall of about 350 craft shops at the lower end of Avenida El Sol, facing the fountain of the Paccha de
+  Pumaqchupan: textiles, silver, ceramics and gourds at prices to bargain over.
+  No Wikidata item and no Wikipedia article; the survey line found none either. No page read dates the building or
+  names its builder.
+  No `within` is written: no page read says whether the lower end of the avenue is in the historic centre.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pinkuylluna
+ids: {wikidata: Q15949898}
+statements:
+  name: Pinkuylluna
+  alias: [Pinkulluna, Pincuylluna, Pinculluna]
+  shape: area
+  location: {lat: -13.25611, lon: -72.26111}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: ollantaytambo, role: feature, source: https://en.wikipedia.org/wiki/Pinkuylluna, note: "the infobox: part of the Ollantaytambo Archaeological Park"}
+  ruined: {source: https://en.wikivoyage.org/wiki/Ollantaytambo, note: "\"a series of ruins and storehouses\"; at a date no page gives"}
+  stood: true
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Ollantaytambo, note: "free, by a steep path that leaves the lane at the foot of the hill, Lari Calle, 07:00 to 16:30"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Pinkuylluna
+  picture: "Ollantaytambo granaries Stevage.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Pinkuylluna
+  - https://en.wikipedia.org/wiki/Ollantaytambo
+  - https://en.wikivoyage.org/wiki/Ollantaytambo
+notes: |
+  Inca storehouses high on the hill north-east of Ollantaytambo, facing the ruins across the town. They kept the crops
+  of the terraces: wind and cold dried and saved the grain, which was poured in on the uphill side and drawn off below.
+  No page dates them, so they have no construction.

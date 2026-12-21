@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sacred-plaza-machu-picchu
+statements:
+  name: Sacred Plaza (Machu Picchu)
+  alias: [Sacred Plaza, Plaza Sagrada, Plaza de los Templos]
+  shape: area
+  location: {value: {lat: -13.16355, lon: -72.54535}, source: https://www.machupicchu.gob.pe/wp-content/uploads/2024/05/C2-R2A.pdf, note: "read off the Ministry's plan of route 2-A, whose number 6 is the Plaza de los Templos, set on four structures of known position; between Wikidata's points of its two temples"}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "in the upper town, inside the one gate"}
+  ruined: {source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "the buildings round it are roofless; at a date no page gives"}
+  stood: true
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "on Circuit 2"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Machu_Picchu
+  picture: "Machu Picchu03.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://www.machupicchu.gob.pe/wp-content/uploads/2024/05/C2-R2A.pdf
+notes: |
+  A square court of 16 m by 16 m in the upper town, with the Main Temple and, on its eastern side, the Temple of the
+  Three Windows, which state that they stand within it. The hill of the Intihuatana rises beside it.
+  The Spanish article reports signs that the group was never finished.
+  Wikidata has no item for it. Its point is read off a plan and good to some 15 m.
+  No page dates it apart from the city, so it has no construction of its own; the city was built about 1450-1470.
+  The picture looks down on the court and its two temples from the hill of the Intihuatana.

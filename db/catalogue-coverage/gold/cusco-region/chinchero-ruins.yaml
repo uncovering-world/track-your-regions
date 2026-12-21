@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinchero-ruins
+ids: {wikidata: Q4516102}
+statements:
+  name: Chinchero (ruins)
+  alias: [Chinchero Archaeological Park, Parque Arqueológico de Chinchero]
+  shape: area
+  location: {lat: -13.38965, lon: -72.04733}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas, note: "the article counts it among the places of the valley; the article on the district has it on the way, before the valley"}
+  construction: {from: "1471", until: "1493", source: https://es.wikipedia.org/wiki/Distrito_de_Chinchero, note: "bounds, not dates: the palaces were built on the order of Túpac Yupanqui, who reigned 1471-1493"}
+  use: {value: royal estate, from: "1471", until: "1536~", source: https://es.wikipedia.org/wiki/Distrito_de_Chinchero, note: "Túpac Yupanqui's, for himself and his family clan; the start is his reign's, by judgement"}
+  ruined: {from: "1536~", source: https://es.wikipedia.org/wiki/Distrito_de_Chinchero, note: "burnt by Manco Inca about 1536 to leave the Spaniards no supplies; the colonial church was later built on the palace walls"}
+  stood: {from: "1493", source: https://es.wikipedia.org/wiki/Distrito_de_Chinchero}
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance; the Ministry gives the hours as 07:00 to 18:00"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/chinchero/
+  wikipedia_url: https://es.wikipedia.org/wiki/Chinchero
+  picture: "Chinchero Cusco2 0.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://es.wikipedia.org/wiki/Chinchero
+  - https://es.wikipedia.org/wiki/Distrito_de_Chinchero
+  - https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas
+  - https://en.wikipedia.org/wiki/Túpac_Inca_Yupanqui
+  - https://www.culturacusco.gob.pe/parques/chinchero/
+  - https://en.wikivoyage.org/wiki/Cuzco
+unmodelled:
+  - fact: "The palaces of Chinchero were built on the order of Túpac Yupanqui, who reigned 1471-1493"
+    missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
+notes: |
+  The palace walls and terraces of an Inca estate at 3,750 m, 30 km from Cusco, beside the weavers' town. The ruins
+  were dug and restored by a Spanish mission in 1968-1970.
+  The file is the ruins, not the town: the survey has the ruins, the church (chinchero-church) and the market on lines
+  of their own. The church stands among them on Inca walls.
+  The Ministry gives the park 43.10 ha. The Spanish article prints 34,800 ha, which is the figure of Ollantaytambo's.

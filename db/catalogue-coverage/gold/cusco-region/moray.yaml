@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moray
+ids: {wikidata: Q1814201}
+statements:
+  name: Moray
+  alias: [Muray]
+  shape: area
+  location: {lat: -13.32925, lon: -72.19644}
+  placed_in: Peru > Cusco Region > Urubamba
+  within: {value: sacred-valley, source: "https://es.wikipedia.org/wiki/Moray_(sitio_arqueológico)", note: "\"en el Valle Sagrado de los Incas\""}
+  stood: true
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Maras, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance; the Ministry gives the hours as 07:00 to 17:00"}
+  visible: something
+  website: https://www.culturacusco.gob.pe/parques/moray/
+  wikipedia_url: https://en.wikipedia.org/wiki/Moray_(Inca_ruin)
+  picture: "Moray - Qechuyoq.JPG"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Moray_(Inca_ruin)
+  - "https://es.wikipedia.org/wiki/Moray_(sitio_arqueológico)"
+  - https://en.wikivoyage.org/wiki/Maras
+  - https://www.culturacusco.gob.pe/parques/moray/
+notes: |
+  Rings of Inca terraces sunk in natural hollows of the plateau, the largest some 30 m deep, 7 km from Maras at
+  about 3,500 m. They are widely held to have been a farm for trials with crops.
+  The east side of the largest ring fell in February 2010; it was propped up with timber and repairs followed. The
+  terraces are kept up, so it is not written as a ruin.
+  The Spanish article argues that it was built once Pachacútec's expansion had begun, without a year, so it has no
+  construction. By the same article it was forgotten and buried after 1533 and found again in 1932.

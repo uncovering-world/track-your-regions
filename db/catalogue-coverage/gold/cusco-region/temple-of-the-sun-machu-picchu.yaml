@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-the-sun-machu-picchu
+ids: {wikidata: Q65491063}
+statements:
+  name: Temple of the Sun (Machu Picchu)
+  alias: [Temple of the Sun, Templo del Sol, Torreón]
+  shape: point
+  location: {lat: -13.16409, lon: -72.54474}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "in the upper town, inside the one gate"}
+  ruined: {source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "roofless, with traces of a great fire and of ornaments torn out; at a date no page gives"}
+  stood: true
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "the designed route of Circuit 3 (3-B) passes it, and Circuit 2 has a viewpoint over it"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Machu_Picchu
+  picture: "Machu Picchu Torreón.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+notes: |
+  A tower with a curved wall of the finest masonry in the city, built on a boulder; the cave beneath, lined with
+  masonry, is the one Bingham called the Royal Mausoleum. The two make one structure and the Torreón is its tower, so
+  the Spanish name is an alias.
+  Wikivoyage advises to look at it from the side, from the great stairway.
+  No page dates it apart from the city, so it has no construction of its own; the city was built about 1450-1470.
+  It has no article of its own: the link is the city's, which has a section on it.
+  Wikidata's picture carries the name of the Intihuatana, though it shows this tower; the one written shows it whole.

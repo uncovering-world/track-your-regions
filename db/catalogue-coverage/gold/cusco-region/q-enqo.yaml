@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: q-enqo
+ids: {wikidata: Q2351926}
+statements:
+  name: Q'enqo
+  alias: [Qenqo, Qenko, Kenko, Quenco, "Q'inqu"]
+  shape: area
+  location: {lat: -13.51056, lon: -71.97167}
+  placed_in: Peru > Cusco Region > Cusco
+  ruined: {source: https://es.wikipedia.org/wiki/Kenko, note: "a carved rock with the remains of its semicircular wall; at a date no page gives"}
+  stood: true
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Qenko
+  picture: "10.24 Cusco Q'enqo-18.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Qenko
+  - https://es.wikipedia.org/wiki/Kenko
+  - https://www.culturacusco.gob.pe/parques/saqsaywaman/
+  - https://en.wikivoyage.org/wiki/Cuzco
+notes: |
+  An Inca shrine cut into a rock outcrop at 3,580 m: a semicircle of niches before an upright stone, zigzag channels
+  on top and a passage underneath with a carved table. A second, smaller outcrop, Q'enqo Chico, is 350 m to the west.
+  It stands on the road from Sacsayhuamán to Písac, inside the Saqsaywaman archaeological park. The Spanish article puts
+  it 2 km from the city, the English one 6 km; the point is about 1 km east of Sacsayhuamán, so the first is right.
+  The English article says it is in the Sacred Valley, but it is on the plateau above Cusco, so no `within` is written.
+  The English infobox puts it in the Late Horizon, the time of the Incas; no page gives a year, so it has no construction.

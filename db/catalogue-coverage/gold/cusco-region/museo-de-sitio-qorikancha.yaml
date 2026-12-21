@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-sitio-qorikancha
+ids: {wikidata: Q136405824}
+statements:
+  name: Museo de Sitio Qorikancha
+  alias: [Museo de Sitio del Qorikancha, Museo de Sitio de Qoricancha, Museo del Templo de Qoricancha, Qorikancha Site Museum]
+  shape: point
+  location: {lat: -13.52096, lon: -71.97592}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: judgement, note: "under the esplanade of the Coricancha, which stands in the historic centre"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13710", note: "8:30-18:30, on the Boleto Turístico; the guide of 2023 has 9:00-17:00, and 9:00-12:00 on Sundays"}
+  picture: {rule: "A photograph of the museum's rooms or of its entrance on Avenida El Sol", note: "the item's picture shows only the lawn of the esplanade above it"}
+  address: "Avenida El Sol, Cusco"
+  stood: {from: "1997", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://cosituc.gob.pe/museo-de-sitio-qorikancha/
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13710
+notes: |
+  The city's small museum of finds from the digs of 1993-1995 in front of the Temple of the Sun: ceramics, metal,
+  mummies, skulls opened by surgeons, and models of the temple in its day.
+  It is not the museum of the Convento de Santo Domingo above, whose ticket the Coricancha itself is seen on; the
+  Boleto Turístico opens this one and not that one. It has a door, a ticket and an owner of its own, and a visit to it
+  is no visit to the temple, so it is not written as the Coricancha's part.
+  Underground and made for the museum, by the guide of 2023 created in 1997. No page read names its builder, or
+  dates the building apart from the museum, so no construction is written.
+  Open today: COSITUC lists it in December 2026.

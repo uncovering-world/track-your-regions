@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: main-temple-machu-picchu
+ids: {wikidata: Q64906504}
+statements:
+  name: Main Temple (Machu Picchu)
+  alias: [Main Temple, Principal Temple, Templo Principal]
+  shape: point
+  location: {lat: -13.16351, lon: -72.54545}
+  placed_in: Peru > Cusco Region > Urubamba
+  part_of: {value: machu-picchu, role: feature, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "in the upper town, inside the one gate"}
+  within: {value: sacred-plaza-machu-picchu, source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "one of the two temples of the Sacred Plaza"}
+  ruined: {source: https://es.wikipedia.org/wiki/Machu_Picchu, note: "three roofless walls; at a date no page gives"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Machu_Picchu
+  picture: "Machu Picchu - temple.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+notes: |
+  A three-walled hall open to the Sacred Plaza, of large regular blocks, held to have been the city's chief
+  place of ceremony; a small building against it is called the House of the Priest or Chamber of the Ornaments.
+  The survey line has no item; Q64906504 is Wikidata's, "main temple of Macchu Picchu", whose point agrees with
+  Wikivoyage's within 2 m.
+  No page dates it apart from the city, so it has no construction of its own; the city was built about 1450-1470.
+  It has no article of its own: the link is the city's.

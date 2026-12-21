@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cusco-planetarium
+statements:
+  name: Planetarium Cusco
+  alias: [Planetario Cusco, Cusco Planetarium]
+  shape: point
+  location: {value: {lat: -13.5068, lon: -71.98621}, source: "https://en.wikivoyage.org/wiki/Cuzco"}
+  placed_in: Peru > Cusco Region > Cusco
+  season_rule: {value: "Evening shows by booking, starting with a pick-up in the city centre at 17:30", source: "https://planetariumcusco.com/", note: "the contact page, which is older, and one line of the home page say 18:00"}
+  access: {value: open, source: "https://planetariumcusco.com/contact/", note: "by booking, with the ride there and back in the price"}
+  website: https://planetariumcusco.com/
+  picture: {rule: "A photograph of the planetarium's dome, its telescopes or a show", note: "no picture of it was found on Commons in December 2026"}
+  stood: true
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - https://planetariumcusco.com/
+  - https://planetariumcusco.com/our-team/
+  - https://planetariumcusco.com/our-impact/
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://planetariumcusco.com/contact/
+notes: |
+  A planetarium on the hill above the city, on the Sacsayhuamán side: a show under the dome on the constellations
+  of the Incas, the dark ones of the Milky Way among them, and then the southern sky through telescopes when it is
+  clear.
+  Open today: its site, updated in May 2026, sells the shows in a new dome.
+  No Wikidata item and no Wikipedia article. No page read dates the building or gives an address, because visitors
+  are driven there.

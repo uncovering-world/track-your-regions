@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: machu-picchu
+ids: {wikidata: Q676203, whc: "274"}
+statements:
+  name: Machu Picchu
+  alias: [Machupicchu, Machu Pikchu, Historic Sanctuary of Machu Picchu, Santuario Histórico de Machu Picchu]
+  shape: area
+  location: {lat: -13.16333, lon: -72.54556}
+  placed_in: Peru > Cusco Region > Urubamba
+  construction: {from: "1450~", until: "1470~", source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "the infobox: built c. 1450-1470; radiocarbon dates put the main building and use at about 1420-1530"}
+  use: {value: royal estate, from: "1450~", until: "1532~", source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "Pachacútec's; the end is the start of the years the infobox gives for its abandonment, by judgement"}
+  ruined: {source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "abandoned about 1532-1565, as the infobox gives it; part of the walls restored since the excavations"}
+  stood: {from: "1470~", source: https://en.wikipedia.org/wiki/Machu_Picchu}
+  closure:
+    - {from: "2010-01", until: "2010-04-01", source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "floods cut the way to the site in January 2010; it reopened on 1 April"}
+    - {from: "2020-03", until: "2020-11", source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "the COVID-19 pandemic"}
+    - {from: "2023-01-22", until: "2023-02-15", source: https://en.wikipedia.org/wiki/Machu_Picchu, note: "closed by the Ministry of Culture during the protests"}
+  season_rule: {value: "Open every day, with entry each hour from 06:00 to 15:00; four of its ten routes (the Sun Gate, the Inca Bridge, the Great Cave and Huchuy Picchu) are sold in the high season only", source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "the hours are the site's own timetable; Andina's page of April 2026 names the four routes; the high season of 2026 was 1 January, 2-5 April, 19 June to 2 November and 30-31 December"}
+  access: {value: open, source: https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/, note: "by a ticket for a day, an entry hour and one of ten routes in three circuits, in force since 1 June 2024; 4,500 people a day, 5,600 in the high season"}
+  visible: something
+  website: https://www.machupicchu.gob.pe/
+  wikipedia_url: https://en.wikipedia.org/wiki/Machu_Picchu
+  picture: "80 - Machu Picchu - Juin 2009 - edit.jpg"
+kinds:
+  world-heritage:
+    type: mixed
+    listed: {from: "1983-12-09", source: https://busquedas.elperuano.pe/dispositivo/NL/2454422-1, note: "the Ministry of Culture's resolution gives the day"}
+    criterion: [i, iii, vii, ix]
+    area_ha: {value: 38160.87, source: https://en.wikipedia.org/wiki/Historic_Sanctuary_of_Machu_Picchu, note: "the World Heritage infobox: the sanctuary, not the Inca city. The national sanctuary's own figure is 32,592 ha, by the Spanish article"}
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Machu_Picchu
+  - https://es.wikipedia.org/wiki/Machu_Picchu
+  - https://en.wikipedia.org/wiki/Historic_Sanctuary_of_Machu_Picchu
+  - https://es.wikipedia.org/wiki/Santuario_histórico_de_Machu_Picchu
+  - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
+  - https://busquedas.elperuano.pe/dispositivo/NL/2459029-1
+  - https://busquedas.elperuano.pe/dispositivo/NL/2454422-1
+  - https://andina.pe/agencia/noticia-viajaras-a-machu-picchu-considera-estas-claves-para-una-visita-grata-y-sin-contratiempos-1071576.aspx
+  - https://en.wikivoyage.org/wiki/Machu_Picchu
+notes: |
+  The Inca city on the ridge between Machu Picchu Mountain and Huayna Picchu, at 2,430 m, in the district of
+  Machupicchu. The file is the city a traveller walks. The World Heritage property 274 is wider: the Historic
+  Sanctuary, a protected area created on 8 January 1981, whose ground holds the city, the last stretch of the Inca
+  Trail and ruins such as Wiñay Wayna. The area under world-heritage is the sanctuary's, so it is not the shape's.
+  The structures inside, the two peaks, the mountain, the Inca Bridge and the Sun Gate are reached through its one
+  gate with its ticket and are its features. A ticket names one of ten routes, and no route passes every one of
+  them: Circuit 1 is the panoramic one (Machu Picchu Mountain, the upper terrace, Intipunku, the Inca Bridge),
+  Circuit 2 the classic one, Circuit 3 the royal one (Huayna Picchu, the designed route, the Great Cave, Huchuy
+  Picchu).
+  The gate is 8.6 km by bus from Aguas Calientes, or a climb on foot. No road leads there from Cusco: a train runs to
+  Aguas Calientes, or the Inca Trail is walked.
+  Most of the city's enclosures have no file of their own, so its construction is stated here; no page read dates its
+  temples one by one, and their files say so.
+  The Spanish article ties the building to Pachacútec, about 1450, and argues that part of it was older. It is
+  written as built about 1450, not as a reign's bounds, because both articles give the year.
+  The Spanish infobox prints 1989 as the year of inscription; every other page gives 1983.
+  UNESCO weighed the List of World Heritage in Danger in 2017 and decided against it, so no danger is written.
+  No `within` is written for the Sacred Valley: both articles on Machu Picchu put it above the valley, and the
+  Spanish one on the valley ends it at Ollantaytambo. The English one on the valley runs it on to Machu Picchu.

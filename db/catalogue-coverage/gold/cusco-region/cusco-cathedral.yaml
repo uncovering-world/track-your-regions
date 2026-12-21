@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cusco-cathedral
+ids: {wikidata: Q2942242}
+statements:
+  name: Cusco Cathedral
+  alias: [Catedral del Cusco, Catedral Basílica de la Virgen de la Asunción, Catedral Basílica de la Virgen de la Asunción del Cusco, Cathedral Basilica of Our Lady of the Assumption]
+  shape: point
+  location: {lat: -13.5163, lon: -71.9781}
+  placed_in: Peru > Cusco Region > Cusco
+  within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco", note: "on the north-east side of the Plaza de Armas, the most important religious monument of the historic centre"}
+  construction:
+    - {from: "1560-03-11", until: "1654", source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco", note: "the cathedral itself: the first stone and the years as the Spanish infobox gives them, with a new start in 1615 after works that stood still when Viceroy Toledo came in 1570-1572; the English infobox and the state inventory start it in 1559, and both articles' text once prints 1664 as its end"}
+    - {from: "1723-09-13", until: "1735-09-03", source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco", note: "the church of La Sagrada Familia, from its first stone; the work stopped when its architect died and went on in 1733"}
+    - {from: "1729", until: "1732", source: "https://es.wikipedia.org/wiki/Iglesia_del_Triunfo_(Cusco)", note: "the present church of El Triunfo; the church of 1664 before it was pulled down in 1729"}
+  maker:
+    - {value: Juan Miguel de Veramendi, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco", note: "from 1560"}
+    - {value: Juan Correa, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco", note: "until 1564"}
+    - {value: Juan Rodríguez de Rivera, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco"}
+    - {value: Juan Cárdenas, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco"}
+    - {value: Juan Toledano, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco"}
+    - {value: Bartolomé Carrión, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco"}
+    - {value: Francisco Becerra, role: architect, source: "https://en.wikipedia.org/wiki/Cusco_Cathedral", note: "named by the English article only"}
+    - {value: Miguel Gutiérrez Sencio, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_del_Cusco", note: "from 1615"}
+    - {value: Miguel de los Ángeles Menchaca, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_del_Triunfo_(Cusco)", note: "the present church of El Triunfo"}
+  access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=896", note: "every day 10:00-18:00 by ticket, alone or on the religious circuit's; free for worship"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cusco_Cathedral"
+  picture: "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 73.JPG"
+  address: Plaza de Armas s/n, Cusco
+  dedicated_to: [Q162691]
+  stood: {from: "1538", source: "https://es.wikipedia.org/wiki/Iglesia_del_Triunfo_(Cusco)", note: "the first church on the ground of El Triunfo, used as the cathedral from 1538; the Spanish article on the cathedral dates its building to 1539"}
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - https://en.wikipedia.org/wiki/Cusco_Cathedral
+  - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - https://en.wikivoyage.org/wiki/Cuzco
+  - https://es.wikipedia.org/wiki/Catedral_del_Cusco
+  - "https://es.wikipedia.org/wiki/Iglesia_del_Triunfo_(Cusco)"
+  - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=896
+unmodelled:
+  - fact: "The bishop's church of Cusco was the first church of El Triunfo from 1538 until the present cathedral was opened in 1654"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "Cusco Cathedral is built largely of red granite and andesite taken from the Inca walls of Sacsayhuamán"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The bishop's church of Cusco, on the ground of the Inca buildings Suntur Wasi and Kiswarkancha, by tradition the
+  palace of Viracocha. The file covers the whole cathedral group a traveller enters on one ticket: the cathedral
+  and the two churches joined to it, El Triunfo on one side and La Sagrada Familia on the other, 3,918 or 3,920 m²
+  together, so the building is a point.
+  El Triunfo has an item of its own (Q42828578) and an article; it is entered from inside the cathedral and has no
+  survey line, so it has no file. The survey's alias Iglesia del Triunfo names that part and is not copied.
+  The first Mass was on 15 August 1654 and the consecration on 19 August 1668; the church was made a minor basilica
+  on 8 February 1928. The earthquake of 1650 brought down only the ribbed vault, and El Triunfo came through that
+  of 1950 unharmed, so the period it stood is not split.
+  La Sagrada Familia was shut for about thirty years, in bad repair, until its restoration of 1996.
+  It holds Marcos Zapata's Last Supper and the Señor de los Temblores, which have files. The cathedral's own site,
+  cracusco.com, did not answer in December 2026, so no website is written.
