@@ -18,7 +18,8 @@ reviewed, and the annotation guidelines.
 db/catalogue-coverage/gold/
   registry.generated.json   the field table as JSON, for a reader outside the backend
   schema.generated.json     the JSON Schema of a gold file, for an editor
-  gaps.yaml                 what the model could not hold
+  gaps.yaml                 what the model could not hold, each fact under a class
+  gap-classes.yaml          the gaps' classes, each with its definition
   <city>/                   a city, named by its survey region's slug (regions.jsonl)
     city.yaml               whether the city is complete, the fields it has annotated, and the survey lines
                             it leaves out, each with its reason
@@ -200,6 +201,7 @@ corrected with a source (ADR-0270 decision 3).
 ```bash
 npm run gold:check                                  # the gate: registry current, schema current, every file valid
 npm --prefix backend run gold:check -- --write      # rewrite the registry and the schema after the table or the kinds change
+npm run gold:gaps                                   # the gap register tallied by class, across the cities, in Markdown
 ```
 
 `gold:check` is a `check`-tier gate (`docs/tech/gates.md`). It reads only the repository and needs no
@@ -217,6 +219,7 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - in a city whose `city.yaml` says `complete: true`, a survey line with no file and no reason to skip it;
 - a relation sourced by Wikidata alone;
 - a gap naming no gold file, and a file's `unmodelled` fact that `gaps.yaml` does not list under it;
+- a gap whose class `gap-classes.yaml` does not define, a class defined twice, and a class no gap is in;
 - in a city's declaration, a field the table retired or does not have, a machinery field, and a field at
   another version than the table's;
 - a statement, on the subject or under a kind, in a field its city has not declared.
@@ -560,3 +563,14 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
 - **What the model cannot hold** goes into the file's `unmodelled` and into `gaps.yaml`: the fact, the
   subject, and what is missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
+  - Each gap names its `class` from `gap-classes.yaml`, whose definitions say what the model lacks in
+    words that hold across cities. A gap's `missing` says it for this fact; its class says which recurring
+    lack it is, so that one lack met in several cities, and written in other words, is counted as one.
+    The bronze St Peter attributed to Arnolfo di Cambio and a Kyoto statue ascribed to a workshop are both
+    `uncertain`.
+  - A class is added only when no definition holds the fact, with a definition a person could apply to
+    the next one; a definition that plainly holds the fact and lacks its word is reworded instead. A
+    class goes when its last gap does, which is when the model gains what it lacked.
+  - `npm run gold:gaps` tallies the register by class: its facts, its cities, its subjects and one
+    example, the classes met in most cities first. The model's changes are chosen from that table, so a
+    lack is weighed by how far it recurs, not by the city that met it first.

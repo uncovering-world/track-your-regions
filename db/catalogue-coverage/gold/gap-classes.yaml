@@ -1,0 +1,56 @@
+# The classes of the gap register, gaps.yaml (#3294, docs/tech/gold-standard.md § What the model cannot hold).
+# A class names one thing the model lacks, so that the same gap met in several cities, and written in other
+# words, is counted as one. Its definition is what an annotator applies to the next fact. A class is added
+# only when no definition here holds the fact, and it is removed with its last entry.
+- class: bounded-date
+  definition: >-
+    A date known only by its bounds: within a span (a pope's reign, a century) or before or after a year.
+    A period holds a start and an end, not bounds on them.
+- class: first-date
+  definition: >-
+    When a subject that is no building began: a festival first held, a dish first recorded, a route first
+    laid out, a class of objects first seen in a place. A construction is a building's period.
+- class: uncertain
+  definition: >-
+    A value held as attributed or probable, apart from one known for certain: a maker by attribution, a find
+    spot held as probable.
+- class: founding
+  definition: >-
+    An institution's founding, apart from the construction of the building it is in.
+- class: designation
+  definition: >-
+    A designation that is neither a membership of a kind nor a heritage listing, and when it was granted: a
+    protected designation of origin of a food or wine.
+- class: extraterritorial
+  definition: >-
+    A jurisdiction granted on another state's territory, which is neither the region the place is placed in,
+    a holding nor a claim.
+- class: belongs-elsewhere
+  definition: >-
+    Ground a subject belongs to that placed_in cannot name: a quarter of a city, which is a place and not a
+    region, or a country or a wider region whose custom, dish or product a city's travellers expect, which
+    placing it in the city would claim as the city's.
+- class: field-scope
+  definition: >-
+    A field one sort of subject holds that another sort needs: a work's making or its whole, which are a
+    place's fields, or a find spot on a place, which is a work's.
+- class: lost-original
+  definition: >-
+    A copy of an original that no longer exists, so its replica_of or copy_of names nothing that stands.
+- class: no-kind
+  definition: >-
+    A subject the register of kinds has no kind for, and none of its kinds fits without being stretched.
+- class: reused-part
+  definition: >-
+    A part of a place made long before it and elsewhere, which has no time or origin of its own apart from
+    the place's construction.
+- class: seasonal-relation
+  definition: >-
+    A relation that changes with the months of each year, where a relation is timed by dates.
+- class: one-of-many-places
+  definition: >-
+    A subject kept in many places and celebrated in one, where the gold can name only one place for one
+    subject.
+- class: vocabulary
+  definition: >-
+    A free code where a closed vocabulary is needed, so one thing is written under several words.
