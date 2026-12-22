@@ -13,6 +13,7 @@
 import { extractQid, isQid } from '../wikidataUtils.js';
 import { chunk, ENTITY_PREFIX, values, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import { readsSubset } from '../subset/reader.js';
+import { entitiesOf } from '../subset/entities.js';
 import { subsetItemStatements } from '../subset/publicArt.js';
 import { SCULPTURE_GARDEN } from './classes.js';
 import type { EntityFacts } from './queries.js';
@@ -34,9 +35,10 @@ export const ONE_ARTIST_MIN_WORKS = 2;
 
 /**
  * The items each of `ids` names under `property`, best-ranked: who made a work
- * (`P170`) or who founded a garden (`P112`). An entity that names none is absent.
+ * (`P170`), who founded a garden (`P112`), or what a person's trades are
+ * (`P106`, `places/makers.ts`). An entity that names none is absent.
  */
-export async function fetchItemStatements(sparql: SparqlFn, ids: string[], property: 'P170' | 'P112'): Promise<Map<string, string[]>> {
+export async function fetchItemStatements(sparql: SparqlFn, ids: string[], property: 'P170' | 'P112' | 'P106'): Promise<Map<string, string[]>> {
   const out = new Map<string, string[]>();
   for (const batch of chunk(ids.filter(isQid), BATCH)) {
     if (readsSubset(sparql)) {
@@ -58,6 +60,14 @@ export async function fetchItemStatements(sparql: SparqlFn, ids: string[], prope
     }
   }
   return out;
+}
+
+/** Which of `ids` the door can answer for: every one live, and in the local subset the entities it kept. */
+export async function itemsRead(sparql: SparqlFn, ids: string[]): Promise<ReadonlySet<string>> {
+  if (!readsSubset(sparql)) return new Set(ids);
+  const kept = new Set<string>();
+  for (const batch of chunk(ids, BATCH)) for (const id of (await entitiesOf(batch)).keys()) kept.add(id);
+  return kept;
 }
 
 /**

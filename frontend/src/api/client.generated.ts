@@ -6566,6 +6566,7 @@ export const ProposedFieldPassedTheGate = {
   'named-object': 'named-object',
   'first-name': 'first-name',
   'first-article': 'first-article',
+  'unstated-maker': 'unstated-maker',
 } as const;
 
 /**
@@ -6740,6 +6741,7 @@ export const ChangedFieldPassedTheGate = {
   'named-object': 'named-object',
   'first-name': 'first-name',
   'first-article': 'first-article',
+  'unstated-maker': 'unstated-maker',
 } as const;
 
 /**

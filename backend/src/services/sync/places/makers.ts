@@ -11,13 +11,19 @@
  * typed an architect is an architect. Any other creator is a creator: the
  * Statue of Liberty names Bartholdi, Eiffel and Hunt as its creators, and only
  * Bartholdi's statement carries a role, sculptor.
+ *
+ * That is the artist of a work, a place of Public art or of Monuments &
+ * memorials. Of a building or a site Wikidata names anybody who had a part in
+ * it (#3376): Suzuki Shōnen painted a ceiling of Tenryū-ji, Hadrian had the
+ * Temple of Venus and Roma built, the Paccard foundry cast the bells of a
+ * basilica in Annecy. So a building's creator is kept only where the person's
+ * trade says what they did (`buildingRole`): Libon, an architect, designed the
+ * Temple of Olympian Zeus, and André Coyne, a civil engineer, the Kariba Dam.
  */
 
 import { foldLabel } from '@tyr/shared/labels';
 import { ROLE_QUALIFIER_ITEMS, type Maker, type MakerRole } from '@tyr/shared/makers';
 import { isQid } from '../wikidataUtils.js';
-import { fetchEnglishArticles, type QueryRunner } from '../wikidataQueries.js';
-import type { GatheredPlaces } from './gather.js';
 
 /** The role of a creator statement whose role qualifiers name `roles`. */
 export function creatorRoleOf(roles: readonly string[]): MakerRole {
@@ -88,48 +94,29 @@ export function makersOfStatements(statements: readonly MakerStatement[]): Maker
   return makers;
 }
 
-/** Each maker item's English article, as the pass has read them so far: one read per item, whichever source asks. */
-const articlesRead = new WeakMap<GatheredPlaces, Map<string, string | null>>();
+const ARCHITECT = 'Q42973';
+const CIVIL_ENGINEER = 'Q13582652';
+/** Painter and sculptor: who holds one of these trades beside architect may have made what is inside. */
+const ARTISTS: ReadonlySet<string> = new Set(['Q1028181', 'Q1281618']);
 
 /**
- * Give each collected record the makers the pass's gather read of its item,
- * whichever kind's share asked after it: makers are the place's, so one read
- * serves every kind (#2651). A record whose item no share read keeps none,
- * and its run leaves the place's list as it stands.
- *
- * Each maker carries its item's English Wikipedia article where it has one
- * (#2712), asked through the gather's door for the admitted records' makers
- * only, once per item for the pass: the card links Bernini's name on Saint
- * Peter's Square to his article. The subset holds a maker's sitelinks once its
- * scope keeps a seed's makers (`MAKER_PROPERTIES`); a copy built before holds
- * few, and those makers stay plain until it is rebuilt.
+ * What a creator did to a building, by the trades (`P106`) Wikidata gives
+ * them, or null where these do not say. Michelangelo is an architect too, and
+ * painted the Sistine Chapel, so an architect who is also a painter or a
+ * sculptor is no answer.
  */
-export async function attachMakers<T extends { qid: string; makers?: Maker[] }>(
-  items: readonly T[], { gathered, run }: { gathered: GatheredPlaces; run: QueryRunner },
-): Promise<void> {
-  for (const item of items) {
-    for (const share of gathered.shares.values()) {
-      const facts = share.facts.get(item.qid);
-      if (facts) {
-        item.makers = facts.makers;
-        break;
-      }
-    }
+export function buildingRole(trades: readonly string[]): MakerRole | null {
+  if (trades.some((trade) => ARTISTS.has(trade))) return null;
+  if (trades.includes(ARCHITECT)) return 'architect';
+  return trades.includes(CIVIL_ENGINEER) ? 'engineer' : null;
+}
+
+/** A building's makers: each creator under the role their trade gives, once, and the others left out. */
+export function makersOfBuilding(makers: readonly Maker[], tradesOf: ReadonlyMap<string, readonly string[] | null>): Maker[] {
+  const kept = makers.filter((maker) => maker.role !== 'creator');
+  for (const maker of makers) {
+    const role = maker.role === 'creator' && maker.item ? buildingRole(tradesOf.get(maker.item) ?? []) : null;
+    if (role) addMaker(kept, { item: maker.item!, label: maker.label, role, start: undefined });
   }
-  const read = articlesRead.get(gathered) ?? new Map<string, string | null>();
-  articlesRead.set(gathered, read);
-  const asked = [...new Set(items.flatMap((item) => (item.makers ?? []).flatMap((maker) => (maker.item ? [maker.item] : []))))]
-    .filter((qid) => !read.has(qid));
-  if (asked.length > 0) {
-    run.phase(`Reading the English articles of ${asked.length} makers...`);
-    const articles = await fetchEnglishArticles(run.sparql, asked, run.step);
-    for (const qid of asked) read.set(qid, articles.get(qid) ?? null);
-  }
-  for (const item of items) {
-    // A copy per record: the gather's list is shared by every kind's records of the item.
-    item.makers = item.makers?.map((maker) => {
-      const article = maker.item ? read.get(maker.item) : null;
-      return article ? { ...maker, article } : maker;
-    });
-  }
+  return kept;
 }

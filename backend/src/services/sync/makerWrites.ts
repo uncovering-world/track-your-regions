@@ -29,6 +29,11 @@
  *   held, and so does a first list a curator has already said no to (their
  *   standing refusal of that very list): the queue keeps not asking it. The second of a place's kinds then finds the list written and asks
  *   nothing: the Statue of Liberty is in Public art and Monuments & memorials.
+ * - **A building's creator whose part Wikidata does not state** leaves the
+ *   list, or takes the role their trade gives, past the gate too
+ *   (`unstated-maker`, #3376): nobody is asked whether Suzuki Shōnen, a painter
+ *   of the Meiji period, made the 14th-century Tenryū-ji. Nothing else of the
+ *   list may move with it.
  * - **An unchanged set is no change**: a reading naming the same makers in
  *   the same roles (`sameMakers`) asks nothing and leaves the list in its
  *   stored order, since the live service answers in no fixed one. A name
@@ -48,6 +53,7 @@ import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import type { ChangeSetResult } from './changeSet.js';
 import { fileChange, gateVerdict, nothingFiled, withFiled, writes, type FiledChanges } from './gate.js';
+import { PUBLIC_ART_SOURCES } from './passes.js';
 
 /** What the gate needs to know of the run and the place. */
 export interface MakerGate {
@@ -80,6 +86,18 @@ export function sameMakers(a: readonly Maker[], b: readonly Maker[]): boolean {
   const left = new Set(a.map(makerKey));
   const right = new Set(b.map(makerKey));
   return left.size === right.size && [...left].every((key) => right.has(key));
+}
+
+/**
+ * Whether a building's reading differs from the stored list only in its
+ * creators (#3376): each is gone, or stands under the role their trade gives.
+ */
+function onlyCreatorsMoved(stored: readonly Maker[], reading: readonly Maker[]): boolean {
+  const creators = new Set(stored.flatMap((maker) => (maker.role === 'creator' && maker.item ? [maker.item] : [])));
+  const kept = new Set(stored.filter((maker) => maker.role !== 'creator').map(makerKey));
+  const read = new Set(reading.map(makerKey));
+  return [...kept].every((key) => read.has(key))
+    && reading.every((maker) => kept.has(makerKey(maker)) || (maker.role !== 'creator' && maker.item !== undefined && creators.has(maker.item)));
 }
 
 const shown = (makers: readonly Maker[]): Maker[] | null => (makers.length > 0 ? [...makers] : null);
@@ -118,6 +136,16 @@ const changedRows = (next: Maker[], stored: readonly Maker[]): Maker[] | null =>
   (next.some((maker, i) => maker.label !== stored[i].label || maker.article !== stored[i].article) ? next : null);
 
 /**
+ * Why a list passes the gate, or null where a curator is asked: a first list
+ * only fills in a blank, and a building's creator whose part Wikidata does not
+ * state was never a fact of it.
+ */
+function passOfList(stored: readonly Maker[], reading: readonly Maker[], sourceId: number): 'first-makers' | 'unstated-maker' | null {
+  if (stored.length === 0) return 'first-makers';
+  return !PUBLIC_ART_SOURCES.includes(sourceId) && onlyCreatorsMoved(stored, reading) ? 'unstated-maker' : null;
+}
+
+/**
  * The gate over one place's makers: what the run writes, holds and files as a
  * conflict. `stored` is what the place holds, read under its lock. Pure.
  */
@@ -129,8 +157,7 @@ export function decideMakers(stored: readonly Maker[], reading: readonly Maker[]
   const refreshed = same && !claimed && !gate.contradicted ? withReadLabels(stored, reading) : withReadArticles(stored, reading);
   if (same || claimed || gate.contradicted) decision.write = changedRows(refreshed, stored);
   if (same || (gate.contradicted && !claimed)) return decision;
-  // A first list only fills in a blank on a held row, unless a curator has already refused it.
-  const pass = gate.held && stored.length === 0 && !gate.refused ? 'first-makers' as const : null;
+  const pass = gate.held && !gate.refused ? passOfList(stored, reading, gate.sourceId) : null;
   const verdict = gateVerdict({ claimed, held: gate.held, pass });
   fileChange(decision, verdict, { field: MAKERS_FIELD, old: shown(stored), new: shown(reading), significance: 'minor' }, pass);
   if (writes(verdict)) decision.write = [...reading];
@@ -156,8 +183,8 @@ async function otherViewDiffers(
 
 /**
  * Whether a curator's standing answer to the place's held makers refused this
- * very list, by the set (`answeredValueSql`). Asked only of a list arriving
- * where the place shows none, the one case a refusal would otherwise not hold.
+ * very list, by the set (`answeredValueSql`). Asked only of a list that would
+ * otherwise pass the gate (`passOfList`), which a refusal still stops.
  */
 async function refusedBefore(query: Pick<PoolClient, 'query'>, placeId: number, reading: readonly Maker[]): Promise<boolean> {
   const { rows } = await query.query(
@@ -175,11 +202,11 @@ async function gateOf(
   query: Pick<PoolClient, 'query'>, placeId: number, stored: readonly Maker[], reading: readonly Maker[],
   gate: Omit<MakerGate, 'contradicted' | 'refused'>,
 ): Promise<MakerGate> {
-  const asksFirst = gate.held && stored.length === 0 && reading.length > 0;
+  const wouldPass = gate.held && !sameMakers(stored, reading) && passOfList(stored, reading, gate.sourceId) !== null;
   return {
     ...gate,
     contradicted: await otherViewDiffers(query, placeId, gate.sourceId, reading),
-    refused: asksFirst && await refusedBefore(query, placeId, reading),
+    refused: wouldPass && await refusedBefore(query, placeId, reading),
   };
 }
 

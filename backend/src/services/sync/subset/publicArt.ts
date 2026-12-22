@@ -217,7 +217,7 @@ export async function subsetEntityFacts(ids: string[]): Promise<Map<string, Enti
 }
 
 /** The items each kept entity names under `property`, as `fetchItemStatements` answers: one that names none is absent. */
-export async function subsetItemStatements(ids: string[], property: 'P170' | 'P112'): Promise<Map<string, string[]>> {
+export async function subsetItemStatements(ids: string[], property: 'P170' | 'P112' | 'P106'): Promise<Map<string, string[]>> {
   const out = new Map<string, string[]>();
   for (const [id, { entity }] of await entitiesOf(ids)) {
     const items = [...new Set(itemsOf(bestStatements(entity.claims[property])))];

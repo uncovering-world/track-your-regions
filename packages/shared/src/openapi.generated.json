@@ -23984,7 +23984,8 @@
               "first-makers",
               "named-object",
               "first-name",
-              "first-article"
+              "first-article",
+              "unstated-maker"
             ]
           },
           "regionCrossings": {
@@ -48426,7 +48427,8 @@
               "first-makers",
               "named-object",
               "first-name",
-              "first-article"
+              "first-article",
+              "unstated-maker"
             ]
           },
           "regionCrossings": {
