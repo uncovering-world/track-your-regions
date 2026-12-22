@@ -9,7 +9,9 @@ statements:
   location: {value: {lat: -33.85104, lon: 151.26791}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park"}
   address: "Greycliffe Avenue, Vaucluse NSW 2030"
   placed_in: Australia > New South Wales > Sydney
-  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park"}
+  within:
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park"}
+    - {value: vaucluse, source: "https://www.openstreetmap.org/relation/5710429", note: "by its point, inside OpenStreetMap's outline"}
   construction: {from: "1914", until: "1914", source: "https://en.wikipedia.org/wiki/Nielsen_Park", note: "the kiosk, today The Nielsen; other works of the park's trust followed until 1965"}
   stood: {from: "1911", source: "https://en.wikipedia.org/wiki/Nielsen_Park", note: "as a public park; the government had taken 9.3 hectares of the Vaucluse estate on 6 July 1910 and added 21 in 1911"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park", note: "free; the national park is open from sunrise to sunset (page of 2026)"}
@@ -25,6 +27,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Nielsen_Park"
   - "https://www.nationalparks.nsw.gov.au/things-to-do/cafes-and-kiosks/the-nielsen"
   - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/greycliffe-house-and-nielsen-park-heritage-tour"
+  - "https://www.openstreetmap.org/relation/5710429"
 unmodelled:
   - fact: "Greycliffe House, a villa designed by John Hilly and finished in 1851, stands in Nielsen Park and is older than the park"
     missing: "a part older than the park it stands in, whose own time has no field"

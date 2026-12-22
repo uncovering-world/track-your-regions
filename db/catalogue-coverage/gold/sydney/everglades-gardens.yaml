@@ -9,6 +9,7 @@ statements:
   location: {value: {lat: -33.72168, lon: 150.33719}, source: "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/leura/attractions/everglades-house-gardens-national-trust-nsw"}
   address: "37 Everglades Avenue, Leura NSW 2780"
   placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: leura, source: "https://www.openstreetmap.org/relation/5496188", note: "by its point, inside OpenStreetMap's outline"}
   construction: {from: "1933", until: "1938", source: "https://en.wikipedia.org/wiki/Everglades,_Leura", note: "garden and house; the National Trust's page has the garden begun in 1934"}
   maker:
     - {value: Paul Sorensen, role: designer, source: "https://www.nationaltrust.org.au/places/everglades/", note: "the garden; the house is attributed to him by the article"}
@@ -32,6 +33,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Everglades,_Leura"
   - "https://www.nationaltrust.org.au/places/everglades/"
   - "https://www.nationaltrust.org.au/places/everglades-house-gardens/history/"
+  - "https://www.openstreetmap.org/relation/5496188"
 unmodelled:
   - fact: "The backdrop of the garden theatre at Everglades in Leura is the sandstone porch of the London Chartered Bank of Australia, built in George Street, Sydney, in 1866"
     missing: "a part older than the place it stands in, brought from another building"

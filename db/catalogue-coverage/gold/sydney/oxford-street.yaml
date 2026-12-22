@@ -7,6 +7,9 @@ statements:
   shape: line
   location: {value: {lat: -33.879, lon: 151.215}, source: "https://www.wikidata.org/wiki/Q7115463"}
   placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: darlinghurst, source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney", note: "it runs through it"}
+    - {value: paddington, source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney", note: "it runs through it"}
   length_km: {value: 4.5, source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney"}
   construction:
     - {until: "2025", source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney", note: "a cycleway along the north edge between Hyde Park and Taylor Square"}

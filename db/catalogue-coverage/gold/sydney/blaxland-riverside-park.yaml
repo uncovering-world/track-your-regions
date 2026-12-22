@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.8263, lon: 151.0596}, source: "https://www.wikidata.org/wiki/Q21925680"}
   address: "Jamieson Street, Sydney Olympic Park NSW"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-olympic-park, source: "https://www.openstreetmap.org/relation/5638545", note: "by its point, inside OpenStreetMap's outline"}
   construction: {from: "2011", until: "2012", source: "https://www.sopa.nsw.gov.au/sites/default/files/2023-11/fact_sheet_parklands.pdf", note: "the play space, in two stages"}
   stood: {from: "2007-03", source: "https://www.sopa.nsw.gov.au/sites/default/files/2023-11/fact_sheet_parklands.pdf", note: "opened"}
   access: {value: open, source: "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/blaxland-riverside-park", note: "free, daily from sunrise to sunset; two hours of parking free with a registered car, then $3 an hour on weekdays and $5 at weekends; the Armory Wharf Cafe is closed until further notice (page of 2026)"}
@@ -21,6 +22,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21925680"
   - "https://www.sopa.nsw.gov.au/sites/default/files/2023-11/fact_sheet_parklands.pdf"
   - "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/blaxland-riverside-park"
+  - "https://www.openstreetmap.org/relation/5638545"
 notes: |
   A park of 20 hectares on the Parramatta River in the north-west of Sydney Olympic Park, known for its play space of
   three hectares: a double flying fox, tunnel slides cut into the hills, a tree house of several levels and a large

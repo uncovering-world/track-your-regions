@@ -9,7 +9,9 @@ statements:
   location: {lat: -33.8729, lon: 151.225}
   address: "Fitzroy Gardens, Macleay Street, Kings Cross NSW 2011"
   placed_in: Australia > New South Wales > Sydney
-  within: {value: kings-cross, source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain", note: "in Fitzroy Gardens, Kings Cross"}
+  within:
+    - {value: kings-cross, source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain", note: "in Fitzroy Gardens, Kings Cross"}
+    - {value: elizabeth-bay, source: "https://www.openstreetmap.org/relation/5728885", note: "by its point, inside OpenStreetMap's outline"}
   commemorates: [Q153376, Q162250]
   construction:
     - {from: "1959", until: "1961", source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain"}
@@ -27,6 +29,7 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/El_Alamein_Fountain"
   - "https://www.wikidata.org/wiki/Q5350715"
+  - "https://www.openstreetmap.org/relation/5728885"
 unmodelled:
   - fact: "The El Alamein Fountain was put on the New South Wales State Heritage Register on 14 January 2011"
     missing: "a state's listing of a fountain and its year"

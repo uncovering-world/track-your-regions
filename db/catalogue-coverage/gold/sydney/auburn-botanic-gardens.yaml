@@ -8,6 +8,7 @@ statements:
   location: {lat: -33.858761, lon: 151.017328}
   address: "99 Chiswick Road, Auburn NSW 2144"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: auburn, source: "https://www.openstreetmap.org/relation/5558591", note: "by its point, inside OpenStreetMap's outline"}
   construction: {from: "1969", until: "1977", source: "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens"}
   maker: {value: Eric Black, role: designer, source: "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens", note: "chief engineer of the council of Auburn"}
   stood: {from: "1977-09-11", source: "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens", note: "opened by the Governor, Sir Roden Cutler"}
@@ -23,6 +24,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Auburn_Botanic_Gardens"
   - "https://www.cumberland.nsw.gov.au/auburn-botanic-gardens"
   - "https://www.sydney.com/destinations/sydney/sydney-west/attractions/auburn-botanic-gardens"
+  - "https://www.openstreetmap.org/relation/5558591"
 unmodelled:
   - fact: "The ground of the Auburn Botanic Gardens was dug for clay early in the 1900s and then used as a rubbish dump, before the gardens were begun in 1969"
     missing: "what the ground was before the garden, a use older than the place's own start"

@@ -9,6 +9,7 @@ statements:
   location: {value: {lat: -33.72896, lon: 150.30121}, source: "https://www.openstreetmap.org/way/160410829", note: "inside OpenStreetMap's outline of the main building; Wikidata's point lies 11 m outside it"}
   address: "1 Violet Street, Katoomba NSW 2780"
   placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: katoomba, source: "https://www.openstreetmap.org/relation/5496187", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {from: "2013-01", until: "2013-04", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "new tracks and carriages for the Scenic Railway"}
     - {from: "2004", until: "2005-11", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "a new Scenic Skyway, and its second station on the far cliff"}
@@ -37,6 +38,7 @@ sources:
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/scenic-world-blue-mountains"
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/giant-stairway"
   - "https://www.openstreetmap.org/way/160410829"
+  - "https://www.openstreetmap.org/relation/5496187"
 notes: |
   Three rides and a forest walk at the edge of the Jamison Valley. The Scenic Railway runs 310 metres down the cliff,
   at 52 degrees where it is steepest, and is called the world's steepest passenger railway; the Scenic Cableway goes

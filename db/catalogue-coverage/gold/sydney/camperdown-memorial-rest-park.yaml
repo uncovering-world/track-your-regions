@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.89467, lon: 151.17847}, source: "https://www.openstreetmap.org/way/4332381", note: "inside OpenStreetMap's outline of the park; Wikidata's point lies 361 m outside it"}
   address: "Federation Road, Lennox Street and Church Street, Newtown NSW 2042"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://www.openstreetmap.org/relation/5688724", note: "by its point, inside OpenStreetMap's outline"}
   construction: {from: "1948", until: "", source: "https://en.wikipedia.org/wiki/Camperdown_Cemetery", note: "cleared of trees and gravestones and given a memorial garden, planted first with Peace roses"}
   stood: {from: "1948", source: "https://www.innerwest.nsw.gov.au/newtown-parks/camperdown-memorial-rest-park"}
   use:
@@ -26,6 +27,7 @@ sources:
   - "https://www.innerwest.nsw.gov.au/newtown-parks/camperdown-memorial-rest-park"
   - "https://www.innerwest.nsw.gov.au/explore/parks-sport-and-recreation/parks-and-playgrounds"
   - "https://www.openstreetmap.org/way/4332381"
+  - "https://www.openstreetmap.org/relation/5688724"
 notes: |
   A large green in Newtown for picnics, ball games and dogs. It lies on most of the old Camperdown Cemetery: an act of
   parliament of 1948 made it a park under the local council, and a wall was built round the part by St Stephen's Church

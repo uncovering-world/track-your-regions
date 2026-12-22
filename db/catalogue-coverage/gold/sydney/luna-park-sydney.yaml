@@ -9,6 +9,7 @@ statements:
   location: {lat: -33.847557, lon: 151.210066}
   address: "1 Olympic Drive, Milsons Point NSW 2061"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: milsons-point, source: "https://www.openstreetmap.org/relation/2068546", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {from: "2021", until: "2021-12-26", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "nine new rides, the last of them the Big Dipper"}
     - {from: "2003", until: "2004", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "restored and rebuilt, with a concert hall in place of the Big Dipper"}
@@ -40,6 +41,7 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Luna_Park_Sydney"
   - "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney-and-chatswood/attractions/luna-park-sydney"
+  - "https://www.openstreetmap.org/relation/2068546"
 unmodelled:
   - fact: "The ground of Luna Park Sydney was from 1924 the works where Dorman Long made the steel parts of the Sydney Harbour Bridge"
     missing: "what the ground was before the park, a use older than the place's own start"

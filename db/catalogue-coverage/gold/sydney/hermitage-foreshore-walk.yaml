@@ -8,7 +8,9 @@ statements:
   length_km: {value: 1.8, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track", note: "one way, half an hour to an hour; Wildwalks measures 2.2 km from the car park at Nielsen Park"}
   location: {value: {lat: -33.85097, lon: 151.26845}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track", note: "the northern end, at Nielsen Park"}
   placed_in: Australia > New South Wales > Sydney
-  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track"}
+  within:
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track"}
+    - {value: vaucluse, source: "https://www.openstreetmap.org/relation/5710429", note: "by its point, inside OpenStreetMap's outline"}
   part_of: {value: bondi-to-manly-walk, role: section, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track", note: "on foot, from Nielsen Park or from Bayview Hill Road; the national park is open from sunrise to sunset (page of 2026)"}
   visible: something
@@ -21,6 +23,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/hermitage-foreshore-track"
   - "https://www.sydney.com/things-to-do/nature-and-parks/walks/coastal-walks"
   - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/sydney-harbour-south-side/hermitage-foreshore-track"
+  - "https://www.openstreetmap.org/relation/5710429"
 notes: |
   An easy walk along the harbour at Vaucluse between Nielsen Park and Bayview Hill Road, with views of Shark Island, the
   Harbour Bridge and the grounds of Strickland House. By sydney.com it is mostly a flat boardwalk with some stairs. Milk

@@ -8,7 +8,9 @@ statements:
   location: {value: {lat: -33.8777789, lon: 151.2041972}, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/mamak-haymarket", note: "sydney.com's point"}
   address: "15 Goulburn Street, Haymarket NSW 2000"
   placed_in: Australia > New South Wales > Sydney
-  within: {value: haymarket, source: "https://mamak.com.au/contact"}
+  within:
+    - {value: haymarket, source: "https://mamak.com.au/contact"}
+    - {value: chinatown, source: "https://www.openstreetmap.org/way/434309411", note: "by its point, inside OpenStreetMap's outline"}
   use: {value: Malaysian restaurant, from: "2007", source: "https://mamak.com.au/about", note: "with the shop next door since 2009"}
   stood: true
   access: {value: open, source: "https://mamak.com.au/contact", note: "lunch 11:30-14:30, at weekends to 17:30; dinner 17:30-22:00, Friday and Saturday to 24:00; no bookings; 10% more on Sundays; open through Christmas and New Year (page of December 2026)"}
@@ -22,6 +24,7 @@ sources:
   - "https://mamak.com.au/contact"
   - "https://mamak.com.au/about"
   - "https://www.mamak.com.au/"
+  - "https://www.openstreetmap.org/way/434309411"
 unmodelled:
   - fact: "Mamak, a Malaysian restaurant of Sydney, began as a stall at Chinatown's Friday night market before it opened on Goulburn Street in 2007"
     missing: "a place's founding at another site before it came to this one"

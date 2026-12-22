@@ -9,6 +9,7 @@ statements:
   stood: true
   address: "123 Mulgoa Road, Penrith NSW 2750"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: penrith, source: "https://www.openstreetmap.org/relation/5487638", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/ifly-downunder-indoor-skydiving-penrith", note: "from $119 to $154 a flight package, booked ahead; Monday to Friday 9:00-21:00, Saturday 8:00-21:00, Sunday 8:00-19:00, public holidays 9:00-18:00, by its own page (page of October 2026)"}
   visible: something
   website: "https://ifly.com.au/"
@@ -21,6 +22,7 @@ sources:
   - "https://ifly.com.au/locations/sydney"
   - "https://ifly.com.au/"
   - "https://www.openstreetmap.org/way/422746597"
+  - "https://www.openstreetmap.org/relation/5487638"
 unmodelled:
   - fact: "iFLY Downunder in Penrith is a hall for indoor skydiving, where visitors float on the air of a wind tunnel"
     missing: "a kind for a hall of one thrill or sport that is no theme park"

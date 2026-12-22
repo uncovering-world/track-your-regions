@@ -7,7 +7,9 @@ statements:
   length_km: {value: 6.3, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track", note: "a loop, 3 to 4 hours; Wildwalks measures 5.4 km"}
   location: {value: {lat: -33.64658, lon: 150.32509}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track", note: "on the loop, by Evans Lookout Road"}
   placed_in: Australia > New South Wales > Blue Mountains
-  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track", note: "in its Blackheath area"}
+  within:
+    - {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track", note: "in its Blackheath area"}
+    - {value: blackheath, source: "https://www.openstreetmap.org/relation/6086230", note: "by its point, inside OpenStreetMap's outline"}
   stood: {from: "1907", source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track", note: "first established; the path has stairs and is cut into the cliff in places"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track", note: "from the Grand Canyon carpark near Blackheath; not to be walked before, during or after heavy rain, when the creek floods (page of 2026)"}
   visible: something
@@ -20,6 +22,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track"
   - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/blue-mountains-blackheath-/grand-canyon-track"
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/attractions/grand-canyon"
+  - "https://www.openstreetmap.org/relation/6086230"
 notes: |
   A loop down into a deep, cool canyon of Greaves Creek and out again, with waterfalls, many creek crossings and stairs,
   graded 3. In places the path is cut halfway up the cliff. It goes down by Neates Glen to the Rotunda, an overhang

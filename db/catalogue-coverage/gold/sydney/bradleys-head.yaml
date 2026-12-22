@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: -33.8525, lon: 151.24583}
   placed_in: Australia > New South Wales > Sydney
-  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre"}
+  within:
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre"}
+    - {value: mosman, source: "https://www.openstreetmap.org/relation/5652143", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre", note: "gates open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year; $8 a vehicle a day by the park's page (pages of 2026)"}
   visible: something
   website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre"
@@ -25,6 +27,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/bradleys-head-naval-memorial"
   - "https://en.wikipedia.org/wiki/Bradleys_Head_Light"
   - "https://www.wikidata.org/wiki/Q4955078"
+  - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "The mast of HMAS Sydney, taken off when the ship was broken up in 1928, was set up on Bradleys Head in 1934, and a Doric column of the old General Post Office has stood on the rocks since 1871"
     missing: "memorials on a natural headland, which states no construction or maker of its own"

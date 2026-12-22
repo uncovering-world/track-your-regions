@@ -8,7 +8,9 @@ statements:
   location: {value: {lat: -33.85545, lon: 151.20196}, source: "https://www.sydney.com/destinations/sydney/sydney-city/barangaroo/attractions/marrinawi-cove", note: "Wikidata's item has no point"}
   address: "near Towns Place, Barangaroo NSW 2000"
   placed_in: Australia > New South Wales > Sydney
-  within: {value: barangaroo-reserve, source: "https://www.barangaroo.com/past-present-future/barangaroo-reserve/marrinawi-cove", note: "at the northern end of the reserve"}
+  within:
+    - {value: barangaroo-reserve, source: "https://www.barangaroo.com/past-present-future/barangaroo-reserve/marrinawi-cove", note: "at the northern end of the reserve"}
+    - {value: sydney-harbour-port-jackson, source: "https://www.openstreetmap.org/relation/15522136", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {until: "2026-12", source: "https://www.barangaroo.com/past-present-future/barangaroo-reserve/marrinawi-cove", note: "a lawn, seats, changing rooms and a new entry area"}
     - {until: "2025-12", source: "https://www.barangaroo.com/see-do-stay/swim-at-marrinawi-cove", note: "the swimming area made larger, with a platform, stairs and outdoor showers"}
@@ -29,6 +31,7 @@ sources:
   - "https://www.barangaroo.com/venues/marrinawi-cove"
   - "https://www.sydney.com/destinations/sydney/sydney-city/barangaroo/attractions/marrinawi-cove"
   - "https://www.wikidata.org/wiki/Q116737779"
+  - "https://www.openstreetmap.org/relation/15522136"
 notes: |
   A cove of about 700 square metres among sculpted sandstone, with a shark net anchored to the harbour floor, close to the centre of
   the city. The rocks can be slippery and carry oysters, so shoes are advised. The name is a word of the Sydney Aboriginal language

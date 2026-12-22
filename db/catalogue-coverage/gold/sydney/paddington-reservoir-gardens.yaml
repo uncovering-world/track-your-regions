@@ -9,6 +9,7 @@ statements:
   location: {lat: -33.8853, lon: 151.22697}
   address: "251-255 Oxford Street, Paddington NSW 2021"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: paddington, source: "https://www.openstreetmap.org/relation/2943469", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {from: "2006", until: "2009", source: "https://tzg.com.au/project/paddington-reservoir-gardens/", note: "the ruin opened up as a sunken garden, with the lawn put back above one chamber"}
     - {from: "1877", until: "1878", source: "https://en.wikipedia.org/wiki/Paddington_Reservoir", note: "the second, eastern chamber; another part of the article has a doubling to the west in 1876"}
@@ -38,6 +39,7 @@ sources:
   - "https://tzg.com.au/project/paddington-reservoir-gardens/"
   - "https://en.wikipedia.org/wiki/Paddington_Reservoir"
   - "https://www.sydney.com/destinations/sydney/inner-sydney/paddington/attractions/paddington-reservoir-and-gardens"
+  - "https://www.openstreetmap.org/relation/2943469"
 unmodelled:
   - fact: "The Paddington Reservoir was put on the New South Wales State Heritage Register on 2 April 1999, after the National Trust had classified it in 1985"
     missing: "a state's and a trust's listings of a building and their years"
