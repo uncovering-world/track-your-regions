@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bondi-icebergs
+ids: {wikidata: Q16533258}
+statements:
+  name: Bondi Icebergs
+  alias: [Bondi Baths, Bondi Icebergs pool, Icebergs South Bondi ocean pool]
+  shape: point
+  location: {value: {lat: -33.8951, lon: 151.27456}, source: "https://www.openstreetmap.org/way/354264855", note: "inside OpenStreetMap's outline of the pool; the tourist board's point lies 8 m outside it"}
+  address: "1 Notts Avenue, Bondi Beach NSW 2026"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: bondi-beach, source: "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools", note: "at the southern end of the beach"}
+  construction:
+    - {until: "2002", source: "https://oceanpoolsnsw.net.au/bondi-icebergs-bondi-nsw-2026/", note: "the complex of today, with the club's building beside the pools, opened"}
+    - {from: "195X", until: "195X", source: "https://oceanpoolsnsw.net.au/bondi-icebergs-bondi-nsw-2026/", note: "rebuilt with the two pools it has today"}
+    - {from: "193X", until: "193X", source: "https://oceanpoolsnsw.net.au/bondi-icebergs-bondi-nsw-2026/", note: "renovated and rebuilt"}
+    - {from: "188X", until: "188X", source: "https://oceanpoolsnsw.net.au/bondi-icebergs-bondi-nsw-2026/", note: "the first ocean pool; the article of the Bondi Beach Cultural Landscape has the baths opened in about 1889"}
+  use:
+    - {value: ocean pool, from: "188X", source: "https://oceanpoolsnsw.net.au/bondi-icebergs-bondi-nsw-2026/"}
+    - {value: winter swimming club, from: "1929", source: "https://en.wikipedia.org/wiki/Bondi_Icebergs_Club"}
+  stood: {from: "188X", source: "https://oceanpoolsnsw.net.au/bondi-icebergs-bondi-nsw-2026/"}
+  access: {value: open, source: "https://icebergs.com.au/swimming-pool/", note: "by ticket, $10 for an adult and $7 for a child: Monday to Friday 6:00-18:30, weekends from 6:30; shut on Thursdays for cleaning, save when the summer tides allow it (page of December 2026)"}
+  season_rule: "open all year"
+  visible: something
+  website: https://icebergs.com.au/swimming-pool/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bondi_Icebergs_Club"
+  picture: "Bondi Icebergs pools.jpg"
+  outline: [{osm: way/354264855}, {osm: way/173244796}]
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bondi_Icebergs_Club"
+  - "https://en.wikipedia.org/wiki/Bondi_Beach_Cultural_Landscape"
+  - "https://icebergs.com.au/swimming-pool/"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi/attractions/bondi-icebergs"
+  - "https://oceanpoolsnsw.net.au/bondi-icebergs-bondi-nsw-2026/"
+  - "https://www.wikidata.org/wiki/Q16533258"
+  - "https://www.openstreetmap.org/way/354264855"
+notes: |
+  The ocean pool below the cliff at the southern end of Bondi Beach: a lap pool of 50 metres and a smaller one for children, with
+  lifeguards and a sauna. Waves break over its edge at high tide and in storms. The winter swimming club that gave it its name
+  began in 1929; to stay a member one had to swim on three Sundays of four for five years. The club has a small museum on
+  its first floor, and its bistro above the pool takes visitors.
+  The article and the Wikidata item are of the club, whose pool this is.

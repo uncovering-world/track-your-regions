@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chowder-bay
+ids: {wikidata: Q21916048}
+statements:
+  name: Chowder Bay
+  alias: [Gooree, Chowder Bay – Gooree]
+  shape: area
+  location: {value: {lat: -33.83919, lon: 151.25282}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/chowder-bay-gooree", note: "at the beach of Clifton Gardens"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: mosman, source: "https://en.wikipedia.org/wiki/Clifton_Gardens,_New_South_Wales", note: "Clifton Gardens is a locality of the suburb of Mosman; the park's own page puts the bay in the northern precinct of Sydney Harbour National Park"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/chowder-bay-gooree", note: "the car park of Clifton Gardens Reserve is paid for (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/chowder-bay-gooree
+  picture: "Clifton Gardens, Mosman.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/chowder-bay-gooree"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/attractions/chowder-bay-gooree"
+  - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
+  - "https://en.wikipedia.org/wiki/Clifton_Gardens,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Mosman,_New_South_Wales"
+  - "https://www.wikidata.org/wiki/Q21916048"
+unmodelled:
+  - fact: "A large circular swimming enclosure that could hold 3,000 spectators was built at Clifton Gardens on Chowder Bay by Sydney Ferries Limited after 1906 and burnt down in 1956"
+    missing: "a lost work on a natural bay, which states no construction of its own"
+notes: |
+  A small bay of the harbour with a beach dotted with palms at Clifton Gardens, tables in the shade and a netted swimming enclosure
+  beside the jetty. Divers come for White's seahorses, which live on the nets; 90 bred in an aquarium were set free here in 2020.
+  Whaling ships anchored in the bay in the late 1820s, and a base for the submarine miners of the harbour's defence was
+  built on it in the 1880s; its military buildings now hold cafes and restaurants. The walk from Bradleys Head ends here.
+  Its Wikidata item is of the bay. The article is of the locality of Clifton Gardens.

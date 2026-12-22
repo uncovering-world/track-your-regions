@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dee-why-beach
+ids: {wikidata: Q95511219}
+statements:
+  name: Dee Why Beach
+  shape: area
+  location: {value: {lat: -33.75049, lon: 151.29907}, source: "https://www.openstreetmap.org/way/4042355", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 5 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  access:
+    - {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/dee-why-and-curl-curl", note: "page of November 2026"}
+    - {value: none, until: "1912", source: "https://oceanpoolsnsw.net.au/dee-why-rock-pool-dee-why-nsw-2035/", note: "the Salvation Army owned it and kept people off with lines of wire netting; Beachsafe has it off limits before 1910"}
+  visible: something
+  picture: "Dee Why Beach.JPG"
+  outline: {osm: way/4042355}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dee_Why,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/dee-why-and-curl-curl"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/dee-why-rockpool"
+  - "https://oceanpoolsnsw.net.au/dee-why-rock-pool-dee-why-nsw-2035/"
+  - "https://beachsafe.org.au/beach/nsw/warringah/dee-why/dee-why"
+  - "https://www.openstreetmap.org/way/4042355"
+unmodelled:
+  - fact: "The baths of the rock pool at Dee Why Beach were opened in 1919"
+    missing: "the building of a part of a natural place, which states no construction of its own"
+notes: |
+  A surf beach of about 1.2 kilometres, with dunes at its northern end that part it from Dee Why Lagoon, a refuge for birds since
+  1973. Ted Jackson Reserve, with old Norfolk Island pines and a sea wall, is at the southern end. The first known
+  mention of the name is a surveyor's pencil note of 27 September 1815, 'Dy Beach', and what it meant is not known.
+  A midden at the southern end is evidence of the people who lived here before the settlers.
+  The rock pool has a lap pool of 50 metres and a wading pool; its baths were opened in 1919. sydney.com's page of the suburb
+  puts it at the southern end and its page of the pool at the northern. The article is of the suburb.

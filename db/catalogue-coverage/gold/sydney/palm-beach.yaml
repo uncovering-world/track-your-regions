@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palm-beach
+ids: {}
+statements:
+  name: Palm Beach
+  alias: [Palmy]
+  shape: area
+  location: {value: {lat: -33.58377, lon: 151.32879}, source: "https://www.openstreetmap.org/relation/2978551", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 6 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/palm-beach", note: "page of November 2026; patrolled from September to April, by sydney.com's list of the best beaches"}
+  visible: something
+  picture: "Palm Beach from the Barrenjoey Lighthouse.jpg"
+  outline: {osm: relation/2978551}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/palm-beach"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/palm-beach/attractions/palm-beach-rockpool"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+  - "https://en.wikipedia.org/wiki/Palm_Beach,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/pittwater/palm-beach/palm"
+  - "https://www.openstreetmap.org/relation/2978551"
+notes: |
+  A gentle curve of 2.3 kilometres that faces east, from Little Head to Barrenjoey Head, the northernmost beach of Sydney. The
+  lighthouse stands on the head, and dunes with dense plants lie behind the northern part. Waves are larger to the north;
+  the southern end is sheltered, with an ocean pool of 50 metres that sydney.com calls more than a hundred years old. The series Home
+  and Away is filmed here. The beach is named after the cabbage tree palms that grew near its southern end.
+  Wikidata has no item for the beach; the article is of the suburb.

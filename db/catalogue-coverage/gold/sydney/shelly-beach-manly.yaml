@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shelly-beach-manly
+ids: {wikidata: Q7493888}
+statements:
+  name: Shelly Beach
+  alias: [Shelley Beach]
+  shape: area
+  location: {value: {lat: -33.80053, lon: 151.29779}, source: "https://en.wikipedia.org/wiki/Shelly_Beach_(Manly)"}
+  address: "Marine Parade, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: manly, source: "https://en.wikipedia.org/wiki/Shelly_Beach_(Manly)", note: "in the suburb of Manly, on Cabbage Tree Bay"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/shelly-beach-manly", note: "no dogs on the beach; the car park is paid for (page of 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shelly_Beach_(Manly)"
+  picture: "Looking over Shelly Beach and Cabbage Tree Bay in Sydney.jpg"
+  outline: {osm: way/179948425}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shelly_Beach_(Manly)"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/shelly-beach-manly"
+  - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
+unmodelled:
+  - fact: "Shelly Beach at Manly is part of the Cabbage Tree Bay Aquatic Reserve, where nothing may be taken, declared on 31 March 2002"
+    missing: "a protected water over a beach and since when"
+  - fact: "The walkway from Manly Beach to Shelly Beach was wrecked by the storm of 4 and 5 June 2016 and was barred until August 2016"
+    missing: "the closure of one part of a place while the rest stands open"
+notes: |
+  A beach of about 100 metres that faces west, one of a handful on Australia's east coast that do, and is sheltered from the
+  swell by a reef. Its water is no more than about 12 metres deep: snorkellers and learning divers see cuttlefish,
+  rays and, in the warmer months, young dusky whaler sharks. A walkway leads to it from Manly Beach past Fairy Bower. A shell midden
+  has been recorded near the Fairy Bower car park.

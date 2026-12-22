@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wylie-s-baths
+ids: {wikidata: Q8039912}
+statements:
+  name: Wylie's Baths
+  alias:
+    - {value: Sunstrip Pool, from: "1959-11-05", until: "1978", source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "under Desmond Selby; the infobox prints Sunset Pool, as the heritage register's name for it"}
+  shape: point
+  location: {value: {lat: -33.92566, lon: 151.25941}, source: "https://en.wikipedia.org/wiki/Wylie's_Baths"}
+  address: "4B Neptune Street, Coogee NSW 2034"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1994", until: "1995", source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "the boardwalk restored and new amenities blocks built"}
+    - {from: "1959~", until: "", source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "Selby pulled down the change rooms, built smaller ones, widened the boardwalk and added a kiosk; no day is given, and he had the lease from 5 November 1959"}
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "the high timber boardwalk and two change rooms"}
+    - {until: "1907-12-12", source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "the pool"}
+  maker:
+    - {value: Henry Alexander Wylie, role: builder, source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "of the pool and of the boardwalk of 1912"}
+    - {value: Desmond Selby, role: builder, source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "of the change rooms and the kiosk after 1959"}
+    - {value: Keith Cottier, role: architect, source: "https://wylies.com.au/history", note: "of the works of 1994; the article names his firm, Allen Jack+Cottier"}
+  use: {value: ocean pool, from: "1907-12-12", source: "https://en.wikipedia.org/wiki/Wylie's_Baths"}
+  closure:
+    - {until: "2026-12-08", source: "https://wylies.com.au/", note: "the pool and the deck below shut for repairs to the pool wall, with the kiosk and the upper deck open; the baths were open again on 22 December, and no page read gives the day they were shut"}
+    - {from: "1974-05", until: "1978", source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "after damage by high seas"}
+  stood: {from: "1907-12-12", source: "https://en.wikipedia.org/wiki/Wylie's_Baths", note: "opened"}
+  access: {value: open, source: "https://wylies.com.au/information", note: "by ticket, $6.50 for an adult and $3.20 for a child: 7:00-19:00 from November to April, to 18:00 in October and to 17:00 in winter (page of December 2026)"}
+  season_rule: "open 365 days a year"
+  visible: something
+  website: https://wylies.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wylie's_Baths"
+  picture: "AUS Sydney, Randwick, Wylie's Bath 004.jpg"
+  outline: {osm: way/96286014}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wylie's_Baths"
+  - "https://wylies.com.au/"
+  - "https://wylies.com.au/information"
+  - "https://wylies.com.au/history"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/wylies-baths"
+unmodelled:
+  - fact: "Wylie's Baths were added to the New South Wales State Heritage Register on 14 November 2003, and the National Trust of Australia has classified them"
+    missing: "a state's listing of a swimming pool and its year"
+notes: |
+  A tidal pool below the cliff south of Coogee Beach, with a timber boardwalk raised on posts along two of its sides and a
+  view to Wedding Cake Island. The sea flushes it at every high tide. Henry Alexander Wylie, a long-distance and underwater
+  swimmer, built it on land leased below the high-water mark; it held the first Australian Swimming Championships and was one of
+  the first pools of Australia where men and
+  women swam together. His daughter Mina Wylie won the silver medal of the first women's Olympic swimming race, in 1912.
+  Randwick City Council owns the baths, and a trust has run them since October 1996.

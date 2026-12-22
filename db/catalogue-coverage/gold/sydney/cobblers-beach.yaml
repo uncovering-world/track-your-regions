@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cobblers-beach
+ids: {wikidata: Q21924414}
+statements:
+  name: Cobblers Beach
+  shape: area
+  location: {value: {lat: -33.82583, lon: 151.26333}, source: "https://beachsafe.org.au/beach/nsw/mosman/mosman/cobblers-beach", note: "on the sand"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach", note: "a designated nude bathing area, with clothes required on the grass behind the beach and in the bush; no entry fee; the park is open from sunrise to sunset (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach
+  picture: {rule: "the cove of Cobblers Beach on the northern side of Middle Head, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026; the one file of the name shows the sky"}
+  outline: {osm: way/10420683}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/attractions/cobblers-beach"
+  - "https://mosman.nsw.gov.au/recreation/beaches"
+  - "https://en.wikipedia.org/wiki/Mosman,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/mosman/mosman/cobblers-beach"
+unmodelled:
+  - fact: "Cobblers Beach is designated as a nude bathing area"
+    missing: "a rule of who may bathe how at a beach; no page read gives its year"
+notes: |
+  A cove in the bush on the northern edge of Middle Head, looking to Dobroyd Head and Grotto Point Lighthouse, good for snorkelling and
+  paddling. The Don Goodsir track leads from it to the forts of 1801. It is one of two nude beaches of Mosman, with Obelisk Beach.

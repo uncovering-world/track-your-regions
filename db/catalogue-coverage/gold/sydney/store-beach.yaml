@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: store-beach
+ids: {wikidata: Q21956781}
+statements:
+  name: Store Beach
+  shape: area
+  location: {value: {lat: -33.81227, lon: 151.28938}, source: "https://www.openstreetmap.org/relation/2927697", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 18 m outside it. Wikidata's point is about 500 metres to the south-east, on North Head"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://hellomanly.com.au/listing/store-beach/"}
+  access: {value: open, source: "https://hellomanly.com.au/listing/store-beach/", note: "only by water (Beachsafe has a way on foot too), about 20 to 30 minutes by kayak from Manly Wharf, and never after dusk, when the penguins come in"}
+  season_rule: "shut from dusk, to keep the little penguins that breed here safe"
+  visible: something
+  picture: {rule: "the sand of Store Beach below the bush of North Head, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: relation/2927697}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://hellomanly.com.au/listing/store-beach/"
+  - "https://www.environment.nsw.gov.au/node/20421"
+  - "https://qstation.com.au/quarantine-beach"
+  - "https://beachsafe.org.au/beach/nsw/manly/manly-east/store-beach"
+  - "https://www.wikidata.org/wiki/Q21956781"
+  - "https://www.openstreetmap.org/relation/2927697"
+notes: |
+  A sheltered beach of 200 metres fringed by bush, facing west across North Harbour, between Quarantine Beach and Collins Beach. Ships
+  unloaded stores for the Quarantine Station here, which gave it its name. Little penguins nest on it. The state's page of the
+  penguins tells of the colony of North Harbour, the only one that breeds on the mainland of New South Wales, without naming
+  the beach. It has no article.

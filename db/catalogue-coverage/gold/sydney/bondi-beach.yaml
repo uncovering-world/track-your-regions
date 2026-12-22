@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bondi-beach
+ids: {wikidata: Q673418}
+statements:
+  name: Bondi Beach
+  shape: area
+  location: {value: {lat: -33.89139, lon: 151.27667}, source: "https://beachsafe.org.au/beach/nsw/waverley/bondi-beach/bondi-beach", note: "on the sand"}
+  address: "Campbell Parade, Bondi Beach NSW 2026"
+  placed_in: Australia > New South Wales > Sydney
+  closure: {from: "2020-03", until: "", source: "https://en.wikipedia.org/wiki/Bondi_Beach", note: "by the state's government, after more people came than the rules against the coronavirus allowed; the article does not say when it opened again"}
+  access: {value: open, source: "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches", note: "swim between the red and yellow flags; ramps and beach wheelchairs (page of November 2026). Lifeguards patrol it all year, by sydney.com"}
+  visible: something
+  website: https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bondi_Beach"
+  picture: "2022-10-22 Bondi Beach.jpg"
+  outline: {osm: way/173244595}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bondi_Beach"
+  - "https://en.wikipedia.org/wiki/Bondi_Beach_Cultural_Landscape"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi"
+  - "https://beachsafe.org.au/beach/nsw/waverley/bondi-beach/bondi-beach"
+unmodelled:
+  - fact: "Bondi Beach was added to the Australian National Heritage List on 25 January 2008"
+    missing: "a nation's heritage listing of a beach and its year"
+  - fact: "Bondi Beach is on the New South Wales State Heritage Register with its park and pavilion, as the Bondi Beach Cultural Landscape, since 23 May 2008"
+    missing: "a state's heritage listing of a beach and its year"
+  - fact: "Ten hectares at Bondi Beach were dedicated as a public reserve in 1882"
+    missing: "a public reserve over a beach and since when"
+  - fact: "The sea wall of Bondi Beach was built between 1911 and 1920; two groynes on the beach were demolished in 1942"
+    missing: "the building of a part of a natural place, which states no construction of its own"
+notes: |
+  About a kilometre of sand that faces south, which few beaches of Sydney do. The surfers keep to the southern end,
+  where the current known as the Backpackers' Rip runs; the northern end is the gentler one, with two children's pools
+  beside it. A shark net lies offshore in overlapping sections and does not close the whole beach. The name is from an
+  Aboriginal word for a loud thud, such as waves make on rocks; the article gives the spellings Bundi, Bundye and
+  Boondye.
+  On 6 February 1938, Black Sunday, large waves pulled bathers off a sandbank: five drowned and more than 250 were
+  rescued. The beach volleyball of the 2000 Olympics was played here. On 14 December 2025 two gunmen shot dead 15
+  people at a Hanukkah celebration in the Archer Park area of the beach.
+  The article is of the beach and the suburb of its name together. The pavilion and the Icebergs' pool have files of
+  their own; the two surf clubs, both of 1907 by its article and of 1906 by the one on the Cultural Landscape, have
+  none.

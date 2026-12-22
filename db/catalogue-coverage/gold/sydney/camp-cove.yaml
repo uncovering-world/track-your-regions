@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camp-cove
+ids: {wikidata: Q110087902}
+statements:
+  name: Camp Cove
+  alias: [Camp Cove Beach]
+  shape: area
+  location: {value: {lat: -33.84022, lon: 151.27824}, source: "https://www.openstreetmap.org/way/172983356", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 21 m outside it"}
+  address: "Victoria Street, Watsons Bay NSW 2030"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: watsons-bay, source: "https://en.wikipedia.org/wiki/Watsons_Bay"}
+  access: {value: open, source: "https://www.woollahra.nsw.gov.au/Recreation/Harbourside-Beaches-Bays-and-Baths/Camp-Cove-Beach", note: "lifeguards on weekends from the last one of October to Anzac Day, and every day in the December and January school holidays; a beach mat in summer (page of December 2026); sydney.com's list of the best beaches has it patrolled from October to April"}
+  visible: something
+  website: https://www.woollahra.nsw.gov.au/Recreation/Harbourside-Beaches-Bays-and-Baths/Camp-Cove-Beach
+  picture: "Watsons Bay - Camp Cove Beach, Sydney 2 - Nov 2008.jpg"
+  outline: {osm: way/172983356}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.woollahra.nsw.gov.au/Recreation/Harbourside-Beaches-Bays-and-Baths/Camp-Cove-Beach"
+  - "https://en.wikipedia.org/wiki/Watsons_Bay"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/camp-cove"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+  - "https://beachsafe.org.au/beach/nsw/woollahra/hmas-watson/camp-cove"
+  - "https://www.openstreetmap.org/way/172983356"
+notes: |
+  A small sheltered beach on the harbour side of South Head, with a kiosk on the sand. Governor Phillip and men of the First
+  Fleet spent a night here in January 1788 before the landing at Sydney Cove; the article has the day as 21 January. The Cadigal
+  fished from the cove, engravings of whales and fish are in the area, and a rock shelter at its northern end shows that people
+  lived in it. The South Head Heritage Trail starts at that end.
+  The council says the beach is next to Sydney Harbour National Park; sydney.com puts it inside. The article is of the suburb.

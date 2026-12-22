@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: burning-palms-beach
+ids: {wikidata: Q4999872}
+statements:
+  name: Burning Palms Beach
+  alias: [Burning Palms]
+  shape: area
+  location: {value: {lat: -34.18685, lon: 151.04395}, source: "https://www.openstreetmap.org/way/40800824", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 13 m outside it"}
+  placed_in: Australia > New South Wales > Wollongong
+  within: {value: royal-national-park, source: "https://en.wikipedia.org/wiki/Burning_Palms,_New_South_Wales"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/burning-palms-beach", note: "on foot only: half an hour by the Burgh Ridge Track from the car park of Garawarra Farm, or along the Coast Track (page of 2026). Patrolled part-time in the summer peak, by the park's page of North Era Beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Burning_Palms,_New_South_Wales"
+  picture: "Royal National Park - Burning Palms Beach.jpg"
+  outline: {osm: way/40800824}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Burning_Palms,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Royal_National_Park"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/burning-palms-beach"
+  - "https://www.sydney.com/articles/secret-beaches-in-sydney"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/beach/north-era-beach"
+  - "https://beachsafe.org.au/beach/nsw/wollongong/garie/burning-palms"
+  - "https://www.wikidata.org/wiki/Q4999872"
+  - "https://www.openstreetmap.org/way/40800824"
+unmodelled:
+  - fact: "The cabins of Burning Palms were added to the New South Wales State Heritage Register on 27 April 2012, with those of Little Garie and Era, as the Royal National Park Coastal Cabin Communities"
+    missing: "a state's listing of cabins beside a beach and its year"
+notes: |
+  A secluded beach near the southern end of Royal National Park, reached by a steep path through forest and grass. Shacks built between the
+  1930s and the 1950s stand at its northern end. The article and the Wikidata item are of the beach and the neighbourhood of
+  the same name together, and the item is classed as a locality. The Figure Eight Pools, to the south, have a file of their own.

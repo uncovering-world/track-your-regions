@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gordons-bay
+ids: {wikidata: Q21952259}
+statements:
+  name: Gordons Bay
+  shape: area
+  location: {value: {lat: -33.91485, lon: 151.26155}, source: "https://beachsafe.org.au/beach/nsw/randwick/clovelly/gordon-s-bay", note: "on the strip of sand; Wikidata's point lies about a kilometre to the west, in the streets"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/gordons-bay", note: "on foot only, from the streets round it or by the Bondi to Coogee Coastal Walk (page of 2026); no lifeguards"}
+  visible: something
+  picture: "(1)Gordons Bay Coogee-1.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/gordons-bay"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+  - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
+  - "https://en.wikipedia.org/wiki/Coogee,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/randwick/clovelly/gordon-s-bay"
+  - "https://www.wikidata.org/wiki/Q21952259"
+unmodelled:
+  - fact: "An underwater nature trail, marked by sunken drums linked with chains, leads divers and snorkellers through Gordons Bay"
+    missing: "a trail under water inside a bay, which is no route with a line of its own"
+notes: |
+  A small bay between Clovelly Beach and Coogee Beach, sheltered by a reef offshore, with only a tiny strip of sand; most
+  people lie on the rocks. Fishing boats stand in racks along its shore. Divers and snorkellers follow the underwater trail,
+  whose drums tell of the life around them. There are no toilets or showers; the nearest are at Coogee and Clovelly.
+  By the article of Coogee, the word Coogee may first have been the Aboriginal name of this bay.

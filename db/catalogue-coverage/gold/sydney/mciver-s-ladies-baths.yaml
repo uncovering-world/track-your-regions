@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mciver-s-ladies-baths
+ids: {wikidata: Q27926395}
+statements:
+  name: McIver's Ladies Baths
+  alias: [McIver Women's Baths, McIver's Baths, Coogee Women's Pool, Ladies Baths]
+  shape: point
+  location: {value: {lat: -33.92428, lon: 151.25861}, source: "https://www.openstreetmap.org/way/173669301", note: "inside OpenStreetMap's outline of the baths; the article's point lies 8 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1918", until: "1923", source: "https://en.wikipedia.org/wiki/McIver_Women's_Baths", note: "developed into the form they have today by Robert and Rose McIver, who ran them in these years"}
+    - {from: "1876", until: "1886", source: "https://en.wikipedia.org/wiki/McIver_Women's_Baths", note: "a natural rock pool dug deeper and enclosed with concrete walls; opened in 1876. The article of Wylie's Baths and sydney.com give 1886 alone"}
+  maker:
+    - {value: Robert McIver, role: builder, source: "https://en.wikipedia.org/wiki/McIver_Women's_Baths", note: "with Rose McIver, of the baths' form of 1918 to 1923"}
+    - {value: Rose McIver, role: builder, source: "https://en.wikipedia.org/wiki/McIver_Women's_Baths", note: "with Robert McIver, of the baths' form of 1918 to 1923"}
+    - {value: Randwick City Council, role: builder, source: "https://en.wikipedia.org/wiki/McIver_Women's_Baths", note: "of the baths of 1876"}
+  use: {value: women's ocean pool, from: "1876", source: "https://en.wikipedia.org/wiki/McIver_Women's_Baths"}
+  stood: {from: "1876", source: "https://en.wikipedia.org/wiki/McIver_Women's_Baths", note: "opened as baths for women only"}
+  access: {value: restricted, source: "https://www.sydney.com/articles/best-ocean-pools-in-sydney", note: "women and children only (page of 2026); no page read gives the hours or the fee of 2026; the entrance was 20 cents in January 2017, by Simon Duffin's page. An exemption from the Anti-Discrimination Act of 1995 let it stay a place for women for 25 years; no page read tells what followed"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/McIver_Women's_Baths"
+  picture: "Entrance to McIver Women's Baths.jpg"
+  outline: {osm: way/173669301}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/McIver_Women's_Baths"
+  - "https://en.wikipedia.org/wiki/Wylie's_Baths"
+  - "https://www.sydney.com/articles/best-ocean-pools-in-sydney"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+  - "https://oceanpoolsnsw.net.au/mcivers-baths-coogee-nsw-2034/"
+  - "https://www.openstreetmap.org/way/173669301"
+unmodelled:
+  - fact: "McIver's Ladies Baths at Coogee were added to the New South Wales State Heritage Register on 18 November 2011"
+    missing: "a state's listing of a swimming pool and its year"
+notes: |
+  An ocean pool of about 20 metres on the rocks south of Coogee Beach, in Grant Reserve, hidden from the path; steps
+  wind down to the water. It is reported to have been used by women as early as the 1830s, and by Aboriginal women before.
+  Fanny Durack and Mina Wylie, first and second in the first women's Olympic swimming race, in 1912, learnt to swim here.
+  The Randwick and Coogee Ladies Amateur Swimming Club, founded in 1923 by the article and in 1922 by others, runs it.

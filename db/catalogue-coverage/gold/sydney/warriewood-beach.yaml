@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: warriewood-beach
+ids: {wikidata: Q21956920}
+statements:
+  name: Warriewood Beach
+  shape: area
+  location: {value: {lat: -33.69028, lon: 151.30889}, source: "https://beachsafe.org.au/beach/nsw/pittwater/warriewood/warriewood", note: "on the sand; Wikidata's point is about a kilometre to the north, at Mona Vale"}
+  address: "Narrabeen Park Parade, Mona Vale NSW 2103"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/destination-information/warriewood-beach", note: "page of 2026"}
+  visible: something
+  picture: "Warriewood Beach - panoramio.jpg"
+  outline: {osm: way/4044016}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/destination-information/warriewood-beach"
+  - "https://en.wikipedia.org/wiki/Warriewood,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/pittwater/warriewood/warriewood"
+  - "https://www.wikidata.org/wiki/Q21956920"
+notes: |
+  A secluded beach of 500 metres of golden sand between Mona Vale Headland and Turimetta Head, with a cafe above it and walks on the
+  headlands. The suburb takes its name from the Warriewood Estate, subdivided in 1906.

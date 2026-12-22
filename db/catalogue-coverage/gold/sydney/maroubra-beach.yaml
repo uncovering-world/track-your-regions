@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maroubra-beach
+ids: {wikidata: Q21921810}
+statements:
+  name: Maroubra Beach
+  alias: ["'Bra"]
+  shape: area
+  location: {value: {lat: -33.94953, lon: 151.25705}, source: "https://www.openstreetmap.org/relation/2251446", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 17 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/articles/best-surf-beaches-in-sydney", note: "page of 2026"}
+  visible: something
+  picture: "Maroubra beach Sydney Australia.jpg"
+  outline: {osm: relation/2251446}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maroubra,_New_South_Wales"
+  - "https://www.sydney.com/articles/best-surf-beaches-in-sydney"
+  - "https://beachsafe.org.au/beach/nsw/randwick/maroubra-south/maroubra-beach"
+  - "https://www.openstreetmap.org/relation/2251446"
+unmodelled:
+  - fact: "Maroubra Beach was named a National Surfing Reserve in 2006, the second beach of Australia after Bells Beach"
+    missing: "a surfers' body's reserve over a stretch of coast and its date"
+notes: |
+  About a kilometre of sand on Maroubra Bay, with strong, hollow waves that draw serious surfers all year. The name is
+  from an Aboriginal word meaning 'like thunder', after the sound of the surf; the article also has it from
+  Moorooboora, the leader of a clan. Two surf clubs stand at Maroubra, with Arthur Byrne Reserve behind them. The iron
+  ship Hereward was wrecked at the northern end on 6 May 1898, and heavy seas still lay bare parts of its hull, as in
+  March 2013. Mahon Pool, north of the beach, has a file of its own. The article is of the suburb.

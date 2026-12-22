@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: north-era-beach
+ids: {}
+statements:
+  name: North Era Beach
+  alias: [North Era]
+  shape: area
+  location: {value: {lat: -34.17833, lon: 151.05667}, source: "https://beachsafe.org.au/beach/nsw/wollongong/garie/north-era", note: "on the sand"}
+  placed_in: Australia > New South Wales > Wollongong
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/beach/north-era-beach"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/beach/north-era-beach", note: "on foot only, about an hour and a half along the Coast Track from the car park of Garie Beach; no lifeguards (page of 2026); $12 a vehicle to enter the park, which is open 7:00-20:30"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/beach/north-era-beach
+  picture: "North Era Beach.jpg"
+  outline: {osm: way/23784597}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/beach/north-era-beach"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/local-alerts"
+  - "https://beachsafe.org.au/beach/nsw/wollongong/garie/north-era"
+unmodelled:
+  - fact: "The campground of North Era Beach in Royal National Park was closed for good in 2023"
+    missing: "the closure of one part of a place while the rest stands open"
+notes: |
+  A remote surf beach on the Coast Track of Royal National Park, where surfers carry their boards in. Rips, sudden drop-offs and unexpected large waves make it
+  dangerous; the nearest patrols, at South Era and Burning Palms, are part-time in the summer peak. It has no Wikidata item and no article.

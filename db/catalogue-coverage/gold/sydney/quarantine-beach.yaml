@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quarantine-beach
+ids: {wikidata: Q21956839}
+statements:
+  name: Quarantine Beach
+  shape: area
+  location: {value: {lat: -33.81525, lon: 151.28658}, source: "https://www.openstreetmap.org/way/392414820", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 33 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: q-station-north-head-quarantine-station, source: "https://www.sydney.com/articles/secret-beaches-in-sydney", note: "on the 30 hectares of the station, itself in Sydney Harbour National Park"}
+  access: {value: open, source: "https://www.sydney.com/articles/secret-beaches-in-sydney", note: "to anyone, not only to the hotel's guests: down the hill on foot or by the free shuttle bus (page of 2026). No lifeguards and no fishing, by the station's page"}
+  visible: something
+  website: https://qstation.com.au/quarantine-beach
+  picture: {rule: "the sand and the wharf of Quarantine Beach below the Quarantine Station, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/392414820}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://qstation.com.au/quarantine-beach"
+  - "https://www.sydney.com/articles/secret-beaches-in-sydney"
+  - "https://en.wikipedia.org/wiki/Sydney_Harbour_National_Park"
+  - "https://beachsafe.org.au/beach/nsw/manly/manly-east/quarantine-beach"
+  - "https://www.openstreetmap.org/way/392414820"
+notes: |
+  A harbour beach of 200 metres on North Head with a wharf, where those held in quarantine once came ashore. Kayaks, boards and
+  snorkels are hired out beside it, and two places to eat stand next to the sand. No page read says that the beach is shut
+  from dusk, as Store Beach is. It has no article.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garie-beach
+ids: {wikidata: Q5523312}
+statements:
+  name: Garie Beach
+  shape: area
+  location: {value: {lat: -34.17, lon: 151.06889}, source: "https://beachsafe.org.au/beach/nsw/wollongong/garie/garie", note: "on the sand"}
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Garie_Beach", note: "the southernmost beach of Greater Sydney; Beachsafe files it under Wollongong"}
+  within: {value: royal-national-park, source: "https://en.wikipedia.org/wiki/Garie_Beach"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/garie-beach-picnic-area", note: "by road, with a car park; $12 a vehicle to enter the park, which is open 7:00-20:30; lifeguards from 9:00 to 17:00 in summer only (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/garie-beach-picnic-area
+  wikipedia_url: "https://en.wikipedia.org/wiki/Garie_Beach"
+  picture: "Garie Beach 2.jpg"
+  outline: {osm: way/23140813}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Garie_Beach"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/garie-beach-picnic-area"
+  - "https://beachsafe.org.au/beach/nsw/wollongong/garie/garie"
+notes: |
+  A surf beach in the lower Royal National Park, one of three in the park with patrols and the southernmost beach of Greater
+  Sydney by the article. Whales pass in winter, and rainforest gullies with cabbage tree palms lie behind it. The Coast Track comes down to it. The name is a
+  Dharawal word for 'sleepy', or comes from a bushranger called Geaty. The film Long John Silver of 1954 was shot here. A youth hostel near by burnt down in December 2010.

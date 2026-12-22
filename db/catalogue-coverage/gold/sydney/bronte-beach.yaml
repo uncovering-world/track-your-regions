@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bronte-beach
+ids: {wikidata: Q4974072}
+statements:
+  name: Bronte Beach
+  alias: [{value: Nelson Bay, source: "https://en.wikipedia.org/wiki/Bronte_Beach", note: "the beach's first name, today that of the bay before it"}]
+  shape: area
+  location: {value: {lat: -33.90361, lon: 151.2686}, source: "https://beachsafe.org.au/beach/nsw/waverley/bronte/bronte", note: "on the sand"}
+  address: "Bronte Road, Bronte NSW 2024"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches", note: "page of November 2026; lifeguards patrol it all year, by sydney.com and Beachsafe; the article has them away in winter"}
+  visible: something
+  website: https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bronte_Beach"
+  picture: "AUS Sydney, Waverley, Bronte Beach 006.jpg"
+  outline: {osm: relation/2250112}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bronte_Beach"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi/attractions/bronte-beach-and-baths"
+  - "https://beachsafe.org.au/beach/nsw/waverley/bronte/bronte"
+  - "https://en.wikipedia.org/wiki/Bronte,_New_South_Wales"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+unmodelled:
+  - fact: "A promenade and a sea wall were built along Bronte Beach in 1914, which left far less sand than before"
+    missing: "a wall and a promenade built on a natural beach, which states no construction of its own"
+notes: |
+  A small surf beach two kilometres south of Bondi Beach, with a wide grassy park behind it. It faces east and takes
+  swell from any direction, and a rip known as the Bronte Express runs in its water. Rocks at the southern end shelter
+  the bogey hole, a tidal pool that children use: a natural one by one line of the article on Bronte, made anew in the
+  early 20th century by another. Beyond it are the Bronte Baths, which have a file of their own. The beach is named
+  after Lord Nelson, Duke of Bronté in Sicily. The coastal walk from Bondi to Coogee passes it.

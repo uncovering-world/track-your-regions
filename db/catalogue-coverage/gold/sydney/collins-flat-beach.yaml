@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: collins-flat-beach
+ids: {wikidata: Q21957147}
+statements:
+  name: Collins Flat Beach
+  alias: [Collins Beach]
+  shape: area
+  location: {value: {lat: -33.80806, lon: 151.29139}, source: "https://beachsafe.org.au/beach/nsw/manly/manly-east/collins-beach", note: "on the sand"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.sydney.com/articles/secret-beaches-in-sydney"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/collins-flat-beach", note: "page of 2026; on foot by a dirt track of 200 metres with some steps, by sydney.com"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/collins-flat-beach
+  picture: "Collins Beach, Sydney Harbour National Park.jpg"
+  outline: {osm: way/223791501}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/collins-flat-beach"
+  - "https://www.sydney.com/articles/secret-beaches-in-sydney"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/collins-flat-beach"
+  - "https://beachsafe.org.au/beach/nsw/manly/manly-east/collins-beach"
+notes: |
+  A small secluded beach between North Head and Little Manly Cove, a few minutes from Manly, at the end of a track lined with
+  ferns. Trees shade its two sides, and a waterfall trickles behind the sand. It has no article.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oak-park-cronulla
+ids: {wikidata: Q99600245}
+statements:
+  name: "Oak Park, Cronulla"
+  alias: [Oak Park Ocean Pool, Oak Park Rock Pool]
+  shape: area
+  location: {value: {lat: -34.07029, lon: 151.15675}, source: "https://beachsafe.org.au/beach/nsw/sutherland-shire/greenhills-beach/oak-park", note: "on the sand beside the pool"}
+  address: "156 Ewos Parade, Cronulla NSW 2230"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: cronulla, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/oak-park-ocean-pool"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/oak-park-ocean-pool", note: "the pool has no lifeguards (page of 2026)"}
+  visible: something
+  picture: "2020-08-30 Oak Park Beach, Cronulla.jpg"
+  outline: {osm: way/23019501}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/oak-park-ocean-pool"
+  - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
+  - "https://oceanpoolsnsw.net.au/oak-park-rock-pool-at-glaisher-point-nsw-2230/"
+  - "https://beachsafe.org.au/beach/nsw/sutherland-shire/greenhills-beach/oak-park"
+unmodelled:
+  - fact: "The ocean pool of Oak Park at Cronulla was finished in its present form in 1931, in place of a bathing area that residents cut out in about 1909"
+    missing: "the building of a part of a natural place, which states no construction of its own"
+notes: |
+  A small beach, an ocean pool walled off from it and a grassy park with barbecues on the Esplanade of Cronulla,
+  looking across the mouth of Port Hacking to Jibbon and Royal National Park. Snorkellers and divers follow the wall
+  of the pool to overhangs with sea tulips and sponges. Sandshoes is a surfing spot off the park. It has no article.

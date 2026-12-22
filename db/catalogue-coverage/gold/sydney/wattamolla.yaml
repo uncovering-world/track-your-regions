@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wattamolla
+ids: {wikidata: Q7974930}
+statements:
+  name: Wattamolla
+  alias: [Wattamolla Beach, Providential Cove]
+  shape: area
+  location: {value: {lat: -34.13738, lon: 151.11706}, source: "https://www.openstreetmap.org/relation/17190703", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 38 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://en.wikipedia.org/wiki/Wattamolla"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/wattamolla-picnic-area", note: "$12 a vehicle to enter the park, which is open 7:00-20:30 (page of 2026); patrolled only in the summer months, by sydney.com"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/wattamolla-picnic-area
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wattamolla"
+  picture: "Wattamolla lagoon.jpg"
+  outline: {osm: relation/17190703}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wattamolla"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/wattamolla-picnic-area"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/attractions/wattamolla-beach"
+  - "https://beachsafe.org.au/beach/nsw/sutherland-shire/maianbar/wattamolla"
+  - "https://www.openstreetmap.org/relation/17190703"
+notes: |
+  A cove with a beach and, behind it, a calm lagoon into which a creek falls over a waterfall. Families swim in the
+  lagoon and picnic under cabbage tree palms. The park asks people not to jump from the waterfall, since many have
+  been hurt. The name is Aboriginal, 'place near running water'. Matthew Flinders, George Bass and the boy William
+  Martin found shelter here from a gale in their boat Tom Thumb on 29 March 1796, and Flinders named it Providential
+  Cove. On 15 May 1797 a fisherman saw three men of the wrecked Sydney Cove on the beach, who had walked from the
+  Ninety Mile Beach in Victoria.

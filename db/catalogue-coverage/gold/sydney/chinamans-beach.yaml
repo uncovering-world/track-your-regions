@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinamans-beach
+ids: {wikidata: Q21957158}
+statements:
+  name: Chinamans Beach
+  shape: area
+  location: {value: {lat: -33.81472, lon: 151.24847}, source: "https://www.openstreetmap.org/way/179934230", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 1 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: mosman, source: "https://en.wikipedia.org/wiki/Mosman,_New_South_Wales"}
+  access: {value: open, source: "https://mosman.nsw.gov.au/recreation/beaches", note: "a beach kept by the council (page of September 2026)"}
+  visible: something
+  website: https://mosman.nsw.gov.au/recreation/beaches
+  picture: {rule: "the sand of Chinamans Beach on Middle Harbour, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/179934230}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/articles/family-friendly-beaches"
+  - "https://mosman.nsw.gov.au/recreation/beaches"
+  - "https://en.wikipedia.org/wiki/Mosman,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/manly/clontarf/chinamans-beach"
+  - "https://www.wikidata.org/wiki/Q21957158"
+  - "https://www.openstreetmap.org/way/179934230"
+notes: |
+  A quiet harbour beach of about 230 metres close to the Spit Bridge, with shallow water for children and shells among its rocks. It
+  backs onto the grass and the playground of Rosherville Reserve. It has no article.

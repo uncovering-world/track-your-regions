@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fairy-bower-pool
+ids: {}
+statements:
+  name: Fairy Bower Pool
+  alias: [Fairy Bower Rockpool]
+  shape: point
+  location: {value: {lat: -33.8008, lon: 151.29436}, source: "https://www.openstreetmap.org/way/32304591", note: "inside OpenStreetMap's outline of the pool; the tourist board's point lies 300 m outside it"}
+  address: "Marine Parade, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: manly, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/fairy-bower-rockpool"}
+  construction: {until: "1929", source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/fairy-bower-rockpool", note: "built by local residents"}
+  use: {value: ocean pool, from: "1929", source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/fairy-bower-rockpool"}
+  stood: {from: "1929", source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/fairy-bower-rockpool"}
+  access: {value: open, source: "https://www.northernbeaches.nsw.gov.au/things-do/swimming-pools/rockpools", note: "free, as all the council's rockpools are; shut at times for cleaning, rough seas or works (page of December 2026)"}
+  visible: something
+  picture: "Fairy Bower Ocean Pool 2021.jpg"
+  outline: {osm: way/32304591}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/fairy-bower-rockpool"
+  - "https://www.northernbeaches.nsw.gov.au/things-do/swimming-pools/rockpools"
+  - "https://oceanpoolsnsw.net.au/fairy-bower-pool-manly-nsw-2095/"
+  - "https://en.wikipedia.org/wiki/Shelly_Beach_(Manly)"
+  - "https://www.openstreetmap.org/way/32304591"
+unmodelled:
+  - fact: "The builders of Fairy Bower Pool at Manly were local residents, who are not named"
+    missing: "the makers of a work made by many hands, most of them unnamed"
+notes: |
+  A triangular saltwater pool of 20 metres beside the walk from Manly Beach to Shelly Beach. The sculptures on its
+  edge, 'The Sea Nymphs' or 'The Oceanides', are by Helen Leete and were set there in the 1990s; the storm of June
+  2016 damaged them, and they have been repaired. It has no Wikidata item and no article; the item of Fairy Bower
+  Beach is another place.

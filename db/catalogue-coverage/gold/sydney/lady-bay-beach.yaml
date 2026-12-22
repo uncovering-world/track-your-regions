@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lady-bay-beach
+ids: {wikidata: Q21957042}
+statements:
+  name: Lady Bay Beach
+  alias: ["Lady Jane Beach"]
+  shape: area
+  location: {value: {lat: -33.8356, lon: 151.27938}, source: "https://www.openstreetmap.org/way/47894641", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 14 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/lady-bay-beach"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/lady-bay-beach", note: "a designated nude bathing area, where clothes are optional; the park is open from sunrise to sunset (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/lady-bay-beach
+  picture: "Lady Bay Beach, Sydney.jpg"
+  outline: {osm: way/47894641}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/lady-bay-beach"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/lady-bay-beach"
+  - "https://en.wikipedia.org/wiki/Watsons_Bay"
+  - "https://beachsafe.org.au/beach/nsw/woollahra/hmas-watson/lady-bay"
+  - "https://en.wikipedia.org/wiki/South_Head"
+  - "https://www.openstreetmap.org/way/47894641"
+unmodelled:
+  - fact: "Lady Bay Beach is designated as a nude bathing area"
+    missing: "a rule of who may bathe how at a beach; no page read gives its year"
+notes: |
+  A tiny secluded beach between Camp Cove and South Head, looking across the harbour to Middle Head. The article of Watsons Bay calls it a
+  legal nude beach. The South Head Heritage Trail passes above it on the way to Hornby Lighthouse. It has no article of its own.
