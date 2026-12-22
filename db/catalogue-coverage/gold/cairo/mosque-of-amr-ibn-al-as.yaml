@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosque-of-amr-ibn-al-as
+ids: {wikidata: Q683511}
+statements:
+  name: Mosque of Amr ibn al-As
+  alias: [Amr ibn al-As Mosque, Mosque of Amr, Taj al-Jawami, مسجد عمرو بن العاص, الجامع العتيق]
+  shape: area
+  location: {lat: 30.01014, lon: 31.23316}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo", note: "the page counts it with al-Fustat, one of the property's grounds"}
+  construction:
+    - {from: "0641", until: "0642~", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "a hall of palm trunks and mud brick, 29 by 17 m; the ministry writes 21 AH"}
+    - {from: "0673", until: "0673", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "wholly rebuilt and doubled by the governor Maslama, with the first four minarets"}
+    - {from: "0698", until: "0698", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "doubled again by Abd al-Aziz ibn Marwan"}
+    - {from: "0827", until: "0827", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "enlarged to its present size by Abd Allah ibn Tahir"}
+    - {from: "1179", until: "1179", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "rebuilt by Saladin after the fire; 568 AH, 1172-1173, in the Arabic article"}
+    - {from: "1796", until: "1800", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "Murad Bey's new mosque, six rows of columns for seven; the minarets of today are of 1800"}
+    - {from: "1875", until: "1875", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "rebuilt again"}
+    - {from: "196X", until: "198X", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "the mosque of today: the infobox dates it to the 1960s, and parts of the entrance were rebuilt in the 1980s"}
+  use: {value: college, from: "0642~", until: "12XX~", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "a centre of learning for 600 years, by the page, until al-Azhar took its place"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/amr-ibn-al-as-mosque", note: "09:00-16:00; the English article: open to visitors outside prayers"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"
+  stood:
+    - {from: "0642~", until: "1169~", reason: destroyed, source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "burned with Fustat at the order of the vizier Shawar"}
+    - {from: "1179", until: "17XX", reason: demolished, source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "pulled down by Murad Bey, for it was falling"}
+    - {from: "1796", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"}
+  picture: "Mosque Amr ibn Al-As Entrance.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://egymonuments.gov.eg/en/world-heritage/historic-cairo"
+  - "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"
+  - "https://egymonuments.gov.eg/en/monuments/amr-ibn-al-as-mosque"
+  - "https://ar.wikipedia.org/wiki/مسجد_عمرو_بن_العاص"
+unmodelled:
+  - fact: "The marble columns and capitals of the Mosque of Amr were brought from older buildings"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "Nothing of the mosque of 642 is left, and the oldest parts of the Mosque of Amr are carved beams of 827 in its southern wall"
+    missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
+notes: |
+  The first mosque of Egypt and one of the first of Africa, where Amr ibn al-As had pitched his tent, in the middle of
+  Fustat, near Coptic Cairo. What stands is of the 18th to the 20th century on the plan of the 9th: 120 by 110 or 112
+  m, over a hectare, so an area. A dome in the corner of the prayer hall is dated to Amr's son Abdallah by the Arabic
+  article (https://ar.wikipedia.org/wiki/مسجد_عمرو_بن_العاص).
+  The emir Salar's restoration of 1303, after the earthquake, is told as a repair and is no phase. The article's
+  mention of al-Ma'mun's enlargement is the work of 827, told twice.
+  Al-Shafi'i taught here. The English infobox puts the mosque in component 89-002, and the ministry in al-Fustat,
+  which is 89-001: the ministry's is right by the place.

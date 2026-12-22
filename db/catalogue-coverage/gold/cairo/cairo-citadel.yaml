@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cairo-citadel
+ids: {wikidata: Q1988240}
+statements:
+  name: Cairo Citadel
+  alias: [Citadel of Saladin, Citadel of Salah El Din, "al-Qal'a", Citadel of the Mountain, قلعة صلاح الدين الأيوبي, قلعة الجبل]
+  shape: area
+  location: {lat: 30.0294, lon: 31.2614}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: darb-al-ahmar-walk-from-bab-zuweila-to-the-citadel, role: member, ordinal: 3, source: judgement, note: "the walk's name ends it here"}
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "the infobox names the World Heritage property 89, and its component 89-002 names the Citadel area"}
+  construction:
+    - {from: "1176", until: "1183", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "Saladin's fortress, the northern enclosure; its foundation inscription is of 1183-1184, and the wall he meant to draw round Cairo and Fustat was still being built in 1238"}
+    - {from: "1200~", until: "1207", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "the square towers of al-Adil, the palaces of al-Kamil, who moved in in 1206, and the towers he strengthened in 1207, the year the ministry ends the building in"}
+    - {from: "1310", until: "1341", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "al-Nasir Muhammad's palaces, throne hall and mosque, by the infobox"}
+    - {from: "1805", until: "1848", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "Muhammad Ali's rebuilding, by the infobox: walls, gates, palaces and his mosque over the Mamluk ones"}
+  use:
+    - {value: seat of government, from: "1206", until: "1874", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "the residence of Egypt's rulers from al-Kamil to Isma'il, with a break under al-Salih Ayyub"}
+    - {value: barracks, from: "1882~", until: "1983", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "of the British until 1946 and then of the Egyptian army, which keeps a part of it still"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel", note: "EGP 550 for foreigners, 08:00-17:00, with the mosques and museums inside"}
+  closure: {until: "1983", source: "https://en.wikipedia.org/wiki/Cairo_Citadel", note: "a military base shut to the public for many years"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cairo_Citadel"
+  stood: {from: "1183", source: "https://en.wikipedia.org/wiki/Cairo_Citadel"}
+  picture: "Flickr - HuTect ShOts - Citadel of Salah El.Din and Masjid Muhammad Ali قلعة صلاح الدين الأيوبي ومسجد محمد علي - Cairo - Egypt - 17 04 2010 (4).jpg"
+kinds:
+  castles-and-fortresses: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cairo_Citadel"
+  - "https://ar.wikipedia.org/wiki/قلعة_صلاح_الدين_الأيوبي_(القاهرة)"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel"
+unmodelled:
+  - fact: "Most of the Mamluk palaces of the Citadel, with al-Nasir Muhammad's Great Iwan, were pulled down by Muhammad Ali in 1825"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
+notes: |
+  The fortress on a spur of the Muqattam hill from which Egypt was ruled for almost 700 years. The northern enclosure
+  was the garrison's, the southern the court's. It was shut to the public until 1983. Visitors go in by the small
+  western gate, Bab al-Jabal.
+  Its features, inside the paid gate, state themselves its parts: the mosques of Muhammad Ali and al-Nasir Muhammad,
+  the Gawhara Palace, the Military Museum and the Police Museum. The Mosque of Sulayman Pasha (1528), the Carriage
+  Museum and Joseph's Well have no survey line. The mosques of Sultan Hasan and al-Rifa'i are outside the walls on the
+  square below.
+  Baha al-Din Qaraqush, Saladin's officer, oversaw the works; the Arabic infobox calls him the architect, and the
+  texts of both articles the overseer, so no maker is written. The view over Cairo to the pyramids
+  is why it is filed as a viewpoint too.

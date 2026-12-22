@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sabil-kuttab-of-abd-al-rahman-katkhuda
+ids: {wikidata: Q4116475}
+statements:
+  name: Sabil-Kuttab of Abd al-Rahman Katkhuda
+  alias: [Sabil-Kuttab of Katkhuda, سبيل وكتاب عبد الرحمن كتخدا]
+  shape: point
+  location: {lat: 30.0507, lon: 31.2616}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Sabil-Kuttab_of_Abd_al-Rahman_Katkhuda", note: "a monument in the historic district of Cairo, on al-Muizz Street"}
+  construction: {from: "1744", until: "1744", source: "https://en.wikipedia.org/wiki/Sabil-Kuttab_of_Abd_al-Rahman_Katkhuda", note: "1157 AH in the Arabic article"}
+  use:
+    - {value: public fountain, from: "1744", until: "", source: "https://en.wikipedia.org/wiki/Sabil-Kuttab_of_Abd_al-Rahman_Katkhuda"}
+    - {value: school, from: "1744", until: "", source: "https://en.wikipedia.org/wiki/Sabil-Kuttab_of_Abd_al-Rahman_Katkhuda", note: "the Quran school on the upper floor"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/sabil-kuttab-of-abd-al-rahman-katkhuda/", note: "09:00-16:00; on the al-Muizz Street ticket, EGP 220 for foreigners; the outside is seen from the street all day"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sabil-Kuttab_of_Abd_al-Rahman_Katkhuda"
+  stood: {from: "1744", source: "https://en.wikipedia.org/wiki/Sabil-Kuttab_of_Abd_al-Rahman_Katkhuda"}
+  picture: "Sabil-Kuttab of Katkhuda (14613468600).jpg"
+kinds:
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sabil-Kuttab_of_Abd_al-Rahman_Katkhuda"
+  - "https://ar.wikipedia.org/wiki/سبيل_وكتاب_عبد_الرحمن_كتخدا"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street"
+  - "https://egymonuments.gov.eg/en/monuments/sabil-kuttab-of-abd-al-rahman-katkhuda/"
+unmodelled:
+  - fact: "The northern wing of Katkhuda's sabil-kuttab holds private flats"
+    missing: "the use of a part of a place: a use speaks of the whole"
+notes: |
+  The fountain-house with a school over it that divides al-Muizz Street in two, free on three sides. The English
+  infobox puts Abd al-Rahman Katkhuda as the architect, but its text calls him the patron who commissioned it: no
+  maker is written. No page says when the water and the school ended. The Arabic article is
+  https://ar.wikipedia.org/wiki/سبيل_وكتاب_عبد_الرحمن_كتخدا, and inside are Ottoman tiles, some with a picture of the
+  Great Mosque of Mecca, by the ministry's page, whose ticket for the street's monuments names it.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maimonides-synagogue
+ids: {wikidata: Q6735875}
+statements:
+  name: Maimonides Synagogue
+  alias: [Rav Moshe Synagogue, Rambam Synagogue, Ibn Maimun Synagogue, Musa Bin Maimun Temple, كنيس موسى بن ميمون, معبد موسى بن ميمون]
+  shape: point
+  location: {lat: 30.0507, lon: 31.2583}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: judgement, note: "in Harat al-Yahud, the Jewish quarter of the walled city west of al-Muizz Street, on the street's ticket"}
+  construction:
+    - {from: "09XX", until: "09XX", source: "https://en.wikipedia.org/wiki/Maimonides_Synagogue", note: "the first synagogue on the site"}
+    - {from: "18XX", until: "18XX", source: "https://en.wikipedia.org/wiki/Maimonides_Synagogue", note: "the building of today, late in the century"}
+    - {from: "2009-06", until: "2010-03", source: "https://en.wikipedia.org/wiki/Maimonides_Synagogue", note: "rebuilt from a roofless ruin by the antiquities service; the ministry writes 2007 to 2010"}
+  commemorates: [Q127398]
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street", note: "on the al-Muizz Street ticket, EGP 220 for foreigners, which names it as the Musa Bin Maimun Temple"}
+  closure: {from: "1960~", until: "2010-03", source: "https://en.wikipedia.org/wiki/Maimonides_Synagogue", note: "shut after its last use, until its restoration was finished"}
+  visible: something
+  ruined: {from: "1992", until: "2010-03", source: "https://en.wikipedia.org/wiki/Maimonides_Synagogue", note: "the roof fell in in 1992"}
+  not_in_worship: {from: "1960~", source: "https://en.wikipedia.org/wiki/Maimonides_Synagogue", note: "last used in 1960, by the head of the antiquities service; since 2010 a monument"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maimonides_Synagogue"
+  stood: {from: "09XX", source: "https://en.wikipedia.org/wiki/Maimonides_Synagogue"}
+  picture: "By ovedc - Synagogue of Moses Maimonides - 4.jpg"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://en.wikipedia.org/wiki/Maimonides_Synagogue"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street"
+  - "https://egymonuments.gov.eg/en/monuments/maimonides-synagogue"
+  - "https://ar.wikipedia.org/wiki/كنيس_موسى_بن_ميمون"
+unmodelled:
+  - fact: "Maimonides is believed to have been buried for a time in the synagogue before he was taken to Tiberias, and some believe that he never left"
+    missing: "a burial held as a tradition, apart from one known for certain"
+notes: |
+  The synagogue of Cairo's lost Jewish quarter where the philosopher and physician Moses Maimonides studied and
+  worked; the sick used to sleep in a room under it to be healed, until 1948. It is reached only on foot.
+  The English infobox calls it closed, a synagogue with no congregation; the ministry lists it on the ticket of
+  al-Muizz Street, though it lies some 250 m off it, and that is followed. The ministry's own page on it
+  (https://egymonuments.gov.eg/en/monuments/maimonides-synagogue) prints no hours, so a visitor may find the door
+  shut.
+  No page says how long the first synagogue stood, so one standing is written. The Arabic article
+  (https://ar.wikipedia.org/wiki/كنيس_موسى_بن_ميمون) gives 15 Darb Mahmud, Wikivoyage 10 Darb Kormoz: no address is
+  written.

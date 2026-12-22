@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-fishawy-cafe
+ids: {wikidata: Q12244698}
+statements:
+  name: El Fishawy café
+  alias: ["Fishawi's", El Fishawi, El-Fishawy Café, مقهى الفيشاوي]
+  shape: point
+  location: {lat: 30.04746, lon: 31.26227}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: khan-el-khalili, source: "https://en.wikipedia.org/wiki/El-Fishawy_Café"}
+  use: {value: café, from: "1797", source: "https://en.wikipedia.org/wiki/El-Fishawy_Café", note: "Middle East Eye and the Arabic article say 1797 too; the articles on Khan el-Khalili say 1773 in English and 1769 in Arabic"}
+  access: {value: open, source: "https://www.cairo360.com/article/cafes/el-fishawy-iconic-cafe-in-khan-el-khalili", note: "round the clock, by that page of 2013; the same magazine still sends friends there to play in March 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/El-Fishawy_Café"
+  address: {value: "5 Sekket Khan el-Khalili, Cairo", source: "https://www.cairo360.com/article/cafes/el-fishawy-iconic-cafe-in-khan-el-khalili"}
+  stood: true
+  picture: "Cairo FishawyCafé1 byDanielCsorfoly.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/El-Fishawy_Café"
+  - "https://www.cairo360.com/article/cafes/el-fishawy-iconic-cafe-in-khan-el-khalili"
+  - "https://www.middleeasteye.net/discover/egypt-el-fishawy-cafe-cairo"
+  - "https://ar.wikipedia.org/wiki/مقهى_الفيشاوي"
+  - "https://www.cairo360.com/article/city-life/ramadan-nights-in-egypt-simple-joys-after-iftar/"
+unmodelled:
+  - fact: "The city took most of El Fishawy's rooms in 1986; the café had been four times as large"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
+notes: |
+  The old café of the Khan, in a lane off the Hussein square, hung with mirrors; Naguib Mahfouz wrote here. The
+  Fishawy family has kept it for seven generations
+  (https://www.middleeasteye.net/discover/egypt-el-fishawy-cafe-cairo). It is a business in the bazaar's older
+  building, which no page dates, so it stands as `true` and its opening is a use. The Arabic article is
+  https://ar.wikipedia.org/wiki/مقهى_الفيشاوي.

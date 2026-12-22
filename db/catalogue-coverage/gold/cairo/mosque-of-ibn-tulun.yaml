@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosque-of-ibn-tulun
+ids: {wikidata: Q915413}
+statements:
+  name: Mosque of Ibn Tulun
+  alias: [Ibn Tulun Mosque, Mosque of Ahmad ibn Tulun, مسجد أحمد بن طولون, جامع ابن طولون]
+  shape: area
+  location: {lat: 30.02875, lon: 31.24953}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "the infobox names the World Heritage property 89, and its component 89-002 names the mosque"}
+  construction:
+    - {from: "0876", until: "0879", source: "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque", note: "263-265 AH"}
+    - {from: "0995", until: "0995", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "the fountain of the court, which had burned in 986"}
+    - {from: "1296", until: "1296", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "Sultan Lajin's great restoration: the domed fountain of today, the pulpit and, by some, the minaret as it stands"}
+    - {from: "1927", until: "1929", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "the ceiling and the fallen arches of the prayer hall"}
+    - {from: "1947", until: "1948", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "the western walls of the outer enclosure"}
+  maker: {value: al-Nasrani, role: architect, source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "by al-Balawi, who wrote in the 10th century"}
+  use:
+    - {value: caravanserai, from: "11XX", until: "", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "for pilgrims of North Africa on their way to Mecca"}
+    - {value: warehouse, from: "1263", until: "", source: "https://ar.wikipedia.org/wiki/مسجد_ابن_طولون", note: "Baybars made its annexes a granary, 662 AH"}
+    - {value: hospital, from: "18XX", until: "", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "a military hospital under Muhammad Ali"}
+    - {value: warehouse, from: "18XX", until: "", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "of salt, after the hospital, under Muhammad Ali"}
+    - {value: poorhouse, from: "1846", until: "1880", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "Clot Bey's asylum, later a poorhouse, cleared by the Comité"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque", note: "09:00-17:00; EGP 60 in December 2023 by the German Wikivoyage, which has the Gayer-Anderson Museum on the same ticket"}
+  visible: something
+  not_in_worship: {from: "18XX", until: "1918-05-03", source: "https://ar.wikipedia.org/wiki/مسجد_ابن_طولون", note: "King Fuad had its rites restored and prayed the Friday prayer there; it had been a hospital, a store and a poorhouse since the early 19th century"}
+  ruined: {until: "1296", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "it had fallen into ruin before Sultan Lajin's restoration; no page says since when"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
+  stood: {from: "0879", source: "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque"}
+  picture: "Kairo Ibn Tulun Moschee BW 4.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
+  - "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque"
+  - "https://ar.wikipedia.org/wiki/مسجد_ابن_طولون"
+  - "https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt"
+unmodelled:
+  - fact: "The architect of Ibn Tulun's mosque is al-Nasrani for al-Balawi, whom some take for Sa'id ibn Katib al-Farghani, and others name Ahmad ibn Muhammad al-Hasib"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The oldest mosque in Cairo that keeps its first form, built for Ibn Tulun's capital al-Qata'i on the hill of
+  Yashkur; 26,318 m2 with its outer enclosure, so an area. The minaret with the outer stair is climbed for the view, a
+  survey line of a later block ("climbing the minaret of Ibn Tulun"), and the mosque is its place; it is also filed as
+  a viewpoint for that. It was restored whole in 2002-2004. The price is of
+  https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt.
+  The Gayer-Anderson Museum leans on its outer wall, with a door of its own and, by the ministry, a ticket of its own;
+  the German Wikivoyage has one ticket for both.

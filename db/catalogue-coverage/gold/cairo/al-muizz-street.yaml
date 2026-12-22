@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-muizz-street
+ids: {wikidata: Q4119402}
+statements:
+  name: Al-Muizz Street
+  alias: [Shari al-Muizz li-Din Allah, El-Moez Street, Al-Mu'izz Street, شارع المعز لدين الله الفاطمي, الشارع الأعظم, قصبة القاهرة]
+  shape: line
+  location: {lat: 30.0467, lon: 31.26}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street", note: "added to the World Heritage List in 1979 with Historic Cairo"}
+  construction: {from: "0970", until: "0970", source: "https://en.wikipedia.org/wiki/Al-Mu'izz_Street", note: "laid out with the city by Jawhar al-Siqilli"}
+  maker: {value: Jawhar al-Siqilli, role: designer, source: "https://en.wikipedia.org/wiki/Al-Mu'izz_Street", note: "the general who planned the Fatimid city and its main street"}
+  length_km: {value: 1, source: "https://en.wikipedia.org/wiki/Al-Mu'izz_Street", note: "approximately one kilometre"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street", note: "the street is free to walk; a ticket of EGP 220 for foreigners, 09:00-17:00, lets into the monuments on it that the page lists, not into Bayt al-Suhaymi"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Mu'izz_Street"
+  stood: {from: "0970", source: "https://en.wikipedia.org/wiki/Al-Mu'izz_Street"}
+  picture: "Al-Moez interface.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street"
+  - "https://ar.wikipedia.org/wiki/شارع_المعز_لدين_الله_الفاطمي"
+  - "https://en.wikipedia.org/wiki/Al-Mu'izz_Street"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+notes: |
+  The main street of the Fatimid city, from Bab al-Futuh in the north to Bab Zuweila in the south. The ministry counts
+  29 monuments on it. The survey counts the walk between the two gates as this entry, so no route of its own is
+  written.
+  The street is a line, so what stands on it does not state `within` it, which is for a ground: Qalawun, Barquq,
+  al-Aqmar, the sabil-kuttab of Katkhuda, the al-Ghuri complex, the Mosque of al-Mu'ayyad and Bab al-Futuh and Bab
+  Zuweila at its ends are within Historic Cairo. A judgement.
+  It was called the Great Street and the Qasaba; the name of al-Mu'izz is of 1937. The Arabic article gives 2.5 km for
+  the walk between the two gates, the English about one kilometre for the street. It was repaved and its monuments
+  restored from 1997 (the Arabic article: 1998). Al-Azhar Street cuts it between Khan el-Khalili and the al-Ghuri
+  complex. The northern part is a pedestrian street by day (https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo).

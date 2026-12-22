@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-azhar-park
+ids: {wikidata: Q286446}
+statements:
+  name: Al-Azhar Park
+  alias: [Azhar Park, حديقة الأزهر]
+  shape: area
+  location: {lat: 30.0405, lon: 31.2646}
+  placed_in: Egypt > Cairo Governorate
+  construction: {from: "1997", until: "2005", source: "https://en.wikipedia.org/wiki/Al-Azhar_Park", note: "earthworks from 1997 on hills of rubble; opened in May 2005"}
+  maker:
+    - {value: Sites International, role: designer, source: "https://ar.wikipedia.org/wiki/حديقة_الأزهر", note: "the Cairo landscape office"}
+    - {value: Maher Stino, role: designer, source: "https://ar.wikipedia.org/wiki/حديقة_الأزهر"}
+    - {value: Sasaki, role: designer, source: "https://en.wikipedia.org/wiki/Al-Azhar_Park", note: "helped with the master plan"}
+  use: {value: rubbish dump, until: "1997~", source: "https://en.wikipedia.org/wiki/Al-Azhar_Park", note: "of the old city's rubble, above all since the 16th century"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "by a small ticket: EGP 20 in 2019"}
+  visible: something
+  website: http://www.azharpark.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Azhar_Park"
+  stood: {from: "2005-05", source: "https://en.wikipedia.org/wiki/Al-Azhar_Park"}
+  picture: "Azhar_Park_Cairo_View.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Al-Azhar_Park"
+  - "https://ar.wikipedia.org/wiki/حديقة_الأزهر"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+unmodelled:
+  - fact: "A stretch of 1.5 km of Saladin's city wall, with its towers and two gates, was dug out along the park's western edge"
+    missing: "a neighbour's fact found by the works at this place: the wall is a subject of its own, which no survey line names"
+notes: |
+  A park of 30 ha on the Darassa hills, dug from 1997 by the English article and from 1992 by the Arabic, five
+  centuries of the old city's rubble, given to Cairo by the Aga Khan: gardens in the Islamic manner, a lake,
+  restaurants and the view over the minarets to the Citadel, for which it is filed as a viewpoint too.
+  It lies outside the old city's eastern wall. The English article puts it "in Historic Cairo", and in the district of
+  al-Darb al-Ahmar, but no page read says that the World Heritage property takes in the hills, so no `within` is
+  stated: a judgement.
+  Its own site said only "Coming soon" in December 2026.

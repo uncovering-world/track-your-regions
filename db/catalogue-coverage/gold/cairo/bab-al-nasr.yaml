@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bab-al-nasr
+ids: {wikidata: Q4119350}
+statements:
+  name: Bab al-Nasr
+  alias: [Gate of Victory, باب النصر]
+  shape: point
+  location: {lat: 30.0542, lon: 31.2647}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "a northern gate of the Fatimid city"}
+  construction: {from: "1087", until: "1087", source: "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)", note: "begun in Muharram 480 AH, April-May 1087; the pages give the year only, and no later end"}
+  use: {value: city gate, from: "1087", until: "", source: "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/bab-al-nasr", note: "free"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)"
+  stood: {from: "1087", source: "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)"}
+  picture: "Bab al-Nasr DSCF9983 (retouched).jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Islamic_Cairo"
+  - "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)"
+  - "https://egymonuments.gov.eg/en/monuments/bab-al-nasr"
+  - "https://ar.wikipedia.org/wiki/باب_النصر_(القاهرة)"
+  - "https://en.wikipedia.org/wiki/Bab_Zuwayla"
+unmodelled:
+  - fact: "The first Bab al-Nasr was built by Jawhar in 969 south of today's gate"
+    missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
+  - fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab al-Nasr with Cairo's two other surviving gates"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The square-towered northern gate, at the top of al-Gamaliya Street, built by the vizier Badr al-Jamali with Bab
+  al-Futuh and the wall between them; he named it Bab al-'Izz, and people kept the old name. The towers of
+  Courbin and Julien are named for Napoleon's officers, whose names are cut near the top. The Arabic article is
+  https://ar.wikipedia.org/wiki/باب_النصر_(القاهرة). The tale of the three monks of Edessa is in the article on
+  Bab Zuweila (https://en.wikipedia.org/wiki/Bab_Zuwayla).

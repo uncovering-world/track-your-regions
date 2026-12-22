@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosque-madrasa-of-sultan-hassan
+ids: {wikidata: Q1430119}
+statements:
+  name: Mosque-Madrasa of Sultan Hassan
+  alias: [Sultan Hassan Mosque, Mosque-Madrasa of Sultan Hasan, مسجد ومدرسة السلطان حسن]
+  shape: point
+  location: {lat: 30.0319, lon: 31.2567}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan", note: "the infobox names the World Heritage property 89"}
+  construction:
+    - {from: "1356", until: "1363", source: "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan", note: "757-764 AH; the ministry ends it in 1362. Some of its decoration was never finished"}
+    - {from: "1671", until: "1672", source: "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan", note: "the northern minaret, which had fallen in 1659, and the dome of the mausoleum"}
+  use: {value: madrasa, from: "1359~", until: "", source: "https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_حسن", note: "of the four schools of law; lessons were held before the building was finished"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/mosque-and-madrasa-of-sultan-hasan", note: "on one ticket with al-Rifa'i, EGP 220 for foreigners, 09:00-17:00"}
+  closure: {from: "1736", until: "1786", source: "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan", note: "apparently shut after unrest"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan"
+  stood: {from: "1359~", source: "https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_حسن", note: "opened in Sultan Hasan's life, before it was finished; its deed is of 760 AH/1359"}
+  picture: "Madrassa of Sultan Hassan.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  historic-colleges: {}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan"
+  - "https://egymonuments.gov.eg/en/monuments/mosque-and-madrasa-of-sultan-hasan"
+  - "https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_حسن"
+unmodelled:
+  - fact: "The architect of Sultan Hasan's mosque is not known, and Max Herz guessed at a Byzantine trained in a Seljuk land"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The giant of Mamluk building below the Citadel, 7,906 m2, under a hectare, so a point. Sultan Hasan was
+  murdered in 1361 and his body was not found; two of his sons lie in the mausoleum. Muhammad ibn Biylik
+  al-Muhsini, whom an inscription names, was the supervisor of the works, and is not written as a maker. A
+  minaret over the door fell in 1361, while the works were on, and killed some 300 people. Rebels fired on the
+  Citadel from its roof more than once. The Arabic article is
+  https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_حسن.

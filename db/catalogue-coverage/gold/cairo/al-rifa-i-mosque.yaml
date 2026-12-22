@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-rifa-i-mosque
+ids: {wikidata: Q311441}
+statements:
+  name: Al-Rifa'i Mosque
+  alias: [Mosque of ar-Rifai, Al-Refai Mosque, مسجد الرفاعي]
+  shape: point
+  location: {lat: 30.03278, lon: 31.25667}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: judgement, note: "on Salah al-Din Square, beside the mosque of Sultan Hasan, which the English infobox puts in the property"}
+  construction:
+    - {from: "1122", until: "1122", source: "https://ar.wikipedia.org/wiki/مسجد_الرفاعي", note: "the al-Dakhira mosque, 516 AH, later the lodge of the Rifa'i Sufis"}
+    - {from: "1869", until: "1880", source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque"}
+    - {from: "1905", until: "1912", source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque", note: "opened for prayer on 1 Muharram 1330 AH"}
+  maker:
+    - {value: Hussein Fahmi Pasha, role: architect, source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque", note: "of the design and the first phase"}
+    - {value: Max Herz, role: architect, source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque", note: "of the completion"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/al-rifa-i-mosque", note: "on one ticket with Sultan Hasan, EGP 220 for foreigners, 09:00-17:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque"
+  stood:
+    - {from: "1122", until: "1869", reason: demolished, source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque", note: "the old mosque and lodge, pulled down but for the graves"}
+    - {from: "1912", source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque"}
+  picture: "مسجد الرفاعي.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/مسجد_الرفاعي"
+  - "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque"
+  - "https://egymonuments.gov.eg/en/monuments/al-rifa-i-mosque"
+notes: |
+  The vast mosque of the khedives opposite Sultan Hasan, built to match it. Hoshiyar Qadin, Isma'il's mother,
+  ordered it over the lodge where the Rifa'i shaykh Ali Abu Shubbak lies. Isma'il, Fuad I, Farouk and the last
+  shah of Iran, Mohammad Reza Pahlavi, are buried in it, and travellers come for their tombs, so it is also filed
+  with the tombs: a judgement.
+  The coordinate of the English article, 30.1547, 31.3103, is wrong: it falls some 14 km to the north-east.
+  Wikidata's stands on the building. No page read tells of a closing for works in 2025 or 2026.

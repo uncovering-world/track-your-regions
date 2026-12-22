@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-aqmar-mosque
+ids: {wikidata: Q287283}
+statements:
+  name: Al-Aqmar Mosque
+  alias: [Aqmar Mosque, Moonlit Mosque, جامع الأقمر, مسجد الأقمر]
+  shape: point
+  location: {lat: 30.0517, lon: 31.2619}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egyptian-gazette.com/entertainment/arts/fatimid-al-aqmar-mosque-in-cairo-reopens/", note: "the Historic Cairo area, registered on the World Heritage List"}
+  construction:
+    - {from: "1125", until: "1125", source: "https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque", note: "519 AH, for the caliph al-Amir, under his vizier al-Ma'mun al-Bata'ihi"}
+    - {from: "1397", until: "1397", source: "https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque", note: "799 AH, renewed with a minaret under Barquq; the English article writes 1393 or 1397"}
+    - {from: "1993", until: "1993", source: "https://en.wikipedia.org/wiki/Aqmar_Mosque", note: "the Dawoodi Bohras' heavy renovation, which rebuilt the lost southern half of the front"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque", note: "free, 09:00-16:00"}
+  closure: {from: "2022-10", until: "2023-08-13", source: "https://egyptian-gazette.com/entertainment/arts/fatimid-al-aqmar-mosque-in-cairo-reopens/", note: "restored from October 2022 and reopened on the Sunday before 14 August 2023"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Aqmar_Mosque"
+  stood: {from: "1125", source: "https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque"}
+  picture: "Al-Aqmar Mosque - entrance and minaret Cairo Egypt.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://egyptian-gazette.com/entertainment/arts/fatimid-al-aqmar-mosque-in-cairo-reopens/"
+  - "https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque"
+  - "https://en.wikipedia.org/wiki/Aqmar_Mosque"
+  - "https://ar.wikipedia.org/wiki/مسجد_الأقمر"
+notes: |
+  The small Fatimid mosque on al-Muizz Street: the first in Cairo with carving over its whole front, and the
+  first building there whose front follows the street while the hall behind it keeps to Mecca. The minaret's
+  upper part fell in 1412, and its top of today is probably Ottoman. Sulayman Agha al-Silahdar repaired the
+  mosque in 1821. The vizier led the works for the caliph, and is no maker; no page names an architect. The
+  Arabic article is https://ar.wikipedia.org/wiki/مسجد_الأقمر.

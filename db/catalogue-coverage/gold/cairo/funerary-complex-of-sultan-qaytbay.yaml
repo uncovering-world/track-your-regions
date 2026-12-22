@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: funerary-complex-of-sultan-qaytbay
+ids: {wikidata: Q12242839}
+statements:
+  name: Funerary complex of Sultan Qaytbay
+  alias: [Mosque of Qaytbay, Qaytbay Mosque, مجموعة السلطان الأشرف قايتباي, مسجد قايتباي]
+  shape: point
+  location: {lat: 30.04402, lon: 31.27499}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: city-of-the-dead, source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay", note: "in the Northern Cemetery"}
+  construction: {from: "1470-04", until: "1474-11", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_قايتباي", note: "founded in Shawwal 874 AH, built from 877/1472, opened whole in Rajab 879"}
+  use:
+    - {value: madrasa, from: "1474", until: "", source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay", note: "the mosque of today was built as one"}
+    - {value: arts centre, from: "2016", source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "in the sultan's reception hall, the maq'ad, restored by ARCHiNOS"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/the-complex-of-sultan-qayitbay-in-the-mamluk-cemetery", note: "09:00-16:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay"
+  stood: {from: "1474-11", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_قايتباي"}
+  picture: "Qaytbay complex.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay"
+  - "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_قايتباي"
+  - "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"
+  - "https://egymonuments.gov.eg/en/monuments/the-complex-of-sultan-qayitbay-in-the-mamluk-cemetery"
+unmodelled:
+  - fact: "Much of Qaytbay's walled quarter is gone, and of its great apartment house only a half-buried ruin is left"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
+notes: |
+  The masterpiece of late Mamluk building, on the one-pound note: a madrasa now a mosque, with the sultan's tomb
+  under a dome of carved stone, a fountain-school, a trough for beasts and the hall of his residence. Its
+  15th-century ground was a royal suburb on the road to Mecca. Panels of the pulpit were stolen in 2013. The
+  Comité restored it in 1893-1897, and parts of it have since been restored with the European Union's money.
+  The English infobox names the World Heritage property 89 and its component 89-005, the Qaytbay Necropolis,
+  which is the ground round it. The file states the cemetery it is in, and the cemetery states the property. No
+  page names the engineer, whom the ministry praises.

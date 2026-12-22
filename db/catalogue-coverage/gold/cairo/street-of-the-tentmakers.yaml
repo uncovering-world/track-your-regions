@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: street-of-the-tentmakers
+ids: {wikidata: [Q48742854, Q126924710]}
+statements:
+  name: Street of the Tentmakers
+  alias: [Khayamiya Street, Al-Khayamiya, Tent Market, Qasaba of Radwan Bey, قصبة رضوان, الخيامية]
+  shape: line
+  location: {lat: 30.04203, lon: 31.25755}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Al-Darb_al-Ahmar", note: "the page lists the Qasaba among the monuments of al-Darb al-Ahmar, a district it puts in the World Heritage property"}
+  construction: {from: "1650~", until: "1650~", source: "https://en.wikipedia.org/wiki/Qasaba_of_Radwan_Bey", note: "around 1650; 1060 AH/1650 in the Arabic article"}
+  use: {value: market, from: "1650~", source: "https://en.wikipedia.org/wiki/Qasaba_of_Radwan_Bey", note: "built for the shoemakers; the tentmakers are documented from the 17th century"}
+  access: {value: open, source: "https://www.thenationalnews.com/news/mena/2026/05/01/the-derelict-buildings-becoming-a-blot-on-the-landscape-of-cairos-majestic-medieval-quarter/", note: "a covered shopping street; its traders were at work in May 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qasaba_of_Radwan_Bey"
+  stood: {from: "1650~", source: "https://en.wikipedia.org/wiki/Qasaba_of_Radwan_Bey"}
+  picture: "Cairo, mercato delle tende, 02.JPG"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Al-Darb_al-Ahmar"
+  - "https://en.wikipedia.org/wiki/Qasaba_of_Radwan_Bey"
+  - "https://www.thenationalnews.com/news/mena/2026/05/01/the-derelict-buildings-becoming-a-blot-on-the-landscape-of-cairos-majestic-medieval-quarter/"
+  - "https://www.egyptindependent.com/?p=2814446"
+  - "https://ar.wikipedia.org/wiki/قصبة_رضوان"
+notes: |
+  The covered market street straight south of Bab Zuweila, just outside the walled city: the only historic
+  covered market street left in Cairo, where the makers of khayamiya, sewn and printed tent cloth, have their
+  shops. It was built by Radwan Bey, who ran Egypt's politics from 1631 to 1656: a patron. Deeds of 1629-1647
+  record his works round it, a caravanserai, a school with a fountain, two small mosques and his palace. About 50
+  m are roofed of a complex 150 m long. It was restored in 2002-2004, and the prime minister looked over it on 29
+  November 2025 for new works (https://www.egyptindependent.com/?p=2814446).
+  Two items are written: Q48742854 is the Qasaba, with the articles and the point; Q126924710, the survey's, is
+  the street "Al Khaiamyh Street" with neither. The Arabic article is https://ar.wikipedia.org/wiki/قصبة_رضوان.
+  Wikivoyage's point, 30.04246, 31.25649, is about 110 m away to the west.

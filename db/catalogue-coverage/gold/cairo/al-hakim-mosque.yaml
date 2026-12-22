@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-hakim-mosque
+ids: {wikidata: Q775838}
+statements:
+  name: Al-Hakim Mosque
+  alias: [Mosque of al-Hakim bi-Amr Allah, Al-Anwar Mosque, مسجد الحاكم بأمر الله]
+  shape: area
+  location: {lat: 30.05444, lon: 31.26389}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/monuments/mosque-of-al-hakim-bi-amr-allah", note: "on al-Muizz Street, in the Fatimid nucleus"}
+  construction:
+    - {from: "0990", until: "1013", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "begun by al-Aziz, resumed by his son al-Hakim in 1002-1003, inaugurated in Ramadan 1013; the Arabic article starts it in 379 AH/989, and the ministry in 380 AH/990"}
+    - {until: "125X", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "the outer enclosure, begun by al-Zahir (1021-1036) and finished under Aybak (1250-1257)"}
+    - {from: "1303", until: "", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "Baybars II's repair after the earthquake of 1303, with the present tops of the minarets; the page gives no end"}
+    - {from: "1978~", until: "1980-11-24", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "rebuilt out of ruin by the Dawoodi Bohras in 27 months"}
+  use:
+    - {value: prison, until: "", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "for captured Crusaders"}
+    - {value: stable, until: "", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "under Saladin"}
+    - {value: fortress, from: "1798~", until: "1801~", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "Napoleon's; the years are the French occupation's, a judgement"}
+    - {value: museum, from: "1890", until: "", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "the first museum of Islamic art, which later moved to its own building"}
+    - {value: school, from: "19XX", until: "", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "a boys' school in Nasser's time"}
+    - {value: warehouse, until: "", source: "https://ar.wikipedia.org/wiki/مسجد_الحاكم_بأمر_الله", note: "the arcades, of the traders round it"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/mosque-of-al-hakim-bi-amr-allah", note: "free"}
+  visible: something
+  closure: {from: "2017", until: "2023-02-27", source: "https://www.thenationalnews.com/mena/2023/02/28/shiite-mosque-in-cairo-dating-back-1000-years-reopens-after-renovations", note: "shut for a restoration that ended in February 2023"}
+  not_in_worship: {until: "1980-11-24", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "reopened for worship in 1980; before that prayed in only now and then for centuries, and no page says when prayer ended"}
+  ruined: {until: "1980-11-24", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque", note: "fell into ruin over many centuries, until it was rebuilt; no page says since when"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque"
+  stood: {from: "1013", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque"}
+  picture: "Al-Hakim Mosque - Mohamed Abdelzaher.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://egymonuments.gov.eg/en/monuments/mosque-of-al-hakim-bi-amr-allah"
+  - "https://en.wikipedia.org/wiki/Al-Hakim_Mosque"
+  - "https://www.thenationalnews.com/mena/2023/02/28/shiite-mosque-in-cairo-dating-back-1000-years-reopens-after-renovations"
+  - "https://ar.wikipedia.org/wiki/مسجد_الحاكم_بأمر_الله"
+notes: |
+  The great Fatimid mosque inside the northern wall by Bab al-Futuh, 120.5 by 113 m, over a hectare, so an area.
+  Badr al-Jamali took it into the city wall in 1087. Its first minarets of 1003 were wrapped in the square
+  bastions of 1010, before the inauguration. Umar Makram restored it, and his small mihrab is dated 1808.
+  What a traveller sees is mostly the white marble rebuilding of 1980. The later works, 2017 to 27 February 2023,
+  were a repair and no phase. No page of 2025 or 2026 read tells of a new closing. The Arabic article is
+  https://ar.wikipedia.org/wiki/مسجد_الحاكم_بأمر_الله. The overseer of al-Hakim's works, Abd al-Ghani ibn Sa'id,
+  was a scholar set over them, not a maker.
+  The closure of 2017 to 2023 is The National's and the article's dates for the works; neither says in so many
+  words that no visitor was let in all that time.

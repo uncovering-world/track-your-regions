@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: darb-al-ahmar-walk-from-bab-zuweila-to-the-citadel
+statements:
+  name: Darb al-Ahmar walk from Bab Zuweila to the Citadel
+  alias: [Al-Darb al-Ahmar tourist route]
+  shape: line
+  placed_in: Egypt > Cairo Governorate
+  length_km: {value: 2, source: "https://the.akdn/en/resources-media/whats-new/spotlights/a-trip-down-monument-lane-visiting-historic-cairo-on-a-new-touristic-route", note: "the route opened by the Aga Khan Trust for Culture in February 2023 through the same quarter"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "city streets, free to walk; the monuments on the way are free or by ticket"}
+  visible: something
+  picture: "Darb al-Ahmar.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://the.akdn/en/resources-media/whats-new/spotlights/a-trip-down-monument-lane-visiting-historic-cairo-on-a-new-touristic-route"
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+  - "https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_zum_Bāb-el-Wazīr-Friedhof"
+  - "https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_Sultan_Ḥasan"
+  - "https://en.wikipedia.org/wiki/Al-Darb_al-Ahmar"
+unmodelled:
+  - fact: "Since January 2023 one ticket lets into five monuments of the Darb al-Ahmar walk, sold at the Khayrbak complex"
+    missing: "a ticket shared by several places: access is one place's"
+notes: |
+  The walk from the southern gate of the old city through the quarter of al-Darb al-Ahmar, along Darb al-Ahmar
+  Street, al-Tabbana Street and Bab al-Wazir Street to the Citadel. Its stops state their membership from their
+  side: Bab Zuweila 1, the Aqsunqur (Blue) Mosque 2, the Citadel 3, the three that both the survey's line or
+  Wikivoyage's walk names and a file stands for. A judgement.
+  Other stops on the way have no survey line: the mosques of Qijmas al-Ishaqi, al-Maridani and Aslam al-Silahdar,
+  the madrasa of Umm Sultan Sha'ban, the Khayrbak complex and the tomb of Tarabay
+  (https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_zum_Bāb-el-Wazīr-Friedhof). A second line of the same
+  walk turns west to the mosques of Sultan Hasan and al-Rifa'i under the Citadel
+  (https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_Sultan_Ḥasan).
+  The line is not drawn, and so no point is stated. https://en.wikipedia.org/wiki/Al-Darb_al-Ahmar is the
+  quarter's article. No Wikidata item. A route states no `stood`.

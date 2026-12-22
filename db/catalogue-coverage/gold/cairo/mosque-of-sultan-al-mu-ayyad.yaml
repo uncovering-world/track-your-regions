@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosque-of-sultan-al-mu-ayyad
+ids: {wikidata: Q838360}
+statements:
+  name: Mosque of Sultan al-Mu'ayyad
+  alias: [Al-Muayyad Mosque, Mosque of al-Mu'ayyad Shaykh, مسجد السلطان المؤيد شيخ]
+  shape: point
+  location: {lat: 30.0431, lon: 31.2575}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/monuments/al-muayyad-sheikh-mosque", note: "on al-Muizz Street, by Bab Zuweila"}
+  construction:
+    - {from: "1415-05", until: "1422", source: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad", note: "opened with a feast in November 1419 and finished in 1422; the ministry writes 818-824 AH/1415-1421"}
+    - {from: "1427", until: "1427", source: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad", note: "the minaret at the western door, which fell and was rebuilt at once; it is gone today"}
+    - {from: "1870", until: "1874", source: "https://ar.wikipedia.org/wiki/مسجد_السلطان_المؤيد_شيخ", note: "the fronts, of which little else than the prayer hall and the tombs was left"}
+    - {from: "2000-05", until: "2006-07", source: "https://ar.wikipedia.org/wiki/مسجد_السلطان_المؤيد_شيخ", note: "the lost arcades round the court rebuilt; the English article starts the works in 2001"}
+  maker: {value: Muhammad ibn al-Qazzaz, role: builder, source: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad", note: "of the two minarets on Bab Zuweila, which he signed"}
+  use: {value: madrasa, from: "1419", until: "", source: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/al-muayyad-sheikh-mosque"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad"
+  stood: {from: "1419-11", source: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad", note: "opened then; the works ended in 1422"}
+  picture: "مسجد المؤيد شيخ.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  historic-colleges: {}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://egymonuments.gov.eg/en/monuments/al-muayyad-sheikh-mosque"
+  - "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad"
+  - "https://ar.wikipedia.org/wiki/مسجد_السلطان_المؤيد_شيخ"
+unmodelled:
+  - fact: "The bronze door and a chandelier of al-Mu'ayyad's mosque were taken from the mosque of Sultan Hasan"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  Al-Mu'ayyad Shaykh was held in the prison of Khizanat Shama'il by Bab Zuweila, and once sultan he put his mosque in
+  its place. Its minarets stand on the gate's towers, so the gate's file states them too, as its second phase. The
+  sultan and his family lie here. By the Arabic article the first Friday prayer was said in 1417, two years before the
+  feast.

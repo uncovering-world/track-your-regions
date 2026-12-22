@@ -1671,3 +1671,179 @@
   subject: cairo/red-pyramid
   class: bounded-date
   missing: "a construction known only to fall within a reign: construction holds a start and an end, not bounds on them"
+- fact: "Cairo was founded in 969 by Jawhar al-Siqilli as the palace city of the Fatimid caliph al-Mu'izz"
+  subject: cairo/historic-cairo
+  class: founding
+  missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "In May 2026 derelict and half-fallen houses stood among the restored monuments of Historic Cairo, with families still living in some of them"
+  subject: cairo/historic-cairo
+  class: part-state
+  missing: "the state of a part of a place: closure, ruined and stood speak of the whole"
+- fact: "The first Khan el-Khalili was built in Barquq's first reign, 1382-1389, and no page gives its year of completion"
+  subject: cairo/khan-el-khalili
+  class: bounded-date
+  missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+- fact: "Khan el-Khalili was attacked on 7 April 2005 and on 22 February 2009"
+  subject: cairo/khan-el-khalili
+  class: field-scope
+  missing: "an event at a place on one day that neither built nor closed it: a place holds its works, its uses and its closures"
+- fact: "The first Bab Zuweila was built of mudbrick in 969 about 100 m north of today's gate"
+  subject: cairo/bab-zuweila
+  class: founding
+  missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
+- fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab Zuweila, Bab al-Futuh and Bab al-Nasr"
+  subject: cairo/bab-zuweila
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "A pharaonic lintel is set into Bab Zuweila"
+  subject: cairo/bab-zuweila
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The first Bab al-Futuh stood in Jawhar's brick wall of the 10th century, and Badr al-Jamali set the gate where it is now"
+  subject: cairo/bab-al-futuh
+  class: founding
+  missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
+- fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab al-Futuh with Cairo's two other surviving gates"
+  subject: cairo/bab-al-futuh
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The first Bab al-Nasr was built by Jawhar in 969 south of today's gate"
+  subject: cairo/bab-al-nasr
+  class: founding
+  missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
+- fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab al-Nasr with Cairo's two other surviving gates"
+  subject: cairo/bab-al-nasr
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The city took most of El Fishawy's rooms in 1986; the café had been four times as large"
+  subject: cairo/el-fishawy-cafe
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Since January 2023 one ticket lets into five monuments of the Darb al-Ahmar walk, sold at the Khayrbak complex"
+  subject: cairo/darb-al-ahmar-walk-from-bab-zuweila-to-the-citadel
+  class: no-kind
+  missing: "a ticket shared by several places: access is one place's"
+- fact: "Al-Azhar became a place of teaching in 975, and its first 35 scholars were paid from 988 or 989"
+  subject: cairo/al-azhar-mosque
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The minaret of Qaytbay at al-Azhar was built in 1483 or in 1495"
+  subject: cairo/al-azhar-mosque
+  class: uncertain
+  missing: "a date held as one of two years, which one EDTF value of the phase cannot say with its reason"
+- fact: "The columns of al-Azhar's prayer hall came from pharaonic, Roman and Coptic buildings"
+  subject: cairo/al-azhar-mosque
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The Friday sermon was not given at al-Azhar from Saladin's time after 1171 to January 1266"
+  subject: cairo/al-azhar-mosque
+  class: field-scope
+  missing: "a pause of one rite in a mosque still prayed in: not_in_worship is the end of all worship"
+- fact: "The head of Husayn ibn Ali is held by tradition to be buried here, and Karbala, Damascus and other cities claim it too"
+  subject: cairo/al-hussein-mosque
+  class: uncertain
+  missing: "a relic or a burial held as a tradition, apart from one known for certain"
+- fact: "The foot of the Green Gate of 1154 and its minaret of 1237 survive in the mosque of 1874"
+  subject: cairo/al-hussein-mosque
+  class: part-state
+  missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
+- fact: "The granite columns of Qalawun's mausoleum came from al-Salih Ayyub's citadel on Roda Island"
+  subject: cairo/qalawun-complex
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "Qalawun's hospital was pulled down in 1910 but for some parts, and an eye hospital was built on its ground in 1915"
+  subject: cairo/qalawun-complex
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The northern wing of Katkhuda's sabil-kuttab holds private flats"
+  subject: cairo/sabil-kuttab-of-abd-al-rahman-katkhuda
+  class: part-state
+  missing: "the use of a part of a place: a use speaks of the whole"
+- fact: "The brick dome of al-Ghuri's mausoleum was given up for a flat wooden roof in 1860"
+  subject: cairo/sultan-al-ghuri-complex
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The bronze door and a chandelier of al-Mu'ayyad's mosque were taken from the mosque of Sultan Hasan"
+  subject: cairo/mosque-of-sultan-al-mu-ayyad
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The capitals of the Aqsunqur Mosque's columns are believed to come from Crusader buildings in the Levant"
+  subject: cairo/aqsunqur-mosque
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The architect of Sultan Hasan's mosque is not known, and Max Herz guessed at a Byzantine trained in a Seljuk land"
+  subject: cairo/mosque-madrasa-of-sultan-hassan
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The architect of Ibn Tulun's mosque is al-Nasrani for al-Balawi, whom some take for Sa'id ibn Katib al-Farghani, and others name Ahmad ibn Muhammad al-Hasib"
+  subject: cairo/mosque-of-ibn-tulun
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The tiled tops of the minarets of al-Nasir Muhammad's mosque are supposed to be the work of a master from Tabriz"
+  subject: cairo/al-nasir-muhammad-mosque
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The columns of al-Nasir Muhammad's mosque come from ancient Egyptian temples and other old buildings"
+  subject: cairo/al-nasir-muhammad-mosque
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The Damascus Room of the Gayer-Anderson Museum was made in Damascus in 1691 and set up here in 1937"
+  subject: cairo/gayer-anderson-museum
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The two houses of the Gayer-Anderson Museum were joined by a bridge at the third floor at a time that no page knows"
+  subject: cairo/gayer-anderson-museum
+  class: bounded-date
+  missing: "a construction of unknown date: construction holds a start and an end, and neither is known"
+- fact: "Most of the Mamluk palaces of the Citadel, with al-Nasir Muhammad's Great Iwan, were pulled down by Muhammad Ali in 1825"
+  subject: cairo/cairo-citadel
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Yusuf Bushnak is named as the architect of Muhammad Ali's mosque, and the English article says that the architect is unknown, probably a Greek or an Armenian"
+  subject: cairo/mosque-of-muhammad-ali
+  class: uncertain
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "Al-Gawhara Palace had been closed for many years by 2017, and no page gives the year it closed"
+  subject: cairo/al-gawhara-palace
+  class: bounded-date
+  missing: "a closure known only to have begun before a year: closure holds a start and an end, not bounds on them"
+- fact: "Al-Gawhara Palace was built by Greek, Turkish, Bulgarian and Albanian craftsmen, none of them named"
+  subject: cairo/al-gawhara-palace
+  class: many-hands
+  missing: "makers known only as a group: maker holds a name"
+- fact: "The Egyptian National Military Museum was founded in 1937 in the old Ministry of War, and stood in Garden City from 1938 to 1949"
+  subject: cairo/egyptian-national-military-museum
+  class: founding
+  missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+- fact: "The National Police Museum is in the Citadel's former prison, and no page dates that building"
+  subject: cairo/national-police-museum
+  class: first-date
+  missing: "a building that stands and that no page dates"
+- fact: "The museum stands on the Tower of the Lions of Sultan Baybars, found in the works for it"
+  subject: cairo/national-police-museum
+  class: part-state
+  missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
+- fact: "Since 2020 parts of the City of the Dead have been cleared for highways, and by December 2025 the tombs around Sayyida Nafisa and the north of the Lesser Cemetery were almost gone"
+  subject: cairo/city-of-the-dead
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Much of Qaytbay's walled quarter is gone, and of its great apartment house only a half-buried ruin is left"
+  subject: cairo/funerary-complex-of-sultan-qaytbay
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "A stretch of 1.5 km of Saladin's city wall, with its towers and two gates, was dug out along the park's western edge"
+  subject: cairo/al-azhar-park
+  class: belongs-elsewhere
+  missing: "a neighbour's fact found by the works at this place: the wall is a subject of its own, which no survey line names"
+- fact: "Maimonides is believed to have been buried for a time in the synagogue before he was taken to Tiberias, and some believe that he never left"
+  subject: cairo/maimonides-synagogue
+  class: uncertain
+  missing: "a burial held as a tradition, apart from one known for certain"
+- fact: "The marble columns and capitals of the Mosque of Amr were brought from older buildings"
+  subject: cairo/mosque-of-amr-ibn-al-as
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "Nothing of the mosque of 642 is left, and the oldest parts of the Mosque of Amr are carved beams of 827 in its southern wall"
+  subject: cairo/mosque-of-amr-ibn-al-as
+  class: part-state
+  missing: "a part of the place older than the building that stands: stood and construction speak of the whole"

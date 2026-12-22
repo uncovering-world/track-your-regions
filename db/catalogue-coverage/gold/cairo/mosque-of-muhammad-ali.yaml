@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosque-of-muhammad-ali
+ids: {wikidata: Q652046}
+statements:
+  name: Mosque of Muhammad Ali
+  alias: [Alabaster Mosque, Mohamed Ali Mosque, Muhammad Ali Mosque, مسجد محمد علي, مسجد المرمر]
+  shape: point
+  location: {lat: 30.02861, lon: 31.25972}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: cairo-citadel, role: feature, source: "https://egymonuments.gov.eg/en/monuments/muhammad-ali-mosque", note: "inside the Citadel, on its ticket"}
+  construction:
+    - {from: "1830", until: "1857", source: "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque", note: "founded in 1830, built in earnest from 1832; whole in 1848 but for its facing, which was finished under Sa'id. The ministry writes 1265 AH/1848"}
+    - {from: "1935-02-11", until: "1939", source: "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque", note: "the great dome, the half domes and the small ones taken down and rebuilt; reopened on 24 February 1939"}
+  maker: {value: Yusuf Bushnak, role: architect, source: "https://ar.wikipedia.org/wiki/مسجد_محمد_علي", note: "from Istanbul; the English article on the Citadel names him too, and the one on the mosque says that the architect is unknown"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/muhammad-ali-mosque", note: "on the Citadel's ticket, 08:00-16:00"}
+  closure: {from: "1935~", until: "1939-02-24", source: "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque", note: "while the domes were rebuilt; King Farouk reopened it for prayer"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque"
+  stood: {from: "1848", source: "https://ar.wikipedia.org/wiki/مسجد_محمد_علي", note: "walls, domes and minarets stood when Muhammad Ali was buried in it"}
+  picture: "جامع محمد علي.JPG"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://egymonuments.gov.eg/en/monuments/muhammad-ali-mosque"
+  - "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque"
+  - "https://ar.wikipedia.org/wiki/مسجد_محمد_علي"
+unmodelled:
+  - fact: "Yusuf Bushnak is named as the architect of Muhammad Ali's mosque, and the English article says that the architect is unknown, probably a Greek or an Armenian"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  The Ottoman mosque with two pencil minarets on Cairo's skyline, faced with alabaster, over the Mamluk palaces
+  that Muhammad Ali cleared. He lies in it; the pages disagree whether from 1848 or, moved from Hosh al-Basha,
+  from 1857. Pascal Coste drew a first plan, neo-Mamluk, which was not built, so he is not written as a maker,
+  though the English infobox names him "initial". The clock came from Louis Philippe in 1845 or 1846.
+  The minarets are 84 m high by the ministry, 80 by the English article. No page of 2025 or 2026 read tells of a
+  closing.

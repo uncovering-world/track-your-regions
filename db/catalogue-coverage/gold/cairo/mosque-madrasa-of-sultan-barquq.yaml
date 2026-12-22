@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosque-madrasa-of-sultan-barquq
+ids: {wikidata: Q12241714}
+statements:
+  name: Mosque-Madrasa of Sultan Barquq
+  alias: [Funerary complex of Sultan Barquq, Madrasa and Khanqah of Sultan al-Zahir Barquq, مجموعة السلطان الظاهر برقوق]
+  shape: point
+  location: {lat: 30.05017, lon: 31.26125}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street", note: "on al-Muizz Street, listed with Historic Cairo"}
+  construction:
+    - {from: "1384-12", until: "1386-04", source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq", note: "Rajab 786 to Rabi' I 788 AH"}
+    - {from: "1893", until: "1893", source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq", note: "the wooden dome rebuilt in brick by the Comité"}
+  maker: {value: Ahmad al-Tuluni, role: builder, source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq", note: "the architect or master builder, mu'allim"}
+  use: {value: madrasa, from: "1386", until: "", source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq", note: "with a lodge of Sufis"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/madrasa-and-khanaqah-of-sultan-al-zahir-barquq", note: "on the al-Muizz Street ticket, EGP 220 for foreigners, 09:00-16:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq"
+  stood: {from: "1386-04", source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq"}
+  picture: "Barqouqy mosque - Moez street.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  historic-colleges: {}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://egymonuments.gov.eg/en/archaeological-sites/al-muizz-street"
+  - "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq"
+  - "https://egymonuments.gov.eg/en/monuments/madrasa-and-khanaqah-of-sultan-al-zahir-barquq"
+  - "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الظاهر_برقوق"
+notes: |
+  The first great building of the Circassian Mamluks, next to al-Nasir Muhammad's madrasa on Bayn al-Qasrayn, on the
+  site of a caravanserai, Khan al-Zakat. Still a mosque. Jarkas al-Khalili, the builder of the first Khan el-Khalili,
+  supervised it, and is no maker. Sultan Barquq lies in the Northern Cemetery; here, under the mausoleum dome, lie his
+  father and, by the ministry, a number of his wives and sons. The Arabic article is
+  https://ar.wikipedia.org/wiki/مجموعة_السلطان_الظاهر_برقوق.
+  The English article's point is 30.05028, 31.26139, about 18 m from Wikidata's.

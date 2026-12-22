@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sultan-al-ghuri-complex
+ids: {wikidata: Q6743467}
+statements:
+  name: Sultan al-Ghuri complex
+  alias: [Al-Ghuriya, Sultan Qansuh al-Ghuri Complex, Mosque-Madrasa of al-Ghuri, مجموعة السلطان الأشرف الغوري]
+  shape: point
+  location: {lat: 30.046, lon: 31.2599}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the infobox names the World Heritage property 89"}
+  construction:
+    - {from: "1503", until: "1504", source: "https://egymonuments.gov.eg/en/monuments/sultan-al-ghuri-complex", note: "909-910 AH; the English article runs from 1502 to 1505, with the mosque opened in 1503 and the fountain-school finished in 1504"}
+    - {from: "1505", until: "1505", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_الغوري", note: "the top of the minaret, 911 AH"}
+    - {from: "1512", until: "1513", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the dome of the mausoleum, rebuilt twice"}
+  use:
+    - {value: madrasa, from: "1503", until: "", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the western building"}
+    - {value: arts centre, source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_الغوري", note: "the Creativity Centre in the Ghuri Dome, in the eastern building, with troupes of religious song; no page says since when"}
+    - {value: Sufi lodge, from: "1504~", until: "", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the khanqah, in the eastern building"}
+    - {value: public fountain, from: "1504", until: "", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "with a Quran school over it"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/sultan-al-ghuri-complex", note: "EGP 150 for foreigners, 09:00-17:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex"
+  stood: {from: "1503", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the mosque opened then"}
+  picture: "مسجد ومدرسة قنصوه الغوري.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex"
+  - "https://egymonuments.gov.eg/en/monuments/sultan-al-ghuri-complex"
+  - "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_الغوري"
+unmodelled:
+  - fact: "The brick dome of al-Ghuri's mausoleum was given up for a flat wooden roof in 1860"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
+notes: |
+  Two buildings face each other over al-Muizz Street under a wooden roof: the mosque-madrasa on the west, still a
+  mosque, and on the east the mausoleum with a Sufi lodge and a fountain-school. Al-Ghuri fell in Syria and does not
+  lie here; Tuman Bay, the last Mamluk sultan, did, and by the ministry his remains were moved later. The eastern
+  building is entered by a side door on al-Azhar Street, and not by its portal on al-Muizz Street. The emir Inal
+  supervised the works, and the architect is not known. It was restored in 1902-1907 and after the earthquake of 1992:
+  until 2000 by the English article, November 2005 by the Arabic.
+  The survey's aliases Wikala of al-Ghuri and Wekalet el Ghouri Arts Center name another building, the caravanserai to
+  the east, which has a file of its own: wikala-al-ghuri. The third, Al-Ghouri Mausoleum, is a part of this one, and
+  is not copied.

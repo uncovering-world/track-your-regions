@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aqsunqur-mosque
+ids: {wikidata: Q622784}
+statements:
+  name: Aqsunqur Mosque
+  alias: [Blue Mosque, Mosque of Ibrahim Agha, الجامع الأزرق, مسجد إبراهيم أغا مستحفظان]
+  shape: point
+  location: {lat: 30.03611, lon: 31.26028}
+  placed_in: Egypt > Cairo Governorate
+  part_of: {value: darb-al-ahmar-walk-from-bab-zuweila-to-the-citadel, role: member, ordinal: 2, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "the walk down Darb al-Ahmar stops at the Blue Mosque before the Citadel"}
+  within: {value: historic-cairo, source: "https://the.akdn/en/resources-media/whats-new/spotlights/a-trip-down-monument-lane-visiting-historic-cairo-on-a-new-touristic-route", note: "a mosque of al-Darb al-Ahmar, a part of Historic Cairo"}
+  construction:
+    - {from: "1346", until: "1347", source: "https://ar.wikipedia.org/wiki/مسجد_إبراهيم_أغا_مستحفظان", note: "747-748 AH; by the English article round the tomb of Sultan Kujuk, of 1341"}
+    - {from: "1412", until: "1412", source: "https://en.wikipedia.org/wiki/Aqsunqur_Mosque", note: "the fountain of the court, by the emir Tughan"}
+    - {from: "1652", until: "1654", source: "https://en.wikipedia.org/wiki/Aqsunqur_Mosque", note: "Ibrahim Agha's rebuilding of the roof and the arcades, and the blue tiles"}
+  access: {value: open, source: "https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_zum_Bāb-el-Wazīr-Friedhof", note: "on a joint ticket with four monuments nearby, EGP 120 for foreigners in March 2023, 09:00-16:00"}
+  closure: {from: "2009~", until: "2015-05", source: "https://en.wikipedia.org/wiki/Aqsunqur_Mosque", note: "opened again after a renovation of six years"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Aqsunqur_Mosque"
+  stood: {from: "1347", source: "https://en.wikipedia.org/wiki/Aqsunqur_Mosque"}
+  picture: "Aqsunqur DSCF8246.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+  - "https://the.akdn/en/resources-media/whats-new/spotlights/a-trip-down-monument-lane-visiting-historic-cairo-on-a-new-touristic-route"
+  - "https://ar.wikipedia.org/wiki/مسجد_إبراهيم_أغا_مستحفظان"
+  - "https://en.wikipedia.org/wiki/Aqsunqur_Mosque"
+  - "https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_zum_Bāb-el-Wazīr-Friedhof"
+unmodelled:
+  - fact: "The capitals of the Aqsunqur Mosque's columns are believed to come from Crusader buildings in the Levant"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The Blue Mosque of Cairo, for the Iznik tiles that Ibrahim Agha put on its wall of prayer, on Bab al-Wazir
+  Street between Bab Zuweila and the Citadel. The emir Aqsunqur ordered it, supervised it and by al-Maqrizi
+  worked on it with his hands: he is written as the patron, not as a maker. The Aga Khan Trust for Culture and
+  the World Monuments Fund restored it.

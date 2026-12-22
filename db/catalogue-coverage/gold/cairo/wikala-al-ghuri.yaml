@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q3570251}
+statements:
+  name: Wikala of al-Ghuri
+  alias: [Wikalat al-Ghuri, Wekalet El Ghouri, Wekalet el Ghouri Arts Center, وكالة الغوري]
+  shape: point
+  location: {lat: 30.04567, lon: 31.26086}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri", note: "a caravanserai in medieval Cairo, just east of the al-Ghuri complex"}
+  construction: {from: "1504", until: "1505", source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"}
+  use:
+    - {value: performance venue, source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri", note: "cultural shows with Sufi whirling; no page says since when"}
+    - {value: artists' studios, source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"}
+    - {value: caravanserai, from: "1505", until: "", source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri", note: "with flats for rent on the three upper floors"}
+  access: {value: open, source: "https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt", note: "EGP 100 for foreigners in November 2024"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"
+  address: {value: "2 Muhammad Abduh Street, Cairo", source: "https://ar.wikipedia.org/wiki/وكالة_الغوري"}
+  stood: {from: "1505", source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"}
+  picture: "Cairo, wikala di al-ghouri 02.jpg"
+kinds:
+  architecture: {}
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"
+  - "https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt"
+  - "https://ar.wikipedia.org/wiki/وكالة_الغوري"
+  - "https://en.wikipedia.org/wiki/Islamic_Cairo"
+notes: |
+  Sultan al-Ghuri's caravanserai south of al-Azhar Street, five storeys round a court, the best kept of its kind
+  in Cairo. Its rent paid for the sultan's mosque and tomb to the west. It was built with them, but it is another
+  building with its own door and ticket, so it is no part of the complex: a judgement.
+  It is not on the survey; it is written as the venue of the survey's Tanoura whirling dervish show, which the
+  al-Tannoura troupe gives in its court (https://en.wikipedia.org/wiki/Islamic_Cairo). Q23975642, also "Wikalat
+  al-Ghuri", is another one, of 1511, in Khan el-Khalili. It was restored in 2004.
