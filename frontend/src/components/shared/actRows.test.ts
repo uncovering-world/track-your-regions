@@ -199,6 +199,17 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(actRecord(act('merged', { foldedId: 1, foldedName: 'A', survivorId: 2, survivorName: 'B' }))).toBeNull();
   });
 
+  it('names the part whose dates on the World Heritage List a curator corrected (#2662)', () => {
+    const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
+    const edited = act('edited', { partListing: {
+      whole: 'Moravian Church Settlements', part: 'Gracehill',
+      old: { joined: year(2015), withSite: true }, new: { joined: year(2024), withSite: false },
+    } });
+    expect(actRows(edited)).toEqual([{
+      fact: 'Gracehill on the World Heritage List', before: 'Joined with the site, in 2015', after: 'Joined in 2024, after the site',
+    }]);
+  });
+
   it("keeps what the part writers record, with their ids, on a row or under it", () => {
     // partRecordController's details for a place made a whole by its first part.
     const added = act('part_added', { wholeId: 21160, partId: 21161, recordId: 9001, partName: 'Giralda', wholeName: 'Cathedral of Seville', becameWhole: true, note: null });

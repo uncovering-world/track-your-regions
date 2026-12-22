@@ -175,7 +175,7 @@ describe("a place's parts and wholes (#2618)", () => {
     place: {
       id, name, subtitle: null, kind_name: null, waiting: false, image_url: null, image_credit: null, longitude: 0, latitude: 0,
     },
-    in_scope: true, standing: true, list: { reference: '208-001', name: null }, statement: false, curator: null,
+    in_scope: true, standing: true, list: { reference: '208-001', name: null, dates: { joined: null, with_site: true, site_joined: null, ended: false, left: null, by_curator: false } }, statement: false, curator: null,
   });
 
   it('are set in the dialog, above the form, whose Save Changes does not touch them', async () => {

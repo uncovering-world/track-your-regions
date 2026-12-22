@@ -12,7 +12,8 @@
  * (#2527): the line is held by the wrong place, as Thessaloniki's "Rotunda" is
  * by the Arch of Galerius and Rotunda, and the curator picks the place it
  * names; the line and its count move there in one act, with the line's own
- * point where it has one.
+ * point where it has one. Such a row also says when the part joined the List,
+ * and lets the curator correct it (`PartListing`, #2662).
  */
 
 import { useState } from 'react';
@@ -20,6 +21,7 @@ import { Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { alpha, type Theme } from '@mui/material/styles';
 import type { PartCandidate, PartRow as Row } from '../../../api/parts';
 import { DenseThumbnail } from '../../shared/DenseThumbnail';
+import { PartListing } from './PartListing';
 import { PartSearch } from './PartSearch';
 import { claimLines, keptOutLine, placeLine, sourceNames } from './partWords';
 
@@ -38,19 +40,26 @@ function rowGround(theme: Theme, asking: boolean, keptOut: boolean): string | un
   return keptOut ? theme.palette.action.hover : undefined;
 }
 
-export function PartRow({ row, wholeId, wholeName, side, pending, onTakeOut, onPutBack, onReplace }: {
+export function PartRow({ row, wholeId, wholeName, partId, partName, side, regionId, pending, onTakeOut, onPutBack, onReplace, onDated }: {
   row: Row;
   /** The whole the row is in: the place whose list the line is of. */
   wholeId: number;
   /** The whole the row is in, as the take-out names it. */
   wholeName: string;
+  /** The part of the pair: the row's place, or the dialog's own. */
+  partId: number;
+  partName: string;
   /** `parts`: the row is a part of this place; `wholes`: a whole this place is a part of. */
   side: 'parts' | 'wholes';
+  /** The region the curator has open. */
+  regionId: number | null;
   pending: boolean;
   onTakeOut: (note: string) => void;
   onPutBack: () => void;
   /** Move the row's list line to the place chosen, in one act; offered on a part that holds a line. */
   onReplace?: (to: PartCandidate) => void;
+  /** The line's dates on the List were corrected. */
+  onDated: () => void;
 }) {
   const [asking, setAsking] = useState(false);
   const [replacing, setReplacing] = useState(false);
@@ -86,6 +95,12 @@ export function PartRow({ row, wholeId, wholeName, side, pending, onTakeOut, onP
               {line}
             </Typography>
           ))}
+          {row.list && !keptOut && (
+            <PartListing
+              placeId={side === 'parts' ? wholeId : partId} wholeId={wholeId} wholeName={wholeName} partId={partId} partName={partName}
+              line={row.list} canChange={row.in_scope} regionId={regionId} onSaved={onDated}
+            />
+          )}
           {keptOut && (
             <>
               <Typography variant="caption" display="block" color="warning.main">{keptOutLine(row)}</Typography>

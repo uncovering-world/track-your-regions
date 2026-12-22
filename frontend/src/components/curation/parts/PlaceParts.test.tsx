@@ -18,6 +18,7 @@ vi.mock('../../../api/parts', () => ({
   addPart: vi.fn(),
   takeOutPart: vi.fn(),
   replacePartLine: vi.fn(),
+  correctPartListing: vi.fn(),
 }));
 
 import { setGroupCertification, addPart, fetchPlaceParts, findPartCandidates, replacePartLine, takeOutPart } from '../../../api/parts';
@@ -38,10 +39,13 @@ const place = (id: number, name: string, kind: string | null): PartRow['place'] 
 const row = (p: PartRow['place'], extra: Partial<PartRow> = {}): PartRow => ({
   place: p, in_scope: true, standing: true, list: null, statement: false, curator: null, ...extra,
 });
+const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false, property: null, statement: null });
+/** A line that joined the List with its site, inscribed in 1987. */
+const WITH_SITE = { joined: year(1987), with_site: true, site_joined: year(1987), ended: false, left: null, by_curator: false };
 const SEVILLE = 1175;
 /** The region whose list the dialog was opened from. */
 const ANDALUSIA = 5;
-const CATHEDRAL = row(place(13223, 'Seville Cathedral', 'Places of worship'), { list: { reference: '383bis-001', name: null } });
+const CATHEDRAL = row(place(13223, 'Seville Cathedral', 'Places of worship'), { list: { reference: '383bis-001', name: null, dates: WITH_SITE } });
 const SITE: Parts = {
   experienceId: SEVILLE, name: 'Cathedral, Alcázar and Archivo de Indias in Seville', in_kind: true, merged_onto: false,
   parts: [CATHEDRAL], wholes: [], series: false, offered: [],
@@ -131,7 +135,7 @@ describe("the Parts section of a place made of parts", () => {
 
   it('shows a kept-out part greyed with Put it back', async () => {
     const kept = row(place(15409, 'Arch of Galerius and Rotunda', 'Archaeology'), {
-      standing: false, list: { reference: '456-005', name: 'Rotunda' },
+      standing: false, list: { reference: '456-005', name: 'Rotunda', dates: WITH_SITE },
       curator: { admission: 'refused', answered_at: '2026-11-13T10:00:00Z', by_you: true, note: null },
     });
     mockedParts.mockResolvedValue({ ...SITE, experienceId: 146, parts: [kept] });
@@ -186,7 +190,7 @@ describe('an empty whole and a part', () => {
   it("lists a part's wholes, and refuses a whole that is one of its own parts", async () => {
     mockedParts.mockResolvedValue({
       experienceId: 13223, name: 'Seville Cathedral', in_kind: true, merged_onto: true, parts: [], series: false, offered: [],
-      wholes: [row(place(SEVILLE, SITE.name, 'World Heritage Sites'), { list: { reference: '383bis-001', name: null } })],
+      wholes: [row(place(SEVILLE, SITE.name, 'World Heritage Sites'), { list: { reference: '383bis-001', name: null, dates: WITH_SITE } })],
     });
     mockedFind.mockResolvedValue({ experienceId: 13223, role: 'whole', near: true, candidates: [] });
     show(13223, false);
@@ -200,7 +204,7 @@ describe('an empty whole and a part', () => {
 describe('moving a list line to the place it names (#2527)', () => {
   // Thessaloniki's site: the list's line 456-002 "Rotunda" is held by the Arch of Galerius and Rotunda.
   const THESSALONIKI = 146;
-  const ARCH = row(place(15409, 'Arch of Galerius and Rotunda', 'Archaeology'), { list: { reference: '456-002', name: 'Rotunda' } });
+  const ARCH = row(place(15409, 'Arch of Galerius and Rotunda', 'Archaeology'), { list: { reference: '456-002', name: 'Rotunda', dates: WITH_SITE } });
   const SOPHIA = row(place(13723, 'Hagia Sophia', 'Places of worship'));
   const ROTUNDA: PartCandidate = {
     place: place(44213, 'Rotunda', 'Places of worship'), distance_m: 151, near_name: 'Arch of Galerius and Rotunda',
