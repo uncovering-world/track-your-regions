@@ -7,6 +7,7 @@ statements:
   shape: point
   location: {lat: -33.7036, lon: 150.29077}
   placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: katoomba, source: "https://www.openstreetmap.org/relation/5496187", note: "by its point, inside OpenStreetMap's outline"}
   ruined: {from: "195X", until: "2021-02-20", source: "https://en.wikipedia.org/wiki/Explorers_tree", note: "the tree died in the 1950s; a stump about 3 metres high, smeared with concrete, stayed under a roof and behind a fence"}
   stood: {until: "2021-02-20", reason: removed, source: "https://en.wikipedia.org/wiki/Explorers_tree", note: "until Transport for NSW took the stump away; no page read says how old the tree was"}
   access: {value: none, source: "https://en.wikipedia.org/wiki/Explorers_tree", note: "the remains are in store at Transport for NSW's precinct at Lawson"}
@@ -18,6 +19,7 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Explorers_tree"
   - "https://www.wikidata.org/wiki/Q17003994"
+  - "https://www.openstreetmap.org/relation/5496187"
 unmodelled:
   - fact: "The Explorers Tree near Katoomba is held to be the one in which Blaxland, Lawson and Wentworth cut their initials in 1813, on the first crossing of the Blue Mountains by settlers; their journals do not name it, and it is first mentioned in 1867"
     missing: "a claim about what happened at a place, held by some and doubted by others"

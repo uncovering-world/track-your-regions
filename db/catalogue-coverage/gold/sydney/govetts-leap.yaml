@@ -8,7 +8,9 @@ statements:
   shape: point
   location: {lat: -33.62799, lon: 150.31147}
   placed_in: Australia > New South Wales > Blue Mountains
-  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout", note: "in the Blackheath area of the park"}
+  within:
+    - {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout", note: "in the Blackheath area of the park"}
+    - {value: blackheath, source: "https://www.openstreetmap.org/relation/6086230", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout", note: "with accessible paths; the Blackheath area is always open, but may close in bad weather or fire danger (page of 2026)"}
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/govetts-leap-lookout
@@ -22,6 +24,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
   - "https://en.wikipedia.org/wiki/Grose_Valley"
   - "https://www.wikidata.org/wiki/Q98642668"
+  - "https://www.openstreetmap.org/relation/6086230"
 unmodelled:
   - fact: "The Govetts Leap descent, the track from the Govetts Leap lookout to the foot of the falls, is closed below Williams Lookout, after the fires of 2019 and the storms of 2022"
     missing: "the closing of the track that leaves a lookout while the lookout is open"

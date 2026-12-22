@@ -9,6 +9,7 @@ statements:
   location: {lat: -33.8704, lon: 151.2089}
   address: "Market Street, between Pitt and Castlereagh Streets, Sydney NSW 2000"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: westfield-sydney, source: "https://en.wikipedia.org/wiki/Sydney_Tower", note: "the shopping centre at its foot, through which one goes up"}
   construction:
     - {until: "2005-10-18", source: "https://en.wikipedia.org/wiki/Sydney_Tower", note: "the Skywalk, a platform round the outside at 268 m"}
     - {from: "1975", until: "1981", source: "https://en.wikipedia.org/wiki/Sydney_Tower", note: "the tower; the office building under it was begun in 1970"}

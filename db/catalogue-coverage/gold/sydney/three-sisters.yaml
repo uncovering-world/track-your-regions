@@ -7,7 +7,9 @@ statements:
   shape: point
   location: {lat: -33.73556, lon: 150.31444}
   placed_in: Australia > New South Wales > Blue Mountains
-  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk", note: "in the Katoomba area of the park"}
+  within:
+    - {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk", note: "in the Katoomba area of the park"}
+    - {value: katoomba, source: "https://www.openstreetmap.org/relation/5496187", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk", note: "seen from Echo Point and from the lookouts of an easy path of 800 metres there and back; the bridge to the first of the three is closed"}
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk
@@ -21,6 +23,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters"
   - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
   - "https://www.wikidata.org/wiki/Q2007217"
+  - "https://www.openstreetmap.org/relation/5496187"
 unmodelled:
   - fact: "The Three Sisters were declared an Aboriginal Place of New South Wales in January 2014"
     missing: "a state's declaration of a place of Aboriginal significance and its date"

@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {value: {lat: -33.9889, lon: 151.2347}, source: "https://www.openstreetmap.org/relation/5926010", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 21 m outside it"}
   placed_in: Australia > New South Wales > Sydney
-  within: {value: kamay-botany-bay-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/congwong-beach"}
+  within:
+    - {value: kamay-botany-bay-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/congwong-beach"}
+    - {value: la-perouse, source: "https://www.openstreetmap.org/relation/3045926", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/congwong-beach", note: "down a path of 100 metres with steps from Cann Park; better not to swim within 24 hours of heavy rain; no entry fee; the gate of the park shuts to vehicles from 19:00 to 5:00 (page of 2026)"}
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/congwong-beach
@@ -23,6 +25,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
   - "https://beachsafe.org.au/beach/nsw/randwick/la-perouse/congwong-bay-2"
   - "https://www.openstreetmap.org/relation/5926010"
+  - "https://www.openstreetmap.org/relation/3045926"
 notes: |
   A sheltered sandy beach at La Perouse with a view of Bare Island and Botany Bay, good for children, snorkelling and fishing from the rocks
   at its ends. Behind it was Happy Valley, a camp of shacks of the Great Depression, which are gone. Little Congwong Beach lies further

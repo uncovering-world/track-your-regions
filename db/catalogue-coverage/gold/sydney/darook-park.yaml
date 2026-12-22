@@ -9,6 +9,7 @@ statements:
   stood: true
   address: "43R Darook Park Road, Cronulla NSW 2230"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: cronulla, source: "https://www.openstreetmap.org/relation/2911989", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/darook-park", note: "a public park; no page read gives hours"}
   visible: something
   website: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/darook-park"
@@ -19,6 +20,7 @@ kinds:
   beaches-and-swimming: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/darook-park"
+  - "https://www.openstreetmap.org/relation/2911989"
 notes: |
   A park of open grass and trees on the quiet shore of Gunnamatta Bay at Cronulla, with a small beach for a swim away
   from the surf, good for young children. The beach has no lifeguards and dogs are not allowed on it; stingrays lie in

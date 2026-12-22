@@ -7,7 +7,9 @@ statements:
   shape: area
   location: {value: {lat: -33.82583, lon: 151.26333}, source: "https://beachsafe.org.au/beach/nsw/mosman/mosman/cobblers-beach", note: "on the sand"}
   placed_in: Australia > New South Wales > Sydney
-  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach"}
+  within:
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach"}
+    - {value: mosman, source: "https://www.openstreetmap.org/relation/5652143", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach", note: "a designated nude bathing area, with clothes required on the grass behind the beach and in the bush; no entry fee; the park is open from sunrise to sunset (page of 2026)"}
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/cobblers-beach
@@ -21,6 +23,7 @@ sources:
   - "https://mosman.nsw.gov.au/recreation/beaches"
   - "https://en.wikipedia.org/wiki/Mosman,_New_South_Wales"
   - "https://beachsafe.org.au/beach/nsw/mosman/mosman/cobblers-beach"
+  - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "Cobblers Beach is designated as a nude bathing area"
     missing: "a rule of who may bathe how at a beach; no page read gives its year"

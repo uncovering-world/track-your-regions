@@ -7,7 +7,9 @@ statements:
   shape: area
   location: {value: {lat: -33.99135, lon: 151.23823}, source: "https://www.openstreetmap.org/relation/5922776", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 19 m outside it"}
   placed_in: Australia > New South Wales > Sydney
-  within: {value: kamay-botany-bay-national-park, source: "https://www.sydney.com/destinations/sydney/sydney-east/la-perouse"}
+  within:
+    - {value: kamay-botany-bay-national-park, source: "https://www.sydney.com/destinations/sydney/sydney-east/la-perouse"}
+    - {value: la-perouse, source: "https://www.openstreetmap.org/relation/3045926", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/la-perouse", note: "on foot along the shore from Congwong Beach; not officially a nudist beach, though people bathe nude (page of 2026)"}
   visible: something
   picture: {rule: "the sand of Little Congwong Beach, the smaller and eastern of the two beaches, with its name in the file or its description", note: "the picture that Wikidata gives, seen in December 2026, is titled Congwong Beach, and nothing in its description says which of the two it shows"}
@@ -21,6 +23,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/randwick/la-perouse/congwong-bay-1"
   - "https://www.wikidata.org/wiki/Q21971994"
   - "https://www.openstreetmap.org/relation/5922776"
+  - "https://www.openstreetmap.org/relation/3045926"
 notes: |
   A small secluded beach on Botany Bay at La Perouse, next to Congwong Beach, popular with snorkellers. It has been used for decades as an
   unofficial nude beach by the article of La Perouse; sydney.com's list of secret beaches calls it clothing optional. It has no article.

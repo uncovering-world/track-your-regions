@@ -7,7 +7,9 @@ statements:
   shape: line
   location: {value: {lat: -33.73454, lon: 150.31484}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway"}
   placed_in: Australia > New South Wales > Blue Mountains
-  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway", note: "in its Katoomba area"}
+  within:
+    - {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway", note: "in its Katoomba area"}
+    - {value: katoomba, source: "https://www.openstreetmap.org/relation/5496187", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {from: "1932", until: "1932-10", source: "https://infobluemountains.net.au/history/giant.htm", note: "the work taken up again and finished"}
     - {from: "1916", until: "", source: "https://infobluemountains.net.au/history/giant.htm", note: "begun, and stopped for its cost after a quarter of the way"}
@@ -28,6 +30,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/echo-point-to-scenic-world-via-giant-stairway"
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/giant-stairway"
   - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://www.openstreetmap.org/relation/5496187"
 unmodelled:
   - fact: "The Honeymoon Bridge, by which the Giant Stairway reaches the first of the Three Sisters, is closed for good for the risk of a rockfall, by the park's alert of 28 October 2026"
     missing: "the closing of one part of a stairway while the rest stays open"

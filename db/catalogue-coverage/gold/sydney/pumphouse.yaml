@@ -9,7 +9,9 @@ statements:
   location: {lat: -33.8775, lon: 151.2022}
   address: "17 Little Pier Street, Haymarket NSW 2000"
   placed_in: Australia > New South Wales > Sydney
-  within: {value: darling-harbour, source: "https://www.darlingharbour.com/Tenants/Pumphouse-Sydney"}
+  within:
+    - {value: darling-harbour, source: "https://www.darlingharbour.com/Tenants/Pumphouse-Sydney"}
+    - {value: haymarket, source: "https://www.openstreetmap.org/relation/5724367", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {from: "1999", until: "2000", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station", note: "the brewery taken out, the balcony and the verandah changed, the back joined to a hotel"}
     - {until: "1988", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station", note: "made a brewery and hotel, with a balcony and a verandah and much rebuilt inside"}
@@ -33,6 +35,7 @@ sources:
   - "https://www.hospitalitymagazine.com.au/?p=41941"
   - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/pumphouse-sydney"
   - "https://www.wikidata.org/wiki/Q58204992"
+  - "https://www.openstreetmap.org/relation/5724367"
 unmodelled:
   - fact: "The Hydraulic Pump Station of Haymarket in Sydney, now the Pumphouse bar, was put on the New South Wales State Heritage Register on 2 April 1999"
     missing: "a state's listing of a building and its year"

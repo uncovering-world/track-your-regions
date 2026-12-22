@@ -9,7 +9,9 @@ statements:
   location: {value: {lat: -33.81892, lon: 151.01477}, source: "https://www.openstreetmap.org/way/255874384", note: "inside OpenStreetMap's outline of the cottage; Wikidata's point lies 4 m outside it"}
   address: "63 Hassall Street, Parramatta NSW 2150"
   placed_in: Australia > New South Wales > Sydney
-  within: {value: harris-park, source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the article has it in Harris Park; its own page writes Parramatta"}
+  within:
+    - {value: harris-park, source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the article has it in Harris Park; its own page writes Parramatta"}
+    - {value: parramatta, source: "https://www.openstreetmap.org/relation/5634771", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {from: "1959", until: "1960", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "renovations that almost amounted to rebuilding"}
     - {from: "1826", until: "1826", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the coach house and stable added in that year"}
@@ -37,6 +39,7 @@ sources:
   - "https://www.parramattahistorical.org.au/"
   - "https://www.wikidata.org/wiki/Q56279901"
   - "https://www.openstreetmap.org/way/255874384"
+  - "https://www.openstreetmap.org/relation/5634771"
 unmodelled:
   - fact: "Hambledon Cottage was put on the New South Wales State Heritage Register on 21 September 2012, and its keepers' page says that it is now on the National Heritage List as part of Parramatta's Colonial Farms"
     missing: "a state's and a nation's own listing of a house, and their years"

@@ -11,6 +11,7 @@ statements:
   within:
     - {value: south-head, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "at South Head, near Watsons Bay"}
     - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "in the park"}
+    - {value: watsons-bay, source: "https://www.openstreetmap.org/relation/5710430", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {until: "1858", source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "built after the wreck of the Dunbar"}
   maker:
@@ -30,6 +31,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Hornby_Lighthouse"
   - "https://www.wikidata.org/wiki/Q12060536"
   - "https://www.openstreetmap.org/way/435461991"
+  - "https://www.openstreetmap.org/relation/5710430"
 unmodelled:
   - fact: "Hornby Lighthouse is on the New South Wales State Heritage Register, since 2 April 1999 by one line of its article and since 18 April 2000 by its infobox, and on the former Register of the National Estate"
     missing: "a state's listing of a lighthouse and its year"

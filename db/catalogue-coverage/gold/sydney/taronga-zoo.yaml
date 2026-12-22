@@ -9,6 +9,7 @@ statements:
   location: {lat: -33.84333, lon: 151.24111}
   address: "Bradleys Head Road, Mosman NSW 2088"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: mosman, source: "https://www.openstreetmap.org/relation/5652143", note: "by its point, inside OpenStreetMap's outline"}
   construction:
     - {from: "2026-04", until: "2027", source: "https://taronga.org.au/about/building-a-zoo-for-the-future/sky-safari/upgrade", note: "a new Sky Safari cable car, planned to open late in 2027; the one of 1987 was taken out of use in January 2023"}
     - {until: "2024-06", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "the Amphibian and Reptile Conservation Centre"}
@@ -33,6 +34,7 @@ sources:
   - "https://www.taronga.org.au/about/our-history"
   - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/attractions/taronga-zoo-sydney"
   - "https://www.taronga.org.au/sydney-zoo"
+  - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "The Sky Safari cable car of Taronga Zoo, opened in 1987, was taken out of use on 31 January 2023, and a new one is planned to open late in 2027"
     missing: "the closing of one part of a zoo while the rest stays open"

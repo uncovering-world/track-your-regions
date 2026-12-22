@@ -8,6 +8,7 @@ statements:
   stood: true
   address: "Bacchante Street, Blackheath NSW 2785"
   placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blackheath, source: "https://www.openstreetmap.org/relation/6086230", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://www.bluemts.com.au/10210/campbell-rhododendron-gardens-in-blackheath/", note: "on foot at any time, every day of the year, for a gift of $5; the gates for cars are open from 9:00, to 18:00 in spring and summer and 16:00 in autumn and winter"}
   visible: something
   website: "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/blackheath/attractions/campbell-rhododendron-gardens"
@@ -19,6 +20,7 @@ sources:
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/blackheath/attractions/campbell-rhododendron-gardens"
   - "https://www.bluemts.com.au/10210/campbell-rhododendron-gardens-in-blackheath/"
   - "https://www.openstreetmap.org/way/597586924"
+  - "https://www.openstreetmap.org/relation/6086230"
 notes: |
   Rhododendrons, azaleas and maples planted under the gum trees of a bush valley at Blackheath, 18.3 hectares, kept
   wholly by volunteers. They flower best from late September to the middle of November, when the tea room in the lodge

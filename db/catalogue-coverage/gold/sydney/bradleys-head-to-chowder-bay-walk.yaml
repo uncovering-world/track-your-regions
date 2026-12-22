@@ -7,7 +7,9 @@ statements:
   length_km: {value: 4, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bradleys-head-to-chowder-bay-walk", note: "one way, 1.5 to 2.5 hours, from Taronga Zoo Wharf; Wildwalks measures 2.8 km from Bradleys Head itself"}
   location: {value: {lat: -33.83912, lon: 151.25173}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bradleys-head-to-chowder-bay-walk", note: "on the walk, near Chowder Bay"}
   placed_in: Australia > New South Wales > Sydney
-  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bradleys-head-to-chowder-bay-walk"}
+  within:
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bradleys-head-to-chowder-bay-walk"}
+    - {value: mosman, source: "https://www.openstreetmap.org/relation/5652143", note: "by its point, inside OpenStreetMap's outline"}
   part_of: {value: bondi-to-manly-walk, role: section, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bradleys-head-to-chowder-bay-walk"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bradleys-head-to-chowder-bay-walk", note: "on foot; for cars Bradleys Head is open 6:00-20:00, at $8 a vehicle a day (page of 2026)"}
   visible: something
@@ -19,6 +21,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bradleys-head-to-chowder-bay-walk"
   - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/attractions/bradleys-head-chowder-bay-walk"
   - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/sydney-harbour-north-side/bradleys-head-to-chowder-bay-walk"
+  - "https://www.openstreetmap.org/relation/5652143"
 notes: |
   A gentle bush track round the headlands of the harbour from Taronga Zoo Wharf by Bradleys Head to Chowder Bay, graded
   3, with views of the Opera House and the Harbour Bridge. It passes Athol Hall and the old military works of Bradleys

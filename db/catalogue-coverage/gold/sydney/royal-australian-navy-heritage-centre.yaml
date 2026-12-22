@@ -9,6 +9,7 @@ statements:
   location: {lat: -33.8598, lon: 151.22918}
   address: "Garden Island, Sydney NSW"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: potts-point, source: "https://www.openstreetmap.org/relation/5729350", note: "by its point, inside OpenStreetMap's outline"}
   use:
     - {value: museum of the navy, from: "2005-10-04", until: "2021", source: "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre"}
   closure: {from: "2021", source: "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre", note: "closed for good, because visitors could no longer be let into the working naval base"}
@@ -22,6 +23,7 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre"
   - "https://www.wikidata.org/wiki/Q7373759"
+  - "https://www.openstreetmap.org/relation/5729350"
 notes: |
   The museum of the Australian navy at the northern end of the Garden Island base, with a periscope to look through and a part of a Japanese midget submarine of the attack
   of 1942. It is closed and a traveller cannot see it. The survey gives it Garden Island as a second name: that is the base it stood in, a place of

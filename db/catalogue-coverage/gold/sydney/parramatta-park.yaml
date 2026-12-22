@@ -8,6 +8,7 @@ statements:
   location: {lat: -33.81367, lon: 150.997885}
   address: "Pitt Street and Macquarie Street, Parramatta NSW 2150"
   placed_in: Australia > New South Wales > Sydney
+  within: {value: parramatta, source: "https://www.openstreetmap.org/relation/5634771", note: "by its point, inside OpenStreetMap's outline"}
   stood: {from: "1858", source: "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/park-heritage", note: "formally created as a park for the people, under the Parramatta Domain Act of 1857"}
   use:
     - {value: public park, from: "1858", source: "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/park-heritage"}
@@ -27,6 +28,7 @@ sources:
   - "https://www.greatersydneyparklands.nsw.gov.au/visit/parramatta-park"
   - "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park-heritage/world-heritage-listing"
   - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/parramatta-park"
+  - "https://www.openstreetmap.org/relation/5634771"
 unmodelled:
   - fact: "Parramatta Park was gazetted as a National Park in 1917"
     missing: "a designation of a park by the state and its year"

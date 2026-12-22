@@ -7,7 +7,9 @@ statements:
   shape: area
   location: {value: {lat: -33.82972, lon: 151.26083}, source: "https://beachsafe.org.au/beach/nsw/mosman/mosman/obelisk-beach", note: "on the sand"}
   placed_in: Australia > New South Wales > Sydney
-  within: {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/Obelisk_Beach"}
+  within:
+    - {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/Obelisk_Beach"}
+    - {value: mosman, source: "https://www.openstreetmap.org/relation/5652143", note: "by its point, inside OpenStreetMap's outline"}
   access: {value: open, source: "https://mosman.nsw.gov.au/recreation/beaches", note: "a nude bathing area (page of September 2026)"}
   visible: something
   website: https://mosman.nsw.gov.au/recreation/beaches
@@ -21,6 +23,7 @@ sources:
   - "https://mosman.nsw.gov.au/recreation/beaches"
   - "https://en.wikipedia.org/wiki/Mosman,_New_South_Wales"
   - "https://beachsafe.org.au/beach/nsw/mosman/mosman/obelisk-beach"
+  - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "Obelisk Beach is designated by law as a beach where clothes are optional"
     missing: "a rule of who may bathe how at a beach; no page read gives its year"
