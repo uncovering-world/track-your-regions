@@ -2,7 +2,7 @@
  * The AI settings an admin writes through `PUT /api/admin/ai/settings/:key`
  * (#2931): the model of each AI feature that reads one, stored as
  * `model.<feature>`, the CV pipeline's implementation, and whether Jev reads
- * new component candidates by itself (#3138). Any other key is
+ * component candidates and near places by itself (#3138, #3370). Any other key is
  * refused, so a setting nothing reads is never written; the spending limits
  * have a route of their own.
  */
@@ -46,10 +46,11 @@ export interface UnavailableMark {
 export const CV_PIPELINE_SETTING = 'cv_pipeline_implementation' as const;
 
 /**
- * Whether Jev reads a World Heritage component's new candidates by itself
- * (#3138), after a World Heritage run and after each new Wikidata copy, and
- * the candidates it is sure of are recorded (ADR-0264). On where no value is
- * stored.
+ * Whether Jev reads by itself, with no card opened: a World Heritage
+ * component's new candidates (#3138), after a World Heritage run and after each
+ * new Wikidata copy, the ones it is sure of answered (ADR-0264, ADR-0271), and
+ * the open pairs of near places (#3370), after every source's run, which it only
+ * reads. On where no value is stored. The key names the first of the two.
  */
 export const JEV_COMPONENT_RUNS_SETTING = 'jev_component_runs' as const;
 

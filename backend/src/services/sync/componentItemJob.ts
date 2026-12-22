@@ -17,6 +17,7 @@
  */
 
 import { sentenceFor } from '../../api/readerFacingError.js';
+import type { PassReadings } from '../jev/jevPass.js';
 import { Operation } from '../operationProgress.js';
 import { FINDER_STEPS, findComponentItems, type ComponentItemReport } from './componentItemFinder.js';
 import { findPointHints, type PointHintsReport } from './pointHints.js';
@@ -53,11 +54,8 @@ export type AcceptExact = (
  * recorded, their sites, what is left unread, and the candidates whose kept
  * answer stands, so Jev was not asked again (#3108).
  */
-export interface JevReadings {
-  read: number;
+export interface JevReadings extends PassReadings {
   sites: number;
-  left: number;
-  kept: number;
 }
 
 /** Jev's reading of the open candidates `candidateUnreadSql` names (#1408), of the component records named where a run names them (#3138), the controller's. */

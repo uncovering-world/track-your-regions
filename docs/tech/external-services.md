@@ -451,6 +451,9 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   - no reselling or distilling.
 
   No public rate limit; one retry on a 429 or 529.
+- *Pace:* a pass over the component candidates and one over the near pairs (#3138, #3370) each ask
+  one card after another, at most 1,000 questions a pass (`PASS_QUESTIONS`), and only what has no
+  kept answer.
 - *Complies*: Wikidata is CC0, Wikipedia CC BY-SA and OpenStreetMap ODbL. A run of Famous people's
   markers admits a marker on its reading, with no curator asked (ADR-0277 decision 5). Its output was
   evaluated independently before that use: 44 of 45 random answers were right. It asks at most twelve

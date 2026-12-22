@@ -288,16 +288,20 @@ export function AISettingsPanel() {
         </CardContent>
       </Card>
 
-      {/* Jev's own runs over new component candidates (#3138) */}
+      {/* What Jev reads with no card opened: component candidates (#3138) and near places (#3370) */}
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Typography id="jev-component-runs-label" variant="h6" gutterBottom>
-            Jev reads new component candidates
+            Jev reads component candidates and near places
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            After a World Heritage run or a new Wikidata copy, Jev reads the candidates for World Heritage components. The
+            ones it is sure of are answered without a curator. After every run it also reads the open pairs of near places,
+            and a curator answers them.
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            After a World Heritage run and after each new Wikidata copy, Jev reads the open candidates of components without
-            an item. The ones it is sure of are recorded without a curator, at most 1,000 questions a pass, about two cents.
-            Off, these runs record only candidates of the same name at the point.
+            Each reading asks at most 1,000 questions, about four cents. Off, Jev reads a pair or a candidate only when its
+            card is opened or an admin searches. Runs then record only candidates of the same name at the point.
           </Typography>
           <Select
             size="small"

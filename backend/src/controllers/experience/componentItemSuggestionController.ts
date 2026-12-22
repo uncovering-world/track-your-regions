@@ -31,6 +31,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
+import { askCardsInTurn, sharedOut } from '../../services/jev/jevPass.js';
 import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
@@ -40,6 +41,7 @@ import { openProposalSql } from './reviewQueuePredicates.js';
 import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql } from '../../db/membership.js';
 import { referenceCarriersSql } from '../../db/componentItemSites.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
+import type { JevReadings } from '../../services/sync/componentItemJob.js';
 import type { ItemEvidence, ReferenceCarrier } from '../../services/sync/componentItemEvidence.js';
 import { componentKey } from '../../services/sync/componentItemNumbered.js';
 import { listRef, parseWhcRef } from '../../services/sync/unescoWikidata.js';
@@ -276,16 +278,6 @@ function shown(candidate: CandidateRow, judgement: Judgement | null, confidence:
 /** A candidate's question's name in the ask: its record and its item. */
 const questionKey = (candidate: CandidateRow) => `r${candidate.recordId}_${candidate.item}`;
 
-/**
- * What the ask's calls cost in input tokens, shared out over its questions,
- * whole tokens each, the remainder on the first: the rows added up are what
- * the calls cost.
- */
-function sharedOut(inputTokens: number, count: number): number[] {
-  const each = Math.floor(inputTokens / count);
-  return Array.from({ length: count }, (_, i) => each + (i === 0 ? inputTokens - each * count : 0));
-}
-
 /** What one ask came to: what the card may show, the candidates it recorded an answer for, and whether the spending limit stopped it. */
 interface Judged {
   shown: Suggestion[];
@@ -354,38 +346,16 @@ export async function suggestComponentItems(
 }
 
 /**
- * The most questions one *Find component items* pass asks Jev (#1408): about
- * a million input tokens at the 1,046 a question of version 6 measured on
- * 2026-12-20 (#3179), four cents at $0.042 a million. The pass asks about every candidate that no curator
- * has opened since it was found, so their readings are on hand to measure and
- * to answer by.
- */
-export const PASS_QUESTIONS = 1000;
-
-/**
- * What one pass read with Jev: the candidates answered, their sites, the open
- * candidates left unread for the next pass, and those whose kept answer still
- * stands, since their question has not changed (#3108), so Jev was not asked.
- */
-export interface PassReadings {
-  read: number;
-  sites: number;
-  left: number;
-  kept: number;
-}
-
-/**
  * Ask Jev about every open candidate `candidateUnreadSql` names (#1408), site by
- * site as the card asks it (`openCandidates`, `judge`), up to `PASS_QUESTIONS`
- * questions: of the site `siteId`, or of every site, and of the component
- * records `recordIds` only where a run names them (#3138). Nothing where Jev is not
- * set up. A site whose call fails is left for the card or the next pass, as
- * on the card, and the AI spending limit stops the pass at its first refusal.
- * What it read counts only the answers recorded.
+ * site as the card asks it (`openCandidates`, `judge`), under the pass's cap and
+ * its stop at the AI spending limit (`askCardsInTurn`): of the site `siteId`, or
+ * of every site, and of the component records `recordIds` only where a run names
+ * them (#3138). Nothing where Jev is not set up. What it read counts only the
+ * answers recorded.
  */
 export async function readOpenCandidates(
   siteId: number | undefined, run: { isCancelled: () => boolean }, recordIds?: readonly number[],
-): Promise<PassReadings> {
+): Promise<JevReadings> {
   if (!jevConfigured()) return { read: 0, sites: 0, left: 0, kept: 0 };
   // A search of one site covers its components, a component holding its own
   // kind among them, which answers under itself (`recordAnswererSql`). Such a
@@ -406,22 +376,12 @@ export async function readOpenCandidates(
     [siteId ?? null, recordIds ?? null],
   );
   const kept = bySite.rows.reduce((sum, row) => sum + row.kept, 0);
-  const wanted = bySite.rows.filter(row => row.unread > 0);
-  const unreadInAll = wanted.reduce((sum, row) => sum + row.unread, 0);
-  let asked = 0;
-  let read = 0;
-  let sites = 0;
-  for (const { site, records } of wanted) {
-    if (run.isCancelled() || asked >= PASS_QUESTIONS) break;
+  const { read, cards: sites, left } = await askCardsInTurn(bySite.rows, run, async ({ site, records }, room) => {
     const place = await openCandidates(site);
+    if (!place) return { asked: 0, read: 0, atTheLimit: false };
     const inScope = new Set(records);
-    const unread = place?.candidates.filter(c => c.unread && inScope.has(c.recordId)).slice(0, PASS_QUESTIONS - asked) ?? [];
-    if (!place || unread.length === 0) continue;
-    const judged = await judge(site, place, unread);
-    asked += unread.length;
-    read += judged.read;
-    if (judged.read > 0) sites += 1;
-    if (judged.atTheLimit) break;
-  }
-  return { read, sites, left: Math.max(unreadInAll - read, 0), kept };
+    const unread = place.candidates.filter(c => c.unread && inScope.has(c.recordId)).slice(0, room);
+    return { asked: unread.length, ...await judge(site, place, unread) };
+  });
+  return { read, sites, left, kept };
 }

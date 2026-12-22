@@ -35,11 +35,15 @@
  * 4. The places whose pairing inputs the run changed — created, renamed,
  *    moved, admitted, refused — are paired again with near places of similar
  *    names (#1950, `drainPairing`), with every other place marked since.
- * 5. What a reader is shown in a crowded city is measured again (ADR-0172,
+ * 5. Unless an admin turned it off in AI Settings (`jevComponentRunsOn`), Jev
+ *    reads every open near pair it has no kept judgement of (#3370,
+ *    `readOpenPairs`), as the pair's card asks it, so that a card is opened
+ *    with its judgement on hand. It only reads: no pair is answered by it.
+ * 6. What a reader is shown in a crowded city is measured again (ADR-0172,
  *    `refreshCrowding`): every place's fame from the run's signals, then the
  *    places ten better-known neighbours of their type crowd out, beside the
  *    ones a curator keeps in the list or the shadow (ADR-0180).
- * 6. For a pass of the Wikidata place kinds, the series check asks which
+ * 7. For a pass of the Wikidata place kinds, the series check asks which
  *    places may be a group of places (#2126, `askSeriesQuestions`), after the
  *    joins and the pairing, which fold places it would otherwise ask about. It
  *    reads the local Wikidata subset, so it waits for it as the search does.
@@ -60,7 +64,8 @@
  * run's, goes back to `processing` while the steps go and to what the run
  * said at the end, its closing line extended by what the steps did, and a
  * Cancel pressed meanwhile (`isCancellable` accepts one while `continues`)
- * stops the search between its requests, or the pairing before it starts.
+ * stops the search between its requests, Jev's reading of the near pairs
+ * between its calls, or the pairing before it starts.
  * The release the run's writer scheduled leaves the entries to the steps,
  * which release them a while after they end, as the writer would have.
  */
@@ -81,6 +86,7 @@ import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
 import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCandidates.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
+import type { PairReadings } from '../experience/mergeProposalSuggestionController.js';
 import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
 import { holdCopiesForReading } from '../../services/dumps/swapGuard.js';
 
@@ -116,10 +122,15 @@ async function newItemlessComponents(logId: number): Promise<number[]> {
   return result.rows.map(row => row.id);
 }
 
-/** Jev's reading of the searched components' open candidates and the catalogue's answer to the sure ones (#3138), the controller's. */
+/**
+ * What a run asks Jev, the controllers': the reading of the searched components'
+ * open candidates and the catalogue's answer to the sure ones (#3138), and the
+ * reading of the open near pairs (#3370).
+ */
 export interface JevSteps {
   read: ReadOpen;
   answerRead: AcceptExact;
+  readPairs: (run: { isCancelled: () => boolean }) => Promise<PairReadings>;
 }
 
 /**
@@ -187,7 +198,7 @@ async function readMovedOutlines(
 }
 
 /**
- * The last step: the places the runs changed, paired again with near places of
+ * The pairing step: the places the runs changed, paired again with near places of
  * similar names (#1950). One drain for the pass, whatever number of runs it
  * held, since the marks are the places', not a run's.
  */
@@ -200,6 +211,39 @@ async function pairNearPlaces(shown: SyncProgress, operation: Operation, index: 
   const sentence = pairingSentence(await drainPairing());
   operation.advance();
   return sentence;
+}
+
+/**
+ * What Jev's reading of the near pairs came to, as the closing line's clause, or
+ * null where no pair was there to ask about. A cancelled one that read nothing
+ * says what waits.
+ */
+function pairReadingSentence({ read, left, kept }: PairReadings, cancelled: boolean): string | null {
+  if (read === 0 && left === 0) return null;
+  if (read === 0 && cancelled) return 'the reading of near pairs with Jev waits for the next run';
+  return `read ${read} near pair${read === 1 ? '' : 's'} with Jev`
+    + (kept > 0 ? `, ${kept} kept` : '')
+    + (left > 0 ? `, ${left} left for the next run` : '');
+}
+
+/**
+ * Jev's reading of every open near pair it has no kept judgement of (#3370),
+ * after the pairing, whose pairs are the ones to ask about. A Cancel stops it
+ * between its calls, and one pressed before it leaves every pair to the next run.
+ */
+async function readNearPairs(
+  shown: SyncProgress, operation: Operation, index: number, readPairs: JevSteps['readPairs'],
+): Promise<string | null> {
+  operation.step(index, 'Reading the open near pairs with Jev', 1);
+  if (!(await jevComponentRunsOn())) {
+    operation.note('Turned off in AI Settings: Jev reads a near pair when its card is opened');
+    return null;
+  }
+  shown.statusMessage = 'Reading the open near pairs with Jev...';
+  const readings = await readPairs({ isCancelled: () => shown.cancel });
+  operation.advance();
+  operation.note(`${readings.read} near pairs of ${readings.places} places read with Jev, ${readings.kept} kept, ${readings.left} left`);
+  return pairReadingSentence(readings, shown.cancel);
 }
 
 /**
@@ -284,7 +328,10 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   const searches = startedId === UNESCO_SOURCE_ID;
   const asksSeries = pass.some(sourceId => PLACE_KIND_SOURCES.includes(sourceId));
   const before = searches ? FINDER_STEPS : 0;
-  const steps = before + 3 + (asksSeries ? 1 : 0);
+  // The step after the pairing: Jev's reading of the near pairs, where the caller hands it over.
+  const paired = before + 2;
+  const read = jev ? paired + 1 : paired;
+  const steps = read + 1 + (asksSeries ? 1 : 0);
   const moved = runs.flatMap(run => run.progress.moved ?? []);
   // The parts the search's answers gave an item, whose fourth tier reads it.
   const confirmed: number[] = [];
@@ -319,9 +366,10 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     }
     const outlined = [...new Set([...moved, ...confirmed])].sort((a, b) => a - b);
     await run('the reading of the places\' outlines and lines', () => readMovedOutlines(shown, operation, before + 1, outlined));
-    await run('the pairing of near places', () => pairNearPlaces(shown, operation, before + 2));
-    await run('the display of crowded cities', () => recountCrowding(shown, operation, before + 3));
-    if (asksSeries) await run('the series check', () => askSeries(shown, operation, before + 4));
+    await run('the pairing of near places', () => pairNearPlaces(shown, operation, paired));
+    if (jev) await run('the reading of near pairs with Jev', () => readNearPairs(shown, operation, read, jev.readPairs));
+    await run('the display of crowded cities', () => recountCrowding(shown, operation, read + 1));
+    if (asksSeries) await run('the series check', () => askSeries(shown, operation, read + 2));
     operation.finish(said.join('; '));
   } finally {
     await releaseCopies?.();
