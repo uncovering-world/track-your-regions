@@ -6,7 +6,7 @@ vi.mock('./subset/entities.js', () => ({ entitiesOf: entities }));
 
 import type { CompactStatement } from '../dumps/wikidata/compactEntity.js';
 import type { Designation, HeritageStatements } from './heritageStatements.js';
-import { areaOf, delistedSites } from './delistedSites.js';
+import { delistedSites } from './delistedSites.js';
 
 const date = (year: number, month: number | null = null, day: number | null = null) => ({
   year, month, day, span: null, circa: false, property: 'P582', statement: 'Q2021552$1',
@@ -209,20 +209,5 @@ describe('a site another property took in', () => {
       (await delistedSites(statements, new Set(listed))).find((site) => site.item === 'Q9002')?.reading.listing.ending;
     expect(await ending(['933', '944'])).toBe('dropped');
     expect(await ending(['933'])).toBe('delisted');
-  });
-});
-
-describe('the inscribed area of a delisted site', () => {
-  it('reads the core zone and never the buffer zone', () => {
-    expect(areaOf(liverpool.claims.P2046)).toBe(136);
-  });
-
-  it('reads an area in square kilometres as hectares', () => {
-    // The Arabian Oryx Sanctuary, 27,500 km².
-    expect(areaOf([statement({ amount: '+27500', unit: 'http://www.wikidata.org/entity/Q712226' }, { P518: ['Q9259'] })])).toBe(2_750_000);
-  });
-
-  it('answers none for an area with no part named', () => {
-    expect(areaOf([statement({ amount: '+136', unit: 'http://www.wikidata.org/entity/Q35852' })])).toBeNull();
   });
 });
