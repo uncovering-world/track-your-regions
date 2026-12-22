@@ -360,6 +360,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0279](0279-a-famous-persons-marker-says-what-jev-read-they-did-there.md) | A famous person's marker says what Jev read they did there | Accepted — decision 1 narrowed by [0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) | 2026-12-22 |
 | [0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) | A famous person's marker says when they were there, in a list too | Accepted — decision 4 narrowed by [0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) | 2026-12-22 |
 | [0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) | Famous people's places are a kind, named by what happened there | Accepted | 2026-12-22 |
+| [0282](0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md) | A sign-in while an account waits to be erased only cancels that or erases it now | Accepted | 2026-12-22 |
 | [0283](0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) | The target model's ideas are taken where one thing has several writers, and its storage is not | Accepted | 2026-12-22 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 

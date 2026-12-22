@@ -10,11 +10,12 @@ High-value targets for brute force and credential stuffing.
 
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
-| `loginLimiter` | 15 min | 10 | `POST /api/auth/login` |
+| `loginLimiter` | 15 min | 10 | `POST /api/auth/login`, `POST /api/auth/delete-account` (one bucket: both check a password, #1176) |
 | `registerLimiter` | 1 hour | 5 | `POST /api/auth/register` |
 | `refreshLimiter` | 1 min | 30 | `POST /api/auth/refresh` |
 | `verifyEmailLimiter` | 1 min | 10 | `POST /api/auth/verify-email` |
 | `exchangeCodeLimiter` | 1 min | 10 | `POST /api/auth/exchange-code` |
+| `deletionChoiceLimiter` | 1 min | 10 | `POST /api/auth/cancel-deletion`, `POST /api/auth/erase-account` (#1176) |
 | `resendLimiter` | 1 hour | 3 | `POST /api/auth/resend-verification` |
 
 ### 2. Search (moderate)
