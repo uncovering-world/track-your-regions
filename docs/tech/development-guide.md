@@ -47,6 +47,7 @@ Exceptions: files with dense, non-decomposable JSX can exceed the ~500 target if
 | New/changed API endpoints, auth flows, input surfaces | `docs/security/SECURITY.md` and/or `docs/security/asvs-checklist.yaml`; a door of a new kind (a published port, a tile function, a path outside the declared routes) also its line in `docs/security/api-checklist.yaml` |
 | A workflow that runs a model, `CLAUDE.md`, a skill (what an agent is made of) | the agent's rows in `docs/security/agentic-checklist.yaml` (ADR-0249) |
 | A call the product makes to a language model: a new one, or its prompt, tools, parser or where its answer goes | its row in `docs/security/llm-threat-model.md` and its surface's rows in `docs/security/llm-checklist.yaml` (#1059) |
+| A `Dockerfile`, a service of a compose file: its user, its limits, its ports | its rows in `docs/security/container-checklist.yaml` (#3013) |
 | A workflow, an action, a secret CI reads, an app or a webhook on the repository, a setting that decides a merge | its rows in `docs/security/cicd-checklist.yaml` (#3012) |
 | A PR that carries a local plan merges | File what the plan holds and the branch did not build as issues, then delete or archive `docs/local/plans/<N>-*.md` (`docs/README.md` § Where things live) |
 | New tech doc | Add it to `docs/README.md` index table |
