@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tenganan
+ids: {wikidata: Q1018520}
+statements:
+  name: Tenganan
+  alias: [Tenganan Pegringsingan, Desa Tenganan]
+  shape: area
+  location: {lat: -8.46667, lon: 115.56667}
+  placed_in: Indonesia > Bali > Karangasem
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8111395/menyusuri-desa-bali-aga-tenganan-pegringsingan", note: "08:00-18:30 for a donation, no sum asked, and a line in the guest book, in September 2025; outsiders may not stay the night"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Tenganan
+  picture: "Desa Tenganan.jpg"
+  outline: {osm: relation/20447510}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tenganan
+  - "https://id.wikipedia.org/wiki/Tenganan_Pegringsingan,_Karangasem"
+  - https://de.wikipedia.org/wiki/Tenganan
+  - https://en.wikivoyage.org/wiki/Candidasa
+  - "https://www.detik.com/bali/wisata/d-8111395/menyusuri-desa-bali-aga-tenganan-pegringsingan"
+  - "https://www.detik.com/bali/budaya/d-8526380/tradisi-sakral-perang-pandan-di-karangasem-diserbu-wisatawan"
+  - https://www.wikidata.org/wiki/Q1018520
+unmodelled:
+  - fact: "A legend has the people of Tenganan given their land by a king for finding his lost horse, as far as its smell carried"
+    missing: "a founding by legend; no field holds a doubtful founding"
+notes: |
+  The best-known village of the Bali Aga, who kept their customs from before Majapahit: houses all alike on both sides of paths
+  of natural stone, within a wall with four gates by the guide, in the hills above Candidasa. A tradition of marrying within the village has loosened since the 1970s.
+  It weaves geringsing, a double ikat made in only three places in the world, and plays the iron gamelan selonding.
+  Once a year its young men fight with thorny pandanus leaves, the mekare-kare or perang pandan; the last was on 10 June
+  2026, before a large crowd.
+  The administrative village of the same name is wider, 9.52 square kilometres with 4,627 people in 2016.
+  The survey's alias "Tenganan Aga" is on no page read and is not copied. The English article's point is 1.2 km south of
+  Wikidata's, which the Indonesian and German ones agree with.

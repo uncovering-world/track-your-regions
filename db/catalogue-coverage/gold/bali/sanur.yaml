@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanur
+ids: {wikidata: [Q1789991, Q19739056]}
+statements:
+  name: Sanur
+  alias: [Sanur Beach, Pantai Sanur, Pasih Sanur, Sanoer]
+  shape: area
+  location: {value: {lat: -8.68383, lon: 115.26417}, source: "https://www.openstreetmap.org/relation/20447277", note: "just inside OpenStreetMap's shore; Wikidata's point, -8.68333, 115.26667, lies 240 m out on the water"}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://id.wikipedia.org/wiki/Sanur,_Denpasar_Selatan,_Denpasar", note: "a quarter of the city by law, and a beach town of its own to those who stay there"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle", note: "the beach at all hours, with a charge for parking only, Rp 2,000 or 5,000, in June 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanur,_Bali"
+  picture: "Sanur Beach.JPG"
+  outline: [{osm: relation/20447277}, {osm: relation/20447276}, {osm: relation/20447275}]
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanur,_Bali"
+  - https://id.wikipedia.org/wiki/Pantai_Sanur
+  - "https://id.wikipedia.org/wiki/Sanur,_Denpasar_Selatan,_Denpasar"
+  - https://en.wikivoyage.org/wiki/Sanur
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - https://www.wikidata.org/wiki/Q1789991
+  - "https://www.openstreetmap.org/relation/20447277"
+notes: |
+  Bali's oldest beach resort, east of Denpasar and facing the sunrise. The sea is calm and shallow, which suits
+  children more than surfers, who go to breaks a kilometre out from about October to March, and a paved walk follows
+  the shore.
+  Dutch troops landed on the northern part of the beach in 1906, and Japanese ones in the Second World War. The Bali
+  Beach hotel, opened in 1966 and ten storeys high, began mass tourism on the island; after it no hotel might rise
+  above 15 metres, about the height of a coconut palm. It reopened in 2024 under its first name, inside a special
+  economic zone, and has a file of its own, grand-inna-bali-beach.
+  The kelurahan has an item of its own, Q19739056; the survey makes beach and quarter one line, and so does the file.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ubud
+ids: {wikidata: Q210654}
+statements:
+  name: Ubud
+  shape: area
+  location: {lat: -8.507, lon: 115.262}
+  placed_in: Indonesia > Bali > Gianyar
+  part_of: {value: ubud-to-singaraja-over-the-mountains, role: member, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "a stop of the road between the coasts; the page tells it from the north"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Ubud
+  picture: "Ubud_(49818456887).jpg"
+  outline: {osm: relation/17824715}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ubud
+  - https://id.wikipedia.org/wiki/Ubud
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://www.wikidata.org/wiki/Q210654
+  - "https://finnsbeachclub.com/guides/bali-road-trip/"
+unmodelled:
+  - fact: "An eighth-century legend has the Javanese priest Rsi Markandya meditate where two rivers meet at Campuhan, in Ubud, and found the temple of Gunung Lebah there"
+    missing: "a beginning that only a legend tells; no field holds a doubtful founding"
+notes: |
+  Bali's town of the arts, among rice fields and ravines: galleries and museums, dance or music somewhere every night, yoga,
+  and more than three million foreign visitors a year. Three streets make the centre, Jalan Raya Ubud, Jalan
+  Monkey Forest and Jalan Hanoman.
+  The name comes from ubad, medicine, for the healing plants that grew here. Western visitors have come since the 1920s, when the painters
+  Walter Spies and Rudolf Bonnet settled with the help of the prince Tjokorda Gde Agung Sukawati.
+  The one name covers the village, 11,971 people on 6.76 square kilometres, and the district of eight villages, 74,800 people in 2020 on
+  42.38. Villages of the district such as Peliatan and Mas state `within` this file.
+  No ride-hailing or metered taxi may pick up in the town; a driver of the local cooperative is found and the fare agreed.

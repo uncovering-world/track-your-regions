@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: virgin-beach
+ids: {wikidata: Q116266108}
+statements:
+  name: Virgin Beach
+  alias: [White Sand Beach, Pantai Virgin, Pantai Perasi, Pasir Putih]
+  shape: area
+  location: {lat: -8.50013, lon: 115.61103}
+  placed_in: Indonesia > Bali > Karangasem
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8415112/bosan-dengan-bali-yang-ramai-ini-5-spot-tenang-dan-estetik-di-bali-timur", note: "by ticket, about Rp 10,000 to 20,000 a person, in March 2026"}
+  visible: something
+  picture: "Tempat Duduk bersantai di Virgin Beach Bali.jpg"
+  outline: {osm: way/210620150}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-8415112/bosan-dengan-bali-yang-ramai-ini-5-spot-tenang-dan-estetik-di-bali-timur"
+  - "https://www.detik.com/bali/wisata/d-7120564/pesona-pantai-virgin-di-karangasem-cek-info-lokasi-harga-tiket-masuk"
+  - https://www.nowbali.co.id/bali-hidden-beaches-and-surf-breaks/
+  - https://en.wikipedia.org/wiki/Candi_Dasa
+  - https://www.wikidata.org/wiki/Q116266108
+unmodelled:
+  - fact: "The marine protected area declared round Candidasa in 2017 reaches east to the north end of Virgin Beach"
+    missing: "a marine protected area, and the year it was declared; no field holds a protection"
+notes: |
+  A curve of white sand between two green headlands near the village of Bugbug, in a part of Bali where most sand is dark.
+  The water is calm enough for swimming and snorkelling, and warungs along the back of the beach cook fish. From the ticket
+  post a steep road leads down to it.
+  It has no article of its own. Bias Tugel at Padangbai is called White Sand Beach too.

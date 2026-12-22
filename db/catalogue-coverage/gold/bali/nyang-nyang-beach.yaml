@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nyang-nyang-beach
+ids: {wikidata: Q124394607}
+statements:
+  name: Nyang Nyang Beach
+  alias: [Pantai Nyang Nyang, Nyang-Nyang Beach]
+  shape: area
+  location: {lat: -8.83968, lon: 115.09428}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8262869/5-pantai-paling-sepi-di-bali-saat-libur-akhir-tahun-cocok-untuk-healing", note: "down hundreds of steps, by the page of December 2025"}
+  visible: something
+  picture: "Nyang Nyang Beach.jpg"
+  outline: {osm: way/404236273}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/wisata/d-8262869/5-pantai-paling-sepi-di-bali-saat-libur-akhir-tahun-cocok-untuk-healing"
+  - "https://travel.detik.com/domestic-destination/d-6994722/hidden-beach-di-uluwatu-pantai-nyang-nyang-bali"
+  - https://www.wikidata.org/wiki/Q124394607
+notes: |
+  A long, wide and little built-up beach of pale sand under the cliffs of Pecatu, on the ocean side near Uluwatu, with
+  strong surf and a few warungs.
+  There are two ways down, from the west and from the east, where the beach is called Nunggalan. The descent is steep and the climb tiring, and
+  the sand is hot at midday.

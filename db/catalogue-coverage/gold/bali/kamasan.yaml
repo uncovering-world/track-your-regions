@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamasan
+ids: {wikidata: Q6356113}
+statements:
+  name: Kamasan
+  alias: [Desa Kamasan]
+  shape: area
+  location: {lat: -8.5475, lon: 115.40596}
+  placed_in: Indonesia > Bali > Klungkung
+  access: {value: open, source: https://en.wikivoyage.org/wiki/Klungkung, note: "the guide tells of many painters' studios to visit"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Kamasan
+  website: https://kamasan.desa.id/
+  picture: {rule: "a painter at work or a studio in the village of Kamasan", note: "no picture of the village was found on Commons in December 2026; the paintings in its style there hang elsewhere"}
+  outline: {osm: relation/20447480}
+kinds:
+  towns-and-villages: {}
+  markets: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kamasan
+  - "https://id.wikipedia.org/wiki/Kamasan,_Klungkung,_Klungkung"
+  - https://en.wikivoyage.org/wiki/Klungkung
+  - https://www.nowbali.co.id/balis-craftsmen-villages/
+  - "https://www.detik.com/bali/berita/d-8123110/pande-sumantra-dan-guratan-lukisan-khas-kamasan"
+  - https://kamasan.desa.id/
+  - https://www.wikidata.org/wiki/Q6356113
+unmodelled:
+  - fact: "The name of Kamasan is mentioned as early as 1072, in the reign of King Anak Wungsu"
+    missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+  - fact: "Indonesia listed the painting of Kamasan as intangible cultural heritage in 2015"
+    missing: "a state's designation of a craft, and its year; no field holds it"
+notes: |
+  The village just south of Semarapura where Bali's classical painting comes from: flat figures of the shadow theatre,
+  from the Ramayana and the Mahabharata, on cloth. Its painters worked for the island's kings, and the ceilings of
+  Kerta Gosa are in their style.
+  Painters keep to the ward of Banjar Sangging and smiths to Banjar Pande Mas; one workshop casts pis bolong, the
+  coins with a hole that offerings need. A painter who also gives lessons said in 2025 that he has used acrylic paint
+  since 2000, because the stone for the old colour became rare.
+  4,364 people lived in its 1.88 square kilometres in 2015.

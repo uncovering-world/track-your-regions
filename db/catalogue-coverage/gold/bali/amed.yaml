@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amed
+ids: {wikidata: Q18209257}
+statements:
+  name: Amed
+  alias: [Pantai Amed]
+  shape: area
+  location: {lat: -8.33333, lon: 115.65}
+  placed_in: Indonesia > Bali > Karangasem
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8064332/daftar-destinasi-wisata-gratis-di-bali-untuk-traveler-hemat", note: "with no charge to enter the area, by the page of August 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amed_(Bali)"
+  picture: "Golden Hour in Amed.jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Amed_(Bali)"
+  - https://id.wikipedia.org/wiki/Amed
+  - https://en.wikivoyage.org/wiki/Amed
+  - "https://www.detik.com/bali/wisata/d-8064332/daftar-destinasi-wisata-gratis-di-bali-untuk-traveler-hemat"
+  - https://www.wikidata.org/wiki/Q18209257
+unmodelled:
+  - fact: "The coast from just east of Amed to the island's easternmost point has been a marine protected area since 2017, part of the Karangasem Bali Marine Conservation area"
+    missing: "a marine protected area, and the year it was declared; no field holds a protection"
+notes: |
+  A string of fishing villages on some 14 km of dry coast under Mount Agung, where people come to dive, snorkel and do
+  little else. Amed is the first village, and travellers use its name for all of them: Jemeluk, Bunutan, Lipah,
+  Selang, Banyuning, Aas. The sand is black or grey and outrigger boats stand on it. Sea salt is still made here in
+  the old way, though less and less. The sun rises over the sea, and at dusk the light falls behind the volcano. The
+  wreck of a Japanese patrol boat lies 10 to 20 metres off the beach of Banyuning.

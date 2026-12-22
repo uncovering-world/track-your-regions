@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dreamland-beach
+ids: {wikidata: Q4261865}
+statements:
+  name: Dreamland Beach
+  alias: [New Kuta Beach, Pantai Dreamland, Cimongka]
+  shape: area
+  location: {lat: -8.79944, lon: 115.11778}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir", note: "with a charge for parking only, by the page of May 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Dreamland_Beach
+  picture: "Dreamland Beach Bali.jpg"
+  outline: {osm: relation/9848424}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Dreamland_Beach
+  - https://id.wikipedia.org/wiki/Pantai_Dreamland
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir"
+  - https://www.nowbali.co.id/things-to-do-in-uluwatu-where-culture-meets-leisure/
+  - https://www.wikidata.org/wiki/Q4261865
+notes: |
+  A beach of white sand under limestone cliffs in Pecatu, about 200 metres long, with big waves and many people.
+  It was a hidden place of surfers and nudists, with huts for refreshment, until a company of Tommy Suharto, the president's son, bought the land
+  in 1995 for a resort, which gave it its official name, New Kuta Beach.
+  By the English article Australians named it Dreamland; the Indonesian one takes the name from the villagers' hopes in a building project
+  that stood still.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jungutbatu
+ids: {wikidata: Q14633109}
+statements:
+  name: Jungutbatu
+  alias: [Jungut Batu, Jungut Batu Beach, Pantai Jungutbatu]
+  shape: area
+  location: {value: {lat: -8.6787, lon: 115.4531}, source: "https://www.wikidata.org/wiki/Q14633109", note: "the village's point; the beach lies some 500 m to the west"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-lembongan, source: "https://id.wikipedia.org/wiki/Jungutbatu,_Nusa_Penida,_Klungkung"}
+  access: open
+  visible: something
+  website: https://jungutbatu.desa.id/
+  wikipedia_url: "https://id.wikipedia.org/wiki/Jungutbatu,_Nusa_Penida,_Klungkung"
+  picture: "Lembongan 1.jpg"
+  outline: {osm: relation/20447481}
+kinds:
+  beaches-and-swimming: {}
+  towns-and-villages: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Jungutbatu,_Nusa_Penida,_Klungkung"
+  - https://en.wikivoyage.org/wiki/Nusa_Lembongan
+  - https://www.nowbali.co.id/nusa-lembongan/
+  - https://jungutbatu.desa.id/
+  - https://www.wikidata.org/wiki/Q14633109
+notes: |
+  A village in the north of Nusa Lembongan and the beach before it, where most boats from Sanur land. Backpackers and
+  surfers came here first, and it still has the most guesthouses and cheap places to eat. The white beach is pleasant
+  and narrow in places; people gather on it for the sunset, with Bali across the water.
+  The item is the village's, with 3,370 people in 2010; the beach has none of its own. The survey asks for the beach
+  alone; the village is what the item, the article and the guide describe, so the file has both kinds.

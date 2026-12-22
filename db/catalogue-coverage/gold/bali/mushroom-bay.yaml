@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mushroom-bay
+ids: {}
+statements:
+  name: Mushroom Bay
+  alias: [Mushroom Beach]
+  shape: area
+  location: {value: {lat: -8.681397, lon: 115.434213}, source: "https://commons.wikimedia.org/wiki/File:Nusa_Lembongan_Mushroom_Beach.JPG", note: "where a photograph of the beach was taken"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-lembongan, source: https://en.wikivoyage.org/wiki/Nusa_Lembongan}
+  access: open
+  visible: something
+  picture: "Nusa Lembongan Mushroom Beach.JPG"
+  outline: {osm: relation/9832150}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Nusa_Lembongan
+  - https://www.nowbali.co.id/nusa-lembongan/
+  - "https://travel.detik.com/cerita-perjalanan/d-5397724/mushroom-beach-yang-bikin-nge-fly-di-nusa-lembongan"
+  - "https://commons.wikimedia.org/wiki/File:Nusa_Lembongan_Mushroom_Beach.JPG"
+notes: |
+  A small sheltered bay with white sand on the west side of Nusa Lembongan, south-west of Jungut Batu, with small restaurants by the water.
+  Some of the boats from Bali land here, and it is at its best after three in the afternoon, when the day trippers have gone.
+  It has no Wikidata item and no article.

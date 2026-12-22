@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amlapura
+ids: {wikidata: Q4747059}
+statements:
+  name: Amlapura
+  alias: [Karangasem, Kuta Negara Karangasem]
+  shape: area
+  location: {lat: -8.447, lon: 115.615}
+  placed_in: Indonesia > Bali > Karangasem
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Amlapura
+  picture: "Puri Agung Karangasem.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Amlapura
+  - "https://id.wikipedia.org/wiki/Amlapura_(kota)"
+  - https://de.wikipedia.org/wiki/Amlapura
+  - https://ban.wikipedia.org/wiki/Amlapura
+  - https://www.wikidata.org/wiki/Q4747059
+unmodelled:
+  - fact: "Amlapura counts 22 June 1611 as the day it was established"
+    missing: "a town's founding day; stood and construction are a building's"
+notes: |
+  The capital of the regency of Karangasem, a small and tidy town at the south-eastern foot of Mount Agung, once a
+  royal seat. The old palace, Puri Agung Karangasem, has a file of its own.
+  The eruption of 1963 destroyed part of the town. It was rebuilt, and changed its name from Karangasem, which many
+  still use, to Amlapura: in 1963 by the text of every article, on 17 August 1971 by the infobox of the English one
+  and on 17 August 1963 by that of the Indonesian one.
+  37,308 people lived in it in 2010, and 31,869 in 2018.

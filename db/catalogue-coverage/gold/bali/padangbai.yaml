@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: padangbai
+ids: {wikidata: Q1910262}
+statements:
+  name: Padangbai
+  alias: [Padang Bai, Teluk Padang, Teluk Labuhan Amuk]
+  shape: area
+  location: {value: {lat: -8.53102, lon: 115.50909}, source: "https://www.openstreetmap.org/relation/20447534", note: "by the harbour, just inside OpenStreetMap's shore; Wikidata and the English and German articles stand about a kilometre inland, at -8.52532, 115.50373"}
+  placed_in: Indonesia > Bali > Karangasem
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Padangbai
+  picture: "Padangbai aerial 2026 02.jpg"
+  outline: {osm: relation/20447534}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Padangbai
+  - "https://id.wikipedia.org/wiki/Padangbai,_Manggis,_Karangasem"
+  - https://de.wikipedia.org/wiki/Padang_Bai
+  - https://en.wikivoyage.org/wiki/Padang_Bai
+  - https://www.wikidata.org/wiki/Q1910262
+  - "https://www.openstreetmap.org/relation/20447534"
+unmodelled:
+  - fact: "An inscription has the priest Empu Kuturan land in 1001 on the shore of Padang, which is held to be Padangbai"
+    missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+  - fact: "The waters of Padangbai at Blue Lagoon and Bias Tugel have been part of a marine protected area since 2017"
+    missing: "a marine protected area, and the year it was declared; no field holds a protection"
+  - fact: "Padangbai became a village of its own in 1992; until then it was a hamlet of Ulakan"
+    missing: "the year a place was given its rank by law; stood and construction are a building's"
+notes: |
+  A small harbour town in a horseshoe bay, where the ferry leaves for Lembar on Lombok and fast boats for the Gili islands.
+  Most travellers only pass, but it has a narrow town beach, two white coves within a walk, Blue Lagoon and Bias Tugel, about a dozen dive
+  schools and plain guesthouses rather than large hotels.
+  The temple Pura Silayukti, on the headland east of the bay, dates from the 11th century, and the priest Empu Kuturan is said to have lived there.
+  The village was called Padang; the Dutch, who built a harbour here, added their word for a bay.
+  3,294 people lived in its 3.60 square kilometres in 2016.

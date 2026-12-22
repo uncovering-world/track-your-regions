@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-lagoon-padangbai
+ids: {wikidata: Q124347512}
+statements:
+  name: Blue Lagoon
+  alias: [Blue Lagoon Beach, Pantai Blue Lagoon, Padang Kurungan]
+  shape: area
+  location: {lat: -8.53, lon: 115.5132}
+  placed_in: Indonesia > Bali > Karangasem
+  within: {value: padangbai, source: https://en.wikipedia.org/wiki/Padangbai}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8064332/daftar-destinasi-wisata-gratis-di-bali-untuk-traveler-hemat", note: "with a charge for parking only, by the page of August 2025"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Padangbai
+  picture: {rule: "the small white cove east of Padangbai's headland, seen from the shore or the air", note: "no picture of it was found on Commons in December 2026; the item's own is of another Blue Lagoon, near Nusa Lembongan"}
+  outline: {osm: way/256163825}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Padangbai
+  - https://en.wikivoyage.org/wiki/Padang_Bai
+  - "https://www.detik.com/bali/wisata/d-8064332/daftar-destinasi-wisata-gratis-di-bali-untuk-traveler-hemat"
+  - https://www.wikidata.org/wiki/Q124347512
+unmodelled:
+  - fact: "Blue Lagoon at Padangbai has been part of a marine protected area since 2017"
+    missing: "a marine protected area, and the year it was declared; no field holds a protection"
+notes: |
+  A cove just over the headland from Padangbai's harbour, one of the best places on Bali to snorkel or dive from the shore:
+  six dive sites, down to about 25 metres, for beginners as for the experienced. The currents grow strong when the tide turns.
+  Another Blue Lagoon, near Nusa Lembongan, is often mistaken for it, and the item's picture shows that one.

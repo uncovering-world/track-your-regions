@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balian-beach
+ids: {}
+statements:
+  name: Balian Beach
+  alias: [Pantai Balian]
+  shape: area
+  location: {value: {lat: -8.5027, lon: 114.96435}, source: "https://www.openstreetmap.org/node/2952600162", note: "OpenStreetMap's node of the beach; no page read gives its point"}
+  placed_in: Indonesia > Bali > Tabanan
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-7592366/niat-menolong-turis-australia-justru-hilang-terseret-ombak-pantai-balian", note: "the currents are dangerous: a man who went in to help another bather was swept away on 16 October 2024"}
+  visible: something
+  picture: "Balian Beach Sunset.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://www.nowbali.co.id/west-bali-menjangan-bull-races-rice-bowl-bali/
+  - "https://www.detik.com/bali/wisata/d-6372443/25-pantai-di-bali-yang-bagus-untuk-liburan"
+  - "https://www.detik.com/bali/berita/d-7592366/niat-menolong-turis-australia-justru-hilang-terseret-ombak-pantai-balian"
+  - "https://id.wikipedia.org/wiki/Lalanglinggah,_Selemadeg_Barat,_Tabanan"
+  - https://en.wikivoyage.org/wiki/Tabanan
+  - "https://www.openstreetmap.org/node/2952600162"
+notes: |
+  A beach of black sand and rock at the mouth of the river Balian, in Lalanglinggah on the west coast, about an hour and a half from Denpasar, that
+  almost every surfer on Bali has heard of. Its powerful waves and long swells are best from April to August.
+  It has no Wikidata item and no article.

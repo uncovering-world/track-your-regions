@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nusa-dua
+ids: {wikidata: Q277598}
+statements:
+  name: Nusa Dua
+  alias: [The Nusa Dua, Nusa Dua Beach]
+  shape: area
+  location: {lat: -8.8025, lon: 115.2275}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/bisnis/d-8329303/kawasan-the-nusa-dua-dipoles-ulang-itdc-targetkan-kunjungan-naik", note: "through guarded gates; its company said in January 2026 that the area stays open, with no charge added, during three years of works on its roads and paths. The English article still tells of a fee at the gate"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Nusa_Dua
+  picture: "Nusa Dua Beach (171041167).jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nusa_Dua
+  - https://id.wikipedia.org/wiki/Nusa_Dua
+  - https://en.wikivoyage.org/wiki/Nusa_Dua
+  - "https://www.detik.com/bali/bisnis/d-8329303/kawasan-the-nusa-dua-dipoles-ulang-itdc-targetkan-kunjungan-naik"
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - https://www.wikidata.org/wiki/Q277598
+notes: |
+  A planned enclave of more than 20 large hotels on 350 hectares by a white beach, laid out in the 1970s, 22 km from
+  Denpasar by the articles and 40 by the guide. The name means two islands: Peninsula Island, open from 06:00 to 22:00
+  with a charge for parking only, and the smaller, shadier Nusa Dharma with its temple. At Water Blow the swell is
+  forced up through a cleft in the rock at high tide.
+  Geger Beach, just outside the gates, and Museum Pasifika, inside them, have files of their own.

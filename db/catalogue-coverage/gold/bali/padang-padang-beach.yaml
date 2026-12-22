@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: padang-padang-beach
+ids: {wikidata: [Q125700900, Q56392566]}
+statements:
+  name: Padang Padang Beach
+  alias: [Pantai Padang Padang, Pantai Labuan Sait, Labuan Sait Beach]
+  shape: area
+  location: {value: {lat: -8.8112, lon: 115.1036}, source: https://en.wikivoyage.org/wiki/Bukit_Peninsula, note: "Q56392566 agrees; Q125700900 and the English article stand 270 m further west, at -8.81114, 115.1012"}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: https://en.wikipedia.org/wiki/Padang_Padang_Beach, note: "for an entrance fee, down 120 steps and through a gap between a fallen rock and the cliff"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Padang_Padang_Beach
+  picture: "Padang Padang Beach Bali.jpg"
+  outline: {osm: way/156791354}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Padang_Padang_Beach
+  - https://id.wikipedia.org/wiki/Pantai_Padang-Padang
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/wisata/d-6370734/pesona-dan-daya-tarik-alami-pantai-padang-padang-bali"
+  - https://www.nowbali.co.id/things-to-do-in-uluwatu-where-culture-meets-leisure/
+  - https://www.wikidata.org/wiki/Q125700900
+  - https://www.wikidata.org/wiki/Q56392566
+notes: |
+  A cove of fine white sand, 110 metres long, under the cliffs of Pecatu, and one of the busiest beaches near Uluwatu.
+  Offshore breaks a left-hand wave called the Balinese Pipeline, among the best in the world when conditions are right, and the
+  Rip Curl Cup is surfed on it. The film "Eat Pray Love" of 2010 was shot here in part. Monkeys steal what is left lying about.
+  Two Wikidata items describe the one beach.

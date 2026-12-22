@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jemeluk
+ids: {wikidata: Q116268240}
+statements:
+  name: Jemeluk
+  alias: [Jemeluk Bay, Pantai Jemeluk]
+  shape: area
+  location: {value: {lat: -8.3358, lon: 115.6598}, source: https://en.wikivoyage.org/wiki/Amed}
+  placed_in: Indonesia > Bali > Karangasem
+  within: {value: amed, source: https://en.wikivoyage.org/wiki/Amed, note: "one of the villages travellers call Amed"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8701733/itinerary-seru-di-bali-timur-seharian-di-amed-bisa-ke-mana-saja", note: "people swim out to the reef from the beach, and masks are let there, by the page of October 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amed_(Bali)"
+  picture: {rule: "the bay of Jemeluk with its beach or its reef, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Amed
+  - "https://www.detik.com/bali/wisata/d-8701733/itinerary-seru-di-bali-timur-seharian-di-amed-bisa-ke-mana-saja"
+  - "https://en.wikipedia.org/wiki/Amed_(Bali)"
+  - https://id.wikipedia.org/wiki/Amed
+notes: |
+  The bay next to Amed village, held to be one of the prettiest of this coast and its best snorkelling: coral and plenty of fish within a
+  swim of the beach, and beyond a gentle slope a wall that drops to 40 metres for divers.
+  Its item gives no point, and it has no article; the one linked is Amed's.

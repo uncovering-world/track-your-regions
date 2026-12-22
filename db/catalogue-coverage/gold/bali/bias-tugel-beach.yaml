@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bias-tugel-beach
+ids: {wikidata: Q124347551}
+statements:
+  name: Bias Tugel Beach
+  alias: [Bias Tugal, Pantai Bias Tugel, White Sand Beach, Secret Beach, Pantai Kecil, Little Beach]
+  shape: area
+  location: {lat: -8.53631, lon: 115.50894}
+  placed_in: Indonesia > Bali > Karangasem
+  within: {value: padangbai, source: https://en.wikipedia.org/wiki/Padangbai}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8064332/daftar-destinasi-wisata-gratis-di-bali-untuk-traveler-hemat", note: "no ticket, Rp 2,000 to park, in August 2025; steep, stony steps lead down. A page of June 2024 adds Rp 2,000 a person for cleaning"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Padangbai
+  picture: "Padangbai Secret Beach 1.jpg"
+  outline: {osm: way/256163823}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Padangbai
+  - "https://www.detik.com/bali/wisata/d-8064332/daftar-destinasi-wisata-gratis-di-bali-untuk-traveler-hemat"
+  - "https://www.detik.com/bali/wisata/d-7370054/pantai-bias-tugel-di-bali-timur-daya-tarik-harga-tiket-fasilitas-rute"
+  - https://www.nowbali.co.id/bali-hidden-beaches-and-surf-breaks/
+  - https://www.wikidata.org/wiki/Q124347551
+unmodelled:
+  - fact: "Bias Tugel Beach has been part of a marine protected area since 2017"
+    missing: "a marine protected area, and the year it was declared; no field holds a protection"
+notes: |
+  A white cove about 130 metres long over the hill from Padangbai's harbour, with a few warungs, snorkelling, and waves
+  that can be strong by the shore. By road it is a detour of 1.4 km.
+  The name means cut-off sand: here the black sand of the south-east coast gives way to white.

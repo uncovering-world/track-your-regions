@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangli
+ids: {wikidata: Q4200392}
+statements:
+  name: Bangli
+  shape: area
+  location: {lat: -8.45417, lon: 115.35444}
+  placed_in: Indonesia > Bali > Bangli
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Bangli,_Bangli"
+  picture: "Bangli 200507-3.jpg"
+  outline: {osm: relation/20447237}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Bangli,_Bangli"
+  - https://de.wikipedia.org/wiki/Bangli
+  - "https://ban.wikipedia.org/wiki/Bangli,_Bangli"
+  - https://www.wikidata.org/wiki/Q4200392
+notes: |
+  A market town on the southern flank of the mountains, at about 430 metres and pleasantly cool, once the seat of a kingdom
+  that sprang from the dynasty of Gelgel. Visitors come for the temple Pura Kehen at its northern edge, which has a file of its own.
+  The name also covers the district, 56.26 square kilometres with 50,480 people in 2015, and the regency, which reaches to
+  Mount Batur. The village of Penglipuran is in the district, about 5 km north of the town.

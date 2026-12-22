@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: semarapura
+ids: {wikidata: Q7449126}
+statements:
+  name: Semarapura
+  alias: [Klungkung, Kota Semarapura]
+  shape: area
+  location: {lat: -8.53528, lon: 115.40361}
+  placed_in: Indonesia > Bali > Klungkung
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Semarapura
+  picture: "Semarapura01s.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Semarapura
+  - https://id.wikipedia.org/wiki/Semarapura
+  - https://en.wikivoyage.org/wiki/Klungkung
+  - https://www.wikidata.org/wiki/Q7449126
+unmodelled:
+  - fact: "Semarapura was founded by Ida Dewa Agung Jambe I, the first king of Klungkung, after he took Gelgel in 1686"
+    missing: "a town's founding: the founder and the year; stood and construction are a building's"
+notes: |
+  The small capital of the regency of Klungkung, which most travellers and the guide simply call Klungkung. They come for what is left of
+  the royal palace and for the painted ceilings of Kerta Gosa, on the central crossroads. A night market opens on Jalan Gunung Rinjani, and gongs are sold in town.
+  It was the seat of the last kingdom to hold out: in 1908 the king led some 200 of his family and court to
+  their deaths before the Dutch guns.
+  The town was named Klungkung after independence and took its old name back on 28 April 1992. 26,269 people lived in it in 2021.

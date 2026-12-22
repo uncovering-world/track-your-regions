@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pererenan-beach
+ids: {wikidata: Q12504938}
+statements:
+  name: Pererenan Beach
+  alias: [Pantai Pererenan]
+  shape: area
+  location: {value: {lat: -8.65055, lon: 115.11989}, source: "https://www.openstreetmap.org/way/260664583", note: "inside OpenStreetMap's outline of the beach; Wikidata's point, -8.641651, 115.129408, is the village's, more than a kilometre inland"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: canggu, source: https://en.wikipedia.org/wiki/Canggu, note: "one of the nine beaches of Canggu; by law it lies in Pererenan, a village of the district of Mengwi"}
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Pererenan,_Mengwi,_Badung"
+  picture: "IconPantaiPererenan.jpg"
+  outline: {osm: way/260664583}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Pererenan,_Mengwi,_Badung"
+  - https://en.wikipedia.org/wiki/Canggu
+  - https://en.wikivoyage.org/wiki/Canggu
+  - "https://travel.detik.com/domestic-destination/d-7820916/pantai-pererenan-bali-spot-terbaik-untuk-surfing-hingga-nonton-sunset"
+  - "https://www.detik.com/bali/wisata/d-8134952/ini-deretan-pantai-terbaik-di-canggu-yang-wajib-dikunjungi"
+  - "https://travel.detik.com/fototravel/d-6235791/pantai-pererenan-tempat-surfing-favoritnya-para-bule-di-bali"
+  - "https://www.openstreetmap.org/way/260664583"
+notes: |
+  A quieter beach of dark, slightly coarse sand just west of Echo Beach, with large, steady waves. The pages disagree on whom
+  they suit: experienced surfers only, or learners too. A statue of Gajah Mina, half elephant and half fish, stands by it.
+  The item is the village's, which had 3,191 people in 2016; the beach has none of its own.
