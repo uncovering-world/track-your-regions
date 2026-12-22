@@ -418,8 +418,7 @@ A person asks for their own account to be deleted; it is hidden and signed out a
 14 days later (`ACCOUNT_DELETION_DAYS`, `@tyr/shared/auth`). Until then a sign-in offers only to
 cancel that or to erase it now
 ([ADR-0282](../decisions/0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md),
-#1176). No screen offers it yet: the web tells a person who signs in to such an account that it is
-being deleted, and until when.
+#1176). No screen offers to ask for it yet.
 
 ### Asking, cancelling, erasing
 
@@ -459,6 +458,15 @@ person to somebody else asks `deletion_requested_at IS NULL`, or takes the name 
 request or a delete that would leave no admin a person can sign in as, and orders two who ask at once.
 An admin waiting to be erased does not count, nor does one with no password and no provider, such as
 the build's own account, nor one with a password alone whose address was never verified.
+
+### On the web
+
+**A sign-in during the days.** `login` and `exchangeAuthCode` answer the session or `DeletionPending`,
+and for the latter both doors open `WaitingAccountDialog`: *Keep my account*, or *Erase it now*, which
+asks once more. The one-time token is component state and nothing else: no address, storage, log or
+message holds it. The server's own refusal means the token is used up or expired, so the sign-in form
+opens again with that sentence. A spent limit or no answer at all leaves the choice open. The dialog is a
+chunk of its own, since few ever open it.
 
 ### What the erasure takes, and what it leaves
 

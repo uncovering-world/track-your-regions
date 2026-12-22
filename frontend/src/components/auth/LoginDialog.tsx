@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -16,16 +16,25 @@ import {
 import GoogleIcon from '@mui/icons-material/Google';
 import AppleIcon from '@mui/icons-material/Apple';
 import { useAuth } from '../../hooks/useAuth';
-import { AuthError, getGoogleAuthUrl, getAppleAuthUrl, getLastGoogleEmail, clearLastGoogleEmail, resendVerification } from '../../api/auth';
+import {
+  AuthError, getGoogleAuthUrl, getAppleAuthUrl, getLastGoogleEmail, clearLastGoogleEmail, resendVerification, type DeletionPending,
+} from '../../api/auth';
+import { ChunkBoundary } from '../shared/ChunkBoundary';
 import { PasswordField } from '../shared/PasswordField';
+import { lazyChunk } from '../../utils/lazyChunk';
+
+// Opened by the few who sign in to an account that waits to be erased, so it is no part of what every page loads.
+const WaitingAccountDialog = lazyChunk(() => import('./WaitingAccountDialog').then(m => ({ default: m.WaitingAccountDialog })));
 
 interface LoginDialogProps {
   open: boolean;
   onClose: () => void;
   onSwitchToRegister: () => void;
+  /** A sign-in already made to an account that waits to be erased, to open on. */
+  waiting?: DeletionPending;
 }
 
-export function LoginDialog({ open, onClose, onSwitchToRegister }: LoginDialogProps) {
+export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrivedWaiting }: LoginDialogProps) {
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -35,6 +44,11 @@ export function LoginDialog({ open, onClose, onSwitchToRegister }: LoginDialogPr
   const [needsVerification, setNeedsVerification] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
   const [resendMessage, setResendMessage] = useState<string | null>(null);
+  // The account signed in to waits to be erased (#1176). Its one-time token is held here alone, in memory.
+  const [waiting, setWaiting] = useState<DeletionPending | null>(arrivedWaiting ?? null);
+  // Which sending of the form this is: closing the dialog ends it, and its answer then says nothing here.
+  // The form stays busy until that answer all the same, or it could come after a second one's and sign in the first account.
+  const attempt = useRef(0);
 
   // Load last used Google email on mount
   useEffect(() => {
@@ -47,14 +61,21 @@ export function LoginDialog({ open, onClose, onSwitchToRegister }: LoginDialogPr
     e.preventDefault();
     setError(null);
     setIsLoading(true);
+    const mine = ++attempt.current;
 
     try {
-      await login({ email, password });
+      const answer = await login({ email, password });
+      if (attempt.current !== mine) return;
+      setPassword('');
+      if (answer) {
+        setWaiting(answer);
+        return;
+      }
       onClose();
       // Reset form
       setEmail('');
-      setPassword('');
     } catch (err) {
+      if (attempt.current !== mine) return;
       if (err instanceof AuthError && err.code === 'EMAIL_NOT_VERIFIED') {
         setNeedsVerification(true);
         setError(err.message);
@@ -97,13 +118,27 @@ export function LoginDialog({ open, onClose, onSwitchToRegister }: LoginDialogPr
   };
 
   const handleClose = () => {
+    attempt.current += 1;
     setError(null);
     setEmail('');
     setPassword('');
     setNeedsVerification(false);
     setResendMessage(null);
+    setWaiting(null);
     onClose();
   };
+
+  if (open && waiting) {
+    return (
+      <ChunkBoundary>
+        <WaitingAccountDialog
+          waiting={waiting}
+          onSignInAgain={(why) => { setWaiting(null); setError(why); }}
+          onClose={handleClose}
+        />
+      </ChunkBoundary>
+    );
+  }
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="xs" fullWidth>

@@ -10,7 +10,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { jwtDecode } from 'jwt-decode';
 import type { AuthState, LoginCredentials, RegisterCredentials } from '../types/auth';
-import type { PublicUser } from '../api/auth';
+import type { DeletionPending, PublicUser, SessionStarted } from '../api/auth';
 import {
   login as apiLogin,
   register as apiRegister,
@@ -18,6 +18,7 @@ import {
   getCurrentUser,
   verifyEmail as apiVerifyEmail,
   changePassword as apiChangePassword,
+  cancelDeletion as apiCancelDeletion,
   setLastGoogleEmail,
   clearLastGoogleEmail,
   type ChangePasswordInput,
@@ -46,11 +47,14 @@ interface JWTPayload {
 // =============================================================================
 
 interface AuthContextType extends AuthState {
-  login: (credentials: LoginCredentials) => Promise<void>;
+  /** Null once signed in, or what is answered for an account that waits to be erased (#1176): the tab changes nothing. */
+  login: (credentials: LoginCredentials) => Promise<DeletionPending | null>;
   register: (credentials: RegisterCredentials) => Promise<{ message: string }>;
   verifyEmail: (token: string) => Promise<void>;
   changePassword: (input: ChangePasswordInput) => Promise<string>;
   logout: () => Promise<void>;
+  /** Keeps an account that waits to be erased, and signs in to it. */
+  cancelDeletion: (deletionToken: string) => Promise<void>;
   getAccessToken: () => string | null;
   authFetch: <T>(url: string, options?: RequestInit) => Promise<T>;
 }
@@ -76,6 +80,11 @@ function parseToken(token: string): JWTPayload | null {
   } catch {
     return null;
   }
+}
+
+/** Keeps the address of an account that signs in with Google, for a quicker sign-in next time. */
+function rememberGoogleEmail(user: PublicUser): void {
+  if (user.email && user.authProvider === 'google') setLastGoogleEmail(user.email);
 }
 
 // =============================================================================
@@ -217,22 +226,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Auth Actions
   // ==========================================================================
 
-  const login = useCallback(async (credentials: LoginCredentials): Promise<void> => {
-    const response = await apiLogin(credentials);
+  /** The tab takes the session a sign-in started. */
+  const adoptSession = useCallback((session: SessionStarted): void => {
+    accessToken = session.accessToken;
+    setGlobalAccessToken(session.accessToken);
 
-    accessToken = response.accessToken;
-    setGlobalAccessToken(response.accessToken);
-
-    const payload = parseToken(response.accessToken);
+    const payload = parseToken(session.accessToken);
     if (payload) {
       tokenExpiresAt = payload.exp * 1000;
     }
 
-    setUser(response.user);
+    setUser(session.user);
 
     // A new identity: forget what the last one left (`forgetIdentity`)
     forgetIdentity();
   }, [forgetIdentity]);
+
+  const login = useCallback(async (credentials: LoginCredentials): Promise<DeletionPending | null> => {
+    const answer = await apiLogin(credentials);
+    if ('deletionToken' in answer) return answer;
+    adoptSession(answer);
+    return null;
+  }, [adoptSession]);
 
   const register = useCallback(async (credentials: RegisterCredentials): Promise<{ message: string }> => {
     const response = await apiRegister(credentials);
@@ -241,21 +256,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const verifyEmail = useCallback(async (token: string): Promise<void> => {
-    const response = await apiVerifyEmail(token);
-
-    accessToken = response.accessToken;
-    setGlobalAccessToken(response.accessToken);
-
-    const payload = parseToken(response.accessToken);
-    if (payload) {
-      tokenExpiresAt = payload.exp * 1000;
-    }
-
-    setUser(response.user);
-
-    // A new identity: forget what the last one left (`forgetIdentity`)
-    forgetIdentity();
-  }, [forgetIdentity]);
+    adoptSession(await apiVerifyEmail(token));
+  }, [adoptSession]);
 
   const changePassword = useCallback(async (input: ChangePasswordInput): Promise<string> => {
     const response = await apiChangePassword(input);
@@ -296,6 +298,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Then notify server (fire and forget) — server clears cookie
     await apiLogout(endingToken);
   }, [forgetIdentity]);
+
+  const cancelDeletion = useCallback(async (deletionToken: string): Promise<void> => {
+    const session = await apiCancelDeletion(deletionToken);
+    adoptSession(session);
+    rememberGoogleEmail(session.user);
+  }, [adoptSession]);
 
   // ==========================================================================
   // Token Access
@@ -363,10 +371,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const userProfile = await getCurrentUser(oauthAccessToken);
         setUser(userProfile);
 
-        // Save email for quick re-login (Google only)
-        if (userProfile.email && userProfile.authProvider === 'google') {
-          setLastGoogleEmail(userProfile.email);
-        }
+        rememberGoogleEmail(userProfile);
 
         // A new identity: forget what the last one left (`forgetIdentity`)
         forgetIdentity();
@@ -403,6 +408,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     verifyEmail,
     changePassword,
     logout,
+    cancelDeletion,
     getAccessToken,
     authFetch,
   };
