@@ -170,8 +170,8 @@ Commit the changes following the conventions in `docs/tech/development-guide.md`
 - **Docs in dedicated commits** — documentation updates are separate from code commits
 
 Then summarize what was built and suggest:
-- **If the branch gave a rule a new owner**: run `/refactor-check` first — it finds the guards the owner made obsolete and drafts the Description paragraph that names what was deleted
-- **To create a PR**: run `/pr-create` — it fills the template, references the issue (`Closes #$ARGUMENTS`, or `Part of #$ARGUMENTS` if partial), enforces the clean-history gate, and moves every referenced issue to 👀 In review on the board
+- **If the branch gave a rule a new owner**: run `/refactor-check` first — it finds the guards the owner made obsolete and drafts the paragraph of the pull request that names what was deleted
+- **To create a PR**: run `/pr-create` — it writes the description, references the issue (`Closes #$ARGUMENTS`, or `Part of #$ARGUMENTS` if partial), enforces the clean-history gate, and moves every referenced issue to 👀 In review on the board
 - **To continue work**: list any remaining items from the issue that weren't addressed
 
 ### 9. Babysit the PR

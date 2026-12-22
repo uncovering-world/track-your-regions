@@ -177,7 +177,7 @@ that wants to be two pull requests.
 
 `/pr-create` runs this before opening a pull request. Over budget, it proposes a
 split along those seams; when the surface is inherently one change, it records
-the reason in the pull request body under **Additional Comments**, as one line
+the reason in the folded part of the pull request's description, under *How it works*, as one line
 beginning `Review surface:`, so a reviewer opening a 3 000-line diff knows it was
 a decision and what the decision was. A recorded reason is enough — the pull
 request then proceeds normally.

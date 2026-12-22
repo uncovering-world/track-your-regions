@@ -168,8 +168,8 @@ Signed-off-by: <Your Name> <Your Email>
 1. Fork the repo, create your feature branch from `main`. Branch name should be in the form `feature/<Feature Name>` for new features and `fix/<Issue Number>` for bug fixes.
 2. Ensure code passes linting, has adequate test coverage, and adheres to our structure and style guide.
 3. Create a PR to merge your feature branch into `main` of the original repo.
-4. In the PR description, provide a clear explanation of your changes and the motivation behind them.
-5. If the PR changes what the web app shows, put screenshots in the description, before and after (`docs/tech/development-guide.md` § Screenshots in a pull request). They are public: no real person's name or email, no key, no private address.
+4. Write the PR description by its template. Open with what changes for a person and why, in words anybody understands, and put everything technical into the folded section (`docs/tech/development-guide.md` § The description of a pull request). Answer the questions at its end as well as you can.
+5. If the PR changes what the web app shows, put screenshots right after what changes, before and after (`docs/tech/development-guide.md` § Screenshots in a pull request). They are public: no real person's name or email, no key, no private address.
 6. In the PR description, reference the issues the PR addresses: `Closes #<N>` / `Fixes #<N>` when the PR completes the issue, `Part of #<N>` for partial progress (the issue stays open), `Relates to #<N>` for a loose association.
    This will trigger bots to check that the PR's changes address all the requirements of the issue.
 7. PRs are reviewed with the help of AI bots @coderabbitai and @CodiumAI-Agent. Pay attention to their comments. If you disagree, provide a clear explanation in the comments.

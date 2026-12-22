@@ -1254,6 +1254,69 @@ a screen is refused, so the screen is looked at, never answered. The stack's set
 the main checkout's `.env` (`STACK_ENV_FILE` names another), and `BRANCH_API_PORT` moves the backend
 off 3091. Ctrl-C stops both servers.
 
+### The description of a pull request
+
+Somebody who opens a pull request wants to know what is being done and why. The description answers that
+first, in a part a product person or any programmer understands at one reading. Everything technical stands
+below it, folded (#3372). `.github/PULL_REQUEST_TEMPLATE.md` has the sections in their order.
+
+**The part for a person** takes about a minute to read, 200 words at most.
+
+| Section | Says |
+|---|---|
+| *What changes* | What a person could do before, what they can do now, and why. A real place or a real screen is the example. A change nobody will see says so, and what it is good for. |
+| *Screenshots* | § Screenshots in a pull request, whose table says when the section is owed. |
+| *Who will notice* | A visitor, a curator or an admin, and where. |
+| *What is left to do* | What the maintainer has to decide first, asked as a question, or "Nothing to decide". Then what has to be done afterwards on the test server. |
+
+- It names no file, function, table or commit, and no number of an issue or a decision record. Where one
+  helps, a few words say what it is and link to it: "the wish to delete an account", with the link on the words.
+- It holds no abbreviation, no word of our own and none of a programmer's day. The dev stack is "the test
+  server", a sync run "an update", and "merge" is left out. Where a word cannot be avoided, the text explains
+  it at once: "A curator is a person who checks the facts we show about places."
+- Simple is not vague. The title and *What changes* say what was done and why, not the effect alone, and who
+  did it. "Get new dates from Wikidata again" fits five different changes. "Make World Heritage dates work with
+  Wikidata's new search service" fits one. A detail stays, in plain words, where a reader without
+  it would picture another change. Every other detail goes below the fold.
+- Its sentences follow the rules of `docs/tech/interface-writing.md`.
+- The title keeps the same rule. It says the result, as an order: "Let a person ask for their account to be
+  deleted".
+
+**The folded part** is for reviewers and agents, and loses nothing they need. It opens with `Fixes #N`,
+`Part of #N` or `Relates to #N`, where there is an issue.
+
+| Section | Holds |
+|---|---|
+| *Where to start* | The file or the rule to read first, and what is easy to misread. |
+| *How it works* | What the diff does not show: the reasons, the measurements with their commands, what was deleted, how a decision record and an issue were reconciled, the reason for a surface over the budget (§ Review Surface). |
+| *After the merge* | A numbered list for whoever keeps a running copy, in the order of the work: a migration and whether it rewrites rows, `db:migrate`, a restart, a build, a run, a measurement, a setting. Each with its command and what to see when it worked. Left out where the change needs only the pull. |
+| *Answers* | The questions below. |
+
+**The answers** replace a checklist. Each asks for something nothing else checks, and an honest answer can
+be *nothing*: what was looked at in the running app and what was seen; what was not checked, and what will
+show it; where the change differs from its issue, and why; what was decided without asking; what breaks if
+the change is wrong, and how it is undone. An answer gives its evidence in a few words. "Yes", "no", "done"
+and a tick are no answers. What a hook or CI checks is not asked.
+
+**Two things hold the form.** `/pr-create` runs both before it opens a pull request:
+
+- `node scripts/pr-description.mjs <file> --title "<title>"` checks what a script can: the sections and the
+  answers are there, the first part keeps its length and names nothing from the code. A contribution by hand
+  is not held up by it, since no check on GitHub runs it.
+- The agent `plain-reader`, which has read nothing of the project, reads the part for a person. It says what
+  changes and for whom, and lists every word it did not understand. The text is rewritten until the first is
+  right and the second is empty.
+
+**It says what the branch holds.** It is written from the diff once the branch is done, and read against it
+again after each review round that changed something.
+
+**Where this comes from.** Google asks that a description [say what and why](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)
+and stand without its links. GitHub asks authors to [cut what an agent wrote](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/)
+before anybody is asked to review it. Anthropic asks an agent for [evidence, not for a claim](https://code.claude.com/docs/en/best-practices)
+that it works. Over 23,247 pull requests by coding agents, those whose description disagreed with the code
+were merged in 28 % of cases against 80 % ([Gong et al., 2026](https://arxiv.org/abs/2601.04886), an
+association and not a proof), and the commonest fault was a change described and never made.
+
 ### Screenshots in a pull request
 
 A pull request that changes what a person sees in the web app shows it in its description. The maintainer
@@ -1485,7 +1548,7 @@ The project's workflows are skills, one `SKILL.md` each in `.claude/skills/<name
 | `/feature <issue#>` | Start work on a feature — reads the issue's type, fields and hierarchy (an Epic with a slice list whose every slice carries its ledger mark — `→ #N`, `→ merged into #N` or `→ dropped: …` — points at its sub-issues; one with no list yet or with unmarked slices is reconciled against the sub-issues it already has and then decomposed into the rest instead of coded — each marked on the Epic as it is created — blocked or not, the slices carrying its blockers; a blocked non-Epic is refused), creates branch (board → 🏗 In progress; an issue in ⏳ Waiting is resumed, never re-started), enters plan mode, checks for reusable code, updates docs |
 | `/fix <issue#>` | Fix a bug — the same state, blocker and Epic gates as `/feature` (neither command gates on type: a bug that needs a design may go through `/feature`), then minimal change (board → 🏗 In progress; an issue in ⏳ Waiting is resumed, never re-started), explains root cause before fixing |
 | `/commit` | Commit changes — organizes into atomic commits, enforces title+body format, filters junk |
-| `/pr-create` | Create a PR — rebases on main, fills PR template, moves referenced issues to 👀 In review, then babysits the PR until it is mergeable; after the merge a `Part of #N` issue goes to ⏳ Waiting, 🏗 In progress or 📋 Backlog, never staying in review |
+| `/pr-create` | Create a PR — rebases on main, writes its description from the actual changes, moves referenced issues to 👀 In review, then babysits the PR until it is mergeable; after the merge a `Part of #N` issue goes to ⏳ Waiting, 🏗 In progress or 📋 Backlog, never staying in review |
 | `/review-pr` | Review PR comments — analyzes, categorizes, creates action plan |
 | `/pr-comments-analyze` | Deep analysis of PR review comments with draft replies |
 | `/pr-comments-reply` | Post replies to addressed PR comments |
