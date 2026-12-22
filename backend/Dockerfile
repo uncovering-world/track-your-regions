@@ -20,10 +20,14 @@ FROM node:22-trixie-slim AS node-osm
 # for a .bz2 file (`decompressor` in src/services/dumps/read.ts), which Alpine
 # has from busybox and the slim Debian image does not ship. Their versions
 # follow the Debian release of the base image, as the GADM loader's do, so they
-# are not pinned one by one.
+# are not pinned one by one. The archive is read over HTTPS (ADR-0297), which
+# the slim base has no certificates for until the first of these steps.
 ARG PATCHES_AS_OF=
 # hadolint ignore=DL3008
 RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates \
+ && sed -i 's|^URIs: http:|URIs: https:|' /etc/apt/sources.list.d/*.sources \
+ && apt-get update \
  && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
         bzip2 \
@@ -56,7 +60,7 @@ USER node
 # which hadolint reads only as a missing FROM alias.
 # hadolint ignore=DL3022
 COPY --from=shared --chown=node:node . /packages/shared
-COPY --chown=node:node package*.json ./
+COPY --chown=node:node package*.json .npmrc ./
 RUN npm install
 
 # Source

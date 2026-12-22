@@ -13,10 +13,12 @@ FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3
 # (`npm run security:py:deps`), and moves with this base image. Ubuntu's security
 # patches come with them, rather than the package set the base was built with
 # (#3013): a cached layer keeps the patches of the day it was built, so
-# scripts/scan-image.sh sets PATCHES_AS_OF to rerun the step.
+# scripts/scan-image.sh sets PATCHES_AS_OF to rerun the step. The archive is
+# read over HTTPS (ADR-0297).
 ARG PATCHES_AS_OF=
 # hadolint ignore=DL3008
-RUN apt-get update \
+RUN sed -i 's|^URIs: http:|URIs: https:|' /etc/apt/sources.list.d/*.sources \
+ && apt-get update \
  && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
         python3-psycopg2 \

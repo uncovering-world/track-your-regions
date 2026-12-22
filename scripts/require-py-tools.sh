@@ -60,7 +60,10 @@ for tool in "${missing[@]}"; do
     ruff)      commands+=("ruff check --no-cache . ../db" "ruff format --no-cache --check . ../db") ;;
     mypy)      commands+=("mypy app" "(cd ../db && mypy)") ;;
     bandit)    commands+=("bandit -r app -c pyproject.toml" "(cd ../db && bandit -r . -c pyproject.toml)") ;;
-    pip-audit) commands+=("pip-audit -r requirements.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9" "pip-audit --no-deps --disable-pip -r ../db/requirements.txt") ;;
+    # The audit without the lockfiles' own check, whose script runs uv from the
+    # venv (scripts/audit-python.sh); `+cpu` is taken off as it does.
+    pip-audit) commands+=("sed 's/+cpu / /' requirements.txt > /tmp/lock.txt" "pip-audit --disable-pip -r /tmp/lock.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9" "pip-audit --disable-pip -r requirements-dev.txt" "pip-audit --no-deps --disable-pip -r ../db/requirements.txt") ;;
+    uv)        ;;
     # Two lanes: cv-python's own tests, and db/, which tests the part of the
     # GADM loader that needs neither a database nor GDAL (#665). Naming only the
     # first would print a command that leaves a gate un-run, which is the
@@ -114,7 +117,7 @@ done
     echo "    -e PYTHONDONTWRITEBYTECODE=1 \\"
     echo "    -e COVERAGE_FILE=/tmp/.coverage \\"
     echo "    -v \"$(dirname "$SCRIPT_DIR"):/w:z\" -w /w/cv-python python:3.12-slim \\"
-    printf "    sh -c 'pip install -q -r requirements.txt -r requirements-dev.txt -c constraints-cpu.txt"
+    printf "    sh -c 'pip install -q --require-hashes --only-binary :all: -r requirements.txt -r requirements-dev.txt"
     for cmd in "${commands[@]}"; do
       printf " \\\\\n         && %s" "$cmd"
     done

@@ -6,9 +6,10 @@
 #
 # The descriptions are the standard's own words. Level 3's requirements are not listed: the
 # project is held to Level 2 (standards-register.md). A fail or a partial names the issue that
-# owns it. A row that also answers a row of asvs-checklist.yaml names it in `asvs`. How the
-# pipeline itself is guarded is cicd-checklist.yaml's, and an image's base is
-# container-checklist.yaml's D13: a row here points there.
+# owns it, or says in `accepted` why the project lives with it. A row that also answers a row
+# of asvs-checklist.yaml names it in `asvs`. How the pipeline itself is guarded is
+# cicd-checklist.yaml's, and an image's base is container-checklist.yaml's D13: a row here
+# points there.
 
 meta:
   standard: "OWASP Software Component Verification Standard (SCVS)"
@@ -16,7 +17,7 @@ meta:
   url: "https://scvs.owasp.org/"
   target_level: 2
   last_audit: "2026-12-22"
-  result: "62 rows: 37 pass, 16 partial, 2 fail, 7 n/a."
+  result: "62 rows: 43 pass, 10 partial, 2 fail, 7 n/a."
 
 # What the components are, and where each kind comes from.
 components:
@@ -44,7 +45,7 @@ chapters:
       level: 1
       asvs: "V15.1.2"
       status: pass
-      notes: "npm: in the lockfiles, before the build. The rest is read from the built image into its list (2.9). Of cv-python's libraries the file pins 12 and the image holds 47, so two builds of one commit can differ; 5.6 holds that."
+      notes: "npm's and pip's are in the lockfiles, before the build. The rest is read from the built image into its list (2.9)."
     "1.2":
       desc: "Package managers are used to manage all third-party binary components"
       level: 1
@@ -135,14 +136,14 @@ chapters:
       desc: "Components defined in SBOM have accurate license information"
       level: 1
       status: partial
-      issue: "#3391"
-      notes: "Each package's own statement. Four npm packages make none that npm reads (arc, passport-local, passport-strategy, pause), nor do four of Debian's libraries."
+      accepted: "the list repeats what a package says of itself; a licence nobody stated is read by a person, once."
+      notes: "As each package states it. Five npm packages state none that npm reads, or misspell it, and scripts/audit-npm.mjs holds what their own licence files say. Four of Debian's libraries state none."
     "2.15":
       desc: "Components defined in SBOM have valid SPDX license ID's or expressions (if applicable)"
       level: 2
       status: partial
-      issue: "#3391"
-      notes: "As a package declares it, which is not always an SPDX name: one npm package spells its licence BDS-3-Clause."
+      accepted: "as 2.14."
+      notes: "As 2.14: splaytree-ts spells its licence BDS-3-Clause, and the list repeats it."
 
   V3_build_environment:
     "3.1":
@@ -170,7 +171,7 @@ chapters:
       desc: "Application build pipeline prohibits alteration of package management settings"
       level: 2
       status: pass
-      notes: "No job and no .npmrc changes a registry or a setting of a package manager. The one second index, PyTorch's, is named in a tracked file."
+      notes: "No job changes a registry or a setting of a package manager. Each npm tree's .npmrc turns install scripts off and names no registry; the one second index, PyTorch's, is named in cv-python's lockfile."
     "3.6":
       desc: "Application build pipeline prohibits the execution of arbitrary code outside of the context of a jobs build script"
       level: 2
@@ -205,9 +206,8 @@ chapters:
     "3.18":
       desc: "Checksums of all first-party and third-party components are documented for every build"
       level: 1
-      status: partial
-      issue: "#3391"
-      notes: "npm: an integrity hash per package. System packages: checked by the archive's own signature. pip: none is written down."
+      status: pass
+      notes: "npm and pip: a hash per package, in the lockfiles. System packages: checked by the archive's own signature."
     "3.19":
       desc: "Checksums of all components are accessible and delivered out-of-band whenever those components are packaged or distributed"
       level: 2
@@ -249,8 +249,8 @@ chapters:
       desc: "Package repository provides a verifiable way of correlating component versions to specific source codes in version control"
       level: 2
       status: partial
-      issue: "#3391"
-      notes: "npm and PyPI offer it as an attestation, which a package may leave out: 34 of the root's 228 packages and 83 of the backend's 517 installed ones carry one, all verified on 2026-12-22 (`npm audit signatures`). A component without one is matched to its source by name and version alone."
+      accepted: "ADR-0297, decision 8: attesting is its publisher's choice."
+      notes: "npm and PyPI offer it as an attestation, which a package may leave out: 144 of the backend's 717 packages carried one on 2026-12-22, all verified. `security:deps` verifies them again (`npm audit signatures`). A component without one is matched to its source by name and version."
     "4.11":
       desc: "Package repository provides auditability when components are updated"
       level: 1
@@ -260,14 +260,13 @@ chapters:
       desc: "Package repository requires code signing to publish packages to production repositories"
       level: 2
       status: partial
-      issue: "#3391"
-      notes: "npm signs what it serves. All 228 packages of the root and the 517 installed for the backend passed that check on 2026-12-22, but no gate repeats it. The distributions sign their archives, and apk and apt check. PyPI signs only an attested package."
+      accepted: "ADR-0297, decision 8: attesting is its publisher's choice."
+      notes: "npm signs what it serves, and `security:deps` checks it for every installed package of the four trees. The distributions sign their archives, and apk and apt check. PyPI signs only an attested package; the lockfile's hash stands in for the others."
     "4.13":
       desc: "Package manager verifies the integrity of packages when they are retrieved from remote repository"
       level: 1
-      status: partial
-      issue: "#3391"
-      notes: "npm: against the lockfile's hash. apk and apt: against the archive's signature. pip: against the hash the index itself gives, since no requirements file holds one."
+      status: pass
+      notes: "npm and pip: against the lockfile's hash, and pip refuses a package without one (--require-hashes). apk and apt: against the archive's signature."
     "4.14":
       desc: "Package manager verifies the integrity of packages when they are retrieved from file system"
       level: 1
@@ -276,9 +275,8 @@ chapters:
     "4.15":
       desc: "Package repository enforces use of TLS for all interactions"
       level: 1
-      status: partial
-      issue: "#3391"
-      notes: "HTTPS everywhere but Debian's and Ubuntu's archives, which the base images read over HTTP: apt checks the archive's signature, so a changed package is refused, and what is installed can be seen on the way."
+      status: pass
+      notes: "HTTPS everywhere. The three images built on Debian and Ubuntu switch apt to it before their first upgrade; the one built on a base without certificates installs those first, over HTTP."
     "4.16":
       desc: "Package manager validates TLS certificate chain to repository and fails securely when validation fails"
       level: 1
@@ -288,8 +286,8 @@ chapters:
       desc: "Package manager does not execute component code"
       level: 1
       status: partial
-      issue: "#3391"
-      notes: "npm runs a package's install script. Two packages of the lockfiles have one, esbuild and fsevents, both for development. pip runs a package's build only where it has no wheel, and every one pinned here has."
+      accepted: "ADR-0297, decision 8: that is how a system package installs, and its archive is signed."
+      notes: "npm: scripts are off in the three trees that hold a package with one, and scripts/audit-npm.mjs stops a new one. pip installs wheels alone, which run nothing. apk and apt run a system package's own scripts inside the image's build."
     "4.19":
       desc: "Package manager documents package installation in machine-readable form"
       level: 1
@@ -306,13 +304,13 @@ chapters:
       desc: "Component is analyzed using linters and/or static analysis tools prior to use"
       level: 2
       status: partial
-      issue: "#3391"
-      notes: "A new dependency is read by the two reviewers of its pull request, and its known vulnerabilities by a gate. No static analysis reads a dependency's code, and none is planned: for a library in wide use it finds what its own project has already answered."
+      accepted: "ADR-0297, decision 8: in a library in wide use it finds what the library's own project has already answered."
+      notes: "A new dependency is read by the two reviewers of its pull request; its known vulnerabilities, a malicious release among them, its licence, its signature and its install script by a gate. No static analysis reads its code."
     "5.3":
       desc: "Linting and/or static analysis is performed with every upgrade of a component"
       level: 2
       status: partial
-      issue: "#3391"
+      accepted: "as 5.2."
       notes: "As 5.2. A Dependabot pull request gets a review of its release notes."
     "5.4":
       desc: "An automated process of identifying all publicly disclosed vulnerabilities in third-party and open source components is used"
@@ -323,16 +321,14 @@ chapters:
     "5.6":
       desc: "An automated process of identifying non-specified component versions is used"
       level: 1
-      status: partial
-      issue: "#3391"
-      notes: "npm ci fails where the lockfile and the manifest disagree. Nothing names the Python libraries no file pins: 12 are pinned, and the image holds 47."
+      status: pass
+      notes: "npm ci fails where the lockfile and the manifest disagree, and `security:py:deps` where cv-python's lockfiles name other versions than their sources resolve to."
     "5.7":
       desc: "An automated process of identifying out-of-date components is used"
       level: 1
       asvs: "V15.2.1"
-      status: partial
-      issue: "#3391"
-      notes: "Dependabot proposes a new version where a security fix needs one, and of one action. Nothing says that a component is merely old: on 2026-12-22 the backend was a major version behind in six direct dependencies and the frontend in two."
+      status: pass
+      notes: "`npm run deps:age` lists what is behind its latest version and until when each runtime is supported; SECURITY.md § How soon a component is fixed says who reads it and when. Dependabot proposes a new version where a security fix needs one."
     "5.9":
       desc: "An automated process of identifying component type is used"
       level: 2
@@ -346,16 +342,15 @@ chapters:
     "5.12":
       desc: "An automated process of identifying component license is used"
       level: 1
-      status: partial
-      issue: "#3391"
-      notes: "The SBOM names each licence. Nothing refuses a new component whose licence the project cannot live with."
+      status: pass
+      notes: "The SBOM names each licence. For npm, `security:deps` stops one the project cannot live with. A Python library's is read by hand when it is added to a requirements*.in file."
 
   V6_pedigree_and_provenance:
     "6.1":
       desc: "Point of origin is verifiable for source code and binary components"
       level: 2
       status: partial
-      issue: "#3391"
+      accepted: "as 4.10."
       notes: "As 4.10."
     "6.3":
       desc: "Provenance of modified components is known and documented"
