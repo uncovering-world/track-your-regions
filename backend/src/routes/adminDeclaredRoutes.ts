@@ -343,6 +343,7 @@ export const adminDeclaredRoutes = [
   defineRoute({
     ...ADMIN, method: 'get', path: '/data-assertions', limiter: expensiveAdminLimiter,
     summary: 'Run every catalogue check and report what each finds and what was accepted',
+    longRead: 'it reads every live row and shape of the catalogue, and the slowest check took 25 seconds on 2026-12-22',
     response: DataAssertionReport,
     handler: getDataAssertions,
   }),

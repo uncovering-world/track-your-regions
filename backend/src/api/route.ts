@@ -14,7 +14,9 @@
  * A body is read off the wire here and nowhere else (ADR-0296): only on a route
  * that declares one, only from a caller the route has let through, and never
  * past `BODY_MEGABYTES` unless the declaration says how much more and why
- * (`bodyLimit`).
+ * (`bodyLimit`). A `GET` is answered under the time limit of a request's reads
+ * (`db/requestReads.ts`), but for a stream, which sets its own, and an admin's
+ * read that says why it takes longer (`longRead`).
  *
  * `access` and `cache` have no default: a route that does not say who may call
  * it, or how its answer is kept, does not compile. A path's `:name` segments
@@ -34,6 +36,7 @@
 
 import express, { Router, type NextFunction, type Request, type RequestHandler, type Response } from 'express';
 import { z } from 'zod/v4';
+import { asRequestRead } from '../db/requestReads.js';
 import { optionalAuth, requireAdmin, requireAuth, requireCurator, type AuthenticatedRequest } from '../middleware/auth.js';
 import { notFound } from '../middleware/errorHandler.js';
 import { isVisibleToReaders, type VisibleScope } from '../middleware/worldViewVisibility.js';
@@ -299,6 +302,12 @@ export type RouteDeclaration<
    * no schema, as a `foreignQuery` is, so the route declares no `body`.
    */
   readonly foreignForm?: BS extends undefined ? string : never;
+  /**
+   * Why this read may run past the time limit of a request's reads: what it
+   * works out over a whole world view or the whole catalogue. An admin's alone,
+   * since the limit is there for what anybody may ask.
+   */
+  readonly longRead?: A extends 'admin' ? string : never;
   readonly response: RS;
   /** A success status other than 200, for a create. */
   readonly status?: 201;
@@ -339,6 +348,7 @@ export interface Route {
   readonly bodyLimit?: BodyLimit;
   readonly bodyLimiter?: RequestHandler;
   readonly foreignForm?: string;
+  readonly longRead?: string;
   readonly response: Answer;
   readonly status?: number;
   readonly noContent?: boolean;
@@ -512,12 +522,17 @@ function chainOf(route: Route): RequestHandler[] {
       next(err);
     }
   };
+  // A stream's work is a computation that sets its own limit on its own client.
+  const isRead = route.method === 'get' && !isStream(route.response) && route.longRead === undefined;
+  const answered: RequestHandler = isRead
+    ? (req, res, next) => { void asRequestRead(() => handle(req, res, next)); }
+    : handle as RequestHandler;
   return [
     ...(route.limiter ? [route.limiter] : []),
     ...CALLER[route.access],
     cacheHeader,
     ...bodyReaderOf(route),
-    handle as RequestHandler,
+    answered,
   ];
 }
 
@@ -572,6 +587,9 @@ export function routerOf(routes: readonly Route[]): Router {
     }
     if (route.foreignForm !== undefined && (route.foreignForm.trim() === '' || route.body)) {
       throw new Error(`${route.method.toUpperCase()} ${route.path} takes a third party's form without saying why, or declares a body besides`);
+    }
+    if (route.longRead !== undefined && (route.longRead.trim() === '' || route.method !== 'get' || route.access !== 'admin')) {
+      throw new Error(`${route.method.toUpperCase()} ${route.path} reads past the time limit without saying why, or is not an admin's read`);
     }
     if (declaresAccessToken(route.response) && route.cache !== 'token') {
       throw new Error(`${route.method.toUpperCase()} ${route.path} hands out an access token, and must declare the token cache policy`);

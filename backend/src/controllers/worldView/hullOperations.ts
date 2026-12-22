@@ -4,7 +4,7 @@
 
 import type { z } from 'zod/v4';
 import type { HullPreview, HullSaved, SavedHullParams } from '../../api/responses/geometry.js';
-import { badRequest, failure, notFound } from '../../middleware/errorHandler.js';
+import { badRequest, failure, notFound, readFailure } from '../../middleware/errorHandler.js';
 import type { hullPreviewBodySchema, hullSaveBodySchema, regionIdParamSchema } from '../../types/index.js';
 import { pool } from '../../db/index.js';
 import type { RegionsRow } from '../../db/schema.generated.js';
@@ -111,7 +111,7 @@ export async function getSavedHullParams(
     rows = result.rows;
   } catch (e) {
     console.error(`[Hull] Error fetching params:`, e);
-    throw failure('Failed to fetch hull params', 500);
+    throw readFailure(e, 'Failed to fetch hull params');
   }
 
   if (rows.length === 0) throw notFound('Region not found');

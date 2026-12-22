@@ -14,7 +14,7 @@ import type { RouteExchange } from '../../api/route.js';
 import type {
   CodeExchangeAnswer, LoggedOut, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
 } from '../../api/responses/auth.js';
-import { badRequest, createError, failure, notFound } from '../../middleware/errorHandler.js';
+import { badRequest, createError, failure, notFound, readFailure } from '../../middleware/errorHandler.js';
 import {
   hashPassword,
   verifyPassword,
@@ -157,7 +157,7 @@ export async function getProfile({ caller }: { caller: Express.User }): Promise<
     user = await findUserById(caller.id);
   } catch (error) {
     console.error('Get profile error:', loggedError(error));
-    throw failure('Failed to get profile', 500);
+    throw readFailure(error, 'Failed to get profile');
   }
   if (!user) throw notFound('User not found');
   return toPublicUser(user);

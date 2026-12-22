@@ -13,7 +13,7 @@ meta:
   edition: "2023"
   url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
   last_audit: "2026-12-24"
-  result: "25 rows: 20 pass, 4 partial, 1 fail. Every partial and fail names its issue: #512, #1324 or #3388. The audit of 2026-12-22 also filed #3389 and #3408, which are closed."
+  result: "25 rows: 21 pass, 3 partial, 1 fail. Every partial and fail names its issue: #512 or #1324. The audit of 2026-12-22 also filed #3388, #3389 and #3408, which are closed."
 
 # Every door a request can knock on (API9). A new one gets its line here before it lands.
 surfaces:
@@ -73,9 +73,8 @@ items:
       status: pass
       notes: "A body is read only by a route that declares one, after its limiter and its caller check, and holds at most 1 MB (ADR-0296). Six admin routes name a larger limit and its reason. ASVS request_body_size_limits."
     how_long_a_query_runs:
-      status: partial
-      issue: "#3388"
-      notes: "Only the geometry computations set a statement timeout. An ordinary read has none, and twenty connections serve every request, so twenty slow reads are enough to stop the rest."
+      status: pass
+      notes: "A read made for a GET is cancelled after 30 seconds, on connections of its own (ADR-0296, backend/src/db/requestReads.ts). An admin's three long reads name themselves (`longRead`)."
     how_much_is_answered:
       status: pass
       notes: "Each list states its largest page in its query schema (5,000 places of a region is the largest); the pins are capped at 20,000 and say when they were cut; an outline is simplified to 800 vertices."

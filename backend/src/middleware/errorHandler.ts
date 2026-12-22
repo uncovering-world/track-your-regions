@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod/v4';
 import { ReaderFacingError } from '../api/readerFacingError.js';
+import { isQueryCanceled } from '../db/queryCanceled.js';
 import { loggedError } from './loggedError.js';
 
 export interface ApiError extends Error {
@@ -39,6 +40,15 @@ export function failure(message: string, statusCode: number, code?: string): Api
 }
 
 /**
+ * What a handler throws where its read failed: 500 with the product's sentence,
+ * or the database's own cancel as it came, which is answered 503 (a read past
+ * the time limit of a request's reads, `db/requestReads.ts`).
+ */
+export function readFailure(error: unknown, message: string): unknown {
+  return isQueryCanceled(error) ? error : failure(message, 500);
+}
+
+/**
  * A refusal whose answer carries more than its sentence — the row as it now
  * stands, for the client to redraw from — sent as written. `error` is a
  * sentence the product wrote; every other key is the handler's own, never an
@@ -55,6 +65,27 @@ export class Refusal extends Error {
   }
 }
 
+/**
+ * How a body `express.json()` did not take is answered and logged, or null for
+ * any other error.
+ *
+ * One that is not JSON (`entity.parse.failed`): the error holds the raw body
+ * and the parser's message quotes it, so neither is logged nor answered. A
+ * body is the caller's own: a password, or the year of a trip
+ * (`docs/security/SECURITY.md` § Personal data). One over its route's limit
+ * (`entity.too.large`) was refused before it was read.
+ */
+function unreadBody(err: object): { status: number; error: string; log: string } | null {
+  if (!('type' in err)) return null;
+  if (err.type === 'entity.parse.failed') {
+    return { status: 400, error: 'The request body is not valid JSON.', log: 'a request body that is not valid JSON' };
+  }
+  if (err.type !== 'entity.too.large') return null;
+  const megabytes = 'limit' in err && typeof err.limit === 'number' ? err.limit / (1024 * 1024) : 0;
+  const accepted = megabytes >= 1 ? `: at most ${megabytes} MB is accepted` : '';
+  return { status: 413, error: `This is too large to send${accepted}.`, log: `a request body over ${megabytes} MB` };
+}
+
 // Error handling middleware
 export function errorHandler(
   err: Error | ApiError,
@@ -68,21 +99,10 @@ export function errorHandler(
     return;
   }
 
-  // A body that is not JSON (`express.json()`'s `entity.parse.failed`): the
-  // error holds the raw body and the parser's message quotes it, so neither is
-  // logged nor answered. A body is the caller's own: a password, or the year
-  // of a trip (`docs/security/SECURITY.md` § Personal data).
-  if ('type' in err && err.type === 'entity.parse.failed') {
-    console.error('Error: a request body that is not valid JSON');
-    res.status(400).json({ error: 'The request body is not valid JSON.' });
-    return;
-  }
-
-  // A body over its route's limit (`express.json()`'s `entity.too.large`), refused before it is read.
-  if ('type' in err && err.type === 'entity.too.large') {
-    const megabytes = 'limit' in err && typeof err.limit === 'number' ? err.limit / (1024 * 1024) : null;
-    console.error('Error: a request body over %s MB', megabytes);
-    res.status(413).json({ error: `This is too large to send${megabytes && megabytes >= 1 ? `: at most ${megabytes} MB is accepted` : ''}.` });
+  const unread = unreadBody(err);
+  if (unread) {
+    console.error('Error: %s', unread.log);
+    res.status(unread.status).json({ error: unread.error });
     return;
   }
 
@@ -102,6 +122,13 @@ export function errorHandler(
       error: 'Database connection error',
       message: 'Unable to connect to the database. Please ensure PostgreSQL is running.',
     });
+    return;
+  }
+
+  // A statement the database cancelled: a read past the time limit of a
+  // request's reads (`db/requestReads.ts`), or a computation past its own.
+  if (isQueryCanceled(err)) {
+    res.status(503).json({ error: 'This took too long to answer. Please try again in a few minutes.' });
     return;
   }
 

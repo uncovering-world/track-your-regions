@@ -18,7 +18,7 @@ import { movedTicks, placeSideOf, placeSides, regionVisitStates } from '../../db
 import type { UserVisitsRow } from '../../db/schema.generated.js';
 import { tickedJsonSql } from '../../db/visits.js';
 import { answerMovedTick, removedVisitsOf, removeVisits, tickRegion } from '../../db/visitWriter.js';
-import { badRequest, failure, notFound } from '../../middleware/errorHandler.js';
+import { badRequest, failure, notFound, readFailure } from '../../middleware/errorHandler.js';
 import { refusedTick } from '../experience/tripMisfit.js';
 import type {
   experienceIdParamSchema, movedRegionVisitAnswerBodySchema, placeSideBodySchema, regionIdParamSchema,
@@ -55,7 +55,7 @@ export async function getRegionVisitStates(
     rows = await regionVisitStates(caller.id, worldViewId);
   } catch (error) {
     console.error('Error reading visited regions:', loggedError(error));
-    throw failure('Failed to get visited regions', 500);
+    throw readFailure(error, 'Failed to get visited regions');
   }
   return rows.map(row => ({
     region_id: row.region_id,

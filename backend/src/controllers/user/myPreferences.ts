@@ -12,7 +12,7 @@ import type { z } from 'zod/v4';
 import type { MyPreferences } from '../../api/responses/auth.js';
 import { pool } from '../../db/index.js';
 import type { UsersRow } from '../../db/schema.generated.js';
-import { failure, notFound } from '../../middleware/errorHandler.js';
+import { failure, notFound, readFailure } from '../../middleware/errorHandler.js';
 import type { myPreferencesBodySchema } from '../../types/index.js';
 import { loggedError } from '../../middleware/loggedError.js';
 
@@ -29,7 +29,7 @@ export async function getMyPreferences({ caller }: { caller: Express.User }): Pr
     row = (await pool.query<PreferencesRow>('SELECT maps_app, reading_languages FROM users WHERE id = $1', [caller.id])).rows[0];
   } catch (error) {
     console.error('Error reading preferences:', loggedError(error));
-    throw failure('Failed to read preferences', 500);
+    throw readFailure(error, 'Failed to read preferences');
   }
   return answer(row);
 }

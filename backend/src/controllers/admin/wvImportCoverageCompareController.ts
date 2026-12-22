@@ -14,7 +14,7 @@ import type {
   ChildRegionGeometries, ChildrenCoverage, CoverageGapAnalysis, CoverageGeometry,
   SiblingRegionGeometry, CoverageGapDivision,
 } from '../../api/responses/wvImportCoverage.js';
-import { failure } from '../../middleware/errorHandler.js';
+import { failure, readFailure } from '../../middleware/errorHandler.js';
 import type {
   childrenCoverageQuerySchema, worldViewIdParamSchema, worldViewRegionIdParamSchema,
 } from '../../types/index.js';
@@ -533,7 +533,7 @@ export async function getCoverageGeometry(
     return { parentGeometry, childrenGeometry, geoshapeGeometry, geoshapeCredit };
   } catch (err) {
     console.error('[WV Import] Coverage geometry failed:', err);
-    throw failure('Coverage geometry failed', 500);
+    throw readFailure(err, 'Coverage geometry failed');
   }
 }
 
@@ -888,6 +888,6 @@ export async function getChildrenRegionGeometry(
     return { childRegions: await buildChildRegionGeometries(childRegionDivIds, childNames) };
   } catch (err) {
     console.error('[WV Import] Children region geometry failed:', err);
-    throw failure('Children region geometry failed', 500);
+    throw readFailure(err, 'Children region geometry failed');
   }
 }
