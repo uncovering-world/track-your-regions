@@ -154,8 +154,9 @@ interface Decompressor {
 function decompressor(kind: Exclude<DumpFile['compression'], 'none'>): Decompressor {
   if (kind === 'gzip') {
     // In megabyte pieces: at zlib's default 16 KB the image's Node 22 decoded
-    // the entities dump at 207 MB/s, at 1 MB at 392 MB/s, and the decoder is
-    // what bounds a pass once its work runs in worker threads (#1479).
+    // the entities dump at 207 MB/s, at 1 MB at 392 MB/s with the build's
+    // consumer attached (#1479). Alone it is over twice as fast, so what bounds
+    // a pass is what follows it (`docs/tech/dumps.md`).
     const gunzip = createGunzip({ chunkSize: GUNZIP_CHUNK });
     return { input: gunzip, output: gunzip, done: Promise.resolve(), stop: () => gunzip.destroy() };
   }
