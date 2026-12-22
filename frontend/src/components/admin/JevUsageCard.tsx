@@ -40,7 +40,16 @@ const QUESTION_WORDS: Record<JevUsage['byQuestion'][number]['question'], string>
   mergeProposals: 'what two near places with alike names are',
   visits: 'what a visitor finds at an arriving place',
   kinds: 'which kind, live or planned, an arriving place belongs to',
+  lifeMarkers: 'whether a marker stands where a famous person lived, studied or worked',
 };
+
+/** What one question's line says of its calls. No curator answers a marker's inscription, so its line compares nothing. */
+function questionLine({ question, calls, usd, compared, agreed }: JevUsage['byQuestion'][number]): string {
+  const asked = `${QUESTION_WORDS[question]}: ${plural(calls, 'suggestion')}, ${costOf(usd)}`;
+  return question === 'lifeMarkers'
+    ? asked
+    : `${asked}, curators agreed ${agreementOf(compared, agreed)} of ${plural(compared, 'answer')}`;
+}
 
 export function JevUsageCard() {
   const { data } = useQuery({ queryKey: queryKeys.ai.jevUsage, queryFn: getJevUsage });
@@ -55,11 +64,11 @@ export function JevUsageCard() {
               + 'It suggests whether a candidate Wikidata item is the component it was proposed for. '
               + 'It suggests whether two near places with alike names are one place, two, or one part of the other. '
               + 'It suggests what a visitor finds at an arriving place. A curator decides. '
-              + 'The one exception: the Find component items search records a candidate Jev is sure of, '
-              + 'with nothing on its card against it.'
+              + 'Two runs use its answer themselves. The Find component items search records a candidate Jev is sure of, '
+              + 'with nothing on its card against it. The Famous people’s markers sync admits a marker by what its inscription says.'
             : 'Not configured: set JEV_API_KEY to show Jev’s suggestions on the review page. '
-              + 'It also lets the Find component items search record the candidates Jev is sure of. '
-              + 'Nothing else changes without it.'}
+              + 'It also lets the Find component items search record the candidates Jev is sure of, '
+              + 'and the Famous people’s markers sync admit new markers.'}
         </Typography>
         <Stack direction="row" spacing={4} flexWrap="wrap" useFlexGap>
           <Figure label="suggestions asked for" value={String(data.calls)} />
@@ -73,8 +82,7 @@ export function JevUsageCard() {
         <Stack spacing={0.5} sx={{ mt: 2 }}>
           {data.byQuestion.map(question => (
             <Typography key={question.question} variant="body2" color="text.secondary">
-              {QUESTION_WORDS[question.question]}: {plural(question.calls, 'suggestion')}, {costOf(question.usd)},
-              {' '}curators agreed {agreementOf(question.compared, question.agreed)} of {plural(question.compared, 'answer')}
+              {questionLine(question)}
             </Typography>
           ))}
         </Stack>
