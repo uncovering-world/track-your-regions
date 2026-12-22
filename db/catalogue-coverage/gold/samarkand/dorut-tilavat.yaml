@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dorut-tilavat
+ids: {wikidata: Q5299057}
+statements:
+  name: Dorut Tilavat
+  alias: [Dorut Tilovat, Dor ut-Tilovat, Dorut Tilyovat, Dor-i-Tilavat, Дорут-Тиловат, Дорут-Тилават]
+  shape: point
+  location: {lat: 39.04972, lon: 66.82752}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  within: {value: historic-centre-of-shakhrisyabz, source: "https://en.wikipedia.org/wiki/Dorut_Tilavat", note: "in the centre of Shahrisabz, west of Dorus Saodat"}
+  construction:
+    - {from: "18XX", until: "19XX", source: "https://ru.wikipedia.org/wiki/Кок-Гумбаз_(Шахрисабз)", note: "the madrasa's cells built anew on the old foundations"}
+    - {from: "1994", until: "1996", source: "https://uz.wikipedia.org/wiki/Dorut_Tilovat", note: "after a dig: a part of the madrasa and the minaret were built anew"}
+  stood: {from: "1374", source: "https://uz.wikipedia.org/wiki/Dorut_Tilovat"}
+  use:
+    - {value: madrasa, until: "", source: "https://ru.wikipedia.org/wiki/Мемориальный_комплекс_Дорут-Тиловат", note: "the Dorut Tilavat madrasa, whose name passed to the whole; its cells round the court were put up again in the 19th and 20th centuries on the old foundations (https://ru.wikipedia.org/wiki/Кок-Гумбаз_(Шахрисабз))"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "listed as a sight; it gives hours, 09:00-18:00, and a price for the Kok Gumbaz mosque alone"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dorut_Tilavat"
+  picture: "Dorut Tilavat complex in general - 3 general view.JPG"
+  outline: {osm: way/498978099}
+kinds:
+  places-of-worship: {type: mosque}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dorut_Tilavat"
+  - "https://ru.wikipedia.org/wiki/Мемориальный_комплекс_Дорут-Тиловат"
+  - "https://uz.wikipedia.org/wiki/Dorut_Tilovat"
+  - "https://ru.wikipedia.org/wiki/Кок-Гумбаз_(Шахрисабз)"
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Шамс_ад-дина_Куляля"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+notes: |
+  "The place where the Qur'an is recited": a mosque on one side of a court and two tombs on the other, which grew round the
+  grave of Shamsiddin Kulal, the sheikh of Timur's father, on an old cemetery of sayyids. Timur built the first tomb
+  and moved his father to it; Ulugh Beg gave the ensemble its present form, finished in 1438. The mosque and the two
+  mausoleums have files of their own, which hold their construction, and state `part_of` this one.
+  The madrasa north of the sheikh's tomb gave the ensemble its name. No page read says when its lessons began or ended, and
+  it is not filed as a historic college: what is left of it is cells rebuilt on old foundations.
+  The point is the Russian article's. The articles call the ensemble 500 square metres, which is small for the three
+  buildings and a court. The type is the mosque's, the only house of prayer among them.

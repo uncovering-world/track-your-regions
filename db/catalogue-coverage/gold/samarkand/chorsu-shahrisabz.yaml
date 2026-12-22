@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chorsu-shahrisabz
+statements:
+  name: Chorsu bazaar and baths (Shahrisabz)
+  alias: [Chorsu Bazaar, Шахрисабзское Чорсу]
+  shape: point
+  location: {value: {lat: 39.05371, lon: 66.8269}, source: "https://www.openstreetmap.org/way/171374617"}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  within: {value: historic-centre-of-shakhrisyabz, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "in the town centre, where its two main streets cross"}
+  construction: {from: "17XX", until: "17XX", source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "the domed bazaar; the baths were rebuilt in the same century where baths of the 15th had stood"}
+  stood: {from: "17XX", source: "https://en.wikivoyage.org/wiki/Shakhrisabz"}
+  use:
+    - {value: covered market, from: "17XX", source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "shops along the inside of the octagon"}
+    - {value: baths, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "the old baths beside it, said to be still in use"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "listed as a sight, with no hours and no price; the baths are said to be still in use"}
+  visible: something
+  picture: "Shahrisabz Chorsu 01.jpg"
+  outline: {osm: way/171374617}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://en.wikipedia.org/wiki/Shahrisabz"
+  - "https://uz.wikipedia.org/wiki/Chubin_madrasasi"
+  - "https://ru.wikipedia.org/wiki/Шахрисабз"
+  - "https://www.rferl.org/a/bulldozing-history-ancient-uzbek-city-unesco-status-at-risk/28392139.html"
+  - "https://uz.wikipedia.org/wiki/Shahrisabz"
+  - "https://www.openstreetmap.org/way/171374617"
+notes: |
+  A covered bazaar at the old crossroads of the town: an octagon without decoration under a tall central dome, between Ak-Saray and
+  Dorut Tilavat. The survey joins to it the old baths, heated by channels under the floor.
+  Its age is told in three ways: the 18th century by Wikivoyage and RFE/RL (2017), the 16th by the Uzbek article of the town, the
+  14th to 15th by a caption in the English one. RFE/RL calls the baths medieval, and says that power grinders were used on
+  both in the works of 2014-2016. It is one of the seven monuments of the town's museum-reserve of 2019 (Uzbek
+  article of the Chubin madrasa). No page read of 2025 or 2026 says what is sold in it today, or whether the baths still
+  take bathers. No Wikidata item was found.

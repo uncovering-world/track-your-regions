@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: crypt-of-timur
+ids: {wikidata: Q122415504}
+statements:
+  name: Crypt of Timur
+  alias: [Crypt of Temur, Tomb of Timur (Shahrisabz), Amir Timur underground tomb, Amir Temur dahmasi]
+  shape: point
+  location: {lat: 39.04968, lon: 66.83047}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  part_of: {value: dorus-saodat, role: component, source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "at the far end of its main axis from the entrance"}
+  construction: {from: "1394~", until: "1404~", source: "https://uz.wikipedia.org/wiki/Amir_Temur_dahmasi", note: "the start; in 1404 Timur found the entrance too low and had it altered (https://ru.wikipedia.org/wiki/Дорус-Саодат), and the tomb was left unfinished (https://dkm.gov.uz/ru/ansambl-dorus-saodat)"}
+  stood: {from: "1404~", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "the year Timur looked it over"}
+  ruined: {from: "15XX", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "the square mausoleum above it is gone: of all that stood above the ground the destruction of the later 16th century spared Jahangir's tomb alone; the crypt under the ground is whole"}
+  commemorates: {value: Q8462, source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "made for Timur, who lies in Gur-e-Amir in Samarkand"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "listed as a sight, with no hours and no price"}
+  visible: something
+  wikipedia_url: "https://uz.wikipedia.org/wiki/Amir_Temur_dahmasi"
+  picture: "Timur crypt in Shahrisabz 1.JPG"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дорус-Саодат"
+  - "https://uz.wikipedia.org/wiki/Amir_Temur_dahmasi"
+  - "https://dkm.gov.uz/ru/ansambl-dorus-saodat"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://en.wikipedia.org/wiki/Shahrisabz"
+  - "https://ru.wikipedia.org/wiki/Шахрисабз"
+notes: |
+  A small cross-shaped room under the ground, of pale stone carved with verses of the Qur'an, nearly filled by a stone
+  coffin under one great slab. Timur had it made for himself in his home town, some 35 m east of his son's tomb. He
+  died in 1405 and was buried in Samarkand.
+  The year it was found is told in three ways: Gulomov read its inscriptions in 1933 and Masson and Pugachenkova
+  worked in it in 1942 (Uzbek article), archaeologists found it in 1943 (English article of the town), or 1963
+  (Wikivoyage). The English article says that two unknown bodies lay in it.
+  The point is Wikidata's; the Uzbek article's lies about a kilometre off, and Wikivoyage's a hundred metres east.

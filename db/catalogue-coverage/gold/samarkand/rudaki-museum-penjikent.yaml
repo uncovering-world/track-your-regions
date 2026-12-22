@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rudaki-museum-penjikent
+ids: {wikidata: Q117426036}
+statements:
+  name: Rudaki Museum (Penjikent)
+  alias: [Rudaki Museum, Rudaki Republican Museum of Regional History, Республиканский историко-краеведческий музей имени Рудаки, Осорхонаи ҷумҳуриявии таърихӣ-кишваршиносии ба номи Рӯдакӣ]
+  shape: point
+  location: {lat: 39.4952, lon: 67.5963}
+  placed_in: Tajikistan > Sughd Region > Panjakent
+  part_of: {value: day-trip-penjikent, role: member, ordinal: 2, source: "https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm"}
+  address: "Rudaki 67"
+  founded: {from: "1958", source: "https://en.wikipedia.org/wiki/Rudaki_Republican_Museum_of_Regional_History,_Panjakent", note: "for the 1,100th birthday of the poet Rudaki"}
+  construction:
+    - {from: "1957", until: "1958", source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки", note: "built for the museum"}
+    - {from: "2008", until: "2008", source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки", note: "the entrance rebuilt"}
+  maker:
+    - {value: Alexander Ivanovich Makukha, role: architect, source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки"}
+    - {value: Boron Abdulloev, role: architect, source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки", note: "the entrance of 2008"}
+    - {value: Yu. B. Gremyachinskaya, role: artist, source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки", note: "the two carved panels of the front, after the murals of ancient Penjikent"}
+    - {value: Barotbek Yuldoshbekov, role: artist, source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки", note: "the carved doors"}
+    - {value: Mirzo Hashim Khujandi, role: artist, source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки", note: "the painted ceiling of the lobby"}
+  stood: {from: "1958", source: "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки"}
+  use: {value: museum, from: "1958", source: "https://en.wikipedia.org/wiki/Rudaki_Republican_Museum_of_Regional_History,_Panjakent"}
+  commemorates: {value: Q312954, source: "https://en.wikipedia.org/wiki/Rudaki_Republican_Museum_of_Regional_History,_Panjakent", note: "the poet Rudaki, whose name it bears"}
+  access: {value: open, source: "https://caravanistan.com/tajikistan/north/panjakent/", note: "Tuesday to Sunday 08:00-17:00, 15 somoni; https://en.wikivoyage.org/wiki/Panjakent gives 30 somoni"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rudaki_Republican_Museum_of_Regional_History,_Panjakent"
+  picture: "Panjakent,RudakiMuseum.jpg"
+  outline: {osm: way/218433204}
+kinds:
+  history-museums: {}
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Rudaki_Republican_Museum_of_Regional_History,_Panjakent"
+  - "https://ru.wikipedia.org/wiki/Республиканский_историко-краеведческий_музей_имени_Рудаки"
+  - "https://en.wikivoyage.org/wiki/Panjakent"
+  - "https://caravanistan.com/tajikistan/north/panjakent/"
+  - "https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm"
+notes: |
+  The museum of the modern town, on its main street, with what was dug up at ancient Penjikent and Sarazm: Sogdian murals of a feast
+  and a battle, a wooden statue of a dancer, statues of gods and ossuaries. Eight halls run on to Rudaki, the first great
+  poet to write in New Persian, and to the crafts and beasts of the country. Caravanistan ranks it third for the
+  murals, after the Hermitage and the museum in Dushanbe.
+  The brothers Asadov of Khujand made the plaster frames of its doors and windows.
+  The point is the English article's; Wikidata's and the Russian article's lies near Dushanbe, about 145 km away.

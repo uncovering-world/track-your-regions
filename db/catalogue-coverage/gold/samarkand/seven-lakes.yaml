@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seven-lakes
+ids: {wikidata: Q20614802}
+statements:
+  name: Seven Lakes (Haft Kul)
+  alias: [Marguzor Lakes, Haft-Kul, Haftkul, Seven Beauties of Shing, Ҳафткӯл, Маргузорские озёра]
+  shape: area
+  location: {lat: 39.1425, lon: 67.855}
+  placed_in: {value: Tajikistan > Sughd Region > Panjakent, source: "https://en.wikipedia.org/wiki/Seven_Lakes_(Tajikistan)", note: "in the Panjakent District, about 60 km south of the town"}
+  access: {value: open, source: "https://caravanistan.com/tajikistan/north/panjakent/", note: "a day trip from Penjikent, or better a night in the valley; https://en.wikivoyage.org/wiki/Panjakent tells of a hired car for about US$40 in 2007"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Seven_Lakes_(Tajikistan)"
+  picture: "Fan Mountains and Seven Lakes, Tajikistan (147).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Seven_Lakes_(Tajikistan)"
+  - "https://en.wikivoyage.org/wiki/Panjakent"
+  - "https://caravanistan.com/tajikistan/north/panjakent/"
+  - "https://de.wikipedia.org/wiki/Marghusor-Seen"
+notes: |
+  Seven lakes one above another in the Shing valley of the Fan Mountains, from 1,598 m to about 2,400 m, each of another colour:
+  Mijgon, Soya, Hushyor, Nofin, Khurdak, Marguzor, the largest, and Hazorchashma. The German article has 1,640 m and 2,332 m. They lie behind natural dams.
+  From Samarkand it is a trip over the border and beyond Penjikent. Wikivoyage gives it as a day out of Penjikent, and
+  Caravanistan holds that the valley needs a night at least, so it is no stop of day-trip-penjikent. No page read says in which
+  months the road is open.

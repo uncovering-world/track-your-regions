@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-urgut
+statements:
+  name: "Day trip: Urgut"
+  shape: line
+  placed_in:
+    - {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm", note: "it starts and ends in the city"}
+    - {value: Uzbekistan > Samarqand Region > Urgut District, source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"}
+  season_rule: {value: "Every day; Wednesday and Sunday are the best for the bazaar", source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"}
+  access: {value: open, source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm", note: "a private tour from US$140 a person"}
+  picture: "Urgut Sunday market bread sellers.JPG"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  Half a day or more in a hill town 45 to 50 km from Samarkand: the plane trees of Chor-Chinor, then the bazaar. Shared taxis go from
+  the Kaftarkhona station. Advantour adds the workshop of the potter Numon Ablakulov, and ends at the Hudjum silk carpet
+  factory back in Samarkand, which is the survey's samarkand-bukhara-silk-carpets-workshop.
+  The grove, the bazaar and the factory state their membership from their side, in Advantour's order. The line is not drawn. No Wikidata
+  item.

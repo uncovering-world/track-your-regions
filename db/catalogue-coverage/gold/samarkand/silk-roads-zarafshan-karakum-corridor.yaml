@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silk-roads-zarafshan-karakum-corridor
+ids: {wikidata: Q122666385, whc: "1675"}
+statements:
+  name: "Silk Roads: Zarafshan-Karakum Corridor"
+  shape: none
+  placed_in:
+    - {value: Tajikistan, source: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor"}
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor"}
+    - {value: Turkmenistan, source: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor"
+  picture: "Rabat Malik 12-50.JPG"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2023-09-17", source: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor"}
+    criterion: [ii, iii, v]
+    area_ha: {value: 669.679, source: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor", note: "the infobox"}
+    buffer_ha: {value: 1750.042, source: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor", note: "the infobox"}
+sources:
+  - "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Tajikistan"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Uzbekistan"
+notes: |
+  A string of towns, forts, caravanserais and shrines from the mountains of Tajikistan along the Zarafshan and over the Karakum
+  desert to Merv, on the roads of the Silk Road trade. UNESCO's list holds 34 parts in the three countries (the English
+  article counts 31 sites). The road is told as 886 km in the article and 866 km in the list of Tajikistan.
+  A traveller never visits the corridor, only its parts. Of the survey only Ancient Penjikent, 1675-009, is one, and it states its
+  membership from its side. Other parts are the Jartepa II temple (1675-010), the Kafirkala settlement (1675-012) and the
+  caravanserai of Rabati Malik (1675-016), which the picture shows; none of them has a file.
+  Samarkand itself is another property, 603. The list of Uzbekistan gives the criteria as ii, iii and iv; the article and the
+  list of Tajikistan give ii, iii and v, which are stated.

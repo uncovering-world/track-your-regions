@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ak-saray-palace
+ids: {wikidata: Q2828887}
+statements:
+  name: Ak-Saray Palace
+  alias: [Ak Serai, Ak Saray, Oq Saroy, Oqsaroy, White Palace, Ак-Сарай]
+  shape: point
+  location: {lat: 39.06078, lon: 66.82948}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  within: {value: historic-centre-of-shakhrisyabz, source: "https://en.wikipedia.org/wiki/Ak-Saray_Palace", note: "at the north end of the old town, in a park near the north gate of the walls"}
+  construction: {from: "1380", until: "1404", source: "https://en.wikipedia.org/wiki/Ak-Saray_Palace", note: "https://en.wikivoyage.org/wiki/Shakhrisabz has it almost finished in 1396; Clavijo saw the decoration still under way on 29 August 1404 (https://uz.wikipedia.org/wiki/Oqsaroy_(Shahrisabz))"}
+  maker: {value: Muhammad Yusuf Tabrizi, role: artist, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "the craftsman from Tabriz named in the portal's inscription, dated 798 AH (1395/96)"}
+  stood: {from: "1404", source: "https://en.wikipedia.org/wiki/Ak-Saray_Palace"}
+  ruined: {from: "15XX", source: "https://en.wikipedia.org/wiki/Ak-Saray_Palace", note: "destroyed by the forces of Abdullah Khan II of Bukhara; the portal's arch fell about 300 years ago (https://ru.wikipedia.org/wiki/Шахрисабз), and its two pylons are left"}
+  use:
+    - {value: palace, from: "1404", until: "", source: "https://en.wikipedia.org/wiki/Ak-Saray_Palace", note: "Timur's"}
+    - {value: residence of the Kenagas beks, until: "", source: "https://uz.wikipedia.org/wiki/Oqsaroy_(Shahrisabz)", note: "under the Ashtarkhanids; no page read gives years"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "09:00-18:00, 40,000 som"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ak-Saray_Palace"
+  picture: "Aq-Saray Shahrisabz.JPG"
+  outline: [{osm: way/914149801}, {osm: way/914149802}]
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Ak-Saray_Palace"
+  - "https://uz.wikipedia.org/wiki/Oqsaroy_(Shahrisabz)"
+  - "https://en.wikipedia.org/wiki/Shahrisabz"
+  - "https://ru.wikipedia.org/wiki/Шахрисабз"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+notes: |
+  The two broken pylons of the gate of Timur's palace, 38 m high, with blue, white and gold tilework; the arch between them
+  spanned about 22 m. Masters brought from conquered Khorezm built it. The court behind was 120-125 m wide and 240-250 m
+  long, and a statue of Timur stands on its ground.
+  The pages disagree on the end of the palace. The English article and Wikivoyage have Abdullah Khan destroy it in the
+  16th century, and Wikivoyage tells the tale of the khan angered by how far off it was. The Uzbek article has
+  Ubaydullah Khan crowned under the portal in 1707, and takes that as a sign that the portal was still whole.
+  Digs of 1973-1975 and the 1970s-1980s found a part of the mosaic floor. The ruin was conserved in 1994-1996 (to 1998 in
+  the English article) and repaired in part in 2002.
+  The point is Wikivoyage's, some 30 m from the English article's; the Uzbek one's is 1.6 km off.

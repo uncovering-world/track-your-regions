@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-shahrisabz
+statements:
+  name: "Day trip: Shahrisabz over the Takhtakaracha pass"
+  shape: line
+  placed_in:
+    - {value: Uzbekistan > Samarqand Region, source: "https://www.advantour.com/uzbekistan/tours/city-tour-shakhrisabz.htm", note: "it starts in Samarkand"}
+    - {value: Uzbekistan > Qashqadaryo Region > Shahrisabz, source: "https://www.advantour.com/uzbekistan/tours/city-tour-shakhrisabz.htm"}
+  season_rule: {value: "From mid-November to the end of March snow can shut the pass for hours or days", source: "https://ru.wikipedia.org/wiki/Тахтакарача"}
+  access: {value: open, source: "https://www.advantour.com/uzbekistan/tours/city-tour-shakhrisabz.htm", note: "a private tour from US$95 a person (https://www.advantour.com/uzbekistan/shakhrisabz.htm); by shared taxi about two hours each way (https://caravanistan.com/uzbekistan/center/shahrisabz/)"}
+  picture: "Ak Serai Palace, Shakhrisabz (490496).jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.advantour.com/uzbekistan/tours/city-tour-shakhrisabz.htm"
+  - "https://www.advantour.com/uzbekistan/shakhrisabz.htm"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://ru.wikipedia.org/wiki/Тахтакарача"
+notes: |
+  Over the mountains to Timur's home town and back in a day: 80 to 90 km each way, with a stop at the top of the pass. In the town
+  a tour goes to Ak-Saray, Dorus Saodat with the tomb of Jahangir, and Dorut Tilavat with the Kok Gumbaz mosque.
+  When the pass is shut, the way round takes about three hours more (Wikivoyage). Buses are not let over it.
+  The pass and the town state their membership from their side, in the order of the road; the monuments are within the town and
+  do not repeat it. The line is not drawn. No Wikidata item.

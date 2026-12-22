@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ancient-penjikent
+ids: {wikidata: Q13202264, whc: "1675-009"}
+statements:
+  name: Ancient Penjikent
+  alias: [Ancient Panjakent, Town of Ancient Penjikent, Panchekanth, Древний Пенджикент]
+  shape: area
+  location: {lat: 39.48554, lon: 67.61779}
+  placed_in: {value: Tajikistan > Sughd Region > Panjakent, source: "https://en.wikipedia.org/wiki/Panjakent", note: "on the south-eastern edge of the modern town"}
+  part_of:
+    - {value: silk-roads-zarafshan-karakum-corridor, role: component, source: "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor", note: "Town of Ancient Penjikent, 1675-009"}
+    - {value: day-trip-penjikent, role: member, ordinal: 3, source: "https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm", note: "after lunch"}
+  stood: {from: "04XX", source: "https://en.wikipedia.org/wiki/Panjakent", note: "the town grew in the 5th century"}
+  ruined: {from: "07XX", source: "https://en.wikipedia.org/wiki/Panjakent", note: "taken by the Arabs in 722 and left empty towards the end of the century"}
+  use: {value: city, from: "04XX", until: "077X", source: "https://en.wikivoyage.org/wiki/Panjakent"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Panjakent", note: "30 somoni; https://caravanistan.com/tajikistan/north/panjakent/ gives the small museum by the ruins 10:00-17:00, Tuesday to Sunday"}
+  visible: something
+  wikipedia_url: "https://tg.wikipedia.org/wiki/Шаҳри_бостонии_Панҷакент"
+  picture: "Penjikent in Tajikistan.jpg"
+  outline: {osm: way/220919428}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Panjakent"
+  - "https://ru.wikipedia.org/wiki/Пенджикент"
+  - "https://en.wikipedia.org/wiki/Silk_Roads:_Zarafshan-Karakum_Corridor"
+  - "https://en.wikivoyage.org/wiki/Panjakent"
+  - "https://caravanistan.com/tajikistan/north/panjakent/"
+  - "https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm"
+  - "https://tg.wikipedia.org/wiki/Шаҳри_бостонии_Панҷакент"
+notes: |
+  The mud-brick walls of a Sogdian trading town on a terrace above the modern one, a 20-minute walk from its bazaar: streets, a
+  citadel, two temples and more than a hundred houses of two storeys. The town burnt when the Arabs took it, and the fallen
+  walls kept its murals: they are now in the Rudaki Museum in town, in Dushanbe and in the Hermitage.
+  Digs began in 1946 under A. Y. Yakubovsky; Boris Marshak led them from 1978 to 2006.
+  Tajikistan is another country: the way from Samarkand and who may cross are in day-trip-penjikent.
+  The articles of the modern town, Q630805, tell of the ruins; the ruins' own item has one in Tajik
+  alone, which is linked.

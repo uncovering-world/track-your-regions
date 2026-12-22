@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-penjikent
+statements:
+  name: "Day trip: Penjikent and Sarazm"
+  shape: line
+  placed_in:
+    - {value: Uzbekistan > Samarqand Region, source: "https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm", note: "it starts in Samarkand and leaves the country at Jartepa"}
+    - {value: Tajikistan > Sughd Region > Panjakent, source: "https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm"}
+  access: {value: open, source: "https://caravanistan.com/border-crossings/tajikistan/", note: "the crossing at Jartepa and Sarazm has been open again since 2018, and foreigners cross it; a private tour costs from US$165 a person (https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm)"}
+  picture: "Sarazm-6.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.advantour.com/uzbekistan/tours/penjikent-day-trip.htm"
+  - "https://caravanistan.com/border-crossings/tajikistan/"
+  - "https://caravanistan.com/visa/tajikistan/"
+  - "https://en.wikivoyage.org/wiki/Panjakent"
+  - "https://www.orexca.com/uzbekistan/border-crossings.htm"
+  - "https://www.advantour.com/tajikistan/border-crossing.htm"
+  - "https://asiaplus.news/en/2025/12/29/tajikistan-and-uzbekistan-discuss-expanding-capacity-at-sarazm-jartepa-bcp/"
+notes: |
+  Into Tajikistan and back in a day. The border is at Jartepa, 45 to 50 km from Samarkand, and Penjikent is 20 to 30 km beyond it. No
+  transport crosses: a traveller goes to the border by taxi or minibus from the Kaftarkhona station, walks through both posts
+  and takes another taxi, unless a tour has a car waiting. The crossing works around the clock (orexca.com, Advantour), and
+  Wikivoyage's readers were through in minutes in 2023; in December 2025 the two countries were talking of letting more
+  traffic through it (Asia-Plus).
+  Papers decide it. Caravanistan (July 2026) lists the countries whose citizens may enter Tajikistan without a visa for 30 days,
+  by land too, the European Union's among them; the United Kingdom's need one,
+  and it calls the e-visa unreliable. Transport from Samarkand stops 1 km short of the post. Who needs a visa for Uzbekistan needs one
+  that lets them in twice (Wikivoyage).
+  Sarazm lies by the road from the border, the museum is in the town, and the ruins are on its edge: the three state their
+  membership from their side in this order. Advantour's tour leaves Sarazm out. The Seven Lakes ask for a day of
+  their own. The line is not drawn. No Wikidata item.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mausoleum-of-shamsiddin-kulal
+ids: {wikidata: Q20536445}
+statements:
+  name: Mausoleum of Shamsiddin Kulal
+  alias: [Shamsuddin Kulol Mausoleum, Sheikh Shamseddin Kulyal, Shamsuddin Kulol maqbarasi, Мавзолей Шамс ад-дина Куляля]
+  shape: point
+  location: {lat: 39.04961, lon: 66.82775}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  part_of: {value: dorut-tilavat, role: component, source: "https://en.wikipedia.org/wiki/Shamsuddin_Kulol_Mausoleum", note: "its oldest building"}
+  construction:
+    - {from: "1373", until: "1374", source: "https://en.wikipedia.org/wiki/Shamsuddin_Kulol_Mausoleum", note: "by order of Timur"}
+    - {from: "1435", until: "1438", source: "https://ru.wikipedia.org/wiki/Мавзолей_Шамс_ад-дина_Куляля", note: "rebuilt by Ulugh Beg with the whole ensemble"}
+  stood: {from: "1374", source: "https://en.wikipedia.org/wiki/Shamsuddin_Kulol_Mausoleum"}
+  commemorates: {value: Q3515578, source: "https://en.wikipedia.org/wiki/Shamsuddin_Kulol_Mausoleum", note: "Amir Taraghay, Timur's father, who lies here with the sheikh; the sheikh has no item of his own on Wikidata"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "listed as a sight behind Kok Gumbaz, with no hours and no price"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shamsuddin_Kulol_Mausoleum"
+  picture: "Shamsuddin Kulol building.jpg"
+  outline: {osm: way/1311009830}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Shamsuddin_Kulol_Mausoleum"
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Шамс_ад-дина_Куляля"
+  - "https://uz.wikipedia.org/wiki/Shamsuddin_Kulol_maqbarasi"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://ru.wikipedia.org/wiki/Мемориальный_комплекс_Дорут-Тиловат"
+  - "https://www.rferl.org/a/bulldozing-history-ancient-uzbek-city-unesco-status-at-risk/28392139.html"
+notes: |
+  The grave of Sheikh Shamsiddin Kulal, a potter by trade ("kulol"), whom Timur's father Taraghay followed and to whose prayers
+  Timur laid his victories. When Timur came to power he had his father, dead since 1360, moved to the sheikh's feet. The walls, a
+  part of a carved marble gravestone and the deeply carved door are of the late 14th century. The ribbed dome was
+  lost at the beginning of the 20th century and a flat roof put in its place; in the pictures of today it has a dome again,
+  and no page read says when it was made; RFE/RL (2017) tells of domes added to the buildings beside Kok Gumbaz in the works
+  of 2014-2016.
+  Three things are argued over. The sheikh died in 1370 by most pages, 1371 by Wikivoyage, about 1350 by the
+  Uzbek book of inscriptions, which holds him apart from a namesake who taught Bahauddin Naqshband. The archaeologist Sultanov
+  doubts that the building is his at all. And the Russian article has Taraghay in a second mausoleum, built against the
+  south side of this one in 1373/74, while the English and Uzbek articles have both men in this building.
+  Those two articles also tell of a two-storey mausoleum built in 2008 on six hectares, after a plain one put up by believers
+  of Kagan. That cannot be this small building inside Dorut Tilavat, so it is not written.
