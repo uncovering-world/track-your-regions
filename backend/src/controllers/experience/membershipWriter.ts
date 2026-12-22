@@ -28,6 +28,7 @@
  * verdict is, stays with the handler that decided it.
  */
 
+import { acceptPublishedRecord } from '../../db/acceptedReadings.js';
 import { hasChangeFieldSql } from '../../db/changeFields.js';
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
@@ -116,6 +117,8 @@ export async function answerAdmissionOnMembership(
     membershipId, admitted ? 'admitted' : 'refused', admitted,
     curated, lock.id,
   ]);
+  // An arrival published by its override is accepted as one its card publishes (ADR-0287).
+  if (publishes) await acceptPublishedRecord(client, lock, membershipId);
 }
 
 /** The rule's verdict on a membership, written in a released pin's place. */

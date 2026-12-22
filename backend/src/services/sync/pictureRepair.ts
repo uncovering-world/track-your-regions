@@ -11,6 +11,7 @@ import { pool } from '../../db/index.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
 import { claimedSql } from '../../db/claims.js';
+import { MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
 
 /**
  * What became of one picture a repair tried to put on a row.
@@ -52,21 +53,35 @@ export type PictureWrite = 'written' | 'kept' | 'refused';
  * would make the key present to the claims (`claimedMetadataKeys`, which
  * holds a claimed key by its presence on the row), and the run would then
  * re-apply a curator's claim over a credit that is not there.
+ *
+ * The same statement writes it as the accepted picture of the item it was read
+ * from (ADR-0287), `external_id` being the id the repaired source knows the
+ * place by: an admin's repair is an acceptance. What the source reports stays
+ * the next run's to write.
  */
 export async function writeFoundPicture(
-  experienceId: number,
+  place: { id: number; external_id: string },
   imageUrl: string,
   credit: ImageCredit | undefined,
 ): Promise<PictureWrite> {
   if (!isCommonsPictureUrl(imageUrl)) return 'refused';
   const written = await pool.query(
-    `UPDATE experiences
-        SET image_url = $1,
-            metadata = (COALESCE(metadata, '{}'::jsonb) - 'imageCredit') || $2::jsonb,
-            updated_at = NOW()
-      WHERE id = $3
-        AND NOT ${claimedSql('experiences', 'image_url')}`,
-    [imageUrl, JSON.stringify(credit ? { imageCredit: credit } : {}), experienceId],
+    `WITH placed AS (
+       UPDATE experiences
+          SET image_url = $1,
+              metadata = (COALESCE(metadata, '{}'::jsonb) - 'imageCredit') || $2::jsonb,
+              updated_at = NOW()
+        WHERE id = $3
+          AND NOT ${claimedSql('experiences', 'image_url')}
+        RETURNING id
+     ), reading AS (
+       UPDATE ${MEMBERSHIPS} rec
+          SET accepted_image_url = $1, accepted_image_credit = $2::jsonb -> 'imageCredit', updated_at = NOW()
+         FROM placed
+        WHERE rec.experience_id = placed.id AND ${kindRecordSql('rec')} AND rec.external_id = $4
+     )
+     SELECT id FROM placed`,
+    [imageUrl, JSON.stringify(credit ? { imageCredit: credit } : {}), place.id, place.external_id],
   );
   return (written.rowCount ?? 0) > 0 ? 'written' : 'kept';
 }
@@ -83,15 +98,28 @@ export async function writeFoundPicture(
  * The credit goes with it, always: a line naming a photographer beside a frame
  * with no picture is a claim about a real person made where the thing that would
  * justify it is not. `- 'imageCredit'` rather than a null, for the reason above.
+ * The picture is no source's accepted one after that either.
  */
 export async function clearUnshowablePicture(experienceId: number): Promise<boolean> {
   const cleared = await pool.query(
-    `UPDATE experiences
-        SET image_url = NULL,
-            metadata = COALESCE(metadata, '{}'::jsonb) - 'imageCredit',
-            updated_at = NOW()
-      WHERE id = $1
-        AND NOT ${claimedSql('experiences', 'image_url')}`,
+    `WITH shown AS (
+       SELECT id, image_url FROM experiences WHERE id = $1 FOR NO KEY UPDATE
+     ), cleared AS (
+       UPDATE experiences
+          SET image_url = NULL,
+              metadata = COALESCE(metadata, '{}'::jsonb) - 'imageCredit',
+              updated_at = NOW()
+         FROM shown
+        WHERE experiences.id = shown.id
+          AND NOT ${claimedSql('experiences', 'image_url')}
+        RETURNING experiences.id, shown.image_url
+     ), reading AS (
+       UPDATE ${MEMBERSHIPS} rec
+          SET accepted_image_url = NULL, accepted_image_credit = NULL, updated_at = NOW()
+         FROM cleared
+        WHERE rec.experience_id = cleared.id AND ${kindRecordSql('rec')} AND rec.accepted_image_url = cleared.image_url
+     )
+     SELECT id FROM cleared`,
     [experienceId],
   );
   return (cleared.rowCount ?? 0) > 0;

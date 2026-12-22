@@ -131,6 +131,15 @@ const recordsOf = async (id: number) => (await pool.query<{ source_id: number; e
 )).rows;
 
 describe('a separation of one kind into a place of its own (ADR-0144)', () => {
+  it("carries what is accepted of the kind's source with its record (ADR-0287)", async () => {
+    // Archaeology's new name waits for a curator; the one before it is accepted.
+    await pool.query("UPDATE source_records SET reported_name = 'Pantheon (portico)', accepted_name = $2 WHERE id = $1", [siteMembership, NAME]);
+    const { result } = await separateMembership({ placeId: PANTHEON, membershipId: siteMembership, separatedBy: curatorId });
+    const { rows } = await pool.query('SELECT experience_id, reported_name, accepted_name FROM source_records WHERE id = $1', [siteMembership]);
+    expect(rows).toEqual([{ experience_id: result!.separatedId, reported_name: 'Pantheon (portico)', accepted_name: NAME }]);
+    await pool.query('UPDATE experiences SET name = $2 WHERE id = $1', [result!.separatedId, NAME]);
+  });
+
   it('takes the membership, what it alone places, and a copy of what both place, standing at its view; the visit stays and its traveller is asked', async () => {
     const outcome = await separateMembership({ placeId: PANTHEON, membershipId: siteMembership, separatedBy: curatorId });
     expect(outcome.refusal).toBeUndefined();

@@ -65,6 +65,19 @@ export function reportedArticle(params: Pick<ViewRecord, 'metadata'>): string | 
 }
 
 /**
+ * The credit of the picture a run reports, as its view records it: the run's
+ * credit where it is that picture's, and none where a curator claims the
+ * place's picture, since the run then carries the curator's photograph's
+ * credit (`creditToWrite`) and naming that photographer under the source's
+ * picture would credit the wrong person.
+ */
+export function reportedCreditOf(params: Pick<ViewRecord, 'imageUrl' | 'metadata'>, curatedFields: unknown): string | null {
+  const claimed = Array.isArray(curatedFields) && curatedFields.includes('image_url');
+  if (claimed || !params.imageUrl || !params.metadata.imageCredit) return null;
+  return JSON.stringify(params.metadata.imageCredit);
+}
+
+/**
  * The fields of the run's record that some other standing view of the place
  * contradicts, or that the run leaves empty where another view reports a value
  * (`viewSilencesSql`): either way the run's value is not the place's to take.

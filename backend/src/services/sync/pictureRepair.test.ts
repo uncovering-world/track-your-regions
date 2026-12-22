@@ -21,13 +21,15 @@ const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const COMMONS = 'http://commons.wikimedia.org/wiki/Special:FilePath/K%C3%B6lner%20Dom.jpg';
 const CREDIT = { author: 'Thomas Wolf', license: 'CC BY-SA 3.0 de', licenseUrl: null, detailsUrl: null };
 
+const DOM = { id: 126, external_id: 'Q4176' };
+
 describe('writeFoundPicture', () => {
   beforeEach(() => mockedQuery.mockReset());
 
   it('writes a Commons picture and its credit in one statement', async () => {
     mockedQuery.mockResolvedValueOnce({ rowCount: 1 });
 
-    const wrote = await writeFoundPicture(126, COMMONS, CREDIT);
+    const wrote = await writeFoundPicture(DOM, COMMONS, CREDIT);
 
     expect(wrote).toBe('written');
     const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
@@ -43,7 +45,7 @@ describe('writeFoundPicture', () => {
     // answer for it.
     mockedQuery.mockResolvedValueOnce({ rowCount: 1 });
 
-    await writeFoundPicture(126, COMMONS, undefined);
+    await writeFoundPicture(DOM, COMMONS, undefined);
 
     const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
     expect(sql).toMatch(/- 'imageCredit'\)\s*\|\|\s*\$2::jsonb/);
@@ -55,7 +57,7 @@ describe('writeFoundPicture', () => {
     // enforcement: an item can carry a PDF. Written, that row would be
     // re-selected on every run and counted fixed again, for good.
     const wrote = await writeFoundPicture(
-      126, 'https://commons.wikimedia.org/wiki/Special:FilePath/Nomination.pdf', undefined,
+      DOM, 'https://commons.wikimedia.org/wiki/Special:FilePath/Nomination.pdf', undefined,
     );
 
     expect(wrote).toBe('refused');
@@ -63,7 +65,7 @@ describe('writeFoundPicture', () => {
   });
 
   it('refuses a picture from a host whose terms do not let us show it', async () => {
-    expect(await writeFoundPicture(126, 'https://whc.unesco.org/document/141884', undefined))
+    expect(await writeFoundPicture(DOM, 'https://whc.unesco.org/document/141884', undefined))
       .toBe('refused');
     expect(mockedQuery).not.toHaveBeenCalled();
   });
@@ -73,7 +75,7 @@ describe('writeFoundPicture', () => {
     // the row count rather than off a column read beforehand.
     mockedQuery.mockResolvedValueOnce({ rowCount: 0 });
 
-    expect(await writeFoundPicture(126, COMMONS, CREDIT)).toBe('kept');
+    expect(await writeFoundPicture(DOM, COMMONS, CREDIT)).toBe('kept');
     expect(String(mockedQuery.mock.calls[0][0])).toContain("('image_url' = ANY(experiences.curated_fields))");
   });
 });

@@ -171,7 +171,7 @@ async function repairRows(
     // A file the product may not show — a PDF under a P18 — is answered exactly
     // as no picture is: written, it would be re-selected on every run.
     const wrote = picture
-      ? await writeFoundPicture(row.id, picture.url, credits.get(picture.url))
+      ? await writeFoundPicture(row, picture.url, credits.get(picture.url))
       : 'refused';
     if (wrote === 'written') { report.fixed++; continue; }
     if (wrote === 'kept') { report.kept++; continue; }

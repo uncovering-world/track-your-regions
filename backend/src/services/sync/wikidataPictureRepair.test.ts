@@ -124,7 +124,7 @@ describe('a source whose runs read the local Wikidata copy (#3096)', () => {
 
     expect(entitiesOf).toHaveBeenCalledWith(['Q13186128']);
     expect(fetchEntityDetails).not.toHaveBeenCalled();
-    expect(writeFoundPicture).toHaveBeenCalledWith(11389, pictureUrl(FILE), undefined);
+    expect(writeFoundPicture).toHaveBeenCalledWith(expect.objectContaining({ id: 11389 }), pictureUrl(FILE), undefined);
   });
 
   it('writes nothing where the copy holds no picture, though the live service may since', async () => {

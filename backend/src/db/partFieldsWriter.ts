@@ -258,7 +258,7 @@ export function isHeldLineField(field: string): field is HeldLineField {
 /**
  * Write the held fields of one list line a gated run recorded rather than
  * wrote (ADR-0037), as `publishHeldParts.ts` planned them: the name and the
- * coordinate on the line's view, the part's record in the site the lock holds,
+ * coordinate on the line's view, accepted with it (ADR-0287), the part's record in the site the lock holds,
  * after which the part follows it (`followTheirRecords`); the rest on the part
  * itself. A coordinate is `{ lon, lat }`, as the changeset records it. The
  * values arrive as data; anything outside the closed list is refused rather
@@ -283,6 +283,9 @@ export async function writeHeldLineFields(
     `UPDATE ${MEMBERSHIPS} rec
         SET reported_name = COALESCE($3::text, rec.reported_name),
             reported_location = CASE WHEN $4::float8 IS NULL THEN rec.reported_location
+                                     ELSE ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326) END,
+            accepted_name = COALESCE($3::text, rec.accepted_name),
+            accepted_location = CASE WHEN $4::float8 IS NULL THEN rec.accepted_location
                                      ELSE ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326) END,
             updated_at = NOW()
       WHERE rec.id = $1 AND rec.whole_id = $2 AND ${partRecordSql('rec')}

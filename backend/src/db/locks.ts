@@ -63,9 +63,12 @@
  *   (`writeFoundPicture`, `clearUnshowablePicture`) and the lines read from
  *   the OpenStreetMap layer (`writeLines`, `pathWriter.ts`) each write
  *   `experiences` in one statement on the pool, with no `BEGIN`. The
- *   statement's own row locks last only as long as it does, so it can wait for
- *   an object's lock and never be half of a cycle — which is why none takes
- *   `lockExperience`'s token. The lines' statement locks its rows in id order.
+ *   statement's own row locks last only as long as it does — which is why none
+ *   takes `lockExperience`'s token. The lines' statement locks its rows in id
+ *   order. The picture repair's writes the place's records too, their accepted
+ *   picture (ADR-0287): it takes the place's row first and its records after,
+ *   which is this order, so it waits for an object's lock and never holds a
+ *   record that lock's holder is waiting for.
  * - The curator's region acts (`curationRegionController.ts`: assign,
  *   withdraw, reject, take a rejection back) are under the rule: each takes
  *   the place's object lock, then its region keys, then its rows
