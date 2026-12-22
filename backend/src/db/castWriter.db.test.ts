@@ -115,6 +115,12 @@ describe('a work cast more than once, a whole of its casts (ADR-0232 decision 4)
     expect(again!.standing.some(cast => cast.created)).toBe(false);
     expect(await castsOf(MAMAN)).toHaveLength(2);
     expect((await groundOf(london)).location).toBe('POINT(-0.1276 51.5072)');
+    // No gate holds a cast: what its record reports is accepted (ADR-0287).
+    const { rows } = await pool.query(
+      `SELECT accepted_name, ST_AsText(accepted_location) AS at, accepted_location = reported_location AS agrees
+         FROM source_records WHERE experience_id = $1`, [london],
+    );
+    expect(rows).toEqual([{ accepted_name: 'London', at: 'POINT(-0.1276 51.5072)', agrees: true }]);
   });
 
   it("ends the listing of a cast the source no longer reads, keeping its place, and opens it again when it returns", async () => {

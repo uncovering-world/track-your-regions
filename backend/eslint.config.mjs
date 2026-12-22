@@ -804,7 +804,6 @@ export default [
   {
     files: [
       'src/db/experienceWriter.ts',
-      'src/services/sync/pictureRepair.ts',
     ],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(EXPERIENCE_WRITE_RULES),
@@ -820,11 +819,15 @@ export default [
     },
   },
   // The run's upsert, whose one statement writes the place and its membership
-  // together, and a World Heritage site's line writer, which writes a line's
-  // record and the part it makes: both lists name them, and a file matches one
-  // block of these.
+  // together, a World Heritage site's line writer, which writes a line's
+  // record and the part it makes, and the picture repair, which writes a found
+  // picture on the place and as its source's accepted one: both lists name
+  // them, and a file matches one block of these.
   {
-    files: ['src/services/sync/experienceUpsert.ts', 'src/services/sync/componentLineWriter.ts'],
+    files: [
+      'src/services/sync/experienceUpsert.ts', 'src/services/sync/componentLineWriter.ts',
+      'src/services/sync/pictureRepair.ts',
+    ],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(EXPERIENCE_WRITE_RULES, MEMBERSHIP_WRITE_RULES),
     },
@@ -1035,6 +1038,7 @@ export default [
   {
     files: [
       'src/controllers/experience/membershipWriter.ts',
+      'src/db/acceptedReadings.ts',
       'src/services/sync/admission.ts',
       'src/services/sync/curationDecay.ts',
       'src/services/sync/heldProposalPointer.ts',

@@ -108,8 +108,12 @@ const client = { query: vi.fn(), release: vi.fn() };
  * row (or none), the upsert with the written row, everything else with nothing.
  */
 function given(stored: Record<string, unknown> | null, written: Record<string, unknown> = writtenRow()) {
+  let inserted = false;
   client.query.mockImplementation(async (sql: string) => {
-    if (/INSERT INTO experiences/.test(sql)) return { rows: [written] };
+    if (/INSERT INTO experiences/.test(sql)) {
+      inserted = true;
+      return { rows: [written] };
+    }
     // The membership names the place the run's source knows by its id, before
     // the lock and again after it (`lockSourcedExperience`, ADR-0084), under
     // the run's own key (no redirect followed, #1895).
@@ -118,7 +122,8 @@ function given(stored: Record<string, unknown> | null, written: Record<string, u
     }
     // The lock, in a statement of its own, answers with the id or nothing;
     // the read after it answers with the row (`db/locks.ts`).
-    if (/FOR NO KEY UPDATE/.test(sql)) return { rows: stored ? [{ id: stored.id }] : [] };
+    // A place the statement just created is locked by its new id for the writes after it.
+    if (/FOR NO KEY UPDATE/.test(sql)) return { rows: stored !== null || inserted ? [{ id: (stored ?? written).id }] : [] };
     if (/AS was_held/.test(sql)) return { rows: stored ? [stored] : [] };
     return { rows: [] };
   });

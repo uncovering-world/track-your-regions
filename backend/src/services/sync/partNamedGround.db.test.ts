@@ -168,6 +168,17 @@ describe('a part stands on the object its own outline was read from (#2652, #281
     expect(after.on_walls).toBe(true);
     expect(after.from_church).toBeLessThan(25);
     expect(after.reported_from_church).toBeGreaterThan(4_000);
+
+    // On a part readers see, a point the item moves farther still asks nobody, so it is accepted as the record's own (ADR-0287).
+    await pool.query(
+      `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE experience_id = $1 AND source_id = $2`,
+      [part, worship],
+    );
+    await upsertExperienceRecord(record({ ...far, lon: far.lon + 0.01 }), { syncLogId: null });
+    const { rows } = await pool.query(
+      `SELECT ST_X(accepted_location) AS lon FROM source_records WHERE experience_id = $1 AND source_id = $2`, [part, worship],
+    );
+    expect(rows).toEqual([{ lon: far.lon + 0.01 }]);
   });
 
   it("stands on the church where an object names it by one id and the run's own view lies on its walls", async () => {

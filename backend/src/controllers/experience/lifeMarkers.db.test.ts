@@ -106,6 +106,11 @@ async function clearPlaces(): Promise<void> {
   await pool.query('TRUNCATE workbench.life_marker_readings, workbench.life_act_readings');
 }
 
+/** The name accepted of the marker's record on the place (ADR-0287). */
+const acceptedName = async (placeId: number) => (await pool.query<{ name: string | null }>(
+  'SELECT accepted_name AS name FROM source_records WHERE experience_id = $1 AND source_id = $2', [placeId, LIFE_MARKERS],
+)).rows[0].name;
+
 /** What the card of each marker says its person did there, and whether near it. */
 async function acts(): Promise<Record<string, [string[] | null, boolean | null]>> {
   const { rows } = await pool.query<{ external_id: string; acts: string[] | null; near: boolean | null }>(
@@ -408,6 +413,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await edit(id, kafkaDid('worked', 'died'));
     const corrected = { id, name: 'Franz Kafka: worked and died here', en: 'Franz Kafka: worked and died here', type: 'workplace', claims: ['subjects.commemorates'] };
     expect(await called(KAFKA_HOME)).toEqual(corrected);
+    expect(await acceptedName(id)).toBe('Franz Kafka: worked and died here');
     const { rows: [act] } = await pool.query("SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'edited'", [id]);
     expect(act.details).toMatchObject({
       name: { old: 'Franz Kafka: lived here', new: 'Franz Kafka: worked and died here' }, type: { old: 'residence', new: 'workplace' },
@@ -432,6 +438,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     const { rows: [log] } = await pool.query('SELECT max(id) AS id FROM experience_sync_logs WHERE source_id = $1', [LIFE_MARKERS]);
     expect((await acceptSourceUnderLock(id, adminId, null, 'all', log.id)).refusal).toBeUndefined();
     expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Franz Kafka and Bertha von Suttner: lived here', type: 'residence', claims: [] });
+    expect(await acceptedName(id)).toBe('Franz Kafka and Bertha von Suttner: lived here');
     const { rows: [act] } = await pool.query("SELECT details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id DESC LIMIT 1", [id]);
     expect(JSON.stringify(act.details)).toContain('Franz Kafka and Bertha von Suttner: lived here');
   });

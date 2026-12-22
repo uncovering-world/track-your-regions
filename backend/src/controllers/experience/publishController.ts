@@ -34,6 +34,7 @@
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { PublishResult, AppliedPart, PartNotFound } from '../../api/responses/curation.js';
+import { acceptPublishedRecord, acceptReadings, acceptedFieldsOf } from '../../db/acceptedReadings.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { MEMBERSHIPS, membershipClaimsSql, membershipToAnswerSql } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
@@ -452,6 +453,14 @@ async function placeWhatMoved(
   return failures;
 }
 
+/** Publishing an arrival accepts what its source reports; publishing a held field accepts that field (ADR-0287). */
+async function acceptAnswer(
+  client: PoolClient, lock: LockedExperience, membershipId: number, arrival: boolean, { applied, released }: HeldFieldWrites,
+): Promise<void> {
+  if (arrival) await acceptPublishedRecord(client, lock, membershipId);
+  await acceptReadings(client, lock, membershipId, acceptedFieldsOf([...applied, ...released]));
+}
+
 /**
  * The publication itself, in one transaction under the row lock.
  *
@@ -653,6 +662,7 @@ export async function publishUnderLock(
       // The place's makers, as the run proposed them (#2651).
       await publishMakers(client, locked.lock, write.makers);
       await publishMembership(client, locked.lock, membershipId, publicationAssignments(before, heldLeftOpen));
+      await acceptAnswer(client, locked.lock, membershipId, before.curation_state === 'pending', write);
 
       // The parts, after the object and in the same transaction: a held
       // attribution published while the pointer that named it stayed would be

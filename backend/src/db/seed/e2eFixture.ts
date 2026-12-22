@@ -186,8 +186,10 @@ async function seedLine(
   await client.query(
     `INSERT INTO source_records
        (experience_id, whole_id, source_id, external_id, curation_state, published_at,
-        admission, admission_code, reported_name, reported_location, listing_ordinal, last_seen_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, ST_SetSRID(ST_MakePoint($10, $11), 4326), $12, NOW())`,
+        admission, admission_code, reported_name, reported_location,
+        accepted_name, accepted_location, listing_ordinal, last_seen_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, ST_SetSRID(ST_MakePoint($10, $11), 4326),
+             $9, ST_SetSRID(ST_MakePoint($10, $11), 4326), $12, NOW())`,
     [line.partId, line.siteId, COMPONENT_SOURCE_ID, line.externalRef, refused ? 'pending' : 'auto',
       refused ? null : new Date(), refused ? 'refused' : 'admitted', refused ? 'curator' : null,
       line.name, line.lon, line.lat, ordinal],

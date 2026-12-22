@@ -92,8 +92,8 @@ import {
   type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot, type RefusedValues,
 } from './changeSet.js';
 import { tidiedParams } from './upsertParamsTidy.js';
-import { distanceMeters, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@tyr/shared/moves';
-import { shortMovePassesSql } from '../../db/shortMove.js';
+import { shortMovePasses } from './shortMovePasses.js';
+import { acceptRunReadings } from './acceptedRunWrite.js';
 import {
   holdPairingShared, lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience,
 } from '../../db/experienceWriter.js';
@@ -107,7 +107,7 @@ import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js
 import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import { decideHeritage, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
-import { fieldsKeptAsStored, keptAsStored, reportedArticle } from './sourceView.js';
+import { fieldsKeptAsStored, keptAsStored, reportedArticle, reportedCreditOf } from './sourceView.js';
 import { onItsNamedObject } from './partNamedGround.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
@@ -378,6 +378,8 @@ function storedPlaceSql(place: string, externalId: string): string {
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
          ST_X(sm.reported_location) AS reported_lon, ST_Y(sm.reported_location) AS reported_lat,
+         sm.accepted_name, sm.accepted_subtitle, sm.accepted_image_url, sm.accepted_image_credit, sm.accepted_wikipedia_url,
+         ST_X(sm.accepted_location) AS accepted_lon, ST_Y(sm.accepted_location) AS accepted_lat,
          ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer,
          ${REFUSED_VALUES} AS refused
     FROM experiences e
@@ -573,33 +575,6 @@ function snapshotFromParams(
  * spending the change.
  */
 /**
- * Whether the run's coordinate is a short move of the held place's
- * (`shortMovePassesSql`, ADR-0140), asked only where the answer can matter: a
- * held place whose own coordinate moved by at least ten metres and less than
- * `SHORT_MOVE_METERS`. An anchor is written past the gate anyway (ADR-0095). A
- * place that holds no coordinate has none to move (#2766), and its missing one
- * is not measured as 0°, 0°.
- */
-async function shortMovePasses(
-  query: Pick<PoolClient, 'query'>,
-  placeId: number,
-  stored: { lon: unknown; lat: unknown },
-  written: ExperienceUpsertParams,
-  held: boolean,
-): Promise<boolean> {
-  if (!held || written.locationIsAnchor || stored.lon == null || stored.lat == null
-    || written.lon === null || written.lat === null) return false;
-  const moved = distanceMeters(Number(stored.lon), Number(stored.lat), written.lon, written.lat);
-  if (moved < LOCATION_UNCHANGED_METERS || moved >= SHORT_MOVE_METERS) return false;
-  const point = (lon: string, lat: string) => `ST_SetSRID(ST_MakePoint(${lon}::float8, ${lat}::float8), 4326)`;
-  const result = await query.query<{ passes: boolean }>(
-    `SELECT ${shortMovePassesSql('$1::int', point('$2', '$3'), point('$4', '$5'))} AS passes`,
-    [placeId, Number(stored.lon), Number(stored.lat), written.lon, written.lat],
-  );
-  return Boolean(result.rows[0]?.passes);
-}
-
-/**
  * Whether a write moved what a place is placed by (`UpsertOutcome.groundMoved`):
  * a new place, or one joined by its identifier, whose run's record held no
  * coordinate yet; a coordinate the place took; or the coordinate the record
@@ -735,19 +710,6 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
     returnedFromMissing: row.missing_since !== null || row.source_membership === 'former',
     groundMoved: false,
   };
-}
-
-/**
- * The credit of the picture a run reports, as its view records it: the run's
- * credit where it is that picture's, and none where a curator claims the
- * place's picture, since the run then carries the curator's photograph's
- * credit (`creditToWrite`) and naming that photographer under the source's
- * picture would credit the wrong person.
- */
-function reportedCreditOf(params: ExperienceUpsertParams, curatedFields: unknown): string | null {
-  const claimed = Array.isArray(curatedFields) && curatedFields.includes('image_url');
-  if (claimed || !params.imageUrl || !params.metadata.imageCredit) return null;
-  return JSON.stringify(params.metadata.imageCredit);
 }
 
 /** Whether a source holds what it finds for a curator (ADR-0025). */
@@ -1265,9 +1227,9 @@ async function writeUnderLock(
   await relistOwnMembership(client, locked, row);
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
   // A refusing run proposes none of its subject lines, makers or held periods either (#2391): they are the place's fields.
-  const changeSet = withFiled(proposedBy(stored, withDates(withFiled(withFiled(
-    computeChangeSet(before, incoming, claimsOnOwnOutline(withTypeClaim(row.curated_fields, stored?.type_claimed), stored ?? {}), held), subjects,
-  ), makers), dates)), heritage);
+  const own = computeChangeSet(before, incoming, claimsOnOwnOutline(withTypeClaim(row.curated_fields, stored?.type_claimed), stored ?? {}), held);
+  await acceptRunReadings(client, locked, row, params, { stored, held, heldFields: own.heldFields, onNamedObject });
+  const changeSet = withFiled(proposedBy(stored, withDates(withFiled(withFiled(own, subjects), makers), dates)), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);
 
   // A curator's pass covered the object that was there; a changed object has not

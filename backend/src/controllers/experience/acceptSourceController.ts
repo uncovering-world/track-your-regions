@@ -8,6 +8,7 @@
  * field back to the source (ADR-0021). The moved text is unchanged.
  */
 
+import { acceptReadings, acceptedFieldsOf } from '../../db/acceptedReadings.js';
 import { CHANGE_FIELDS, changeFieldsSql } from '../../db/changeFields.js';
 import type { z } from 'zod/v4';
 import type { AcceptSourceResult } from '../../api/responses/curation.js';
@@ -428,6 +429,13 @@ async function applyProposedFields(
       ...await acceptMakers(client, locked.lock, open),
     ];
     const movesPlace = writes.written.includes('location');
+    // What the curator took is accepted of the proposing source (ADR-0287); a source whose record left the place holds none.
+    if (proposal.rows[0].membership_id != null) {
+      await acceptReadings(
+        client, locked.lock, proposal.rows[0].membership_id as number, acceptedFieldsOf([...writes.written, ...writes.released]),
+        pictureCredit,
+      );
+    }
 
     // Any standing refusal of these fields goes with the claim it belonged to.
     await releaseConflictRefusals(client, locked.lock, open.map(p => p.field));

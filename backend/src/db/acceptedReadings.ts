@@ -1,0 +1,139 @@
+/**
+ * What of a source's view of a place is accepted (ADR-0287): the `accepted_*`
+ * columns of a record in a kind, beside the `reported_*` ones its source's run
+ * writes. A reading is accepted when the run that brings it is not held at the
+ * gate, or when a curator accepts it; a held one leaves the accepted reading as
+ * it was.
+ *
+ * Records of one place under one Wikidata item read one thing (ADR-0085), so
+ * a reading accepted on one is written on all of them: Shanti Stupa in
+ * Pokhara, a place of worship and a tower by the item Q13186128, has one
+ * accepted picture. Every writer of a record in a kind goes through here: the
+ * run's upsert (`acceptedOnRun.ts` says which fields), the curator's
+ * publication, acceptance and choice of a source, and the picture repairs. A
+ * record in a whole accepts by its own hold, in the statement that writes its
+ * view (`componentLineWriter.ts`, `partFieldsWriter.ts`, `castWriter.ts`).
+ *
+ * The place's shown value is not derived from these columns: no reader names them.
+ */
+
+import type { PoolClient } from 'pg';
+import type { LockedExperience } from './experienceWriter.js';
+import { MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipVisibleSql } from './membership.js';
+import { VIEW_FIELDS, type ViewField } from './sourceViews.js';
+
+/** A field with an accepted reading: a view's, or the credit of its picture alone, read again for the same file. */
+export type AcceptedField = ViewField | 'imageCredit';
+
+/** The accepted reading behind each field of a change set that a view holds. */
+const CHANGED_AS: ReadonlyMap<string, AcceptedField> = new Map<string, AcceptedField>([
+  ...VIEW_FIELDS.map((field): [string, AcceptedField] => [field === 'wikipediaUrl' ? 'metadata.wikipediaUrl' : field, field]),
+  ['metadata.imageCredit', 'imageCredit'],
+]);
+
+/** The accepted readings a change set's fields are about; a field no view holds is about none. */
+export function acceptedFieldsOf(changeFields: readonly string[]): AcceptedField[] {
+  return changeFields.flatMap(field => CHANGED_AS.get(field) ?? []);
+}
+
+const ACCEPTED_COLUMNS = [
+  'accepted_name', 'accepted_subtitle', 'accepted_image_url', 'accepted_image_credit', 'accepted_location', 'accepted_wikipedia_url',
+] as const;
+
+/** The accepted readings of `alias`, in the order `ACCEPTED_COLUMNS` names them. */
+const acceptedOf = (alias: string): string => ACCEPTED_COLUMNS.map(column => `${alias}.${column}`).join(', ');
+
+/** `rec` is `own`, or another record in a kind that reads the same item of the place. */
+const sameReading = (rec: string, own: string): string =>
+  `${rec}.experience_id = ${own}.experience_id AND ${kindRecordSql(rec)} AND ${rec}.external_id = ${own}.external_id`;
+
+/**
+ * Accept what the record `recordId` of the locked place reports of `fields`,
+ * on it and on every record reading the same item. A picture is accepted with
+ * its credit, and a credit alone only beside the picture already accepted.
+ * `fallback` is the credit the caller read from Commons for the picture its
+ * `url` names, taken where the view recorded none. Nothing is written where nothing differs, the common
+ * pass of a run.
+ */
+export async function acceptReadings(
+  client: Pick<PoolClient, 'query'>,
+  lock: LockedExperience,
+  recordId: number,
+  fields: readonly AcceptedField[],
+  fallback: { url: string; credit: unknown } | null = null,
+): Promise<void> {
+  if (fields.length === 0) return;
+  const takes = (field: AcceptedField) => `'${field}' = ANY($3::text[])`;
+  await client.query(
+    `WITH reading AS (
+       SELECT rec.id,
+              CASE WHEN ${takes('name')} THEN own.reported_name ELSE rec.accepted_name END AS accepted_name,
+              CASE WHEN ${takes('subtitle')} THEN own.reported_subtitle ELSE rec.accepted_subtitle END AS accepted_subtitle,
+              CASE WHEN ${takes('imageUrl')} THEN own.reported_image_url ELSE rec.accepted_image_url END AS accepted_image_url,
+              CASE WHEN ${takes('imageUrl')}
+                     OR (${takes('imageCredit')} AND rec.accepted_image_url = own.reported_image_url)
+                   THEN COALESCE(own.reported_image_credit, CASE WHEN own.reported_image_url = $5::text THEN $4::jsonb END)
+                   ELSE rec.accepted_image_credit END AS accepted_image_credit,
+              CASE WHEN ${takes('location')} THEN own.reported_location ELSE rec.accepted_location END AS accepted_location,
+              CASE WHEN ${takes('wikipediaUrl')} THEN own.reported_wikipedia_url ELSE rec.accepted_wikipedia_url END
+                AS accepted_wikipedia_url
+         FROM ${MEMBERSHIPS} own
+         JOIN ${MEMBERSHIPS} rec ON ${sameReading('rec', 'own')}
+        WHERE own.id = $2 AND own.experience_id = $1 AND ${kindRecordSql('own')}
+     )
+     UPDATE ${MEMBERSHIPS} rec
+        SET (${ACCEPTED_COLUMNS.join(', ')}) = (${acceptedOf('reading')}), updated_at = NOW()
+       FROM reading
+      WHERE rec.id = reading.id AND (${acceptedOf('rec')}) IS DISTINCT FROM (${acceptedOf('reading')})`,
+    [lock.id, recordId, fields, fallback?.credit ? JSON.stringify(fallback.credit) : null, fallback?.url ?? null],
+  );
+}
+
+/**
+ * Accept the name a curator's correction makes of a place (`followLives`), on
+ * the record of the source that would make the same: a corrected life renames
+ * "Franz Kafka: lived here" to what he did there, and the correction is the
+ * acceptance. What the source reports stays its next run's to write.
+ */
+export async function acceptMadeName(
+  client: Pick<PoolClient, 'query'>, lock: LockedExperience, sourceId: number, name: string,
+): Promise<void> {
+  await client.query(
+    `UPDATE ${MEMBERSHIPS} rec SET accepted_name = $3, updated_at = NOW()
+      WHERE rec.experience_id = $1 AND rec.source_id = $2 AND ${kindRecordSql('rec')} AND rec.accepted_name IS DISTINCT FROM $3`,
+    [lock.id, sourceId, name],
+  );
+}
+
+/**
+ * Accept a record a curator publishes: everything its source reports, or, where
+ * another published record of the place reads the same item, what is accepted of
+ * that item already. A question open about the item is not answered by
+ * publishing it in a second kind.
+ */
+export async function acceptPublishedRecord(
+  client: Pick<PoolClient, 'query'>,
+  lock: LockedExperience,
+  recordId: number,
+): Promise<void> {
+  const taken = await client.query(
+    `WITH read_before AS (
+       SELECT own.id, ${acceptedOf('twin')}
+         FROM ${MEMBERSHIPS} own
+         JOIN ${MEMBERSHIPS} twin ON ${sameReading('twin', 'own')} AND twin.id <> own.id
+                                 AND ${membershipVisibleSql('twin')} AND ${membershipAdmittedSql('twin')}
+                                 -- One no run has written yet holds no reading of the item.
+                                 AND twin.reported_name IS NOT NULL
+        WHERE own.id = $2 AND own.experience_id = $1 AND ${kindRecordSql('own')}
+        ORDER BY twin.id
+        LIMIT 1
+     )
+     UPDATE ${MEMBERSHIPS} rec
+        SET (${ACCEPTED_COLUMNS.join(', ')}) = (${acceptedOf('read_before')}), updated_at = NOW()
+       FROM read_before
+      WHERE rec.id = read_before.id
+      RETURNING rec.id`,
+    [lock.id, recordId],
+  );
+  if ((taken.rowCount ?? 0) === 0) await acceptReadings(client, lock, recordId, VIEW_FIELDS);
+}

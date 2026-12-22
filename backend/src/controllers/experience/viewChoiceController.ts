@@ -17,6 +17,7 @@
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { ViewsChosen } from '../../api/responses/curation.js';
+import { acceptReadings } from '../../db/acceptedReadings.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience, updateExperienceColumns, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
@@ -151,6 +152,8 @@ async function applyChoice(
     const params = choice.field === 'imageUrl' ? [choice.membershipId, JSON.stringify(credit)] : [choice.membershipId];
     await updateExperienceColumns(client, lock, [assignmentOf(choice.field, '$2', '$3')], params);
   }
+  // Choosing a source accepts what it says of the field (ADR-0287), whether or not the place showed it already.
+  await acceptReadings(client, lock, choice.membershipId, [choice.field], pictureCredit);
   return {
     changed: found.differs,
     detail: {

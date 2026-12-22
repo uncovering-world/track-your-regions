@@ -465,7 +465,7 @@ async function writePlan(
     partsCreated.push(part);
   }
 
-  // The paired records take the list's view, but for what the gate holds.
+  // The paired records take the list's view, but for what the gate holds; what they take is accepted (ADR-0287).
   const rewrite = plan.views.filter(view => view.differs);
   if (rewrite.length > 0) {
     await client.query(
@@ -478,6 +478,9 @@ async function writePlan(
           SET external_id = v.ref, listing_ordinal = v.ordinal,
               reported_name = CASE WHEN v.name_held THEN rec.reported_name ELSE v.name END,
               reported_location = CASE WHEN v.location_held THEN rec.reported_location
+                                       ELSE ST_SetSRID(ST_MakePoint(v.lon, v.lat), 4326) END,
+              accepted_name = CASE WHEN v.name_held THEN rec.accepted_name ELSE v.name END,
+              accepted_location = CASE WHEN v.location_held THEN rec.accepted_location
                                        ELSE ST_SetSRID(ST_MakePoint(v.lon, v.lat), 4326) END,
               reported_location_rough = CASE WHEN v.location_held THEN rec.reported_location_rough ELSE v.rough_now END,
               missing_since = NULL,
@@ -502,6 +505,7 @@ async function writePlan(
       `UPDATE ${MEMBERSHIPS}
           SET missing_since = CASE WHEN experience_id = whole_id THEN missing_since ELSE NOW() END,
               listing_ordinal = NULL, reported_name = NULL, reported_location = NULL, reported_location_rough = NULL,
+              accepted_name = NULL, accepted_location = NULL,
               updated_at = NOW()
         WHERE id = ANY($1::int[])`,
       [plan.leaving.map(record => record.id)],
@@ -591,9 +595,9 @@ async function insertLines(
     const { rows: [record] } = await client.query<{ id: number }>(
       `INSERT INTO ${MEMBERSHIPS} AS rec
          (experience_id, whole_id, source_id, external_id, curation_state, reported_name, reported_location,
-          reported_location_rough, listing_ordinal, first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at)
+          accepted_name, accepted_location, reported_location_rough, listing_ordinal, first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at)
        SELECT $1, $2, ${COMPONENT_SOURCE_ID}, $3, $4, $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326),
-              ${lineRoughSql('rec_new', 'l', 'site', '$10::int')}, $8, $9, $9, NOW()
+              $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326), ${lineRoughSql('rec_new', 'l', 'site', '$10::int')}, $8, $9, $9, NOW()
          FROM (SELECT $3::text AS external_id) rec_new,
               (SELECT $5::text AS name, $7::float8 AS lat, $11::text AS rough) l,
               experiences site

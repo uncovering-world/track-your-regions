@@ -134,7 +134,7 @@ async function writeFixedImages(
     }
     // A file Wikidata calls an image and is not one counts as none found: the
     // writer refuses it, and this row is asked about again next time.
-    const wrote = await writeFoundPicture(row.id, imageUrl, credits.get(imageUrl));
+    const wrote = await writeFoundPicture(row, imageUrl, credits.get(imageUrl));
     if (wrote === 'written') fixed++;
     else if (wrote === 'kept') kept++;
     else failed++;

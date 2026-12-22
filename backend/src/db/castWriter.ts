@@ -183,8 +183,9 @@ async function insertCast(
   await client.query(
     `INSERT INTO ${MEMBERSHIPS}
        (experience_id, source_id, whole_id, external_id, part_role, reported_name, reported_location,
-        first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at)
-     VALUES ($1, $2, $3, $4, 'copy', $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326), $8, $8, NOW())`,
+        accepted_name, accepted_location, first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at)
+     VALUES ($1, $2, $3, $4, 'copy', $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326),
+             $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326), $8, $8, NOW())`,
     [placeId, run.sourceId, workId, cast.key, cast.name, cast.lon, cast.lat, run.syncLogId],
   );
   return { placeId, created };
@@ -217,7 +218,8 @@ async function rewriteCast(
   );
   await client.query(
     `UPDATE ${MEMBERSHIPS} rec
-        SET reported_name = $2::text, reported_location = ${at}, last_seen_sync_log_id = COALESCE($5::int, rec.last_seen_sync_log_id),
+        SET reported_name = $2::text, reported_location = ${at}, accepted_name = $2::text, accepted_location = ${at},
+            last_seen_sync_log_id = COALESCE($5::int, rec.last_seen_sync_log_id),
             last_seen_at = NOW(), missing_since = NULL, updated_at = NOW()
       WHERE rec.id = $1`,
     [held.record_id, cast.name, cast.lon, cast.lat, run.syncLogId],
