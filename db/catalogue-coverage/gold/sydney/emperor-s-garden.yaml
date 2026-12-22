@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: emperor-s-garden
+statements:
+  name: "Emperor's Garden"
+  alias: [Emperor's Garden Restaurant]
+  shape: point
+  location: {value: {lat: -33.8792403, lon: 151.2038712}, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/emperors-garden-restaurant", note: "sydney.com's point"}
+  address: "96-100 Hay Street, Haymarket NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: chinatown, source: "https://www.yourlifechoices.com.au/life/beloved-restaurant-closes-amid-property-notice-and-ato-court-action/"}
+  use: {value: Chinese restaurant and bakery, from: "1979", until: "2026-08", source: "https://www.yourlifechoices.com.au/life/beloved-restaurant-closes-amid-property-notice-and-ato-court-action/", note: "the premises were taken back and the locks changed in the first days of the month"}
+  stood: true
+  closure: {from: "2026-08", source: "https://www.yourlifechoices.com.au/life/beloved-restaurant-closes-amid-property-notice-and-ato-court-action/", note: "a sign spoke of a short break; no day was set for a return"}
+  access: {value: none, source: "https://www.yourlifechoices.com.au/life/beloved-restaurant-closes-amid-property-notice-and-ato-court-action/", note: "page of 5 August 2026; no later page read has it open again"}
+  visible: unknown
+  picture: {rule: "the corner of Hay and Dixon Streets with the name Emperor's Garden, or the window of the cream puffs", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/emperors-garden-restaurant"
+  - "https://www.yourlifechoices.com.au/life/beloved-restaurant-closes-amid-property-notice-and-ato-court-action/"
+  - "https://concreteplayground.com/sydney/restaurants/emperors-puffs"
+notes: |
+  Shut since the first days of August 2026. For 47 years Chinatown queued at its window for cream puffs, and sat down
+  to Chinese dinners behind it. The landlord changed the locks, and the tax office had asked a court to wind the
+  company up. Its shop for barbecue and noodles on Thomas Street stayed open. Whether the puffs come back is not
+  known: ask before you go.

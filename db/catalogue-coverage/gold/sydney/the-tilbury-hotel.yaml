@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-tilbury-hotel
+statements:
+  name: The Tilbury Hotel
+  alias: [The Tilbury, Cowper Wharf Hotel]
+  shape: point
+  location: {value: {lat: -33.8699371, lon: 151.2201421}, source: "https://concreteplayground.com/sydney/bars/the-tilbury-hotel", note: "Concrete Playground's point"}
+  address: "12-18 Nicholson Street, Woolloomooloo NSW 2011"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: woolloomooloo, source: "https://www.tilburyhotel.com.au/"}
+  use: {value: pub, from: "1876~", source: "https://historyservicesnswblog.blogspot.com/2012/03/", note: "as the Cowper Wharf Hotel, whose licensees are known from 1876, and by the name of today later"}
+  stood: true
+  access: {value: open, source: "https://www.tilburyhotel.com.au/", note: "the bar from 12:00 on Monday and Tuesday and from 11:00 on the other days; the page gives the dining room both as Tuesday to Saturday and as Wednesday to Sunday (page of December 2026)"}
+  visible: something
+  website: https://www.tilburyhotel.com.au/
+  picture: "Tilbury Hotel April 2026.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/bars/the-tilbury-hotel"
+  - "https://www.tilburyhotel.com.au/"
+  - "https://historyservicesnswblog.blogspot.com/2012/03/"
+  - "https://www.tilburyhotel.com.au/contact"
+  - "https://openresearch-repository.anu.edu.au/collections/0e7dc32c-80c3-4c02-bde6-f7793078423e"
+unmodelled:
+  - fact: "The Tilbury Hotel in Woolloomooloo was built, as the Cowper Wharf Hotel, on the ground of an inn of the 1860s"
+    missing: "a place's founding before what stands today"
+notes: |
+  A pub a street back from the Finger Wharf, with terraces, a courtyard and an Italian-leaning dining room; disc jockeys
+  play at weekends. It was made new in November 2013, for the first time in twelve years. The Noel Butlin archives have
+  it as the Cowper Hotel until the 1920s. No page read says when the house was built.

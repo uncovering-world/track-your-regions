@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-doss-house
+statements:
+  name: The Doss House
+  shape: point
+  location: {value: {lat: -33.8589, lon: 151.2087}, source: "https://en.wikipedia.org/wiki/Unwin's_Stores", note: "the point of the house"}
+  address: "77/79 George Street, The Rocks NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://www.thedosshouse.com.au/"}
+  construction: {from: "1843", until: "1846", source: "https://en.wikipedia.org/wiki/Unwin's_Stores", note: "Unwin's Stores, for Frederick Wright Unwin"}
+  use:
+    - {value: whisky bar, from: "2018", source: "https://concreteplayground.com/sydney/bars/the-doss-house", note: "in the basement; the review is of April 2018"}
+    - {value: Chinese importers' store, from: "1879", until: "1898", source: "https://en.wikipedia.org/wiki/Unwin's_Stores", note: "Tin War & Co. at No. 79; the article also has 1877 to 1897"}
+    - {value: hotel, from: "1869", until: "", source: "https://en.wikipedia.org/wiki/Unwin's_Stores", note: "No. 77, as the Brecknock Arms, the Steam Packet from 1881 and the Pacific from 1889"}
+    - {value: Chinese merchants' house, from: "1861", until: "1868", source: "https://en.wikipedia.org/wiki/Unwin's_Stores", note: "No. 77, then numbered 81; three firms one after another"}
+    - {value: "doctors' surgery", from: "1860", until: "", source: "https://en.wikipedia.org/wiki/Unwin's_Stores", note: "No. 79"}
+    - {value: hotel, from: "1855", until: "", source: "https://en.wikipedia.org/wiki/Unwin's_Stores", note: "No. 79, as the American Hotel"}
+    - {value: shops with dwellings, from: "1846", until: "", source: "https://en.wikipedia.org/wiki/Unwin's_Stores"}
+  stood: {from: "1846", source: "https://en.wikipedia.org/wiki/Unwin's_Stores"}
+  access: {value: open, source: "https://www.thedosshouse.com.au/", note: "Tuesday to Thursday 17:00-01:00, Friday 16:00-02:00, Saturday 15:00-02:00, Sunday 15:00-24:00; over 18 only; no way in for a wheelchair (page of December 2026)"}
+  visible: something
+  website: https://www.thedosshouse.com.au/
+  picture: "George Street at The Rocks (1).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Unwin's_Stores"
+  - "https://www.thedosshouse.com.au/"
+  - "https://concreteplayground.com/sydney/bars/the-doss-house"
+  - "https://www.thedosshouse.com.au/faq"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/the-doss-house"
+unmodelled:
+  - fact: "Unwin's Stores in The Rocks, where The Doss House is, were put on the New South Wales State Heritage Register on 10 May 2002"
+    missing: "a state's listing of a building and its year"
+notes: |
+  A whisky bar between the sandstone walls of a cellar of the 1840s, with fireplaces and some 150 bottles. sydney.com
+  tells of a bootmaker, a boarding house and an opium den in the house's past. There is live music every week.

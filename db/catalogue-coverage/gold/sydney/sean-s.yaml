@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sean-s
+statements:
+  name: Sean's
+  alias: [Sean's Panorama, Sean's Panaroma]
+  shape: point
+  location: {value: {lat: -33.8895295, lon: 151.2814818}, source: "https://concreteplayground.com/sydney/restaurants/seans-panaroma", note: "Concrete Playground's point"}
+  address: "270 Campbell Parade, North Bondi NSW 2026"
+  placed_in: Australia > New South Wales > Sydney
+  use: {value: restaurant, from: "1993", source: "https://seansbondi.com/"}
+  stood: true
+  access: {value: open, source: "https://seansbondi.com/", note: "dinner every day from 18:00, lunch Friday to Sunday from 12:00; three courses for $140 (page of December 2026)"}
+  visible: something
+  website: https://seansbondi.com/
+  picture: {rule: "the front of 270 Campbell Parade, North Bondi, or the room, with the name Sean's", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/restaurants/seans-panaroma"
+  - "https://seansbondi.com/"
+  - "https://www.visitbondibeach.com/bondi-eat-and-drink/venues/seans"
+notes: |
+  Sean Moran's restaurant of 45 seats at the north end of the beach, in a room of shells and odd pictures. The menu
+  changes every day with what is in season, much of it from his own farm in the Blue Mountains.

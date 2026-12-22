@@ -5675,3 +5675,119 @@
   subject: sydney/bicentennial-park-sydney-olympic-park
   class: founding
   missing: "what the ground was before the place, a use older than the place's own start"
+- fact: "A restaurant called Bennelong was in the Sydney Opera House before 2001, when Guillaume Brahimi won the contract to run it and renamed it"
+  subject: sydney/bennelong
+  class: founding
+  missing: "a place's first use under the same name before the years a page gives"
+- fact: "Doyles on the Beach in Watsons Bay was put up for sale by the Doyle family in October 2026"
+  subject: sydney/doyles-on-the-beach
+  class: owner
+  missing: "who owns a place, and a sale that is under way"
+- fact: "Harry's Cafe de Wheels in Woolloomooloo was put on the register of the National Trust of Australia (NSW) in December 2004"
+  subject: sydney/harry-s-cafe-de-wheels
+  class: designation
+  missing: "a listing by a private trust and its year"
+- fact: "Harry's Cafe de Wheels opened near the gates of the Woolloomooloo naval yard in 1936 and was moved several times along Cowper Wharf Road before the van was fixed on a masonry base"
+  subject: sydney/harry-s-cafe-de-wheels
+  class: founding
+  missing: "the earlier spots of a place that moved along its own street"
+- fact: "La Renaissance Patisserie in Sydney was founded in 1974, and no page read says where it was before Gannon House"
+  subject: sydney/la-renaissance-patisserie
+  class: founding
+  missing: "a place's founding before it came to its present house"
+- fact: "Gannon House, where La Renaissance Patisserie of The Rocks is, was put on the New South Wales State Heritage Register on 10 May 2002"
+  subject: sydney/la-renaissance-patisserie
+  class: designation
+  missing: "a state's listing of a house and its year"
+- fact: "Manly Wharf, where Felons Manly, the former Manly Wharf Bar, is, was put on the New South Wales State Heritage Register on 18 April 2000"
+  subject: sydney/manly-wharf-bar
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The Albion Hotel of Parramatta was built on the corner of George and Harris Streets in 1882 and pulled down in 1924 for the present hotel"
+  subject: sydney/albion-hotel-parramatta
+  class: founding
+  missing: "a place's founding before what stands today"
+- fact: "A pub stood on the ground of Newtown's Bank Hotel by 1858, twenty years before the present house"
+  subject: sydney/bank-hotel-newtown
+  class: founding
+  missing: "a place's founding before what stands today"
+- fact: "Woolloomooloo's Finger Wharf, where China Doll is, was put on the New South Wales State Heritage Register in April 2000"
+  subject: sydney/china-doll
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "Flying Fish, a seafood restaurant of Sydney, opened in 2004 and came to The Star in Pyrmont about 2018"
+  subject: sydney/flying-fish
+  class: founding
+  missing: "a place's founding before it came to its last house"
+- fact: "The Glenmore Hotel in The Rocks was put on the New South Wales State Heritage Register on 10 May 2002"
+  subject: sydney/glenmore-hotel
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "An older Glenmore Hotel stood to the north on Cumberland Street in The Rocks and was given up in July 1921 for the approaches of the Harbour Bridge"
+  subject: sydney/glenmore-hotel
+  class: founding
+  missing: "a place's founding at another site before it came to this one"
+- fact: "Gumshara, a ramen shop of Sydney's Chinatown, opened in 2009 in a food court on Dixon Street, which shut before it came to Kimber Lane"
+  subject: sydney/gumshara
+  class: founding
+  missing: "a place's founding before it came to its present house"
+- fact: "The Ethiopian restaurant Jambo Jambo of Sydney opened in Crows Nest in 2012 and moved to Glebe in 2018"
+  subject: sydney/jambo-jambo
+  class: founding
+  missing: "a place's founding before it came to its present house"
+- fact: "Woolloomooloo's Finger Wharf, where Kingsleys is, was put on the New South Wales State Heritage Register in April 2000"
+  subject: sydney/kingsleys
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "Mamak, a Malaysian restaurant of Sydney, began as a stall at Chinatown's Friday night market before it opened on Goulburn Street in 2007"
+  subject: sydney/mamak
+  class: founding
+  missing: "a place's founding at another site before it came to this one"
+- fact: "Muum Maam, a Thai restaurant of Sydney, first opened in Surry Hills in 2010 before it came to Barangaroo in 2016"
+  subject: sydney/muum-maam
+  class: founding
+  missing: "a place's founding at another site before it came to this one"
+- fact: "Porteño, an Argentine restaurant of Sydney, opened in 2011 on Cleveland Street and moved to Holt Street in Surry Hills"
+  subject: sydney/porteno
+  class: founding
+  missing: "a place's founding at another site before it came to this one"
+- fact: "The Hydraulic Pump Station of Haymarket in Sydney, now the Pumphouse bar, was put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/pumphouse
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "A boatshed of about 1947 stood by Pittwater at Palm Beach until February 2022, and The Boathouse was in it from 2009; The Joey is in the house built in its place"
+  subject: sydney/the-boathouse-palm-beach
+  class: founding
+  missing: "a place's founding before what stands today"
+- fact: "Unwin's Stores in The Rocks, where The Doss House is, were put on the New South Wales State Heritage Register on 10 May 2002"
+  subject: sydney/the-doss-house
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The Hydro Majestic at Medlow Bath in the Blue Mountains received a heritage listing in 1984"
+  subject: sydney/the-hydro-majestic
+  class: designation
+  missing: "a listing of a building and its year"
+- fact: "The Hydro Majestic at Medlow Bath lost its gallery building to fire in 1905, its laundry in 1912 and its first Belgravia wing in 1922"
+  subject: sydney/the-hydro-majestic
+  class: part-state
+  missing: "the loss of parts of a place, and when"
+- fact: "The Imperial Hotel in Erskineville, Sydney, was put on the New South Wales State Heritage Register, as announced on 5 April 2025"
+  subject: sydney/the-imperial-hotel-erskineville
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The two houses of The Old Clare Hotel in Chippendale, a former pub and the office of a brewery, are listed as heritage"
+  subject: sydney/the-old-clare-hotel
+  class: designation
+  missing: "a listing of a building, its register and its year"
+- fact: "The Tilbury Hotel in Woolloomooloo was built, as the Cowper Wharf Hotel, on the ground of an inn of the 1860s"
+  subject: sydney/the-tilbury-hotel
+  class: founding
+  missing: "a place's founding before what stands today"
+- fact: "The Watsons Bay Hotel was the Palace Hotel until 1937, when it took the name of today; the archive of its brewery has it on Military Road"
+  subject: sydney/watsons-bay-boutique-hotel
+  class: founding
+  missing: "a former name with the years it was borne"
+- fact: "The first wharf at Manly, where Felons Manly is, was built in 1855 or 1856"
+  subject: sydney/manly-wharf-bar
+  class: founding
+  missing: "a place's founding before what stands today"

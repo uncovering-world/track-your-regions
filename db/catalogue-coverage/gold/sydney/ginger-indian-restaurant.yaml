@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ginger-indian-restaurant
+statements:
+  name: Ginger Indian Restaurant
+  alias: [Ginger]
+  shape: point
+  location: {value: {lat: -33.8208261, lon: 151.0089543}, source: "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/food-and-drink/ginger-indian-restaurant", note: "sydney.com's point"}
+  address: "94 Wigram Street, Harris Park NSW 2150"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: harris-park, source: "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/food-and-drink/ginger-indian-restaurant", note: "in its Little India"}
+  use: {value: Indian restaurant, source: "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/food-and-drink/ginger-indian-restaurant"}
+  stood: true
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/food-and-drink/ginger-indian-restaurant", note: "page of March 2026; no page read gives the hours"}
+  visible: something
+  picture: {rule: "the front of the restaurant on Wigram Street, Harris Park, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/food-and-drink/ginger-indian-restaurant"
+notes: |
+  Mughlai food of northern India, in large portions to share, in the middle of Harris Park's Little India. No page read gives the year it opened.

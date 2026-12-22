@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: courthouse-hotel-newtown
+statements:
+  name: Courthouse Hotel
+  alias: [The Courty, Court House Hotel, Kingston Lodge Hotel]
+  shape: point
+  location: {value: {lat: -33.8960798, lon: 151.1783709}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/courthouse-hotel", note: "sydney.com's point"}
+  address: "202 Australia Street, Newtown NSW 2042"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://thecourty.com.au/history/"}
+  use: {value: pub, from: "1859", source: "https://thecourty.com.au/history/", note: "as the Kingston Lodge Hotel, and as the Court House Hotel from 1884"}
+  stood: true
+  access: {value: open, source: "https://thecourty.com.au/history/", note: "Monday to Thursday 12:00-24:00, Friday and Saturday 11:00-24:00, Sunday 12:00-22:00 (page of November 2026); children until 21:00"}
+  visible: something
+  website: https://thecourty.com.au/
+  picture: {rule: "the pub at 202 Australia Street, Newtown, or its courtyard", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/1043145681}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/courthouse-hotel"
+  - "https://thecourty.com.au/history/"
+  - "https://thecourty.com.au/faqs/"
+  - "https://thecourty.com.au/"
+notes: |
+  Newtown's pub across from the old courthouse, just off King Street, with a beer garden people come for. It was a
+  workers' local first, and a meeting place of students, musicians and artists later. Tooth and Company owned it for
+  much of the twentieth century. No page read says when the present house was built.

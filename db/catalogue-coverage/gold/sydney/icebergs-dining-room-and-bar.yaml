@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: icebergs-dining-room-and-bar
+statements:
+  name: Icebergs Dining Room and Bar
+  alias: [IDRB]
+  shape: point
+  location: {value: {lat: -33.895022, lon: 151.274328}, source: "https://concreteplayground.com/sydney/restaurants/icebergs-dining-room-and-bar", note: "Concrete Playground's point"}
+  address: "1 Notts Avenue, Bondi Beach NSW 2026"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: bondi-icebergs, source: "https://idrb.com/about/", note: "above the pool"}
+  use: {value: restaurant and bar, from: "2002", source: "https://idrb.com/about/"}
+  stood: true
+  access: {value: open, source: "https://idrb.com/", note: "Monday to Saturday 12:00-24:00, Sunday 12:00-22:00 (page of November 2026)"}
+  visible: something
+  website: https://idrb.com/
+  picture: "Bondi Icebergs viewed from Notts Ave.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/restaurants/icebergs-dining-room-and-bar"
+  - "https://idrb.com/about/"
+  - "https://idrb.com/"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi/food-and-drink/icebergs-dining-room-and-bar-bondi"
+notes: |
+  Italian food above the sea pool, with the whole of Bondi Beach behind the glass. Concrete Playground calls its menu
+  two-hatted, in a review updated in September 2026. The pool below has a file of its own, with other hours and a
+  ticket.

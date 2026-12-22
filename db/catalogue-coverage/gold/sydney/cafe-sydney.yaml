@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-sydney
+statements:
+  name: Cafe Sydney
+  shape: point
+  location: {value: {lat: -33.8621982, lon: 151.2108572}, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/cafe-sydney", note: "sydney.com's point"}
+  address: "Level 5, Customs House, 31 Alfred Street, Circular Quay NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: customs-house, source: "https://cafesydney.com/", note: "on its roof"}
+  construction:
+    - {from: "2019", until: "2019", source: "https://cafesydney.com/about-us/", note: "the private dining room and the cocktail bar"}
+    - {until: "1999-06", source: "https://cafesydney.com/about-us/", note: "the restaurant fitted out"}
+  maker:
+    - {value: Collins and Turner, role: designer, source: "https://cafesydney.com/about-us/", note: "2019"}
+    - {value: John Morford, role: designer, source: "https://cafesydney.com/about-us/", note: "the interior of 1999"}
+  use: {value: restaurant and bar, from: "1999-06", source: "https://cafesydney.com/about-us/"}
+  stood: true
+  access: {value: open, source: "https://cafesydney.com/contact-us/", note: "Monday to Saturday from 12:00 till late, Sunday 12:00-17:00. On 25 and 27 December 2026 lunch only, on 26 and 31 December dinner only, shut on 28 December and 1 January; 10% more on Sundays, 15% on public holidays"}
+  visible: something
+  website: https://cafesydney.com/
+  picture: {rule: "the dining room or the terrace on the roof of Customs House", note: "no picture of the place itself was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/cafe-sydney"
+  - "https://cafesydney.com/"
+  - "https://cafesydney.com/about-us/"
+  - "https://cafesydney.com/contact-us/"
+notes: |
+  The restaurant on top of Customs House, with the Harbour Bridge and the Opera House across the ferries. One dresses
+  smartly. There is a lounge and cocktail bar for those who come without a table.

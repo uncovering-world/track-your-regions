@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manly-wharf-bar
+statements:
+  name: Felons Manly
+  alias: [Manly Wharf Bar, Wharf Bar]
+  shape: point
+  location: {value: {lat: -33.8004, lon: 151.2839}, source: "https://en.wikipedia.org/wiki/Manly_ferry_wharf", note: "the point of the ferry wharf it is on"}
+  address: "Manly Wharf, East Esplanade, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: manly, source: "https://www.manlywharf.com.au/eat-drink", note: "on the ferry wharf"}
+  construction:
+    - {from: "1990", until: "1990", source: "https://en.wikipedia.org/wiki/Manly_Wharf", note: "the two wharves redeveloped"}
+    - {from: "1939~", until: "1941", source: "https://en.wikipedia.org/wiki/Manly_Wharf", note: "the ferry wharf rebuilt after a fire of 1939"}
+  maker: {value: Arthur Baldwinson, role: architect, source: "https://en.wikipedia.org/wiki/Manly_Wharf", note: "the wharf of 1941"}
+  use:
+    - {value: "pub, as Felons Manly", from: "2024-10-17", source: "https://theshout.com.au/felons-opens-the-doors-to-its-new-manly-venue/", note: "the day before a report of 18 October"}
+    - {value: "pub, as the Manly Wharf Bar", until: "2024", source: "https://felonsbrewingco.com.au/blogs/news/two-years-on-the-wharf-a-felons-journey", note: "no page read says when it opened"}
+  stood: {from: "1941", source: "https://en.wikipedia.org/wiki/Manly_Wharf", note: "the wharf"}
+  access: {value: open, source: "https://felonsbrewingco.com.au/pages/felons-manly", note: "every day from 11:00 till late (page of December 2026)"}
+  visible: something
+  website: https://felonsbrewingco.com.au/pages/felons-manly
+  picture: "Manly Wharf entrance - panoramio.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manly_ferry_wharf"
+  - "https://www.manlywharf.com.au/eat-drink"
+  - "https://theshout.com.au/felons-opens-the-doors-to-its-new-manly-venue/"
+  - "https://felonsbrewingco.com.au/blogs/news/two-years-on-the-wharf-a-felons-journey"
+  - "https://felonsbrewingco.com.au/pages/felons-manly"
+  - "https://pubtic.com.au/felons-brewing-co-makes-a-splash-at-manly-wharf/"
+  - "https://en.wikipedia.org/wiki/Manly_Wharf"
+unmodelled:
+  - fact: "Manly Wharf, where Felons Manly, the former Manly Wharf Bar, is, was put on the New South Wales State Heritage Register on 18 April 2000"
+    missing: "a state's listing of a building and its year"
+  - fact: "The first wharf at Manly, where Felons Manly is, was built in 1855 or 1856"
+    missing: "a place's founding before what stands today"
+notes: |
+  The Wharf Bar the guides name is gone by that name. The Artemus Group bought Manly Wharf in April 2024, and on 17
+  October 2024 the Brisbane brewery Felons opened its pub in the same place, with 150 new seats. One still drinks a
+  beer over the water a few steps from the ferry. Its Barrel Room, a room of its own since December 2025, has a stage.
+  The picture is of the entrance of the wharf.

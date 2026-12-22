@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: continental-deli-bar-bistro
+statements:
+  name: Continental Deli Bar Bistro
+  alias: [Continental Deli]
+  shape: point
+  location: {value: {lat: -33.8963062, lon: 151.1784699}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/continental-deli-newtown", note: "sydney.com's point"}
+  address: "210 Australia Street, Newtown NSW 2042"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://concreteplayground.com/sydney/restaurants/continental-deli-bar-bistro"}
+  use: {value: "delicatessen, bar and bistro", from: "2015", source: "https://theurbanlist.com/?p=26464"}
+  stood: true
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/continental-deli-newtown", note: "every day 12:00-23:00, by the listing of a city guide (page of December 2026)"}
+  visible: something
+  picture: {rule: "the counter or the front of 210 Australia Street, Newtown, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/continental-deli-newtown"
+  - "https://concreteplayground.com/sydney/restaurants/continental-deli-bar-bistro"
+  - "https://theurbanlist.com/?p=26464"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/food-and-drink/porteno"
+notes: |
+  A deli counter downstairs, with anchovies, cheese and cured meat, and a bistro upstairs. The joke of the house is the
+  can: the Mar-tinny, a martini poured from a tin, and tins of fish they put up themselves. Elvis Abrahanowicz and Joe
+  Valore, two of its founders, also have Porteño in Surry Hills.

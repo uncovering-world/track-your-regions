@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: watsons-bay-boutique-hotel
+ids: {wikidata: Q111407811}
+statements:
+  name: Watsons Bay Boutique Hotel
+  alias: [Watsons Bay Hotel, "Palace Hotel"]
+  shape: point
+  location: {lat: -33.84264, lon: 151.2826}
+  address: "10 Marine Parade, Watsons Bay NSW 2030"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: watsons-bay, source: "https://watsonsbayhotel.com.au/about/"}
+  use: {value: "hotel, pub and restaurant", from: "1887~", source: "https://theshout.com.au/?p=5162", note: "reckoned: the Doyles had it for 125 years when they sold it in 2012"}
+  stood: true
+  access: {value: open, source: "https://watsonsbayhotel.com.au/contact", note: "the Beach Club bar from 11:00 to 23:00, Thursday to Saturday to 24:00, Sunday to 22:00; breakfast 08:00-10:00 (page of December 2026); rooms to stay in; entry is by ticket on 31 December and 1 January"}
+  visible: something
+  website: https://watsonsbayhotel.com.au/
+  picture: "(1)Palace Hotel Watsons Bay.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://watsonsbayhotel.com.au/about/"
+  - "https://openresearch-repository.anu.edu.au/handle/1885/15486"
+  - "https://watsonsbayhotel.com.au/contact"
+  - "https://theshout.com.au/?p=5162"
+  - "https://watsonsbayhotel.com.au/"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/food-and-drink/watsons-bay-boutique-hotel"
+  - "https://www.wikidata.org/wiki/Q111407811"
+unmodelled:
+  - fact: "The Watsons Bay Hotel was the Palace Hotel until 1937, when it took the name of today; the archive of its brewery has it on Military Road"
+    missing: "a former name with the years it was borne"
+notes: |
+  The big terrace by the ferry wharf: a seafood platter in the sun, with 32 rooms upstairs for those who miss the boat.
+  The Doyles, whose fish restaurant is next door, had it for 125 years by the trade press, until they sold it in 2012.
+  No page read says when the house was built.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: frankie-s-pizza
+statements:
+  name: "Frankie's Pizza"
+  alias: [Frankie's Pizza by the Slice]
+  shape: point
+  address: "50 Hunter Street, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  use: {value: "pizza bar with live bands", from: "2012-12", until: "2022-12-11", source: "https://concreteplayground.com/sydney/news-2/frankies-pizza-closing-december-11", note: "the last night was its tenth birthday"}
+  stood: {until: "2023~", reason: demolished, source: "https://concreteplayground.com/sydney/news-2/frankies-pizza-closing-december-11", note: "to make way for Hunter Street metro station, whose pit was finished by May 2025; no page read gives the day"}
+  closure: {from: "2022-12-11", source: "https://concreteplayground.com/sydney/news-2/frankies-pizza-closing-december-11", note: "for good"}
+  access: {value: none, source: "https://concreteplayground.com/sydney/news-2/frankies-pizza-closing-december-11"}
+  visible: nothing
+  picture: {rule: "the sign or the room of the bar at 50 Hunter Street, before it was pulled down", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://concreteplayground.com/sydney/news-2/frankies-pizza-closing-december-11"
+  - "https://www.nsw.gov.au/ministerial-releases/dig-complete-on-hunter-street-metro-station"
+  - "https://australianbartender.com.au/?p=58490"
+  - "https://theshout.com.au/?p=19265"
+  - "https://musicfeeds.com.au/?p=488642"
+notes: |
+  Gone since 11 December 2022. It was a rock bar in a cellar with pizza by the slice and live music every night, where
+  Dave Grohl and Debbie Harry turned up. The letter about the metro came under the door in May 2021.

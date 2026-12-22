@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boilerhouse-kitchen-and-bar
+statements:
+  name: Boilerhouse Kitchen & Bar
+  alias: [The Boilerhouse]
+  shape: point
+  location: {value: {lat: -33.8124435, lon: 151.293947}, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/food-and-drink/boilerhouse-kitchen-and-bar", note: "sydney.com's point"}
+  address: "Q Station, 1 North Head Scenic Drive, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: q-station-north-head-quarantine-station, source: "https://qstation.com.au/boilerhouse-kitchen-bar/"}
+  construction: {until: "1913", source: "https://qstation.com.au/boilerhouse-kitchen-bar/"}
+  use:
+    - {value: restaurant, source: "https://qstation.com.au/boilerhouse-kitchen-bar/"}
+    - {value: boiler house and power house of the quarantine station, from: "1913", until: "", source: "https://qstation.com.au/boilerhouse-kitchen-bar/"}
+  stood: {from: "1913", source: "https://qstation.com.au/boilerhouse-kitchen-bar/"}
+  access: {value: open, source: "https://qstation.com.au/boilerhouse-kitchen-bar/", note: "lunch and dinner, with live music from 14:00 to 17:00 at weekends; more is charged on Sundays and public holidays. No cash (page of December 2026)"}
+  visible: something
+  website: https://qstation.com.au/boilerhouse-kitchen-bar/
+  picture: {rule: "the brick boiler house by the beach of the quarantine station, or its terrace", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/food-and-drink/boilerhouse-kitchen-and-bar"
+  - "https://qstation.com.au/boilerhouse-kitchen-bar/"
+  - "https://www.qstation.com.au/dine"
+notes: |
+  Lunch in the brick boiler house by the beach of the old quarantine station, inside or on the terrace over the water.
+  The modern Australian kitchen is open to the room.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-beresford
+statements:
+  name: The Beresford
+  alias: [Beresford Hotel, The Beresford Hotel]
+  shape: point
+  location: {value: {lat: -33.88322, lon: 151.21631}, source: "https://www.openstreetmap.org/node/10290561679", note: "OpenStreetMap's point of the pub; no page read gives its coordinates but for a blog's map of 2010"}
+  address: "354 Bourke Street, Surry Hills NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://eatdrinkplay.com/venue/the-beresford-surry-hills/"}
+  construction: {until: "2008", source: "https://easton.co/beresford-hotel", note: "made new in the late 2000s; the magazine Australian Bartender had it in its December issue of 2008"}
+  maker: {value: Thomas Jacobsen, role: architect, source: "https://easton.co/beresford-hotel", note: "the rebuilding of the late 2000s"}
+  use: {value: pub, from: "1870", source: "https://easton.co/beresford-hotel", note: "for 27 years as the Albion Hotel and since about 1897 as the Beresford, by a blog of 2011"}
+  stood: true
+  access: {value: open, source: "https://eatdrinkplay.com/venue/the-beresford-surry-hills/", note: "every day 12:00-22:00 (page of August 2026)"}
+  visible: something
+  website: https://merivale.com/venues/theberesford/
+  picture: "Beresford Hotel Darlinghurst 001.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://simonfoodfavourites.blogspot.com/2010/06/beresford-hotel-new-lease-of-life-surry.html"
+  - "https://eatdrinkplay.com/venue/the-beresford-surry-hills/"
+  - "https://easton.co/beresford-hotel"
+  - "https://backoftheferry.com/2011/06/07/the-beresford-hotel/"
+  - "https://australianbartender.com.au/2009/07/28/the-beresford-hotel-sydney/"
+  - "https://www.openstreetmap.org/node/10290561679"
+notes: |
+  A pub near Taylor Square with an Art Deco front of green tiles below older walls: an Italian dining room, a leafy
+  courtyard for Sunday afternoons, and disc jockeys upstairs on Friday and Saturday. Merivale has owned it since 2010.
+  No page read says when the house of today was built.

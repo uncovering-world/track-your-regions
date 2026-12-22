@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fratelli-paradiso
+statements:
+  name: Fratelli Paradiso
+  shape: point
+  location: {value: {lat: -33.8688039, lon: 151.2252013}, source: "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/fratelli-paradiso", note: "sydney.com's point"}
+  address: "12-16 Challis Avenue, Potts Point NSW 2011"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: potts-point, source: "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/fratelli-paradiso"}
+  use: {value: Italian restaurant, from: "2001", source: "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/fratelli-paradiso"}
+  stood: true
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/fratelli-paradiso", note: "Wednesday to Saturday the kitchen from 11:30 through to dinner (page of November 2025); no page read gives the other days"}
+  visible: something
+  website: https://fratelliparadiso.com/
+  picture: {rule: "the front of 12-16 Challis Avenue, Potts Point, with its tables on the pavement", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/fratelli-paradiso"
+  - "https://concreteplayground.com/sydney/restaurants/fratelli-paradiso"
+notes: |
+  A trattoria of the Paradiso brothers on Potts Point's street of cafes: a blackboard for a menu, and the seats on the
+  pavement are the ones to ask for.

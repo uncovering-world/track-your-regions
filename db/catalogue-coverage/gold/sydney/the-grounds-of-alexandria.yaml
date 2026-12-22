@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-grounds-of-alexandria
+statements:
+  name: The Grounds of Alexandria
+  shape: point
+  location: {value: {lat: -33.9106777, lon: 151.1941376}, source: "https://concreteplayground.com/sydney/cafes/the-grounds-of-alexandria", note: "Concrete Playground's point"}
+  address: "7a/2 Huntley Street, Alexandria NSW 2015"
+  placed_in: Australia > New South Wales > Sydney
+  use:
+    - {value: "cafe, restaurant and garden", from: "2012", source: "https://thegrounds.com.au/about-us/"}
+    - {value: pie factory, until: "2012", source: "https://thegrounds.com.au/about-us/", note: "a former one by then"}
+  stood: true
+  access: {value: open, source: "https://thegrounds.com.au/dine-in/the-grounds-cafe/", note: "the cafe from 07:30, to 15:30 on weekdays and 16:00 at weekends; the restaurant, the Potting Shed, to 21:00 or 21:30. Shut on 25 and 26 December (page of December 2026)"}
+  visible: something
+  website: https://thegrounds.com.au/
+  picture: {rule: "the garden or the front of 2 Huntley Street, Alexandria, with the name The Grounds", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/cafes/the-grounds-of-alexandria"
+  - "https://thegrounds.com.au/about-us/"
+  - "https://thegrounds.com.au/dine-in/the-grounds-cafe/"
+  - "https://thegrounds.com.au/dine-in/the-potting-shed/"
+notes: |
+  An old industrial site made into a garden to eat in: a cafe, a restaurant called the Potting Shed, a bar with a
+  barbecue, and displays that change with the season. There are sister places in the city and in South Eveleigh; this is
+  the first.

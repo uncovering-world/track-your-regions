@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: doyles-on-the-beach
+ids: {wikidata: Q104902160}
+statements:
+  name: Doyles on the Beach
+  alias: [Doyles]
+  shape: point
+  location: {value: {lat: -33.84279, lon: 151.28192}, source: "https://www.openstreetmap.org/way/1034473941", note: "inside OpenStreetMap's outline of the restaurant; the article's point lies 6 m outside it"}
+  address: "11 Marine Parade, Watsons Bay NSW 2030"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: watsons-bay, source: "https://en.wikipedia.org/wiki/Doyles_on_the_Beach", note: "on Marine Parade"}
+  use: {value: seafood restaurant, from: "1885", source: "https://www.doyles.com.au/our-history/", note: "nearly lost in the Depression; the dining room was opened again after the war"}
+  stood: true
+  access: {value: open, source: "https://www.doyles.com.au/", note: "every day, lunch 11:45-15:00, at weekends to 16:00, dinner 17:30-21:00, on Sunday to 20:00; the garden bar from 11:30 till late; shut on 25 December (page of December 2026). No dogs in the restaurant"}
+  visible: something
+  website: https://www.doyles.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Doyles_on_the_Beach"
+  picture: "(1)Doyles Beach Restaurant Watsons Bay.jpg"
+  outline: {osm: way/1034473941}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Doyles_on_the_Beach"
+  - "https://www.doyles.com.au/our-history/"
+  - "https://www.doyles.com.au/"
+  - "https://www.realestatesource.com.au/doyles-puts-141-year-sydney-institution-on-market/"
+  - "https://www.wikidata.org/wiki/Q104902160"
+  - "https://www.openstreetmap.org/way/1034473941"
+unmodelled:
+  - fact: "Doyles on the Beach in Watsons Bay was put up for sale by the Doyle family in October 2026"
+    missing: "who owns a place, and a sale that is under way"
+notes: |
+  Fish and chips by the beach of Watsons Bay, with the city's towers four miles off over the harbour. The Doyles have
+  run it for five generations: the great-grandparents of Alice Doyle sold their catch from a hut on the spot. The
+  article calls it Australia's oldest fish and chip shop that never stopped, though the family's own page tells of a
+  dining room opened again after the war. The family offered the restaurant's land for sale in October 2026 and goes on
+  trading. A takeaway of theirs is on the wharf.

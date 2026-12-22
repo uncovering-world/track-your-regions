@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: restaurant-hubert
+statements:
+  name: Restaurant Hubert
+  alias: [Hubert]
+  shape: point
+  location: {value: {lat: -33.8652006, lon: 151.2103327}, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/restaurant-hubert", note: "sydney.com's point"}
+  address: "15 Bligh Street, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  use: {value: French restaurant and bar, from: "2016", source: "https://concreteplayground.com/sydney/restaurants/restaurant-hubert"}
+  stood: true
+  access: {value: open, source: "https://swillhouse.com/venues/restaurant-hubert/", note: "lunch from 12:00 and dinner from 17:00, every day; a lunch on 25 December 2026, booked ahead (page of December 2026)"}
+  visible: something
+  website: https://swillhouse.com/venues/restaurant-hubert/
+  picture: {rule: "the dining room or the stair of the restaurant at 15 Bligh Street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/restaurant-hubert"
+  - "https://concreteplayground.com/sydney/restaurants/restaurant-hubert"
+  - "https://swillhouse.com/venues/restaurant-hubert/"
+  - "https://concreteplayground.com/sydney/news-2/frankies-pizza-closing-december-11"
+notes: |
+  Down a spiral staircase into a cellar of candles, velvet, old posters and jazz, for French dishes with a touch of
+  Asia. The Bar Pincer pours a martini with oysters for those without a table. It is by Swillhouse, who had Frankie's
+  Pizza.

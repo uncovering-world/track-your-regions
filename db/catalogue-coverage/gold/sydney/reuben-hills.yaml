@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: reuben-hills
+statements:
+  name: Reuben Hills
+  shape: point
+  location: {value: {lat: -33.8828059, lon: 151.2109704}, source: "https://concreteplayground.com/sydney/cafes/reuben-hills", note: "Concrete Playground's point"}
+  address: "61 Albion Street, Surry Hills NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://www.reubenhills.com.au/pages/surry-hills-cafe"}
+  use: {value: cafe, from: "2012", source: "https://www.reubenhills.com.au/pages/surry-hills-cafe"}
+  stood: true
+  access: {value: open, source: "https://www.reubenhills.com.au/pages/surry-hills-cafe", note: "weekdays 07:00-15:30, weekends 07:30-15:30; no bookings (page of December 2026)"}
+  visible: something
+  website: https://www.reubenhills.com.au/
+  picture: {rule: "the front of 61 Albion Street, Surry Hills, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/cafes/reuben-hills"
+  - "https://www.reubenhills.com.au/pages/surry-hills-cafe"
+notes: |
+  A coffee roaster's cafe in the middle of Surry Hills, with beans bought from growers it knows. The business has a
+  second address in Marrickville.

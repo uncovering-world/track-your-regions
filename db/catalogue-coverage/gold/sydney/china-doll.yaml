@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: china-doll
+statements:
+  name: China Doll
+  shape: point
+  location: {value: {lat: -33.8684552, lon: 151.2203224}, source: "https://concreteplayground.com/sydney/restaurants/china-doll", note: "Concrete Playground's point"}
+  address: "Shop 4, 6 Cowper Wharf Road, Woolloomooloo NSW 2011"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: woolloomooloo, source: "https://chinadoll.com.au/", note: "on the Finger Wharf"}
+  construction:
+    - {from: "199X", until: "199X", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "made a hotel and flats, with restaurants"}
+    - {from: "1916", until: "1916", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "thirty metres added at the northern end; the article's list of works has 1924"}
+    - {from: "1910", until: "1915", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the wharf and its sheds"}
+  maker:
+    - {value: Henry Walsh, role: architect, source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the wharf; engineer of the Harbour Trust"}
+    - {value: Walker Corporation, role: builder, source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the rebuilding of the 1990s"}
+    - {value: Multiplex, role: builder, source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the rebuilding of the 1990s"}
+  use:
+    - {value: restaurant, source: "https://chinadoll.com.au/"}
+    - {value: wool wharf and passenger terminal, from: "1915", until: "198X", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "derelict by the 1980s"}
+  stood: {from: "1915", source: "https://en.wikipedia.org/wiki/Finger_Wharf"}
+  access: {value: open, source: "https://chinadoll.com.au/", note: "every day, lunch 12:00-17:00 with last orders at 15:00, dinner 18:00-23:00 with last orders at 21:30"}
+  visible: something
+  website: https://chinadoll.com.au/
+  picture: "(1)Finger Wharf at Woolloomooloo.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/restaurants/china-doll"
+  - "https://chinadoll.com.au/"
+  - "https://en.wikipedia.org/wiki/Finger_Wharf"
+unmodelled:
+  - fact: "Woolloomooloo's Finger Wharf, where China Doll is, was put on the New South Wales State Heritage Register in April 2000"
+    missing: "a state's listing of a building and its year"
+notes: |
+  Dinner on the old wool wharf: dishes from China, Hong Kong, Japan and South East Asia, with the city's skyline over
+  the water. Frank Shek is the head chef. The picture is of the wharf. No page read gives the year it opened.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buffalo-dining-club
+statements:
+  name: Buffalo Dining Club
+  shape: point
+  location: {value: {lat: -33.8775139, lon: 151.2219527}, source: "https://concreteplayground.com/sydney/restaurants/buffalo-dining-club", note: "Concrete Playground's point"}
+  address: "116 Surrey Street, Darlinghurst NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darlinghurst, source: "https://concreteplayground.com/sydney/restaurants/buffalo-dining-club"}
+  use: {value: Italian restaurant and mozzarella bar, from: "2012", source: "https://concreteplayground.com/sydney/restaurants/buffalo-dining-club", note: "the review is of March 2012"}
+  stood: true
+  visible: something
+  picture: {rule: "the front of 116 Surrey Street, Darlinghurst, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/restaurants/buffalo-dining-club"
+notes: |
+  A small restaurant for buffalo mozzarella and cured meat. The newest page that has it open is a review updated in
+  June 2021, and two guides have dropped it since: ask before you go.

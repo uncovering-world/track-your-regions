@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-old-clare-hotel
+ids: {wikidata: Q111407703}
+statements:
+  name: The Old Clare Hotel
+  alias: [Clare Hotel, The Old Clare by Ode Hotels, "County Clare Hotel"]
+  shape: point
+  location: {value: {lat: -33.8843624, lon: 151.2013877}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/chippendale/accommodation/the-old-clare-ode-hotels", note: "sydney.com's point; the item's lies some eighty metres to the south"}
+  address: "1 Kensington Street, Chippendale NSW 2008"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: chippendale, source: "https://www.hotelmanagement.com.au/?p=19092"}
+  construction: {until: "2015-09", source: "https://www.e-architect.com/sydney/the-old-clare-hotel-in-chippendale", note: "two older houses joined, the lane between them closed in, and made a hotel"}
+  maker: {value: Tonkin Zulaikha Greer, role: architect, source: "https://www.hotelmanagement.com.au/?p=19092", note: "2015"}
+  use:
+    - {value: hotel with a bar, from: "2015-09", source: "https://www.hotelmanagement.com.au/?p=19092"}
+    - {value: pub, until: "", source: "https://www.hotelmanagement.com.au/?p=19092", note: "the Clare Hotel, in one of the houses"}
+    - {value: "brewery's head office", until: "", source: "https://www.hotelmanagement.com.au/?p=19092", note: "of Carlton and United Breweries, in the other"}
+  stood: true
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/inner-sydney/chippendale/accommodation/the-old-clare-ode-hotels", note: "rooms to stay in, and a bar open to all"}
+  visible: something
+  website: https://www.odehotels.com/the-old-clare-hotel/
+  picture: "The Old Clare Hotel, Chippendale.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/chippendale/accommodation/the-old-clare-ode-hotels"
+  - "https://www.e-architect.com/sydney/the-old-clare-hotel-in-chippendale"
+  - "https://www.hotelmanagement.com.au/?p=19092"
+  - "https://www.wikidata.org/wiki/Q111407703"
+unmodelled:
+  - fact: "The two houses of The Old Clare Hotel in Chippendale, a former pub and the office of a brewery, are listed as heritage"
+    missing: "a listing of a building, its register and its year"
+notes: |
+  A hotel of 69 rooms made of a corner pub and the panelled offices of the brewery next to it, at the top of Kensington
+  Street. The bar is in the old Clare, and there is a pool on the roof. Its architects won a heritage award of the
+  institute of architects in New South Wales for it.

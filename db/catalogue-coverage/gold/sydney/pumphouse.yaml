@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pumphouse
+ids: {wikidata: Q58204992}
+statements:
+  name: Pumphouse
+  alias: [Pumphouse Sydney, Hydraulic Pump Station]
+  shape: point
+  location: {lat: -33.8775, lon: 151.2022}
+  address: "17 Little Pier Street, Haymarket NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://www.darlingharbour.com/Tenants/Pumphouse-Sydney"}
+  construction:
+    - {from: "1999", until: "2000", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station", note: "the brewery taken out, the balcony and the verandah changed, the back joined to a hotel"}
+    - {until: "1988", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station", note: "made a brewery and hotel, with a balcony and a verandah and much rebuilt inside"}
+    - {from: "1889", until: "1891", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station"}
+  use:
+    - {value: bar and restaurant, from: "2000", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station", note: "part of the Novotel"}
+    - {value: small brewery and hotel, from: "1988", until: "1999", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station"}
+    - {value: hydraulic pumping station, from: "1891", until: "1976", source: "https://www.darlingharbour.com/editorials/the-pumphouse-turns-135-years-old", note: "the article has the end in 1975 or 1976"}
+  stood: {from: "1891", source: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station"}
+  access: {value: open, source: "https://www.darlingharbour.com/Tenants/Pumphouse-Sydney", note: "Sunday to Thursday 12:00-22:00, Friday and Saturday 12:00-23:30 (page of December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station"
+  picture: "Hydraulic Pump Station, 17 Little Pier Street, Haymarket, NSW.jpg"
+  outline: {osm: way/614603742}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hydraulic_Pump_Station"
+  - "https://www.darlingharbour.com/Tenants/Pumphouse-Sydney"
+  - "https://www.darlingharbour.com/editorials/the-pumphouse-turns-135-years-old"
+  - "https://www.hospitalitymagazine.com.au/?p=41941"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/pumphouse-sydney"
+  - "https://www.wikidata.org/wiki/Q58204992"
+unmodelled:
+  - fact: "The Hydraulic Pump Station of Haymarket in Sydney, now the Pumphouse bar, was put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing of a building and its year"
+notes: |
+  A beer in the station that once pushed water under pressure beneath the streets to work Sydney's lifts and cranes; two
+  of its great cylinders are still inside. In August 2026 it was given a plaque for its 135th birthday. It stands by
+  Darling Square, at the back of the Novotel.
