@@ -23,7 +23,7 @@ sources:
   - "https://www.darlingharbour.com/editorials/history-and-heritage"
 unmodelled:
   - fact: "The Iron Wharf of 1874, called the first full iron wharf in the world, stood where Tumbalong Park now lies"
-    class: founding
+    class: history
     missing: "what the ground was before the park, a use older than the place's own start"
 notes: |
   A park of 5 hectares in Darling Harbour, planted with Australian plants, with fountains made like a stream in a town

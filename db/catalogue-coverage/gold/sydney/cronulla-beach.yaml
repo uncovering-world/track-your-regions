@@ -10,6 +10,9 @@ statements:
   address: "20-38 Gerrale Street, Cronulla NSW 2230"
   placed_in: Australia > New South Wales > Sydney
   within: {value: cronulla, source: "https://en.wikipedia.org/wiki/Cronulla_Beach"}
+  construction:
+    - {from: "199X", until: "199X", source: "https://oceanpoolsnsw.net.au/cronulla-beach-rock-pool-nsw-2230/", note: "the rock pool in its present form, early in the decade"}
+    - {until: "1941", source: "https://oceanpoolsnsw.net.au/cronulla-beach-rock-pool-nsw-2230/", note: "the first baths on the rocks"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/attractions/cronulla-beach", note: "patrolled all year; a beach wheelchair and matting are free (page of 2026)"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Cronulla_Beach"
@@ -28,9 +31,6 @@ unmodelled:
   - fact: "Cronulla Beach is a National Surfing Reserve"
     class: designation
     missing: "a surfers' body's reserve over a stretch of coast and its date"
-  - fact: "The first baths on the rocks beside Cronulla Beach were built in 1941, and the rock pool has its present form from the early 1990s"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   The southern beach of Bate Bay, with Cronulla Park, the Cronulla Pavilion and the surf club of 1940 behind it; the club was founded in 1907. The rock pools lie on the
   headland between it and North Cronulla Beach. sydney.com calls it the only beach of the city one can reach by train. It also gives

@@ -13,16 +13,12 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Colonna
   picture: "Columna de Marco Aurelio, plaza Colonna, Roma, Italia, 2022-09-14, DD 24-26 HDR.jpg"
   outline: {osm: way/724033212}
-  stood: {from: "1590", source: "https://it.wikipedia.org/wiki/Piazza_Colonna"}
+  stood: {from: "1588~", source: "https://it.wikipedia.org/wiki/Piazza_Colonna", note: "about the middle of Sixtus V's pontificate, 1585-1590"}
 kinds:
   squares-and-streets: {type: square}
 sources:
   - https://en.wikipedia.org/wiki/Piazza_Colonna
   - https://it.wikipedia.org/wiki/Piazza_Colonna
-unmodelled:
-  - fact: "Piazza Colonna was laid out by Sixtus V, and only his pontificate, 1585-1590, dates it"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The rectangular square on Via del Corso at the centre of the rione Colonna, named for the Column of Marcus
   Aurelius, which has stood here since AD 193 and carries Sixtus V's bronze St Paul of 1589. The Italian page

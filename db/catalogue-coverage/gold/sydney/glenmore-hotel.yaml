@@ -37,8 +37,8 @@ unmodelled:
     class: designation
     missing: "a state's listing of a building and its year"
   - fact: "An older Glenmore Hotel stood to the north on Cumberland Street in The Rocks and was given up in July 1921 for the approaches of the Harbour Bridge"
-    class: founding
-    missing: "a place's founding at another site before it came to this one"
+    class: history
+    missing: "a hotel's earlier house at another address"
 notes: |
   A pub of 1921 above the Argyle Cut, climbed for its rooftop: the harbour lies in front, and a roof slides over most of
   it when it rains. Below are a public bar with tiled walls and a middle floor for cocktails.

@@ -20,7 +20,7 @@ sources:
   - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
 unmodelled:
   - fact: "Much of the rione Monti was demolished between 1924 and 1936 for the Via dei Fori Imperiali"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The first rione of Rome, named for the hills it took in, the Esquiline (now in the rione Esquilino), the Viminal

@@ -19,6 +19,7 @@ statements:
     - {value: "bootmaker's shop", from: "1858", until: "", source: "https://en.wikipedia.org/wiki/Gannon_House", note: "No. 47 in the survey of that year"}
     - {value: dwelling, from: "1840", until: "", source: "https://en.wikipedia.org/wiki/Gannon_House"}
   stood: {from: "1840", source: "https://en.wikipedia.org/wiki/Gannon_House"}
+  founded: {from: "1974", source: "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/la-renaissance"}
   access: {value: open, source: "https://larenaissance.com.au/pages/contact", note: "every day 07:00-18:00, on 24 December 08:00-16:00; shut on 25 December only (page of December 2026)"}
   visible: something
   website: https://larenaissance.com.au/
@@ -31,9 +32,6 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/la-renaissance"
   - "https://larenaissance.com.au/"
 unmodelled:
-  - fact: "La Renaissance Patisserie in Sydney was founded in 1974, and no page read says where it was before Gannon House"
-    class: founding
-    missing: "a place's founding before it came to its present house"
   - fact: "Gannon House, where La Renaissance Patisserie of The Rocks is, was put on the New South Wales State Heritage Register on 10 May 2002"
     class: designation
     missing: "a state's listing of a house and its year"

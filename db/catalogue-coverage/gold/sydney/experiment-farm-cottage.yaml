@@ -32,8 +32,8 @@ unmodelled:
     class: designation
     missing: "a state's listing of a house and its year"
   - fact: "A cottage of 1809 stood behind the present Experiment Farm Cottage before it"
-    class: founding
-    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+    class: history
+    missing: "an earlier cottage behind the present one, not on its site"
 notes: |
   A low house with verandahs in the way of an Indian bungalow, built by the surgeon John Harris on the ground of the first land grant of the colony. There the convict
   James Ruse had shown from 1789 that a man could feed himself by farming; Harris bought the farm of him in 1793. Ruse never lived in this

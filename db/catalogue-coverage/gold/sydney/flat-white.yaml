@@ -16,7 +16,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Flat_white"
 unmodelled:
   - fact: "Where the flat white began is disputed: Alan Preston put it on his menu in Sydney in 1985 and said that he brought it from far north Queensland, cafés of Auckland and Wellington claim it for New Zealand in the 1980s, and the historian Ian Bersten thinks that it began in England in the 1950s"
-    class: uncertain
+    class: origin
     missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
   - fact: "A review of a Sydney café named a flat white in May 1983"
     class: first-date

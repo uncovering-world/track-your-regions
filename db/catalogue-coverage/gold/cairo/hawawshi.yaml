@@ -18,7 +18,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/حواوشي"
 unmodelled:
   - fact: "By one story a butcher named al-Hawawsh invented hawawshi in 1971 at his stall in Cairo's Souk al-Tawfikiya, and by others it goes back to a recipe of the 13th century"
-    class: uncertain
+    class: origin
     missing: "a dish's origin that the sources dispute; no field holds where, when or by whom a dish was first made, nor that it is uncertain"
   - fact: "Hawawshi is a dish of all Egypt, told to have begun in Cairo, that a traveller in the city expects to eat there"
     class: belongs-elsewhere

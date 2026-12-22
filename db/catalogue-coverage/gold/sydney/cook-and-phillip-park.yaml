@@ -26,7 +26,7 @@ sources:
   - "https://www.openstreetmap.org/way/1225562941"
 unmodelled:
   - fact: "The ground of Cook and Phillip Park in Sydney was a convict garden in 1819, and Boomerang Street was laid across it in 1855 along an Aboriginal walking track"
-    class: founding
+    class: history
     missing: "what the ground was before the park, a use older than the place's own start"
 notes: |
   The open space between St Mary's Cathedral and the Australian Museum, beside Hyde Park. Before the Olympic Games of

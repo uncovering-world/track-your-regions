@@ -28,9 +28,6 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235
   - https://es.wikipedia.org/wiki/Museo_de_Arte_Religioso_del_Cusco
 unmodelled:
-  - fact: "The Archbishop's Palace of Cusco was built in the 16th century; no page read gives the years of the work"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The lower walls of the Archbishop's Palace are those of the Inca palace of Inca Roca, with the twelve-angled stone among them"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

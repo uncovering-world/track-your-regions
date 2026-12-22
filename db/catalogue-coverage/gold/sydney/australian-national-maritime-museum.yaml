@@ -18,6 +18,7 @@ statements:
     - {value: Richardson Taylor & Partners, role: architect, source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"}
   use: {value: maritime museum, from: "1991-11-30", source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"}
   stood: {from: "1989", source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum", note: "finished on 17 November 1989, opened in 1991"}
+  founded: {from: "1985-06", source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum", note: "by the federal government, before it had a building"}
   access: {value: open, source: "https://www.sea.museum/visit", note: "a ticket; daily 10:00-16:00, 9:30-17:00 in school holidays, closed on Christmas Day; the last boarding of the ships is 50 minutes before closing (page of 2026)"}
   visible: something
   website: https://www.sea.museum/
@@ -34,9 +35,6 @@ sources:
   - "https://www.sea.museum/en/about/visitor-information"
   - "https://www.wikidata.org/wiki/Q844329"
 unmodelled:
-  - fact: "The Australian National Maritime Museum was founded by the federal government in June 1985, before it had a building"
-    class: founding
-    missing: "an institution's opening, two years after its building was finished"
   - fact: "The Cape Bowling Green Lighthouse of 1874 at the Australian National Maritime Museum was moved here in 1987 from its cape near Townsville in Queensland"
     class: reused-part
     missing: "a building made elsewhere and set up on the museum's ground: it has no time or origin of its own"

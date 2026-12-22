@@ -27,7 +27,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/sabil-kuttab-of-abd-al-rahman-katkhuda/"
 unmodelled:
   - fact: "The northern wing of Katkhuda's sabil-kuttab holds private flats"
-    class: part-state
+    class: history
     missing: "the use of a part of a place: a use speaks of the whole"
 notes: |
   The fountain-house with a school over it that divides al-Muizz Street in two, free on three sides. The English

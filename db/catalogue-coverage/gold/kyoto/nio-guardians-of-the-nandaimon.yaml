@@ -23,7 +23,7 @@ sources:
   - https://www.japan-guide.com/e/e4100.html
 unmodelled:
   - fact: "The Niō of Tōdai-ji's Nandaimon were carved in 69 days in 1203"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   The pair of wooden Kongō Rikishi, about 8.4 m high, carved in 69 days in Kennin 3 (1203) for the Nandaimon of

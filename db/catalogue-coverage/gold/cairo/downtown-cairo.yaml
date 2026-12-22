@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 30.0475, lon: 31.23833}
   placed_in: Egypt > Cairo Governorate
+  founded: {from: "18XX", source: "https://en.wikipedia.org/wiki/Downtown_Cairo", note: "laid out for Khedive Ismail to the designs of French architects he commissioned during a visit to Paris"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Downtown_Cairo"
@@ -20,9 +21,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Abdeen_Palace"
   - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
 unmodelled:
-  - fact: "Downtown Cairo was laid out in the 19th century for Khedive Ismail, to the designs of French architects he commissioned during a visit to Paris"
-    class: founding
-    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
   - fact: "Downtown Cairo is a protected Area of Value of the Egyptian government under the name Khedival Cairo"
     class: designation
     missing: "a state's protected designation of a whole quarter, which is neither a heritage listing the model knows nor a kind"

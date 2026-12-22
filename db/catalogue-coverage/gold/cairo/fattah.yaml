@@ -31,7 +31,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "a dish of many countries that a city's travellers expect in one country's form: its countries are placed alike, and Egypt's own form is told in words only"
   - fact: "It is a common belief that fatta goes back to Pharaonic Egypt; the pages date nothing older than the cookbook of the 10th century that has dishes like it"
-    class: uncertain
+    class: origin
     missing: "an origin that is believed and not shown; no field holds how old a dish is, nor that it is uncertain"
 notes: |
   In Egypt, crisp flatbread in a garlic and vinegar meat broth under rice, with a garlic tomato sauce and pieces of

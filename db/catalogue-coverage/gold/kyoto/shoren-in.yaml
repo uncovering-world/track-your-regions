@@ -20,7 +20,8 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Shōren-in
   picture: "251218 Shoren-in Kyoto Japan04s3.jpg"
   address: 69-1 Awadaguchi Sanjōbō-chō, Higashiyama-ku, Kyoto
-  stood: {source: https://ja.wikipedia.org/wiki/青蓮院, note: "it moved to this site in the Kamakura period, in a year no page gives; see unmodelled"}
+  founded: {from: "1150", source: "https://ja.wikipedia.org/wiki/青蓮院", note: "the infobox's year, when it had come down from Mount Hiei; its founder is held to be Saichō, whose Shōren-bō it goes back to"}
+  stood: {source: https://ja.wikipedia.org/wiki/青蓮院, note: "it moved to this site in the Kamakura period, 1185-1333, in a year no page gives"}
   outline: {osm: way/456124860}
 kinds:
   places-of-worship: {type: temple}
@@ -28,14 +29,11 @@ sources:
   - https://en.wikipedia.org/wiki/Shōren-in
   - https://ja.wikipedia.org/wiki/青蓮院
 unmodelled:
-  - fact: "Shōren-in moved to its present site, formerly the temple Jūraku-in, in the Kamakura period (1185-1333), in a year no page gives"
-    class: bounded-date
-    missing: "a start known only by its bounds: the place stood here from some year within a span"
-  - fact: "Shōren-in began as Saichō's Shōren-bō on Mount Hiei, came down to Sanjō Shirakawa and became a monzeki temple about 1150, before it moved to its present site"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Shōren-in was Saichō's Shōren-bō on Mount Hiei and then stood at Sanjō Shirakawa, before it moved to its present site"
+    class: history
+    missing: "an institution's earlier homes at other addresses"
   - fact: "Shōren-in's pond garden is said to be the work of Sōami, and its Kirishima garden the work of Kobori Enshū"
-    class: uncertain
+    class: attributed-maker
     missing: a maker held as an attribution, apart from a maker known for certain
 notes: |
   One of the three Tendai monzeki temples, whose abbots were princes; it holds the Blue Fudō (Ao Fudō), a National

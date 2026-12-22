@@ -27,7 +27,7 @@ sources:
   - https://ja.wikipedia.org/wiki/京都タワー
 unmodelled:
   - fact: "The observation deck and the restaurants of Kyoto Tower were closed from 2 December 2012 to 1 April 2013, while its hotel and shops stayed open"
-    class: part-state
+    class: history
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   The 131 m observation tower opposite Kyoto Station's Karasuma exit: a 100 m welded steel cylinder, on a 31 m

@@ -25,8 +25,8 @@ unmodelled:
     class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
   - fact: "Potsdam was first named in a charter of 3 July 993 and has been a town since 1345"
-    class: founding
-    missing: "the first mention of a place and the year it was given its rank; stood and construction are a building's"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   The capital of the state of Brandenburg, on the Havel at Berlin's south-western border, with 185,137 people at the end of
   2025. First named in a charter of 3 July 993 and a town since 1345, it was made the second residence of the Hohenzollerns from 1660 and

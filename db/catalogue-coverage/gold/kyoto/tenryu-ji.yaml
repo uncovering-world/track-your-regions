@@ -12,7 +12,7 @@ statements:
   within: {value: arashiyama, source: judgement, note: "in Saga, at the foot of Arashiyama, between the bamboo grove and the Ōi river; the guides walk it as the heart of Arashiyama"}
   maker: {value: Musō Soseki, role: designer, source: https://ja.wikipedia.org/wiki/天龍寺, note: "designed the Sōgen-chi garden"}
   construction:
-    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/天龍寺, note: "the middle gate, built in the Keichō era (1596-1615), whose bounds the page does not write out beside it (unmodelled)"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/天龍寺, note: "the middle gate, built in the Keichō era (1596-1615), whose bounds the page does not write out beside it"}
     - {until: "1641", source: https://ja.wikipedia.org/wiki/天龍寺, note: "the imperial messenger's gate, the oldest building of the temple: the gate of the palace's Meishō-in, built in the Keichō era (said to have come from Fushimi Castle) and moved here in Kan'ei 18 (1641) (unmodelled)"}
     - {until: "1899", source: https://ja.wikipedia.org/wiki/天龍寺, note: "after the fire of 1864: the Dharma hall, the meditation hall of the sub-temple Un'go-an, which survived the fire, moved here by the abbot Gasan, and the great abbot's hall and kitchen, all in 1899"}
     - {until: "1924", source: https://ja.wikipedia.org/wiki/天龍寺, note: "the small abbot's hall, rebuilt in 1924"}
@@ -36,9 +36,6 @@ unmodelled:
   - fact: "Tenryū-ji's imperial messenger's gate, a gate of the palace's Meishō-in built in the Keichō era, was moved here in 1641, and its Dharma hall is the meditation hall of its sub-temple Un'go-an, moved and made the Dharma hall in 1899"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
-  - fact: "Tenryū-ji's middle gate is dated only to the Keichō era (1596-1615)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Tenryū-ji school of Rinzai, built for Ashikaga Takauji with Musō Soseki as its first
   abbot, on the site of Emperor Kameyama's detached palace Kameyama-dono and, before it, of Danrin-ji. It burned in

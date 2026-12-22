@@ -25,10 +25,6 @@ sources:
   - https://en.wikipedia.org/wiki/Catacombs_of_Domitilla
   - https://it.wikipedia.org/wiki/Catacombe_di_Domitilla
   - https://en.wikipedia.org/wiki/Catacombs_of_Rome
-unmodelled:
-  - fact: "The basilica of Saints Nereus and Achilleus in the Catacombs of Domitilla is dated only by bounds: inscriptions place it between 390 and 395"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Among the largest catacombs of Rome, on the Via Ardeatina near San Callisto, in the Ardeatino quarter: 17 km of
   galleries on four levels with about 15,000 burials, dug in the 2nd and 3rd centuries on land of Flavia Domitilla

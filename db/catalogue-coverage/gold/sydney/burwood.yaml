@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.8772, lon: 151.1049}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "183X", source: "https://en.wikipedia.org/wiki/Burwood,_New_South_Wales", note: "the subdivisions from which the village grew"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Burwood,_New_South_Wales"
@@ -20,8 +21,8 @@ sources:
   - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
 unmodelled:
   - fact: "Thomas Rowley was granted Burwood Farm in 1799, the first house was built in 1814 and Burwood became a municipality in 1874"
-    class: founding
-    missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   An inner-west suburb on the railway to Parramatta, visited for Chinese food along Burwood Road and in Burwood
   Chinatown, an arcade of more than 50 eateries by sydney.com, with a night market from Thursday to Sunday. The Appian

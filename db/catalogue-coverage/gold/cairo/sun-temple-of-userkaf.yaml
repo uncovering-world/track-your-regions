@@ -24,10 +24,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf"
   - "https://en.wikivoyage.org/wiki/Abusir"
   - "https://ar.wikipedia.org/wiki/معبد_الشمس_لأوسكارف"
-unmodelled:
-  - fact: "The Sun Temple of Userkaf was built at the beginning of the 25th century BC, most likely in the fifth or sixth year of his reign"
-    class: bounded-date
-    missing: "a building dated within a century and by a regnal year whose own year is not given: construction would read the century as the years of building"
 notes: |
   The first of the Fifth Dynasty's temples of the sun, called Nekhen-Re, the Stronghold of Ra: a mound-like building
   with a mast, later an obelisk, in a walled court on a low hill, joined by a causeway to a valley temple. Little of

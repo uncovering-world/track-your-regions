@@ -16,7 +16,7 @@ sources:
   - https://en.wikipedia.org/wiki/Kyoyasai
 unmodelled:
   - fact: "Kyoto Prefecture's agriculture department defined the traditional Kyoto vegetables (Kyō no dentō yasai) in March 1988, and Kyoto Prefecture, the distributors and JA Kyoto have certified the Brand Kyō-yasai since 1989"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Kyō-yasai are the vegetables a traveller in Kyoto expects, several of the traditional ones named for the city's districts (Kamo, Kujō, Shōgoin, Mibu, Horikawa, Shishigatani), though they are defined as the vegetables of the whole prefecture"
     class: belongs-elsewhere

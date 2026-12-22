@@ -20,6 +20,7 @@ statements:
     - {value: power station for the trams, from: "1899", until: "1963", source: "https://en.wikipedia.org/wiki/Ultimo_Power_Station", note: "decommissioned two years after the city's last tram"}
   closure: {from: "2024-02-05", source: "https://en.wikipedia.org/wiki/Powerhouse_Museum", note: "for the rebuilding, to 2027 by the article; the museum's own page said temporarily closed in December 2026"}
   stood: {from: "1899", source: "https://en.wikipedia.org/wiki/Ultimo_Power_Station"}
+  founded: {from: "1879", source: "https://en.wikipedia.org/wiki/Powerhouse_Museum"}
   access: {value: none, source: "https://powerhouse.com.au/visit/ultimo", note: "temporarily closed (page of 2026)"}
   visible: something
   website: https://powerhouse.com.au/visit/ultimo
@@ -34,9 +35,9 @@ sources:
   - "https://powerhouse.com.au/visit/ultimo"
   - "https://www.wikidata.org/wiki/Q2107035"
 unmodelled:
-  - fact: "The Powerhouse Museum was founded in 1879, lost its first collection when the Garden Palace burnt in September 1882, was kept in the Agricultural Hall and opened on Harris Street as the Technological Museum in August 1893, before it moved into the power station in March 1988"
-    class: founding
-    missing: "an institution's founding and its three earlier houses, apart from the use of the building it is in"
+  - fact: "The museum lost its first collection when the Garden Palace burnt in September 1882, was kept in the Agricultural Hall and opened on Harris Street as the Technological Museum in August 1893, before it moved into the power station in March 1988"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   The state's museum of science, technology and design, whose best-known house is the old tram power station at Ultimo, shut for a
   rebuilding since 5 February 2024. This file is of that house: the survey's item is the museum's, its point is at Ultimo and the older

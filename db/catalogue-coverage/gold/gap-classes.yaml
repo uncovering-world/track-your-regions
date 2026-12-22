@@ -3,93 +3,135 @@
 # A class names one thing the model lacks, so that the same gap met in several cities, and written in other
 # words, is counted as one. Its definition is what an annotator applies to the next fact. A class is added
 # only when no definition here holds the fact, and it is removed with its last entry.
-- class: bounded-date
+# `verdict` is what the review of eight cities settled (#3373): `asked`, the model is asked to hold it, in the issues
+# named; `prose`, the card's words can say it and no field is asked for. An annotator goes on recording the first
+# sort, and writes a fact of the second only where a traveller would miss it.
+- class: part-state
+  verdict: asked
+  issues: [3378, 2134]
   definition: >-
-    A date known only by its bounds: within a span (a pope's reign, a century) or before or after a year.
-    A period holds a start and an end, not bounds on them.
+    A closure, a season or a rule of access that holds for one part or stretch of a place while the rest is
+    open, where the part has no file of its own: shut now, never shown, open in some months, for worshippers
+    alone, under works, or gone so lately that guides still send people to it. A part with a file states it there.
+- class: attributed-maker
+  verdict: asked
+  issues: [3377]
+  definition: >-
+    A maker held by attribution, or two rival ones, apart from a maker known for certain.
+- class: work-date
+  verdict: asked
+  issues: [3354]
+  definition: >-
+    When a work was made. A construction is a place's field, and a work has no period of its own.
 - class: first-date
+  verdict: asked
+  issues: [1676]
   definition: >-
-    When a subject that states no `stood` began: a festival first held, a dish first recorded, a route first
-    laid out, a class of objects first seen in a place, a waterfall or a wood first opened to visitors. A
-    construction is a building's period.
-- class: uncertain
+    When a subject that states no `stood` and is no institution began: a festival first held, a dish first
+    recorded, a craft first seen in a place, a route first laid out, a tour first run, a natural place first
+    opened to visitors.
+- class: one-of-many-places
+  verdict: asked
+  issues: [1676]
   definition: >-
-    A value held as attributed or probable, apart from one known for certain: a maker by attribution, a find
-    spot held as probable.
-- class: founding
-  definition: >-
-    An institution's or a place's founding, apart from the construction of what stands: a founding before the
-    present building, or at another site before the place came to its present one.
-- class: designation
-  definition: >-
-    A designation that is neither a membership of a kind nor a listing the kind's `listed` holds, and when it
-    was granted: a protected designation of origin of a food or wine, a regional collective trademark, a
-    state's or a region's designation of a traditional craft or a monument, a protected area over a place, a
-    UNESCO biosphere reserve, or UNESCO's listing of a feast or a dish as living heritage.
-- class: extraterritorial
-  definition: >-
-    A jurisdiction granted on another state's territory, which is neither the region the place is placed in,
-    a holding nor a claim.
+    A subject met, kept or offered at an open set of places, which `held_at` would have to state whole: a feast
+    every temple keeps, a tea ceremony, whales seen from any headland, the quarter a craft comes from.
 - class: belongs-elsewhere
+  verdict: asked
+  issues: [1676, 1677]
   definition: >-
-    Ground a subject belongs to that placed_in cannot name: a quarter of a city, a temple's neighbourhood or a
-    crop's fields, which are places and not regions, or the places that make or serve a dish; or a country or
-    a wider region whose custom, dish or product a city's travellers expect, which placing it in the city
-    would claim as the city's.
-- class: field-scope
+    A custom, a dish or a product of a whole country or a wider region that a city's travellers expect. Placed
+    in the country it is missing from the city's list, and placed in the city it would be claimed as the city's.
+- class: product-label
+  verdict: asked
+  issues: [1677]
   definition: >-
-    A field one sort of subject holds that another sort needs: a work's making or its whole, which are a
-    place's fields, or a find spot on a place, which is a work's.
-- class: lost-original
-  definition: >-
-    A copy of an original that no longer exists, so its replica_of or copy_of names nothing that stands.
-- class: no-kind
-  definition: >-
-    A subject the register of kinds has no kind for, and none of its kinds fits without being stretched.
-- class: reused-part
-  definition: >-
-    A part of a place made apart from it, before it or elsewhere, and set into it later: a reused obelisk, a
-    gate or a hall moved from another temple or palace. Its time and origin have no field apart from the
-    place's construction.
-- class: seasonal-relation
-  definition: >-
-    A relation that changes within each year, with its months or its days, where a relation is timed by dates.
+    A protected name of a food, a drink or a craft, and when it was granted: a protected designation of origin,
+    a regional collective trademark, a state's list of traditional crafts.
 - class: moving-season
+  verdict: asked
+  issues: [2633]
   definition: >-
     A recurrence set by a calendar that wanders through the solar year, so that no months or days of a season hold
     it: a month or a feast of the Islamic calendar, which comes about eleven days earlier each year, or a feast
     of Bali's 210-day pawukon calendar. A feast that keeps to a month or two, such as Easter, is held by season.
-- class: one-of-many-places
-  definition: >-
-    A subject kept, held or offered in many places, where the gold can name only one or a few of them: a
-    feast kept everywhere and celebrated in one place, or a practice such as zazen or a tea ceremony offered
-    at an open set of temples and tea houses, which held_at would have to state whole.
-- class: vocabulary
-  definition: >-
-    A free code where a closed vocabulary is needed, so one thing is written under several words.
-- class: owner
-  definition: >-
-    Who owns a work, apart from the place that holds it: a temple's treasure deposited with a museum, which
-    held_at names, while the temple still owns it and often shows a reproduction in its place.
-- class: many-hands
-  definition: >-
-    The makers of a work made by many hands, a workshop or several schools, most of them unnamed: maker lists
-    people, and the named few would state the work's makers wrongly whole.
-- class: part-state
-  definition: >-
-    A closure, a use, a loss or another state of one part or stretch of a place that has no file of its
-    own, lasting or in some months of each year, while the rest of the place is open or stands. A part lost and
-    built again is a phase of the construction, and a part in ruins is said in the note of the place's `ruined`:
-    neither is a gap.
-- class: institution-away
-  definition: >-
-    Where an institution works while its own house is shut: an opera that plays in another theatre until its
-    stage is rebuilt. The file is of the house, whose closure is stated, and use, held_at and replaced_by say
-    nothing of where the company is to be found meanwhile.
 - class: person-tie
+  verdict: asked
+  issues: [3349]
   definition: >-
     A person's tie to a place that is not its making, its owning or its remembering: who was born, lived,
     studied, worked or died there, from when until when, and whether what they knew still stands. The model
     holds the act and the years for a place of Famous people's places found by its marker (ADR-0280), and nothing for
     a place that is in the catalogue for another reason; the gold has no field for either. A use says what the
     place was for, and names a person only in prose. A ruler's palace as a residence is a use.
+- class: lost-original
+  verdict: asked
+  issues: [2134]
+  definition: >-
+    A copy of an original that no longer exists, so its replica_of or copy_of names nothing that stands.
+- class: designation
+  verdict: prose
+  definition: >-
+    A designation that is neither a membership of a kind nor a listing the kind's `listed` holds: a register of
+    protected buildings, a protected area over a place, a park's own setting-up, a geopark, a biosphere reserve,
+    a country's or UNESCO's list of living heritage. A rule it brings for a visitor stands in the note of `access`.
+- class: history
+  verdict: prose
+  definition: >-
+    A fact of the past that changes nothing for a visit today: a part long gone, a closure that is over, an earlier
+    house of an institution at another address, what the ground was before the place began, a town's rank, an event
+    that happened there.
+- class: uncertain
+  verdict: prose
+  definition: >-
+    A value held as probable or by tradition, other than a maker: a legend of a founding, a story told of the
+    place, two datings, a probable find spot, whom a statue shows. A doubtful date carries its `?` as well.
+- class: origin
+  verdict: prose
+  definition: >-
+    Where a dish, a craft or a custom came from, or began, whether known or disputed.
+- class: reused-part
+  verdict: prose
+  definition: >-
+    A part of a place made apart from it, before it or elsewhere, and set into it later: a reused obelisk, a
+    gate or a hall moved from another temple or palace. A part that guides send a traveller to has a file of its
+    own, with its construction.
+- class: field-scope
+  verdict: prose
+  definition: >-
+    A field one sort of subject holds that another sort needs, or a value the field cannot take: a work's whole, a
+    find spot on a place, two find spots, a god with no Wikidata item.
+- class: no-kind
+  verdict: prose
+  definition: >-
+    A subject the register of kinds has no kind for, and none of its kinds fits without being stretched. The
+    survey's own findings say when a kind is worth adding (docs/tech/catalogue-coverage.md).
+- class: many-hands
+  verdict: prose
+  definition: >-
+    The makers of a work made by many hands, a workshop or several schools, most of them unnamed: maker lists
+    people, and the named few would state the work's makers wrongly whole.
+- class: owner
+  verdict: prose
+  definition: >-
+    Who owns a work or a place, apart from the place that holds it: a temple's treasure deposited with a museum,
+    which held_at names, while the temple still owns it and often shows a reproduction in its place.
+- class: extraterritorial
+  verdict: prose
+  definition: >-
+    A jurisdiction granted on another state's territory, which is neither the region the place is placed in,
+    a holding nor a claim.
+- class: seasonal-relation
+  verdict: prose
+  definition: >-
+    A relation that changes within each year, with its months or its days, where a relation is timed by dates.
+- class: institution-away
+  verdict: prose
+  definition: >-
+    Where an institution works while its own house is shut: an opera that plays in another theatre until its
+    stage is rebuilt. The note of the closure says it.
+- class: vocabulary
+  verdict: prose
+  definition: >-
+    A free code where a closed vocabulary is needed, so one thing is written under several words, or a length of an
+    event, which has no line.

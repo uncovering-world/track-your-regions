@@ -10,7 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/", note: "in the New Kingdom cemetery south of the causeway of Unas"}
   construction: {from: "-1336~", until: "-1323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/", note: "bounds: he began it before he was king, as Tutankhamun's general, whose reign began c. 1336 BC, and his own reign began c. 1323 BC; the English infobox says c. 1320 BC. Built in three phases"}
-  stood: {from: "-1323~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/"}
+  stood: {from: "-1330~", source: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/", note: "about the middle of the years between Tutankhamun's accession and his own; the English infobox says c. 1320 BC"}
   ruined: {source: "https://en.wikipedia.org/wiki/Tomb_of_Horemheb_in_Saqqara", note: "ten of its 24 columns survive, and the reliefs mostly in their lowest register; dug out of the sand from 1975"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "by the ticket of the nobles' and New Kingdom tombs, EGP 400 for foreigners beside the site's, by the page of 4 August 2026"}
   visible: something
@@ -28,10 +28,6 @@ sources:
   - "https://fr.wikipedia.org/wiki/Tombe_d'Horemheb_à_Saqqarah"
   - "https://ar.wikipedia.org/wiki/مقبرة_حورمحب_في_سقارة"
   - "https://egymonuments.gov.eg/en/monuments/new-kingdom-cemetery/"
-unmodelled:
-  - fact: "Horemheb built his tomb at Saqqara before he became king about 1323 BC, about 1320 BC by its infobox"
-    class: bounded-date
-    missing: "a building known only to be older than a year: construction holds an end, not the latest it can be"
 notes: |
   The tomb Horemheb built for himself while he was Tutankhamun's highest general, before he became the last king of
   the Eighteenth Dynasty. As king he was buried in the Valley of the Kings, and here lay his wives. It is a

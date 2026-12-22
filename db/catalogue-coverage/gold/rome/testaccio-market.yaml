@@ -21,8 +21,8 @@ sources:
   - https://it.wikipedia.org/wiki/Testaccio
 unmodelled:
   - fact: "The Testaccio market, the rione's historic municipal market, stood in Piazza Testaccio until 2012, when it moved to its new building in Via Galvani"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
+    class: history
+    missing: "an institution's earlier home at another address"
 notes: |
   The neighbourhood's food market, a large covered square with entrances from Via Beniamino Franklin, Via Aldo
   Manuzio, Via Lorenzo Ghiberti and Via Alessandro Volta, and an archaeological site in its basement. It stood in

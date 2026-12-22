@@ -8,6 +8,9 @@ statements:
   location: {value: {lat: -33.91382, lon: 151.26662}, source: "https://beachsafe.org.au/beach/nsw/randwick/clovelly/clovelly", note: "on the sand at the head of the bay"}
   address: "Donnellan Circuit, Clovelly NSW 2031"
   placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "196X", until: "196X", source: "https://oceanpoolsnsw.net.au/clovelly-ocean-pool-nsw-2096/", note: "the rock pool, in the concrete that lines both sides of the bay"}
+    - {from: "193X", until: "193X", source: "https://oceanpoolsnsw.net.au/clovelly-ocean-pool-nsw-2096/", note: "a causeway across the mouth of the bay, most of which a storm took late in the decade; a wall is left of it"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/clovelly-beach", note: "page of 2026; patrolled in summer, by the article of the suburb"}
   visible: something
   picture: "Clovelly Sydney 2025-03-05.jpg"
@@ -24,12 +27,6 @@ unmodelled:
   - fact: "Clovelly Beach is inside the Bronte-Coogee Aquatic Reserve"
     class: designation
     missing: "a protected water over a beach; no page read gives its year"
-  - fact: "Concrete platforms and promenades line both sides of the bay of Clovelly Beach, and a wall at its mouth is what remains of a causeway tried in the 1930s"
-    class: field-scope
-    missing: "works built at a natural beach, which states no construction of its own"
-  - fact: "The rock pool of Clovelly Beach was built in the 1960s"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A small beach at the head of a long, narrow bay between two rocky ridges. Both sides of the bay are laid with concrete,
   where people sun themselves and step down into calm water. Snorkellers see Eastern blue gropers, octopuses and moray

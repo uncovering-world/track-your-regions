@@ -8,6 +8,8 @@ statements:
   location: {lat: -33.58037, lon: 151.3035}
   placed_in: Australia > New South Wales > Sydney
   within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout"}
+  construction: {until: "1942", source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout", note: "an army battery below the lookout, with two 4.7-inch guns and two searchlights; a steep track with ladders leads down to what is left of it"}
+  use: {value: coastal battery, from: "1942", until: "", source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout", note: "against an invasion"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout", note: "by car through gates open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year; the park's $12 a vehicle (pages of 2026)"}
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout
@@ -23,10 +25,6 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park"
   - "https://en.wikipedia.org/wiki/Ku-ring-gai_Chase_National_Park"
   - "https://www.wikidata.org/wiki/Q21898882"
-unmodelled:
-  - fact: "An army battery with two 4.7-inch guns and two searchlights was built below the West Head lookout in 1942 against an invasion, and a steep track with ladders leads down to what is left of it"
-    class: field-scope
-    missing: "a fort built on a natural headland, which states no construction or use of its own"
 notes: |
   The headland between Pittwater and Broken Bay, with a wide sandstone lookout to Barrenjoey, Lion Island and the
   beaches of the Central Coast. The Garrigal lived here; smallpox killed nearly all of them within a year of the First

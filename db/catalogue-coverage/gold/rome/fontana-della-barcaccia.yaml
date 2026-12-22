@@ -24,7 +24,7 @@ sources:
   - https://en.wikipedia.org/wiki/Spanish_Steps
 unmodelled:
   - fact: "The Barcaccia is Pietro Bernini's, and his son Gian Lorenzo Bernini possibly helped him and probably finished it after his death in August 1629"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   A half-sunken boat fountain, set below street level for the Acqua Vergine's low pressure, at the foot of the

@@ -16,7 +16,6 @@ statements:
     - {until: "1892", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the balcony"}
     - {from: "1835", until: "1839", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "left without the colonnade meant to go round it"}
   maker:
-    - {value: John Verge, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "held as the main designer, who may have changed a plan sent from abroad"}
     - {value: James Hume, role: builder, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"}
     - {value: Fisher Lucas, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the restoration"}
     - {value: Edward Deas Thomson, role: designer, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the carriage drive"}
@@ -43,7 +42,7 @@ unmodelled:
     class: designation
     missing: "a state's listing of a house and its year"
   - fact: "John Bibb is named beside John Verge as the architect Elizabeth Bay House is attributed to"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as probable, apart from one known for certain"
   - fact: "Alexander Macleay, then his son William Sharp and his nephew William John Macleay lived in Elizabeth Bay House from 1839 to 1903"
     class: person-tie

@@ -11,7 +11,7 @@ statements:
   within: {value: takao, source: https://en.wikipedia.org/wiki/Jingo-ji, note: "\"It stands on Mount Takao\"; its address is Umegahata Takao-chō 5"}
   construction:
     - {until: "1623", source: https://ja.wikipedia.org/wiki/神護寺, note: "the Bishamon-dō, the Kondō until 1935, and the Godai-dō, once the lecture hall, built in Genna 9 (1623); the English page gives the same year"}
-    - {from: "1615", until: "1624", source: https://ja.wikipedia.org/wiki/神護寺, note: "the bell tower, rebuilt with the gift of Itakura Katsushige in the Genna era (1615-1624), the bounds the page gives (unmodelled)"}
+    - {from: "1615", until: "1624", source: https://ja.wikipedia.org/wiki/神護寺, note: "the bell tower, rebuilt with the gift of Itakura Katsushige in the Genna era (1615-1624), the bounds the page gives"}
     - {until: "1629", source: https://ja.wikipedia.org/wiki/神護寺, note: "the Rōmon, the main gate at the top of the stair, rebuilt in Kan'ei 6 (1629); the English page lists it as of 1623"}
     - {until: "1935", source: https://ja.wikipedia.org/wiki/神護寺, note: "the Kondō, the Tahōtō, the Ryūō-dō and the mausoleum of Wake no Kiyomaro, rebuilt in 1935 with the gift of the businessman Yamaguchi Gendō"}
   access: open
@@ -20,7 +20,7 @@ statements:
   picture: "Jingoji Kyoto Kyoto15s3s4500.jpg"
   address: 5 Umegahata Takao-chō, Ukyō-ku, Kyoto
   stood:
-    - {from: "0781~", until: "15XX", reason: destroyed, source: https://ja.wikipedia.org/wiki/神護寺, note: "the Takaosan-ji stood on this site, built about the time Wake no Kiyomaro built the Jingan-ji in 781 (ほぼ同じ時期); the two merged as Jingo-ji in 824. It burned whole (全焼) in war in the Tenbun era (1532-1555), which the page gives as its only date (unmodelled)"}
+    - {from: "0781~", until: "15XX", reason: destroyed, source: https://ja.wikipedia.org/wiki/神護寺, note: "the Takaosan-ji stood on this site, built about the time Wake no Kiyomaro built the Jingan-ji in 781 (ほぼ同じ時期); the two merged as Jingo-ji in 824. It burned whole (全焼) in war in the Tenbun era (1532-1555), which the page gives as its only date"}
     - {from: "1623", source: https://ja.wikipedia.org/wiki/神護寺, note: "rebuilt from Genna 9 (1623), its Kondō (now the Bishamon-dō) first, with the Kyoto deputy Itakura Katsushige as commissioner"}
   outline: {osm: way/407730160}
 kinds:
@@ -30,11 +30,8 @@ sources:
   - https://ja.wikipedia.org/wiki/神護寺
 unmodelled:
   - fact: "Jingo-ji burned whole in war at a date the Japanese page gives only as the Tenbun era (1532-1555)"
-    class: bounded-date
-    missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
-  - fact: "Jingo-ji's bell tower is dated only to the Genna era (1615-1624)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+    class: history
+    missing: "a burning in a year no page gives"
   - fact: "Kūkai lived at Jingo-ji before he had Tō-ji and Kōya-san"
     class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"

@@ -22,6 +22,7 @@ statements:
     - {value: concert pavilion, from: "1922", until: "", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum"}
   closure: {until: "1982", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "for the building of the museum; the article does not say since when"}
   stood: {from: "1922", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum"}
+  founded: {from: "1924", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "the gallery's committee"}
   access: {value: open, source: "https://www.northernbeaches.nsw.gov.au/magm/visit", note: "free; Tuesday to Sunday 10:00-17:00, closed on public holidays (page of 2026)"}
   visible: something
   website: https://www.northernbeaches.nsw.gov.au/things-to-do/arts-and-culture/manly-art-gallery-museum
@@ -36,9 +37,9 @@ sources:
   - "https://www.northernbeaches.nsw.gov.au/things-to-do/arts-and-culture/manly-art-gallery-museum"
   - "https://www.wikidata.org/wiki/Q6750607"
 unmodelled:
-  - fact: "The Manly Art Gallery's committee was formed in 1924 and its collection was first kept in the Town Hall, before the gallery opened on its present site in 1930"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the building it is in"
+  - fact: "The Manly Art Gallery's collection was first kept in the Town Hall, before the gallery opened on its present site in 1930"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   The oldest suburban public gallery of New South Wales, by the water a few minutes from the ferry, with Australian paintings and ceramics, and swimsuits and other things of the
   beach.

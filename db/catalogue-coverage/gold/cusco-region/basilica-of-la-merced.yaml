@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)"
   picture: "Iglesia La Merced Cuzco.jpg"
   address: {value: "Calle Mantas 121, Cusco", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"}
+  founded: {from: "1535~", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)", note: "the Mercedarians' house in Cusco, in 1535 or 1536, by Father Sebastián de Trujillo Castañeda; Pizarro gave them this ground about 1538"}
   stood:
     - {from: "1538~", until: "1650", reason: destroyed, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)", note: "the first church, begun about 1538 and destroyed by the earthquake of 1650"}
     - {from: "1670", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)"}
@@ -29,10 +30,6 @@ sources:
   - "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)"
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=898
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
-unmodelled:
-  - fact: "The Mercedarians founded their house in Cusco in 1535-1536 and began its first church about 1538, when Pizarro gave them the ground"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The Mercedarians' church and convent, with a Renaissance and a Baroque cloister and a museum whose best-known
   piece is a gold monstrance of 22 kg set with diamonds and pearls. Diego de Almagro, father and son, and Gonzalo

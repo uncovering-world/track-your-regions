@@ -10,13 +10,14 @@ statements:
   placed_in: Peru > Cusco Region > Cusco
   within: {value: city-of-cuzco-historic-centre, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)", note: "on Plaza San Francisco, 300 m south-west of the Plaza de Armas"}
   construction: {from: "1645", until: "1652", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)", note: "the present church: the old one was pulled down in 1645 to be built anew, the earthquake of 1650 destroyed what had been done, and the second church was finished in 1652"}
-  maker: {value: Francisco Domínguez Chávez, role: architect, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=915", note: "of Cusco; so by the state inventory and both articles' infoboxes, while both texts say that the architect is not known and that he was the chief mason"}
+  maker: {value: Francisco Domínguez Chávez, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)", note: "the chief mason, of Cusco; the state inventory calls him the architect, whom both articles hold unknown"}
   use: {value: museum, from: "2015-04-15", source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "in the convent"}
   access: {value: open, source: "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf", note: "every day 9:00-18:00, by ticket, with the catacombs (Monday to Saturday by the English article); the church at its hours of worship"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_San_Francisco,_Cusco"
   picture: "Cuzco, San Francisco, 2023 (02).jpg"
   address: {value: "Plaza San Francisco s/n, Cusco", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)"}
   dedicated_to: [Q676555]
+  founded: {from: "1534", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)", note: "the Franciscans' house in Cusco, with a small church in San Blas; on the present ground since 1549"}
   stood:
     - {from: "1572", until: "1645", reason: demolished, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)", note: "the first church, dated by the infobox and by Viceroy Toledo's order to build it; pulled down to be modernised"}
     - {from: "1652", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Asís_(Cusco)"}
@@ -29,11 +30,11 @@ sources:
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
 unmodelled:
   - fact: "Francisco Domínguez Chávez is named as the architect of San Francisco by some and as its chief mason by others, who hold the architect unknown"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"
-  - fact: "The Franciscans settled in San Blas in 1534, moved to the Inca palace of Qasana on the main square in 1538, and came to their present ground in 1549"
-    class: founding
-    missing: "an institution's founding at another site before the place came to its present one"
+  - fact: "The Franciscans of Cusco were in San Blas from 1534 and in the Inca palace of Qasana on the main square from 1538, before they came to their present ground in 1549"
+    class: history
+    missing: "an institution's earlier homes at other addresses"
 notes: |
   The Franciscans' church and convent, with one tower, a choir of cedar carved in 1652 by the friars Luis Montes,
   Isidro Fernández Inca and Antonio de Paz, and crypts that served as a burial place. In the convent hangs Juan

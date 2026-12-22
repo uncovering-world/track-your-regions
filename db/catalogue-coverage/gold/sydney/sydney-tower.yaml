@@ -33,7 +33,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q827268"
 unmodelled:
   - fact: "The Skywalk of Sydney Tower was shut from 8 March to 12 April 2018"
-    class: part-state
+    class: history
     missing: "the closure of a platform of a tower whose deck stayed open"
 notes: |
   The gold turret on a steel shaft over the Westfield shopping centre, 309 m high, with an observation deck at 250 m and

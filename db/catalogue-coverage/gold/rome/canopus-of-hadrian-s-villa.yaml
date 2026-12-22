@@ -15,16 +15,12 @@ statements:
   picture: "The Canopus, Hadrian's Villa, Tivoli (14759103250).jpg"
   outline: {osm: way/55237287}
   visible: something
-  stood: {from: "0132", source: "https://it.wikipedia.org/wiki/Villa_Adriana"}
+  stood: {from: "0125~", source: "https://it.wikipedia.org/wiki/Villa_Adriana", note: "before 132, by the brick stamps, and in the reign of Hadrian, which began in 117: about the middle of the two"}
 kinds:
   archaeology: {type: site}
 sources:
   - https://it.wikipedia.org/wiki/Villa_Adriana
   - https://en.wikipedia.org/wiki/Hadrian%27s_Villa
-unmodelled:
-  - fact: "The Canopus of Hadrian's Villa was built before 132, the year of Hadrian's stay in Egypt, as the brick stamps suggest"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The long pool of Hadrian's Villa representing the Nile, named after the Egyptian city of Canopus, ringed by a
   colonnade with copies of Greek statues, among them the caryatids of the Erechtheion, and closed by a great domed

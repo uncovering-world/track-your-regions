@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 11.178, lon: -4.2961}
   placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  founded: {from: "1050%", source: "https://lefaso.net/Sya-Un-village-aux-origines-multiples", note: "by tradition, as Sya, the village Bobo-Dioulasso grew from"}
   access: {value: open, source: "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso", note: "an official guide is strongly advised"}
   visible: something
   picture: "Konsa première maison de Dioulassoba.jpg"
@@ -21,9 +22,9 @@ sources:
   - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
   - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
 unmodelled:
-  - fact: "Sya, the village Bobo-Dioulasso grew from, was founded about 1050 by one tradition, between the 10th and the 15th century by another, and perhaps as early as the 5th or 6th"
-    class: founding
-    missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
+  - fact: "Sya, the village Bobo-Dioulasso grew from, was founded between the 10th and the 15th century by another tradition, and perhaps as early as the 5th or 6th"
+    class: uncertain
+    missing: "other datings of a founding, beside the one that names a year"
 notes: |
   The old town of earth houses beside the mosque, fifteen hectares between the ravines of the Houët and the Sanyon,
   made of the villages Kibidoué, Tiguisso and that of the Bobo-Dioula. A guide shows the quarters of the Muslims,

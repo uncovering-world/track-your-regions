@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Ōharano_Shrine
   picture: "Oharano jinja Chumon.JPG"
   address: 1152 Ōharano Minami-Kasuga-chō, Nishikyō-ku, Kyoto
+  founded: {from: "0784?", source: "https://ja.wikipedia.org/wiki/大原野神社", note: "by tradition, when Empress Fujiwara no Otomuro brought the Kasuga god of the Fujiwara to Ōharano at the move of the capital to Nagaoka-kyō"}
   stood: {from: "0850", source: https://ja.wikipedia.org/wiki/大原野神社, note: "Emperor Montoku had its halls built on this ground in Kashō 3 (850)"}
   outline: {osm: way/808232357}
 kinds:
@@ -24,9 +25,9 @@ sources:
   - https://en.wikipedia.org/wiki/Ōharano_Shrine
   - https://ja.wikipedia.org/wiki/大原野神社
 unmodelled:
-  - fact: "Ōharano Shrine was founded, by tradition, in 784, when Empress Fujiwara no Otomuro brought the Kasuga god of the Fujiwara to Ōharano at the move of the capital to Nagaoka-kyō, most likely at the Irino Shrine elsewhere in Ōharano, before its halls were built on the present ground in 850"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Ōharano Shrine stood at first most likely at the Irino Shrine elsewhere in Ōharano, before its halls were built on the present ground in 850"
+    class: history
+    missing: "a place's earlier site under the same name"
 notes: |
   The Kasuga shrine of the Fujiwara near the capital ("Kyō-Kasuga"), one of the Twenty-Two Shrines, at the foot of
   the western hills in Ōharano. Fujiwara daughters prayed here to become empress. It fell into ruin after the Ōnin

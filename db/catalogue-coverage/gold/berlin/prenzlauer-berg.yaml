@@ -20,7 +20,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berlin-Prenzlauer_Berg"
 unmodelled:
   - fact: "The ground of Prenzlauer Berg came to Berlin in 1829-1831; it was a borough from 1920 and has been a quarter of the borough of Pankow since 2001"
-    class: founding
+    class: history
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
 notes: |
   Whole streets of tenements of about 1890 to 1905, which the war spared more than elsewhere and which were let go until 1990 and done up since. It was the quarter of East

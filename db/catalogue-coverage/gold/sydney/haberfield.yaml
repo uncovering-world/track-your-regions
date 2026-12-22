@@ -10,6 +10,7 @@ statements:
   maker:
     - {value: J. Spencer Stansfeld, role: architect, source: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales", note: "the houses of the estate; the article also writes the firm as Spencer, Stansfield and Wormald"}
     - {value: D. Wormald, role: architect, source: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales", note: "the houses of the estate"}
+  founded: {from: "1901", source: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales", note: "laid out as a garden suburb by Richard Stanton, on 50 acres he bought in that year"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales"
@@ -22,9 +23,6 @@ sources:
   - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
   - "https://en.wikivoyage.org/wiki/Sydney's_Inner_West"
 unmodelled:
-  - fact: "Richard Stanton bought 50 acres in 1901 and laid out Haberfield as a garden suburb"
-    class: founding
-    missing: "when a planned suburb was laid out: a quarter states no stood, and a construction is of one building"
   - fact: "The entire suburb of Haberfield is heritage-listed"
     class: designation
     missing: "a heritage listing of a whole suburb; no page read gives its year"

@@ -10,7 +10,7 @@ statements:
   placed_in: Peru > Cusco Region > Cusco
   construction: {from: "1438", until: "1527", source: https://www.culturacusco.gob.pe/parques/saqsaywaman/, note: "bounds, not dates: begun under Pachacútec (1438-1471) and carried on by Túpac Yupanqui and Huayna Cápac (to 1527), who finished it by the Spanish article; the Ministry adds Huáscar"}
   ruined: {from: "1536~", source: https://en.wikipedia.org/wiki/Sacsayhuamán, note: "within a few years of the siege of Cusco the Spaniards took much of it apart for its stone"}
-  stood: {from: "1527", source: https://es.wikipedia.org/wiki/Sacsayhuamán}
+  stood: {from: "1510~", source: https://es.wikipedia.org/wiki/Sacsayhuamán, note: "about the middle of the reign of Huayna Cápac, 1493-1527, who finished the walls begun under Pachacútec"}
   access: {value: open, source: https://en.wikivoyage.org/wiki/Cuzco, note: "with the Cusco Tourist Ticket (boleto turístico), sold at the entrance; the Ministry gives the hours as 07:00 to 17:30"}
   visible: something
   website: https://www.culturacusco.gob.pe/parques/saqsaywaman/
@@ -25,10 +25,6 @@ sources:
   - https://en.wikipedia.org/wiki/Sacred_Valley
   - https://www.culturacusco.gob.pe/parques/saqsaywaman/
   - https://en.wikivoyage.org/wiki/Cuzco
-unmodelled:
-  - fact: "Sacsayhuamán's walls are dated only to the reigns of Pachacútec, Túpac Yupanqui and Huayna Cápac, between 1438 and 1527"
-    class: bounded-date
-    missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the last one's end, which the statement gives as the years of building"
 notes: |
   The Inca citadel on the hill at Cusco's northern edge, at 3,700 m, 2 km from the main square: three zigzag walls of
   giant blocks, some over 100 tonnes, before a wide plaza. Its three towers are gone to their foundations. The Inti

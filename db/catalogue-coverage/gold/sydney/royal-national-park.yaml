@@ -4,7 +4,10 @@ expectation: royal-national-park
 ids: {wikidata: Q113523}
 statements:
   name: Royal National Park
-  alias: [the Royal, the Nasho]
+  alias:
+    - the Royal
+    - the Nasho
+    - {value: National Park, until: "1955", source: "https://en.wikipedia.org/wiki/Royal_National_Park", note: "until it was renamed after the visit of Queen Elizabeth II in 1954"}
   shape: area
   location: {lat: -34.13167, lon: 151.05111}
   placed_in:
@@ -31,9 +34,6 @@ unmodelled:
   - fact: "Royal National Park was proclaimed on 26 April 1879 as the National Park and was put on the Australian National Heritage List in December 2006"
     class: designation
     missing: "the declaration of a national park and a nation's listing of it, with their years"
-  - fact: "Royal National Park was called just National Park until 1955, when it was renamed after the visit of Queen Elizabeth II in 1954"
-    class: founding
-    missing: "a former name with the years it was borne"
   - fact: "In Royal National Park the North Era campground has been closed for good since 2023, and a track of the visitors' own making between East Heathcote and Waterfall is closed (December 2026)"
     class: part-state
     missing: "the state of a part of a park that is shut while the rest is open"

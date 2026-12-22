@@ -22,8 +22,8 @@ sources:
   - "https://www.openstreetmap.org/node/314914048"
 unmodelled:
   - fact: "Most sources say that a fishing village was founded at Candidasa by the 12th century"
-    class: bounded-date
-    missing: "a settlement's age, bounded from one side; stood and construction are a building's"
+    class: uncertain
+    missing: "a settlement's age, bounded from one side: no page gives the century it began in"
   - fact: "The coast round Candidasa has been a marine protected area since 2017, part of the Karangasem Bali Marine Conservation area"
     class: designation
     missing: "a marine protected area, and the year it was declared; no field holds a protection"

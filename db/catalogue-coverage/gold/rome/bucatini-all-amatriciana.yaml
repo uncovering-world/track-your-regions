@@ -18,7 +18,7 @@ sources:
   - https://it.wikipedia.org/wiki/Cucina_romana
 unmodelled:
   - fact: "Amatriciana is a prodotto agroalimentare tradizionale (PAT) of Lazio, and amatriciana tradizionale is registered as a traditional speciality guaranteed (STG) in the EU and the UK"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "The earliest known recipe named amatriciana is Amedeo Pettini's of 1914; the name is attested in 1911 for a dish without tomato"
     class: first-date

@@ -48,7 +48,7 @@ unmodelled:
     class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
   - fact: "The body of the old Kaiser Wilhelm Memorial Church was cleared from 1956 on, and only its tower stands"
-    class: part-state
+    class: history
     missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
   - fact: "The old and the new Kaiser Wilhelm Memorial Church are a protected monument together"
     class: designation

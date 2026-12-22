@@ -14,7 +14,7 @@ sources:
   - https://en.wikipedia.org/wiki/Frascati_DOC
 unmodelled:
   - fact: "Frascati gained DOC status in 1966, among Italy's first DOC wines, and Frascati Superiore and Cannellino di Frascati qualified for DOCG on 20 September 2011"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   The white wine of Frascati, 25 km south-east of Rome, from Malvasia, Grechetto, Bombino bianco and Trebbiano

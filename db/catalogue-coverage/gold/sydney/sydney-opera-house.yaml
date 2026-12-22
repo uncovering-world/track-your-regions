@@ -47,10 +47,10 @@ unmodelled:
     class: designation
     missing: "a state's and a nation's listing of a building and their years; listed holds the World Heritage listing alone"
   - fact: "The Joan Sutherland Theatre of the Sydney Opera House was shut in the second half of 2017 for works on its stage"
-    class: part-state
+    class: history
     missing: "the closure of one hall of a house whose other halls stay open"
   - fact: "Fort Macquarie and then a tram depot, pulled down in 1958, stood on the ground of the Sydney Opera House"
-    class: founding
+    class: history
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   The performing arts centre on Bennelong Point, which its own page calls Tubowgule, a place of ceremony and gathering before the town: that

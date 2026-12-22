@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -33.91222, lon: 151.15944}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1855", source: "https://en.wikipedia.org/wiki/Marrickville", note: "the village, with the subdivision of the Marrick Estate"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Marrickville"
@@ -21,9 +22,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Marrickville_railway_station"
   - "https://www.sydneymetro.info/article/wait-almost-over-southwest-metro-gets-official-opening-date"
 unmodelled:
-  - fact: "The village of Marrickville was created in 1855 with the subdivision of the Marrick Estate, and became a municipality in 1861, which merged with those of St Peters and Petersham in 1948"
-    class: founding
-    missing: "when a suburb was laid out and became a town of its own: a quarter states no stood"
+  - fact: "Marrickville became a municipality in 1861, which merged with those of St Peters and Petersham in 1948"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   The inner-west suburb seven kilometres south-west of the centre, on the Cooks River, of old workshops turned into
   breweries, theatres and coffee roasters, with Vietnamese and Greek restaurants and bakeries on Illawarra Road and

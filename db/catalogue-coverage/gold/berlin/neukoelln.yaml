@@ -4,10 +4,14 @@ expectation: neukoelln
 ids: {wikidata: Q169492}
 statements:
   name: Neukölln
-  alias: [Rixdorf, Berlin-Neukölln, Nord-Neukölln]
+  alias:
+    - {value: Rixdorf, until: "1912-01-27", source: "https://de.wikipedia.org/wiki/Berlin-Neukölln", note: "until it was renamed Neukölln"}
+    - Berlin-Neukölln
+    - Nord-Neukölln
   shape: area
   location: {lat: 52.48139, lon: 13.43528}
   placed_in: Germany > Berlin
+  founded: {from: "1360-06-26", source: "https://de.wikipedia.org/wiki/Berlin-Neukölln", note: "as a village, made of the Templars' farm Richardsdorp"}
   access: {value: open, source: judgement, note: "streets, open at any time"}
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Neukölln_(quarter)
@@ -19,9 +23,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Neukölln_(quarter)"
   - "https://de.wikipedia.org/wiki/Berlin-Neukölln"
 unmodelled:
-  - fact: "Neukölln grew from the Templars' farm Richardsdorp, made a village in 1360; it became a town in 1899, took the name Neukölln on 27 January 1912 and joined Berlin on 1 October 1920"
-    class: founding
-    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+  - fact: "Neukölln was a farm of the Templars, Richardsdorp, before it was a village; it became a town in 1899 and joined Berlin on 1 October 1920"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   A dense old workers' quarter south-east of Kreuzberg, with many families from Turkey and the Arab lands, and since the 2000s with bars, galleries and
   cafés, above all in the Reuterkiez by the canal, called Kreuzkölln. The old village of Rixdorf round Richardplatz, where Bohemian Protestants were settled,

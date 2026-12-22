@@ -14,16 +14,13 @@ statements:
   picture: "Babington's tea rooms.jpg"
   address: Piazza di Spagna 23, Rome
   website: https://babingtons.com/
-  stood: {from: "17XX", source: "https://en.wikipedia.org/wiki/Babington%27s_tea_room", note: "the 18th-century building whose ground floor it opened in, in 1893"}
+  founded: {from: "1893", source: "https://en.wikipedia.org/wiki/Babington%27s_tea_room", note: "by Isabel Cargill and Anna Maria Babington, in Via dei Due Macelli; it moved here later"}
+  stood: {from: "17XX", source: "https://en.wikipedia.org/wiki/Babington%27s_tea_room", note: "the 18th-century building whose ground floor it is in"}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:
   - https://en.wikipedia.org/wiki/Babington%27s_tea_room
   - https://it.wikipedia.org/wiki/Sala_da_t%C3%A8_Babington%27s
-unmodelled:
-  - fact: "Babington's was founded in 1893 by Isabel Cargill and Anna Maria Babington in Via dei Due Macelli and moved later to Piazza di Spagna 23"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The English tea room at the foot of the Spanish Steps, Piazza di Spagna 23, on the ground floor of an
   18th-century building, in the former stables of the palazzo designed by Francesco De Sanctis, the architect of

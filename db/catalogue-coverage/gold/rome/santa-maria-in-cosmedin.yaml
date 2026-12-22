@@ -29,10 +29,6 @@ kinds:
   places-of-worship: {type: church}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin
-unmodelled:
-  - fact: "Nicholas I's additions to Santa Maria in Cosmedin are dated only by his papacy, 858-867"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A 6th-century diaconia, rebuilt around 780 by Hadrian I and renovated in the early 12th century, begun under
   Gelasius II and finished under Callixtus II, who reconsecrated it in May 1123; the campanile is 12th-century. The Baroque façade of 1718

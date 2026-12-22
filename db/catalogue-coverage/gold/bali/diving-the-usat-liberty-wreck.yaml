@@ -19,7 +19,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Amed
 unmodelled:
   - fact: "The dive is at the wreck of the USAT Liberty off the beach of Tulamben, which has a name and an item, Q2468064"
-    class: belongs-elsewhere
+    class: one-of-many-places
     missing: "the wreck as a place for held_at to name; the survey has the dive and not the ship"
 notes: |
   An American cargo ship lies on a slope of sand some 30 to 40 metres from the beach, from about 4 metres down

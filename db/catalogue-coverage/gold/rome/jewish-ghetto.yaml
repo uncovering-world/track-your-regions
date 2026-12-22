@@ -20,7 +20,7 @@ sources:
   - https://it.wikipedia.org/wiki/Ghetto_di_Roma
 unmodelled:
   - fact: "The walls of the Roman Ghetto were torn down in 1888 and the ghetto almost wholly demolished"
-    class: part-state
+    class: history
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The walled quarter of the rione Sant'Angelo by the Tiber and the Theatre of Marcellus where Paul IV's bull Cum

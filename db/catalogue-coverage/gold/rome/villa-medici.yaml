@@ -29,10 +29,6 @@ sources:
   - https://en.wikipedia.org/wiki/Villa_Medici
   - https://it.wikipedia.org/wiki/Villa_Medici
   - https://villamedici.it/visites/
-unmodelled:
-  - fact: "The works at Villa Medici are dated only from the purchases of 1564 and 1576, bounds on their start"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Mannerist villa of Cardinal Ferdinando de' Medici on the Pincian Hill beside Trinità dei Monti, with a 7 ha
   Italian garden contiguous with the Borghese gardens; property of the French state and the seat of the French

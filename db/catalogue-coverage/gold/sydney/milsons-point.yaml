@@ -20,8 +20,8 @@ sources:
   - "https://www.northsydney.nsw.gov.au/"
 unmodelled:
   - fact: "James Milson, after whom Milsons Point is named, was granted 50 acres there in 1824"
-    class: founding
-    missing: "when a suburb was first granted and named: a quarter states no stood"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   The small harbour suburb at the northern end of the Harbour Bridge, on its western side, with a railway station, a
   ferry wharf, Luna Park, opened on 4 October 1935, the North Sydney Olympic Pool beside it (shut for renovation by

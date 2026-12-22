@@ -18,7 +18,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "the place a street food is best eaten at, apart from the country it belongs to; placing it in Cusco would claim it as Cusco's own"
   - fact: "The giant white maize of the Sacred Valley has had a denomination of origin since 2005, for eleven districts of Calca and Urubamba"
-    class: designation
+    class: product-label
     missing: "a denomination of origin of a crop, its year and the districts it covers"
 notes: |
   A boiled cob of large tender grains with a piece of fresh cheese, sold from carts in Cusco and at Ollantaytambo's station on

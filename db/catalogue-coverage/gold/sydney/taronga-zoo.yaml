@@ -20,6 +20,7 @@ statements:
     - {from: "2000", until: "2008", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "the first precincts of a master plan: Backyard to Bush 2003, Wild Asia 2005, Great Southern Oceans 2008"}
     - {until: "1916", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "laid out without bars, after the zoo of Hamburg"}
   stood: {from: "1916-10-07", source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "opened to the public"}
+  founded: {from: "1884", source: "https://en.wikipedia.org/wiki/Taronga_Zoo"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/Taronga_Zoo", note: "a ticket; every day of the year, 9:30-16:30 from May to August and 9:30-17:00 from September to April"}
   visible: something
   website: "https://www.taronga.org.au/sydney-zoo"
@@ -39,9 +40,9 @@ unmodelled:
   - fact: "The Sky Safari cable car of Taronga Zoo, opened in 1987, was taken out of use on 31 January 2023, and a new one is planned to open late in 2027"
     class: part-state
     missing: "the closing of one part of a zoo while the rest stays open"
-  - fact: "The zoo of Sydney was opened in 1884 at Billy Goat Swamp in Moore Park, before its animals were moved to Taronga in 1916"
-    class: founding
-    missing: "a zoo's founding at another site before it came to this one"
+  - fact: "The zoo was at Billy Goat Swamp in Moore Park until its animals were moved to Taronga in 1916"
+    class: history
+    missing: "an institution's earlier site"
 notes: |
   The city's zoo on a slope above the harbour, 28 hectares, twelve minutes by ferry from the centre. Taronga is given
   as an Aboriginal word for a beautiful view. It keeps more than 5,000 animals by the article, Australian ones and

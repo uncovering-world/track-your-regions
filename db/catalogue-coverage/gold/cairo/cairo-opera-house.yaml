@@ -31,8 +31,8 @@ sources:
   - "https://www.cairoopera.org/"
 unmodelled:
   - fact: "Cairo's first opera house, the Khedivial Opera House in Azbakeya, opened on 1 November 1869 and burned down on 28 October 1971, and the present house replaced it at another site"
-    class: founding
-    missing: "an institution's founding and its earlier house at another address, apart from the construction of what stands"
+    class: history
+    missing: "an earlier house at another address, before the present institution"
 notes: |
   Egypt's main theatre for opera, ballet and classical music, in gardens at the south end of Gezira by Qasr el-Nil
   Bridge. The main hall seats 1,200, the small one 500, and an open-air stage 600. The infobox of the English article

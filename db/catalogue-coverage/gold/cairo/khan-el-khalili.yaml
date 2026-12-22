@@ -16,7 +16,7 @@ statements:
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "a market quarter of open lanes"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Khan_el-Khalili"
-  stood: {from: "1389~", source: "https://en.wikipedia.org/wiki/Khan_el-Khalili", note: "the first khan; al-Ghuri demolished it in 1511 and rebuilt at once, so the market has no gap"}
+  stood: {from: "1382~", source: "https://ar.wikipedia.org/wiki/خان_الخليلي", note: "the first khan, by the Arabic article's year; the English one has it in Barquq's first reign, 1382-1389. Al-Ghuri demolished it in 1511 and rebuilt at once, so the market has no gap"}
   picture: "The Khan el-Khalili market in Cairo, Egypt (2743501345).jpg"
   outline: {osm: way/34204980}
 kinds:
@@ -27,11 +27,8 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
   - "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī"
 unmodelled:
-  - fact: "The first Khan el-Khalili was built in Barquq's first reign, 1382-1389, and no page gives its year of completion"
-    class: bounded-date
-    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
   - fact: "Khan el-Khalili was attacked on 7 April 2005 and on 22 February 2009"
-    class: field-scope
+    class: history
     missing: "an event at a place on one day that neither built nor closed it: a place holds its works, its uses and its closures"
 notes: |
   Cairo's great bazaar, a quarter of lanes between al-Muizz Street on the west, al-Muski and al-Azhar Street on the

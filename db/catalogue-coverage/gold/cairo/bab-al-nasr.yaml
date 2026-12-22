@@ -28,10 +28,10 @@ sources:
   - "https://www.openstreetmap.org/way/1253190280"
 unmodelled:
   - fact: "The first Bab al-Nasr was built by Jawhar in 969 south of today's gate"
-    class: founding
-    missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
+    class: history
+    missing: "an earlier gate of the same name on other ground: stood and construction speak of the one that is here"
   - fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab al-Nasr with Cairo's two other surviving gates"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   The square-towered northern gate, at the top of al-Gamaliya Street, built by the vizier Badr al-Jamali with Bab

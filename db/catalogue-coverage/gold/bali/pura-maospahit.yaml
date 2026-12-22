@@ -9,7 +9,7 @@ statements:
   location: {lat: -8.653794, lon: 115.210089}
   placed_in: Indonesia > Bali > Denpasar
   within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
-  stood: {from: "1278?", source: "https://en.wikipedia.org/wiki/Pura_Maospahit", note: "by a chronicle; Wikivoyage thinks it of the 14th century"}
+  stood: {from: "1278?", source: "https://en.wikipedia.org/wiki/Pura_Maospahit", note: "by the chronicle Babad Wongayah Dalem, which gives the shrine Candi Raras Maospahit to the builder Kebo Iwa; Wikivoyage thinks it of the 14th century"}
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Denpasar", note: "Wikivoyage has it nearly always empty; no sure hours"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Maospahit"
@@ -24,9 +24,9 @@ sources:
   - "https://en.wikivoyage.org/wiki/Denpasar"
   - "https://www.openstreetmap.org/relation/7789828"
 unmodelled:
-  - fact: "The chronicle Babad Wongayah Dalem gives the shrine Candi Raras Maospahit of Pura Maospahit to the builder Kebo Iwa in 1278 and its twin, Candi Raras Majapahit, to I Pasek in 1553"
+  - fact: "The chronicle Babad Wongayah Dalem gives the shrine Candi Raras Majapahit of Pura Maospahit to I Pasek in 1553"
     class: uncertain
-    missing: "a maker or founder known by tradition alone: maker states one as known"
+    missing: "when a part of a place was built and by whom, by a chronicle alone"
 notes: |
   A temple of bare red brick like those of Majapahit in Java, and the only one in Bali laid out as Panca Mandala, with
   the holiest of its five courts in the middle and not towards the mountain. In that court stand two

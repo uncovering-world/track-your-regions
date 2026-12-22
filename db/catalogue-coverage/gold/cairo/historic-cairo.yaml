@@ -9,6 +9,7 @@ statements:
   location: {lat: 30.046, lon: 31.2627}
   placed_in: Egypt > Cairo Governorate
   part_of: {value: historic-cairo-world-heritage, role: component, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo", note: "the second of the five grounds of the property 89, 89-002"}
+  founded: {from: "0969", source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "by Jawhar al-Siqilli, as the palace city of the Fatimid caliph al-Mu'izz"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Islamic_Cairo"
@@ -23,9 +24,6 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
   - "https://www.thenationalnews.com/news/mena/2026/05/01/the-derelict-buildings-becoming-a-blot-on-the-landscape-of-cairos-majestic-medieval-quarter/"
 unmodelled:
-  - fact: "Cairo was founded in 969 by Jawhar al-Siqilli as the palace city of the Fatimid caliph al-Mu'izz"
-    class: founding
-    missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
   - fact: "In May 2026 derelict and half-fallen houses stood among the restored monuments of Historic Cairo, with families still living in some of them"
     class: part-state
     missing: "the state of a part of a place: closure and access speak of the whole"

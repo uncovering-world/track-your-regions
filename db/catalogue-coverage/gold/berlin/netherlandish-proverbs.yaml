@@ -19,7 +19,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)"
 unmodelled:
   - fact: "Netherlandish Proverbs was painted in 1559"
-    class: field-scope
+    class: work-date
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   An oil on oak of 117 by 163 cm, in which a village acts out over a hundred sayings at once. Bruegel's son painted at least 16 copies of it, which are

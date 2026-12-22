@@ -16,6 +16,7 @@ statements:
   access: {value: open, source: "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546", note: "09:00-16:00 in the summer of 2026, closed on Friday, Monday and public holidays"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Mukhtar_Museum"
+  founded: {from: "1952", source: "https://ar.wikipedia.org/wiki/متحف_محمود_مختار", note: "as a museum of 59 statues in an annexe of the Museum of Modern Art"}
   stood: {from: "1962-07-24", source: "https://en.wikipedia.org/wiki/Mukhtar_Museum", note: "the opening"}
   picture: "Mahmoud Mukhtar Museum 018.jpg"
   outline: {osm: way/775152514}
@@ -27,10 +28,6 @@ sources:
   - "https://fr.wikipedia.org/wiki/Musée_Mokhtar"
   - "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546"
   - "https://en.wikipedia.org/wiki/Zamalek"
-unmodelled:
-  - fact: "A Mokhtar museum of 59 statues opened in 1952 in an annexe of the Museum of Modern Art, ten years before the present one"
-    class: founding
-    missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
 notes: |
   The works of Mahmoud Mokhtar (1891-1934), called the father of modern Egyptian sculpture: 85 pieces in bronze,
   stone, basalt, marble, granite and plaster, with a room for Saad Zaghloul. The sculptor's tomb is in the basement.

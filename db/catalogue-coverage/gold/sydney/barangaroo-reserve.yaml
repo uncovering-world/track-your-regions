@@ -28,7 +28,7 @@ sources:
   - "https://www.pwpla.com/projects/barangaroo-reserve"
 unmodelled:
   - fact: "The headland where Barangaroo Reserve lies was cut away after 1836 for wharves and later became a container terminal, before it was built up again as a park"
-    class: founding
+    class: history
     missing: "what the ground was before the park, a use older than the place's own start"
 notes: |
   A park of 6 hectares at the northern end of Barangaroo that looks like an old sandstone headland and is entirely made:

@@ -16,6 +16,7 @@ statements:
     - {value: Hans Scharoun, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Musical_Instrument_Museum", note: "his design, carried out after his death in 1972"}
   use: {value: museum of musical instruments, from: "1984-12-14", source: "https://de.wikipedia.org/wiki/Musikinstrumenten-Museum_Berlin"}
   stood: {from: "1984-12-14", source: "https://de.wikipedia.org/wiki/Musikinstrumenten-Museum_Berlin"}
+  founded: {from: "1888", source: "https://de.wikipedia.org/wiki/Musikinstrumenten-Museum_Berlin", note: "at the Royal Academy of Music"}
   access: {value: open, source: "https://www.simpk.de/museum/besuch-des-musikinstrumenten-museums/oeffnungszeiten-anfahrt.html", note: "closed on Monday"}
   visible: something
   website: https://www.simpk.de/museum.html
@@ -28,10 +29,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Berlin_Musical_Instrument_Museum"
   - "https://de.wikipedia.org/wiki/Musikinstrumenten-Museum_Berlin"
   - "https://www.simpk.de/museum/besuch-des-musikinstrumenten-museums/oeffnungszeiten-anfahrt.html"
-unmodelled:
-  - fact: "Berlin's museum of musical instruments was founded in 1888 at the Royal Academy of Music, and has been in its present building since 1984"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   A house beside the Philharmonie with some 800 instruments on show out of 3,500: flutes from the collection of
   Frederick the Great, a glass harmonica, Benjamin Franklin's invention, harpsichords of the Ruckers family, and a

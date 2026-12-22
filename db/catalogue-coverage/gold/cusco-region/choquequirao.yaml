@@ -12,7 +12,7 @@ statements:
     - {value: Peru > Cusco Region > Anta, source: https://es.wikipedia.org/wiki/Choquequirao, note: "the district of Mollepata"}
   construction: {from: "1438", until: "1493", source: https://en.wikipedia.org/wiki/Choquequirao, note: "bounds, not dates: two stages, which would be Pachacútec's (1438-1471) and his son Túpac Yupanqui's (1471-1493); the infobox's 1536 is the year Manco Inca took refuge in the region"}
   ruined: {from: "1590~", source: https://en.wikipedia.org/wiki/Choquequirao, note: "abandoned about 1590 by the infobox, in the late 16th century by the text, and grown over by forest"}
-  stood: {from: "1493", source: https://en.wikipedia.org/wiki/Choquequirao}
+  stood: {from: "14XX", source: https://en.wikipedia.org/wiki/Choquequirao, note: "in the reigns of Pachacútec and Túpac Yupanqui, 1438-1493; no page gives a year"}
   closure: {from: "2026-02-01", until: "2026-04", source: https://elperuano.pe/noticia/287295-choquequirao-ingreso-al-parque-arqueologico-se-suspendera-desde-el-1-de-febrero-por-lluvias, note: "every way in shut for the rains; Andina reported on 20 April that it would open again that week"}
   access: {value: open, source: https://www.culturacusco.gob.pe/parques/choquequirao/, note: "on foot only, two days each way from Cachora in Apurímac or some three days, 42 km, from Huancacalle; with a ticket sold on the way in; the Ministry gives the hours as 07:00 to 16:00"}
   visible: something
@@ -30,10 +30,6 @@ sources:
   - https://www.culturacusco.gob.pe/parques/choquequirao/
   - https://elperuano.pe/noticia/287295-choquequirao-ingreso-al-parque-arqueologico-se-suspendera-desde-el-1-de-febrero-por-lluvias
   - https://andina.pe/INGLES/noticia-peru-tourists-will-be-able-to-visit-choquequirao-again-starting-this-week-1071975.aspx
-unmodelled:
-  - fact: "Choquequirao's two stages of building are dated only to the reigns of Pachacútec and Túpac Yupanqui, between 1438 and 1493"
-    class: bounded-date
-    missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the second one's end, which the statement gives as the years of building"
 notes: |
   An Inca city on a levelled spur at about 3,050 m, some 1,600 m above the Apurímac, much like Machu Picchu and only a
   third dug out.

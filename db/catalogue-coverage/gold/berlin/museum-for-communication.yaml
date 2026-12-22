@@ -25,6 +25,7 @@ statements:
     - {value: museum, from: "1960-04", until: "199X", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the Post Museum of the GDR, in a part of the ruin"}
     - {value: museum, from: "1897", until: "1939~", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "the Imperial Post Museum; closed in both world wars"}
   stood: {from: "1897", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin"}
+  founded: {from: "1872", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "as the Imperial Post Museum"}
   ruined: {from: "1945-04", until: "1990", source: "https://de.wikipedia.org/wiki/Museum_für_Kommunikation_Berlin", note: "after air raids from 1943 and the fighting for the city only the outer walls were left; a part was in use again from 1960"}
   access: {value: open, source: "https://www.mfk-berlin.de/besuch/", note: "Tuesday to Friday 9:00-17:00, weekends and holidays 10:00-18:00, closed on Monday; with a ticket"}
   visible: something
@@ -41,9 +42,9 @@ sources:
   - "https://www.mfk-berlin.de/besuch/"
   - "https://www.visitberlin.de/en/museum-fur-kommunikation-berlin-museum-communication"
 unmodelled:
-  - fact: "The Imperial Post Museum was founded in 1872 and was in the General Post Office next door before its own wing was built"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The Imperial Post Museum was in the General Post Office next door before its own wing was built"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The building of the Museum for Communication has been a protected monument since 1977"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"

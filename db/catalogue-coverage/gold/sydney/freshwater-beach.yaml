@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.78173, lon: 151.2909}, source: "https://beachsafe.org.au/beach/nsw/warringah/queenscliff/freshwater", note: "on the sand"}
   address: "Ocean View Road, Freshwater NSW 2096"
   placed_in: Australia > New South Wales > Sydney
+  construction: {until: "1925", source: "https://oceanpoolsnsw.net.au/freshwater-rock-pool-freshwater-nsw-2096/", note: "the rock pool"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/freshwater-beach", note: "page of 2026; patrolled from September to May, by sydney.com's list of the best beaches"}
   visible: something
   picture: "Freshwater Beach (4571142312).jpg"
@@ -25,9 +26,6 @@ unmodelled:
   - fact: "Freshwater Beach is in the Manly-Freshwater World Surfing Reserve, declared on 10 March 2012 over the shore from Freshwater Beach to Shelly Beach"
     class: designation
     missing: "a surfers' body's reserve over a stretch of coast and its date"
-  - fact: "The rock pool of Freshwater Beach was built in 1925"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A beach between two headlands north of Manly, where the Hawaiian swimmer Duke Kahanamoku showed Australians how to ride a
   surfboard. The article has the day as 24 December 1914 and sydney.com as 10 January 1915. A life-size statue of him stands on

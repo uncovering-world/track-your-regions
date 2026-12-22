@@ -42,7 +42,7 @@ unmodelled:
     class: designation
     missing: "a state's listing of an observatory and its year"
   - fact: "A windmill of the 1790s and Fort Phillip, begun in 1804 and never finished, stood on the hill of the Sydney Observatory before it"
-    class: founding
+    class: history
     missing: "what stood on a building's ground before it: stood and construction speak of the observatory"
 notes: |
   The sandstone observatory on the hill above The Rocks, whose time ball dropped at one o'clock for the ships. Visitors look through a refractor of 1874, the

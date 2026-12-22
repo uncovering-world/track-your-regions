@@ -29,7 +29,7 @@ sources:
 unmodelled:
   - fact: "Worship on Mount Lempuyang is believed to be older than most of Bali's temples, and an inscription tells of a king sent to build a temple there"
     class: uncertain
-    missing: "a founding known from belief and legend; stood can only say that the temple stands"
+    missing: "a founding or a name that legend tells of, with no date"
   - fact: "Pura Lempuyang is closed to tourists for some days at every anniversary of the temple, once in 210 days"
     class: moving-season
     missing: "a closing that returns by the 210-day calendar; season holds days of the solar year and closure single spells"

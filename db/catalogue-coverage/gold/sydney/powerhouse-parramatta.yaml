@@ -33,7 +33,7 @@ sources:
   - "https://www.openstreetmap.org/way/907626857"
 unmodelled:
   - fact: "Willow Grove, a villa of the 1890s, stood on the ground of Powerhouse Parramatta and was pulled down for it"
-    class: founding
+    class: history
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   The Powerhouse's new house on the Parramatta River, the largest museum in New South Wales, open since 7 November 2026: too new for the

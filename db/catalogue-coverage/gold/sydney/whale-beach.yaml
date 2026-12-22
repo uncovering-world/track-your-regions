@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.61068, lon: 151.3316}, source: "https://beachsafe.org.au/beach/nsw/pittwater/whale-beach/whale-2", note: "on the sand"}
   address: "The Strand, Whale Beach NSW 2107"
   placed_in: Australia > New South Wales > Sydney
+  construction: {from: "193X", until: "193X", source: "https://oceanpoolsnsw.net.au/whale-beach-rock-pool-whale-beach-nsw-2107/", note: "the rock pool, by unemployed labour"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/palm-beach/destination-information/whale-beach", note: "page of 2026"}
   visible: something
   picture: "Whale Beach - panoramio (3).jpg"
@@ -20,10 +21,6 @@ sources:
   - "https://oceanpoolsnsw.net.au/whale-beach-rock-pool-whale-beach-nsw-2107/"
   - "https://beachsafe.org.au/beach/nsw/pittwater/whale-beach/whale-2"
   - "https://www.wikidata.org/wiki/Q21957508"
-unmodelled:
-  - fact: "The rock pool of Whale Beach was built by unemployed labour in the 1930s"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A beach of 600 metres facing east between two headlands 40 metres high, Little Head and Careel Head. Off the rocks at its northern
   end breaks the wave called the Wedge, for experienced surfers. The rock pool of 25 metres at the southern end was built

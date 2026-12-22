@@ -9,9 +9,17 @@ statements:
   location: {lat: 52.54049, lon: 13.41218}
   placed_in: Germany > Berlin
   within: {value: prenzlauer-berg, source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß"}
-  stood: {from: "2011-04-28", source: "https://www.konnopke-imbiss.de/en/", note: "today's kiosk; the stand is on this spot since 1960"}
-  construction: {from: "2010", until: "2011-04-28", source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß", note: "in the style of the 1960s"}
-  use: {value: sausage stand, from: "2011-04-28", source: "https://www.konnopke-imbiss.de/en/"}
+  stood:
+    - {from: "2011-04-28", source: "https://www.konnopke-imbiss.de/en/", note: "today's kiosk"}
+    - {from: "1960", until: "2010", reason: demolished, source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß", note: "the first kiosk on the spot and the metal one that followed it in 1983"}
+  founded: {from: "1930-10-04", source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß", note: "by Max and Charlotte Konnopke, with folding tables on Schönhauser Allee"}
+  construction:
+    - {from: "2010", until: "2011-04-28", source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß", note: "in the style of the 1960s"}
+    - {from: "1983", until: "1983", source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß", note: "a second kiosk, of metal"}
+    - {from: "1960", until: "1960", source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß", note: "the first kiosk on this spot"}
+  use:
+    - {value: sausage stand, from: "2011-04-28", source: "https://www.konnopke-imbiss.de/en/"}
+    - {value: sausage stand, from: "1960", until: "2010", source: "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß"}
   season_rule: {value: "Tue-Fri 11:00-18:00, Sat 12:00-18:00; other hours around the holidays", source: "https://www.konnopke-imbiss.de/en/"}
   access: {value: open, source: "https://www.konnopke-imbiss.de/en/", note: "read in December 2026"}
   visible: something
@@ -25,9 +33,9 @@ sources:
   - "https://www.konnopke-imbiss.de/en/"
   - "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß"
 unmodelled:
-  - fact: "Max and Charlotte Konnopke began to sell sausages from folding tables on Schönhauser Allee on 4 October 1930 and had a fixed place from 1947; the family's first kiosk on the present spot is of 1960, and a second, of metal, followed in 1983 and was pulled down in 2010"
-    class: founding
-    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+  - fact: "The Konnopkes sold sausages from folding tables on Schönhauser Allee from 1930, and had a fixed place from 1947"
+    class: history
+    missing: "a business's earlier stands, before the one on the present spot"
 notes: |
   The sausage stand under the elevated railway at Eberswalder Straße, where the currywurst came to East Berlin in 1960: a son of the house had met it while he worked at a butcher's in the West. It was a stand for the end
   of the night, with light in its windows from half past four in the morning; today it opens at eleven and is shut on Sundays and Mondays.

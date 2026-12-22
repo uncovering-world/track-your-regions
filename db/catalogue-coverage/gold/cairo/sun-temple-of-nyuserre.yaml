@@ -10,7 +10,7 @@ statements:
   placed_in: {value: Egypt > Giza Governorate, source: "https://en.wikipedia.org/wiki/Abusir", note: "Abu Gorab is on the desert edge about 1 km north of Abusir; the infobox of the English article on Abu Gorab says Cairo Governorate, which lies across the Nile"}
   part_of: {value: abusir, role: feature, source: "https://en.wikipedia.org/wiki/Abu_Gorab", note: "closely linked with the Abusir necropolis, as the page puts it; counted with it by judgement, as no page names a gate of its own"}
   construction: {from: "-2455~", until: "-2420~", source: "https://de.wikipedia.org/wiki/Sonnenheiligtum_des_Niuserre", note: "the bounds of Nyuserre's reign, about 2455 to 2420 BC; probably built late in it by the English article"}
-  stood: {from: "-2420~", source: "https://de.wikipedia.org/wiki/Sonnenheiligtum_des_Niuserre"}
+  stood: {from: "-2430~", source: "https://de.wikipedia.org/wiki/Sonnenheiligtum_des_Niuserre", note: "late in Nyuserre's reign, about 2455 to 2420 BC, as the English article holds probable"}
   ruined: {source: "https://en.wikipedia.org/wiki/Abu_Gorab", note: "the ruins of its great stone obelisk stand at the west end of the court; at a date no page gives"}
   access: {value: none, source: "https://en.wikivoyage.org/wiki/Abusir", note: "judged with Abusir, closed to visitors as of November 2024; no page read speaks of a visit to the temple"}
   visible: something
@@ -27,10 +27,6 @@ sources:
   - "https://en.wikivoyage.org/wiki/Abusir"
   - "https://ar.wikipedia.org/wiki/معبد_ني_وسر_رع"
   - "https://fr.wikipedia.org/wiki/Temple_solaire_d'Abou_Ghorab"
-unmodelled:
-  - fact: "The Sun Temple of Nyuserre was built in his reign, about 2455 to 2420 BC, probably late in it"
-    class: bounded-date
-    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   One of the best preserved temples of the sun of ancient Egypt, at Abu Gorab, about 1 km north of the Abusir
   pyramids, built by King Nyuserre for the sun god Ra. A walled court of 100 by 76 m on a raised hill holds the stump

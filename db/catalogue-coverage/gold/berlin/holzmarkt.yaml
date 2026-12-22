@@ -29,7 +29,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Holzmarkt_25"
 unmodelled:
   - fact: "The club Bar 25 was on the ground of the Holzmarkt from 2003 to September 2010"
-    class: founding
+    class: history
     missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
 notes: |
   A village of wood and coloured lights on the Spree, built by a cooperative on ground that lay waste along the Wall:

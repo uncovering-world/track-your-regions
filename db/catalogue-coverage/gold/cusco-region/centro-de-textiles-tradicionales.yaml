@@ -16,6 +16,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco"
   picture: {rule: "A photograph of the centre on Avenida El Sol: its weavers at work, its museum or its shop", note: "no picture of it was found on Commons in December 2026"}
   address: "Avenida El Sol 603, Cusco"
+  founded: {from: "1996", source: "https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco", note: "before it bought and rebuilt this house"}
   stood: true
   outline: {osm: way/530179415}
 kinds:
@@ -24,10 +25,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco"
   - https://en.wikivoyage.org/wiki/Cuzco
   - https://www.textilescusco.org/
-unmodelled:
-  - fact: "The Centro de Textiles Tradicionales del Cusco was founded in 1996, before it bought and rebuilt its house on Avenida El Sol"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The weavers' own centre, which works with ten communities of the region: a small museum of how the cloth is made,
   "Weaving Lives", weavers at the loom, and a shop that pays them.

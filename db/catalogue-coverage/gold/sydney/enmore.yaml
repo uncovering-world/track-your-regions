@@ -21,8 +21,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown"
 unmodelled:
   - fact: "Enmore was named after Enmore House, built there in 1835"
-    class: founding
-    missing: "where a suburb began and when: a quarter states no stood"
+    class: history
+    missing: "where a name comes from: the place has no former name in it"
 notes: |
   A small inner-west suburb beside Newtown, five kilometres south-west of the centre, gathered on Enmore Road, which
   branches off King Street at Newtown Bridge: restaurants, bars, vintage shops and the Enmore Theatre of 1908, in

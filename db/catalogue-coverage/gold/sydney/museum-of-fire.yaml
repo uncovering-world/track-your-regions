@@ -16,6 +16,7 @@ statements:
     - {value: museum of firefighting, from: "1986-11-16", source: "https://www.museumoffire.net/about-the-museum"}
     - {value: power station, until: "", source: "https://www.museumoffire.net/about-the-museum", note: "vacant by 1985"}
   stood: true
+  founded: {from: "1979", source: "https://www.museumoffire.net/about-the-museum", note: "the museum, as the Fire Services Museum; the association that made it was founded in March 1969"}
   access: {value: open, source: "https://www.museumoffire.net/plan-your-visit", note: "a ticket; daily 9:30-16:30, closed on Good Friday, Christmas Day, Boxing Day and 24 June in 2026, from 13:00 on Anzac Day (page of 2026)"}
   visible: something
   website: https://www.museumoffire.net/
@@ -31,9 +32,9 @@ sources:
   - "https://www.wikidata.org/wiki/Q58204626"
   - "https://www.openstreetmap.org/relation/5487638"
 unmodelled:
-  - fact: "The Museum of Fire goes back to an association founded in March 1969 and to a museum completed in 1979 at Alexandria, which moved twice before it came to Penrith"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+  - fact: "The Museum of Fire was first at Alexandria, and moved twice before it came to Penrith"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "Fire engines of the Museum of Fire were put on the New South Wales State Heritage Register one by one, some of them on 25 February 2013"
     class: designation
     missing: "a state's listing of things that a museum keeps, and its years"

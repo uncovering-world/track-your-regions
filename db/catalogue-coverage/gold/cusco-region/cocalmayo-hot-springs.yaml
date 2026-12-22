@@ -27,8 +27,8 @@ sources:
   - https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/
 unmodelled:
   - fact: "Floods and slides struck the Cocalmayo baths in 1998, 2010 and on 23 February 2020, and that of 1998 almost completely destroyed them"
-    class: bounded-date
-    missing: "a destruction whose rebuilding no page dates: stood needs the day the baths stood again, and without it a split would leave them gone"
+    class: history
+    missing: "a destruction whose rebuilding no page dates: stood needs the day the baths stood again"
 notes: |
   Clear warm pools on the bank of the Vilcanota, some 4 km from Santa Teresa, run by the town: four pools at about
   37 °C by the Ministry's record, 32 to 44 °C by the text of the Spanish article and 38 to 44 °C by its infobox.

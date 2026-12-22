@@ -16,6 +16,7 @@ statements:
     - {value: art museum, from: "1950", until: "1998", source: "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)", note: "the Gemäldegalerie's paintings, from 1970 in the new wings as well"}
     - {value: museum store, from: "1921", until: "", source: "https://de.wikipedia.org/wiki/Ethnologisches_Museum_(Berlin)", note: "of the ethnological collection"}
   stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Ethnological_Museum_of_Berlin"}
+  founded: {from: "1999", source: "https://de.wikipedia.org/wiki/Museum_Europäischer_Kulturen", note: "formed from two older museums"}
   access: {value: open, source: "https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/plan-your-visit/", note: "closed on Monday and Tuesday"}
   visible: something
   website: https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/home/
@@ -32,9 +33,9 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/plan-your-visit/"
   - "https://de.wikipedia.org/wiki/Ethnologisches_Museum_(Berlin)"
 unmodelled:
-  - fact: "The Museum of European Cultures was formed in 1999 from two older museums, the first of them founded in 1889, and has been in its present building since 2005"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+  - fact: "The older of the two museums that became the Museum of European Cultures was founded in 1889"
+    class: history
+    missing: "an older institution that went into the present one"
 notes: |
   How people in Europe lived from the 18th century to now: a Venetian gondola, bridal crowns, coffee cups, and a mechanical Christmas mountain. It is the
   last of the State Museums still open in Dahlem, where the Ethnological Museum and the Gemäldegalerie used to be.

@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -33.88081, lon: 151.08308}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1867", source: "https://en.wikipedia.org/wiki/Strathfield", note: "the subdivision from which the village of Redmire grew"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Strathfield"
@@ -20,9 +21,9 @@ sources:
   - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
   - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
 unmodelled:
-  - fact: "Land at Strathfield was granted from 1793, subdivided from 1867, and the council that gave the suburb its name was proclaimed on 2 June 1885"
-    class: founding
-    missing: "when a suburb was laid out and named: a quarter states no stood"
+  - fact: "Land at Strathfield was granted from 1793, and the council that gave the suburb its name was proclaimed on 2 June 1885"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   An inner-west suburb 13.8 km west of the centre, at a major suburban, intercity and interstate station, whose centre
   is full of Korean restaurants and shops, so that it is often called Little Korea; some of the large houses built

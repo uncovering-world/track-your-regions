@@ -20,7 +20,7 @@ sources:
   - https://en.wikipedia.org/wiki/Trichocereus_macrogonus_var._pachanoi
 unmodelled:
   - fact: "Ayahuasca is a brew of the peoples of the Amazon, and its ceremonies are now offered to tourists in Pisac and Cusco"
-    class: belongs-elsewhere
+    class: origin
     missing: "the custom's own country, which is the forest and not the Andes: placing it where it is sold to visitors would claim it as Cusco's"
   - fact: "Ceremonies with ayahuasca or San Pedro are offered by many people and retreats in and round Pisac"
     class: one-of-many-places

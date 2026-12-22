@@ -9,6 +9,7 @@ statements:
   location: {lat: 30.03806, lon: 31.21111}
   placed_in: Egypt > Giza Governorate
   maker: {value: Mahmoud Riad, role: designer, source: "https://en.wikipedia.org/wiki/Mohandiseen", note: "the plan of 1948 for Madinat al-Awqaf, today's Mohandiseen"}
+  founded: {from: "1948", source: "https://en.wikipedia.org/wiki/Mohandiseen", note: "Mohandiseen, planned by the Ministry of Awqaf on farm estates as Madinat al-Awqaf; no page read dates Dokki"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Dokki"
@@ -19,10 +20,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Dokki"
   - "https://ar.wikipedia.org/wiki/الدقي_(حي)"
   - "https://en.wikipedia.org/wiki/Mohandiseen"
-unmodelled:
-  - fact: "Mohandiseen was planned in 1948 by the Ministry of Awqaf on farm estates as Madinat al-Awqaf"
-    class: founding
-    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   Two neighbouring quarters on the Nile's west bank in Giza, across from Downtown and Zamalek, one entry in the survey
   as one chapter in the guides. The identifier and the point are Dokki's; Mohandiseen has an item of its own,

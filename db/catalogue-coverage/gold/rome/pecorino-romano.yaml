@@ -17,7 +17,7 @@ sources:
   - https://en.wikipedia.org/wiki/Pecorino_romano
 unmodelled:
   - fact: "Pecorino romano has had a protected designation of origin (PDO) since 1996, under which it must be made in Sardinia, Lazio or the province of Grosseto"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Pecorino romano is the grating cheese of Roman pasta that a traveller in Rome expects, though its PDO is made in Lazio, Sardinia and the province of Grosseto"
     class: belongs-elsewhere

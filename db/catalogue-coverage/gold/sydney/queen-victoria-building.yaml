@@ -49,7 +49,7 @@ unmodelled:
     class: designation
     missing: "a state's listing of a building and its year"
   - fact: "A produce market and the Central Police Court stood on the ground of the Queen Victoria Building in Sydney until 1891"
-    class: founding
+    class: history
     missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
 notes: |
   A market hall in the Romanesque style on the scale of a cathedral, filling a whole block under a copper dome 60 metres high. Inside are over 140 shops on several floors, stained glass and tiled floors. In 1959 the mayor wanted to pull it down for a square over a car park.

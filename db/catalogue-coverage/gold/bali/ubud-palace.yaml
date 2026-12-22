@@ -14,7 +14,7 @@ statements:
     - {from: "1917", until: "", source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "restored after the earthquake of 1917, quickly by the article"}
   maker:
     - {value: I Gusti Nyoman Lempad, role: artist, source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "of many of the stone carvings"}
-  stood: {from: "1823", source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "by the end of the reign"}
+  stood: {from: "1812~", source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "about the middle of the reign of Tjokorda Putu Kandel, 1800-1823, under whom it took its present form"}
   use:
     - {value: residence of the royal family of Ubud, source: "https://travel.detik.com/domestic-destination/d-7203999/cek-harga-tiket-dan-jam-operasional-puri-ubud-dan-megah-itu", note: "their official seat since the late 19th century; the family still lives here"}
     - {value: dance stage, source: "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan", note: "legong and barong every evening, about Rp 100,000"}
@@ -33,9 +33,6 @@ sources:
   - "https://travel.detik.com/domestic-destination/d-7203999/cek-harga-tiket-dan-jam-operasional-puri-ubud-dan-megah-itu"
   - "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan"
 unmodelled:
-  - fact: "Ubud Palace took its present form in the reign of Tjokorda Putu Kandel, 1800 to 1823, and no page says in which years"
-    class: bounded-date
-    missing: "a building's date known only by the reign of its builder; a period holds a start and an end, not the bounds between which it was built"
   - fact: "Most of Ubud Palace is the family's and shut: a visitor sees a part of the front court"
     class: part-state
     missing: "courts shut to visitors: access and closure speak of the whole palace"

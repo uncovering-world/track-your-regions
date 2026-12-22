@@ -31,6 +31,7 @@ statements:
     - {value: army museum and hall of fame, from: "1880", until: "1944-09", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)"}
     - {value: arsenal, from: "1730", until: "1876", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "with a collection of arms open to the public from 1831"}
   stood: {from: "1706", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "burnt out in the Second World War and rebuilt in its walls"}
+  founded: {from: "1987-10-28", source: "https://de.wikipedia.org/wiki/Deutsches_Historisches_Museum", note: "in West Berlin, before it had this building"}
   closure: {from: "1998", until: "2003", source: "https://en.wikipedia.org/wiki/German_Historical_Museum", note: "for the restoration"}
   ruined: {from: "1945", until: "1948", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "the roof burnt out and the walls broken through by bombs and shells"}
   access: {value: open, source: "https://www.dhm.de/en/visit/opening-hours/", note: "the Pei building, with changing exhibitions, daily 10:00-18:00; the Zeughaus with the exhibition on German history is closed"}
@@ -54,9 +55,6 @@ unmodelled:
   - fact: "The Zeughaus and the museum's permanent exhibition have been closed since 28 June 2021, and are not expected to open before 2031, while the Pei building beside it stays open"
     class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
-  - fact: "The German Historical Museum was founded on 28 October 1987 in West Berlin, before it had this building"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
   - fact: "The Zeughaus is a protected monument on Berlin's list, number 09095948"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"

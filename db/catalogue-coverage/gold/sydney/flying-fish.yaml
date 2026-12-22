@@ -10,6 +10,7 @@ statements:
   within: {value: the-star, source: "https://dedesgroup.com.au/venues/flyingfish/"}
   use: {value: seafood restaurant, from: "2018~", until: "2026-04-11", source: "https://dedesgroup.com.au/venues/flyingfish/", note: "reckoned: eight years at The Star"}
   stood: true
+  founded: {from: "2004", source: "https://en.wikipedia.org/wiki/Peter_Kuruvita", note: "at another address in Pyrmont"}
   closure: {from: "2026-04-11", source: "https://dedesgroup.com.au/venues/flyingfish/", note: "for good at The Star; its owners speak of a next chapter without a place or a day"}
   access: {value: none, source: "https://dedesgroup.com.au/venues/flyingfish/"}
   visible: unknown
@@ -20,10 +21,6 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/pyrmont/food-and-drink/flying-fish-bar"
   - "https://dedesgroup.com.au/venues/flyingfish/"
   - "https://en.wikipedia.org/wiki/Peter_Kuruvita"
-unmodelled:
-  - fact: "Flying Fish, a seafood restaurant of Sydney, opened in 2004 and came to The Star in Pyrmont about 2018"
-    class: founding
-    missing: "a place's founding before it came to its last house"
 notes: |
   Gone: it served its last meal at The Star on 11 April 2026, after 22 years in two places. The chef Peter Kuruvita
   consulted for it, and opened another of the name in Fiji in 2008.

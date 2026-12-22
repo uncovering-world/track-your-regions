@@ -4,9 +4,11 @@ expectation: cronulla
 ids: {wikidata: Q2733536}
 statements:
   name: Cronulla
+  alias: {value: Gunnamatta, from: "1899", until: "1908-02-26", source: "https://en.wikipedia.org/wiki/Cronulla", note: "the name the government gave it"}
   shape: area
   location: {lat: -34.0511, lon: 151.1522}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1895", source: "https://en.wikipedia.org/wiki/Cronulla", note: "the subdivision"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Cronulla"
@@ -18,10 +20,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Cronulla"
   - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla"
   - "https://www.sydney.com/articles/day-trip-to-cronulla"
-unmodelled:
-  - fact: "The Cronulla area was subdivided in 1895, named Gunnamatta by the government in 1899 and renamed Cronulla on 26 February 1908"
-    class: founding
-    missing: "when a suburb was laid out and named: a quarter states no stood"
 notes: |
   The city's southernmost suburb on the ocean, on a peninsula with surf beaches and rock pools on one side and
   Gunnamatta Bay on the other, a partly pedestrian main street, and the end of a railway line. Ferries cross Port

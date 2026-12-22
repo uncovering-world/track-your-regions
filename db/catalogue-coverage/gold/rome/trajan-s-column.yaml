@@ -24,7 +24,7 @@ sources:
   - https://en.wikipedia.org/wiki/Trajan%27s_Column
 unmodelled:
   - fact: "The design of Trajan's Column is attributed to Apollodorus of Damascus"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   Dedicated on 12 May 113 in Trajan's Forum, and seen from the street around it. Its design is

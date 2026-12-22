@@ -22,8 +22,8 @@ sources:
   - "https://www.openstreetmap.org/relation/5560624"
 unmodelled:
   - fact: "James Ruse was granted land in Harris Park in 1791, and the surgeon John Harris, after whom it is named, had grants there in 1793 and 1805"
-    class: founding
-    missing: "when a suburb was first granted and named: a quarter states no stood"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   The small suburb next to Parramatta, 19 km west of the centre, whose Indian restaurants and sweet shops fill old
   cottages on Wigram Street and Marion Street. The article calls a precinct of it Little India, a name the prime

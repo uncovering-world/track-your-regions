@@ -42,10 +42,10 @@ sources:
   - "https://www.botanicgardens.org.au/royal-botanic-garden-sydney"
 unmodelled:
   - fact: "The ground of the Royal Botanic Garden Sydney was from 1788 the first European farm in Australia, cleared under Governor Phillip on the land of the Cadigal"
-    class: founding
+    class: history
     missing: "what the ground was before the garden, a use older than the place's own start"
   - fact: "The Garden Palace, built in 1879 for the Sydney International Exhibition on ground that is now part of the Royal Botanic Garden Sydney, burned down on 22 September 1882"
-    class: part-state
+    class: history
     missing: "a building that stood in a garden and was lost, while the garden went on"
   - fact: "The Royal Botanic Garden Sydney was put on the New South Wales State Heritage Register on 2 April 1999, together with the Domain"
     class: designation

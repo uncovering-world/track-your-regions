@@ -19,7 +19,7 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/"
 unmodelled:
   - fact: "The Ishtar Gate was built in Babylon under Nebuchadnezzar II, who reigned from 605 to 562 BC"
-    class: field-scope
+    class: work-date
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The smaller front gate of Babylon's northern city gate, blue with rows of bulls and dragons, put together in Berlin from

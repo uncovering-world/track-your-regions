@@ -28,7 +28,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Saqqara"
 unmodelled:
   - fact: "The part of Saqqara around the pyramids of Pepi I and Pepi II was closed to visitors in November 2024, while the rest of the site was open"
-    class: part-state
+    class: history
     missing: "a closure of a stretch of a site that has no file of its own: closure would say the whole site is shut"
 notes: |
   The great necropolis of Memphis on the desert edge, 40 km southwest of Cairo, with burials from the First Dynasty

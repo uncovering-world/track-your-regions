@@ -11,14 +11,18 @@ statements:
   construction:
     - {from: "1980", until: "1981", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "most of the eastern abutment taken down for a motorway and the bridge made one for walkers"}
     - {from: "1899-12-06", until: "1902-06-28", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "from the foundation stone to the opening; another passage has the stone laid on 6 September 1899"}
+    - {until: "1858-03-17", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "the first bridge, of wood, to its opening"}
   maker:
     - {value: Percy Allan, role: designer, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "engineer in chief of bridge design in the Public Works Department"}
     - {value: J. J. C. Bradfield, role: designer, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "as a young engineer, the sandstone abutment walls"}
   use:
     - {value: bridge for walkers and cyclists, from: "1988", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "with the monorail on it from 1988 to 2013; the article's introduction has walkers on it from 1981"}
     - {value: road bridge, from: "1902", until: "1981-08-07", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"}
+    - {value: toll bridge, from: "1858-03-17", until: "1902", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"}
   closure: {from: "1981-08-07", until: "1988", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "to all traffic, until it was opened again to walkers"}
-  stood: {from: "1902", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"}
+  stood:
+    - {from: "1902", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"}
+    - {from: "1858-03-17", until: "1902", reason: demolished, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "the first bridge, of wood, which went when the present one was built"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "free, on foot and by bicycle"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"
@@ -30,9 +34,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Pyrmont_Bridge"
   - "https://www.wikidata.org/wiki/Q7263617"
 unmodelled:
-  - fact: "The first Pyrmont Bridge, a wooden toll bridge opened on 17 March 1858, crossed the bay here until the present one took its place in 1902"
-    class: founding
-    missing: "a bridge's predecessor on its site: stood and construction speak of the bridge that is here"
   - fact: "Pyrmont Bridge was named a National Engineering Landmark in 1992 and was put on the New South Wales State Heritage Register on 28 June 2002"
     class: designation
     missing: "a state's listing and an engineers' body's own of a bridge, and their years"

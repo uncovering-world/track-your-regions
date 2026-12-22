@@ -48,7 +48,7 @@ unmodelled:
     class: designation
     missing: "a protected area over a place and since when"
   - fact: "Swimming in Lake Parramatta was not allowed from 1940 until January 2015, for its poor water, while the reserve stayed open"
-    class: part-state
+    class: history
     missing: "the closure of one part of a place while the rest stands open"
 notes: |
   A lake of 10.5 hectares behind an old arch dam, in 73 hectares of bush two kilometres from the centre of Parramatta, with a swimming area,

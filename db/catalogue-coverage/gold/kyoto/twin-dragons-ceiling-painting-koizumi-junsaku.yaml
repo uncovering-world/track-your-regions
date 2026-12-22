@@ -17,7 +17,7 @@ sources:
   - https://www.japan-guide.com/e/e3973.html
 unmodelled:
   - fact: "The Twin Dragons were painted over one year and ten months and finished in April 2002"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Two dragons, one open-mouthed and one closed (a-un), one grasping a jewel, in ink on paper over the whole ceiling

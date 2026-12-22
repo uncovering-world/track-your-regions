@@ -16,7 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kifune_Shrine
   picture: "貴船神社 Kibune Jinja (KYOTO-JAPAN) (4951368080).jpg"
   address: 180 Kurama Kibune-chō, Sakyō-ku, Kyoto
-  stood: {from: "1055", source: https://ja.wikipedia.org/wiki/貴船神社, note: "the hall was rebuilt and the kami moved to the present main shrine's ground in Tengi 3 (1055), after a flood washed the hall away in 1046; the shrine's founding at its old site, now the inner shrine, is not dated (創建年代は不詳; unmodelled)"}
+  stood: {from: "1055", source: https://ja.wikipedia.org/wiki/貴船神社, note: "the hall was rebuilt and the kami moved to the present main shrine's ground in Tengi 3 (1055), after a flood washed the hall away in 1046; the shrine's founding at its old site, now the inner shrine, is not dated (創建年代は不詳)"}
   outline: {osm: way/343853160}
 kinds:
   places-of-worship: {type: shrine}
@@ -25,11 +25,11 @@ sources:
   - https://ja.wikipedia.org/wiki/貴船神社
 unmodelled:
   - fact: "Kifune Shrine stood by 666, the year of the oldest record of a rebuilding of its hall; its founding is dated only by its tradition, to the reign of Emperor Hanzei"
-    class: bounded-date
-    missing: "a start known only by a bound: the place stood before a year, and when it began is not known"
+    class: uncertain
+    missing: "a founding that tradition alone dates, to a reign, and a record of a rebuilding before it"
   - fact: "Kifune Shrine stood at the site of its inner shrine (Okumiya) until a flood washed its hall away in 1046, and was rebuilt at the present main shrine in 1055"
-    class: founding
-    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+    class: history
+    missing: "a place's earlier site under the same name"
 notes: |
   A shrine of the water god Takaokami, at the head of the Kamo River, in the gorge of Kibune. A flood washed its
   hall away in the 7th month of Eishō 1 (1046), and in 1055 it was rebuilt where the main shrine (Hongū) stands

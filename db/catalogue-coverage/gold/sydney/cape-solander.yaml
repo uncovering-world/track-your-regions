@@ -8,6 +8,7 @@ statements:
   location: {lat: -34.01639, lon: 151.23167}
   placed_in: Australia > New South Wales > Sydney
   within: {value: kamay-botany-bay-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/cape-solander", note: "in the Kurnell area"}
+  use: {value: whale-watching platform, source: "https://en.wikipedia.org/wiki/Cape_Solander", note: "by the car park, built by the state for 2.5 million dollars; no page read gives the year"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/cape-solander", note: "gates open 7:00-19:30 all year; $8 a vehicle a day in the Kurnell area; the cliffs have no fence (pages of 2026)"}
   visible: something
   website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/cape-solander"
@@ -23,10 +24,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
   - "https://www.wikidata.org/wiki/Q21902991"
   - "https://www.wikidata.org/wiki/Q99220011"
-unmodelled:
-  - fact: "The state built a platform for watching whales at the car park of Cape Solander for 2.5 million dollars"
-    class: field-scope
-    missing: "a platform on a natural headland, which states no construction of its own"
 notes: |
   A cape of pale sandstone cliffs at the southern lip of Botany Bay, one of the best places near Sydney to watch
   whales: humpbacks pass in June and July on their way north, some within 200 metres. It is Gweagal and Goorawal land,

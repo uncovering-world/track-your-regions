@@ -21,10 +21,10 @@ sources:
   - https://kosanji.com/chojujinbutsugiga/
 unmodelled:
   - fact: "Of the Chōjū-jinbutsu-giga's four scrolls, the first two are of the late Heian period and the last two of the Kamakura period"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The Chōjū-jinbutsu-giga is traditionally attributed to Toba Sōjō Kakuyū; other painters have been named, and none is proven"
-    class: uncertain
+    class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"
   - fact: "Kōzan-ji owns the Chōjū-jinbutsu-giga, which is kept in the Tokyo and Kyoto National Museums, while the temple shows reproductions"
     class: owner

@@ -24,13 +24,13 @@ sources:
   - "https://www.openstreetmap.org/relation/20447534"
 unmodelled:
   - fact: "An inscription has the priest Empu Kuturan land in 1001 on the shore of Padang, which is held to be Padangbai"
-    class: first-date
-    missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+    class: history
+    missing: "an event told of a place, which is no founding"
   - fact: "The waters of Padangbai at Blue Lagoon and Bias Tugel have been part of a marine protected area since 2017"
     class: designation
     missing: "a marine protected area, and the year it was declared; no field holds a protection"
   - fact: "Padangbai became a village of its own in 1992; until then it was a hamlet of Ulakan"
-    class: founding
+    class: history
     missing: "the year a place was given its rank by law; stood and construction are a building's"
 notes: |
   A small harbour town in a horseshoe bay, where the ferry leaves for Lembar on Lombok and fast boats for the Gili islands.

@@ -27,16 +27,12 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Madama,_Rome
   picture: "Palazzo Madama (Roma).jpg"
   outline: {osm: relation/76432}
-  stood: {from: "1503", source: "https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)"}
+  stood: {from: "1491~", source: "https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)", note: "the original core: about the middle of the years between the gift of the land in 1479 and its bequest in January 1503"}
 kinds:
   palaces-and-residences: {}
 sources:
   - https://en.wikipedia.org/wiki/Palazzo_Madama,_Rome
   - https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)
-unmodelled:
-  - fact: "Palazzo Madama's original core was built between 1479, when the land was given, and January 1503, when it was bequeathed; no closer date is known"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Medici's Roman palace beside Piazza Navona, bought by Cardinal Giovanni de' Medici, later Leo X, in 1505,
   who had Giuliano da Sangallo restore it; named for Margaret of Austria, "Madama", who received it in usufruct on the

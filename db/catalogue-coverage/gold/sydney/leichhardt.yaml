@@ -21,7 +21,7 @@ sources:
   - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
 unmodelled:
   - fact: "Leichhardt was proclaimed a municipality in 1871 and merged with Annandale and Balmain in 1949"
-    class: founding
+    class: history
     missing: "a suburb's years as a town of its own: a quarter states no stood"
 notes: |
   The inner-west suburb five kilometres west of the centre long called Sydney's Little Italy, for the cafés,

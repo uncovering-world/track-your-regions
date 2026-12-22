@@ -26,10 +26,6 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/muhammad-ali-mosque"
   - "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque"
   - "https://ar.wikipedia.org/wiki/مسجد_محمد_علي"
-unmodelled:
-  - fact: "Yusuf Bushnak is named as the architect of Muhammad Ali's mosque, and the English article says that the architect is unknown, probably a Greek or an Armenian"
-    class: uncertain
-    missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   The Ottoman mosque with two pencil minarets on Cairo's skyline, faced with alabaster, over the Mamluk palaces
   that Muhammad Ali cleared. He lies in it; the pages disagree whether from 1848 or, moved from Hosh al-Basha,

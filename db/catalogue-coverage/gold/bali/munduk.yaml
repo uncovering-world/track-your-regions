@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -8.26667, lon: 115.05}
   placed_in: Indonesia > Bali > Buleleng
+  founded: {from: "0900%", source: "https://travel.detik.com/domestic-destination/d-5839824/desa-munduk-tempat-singgah-favoritnya-tuan-tuan-belanda", note: "by local estimate, its people having moved from the shore of Lake Tamblingan"}
   access: open
   visible: something
   wikipedia_url: "https://id.wikipedia.org/wiki/Munduk,_Banjar,_Buleleng"
@@ -21,10 +22,6 @@ sources:
   - https://en.wikivoyage.org/wiki/Bedugul
   - "https://travel.detik.com/domestic-destination/d-5839824/desa-munduk-tempat-singgah-favoritnya-tuan-tuan-belanda"
   - https://www.wikidata.org/wiki/Q3327834
-unmodelled:
-  - fact: "Munduk is thought to have stood since about the year 900, its people having moved from the shore of Lake Tamblingan"
-    class: uncertain
-    missing: "a village's age that is only thought of; stood and construction are a building's"
 notes: |
   A cool village on a ridge at about 700 metres, near the lakes Tamblingan and Buyan, where travellers come to walk:
   waterfalls, rice terraces, forest, and gardens of coffee and cloves, which dry by the roadside.

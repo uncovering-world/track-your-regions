@@ -35,10 +35,10 @@ unmodelled:
     class: designation
     missing: "a state's listing of a building and its year"
   - fact: "Susannah Place took the place of a pair of cottages of one storey"
-    class: founding
+    class: history
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
   - fact: "Edward Riley is thought to have built Susannah Place"
-    class: uncertain
+    class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"
 notes: |
   Four brick houses in a row, home to more than a hundred families in 150 years, with rooms fitted out as at different times and a grocer's shop at the corner. They are named after Susannah

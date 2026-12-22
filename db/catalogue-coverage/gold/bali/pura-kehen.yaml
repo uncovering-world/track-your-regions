@@ -26,8 +26,8 @@ sources:
   - "https://www.openstreetmap.org/relation/20447237"
 unmodelled:
   - fact: "Pura Kehen already stood when an inscription of 882-914 named it Hyang Api, and nobody can say when it was founded"
-    class: bounded-date
-    missing: "a building known only to have stood by a year: stood holds a start, and not the latest it can be"
+    class: history
+    missing: "a first mention, which is no founding"
 notes: |
   The royal temple of the old kingdom of Bangli, climbing a wooded hill in terraces north of the town. Statues from
   the Ramayana line its steps, and its first entrance is a roofed gate, where other temples have a split one. In the

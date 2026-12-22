@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.71667, lon: 150.33333}
   placed_in: Australia > New South Wales > Blue Mountains
+  founded: {from: "1881", source: "https://en.wikipedia.org/wiki/Leura", note: "the plan of subdivision of January to March, the first to bear the name"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Leura"
@@ -18,9 +19,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Leura"
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/leura"
 unmodelled:
-  - fact: "Leura first appears by name on a plan of subdivision of January to March 1881"
-    class: founding
-    missing: "the laying out and naming of a town: a town states no stood"
   - fact: "The town centre of Leura is classified by the National Trust"
     class: designation
     missing: "a trust's classification of a town centre; no page read gives its year"

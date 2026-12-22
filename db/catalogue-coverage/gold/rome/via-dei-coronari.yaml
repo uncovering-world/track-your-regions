@@ -14,16 +14,12 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Via_dei_Coronari
   picture: {rule: "A photograph of the street with its antique shops", note: "Wikidata's picture is a close-up of one building's corner, not the street"}
   line: {osm: way/204003771}
-  stood: {from: "1484", source: "https://en.wikipedia.org/wiki/Via_dei_Coronari"}
+  stood: {from: "1478~", source: "https://en.wikipedia.org/wiki/Via_dei_Coronari", note: "about the middle of Sixtus IV's reign, 1471-1484"}
 kinds:
   squares-and-streets: {type: street}
 sources:
   - https://en.wikipedia.org/wiki/Via_dei_Coronari
   - https://it.wikipedia.org/wiki/Via_dei_Coronari
-unmodelled:
-  - fact: "Via dei Coronari was paved by Sixtus IV, and only his reign, 1471-1484, dates it"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A street of about 500 m in the rione Ponte, between Largo di Tor Sanguigna and Piazza dei Coronari, on the old
   Via Recta that pilgrims walked to Ponte Sant'Angelo and St Peter's; named for the sellers of rosaries

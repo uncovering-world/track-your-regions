@@ -10,7 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/", note: "entered through the plateau's gates; its inside is not covered by the area ticket"}
   construction: {from: "-2558~", until: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "the bounds of Khafre's reign, c. 2558-2532 BC; the English infobox says c. 2550 BC"}
-  stood: {from: "-2532~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"}
+  stood: {from: "-2545~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/", note: "about the middle of Khafre's reign, c. 2558-2532 BC; the English infobox says c. 2550 BC"}
   access: {value: open, source: "https://www.egyptindependent.com/egypt-announces-closure-of-the-pyramid-of-menkaure/", note: "reopened to visitors in September 2026, when Menkaure's was closed in its turn; EGP 280 for foreigners beside the area ticket, by the ministry's page of 30 November 2026"}
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"
@@ -26,10 +26,6 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"
   - "https://www.egyptindependent.com/egypt-announces-closure-of-the-pyramid-of-menkaure/"
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
-unmodelled:
-  - fact: "The Pyramid of Khafre was built in Khafre's reign, c. 2558-2532 BC, about 2550 BC by its infobox"
-    class: bounded-date
-    missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   The second pyramid of Giza, tomb of Khafre, son of Khufu. It was 143.5 m high and stands 136.4 m now, on a base of
   about 215 m a side, some 4.6 ha, so it is an area; on higher ground, it looks as tall as the Great Pyramid. It

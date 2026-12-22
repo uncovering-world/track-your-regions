@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: -33.85895, lon: 151.17906}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1836", source: "https://en.wikipedia.org/wiki/Balmain,_New_South_Wales", note: "the first subdivision"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Balmain,_New_South_Wales"
@@ -18,9 +19,9 @@ sources:
   - "https://en.wikipedia.org/wiki/Balmain,_New_South_Wales"
   - "https://www.sydney.com/destinations/sydney/inner-sydney/balmain"
 unmodelled:
-  - fact: "Balmain was granted to the surgeon William Balmain in 1800 and subdivided from 1836"
-    class: founding
-    missing: "when a suburb was first granted and laid out: a quarter states no stood"
+  - fact: "Balmain was granted to the surgeon William Balmain in 1800"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
   - fact: "Much of Balmain is a heritage conservation area"
     class: designation
     missing: "a council's conservation area over a quarter; no page read gives its year"

@@ -22,10 +22,10 @@ sources:
   - https://www.japan-guide.com/e/e4101.html
 unmodelled:
   - fact: "The Ashura of Kōfuku-ji was made in 734"
-    class: field-scope
+    class: work-date
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The Ashura of Kōfuku-ji is attributed to the sculptor Shōgun Manpuku, with Hata no Ushikai as its painter"
-    class: uncertain
+    class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"
 notes: |
   The three-faced, six-armed Ashura of hollow dry lacquer, 153.4 cm, one of the Eight Legions (Hachibushū) made in

@@ -10,6 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/museums/imhotep-museum/", note: "one ticket allows entry into the Saqqara area and the museum"}
   construction: {until: "2003", source: "https://en.wikipedia.org/wiki/Imhotep_Museum", note: "the project was launched in 1997 and the building completed in 2003"}
+  use: {value: museum, from: "2006-04-26", source: "https://en.wikipedia.org/wiki/Imhotep_Museum", note: "the opening, three years after the building was completed"}
   stood: {from: "2003", source: "https://en.wikipedia.org/wiki/Imhotep_Museum"}
   season_rule: {value: "Open every day from 08:00 to 17:00, and in Ramadan from 09:00 to 15:00", source: "https://egymonuments.gov.eg/en/museums/imhotep-museum/"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/museums/imhotep-museum/", note: "on the site's ticket, EGP 600 for foreigners, by the page of 10 August 2026"}
@@ -25,10 +26,6 @@ sources:
   - "https://egymonuments.gov.eg/en/museums/imhotep-museum/"
   - "https://ar.wikipedia.org/wiki/متحف_إمحوتب"
   - "https://www.openstreetmap.org/way/34068277"
-unmodelled:
-  - fact: "The Imhotep Museum opened on 26 April 2006, three years after its building was completed"
-    class: founding
-    missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
 notes: |
   The site museum of Saqqara, at the foot of the plateau, named for the architect of the Step Pyramid. Its six halls
   show finds from the site, among them a complete burial with its mummy, and the library of Jean-Philippe Lauer. The

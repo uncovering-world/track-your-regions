@@ -20,6 +20,7 @@ statements:
   website: "https://egyptianmuseumcairo.eg/"
   address: Tahrir Square, Cairo
   wikipedia_url: "https://en.wikipedia.org/wiki/Egyptian_Museum"
+  founded: {from: "1835", source: "https://en.wikipedia.org/wiki/Egyptian_Museum", note: "by the government, near the Ezbekieh Garden"}
   stood: {from: "1902", source: "https://en.wikipedia.org/wiki/Egyptian_Museum", note: "opened on 15 November 1902"}
   picture: "1897 bis 1902 wurde das Ägyptische Museum in Kairo gebaut. 04.jpg"
   outline: {osm: way/10873198}
@@ -33,9 +34,9 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
   - "https://www.youm7.com/7429827"
 unmodelled:
-  - fact: "The Egyptian Museum was founded in 1835 near the Ezbekieh Garden, and was at Boulaq from 1858 and at Giza until 1902"
-    class: founding
-    missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+  - fact: "The Egyptian Museum was near the Ezbekieh Garden from 1835, at Boulaq from 1858 and at Giza until 1902"
+    class: history
+    missing: "an institution's earlier homes at other addresses"
 notes: |
   The old museum of ancient Egypt on Tahrir Square, still open. What has left it: Tutankhamun's treasures, with the
   mask, for the Grand Egyptian Museum, the last of them in October 2025; and 22 royal mummies for the National Museum

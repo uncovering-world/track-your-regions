@@ -8,6 +8,10 @@ statements:
   location: {value: {lat: -33.77139, lon: 151.29417}, source: "https://beachsafe.org.au/beach/nsw/warringah/curl-curl/curl-curl", note: "on the sand"}
   address: "Beach Street, Curl Curl NSW 2096"
   placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "1957", source: "https://oceanpoolsnsw.net.au/north-curl-curl-rock-pool-nsw-2099/", note: "the northern rock pool of today"}
+    - {from: "193X", until: "193X", source: "https://oceanpoolsnsw.net.au/north-curl-curl-rock-pool-nsw-2099/", note: "a larger northern rock pool, destroyed by a storm in 1947"}
+    - {from: "192X", until: "192X", source: "https://oceanpoolsnsw.net.au/south-curl-curl-rock-pool-nsw-2096/", note: "the southern rock pool"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/curl-curl-beach", note: "swim between the flags (page of 2026); lifeguards patrol from the end of September to Anzac Day, by the article"}
   visible: something
   picture: "CurlCurl Beach.jpg"
@@ -20,10 +24,6 @@ sources:
   - "https://oceanpoolsnsw.net.au/north-curl-curl-rock-pool-nsw-2099/"
   - "https://oceanpoolsnsw.net.au/south-curl-curl-rock-pool-nsw-2096/"
   - "https://beachsafe.org.au/beach/nsw/warringah/curl-curl/curl-curl"
-unmodelled:
-  - fact: "The southern rock pool of Curl Curl Beach is of the 1920s, and the northern one was built in 1957 after a larger pool of the 1930s was destroyed by a storm in 1947"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A surf beach of about 1.2 kilometres between Dee Why Beach and Freshwater Beach, facing east-south-east. Its two
   halves are called North and South Curl Curl, each with a surf club, and a lagoon flows to the sea in the northern

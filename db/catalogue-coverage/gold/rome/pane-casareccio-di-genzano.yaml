@@ -13,7 +13,7 @@ sources:
   - https://it.wikipedia.org/wiki/Pane_casareccio_di_Genzano
 unmodelled:
   - fact: "Pane casareccio di Genzano is a protected geographical indication (IGP), registered by Regulation (EC) No 2325/97 in 1997, its production area limited to the comune of Genzano di Roma"
-    class: designation
+    class: product-label
     missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   The bread of Genzano, in the Alban Hills. The Italian page traces the

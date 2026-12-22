@@ -8,7 +8,8 @@ statements:
   location: {value: {lat: 52.50721, lon: 13.4544}, source: "https://www.openstreetmap.org/way/317216617", note: "inside OpenStreetMap's outline; the tourist office's point lies some 200 m away"}
   placed_in: Germany > Berlin
   within: {value: raw-gelaende, source: "https://derkegel.de/"}
-  stood: true
+  construction: {from: "1918", until: "1939", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "as an air-raid tower, between the two world wars; no page read gives the year"}
+  stood: {from: "1929~", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "put up between the two world wars; the year is about the middle"}
   use:
     - {value: climbing tower and bouldering hall, source: "https://derkegel.de/infos/", note: "made over twenty years; the Berlin bouldering championship has been held in it since 2007"}
     - {value: air-raid shelter, until: "", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain"}
@@ -29,9 +30,6 @@ unmodelled:
   - fact: "Der Kegel is a climbing tower and bouldering hall that travellers go to"
     class: no-kind
     missing: "a kind for a sports hall or a climbing wall: no kind of the list takes it"
-  - fact: "The tower of Der Kegel is an air-raid tower put up between the two world wars; no page read gives the year"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The tower of Der Kegel is a protected monument by itself"
     class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"

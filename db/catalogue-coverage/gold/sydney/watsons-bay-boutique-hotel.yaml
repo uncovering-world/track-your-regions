@@ -4,7 +4,9 @@ expectation: watsons-bay-boutique-hotel
 ids: {wikidata: Q111407811}
 statements:
   name: Watsons Bay Boutique Hotel
-  alias: [Watsons Bay Hotel, "Palace Hotel"]
+  alias:
+    - Watsons Bay Hotel
+    - {value: Palace Hotel, until: "1937", source: "https://openresearch-repository.anu.edu.au/handle/1885/15486"}
   shape: point
   location: {lat: -33.84264, lon: 151.2826}
   address: "10 Marine Parade, Watsons Bay NSW 2030"
@@ -27,9 +29,9 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/food-and-drink/watsons-bay-boutique-hotel"
   - "https://www.wikidata.org/wiki/Q111407811"
 unmodelled:
-  - fact: "The Watsons Bay Hotel was the Palace Hotel until 1937, when it took the name of today; the archive of its brewery has it on Military Road"
-    class: founding
-    missing: "a former name with the years it was borne"
+  - fact: "The archive of the Watsons Bay Hotel's brewery has it on Military Road"
+    class: history
+    missing: "an older address of the same hotel"
 notes: |
   The big terrace by the ferry wharf: a seafood platter in the sun, with 32 rooms upstairs for those who miss the boat.
   The Doyles, whose fish restaurant is next door, had it for 125 years by the trade press, until they sold it in 2012.

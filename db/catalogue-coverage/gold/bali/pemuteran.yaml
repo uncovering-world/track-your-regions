@@ -25,7 +25,7 @@ sources:
   - https://www.wikidata.org/wiki/Q2068508
 unmodelled:
   - fact: "Pemuteran was made a village on 16 August 1967"
-    class: founding
+    class: history
     missing: "the day a village was set up by law; stood and construction are a building's"
 notes: |
   A fishing village on the dry north-west coast that lives from its reef: calm water, dark fine sand, dive schools, and boats

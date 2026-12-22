@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -8.54227, lon: 115.25734}, source: "https://en.wikivoyage.org/wiki/Ubud"}
   placed_in: Indonesia > Bali > Gianyar
   within: {value: ubud, source: "https://locavorenxt.com/", note: "at Lodtunduh, a village of the district of Ubud south of the town"}
+  founded: {from: "2013", source: "https://www.tatlerasia.com/dining/food/inside-locavore-nxt-ubud-bali", note: "in the middle of Ubud"}
   stood: {from: "2023-12", source: "https://www.tatlerasia.com/dining/food/inside-locavore-nxt-ubud-bali", note: "built for the restaurant"}
   construction: {from: "2020~", until: "2023", source: "https://www.tatlerasia.com/dining/food/inside-locavore-nxt-ubud-bali", note: "three years in the building"}
   maker: {value: Budi Pradono Architects, role: architect, source: "https://www.tatlerasia.com/dining/food/inside-locavore-nxt-ubud-bali"}
@@ -26,9 +27,9 @@ sources:
   - "https://en.wikivoyage.org/wiki/Ubud"
   - "https://locavorenxt.com/"
 unmodelled:
-  - fact: "Locavore was opened in 2013 in the middle of Ubud and closed there in 2023, before it began again as Locavore NXT at Lodtunduh"
-    class: founding
-    missing: "a business's founding and years at another address before it came to its present one"
+  - fact: "Locavore was in the middle of Ubud until it closed there in 2023, before it began again as Locavore NXT at Lodtunduh"
+    class: history
+    missing: "an institution's earlier home at another address"
 notes: |
   The restaurant that made Bali's own produce a cuisine: one long tasting menu of dishes made of what grows and is caught in Indonesia, by the chefs Eelke Plasmeijer and Ray Adriansyah. It
   stands among fields at Lodtunduh, south of Ubud, with its own fermentation rooms, bees and a planted roof, and was number 44 of Asia's 50 best in 2026.

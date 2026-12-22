@@ -10,7 +10,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "in the cemetery of officials before the pyramid of Teti"}
   construction: {from: "-2345~", until: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "bounds: the reign of Teti, c. 2345-2323 BC, whose vizier Kagemni was"}
-  stood: {from: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/"}
+  stood: {from: "-2334~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "about the middle of Teti's reign, c. 2345-2323 BC"}
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "listed among the site's sights with no ticket of its own; the ministry has no page on it. The head of the antiquities council showed it to the King of Belgium in November 2025"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Kagemni"
@@ -26,10 +26,6 @@ sources:
   - "https://ar.wikipedia.org/wiki/كاجمني"
   - "https://www.egypttoday.com/Article/4/143258/King-of-Belgium-Explores-Saqqara-and-Abu-Sir-Following-the"
   - "https://www.openstreetmap.org/way/1247572461"
-unmodelled:
-  - fact: "The tomb of Kagemni was built when he was vizier in Teti's reign, c. 2345-2323 BC; no page gives the years of its building"
-    class: bounded-date
-    missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
 notes: |
   The mastaba of Kagemni, vizier early in the reign of Teti, beside Mereruka's: 32 m square, of large limestone
   blocks. Its chapel has six rooms and a pillared hall, with reliefs of dancers, fishing on water with crocodiles

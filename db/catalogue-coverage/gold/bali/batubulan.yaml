@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -8.62228, lon: 115.26192}
   placed_in: Indonesia > Bali > Gianyar
+  founded: {from: "16XX?", source: "https://www.detik.com/bali/wisata/d-6817208/desa-wisata-batubulan-sejarah-lokasi-dan-daya-tariknya", note: "by tradition, by Dewa Agung Kalesan, who settled the forest here"}
   access: {value: open, source: "https://www.detik.com/bali/wisata/d-6817208/desa-wisata-batubulan-sejarah-lokasi-dan-daya-tariknya", note: "a barong dance every day 09:30-10:30 and a kecak 18:00-19:00, by the page of July 2023"}
   visible: something
   wikipedia_url: "https://id.wikipedia.org/wiki/Batubulan,_Sukawati,_Gianyar"
@@ -23,9 +24,9 @@ sources:
   - https://en.wikivoyage.org/wiki/Ubud
   - https://www.wikidata.org/wiki/Q2579243
 unmodelled:
-  - fact: "Batubulan is told to have been named by Dewa Agung Kalesan, who settled the forest here in the 17th century, for a stone that shone like the moon"
+  - fact: "Batubulan is told to have its name from a stone that shone like the moon, which Dewa Agung Kalesan found in the forest here"
     class: uncertain
-    missing: "a founding by legend: its founder and century; no field holds a doubtful founding"
+    missing: "where a name comes from, by legend"
 notes: |
   The stone carvers' village on the edge of Denpasar, on the road to Ubud. Gods and heroes of the Ramayana cut from paras, a soft
   grey stone, stand in rows along the street; visitors watch them being made and buy them.

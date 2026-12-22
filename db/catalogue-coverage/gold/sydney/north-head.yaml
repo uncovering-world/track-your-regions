@@ -11,6 +11,10 @@ statements:
   within:
     - {value: manly, source: "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales"}
     - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/north-head", note: "a part of the headland; North Head Sanctuary on it is looked after by the Sydney Harbour Federation Trust"}
+  construction: {until: "1936", source: "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales", note: "North Fort, with two 9.2-inch guns"}
+  use:
+    - {value: school of artillery, from: "1946", until: "1998", source: "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales", note: "the Army School of Artillery"}
+    - {value: coastal battery, from: "1936", until: "1952", source: "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales", note: "North Fort, until its guns were taken away"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/north-head", note: "by car through gates open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year, $5 a vehicle a day by the park's page; the page of the Fairfax walk has 20:00. No cars from 20:00 on 25 December to 6:00 on 27 December and from 20:00 on 30 December 2026 to 6:00 on 1 January 2027, by the park's alerts"}
   visible: something
   website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/north-head
@@ -31,9 +35,6 @@ unmodelled:
   - fact: "About 277 hectares of the south of North Head were put on the Australian National Heritage List on 12 May 2006"
     class: designation
     missing: "a nation's listing of a headland and its year"
-  - fact: "North Fort was built on North Head in 1936 with two 9.2-inch guns, which stayed until 1952, and the Army School of Artillery was there from 1946 to 1998"
-    class: field-scope
-    missing: "a fort and a school on a natural headland, which states no construction or use of its own"
   - fact: "Bluefish Point, Old Man's Hat, Cannae Point and Quarantine Head on North Head are closed after fire damage and because the ground is unstable (December 2026)"
     class: part-state
     missing: "the state of a part of a headland that is shut while the rest is open"

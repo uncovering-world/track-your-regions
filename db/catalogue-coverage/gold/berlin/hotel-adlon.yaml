@@ -11,16 +11,23 @@ statements:
   within:
     - {value: pariser-platz, source: "https://de.wikipedia.org/wiki/Hotel_Adlon"}
     - {value: unter-den-linden, source: "https://de.wikipedia.org/wiki/Hotel_Adlon"}
-  stood: {from: "1997-08-23", source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "today's hotel; the one of 1907 was another building on this ground"}
+  stood:
+    - {from: "1997-08-23", source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "today's hotel"}
+    - {from: "1907-10", until: "1945-05", reason: destroyed, source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "the first hotel, burnt out in the first days of May; its walls were cleared by 1952"}
   construction:
     - {from: "2004", until: "2004", source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "the Adlon-Residenz on the corner of Wilhelmstraße and Behrenstraße, with 69 rooms, in a shell begun for a home for the old"}
     - {from: "2003", until: "2003", source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "the Adlon-Palais at the back, on Behrenstraße"}
     - {from: "1995", until: "1997-08-23", source: "https://de.wikipedia.org/wiki/Hotel_Adlon"}
+    - {from: "1905", until: "1907-10", source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "the first hotel, to its opening by the emperor"}
   maker:
     - {value: Rainer Michael Klotz, role: architect, source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "of the office Patzschke, Klotz & Partner"}
     - {value: Gustav Peichl, role: architect, source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "the shell of the Adlon-Residenz"}
     - {value: Günter Behnisch, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Adlon", note: "the wings of 2003 and 2004, by the English article; the German one names Peichl for the second"}
-  use: {value: hotel, from: "1997-08-23", source: "https://de.wikipedia.org/wiki/Hotel_Adlon"}
+    - {value: Carl Gause, role: architect, source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "the hotel of 1907"}
+    - {value: Robert Leibnitz, role: architect, source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "the hotel of 1907"}
+  use:
+    - {value: hotel, from: "1997-08-23", source: "https://de.wikipedia.org/wiki/Hotel_Adlon"}
+    - {value: hotel, from: "1907-10", until: "1945-05", source: "https://de.wikipedia.org/wiki/Hotel_Adlon"}
   access: {value: open, source: "https://de.wikipedia.org/wiki/Hotel_Adlon", note: "for guests of the hotel, its three restaurants and two bars; the article tells of the summer of 2026"}
   visible: something
   address: "Unter den Linden 77, 10117 Berlin"
@@ -36,11 +43,11 @@ sources:
   - "https://www.visitberlin.de/en/hotels-in-berlin/luxury-hotels"
   - "https://www.openstreetmap.org/relation/4582978"
 unmodelled:
-  - fact: "The first Hotel Adlon, built for Lorenz Adlon by Carl Gause and Robert Leibnitz from 1905 and opened by the emperor in October 1907, burnt out in the first days of May 1945; its walls were cleared by 1952, and a side wing went on as a hotel and then an apprentices' hostel until it was blown up in 1984"
-    class: founding
-    missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+  - fact: "A side wing of the first Hotel Adlon went on after the fire of 1945 as a hotel and then an apprentices' hostel, until it was blown up in 1984"
+    class: history
+    missing: "a part of a place that outlived the whole: stood speaks of the whole"
   - fact: "The Palais Redern, by Karl Friedrich Schinkel, stood on the ground of the Hotel Adlon and was pulled down in 1906 with the emperor's leave, against public protest"
-    class: founding
+    class: history
     missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
 notes: |
   The grand hotel beside the Brandenburg Gate, and a building of 1997: what looks like the emperor's time is a house with one storey more than the old one, put up in its manner on its ground after the Wall fell.

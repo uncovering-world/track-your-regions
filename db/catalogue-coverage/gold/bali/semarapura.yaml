@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -8.53528, lon: 115.40361}
   placed_in: Indonesia > Bali > Klungkung
+  founded: {from: "1686", source: "https://en.wikipedia.org/wiki/Semarapura", note: "by Ida Dewa Agung Jambe I, the first king of Klungkung, after he took Gelgel in that year"}
   access: open
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Semarapura
@@ -19,10 +20,6 @@ sources:
   - https://id.wikipedia.org/wiki/Semarapura
   - https://en.wikivoyage.org/wiki/Klungkung
   - https://www.wikidata.org/wiki/Q7449126
-unmodelled:
-  - fact: "Semarapura was founded by Ida Dewa Agung Jambe I, the first king of Klungkung, after he took Gelgel in 1686"
-    class: founding
-    missing: "a town's founding: the founder and the year; stood and construction are a building's"
 notes: |
   The small capital of the regency of Klungkung, which most travellers and the guide simply call Klungkung. They come for what is left of
   the royal palace and for the painted ceilings of Kerta Gosa, on the central crossroads. A night market opens on Jalan Gunung Rinjani, and gongs are sold in town.

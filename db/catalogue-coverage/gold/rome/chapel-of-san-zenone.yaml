@@ -11,17 +11,13 @@ statements:
   construction: {from: "0817", until: "0824", source: https://en.wikipedia.org/wiki/Santa_Prassede, note: "built by Paschal I for his mother Theodora; the years are the bounds of his reign, 817-824, which the page gives"}
   access: open
   dedicated_to: [Q141883341]
-  stood: {from: "0824", source: "https://en.wikipedia.org/wiki/Santa_Prassede"}
+  stood: {from: "0820~", source: "https://en.wikipedia.org/wiki/Santa_Prassede", note: "about the middle of Paschal I's reign, 817-824"}
 kinds:
   places-of-worship: {type: chapel}
 sources:
   - https://en.wikipedia.org/wiki/Santa_Prassede
   - https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede
   - https://it.wikipedia.org/wiki/Sacello_di_San_Zenone
-unmodelled:
-  - fact: "The Chapel of San Zenone was built by Pope Paschal I, who reigned 817-824; no page read gives the years of its building"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The funerary chapel Pope Paschal I built for his mother Theodora, off the right aisle of Santa Prassede,
   famous for its mosaics. The survey lists it as a work; it is a room entered from the church, so the gold

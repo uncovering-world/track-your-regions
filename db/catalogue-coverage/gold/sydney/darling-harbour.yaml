@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -33.8723, lon: 151.19896}
   placed_in: Australia > New South Wales > Sydney
+  construction: {from: "198X", until: "198X", source: "https://en.wikipedia.org/wiki/Darling_Harbour", note: "the harbour, by then largely derelict, made into a precinct for walkers and tourists in the middle and later years of the decade"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Darling_Harbour"
@@ -19,11 +20,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/darling-harbour"
   - "https://www.darlingharbour.com/getting-here"
 unmodelled:
-  - fact: "Darling Harbour, by then largely derelict, was redeveloped as a pedestrian and tourist precinct in the mid-to-late 1980s"
-    class: founding
-    missing: "when an old port became the quarter visitors know: a quarter states no stood"
   - fact: "The Harbourside Shopping Centre on the western shore of Darling Harbour, built in 1988, was demolished in 2023 and flats are being built in its place"
-    class: part-state
+    class: history
     missing: "the loss and rebuilding of one part of a quarter that stays open"
 notes: |
   The waterside precinct west of the city centre, on both sides of Cockle Bay, from Chinatown north to King Street

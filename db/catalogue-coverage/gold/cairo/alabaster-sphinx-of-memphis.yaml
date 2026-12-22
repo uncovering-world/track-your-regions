@@ -19,7 +19,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/أبو_الهول_في_منف"
 unmodelled:
   - fact: "The Alabaster Sphinx of Memphis was carved between 1700 and 1400 BC, about 1550 BC by its infobox"
-    class: field-scope
+    class: work-date
     missing: "a work's time of making, known only by its bounds: construction is a place's field, and a work has none"
   - fact: "The Alabaster Sphinx of Memphis is thought to have the face of Hatshepsut, Amenhotep II or Amenhotep III"
     class: uncertain

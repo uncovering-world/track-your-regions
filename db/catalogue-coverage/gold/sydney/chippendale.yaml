@@ -19,8 +19,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/chippendale"
 unmodelled:
   - fact: "William Chippendale was granted the estate of 95 acres that gave Chippendale its name in 1819"
-    class: founding
-    missing: "when a suburb was first granted and named: a quarter states no stood"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   A small inner suburb on the southern edge of the city centre, beside Central station, once of industry and a brewery
   and now of galleries, cafés and restaurants. Land of the Gadigal, by the article. The Carlton & United brewery

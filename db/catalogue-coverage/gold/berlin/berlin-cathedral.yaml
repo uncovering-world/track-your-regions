@@ -32,6 +32,7 @@ statements:
   stood:
     - {from: "1905", source: "https://en.wikipedia.org/wiki/Berlin_Cathedral"}
     - {from: "1750", until: "1893", reason: demolished, source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "the church by Boumann, pulled down for the new one"}
+  founded: {from: "1465", source: "https://en.wikipedia.org/wiki/Berlin_Cathedral", note: "the collegiate chapter, in the chapel of the palace"}
   ruined: {from: "1944-05-24", until: "1975", source: "https://www.berlinerdom.de/en/visiting/about-the-cathedral/gdr-period-and-reconstruction/", note: "a bomb burnt out the dome; the crypt served for worship, and a makeshift roof was closed in 1953"}
   access: {value: open, source: "https://www.berlinerdom.de/en/visiting/service/visitors-service/", note: "Monday to Saturday 9:00-18:00, Sunday 12:00-18:00, with a ticket; last way in at 17:00"}
   visible: something
@@ -52,14 +53,14 @@ sources:
   - "https://www.berlinerdom.de/en/visiting/about-the-cathedral/the-hohenzollern-crypt/"
   - "https://www.visitberlin.de/en/berlin-cathedral"
 unmodelled:
-  - fact: "The cathedral's chapter was founded in 1465, and it had a chapel in the palace and a church south of it before it came to this ground in 1750"
-    class: founding
-    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The cathedral's chapter had a chapel in the palace and a church south of it before it came to this ground in 1750"
+    class: history
+    missing: "an institution's earlier house at another address"
   - fact: "The memorial church on the north side of Berlin Cathedral was blown up on 30 October 1975 and not rebuilt"
-    class: part-state
+    class: history
     missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
   - fact: "The crypt of Berlin Cathedral was closed for six years, until 1 March 2026, while the church was open"
-    class: part-state
+    class: history
     missing: "a closure of a part of a place: closure and access speak of the whole"
   - fact: "Berlin Cathedral is a protected monument on Berlin's list, number 09030066"
     class: designation

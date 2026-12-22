@@ -18,7 +18,7 @@ sources:
   - https://en.wikipedia.org/wiki/Capitoline_Museums
 unmodelled:
   - fact: "The Capitoline Wolf was long held an Etruscan bronze of the 5th century BC, and radiocarbon dating puts it in the 11th-12th century; its twins were added in the late 15th century, probably by Antonio del Pollaiuolo"
-    class: uncertain
+    class: attributed-maker
     missing: a maker held as an attribution, apart from a maker known for certain
 notes: |
   The bronze she-wolf with Romulus and Remus, recorded in the Middle Ages at the Lateran Palace and given by

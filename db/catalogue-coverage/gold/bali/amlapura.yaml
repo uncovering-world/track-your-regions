@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -8.447, lon: 115.615}
   placed_in: Indonesia > Bali > Karangasem
+  founded: {from: "1611-06-22", source: "https://en.wikipedia.org/wiki/Amlapura", note: "the day the town counts as the one it was established on"}
   access: open
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Amlapura
@@ -20,10 +21,6 @@ sources:
   - https://de.wikipedia.org/wiki/Amlapura
   - https://ban.wikipedia.org/wiki/Amlapura
   - https://www.wikidata.org/wiki/Q4747059
-unmodelled:
-  - fact: "Amlapura counts 22 June 1611 as the day it was established"
-    class: founding
-    missing: "a town's founding day; stood and construction are a building's"
 notes: |
   The capital of the regency of Karangasem, a small and tidy town at the south-eastern foot of Mount Agung, once a
   royal seat. The old palace, Puri Agung Karangasem, has a file of its own.

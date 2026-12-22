@@ -30,6 +30,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Higashi_Hongan-ji
   picture: "170216 Higashi Honganji Kyoto Japan03bs5.jpg"
   address: 754 Tokiwa-chō, Karasuma-dōri Shichijō-agaru, Shimogyō-ku, Kyoto
+  founded: {from: "1602", source: "https://ja.wikipedia.org/wiki/東本願寺", note: "by Kyōnyo, on ground Tokugawa Ieyasu gave, when the Hongan-ji was split in two"}
   stood:
     - {from: "1603", until: "1864", reason: destroyed, source: https://ja.wikipedia.org/wiki/東本願寺, note: "Tokugawa Ieyasu gave Kyōnyo the ground at Karasuma Shichijō in 1602, splitting the Hongan-ji in two, and the Amida hall was built in Keichō 8 (1603) and the Founder's hall in 1604; on the 20th day of the 7th month of Genji 1 (1864) the fire of the Kinmon incident burned the two halls and every other hall (両堂以下諸堂が全焼)"}
     - {from: "1867", source: https://ja.wikipedia.org/wiki/東本願寺, note: "the Great Entrance (Ōgenkan), rebuilt in 1867, is the oldest building standing in the precinct; the two great halls followed from 1880 to 1895"}
@@ -40,9 +41,9 @@ sources:
   - https://en.wikipedia.org/wiki/Higashi_Hongan-ji
   - https://ja.wikipedia.org/wiki/東本願寺
 unmodelled:
-  - fact: "Higashi Hongan-ji traces itself to the Ōtani Hongan-ji founded in 1321; the temple on this ground dates from 1602"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Higashi Hongan-ji traces itself to the Ōtani Hongan-ji founded in 1321"
+    class: history
+    missing: "the older institution this one split from"
   - fact: "Higashi Hongan-ji's Miya-goten is a part of the Ōmiya palace of 1867, set up here in 1901, and its Ōkatei a part of the abbot's Tokyo villa of 1909, moved here in 1939"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

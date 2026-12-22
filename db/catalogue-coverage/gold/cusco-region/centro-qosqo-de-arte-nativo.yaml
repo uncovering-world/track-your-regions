@@ -15,6 +15,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo"
   picture: "Centro Qosqo 3.jpg"
   address: {value: "Avenida El Sol 604, Cusco", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2705"}
+  founded: {from: "1924", source: "https://es.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo", note: "its own hall came in 1973"}
   stood: {from: "1973", source: "https://es.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo"}
 kinds:
   entertainment-venues: {}
@@ -22,13 +23,6 @@ sources:
   - https://es.wikipedia.org/wiki/Centro_Qosqo_de_Arte_Nativo
   - https://cosituc.gob.pe/centro-qosqo-de-arte-nativo/
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2705
-unmodelled:
-  - fact: "The Centro Qosqo de Arte Nativo was founded in 1924 and got its own hall on Avenida El Sol in 1973"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
-  - fact: "The hall of the Centro Qosqo was built between 1956, when its ground was granted, and 1973, when it was finished"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The oldest folk music and dance society of Peru, recognised by the state in 1933, whose company of about seventy
   dances and plays every day in its own theatre, from a repertoire of over fifty dances; it also keeps a small

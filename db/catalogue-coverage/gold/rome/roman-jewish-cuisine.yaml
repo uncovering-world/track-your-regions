@@ -14,7 +14,7 @@ sources:
   - https://en.wikipedia.org/wiki/Carciofi_alla_giudia
 unmodelled:
   - fact: "Roman Jewish cuisine is served in the restaurants of the former Ghetto, among them its specialities carciofi alla giudia and filled courgette flowers"
-    class: belongs-elsewhere
+    class: one-of-many-places
     missing: "a dish tied to the quarter of the city it is a speciality of; placed_in names a region of the region tree, and the Ghetto is a place"
 notes: |
   The cooking of Rome's Jewish community, which lived in the Ghetto that Paul IV established in 1555. A group of

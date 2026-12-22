@@ -219,12 +219,14 @@ describe('validateGold', () => {
     const missing = (cls: string): Record<string, string> => ({
       'bust-of-nefertiti.yaml': `${BERLIN['bust-of-nefertiti.yaml'] ?? ''}unmodelled:\n  - {fact: "the bust lacks its left eye", ${cls}missing: "a work's state"}\n`,
     });
-    const defined = (...names: string[]): string => names.map((name) => `- {class: ${name}, definition: "a definition"}\n`).join('');
+    const defined = (...names: string[]): string => names.map((name) => `- {class: ${name}, verdict: prose, definition: "a definition"}\n`).join('');
     expect(problemsWith(missing('class: work-state, '), defined('work-state'))).toEqual([]);
     expect(problemsWith(missing('class: work-sate, '), defined('work-state')))
       .toEqual(['berlin/bust-of-nefertiti.yaml: work-sate is no class of gap-classes.yaml', 'gap-classes.yaml: work-state holds no gap; remove it with its last entry']);
     expect(problemsWith(missing('class: work-state, '), defined('work-state', 'work-state')))
       .toEqual(['gap-classes.yaml: work-state is defined twice']);
+    expect(problemsWith(missing('class: work-state, '), '- {class: work-state, verdict: asked, definition: "asked of no issue"}\n').join('\n'))
+      .toMatch(/gap-classes\.yaml: 0\.issues/);
     expect(problemsWith(missing(''), defined()).join('\n')).toMatch(/bust-of-nefertiti\.yaml: unmodelled\.0\.class/);
   });
 

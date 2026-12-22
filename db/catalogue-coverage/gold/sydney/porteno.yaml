@@ -12,6 +12,7 @@ statements:
     - {value: Argentine restaurant, from: "2017~", source: "https://concreteplayground.com/sydney/restaurants/porteno", note: "reckoned: opened in 2011 and six years on Cleveland Street"}
     - {value: "restaurant, as MoVida", until: "2017~", source: "https://concreteplayground.com/sydney/restaurants/porteno", note: "reckoned from the same"}
   stood: true
+  founded: {from: "2011", source: "https://concreteplayground.com/sydney/restaurants/porteno"}
   access: {value: open, source: "https://www.porteno.com.au/", note: "every day, without hours (page of December 2026)"}
   visible: something
   website: https://www.porteno.com.au/
@@ -23,9 +24,9 @@ sources:
   - "https://www.porteno.com.au/"
   - "https://concreteplayground.com/sydney/restaurants/porteno"
 unmodelled:
-  - fact: "Porteño, an Argentine restaurant of Sydney, opened in 2011 on Cleveland Street and moved to Holt Street in Surry Hills"
-    class: founding
-    missing: "a place's founding at another site before it came to this one"
+  - fact: "Porteño was on Cleveland Street before it moved to Holt Street in Surry Hills"
+    class: history
+    missing: "the earlier house of a business that moved"
 notes: |
   Meat over an open fire, as in Argentina. Ben Milgate, Elvis Abrahanowicz and Joe Valore began it on Cleveland Street
   in 2011. The bar Bastardo and the Humble Bakery, by the same people, are at the same address.

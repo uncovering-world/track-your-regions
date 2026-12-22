@@ -20,7 +20,7 @@ sources:
   - "https://www.egyptindependent.com/all-days-travel-saqqara-abu-sir-dahshour-memphis/"
 unmodelled:
   - fact: "The Colossus of Ramesses II at Memphis was made in his reign, 1279-1213 BC"
-    class: field-scope
+    class: work-date
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   A limestone statue of Ramesses II, about 10 m long without its feet, lying on its back in a shelter of its own and

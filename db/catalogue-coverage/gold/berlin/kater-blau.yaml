@@ -31,8 +31,8 @@ sources:
   - "https://www.openstreetmap.org/way/293386107"
 unmodelled:
   - fact: "Kater Blau follows two clubs of the same people: Bar 25, a few metres away, from 2003 to September 2010, and Kater Holzig, for three years, in an old soap factory across the Spree"
-    class: founding
-    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+    class: history
+    missing: "earlier clubs of the same people at other addresses"
 notes: |
   The club of the Holzmarkt quarter, by the Spree: house and techno, confetti, and parties that may last for days. It has been called just Kater since August 2025, and guides and the survey still have
   the older name.

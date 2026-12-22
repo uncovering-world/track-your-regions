@@ -50,7 +50,7 @@ sources:
   - "https://www.visitberlin.de/en/franzosischer-dom"
 unmodelled:
   - fact: "The Huguenot Museum in the French Cathedral was closed for long before October 2021, when it opened again with a new exhibition"
-    class: part-state
+    class: history
     missing: "a closure of a part of a place: closure and access speak of the whole"
   - fact: "The French Cathedral is a protected monument on Berlin's list, number 09065017"
     class: designation

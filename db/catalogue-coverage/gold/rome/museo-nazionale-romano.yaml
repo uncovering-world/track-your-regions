@@ -7,6 +7,7 @@ statements:
   alias: [National Roman Museum]
   shape: none
   placed_in: Italy > Lazio > Rome
+  founded: {from: "1889-03-07", source: "https://it.wikipedia.org/wiki/Museo_Nazionale_Romano", note: "by a law of that day; it opened the following year"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
   picture: "Therme-vum-Diokletian.jpg"
@@ -16,10 +17,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
   - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
-unmodelled:
-  - fact: "The Museo Nazionale Romano was established by a law of 7 March 1889 and opened the following year"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   One state museum on four sites, each in its own building with its own door: the Museum of the Baths of
   Diocletian, its first seat in the baths' ruin; Palazzo Massimo alle Terme, the main one, with the ancient

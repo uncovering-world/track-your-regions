@@ -24,7 +24,7 @@ sources:
   - "https://kingstreetwharf.com.au/getting-here/"
 unmodelled:
   - fact: "King Street Wharf in Sydney was a row of industrial wharves in the early and middle 20th century"
-    class: founding
+    class: history
     missing: "what the ground was before the place, a use older than the place's own start"
 notes: |
   A waterfront of restaurants and bars on the city side of Darling Harbour, with flats and offices behind. Captain Cook Cruises' boats to Circular Quay and to Manly go from wharves 1 and 2. The public ferries used wharf 3 from October 2010 until 26 June 2017, when the wharf at Barangaroo was opened.

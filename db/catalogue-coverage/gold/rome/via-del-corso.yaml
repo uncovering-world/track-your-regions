@@ -25,10 +25,6 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Via_del_Corso
   - https://it.wikipedia.org/wiki/Via_del_Corso_(Roma)
-unmodelled:
-  - fact: "The straightening of Via del Corso under Paul III is dated only by the visit of Charles V it was made for, in 1536"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Rome's straight main street, about 1.5 km long and 10 m wide, from Piazza del Popolo to Piazza Venezia; its
   northern part is pedestrian. It follows the Via Flaminia of 220 BC, the Via Lata of the ancient city, and is named

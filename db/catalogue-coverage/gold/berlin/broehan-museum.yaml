@@ -15,6 +15,7 @@ statements:
     - {value: police academy, from: "1929", until: "", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/", note: "with the Stüler building next door"}
     - {value: barracks, until: "", source: "https://de.wikipedia.org/wiki/Bröhan-Museum", note: "built for the guards regiment of the palace"}
   stood: true
+  founded: {from: "1973", source: "https://de.wikipedia.org/wiki/Bröhan-Museum", note: "opened in a villa in Dahlem"}
   access: {value: open, source: "https://www.broehan-museum.de/service/", note: "a ticket; closed on Monday, 11:00-18:00"}
   visible: something
   website: https://www.broehan-museum.de/
@@ -31,9 +32,9 @@ sources:
   - "https://www.broehan-museum.de/service/"
   - "https://www.broehan-museum.de/das-museum/geschichte-des-hauses/"
 unmodelled:
-  - fact: "The Bröhan Museum was opened in 1973 in a villa in Dahlem, and moved into its present building in 1983"
-    class: founding
-    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+  - fact: "The Bröhan Museum was in a villa in Dahlem until it moved into its present building in 1983"
+    class: history
+    missing: "an institution's earlier house at another address"
 notes: |
   Art Nouveau, Art Deco and Functionalism, rooms of furniture, porcelain and glass from 1889 to 1939 with pictures of the Berlin
   Secession, given to the city by the businessman Karl H. Bröhan. The barracks it stands in belong to the group round

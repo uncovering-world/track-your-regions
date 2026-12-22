@@ -20,7 +20,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Yum_cha"
 unmodelled:
   - fact: "Yum cha is a custom of the Cantonese south of China, of Guangdong, Guangxi, Hong Kong and Macau, which came to Sydney with its emigrants"
-    class: belongs-elsewhere
+    class: origin
     missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
 notes: |
   "To drink tea" in Cantonese: small steamed and fried dishes shared around a pot of tea, in the morning and at midday. In the great halls of Haymarket trolleys still go from table to table, and one points at what one wants. The Eight seats 750.

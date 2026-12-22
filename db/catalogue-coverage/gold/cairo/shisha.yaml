@@ -34,7 +34,7 @@ unmodelled:
     class: belongs-elsewhere
     missing: "a custom of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
   - fact: "The water pipe was invented at Fatehpur Sikri by Akbar's physician Abul-Fath Gilani, or came from Safavid Persia and spread from there to India"
-    class: uncertain
+    class: origin
     missing: "an origin the sources dispute; no field holds where a custom began, nor that it is uncertain"
 notes: |
   Tobacco under a hot coal, its smoke drawn through water and a hose. A coffee house brings it to the table: a hagar

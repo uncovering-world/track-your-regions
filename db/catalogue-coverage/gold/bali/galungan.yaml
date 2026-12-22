@@ -27,7 +27,7 @@ unmodelled:
     class: moving-season
     missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
   - fact: "Galungan is told to have been first kept in the saka year 804, AD 882"
-    class: uncertain
+    class: first-date
     missing: "the year a feast began, known by tradition alone"
   - fact: "Indonesia listed Galungan and Kuningan as national intangible heritage in 2025"
     class: designation

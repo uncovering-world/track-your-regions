@@ -29,7 +29,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_محمد_(القلعة)"
 unmodelled:
   - fact: "The tiled tops of the minarets of al-Nasir Muhammad's mosque are supposed to be the work of a master from Tabriz"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "The columns of al-Nasir Muhammad's mosque come from ancient Egyptian temples and other old buildings"
     class: reused-part

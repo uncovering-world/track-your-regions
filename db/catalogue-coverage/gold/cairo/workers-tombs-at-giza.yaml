@@ -8,7 +8,7 @@ statements:
   placed_in: Egypt > Giza Governorate
   part_of: {value: giza-pyramid-complex, role: feature, source: "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/", note: "at the southeast of the plateau; the area's entry ticket is required beside its own"}
   construction: {from: "-2589~", until: "-2345~", source: "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza", note: "bounds: the cemetery was used at least from Khufu's reign to the end of the Fifth Dynasty, by the ministry's years of those kings; the ministry ties it to the town of those who built the complexes of Khafre and Menkaure"}
-  stood: {from: "-2345~", source: "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"}
+  stood: {from: "-25XX", source: "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza", note: "the cemetery was used at least from Khufu's reign, c. 2589-2566 BC"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/", note: "every day 07:00-17:00, EGP 700 for foreigners with the area ticket, by the page of 29 March 2026"}
   visible: something
   website: "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/"
@@ -21,10 +21,6 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/workers-town-and-cemetery/"
   - "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
-unmodelled:
-  - fact: "The tombs of the pyramid builders at Giza were built at some time between Khufu's reign and the end of the Fifth Dynasty, c. 2589-2345 BC"
-    class: bounded-date
-    missing: "tombs dated only by the reigns their town was lived in: construction would read the reigns' bounds as the building's"
 notes: |
   The cemetery of the people who built the pyramids, on the hillside west of their town, Heit al-Ghurab. Overseers
   lie in modest mudbrick mastabas low on the slope, with small domed tombs about them, and higher overseers and

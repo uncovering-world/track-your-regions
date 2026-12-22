@@ -24,8 +24,8 @@ sources:
   - "https://thehoneycombers.com/bali/canggu-hotel-bali-murah-resort/"
 unmodelled:
   - fact: "Desa Seni stood at Berawa, by Canggu, before it moved to the hills of Baturiti"
-    class: founding
-    missing: "a business's years at another address before it came to its present one"
+    class: history
+    missing: "an institution's earlier home at another address"
   - fact: "Each guest house of Desa Seni is an old wooden house from elsewhere in Indonesia, restored"
     class: reused-part
     missing: "old buildings moved to where they stand: their age and origin, apart from the place's construction"

@@ -14,6 +14,7 @@ statements:
   visible: something
   ruined: {source: "https://ar.wikipedia.org/wiki/حصن_بابليون", note: "of the walls only the south gate with its two towers and stretches of the rest are left; no page read says when it fell to ruin"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Babylon_Fortress"
+  founded: {from: "-0568%", source: "https://en.wikipedia.org/wiki/Babylon_Fortress", note: "by tradition: John of Nikiu, of the 7th century, has a fortress named Babylon founded here by Nebuchadnezzar II about this year"}
   stood: {from: "0300~", source: "https://en.wikipedia.org/wiki/Babylon_Fortress"}
   picture: "Cairo - Coptic area - Roman Tower.JPG"
 kinds:
@@ -29,9 +30,9 @@ unmodelled:
   - fact: "Babylon Fortress was built with stones taken from pharaonic temples"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
-  - fact: "John of Nikiu reports that a fortress named Babylon was first founded by Nebuchadnezzar II about 568 BC, and others give the Roman fortress to Trajan, 98-117"
+  - fact: "Some pages give the Roman fortress of Babylon to Trajan, 98-117, and not to Diocletian"
     class: uncertain
-    missing: "a founding held by some sources, apart from one known for certain"
+    missing: "two datings of one building: construction and stood hold one"
 notes: |
   The Roman fortress at the mouth of the canal that joined the Nile to the Red Sea, on the border of Lower and
   Middle Egypt. The canal ran between two great round towers and through its middle. It held out for about seven

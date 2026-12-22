@@ -8,6 +8,9 @@ statements:
   location: {value: {lat: -33.85056, lon: 151.26697}, source: "https://www.openstreetmap.org/way/4354480", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 2 m outside it"}
   placed_in: Australia > New South Wales > Sydney
   within: {value: nielsen-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park", note: "the beach of the park, itself a part of Sydney Harbour National Park"}
+  construction:
+    - {from: "2022", until: "2024-12", source: "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/park-management/community-engagement/sydney-harbour-national-park/nielsen-park-seawall-rebuild-project", note: "a new sea wall"}
+    - {from: "193X", until: "193X", source: "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/park-management/community-engagement/sydney-harbour-national-park/nielsen-park-seawall-rebuild-project", note: "the old sea wall, which a storm damaged in 2016"}
   closure: {from: "2022-03", until: "2024-12-12", source: "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/park-management/community-engagement/sydney-harbour-national-park/nielsen-park-seawall-rebuild-project", note: "while the sea wall was replaced; the old one was taken down from 1 March 2022"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park/visitor-info", note: "a shark net in the summer months, no lifeguards; a ramp leads down to the sand (page of 2026)"}
   visible: something
@@ -28,9 +31,6 @@ unmodelled:
   - fact: "The shark net at Shark Beach in Nielsen Park is in place only in the summer months"
     class: part-state
     missing: "a state of one part of a place in some months of each year"
-  - fact: "A new sea wall was built at Shark Beach in Nielsen Park between 2022 and December 2024, in place of one of the 1930s that a storm damaged in 2016"
-    class: field-scope
-    missing: "a wall built on a natural beach, which states no construction of its own"
 notes: |
   The harbour beach of Nielsen Park at Vaucluse, below lawns and fig trees, with a cafe in the old kiosk. For fear of sharks the trust that
   ran the park at first discouraged swimming; it had a swimming enclosure built by 1930 and a larger one in 1931. Hand stencils in ochre

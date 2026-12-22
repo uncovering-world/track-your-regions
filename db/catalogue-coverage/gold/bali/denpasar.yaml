@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {value: {lat: -8.657139, lon: 115.21767}, source: https://en.wikivoyage.org/wiki/Denpasar, note: "Puputan Square, the middle of the old town; Wikidata and both articles stand at -8.6717, 115.2339, by the monument in the quarter of Renon"}
   placed_in: Indonesia > Bali > Denpasar
+  founded: {from: "1788-02-27", source: "https://id.wikipedia.org/wiki/Kota_Denpasar", note: "by I Gusti Ngurah Made Pemecutan"}
   access: open
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Denpasar
@@ -22,10 +23,6 @@ sources:
   - https://en.wikivoyage.org/wiki/Denpasar
   - https://www.denpasarkota.go.id/
   - https://www.wikidata.org/wiki/Q11506
-unmodelled:
-  - fact: "Denpasar was founded on 27 February 1788 by I Gusti Ngurah Made Pemecutan"
-    class: founding
-    missing: "a city's founding: the day and the founder; stood and construction are a building's"
 notes: |
   The capital of Bali and its largest city, with 685,333 people in June 2026: markets, temples, the Bali Museum and the squares
   where the island remembers its wars. Few foreign visitors come to its temples, so bring a sarong and sash.

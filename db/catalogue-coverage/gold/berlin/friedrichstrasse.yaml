@@ -31,7 +31,7 @@ sources:
   - "https://www.visitberlin.de/en/shopping-around-friedrichstrasse"
 unmodelled:
   - fact: "While Berlin was divided the Wall cut Friedrichstraße in two, with the crossing of Checkpoint Charlie on it"
-    class: part-state
+    class: history
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   The old north-south street of the centre, from Oranienburger Tor over the Weidendammer Bridge and Unter den Linden to Mehringplatz. It was the

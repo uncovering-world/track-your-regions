@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -33.85985, lon: 151.20901}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1788~", source: "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales", note: "shortly after the colony began"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales"
@@ -19,11 +20,8 @@ sources:
   - "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales"
   - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks"
 unmodelled:
-  - fact: "The Rocks was settled shortly after the colony began in 1788"
-    class: founding
-    missing: "when a quarter was first settled: a quarter states no stood"
   - fact: "Hundreds of houses of The Rocks were demolished after the plague of 1900, and several hundred buildings more in the 1920s for the Sydney Harbour Bridge"
-    class: part-state
+    class: history
     missing: "the loss of part of a quarter whose other streets stand"
 notes: |
   The old quarter on the western side of Sydney Cove, just north-west of the city centre, of lanes, sandstone houses

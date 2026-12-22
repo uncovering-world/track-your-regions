@@ -38,9 +38,6 @@ unmodelled:
   - fact: "St Paul Outside the Walls stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
     class: extraterritorial
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
-  - fact: "The rebuilding of St Paul Outside the Walls after the fire of 1823 is dated from Leo XII's appeal of 1825, a bound on its start"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Outside the Aurelian Walls, over the traditional burial place of St Paul; the Holy See owns it and it is
   extraterritorial. The ancient basilica burned on 15 July 1823; the rebuilding,

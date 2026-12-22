@@ -4,7 +4,10 @@ expectation: sydney-gay-and-lesbian-mardi-gras
 ids: {wikidata: Q1809145}
 statements:
   name: Sydney Gay and Lesbian Mardi Gras
-  alias: [Mardi Gras, Sydney Mardi Gras]
+  alias:
+    - Mardi Gras
+    - Sydney Mardi Gras
+    - {value: Sydney Gay Mardi Gras, from: "1981", until: "1988", source: "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras"}
   shape: none
   placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras"}
   held_at:
@@ -33,9 +36,6 @@ unmodelled:
   - fact: "The first Mardi Gras was a march on the night of 24 June 1978, which ended in 53 arrests; it moved to the summer in 1981"
     class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
-  - fact: "The first Mardi Gras of 1978 was held in June, and the event was called the Sydney Gay Mardi Gras from 1981 and the Sydney Gay and Lesbian Mardi Gras from 1988"
-    class: founding
-    missing: "a festival's earlier form and names; a place has no period for a name and none for what it was before"
   - fact: "The Sydney Gay and Lesbian Mardi Gras has more than a hundred events, in theatres, clubs and cinemas all over the city"
     class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"

@@ -17,6 +17,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Kōryū-ji
   picture: "Kouryuji Taishiden.jpg"
   address: 32 Uzumasa Hachioka-chō, Ukyō-ku, Kyoto
+  founded: {from: "0603?", source: "https://ja.wikipedia.org/wiki/広隆寺", note: "by tradition, as the Hata clan's temple; another of its traditions has 622"}
   stood:
     - {from: "0794~", until: "0818", reason: destroyed, source: https://ja.wikipedia.org/wiki/広隆寺, note: "the prevailing view: founded in the early 7th century near the present Hirano Shrine and moved to Uzumasa about the time the capital moved to Heian-kyō (平安遷都前後); it burned entirely in Kōnin 9 (818) (全焼)"}
     - {from: "08XX", until: "1150", reason: destroyed, source: https://ja.wikipedia.org/wiki/広隆寺, note: "Dōshō, its abbot from 836, restored the burned halls; it burned entirely again in Kyūan 6 (1150)"}
@@ -28,9 +29,9 @@ sources:
   - https://en.wikipedia.org/wiki/Kōryū-ji
   - https://ja.wikipedia.org/wiki/広隆寺
 unmodelled:
-  - fact: "Kōryū-ji was founded as the Hata clan's temple in 603 or 622, by its traditions, most likely on the site of the Kitano temple ruins in Kita-ku, before it moved to Uzumasa"
-    class: founding
-    missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
+  - fact: "Kōryū-ji most likely stood at first on the site of the Kitano temple ruins in Kita-ku, before it moved to Uzumasa"
+    class: history
+    missing: "an institution's earlier home at another address"
 notes: |
   The Hata clan's temple, the oldest in Kyoto by its claim, in Uzumasa. Its Lecture Hall (Kōdō, the "Red Hall")
   of 1165 is among the few Heian buildings in the city, much altered; the Keikyū-in main hall is a National

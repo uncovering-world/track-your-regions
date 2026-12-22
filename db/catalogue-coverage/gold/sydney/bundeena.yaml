@@ -19,8 +19,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-south/bundeena"
 unmodelled:
   - fact: "The first settler at Bundeena, Owen Byrne, was granted land in 1832, and the ferry from Cronulla began in 1915"
-    class: founding
-    missing: "the beginning of a village: a town states no stood"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   The beach village on the southern shore of Port Hacking, on the outskirts of southern Sydney, surrounded by the
   Royal National Park. It is reached by the ferry from Cronulla, of 20 to 30 minutes, or by road through the park. The

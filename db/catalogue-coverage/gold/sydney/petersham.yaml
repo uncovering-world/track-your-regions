@@ -19,8 +19,8 @@ sources:
   - "https://en.wikipedia.org/wiki/Petersham,_New_South_Wales"
 unmodelled:
   - fact: "Major Francis Grose began farming at Petersham in 1793 and named it after his native village in Surrey, and it was a municipality from 1871 until its merger into Marrickville in 1948"
-    class: founding
-    missing: "when a suburb was first settled and its years as a town of its own: a quarter states no stood"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   An inner-west suburb six kilometres south-west of the centre known for its Portuguese restaurants, flame-grilled
   chicken and shops around New Canterbury Road and Audley Street, where a Portuguese festival is held each year; the

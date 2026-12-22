@@ -20,8 +20,8 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo"
 unmodelled:
   - fact: "Alexander Macleay was granted 22 hectares at Elizabeth Bay in 1828"
-    class: founding
-    missing: "when a suburb was first granted: a quarter states no stood"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   The small harbourside suburb three kilometres east of the centre, between Potts Point and Rushcutters Bay, by its
   article the most densely populated in Australia, around Elizabeth Bay House, the villa of Alexander Macleay, who was

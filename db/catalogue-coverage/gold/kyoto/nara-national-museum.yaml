@@ -27,6 +27,8 @@ statements:
     - {osm: way/97666701}
     - {osm: way/921353198}
   address: 50 Noboriōji-chō, Nara
+  founded: {from: "1889", source: "https://ja.wikipedia.org/wiki/奈良国立博物館", note: "as the Imperial Nara Museum"}
+  use: {value: museum, from: "1895-04-29", source: "https://ja.wikipedia.org/wiki/奈良国立博物館", note: "the opening"}
   stood: {from: "1894", source: https://ja.wikipedia.org/wiki/奈良国立博物館}
 kinds:
   art-museums: {}
@@ -34,10 +36,6 @@ sources:
   - https://en.wikipedia.org/wiki/Nara_National_Museum
   - https://ja.wikipedia.org/wiki/奈良国立博物館
   - https://ja.wikipedia.org/wiki/奈良公園
-unmodelled:
-  - fact: "The Imperial Nara Museum was established as an institution in 1889; its building was built in 1892-1894 and the museum opened on 29 April 1895"
-    class: founding
-    missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The national museum of Buddhist art, on the former precinct of Kōfuku-ji at the west end of Nara Park. Its
   galleries are the original building (the Nara Buddhist Sculpture Hall since 2010, an Important Cultural

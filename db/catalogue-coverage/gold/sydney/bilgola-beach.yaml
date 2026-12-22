@@ -8,6 +8,7 @@ statements:
   location: {value: {lat: -33.64514, lon: 151.32837}, source: "https://www.openstreetmap.org/way/4042505", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 7 m outside it"}
   address: "The Serpentine, Bilgola Beach NSW 2107"
   placed_in: Australia > New South Wales > Sydney
+  construction: {from: "196X", until: "196X", source: "https://oceanpoolsnsw.net.au/bilgola-rock-pool-bilgola-nsw-2107/", note: "the rock pool"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/destination-information/bilgola-beach", note: "patrolled on weekends and public holidays (page of 2026)"}
   visible: something
   picture: "Houses above Bigola Beach (6587211519).jpg"
@@ -20,10 +21,6 @@ sources:
   - "https://oceanpoolsnsw.net.au/bilgola-rock-pool-bilgola-nsw-2107/"
   - "https://beachsafe.org.au/beach/nsw/pittwater/bilgola-plateau/bilgola"
   - "https://www.openstreetmap.org/way/4042505"
-unmodelled:
-  - fact: "The rock pool of Bilgola Beach was built in the 1960s"
-    class: field-scope
-    missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A quiet surf beach of 500 metres that faces south-east below steep headlands, with Bilgola Head to the north and Newport Head
   to the south. Rips against the rocks at each end can be treacherous. The rock pool at the southern end, 50 metres with

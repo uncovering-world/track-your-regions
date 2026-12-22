@@ -4,10 +4,13 @@ expectation: parramatta
 ids: {wikidata: Q21319}
 statements:
   name: Parramatta
-  alias: ["Burramatta", "Rose Hill"]
+  alias:
+    - "Burramatta"
+    - {value: Rose Hill, from: "1788-11-02", until: "1791-06-04", source: "https://en.wikipedia.org/wiki/Parramatta"}
   shape: area
   location: {lat: -33.81472, lon: 151.00167}
   placed_in: Australia > New South Wales > Sydney
+  founded: {from: "1788-11-02", source: "https://en.wikipedia.org/wiki/Parramatta", note: "as Rose Hill, by Governor Phillip"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Parramatta"
@@ -20,9 +23,9 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta"
   - "https://www.sydney.com/articles/day-trip-to-parramatta"
 unmodelled:
-  - fact: "Governor Phillip founded Parramatta on 2 November 1788 as Rose Hill and gave it its present name on 4 June 1791; it was gazetted as a city on 19 November 1976"
-    class: founding
-    missing: "the founding of a town and its rank as a city: a quarter states no stood"
+  - fact: "Parramatta was gazetted as a city on 19 November 1976"
+    class: history
+    missing: "a quarter's first mention, its rank and the city it belonged to: a founding is one date"
 notes: |
   The old town at the head of the Parramatta River, 24 km west of the centre, and now the business centre of western
   Sydney: Parramatta Park with Old Government House, the restaurants of Church Street, the Riverside Theatres and the

@@ -14,7 +14,7 @@ statements:
     - {until: "1611", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the great abbot's hall, a National Treasure: a hall of the old imperial palace Hideyoshi built in the Tenshō era, given to the temple in Keichō 16 (1611) (unmodelled)"}
     - {until: "1628", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Sanmon, given by Tōdō Takatora in Kan'ei 5 (1628)"}
     - {until: "1641", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the imperial messenger's gate, said to be the palace's Hi-no-gomon given by Empress Meishō in Kan'ei 18 (1641) and moved here (unmodelled)"}
-    - {from: "1624", until: "1645", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the small abbot's hall joined to the great one, a National Treasure with it, held to be the small study of Fushimi Castle, of the Kan'ei era, which the page gives as 1624-1645 (unmodelled)"}
+    - {from: "1624", until: "1645", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the small abbot's hall joined to the great one, a National Treasure with it, held to be the small study of Fushimi Castle, of the Kan'ei era, which the page gives as 1624-1645"}
     - {until: "1888", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Suirokaku, the brick aqueduct of the Lake Biwa Canal through the precinct, built in 1888 to Tanabe Sakurō's design, a National Treasure since 2025"}
     - {until: "1909", source: https://ja.wikipedia.org/wiki/南禅寺, note: "the Dharma hall, the main hall, burned in 1895 and rebuilt in 1909"}
   access: open
@@ -33,14 +33,11 @@ sources:
   - https://ja.wikipedia.org/wiki/南禅寺
 unmodelled:
   - fact: "Nanzen-ji's Hōjō garden is said to be the work of Kobori Enshū"
-    class: uncertain
+    class: attributed-maker
     missing: a maker held as an attribution, apart from a maker known for certain
   - fact: "Nanzen-ji's great abbot's hall is a hall of the imperial palace Hideyoshi built in the Tenshō era, given in 1611, its small abbot's hall a study of Fushimi Castle, its middle gate the gate of Matsui Yasuyuki's residence in that castle, given in 1601, and its imperial messenger's gate the palace's Hi-no-gomon, given in 1641"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
-  - fact: "Nanzen-ji's small abbot's hall is dated only to the Kan'ei era (1624-1645)"
-    class: bounded-date
-    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Nanzen-ji branch of Rinzai Zen, placed above the Five Mountains of Kyoto and Kamakura.
   The fires of 1393 and 1447 took its main buildings, which were soon rebuilt; that of 1467 took all of it.

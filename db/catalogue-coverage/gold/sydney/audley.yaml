@@ -8,6 +8,11 @@ statements:
   location: {lat: -34.0731, lon: 151.057}
   placed_in: Australia > New South Wales > Sydney
   within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/royal-national-park-visitor-centre"}
+  construction:
+    - {from: "2010", until: "2010", source: "https://audleydancehall.com.au/about/", note: "the dance hall refurbished"}
+    - {until: "1949", source: "https://audleydancehall.com.au/about/", note: "the dance hall"}
+    - {until: "1900", source: "https://en.wikipedia.org/wiki/Audley,_New_South_Wales", note: "the floodgates of the weir"}
+  use: {value: boat hire, from: "1893", source: "https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed", note: "the boatshed"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed", note: "$12 a vehicle a day to enter the park, open 7:00-20:30; boats for hire 10:00-17:00 from Tuesday to Sunday; the visitor centre 8:30-16:30, shut on Christmas Day (pages of 2026)"}
   visible: something
   website: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/royal-national-park-visitor-centre"
@@ -26,9 +31,6 @@ unmodelled:
   - fact: "Audley in the Royal National Park is a riverside picnic ground with a boatshed, a dance hall and a visitor centre"
     class: no-kind
     missing: "a kind for a picnic ground or a day-trip spot inside a national park"
-  - fact: "The floodgates of the weir at Audley were built in 1900, its boatshed has worked since 1893, and its dance hall was built in 1949 and refurbished in 2010"
-    class: field-scope
-    missing: "the building of parts of a locality, which states no construction of its own"
 notes: |
   A riverside precinct of the Royal National Park, where the Hacking River meets Kangaroo Creek: lawns under trees,
   rowing boats and canoes from an old boatshed, a dance hall that is now a cafe and a place for weddings, and the

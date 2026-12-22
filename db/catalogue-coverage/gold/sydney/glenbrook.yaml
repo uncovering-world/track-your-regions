@@ -4,10 +4,13 @@ expectation: glenbrook
 ids: {wikidata: Q5568187}
 statements:
   name: Glenbrook
-  alias: ["Brookdale", "Wascoe's Siding"]
+  alias:
+    - {value: Brookdale, from: "1878", until: "1879", source: "https://en.wikipedia.org/wiki/Glenbrook,_New_South_Wales", note: "the railway stop"}
+    - {value: Wascoe's Siding, until: "1878", source: "https://en.wikipedia.org/wiki/Glenbrook,_New_South_Wales", note: "the railway stop"}
   shape: area
   location: {lat: -33.76667, lon: 150.61944}
   placed_in: Australia > New South Wales > Blue Mountains
+  founded: {from: "1885", source: "https://en.wikipedia.org/wiki/Glenbrook,_New_South_Wales", note: "the village by the station proclaimed, six years after it was named"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Glenbrook,_New_South_Wales"
@@ -18,10 +21,6 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Glenbrook,_New_South_Wales"
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/springwood/destination-information/glenbrook"
-unmodelled:
-  - fact: "The railway stop at Glenbrook was called Wascoe's Siding, then Brookdale in 1878, and was named Glenbrook in 1879; a village grew by the station and was proclaimed six years later"
-    class: founding
-    missing: "the beginning and naming of a village: a town states no stood"
 notes: |
   The village of the lower Blue Mountains, 63 km west of the centre of Sydney and at 163 m, with cafés, a visitor
   centre on the highway, and the way into the Blue Mountains National Park for the waterholes of Glenbrook Creek,

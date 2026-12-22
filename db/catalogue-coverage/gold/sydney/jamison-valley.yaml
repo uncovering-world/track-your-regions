@@ -8,6 +8,7 @@ statements:
   location: {lat: -33.75824, lon: 150.33388}
   placed_in: Australia > New South Wales > Blue Mountains
   within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts", note: "the park closes and opens the valley's tracks; no page read says whether all of the valley is in it"}
+  use: {value: coal mine, from: "1872~", until: "", source: "https://en.wikipedia.org/wiki/Jamison_Valley", note: "started by John Britty North; its railway up the cliff is now the Katoomba Scenic Railway"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts", note: "on foot, or seen from the lookouts of Katoomba, Leura and Wentworth Falls; some of its tracks are closed"}
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Jamison_Valley"
@@ -23,9 +24,6 @@ unmodelled:
   - fact: "Tracks of the Jamison Valley are closed for the risk of landslides and rockfalls, the National Pass west of Wentworth Falls and the Wentworth Pass among them, by the park's alert of 20 October 2026"
     class: part-state
     missing: "the closing of some tracks of a valley while others are open"
-  - fact: "Coal was mined in the Jamison Valley from about 1872 by John Britty North, whose railway up the cliff is now the Katoomba Scenic Railway"
-    class: field-scope
-    missing: "a former industry in a natural place, which states no use of its own"
 notes: |
   The valley below the cliffs of Katoomba, Leura and Wentworth Falls, about 4 km from north to south and 10 km from
   west to east by the article, and 400 m deep, under eucalypt forest. The Three Sisters stand on its northern edge and

@@ -9,6 +9,7 @@ statements:
   placed_in: Australia > New South Wales > Wollongong
   within: {value: wollongong, source: "https://en.wikipedia.org/wiki/Stanwell_Park", note: "a coastal village and northern suburb of Wollongong"}
   part_of: {value: grand-pacific-drive-and-sea-cliff-bridge, role: member, ordinal: 2, source: "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park/attractions/grand-pacific-drive-sydney-wollongong-and-beyond"}
+  founded: {from: "1907~", source: "https://en.wikipedia.org/wiki/Stanwell_Park", note: "the sale of the land in building lots"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Stanwell_Park"
@@ -21,9 +22,9 @@ sources:
   - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park"
   - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park/attractions/grand-pacific-drive-sydney-wollongong-and-beyond"
 unmodelled:
-  - fact: "Stanwell Park was the name of the farm on the land granted to Matthew John Gibbons in 1824; its land was sold in building lots from about 1907"
-    class: founding
-    missing: "the beginning and naming of a village: a town states no stood"
+  - fact: "Stanwell Park was the name of the farm on the land granted to Matthew John Gibbons in 1824"
+    class: history
+    missing: "a land grant or a first house, which is no founding"
 notes: |
   The beach village in a small valley at the southern edge of the Royal National Park, about an hour by train from
   Sydney, known for the hang gliders and paragliders that take off from Bald Hill above it. Lawrence Hargrave flew his

@@ -30,7 +30,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q910232"
 unmodelled:
   - fact: "The first Government House, built in 1788, stood on the ground of the Museum of Sydney until it was demolished in 1845-1846; its foundations were found in February 1983"
-    class: founding
+    class: history
     missing: "the building that a museum was made to mark, on the same ground and gone but for its footings: stood and construction speak of the museum"
 notes: |
   A museum of the city built over and round the footings of the house where the first nine governors lived and where Arabanoo, Colebee and Bennelong were held;

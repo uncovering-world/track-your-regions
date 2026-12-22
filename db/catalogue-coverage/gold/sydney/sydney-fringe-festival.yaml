@@ -34,8 +34,8 @@ unmodelled:
     class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
   - fact: "An earlier Sydney Fringe Festival was held at Bondi from 1994 to 2002"
-    class: founding
-    missing: "an earlier festival of the same name; a place has no field for what bore its name before"
+    class: history
+    missing: "an earlier festival of the same name"
 notes: |
   The largest independent arts festival of the state: comedy, cabaret, theatre and music by whoever puts a show on, in
   more than seventy places for a month. It is open to all who want to take part.

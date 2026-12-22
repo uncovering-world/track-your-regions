@@ -10,7 +10,7 @@ statements:
   placed_in: Peru > Cusco Region > Canchis
   construction: {from: "1493?", until: "1527?", source: "https://en.wikipedia.org/wiki/Raqch'i", note: "bounds, not dates: by Inca tradition Huayna Cápac (1493-1527) ordered the great temple; the Incas built the rest at dates no page gives"}
   ruined: {source: "https://en.wikipedia.org/wiki/Raqch'i", note: "the temple was destroyed by the Spaniards; at a date no page gives"}
-  stood: {from: "1527?", source: "https://en.wikipedia.org/wiki/Raqch'i"}
+  stood: {from: "1510%", source: "https://en.wikipedia.org/wiki/Raqch'i", note: "about the middle of Huayna Cápac's reign, 1493-1527, to which Inca tradition gives the great temple"}
   access: {value: open, source: https://www.culturacusco.gob.pe/parques/raqchi/, note: "the Ministry gives the hours as 07:00 to 17:00"}
   visible: something
   website: https://www.culturacusco.gob.pe/parques/raqchi/
@@ -26,10 +26,6 @@ sources:
   - https://www.culturacusco.gob.pe/parques/raqchi/
   - https://en.wikivoyage.org/wiki/Cuzco
   - https://www.openstreetmap.org/way/73910106
-unmodelled:
-  - fact: "By Inca tradition the temple of Wiracocha at Raqchi was built on the order of Huayna Cápac, who reigned 1493-1527"
-    class: bounded-date
-    missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
 notes: |
   An Inca sanctuary and way station at 3,480 m by the Vilcanota, 117 km from Cusco on the road to Puno. What stands
   of the temple is its middle wall of adobe on a stone base, 92 m long and 14 m high by the Ministry (18 to 20 m by the

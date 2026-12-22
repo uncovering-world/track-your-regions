@@ -281,11 +281,15 @@ export const cityFileSchema = z.strictObject({
   notes: z.string().optional(),
 });
 
-/** The classes a gap is filed under, each with the definition an annotator applies to the next fact. */
-export const gapClassesFileSchema = z.array(z.strictObject({
-  class: z.string().regex(SLUG),
-  definition: z.string().min(1),
-}));
+/**
+ * The classes a gap is filed under, each with the definition an annotator applies to the next fact, and what the
+ * review of the gaps settled: the model is asked to hold it, in the issues named, or prose can say it.
+ */
+export const gapClassesFileSchema = z.array(z.discriminatedUnion('verdict', [
+  z.strictObject({ class: z.string().regex(SLUG), verdict: z.literal('asked'), issues: z.array(z.number().int().positive()).min(1), definition: z.string().min(1) }),
+  z.strictObject({ class: z.string().regex(SLUG), verdict: z.literal('prose'), definition: z.string().min(1) }),
+]));
+export type GapClass = z.infer<typeof gapClassesFileSchema>[number];
 
 /** A statement's value as written, short or whole: a point or an OpenStreetMap reference is a value itself. */
 export function statementValue(statement: unknown): unknown {

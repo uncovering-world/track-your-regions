@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 30.05278, lon: 31.24833}
   placed_in: Egypt > Cairo Governorate
+  founded: {from: "14XX", source: "https://en.wikipedia.org/wiki/Azbakeya", note: "later in the century, when the emir Azbak, one of Qaytbay's princes, built his residence and dug the pond; a large quarter by 1495, by the Arabic article"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Azbakeya"
@@ -23,9 +24,6 @@ sources:
   - "https://www.maspero.eg/articles/2026/03/12/933717/حديقة-الأزبكية"
   - "https://www.egyptindependent.com/pm-inspects-revitalization-of-historic-azbakeya-garden-ahead-of-opening/"
 unmodelled:
-  - fact: "Azbakeya grew in the later 15th century around the pond and the residence of the emir Azbak, and was a large quarter by 1495"
-    class: founding
-    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
   - fact: "Azbakeya Garden, laid out in 1872 by Barillet-Deschamps on the filled pond, was restored by 6 September 2025, and no page read tells of its opening again"
     class: part-state
     missing: "the closure of one part of a quarter, a garden with no file of its own, while the quarter is open"

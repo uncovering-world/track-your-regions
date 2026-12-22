@@ -18,6 +18,7 @@ statements:
     - {from: "2015~", until: "2018", source: "https://egyptianstreets.com/2017/11/02/maison-groppi-cairos-downtown-historical-gem-to-reawaken-following-renovations/", note: "the works had gone on for two years by 2 November 2017; the page of 2025 writes 2017-2018"}
   visible: something
   wikipedia_url: "https://ar.wikipedia.org/wiki/جروبي"
+  founded: {from: "1890?", source: "https://egyptianstreets.com/2025/09/13/groppi-cairos-cultural-and-cinematic-icon/", note: "in Alexandria, by this page, which has the first Cairo shop open in 1909; another page has the house founded in Cairo in 1891"}
   stood: {from: "1924", source: "https://ar.wikipedia.org/wiki/ميدان_طلعت_حرب"}
   picture: "J.Groppi.JPG"
 kinds:
@@ -35,10 +36,6 @@ sources:
   - "https://www.localguidetoegypt.com/post/13-egyptian-dessert-shops-patisseries-more-than-50-years-old"
   - "https://egyptianstreets.com/2017/11/02/maison-groppi-cairos-downtown-historical-gem-to-reawaken-following-renovations/"
   - "https://egyptianstreets.com/2019/06/12/these-five-egyptian-dessert-and-pastry-shops-are-more-than-50-years-old/"
-unmodelled:
-  - fact: "The house of Groppi was founded before its café on Talaat Harb Square: in Alexandria in 1890, or in Cairo in 1891 or 1909, by different pages"
-    class: founding
-    missing: "a business's founding at another address before it came to its present one, apart from its use of this building"
 notes: |
   The famous tea room and chocolate shop of old Cairo, on the ground floor of a corner building on Talaat Harb Square.
   Giacomo Groppi, a Swiss, came to Egypt in the 1880s. The pages disagree on his first shop: Alexandria in 1890 and

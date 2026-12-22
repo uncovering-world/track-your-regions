@@ -26,8 +26,8 @@ sources:
   - "https://ar.wikipedia.org/wiki/كوبري_قصر_النيل"
 unmodelled:
   - fact: "The first bridge here, the El Gezira Bridge, was built from 1869 to 1871 by Linant de Bellefonds with the Fives-Lille company, and was replaced by the present one"
-    class: founding
-    missing: "a place's earlier building on its site, before what stands: a founding apart from the construction"
+    class: history
+    missing: "another bridge on the same ground before the present one"
   - fact: "The four bronze lions of Qasr el-Nil Bridge are of the late 19th century, older than the bridge they guard"
     class: reused-part
     missing: "a part made long before the place and set into it: its time has no field apart from the place's construction"

@@ -37,8 +37,8 @@ unmodelled:
     class: designation
     missing: "a state's listing of a lighthouse and its year"
   - fact: "The Stewart Towers, two wooden huts with lights, stood on Barrenjoey Head from 1868 until the lighthouse of 1881 took their place"
-    class: founding
-    missing: "a lighthouse's earlier light on the same headland, before the tower that stands: a founding apart from the construction"
+    class: history
+    missing: "older lights of another name on the same headland"
 notes: |
   The sandstone tower at the northern tip of Sydney, above Palm Beach, with its keepers' cottages beside it. The tower is
   19.5 m high and its light 113 m above the sea; the park's page says that the lighthouse sits 91 m above it. The survey's

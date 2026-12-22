@@ -24,7 +24,7 @@ statements:
     - {value: Artus Quellinus the Elder, role: artist, source: "https://en.wikipedia.org/wiki/St._Mary's_Church,_Berlin", note: "the tomb of Otto Christoph von Sparr"}
     - {value: Hermann Blankenstein, role: architect, source: "https://de.wikipedia.org/wiki/Marienkirche_(Berlin-Mitte)", note: "the restoration of 1893-1895"}
   use: {value: church, from: "1292", source: "https://de.wikipedia.org/wiki/Marienkirche_(Berlin-Mitte)", note: "named as a parish church on 3 January 1292; Protestant since 1539"}
-  stood: {from: "1292", source: "https://de.wikipedia.org/wiki/Marienkirche_(Berlin-Mitte)", note: "the first word of it; badly damaged in the war and repaired in the 1950s and in 1969-1970"}
+  stood: {from: "1270~", source: "https://de.wikipedia.org/wiki/Marienkirche_(Berlin-Mitte)", note: "in the opinion of historians of building; first named on 3 January 1292; badly damaged in the war and repaired in the 1950s and in 1969-1970"}
   access: {value: open, source: "https://marienkirche-berlin.de/", note: "11:00-16:00 since 9 November until further notice, by a notice that names no year; else daily 10:00-18:00; free"}
   visible: something
   dedicated_to: {value: Q345, source: "https://de.wikipedia.org/wiki/Marienkirche_(Berlin-Mitte)", note: "Mary, mother of Jesus"}
@@ -40,10 +40,6 @@ sources:
   - "https://marienkirche-berlin.de/kirchen-standorte/"
   - "https://marienkirche-berlin.de/totentanz-in-der-st-marienkirche-berlin-am-alexanderplatz/"
   - "https://www.visitberlin.de/en/marienkirche"
-unmodelled:
-  - fact: "St. Mary's Church is thought to be of about 1270, and is first named on 3 January 1292"
-    class: bounded-date
-    missing: "a year that is the first word of a place, not its start"
 notes: |
   The oldest town church of Berlin still in use, of brick on walls of field stones, in a park where a dense quarter
   stood before the war. It is beside the television tower and near Alexanderplatz. In the hall under the tower is the

@@ -15,7 +15,6 @@ statements:
     - {from: "1296", until: "1296", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "Sultan Lajin's great restoration: the domed fountain of today, the pulpit and, by some, the minaret as it stands"}
     - {from: "1927", until: "1929", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "the ceiling and the fallen arches of the prayer hall"}
     - {from: "1947", until: "1948", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "the western walls of the outer enclosure"}
-  maker: {value: al-Nasrani, role: architect, source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "by al-Balawi, who wrote in the 10th century"}
   use:
     - {value: caravanserai, from: "11XX", until: "", source: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun", note: "for pilgrims of North Africa on their way to Mecca"}
     - {value: warehouse, from: "1263", until: "", source: "https://ar.wikipedia.org/wiki/مسجد_ابن_طولون", note: "Baybars made its annexes a granary, 662 AH"}
@@ -40,7 +39,7 @@ sources:
   - "https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt"
 unmodelled:
   - fact: "The architect of Ibn Tulun's mosque is al-Nasrani for al-Balawi, whom some take for Sa'id ibn Katib al-Farghani, and others name Ahmad ibn Muhammad al-Hasib"
-    class: uncertain
+    class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   The oldest mosque in Cairo that keeps its first form, built for Ibn Tulun's capital al-Qata'i on the hill of
