@@ -157,7 +157,7 @@ export async function unrejectExperience(
 
   await inTransaction(async client => {
     const before = await standingIn(client, experienceId, regionId);
-    const result = await client.query<{ reason: string | null; rejected_by: number; created_at: Date | null }>(
+    const result = await client.query<{ reason: string | null; rejected_by: number | null; created_at: Date | null }>(
       `DELETE FROM experience_rejections WHERE experience_id = $1 AND region_id = $2
        RETURNING reason, rejected_by, created_at`,
       [experienceId, regionId],

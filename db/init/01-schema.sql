@@ -478,6 +478,10 @@ END $$;
 -- =============================================================================
 -- Users (with authentication support)
 -- =============================================================================
+-- A column that references users is one of two things (ADR-0225, #1176). It is the person's own row,
+-- ON DELETE CASCADE: a visit, a token. Or it is an act, ON DELETE SET NULL and nullable: the act
+-- outlives the account. So whether a curator acted is asked of <verb>_at or of the log's actor;
+-- <verb>_by says only who, and is null once their account is gone.
 
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
@@ -2756,7 +2760,7 @@ CREATE TABLE IF NOT EXISTS experiences (
 
     -- Curation fields
     is_manual BOOLEAN NOT NULL DEFAULT FALSE,
-    created_by INTEGER REFERENCES users(id),
+    created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
     curated_fields VARCHAR(40)[] NOT NULL DEFAULT '{}',
     status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'draft', 'archived')),
 
@@ -2811,13 +2815,13 @@ CREATE TABLE IF NOT EXISTS experience_sync_logs (
     total_updated INTEGER DEFAULT 0,
     total_errors INTEGER DEFAULT 0,
     error_details JSONB,  -- Array of error objects with details
-    triggered_by INTEGER REFERENCES users(id),  -- Admin who triggered the sync
+    triggered_by INTEGER REFERENCES users(id) ON DELETE SET NULL,  -- Admin who triggered the sync
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 COMMENT ON TABLE experience_sync_logs IS 'Audit log for experience sync operations';
 COMMENT ON COLUMN experience_sync_logs.status IS 'Sync status: running, then success, partial, failed or cancelled (CHECK; @tyr/shared/runStatuses)';
-COMMENT ON COLUMN experience_sync_logs.triggered_by IS 'Admin user who triggered the sync (NULL for scheduled syncs)';
+COMMENT ON COLUMN experience_sync_logs.triggered_by IS 'The admin who started the run; every run is started by one, so NULL is an admin whose account was deleted.';
 
 CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_source ON experience_sync_logs(source_id);
 CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_status ON experience_sync_logs(status) WHERE status = 'running';
@@ -3599,7 +3603,7 @@ CREATE TABLE IF NOT EXISTS curator_assignments (
     scope_type VARCHAR(20) NOT NULL CHECK (scope_type IN ('region', 'source', 'global')),
     region_id INTEGER REFERENCES regions(id) ON DELETE CASCADE,
     source_id INTEGER REFERENCES experience_sources(id) ON DELETE CASCADE,
-    assigned_by INTEGER NOT NULL REFERENCES users(id),
+    assigned_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
     assigned_at TIMESTAMPTZ DEFAULT NOW(),
     notes TEXT,
     -- Ensure correct nullable combinations per scope_type
@@ -3627,8 +3631,8 @@ COMMENT ON COLUMN curator_assignments.scope_type IS 'Permission scope: global (a
 CREATE TABLE IF NOT EXISTS experience_curation_log (
     id SERIAL PRIMARY KEY,
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    -- Null on the catalogue's own merge alone (ADR-0086): the check below.
-    curator_id INTEGER REFERENCES users(id),
+    -- Null on the catalogue's own act, and once the curator's account is deleted: actor tells the two apart.
+    curator_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
     action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back', 'border_answered', 'past_position_changed', 'ruin_changed')),
     region_id INTEGER REFERENCES regions(id) ON DELETE SET NULL,
     details JSONB,
@@ -3647,7 +3651,6 @@ ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curatio
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
     CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back', 'border_answered', 'past_position_changed', 'ruin_changed', 'worship_changed'));
 
--- A curator_id is NULL where the catalogue acted in its own name.
 -- Who acted, and the acts the catalogue takes in its own name, are db/init/02-gate.sql's.
 ALTER TABLE experience_curation_log ALTER COLUMN curator_id DROP NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_curation_log_experience ON experience_curation_log(experience_id);
@@ -3658,8 +3661,9 @@ COMMENT ON TABLE experience_curation_log IS 'Audit trail of all curator actions 
 
 -- Two rows that are one place become one place by a merge that can be undone
 -- (#1247, ADR-0046, ADR-0086). A merge is a row here recording what it moved,
--- which the undo moves back; merged_by is null on the catalogue's own merge
--- (an equal Wikidata item). The folded place is marked merged_into_id and
+-- which the undo moves back; reason says whose merge it is, and merged_by is
+-- null on the catalogue's own (an equal Wikidata item) and on one whose
+-- curator's account is deleted. The folded place is marked merged_into_id and
 -- kept, never deleted.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS merged_into_id INTEGER REFERENCES experiences(id);
 CREATE INDEX IF NOT EXISTS idx_experiences_merged_into ON experiences(merged_into_id) WHERE merged_into_id IS NOT NULL;
@@ -3667,17 +3671,17 @@ CREATE TABLE IF NOT EXISTS experience_merges (
     id SERIAL PRIMARY KEY,
     survivor_id INTEGER NOT NULL REFERENCES experiences(id),
     folded_id INTEGER NOT NULL REFERENCES experiences(id),
-    merged_by INTEGER REFERENCES users(id),
+    merged_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
     reason VARCHAR(30) NOT NULL CHECK (reason IN ('equal_wikidata_item', 'curator', 'same_group')),
     moved JSONB NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     undone_at TIMESTAMPTZ,
-    undone_by INTEGER REFERENCES users(id),
+    undone_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
     CHECK (survivor_id <> folded_id)
 );
 CREATE INDEX IF NOT EXISTS idx_experience_merges_survivor ON experience_merges(survivor_id);
 CREATE INDEX IF NOT EXISTS idx_experience_merges_folded ON experience_merges(folded_id);
-COMMENT ON TABLE experience_merges IS 'A merge of one place into another (ADR-0086): what moved, for the undo; merged_by null on the catalogue''s own.';
+COMMENT ON TABLE experience_merges IS 'A merge of one place into another (ADR-0086): what moved, for the undo; merged_by null on the catalogue''s own and on a deleted account''s.';
 COMMENT ON COLUMN experience_merges.reason IS 'Why the two are one: equal_wikidata_item, the catalogue''s join; curator, a curator''s merge; same_group, a place folded into the place made of parts it is one group with (ADR-0218 decision 14, #2126), on a curator''s answer that a kind''s place and the place made of parts that holds its item are the same group or on the undo of a kind''s separation from it: the one merge onto such a place that stands.';
 
 -- A curator's separation of one kind's membership of a place into a place of
@@ -3885,7 +3889,7 @@ CREATE TABLE IF NOT EXISTS place_identifier_verdicts (
     scheme VARCHAR(12) NOT NULL CHECK (scheme IN ('wikidata', 'whc', 'osm')),
     value VARCHAR(64) NOT NULL,
     verdict VARCHAR(10) NOT NULL CHECK (verdict IN ('identifies', 'refers', 'removed')),
-    curator_id INTEGER REFERENCES users(id),
+    curator_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
     note TEXT,
     decided_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (experience_id, scheme, value)
@@ -5592,7 +5596,7 @@ CREATE TABLE IF NOT EXISTS experience_rejections (
     id SERIAL PRIMARY KEY,
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
-    rejected_by INTEGER NOT NULL REFERENCES users(id),
+    rejected_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
     reason TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     UNIQUE(experience_id, region_id)
@@ -5952,9 +5956,8 @@ COMMENT ON COLUMN workbench.wikidata_query_cache.expires_at IS 'Stored rather th
 -- A ledger, not a setting (ADR-0032): one row per act of accepting, never
 -- updated, so the current number is the newest row per assertion and the ones
 -- before it are the history of what this catalogue was carrying and who said
--- so. `accepted_by` has no cascade for the same reason the curation log's
--- curator does not -- the record of a decision outlives the account that made
--- it, and deleting a user has to be a deliberate act that faces its trail.
+-- so. `accepted_by` is set null with the account, as the curation log's curator
+-- is: the record of a decision outlives the account that made it.
 --
 -- Lives in the database it describes, so the numbers travel with the rows they
 -- are about: a dump restored elsewhere carries its own accepted debt, and a
@@ -5963,7 +5966,7 @@ CREATE TABLE IF NOT EXISTS data_assertion_acceptances (
     id SERIAL PRIMARY KEY,
     assertion_id VARCHAR(80) NOT NULL,
     accepted_count INTEGER NOT NULL CHECK (accepted_count >= 0),
-    accepted_by INTEGER NOT NULL REFERENCES users(id),
+    accepted_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
     accepted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

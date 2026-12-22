@@ -12,7 +12,7 @@
 -- Alcázar and its Archivo de Indias.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape varchar(5) NOT NULL DEFAULT 'point'
     CHECK (shape IN ('point', 'area', 'line', 'none'));
-COMMENT ON COLUMN experiences.shape IS 'What the record is on the ground (ADR-0218): point, area, line or none (met at its parts: a serial World Heritage site, a work cast more than once). Settled by place_ground() on every write, by default_shape() unless a curator pinned it (shape_pinned_by); a serial World Heritage site and a work cast more than once are none whatever is pinned.';
+COMMENT ON COLUMN experiences.shape IS 'What the record is on the ground (ADR-0218): point, area, line or none (met at its parts: a serial World Heritage site, a work cast more than once). Settled by place_ground() on every write, by default_shape() unless a curator pinned it (shape_pinned_at); a serial World Heritage site and a work cast more than once are none whatever is pinned.';
 
 -- The shape holds the coordinate: a point has one, a record of shape none has none, and an area or
 -- a line has one or the outline or line that stands for it. ELSE false: a shape this does not name
@@ -28,7 +28,8 @@ ALTER TABLE experiences ADD CONSTRAINT experiences_shape_holds
     END);
 
 -- Who pinned the shape, and when (ADR-0218 decision 3): a curator's shape stands over every default
--- but a serial World Heritage site's. NULL: the default rule decides.
+-- but a serial World Heritage site's. shape_pinned_at says that one did, NULL that the default rule
+-- decides; shape_pinned_by says only who, and is NULL once their account is deleted.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_pinned_at timestamp with time zone;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_pinned_by integer;
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_shape_pin_is_a_pair;
@@ -517,8 +518,8 @@ BEGIN
     NEW.claimed_location := NULL;
   END IF;
   point := coalesce(NEW.location, place_reference_point(NEW.id, NEW.claimed_location));
-  NEW.shape := default_shape(NEW.id, NEW.boundary, NEW.path, point, NEW.shape, NEW.shape_pinned_by IS NOT NULL);
-  IF point IS NULL AND NEW.shape <> 'none' AND NEW.shape_pinned_by IS NULL THEN
+  NEW.shape := default_shape(NEW.id, NEW.boundary, NEW.path, point, NEW.shape, NEW.shape_pinned_at IS NOT NULL);
+  IF point IS NULL AND NEW.shape <> 'none' AND NEW.shape_pinned_at IS NULL THEN
     NEW.shape := unlocated_shape(NEW.shape, NEW.boundary, NEW.path);
   END IF;
   IF NEW.shape = 'none' OR ground_is_own(NEW.shape, NEW.boundary, NEW.path, NEW.curated_fields, point) THEN
@@ -540,7 +541,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_place_ground ON experiences;
 CREATE TRIGGER trg_place_ground
-    BEFORE INSERT OR UPDATE OF location, boundary, path, shape, shape_pinned_by, curated_fields, pin, extent, shape_min_zoom
+    BEFORE INSERT OR UPDATE OF location, boundary, path, shape, shape_pinned_at, curated_fields, pin, extent, shape_min_zoom
     ON experiences
     FOR EACH ROW EXECUTE FUNCTION place_ground();
 
@@ -587,11 +588,11 @@ LANGUAGE sql AS $$
   UPDATE experiences e
      SET shape = e.shape, updated_at = now()
     FROM (SELECT x.id,
-                 CASE WHEN here.point IS NULL AND d.shape <> 'none' AND x.shape_pinned_by IS NULL
+                 CASE WHEN here.point IS NULL AND d.shape <> 'none' AND x.shape_pinned_at IS NULL
                       THEN unlocated_shape(d.shape, x.boundary, x.path) ELSE d.shape END AS settled
             FROM experiences x
            CROSS JOIN LATERAL (SELECT coalesce(x.location, place_reference_point(x.id, x.claimed_location)) AS point) here
-           CROSS JOIN LATERAL shape_rule(x.id, x.boundary, x.path, here.point, x.shape, x.shape_pinned_by IS NOT NULL) d
+           CROSS JOIN LATERAL shape_rule(x.id, x.boundary, x.path, here.point, x.shape, x.shape_pinned_at IS NOT NULL) d
            WHERE x.id = ANY (places)) a
    WHERE e.id = a.id AND e.shape IS DISTINCT FROM a.settled
 $$;

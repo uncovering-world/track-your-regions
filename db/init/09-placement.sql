@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS experience_regions (
     region_id integer NOT NULL
         CONSTRAINT experience_regions_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
     assignment_type varchar(20) DEFAULT 'auto',
-    assigned_by integer CONSTRAINT experience_regions_assigned_by_fkey REFERENCES users(id),
+    assigned_by integer CONSTRAINT experience_regions_assigned_by_fkey REFERENCES users(id) ON DELETE SET NULL,
     created_at timestamptz DEFAULT now(),
     -- Whether a reader finds the place here. offered: a holder a reader is shown puts it here.
     -- fallback: nothing of the place is shown to a reader anywhere (an arrival waiting for a curator,

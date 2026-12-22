@@ -190,7 +190,7 @@ describe('who acted (#2650)', () => {
     )).rejects.toThrow(/curator_check/);
     await expect(pool.query(
       "INSERT INTO experience_curation_log (experience_id, actor, action) VALUES ($1, 'curator', 'kept_out')", [OSTIA],
-    )).rejects.toThrow(/curator_check/);
+    )).rejects.toThrow(/names no curator/);
     await expect(pool.query(
       "INSERT INTO experience_curation_log (experience_id, curator_id, action, sync_log_id) VALUES ($1, $2, 'published', $3)",
       [OSTIA, admin, runId],

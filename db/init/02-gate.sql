@@ -23,10 +23,11 @@ ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS reason_code varchar
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS reason_text text;
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS batch_id uuid;
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS sync_log_id integer;
--- Who acted: a curator, named by curator_id, or the catalogue, which names no one and takes only
--- its own acts (CATALOGUE_ACTIONS): a merge of two places on one Wikidata item (ADR-0086), an exact
--- component candidate its rule accepts (ADR-0141), a near pair Wikidata answers "part of"
--- (ADR-0150) or the World Heritage list answers "two places" (ADR-0272), a run's refusal of a membership it had admitted, which asks the curator again
+-- Who acted: a curator, named by curator_id until their account is deleted, or the catalogue, which
+-- names no one and takes only its own acts (CATALOGUE_ACTIONS): a merge of two places on one
+-- Wikidata item (ADR-0086), an exact component candidate its rule accepts (ADR-0141), a near pair
+-- Wikidata answers "part of" (ADR-0150) or the World Heritage list answers "two places" (ADR-0272),
+-- a run's refusal of a membership it had admitted, which asks the curator again
 -- (admission_changed, ADR-0067), a run's publication of an arrival whose place no longer stands
 -- and whose end its source dates (published, ADR-0228), and a group of places the World Heritage
 -- list answers (series_question_answered, ADR-0260).
@@ -37,9 +38,24 @@ ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_actor
     CHECK (actor IN ('curator', 'catalogue'));
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_curator_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_curator_check
-    CHECK ((actor = 'curator') = (curator_id IS NOT NULL)
+    CHECK ((actor = 'curator' OR curator_id IS NULL)
        AND (actor = 'curator' OR action IN ('merged', 'component_items_answered', 'merge_proposal_answered', 'admission_changed',
                                          'published', 'series_question_answered')));
+-- Class (a): a curator's act names them when it is written. Only the deletion of their account
+-- takes the name off (ON DELETE SET NULL), an update, so the check above cannot ask it.
+CREATE OR REPLACE FUNCTION curation_log_names_curator() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'a curator''s act (%) on place % names no curator', NEW.action, NEW.experience_id
+    USING ERRCODE = 'check_violation';
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_curation_log_names_curator ON experience_curation_log;
+CREATE TRIGGER trg_curation_log_names_curator
+    BEFORE INSERT ON experience_curation_log
+    FOR EACH ROW WHEN (NEW.actor = 'curator' AND NEW.curator_id IS NULL)
+    EXECUTE FUNCTION curation_log_names_curator();
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_reason_code_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check
     CHECK (reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone',
