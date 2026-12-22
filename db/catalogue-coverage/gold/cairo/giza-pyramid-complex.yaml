@@ -16,6 +16,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
   picture: "Pyramids of the Giza Necropolis.jpg"
+  outline: {osm: way/73227488}
 kinds:
   archaeology: {type: site}
 sources:

@@ -5,7 +5,7 @@ ids: {wikidata: Q201219}
 statements:
   name: Egyptian Museum
   alias: [Cairo Museum, Egyptian Museum in Cairo, Museum of Egyptian Antiquities, المتحف المصري]
-  shape: point
+  shape: area
   location: {lat: 30.047778, lon: 31.233333}
   placed_in: Egypt > Cairo Governorate
   within: {value: downtown-cairo, source: "https://egymonuments.gov.eg/en/museums/egyptian-museum/", note: "\"a historic landmark in downtown Cairo\", on the north side of Tahrir Square"}
@@ -22,6 +22,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Egyptian_Museum"
   stood: {from: "1902", source: "https://en.wikipedia.org/wiki/Egyptian_Museum", note: "opened on 15 November 1902"}
   picture: "1897 bis 1902 wurde das Ägyptische Museum in Kairo gebaut. 04.jpg"
+  outline: {osm: way/10873198}
 kinds:
   archaeology: {type: museum}
 sources:

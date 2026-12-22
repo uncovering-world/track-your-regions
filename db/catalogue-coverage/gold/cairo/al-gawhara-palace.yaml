@@ -24,6 +24,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace"
   stood: {from: "1814", source: "https://en.wikipedia.org/wiki/Al-Gawhara_Palace"}
   picture: "Палац Біжу у Цитаделі в Каїрі.jpg"
+  outline: {osm: relation/16886994}
 kinds:
   palaces-and-residences: {}
   history-museums: {}

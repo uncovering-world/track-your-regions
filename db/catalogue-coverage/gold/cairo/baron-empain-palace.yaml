@@ -24,6 +24,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Baron_Empain_Palace"
   stood: {from: "1911", source: "https://en.wikipedia.org/wiki/Baron_Empain_Palace"}
   picture: "The exterior of the Baron Empain palace.jpg"
+  outline: {osm: way/24886453}
 kinds:
   palaces-and-residences: {}
 sources:

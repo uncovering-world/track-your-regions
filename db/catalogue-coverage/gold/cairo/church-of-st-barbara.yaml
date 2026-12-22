@@ -6,7 +6,7 @@ statements:
   name: Church of St. Barbara
   alias: [Sitt Barbara, Saint Barbara Church in Coptic Cairo, كنيسة بربارة]
   shape: point
-  location: {lat: 30.0057, lon: 31.2311}
+  location: {value: {lat: 30.00617, lon: 31.23136}, source: "https://www.openstreetmap.org/way/1244575543", note: "inside OpenStreetMap's outline of the church; the encyclopedias' point lies 30 m outside it"}
   placed_in: Egypt > Cairo Governorate
   within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"}
   construction:
@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"
   stood: {from: "0705~", source: "https://en.wikipedia.org/wiki/Saint_Barbara_Church_in_Coptic_Cairo"}
   picture: "Cairo - Coptic area - Church of Saint Barbara - exterior.JPG"
+  outline: {osm: way/1244575543}
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -26,6 +27,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/كنيسة_بربارة"
   - "https://de.wikipedia.org/wiki/St._Barbara_(Kairo)"
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+  - "https://www.openstreetmap.org/way/1244575543"
 unmodelled:
   - fact: "The Church of St. Barbara was built under the governor Abd al-Aziz ibn Marwan, 685-705, and is also called a church of the 5th or 6th century; no page gives the year"
     missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"

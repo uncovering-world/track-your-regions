@@ -6,7 +6,7 @@ statements:
   name: Imhotep Museum
   alias: ["متحف إمحوتب"]
   shape: point
-  location: {lat: 29.86944, lon: 31.22472}
+  location: {value: {lat: 29.86978, lon: 31.22482}, source: "https://www.openstreetmap.org/way/34068277", note: "inside OpenStreetMap's outline of the museum; the encyclopedias' point lies 30 m outside it"}
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/museums/imhotep-museum/", note: "one ticket allows entry into the Saqqara area and the museum"}
   construction: {until: "2003", source: "https://en.wikipedia.org/wiki/Imhotep_Museum", note: "the project was launched in 1997 and the building completed in 2003"}
@@ -17,12 +17,14 @@ statements:
   website: "https://egymonuments.gov.eg/en/museums/imhotep-museum/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Imhotep_Museum"
   picture: "Imhotep-Museum (Sakkara) 02.jpg"
+  outline: {osm: way/34068277}
 kinds:
   archaeology: {type: museum}
 sources:
   - "https://en.wikipedia.org/wiki/Imhotep_Museum"
   - "https://egymonuments.gov.eg/en/museums/imhotep-museum/"
   - "https://ar.wikipedia.org/wiki/متحف_إمحوتب"
+  - "https://www.openstreetmap.org/way/34068277"
 unmodelled:
   - fact: "The Imhotep Museum opened on 26 April 2006, three years after its building was completed"
     missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"

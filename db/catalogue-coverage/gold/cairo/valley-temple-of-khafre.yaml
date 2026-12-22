@@ -14,6 +14,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
   picture: "Khephren 007.jpg"
+  outline: {osm: way/1238523832}
 kinds:
   archaeology: {type: site}
 sources:

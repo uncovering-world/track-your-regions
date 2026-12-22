@@ -22,6 +22,7 @@ statements:
   wikipedia_url: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)"
   stood: {from: "1867", source: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)"}
   picture: "Aquarium Grotto Garden by Hatem Moushir 51.JPG"
+  outline: {osm: way/24986650}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

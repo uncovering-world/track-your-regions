@@ -18,6 +18,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Khan_el-Khalili"
   stood: {from: "1389~", source: "https://en.wikipedia.org/wiki/Khan_el-Khalili", note: "the first khan; al-Ghuri demolished it in 1511 and rebuilt at once, so the market has no gap"}
   picture: "The Khan el-Khalili market in Cairo, Egypt (2743501345).jpg"
+  outline: {osm: way/34204980}
 kinds:
   markets: {}
 sources:

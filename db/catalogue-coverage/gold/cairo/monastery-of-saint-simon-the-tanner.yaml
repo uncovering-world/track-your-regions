@@ -5,7 +5,7 @@ ids: {wikidata: Q4301517}
 statements:
   name: Monastery of Saint Simon the Tanner
   alias: [Saint Samaan the Tanner Monastery, Cave Church, دير القديس سمعان الخراز]
-  shape: point
+  shape: area
   location: {lat: 30.030803, lon: 31.276195}
   placed_in: Egypt > Cairo Governorate
   within: {value: mokattam-hills, source: "https://dailynewsegypt.com/2018/04/05/cave-st-simon-story-transferring-moqattam-mountain/"}
@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://ru.wikipedia.org/wiki/Монастырь_Святого_Симеона_Сапожника"
   stood: {from: "1975", source: "https://en.wikipedia.org/wiki/Zabbaleen"}
   picture: "CairoMuqattamRockChurchEntrance.jpg"
+  outline: {osm: way/319004743}
 kinds:
   places-of-worship: {type: monastery}
 sources:

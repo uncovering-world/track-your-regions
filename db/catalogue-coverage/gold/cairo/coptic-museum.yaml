@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Coptic_Museum"
   stood: {from: "1910-03-14", source: "https://en.wikipedia.org/wiki/Coptic_Museum"}
   picture: "Kairo - Altkairo 05.jpg"
+  outline: {osm: way/215304755}
 kinds:
   art-museums: {}
 sources:

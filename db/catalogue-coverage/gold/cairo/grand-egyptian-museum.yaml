@@ -25,6 +25,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
   stood: {from: "2023", source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"}
   picture: "Grand Egyptian Museum.jpg"
+  outline: {osm: relation/16783121}
 kinds:
   archaeology: {type: museum}
 sources:

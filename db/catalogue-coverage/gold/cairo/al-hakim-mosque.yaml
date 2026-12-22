@@ -29,6 +29,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque"
   stood: {from: "1013", source: "https://en.wikipedia.org/wiki/Al-Hakim_Mosque"}
   picture: "Al-Hakim Mosque - Mohamed Abdelzaher.jpg"
+  outline: {osm: relation/445498}
 kinds:
   places-of-worship: {type: mosque}
 sources:

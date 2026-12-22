@@ -22,6 +22,7 @@ statements:
     - {from: "1154", until: "1248", reason: destroyed, source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "destroyed by fire eleven years after the works of 1237"}
     - {from: "1874~", source: "https://en.wikipedia.org/wiki/Al-Hussein_Mosque", note: "no page dates a rebuilding between the fire and Isma'il's mosque"}
   picture: "Kairo Al Hussein Mosque BW 1.jpg"
+  outline: {osm: way/24748791}
 kinds:
   places-of-worship: {type: mosque}
   tombs-and-mausoleums: {}

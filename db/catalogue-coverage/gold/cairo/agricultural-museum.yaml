@@ -17,6 +17,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Agricultural_Museum,_Egypt"
   stood: {from: "1938-01-16", source: "https://ar.wikipedia.org/wiki/المتحف_الزراعي_المصري", note: "the museum's ground as it opened; the princess's palace in it is older: she gave it to the university in 1908"}
   picture: "Egyptian Agricultural Museum (35134).jpg"
+  outline: {osm: way/28829955}
 kinds:
   science-and-nature-museums: {}
 sources:

@@ -24,6 +24,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Hanging_Church"
   stood: {from: "06XX", source: "https://en.wikipedia.org/wiki/Hanging_Church"}
   picture: "THE HANGING CHURCH.jpg"
+  outline: {osm: way/1240729445}
 kinds:
   places-of-worship: {type: church}
 sources:

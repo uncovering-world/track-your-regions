@@ -6,7 +6,7 @@ statements:
   name: Church of Saints Sergius and Bacchus
   alias: [Abu Serga, Church of the Cave, أبو سرجة, كنيسة القديسين سرجيوس وباخوس]
   shape: point
-  location: {lat: 30.0058, lon: 31.2307}
+  location: {value: {lat: 30.00629, lon: 31.23063}, source: "https://www.openstreetmap.org/way/197960952", note: "inside OpenStreetMap's outline of the church; the encyclopedias' point lies 35 m outside it"}
   placed_in: Egypt > Cairo Governorate
   within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Coptic_Cairo"}
   construction:
@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"
   stood: {from: "0705~", source: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"}
   picture: "Cairo, chiesa di san sergio 01.JPG"
+  outline: {osm: way/197960952}
 kinds:
   places-of-worship: {type: church}
 sources:
@@ -26,6 +27,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/church-of-saint-sergius-and-bacchus/"
   - "https://ar.wikipedia.org/wiki/كنيسة_القديسين_سرجيوس_وباخوس_(أبو_سرجة)"
   - "https://en.wikipedia.org/wiki/Coptic_Cairo"
+  - "https://www.openstreetmap.org/way/197960952"
 unmodelled:
   - fact: "Abu Serga is dated to the late 7th century, 685-705, by one page, to the 4th and 5th centuries by others; no page gives a year"
     missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"

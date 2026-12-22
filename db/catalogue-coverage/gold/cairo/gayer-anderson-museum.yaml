@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum"
   stood: {from: "1540", source: "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum"}
   picture: "CairoGayerCelebrationHall.jpg"
+  outline: {osm: way/197958374}
 kinds:
   historic-houses: {}
   art-museums: {}

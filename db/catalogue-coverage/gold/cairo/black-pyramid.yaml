@@ -16,6 +16,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Black_Pyramid"
   picture: "BlackPyramidOfAmenemhetIII.jpg"
+  outline: {osm: way/39918837}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

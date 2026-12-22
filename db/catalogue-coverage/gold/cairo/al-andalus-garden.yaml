@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://ar.wikipedia.org/wiki/حديقة_الأندلس_(القاهرة)"
   stood: {from: "1935", source: "https://ar.wikipedia.org/wiki/حديقة_الأندلس_(القاهرة)"}
   picture: {rule: "The sunken pool with its lions and stepped lawns before the arcaded pavilion", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/41415058}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

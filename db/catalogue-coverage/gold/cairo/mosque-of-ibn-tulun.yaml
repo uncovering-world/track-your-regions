@@ -29,6 +29,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
   stood: {from: "0879", source: "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque"}
   picture: "Kairo Ibn Tulun Moschee BW 4.jpg"
+  outline: {osm: relation/74081}
 kinds:
   places-of-worship: {type: mosque}
   viewpoints: {}

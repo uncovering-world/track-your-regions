@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Moeris"
   picture: "A bout in Qarun Lake.jpg"
+  outline: {osm: relation/2062433}
 kinds:
   natural-landmarks: {}
 sources:

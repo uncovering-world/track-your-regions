@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://ar.wikipedia.org/wiki/متحف_المركبات_الملكية_ببولاق_أبو_العلا"
   stood: {from: "1879~", source: "https://egymonuments.gov.eg/en/museums/the-royal-carriages-museum/", note: "by the end of Ismail's reign"}
   picture: "Royal Carriages Museum - Bulaq 001.jpg"
+  outline: {osm: way/97937687}
 kinds:
   specialty-museums: {}
 sources:

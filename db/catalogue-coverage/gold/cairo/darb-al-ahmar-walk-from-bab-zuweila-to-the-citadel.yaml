@@ -10,6 +10,7 @@ statements:
   access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "city streets, free to walk; the monuments on the way are free or by ticket"}
   visible: something
   picture: "Darb al-Ahmar.jpg"
+  line: [{osm: way/28831610}, {osm: way/28831758}, {osm: way/28792141}, {osm: way/712019110}]
 kinds:
   hiking-trails-and-walks: {}
 sources:
@@ -31,5 +32,5 @@ notes: |
   (https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_zum_Bāb-el-Wazīr-Friedhof). A second line of the same
   walk turns west to the mosques of Sultan Hasan and al-Rifa'i under the Citadel
   (https://de.wikivoyage.org/wiki/Kairo/Bāb_Zuweila_bis_Sultan_Ḥasan).
-  The line is not drawn, and so no point is stated. https://en.wikipedia.org/wiki/Al-Darb_al-Ahmar is the
+  The line drawn is the four streets from the gate to the foot of the Citadel; no point is stated. https://en.wikipedia.org/wiki/Al-Darb_al-Ahmar is the
   quarter's article. No Wikidata item. A route states no `stood`.

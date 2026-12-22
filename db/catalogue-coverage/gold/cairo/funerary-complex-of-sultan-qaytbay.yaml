@@ -18,6 +18,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay"
   stood: {from: "1474-11", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_قايتباي"}
   picture: "Qaytbay complex.jpg"
+  outline: {osm: way/84835836}
 kinds:
   places-of-worship: {type: mosque}
   tombs-and-mausoleums: {}

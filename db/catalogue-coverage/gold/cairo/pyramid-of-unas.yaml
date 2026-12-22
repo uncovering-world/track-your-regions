@@ -17,6 +17,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Unas"
   picture: "Unas-Pyramide (Sakkara) 08.jpg"
+  outline: {osm: way/98441709}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

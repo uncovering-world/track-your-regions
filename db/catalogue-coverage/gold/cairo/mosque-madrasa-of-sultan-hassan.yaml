@@ -5,7 +5,7 @@ ids: {wikidata: Q1430119}
 statements:
   name: Mosque-Madrasa of Sultan Hassan
   alias: [Sultan Hassan Mosque, Mosque-Madrasa of Sultan Hasan, مسجد ومدرسة السلطان حسن]
-  shape: point
+  shape: area
   location: {lat: 30.0319, lon: 31.2567}
   placed_in: Egypt > Cairo Governorate
   within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan", note: "the infobox names the World Heritage property 89"}
@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan"
   stood: {from: "1359~", source: "https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_حسن", note: "opened in Sultan Hasan's life, before it was finished; its deed is of 760 AH/1359"}
   picture: "Madrassa of Sultan Hassan.jpg"
+  outline: {osm: way/24908268}
 kinds:
   places-of-worship: {type: mosque}
   historic-colleges: {}
@@ -31,7 +32,8 @@ unmodelled:
   - fact: "The architect of Sultan Hasan's mosque is not known, and Max Herz guessed at a Byzantine trained in a Seljuk land"
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
-  The giant of Mamluk building below the Citadel, 7,906 m2, under a hectare, so a point. Sultan Hasan was
+  The giant of Mamluk building below the Citadel, 7,906 m2 by the article and just over a hectare
+  by its outline, so an area. Sultan Hasan was
   murdered in 1361 and his body was not found; two of his sons lie in the mausoleum. Muhammad ibn Biylik
   al-Muhsini, whom an inscription names, was the supervisor of the works, and is not written as a maker. A
   minaret over the door fell in 1361, while the works were on, and killed some 300 people. Rebels fired on the

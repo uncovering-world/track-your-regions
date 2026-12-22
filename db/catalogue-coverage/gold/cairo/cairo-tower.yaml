@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Cairo_Tower"
   stood: {from: "1961", source: "https://en.wikipedia.org/wiki/Cairo_Tower"}
   picture: "The Cairo Tower.jpg"
+  outline: {osm: way/767933342}
 kinds:
   towers: {type: observation-tower}
   viewpoints: {}

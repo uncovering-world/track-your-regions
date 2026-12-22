@@ -23,6 +23,7 @@ statements:
     - {from: "1122", until: "1869", reason: demolished, source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque", note: "the old mosque and lodge, pulled down but for the graves"}
     - {from: "1912", source: "https://en.wikipedia.org/wiki/Al-Rifa'i_Mosque"}
   picture: "مسجد الرفاعي.jpg"
+  outline: {osm: way/24908256}
 kinds:
   places-of-worship: {type: mosque}
   tombs-and-mausoleums: {}

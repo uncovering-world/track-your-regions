@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque"
   stood: {from: "1848", source: "https://ar.wikipedia.org/wiki/مسجد_محمد_علي", note: "walls, domes and minarets stood when Muhammad Ali was buried in it"}
   picture: "جامع محمد علي.JPG"
+  outline: {osm: relation/446128}
 kinds:
   places-of-worship: {type: mosque}
 sources:

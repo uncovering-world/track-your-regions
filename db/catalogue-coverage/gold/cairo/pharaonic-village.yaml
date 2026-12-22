@@ -16,6 +16,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Pharaonic_Village"
   stood: {from: "1984", source: "https://en.wikipedia.org/wiki/Pharaonic_Village"}
   picture: "Pharaonic Village.jpg"
+  outline: {osm: relation/20053769}
 kinds:
   theme-parks: {}
 sources:

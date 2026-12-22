@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 30.0467, lon: 31.2764}
   placed_in: Egypt > Cairo Governorate
-  within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "the cemeteries are included in the World Heritage property"}
+  part_of: {value: historic-cairo-world-heritage, role: component, source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "the cemeteries are included in the World Heritage property"}
   use:
     - {value: cemetery, from: "0642~", source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"}
     - {value: residential quarter, source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "people have lived among the tombs in every age, many more since the late 19th century"}

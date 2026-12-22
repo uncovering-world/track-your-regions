@@ -16,6 +16,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Neferefre"
   picture: "Abousir Neferefre 01.jpg"
+  outline: {osm: way/98450488}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

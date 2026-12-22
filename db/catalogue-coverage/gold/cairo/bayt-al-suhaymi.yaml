@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi"
   stood: {from: "1648", source: "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi"}
   picture: "El Suheimi House 04.jpg"
+  outline: {osm: relation/16794597}
 kinds:
   historic-houses: {}
 sources:

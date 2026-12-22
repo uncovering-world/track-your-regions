@@ -24,6 +24,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Cairo_Citadel"
   stood: {from: "1183", source: "https://en.wikipedia.org/wiki/Cairo_Citadel"}
   picture: "Flickr - HuTect ShOts - Citadel of Salah El.Din and Masjid Muhammad Ali قلعة صلاح الدين الأيوبي ومسجد محمد علي - Cairo - Egypt - 17 04 2010 (4).jpg"
+  outline: {osm: way/24908286}
 kinds:
   castles-and-fortresses: {}
   viewpoints: {}

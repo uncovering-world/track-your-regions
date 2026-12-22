@@ -6,7 +6,7 @@ statements:
   name: Townhouse Gallery
   alias: [جاليري تاون هاوس]
   shape: point
-  location: {lat: 30.048889, lon: 31.237778}
+  location: {value: {lat: 30.04905, lon: 31.23802}, source: "https://www.openstreetmap.org/way/769165203", note: "inside OpenStreetMap's outline of the building; the encyclopedias' point lies just outside it"}
   placed_in: Egypt > Cairo Governorate
   within: {value: downtown-cairo, source: "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"}
   use: {value: gallery, from: "1998", until: "2019", source: "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس"}
@@ -18,11 +18,13 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"
   stood: true
   picture: {rule: "the house of the gallery in Nabrawy Street, or a show in its Factory hall while it worked", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/769165203}
 kinds:
   art-museums: {}
 sources:
   - "https://en.wikipedia.org/wiki/The_Townhouse_Gallery"
   - "https://ar.wikipedia.org/wiki/جاليري_تاون_هاوس"
+  - "https://www.openstreetmap.org/way/769165203"
 unmodelled:
   - fact: "The Townhouse Gallery was founded by William Wells and Yasser Gerab in 1998 and stopped its work in 2019, while its house stands"
     missing: "an institution's founding and its end, apart from the building it was in"

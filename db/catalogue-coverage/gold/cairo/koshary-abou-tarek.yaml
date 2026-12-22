@@ -15,6 +15,7 @@ statements:
   address: {value: "Champollion Street", source: "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/"}
   stood: true
   picture: "Flickr - Gaspa - Cairo, Abou Tarek restourant.jpg"
+  outline: {osm: way/767418990}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

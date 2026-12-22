@@ -17,6 +17,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Bent_Pyramid"
   picture: "Bent Pyramid 曲折金字塔 - panoramio.jpg"
+  outline: {osm: way/39918834}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

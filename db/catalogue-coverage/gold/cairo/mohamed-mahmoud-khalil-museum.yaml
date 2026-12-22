@@ -23,6 +23,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mohamed_Mahmoud_Khalil_Museum"
   stood: {from: "1905", source: "https://fr.wikipedia.org/wiki/Musée_Mohamed_Mahmoud_Khalil"}
   picture: "Entrance Mahmoud-Khalil-Museum.JPG"
+  outline: {osm: way/201188348}
 kinds:
   art-museums: {}
 sources:

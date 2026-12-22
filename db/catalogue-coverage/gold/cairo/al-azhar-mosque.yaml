@@ -28,6 +28,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque"
   stood: {from: "0972", source: "https://en.wikipedia.org/wiki/Al-Azhar_Mosque"}
   picture: "Cairo - Islamic district - Al Azhar Mosque and University.JPG"
+  outline: {osm: way/24749059}
 kinds:
   places-of-worship: {type: mosque}
   historic-colleges: {}

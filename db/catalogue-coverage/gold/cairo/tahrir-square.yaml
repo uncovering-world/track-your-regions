@@ -17,6 +17,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Tahrir_Square"
   stood: true
   picture: "Babelisk Tahrir Square Cairo.jpg"
+  outline: {osm: way/30925727}
 kinds:
   squares-and-streets: {type: square}
   historical-sites: {}

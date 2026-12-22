@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Aqmar_Mosque"
   stood: {from: "1125", source: "https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque"}
   picture: "Al-Aqmar Mosque - entrance and minaret Cairo Egypt.jpg"
+  outline: {osm: way/34204833}
 kinds:
   places-of-worship: {type: mosque}
 sources:
