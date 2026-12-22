@@ -19,7 +19,7 @@ const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
 
 describe('noLongerWords', () => {
   it('reads Machu Picchu as of 1980 as inscribed in 1983, and a list of another kind as naming it (#2653)', () => {
-    const notYet = { cause: 'not-yet' as const, from: on(1983, { month: 12, day: 9 }), tickable: true as const, kept_outside: true as const };
+    const notYet = { cause: 'not-yet' as const, extension: false, from: on(1983, { month: 12, day: 9 }), tickable: true as const, kept_outside: true as const };
     expect(noLongerWords(notYet, 1, 'World Heritage Sites')).toEqual({
       label: 'Inscribed in 1983', title: `UNESCO inscribed it on ${formatApproximateDate({ year: 1983, month: 12, day: 9 })}.`,
     });
@@ -28,9 +28,16 @@ describe('noLongerWords', () => {
     });
   });
 
+  it('says of a site listed elsewhere by then when its parts in the region joined (#2662)', () => {
+    const later = { cause: 'not-yet' as const, extension: true, from: on(2024), tickable: true as const, kept_outside: true as const };
+    expect(noLongerWords(later, 1, 'World Heritage Sites')).toEqual({
+      label: 'Extended in 2024', title: "UNESCO added the site's first parts in this region in 2024. It was already listed elsewhere.",
+    });
+  });
+
   it("heads what was not yet listed with the year read, after what is no longer (#2653)", () => {
     expect(noLongerSectionWords(true, 1, 'not-yet', 1980)).toEqual({
-      heading: 'Not yet listed', info: 'Sites UNESCO listed after 1980. Opening this shows them on the map.',
+      heading: 'Not yet listed', info: 'Sites UNESCO listed here after 1980. Opening this shows them on the map.',
     });
   });
 

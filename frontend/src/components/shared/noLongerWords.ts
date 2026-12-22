@@ -227,10 +227,19 @@ function listingWords(mark: NoLongerMark, kindId: number): { label: string; titl
 
 /**
  * The mark of a place not yet listed in the year read (#2653): Machu Picchu
- * as of 1980, "Inscribed in 1983", "UNESCO inscribed it in 1983.".
+ * as of 1980, "Inscribed in 1983", "UNESCO inscribed it in 1983.". A site
+ * listed by then whose parts in the region came later says so: Moravian Church
+ * Settlements in the United Kingdom as of 2015, "Extended in 2024".
  */
 function notYetWords(mark: NotYetMark, kindId: number): { label: string; title: string } {
   const heritage = kindId === WORLD_HERITAGE_KIND_ID;
+  if (mark.extension) {
+    const who = heritage ? 'UNESCO' : 'Its list';
+    return {
+      label: `Extended ${whenWords(yearOf(mark.from))}`,
+      title: `${who} added the site's first parts in this region ${whenWords(mark.from)}. It was already listed elsewhere.`,
+    };
+  }
   const word = heritage ? 'Inscribed' : 'Listed';
   const who = heritage ? 'UNESCO inscribed it' : 'Its list named it';
   return { label: `${word} ${whenWords(yearOf(mark.from))}`, title: `${who} ${whenWords(mark.from)}.` };
@@ -273,7 +282,7 @@ export function noLongerSectionWords(
   keptOutside: boolean, kindId: number, section: SectionKind = 'no-longer', year: number | null = null,
 ): { heading: string; info: string } {
   if (section === 'not-yet') {
-    const what = kindId === WORLD_HERITAGE_KIND_ID ? 'Sites UNESCO listed' : 'Places their list named';
+    const what = kindId === WORLD_HERITAGE_KIND_ID ? 'Sites UNESCO listed here' : 'Places their list named';
     return { heading: 'Not yet listed', info: `${what} after ${year ?? 'that year'}. Opening this shows them on the map.` };
   }
   if (!keptOutside) {

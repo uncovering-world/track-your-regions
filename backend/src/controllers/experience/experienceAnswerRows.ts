@@ -238,10 +238,10 @@ export interface NotYetRow extends ExperienceListRow {
 
 /** A not-yet row, its mark key by key, as `noLongerOf` reads one. */
 export function notYetOf(row: NotYetRow): NotYetExperience {
-  const { from } = row.not_yet;
+  const { from, extension } = row.not_yet;
   return {
     ...experienceOf(row),
-    not_yet: { from: { year: from.year, month: from.month, day: from.day, span: from.span, circa: from.circa } },
+    not_yet: { extension, from: { year: from.year, month: from.month, day: from.day, span: from.span, circa: from.circa } },
   };
 }
 

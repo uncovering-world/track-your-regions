@@ -17,7 +17,7 @@ const DELISTED = sectionRows({ noLonger: [{
   ...LIVERPOOL, no_longer: { cause: 'delisted', ending: null, until: null, tickable: true, kept_outside: true },
 } as NoLongerExperience] });
 const NOT_YET = sectionRows({ noLonger: [], notYet: [{
-  ...LIVERPOOL, not_yet: { from: { year: 2004, month: null, day: null, span: null, circa: false } },
+  ...LIVERPOOL, not_yet: { extension: false, from: { year: 2004, month: null, day: null, span: null, circa: false } },
 } as NotYetExperience] });
 
 function open(rows: readonly SectionExperience[]) {

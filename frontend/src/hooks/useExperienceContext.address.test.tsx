@@ -252,7 +252,7 @@ describe('the list as of a past year', () => {
   const LIVERPOOL = { id: 1701, name: 'Liverpool – Maritime Mercantile City', kind_id: 1, kind_name: 'World Heritage Sites' } as Experience;
   const FLOW = {
     id: 1702, name: 'The Flow Country', kind_id: 1, kind_name: 'World Heritage Sites',
-    not_yet: { from: { year: 2024, month: null, day: null, span: null, circa: false } },
+    not_yet: { extension: false, from: { year: 2024, month: null, day: null, span: null, circa: false } },
   };
 
   beforeEach(() => {
