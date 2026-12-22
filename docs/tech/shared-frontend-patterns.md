@@ -232,7 +232,9 @@ reason as one of its fields (`ReasonPick`, "How do you know?") and saves with on
   the two answers, each answer naming what it does to that field (*Keep* / *Move*, *Keep* / *Use new
   text*, *Keep nothing* / *Add*, `answerWords` in `curation/fieldRowWords.ts`), current first and
   neither coloured. Under the card one line says when it was read and what readers see meanwhile
-  (`footLine`). The row stacks under 720 px of card, by a container query.
+  (`footLine`). The row stacks under 720 px of card, by a container
+  query. `curation/stackedRows.tsx` holds that width, the value's label (`StackLabel`) and the block, and
+  the parts' tables (`FactTable`, `ArrivedTable`) stack by it too.
 - **Every review card opens with one head and shows its facts as a table** (#2703). The head is
   `curation/CardHead.tsx`: the picture as a 96 × 72 `DenseThumbnail` whose credit is the © badge,
   the name at 18 px, the subtitle, one quiet line of each kind and type the place is offered in, one

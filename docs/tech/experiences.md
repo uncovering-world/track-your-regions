@@ -14159,7 +14159,9 @@ current value until you answer.* on a conflict, with *First asked …* where a l
 names no run: the run stays in the place's history. A card whose every field makes a row carries no
 whole answer (*Keep all current*, *Use all proposed*): each row answers for itself. A field that makes
 no row keeps them, since nothing else would answer it. A part's fields (a point, a work) are still the
-fact table below, with an answer per row.
+fact table below, with an answer per row. At the same width its rows, and those of what arrived
+under the place, stack too: what the row is, each value labelled by its column, then the answers
+(`curation/stackedRows.tsx`, which holds the width, the label and the block these tables share).
 
 **A proposal is a table of facts** (#570). `factRows.ts` turns what the queue carries — `metadata`
 with an object on each side, `location`, `description` — into rows: one per fact that
@@ -14333,8 +14335,9 @@ file rendering a card shares the idiom without importing another one (`lint:circ
 three of them today, grouped by what raises the section, and the module's own docblock names them:
 a fourth is a section added rather than a count to revise. `GatedRow` is shared for a second reason
 besides that one — not across sibling pages but across the two files that draw *one* card, since the
-56px gutter its labels stand in has to be a single decision or the rows in that column stop lining
-up.
+56px gutter its labels stand in on a wide card has to be a single decision or the rows in that column
+stop lining up. On a card narrow enough for its rows to stack the gutter goes, and the label stands
+over its rows (`STACKED`, `curation/stackedRows.tsx`).
 
 What the card does that is not a free choice:
 
