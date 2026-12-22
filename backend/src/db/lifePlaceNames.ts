@@ -6,7 +6,7 @@
  * kind, and where no kind is chosen, a place has its own name.
  */
 
-import { LIFE_MARKERS_SOURCE_ID, nameInLives, type LifeAct } from '@tyr/shared/commemorates';
+import { LIFE_MARKERS_SOURCE_ID, LIVES_NAME_PATTERN, nameInLives, type LifeAct } from '@tyr/shared/commemorates';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { claimedSql } from './claims.js';
 import { MEMBERSHIPS, membershipAdmittedSql } from './membership.js';
@@ -34,6 +34,19 @@ export function namingLivesSql(experience = 'e'): string {
                   OR EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own
                               WHERE own.experience_id = ${experience}.id AND ${membershipAdmittedSql('own')}
                                 AND (own.source_id <> ${LIFE_MARKERS_SOURCE_ID} OR own.external_id LIKE 'curator-%'))))`;
+}
+
+/**
+ * Whether `name`, a name of the place `placeId`, was made of the lives it was
+ * part of: "Where John Wesley lived". Such a name says who, never what the
+ * place is called. Asked of a place in Famous people's places alone, where
+ * those names are made: a monument no record holds there may be called the
+ * Birthplace of Charles de Gaulle by everybody. Both are SQL expressions.
+ */
+export function madeOfLivesSql(name: string, placeId: string): string {
+  return `(${name} ~* '${LIVES_NAME_PATTERN}'
+           AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} fp
+                        WHERE fp.experience_id = ${placeId} AND fp.kind_id = ${FAMOUS_PEOPLES_PLACES_KIND_ID}))`;
 }
 
 /** What the place is called in the kind `kindId`: its own name in every kind but Famous people's places. */

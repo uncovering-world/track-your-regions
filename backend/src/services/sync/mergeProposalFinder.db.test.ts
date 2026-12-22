@@ -26,6 +26,8 @@ const P = {
   westOfTheLine: 9731, eastOfTheLine: 9732, monastery: 9733, monasteryTwin: 9734, oldTown: 9735, townMuseum: 9736,
   fort: 9737, fortTwin: 9738, windmill: 9739, windmillArrival: 9740, well: 9741, wellRefused: 9742,
   gate: 9743, gateTwin: 9744, signalTower: 9745, signalTowerTwin: 9746, belfry: 9747, belfryTwin: 9748,
+  wesleyHome: 9770, wesleyChapel: 9771, house: 9772, houseTwin: 9773, birthplace: 9774, birthplaceTwin: 9775,
+  outlined: 9776, outlinedTwin: 9777,
 } as const;
 const ALL = Object.values(P);
 
@@ -41,7 +43,7 @@ async function clear(): Promise<void> {
 interface Place {
   id: number;
   name: string;
-  source: 'Places of worship' | 'Archaeology' | 'UNESCO World Heritage Sites';
+  source: 'Places of worship' | 'Archaeology' | 'UNESCO World Heritage Sites' | "Famous people's markers";
   lon: number;
   state?: 'auto' | 'pending';
   admission?: 'admitted' | 'refused';
@@ -51,8 +53,9 @@ interface Place {
 }
 
 async function place({ id, name, source, lon, state = 'auto', admission = 'admitted', areaHa, reportedName }: Place): Promise<number> {
-  // The id the source knows the place by, in its scheme: a World Heritage site's number, else an item.
-  const key = source === 'UNESCO World Heritage Sites' ? String(id) : `Q${id}001`;
+  // The id the source knows the place by, in its scheme: a World Heritage site's number, a marker's object on the map, else an item.
+  const keys: Partial<Record<Place['source'], string>> = { 'UNESCO World Heritage Sites': String(id), "Famous people's markers": `node/${id}` };
+  const key = keys[source] ?? `Q${id}001`;
   await pool.query(
     `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
     [id, name, lon, ISLAND.lat],
@@ -319,6 +322,61 @@ describe('pairing a place again when what the rule reads changes (#1950)', () =>
     );
     expect((await pool.query('SELECT rule_version FROM experience_pairing_rule')).rows[0].rule_version).toBe(PAIRING_RULE_VERSION);
     expect((await drainPairing())?.wholeCatalogue).toBe(false);
+  });
+});
+
+describe("a name made of the lives a place was part of (#3349)", () => {
+  /** An open proposal as an older rule wrote it. */
+  const proposed = (a: number, b: number, word: string) => pool.query(
+    `INSERT INTO experience_merge_proposals (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, matched_words)
+     VALUES ($1, $2, 12, 0.2, false, 300, 'words', ARRAY[$3])`, [a, b, word],
+  );
+
+  it("raises no question on the person's name, and an open one is taken back once the rule's version changes", async () => {
+    await place({ id: P.wesleyHome, name: 'Where John Fixtureley lived', source: "Famous people's markers", lon: east(110000) });
+    await place({ id: P.wesleyChapel, name: "Fixtureley's Chapel", source: 'Places of worship', lon: east(110012) });
+    await drainPairing();
+    expect(await pairOf(P.wesleyHome)).toBeUndefined();
+
+    await proposed(P.wesleyHome, P.wesleyChapel, 'fixtureley');
+    await pool.query('UPDATE experience_pairing_rule SET rule_version = $1', [PAIRING_RULE_VERSION - 1]);
+    expect((await drainPairing())?.wholeCatalogue).toBe(true);
+    expect(await pairOf(P.wesleyHome)).toBeUndefined();
+  });
+
+  it('leaves the place its own name, in whichever of its names that stands', async () => {
+    await place({ id: P.house, name: 'Where Jane Fixture lived', source: "Famous people's markers", lon: east(120000), reportedName: 'Fixture Rectory' });
+    await place({ id: P.houseTwin, name: 'Fixture Rectory', source: 'Archaeology', lon: east(120010) });
+    await drainPairing();
+    expect(await pairOf(P.house)).toMatchObject({ place_b: P.houseTwin, exact: true, found_by: 'similar' });
+
+    await pool.query('UPDATE source_records SET reported_name = NULL WHERE experience_id = $1', [P.house]);
+    await drainPairing();
+    expect(await pairOf(P.house)).toBeUndefined();
+    await pool.query("UPDATE experiences SET name = 'The Fixture Rectory' WHERE id = $1", [P.house]);
+    await drainPairing();
+    expect(await pairOf(P.house)).toMatchObject({ place_b: P.houseTwin });
+  });
+
+  it("is compared as any name where the place is not in Famous people's places, since it is what the place is called", async () => {
+    await place({ id: P.birthplace, name: 'Birthplace of Charles Fixture', source: 'Places of worship', lon: east(130000) });
+    await place({ id: P.birthplaceTwin, name: 'Birthplace of Charles Fixture', source: 'Archaeology', lon: east(130010) });
+    await drainPairing();
+    expect(await pairOf(P.birthplace)).toMatchObject({ place_b: P.birthplaceTwin, exact: true });
+  });
+
+  it('leaves the outline rule to ask about a place with no other name', async () => {
+    await place({ id: P.outlined, name: 'Where Ann Fixtureham lived', source: "Famous people's markers", lon: east(140000) });
+    await place({ id: P.outlinedTwin, name: 'Fixtureham Hall', source: 'Places of worship', lon: east(140000) });
+    // One outline on the record of each, as a run writes it (ADR-0232 decision 2).
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_Expand(ST_SetSRID(ST_MakePoint($2, $3), 4326), 0.001)), '{way/1}', 'local', NOW()
+         FROM source_records r WHERE r.experience_id = ANY($1)`,
+      [[P.outlined, P.outlinedTwin], east(140000), ISLAND.lat],
+    );
+    await drainPairing();
+    expect(await pairOf(P.outlined)).toMatchObject({ place_b: P.outlinedTwin, found_by: 'outline', matched_words: null });
   });
 });
 
