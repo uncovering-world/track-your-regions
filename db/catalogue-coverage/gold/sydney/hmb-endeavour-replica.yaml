@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: hmb-endeavour-replica
+ids: {wikidata: Q5635108}
+statements:
+  name: HMB Endeavour replica
+  alias: [HMS Endeavour replica, HM Bark Endeavour Replica, Endeavour]
+  held_at: {value: australian-national-maritime-museum, from: "2005-04-17", source: "https://www.sea.museum/whats-on/our-fleet/hmb-endeavour", note: "berthed at the museum's wharf, boarded from the deck of HMAS Vampire; the museum's own since she came back to Sydney on 17 April 2005, by the article"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/HMS_Endeavour_replica"
+  work_type: ship
+  picture: "Cook's HM Bark Endeavour replica at National Maritime Museum.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.sea.museum/whats-on/our-fleet/hmb-endeavour"
+  - "https://en.wikipedia.org/wiki/HMS_Endeavour_replica"
+  - "https://www.wikidata.org/wiki/Q5635108"
+unmodelled:
+  - fact: "The Endeavour at the Australian National Maritime Museum is a replica of James Cook's ship HMS Endeavour of the voyage of 1768-1771"
+    missing: "a replica's original that is a ship with no file: replica_of points at a place or a work of the catalogue"
+  - fact: "The Endeavour replica was laid down at Fremantle in October 1988, launched on 9 December 1993 and finished on 16 April 1994"
+    missing: "a work's time and place of making: construction is a place's field, and a work has none"
+notes: |
+  A full-size replica, able to sail, of the ship in which Cook mapped the east coast of Australia. Visitors go below to the galley and the Great Cabin, with
+  the museum's ticket. Its rigging was being replaced in 2026, with visits going on. It sails at times. It has gone
+  round the world. No page read names one designer or builder: a foundation had it built at Fremantle.

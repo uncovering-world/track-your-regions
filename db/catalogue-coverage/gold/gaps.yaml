@@ -4367,3 +4367,375 @@
   subject: berlin/bauhaus-archiv
   class: institution-away
   missing: "a venue an institution uses for a time while its own house is shut; the file is of the house, and use and closure say nothing of where the company went"
+- fact: "The Sydney Opera House was put on the New South Wales State Heritage Register on 3 December 2003 and on the Australian National Heritage List on 12 July 2005; it has been on the former Register of the National Estate since 1980, on the National Trust's since 1983 and on the city's inventory since 2000"
+  subject: sydney/sydney-opera-house
+  class: designation
+  missing: "a state's and a nation's listing of a building and their years; listed holds the World Heritage listing alone"
+- fact: "The Joan Sutherland Theatre of the Sydney Opera House was shut in the second half of 2017 for works on its stage"
+  subject: sydney/sydney-opera-house
+  class: part-state
+  missing: "the closure of one hall of a house whose other halls stay open"
+- fact: "The Museum of Contemporary Art Australia grew from J. W. Power's bequest of 1943 to the University of Sydney, shown as the Power Gallery of Contemporary Art before the museum was set up in 1991"
+  subject: sydney/museum-of-contemporary-art-australia
+  class: founding
+  missing: "the collection's founding, before the museum it became and apart from its building"
+- fact: "The former Maritime Services Board building of the Museum of Contemporary Art is on the New South Wales State Heritage Register and on the former Register of the National Estate"
+  subject: sydney/museum-of-contemporary-art-australia
+  class: designation
+  missing: "a state's listing of a building; no page read gives its year"
+- fact: "The Sydney Harbour Bridge was put on the New South Wales State Heritage Register on 25 June 1999 and on the Australian National Heritage List on 19 March 2007"
+  subject: sydney/sydney-harbour-bridge
+  class: designation
+  missing: "a state's and a nation's listing of a bridge and their years; listed is of a World Heritage site alone"
+- fact: "The eastern side of the Sydney Harbour Bridge carried trams until 1958, when the tracks became two more road lanes"
+  subject: sydney/sydney-harbour-bridge
+  class: part-state
+  missing: "the use of one side of a bridge that carried road and rail besides"
+- fact: "The Australian Museum was founded in 1827 and moved from place to place in Sydney until its own building of 1846-1857"
+  subject: sydney/australian-museum
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the building it stands in"
+- fact: "The Australian Museum and its collection were put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/australian-museum
+  class: designation
+  missing: "a state's listing of a building with its collection, and its year"
+- fact: "The Art Gallery of New South Wales grew from an Academy of Art set up after a meeting of 24 April 1871, was given public money in 1874 and showed its pictures in a dance hall, in the Fine Arts Annexe of the International Exhibition and in a shed of 1885 before its own building of 1896"
+  subject: sydney/art-gallery-of-new-south-wales
+  class: founding
+  missing: "an institution's founding and the three houses it had before the building it is in"
+- fact: "The Barrenjoey Head lightstation was put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/barrenjoey-lighthouse
+  class: designation
+  missing: "a state's listing of a lighthouse and its year"
+- fact: "The Stewart Towers, two wooden huts with lights, stood on Barrenjoey Head from 1868 until the lighthouse of 1881 took their place"
+  subject: sydney/barrenjoey-lighthouse
+  class: founding
+  missing: "a lighthouse's earlier light on the same headland, before the tower that stands: a founding apart from the construction"
+- fact: "Customs House in Sydney was put on the New South Wales State Heritage Register on 2 April 1999 and on the Commonwealth Heritage List on 22 June 2004"
+  subject: sydney/customs-house
+  class: designation
+  missing: "a state's and a nation's listing of a building and their years"
+- fact: "The Skywalk of Sydney Tower was shut from 8 March to 12 April 2018"
+  subject: sydney/sydney-tower
+  class: part-state
+  missing: "the closure of a platform of a tower whose deck stayed open"
+- fact: "The White Rabbit Gallery shuts twice a year, usually in May and November, while its show is changed"
+  subject: sydney/white-rabbit-gallery
+  class: moving-season
+  missing: "a yearly closure without fixed days"
+- fact: "The Australian National Maritime Museum was founded by the federal government in June 1985, before it had a building"
+  subject: sydney/australian-national-maritime-museum
+  class: founding
+  missing: "an institution's opening, two years after its building was finished"
+- fact: "The Cape Bowling Green Lighthouse of 1874 at the Australian National Maritime Museum was moved here in 1987 from its cape near Townsville in Queensland"
+  subject: sydney/australian-national-maritime-museum
+  class: reused-part
+  missing: "a building made elsewhere and set up on the museum's ground: it has no time or origin of its own"
+- fact: "Action Stations at the Australian National Maritime Museum shut on 19 October 2026, to give way to a new navy pavilion"
+  subject: sydney/australian-national-maritime-museum
+  class: part-state
+  missing: "the closure of one pavilion of a museum that is open"
+- fact: "The Hyde Park Barracks was put on the New South Wales State Heritage Register on 2 April 1999 and on the Australian National Heritage List on 1 August 2007"
+  subject: sydney/hyde-park-barracks
+  class: designation
+  missing: "a state's and a nation's own listing, besides the World Heritage one that listed holds"
+- fact: "The Powerhouse Museum was founded in 1879, lost its first collection when the Garden Palace burnt in September 1882, was kept in the Agricultural Hall and opened on Harris Street as the Technological Museum in August 1893, before it moved into the power station in March 1988"
+  subject: sydney/powerhouse-museum
+  class: founding
+  missing: "an institution's founding and its three earlier houses, apart from the use of the building it is in"
+- fact: "The Anzac Memorial was put on the New South Wales State Heritage Register on 23 April 2010"
+  subject: sydney/anzac-memorial
+  class: designation
+  missing: "a state's listing of a memorial and its year"
+- fact: "Rayner Hoff made the sculptures of the Anzac Memorial, Sacrifice among them, from 1930, and they stood in it when it opened on 24 November 1934"
+  subject: sydney/sacrifice-rayner-hoff
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The brewery yard, its brick stack and administration building, and terraces and warehouses of Kensington Street, older than Central Park, were kept in the new quarter"
+  subject: sydney/central-park-chippendale
+  class: reused-part
+  missing: "the parts of a quarter made before it and kept in it: they have no time or origin of their own"
+- fact: "The Chau Chak Wing Museum joins the Nicholson Collection of antiquities, founded in 1860, the Macleay Collections of natural history and the University Art Collection, each older than it"
+  subject: sydney/chau-chak-wing-museum
+  class: founding
+  missing: "the founding of the collections that a museum joined, before it was built"
+- fact: "Fort Denison was put on the New South Wales State Heritage Register on 2 April 1999 and on the former Register of the National Estate in 1978"
+  subject: sydney/fort-denison
+  class: designation
+  missing: "a state's listing of a fort and its year"
+- fact: "Government House in Sydney was put on the New South Wales State Heritage Register on 13 December 2011"
+  subject: sydney/government-house
+  class: designation
+  missing: "a state's listing of a house and its year"
+- fact: "Hornby Lighthouse is on the New South Wales State Heritage Register, since 2 April 1999 by one line of its article and since 18 April 2000 by its infobox, and on the former Register of the National Estate"
+  subject: sydney/hornby-lighthouse
+  class: designation
+  missing: "a state's listing of a lighthouse and its year"
+- fact: "The first Government House, built in 1788, stood on the ground of the Museum of Sydney until it was demolished in 1845-1846; its foundations were found in February 1983"
+  subject: sydney/museum-of-sydney
+  class: founding
+  missing: "the building that a museum was made to mark, on the same ground and gone but for its footings: stood and construction speak of the museum"
+- fact: "The State Library of New South Wales goes back to the Australian Subscription Library of 1826 and opened to all on 30 September 1869 as the Free Public Library of Sydney, forty years before its present building"
+  subject: sydney/state-library-of-new-south-wales
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the building it is in"
+- fact: "The State Library of New South Wales was put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/state-library-of-new-south-wales
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The Macquarie Street building of the State Library of New South Wales was shut from 12 May to 9 December 2025 to be refurbished"
+  subject: sydney/state-library-of-new-south-wales
+  class: part-state
+  missing: "the closure of one of a library's two buildings"
+- fact: "The Sydney Observatory was put on the New South Wales State Heritage Register on 22 December 2000"
+  subject: sydney/sydney-observatory
+  class: designation
+  missing: "a state's listing of an observatory and its year"
+- fact: "A windmill of the 1790s and Fort Phillip, begun in 1804 and never finished, stood on the hill of the Sydney Observatory before it"
+  subject: sydney/sydney-observatory
+  class: founding
+  missing: "what stood on a building's ground before it: stood and construction speak of the observatory"
+- fact: "Vaucluse House was put on the New South Wales State Heritage Register on 2 April 1999 and was declared a historic site under the National Parks and Wildlife Act in 1968"
+  subject: sydney/vaucluse-house
+  class: designation
+  missing: "a state's listing and its declaration of a house, and their years"
+- fact: "The design of Vaucluse House is attributed to its owner William Charles Wentworth"
+  subject: sydney/vaucluse-house
+  class: uncertain
+  missing: "a maker held as probable, apart from one known for certain"
+- fact: "François-Léon Sicard finished the bronzes of the Archibald Fountain in Paris in 1926, six years before they were set up in Sydney"
+  subject: sydney/archibald-fountain
+  class: field-scope
+  missing: "when and where a monument's figures were made, apart from the time it was put up"
+- fact: "Bare Island was gazetted a historic site on 1 October 1967 and was put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/bare-island
+  class: designation
+  missing: "a state's listing and its declaration of a fort, and their years"
+- fact: "Bondi Pavilion is on the New South Wales State Heritage Register with Bondi Beach and its park, as the Bondi Beach Cultural Landscape, since 2008, and on the former Register of the National Estate since 22 June 1993"
+  subject: sydney/bondi-pavilion
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "Cadman's Cottage was proclaimed a historic site in April 1972 and was put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/cadman-s-cottage
+  class: designation
+  missing: "a state's listing and its declaration of a house, and their years"
+- fact: "The design of Cadman's Cottage is suspected to be Francis Greenway's, with no solid evidence"
+  subject: sydney/cadman-s-cottage
+  class: uncertain
+  missing: "a maker held as possible, apart from one known for certain"
+- fact: "Elizabeth Bay House was put on the New South Wales State Heritage Register on 2 April 1999, and is on the former Register of the National Estate"
+  subject: sydney/elizabeth-bay-house
+  class: designation
+  missing: "a state's listing of a house and its year"
+- fact: "John Bibb is named beside John Verge as the architect Elizabeth Bay House is attributed to"
+  subject: sydney/elizabeth-bay-house
+  class: uncertain
+  missing: "a maker held as probable, apart from one known for certain"
+- fact: "Elizabeth Farm was the first property entered on the New South Wales State Heritage Register, on 2 April 1999"
+  subject: sydney/elizabeth-farm
+  class: designation
+  missing: "a state's listing of a house and its year"
+- fact: "The cottage of Ben and Hazel Broadhurst, built after they secured the land in 1945 with the help of the architect Harry Smith, stands in the grounds of Hazelhurst Arts Centre and is its studio for artists in residence"
+  subject: sydney/hazelhurst-arts-centre
+  class: reused-part
+  missing: "a part of a place older than it, kept in it: it has no time or maker of its own"
+- fact: "The Endeavour at the Australian National Maritime Museum is a replica of James Cook's ship HMS Endeavour of the voyage of 1768-1771"
+  subject: sydney/hmb-endeavour-replica
+  class: lost-original
+  missing: "a replica's original that is a ship with no file: replica_of points at a place or a work of the catalogue"
+- fact: "The Endeavour replica was laid down at Fremantle in October 1988, launched on 9 December 1993 and finished on 16 April 1994"
+  subject: sydney/hmb-endeavour-replica
+  class: field-scope
+  missing: "a work's time and place of making: construction is a place's field, and a work has none"
+- fact: "The buildings of the Justice and Police Museum were put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/justice-and-police-museum
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The collection of the Justice and Police Museum began as the Police Museum opened at Police Headquarters in 1910, which later moved to the Redfern Police Barracks"
+  subject: sydney/justice-and-police-museum
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "Old Government House was put on the New South Wales State Heritage Register on 2 April 1999 and on the Australian National Heritage List on 1 August 2007"
+  subject: sydney/old-government-house-parramatta
+  class: designation
+  missing: "a state's and a nation's own listing, besides the World Heritage one that listed holds"
+- fact: "The central portico of Old Government House is attributed to Francis Greenway"
+  subject: sydney/old-government-house-parramatta
+  class: uncertain
+  missing: "a maker of a part held as probable, apart from one known for certain"
+- fact: "Arthur Phillip's cottage at Parramatta stood on the site of Old Government House until Governor Hunter had its remains cleared in 1799"
+  subject: sydney/old-government-house-parramatta
+  class: founding
+  missing: "what stood on a house's ground before it: stood and construction speak of the house"
+- fact: "The first Pyrmont Bridge, a wooden toll bridge opened on 17 March 1858, crossed the bay here until the present one took its place in 1902"
+  subject: sydney/pyrmont-bridge
+  class: founding
+  missing: "a bridge's predecessor on its site: stood and construction speak of the bridge that is here"
+- fact: "Pyrmont Bridge was named a National Engineering Landmark in 1992 and was put on the New South Wales State Heritage Register on 28 June 2002"
+  subject: sydney/pyrmont-bridge
+  class: designation
+  missing: "a state's listing and an engineers' body's own of a bridge, and their years"
+- fact: "The first St Mary's was founded as a chapel in 1821, became a cathedral in 1835 and burnt down in 1865; the present cathedral stands in its place"
+  subject: sydney/st-mary-s-cathedral
+  class: founding
+  missing: "a church's founding and its earlier building, apart from the construction of what stands"
+- fact: "St Mary's Cathedral was put on the New South Wales State Heritage Register on 3 September 2004"
+  subject: sydney/st-mary-s-cathedral
+  class: designation
+  missing: "a state's listing of a cathedral and its year"
+- fact: "The Star began as a temporary casino opened on 13 September 1995, two years before its present building"
+  subject: sydney/the-star
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the building it is in"
+- fact: "The Argyle Cut was put on the New South Wales State Heritage Register on 10 May 2002, and is on the National Trust's register and on the former Register of the National Estate"
+  subject: sydney/argyle-cut
+  class: designation
+  missing: "a state's listing of a cutting and its year"
+- fact: "Blender Gallery was established in 2001"
+  subject: sydney/blender-gallery
+  class: founding
+  missing: "an institution's founding apart from the use or the building of its house, whose year no page gives"
+- fact: "The main galleries and the sculpture garden of Campbelltown Arts Centre were shut in December 2026 while its café and Japanese garden stayed open"
+  subject: sydney/campbelltown-arts-centre
+  class: part-state
+  missing: "the closure of parts of a place that is itself open"
+- fact: "The El Alamein Fountain was put on the New South Wales State Heritage Register on 14 January 2011"
+  subject: sydney/el-alamein-fountain
+  class: designation
+  missing: "a state's listing of a fountain and its year"
+- fact: "Experiment Farm Cottage was put on the New South Wales State Heritage Register on 2 April 1999"
+  subject: sydney/experiment-farm-cottage
+  class: designation
+  missing: "a state's listing of a house and its year"
+- fact: "Hambledon Cottage was put on the New South Wales State Heritage Register on 21 September 2012, and its keepers' page says that it is now on the National Heritage List as part of Parramatta's Colonial Farms"
+  subject: sydney/hambledon-cottage
+  class: designation
+  missing: "a state's and a nation's own listing of a house, and their years"
+- fact: "The James Craig was launched at Sunderland as the Clan Macleod on 18 February 1874, was given its present name in 1905, lay as a hulk from 1911, was refloated in Tasmania in 1972 and restored until 2001"
+  subject: sydney/james-craig-1874-barque
+  class: field-scope
+  missing: "a work's time and place of making and its restoration: construction is a place's field, and a work has none"
+- fact: "The James Craig is owned by the Sydney Heritage Fleet and berthed at the Australian National Maritime Museum"
+  subject: sydney/james-craig-1874-barque
+  class: owner
+  missing: "the owner of a work that is kept at another body's museum"
+- fact: "The Manly Art Gallery's committee was formed in 1924 and its collection was first kept in the Town Hall, before the gallery opened on its present site in 1930"
+  subject: sydney/manly-art-gallery-and-museum
+  class: founding
+  missing: "an institution's founding and its earlier house, apart from the building it is in"
+- fact: "The Museum of Fire goes back to an association founded in March 1969 and to a museum completed in 1979 at Alexandria, which moved twice before it came to Penrith"
+  subject: sydney/museum-of-fire
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "Fire engines of the Museum of Fire were put on the New South Wales State Heritage Register one by one, some of them on 25 February 2013"
+  subject: sydney/museum-of-fire
+  class: designation
+  missing: "a state's listing of things that a museum keeps, and its years"
+- fact: "The NSW Rail Museum was founded in 1962 as the New South Wales Rail Transport Museum and first opened to the public at Enfield in 1972, before it moved to Thirlmere"
+  subject: sydney/nsw-rail-museum
+  class: founding
+  missing: "an institution's founding and its earlier site, apart from the one it is on"
+- fact: "Strickland House was put on the New South Wales State Heritage Register on 2 April 1999, and its whole estate in January 2012; it was put on the former Register of the National Estate on 21 March 1978"
+  subject: sydney/strickland-house
+  class: designation
+  missing: "a state's listing of a house and its years"
+- fact: "Susannah Place was put on the New South Wales State Heritage Register on 10 December 1999"
+  subject: sydney/susannah-place-museum
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "Sydney Town Hall was put on the New South Wales State Heritage Register on 5 March 2010, and is on the former Register of the National Estate"
+  subject: sydney/sydney-town-hall
+  class: designation
+  missing: "a state's listing of a building and its year"
+- fact: "The ground of Sydney Town Hall was the city's official burial ground from 1792 to 1820"
+  subject: sydney/sydney-town-hall
+  class: founding
+  missing: "what was on a building's ground before it: stood and construction speak of the building"
+- fact: "The Sydney Tramway Museum began in 1950 with one tram saved by four enthusiasts and opened in March 1965 on a first site at the edge of the Royal National Park"
+  subject: sydney/sydney-tramway-museum
+  class: founding
+  missing: "an institution's founding and its earlier site, apart from the one it is on"
+- fact: "The Sydney Tramway Museum set up again the waiting shed that stood in Railway Square from 1907 to 1973 and the sandstone front of the YMCA building of the 1880s"
+  subject: sydney/sydney-tramway-museum
+  class: reused-part
+  missing: "parts of a place made elsewhere before it and moved in: they have no time or origin of their own"
+- fact: "The North Head site, with the Third Quarantine Cemetery, was put on the Australian National Heritage List on 12 May 2006"
+  subject: sydney/third-quarantine-cemetery
+  class: designation
+  missing: "a nation's own listing of a place and its year"
+- fact: "The University of Sydney's main quadrangle was put on the local government heritage list on 14 December 2012"
+  subject: sydney/university-of-sydney-quadrangle
+  class: designation
+  missing: "a city's own listing of a building and its year"
+- fact: "The Nicholson Museum was in the Quadrangle; its antiquities are now in the Chau Chak Wing Museum across the way"
+  subject: sydney/university-of-sydney-quadrangle
+  class: part-state
+  missing: "a part of a building that was a museum and is one no more"
+- fact: "Waverley Cemetery was put on the New South Wales State Heritage Register on 28 October 2016, and is on the list of the council's plan"
+  subject: sydney/waverley-cemetery
+  class: designation
+  missing: "a state's listing of a cemetery and its year"
+- fact: "The street art of Newtown was painted by many people over forty years, of whom the page names a few"
+  subject: sydney/newtown-street-art
+  class: many-hands
+  missing: "works by many makers, most of them unnamed, held as one place"
+- fact: "Two Commissariat Stores built by convicts stood on the ground of the Museum of Contemporary Art until 1939"
+  subject: sydney/museum-of-contemporary-art-australia
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The refacing of the servants' quarters of Elizabeth Farm about 1833 is possibly John Verge's"
+  subject: sydney/elizabeth-farm
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "The hall of the Sydney Jewish Museum, the NSW Jewish War Memorial, is heritage-listed"
+  subject: sydney/sydney-jewish-museum
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The former power station that the Museum of Fire is in is a heritage-listed building"
+  subject: sydney/museum-of-fire
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The I Have a Dream mural in King Street, Newtown, is heritage-listed"
+  subject: sydney/newtown-street-art
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Fort Macquarie and then a tram depot, pulled down in 1958, stood on the ground of the Sydney Opera House"
+  subject: sydney/sydney-opera-house
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "Willow Grove, a villa of the 1890s, stood on the ground of Powerhouse Parramatta and was pulled down for it"
+  subject: sydney/powerhouse-parramatta
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "A cottage of 1809 stood behind the present Experiment Farm Cottage before it"
+  subject: sydney/experiment-farm-cottage
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "Susannah Place took the place of a pair of cottages of one storey"
+  subject: sydney/susannah-place-museum
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "An older pavilion of 1911, called the Castle Pavilion, stood by Bondi Beach until June 1928"
+  subject: sydney/bondi-pavilion
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The first customs house of Sydney was built in 1800 at another spot"
+  subject: sydney/customs-house
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "A brewery stood for many decades on the ground of Central Park and closed in the 2000s"
+  subject: sydney/central-park-chippendale
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The Tank, an underground oil bunker of the Second World War, is now a gallery of the north building of the Art Gallery of New South Wales"
+  subject: sydney/art-gallery-of-new-south-wales
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The room added to Cadman's Cottage about 1845 is attributed to Mortimer Lewis, with no document to show it"
+  subject: sydney/cadman-s-cottage
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "Edward Riley is thought to have built Susannah Place"
+  subject: sydney/susannah-place-museum
+  class: uncertain
+  missing: "a value held as attributed or probable, apart from one known for certain"

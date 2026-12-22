@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: campbelltown-arts-centre
+ids: {wikidata: Q5028221}
+statements:
+  name: Campbelltown Arts Centre
+  alias: [CAC]
+  shape: point
+  location: {lat: -34.072767, lon: 150.809112}
+  address: "1 Art Gallery Road, Campbelltown NSW 2560"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2005", source: "https://en.wikipedia.org/wiki/Campbelltown_Arts_Centre"}
+  maker:
+    - {value: Tanner Architects, role: architect, source: "https://en.wikipedia.org/wiki/Campbelltown_Arts_Centre"}
+  stood: {from: "2005", source: "https://en.wikipedia.org/wiki/Campbelltown_Arts_Centre"}
+  access: {value: open, source: "https://www.campbelltownartscentre.com.au/Visit/Plan-your-visit", note: "free; daily 10:00-16:00; the main galleries and the sculpture garden were shut in December 2026, with the next show from 4 January 2027, and the centre moves out to the town's library from April 2027 (pages of December 2026)"}
+  visible: something
+  website: https://www.campbelltownartscentre.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Campbelltown_Arts_Centre"
+  picture: "Campbelltown Arts Centre.jpg"
+  outline: {osm: way/467066033}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Campbelltown_Arts_Centre"
+  - "https://www.campbelltownartscentre.com.au/Visit/Plan-your-visit"
+  - "https://www.campbelltownartscentre.com.au/Explore/Campbelltown-Arts-Centre-Expansion"
+  - "https://c-a-c.com.au/"
+  - "https://www.wikidata.org/wiki/Q5028221"
+unmodelled:
+  - fact: "The main galleries and the sculpture garden of Campbelltown Arts Centre were shut in December 2026 while its café and Japanese garden stayed open"
+    missing: "the closure of parts of a place that is itself open"
+notes: |
+  The gallery and theatre of a city on the south-western edge of Sydney, with a sculpture garden opened in 2001, before the building, and a Japanese garden. It is to
+  be enlarged: its own page has it work from the library in Queen Street from April 2027 and the building done by the middle of 2029.

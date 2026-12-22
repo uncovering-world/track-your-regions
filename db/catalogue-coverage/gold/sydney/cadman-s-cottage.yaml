@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cadman-s-cottage
+ids: {wikidata: Q1025284}
+statements:
+  name: Cadman's Cottage
+  alias: [Cadmans Cottage, Coxswain's Barracks]
+  shape: point
+  location: {lat: -33.8589, lon: 151.2092}
+  address: "110 George Street, The Rocks NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://www.therocks.com/see-do-stay/cadmans-cottage", note: "110 George Street, The Rocks"}
+  construction:
+    - {until: "1972", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "restored, with much of the later fabric taken out"}
+    - {from: "1835~", until: "1847~", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "the room added on the south"}
+    - {from: "1815", until: "1816", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage"}
+  maker:
+    - {value: "Philip Cox, Storey and Partners", role: architect, source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "the restoration of 1972"}
+  use:
+    - {value: information centre of the national parks, until: "2013-03", source: "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/cadmans-cottage", note: "a booking and information centre; the page says that it would not be available from March 2013"}
+    - {value: "part of the Sailors' Home, its manager's house", from: "1864", until: "1970", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "the managers lived here until 1926; The Rocks' page has 1865"}
+    - {value: headquarters of the Water Police, from: "1846", until: "1864", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "The Rocks' page has 1845"}
+    - {value: home of the government's coxswains and boat crews, from: "1816", until: "1846", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage"}
+  closure: {source: "https://www.therocks.com/see-do-stay/cadmans-cottage", note: "currently closed, with conservation works under way (page of 2026); no page read gives the day it was shut"}
+  stood: {from: "1816", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage"}
+  access: {value: none, source: "https://www.therocks.com/see-do-stay/cadmans-cottage", note: "currently closed; the outside is seen from George Street and from the quay side"}
+  visible: something
+  website: https://www.therocks.com/see-do-stay/cadmans-cottage
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cadmans_Cottage"
+  picture: "Front of Cadman's Cottage.jpg"
+  outline: {osm: way/232448864}
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.therocks.com/see-do-stay/cadmans-cottage"
+  - "https://en.wikipedia.org/wiki/Cadmans_Cottage"
+  - "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/cadmans-cottage"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/cadmans-cottage-historic-site"
+  - "https://www.wikidata.org/wiki/Q1025284"
+unmodelled:
+  - fact: "Cadman's Cottage was proclaimed a historic site in April 1972 and was put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing and its declaration of a house, and their years"
+  - fact: "The design of Cadman's Cottage is suspected to be Francis Greenway's, with no solid evidence"
+    missing: "a maker held as possible, apart from one known for certain"
+  - fact: "The room added to Cadman's Cottage about 1845 is attributed to Mortimer Lewis, with no document to show it"
+    missing: "a value held as attributed or probable, apart from one known for certain"
+notes: |
+  The second-oldest dwelling left in the city, a small stone house of two floors that stood at the water's edge until the quay was filled out; the shore is now
+  100 metres off. It bears the name of John Cadman, a former convict and the government coxswain from 1827 to 1845. The national parks
+  service holds the site and has let it to the agency that runs The Rocks.

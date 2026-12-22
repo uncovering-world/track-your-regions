@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: experiment-farm-cottage
+ids: {wikidata: Q5421089}
+statements:
+  name: Experiment Farm Cottage
+  shape: point
+  location: {lat: -33.8201, lon: 151.0126}
+  address: "9 Ruse Street, Harris Park NSW 2150"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: harris-park, source: "https://www.nationaltrust.org.au/places/experiment-farm-cottage/", note: "9 Ruse Street, Harris Park"}
+  construction:
+    - {until: "1834~", source: "https://en.wikipedia.org/wiki/Experiment_Farm_Cottage", note: "the National Trust's page has about 1835, and the infobox works from the middle of the 1790s, an earlier cottage"}
+  use:
+    - {value: historic house museum, from: "1963", source: "https://en.wikipedia.org/wiki/Experiment_Farm_Cottage"}
+    - {value: home of the Harris family, from: "1834~", until: "1921", source: "https://en.wikipedia.org/wiki/Experiment_Farm_Cottage", note: "the year the family sold and the land was divided"}
+  closure: {until: "2013-07", source: "https://en.wikipedia.org/wiki/Experiment_Farm_Cottage", note: "for its restoration; the article does not say since when"}
+  stood: {from: "1834~", source: "https://en.wikipedia.org/wiki/Experiment_Farm_Cottage"}
+  access: {value: open, source: "https://www.nationaltrust.org.au/places/experiment-farm-cottage/", note: "a ticket, $12; Friday and Saturday 10:30-15:30, shut from 25 December 2026 to 23 January 2027 (page of November 2026)"}
+  visible: something
+  website: https://www.nationaltrust.org.au/places/experiment-farm-cottage/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Experiment_Farm_Cottage"
+  picture: "Experiment Farm Cottage-3.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.nationaltrust.org.au/places/experiment-farm-cottage/"
+  - "https://en.wikipedia.org/wiki/Experiment_Farm_Cottage"
+  - "https://www.wikidata.org/wiki/Q5421089"
+unmodelled:
+  - fact: "Experiment Farm Cottage was put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing of a house and its year"
+  - fact: "A cottage of 1809 stood behind the present Experiment Farm Cottage before it"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  A low house with verandahs in the way of an Indian bungalow, built by the surgeon John Harris on the ground of the first land grant of the colony. There the convict
+  James Ruse had shown from 1789 that a man could feed himself by farming; Harris bought the farm of him in 1793. Ruse never lived in this
+  house. It holds furniture of the early colony.

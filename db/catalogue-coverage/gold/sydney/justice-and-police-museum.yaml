@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: justice-and-police-museum
+ids: {wikidata: Q42915912}
+statements:
+  name: Justice and Police Museum
+  alias: [Justice & Police Museum, Water Police Court, Phillip Street Police Station]
+  shape: point
+  location: {lat: -33.862236, lon: 151.212323}
+  address: "Corner of Albert and Phillip streets, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1986", until: "1990", source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "restored to the look of the late 19th century"}
+    - {from: "1899", until: "1900", source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "waiting rooms of timber and glass for witnesses, at the doors of both courts"}
+    - {from: "1885", until: "1886", source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "the second court"}
+    - {from: "1857", until: "1858", source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "the Water Police Station; two cells added in 1875-1876"}
+    - {from: "1854", until: "1856", source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "the Water Police Office with its court"}
+  maker:
+    - {value: Edmund Blacket, role: architect, source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "the first court"}
+    - {value: Alexander Dawson, role: architect, source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "the police station"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "the second court"}
+    - {value: Walter Liberty Vernon, role: architect, source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum", note: "the waiting rooms for witnesses"}
+  use:
+    - {value: museum of police and justice, from: "1991", source: "https://mhnsw.au/stories/general/from-water-police-office-to-museum/", note: "officially opened in that year"}
+    - {value: law courts, from: "1856", until: "1980", source: "https://mhnsw.au/stories/general/from-water-police-office-to-museum/", note: "water police court, then traffic and other courts"}
+    - {value: police station, from: "1858", until: "1984", source: "https://mhnsw.au/stories/general/from-water-police-office-to-museum/", note: "of the Water Police to 1913"}
+  stood: {from: "1856", source: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum"}
+  access: {value: open, source: "https://mhnsw.au/visit-us/justice-and-police-museum/", note: "free; Saturday and Sunday, and daily 10:00-17:00 from 2 to 31 January 2027; the holding cells shut until early 2027 (page of December 2026)"}
+  visible: something
+  website: https://mhnsw.au/visit-us/justice-and-police-museum/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Justice_and_Police_Museum"
+  picture: "Justice and Police Museum (Former Water Police Courts) - Sydney, NSW (7889991666).jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Justice_and_Police_Museum"
+  - "https://mhnsw.au/stories/general/from-water-police-office-to-museum/"
+  - "https://mhnsw.au/visit-us/justice-and-police-museum/"
+  - "https://mhnsw.au/visit-us/justice-and-police-museum/plan-your-visit/"
+  - "https://www.wikidata.org/wiki/Q42915912"
+unmodelled:
+  - fact: "The buildings of the Justice and Police Museum were put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing of a building and its year"
+  - fact: "The collection of the Justice and Police Museum began as the Police Museum opened at Police Headquarters in 1910, which later moved to the Redfern Police Barracks"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  Three linked sandstone buildings behind Circular Quay, two courts and a police station, with cells, a dock, mug shots and weapons taken from
+  criminals. The item is of the museum and the article tells of the buildings; they are one place here.

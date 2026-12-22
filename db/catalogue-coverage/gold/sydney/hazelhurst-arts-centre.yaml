@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hazelhurst-arts-centre
+ids: {wikidata: Q5688083}
+statements:
+  name: Hazelhurst Arts Centre
+  alias: [Hazelhurst Regional Gallery and Arts Centre, Hazelhurst Regional Gallery, Hazelhurst]
+  shape: area
+  location: {lat: -34.0332, lon: 151.0824}
+  address: "782 Kingsway, Gymea NSW 2227"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2000-01-22", source: "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre", note: "the arts centre, opened on 22 January 2000; the state's museum body has February"}
+  maker:
+    - {value: Michael Bennet, role: architect, source: "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre", note: "of Jackson, Teece, Chesterman, Willis"}
+    - {value: Esther Hayter, role: architect, source: "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre"}
+    - {value: Trevor Hayter, role: architect, source: "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre"}
+    - {value: Oi Choong, role: designer, source: "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre", note: "the gardens"}
+  stood: {from: "2000-01-22", source: "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre", note: "the centre; the cottage in its grounds is older"}
+  access: {value: open, source: "https://mgnsw.org.au/organisations/hazelhurst-regional-gallery-arts-centre/", note: "free, by the state's page; daily 10:00-17:00"}
+  visible: something
+  website: https://www.hazelhurst.com.au
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre"
+  picture: "Outside Hazelhurst view.jpg"
+  outline: {osm: way/130512350}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hazelhurst_Regional_Gallery_and_Arts_Centre"
+  - "https://mgnsw.org.au/organisations/hazelhurst-regional-gallery-arts-centre/"
+  - "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/hazelhurst-arts-centre"
+  - "https://www.wikidata.org/wiki/Q5688083"
+unmodelled:
+  - fact: "The cottage of Ben and Hazel Broadhurst, built after they secured the land in 1945 with the help of the architect Harry Smith, stands in the grounds of Hazelhurst Arts Centre and is its studio for artists in residence"
+    missing: "a part of a place older than it, kept in it: it has no time or maker of its own"
+notes: |
+  A public gallery with studios, a small theatre and a café in 1.4 hectares of gardens in the southern suburbs, on land that the Broadhursts left
+  to Sutherland Shire. Its own site refuses our reader, so the hours are those that the state's museum body gives.

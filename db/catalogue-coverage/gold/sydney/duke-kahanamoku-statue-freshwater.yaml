@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: duke-kahanamoku-statue-freshwater
+statements:
+  name: Duke Kahanamoku statue
+  alias: ["Duke Kahanamoku statue, Freshwater", Duke statue]
+  shape: point
+  address: "McKillop Park, Freshwater NSW 2096"
+  placed_in: Australia > New South Wales > Sydney
+  depicts: [Q123688]
+  commemorates: [Q123688]
+  construction:
+    - {until: "1994", source: "https://en.wikipedia.org/wiki/Duke_Kahanamoku", note: "inaugurated in that year"}
+  maker:
+    - {value: Barry Donohoo, role: artist, source: "https://en.wikipedia.org/wiki/Freshwater,_New_South_Wales", note: "one of his last works"}
+  stood: {from: "1994", source: "https://en.wikipedia.org/wiki/Duke_Kahanamoku"}
+  access: {value: open, source: "https://harborddiggers.com.au/about/tribute-to-duke", note: "in a park on the headland"}
+  visible: something
+  picture: {rule: "the statue in McKillop Park on the headland at Freshwater, New South Wales, not the bronze at Waikiki", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  public-art: {type: sculpture}
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+  - "https://en.wikipedia.org/wiki/Freshwater,_New_South_Wales"
+  - "https://harborddiggers.com.au/about/tribute-to-duke"
+  - "https://www.environment.nsw.gov.au/node/49581/"
+notes: |
+  A statue of the Hawaiian swimmer who showed surfing at the beach below on 24 December 1914 and made it popular in Australia. It stands on the headland at
+  Freshwater, the showpiece of a walk of mosaics for Australian world champions. The Harbord Diggers club and Warringah Council
+  commissioned it. No page that we may read gives its point, so none is stated; the
+  blue plaque to him is at the surf club, another spot. It has no article and no item of its own.

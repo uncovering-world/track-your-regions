@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hornby-lighthouse
+ids: {wikidata: Q12060536}
+statements:
+  name: Hornby Lighthouse
+  alias: [South Head Lower Light]
+  shape: point
+  location: {value: {lat: -33.83356, lon: 151.281}, source: "https://www.openstreetmap.org/way/435461991", note: "inside OpenStreetMap's outline of the lighthouse; Wikidata's point lies 8 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: south-head, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "at South Head, near Watsons Bay"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "in the park"}
+  construction:
+    - {until: "1858", source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "built after the wreck of the Dunbar"}
+  maker:
+    - {value: Alexander Dawson, role: architect, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "colonial architect; the article's infobox names Mortimer Lewis, who drew the signal station near by"}
+  use:
+    - {value: lighthouse, from: "1858", source: "https://en.wikipedia.org/wiki/Hornby_Lighthouse", note: "automatic since 1933"}
+  stood: {from: "1858", source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse", note: "the outside, by the easy South Head walk from Camp Cove; the page names no way inside (page of 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hornby_Lighthouse"
+  picture: "Sydney (AU), Hornby Lighthouse -- 2019 -- 2312.jpg"
+  outline: {osm: way/435461991}
+kinds:
+  lighthouses: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/hornby-lighthouse"
+  - "https://en.wikipedia.org/wiki/Hornby_Lighthouse"
+  - "https://www.wikidata.org/wiki/Q12060536"
+  - "https://www.openstreetmap.org/way/435461991"
+unmodelled:
+  - fact: "Hornby Lighthouse is on the New South Wales State Heritage Register, since 2 April 1999 by one line of its article and since 18 April 2000 by its infobox, and on the former Register of the National Estate"
+    missing: "a state's listing of a lighthouse and its year"
+notes: |
+  The red and white striped tower on the tip of South Head, 9.1 m high, that lights the way into the harbour. It was built after the wreck of the Dunbar in August 1857 and
+  was the third lighthouse of New South Wales. The article mixes it with the South Head signal station of the early 1840s: that
+  octagonal tower is Mortimer Lewis's, and the light and its keeper's cottage are Dawson's, as the park's page says and the article's own history
+  too. The signal station's name is therefore no alias here.

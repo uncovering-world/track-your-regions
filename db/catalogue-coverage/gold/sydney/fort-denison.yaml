@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fort-denison
+ids: {wikidata: Q3748475}
+statements:
+  name: Fort Denison
+  alias: [Pinchgut, Pinchgut Island, Muddawahnyuh, Mattewanye, Rock Island]
+  shape: point
+  location: {lat: -33.8549, lon: 151.2255}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Fort_Denison"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/fort-denison", note: "added to the park in 1995"}
+  construction:
+    - {from: "1858", until: "1862", source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "the terrace, the west room and the tide gauge room"}
+    - {from: "1855", until: "1857-11-14", source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "the barracks, the Martello tower and the bastion; the article's own list of dates has 1856-1858"}
+    - {from: "1840", until: "1842", source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "the first battery, left unfinished; the infobox and the text have the start in 1841"}
+  maker:
+    - {value: George Barney, role: designer, source: "https://en.wikipedia.org/wiki/Fort_Denison"}
+    - {value: William Randle, role: builder, source: "https://en.wikipedia.org/wiki/Fort_Denison"}
+  use:
+    - {value: museum and place for functions, source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "with a show on the island's history; no page read gives its start"}
+    - {value: lighthouse, from: "1913", source: "https://en.wikipedia.org/wiki/Fort_Denison"}
+    - {value: restaurant, from: "2006", until: "2017-06", source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "the lease ran out in June 2017"}
+    - {value: tide gauge station, from: "1857", source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/fort-denison"}
+    - {value: fort, from: "1857", until: "193X~", source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "the infobox has it given up about the 1930s"}
+    - {value: place of punishment for convicts, from: "1788", until: "", source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "a convict was left on the bare rock in irons in 1788, and a gibbet stood on it from late 1796"}
+  closure: {source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/fort-denison", note: "closed to visitors throughout 2026 for conservation works; the article had it shut until mid-2025, and no page read gives the day it was shut"}
+  stood: {from: "1857", source: "https://en.wikipedia.org/wiki/Fort_Denison", note: "the tower finished on 14 November 1857"}
+  access: {value: none, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/fort-denison", note: "closed to visitors throughout 2026; it is seen from the water and the shores"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/fort-denison
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fort_Denison"
+  picture: "Fort Denison 10.JPG"
+  outline: {osm: relation/18183678}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/fort-denison"
+  - "https://en.wikipedia.org/wiki/Fort_Denison"
+  - "https://www.wikidata.org/wiki/Q3748475"
+unmodelled:
+  - fact: "Fort Denison was put on the New South Wales State Heritage Register on 2 April 1999 and on the former Register of the National Estate in 1978"
+    missing: "a state's listing of a fort and its year"
+notes: |
+  A small island in the middle of the harbour, a rock cut down and built over with a fort: one of the most complete Martello towers in the world, by the
+  park's page. A saluting gun came in 1906, a light on the tower in 1913. The tides have been measured here since 1857.
+  Its Aboriginal name is written Muddawahnyuh by the park and Mattewanye by the article.

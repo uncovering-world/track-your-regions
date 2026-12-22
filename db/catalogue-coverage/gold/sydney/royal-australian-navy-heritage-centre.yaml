@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-australian-navy-heritage-centre
+ids: {wikidata: Q7373759}
+statements:
+  name: Royal Australian Navy Heritage Centre
+  alias: [RAN Heritage Centre, RANHC]
+  shape: point
+  location: {lat: -33.8598, lon: 151.22918}
+  address: "Garden Island, Sydney NSW"
+  placed_in: Australia > New South Wales > Sydney
+  use:
+    - {value: museum of the navy, from: "2005-10-04", until: "2021", source: "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre"}
+  closure: {from: "2021", source: "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre", note: "closed for good, because visitors could no longer be let into the working naval base"}
+  stood: true
+  access: {value: none, source: "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre", note: "permanently closed in 2021"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre"
+  picture: "Royal Australian Navy Heritage Centre.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Royal_Australian_Navy_Heritage_Centre"
+  - "https://www.wikidata.org/wiki/Q7373759"
+notes: |
+  The museum of the Australian navy at the northern end of the Garden Island base, with a periscope to look through and a part of a Japanese midget submarine of the attack
+  of 1942. It is closed and a traveller cannot see it. The survey gives it Garden Island as a second name: that is the base it stood in, a place of
+  its own, so it is no alias. A boatshed of 1913 was one of its halls. The infobox's official page is on a site that refuses our reader.

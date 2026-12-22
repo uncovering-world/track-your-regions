@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-opera-house
+ids: {wikidata: Q45178, whc: "166rev"}
+statements:
+  name: Sydney Opera House
+  shape: area
+  location: {lat: -33.85681, lon: 151.21514}
+  address: "Bennelong Point, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2009-11-17", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the Western Foyer rebuilt to a design of Utzon and his son Jan"}
+    - {until: "2004", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the Utzon Room, the first room inside rebuilt to a design of Utzon"}
+    - {from: "1967", until: "1973", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the interiors"}
+    - {from: "1963", until: "1967", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the shells of the roof"}
+    - {from: "1959-03-02", until: "1963", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the podium; the infobox has the start a day earlier, and the Opera House's own page has the ceremony on 2 March"}
+  maker:
+    - {value: Jørn Utzon, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "winner of the competition, announced on 29 January 1957; he left in 1966 and designed again for the house from 1999"}
+    - {value: Peter Hall, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "from April 1966, the interiors"}
+    - {value: Lionel Todd, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "from 1966, with Hall and Littlemore"}
+    - {value: David Littlemore, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "from 1966, with Hall and Todd"}
+    - {value: Jan Utzon, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the Western Foyer of 2009, with his father"}
+    - {value: Civil & Civic, role: builder, source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the podium"}
+    - {value: M.R. Hornibrook, role: builder, source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "the roof and the interiors"}
+  use: {value: performing arts centre, from: "1973-10-20", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House"}
+  stood: {from: "1973", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "opened by Queen Elizabeth II on 20 October 1973"}
+  access: {value: open, source: "https://www.sydneyoperahouse.com/tours", note: "inside on a guided tour or with a ticket for a performance (page of 2026)"}
+  visible: something
+  website: https://www.sydneyoperahouse.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  picture: "Sydney Opera House Sails.jpg"
+  outline: {osm: relation/9596872}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2007", source: "https://en.wikipedia.org/wiki/Sydney_Opera_House", note: "at the 31st session of the World Heritage Committee"}
+    criterion: [i]
+  architecture: {}
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  - "https://www.sydneyoperahouse.com/tours"
+  - "https://www.sydneyoperahouse.com/our-story"
+  - "https://www.wikidata.org/wiki/Q45178"
+unmodelled:
+  - fact: "The Sydney Opera House was put on the New South Wales State Heritage Register on 3 December 2003 and on the Australian National Heritage List on 12 July 2005; it has been on the former Register of the National Estate since 1980, on the National Trust's since 1983 and on the city's inventory since 2000"
+    missing: "a state's and a nation's listing of a building and their years; listed holds the World Heritage listing alone"
+  - fact: "The Joan Sutherland Theatre of the Sydney Opera House was shut in the second half of 2017 for works on its stage"
+    missing: "the closure of one hall of a house whose other halls stay open"
+  - fact: "Fort Macquarie and then a tram depot, pulled down in 1958, stood on the ground of the Sydney Opera House"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  The performing arts centre on Bennelong Point, which its own page calls Tubowgule, a place of ceremony and gathering before the town: that
+  is the point's name and not the building's, so it is no alias. Fort Macquarie and then a tram depot stood here; the
+  depot was pulled down in 1958. The house covers 1.8 ha, 183 m by 120 m, so its shape is an area. The infobox makes it 65 m high and the
+  text 67 m above the sea.
+  Utzon won the competition of 1955-1957 and left in 1966 after a quarrel with the state's minister; Hall, Todd and
+  Littlemore finished the inside. He never came back to see it. Ove Arup & Partners were the engineers. The first
+  public concert was on 5 September 1973, some weeks before the opening.
+  The World Heritage property is this building alone, so the listing is on this file. No page read gives its area or
+  its buffer zone. The guided tour and the restaurants have survey lines of their own.

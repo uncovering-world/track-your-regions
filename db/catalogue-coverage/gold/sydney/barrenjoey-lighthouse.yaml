@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: barrenjoey-lighthouse
+ids: {wikidata: Q15196838}
+statements:
+  name: Barrenjoey Lighthouse
+  alias: [Barrenjoey Head Lighthouse, Barrenjoey Head Lightstation]
+  shape: point
+  location: {value: {lat: -33.58019, lon: 151.32982}, source: "https://www.openstreetmap.org/way/1244693280", note: "inside OpenStreetMap's outline of the lighthouse; Wikidata's point lies 3 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/barrenjoey-lighthouse", note: "on Barrenjoey Head, a part of the park; the article says the same"}
+  construction:
+    - {from: "1880-04", until: "1881-08-01", source: "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse", note: "from the foundation stone to the day the light was first shown"}
+  maker:
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse", note: "Colonial Architect of New South Wales"}
+    - {value: Isaac Banks, role: builder, source: "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse"}
+  use:
+    - {value: lighthouse, from: "1881-08-01", source: "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse", note: "kept by hand until 1932, automatic since"}
+  stood: {from: "1881", source: "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/barrenjoey-lighthouse", note: "the headland and the outside are free, a walk of about 30 minutes from the car park; the inside only on a tour, most Sundays from 11:00 to 15:00, for $15 (pages of 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse"
+  picture: "BarrenjoeyLighthouse.JPG"
+  outline: {osm: way/1244693280}
+kinds:
+  lighthouses: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/barrenjoey-lighthouse"
+  - "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/barrenjoey-lighthouse-tour"
+  - "https://www.wikidata.org/wiki/Q15196838"
+  - "https://www.openstreetmap.org/way/1244693280"
+unmodelled:
+  - fact: "The Barrenjoey Head lightstation was put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing of a lighthouse and its year"
+  - fact: "The Stewart Towers, two wooden huts with lights, stood on Barrenjoey Head from 1868 until the lighthouse of 1881 took their place"
+    missing: "a lighthouse's earlier light on the same headland, before the tower that stands: a founding apart from the construction"
+notes: |
+  The sandstone tower at the northern tip of Sydney, above Palm Beach, with its keepers' cottages beside it. The tower is
+  19.5 m high and its light 113 m above the sea; the park's page says that the lighthouse sits 91 m above it. The survey's
+  Palm Beach is the beach below and no whole of it. The name comes from an Aboriginal word for a small wallaby, by the
+  article. It is the television series Home and Away's lighthouse.

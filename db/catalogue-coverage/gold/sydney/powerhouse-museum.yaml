@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: powerhouse-museum
+ids: {wikidata: Q2107035}
+statements:
+  name: Powerhouse Museum
+  alias: [Powerhouse Ultimo, Museum of Applied Arts and Sciences, MAAS, Technological Museum]
+  shape: point
+  location: {lat: -33.877898, lon: 151.199573}
+  address: "500 Harris Street, Ultimo NSW 2007"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2024", until: "2027", source: "https://en.wikipedia.org/wiki/Powerhouse_Museum", note: "under way: the heritage halls renewed and the galleries enlarged, the end foreseen for 2027"}
+    - {until: "1988-03-10", source: "https://en.wikipedia.org/wiki/Powerhouse_Museum", note: "the power station made a museum, with new halls"}
+    - {until: "1899", source: "https://en.wikipedia.org/wiki/Ultimo_Power_Station", note: "the tram power station, commissioned in 1899"}
+  maker:
+    - {value: Lionel Glendenning, role: architect, source: "https://en.wikipedia.org/wiki/Powerhouse_Museum", note: "the museum of 1988"}
+  use:
+    - {value: museum of applied arts and sciences, from: "1988-03-10", source: "https://en.wikipedia.org/wiki/Powerhouse_Museum", note: "shut to visitors since February 2024"}
+    - {value: power station for the trams, from: "1899", until: "1963", source: "https://en.wikipedia.org/wiki/Ultimo_Power_Station", note: "decommissioned two years after the city's last tram"}
+  closure: {from: "2024-02-05", source: "https://en.wikipedia.org/wiki/Powerhouse_Museum", note: "for the rebuilding, to 2027 by the article; the museum's own page said temporarily closed in December 2026"}
+  stood: {from: "1899", source: "https://en.wikipedia.org/wiki/Ultimo_Power_Station"}
+  access: {value: none, source: "https://powerhouse.com.au/visit/ultimo", note: "temporarily closed (page of 2026)"}
+  visible: something
+  website: https://powerhouse.com.au/visit/ultimo
+  wikipedia_url: "https://en.wikipedia.org/wiki/Powerhouse_Museum"
+  picture: "Museum in sydney0001.jpg"
+  outline: {osm: way/16765958}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Powerhouse_Museum"
+  - "https://en.wikipedia.org/wiki/Ultimo_Power_Station"
+  - "https://powerhouse.com.au/visit/ultimo"
+  - "https://www.wikidata.org/wiki/Q2107035"
+unmodelled:
+  - fact: "The Powerhouse Museum was founded in 1879, lost its first collection when the Garden Palace burnt in September 1882, was kept in the Agricultural Hall and opened on Harris Street as the Technological Museum in August 1893, before it moved into the power station in March 1988"
+    missing: "an institution's founding and its three earlier houses, apart from the use of the building it is in"
+notes: |
+  The state's museum of science, technology and design, whose best-known house is the old tram power station at Ultimo, shut for a
+  rebuilding since 5 February 2024. This file is of that house: the survey's item is the museum's, its point is at Ultimo and the older
+  guides mean this building. The museum has three other houses: Powerhouse Parramatta, opened on 7 November 2026, which has a file and an
+  item of its own; the Sydney Observatory, which has too; and the store at Castle Hill, open at weekends.
+  The museum's article calls the station one of 1902, when its alternators came into use, and the station's own article has it
+  commissioned in 1899. The Boulton and Watt steam engine of 1785, Locomotive No. 1 and the model of the Strasbourg clock
+  were its best-known pieces; no page read says where they are shown while the house is shut.

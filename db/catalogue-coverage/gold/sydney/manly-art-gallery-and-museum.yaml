@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manly-art-gallery-and-museum
+ids: {wikidata: Q6750607}
+statements:
+  name: Manly Art Gallery and Museum
+  alias: [Manly Art Gallery & Museum, MAG&M, MAGAM]
+  shape: point
+  location: {lat: -33.7985, lon: 151.2814}
+  address: "West Esplanade Reserve, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: manly, source: "https://www.northernbeaches.nsw.gov.au/magm/visit", note: "on West Esplanade Reserve, Manly"}
+  construction:
+    - {until: "1982", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "the museum built on, with a new entrance, and the Rubbo Room made twice as large"}
+    - {until: "1966", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "a second gallery and a new entrance"}
+    - {until: "1940", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "the Dattilo-Rubbo Room"}
+    - {until: "1930", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "the pavilion closed in and made a gallery"}
+    - {until: "1922", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "an open-air concert pavilion"}
+  use:
+    - {value: museum of beach culture and local history, from: "1982", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "beside the gallery"}
+    - {value: art gallery, from: "1930", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum"}
+    - {value: concert pavilion, from: "1922", until: "", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum"}
+  closure: {until: "1982", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum", note: "for the building of the museum; the article does not say since when"}
+  stood: {from: "1922", source: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum"}
+  access: {value: open, source: "https://www.northernbeaches.nsw.gov.au/magm/visit", note: "free; Tuesday to Sunday 10:00-17:00, closed on public holidays (page of 2026)"}
+  visible: something
+  website: https://www.northernbeaches.nsw.gov.au/things-to-do/arts-and-culture/manly-art-gallery-museum
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum"
+  picture: "Manly Art Gallery and Museum pano.jpg"
+kinds:
+  art-museums: {}
+  history-museums: {}
+sources:
+  - "https://www.northernbeaches.nsw.gov.au/magm/visit"
+  - "https://en.wikipedia.org/wiki/Manly_Art_Gallery_and_Museum"
+  - "https://www.northernbeaches.nsw.gov.au/things-to-do/arts-and-culture/manly-art-gallery-museum"
+  - "https://www.wikidata.org/wiki/Q6750607"
+unmodelled:
+  - fact: "The Manly Art Gallery's committee was formed in 1924 and its collection was first kept in the Town Hall, before the gallery opened on its present site in 1930"
+    missing: "an institution's founding and its earlier house, apart from the building it is in"
+notes: |
+  The oldest suburban public gallery of New South Wales, by the water a few minutes from the ferry, with Australian paintings and ceramics, and swimsuits and other things of the
+  beach.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: strickland-house
+ids: {wikidata: Q7623594}
+statements:
+  name: Strickland House
+  alias: [Carrara, Carrara House, Strickland Estate]
+  shape: area
+  location: {lat: -33.8559, lon: 151.2679}
+  address: "52 Vaucluse Road, Vaucluse NSW 2030"
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/strickland-house-heritage-tour", note: "Strickland Estate, in the park"}
+    - {value: vaucluse, source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse", note: "52 Vaucluse Road, Vaucluse"}
+  construction:
+    - {until: "1933", source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse", note: "the two dormitories"}
+    - {from: "1856", until: "1858", source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse", note: "the villa; the park's page has it built in 1856, and the infobox's 1830 is of the estate before it"}
+  maker:
+    - {value: John Frederick Hilly, role: architect, source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse"}
+  use:
+    - {value: public park, from: "1994", source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse", note: "the grounds"}
+    - {value: "women's convalescent home, later a nursing home", from: "1915", until: "1989", source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse"}
+    - {value: "boys' school, let to Wilfred Inman", from: "1899", until: "1902", source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse", note: "it became Tudor House School"}
+    - {value: "home of John Hosking and later owners", from: "1856", until: "1914", source: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse"}
+  stood: {from: "1856", source: "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/strickland-house-heritage-tour"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/strickland-estate", note: "the grounds free from sunrise to sunset; the house only on a guided tour of 2 hours, on some Sundays, for $15 (pages of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/strickland-estate
+  wikipedia_url: "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse"
+  picture: "(1)Strickland House-1.jpg"
+  outline: {osm: way/4354533}
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/strickland-house-heritage-tour"
+  - "https://en.wikipedia.org/wiki/Strickland_House,_Vaucluse"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/strickland-estate"
+  - "https://www.wikidata.org/wiki/Q7623594"
+unmodelled:
+  - fact: "Strickland House was put on the New South Wales State Heritage Register on 2 April 1999, and its whole estate in January 2012; it was put on the former Register of the National Estate on 21 March 1978"
+    missing: "a state's listing of a house and its years"
+notes: |
+  A villa in the Italian way above Milk Beach, with a lawn and a view of the harbour, a place for picnics. John Hosking, once mayor of Sydney, had it built as Carrara; it
+  took the governor Gerald Strickland's name as a hospital. The shape is an area for its five hectares of open ground.

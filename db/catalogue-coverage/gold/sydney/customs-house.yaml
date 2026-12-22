@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: customs-house
+ids: {wikidata: Q5196499}
+statements:
+  name: Customs House
+  alias: ["Customs House, Sydney", Sydney Customs House]
+  shape: point
+  location: {lat: -33.862195, lon: 151.210885}
+  address: "45 Alfred Street, Circular Quay, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: circular-quay, source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "at Circular Quay"}
+  construction:
+    - {until: "2003", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "refitted for the city's library"}
+    - {from: "1996", until: "1997-06", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "conserved and refitted for exhibitions; a further round was finished in 1999"}
+    - {from: "1915", until: "1917", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "all inside the U rebuilt on a frame, with a hall and a lightwell, and a sixth storey for caretakers"}
+    - {from: "1896", until: "1903", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "two more floors and a wing at the back"}
+    - {from: "1885", until: "1887", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "partly taken down and rebuilt with three storeys and side wings"}
+    - {from: "1844", until: "1845", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "the first house, of two storeys"}
+  maker:
+    - {value: Mortimer Lewis, role: architect, source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "1844-1845"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "1885-1887"}
+    - {value: Walter Liberty Vernon, role: architect, source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "1896-1903"}
+    - {value: George Oakeshott, role: architect, source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "1915-1917"}
+  use:
+    - {value: library, from: "2003", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "the main City of Sydney Library, moved here from the Town Hall"}
+    - {value: exhibitions and private functions, from: "1997-06", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "with cafes, bars and a restaurant"}
+    - {value: customs house, from: "1845", until: "1990-06-15", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "the head office of customs in New South Wales; the article's introduction ends the head office in 1988"}
+  stood: {from: "1845", source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Customs_House,_Sydney", note: "a public library; no page we may read gives the hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Customs_House,_Sydney"
+  picture: "Sydney Custome House.jpg"
+  outline: {osm: way/351374509}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Customs_House,_Sydney"
+  - "https://www.wikidata.org/wiki/Q5196499"
+unmodelled:
+  - fact: "Customs House in Sydney was put on the New South Wales State Heritage Register on 2 April 1999 and on the Commonwealth Heritage List on 22 June 2004"
+    missing: "a state's and a nation's listing of a building and their years"
+  - fact: "The first customs house of Sydney was built in 1800 at another spot"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  The sandstone front that faces the ferries: customs worked here for 145 years, and the city has owned it since 1994. Under
+  the glass floor of the hall lies a model of central Sydney, 4.2 m by 9.5 m, made in 1998. The Australian Museum kept its djamu
+  gallery here from 1998 to the end of 2000, by that museum's article. The city council's own pages are closed to programs, so
+  today's hours are not told.

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: australian-museum
+ids: {wikidata: Q769416}
+statements:
+  name: Australian Museum
+  alias: [AM, Colonial Museum, Sydney Museum]
+  shape: point
+  location: {lat: -33.8743, lon: 151.2134}
+  address: "1 William Street, Darlinghurst NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darlinghurst, source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the infobox: 1 William Street, Darlinghurst"}
+  construction:
+    - {from: "2019", until: "2020", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the inside rebuilt, with the Hintze Hall; shut for 15 months until the end of 2020"}
+    - {until: "2015-08", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the Crystal Hall, the glass entrance on William Street"}
+    - {until: "2008", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the Collection and Research building on College Street"}
+    - {until: "1963", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the six-storey east wing"}
+    - {until: "1890", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "a third storey on the north Lewis wing"}
+    - {until: "1868", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "Barnet's west wing along William Street"}
+    - {from: "1846", until: "1857", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the Lewis wing with the Long Gallery"}
+  maker:
+    - {value: Mortimer Lewis, role: architect, source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the first wing, of 1846"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the wing along William Street"}
+    - {value: Joseph van der Steen, role: architect, source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the wing of 1963"}
+    - {value: Edward Farmer, role: architect, source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "Government Architect, for the wing of 1963"}
+    - {value: Neeson-Murcutt, role: architect, source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "the Crystal Hall"}
+  closure: {from: "2019", until: "2020", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "15 months for the rebuilding, to the end of 2020"}
+  stood: {from: "1857", source: "https://en.wikipedia.org/wiki/Australian_Museum", note: "opened to the public in May 1857"}
+  access: {value: open, source: "https://australian.museum/visit/", note: "general entry free, a ticket for some exhibitions; daily 10:00-17:00, closed on Christmas Day (page of 2026)"}
+  visible: something
+  website: https://australian.museum/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Australian_Museum"
+  picture: "Australian Museum, Sydney-William Street view.jpg"
+  outline: {osm: way/16748926}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Australian_Museum"
+  - "https://australian.museum/visit/"
+  - "https://australian.museum/about/history/"
+  - "https://www.wikidata.org/wiki/Q769416"
+unmodelled:
+  - fact: "The Australian Museum was founded in 1827 and moved from place to place in Sydney until its own building of 1846-1857"
+    missing: "an institution's founding and its earlier houses, apart from the building it stands in"
+  - fact: "The Australian Museum and its collection were put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing of a building with its collection, and its year"
+notes: |
+  Australia's first museum, of natural history and of the cultures of Australia and the Pacific, facing Hyde Park. Its oldest gallery, the
+  Long Gallery, now holds the 200 Treasures. The article says in one line that the museum came to this house in
+  1849 and in another that it was first opened to the public here in May 1857; the museum's own page gives the start
+  in 1846 and the opening in 1857, and those are stated. The year the last closure began is counted back from its 15 months.

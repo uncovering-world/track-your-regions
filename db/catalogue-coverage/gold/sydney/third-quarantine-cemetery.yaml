@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: third-quarantine-cemetery
+statements:
+  name: Third Quarantine Cemetery
+  alias: [Third Quarantine Station Cemetery]
+  shape: area
+  location: {lat: -33.81763, lon: 151.29468}
+  address: "North Head Sanctuary, North Head Scenic Drive, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: north-head, source: "https://www.harbourtrust.gov.au/whats-on/guided-tours/third-quarantine-cemetery-tour", note: "at North Head Sanctuary, Manly"}
+  use:
+    - {value: burial ground of the quarantine station, from: "1881", until: "1925", source: "https://www.harbourtrust.gov.au/whats-on/guided-tours/third-quarantine-cemetery-tour"}
+  stood: {from: "1881", source: "https://www.harbourtrust.gov.au/whats-on/guided-tours/third-quarantine-cemetery-tour"}
+  access: {value: open, source: "https://www.harbourtrust.gov.au/our-places/north-head-sanctuary/", note: "free; daily 8:00-17:00; a guided tour on some Sundays for $15 (pages of 2026)"}
+  visible: something
+  website: https://www.harbourtrust.gov.au/whats-on/guided-tours/third-quarantine-cemetery-tour
+  picture: {rule: "headstones of the Third Quarantine Cemetery on the slope of North Head, with the harbour behind", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/151665067}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://www.harbourtrust.gov.au/whats-on/guided-tours/third-quarantine-cemetery-tour"
+  - "https://www.harbourtrust.gov.au/our-places/north-head-sanctuary/"
+  - "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station"
+  - "https://www.warmemorialsregister.nsw.gov.au/node/319276"
+unmodelled:
+  - fact: "The North Head site, with the Third Quarantine Cemetery, was put on the Australian National Heritage List on 12 May 2006"
+    missing: "a nation's own listing of a place and its year"
+notes: |
+  The graves of more than 240 people who died of smallpox, plague and influenza in quarantine at North Head, on a slope that looks over the harbour. It was opened for the smallpox epidemic of
+  1881. The station's two older cemeteries, of about 1837-1853 and 1853-1881, are other places. A rock with the names of 14 dead of the First World War
+  was unveiled here on 22 November 1997. The point is the one the state's register of war memorials gives for that rock.

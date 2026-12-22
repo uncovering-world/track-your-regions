@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waverley-cemetery
+ids: {wikidata: Q2972578}
+statements:
+  name: Waverley Cemetery
+  alias: [General Cemetery Waverley]
+  shape: area
+  location: {lat: -33.907287, lon: 151.264197}
+  address: "Corner of St Thomas Street and Trafalgar Street, Bronte NSW 2024"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "1915", source: "https://en.wikipedia.org/wiki/Waverley_Cemetery", note: "the cemetery's office"}
+    - {from: "1898", until: "1901", source: "https://en.wikipedia.org/wiki/Waverley_Cemetery", note: "the memorial to the Irish rising of 1798"}
+    - {until: "1878", source: "https://en.wikipedia.org/wiki/Waverley_Cemetery", note: "the lodge"}
+  maker:
+    - {value: P. Beddie, role: builder, source: "https://en.wikipedia.org/wiki/Waverley_Cemetery", note: "the office"}
+    - {value: R. Watkins, role: builder, source: "https://en.wikipedia.org/wiki/Waverley_Cemetery", note: "the lodge"}
+    - {value: John Hennessy, role: architect, source: "https://en.wikipedia.org/wiki/Waverley_Cemetery", note: "the memorial to the Irish rising"}
+  use:
+    - {value: cemetery, from: "1877", source: "https://en.wikipedia.org/wiki/Waverley_Cemetery", note: "burials go on"}
+  stood: {from: "1877", source: "https://en.wikipedia.org/wiki/Waverley_Cemetery"}
+  access: {value: open, source: "https://www.waverley.nsw.gov.au/explore-waverley/places-to-go/visit-historic-cemeteries", note: "free to walk in; a guided tour on Saturday at 9:00 for $25 (pages of 2026)"}
+  visible: something
+  website: https://www.waverley.nsw.gov.au/explore-waverley/things-to-do/waverley-cemeteries-guided-tours
+  wikipedia_url: "https://en.wikipedia.org/wiki/Waverley_Cemetery"
+  picture: "Waverly cemetery Sydney.jpg"
+  outline: {osm: way/172237302}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Waverley_Cemetery"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/places-to-go/visit-historic-cemeteries"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/things-to-do/waverley-cemeteries-guided-tours"
+  - "https://www.wikidata.org/wiki/Q2972578"
+unmodelled:
+  - fact: "Waverley Cemetery was put on the New South Wales State Heritage Register on 28 October 2016, and is on the list of the council's plan"
+    missing: "a state's listing of a cemetery and its year"
+notes: |
+  White marble graves on the cliffs above the ocean, beside the walk from Bondi to Coogee. The writers Henry Lawson and Dorothea Mackellar and the swimmer Fanny Durack are buried here, and so is
+  J. F. Archibald, who left the city its fountain. A great cross stands for the Irish rising of 1798. Wikidata's points for it lie off the article's, which
+  is stated. The address of its own that older pages give now leads to a site about betting, so no such website is named.

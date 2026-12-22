@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: madame-tussauds-sydney
+ids: {wikidata: Q22271907}
+statements:
+  name: Madame Tussauds Sydney
+  shape: point
+  location: {lat: -33.869756, lon: 151.201539}
+  address: "1-5 Wheat Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://www.madametussauds.com/sydney/", note: "1-5 Wheat Road, Darling Harbour, on Aquarium Wharf"}
+  use:
+    - {value: wax museum, from: "2012-04-16", source: "https://en.wikipedia.org/wiki/Madame_Tussauds_Sydney"}
+  stood: true
+  access: {value: open, source: "https://www.madametussauds.com/sydney/", note: "a ticket, from $49; daily, 9:30-17:00 on the day the page was read (page of December 2026)"}
+  visible: something
+  website: https://www.madametussauds.com/sydney/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Madame_Tussauds_Sydney"
+  picture: "Madame Tussauds Sydney.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.madametussauds.com/sydney/"
+  - "https://en.wikipedia.org/wiki/Madame_Tussauds_Sydney"
+  - "https://www.wikidata.org/wiki/Q22271907"
+notes: |
+  The wax museum on Aquarium Wharf, beside the aquarium and the small zoo of the same company, with figures from film, music and sport. No page read
+  tells when its building went up or by whom. The article's point is rounded, so Wikidata's is stated.

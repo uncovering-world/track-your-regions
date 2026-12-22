@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-observatory
+ids: {wikidata: Q7660067}
+statements:
+  name: Sydney Observatory
+  shape: point
+  location: {lat: -33.8596, lon: 151.2047}
+  address: "1003 Upper Fort Street, Millers Point NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2015", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "the East Dome, for visitors with disabilities"}
+    - {from: "1984", until: "1987", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "restored and fitted out as a museum of astronomy"}
+    - {from: "1876", until: "1878", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "the west wing with a second dome"}
+    - {from: "1857", until: "1859", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "the observatory with the time ball tower and the astronomer's house; it was in use from 1858"}
+    - {from: "1847", until: "1848", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "the signal station on the wall of the fort"}
+  maker:
+    - {value: Alexander Dawson, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "Colonial Architect; the plans used appear to be his"}
+    - {value: William Weaver, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "the plans, by the article's introduction and its infobox"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "the west wing"}
+    - {value: Mortimer Lewis, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "the signal station"}
+    - {value: Charles Bingemann, role: builder, source: "https://en.wikipedia.org/wiki/Sydney_Observatory"}
+    - {value: Ebenezer Dewar, role: builder, source: "https://en.wikipedia.org/wiki/Sydney_Observatory"}
+  use:
+    - {value: museum of astronomy and public observatory, from: "1982", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "a part of the Powerhouse Museum"}
+    - {value: astronomical observatory, from: "1858", until: "1982", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "it also kept the weather records, until 1908"}
+  stood: {from: "1858", source: "https://en.wikipedia.org/wiki/Sydney_Observatory", note: "finished in 1858 or 1859, by two lines of the article"}
+  access: {value: open, source: "https://powerhouse.com.au/visit/sydney-observatory", note: "free; Wednesday to Sunday, 12:00-19:30, closed on Christmas Day, New Year's Eve and New Year's Day; conservation works under way, so some rooms may be shut (page of December 2026)"}
+  visible: something
+  website: https://powerhouse.com.au/visit/sydney-observatory
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Observatory"
+  picture: "SydneyObservatory1 gobeirne.jpg"
+  outline: {osm: way/55218511}
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Observatory"
+  - "https://powerhouse.com.au/visit/sydney-observatory"
+  - "https://www.wikidata.org/wiki/Q7660067"
+unmodelled:
+  - fact: "The Sydney Observatory was put on the New South Wales State Heritage Register on 22 December 2000"
+    missing: "a state's listing of an observatory and its year"
+  - fact: "A windmill of the 1790s and Fort Phillip, begun in 1804 and never finished, stood on the hill of the Sydney Observatory before it"
+    missing: "what stood on a building's ground before it: stood and construction speak of the observatory"
+notes: |
+  The sandstone observatory on the hill above The Rocks, whose time ball dropped at one o'clock for the ships. Visitors look through a refractor of 1874, the
+  oldest telescope in Australia in regular use, by the article. The Powerhouse Museum runs it, but it is a
+  place and a building of its own.

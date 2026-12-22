@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-jewish-museum
+ids: {wikidata: Q1722305}
+statements:
+  name: Sydney Jewish Museum
+  shape: point
+  location: {lat: -33.879075, lon: 151.220017}
+  address: "148 Darlinghurst Road, Darlinghurst NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darlinghurst, source: "https://en.wikipedia.org/wiki/Sydney_Jewish_Museum", note: "148 Darlinghurst Road, Darlinghurst"}
+  construction:
+    - {from: "2025", until: "2027", source: "https://sydneyjewishmuseum.com.au/future-museum/", note: "under way: the museum enlarged into two buildings beside it"}
+    - {until: "1923", source: "https://sydneyjewishmuseum.com.au/future-museum/", note: "the Maccabean Hall, the NSW Jewish War Memorial"}
+  use:
+    - {value: museum of the Holocaust and of Jewish life, from: "1992-11-18", source: "https://en.wikipedia.org/wiki/Sydney_Jewish_Museum"}
+    - {value: community hall and Jewish war memorial, from: "1923", source: "https://en.wikipedia.org/wiki/Sydney_Jewish_Museum", note: "the Maccabean Hall, opened on Armistice Day; it is the memorial still"}
+  closure: {from: "2025-01", until: "2027", source: "https://sydneyjewishmuseum.com.au/future-museum/", note: "the public opening is foreseen for the middle of 2027 by the museum's page of 20 October 2026; the month of closing is the article's"}
+  stood: {from: "1923", source: "https://en.wikipedia.org/wiki/Sydney_Jewish_Museum"}
+  access: {value: none, source: "https://sydneyjewishmuseum.com.au/future-museum/", note: "closed until the middle of 2027; school groups are taught at another place (page of 20 October 2026)"}
+  visible: something
+  website: https://sydneyjewishmuseum.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Jewish_Museum"
+  picture: "1 Sydney Jewish Museum.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Jewish_Museum"
+  - "https://sydneyjewishmuseum.com.au/future-museum/"
+  - "https://sydneyjewishmuseum.com.au/our-story/"
+  - "https://www.wikidata.org/wiki/Q1722305"
+unmodelled:
+  - fact: "The hall of the Sydney Jewish Museum, the NSW Jewish War Memorial, is heritage-listed"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A museum founded by survivors of the Holocaust, John Saunders first among them, in the hall that Sydney's Jews built for those who served in the First
+  World War. The article still has the closing end in 2026; the museum's own page has the middle of 2027. It keeps things
+  left at Bondi Beach after the shooting of December 2025.

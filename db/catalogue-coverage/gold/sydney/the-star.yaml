@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-star
+ids: {wikidata: Q4216004}
+statements:
+  name: The Star
+  alias: ["The Star, Sydney", Star City Casino, Star City, Sydney Harbour Casino]
+  shape: area
+  location: {lat: -33.86833, lon: 151.195}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: pyrmont, source: "https://en.wikipedia.org/wiki/The_Star,_Sydney"}
+  construction:
+    - {from: "2009", until: "2012", source: "https://en.wikipedia.org/wiki/The_Star,_Sydney", note: "rebuilt to face the harbour"}
+    - {until: "1997-11-27", source: "https://en.wikipedia.org/wiki/The_Star,_Sydney", note: "the day the permanent casino opened"}
+  maker:
+    - {value: Philip Cox, role: architect, source: "https://en.wikipedia.org/wiki/The_Star,_Sydney"}
+    - {value: Hillier, role: architect, source: "https://en.wikipedia.org/wiki/The_Star,_Sydney", note: "American firm, with Cox"}
+  use:
+    - {value: "casino with hotels, restaurants and a theatre", from: "1997-11-27", source: "https://en.wikipedia.org/wiki/The_Star,_Sydney"}
+  stood: {from: "1997", source: "https://en.wikipedia.org/wiki/The_Star,_Sydney"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/The_Star,_Sydney", note: "the main gaming floor for general entry, the private rooms for members and invited guests"}
+  visible: something
+  website: https://www.star.com.au/sydney/
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Star,_Sydney"
+  picture: "The Star Casino front.jpg"
+  outline: {osm: way/16597926}
+kinds:
+  casinos: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Crown_Sydney"
+  - "https://en.wikipedia.org/wiki/The_Star,_Sydney"
+  - "https://www.wikidata.org/wiki/Q4216004"
+unmodelled:
+  - fact: "The Star began as a temporary casino opened on 13 September 1995, two years before its present building"
+    missing: "an institution's founding and its earlier house, apart from the building it is in"
+notes: |
+  The first casino of New South Wales, renamed from Star City on 16 September 2011, with the Lyric theatre and a hall for events. Its own site gives
+  our reader no text, so its hours and its rule on age are not told. The article still calls it the only legal casino of
+  the state; Crown Sydney at Barangaroo has had one since August 2022.

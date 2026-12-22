@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-tramway-museum
+ids: {wikidata: Q1109301}
+statements:
+  name: Sydney Tramway Museum
+  shape: area
+  location: {value: {lat: -34.04543, lon: 151.05203}, source: "https://www.openstreetmap.org/way/62151542", note: "inside OpenStreetMap's outline of the museum; Wikidata's point lies 45 m outside it"}
+  address: "Rawson Avenue, Loftus NSW 2232"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1980-04", until: "1988-03-19", source: "https://en.wikipedia.org/wiki/Sydney_Tramway_Museum", note: "from the start of works to the opening"}
+  use:
+    - {value: tram museum with a working line, from: "1988-03-19", source: "https://en.wikipedia.org/wiki/Sydney_Tramway_Museum"}
+  stood: {from: "1988", source: "https://en.wikipedia.org/wiki/Sydney_Tramway_Museum"}
+  access: {value: open, source: "https://www.sydneytramwaymuseum.com.au/visit-us/", note: "a ticket with rides, $25; Wednesday 10:00-15:00, Sunday 10:00-17:00, with more days in school holidays (page of 2026)"}
+  visible: something
+  website: https://www.sydneytramwaymuseum.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Tramway_Museum"
+  picture: "NSWDRTT R1-class Tram 1979 during shuttle run.jpg"
+  outline: {osm: way/62151542}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Tramway_Museum"
+  - "https://www.sydneytramwaymuseum.com.au/visit-us/"
+  - "https://www.sydneytramwaymuseum.com.au/about/"
+  - "https://www.wikidata.org/wiki/Q1109301"
+  - "https://www.openstreetmap.org/way/62151542"
+unmodelled:
+  - fact: "The Sydney Tramway Museum began in 1950 with one tram saved by four enthusiasts and opened in March 1965 on a first site at the edge of the Royal National Park"
+    missing: "an institution's founding and its earlier site, apart from the one it is on"
+  - fact: "The Sydney Tramway Museum set up again the waiting shed that stood in Railway Square from 1907 to 1973 and the sandstone front of the YMCA building of the 1880s"
+    missing: "parts of a place made elsewhere before it and moved in: they have no time or origin of their own"
+notes: |
+  Old trams of Sydney and of other cities that visitors ride, on a line towards Sutherland and on a second one into the Royal National Park. The museum's page has the site from 1957
+  and the article the building from August 1956: both are of the first site across the highway, whose store burnt down in October 2015.

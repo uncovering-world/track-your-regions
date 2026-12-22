@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-government-house-parramatta
+ids: {wikidata: Q1580293, whc: "1306-002"}
+statements:
+  name: Old Government House
+  alias: ["Old Government House, Parramatta", Old Government House and Domain]
+  shape: point
+  location: {lat: -33.812119, lon: 150.997359}
+  address: "Parramatta Park, Pitt Street entrance, Parramatta NSW 2150"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: parramatta-park, source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "in Parramatta Park"}
+  part_of: {value: australian-convict-sites, role: component, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "component 1306-002, Old Government House and Domain"}
+  construction:
+    - {from: "1967", until: "1970", source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "restored for its opening as a museum"}
+    - {from: "1908", until: "1910", source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "restored for the school"}
+    - {from: "1815", until: "1818", source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "enlarged to two storeys with side pavilions, from 1815 by the article; the page dates the house and the barracks 1799-1818, and the article's infobox ends in 1820"}
+    - {from: "1799", source: "https://en.wikipedia.org/wiki/Old_Government_House,_Parramatta", note: "Governor Hunter's house, begun in that year on the site of an earlier cottage"}
+  maker:
+    - {value: John Watts, role: architect, source: "https://en.wikipedia.org/wiki/Old_Government_House,_Parramatta", note: "the enlargement of 1815"}
+    - {value: Walter Liberty Vernon, role: architect, source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "Government Architect, the restoration for the school"}
+  use:
+    - {value: historic house museum, from: "1970", source: "https://www.nationaltrust.org.au/places/old-government-house/"}
+    - {value: "boarding house of The King's School", from: "1910", until: "196X", source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "for the next 55 years, by the page; the state's register has it to 1970"}
+    - {value: "boarding house, school and private home, let to tenants", from: "1855", until: "1908~", source: "https://www.nationaltrust.org.au/places/old-government-house/"}
+    - {value: country residence of the Governors of New South Wales, from: "1799", until: "1855", source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "handed to the park's trust in 1855; the new Government House in Sydney had taken its place in 1845"}
+  stood: {from: "1799", source: "https://en.wikipedia.org/wiki/Old_Government_House,_Parramatta"}
+  access: {value: open, source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "a ticket, $15; Thursday and Friday 10:00-16:00, Saturday and Sunday 11:00-16:00; shut from 24 December 2026 to 6 January 2027 (page of 30 November 2026)"}
+  visible: something
+  website: https://www.nationaltrust.org.au/places/old-government-house/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Government_House,_Parramatta"
+  picture: "Parramatta-NSW-GovernmentHouse.jpg"
+  outline: {osm: way/214519085}
+kinds:
+  historic-houses: {}
+  palaces-and-residences: {}
+sources:
+  - "https://www.nationaltrust.org.au/places/old-government-house/"
+  - "https://en.wikipedia.org/wiki/Australian_Convict_Sites"
+  - "https://en.wikipedia.org/wiki/Old_Government_House,_Parramatta"
+  - "https://www.wikidata.org/wiki/Q1580293"
+unmodelled:
+  - fact: "Old Government House was put on the New South Wales State Heritage Register on 2 April 1999 and on the Australian National Heritage List on 1 August 2007"
+    missing: "a state's and a nation's own listing, besides the World Heritage one that listed holds"
+  - fact: "The central portico of Old Government House is attributed to Francis Greenway"
+    missing: "a maker of a part held as probable, apart from one known for certain"
+  - fact: "Arthur Phillip's cottage at Parramatta stood on the site of Old Government House until Governor Hunter had its remains cleared in 1799"
+    missing: "what stood on a house's ground before it: stood and construction speak of the house"
+notes: |
+  The oldest public building left on the Australian mainland, a Georgian house where the first ten governors stayed, furnished as in the 1820s. It is one of the eleven
+  Australian Convict Sites. The World Heritage part is the house with its domain, which is most of Parramatta Park; the file is of the house, and the park is a later block's.
+  The survey and the picture mean the house. Government House in Sydney is another place.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bare-island
+ids: {wikidata: Q4860286}
+statements:
+  name: Bare Island
+  alias: [Bare Island Fort]
+  shape: area
+  location: {lat: -33.99222, lon: 151.23111}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: kamay-botany-bay-national-park, source: "https://www.nationalparks.nsw.gov.au/venues/bare-island-fort", note: "in the La Perouse area of the park"}
+    - {value: la-perouse, source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "joined to La Perouse by a footbridge"}
+  construction:
+    - {from: "1888", until: "1889", source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "the barracks"}
+    - {until: "1887", source: "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/park-management/community-engagement/bare-island-bridge-repairs", note: "the bridge, about 110 m long"}
+    - {from: "1881-04-07", until: "1886", source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "the fort; another line has it finished in 1885"}
+  maker:
+    - {value: Peter Scratchley, role: designer, source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)"}
+    - {value: Gustave Morell, role: designer, source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "Colonial Architect"}
+    - {value: John McLeod, role: builder, source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)"}
+  use:
+    - {value: museum of the Randwick Historical Society, from: "1963", until: "", source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "the article's phases give about 1975, and its text has the society keep its museum after the parks service took the island in 1967"}
+    - {value: "home for war veterans", from: "1912", until: "1963", source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "with soldiers in the fort during the Second World War"}
+    - {value: coastal fort, from: "1886", until: "1908~", source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "the garrison was cut in 1902, and by 1908 there was little left of it"}
+  closure:
+    - {from: "2026-08-24", source: "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/park-management/community-engagement/bare-island-bridge-repairs", note: "the island, the bridge and the fort, until late 2027"}
+    - {from: "1989-12-28", until: "", source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)", note: "the fort, after the Newcastle earthquake of that day"}
+  stood: {from: "1886", source: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)"}
+  access: {value: none, source: "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/park-management/community-engagement/bare-island-bridge-repairs", note: "closed from 24 August 2026 until late 2027 for the repair of the bridge; before that the outside was free and the fort was shown on a guided tour"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)"
+  picture: "Bare island fort La Perouse2.jpg"
+  outline: {osm: relation/7071527}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/venues/bare-island-fort"
+  - "https://en.wikipedia.org/wiki/Bare_Island_(New_South_Wales)"
+  - "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/park-management/community-engagement/bare-island-bridge-repairs"
+  - "https://www.wikidata.org/wiki/Q4860286"
+unmodelled:
+  - fact: "Bare Island was gazetted a historic site on 1 October 1967 and was put on the New South Wales State Heritage Register on 2 April 1999"
+    missing: "a state's listing and its declaration of a fort, and their years"
+notes: |
+  An islet in Botany Bay with a concrete fort of the 1880s, tied to La Perouse by a wooden bridge. The work was so
+  poor that a royal commission held the Colonial Architect, Barnet, to blame. James Cook called it "a small bare
+  island", whence the name. Seen from the headland while it is closed.

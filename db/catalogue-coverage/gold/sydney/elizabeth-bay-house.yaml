@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elizabeth-bay-house
+ids: {wikidata: Q656521}
+statements:
+  name: Elizabeth Bay House
+  shape: point
+  location: {lat: -33.8701, lon: 151.2264}
+  address: "7 Onslow Avenue, Elizabeth Bay NSW 2011"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: elizabeth-bay, source: "https://mhnsw.au/visit-us/elizabeth-bay-house/plan-your-visit/", note: "7 Onslow Avenue, Elizabeth Bay"}
+  construction:
+    - {from: "1972", until: "1976", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "restored; another passage has the work begin in 1977"}
+    - {until: "1941", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "made into fifteen flats"}
+    - {from: "1935", until: "1935", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "made into a reception house"}
+    - {until: "1892", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the balcony"}
+    - {from: "1835", until: "1839", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "left without the colonnade meant to go round it"}
+  maker:
+    - {value: John Verge, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "held as the main designer, who may have changed a plan sent from abroad"}
+    - {value: James Hume, role: builder, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"}
+    - {value: Fisher Lucas, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the restoration"}
+    - {value: Edward Deas Thomson, role: designer, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the carriage drive"}
+  use:
+    - {value: historic house museum, from: "1977", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"}
+    - {value: flats, from: "1941", until: "", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "fifteen of them"}
+    - {value: reception house, from: "1935", until: "1940~", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "before that artists squatted in it"}
+    - {value: home of the Macleay family, from: "1839", until: "1903", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "of Alexander Macleay, then of his son and his nephew"}
+  stood: {from: "1839", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"}
+  access: {value: open, source: "https://mhnsw.au/visit-us/elizabeth-bay-house/plan-your-visit/", note: "free; Sunday and Monday, closed on Christmas Day (page of December 2026)"}
+  visible: something
+  website: https://mhnsw.au/visit-us/elizabeth-bay-house/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"
+  picture: "Elizabeth Bay House, New South Wales.jpg"
+  outline: {osm: way/4960808}
+kinds:
+  historic-houses: {}
+sources:
+  - "https://mhnsw.au/visit-us/elizabeth-bay-house/plan-your-visit/"
+  - "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"
+  - "https://www.wikidata.org/wiki/Q656521"
+unmodelled:
+  - fact: "Elizabeth Bay House was put on the New South Wales State Heritage Register on 2 April 1999, and is on the former Register of the National Estate"
+    missing: "a state's listing of a house and its year"
+  - fact: "John Bibb is named beside John Verge as the architect Elizabeth Bay House is attributed to"
+    missing: "a maker held as probable, apart from one known for certain"
+notes: |
+  A villa above the harbour, known for its oval hall with a stair under a dome, built for the Colonial Secretary Alexander Macleay, whose insect collection founded the
+  Macleay Museum at the university. The garden of 22 hectares has gone under streets and flats; a grotto and some walls of it are left at a second address on
+  Onslow Avenue.

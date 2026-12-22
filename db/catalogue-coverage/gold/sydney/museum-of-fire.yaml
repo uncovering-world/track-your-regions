@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-fire
+ids: {wikidata: Q58204626}
+statements:
+  name: Museum of Fire
+  alias: [Penrith Museum of Fire]
+  shape: area
+  location: {lat: -33.7477, lon: 150.6936}
+  address: "1 Museum Drive, Penrith NSW 2750"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1985", until: "1986", source: "https://www.museumoffire.net/about-the-museum", note: "the power station cleaned out and made a museum"}
+  use:
+    - {value: museum of firefighting, from: "1986-11-16", source: "https://www.museumoffire.net/about-the-museum"}
+    - {value: power station, until: "", source: "https://www.museumoffire.net/about-the-museum", note: "vacant by 1985"}
+  stood: true
+  access: {value: open, source: "https://www.museumoffire.net/plan-your-visit", note: "a ticket; daily 9:30-16:30, closed on Good Friday, Christmas Day, Boxing Day and 24 June in 2026, from 13:00 on Anzac Day (page of 2026)"}
+  visible: something
+  website: https://www.museumoffire.net/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Penrith_Museum_of_Fire"
+  picture: "Museum of Fire - Joy of Museums.jpg"
+  outline: {osm: way/365799739}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.museumoffire.net/about-the-museum"
+  - "https://www.museumoffire.net/plan-your-visit"
+  - "https://en.wikipedia.org/wiki/Penrith_Museum_of_Fire"
+  - "https://www.wikidata.org/wiki/Q58204626"
+unmodelled:
+  - fact: "The Museum of Fire goes back to an association founded in March 1969 and to a museum completed in 1979 at Alexandria, which moved twice before it came to Penrith"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+  - fact: "Fire engines of the Museum of Fire were put on the New South Wales State Heritage Register one by one, some of them on 25 February 2013"
+    missing: "a state's listing of things that a museum keeps, and its years"
+  - fact: "The former power station that the Museum of Fire is in is a heritage-listed building"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Fire engines from hand pumps to motor trucks in the old power station of Penrith, on the western edge of the metropolis. The year the power station was built is on no page read.

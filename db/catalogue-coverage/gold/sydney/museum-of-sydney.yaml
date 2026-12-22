@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-sydney
+ids: {wikidata: Q910232}
+statements:
+  name: Museum of Sydney
+  alias: [Museum of Sydney on the Site of First Government House]
+  shape: point
+  location: {lat: -33.86376, lon: 151.21128}
+  address: "Corner of Phillip and Bridge streets, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "1995", source: "https://en.wikipedia.org/wiki/Museum_of_Sydney", note: "under construction in November 1993"}
+  maker:
+    - {value: Denton Corker Marshall, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Sydney"}
+  stood: {from: "1995", source: "https://en.wikipedia.org/wiki/Museum_of_Sydney"}
+  access: {value: open, source: "https://mhnsw.au/visit-us/museum-of-sydney/plan-your-visit/", note: "free; daily 10:00-17:00 (page of 2026)"}
+  visible: something
+  website: https://mhnsw.au/visit-us/museum-of-sydney/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Sydney"
+  picture: "Museum of Sydney 2010.jpg"
+  outline: {osm: way/409035048}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Sydney"
+  - "https://mhnsw.au/visit-us/museum-of-sydney/"
+  - "https://mhnsw.au/visit-us/museum-of-sydney/plan-your-visit/"
+  - "https://mhnsw.au/stories/museum-stories/on-firm-foundations/"
+  - "https://www.wikidata.org/wiki/Q910232"
+unmodelled:
+  - fact: "The first Government House, built in 1788, stood on the ground of the Museum of Sydney until it was demolished in 1845-1846; its foundations were found in February 1983"
+    missing: "the building that a museum was made to mark, on the same ground and gone but for its footings: stood and construction speak of the museum"
+notes: |
+  A museum of the city built over and round the footings of the house where the first nine governors lived and where Arabanoo, Colebee and Bennelong were held;
+  plans of 1982 for an office tower here led to the dig that found them. In December 2026 the museum was open: no page read tells of a closure of the last years.

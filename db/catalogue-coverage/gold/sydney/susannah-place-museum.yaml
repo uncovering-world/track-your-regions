@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: susannah-place-museum
+ids: {wikidata: Q7648734}
+statements:
+  name: Susannah Place
+  alias: [Susannah Place Museum]
+  shape: point
+  location: {lat: -33.8601, lon: 151.2074}
+  address: "58-64 Gloucester Street, The Rocks NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://mhnsw.au/visit-us/susannah-place/", note: "58-64 Gloucester Street, The Rocks"}
+  construction:
+    - {until: "1844", source: "https://en.wikipedia.org/wiki/Susannah_Place", note: "for Edward and Mary Riley"}
+  use:
+    - {value: house museum, from: "1993", source: "https://mhnsw.au/stories/museum-stories/two-up-two-down/"}
+    - {value: "four workers' houses and a corner shop, let to tenants", from: "1844", until: "1990", source: "https://en.wikipedia.org/wiki/Susannah_Place"}
+  stood: {from: "1844", source: "https://en.wikipedia.org/wiki/Susannah_Place"}
+  access: {value: open, source: "https://mhnsw.au/visit-us/susannah-place/plan-your-visit/", note: "Thursday to Saturday 10:00-17:00; the corner shop free, the houses by a guided tour for $20 (page of December 2026)"}
+  visible: something
+  website: https://mhnsw.au/visit-us/susannah-place/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Susannah_Place"
+  picture: "The-Rocks.jpg"
+kinds:
+  historic-houses: {}
+  history-museums: {}
+sources:
+  - "https://mhnsw.au/visit-us/susannah-place/"
+  - "https://en.wikipedia.org/wiki/Susannah_Place"
+  - "https://mhnsw.au/stories/museum-stories/two-up-two-down/"
+  - "https://mhnsw.au/visit-us/susannah-place/plan-your-visit/"
+  - "https://www.wikidata.org/wiki/Q7648734"
+unmodelled:
+  - fact: "Susannah Place was put on the New South Wales State Heritage Register on 10 December 1999"
+    missing: "a state's listing of a building and its year"
+  - fact: "Susannah Place took the place of a pair of cottages of one storey"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+  - fact: "Edward Riley is thought to have built Susannah Place"
+    missing: "a value held as attributed or probable, apart from one known for certain"
+notes: |
+  Four brick houses in a row, home to more than a hundred families in 150 years, with rooms fitted out as at different times and a grocer's shop at the corner. They are named after Susannah
+  Sterne, Mary Riley's daughter. The state took them over in 1901 after the plague. Conservation works had kept some of the houses shut for more than five
+  years; all four are open again by the page of 2026. The Wikidata point is some 200 metres to the west, so the article's is stated.

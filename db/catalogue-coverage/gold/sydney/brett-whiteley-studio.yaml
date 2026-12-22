@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brett-whiteley-studio
+ids: {wikidata: Q102188173}
+statements:
+  name: Brett Whiteley Studio
+  shape: point
+  location: {lat: -33.88872, lon: 151.21456}
+  address: "2 Raper Street, Surry Hills NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/", note: "2 Raper Street, Surry Hills"}
+  use:
+    - {value: museum, from: "1995", source: "https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/", note: "run by the Art Gallery of New South Wales"}
+    - {value: studio and home of Brett Whiteley, from: "1985", until: "1992", source: "https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/", note: "bought in 1985 and made a studio and exhibition space; he lived in it from 1987 until his death"}
+    - {value: warehouse, until: "1985", source: "https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/", note: "a former warehouse when he bought it"}
+  closure: {until: "2026-07", source: "https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/", note: "for a refresh; the page does not say since when"}
+  stood: true
+  access: {value: open, source: "https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/", note: "free; Thursday to Sunday, 10:00-16:00; opened again in July 2026 after a refresh (page of 2026)"}
+  visible: something
+  website: https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/
+  picture: "Brett whiteley studio raper street surry hills.jpg"
+  outline: {osm: way/587595457}
+kinds:
+  art-museums: {}
+  famous-peoples-places: {}
+sources:
+  - "https://www.artgallery.nsw.gov.au/visit/brett-whiteley-studio/"
+  - "https://en.wikipedia.org/wiki/Brett_Whiteley"
+  - "https://www.wikidata.org/wiki/Q102188173"
+notes: |
+  The painter's last studio, with his unfinished pictures, books and music and a wall covered with sayings and images;
+  its gallery changes its show of his work. The studio has no article of its own: the one on Whiteley tells of it. His
+  sculpture Almost Once stands in The Domain, not here. No page read gives the year or the maker of the warehouse.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: anzac-memorial
+ids: {wikidata: Q844556}
+statements:
+  name: Anzac Memorial
+  alias: [ANZAC War Memorial, ANZAC Memorial, "Anzac Memorial, Hyde Park"]
+  shape: point
+  location: {value: {lat: -33.87575, lon: 151.21095}, source: "https://www.openstreetmap.org/way/182821636", note: "inside OpenStreetMap's outline of the memorial; Wikidata's point lies 7 m outside it"}
+  address: "Hyde Park South, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: hyde-park, source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "at the southern end of Hyde Park"}
+  commemorates: [Q2631278, Q361]
+  construction:
+    - {from: "2016-08-22", until: "2018-10-20", source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "the Centenary Extension under ground, with the Hall of Service"}
+    - {from: "1932-07-19", until: "1934-11-24", source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "from the two foundation stones to the opening"}
+  maker:
+    - {value: C. Bruce Dellit, role: architect, source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "winner of the competition opened on 13 July 1929"}
+    - {value: Rayner Hoff, role: artist, source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "all its sculptures and reliefs"}
+    - {value: Kell & Rigby, role: builder, source: "https://en.wikipedia.org/wiki/Anzac_Memorial"}
+    - {value: Johnson Pilton Walker, role: architect, source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "the Centenary Extension"}
+  use:
+    - {value: museum, from: "1984-11-18", source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "of Australians at war, below the hall of memory"}
+    - {value: offices, from: "1934", until: "", source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "for returned soldiers' associations"}
+  stood: {from: "1934", source: "https://en.wikipedia.org/wiki/Anzac_Memorial", note: "opened on 24 November 1934"}
+  access: {value: open, source: "https://www.anzacmemorial.nsw.gov.au/hours-and-admission", note: "free; daily 9:00-17:00, closed on Christmas Day and Good Friday (page of 2026)"}
+  visible: something
+  website: https://www.anzacmemorial.nsw.gov.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Anzac_Memorial"
+  picture: "ANZAC Memorial Sydney Australia - June 2007.jpg"
+  outline: {osm: way/182821636}
+kinds:
+  monuments-and-memorials: {type: memorial}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Anzac_Memorial"
+  - "https://www.anzacmemorial.nsw.gov.au/hours-and-admission"
+  - "https://www.anzacmemorial.nsw.gov.au/explore-memorial/memorials-exterior"
+  - "https://www.wikidata.org/wiki/Q844556"
+  - "https://www.openstreetmap.org/way/182821636"
+unmodelled:
+  - fact: "The Anzac Memorial was put on the New South Wales State Heritage Register on 23 April 2010"
+    missing: "a state's listing of a memorial and its year"
+notes: |
+  The Art Deco memorial of pink granite at the end of a long pool, built with money that people of New South Wales gave from 1916 on for
+  their dead of the First World War. Inside, 120,000 gold stars line the dome, and a well in the floor shows the bronze Sacrifice, which has a file of its
+  own. An act of 1984 made it the state's memorial for all wars. Two larger bronze groups that Hoff modelled, with naked women, were
+  never cast after an outcry in 1932.

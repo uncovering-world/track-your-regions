@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-tower
+ids: {wikidata: Q827268}
+statements:
+  name: Sydney Tower
+  alias: [Sydney Tower Eye, Centrepoint Tower, Westfield Tower, AMP Tower]
+  shape: point
+  location: {lat: -33.8704, lon: 151.2089}
+  address: "Market Street, between Pitt and Castlereagh Streets, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2005-10-18", source: "https://en.wikipedia.org/wiki/Sydney_Tower", note: "the Skywalk, a platform round the outside at 268 m"}
+    - {from: "1975", until: "1981", source: "https://en.wikipedia.org/wiki/Sydney_Tower", note: "the tower; the office building under it was begun in 1970"}
+  maker:
+    - {value: Donald Crone, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Tower"}
+    - {value: Concrete Constructions, role: builder, source: "https://en.wikipedia.org/wiki/Sydney_Tower", note: "the infobox's main contractor"}
+  stood: {from: "1981", source: "https://en.wikipedia.org/wiki/Sydney_Tower", note: "opened on 25 September 1981"}
+  access: {value: open, source: "https://www.sydneytowereye.com.au/", note: "a ticket, from $34, for the observation deck, lately made anew; the Skywalk from $89 (page of 2026)"}
+  visible: something
+  website: https://www.sydneytowereye.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Tower"
+  picture: "SydneyAMPTower gobeirne.jpg"
+  outline: {osm: way/197801072}
+kinds:
+  towers: {type: observation-tower}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Tower"
+  - "https://www.sydneytowereye.com.au/"
+  - "https://www.sydneytowereye.com.au/explore/explore/about-sydney-tower/"
+  - "https://www.wikidata.org/wiki/Q827268"
+unmodelled:
+  - fact: "The Skywalk of Sydney Tower was shut from 8 March to 12 April 2018"
+    missing: "the closure of a platform of a tower whose deck stayed open"
+notes: |
+  The gold turret on a steel shaft over the Westfield shopping centre, 309 m high, with an observation deck at 250 m and
+  restaurants below it that turn. It was 305 m high until a lightning rod was added in 1998. The shops under it are another
+  survey line, Westfield Sydney. The tower's own page puts the first shops in 1972 and the offices in 1974.
