@@ -15,8 +15,8 @@ describe('the database checks', () => {
   it('run on the PostGIS image the test stack runs', () => {
     const compose = readFileSync(repoFile('docker-compose.yml'), 'utf8');
     const stack = /^ {2}db:\n(?: {4}.*\n)*? {4}image: (\S+)/m.exec(compose)?.[1];
-    const base = /^FROM (\S+?)(?:@sha256:[0-9a-f]{64})?$/m.exec(readFileSync(repoFile('scripts', 'sql-gate', 'Dockerfile'), 'utf8'))?.[1];
-    expect(stack).toMatch(/^postgis\/postgis:/);
+    const base = /^FROM (\S+)$/m.exec(readFileSync(repoFile('scripts', 'sql-gate', 'Dockerfile'), 'utf8'))?.[1];
+    expect(stack).toMatch(/^postgis\/postgis:\S+@sha256:[0-9a-f]{64}$/);
     expect(base).toBe(stack);
   });
 

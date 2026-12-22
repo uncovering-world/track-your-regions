@@ -1178,7 +1178,7 @@ every limit, and holding it to the rules would need the allowlist the rules refu
   does not hold.
 - **`sql:db`** (`scripts/sql-db-check.mjs`, stack tier, CI's `SQL Database Checks` job) loads
   every file of `db/init/` into a throwaway container of the test stack's PostGIS image with
-  plpgsql_check built in (`scripts/sql-gate/Dockerfile`, the release pinned by its sha256; its base is
+  plpgsql_check built in (`scripts/sql-gate/Dockerfile`, the package pinned by its sha256; its base is
   held to `docker-compose.yml`'s by `sql-db-check.test.mjs`), with `check_function_bodies` on, then
   the domain files a second time, each in one transaction, the way `db:migrate` re-applies them
   (`db/migrations/README.md` § Applying them). It runs plpgsql_check over the domain files' PL/pgSQL functions,

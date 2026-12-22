@@ -233,6 +233,14 @@ export async function mustRun(what, command, args, options) {
   return result.stdout;
 }
 
+/** The volume `docker-compose.yml` gives its `db` service for its cluster: the name, which changes with the major version, stays said once. */
+export function databaseVolume(compose) {
+  const service = /^ {2}db:\n((?: {4}.*\n|\s*\n)+)/m.exec(compose);
+  const volume = service && /^ {6}- ([\w-]+):\/var\/lib\/postgresql/m.exec(service[1]);
+  if (!volume) throw new Error('docker-compose.yml names no data volume for its db service.');
+  return volume[1];
+}
+
 /** The commands a build runs against its stack, each in the stack's environment. */
 export function stackCommands(target, env) {
   const options = { cwd: target.root, env };
@@ -254,7 +262,8 @@ export function stackCommands(target, env) {
     ], { capture: true })).trim()),
     /** Whether the stack's database volume exists, which Compose labels with its project and its name. */
     databaseVolumeExists: async () => (await mustRun('Looking for the database volume', 'docker', [
-      'volume', 'ls', '-q', '--filter', `label=com.docker.compose.project=${target.project}`, '--filter', 'label=com.docker.compose.volume=postgres_data',
+      'volume', 'ls', '-q', '--filter', `label=com.docker.compose.project=${target.project}`, '--filter',
+      `label=com.docker.compose.volume=${databaseVolume(readFileSync(join(target.root, 'docker-compose.yml'), 'utf8'))}`,
     ], { ...options, capture: true })).trim() !== '',
     /** A fresh access token of the build's account (`backend/src/scripts/buildToken.ts`), never printed. */
     mintToken: async () => (await compose('Minting the build\'s session', [

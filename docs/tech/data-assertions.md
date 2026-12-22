@@ -512,11 +512,10 @@ own scale is
 decision 1, not a defect.
 
 The pieces half is also what a *library* change would trip.
-`ST_CoverageSimplify` drops neither a piece nor a hole on PostGIS 3.5.6 /
-GEOS 3.14.1 — measured, a 100 m speck 50 km from a square and a 200 m lake inside
+`ST_CoverageSimplify` drops neither a piece nor a hole on PostGIS 3.7.0 /
+GEOS 3.15.1 — measured, a 100 m speck 50 km from a square and a 200 m lake inside
 it both survive a 5 km pass — but that is a measurement rather than a documented
-guarantee, and `docker-compose.yml` pins `postgis/postgis:17-3.5-alpine`, which
-floats GEOS. This rule is what notices the day it stops holding
+guarantee, and a new image in `docker-compose.yml` can bring a new GEOS. This rule is what notices the day it stops holding
 ([ADR-0036](../decisions/0036-a-rung-carries-the-holes-its-source-has.md)).
 
 It counts rings and parts rather than re-deriving a rung, so it cannot agree with
