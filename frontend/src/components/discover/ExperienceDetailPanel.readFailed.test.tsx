@@ -4,7 +4,8 @@
  * is the place's own read's, and its list of places the object's own read of
  * them. The Prehistoric Pile Dwellings around the Alps, opened over Switzerland.
  * A place read from an OpenStreetMap object carries the map's credit from the
- * same read, as Map mode's card does.
+ * same read, as Map mode's card does, and a famous person's marker says there
+ * what happened and what it says.
  */
 
 import { describe, expect, it, vi } from 'vitest';
@@ -65,13 +66,13 @@ const place = (id: number, name: string) => ({
 });
 const PLACES = { experienceId: SITE, locations: [place(101, 'Zürich-Enge Alpenquai'), place(103, 'Zürich-Mozartstrasse')] };
 
-function panel(client: QueryClient) {
+function panel(client: QueryClient, experience: Experience = SITE_ROW) {
   client.setQueryData(queryKeys.experience.contents(SITE), { treasures: [], total: 0, noLonger: [] });
   render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
         <HoverProvider>
-          <ExperienceDetailPanel experience={SITE_ROW} onClose={() => {}} />
+          <ExperienceDetailPanel experience={experience} onClose={() => {}} />
         </HoverProvider>
       </QueryClientProvider>
     </MemoryRouter>,
@@ -142,5 +143,20 @@ describe('what the panel owes OpenStreetMap (ADR-0059, ADR-0277)', () => {
 
   it('credits nothing on a place read from elsewhere', () => {
     expect(credits({ external_id: '1363' })).toEqual([]);
+  });
+});
+
+describe("Discover's panel on a famous person's marker (ADR-0277)", () => {
+  it('says who is known worldwide, what happened there and what the marker says', () => {
+    const client = newClient();
+    client.setQueryData(queryKeys.experience.one(SITE), {
+      ...DETAILS, description: null, external_id: 'node/12853567920', metadata: { inscription: 'Pioneer of Computing' },
+      commemorates: [{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'] }],
+    });
+    panel(client, { ...SITE_ROW, name: 'Ada Lovelace plaque', has_parts: false, location_count: 1, person_known_worldwide: true } as Experience);
+    expect(screen.getByText('Person known worldwide')).toBeInTheDocument();
+    expect(screen.getByText('Ada Lovelace lived here')).toBeInTheDocument();
+    expect(screen.getByText('Pioneer of Computing').tagName).toBe('BLOCKQUOTE');
+    expect(screen.queryByText(/Commemorates/)).not.toBeInTheDocument();
   });
 });

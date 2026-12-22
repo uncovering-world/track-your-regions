@@ -600,6 +600,11 @@ const MEANINGS: Record<string, FieldMeaning> = {
     whenItChanges: SOURCE_LINK_CHANGE,
     render: websiteLabel,
   },
+  'metadata.inscription': {
+    label: 'inscription',
+    what: 'What the plaque or stone says, in its own language, as OpenStreetMap writes it. Its card quotes it.',
+    whenItChanges: 'A mapper corrected the text, or the marker itself was replaced. Check it against a photograph of the marker.',
+  },
   'metadata.unescoUrl': {
     label: 'UNESCO page',
     what: 'The World Heritage Centre’s page about the site, on whc.unesco.org, where the official description, maps and documents are.',

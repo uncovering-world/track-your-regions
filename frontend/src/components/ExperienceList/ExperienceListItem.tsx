@@ -21,6 +21,7 @@ import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
+import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { experienceColor } from '../../utils/kindColors';
 import { cardAsksFinds } from '../../utils/placeKinds';
@@ -452,6 +453,8 @@ function ExperienceListItemComponent({
               <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} secular={experience.secular} />
               <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
               <FindsOnViewChip count={experience.finds_count} />
+              {/* An open card says it itself, right under the row. */}
+              {!cardOpen && <KnownWorldwideChip place={experience} on="row" />}
               {experience.is_new && (
                 <Chip
                   label="New"
