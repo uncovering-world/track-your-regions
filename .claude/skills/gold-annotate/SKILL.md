@@ -96,7 +96,7 @@ For each fact the model cannot hold:
 - add it to the file's `unmodelled`, with what is missing;
 - add the same fact, word for word, to `gaps.yaml` under the subject, with its `class` from `gap-classes.yaml` and its `missing`.
 
-Choose the class whose definition holds the fact. Where a definition plainly holds the fact and lacks its word, reword the definition so that it names it: a definition is held to every city, not to the first. Add a class only when no definition holds the fact, with a definition a person could apply to the next one; say so in the pull request.
+Choose the class whose definition holds the fact. Where a definition plainly holds the fact and lacks its word, reword the definition so that it names it: a definition is held to every city, not to the first. Add a class only when no definition holds the fact, with a definition a person could apply to the next one; say so in the pull request. A new class is read back into the cities already written, before the next city starts: until then their zeros say only that nobody looked.
 
 ### 5. The fields a city declares
 

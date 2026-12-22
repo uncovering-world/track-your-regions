@@ -637,6 +637,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A class is added only when no definition holds the fact, with a definition a person could apply to
     the next one; a definition that plainly holds the fact and lacks its word is reworded instead. A
     class goes when its last gap does, which is when the model gains what it lacked.
+  - A new class is read back into the cities already written, in the change that adds it or before the
+    next city starts. Until then their zeros say only that nobody looked.
+  - A part lost and built again is no gap. Kiyomizu-dera's halls, burned and rebuilt, are phases of its
+    construction; Kōdai-ji's main hall, burned and never rebuilt, is a `part-state`. Nor is a part in ruins:
+    the note of `ruined` says which part it is.
   - `npm run gold:gaps` tallies the register by class: its facts, its cities, its subjects and one
     example, the classes met in most cities first. The model's changes are chosen from that table, so a
     lack is weighed by how far it recurs, not by the city that met it first.
