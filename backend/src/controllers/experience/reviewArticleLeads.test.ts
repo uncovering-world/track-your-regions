@@ -2,11 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 vi.mock('../../services/sync/visit/visitReading.js', async (importOriginal) => ({
-  ...await importOriginal<typeof import('../../services/sync/visit/visitReading.js')>(), articleLeads: vi.fn(), LEAD_CHARS: 1500,
+  ...await importOriginal<typeof import('../../services/sync/visit/visitReading.js')>(), articleLeads: vi.fn(),
 }));
 
 import { pool } from '../../db/index.js';
-import { articleLeads, LEAD_CHARS } from '../../services/sync/visit/visitReading.js';
+import { LEAD_CHARS } from '../../services/sync/plainLeads.js';
+import { articleLeads } from '../../services/sync/visit/visitReading.js';
 import { answer, routeAt } from '../../api/routeTesting.js';
 import { experienceEvidenceRoutes } from '../../routes/experienceEvidenceRoutes.js';
 import { firstSentence, forgetArticleLeads, nextSentence } from './reviewArticleLeads.js';

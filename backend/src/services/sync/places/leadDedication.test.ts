@@ -34,6 +34,7 @@ import {
 } from './leadDedication.js';
 import type { OwnArticle } from './ownLanguage.js';
 import type { Lead } from './warNarrowing.js';
+import { plainLeadsOf } from '../../../testSupport/lineChecks.js';
 
 const SHAHEED_MINAR = 'Q2425991';
 const LANGUAGE_MOVEMENT = 'Q1975418';
@@ -88,6 +89,8 @@ function wiki(leads: Record<string, Lead>): CommemorationWiki {
       const lead = leads[keyOf(t, host)];
       return lead ? [[t, lead] as const] : [];
     }))),
+    // The same leads in plain words, their links' marks off, as the check of a pick reads them.
+    plainLeads: plainLeadsOf(Object.fromEntries(Object.entries(leads).map(([key, { wikitext, revid }]) => [key, { text: wikitext.replace(/\[\[|\]\]/g, ''), revid }]))),
   };
 }
 

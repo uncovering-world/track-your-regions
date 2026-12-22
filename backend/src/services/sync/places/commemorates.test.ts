@@ -47,6 +47,7 @@ import {
   type SubjectClaims, type SubjectKind,
 } from './commemorates.js';
 import { namedInPlace } from './placeNames.js';
+import { plainLeadsOf } from '../../../testSupport/lineChecks.js';
 import type { Lead } from './warNarrowing.js';
 
 const LINCOLN_MEMORIAL = 'Q213559';
@@ -408,6 +409,7 @@ describe('reading the places of a run', () => {
       return redirects[t] ? [[t, { item: redirects[t], redirected: true }]] : [];
     }))),
     leads: vi.fn(async () => new Map<string, Lead>()),
+    plainLeads: plainLeadsOf({}),
   });
 
   beforeEach(() => {

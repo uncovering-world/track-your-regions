@@ -80,6 +80,8 @@ export interface SyncProgress {
    * model, and how many places it left unread. The run ends `partial`.
    */
   unavailableModel?: { step: string; setting: string | null; model: string; unread: number };
+  /** What the check of the run's *Commemorates* lines against their articles came to (#3365), where the run checks them. */
+  lineChecks?: LineCheckTally;
   /**
    * Whether the run is asking about its offered places (#1770): its last step,
    * after the items, which a Cancel stops on its own (`isCancellable`).
@@ -161,6 +163,18 @@ export interface TimeProposalTally {
   withdrawn: number;
   /** The step failed: nothing was proposed, and the next run proposes. */
   failed?: boolean;
+}
+
+/** The places whose *Commemorates* line a run checked against the lead of its article (`places/lineCheck.ts`). */
+export interface LineCheckTally {
+  /** Both models answered about the line. */
+  checked: number;
+  /** The line lost a subject. */
+  dropped: number;
+  /** The lead could not be fetched, or a model gave no answer: the place's line stands as it was. */
+  unread: number;
+  /** The AI spending limit that stopped the run's calls, where one did. */
+  limited?: 'day' | 'month';
 }
 
 /** The markers of famous people a run knows nothing of (ADR-0277): none of them is read as a no. */
@@ -520,6 +534,12 @@ export interface WikidataLandmark {
    * The run leaves the place's *Commemorates* as it is.
    */
   commemoratesUnread?: true;
+  /**
+   * The items the check of the line against the place's article dropped
+   * (`places/lineCheck.ts`, #3365), an empty list where it dropped none.
+   * Absent where the run checks no line.
+   */
+  commemoratesDropped?: readonly string[];
   /**
    * The people and figures a work depicts, read with `commemorates`: the
    * holy figures a step reading what the work shows names (#2404), then

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { WaitBudget } from '../sourceRetry.js';
-import { articleLead, articleLeads, LEAD_CHARS, LEADS_AT_ONCE, VISIT_QUESTION_KEY, VISIT_READINGS, visitQuestion } from './visitReading.js';
+import { LEAD_CHARS, LEADS_AT_ONCE } from '../plainLeads.js';
+import { articleLead, articleLeads, VISIT_QUESTION_KEY, VISIT_READINGS, visitQuestion } from './visitReading.js';
 
 const LUPANAR = {
   name: 'Lupanar', countries: ['Italy'], kinds: ['Archaeology'],

@@ -113,6 +113,7 @@ import { enwikiTitleOf, fetchWikipediaCategories, type CategoryOptions } from '.
 import { articleItemsOfRun } from './articleItems.js';
 import { openingsOfRun } from './articleOpenings.js';
 import { narrowWarReadings, type Lead, type Span } from './warNarrowing.js';
+import { fetchPlainLeads, type PlainLeads } from '../plainLeads.js';
 import { namedInPlace } from './placeNames.js';
 import { readLeadDedications, type LeadDedicationReader } from './leadDedication.js';
 import { fetchOwnLanguageArticles } from './ownLanguage.js';
@@ -242,6 +243,8 @@ export interface CommemorationWiki {
    * titles whose read failed, a host's refusal aside (`LeadsRead`).
    */
   leads(titles: string[], forModel?: boolean, host?: string): Promise<Map<string, Lead> & { readonly failed?: ReadonlySet<string> }>;
+  /** The leads in plain words, cut as the check of a line reads them (`lineCheck.ts`), always as a model's input. */
+  plainLeads(titles: string[], host?: string): Promise<PlainLeads>;
 }
 
 /** The place the reading is asked about: its item, and its English Wikipedia article. */
@@ -801,6 +804,7 @@ export function structureWiki(options: CategoryOptions): CommemorationWiki {
       ? onEdition(titles, host)
       : new Map((await structureArticleItems(titles)).map((a) => [a.title, { item: a.item, redirected: a.redirected }]))),
     leads: openingsOfRun(options),
+    plainLeads: (titles, host) => fetchPlainLeads(titles, host && host !== 'en' ? { ...options, endpoint: `https://${host}.wikipedia.org/w/api.php` } : options),
   };
 }
 
@@ -817,6 +821,7 @@ function liveWiki(options: CategoryOptions): CommemorationWiki {
     categories: (titles) => fetchWikipediaCategories(titles, options),
     articleItems: (titles, host) => onEdition(titles, host ?? 'en'),
     leads: openingsOfRun(options),
+    plainLeads: (titles, host) => fetchPlainLeads(titles, host && host !== 'en' ? { ...options, endpoint: `https://${host}.wikipedia.org/w/api.php` } : options),
   };
 }
 
