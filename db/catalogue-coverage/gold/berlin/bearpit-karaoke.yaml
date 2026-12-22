@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bearpit-karaoke
+statements:
+  name: Bearpit Karaoke
+  alias: [Mauerpark karaoke]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: judgement, note: "the park's"}
+  held_at: {value: mauerpark, source: "https://www.visitberlin.de/en/mauerpark", note: "in the stone amphitheatre"}
+  season_rule: {value: "From spring to late autumn, Sundays from 15:00 when the weather is good, in summer by the park's friends", source: "https://www.visitberlin.de/en/mauerpark"}
+  access: {value: open, source: "https://www.mauerpark.info/", note: "in the open park; still held in 2026 by that page"}
+  picture: "Mauerpark Karaoke Berlin.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://www.visitberlin.de/en/mauerpark"
+  - "https://www.mauerpark.info/"
+  - "https://en.wikipedia.org/wiki/Mauerpark"
+unmodelled:
+  - fact: "The karaoke in the Mauerpark was first held in late February 2009"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  On a fine Sunday anyone may go down into the stone bowl of the Mauerpark, take the microphone from Joe Hatchiban and sing a favourite song to a couple of hundred strangers, sure of loud applause. He brings the
+  machine himself; it runs on a battery.
+  The flea market is on the same day, a few steps away.

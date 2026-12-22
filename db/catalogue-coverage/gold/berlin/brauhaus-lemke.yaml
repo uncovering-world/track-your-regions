@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brauhaus-lemke
+statements:
+  name: Brauhaus Lemke
+  alias: [Lemke, Das Lemke]
+  shape: point
+  location: {value: {lat: 52.5229, lon: 13.4041}, source: "https://www.berlin.de/en/tourism/insider-tips/beer-gardens/9240789-9086094-lemke.en.html", note: "the house at Hackescher Markt, the first of the firm's four"}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://www.berlin.de/en/tourism/insider-tips/beer-gardens/9240789-9086094-lemke.en.html", note: "judged from its address at Hackescher Markt"}
+  stood: true
+  construction:
+    - {from: "2007", until: "2007", source: "https://www.lemke.berlin/ueber-lemke-brauerei", note: "the brewhouse made twice as large"}
+    - {until: "1999-11-21", source: "https://www.lemke.berlin/ueber-lemke-brauerei", note: "a run-down railway arch made into a brewhouse; no page read says how old the arch is"}
+  use: {value: brewery and restaurant, from: "1999-11-21", source: "https://www.lemke.berlin/ueber-lemke-brauerei", note: "the beer is brewed a few metres away today, and the first brewery makes trial brews"}
+  access: {value: open, source: "https://www.lemke.berlin/gastronomie", note: "read in December 2026"}
+  visible: something
+  address: "S-Bahnbogen 143, Dircksenstraße, 10178 Berlin"
+  website: https://www.lemke.berlin/gastronomie
+  picture: "BRAUHAUS LEMAR NEAR ALEXANDER PLATZ BERLIN APRIL 2012 (6948141474).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.lemke.berlin/ueber-lemke-brauerei"
+  - "https://www.lemke.berlin/gastronomie"
+  - "https://www.lemke.berlin/brauereifuehrungen"
+  - "https://www.berlin.de/en/tourism/insider-tips/beer-gardens/9240789-9086094-lemke.en.html"
+unmodelled:
+  - fact: "Brauhaus Lemke is one of four houses of the same brewery: besides the first, at Hackescher Markt, there are the Biermeisterei by Alexanderplatz, the Luisenbräu by Charlottenburg Palace and the Tiergartenquelle"
+    missing: "a subject kept at several places of its own, of which the gold names one: a firm's other houses have no field"
+notes: |
+  Oli Lemke and his friends opened a brewhouse in an arch under the railway at Hackescher Markt on 21 November 1999, and it became one of the city's craft breweries. The house serves Berlin dishes with its own beers, a tasting board
+  of six of them among these, and has a quiet beer garden in the courtyard. Brewery tours begin here.
+  The survey names the brewery, not a house of it; the gold takes the first house, now called Das Lemke.

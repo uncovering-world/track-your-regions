@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: watergate
+ids: {wikidata: Q3566680}
+statements:
+  name: Watergate
+  alias: [Watergate Club]
+  shape: point
+  location: {value: {lat: 52.50105, lon: 13.44543}, source: "https://www.openstreetmap.org/way/303035499", note: "inside OpenStreetMap's outline; the item's point lies some metres outside it"}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Watergate_(Club)"}
+  stood: true
+  use: {value: techno club, from: "2002-10", until: "2024-12", source: "https://de.wikipedia.org/wiki/Watergate_(Club)", note: "two floors of an office building that still stands; no page read says what the rooms are used for today"}
+  closure: {from: "2024-12", source: "https://de.wikipedia.org/wiki/Watergate_(Club)", note: "for good"}
+  access: {value: none, source: "https://de.wikipedia.org/wiki/Watergate_(Club)"}
+  visible: unknown
+  wikipedia_url: https://de.wikipedia.org/wiki/Watergate_(Club)
+  picture: "Watergate Club Berlin 2008.jpg"
+  outline: {osm: way/303035499}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Watergate_(Club)"
+  - "https://www.berlin.de/clubs-und-party/clubguide/a-z/"
+  - "https://www.openstreetmap.org/way/303035499"
+notes: |
+  Gone since the end of 2024. For 22 years people danced here on two floors over the water at the Oberbaumbrücke, under a band of lights on the ceiling, with a terrace on the Spree. Its owners named rising costs and
+  a changed club culture when they gave up, and it became the example of what Berlin calls the dying of the clubs.
+  The city's list of clubs, read in December 2026, has it no more.

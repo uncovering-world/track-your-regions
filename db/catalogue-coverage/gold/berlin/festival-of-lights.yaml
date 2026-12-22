@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: festival-of-lights
+ids: {wikidata: Q125715}
+statements:
+  name: Festival of Lights
+  alias: [Berlin Festival of Lights]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Festival_of_Lights"}
+  season: {value: "held:10/10", source: "https://de.wikipedia.org/wiki/Festival_of_Lights"}
+  occurrence: {from: "2026-10-09", until: "2026-10-18", source: "https://festival-of-lights.de/en/", note: "the 22nd, from 19:00 to 23:00. No page read gives the days of 2027"}
+  access: {value: open, source: "https://festival-of-lights.de/en/", note: "in the open street"}
+  website: https://festival-of-lights.de/en/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Festival_of_Lights_(Berlin)"
+  picture: "Berlin 20261015 Festival of Lights 01.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Festival_of_Lights"
+  - "https://en.wikipedia.org/wiki/Festival_of_Lights_(Berlin)"
+  - "https://festival-of-lights.de/en/"
+  - "https://festival-of-lights.de/en/key-facts/"
+unmodelled:
+  - fact: "The Festival of Lights was first held in 2005"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Festival of Lights is thrown on some of Berlin's best-known buildings, such as the Brandenburg Gate, the Television Tower, the cathedral and the Victory Column, and which ones changes from year to year"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  Ten nights in October when moving pictures of light are thrown on the city's great buildings, and people walk from one to the next. Its makers count some three million visitors.
+  It was allowed to go on in October 2022, when cities darkened their monuments to save power. From 2013 to 2020 a second festival, Berlin leuchtet, was held in the same season.

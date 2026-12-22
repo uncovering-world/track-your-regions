@@ -1,4 +1,4 @@
-complete: false
+complete: true
 # The fields Berlin's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.
@@ -51,4 +51,8 @@ fields:
   ruined: 1
   not_in_worship: 1
 notes: |
-  Being written.
+  Every line of the survey has a file; none is skipped. The outlines and lines are read from OpenStreetMap's planet data of
+  December 2026. A place with neither is one it draws only as a point, or draws otherwise than the place its pages
+  describe: the clubs, bars and restaurants in a part of a house, the museums that share one, the squares it holds as
+  roadways only, and the long avenues, each of which it holds in dozens of pieces. The dishes, events, customs and tours
+  of the last block are at no point.

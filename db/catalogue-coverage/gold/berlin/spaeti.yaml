@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spaeti
+statements:
+  name: A drink from the Späti
+  alias: [Späti, Spätkauf, Spätverkauf, Street drinking]
+  shape: none
+  is_class: true
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Spätkauf", note: "the article finds shops of this name in other cities of eastern Germany too"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Spätkauf", note: "a shop; no alcohol may be sold on Sundays"}
+  wikipedia_url: https://de.wikipedia.org/wiki/Spätkauf
+  picture: "Spätkauf in Berlin-Kreuzberg.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Spätkauf"
+  - "https://www.visitberlin.de/en/mauerpark"
+unmodelled:
+  - fact: "There were about 2,000 Spätis in Berlin around 2012, all over the city"
+    missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+  - fact: "Shops with late hours for shift workers were opened in the GDR in the 1950s, and West Berlin used the word Spätkauf from the 1980s"
+    missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+notes: |
+  A small shop that is open when the others are shut, often round the clock, and counts as part of the life of a Berlin quarter. Taking a drink from there to the lawn of the Mauerpark is what the tourist office advises for a Sunday.
+  It comes from the late shops the GDR kept for shift workers. By law no alcohol may be sold on Sundays. Their number is falling: some 800 have shut since 2016, their association says.

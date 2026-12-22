@@ -3371,7 +3371,7 @@
   subject: berlin/babelsberg-park
   class: part-state
   missing: "a closure of a house in a park that is open: closure speaks of the whole"
-- fact: "The Bauhaus-Archiv was founded in 1960 in Darmstadt, moved to Berlin in 1971 and has shown its work in Knesebeckstraße since June 2018, while its own building is shut"
+- fact: "The Bauhaus-Archiv was founded in 1960 in Darmstadt and moved to Berlin in 1971"
   subject: berlin/bauhaus-archiv
   class: founding
   missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
@@ -4035,3 +4035,335 @@
   subject: berlin/tiergarten
   class: part-state
   missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "Herta Heuwer first sold currywurst on 4 September 1949, at her stand in Berlin's Charlottenburg"
+  subject: berlin/currywurst
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Whether currywurst began in Berlin in 1949 is disputed: two authors hold that Peter Hildebrand sold a forerunner in Duisburg in 1936, and a novel sets its invention in Hamburg in 1947"
+  subject: berlin/currywurst
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "Berliner Currywurst ohne Darm has been a registered geographical indication since 6 March 2020, number 31 2017 001 169.4, and may be made in Berlin alone"
+  subject: berlin/currywurst
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Berghain grew out of the club Ostgut, which Norbert Thormann and Michael Teufele ran in a goods station's storehouse on Mühlenstraße from 1998 to 6 January 2003"
+  subject: berlin/berghain
+  class: founding
+  missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+- fact: "The heating plant of Berghain is protected with the group of buildings of Karl-Marx-Allee, number 09085197 on Berlin's list"
+  subject: berlin/berghain
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Berlin State Opera is a protected monument on Berlin's list, number 09095952"
+  subject: berlin/berlin-state-opera
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Festival of Lights was first held in 2005"
+  subject: berlin/festival-of-lights
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Festival of Lights is thrown on some of Berlin's best-known buildings, such as the Brandenburg Gate, the Television Tower, the cathedral and the Victory Column, and which ones changes from year to year"
+  subject: berlin/festival-of-lights
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "Max and Charlotte Konnopke began to sell sausages from folding tables on Schönhauser Allee on 4 October 1930 and had a fixed place from 1947; the family's first kiosk on the present spot is of 1960, and a second, of metal, followed in 1983 and was pulled down in 2010"
+  subject: berlin/konnopke-s-imbiss
+  class: founding
+  missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+- fact: "More than a hundred Christmas markets are held in Berlin, on Gendarmenmarkt, before the Rotes Rathaus, in Spandau's old town and in many other places"
+  subject: berlin/christmas-markets
+  class: one-of-many-places
+  missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+- fact: "Several firms run boat tours on the Spree, from landing stages at Friedrichstraße, Jannowitzbrücke, Charlottenburg and Treptow among others"
+  subject: berlin/spree-boat-tour
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "The Berlinale was first held in June 1951, from the 6th, when Hitchcock's Rebecca opened it at the Titania-Palast"
+  subject: berlin/berlinale
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Berlinale shows its films at cinemas and halls all over the city beside Potsdamer Platz, among them the CinemaxX, the Kino International, the Haus der Berliner Festspiele and the Cubix"
+  subject: berlin/berlinale
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "Kadir Nurman is held to have sold döner in bread at West Berlin's Zoo station in 1972"
+  subject: berlin/doener-kebab
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Who first put döner into bread is disputed: Kadir Nurman in Berlin in 1972, Nevzat Salim in Reutlingen in 1969, and stalls in Istanbul from the middle of the 1960s are all named"
+  subject: berlin/doener-kebab
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "Heinrich Heine names Berliner Pfannkuchen in 1826, and a recipe under the name stands in Henriette Davidis's cookery book of 1847"
+  subject: berlin/berliner-pfannkuchen
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Berliner Pfannkuchen are eaten all over Germany, and Berlin's visitor looks for them under the city's name"
+  subject: berlin/berliner-pfannkuchen
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+- fact: "Two theatres stood on the ground of the Konzerthaus before it: Johann Boumann's French playhouse of 1776, and Carl Gotthard Langhans's National Theatre, opened in 1802 and burnt down on 29 July 1817"
+  subject: berlin/konzerthaus-berlin
+  class: founding
+  missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+- fact: "Schinkel had to build the foundations, part of the walls and the portico's columns of the burnt National Theatre into the Konzerthaus"
+  subject: berlin/konzerthaus-berlin
+  class: reused-part
+  missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+- fact: "The Konzerthaus is a protected monument on Berlin's list, number 09065015"
+  subject: berlin/konzerthaus-berlin
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Berlin Philharmonic's older hall, a skating rink on Bernburger Straße turned into a concert hall from 1882, was destroyed in an air raid on 30 January 1944"
+  subject: berlin/berlin-philharmonie
+  class: founding
+  missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+- fact: "The Philharmonie is a protected monument on Berlin's list, number 09050203"
+  subject: berlin/berlin-philharmonie
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "While its house on Behrenstraße is rebuilt, the Komische Oper plays at the Schillertheater in Charlottenburg and, for some shows, in a hangar of Tempelhof airport and at the Konzerthaus"
+  subject: berlin/komische-oper
+  class: institution-away
+  missing: "a venue an institution uses for a time while its own house is shut; the file is of the house, and use and closure say nothing of where the company went"
+- fact: "The Komische Oper's house on Behrenstraße is a protected monument on Berlin's list, number 09065009"
+  subject: berlin/komische-oper
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The name Berliner Weisse has been a registered trademark of the brewers' association of Berlin and Brandenburg since 1987"
+  subject: berlin/berliner-weisse
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Slow Food took the hand-made, bottle-ripened Berliner Weisse into its Ark of Taste in November 2014"
+  subject: berlin/berliner-weisse
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "The earliest record of Berliner Weisse brewed in Berlin is given as 1572 by some writers, and as the 1640s, by the doctor J. S. Elsholz, by others"
+  subject: berlin/berliner-weisse
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Where Berliner Weisse comes from is disputed: most trace it to a beer of Hamburg copied by Cord Broihan, others to Huguenots on their way through Flanders"
+  subject: berlin/berliner-weisse
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "The first Christopher Street Day of Berlin was held on 30 June 1979, with 400 people"
+  subject: berlin/christopher-street-day
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The first Karneval der Kulturen was held on 15 and 16 May 1996"
+  subject: berlin/karneval-der-kulturen
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The first Long Night of Museums was held in Berlin in February 1997, with 18 museums"
+  subject: berlin/long-night-of-museums
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Long Night of 2026 was held in 75 museums of the city, and the list of them changes each year"
+  subject: berlin/long-night-of-museums
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "Berlin has beer gardens in every part of the city, the Prater, the Café am Neuen See and the Schleusenkrug among them"
+  subject: berlin/beer-garden
+  class: one-of-many-places
+  missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+- fact: "The beer garden comes from Bavaria, where brewers were first officially allowed to sell beer from their cellars in 1812"
+  subject: berlin/beer-garden
+  class: belongs-elsewhere
+  missing: "a custom that has come from another region: placed_in says where it is kept, and no field says where it came from"
+- fact: "Berlin's techno culture was entered in Germany's list of living heritage on 13 March 2024"
+  subject: berlin/clubbing
+  class: designation
+  missing: "a national list of living heritage and the year of the entry; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Berlin's techno nights are held in many clubs, Berghain, Tresor, the Kater and the Club der Visionäre among them"
+  subject: berlin/clubbing
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Berlin's first techno club, Tresor, opened on 13 March 1991"
+  subject: berlin/clubbing
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "Berlin has held the Fête de la Musique since 1995"
+  subject: berlin/fete-de-la-musique
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Fête de la Musique began in Paris in 1982 and is kept in more than a thousand cities, Berlin among them"
+  subject: berlin/fete-de-la-musique
+  class: belongs-elsewhere
+  missing: "a festival of many cities held in this one: placed_in says where it is held, and no field says where it came from"
+- fact: "The first Hotel Adlon, built for Lorenz Adlon by Carl Gause and Robert Leibnitz from 1905 and opened by the emperor in October 1907, burnt out in the first days of May 1945; its walls were cleared by 1952, and a side wing went on as a hotel and then an apprentices' hostel until it was blown up in 1984"
+  subject: berlin/hotel-adlon
+  class: founding
+  missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+- fact: "The Palais Redern, by Karl Friedrich Schinkel, stood on the ground of the Hotel Adlon and was pulled down in 1906 with the emperor's leave, against public protest"
+  subject: berlin/hotel-adlon
+  class: founding
+  missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+- fact: "Königsberger Klopse are eaten all over Germany, and Berlin's visitor finds them on the menu of its old inns"
+  subject: berlin/koenigsberger-klopse
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+- fact: "Königsberger Klopse come from East Prussia and are named after Königsberg, which is Kaliningrad in Russia today"
+  subject: berlin/koenigsberger-klopse
+  class: belongs-elsewhere
+  missing: "a dish that has left the country it comes from: placed_in says where it is eaten, and no field says where it came from"
+- fact: "Königsberger Klopse are described in print in 1845"
+  subject: berlin/koenigsberger-klopse
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "The Deutsches Opernhaus, which the town of Charlottenburg had Heinrich Seeling build in 1911 and 1912, stood on the ground of the Deutsche Oper; it opened on 7 November 1912, was altered by Paul Baumgarten in 1935, burnt out on 23 November 1943 and was pulled down after the war"
+  subject: berlin/deutsche-oper-berlin
+  class: founding
+  missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+- fact: "The stage of the Deutsche Oper and its side buildings with workshops and stores were only partly destroyed in the war, and Bornemann had to build his house on to them"
+  subject: berlin/deutsche-oper-berlin
+  class: reused-part
+  missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+- fact: "The Deutsche Oper is a protected monument on Berlin's list, number 09096099"
+  subject: berlin/deutsche-oper-berlin
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The first Friedrichstadt-Palast stood about 200 metres south-west of today's: a market hall of 1867, a circus from 1873 and, rebuilt by Hans Poelzig, Max Reinhardt's Großes Schauspielhaus from 29 November 1919; it had the name of today from 1947, was shut on 29 February 1980 and pulled down from 1985"
+  subject: berlin/friedrichstadt-palast
+  class: founding
+  missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+- fact: "A piece of the old market hall's front, found in a Kreuzberg courtyard in 2016, is shown by the Friedrichstadt-Palast"
+  subject: berlin/friedrichstadt-palast
+  class: reused-part
+  missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+- fact: "The Friedrichstadt-Palast has been a protected monument since 2020"
+  subject: berlin/friedrichstadt-palast
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Eisbein is a dish of all northern Germany, which Berlin serves with pease pudding"
+  subject: berlin/eisbein
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+- fact: "Kassler is eaten all over Germany and in the countries around it, and Berlin counts it among its own dishes"
+  subject: berlin/kassler
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+- fact: "Kassler is said to be the invention of a Berlin butcher named Cassel in the 19th century, while the city's registers show no butcher of that name"
+  subject: berlin/kassler
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "Tresor opened on 13 March 1991 in the vault, built in 1926, of the former Wertheim department store at Leipziger Straße 126; its last night there was on 16 April 2005, and the house was pulled down at the end of May 2005"
+  subject: berlin/tresor
+  class: founding
+  missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+- fact: "Part of the old Wertheim vault's safe-deposit boxes was moved into the rooms of Tresor in the power station"
+  subject: berlin/tresor
+  class: reused-part
+  missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+- fact: "Spreewälder Gurken have been a protected geographical indication of the European Union since March 1999"
+  subject: berlin/spreewald-gherkins
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Clärchens Ballhaus was the back house of Auguststraße 24/25; the front house was destroyed in the war and its ruin taken away in 1965, which left the garden on the street"
+  subject: berlin/claerchens-ballhaus
+  class: part-state
+  missing: "the loss or the moving of a part, and when: ruined and stood speak of the whole place"
+- fact: "The pool of the Badeschiff is the middle part of a river barge that pushed convoys once used"
+  subject: berlin/badeschiff
+  class: reused-part
+  missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+- fact: "In winter the Club der Visionäre plays on the ship Hoppetosse, which it calls its winter location"
+  subject: berlin/club-der-visionaere
+  class: seasonal-relation
+  missing: "a venue that changes with the season; held_at is timed by dates, not by the months of each year"
+- fact: "A wooden annex of the Club der Visionäre burnt on 15 June 2019; the owners said that only a small part of the open deck was hit"
+  subject: berlin/club-der-visionaere
+  class: part-state
+  missing: "the loss or the moving of a part, and when: ruined and stood speak of the whole place"
+- fact: "The garden of the Prater is shut in winter, while its restaurant stays open"
+  subject: berlin/prater-garten
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole, and one part of this one is shut while the rest is open"
+- fact: "Line 100 was made after Germany's reunification as the first bus line to join East and West Berlin"
+  subject: berlin/bus-100
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The Hackesche Höfe with the Chamäleon's hall have been a protected monument since 1977"
+  subject: berlin/chamaeleon
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Gallery Weekend was founded in 2005 by a group of Berlin galleries"
+  subject: berlin/gallery-weekend
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Gallery Weekend is held in some fifty galleries of the city, and which ones is told anew each year"
+  subject: berlin/gallery-weekend
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "Kater Blau follows two clubs of the same people: Bar 25, a few metres away, from 2003 to September 2010, and Kater Holzig, for three years, in an old soap factory across the Spree"
+  subject: berlin/kater-blau
+  class: founding
+  missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+- fact: "The karaoke in the Mauerpark was first held in late February 2009"
+  subject: berlin/bearpit-karaoke
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The Berlin Philharmonic was founded by its own players on 1 May 1882"
+  subject: berlin/berlin-philharmonic-concert
+  class: founding
+  missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+- fact: "Brauhaus Lemke is one of four houses of the same brewery: besides the first, at Hackescher Markt, there are the Biermeisterei by Alexanderplatz, the Luisenbräu by Charlottenburg Palace and the Tiergartenquelle"
+  subject: berlin/brauhaus-lemke
+  class: one-of-many-places
+  missing: "a subject kept at several places of its own, of which the gold names one: a firm's other houses have no field"
+- fact: "Weekend brunch is served in cafés all over Berlin, around Boxhagener Platz above all"
+  subject: berlin/brunch
+  class: one-of-many-places
+  missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+- fact: "The word brunch was made by the British writer Guy Beringer, who proposed the meal in 1895"
+  subject: berlin/brunch
+  class: belongs-elsewhere
+  missing: "a custom that has come from another region: placed_in says where it is kept, and no field says where it came from"
+- fact: "The fried meatball called Bulette in Berlin is eaten all over Germany under other names"
+  subject: berlin/buletten
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+- fact: "Der Kegel is a climbing tower and bouldering hall that travellers go to"
+  subject: berlin/der-kegel
+  class: no-kind
+  missing: "a kind for a sports hall or a climbing wall: no kind of the list takes it"
+- fact: "The tower of Der Kegel is an air-raid tower put up between the two world wars; no page read gives the year"
+  subject: berlin/der-kegel
+  class: bounded-date
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The tower of Der Kegel is a protected monument by itself"
+  subject: berlin/der-kegel
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The club Bar 25 was on the ground of the Holzmarkt from 2003 to September 2010"
+  subject: berlin/holzmarkt
+  class: founding
+  missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+- fact: "There were about 2,000 Spätis in Berlin around 2012, all over the city"
+  subject: berlin/spaeti
+  class: one-of-many-places
+  missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+- fact: "Shops with late hours for shift workers were opened in the GDR in the 1950s, and West Berlin used the word Spätkauf from the 1980s"
+  subject: berlin/spaeti
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "The association Berliner Unterwelten was founded in 1997 and led its first public tour in 1999, through the bunker in the underground station Gesundbrunnen"
+  subject: berlin/underground-bunker-tours
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The seven public tours of Berliner Unterwelten go into bunkers and tunnels in several parts of the city, among them Gesundbrunnen, Humboldthain, Pankstraße, Dresdener Straße and Fichtestraße"
+  subject: berlin/underground-bunker-tours
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Christmas markets in Berlin are traced back to about 1530"
+  subject: berlin/christmas-markets
+  class: first-date
+  missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+- fact: "The restaurant of the Prater is a protected monument"
+  subject: berlin/prater-garten
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "While its own building is shut, the Bauhaus-Archiv has shown its work in Knesebeckstraße since June 2018"
+  subject: berlin/bauhaus-archiv
+  class: institution-away
+  missing: "a venue an institution uses for a time while its own house is shut; the file is of the house, and use and closure say nothing of where the company went"

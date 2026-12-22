@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: christopher-street-day
+ids: {wikidata: Q4892460}
+statements:
+  name: Christopher Street Day
+  alias: [Berlin Pride, CSD, CSD Berlin, Berliner Christopher Street Day]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Berliner_Christopher_Street_Day"}
+  season: {value: "held:06/07", source: "https://de.wikipedia.org/wiki/Berliner_Christopher_Street_Day", note: "a Saturday, in July for the last years"}
+  occurrence: {from: "2027-07-24", until: "2027-07-24", source: "https://csd-berlin.de/", note: "the 49th; the 48th was held on 25 July 2026"}
+  access: {value: open, source: "https://csd-berlin.de/pride/demonstration", note: "a demonstration, free to join"}
+  commemorates: {value: Q51402, source: "https://de.wikipedia.org/wiki/Berliner_Christopher_Street_Day", note: "the Stonewall uprising in New York of June 1969"}
+  website: https://csd-berlin.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Pride
+  picture: "CSD 2026 Potsdamer Straße B.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Berliner_Christopher_Street_Day"
+  - "https://en.wikipedia.org/wiki/Berlin_Pride"
+  - "https://csd-berlin.de/"
+  - "https://csd-berlin.de/pride/demonstration"
+  - "https://csd-berlin.de/aktuelles/statement-des-vorstandes-des-berliner-csd-e-v-zum-anschlag-beim-48-csd"
+unmodelled:
+  - fact: "The first Christopher Street Day of Berlin was held on 30 June 1979, with 400 people"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Berlin's Pride march, one of the largest processions of the city, with floats and people on foot. Its makers call it a demonstration and not a parade. Since 2021 it goes from Leipziger Straße past Potsdamer Platz and Nollendorfplatz to the
+  Victory Column and the Brandenburg Gate, where it ends in a rally; the way of 2027 is still being settled and is to be much like that of 2026.
+  On 25 July 2026 a man drove a van into people at the edge of the march, in the Tiergarten. One woman was killed and 31 people were hurt, and the rally was broken off shortly after 22:00.
+  No entry of its own in Germany's list of living heritage was found.

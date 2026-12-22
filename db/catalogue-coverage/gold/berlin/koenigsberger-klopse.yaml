@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koenigsberger-klopse
+ids: {wikidata: Q564976}
+statements:
+  name: Königsberger Klopse
+  alias: [Saure Klopse, Kapernklopse, Soßklopse, Kochklopse]
+  shape: none
+  placed_in: {value: Germany, source: "https://en.wikipedia.org/wiki/Königsberger_Klopse", note: "a dish of old East Prussia, eaten today all over Germany"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Königsberger_Klopse
+  picture: "2022-11-13 Königsberger Klopse Restaurant Dicke Paula Berlin anagoria.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Königsberger_Klopse"
+  - "https://de.wikipedia.org/wiki/Königsberger_Klopse"
+  - "https://de.wikipedia.org/wiki/Berliner_Küche"
+  - "https://www.pratergarten.de/gaststaette"
+unmodelled:
+  - fact: "Königsberger Klopse are eaten all over Germany, and Berlin's visitor finds them on the menu of its old inns"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+  - fact: "Königsberger Klopse come from East Prussia and are named after Königsberg, which is Kaliningrad in Russia today"
+    missing: "a dish that has left the country it comes from: placed_in says where it is eaten, and no field says where it came from"
+  - fact: "Königsberger Klopse are described in print in 1845"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Boiled meatballs of veal, or of beef and pork, with anchovy, in a white sauce sharp with lemon and capers, with potatoes and often beetroot. In Königsberg itself they were called sour Klopse.
+  The GDR sold them as Kochklopse, boiled Klopse, so as not to name a city that had become Soviet.
+  In Berlin they stand on the menu of the Prater's inn in December 2026.

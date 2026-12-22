@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hops-and-barley
+statements:
+  name: Hops & Barley
+  shape: point
+  location: {value: {lat: 52.50894, lon: 13.46064}, source: "https://hops-and-barley-berlin.de/home.html"}
+  placed_in: Germany > Berlin
+  within: {value: friedrichshain, source: "https://hops-and-barley-berlin.de/home.html"}
+  stood: true
+  construction: {from: "2007", until: "2008-08", source: "https://hops-and-barley-berlin.de/dashops.html", note: "a shop that had long stood empty made into a brewpub; no page read says how old the house is"}
+  use:
+    - {value: brewpub, from: "2008-02", source: "https://hops-and-barley-berlin.de/dashops.html"}
+    - {value: butcher's shop, from: "1955", until: "1995", source: "https://hops-and-barley-berlin.de/dashops.html"}
+  season_rule: {value: "Mon-Thu 17:00-0:30, Fri 16:00-1:30, Sat 14:00-1:30, Sun 14:00-1:00", source: "https://hops-and-barley-berlin.de/home.html"}
+  access: {value: open, source: "https://hops-and-barley-berlin.de/home.html", note: "read in December 2026"}
+  visible: something
+  address: "Wühlischstraße 22/23, 10245 Berlin"
+  website: https://hops-and-barley-berlin.de/home.html
+  picture: "Hops & Barley, Außen1.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://hops-and-barley-berlin.de/home.html"
+  - "https://hops-and-barley-berlin.de/dashops.html"
+  - "https://www.visitberlin.de/en/hops-barley"
+notes: |
+  A small brewpub near Boxhagener Platz in a former butcher's shop: unfiltered pilsner, dark and wheat beer, a special brew that changes, cider of its own from the cask, and tarte flambée to go with them.
+  Bundesliga matches are shown on three screens. The firm brews in Marzahn too, and gives brewing courses.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: charlottenburg-palace-christmas-market
+statements:
+  name: Christmas market at Charlottenburg Palace
+  alias: [Weihnachtsmarkt am Schloss Charlottenburg, Weihnachtsmarkt vor dem Schloss Charlottenburg]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: judgement, note: "the palace's"}
+  held_at: {value: charlottenburg-palace, source: "https://www.berlin.de/en/christmas-markets/3240314-3230598-christmas-market-charlottenburg-palace.en.html", note: "in the gardens before it and the court"}
+  season: {value: "held:11/12", source: "https://www.berlin.de/en/christmas-markets/3240314-3230598-christmas-market-charlottenburg-palace.en.html"}
+  season_rule: {value: "In 2026 Mon-Thu 13:00-22:00, Fri-Sun 12:00-22:00; closed on 24 December", source: "https://www.berlin.de/en/christmas-markets/3240314-3230598-christmas-market-charlottenburg-palace.en.html"}
+  occurrence: {from: "2026-11-23", until: "2026-12-27", source: "https://www.berlin.de/en/christmas-markets/3240314-3230598-christmas-market-charlottenburg-palace.en.html"}
+  access: {value: open, source: "https://www.berlin.de/en/christmas-markets/3240314-3230598-christmas-market-charlottenburg-palace.en.html", note: "free"}
+  address: "Spandauer Damm 20, 14059 Berlin"
+  picture: "Weihnachtsmarkt am Schloss Charlottenburg 2007.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.berlin.de/en/christmas-markets/3240314-3230598-christmas-market-charlottenburg-palace.en.html"
+  - "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_am_Schloss_Charlottenburg_2007.jpg"
+notes: |
+  The market with the grandest backdrop in the city: some hundred stalls in wooden huts and tents before the lit front
+  of the palace, two carousels and a small Ferris wheel for children, and warm tents to eat in. Decorations out of
+  doors are of natural stuff, not of plastic. The museums Berggruen and Bröhan are close by. A picture of 2007 on
+  Commons calls that year's the first.

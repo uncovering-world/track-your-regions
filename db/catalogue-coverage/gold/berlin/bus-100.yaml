@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bus-100
+ids: {wikidata: Q62656959}
+statements:
+  name: Sightseeing on bus lines 100 and 200
+  alias: [BVG line 100, Bus 100, Buslinie 100]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://www.visitberlin.de/en/explore-berlin-bus-100"}
+  access: {value: open, source: "https://www.bvg.de/en/connections/route-overview", note: "a line of the city's transport. Read in December 2026"}
+  website: https://www.bvg.de/en/connections/route-overview
+  picture: "Berlin Omnibus Linie 100 Doppeldecker.JPG"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.visitberlin.de/en/explore-berlin-bus-100"
+  - "https://www.bvg.de/en/connections/route-overview"
+  - "https://www.berlin.de/en/tourism/bus-tours/"
+unmodelled:
+  - fact: "Line 100 was made after Germany's reunification as the first bus line to join East and West Berlin"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  The tour of the city for the price of a bus ticket. Line 100 goes from Zoologischer Garten to Alexanderplatz by the Memorial Church, the Victory Column, Bellevue Palace, the Reichstag, Unter den Linden, Museum Island and the cathedral, and one may
+  get off at each and go on with the next bus. A day ticket makes it cheap.
+  Line 200, with double-deckers too, also begins at Zoologischer Garten and goes on past Alexanderplatz to Michelangelostraße.
+  Wikidata's item is of line 100 alone.

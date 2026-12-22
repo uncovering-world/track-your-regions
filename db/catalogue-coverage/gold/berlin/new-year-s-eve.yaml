@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-year-s-eve
+statements:
+  name: New Year's Eve in Berlin
+  alias: [Silvester, Silvester in Berlin]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.en.html"}
+  held_at: {value: brandenburg-gate, source: "https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.en.html", note: "the city's party"}
+  season: {value: "held:12-31/01-01", source: "https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.en.html"}
+  occurrence: {from: "2026-12-31", until: "2027-01-01", source: "https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.en.html", note: "announced when read on 22 December 2026"}
+  access: {value: open, source: "https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.en.html", note: "free, with a ticket that has to be got before"}
+  website: https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.en.html
+  picture: "Berlin, Brandenburg Tor - S. Silvester 2010.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.berlin.de/en/events/3303144-2842498-new-years-eve-party-brandenburg-gate.en.html"
+  - "https://www.visitberlin.de/en/events-new-years-eve-berlin"
+notes: |
+  The party before the Brandenburg Gate is among the largest New Year's parties of the world, with fireworks over the Quadriga at midnight, shown on television. In 2026 it is a free dance with DJs on the Platz des 18. März, until one in the
+  morning, and those who come need a ticket.
+  A second gathering is planned the same night round the Victory Column and along the Straße des 17. Juni. Clubs, theatres and the Kulturbrauerei have nights of their own.

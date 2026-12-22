@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-am-neuen-see
+statements:
+  name: Café am Neuen See
+  shape: point
+  location: {value: {lat: 52.51073, lon: 13.34466}, source: "https://www.visitberlin.de/en/cafe-am-neuen-see"}
+  placed_in: Germany > Berlin
+  within: {value: tiergarten, source: "https://www.cafeamneuensee.de/"}
+  stood: true
+  use: {value: restaurant and beer garden, source: "https://www.cafeamneuensee.de/", note: "no page read says since when"}
+  season_rule: {value: "The restaurant daily 9:00-24:00; the beer garden in good weather, Mon-Fri from 12:00, Sat-Sun from 11:00", source: "https://www.cafeamneuensee.de/kontakt"}
+  access: {value: open, source: "https://www.cafeamneuensee.de/restaurant", note: "read in December 2026"}
+  visible: something
+  address: "Lichtensteinallee 2, 10787 Berlin"
+  website: https://www.cafeamneuensee.de/
+  picture: "Cafe am Neuen See Großer Tiergarten Berlin 2.JPG"
+  outline: {osm: way/118616321}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.cafeamneuensee.de/"
+  - "https://www.cafeamneuensee.de/kontakt"
+  - "https://www.cafeamneuensee.de/restaurant"
+  - "https://www.visitberlin.de/en/cafe-am-neuen-see"
+  - "https://www.berlin.de/en/tourism/insider-tips/beer-gardens/9291780-9086094-cafe-am-neuen-see.en.html"
+notes: |
+  A beer garden under tall trees at a lake of the Tiergarten, a short walk from the Zoo and the Victory Column, with a restaurant by a fireplace beside it. Boats are for hire here for a round on the lake, and the garden serves pizza,
+  pretzels and beer; in winter there is curling on real ice.
+  No page read says when the café was founded or how old its house is, so the gold leaves both out.

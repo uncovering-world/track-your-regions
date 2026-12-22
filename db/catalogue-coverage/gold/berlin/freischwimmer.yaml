@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: freischwimmer
+statements:
+  name: Freischwimmer
+  shape: point
+  location: {value: {lat: 52.49735, lon: 13.4508}, source: "https://www.openstreetmap.org/node/272820430", note: "OpenStreetMap's point of the restaurant; the tourist office's is 80 m to the south-west"}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://www.visitberlin.de/en/freischwimmer"}
+  stood: true
+  use:
+    - {value: restaurant, source: "https://www.freischwimmer-berlin.com/freischwimmer/", note: "for more than twenty years, as its page says; no page read gives the year"}
+    - {value: boat hire, until: "", source: "https://www.visitberlin.de/en/freischwimmer"}
+  season_rule: {value: "Mon-Fri from 18:00, Sat-Sun from 14:00, brunch Sat-Sun 10:00-14:00; a winter break to 18 March 2027", source: "https://www.freischwimmer-berlin.com/freischwimmer/", note: "the break is on its first page"}
+  access: {value: open, source: "https://www.freischwimmer-berlin.com/", note: "read in December 2026, in its winter break; private parties go on, and a winter market was held on weekends to 20 December 2026"}
+  visible: something
+  address: "Vor dem Schlesischen Tor 2, 10997 Berlin"
+  website: https://www.freischwimmer-berlin.com/
+  picture: {rule: "The wooden decks and jetty of the restaurant on the water of the Flutgraben", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.freischwimmer-berlin.com/"
+  - "https://www.freischwimmer-berlin.com/freischwimmer/"
+  - "https://www.freischwimmer-berlin.com/vermietung-events/wintermarkt/"
+  - "https://www.visitberlin.de/en/freischwimmer"
+  - "https://www.openstreetmap.org/node/272820430"
+notes: |
+  A wooden restaurant on the water of the Flutgraben, in a house that once let boats, with a long jetty to sit on in summer and a fireplace for the cold. It calls itself a child of the years after the Wall.
+  The kitchen is Mediterranean, with a brunch at weekends.

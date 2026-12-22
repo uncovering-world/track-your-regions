@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chamaeleon
+ids: {wikidata: Q1061549}
+statements:
+  name: Chamäleon
+  alias: [Chamäleon Theater, Chamäleon Berlin, Chamäleon Varieté]
+  shape: point
+  location: {lat: 52.524, lon: 13.4024}
+  placed_in: Germany > Berlin
+  within: {value: hackesche-hoefe, source: "https://de.wikipedia.org/wiki/Chamäleon_Theater"}
+  stood: {from: "1906", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "the hall between the first and the second court"}
+  construction:
+    - {from: "2004", until: "2005", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "the hall brought back to its first colours; new stage works"}
+    - {from: "1906", until: "1906", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "with the courts, as the Neumann festival rooms"}
+  maker: {value: August Endell, role: architect, source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "the festival rooms and all their furnishing"}
+  use:
+    - {value: theatre for circus and variety, from: "1991", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "variety at first, today contemporary circus"}
+    - {value: rehearsal room, from: "1977~", until: "", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "of a dance company, in the GDR's time"}
+    - {value: store and workshop, from: "1945~", until: "", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "in the GDR's time"}
+    - {value: canteen, from: "1930~", until: "1945", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "of a department store firm; the hall's decoration was destroyed about 1930"}
+    - {value: ballroom, from: "1906", until: "1930~", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "Wilhelm Neumann's rooms for feasts and clubs"}
+  closure: {from: "2004-06", until: "2004-09", source: "https://de.wikipedia.org/wiki/Chamäleon_Theater", note: "after a bankruptcy; another company opened it again"}
+  access: {value: open, source: "https://chamaeleonberlin.com/en/", note: "for the shows, by ticket. Read in December 2026"}
+  visible: something
+  address: "Rosenthaler Straße 40-41, 10178 Berlin"
+  website: https://chamaeleonberlin.com/en/
+  wikipedia_url: https://de.wikipedia.org/wiki/Chamäleon_Theater
+  picture: "Eingang Chamäleon.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Chamäleon_Theater"
+  - "https://chamaeleonberlin.com/en/"
+unmodelled:
+  - fact: "The Hackesche Höfe with the Chamäleon's hall have been a protected monument since 1977"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Contemporary circus, played before the tables of an Art Nouveau ballroom: about 270 seats, and food and drink are brought to them. One company's show stays for weeks.
+  The hall lies between the first and the second court of the Hackesche Höfe. In December 2026 the show is Kintsugi, until 17 January 2027.

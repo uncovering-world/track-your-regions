@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gallery-weekend
+ids: {wikidata: Q1492375}
+statements:
+  name: Gallery Weekend Berlin
+  alias: [Gallery Weekend]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Gallery_Weekend"}
+  season: {value: "held:04/05", source: "https://www.gallery-weekend-berlin.de/journal/save-the-date-2027/", note: "three days around 1 May in 2027"}
+  occurrence: {from: "2027-04-30", until: "2027-05-02", source: "https://www.gallery-weekend-berlin.de/journal/save-the-date-2027/", note: "the 23rd"}
+  access: {value: open, source: "https://www.gallery-weekend-berlin.de/", note: "in the galleries, which keep longer hours for it"}
+  website: https://www.gallery-weekend-berlin.de/
+  wikipedia_url: https://de.wikipedia.org/wiki/Gallery_Weekend
+  picture: {rule: "Visitors at an opening in a Berlin gallery on the Gallery Weekend", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Gallery_Weekend"
+  - "https://www.gallery-weekend-berlin.de/"
+  - "https://www.gallery-weekend-berlin.de/journal/save-the-date-2027/"
+unmodelled:
+  - fact: "The Gallery Weekend was founded in 2005 by a group of Berlin galleries"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Gallery Weekend is held in some fifty galleries of the city, and which ones is told anew each year"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  Three days in spring when some fifty galleries of Berlin open their new shows at once and keep longer hours, and collectors and strollers go from door to door. The galleries founded it themselves.
+  The list for 2027 is to come out at the end of January.

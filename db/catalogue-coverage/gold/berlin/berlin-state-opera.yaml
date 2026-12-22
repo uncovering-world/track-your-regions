@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-state-opera
+ids: {wikidata: Q312576}
+statements:
+  name: Berlin State Opera
+  alias: [Staatsoper Berlin, Staatsoper Unter den Linden, Lindenoper, Königliche Oper, Preußische Staatsoper, Deutsche Staatsoper]
+  shape: point
+  location: {lat: 52.51667, lon: 13.39472}
+  placed_in: Germany > Berlin
+  within:
+    - {value: unter-den-linden, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden"}
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden"}
+  stood:
+    - {from: "1844-12-07", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "built up again to the old plans; burnt out in 1941 and 1945 with walls left, and each time restored"}
+    - {from: "1742-12-07", until: "1843-08-19", reason: destroyed, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "opened on that day before it was finished; burnt down to its foundation walls"}
+  construction:
+    - {from: "2010", until: "2017-10-03", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "renewed from the ground up; the ceiling of the hall was raised four metres for the sound, which is not seen from outside"}
+    - {from: "1951", until: "1955-09-04", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "built up after the war, with a new hall of three tiers and a lower stage tower"}
+    - {from: "1941", until: "1942-12-12", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "built up after the first air raid, changed inside"}
+    - {from: "1926", until: "1928-04-28", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "new side stages and stage works"}
+    - {from: "1912", until: "1912", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "a stage tower, meant for a time"}
+    - {from: "1843", until: "1844-12-07", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "built up after the fire, to the old plans, with a larger hall of four tiers"}
+    - {from: "1786", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the stage enlarged; no page read says when it was done"}
+    - {from: "1741-09", until: "1743", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the English article begins in July 1741"}
+  maker:
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: architect, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden"}
+    - {value: Carl Gotthard Langhans, role: architect, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the stage of 1786"}
+    - {value: Carl Ferdinand Langhans, role: architect, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "after the fire of 1843"}
+    - {value: Ernst Rietschel, role: artist, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the relief of the pediment, 1844"}
+    - {value: Otto Hodler, role: architect, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the works of 1926 to 1928"}
+    - {value: Richard Paulick, role: architect, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the rebuilding of 1951 to 1955 and today's hall"}
+    - {value: Arminius Hasemann, role: artist, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the statues on the roof line of the 1950s"}
+    - {value: HG Merz, role: architect, source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the renewal ended in 2017"}
+  use: {value: opera house, from: "1742-12-07", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden"}
+  closure:
+    - {from: "2010", until: "2017-10-03", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "for the renewal; the company played at the Schillertheater. The English article gives 2009 for the start"}
+    - {from: "1945-02-03", until: "1955-09-04", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "destroyed; the company played at the Admiralspalast"}
+    - {from: "1941-04-10", until: "1942-12-12", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "after an air raid"}
+    - {from: "1926", until: "1928-04-28", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "for the works; the company played at the Kroll-Oper"}
+  ruined: {from: "1945-02-03", until: "1951", source: "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden", note: "the stage house and part of the hall; the portico and the Apollo hall stood"}
+  access: {value: open, source: "https://www.staatsoper-berlin.de/en/", note: "for performances by ticket, and on guided tours, some of them before or after a performance. Read in December 2026"}
+  visible: something
+  address: "Unter den Linden 7, 10117 Berlin"
+  website: https://www.staatsoper-berlin.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_State_Opera
+  picture: "Berlin - Staatsoper Unter den Linden.jpg"
+  outline: {osm: way/15976892}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Staatsoper_Unter_den_Linden"
+  - "https://en.wikipedia.org/wiki/Berlin_State_Opera"
+  - "https://www.staatsoper-berlin.de/en/"
+  - "https://www.staatsoper-berlin.de/en/service/how-to-get-there/staatsoper-unter-den-linden.35/"
+unmodelled:
+  - fact: "The Berlin State Opera is a protected monument on Berlin's list, number 09095952"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The opera house Frederick the Great put beside his boulevard, the first theatre of the city outside a palace. Three
+  times a new hall was built within its old front: what one sits in is Richard Paulick's of 1955, under a ceiling
+  raised in 2017 for the sound. It has 1,356 seats.
+  The orchestra is the Staatskapelle Berlin.
+  The tourist office's page still tells of a house shut for works; it is older than October 2017.

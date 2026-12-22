@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: holzmarkt
+ids: {wikidata: Q116451516}
+statements:
+  name: Holzmarkt 25
+  alias: [Holzmarkt]
+  shape: area
+  location: {value: {lat: 52.5119, lon: 13.42537}, source: "https://www.visitberlin.de/en/holzmarkt"}
+  placed_in: Germany > Berlin
+  within: {value: friedrichshain, source: "https://www.visitberlin.de/en/holzmarkt"}
+  stood: {from: "2012", source: "https://www.visitberlin.de/en/holzmarkt", note: "with tents on sandy ground; the houses came from 2013"}
+  construction: {from: "2013", until: "2017", source: "https://de.wikipedia.org/wiki/Holzmarkt_25"}
+  use: {value: "clubs, bars, restaurants, stages and workshops", from: "2012", source: "https://www.visitberlin.de/en/holzmarkt"}
+  access: {value: open, source: "https://www.berlin.de/en/christmas-markets/5703554-3230598-heissa-holzmarkt.en.html", note: "all year, by that page of the city for 2026"}
+  visible: something
+  wikipedia_url: https://de.wikipedia.org/wiki/Holzmarkt_25
+  address: "Holzmarktstraße 25, 10243 Berlin"
+  website: https://www.holzmarkt.com/
+  picture: "(20240421) Holzmarkt 25 01.jpg"
+  outline: {osm: way/763964269}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.visitberlin.de/en/holzmarkt"
+  - "https://www.visitberlin.de/en/going-out-holzmarkt"
+  - "https://de.wikipedia.org/wiki/Bar_25"
+  - "https://www.berlin.de/en/christmas-markets/5703554-3230598-heissa-holzmarkt.en.html"
+  - "https://de.wikipedia.org/wiki/Holzmarkt_25"
+unmodelled:
+  - fact: "The club Bar 25 was on the ground of the Holzmarkt from 2003 to September 2010"
+    missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+notes: |
+  A village of wood and coloured lights on the Spree, built by a cooperative on ground that lay waste along the Wall:
+  a market square with a beer garden, a bakery and a café, a stage, a nursery school, a music school, the club Kater
+  and a green bank that anyone may sit on. It covers 12,000 square metres by the tourist office, 8,100 by its article.
+  A winter market was held here from 6 November to 20 December 2026.

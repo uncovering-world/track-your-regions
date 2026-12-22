@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berghain
+ids: {wikidata: Q136975}
+statements:
+  name: Berghain
+  alias: [Berghain / Panorama Bar, Heizkraftwerk Friedrichshain]
+  shape: point
+  location: {lat: 52.5111, lon: 13.4431}
+  placed_in: Germany > Berlin
+  within: {value: friedrichshain, source: "https://de.wikipedia.org/wiki/Berghain"}
+  stood: {from: "1954", source: "https://de.wikipedia.org/wiki/Berghain", note: "the heating plant the club is in; the English article gives 1953"}
+  construction:
+    - {from: "2017", until: "2017", source: "https://de.wikipedia.org/wiki/Berghain", note: "a dark room on the ground floor made into the dance floor Säule"}
+    - {until: "2013", source: "https://de.wikipedia.org/wiki/Berghain", note: "the other half of the plant opened up as the Halle am Berghain"}
+    - {from: "2010", until: "2010", source: "https://de.wikipedia.org/wiki/Berghain", note: "rebuilt inside to use the room better"}
+    - {from: "2003", until: "2004-12-18", source: "https://de.wikipedia.org/wiki/Berghain", note: "gutted and made into a club; the Panorama Bar opened on 15 October"}
+    - {from: "1953", until: "1954", source: "https://de.wikipedia.org/wiki/Berghain"}
+  maker:
+    - {value: Thomas Karsten, role: architect, source: "https://de.wikipedia.org/wiki/Berghain", note: "the club, with Alexandra Ehrhard; their office is Studio Karhard today"}
+    - {value: Alexandra Ehrhard, role: architect, source: "https://de.wikipedia.org/wiki/Berghain", note: "the club, with Thomas Karsten"}
+  use:
+    - {value: techno club, from: "2004-12-18", source: "https://de.wikipedia.org/wiki/Berghain"}
+    - {value: heating plant, from: "1954", until: "198X", source: "https://en.wikipedia.org/wiki/Berghain"}
+  closure: {from: "2020-03", until: "2021-10", source: "https://en.wikipedia.org/wiki/Berghain", note: "in the pandemic; an exhibition of Berlin artists was shown in the halls from September 2020"}
+  access: {value: open, source: "https://www.berghain.berlin/en/", note: "on the nights of its programme, to those the door lets in. Read in December 2026"}
+  visible: something
+  address: "Am Wriezener Bahnhof, 10243 Berlin"
+  website: https://www.berghain.berlin/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Berghain
+  picture: "Berghain Berlin Facade.jpg"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Berghain"
+  - "https://en.wikipedia.org/wiki/Berghain"
+  - "https://www.berghain.berlin/en/"
+  - "https://www.visitberlin.de/en/berghain-panorama-bar"
+unmodelled:
+  - fact: "Berghain grew out of the club Ostgut, which Norbert Thormann and Michael Teufele ran in a goods station's storehouse on Mühlenstraße from 1998 to 6 January 2003"
+    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+  - fact: "The heating plant of Berghain is protected with the group of buildings of Karl-Marx-Allee, number 09085197 on Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  One of the most famous techno clubs in the world, in a stately heating plant of the Stalin years: a dance floor in
+  the machine hall under ceilings 18 m high, and the Panorama Bar in the old switch room above it. The Saturday night
+  goes on to Monday morning. The queue can take hours and the door turns many away. It holds 1,500 people. Photographs
+  by Wolfgang Tillmans and sculptures by Isa Genzken and Anna Uddenberg are in the Panorama Bar.

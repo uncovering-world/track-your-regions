@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-philharmonie
+ids: {wikidata: [Q32653910, Q23767065]}
+statements:
+  name: Berlin Philharmonie
+  alias: [Philharmonie Berlin, Philharmonie, Berliner Philharmonie]
+  shape: point
+  location: {lat: 52.51, lon: 13.37}
+  placed_in: Germany > Berlin
+  within: {value: kulturforum, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie"}
+  stood: {from: "1963-10-15", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie"}
+  construction:
+    - {from: "1991", until: "1992-04", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "a new ceiling of concrete, after a piece of plaster had fallen"}
+    - {from: "1984", until: "1987-10-28", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the chamber music hall, joined to the first"}
+    - {from: "1979", until: "1981", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the gold-coloured aluminium front, which had been left out for want of money"}
+    - {from: "1960-09-15", until: "1963-10-15", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie"}
+  maker:
+    - {value: Hans Scharoun, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie"}
+    - {value: Edgar Wisniewski, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the chamber music hall, from Scharoun's plan"}
+    - {value: Hans Uhlmann, role: artist, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the phoenix on the roof"}
+    - {value: Alexander Camaro, role: artist, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the coloured glass of the north-west side"}
+    - {value: Erich Fritz Reuter, role: artist, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the floor of the foyer"}
+    - {value: Bernhard Heiliger, role: artist, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the sculpture in the foyer"}
+    - {value: Günter Ssymmank, role: designer, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the lamps of the foyer"}
+    - {value: Piter G. Zech, role: designer, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the furniture"}
+    - {value: Hermann Mattern, role: designer, source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "the garden"}
+  use: {value: concert hall, from: "1963-10-15", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "home of the Berlin Philharmonic"}
+  closure:
+    - {from: "2008-05-20", until: "2008-06", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "after a fire in the roof; concerts again from 2 June"}
+    - {from: "1991", until: "1992-04", source: "https://de.wikipedia.org/wiki/Berliner_Philharmonie", note: "for the new ceiling"}
+  access: {value: open, source: "https://www.visitberlin.de/en/philharmonie-berlin", note: "for concerts by ticket, and for the free lunch concert on Tuesdays at 13:00 in the season. Read in December 2026"}
+  visible: something
+  address: "Herbert-von-Karajan-Straße 1, 10785 Berlin"
+  website: https://www.berliner-philharmoniker.de/
+  wikipedia_url: https://de.wikipedia.org/wiki/Berliner_Philharmonie
+  picture: "Berlin Philharmonie asv2018-05 img1.jpg"
+  outline: {osm: relation/3626485}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Berliner_Philharmonie"
+  - "https://www.visitberlin.de/en/philharmonie-berlin"
+unmodelled:
+  - fact: "The Berlin Philharmonic's older hall, a skating rink on Bernburger Straße turned into a concert hall from 1882, was destroyed in an air raid on 30 January 1944"
+    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+  - fact: "The Philharmonie is a protected monument on Berlin's list, number 09050203"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The hall that put the orchestra in the middle: terraces of seats climb round the stage on every side, some of them behind the players, with the conductor's face in view, and concert halls the world over have copied it.
+  It holds about 2,250 people, the tourist office says 2,440. The chamber music hall beside it holds 1,136 more. Its main door looks to the Tiergarten and its back to Potsdamer Platz, because the Wall ran behind it.
+  From 2032 it is to be shut for renewal for at least eight years.

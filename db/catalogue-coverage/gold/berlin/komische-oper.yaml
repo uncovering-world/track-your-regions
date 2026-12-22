@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: komische-oper
+ids: {wikidata: Q687694}
+statements:
+  name: Komische Oper Berlin
+  alias: [Metropol-Theater, Theater Unter den Linden]
+  shape: point
+  location: {lat: 52.51583, lon: 13.38694}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin"}
+  stood: {from: "1892-09-23", source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the hall; the front of today is of 1966. The English article opens the house on 24 September"}
+  construction:
+    - {from: "2023-08", source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin", note: "renewal and a new building beside it, for at least six years"}
+    - {from: "2005", until: "2006", source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the foyer rebuilt"}
+    - {from: "1965", until: "1966-12-04", source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the old front pulled down for a plain new one, and a house for the workshops and offices built"}
+    - {from: "195X", until: "195X", source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin", note: "altered and enlarged"}
+    - {until: "1947-12-23", source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin", note: "repaired and rebuilt for the time being after the bombs of March 1945"}
+    - {from: "1891", until: "1892-09-23", source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin"}
+  maker:
+    - {value: Ferdinand Fellner, role: architect, source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the theatre of 1892, with Hermann Helmer"}
+    - {value: Hermann Helmer, role: architect, source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the theatre of 1892, with Ferdinand Fellner"}
+    - {value: Theodor Friedl, role: artist, source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the pediment relief, which is lost"}
+    - {value: Eduard Veith, role: artist, source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the ceiling painting, destroyed in the war"}
+    - {value: Kunz Nierade, role: architect, source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the rebuilding of 1965 and 1966"}
+    - {value: Stephan Braunfels, role: architect, source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the foyer of 2006"}
+    - {value: kadawittfeldarchitektur, role: architect, source: "https://www.komische-oper-berlin.de/en/discover/renovation/", note: "the works now under way, whose drawing on the house's page bears the firm's name"}
+  use:
+    - {value: opera house, from: "1947-12-23", source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "the Komische Oper, founded by Walter Felsenstein; since 2023 it plays elsewhere"}
+    - {value: theatre, from: "1892-09-23", until: "1944", source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin", note: "Theater Unter den Linden until 1896, the Metropol-Theater for revues and operettas from 1898 to 1933, and a state operetta house from 1934"}
+  closure:
+    - {from: "2023-08", source: "https://www.komische-oper-berlin.de/en/plan/venues/", note: "for the renewal; the company plays at the Schillertheater, Bismarckstraße 110, and at other houses of the city"}
+    - {from: "1965", until: "1966-12-04", source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin", note: "for the rebuilding"}
+    - {from: "1944", until: "1947-12-23", source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin"}
+    - {from: "1933", until: "1934", source: "https://de.wikipedia.org/wiki/Komische_Oper_Berlin"}
+    - {from: "1896", until: "1898-09-03", source: "https://en.wikipedia.org/wiki/Komische_Oper_Berlin", note: "after the owner went bankrupt"}
+  access: {value: none, source: "https://www.komische-oper-berlin.de/en/plan/venues/", note: "shut for works; performances are at the Schillertheater. Read in December 2026"}
+  visible: something
+  address: "Behrenstraße 55-57, 10117 Berlin"
+  website: https://www.komische-oper-berlin.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Komische_Oper_Berlin
+  picture: "Komische Oper Berlin exterior 2007 005.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Komische_Oper_Berlin"
+  - "https://en.wikipedia.org/wiki/Komische_Oper_Berlin"
+  - "https://www.komische-oper-berlin.de/en/plan/venues/"
+  - "https://www.komische-oper-berlin.de/en/discover/renovation/"
+unmodelled:
+  - fact: "While its house on Behrenstraße is rebuilt, the Komische Oper plays at the Schillertheater in Charlottenburg and, for some shows, in a hangar of Tempelhof airport and at the Konzerthaus"
+    missing: "a venue an institution uses for a time while its own house is shut; the file is of the house, and use and closure say nothing of where the company went"
+  - fact: "The Komische Oper's house on Behrenstraße is a protected monument on Berlin's list, number 09065009"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Berlin's third opera, which sang every work in German until a few years ago, plays operettas and musicals beside
+  operas and has set the text in Turkish too. A visitor of December 2026 goes to the Schillertheater, not to the
+  address the guides print. Behind the plain front of 1966 the hall of 1892 is still there, with its stucco. An older
+  Komische Oper stood at Friedrichstraße 104 from 1904 to 1944; this one is not the same house, and names itself after
+  the French opéra comique.

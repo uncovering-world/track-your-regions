@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eisbein
+ids: {wikidata: Q15751203}
+statements:
+  name: Eisbein
+  alias: [pork knuckle, ham hock, Hachse, Haxe]
+  shape: none
+  placed_in:
+    - {value: Germany, source: "https://en.wikipedia.org/wiki/Eisbein", note: "cured and boiled in the north, where it bears this name; in the south it is roasted and called Haxe"}
+    - {value: Brazil > Santa Catarina, source: "https://en.wikipedia.org/wiki/Eisbein", note: "brought by German immigrants"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Eisbein
+  picture: "Eisbein-2.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eisbein"
+  - "https://de.wikipedia.org/wiki/Eisbein"
+  - "https://de.wikipedia.org/wiki/Berliner_Küche"
+unmodelled:
+  - fact: "Eisbein is a dish of all northern Germany, which Berlin serves with pease pudding"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+notes: |
+  The lower leg of a pig, cured and boiled long until the meat comes off the bone under a thick layer of fat. Berlin's way is with a purée of peas and sauerkraut.
+  Poland boils its golonka in the same manner; Austria's Stelze and Switzerland's Wädli are kin.

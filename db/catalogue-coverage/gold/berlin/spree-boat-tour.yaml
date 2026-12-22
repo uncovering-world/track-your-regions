@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spree-boat-tour
+statements:
+  name: Boat tour on the Spree
+  alias: [Spreefahrt, Spree boat tour, River cruise in Berlin]
+  shape: none
+  is_class: true
+  placed_in: {value: Germany > Berlin, source: "https://www.berlin.de/en/tourism/rivercruises-boattrips/"}
+  season_rule: {value: "The normal timetable from the end of March to the end of October; a few trips in winter", source: "https://www.berlin.de/en/tourism/rivercruises-boattrips/"}
+  access: {value: open, source: "https://www.berlin.de/en/tourism/rivercruises-boattrips/", note: "by ticket, in winter too. Read in December 2026"}
+  website: https://www.berlin.de/en/tourism/rivercruises-boattrips/
+  picture: "(20260607) Shipspotting and boatspotting Berlin Spree cruise ship boat tour trip 133513.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.berlin.de/en/tourism/rivercruises-boattrips/"
+  - "https://www.visitberlin.de/en/tickets-boat-tours-river-cruises-berlin"
+  - "https://www.visitberlin.de/en/tickets/1-hour-city-boat-tour-through-berlin"
+unmodelled:
+  - fact: "Several firms run boat tours on the Spree, from landing stages at Friedrichstraße, Jannowitzbrücke, Charlottenburg and Treptow among others"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Berlin from below its bridges: a tour of an hour goes past the Nikolai Quarter, Museum Island and the government quarter, and many have an audio guide. One of nearly four hours takes in the Landwehr Canal
+  too; others take the east, or go out from Treptow for the day.
+  All the tours through the inner city follow the same water; they differ in where they begin and how long they last. One of the boats, the Kaiser Friedrich, is called the oldest sightseeing boat of the city; it sails from March to October.

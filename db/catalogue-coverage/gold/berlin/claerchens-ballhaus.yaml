@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: claerchens-ballhaus
+ids: {wikidata: Q1103846}
+statements:
+  name: Clärchens Ballhaus
+  alias: [Bühlers Ballhaus]
+  shape: point
+  location: {lat: 52.5269, lon: 13.3967}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Clärchens_Ballhaus"}
+  stood: {from: "1895~", source: "https://de.wikipedia.org/wiki/Clärchens_Ballhaus"}
+  construction:
+    - {from: "2024", until: "2024-09", source: "https://de.wikipedia.org/wiki/Clärchens_Ballhaus", note: "renewed; the dance floor downstairs became a restaurant"}
+    - {from: "1895~", until: "1895~", source: "https://de.wikipedia.org/wiki/Clärchens_Ballhaus", note: "with two halls, the dance hall below and the mirror hall above"}
+  use: {value: ballroom and restaurant, from: "1913-09-13", source: "https://de.wikipedia.org/wiki/Clärchens_Ballhaus"}
+  closure:
+    - {from: "2024", until: "2024-09", source: "https://de.wikipedia.org/wiki/Clärchens_Ballhaus", note: "for the renewal"}
+    - {until: "2020-07", source: "https://de.wikipedia.org/wiki/Clärchens_Ballhaus", note: "after the sale of 2018; no page read says from when"}
+  season_rule: {value: "The restaurant daily from 17:00; dances and concerts by the programme", source: "https://claerchensball.haus/"}
+  access: {value: open, source: "https://claerchensball.haus/", note: "to eat, to dance and for the Sunday concerts. Read in December 2026"}
+  visible: something
+  address: "Auguststraße 24/25, 10117 Berlin"
+  website: https://claerchensball.haus/
+  wikipedia_url: https://de.wikipedia.org/wiki/Clärchens_Ballhaus
+  picture: "Außenansicht Clärchens Ballhaus.jpg"
+kinds:
+  live-music-venues: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Clärchens_Ballhaus"
+  - "https://claerchensball.haus/"
+  - "https://claerchensball.haus/story/"
+  - "https://claerchensball.haus/tanz/"
+unmodelled:
+  - fact: "Clärchens Ballhaus was the back house of Auguststraße 24/25; the front house was destroyed in the war and its ruin taken away in 1965, which left the garden on the street"
+    missing: "the loss or the moving of a part, and when: ruined and stood speak of the whole place"
+notes: |
+  One of the last ballrooms of about 1900 in a city that had some nine hundred, danced in through two wars and the whole of the GDR, when it stayed in private hands. Clara Bühler, Clärchen, ran it from her husband's death on.
+  Since September 2024 one eats where one used to dance, in the restaurant Luna D'Oro, and dances upstairs in the mirror hall: swing on Tuesdays, tango on Wednesdays. The garden in front is where the lost
+  front house stood.

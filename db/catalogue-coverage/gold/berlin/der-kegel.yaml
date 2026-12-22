@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: der-kegel
+statements:
+  name: Der Kegel
+  alias: [Kletterkegel]
+  shape: point
+  location: {value: {lat: 52.50721, lon: 13.4544}, source: "https://www.openstreetmap.org/way/317216617", note: "inside OpenStreetMap's outline; the tourist office's point lies some 200 m away"}
+  placed_in: Germany > Berlin
+  within: {value: raw-gelaende, source: "https://derkegel.de/"}
+  stood: true
+  use:
+    - {value: climbing tower and bouldering hall, source: "https://derkegel.de/infos/", note: "made over twenty years; the Berlin bouldering championship has been held in it since 2007"}
+    - {value: air-raid shelter, until: "", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain"}
+  season_rule: {value: "Daily 10:00-22:00, holidays too", source: "https://derkegel.de/infos/"}
+  access: {value: open, source: "https://derkegel.de/", note: "to climb, for a fee. Read in December 2026"}
+  visible: something
+  address: "Revaler Straße 99, 10245 Berlin"
+  website: https://derkegel.de/
+  picture: "Berlin, RAW, Kletterwand.jpg"
+  outline: {osm: way/317216617}
+sources:
+  - "https://derkegel.de/"
+  - "https://derkegel.de/infos/"
+  - "https://de.wikipedia.org/wiki/RAW-Friedrichshain"
+  - "https://www.visitberlin.de/en/der-kegel"
+  - "https://www.openstreetmap.org/way/317216617"
+unmodelled:
+  - fact: "Der Kegel is a climbing tower and bouldering hall that travellers go to"
+    missing: "a kind for a sports hall or a climbing wall: no kind of the list takes it"
+  - fact: "The tower of Der Kegel is an air-raid tower put up between the two world wars; no page read gives the year"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The tower of Der Kegel is a protected monument by itself"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A pointed concrete air-raid tower of the Winkel type on the RAW grounds, 18.7 m high, climbed today from the
+  outside, with bouldering halls grown round it: 550 square metres of wall, inside and out. No ropes are lent, so
+  bring your own; bouldering needs none. Those who reach the top write their name in a summit book. The tourist office
+  takes the tower for an old hopper; the article on the grounds tells what it was.
