@@ -8,7 +8,7 @@
     A period holds a start and an end, not bounds on them.
 - class: first-date
   definition: >-
-    When a subject that is no building began: a festival first held, a dish first recorded, a route first
+    When a subject that states no `stood` began: a festival first held, a dish first recorded, a route first
     laid out, a class of objects first seen in a place. A construction is a building's period.
 - class: uncertain
   definition: >-

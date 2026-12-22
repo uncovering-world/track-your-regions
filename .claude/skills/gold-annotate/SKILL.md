@@ -106,7 +106,7 @@ A city declares in `city.yaml` the fields it is annotated in (§ A city's declar
 
 - `npm run gold:check` passes.
 - Have every file re-read against its sources by a reader who did not write it: a helper, one or two blocks at a time, read-only, given the saved pages and the faults found so far. A sample is not enough: of the 28 files of Cusco's first sample 15 had a certain fault, and so had some 16 of the 58 outside it. The reader reports each fault with the page's words and the corrected value; you judge it and make the change. Each statement holds, each relation's source says what the file says, and each date is in the form § A statement gives. Look for each fault's pattern in the other files too.
-- List the hosts the files' `sources` name: each has its line in `docs/sources/site-access.md`, none of them refused, and each was read: a source with no saved page was not. Kyoto's temples carried their website as a source though no page of it was opened.
+- List the hosts the files' `sources` name: each has its line in `docs/sources/site-access.md`, none of them refused, and each was read: a source with no saved page was not. Compare each Wikipedia address with the title the saved article opens with: a redirect's name (Dolo (bière)) and the article it leads to (Bière de mil) are one page, and one source. Kyoto's temples carried their website as a source though no page of it was opened.
 - `npm run gold:gaps`: every class the city added has a definition that holds for its facts.
 
 ### 7. Look for gold errors through the comparison
