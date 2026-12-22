@@ -279,6 +279,15 @@ describe('compareCity', () => {
     expect(titus).not.toContain('rome/roman-forum');
   });
 
+  it('expects no place within a route that a place around it is a stop of', () => {
+    const inner = subject('berlin/a', { statements: { within: 'b' } });
+    const stop = subject('berlin/b', { statements: { part_of: [{ value: 'drive', role: 'member' }, { value: 'group', role: 'member' }] } });
+    const subjects = new Map([inner, stop, subject('berlin/drive', { statements: { shape: 'line', within: 'park' } }),
+      subject('berlin/group', { statements: { shape: 'none' } }), subject('berlin/park', { statements: {} })].map((held) => [held.key, held]));
+    expect(expectedWithin(inner, subjects)).toEqual(['berlin/b', 'berlin/group']);
+    expect(expectedWithin(stop, subjects)).toEqual([]);
+  });
+
   it('leaves a withdrawn whole out of what a place is expected within', () => {
     const inner = subject('berlin/a', { statements: { within: [{ value: 'b', withdrawn: true }, { value: 'c' }] } });
     const subjects = new Map([inner, subject('berlin/b', { statements: {} }), subject('berlin/c', { statements: {} })].map((held) => [held.key, held]));

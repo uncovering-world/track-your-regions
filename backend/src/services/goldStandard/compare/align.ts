@@ -93,10 +93,11 @@ export function goldPoint(subject: GoldSubject): Point | null {
   return null;
 }
 
-/** The gold subjects a subject is `part_of`, as keys, a withdrawn statement left out. */
-export function wholesOf(subject: GoldSubject): string[] {
+/** The gold subjects a subject is `part_of`, as keys, a withdrawn statement left out; one role's alone where it is given. */
+export function wholesOf(subject: GoldSubject, role?: string): string[] {
   return statementsOf((subject.data.statements as Record<string, unknown>).part_of)
-    .filter((statement) => !(statement as { withdrawn?: true }).withdrawn).map(statementValue).filter((value): value is string => typeof value === 'string')
+    .filter((statement) => !(statement as { withdrawn?: true }).withdrawn)
+    .filter((statement) => role === undefined || (statement as { role?: string } | null)?.role === role).map(statementValue).filter((value): value is string => typeof value === 'string')
     .map((reference) => (reference.includes('/') ? reference : `${subject.city}/${reference}`));
 }
 
