@@ -48,8 +48,9 @@ describe('the pairs a part statement proposes', () => {
     expect(sql).toContain(`AND NOT ${collapse(ownPartSql('a.id', 'w.id'))}`);
     // Two components of one site only, never two places below one whole (ADR-0263): a section may hold its site's components.
     expect(sql).toContain(`AND NOT ${collapse(componentsOfOneSiteSql('w.id', 'a.id'))}`);
+    // The walks are read once a pair, as arrays, never once for every two components of every site.
     expect(collapse(componentsOfOneSiteSql('w.id', 'a.id'))).toContain(
-      "comp_up.part_id IN (SELECT place_ancestors(ARRAY[(w.id)::int]))",
+      'comp_up.part_id = ANY (ARRAY[(w.id)::int] || ARRAY(SELECT place_ancestors(ARRAY[(w.id)::int])))',
     );
     expect(sql).toContain('(sep.original_id = a.id AND sep.separated_id = w.id)');
     expect(sql).toContain('(sep.original_id = w.id AND sep.separated_id = a.id)');
