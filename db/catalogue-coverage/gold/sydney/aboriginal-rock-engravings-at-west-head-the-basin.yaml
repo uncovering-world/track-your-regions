@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aboriginal-rock-engravings-at-west-head-the-basin
+statements:
+  name: Basin Aboriginal art site
+  shape: point
+  location: {value: {lat: -33.59255, lon: 151.28231}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/basin-aboriginal-art-site", note: "the point in the page's data, on The Basin track"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/basin-aboriginal-art-site", note: "on The Basin track"}
+  stood: true
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-basin-track-and-mackerel-track", note: "on foot by The Basin track, 6.4 km there and back from West Head Road, or up from the ferry at The Basin; the park's $12 a vehicle. Do not touch the engravings"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/basin-aboriginal-art-site
+  picture: "Man and woman sydney rock art.JPG"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/basin-aboriginal-art-site"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-basin-track-and-mackerel-track"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park"
+  - "https://en.wikipedia.org/wiki/Sydney_rock_engravings"
+notes: |
+  Outlines of animals and human figures cut into the sandstone beside The Basin track, faint, and best seen in the low
+  sun of early morning or late afternoon. The park makes this site known and leads visitors to it. The article on
+  Sydney's rock engravings says that they cannot be dated directly: their style is put at 3,000 to 4,000 BC, and those
+  with sailing ships are at most some 200 years old. No page read dates these. Most sites of the region are not made
+  public, to guard them, since they are sacred to Aboriginal people. Wikidata has no item for this one.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: clark-island
+ids: {wikidata: Q10454569}
+statements:
+  name: Clark Island
+  shape: area
+  location: {lat: -33.8628, lon: 151.241}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Clark_Island,_New_South_Wales"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/clark-island"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/clark-island", note: "sunrise to sunset; $7 a person to land, booked and paid beforehand; by water taxi, private boat or kayak, and boats may not stay at the wharf; 250 people at most (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/clark-island
+  wikipedia_url: "https://en.wikipedia.org/wiki/Clark_Island,_New_South_Wales"
+  picture: "Australia sydney clarke island.jpg"
+  outline: {osm: relation/18185997}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/clark-island"
+  - "https://en.wikipedia.org/wiki/Clark_Island,_New_South_Wales"
+  - "https://www.wikidata.org/wiki/Q10454569"
+notes: |
+  An island of 0.9 hectares off Darling Point, with picnic tables, paths through the bush and a wide view of the
+  harbour. Ralph Clark, a lieutenant of the First Fleet, grew vegetables on it, in 1789 by the park's page, and they
+  were stolen before they were ripe, as he wrote in February 1790. No ferry calls.

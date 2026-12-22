@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: echo-point
+ids: {wikidata: Q2470303}
+statements:
+  name: Echo Point
+  alias: [Echo Point lookout]
+  shape: point
+  location: {lat: -33.73271, lon: 150.31196}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: katoomba, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters", note: "the page has it in Katoomba; the article, about 2 km south of the town"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters", note: "the council that runs it announces closures on its own site; its visitor centre is open 9:00-16:00, not on Christmas Day (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters
+  wikipedia_url: "https://en.wikipedia.org/wiki/Echo_Point_(lookout)"
+  picture: "Echo Point (1).jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters"
+  - "https://en.wikipedia.org/wiki/Echo_Point_(lookout)"
+  - "https://www.wikidata.org/wiki/Q2470303"
+notes: |
+  The lookout over the Three Sisters, the Jamison Valley, the Ruined Castle and Mount Solitary, visited by an
+  estimated 1.5 to 2 million people a year. It is run by the Blue Mountains City Council and lies on the boundary of
+  the national park, just outside it, so the park is not stated as holding it. The Three Sisters walk, the Giant
+  Stairway and the Prince Henry Cliff walk start here.

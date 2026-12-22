@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dharawal-national-park
+ids: {wikidata: Q1207569}
+statements:
+  name: Dharawal National Park
+  shape: area
+  location: {value: {lat: -34.20333, lon: 150.86083}, source: "https://en.wikipedia.org/wiki/Dharawal_National_Park"}
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park", note: "the page has it in Sydney and surrounds and on the South Coast, the article in the Illawarra"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park", note: "always open; by road from Darkes Forest and from Wedderburn (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dharawal_National_Park"
+  picture: "Dharawal National Park.jpg"
+  outline: {osm: relation/6038683}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dharawal_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/visitor-info"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharawal-national-park/learn-more"
+  - "https://www.wikidata.org/wiki/Q1207569"
+unmodelled:
+  - fact: "Dharawal National Park was declared on 26 March 2012; its land was a water catchment from 1927 and a nature reserve and state recreation area from 1996"
+    missing: "the declaration of a national park and its year, with what the land was before"
+notes: |
+  A park of 6,508 hectares about 45 km south-west of Sydney, with waterfalls, rock pools, upland swamps and gorges;
+  Maddens Falls is a short walk from the eastern entry. It was closed as a water catchment for some seventy years and
+  so is little spoilt; koalas and platypuses live in it. Some 236 Aboriginal sites are known in it, with drawings,
+  paintings and stencils of the Dharawal among them.

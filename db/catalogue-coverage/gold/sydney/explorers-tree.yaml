@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: explorers-tree
+ids: {wikidata: Q17003994}
+statements:
+  name: Explorers Tree
+  shape: point
+  location: {lat: -33.7036, lon: 150.29077}
+  placed_in: Australia > New South Wales > Blue Mountains
+  ruined: {from: "195X", until: "2021-02-20", source: "https://en.wikipedia.org/wiki/Explorers_tree", note: "the tree died in the 1950s; a stump about 3 metres high, smeared with concrete, stayed under a roof and behind a fence"}
+  stood: {until: "2021-02-20", reason: removed, source: "https://en.wikipedia.org/wiki/Explorers_tree", note: "until Transport for NSW took the stump away; no page read says how old the tree was"}
+  access: {value: none, source: "https://en.wikipedia.org/wiki/Explorers_tree", note: "the remains are in store at Transport for NSW's precinct at Lawson"}
+  visible: nothing
+  wikipedia_url: "https://en.wikipedia.org/wiki/Explorers_tree"
+  picture: "Explorers Tree Katoomba.jpg"
+kinds:
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Explorers_tree"
+  - "https://www.wikidata.org/wiki/Q17003994"
+unmodelled:
+  - fact: "The Explorers Tree near Katoomba is held to be the one in which Blaxland, Lawson and Wentworth cut their initials in 1813, on the first crossing of the Blue Mountains by settlers; their journals do not name it, and it is first mentioned in 1867"
+    missing: "a claim about what happened at a place, held by some and doubted by others"
+notes: |
+  A Blue Mountains ash that stood on Explorers Hill, also called Pulpit Hill, beside the Great Western Highway about 2
+  km north-west of Katoomba. A traveller finds nothing there now. The stump was set on fire in 2005, a car hit its
+  base in 2012, and the council, which had a state grant of August 2018 to preserve what was left, held that the
+  platform might fall: the highway was closed and the stump taken away.

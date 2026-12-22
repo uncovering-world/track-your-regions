@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hawkesbury-river
+ids: {wikidata: Q1591703}
+statements:
+  name: Hawkesbury River
+  alias: [Hawkesbury-Nepean River, Dyarubbin, Deerubben, Deerubbun]
+  shape: line
+  length_km: {value: 120, source: "https://en.wikipedia.org/wiki/Hawkesbury_River", note: "from the meeting of the Nepean and the Grose to the sea"}
+  location: {lat: -33.5, lon: 151.16667}
+  placed_in:
+    - {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Hawkesbury_River", note: "north-west of the city, by Richmond and Windsor"}
+    - {value: Australia > New South Wales > Central Coast, source: "https://en.wikipedia.org/wiki/Hawkesbury_River", note: "from Wisemans Ferry to the sea it is the border between the two"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hawkesbury_River", note: "on boats and by road at Richmond, Windsor, Wisemans Ferry and Brooklyn; from Spencer down, few roads reach it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hawkesbury_River"
+  picture: "(1)Hawkesbury River from Marramarra NP-1.jpg"
+  line: {osm: relation/1542972}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hawkesbury_River"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/hawkesbury/destination-information/hawkesbury-river"
+  - "https://www.wikidata.org/wiki/Q1591703"
+notes: |
+  The river that bounds Sydney on the north-west and north, from the foot of the Blue Mountains to Broken Bay, tidal
+  as far as Windsor. The Darkinjung, Darug, Eora and Kuringgai lived along it. Governor Phillip named it in June 1789
+  after Charles Jenkinson, Baron Hawkesbury. The land along it was fought over with Aboriginal clans from the late
+  1780s to the late 1810s. A mail boat still serves the houses between Brooklyn and Spencer. In March 2021 it flooded.
+  Wikidata has two points, one at the mouth; the other, near the middle, is stated.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cabbage-tree-bay
+ids: {wikidata: Q21922551}
+statements:
+  name: Cabbage Tree Bay
+  shape: area
+  location: {value: {lat: -33.79995, lon: 151.2956}, source: "https://www.openstreetmap.org/relation/9465507", note: "inside OpenStreetMap's outline of the reserve; Wikidata's point lies 560 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: manly, source: "https://en.wikipedia.org/wiki/Cabbage_Tree_Bay_Aquatic_Reserve"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/cabbage-tree-bay", note: "from Shelly Beach at the end of the walkway or by the steps at the half-way beach; swimming, snorkelling and diving are allowed, fishing and taking anything are not"}
+  visible: something
+  website: https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/cabbage-tree-bay
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cabbage_Tree_Bay_Aquatic_Reserve"
+  picture: "Cabbage Tree Bay.jpg"
+  outline: {osm: relation/9465507}
+kinds:
+  natural-landmarks: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cabbage_Tree_Bay_Aquatic_Reserve"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/cabbage-tree-bay"
+  - "https://www.wikidata.org/wiki/Q21922551"
+  - "https://www.openstreetmap.org/relation/9465507"
+unmodelled:
+  - fact: "Cabbage Tree Bay was made an aquatic reserve on 31 March 2002, after its rocky shore had been an Intertidal Protected Area from 1993"
+    missing: "the declaration of a marine reserve and its year"
+notes: |
+  A clear bay between the south end of Manly Beach and Shelly Beach where nothing may be caught or taken, 17 hectares
+  by the article and about 20 by the tourist board. Over 160 kinds of fish have been seen, among them big blue
+  gropers, with cuttlefish, wobbegong sharks and a colony of hard coral that belongs in warmer seas. Fairy Bower Pool
+  and Shelly Beach on its shore have files of their own. The article is about the reserve, and its point is a
+  kilometre east of Wikidata's.

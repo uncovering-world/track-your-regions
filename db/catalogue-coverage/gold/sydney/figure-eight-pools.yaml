@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: figure-eight-pools
+ids: {wikidata: Q125499102}
+statements:
+  name: Figure Eight Pools
+  shape: point
+  location: {value: {lat: -34.19459, lon: 151.03849}, source: "https://www.openstreetmap.org/relation/15819042", note: "inside OpenStreetMap's outline of the pools; Wikidata's point lies 3 m outside it"}
+  placed_in: {value: Australia > New South Wales > Wollongong, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/figure-eight-pools", note: "just south of Burning Palms Beach"}
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/figure-eight-pools"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/figure-eight-pools", note: "only at low tide and in a calm sea: the park gives a forecast of the danger from waves, and waves injure people here again and again. On foot from the car park of Garawarra Farm, a steep walk of 6 km there and back that takes two hours each way; $12 a vehicle in the park (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/figure-eight-pools"
+  picture: "Figure Eight Pool.jpg"
+  outline: {osm: relation/15819042}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/figure-eight-pools"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park"
+  - "https://www.wikidata.org/wiki/Q125499102"
+  - "https://www.openstreetmap.org/relation/15819042"
+notes: |
+  Round pools in a flat shelf of rock at the foot of the cliffs, one of them shaped like the figure 8. Waves sweep the
+  shelf without warning and drag people over it. There is no lifeguard, no water and little telephone signal. Two
+  companies lead walks to it at low tide. It has no article.

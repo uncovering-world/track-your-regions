@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pittwater
+ids: {wikidata: Q1699839}
+statements:
+  name: Pittwater
+  alias: [Pitt Water]
+  shape: area
+  location: {lat: -33.61927, lon: 151.30644}
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Pittwater", note: "in the area of the Northern Beaches Council, and one of the waters between Sydney and the Central Coast"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/pittwater", note: "by ferry from Palm Beach and Church Point, by hired kayak or by seaplane from Rose Bay"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pittwater"
+  picture: "Aerial view of Sydney Northern Beaches.jpg"
+  outline: {osm: relation/1216240}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pittwater"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/pittwater"
+  - "https://www.wikidata.org/wiki/Q1699839"
+notes: |
+  A drowned valley of 18.4 square kilometres behind Palm Beach, about 40 km north of the city's centre, that opens
+  into Broken Bay between West Head and Barrenjoey Head. Its west shore is mostly Ku-ring-gai Chase National Park;
+  Scotland Island lies in it. The Garigal were its people. The crew of HMS Sirius surveyed it in 1788, and it was
+  named after William Pitt the Younger. A yacht race to Coffs Harbour starts from it in January. The article's point
+  is at its mouth.

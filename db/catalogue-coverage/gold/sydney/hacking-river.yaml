@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hacking-river
+ids: {wikidata: Q5637307}
+statements:
+  name: Hacking River
+  alias: [Deeban]
+  shape: line
+  length_km: {value: 26, source: "https://en.wikipedia.org/wiki/Hacking_River"}
+  location: {lat: -34.12553, lon: 151.03683}
+  placed_in:
+    - {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Hacking_River", note: "the lower course, in Sutherland Shire"}
+    - {value: Australia > New South Wales > Wollongong, source: "https://en.wikipedia.org/wiki/Hacking_River", note: "the upper course, below Kellys Falls"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hacking_River", note: "with canoes and kayaks above the weir at Audley, and by the tracks along it in Royal National Park"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hacking_River"
+  picture: "Hacking River near Lady Carrington Drive.jpg"
+  line: {osm: relation/4762171}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hacking_River"
+  - "https://en.wikipedia.org/wiki/Royal_National_Park"
+  - "https://www.wikidata.org/wiki/Q5637307"
+unmodelled:
+  - fact: "The causeway at Audley, a weir that parts the fresh water of the Hacking River from the salt, was built in 1899"
+    missing: "a work built on a river, which states no construction of its own"
+notes: |
+  The river of Royal National Park, from two waterfalls below the Illawarra escarpment north to Port Hacking, its
+  estuary. In dry times it is a row of pools. The Tharawal, or Dharawal, called it Deeban; the English name is that of
+  Henry Hacking, a seaman and pilot, who killed the Aboriginal leader Pemulwuy. An oil spill in the 1970s was followed
+  by the end of its platypuses, and some were set free in the park in May 2023. When it floods, the road over the weir
+  is cut. The article's point is at the mouth; Wikidata's, in the middle, is stated.

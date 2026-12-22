@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: west-head
+ids: {wikidata: Q21898882}
+statements:
+  name: West Head
+  shape: area
+  location: {lat: -33.58037, lon: 151.3035}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout", note: "by car through gates open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year; the park's $12 a vehicle (pages of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout
+  picture: "View from West Head Lookout.jpg"
+kinds:
+  viewpoints: {}
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ku-ring-gai-chase-national-park"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/west-head-army-track"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park"
+  - "https://en.wikipedia.org/wiki/Ku-ring-gai_Chase_National_Park"
+  - "https://www.wikidata.org/wiki/Q21898882"
+unmodelled:
+  - fact: "An army battery with two 4.7-inch guns and two searchlights was built below the West Head lookout in 1942 against an invasion, and a steep track with ladders leads down to what is left of it"
+    missing: "a fort built on a natural headland, which states no construction or use of its own"
+notes: |
+  The headland between Pittwater and Broken Bay, with a wide sandstone lookout to Barrenjoey, Lion Island and the
+  beaches of the Central Coast. The Garrigal lived here; smallpox killed nearly all of them within a year of the First
+  Fleet. The Red Hands Cave of West Head and the engravings of the Basin track have files of their own. It was held
+  privately until 1951, and a town of 2,500 houses planned on it in 1927 was never built. The English article 'West
+  Head' is of a cape in New Zealand.

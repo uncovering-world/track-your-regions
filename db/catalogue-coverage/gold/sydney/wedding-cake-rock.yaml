@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wedding-cake-rock
+ids: {wikidata: Q23073909}
+statements:
+  name: Wedding Cake Rock
+  alias: [White Rock]
+  shape: point
+  location: {lat: -34.10967, lon: 151.15242}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/wedding-cake-rock", note: "on the Coast Track, an hour's walk south of Bundeena"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/wedding-cake-rock", note: "seen from behind a fence; nobody may stand on the rock, which is unstable. On foot, an hour each way from Bundeena; the track is closed on days of a total fire ban; $12 a vehicle in the park (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/wedding-cake-rock"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wedding_Cake_Rock"
+  picture: "Wedding Cake Rock in Royal National Park.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/wedding-cake-rock"
+  - "https://en.wikipedia.org/wiki/Wedding_Cake_Rock"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park"
+  - "https://www.wikidata.org/wiki/Q23073909"
+unmodelled:
+  - fact: "The top of Wedding Cake Rock has been fenced off since May 2015, and a study that year found that it would fall into the sea within ten years; it still stands in December 2026"
+    missing: "the state of a rock that may be looked at and not stepped on, and since when"
+notes: |
+  A white block of sandstone with sharp edges at the brink of the cliff, 25 metres above the sea. Iron has been washed
+  out of the stone, which makes it white and soft. Pictures on social media brought crowds in early 2015, over 10,000
+  people a month where there had been 2,000. A man has fallen to his death here. Wedding Cake Island, off Coogee, is
+  another place.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grose-valley
+ids: {wikidata: Q386874}
+statements:
+  name: Grose Valley
+  alias: [Grose Gorge]
+  shape: area
+  location: {lat: -33.6, lon: 150.36}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://en.wikipedia.org/wiki/Grose_Valley", note: "most of it"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Grose_Valley", note: "on foot by the Horse Track, Perrys Lookdown, Pierces Pass, Lockleys Pylon and Victoria Falls, or seen from the lookouts near Blackheath; some tracks are closed"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grose_Valley"
+  picture: "Grose Valley, NSW, Australia - April 2013.jpg"
+  outline: {osm: relation/12107614}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grose_Valley"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://www.wikidata.org/wiki/Q386874"
+unmodelled:
+  - fact: "The Grose Valley was reserved from sale in 1875 as 'a national spectacle', and part of it is now a declared wilderness area"
+    missing: "a state's reservation of a valley and its wilderness declaration, and their years"
+  - fact: "The two tracks from Govetts Leap into the Grose Valley, the descent and the Rodriguez Pass, are closed since 2020, as they were from October 2003 to December 2007"
+    missing: "the closing of some ways into a valley while others are open"
+notes: |
+  The gorge of the Grose River below Blackheath and Mount Victoria, officially the Grose Gorge, with sandstone cliffs
+  commonly over 200 metres high and up to 510 metres at Banks Wall. It is named after Francis Grose. Charles Darwin
+  saw it in 1836. On its floor grows the Blue Gum Forest, which bushwalkers saved in 1931 and 1932 from a farmer who
+  meant to clear it, by paying him 130 pounds to give up his lease, one of Australia's first battles to save a forest.
+  Fires burnt the valley in 1982, 2006 and 2020.

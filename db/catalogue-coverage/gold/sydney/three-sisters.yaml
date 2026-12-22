@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: three-sisters
+ids: {wikidata: Q2007217}
+statements:
+  name: Three Sisters
+  shape: point
+  location: {lat: -33.73556, lon: 150.31444}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk", note: "in the Katoomba area of the park"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk", note: "seen from Echo Point and from the lookouts of an easy path of 800 metres there and back; the bridge to the first of the three is closed"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk
+  wikipedia_url: "https://en.wikipedia.org/wiki/Three_Sisters_(Australia)"
+  picture: "Blue Mountains National Park (AU), Three Sisters -- 2019 -- 1983.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/three-sisters-walk"
+  - "https://en.wikipedia.org/wiki/Three_Sisters_(Australia)"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://www.wikidata.org/wiki/Q2007217"
+unmodelled:
+  - fact: "The Three Sisters were declared an Aboriginal Place of New South Wales in January 2014"
+    missing: "a state's declaration of a place of Aboriginal significance and its date"
+  - fact: "The Honeymoon Bridge, from the Giant Stairway to the first of the Three Sisters, is closed for good for the risk of a rockfall, by the park's alert of 28 October 2026"
+    missing: "the closing of the bridge onto a rock that is itself in full view"
+notes: |
+  Three sandstone peaks at the edge of the Jamison Valley, beside Katoomba: Meehni (922 m), Wimlah (918 m) and
+  Gunnedoo (906 m). The country is that of the Gundungurra and Darug people, by the park's page. The story most often
+  told, of three sisters turned to stone by an elder, is traced by the article to a schoolgirl of sixteen, Patricia
+  Stone; the Gundungurra have another one. On their age the pages disagree: the article has the cliffs wear away since
+  around 200 million years ago, the park's page speaks of thousands of years. The article counts more than 600,000
+  visitors a year.

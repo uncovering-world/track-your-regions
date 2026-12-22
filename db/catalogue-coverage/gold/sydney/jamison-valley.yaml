@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jamison-valley
+ids: {wikidata: Q1681439}
+statements:
+  name: Jamison Valley
+  shape: area
+  location: {lat: -33.75824, lon: 150.33388}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts", note: "the park closes and opens the valley's tracks; no page read says whether all of the valley is in it"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts", note: "on foot, or seen from the lookouts of Katoomba, Leura and Wentworth Falls; some of its tracks are closed"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jamison_Valley"
+  picture: "Blue Mountains National Park (AU), Jamison Valley -- 2019 -- 1900.jpg"
+  outline: {osm: relation/12107413}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://en.wikipedia.org/wiki/Jamison_Valley"
+  - "https://www.wikidata.org/wiki/Q1681439"
+unmodelled:
+  - fact: "Tracks of the Jamison Valley are closed for the risk of landslides and rockfalls, the National Pass west of Wentworth Falls and the Wentworth Pass among them, by the park's alert of 20 October 2026"
+    missing: "the closing of some tracks of a valley while others are open"
+  - fact: "Coal was mined in the Jamison Valley from about 1872 by John Britty North, whose railway up the cliff is now the Katoomba Scenic Railway"
+    missing: "a former industry in a natural place, which states no use of its own"
+notes: |
+  The valley below the cliffs of Katoomba, Leura and Wentworth Falls, about 4 km from north to south and 10 km from
+  west to east by the article, and 400 m deep, under eucalypt forest. The Three Sisters stand on its northern edge and
+  Mount Solitary closes it on the south. The Gundungurra are its people. Governor Lachlan Macquarie named it after Sir
+  John Jamison, who came to the mountains with him in 1815. Charles Darwin walked to its edge in 1836. Farther south,
+  3 km around Lake Burragorang are closed to guard Sydney's water.

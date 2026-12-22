@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wentworth-falls
+ids: {wikidata: Q3538030}
+statements:
+  name: Wentworth Falls
+  shape: point
+  location: {value: {lat: -33.72806, lon: 150.37417}, source: "https://en.wikipedia.org/wiki/Wentworth_Falls_(waterfall)", note: "Wikidata's point is about 100 metres to the north"}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://en.wikipedia.org/wiki/Wentworth_Falls_(waterfall)"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wentworth-falls-track", note: "from the picnic area by a track of 1.4 km there and back, with about 200 steps down to Fletchers lookout and more to the top of the falls (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wentworth-falls-track
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wentworth_Falls_(waterfall)"
+  picture: "Upper Wentworth Falls 3, NSW, Australia - Nov 2008.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wentworth_Falls_(waterfall)"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wentworth-falls-track"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/wentworth-falls/attractions/wentworth-falls"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+  - "https://www.wikidata.org/wiki/Q3538030"
+unmodelled:
+  - fact: "Below Wentworth Falls the Wentworth Pass and the Slack Stairs are closed, and so is the National Pass west of the middle crossing of the falls after a major landslide, by the park's alert of 20 October 2026"
+    missing: "the closing of the tracks below a waterfall while its top and its lookouts are open"
+notes: |
+  A waterfall in three tiers on Jamison Creek, where it drops into the Jamison Valley. The pages give its height as
+  187 metres (the article), 297 metres (visitnsw.com) and 100 metres (the park's page, of the plunge seen from
+  Fletchers lookout). It is named after William Charles Wentworth, one of the party that crossed the Blue Mountains in
+  1813, as is the town near it, which is another place. Grooves where stone tools were ground are cut in a rocky knoll
+  near the falls.

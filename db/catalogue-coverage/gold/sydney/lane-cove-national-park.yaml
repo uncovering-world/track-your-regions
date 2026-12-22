@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lane-cove-national-park
+ids: {wikidata: Q835267}
+statements:
+  name: Lane Cove National Park
+  alias: [Lane Cove River Park, "Lane Cove Regional Park"]
+  shape: area
+  location: {lat: -33.7836, lon: 151.139}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park", note: "9:00-19:00 in summer time and to 18:00 in the rest of the year; $8 a vehicle a day; on foot from North Ryde station (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lane_Cove_National_Park"
+  picture: "Lane Cove River.jpg"
+  outline: {osm: relation/2962929}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park"
+  - "https://en.wikipedia.org/wiki/Lane_Cove_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park/visitor-info"
+  - "https://www.wikidata.org/wiki/Q835267"
+unmodelled:
+  - fact: "Lane Cove National Park was established in 1938 by the infobox of its article; it was a park of a trust, then a regional park of the state from 1982, and has had its name since 1992"
+    missing: "the declaration of a park and its year, with what it was called before"
+notes: |
+  A strip of bush of 670 hectares along the Lane Cove River in the middle of Sydney's northern suburbs, seldom more
+  than a kilometre wide, about 10 km from the city's centre. A weir of the 1930s near Fullers Bridge made a still
+  stretch of water where boats are hired. The Great North Walk to Newcastle passes through it. Friends of the park
+  have looked after the bush since the fires of 1994. It has a campground.

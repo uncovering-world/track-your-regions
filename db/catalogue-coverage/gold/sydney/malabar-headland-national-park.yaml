@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: malabar-headland-national-park
+ids: {wikidata: Q21971995}
+statements:
+  name: Malabar Headland National Park
+  shape: area
+  location: {value: {lat: -33.96283, lon: 151.26248}, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/malabar-headland-national-park", note: "Wikidata's point is over a kilometre north-west"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/malabar-headland-national-park", note: "free on foot; the western part every day, the eastern one shut every Saturday, every first and third Sunday of the month and often on weekdays, when the rifle range beside it is in use (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/malabar-headland-national-park"
+  picture: "Cliff Folk at Malabar Headland National Park.jpg"
+  outline: {osm: relation/6034125}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/malabar-headland-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/malabar-headland-national-park/visitor-info"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/malabar-headland-national-park/learn-more"
+  - "https://www.wikidata.org/wiki/Q21971995"
+unmodelled:
+  - fact: "Malabar Headland became a national park, in 2012 by Wikidata"
+    missing: "the declaration of a national park and its year"
+  - fact: "The eastern part of Malabar Headland National Park is closed whenever the ANZAC Rifle Range beside it is in use, and the western part stays open"
+    missing: "a part of a park that is shut on some days while the rest is open"
+notes: |
+  A headland of cliffs, heath and old dunes between Maroubra Beach and Malabar, with views to Bondi and La Perouse.
+  The Western Escarpment track is in the west and the track to Boora Point in the east. It is Bidjigal and Gadigal
+  land and was a bora ground, a place of ceremony. One of the last stretches of the banksia scrub of Sydney's east
+  grows here. There are no railings and no toilets. No page of the park service that was read gives the year in which
+  it became a park; Wikidata has 2012. It has no article.

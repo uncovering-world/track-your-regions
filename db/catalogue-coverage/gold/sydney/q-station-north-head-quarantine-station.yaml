@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: q-station-north-head-quarantine-station
+ids: {wikidata: Q2122289}
+statements:
+  name: Q Station
+  alias: [North Head Quarantine Station, Quarantine Station, North Head Quarantine Station & Reserve]
+  shape: area
+  location: {lat: -33.8148, lon: 151.288}
+  address: "1 North Head Scenic Drive, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: north-head, source: "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/accommodation/q-station", note: "since 1984"}
+  construction:
+    - {from: "1901~", until: "", source: "https://en.wikipedia.org/wiki/Sydney_Heads", note: "a building programme of the Commonwealth, soon after Federation"}
+    - {from: "1882", until: "", source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "a better hospital, a cleansing plant at the wharf, a reservoir and new lodgings, after the smallpox of 1881 and 1882"}
+    - {from: "1873", until: "", source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "the first-class buildings in the Healthy Ground"}
+    - {from: "1853", until: "", source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "a barracks for single women and two buildings for sixty people each, after the Beejapore"}
+    - {from: "1837", until: "", source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "the first lasting lodgings and stores"}
+  maker:
+    - {value: Colonial Architect of New South Wales, role: architect, source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "the office, up to 1908"}
+    - {value: Commonwealth Department of Works and Railways, role: architect, source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "among its men George Oakeshore of the Sydney office, as the article spells him"}
+  use:
+    - {value: "hotel, conference centre and restaurants", from: "2006", source: "https://qstation.com.au/about-us/", note: "under a lease signed in 2006, which passed to another company in 2022; with a museum, history tours and tours after dark"}
+    - {value: "conference centre and guided tours of the parks service", from: "1984", until: "2006", source: "https://qstation.com.au/about-us/", note: "many of the buildings fell into disrepair in these years"}
+    - {value: "shelter for evacuees and refugees", from: "1974", until: "1976", source: "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales", note: "people of Darwin after Cyclone Tracy in 1974, and Vietnamese refugees in 1975; the article Sydney Heads has the people of Darwin here in 1975 and 1976"}
+    - {value: quarantine station, from: "1832-08-14", until: "1984-02-29", source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "the station's own page has it closed on 16 March 1984; ships had been held at Spring Cove since 1828"}
+  stood: {from: "1837", source: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station", note: "the first lasting buildings; the sick were kept on their ships before"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/accommodation/q-station", note: "every day, to anyone and not only the hotel's guests: the cafe, the restaurants, the museum in the visitor centre from 10:00 to 16:00 and, from sunrise to sunset, the beach; no cars inside, a free shuttle runs instead (pages of 2026)"}
+  visible: something
+  website: https://qstation.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station"
+  picture: "Q Station+whales cropped.jpg"
+  outline: {osm: relation/2070299}
+kinds:
+  historical-sites: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/accommodation/q-station"
+  - "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station"
+  - "https://qstation.com.au/about-us/"
+  - "https://en.wikipedia.org/wiki/North_Head,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Sydney_Heads"
+  - "https://qstation.com.au/"
+  - "https://qstation.com.au/faqs/"
+  - "https://www.wikidata.org/wiki/Q2122289"
+unmodelled:
+  - fact: "The North Head Quarantine Station was put on the New South Wales State Heritage Register on 2 April 1999 and, with the whole of the 277 hectares at North Head, on the Australian National Heritage List on 12 May 2006"
+    missing: "a state's and a nation's own listing of a quarantine station and their years"
+  - fact: "Ships were held in quarantine at Spring Cove from August 1828, when the Bussorah Merchant came with smallpox, and North Head was set aside for it by the act of 1832"
+    missing: "the start of a place's use before anything was built"
+  - fact: "The Quarantine Wharf of Q Station is closed for repairs (December 2026)"
+    missing: "the closing of the wharf of a place that is open"
+notes: |
+  The station where ships' passengers and crews with a catching disease were kept until it was safe to let them into
+  Sydney: at least 580 vessels and more than 13,000 people between 1828 and 1984, of whom an estimated 572 died and
+  were buried here. They cut more than 1,600 inscriptions into the sandstone, in English and other European, Asian and
+  Arabic languages. Classes and races were kept apart, and the buildings still show it. The Commonwealth ran it from
+  1909. A building was later used to detain people held to be illegal immigrants. The Third Quarantine Cemetery and
+  Quarantine Beach have files of their own. The hotel's rooms are the old lodgings, still sorted into first, second
+  and third class.

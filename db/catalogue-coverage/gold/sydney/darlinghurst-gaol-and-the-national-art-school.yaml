@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: darlinghurst-gaol-and-the-national-art-school
+ids: {wikidata: [Q5223948, Q6970484]}
+statements:
+  name: Darlinghurst Gaol
+  alias: [National Art School, NAS, East Sydney Technical College]
+  shape: area
+  location: {lat: -33.87972, lon: 151.21861}
+  address: "156 Forbes Street, Darlinghurst NSW"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darlinghurst, source: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol"}
+  construction:
+    - {from: "1836", until: "1885", source: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol", note: "the cell blocks, the chapel and the rest; some of the blocks were ready in 1840"}
+    - {from: "1822", until: "1824", source: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol", note: "the wall, by convicts; Francis Greenway had pegged it out in 1821"}
+  maker:
+    - {value: Mortimer Lewis, role: architect, source: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol", note: "Colonial Architect"}
+    - {value: George Barney, role: designer, source: "https://nas.edu.au/about/history", note: "engineer; the plan with the cell blocks round a centre, with Lewis"}
+  use:
+    - {value: art school, from: "1922", source: "https://en.wikipedia.org/wiki/National_Art_School", note: "in East Sydney Technical College until it became independent in 1996; its gallery is in a former cell block"}
+    - {value: technical college, from: "1921", until: "", source: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol", note: "East Sydney Technical College"}
+    - {value: military detention barracks, from: "1914~", until: "1921", source: "https://nas.edu.au/about/history", note: "during the First World War, until the army left"}
+    - {value: prison, from: "1841-06-07", until: "1914", source: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol"}
+  stood: {from: "1824", source: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol", note: "the wall; it stood empty for twelve years"}
+  access: {value: open, source: "https://nas.edu.au/visit", note: "the campus and, during exhibitions, the gallery; tours of the gaol are not given at present. The campus is shut from the evening of 24 December 2026 to 4 January 2027 and the gallery until 5 February 2027 (pages of 2026)"}
+  visible: something
+  website: https://nas.edu.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Darlinghurst_Gaol"
+  picture: "(1) National Art School gates.JPG"
+  outline: {osm: way/409624885}
+kinds:
+  historical-sites: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Darlinghurst_Gaol"
+  - "https://nas.edu.au/about/history"
+  - "https://en.wikipedia.org/wiki/National_Art_School"
+  - "https://nas.edu.au/visit"
+  - "https://nas.edu.au/"
+  - "https://nas.edu.au/visit/gallery"
+  - "https://www.wikidata.org/wiki/Q5223948"
+  - "https://www.wikidata.org/wiki/Q6970484"
+unmodelled:
+  - fact: "The former Darlinghurst Gaol was put on the New South Wales State Heritage Register in 2021 and was listed by the National Trust in 1976"
+    missing: "a state's listing of a gaol and its year"
+  - fact: "The National Art School counts its beginning from the art classes of the Sydney Mechanics' School of Arts in Pitt Street in 1843, and has been in the Darlinghurst Gaol since 1922"
+    missing: "a school's founding before it came to the building"
+notes: |
+  A prison of sandstone with a round chapel in the middle and six cell blocks round it, behind a wall whose blocks
+  still show the convicts' marks. Seventy-six people were hanged here, among them the bushranger known as Captain
+  Moonlite in 1880 and Louisa Collins in 1889, the last woman hanged in New South Wales; at least four of the executed
+  were Aboriginal men. Henry Lawson, who did time here, called it Starvinghurst. Painters and sculptors have been
+  taught in the cells for over a century. The women's wing became the Cell Block Theatre.

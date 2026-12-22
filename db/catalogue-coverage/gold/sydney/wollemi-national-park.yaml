@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wollemi-national-park
+ids: {wikidata: Q1811861}
+statements:
+  name: Wollemi National Park
+  shape: area
+  location: {value: {lat: -32.87389, lon: 150.49222}, source: "https://en.wikipedia.org/wiki/Wollemi_National_Park", note: "Wikidata's point is about 20 km to the south-west"}
+  placed_in:
+    - {value: Australia > New South Wales > Central West, source: "https://en.wikipedia.org/wiki/Wollemi_National_Park"}
+    - {value: Australia > New South Wales > Hunter, source: "https://en.wikipedia.org/wiki/Wollemi_National_Park"}
+  part_of: {value: greater-blue-mountains-area, role: component, source: "https://en.wikipedia.org/wiki/Wollemi_National_Park", note: "one of its eight protected areas, since 2000"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park", note: "from Windsor and the Colo, from Lithgow and Newnes, and from Rylstone; the page names no entry fee (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wollemi_National_Park"
+  picture: "Colo river valley.jpg"
+  outline: {osm: relation/5901253}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wollemi_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park/visitor-info"
+  - "https://www.wikidata.org/wiki/Q1811861"
+unmodelled:
+  - fact: "Wollemi National Park was established in December 1979, and 361,113 hectares of it are the Wollemi Wilderness"
+    missing: "the gazettal of a national park and of the wilderness in it, and their dates"
+notes: |
+  501,703 hectares of sandstone gorges and canyons north of the Blue Mountains, about 130 km north-west of Sydney and
+  beyond a usual day trip, with the largest declared wilderness of the state. The Wollemi pine, known until then only
+  as a fossil, was found alive in one of its canyons in 1994; where the trees grow is kept secret, and so is Eagle's
+  Reach, a cave with paintings up to 4,000 years old. The country is that of the Wiradjuri, Darkinjung, Dharug,
+  Wonnarua and Yuin, by the article. Visitors go to the Glow Worm Tunnel, the ruins of the oil shale works at Newnes,
+  the Colo River and Ganguddy, also called Dunns Swamp.

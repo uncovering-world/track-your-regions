@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: broken-bay
+ids: {wikidata: Q925649}
+statements:
+  name: Broken Bay
+  shape: area
+  location: {value: {lat: -33.56861, lon: 151.31667}, source: "https://en.wikipedia.org/wiki/Broken_Bay", note: "Wikidata's point is about 3 km to the north-east"}
+  placed_in:
+    - {value: Australia > New South Wales > Central Coast, source: "https://en.wikipedia.org/wiki/Broken_Bay"}
+    - {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Broken_Bay", note: "it separates Greater Sydney from the Central Coast; its south head, Barrenjoey, is Sydney's"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hawkesbury_River", note: "by the ferry from Palm Beach to Ettalong and Wagstaffe, or seen from West Head and Barrenjoey"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Broken_Bay"
+  picture: "Broken Bay August 2020.jpg"
+  outline: {osm: relation/1256210}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Broken_Bay"
+  - "https://en.wikipedia.org/wiki/Hawkesbury_River"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/west-head-lookout"
+  - "https://www.wikidata.org/wiki/Q925649"
+unmodelled:
+  - fact: "James Cook named a Broken Bay on 7 May 1770, but Matthew Flinders and later writers hold that he meant the shore near Narrabeen Lagoon and not the Broken Bay of today"
+    missing: "a naming held by some and doubted by others"
+notes: |
+  The bay where the Hawkesbury River, Pittwater and Brisbane Water meet the Tasman Sea, about 50 km north of Sydney,
+  between Box Head and Barrenjoey Head: 17.1 square kilometres. Lion Island, a nature reserve with a colony of
+  penguins, stands in its entrance. Governor Arthur Phillip went into it by longboat on 2 March 1788.

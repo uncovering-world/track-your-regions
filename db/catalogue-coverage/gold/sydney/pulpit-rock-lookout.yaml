@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pulpit-rock-lookout
+statements:
+  name: Pulpit Rock lookout
+  alias: [Pulpit Rock]
+  shape: point
+  location: {value: {lat: -33.62122, lon: 150.32810}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pulpit-rock-lookout", note: "the point in the page's data"}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pulpit-rock-lookout", note: "in the Blackheath area of the park"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pulpit-rock-lookout", note: "by the unsealed Hat Hill Road, or on foot from Govetts Leap, 7 km there and back; steep, narrow stairs. The Blackheath area is always open, but may close in bad weather or fire danger (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pulpit-rock-lookout
+  picture: "31. Pulpit Rock and the Grose Valley.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pulpit-rock-lookout"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pulpit-walking-track"
+notes: |
+  A lookout on several levels on a blade of rock that stands away from the cliff, high over the Grose Valley near
+  Blackheath, with a view of almost all the horizon, to Mount Banks and Govetts Leap. The picture is taken from
+  Govetts Leap and shows the rock itself. Wikidata has no item for it.

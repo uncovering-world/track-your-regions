@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: georges-river
+ids: {wikidata: Q603258}
+statements:
+  name: Georges River
+  alias: [Tucoerah River, Toggerai, Tuggerah]
+  shape: line
+  length_km: {value: 96, source: "https://en.wikipedia.org/wiki/Georges_River"}
+  location: {lat: -33.964, lon: 150.981}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Georges_River", note: "from the bridges and the councils' reserves along it; people swim, fish and water-ski in it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Georges_River"
+  picture: "PortHacking-Sydney-Ria.jpg"
+  line: {osm: relation/2139761}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Georges_River"
+  - "https://www.wikidata.org/wiki/Q603258"
+unmodelled:
+  - fact: "A weir was built across the Georges River at Liverpool in 1836 by David Lennox with convicts, and the tide still stops there"
+    missing: "a work built on a river, which states no construction of its own"
+notes: |
+  The river of Sydney's south-west and south: from swamps east of Appin north through sandstone gorges past
+  Campbelltown to Liverpool, then east, ever wider, between bush ridges and houses to Botany Bay. The Cabrogal of the
+  Dharug lived along it. Arthur Phillip named it after King George III; his men rowed up it on 20 January 1788, and
+  George Bass and Matthew Flinders explored it in 1795. Oysters were farmed in it from about 1870 to 2023. Mandaeans
+  of Sydney are baptised in it. The picture's file is named after Port Hacking, and its description says that it is
+  this river.

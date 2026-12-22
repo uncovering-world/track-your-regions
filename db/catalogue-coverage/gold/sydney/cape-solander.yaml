@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cape-solander
+ids: {wikidata: [Q21902991, Q99220011]}
+statements:
+  name: Cape Solander
+  shape: point
+  location: {lat: -34.01639, lon: 151.23167}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: kamay-botany-bay-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/cape-solander", note: "in the Kurnell area"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/cape-solander", note: "gates open 7:00-19:30 all year; $8 a vehicle a day in the Kurnell area; the cliffs have no fence (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/cape-solander"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cape_Solander"
+  picture: "Cape Solander Cliff Face.jpg"
+kinds:
+  viewpoints: {}
+  natural-landmarks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/cape-solander"
+  - "https://en.wikipedia.org/wiki/Cape_Solander"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kurnell-area"
+  - "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
+  - "https://www.wikidata.org/wiki/Q21902991"
+  - "https://www.wikidata.org/wiki/Q99220011"
+unmodelled:
+  - fact: "The state built a platform for watching whales at the car park of Cape Solander for 2.5 million dollars"
+    missing: "a platform on a natural headland, which states no construction of its own"
+notes: |
+  A cape of pale sandstone cliffs at the southern lip of Botany Bay, one of the best places near Sydney to watch
+  whales: humpbacks pass in June and July on their way north, some within 200 metres. It is Gweagal and Goorawal land,
+  and is named after Daniel Solander, the botanist on Cook's ship. A man fell to his death here in 2018, and two women
+  were swept off the rocks in June 2024. The walk to Cape Baily starts here. No page read gives the year of the
+  platform.

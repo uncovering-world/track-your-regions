@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cockatoo-island
+ids: {wikidata: Q1105244, whc: "1306-010"}
+statements:
+  name: Cockatoo Island
+  alias: [Wareamah, Wa-rea-mah, Biloela]
+  shape: area
+  location: {lat: -33.8475, lon: 151.1725}
+  placed_in: Australia > New South Wales > Sydney
+  part_of: {value: australian-convict-sites, role: component, source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "component 1306-010, since 2010"}
+  within: {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "where the Parramatta and Lane Cove rivers meet; not in the national park"}
+  construction:
+    - {from: "1914", until: "", source: "https://www.cockatooisland.gov.au/en/learn/island-history/", note: "houses for the dockyard's staff, now let to guests"}
+    - {from: "1882", until: "1890", source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "Sutherland Dock, under the supervision of the engineer Louis Samuel; changed in 1913 and 1927"}
+    - {from: "1847", until: "1857", source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "Fitzroy Dock, dug by convicts; made longer from 1870 to 1880"}
+    - {from: "1839", until: "", source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "the convicts' barracks and the grain silos cut into the rock"}
+  maker:
+    - {value: Gother Kerr Mann, role: designer, source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "Fitzroy Dock"}
+  use:
+    - {value: "public island with a campground, tours and events", from: "2007-04", source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "the campground since 2008; the Sydney Harbour Federation Trust has had it since 2001"}
+    - {value: "schools: an industrial school for girls, a reformatory and training ships for boys moored beside it", from: "1871", until: "1911", source: "https://www.cockatooisland.gov.au/en/learn/island-history/", note: "the article has the prison turned into the school in 1869"}
+    - {value: shipyard and dockyard, from: "1857", until: "1991", source: "https://en.wikipedia.org/wiki/Cockatoo_Island", note: "of the Royal Australian Navy from 1913, leased to a company from 1933; the island's page has it up to 1992 in one line and closed in 1991 in another"}
+    - {value: convict prison, from: "1839", until: "1869", source: "https://en.wikipedia.org/wiki/Cockatoo_Island"}
+  stood: {from: "1839", source: "https://en.wikipedia.org/wiki/Cockatoo_Island"}
+  access: {value: open, source: "https://www.cockatooisland.gov.au/en/visit-us/faqs/", note: "free, every day from the first ferry to the last, by the F3 and F8 lines, water taxi, private boat or kayak; on 31 December 2026 only for those who sleep there, and the visitor centre is shut on 25 and 26 December and 1 January (pages of 2026)"}
+  visible: something
+  website: "https://www.cockatooisland.gov.au/en/visit-us/plan-your-trip/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cockatoo_Island"
+  picture: "CockatooIslandPanorama.jpg"
+  outline: {osm: relation/18185998}
+kinds:
+  historical-sites: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cockatoo_Island"
+  - "https://www.cockatooisland.gov.au/en/learn/island-history/"
+  - "https://www.cockatooisland.gov.au/en/visit-us/faqs/"
+  - "https://en.wikipedia.org/wiki/Australian_Convict_Sites"
+  - "https://www.cockatooisland.gov.au/en/visit-us/plan-your-trip/"
+  - "https://www.cockatooisland.gov.au/en/learn/island-history/first-nations/"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/sydney-harbour/attractions/cockatoo-island"
+  - "https://www.wikidata.org/wiki/Q1105244"
+unmodelled:
+  - fact: "Cockatoo Island is on the Australian National Heritage List, and its docks, prison buildings and silos are on the Commonwealth Heritage List"
+    missing: "a nation's own listings, besides the World Heritage one"
+  - fact: "On Cockatoo Island the south end of the Dog-Leg Tunnel, the ground beside it and a stretch of Bolt Wharf are shut for repairs (December 2026)"
+    missing: "the state of a part of an island that is shut while the rest is open"
+notes: |
+  The largest island of the harbour, 12.9 hectares made into 17.9: a prison for convicts who had offended again, then
+  for over a century a shipyard. Walls and barracks of the prison, two dry docks, workshops, tunnels and cranes are
+  left; many buildings were pulled down after 1991. The name Wareamah joins the lands of the Wallumedegal, Wangal,
+  Cammeraygal and Gadigal. The island was called Biloela from 1871 to 1913, to be rid of the convict past. The
+  bushranger known as Captain Thunderbolt escaped from it in 1863. An Aboriginal tent embassy was set up on it in
+  November 2000. It has been an exhibition ground of the Biennale of Sydney since 2008.

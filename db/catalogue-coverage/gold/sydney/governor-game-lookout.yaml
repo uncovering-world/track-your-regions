@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: governor-game-lookout
+statements:
+  name: Governor Game Lookout
+  shape: point
+  location: {value: {lat: -34.17111, lon: 151.05318}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/governor-game-lookout"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/governor-game-lookout"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/governor-game-lookout", note: "by car; the park is open 7:00-20:30, $12 a vehicle (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/governor-game-lookout"
+  picture: "Governor Game Lookout (24618000283).jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/governor-game-lookout"
+notes: |
+  A stop on the drive through Royal National Park, on heath above Garie Beach, with a view along the coast. Whales
+  pass in season, and gymea lilies and boronia flower round it in spring. It has no article and no Wikidata item.

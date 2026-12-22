@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mrs-macquarie-s-chair
+ids: {wikidata: Q14934922}
+statements:
+  name: Mrs Macquarie's Chair
+  alias: [Lady Macquarie's Chair]
+  shape: point
+  location: {lat: -33.85947, lon: 151.2222}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-domain, source: "https://en.wikipedia.org/wiki/Mrs_Macquarie's_Chair", note: "on Mrs Macquarie's Point"}
+  construction: {from: "1810", until: "1810", source: "https://en.wikipedia.org/wiki/Mrs_Macquarie's_Chair", note: "cut by hand into the sandstone by convicts"}
+  stood: {from: "1810", source: "https://en.wikipedia.org/wiki/Mrs_Macquarie's_Chair"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Mrs_Macquarie's_Chair", note: "in a public park, at the end of the walk round Farm Cove from the Opera House"}
+  visible: something
+  website: https://www.botanicgardens.org.au/domain-sydney
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mrs_Macquarie's_Chair"
+  picture: "Mrs Macquarie's Chair 2013.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mrs_Macquarie's_Chair"
+  - "https://en.wikipedia.org/wiki/The_Domain,_Sydney"
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-1800s"
+  - "https://en.wikivoyage.org/wiki/Sydney"
+  - "https://www.wikidata.org/wiki/Q14934922"
+notes: |
+  A bench cut into a ledge of sandstone for Elizabeth Macquarie, the governor's wife, who is said to have sat on it to
+  watch for ships from Britain. The words above it tell of the road named after her, finished on 13 June 1816. The
+  chair itself faces Fort Denison; the view of the Opera House and the Harbour Bridge is from the point around it. The
+  Gadigal called the point Yurong.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pylon-lookout
+ids: {wikidata: Q125487273}
+statements:
+  name: Pylon Lookout
+  alias: [Sydney Harbour BridgeMuseum, BridgeMuseum & Lookout, Sydney Harbour Bridge Pylon Lookout]
+  shape: point
+  location: {lat: -33.85465, lon: 151.20947}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-bridge, source: "https://www.bridgemuseum.com.au/plan-your-visit/faqs", note: "inside its south-east pylon"}
+  construction: {from: "1931-07", until: "1932-01", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "the four pylons; the last stone of the north-west one was set on 15 January 1932"}
+  maker:
+    - {value: Thomas S. Tait, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "the pylons, as a partner of John Burnet & Partners"}
+  use:
+    - {value: museum of the bridge and lookout, from: "1982", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "with new exhibitions in 1987, 2000 and 2003, and now run as the BridgeMuseum by the company of the bridge climb"}
+    - {value: exhibition and lookout, from: "1948", until: "1971", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "the All Australian Exhibition of Yvonne Rentoul, with a cattery on the roof"}
+    - {value: anti-aircraft post, from: "1942", until: "", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "the army took the pylons over in 1939"}
+    - {value: "lookout with a cafe, a camera obscura and an Aboriginal museum", from: "1934", until: "1939", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "of Archer Whitford"}
+  closure:
+    - {from: "2000-04", until: "2000-11", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "for a new exhibition; again for four weeks in 2003"}
+    - {from: "1971", until: "1982", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "after the lease ran out"}
+    - {from: "1939", until: "1948", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "in the war and after it"}
+  stood: {from: "1932", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"}
+  access: {value: open, source: "https://www.bridgemuseum.com.au/plan-your-visit", note: "$39.95 an adult, $49.95 at the door, and a fifth more from 25 December to 4 January; daily from 9:00, to 18:00 from Sunday to Thursday and later on Friday and Saturday, on Christmas Day to 16:00; about 200 steps, from the footpath of the bridge (pages of 2026)"}
+  visible: something
+  website: https://www.bridgemuseum.com.au/
+  picture: "Sydney Harbour Bridge traffic from Pylon Lookout, 2013-12-03.JPG"
+kinds:
+  viewpoints: {}
+  history-museums: {}
+sources:
+  - "https://www.bridgemuseum.com.au/plan-your-visit/faqs"
+  - "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  - "https://www.bridgemuseum.com.au/plan-your-visit"
+  - "https://www.bridgemuseum.com.au/"
+  - "https://www.bridgemuseum.com.au/about-us"
+  - "https://www.bridgemuseum.com.au/terms-conditions"
+  - "https://www.pylonlookout.com.au/"
+  - "https://www.wikidata.org/wiki/Q125487273"
+notes: |
+  The south-east pylon of the Harbour Bridge, a granite-faced tower 89 metres high with a museum of the building of
+  the bridge on its floors and an open lookout, the SkyHouse, on top. The pylons carry nothing; they were added so
+  that the bridge should look safe. The old address of the Pylon Lookout now leads to the BridgeMuseum; no page read
+  gives the day when the new name came in.

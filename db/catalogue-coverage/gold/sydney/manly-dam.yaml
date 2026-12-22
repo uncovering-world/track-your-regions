@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manly-dam
+ids: {wikidata: Q21946714}
+statements:
+  name: Manly Dam
+  alias: [Manly Warringah War Memorial State Park, Manly Warringah War Memorial Park, Manly Reservoir]
+  shape: area
+  location: {value: {lat: -33.7758, lon: 151.24777}, source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "Wikidata's point is nearly a kilometre away"}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1979", until: "1981", source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "the wall made stronger with steel tendons sunk into the rock"}
+    - {from: "1909", until: "1922", source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "raised three times, in 1909, 1914 and 1922"}
+    - {from: "1892", until: "1892", source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "the concrete wall"}
+  maker:
+    - {value: New South Wales Department of Public Works, role: builder, source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "it designed the dam too"}
+  use:
+    - {value: "park and lake for swimming, boats and mountain bikes", source: "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam", note: "a war memorial as well; no page read gives the year when it began"}
+    - {value: water for hydraulics laboratories, from: "1942", source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "of the state and of a university, below the wall"}
+    - {value: drinking water supply, from: "1934", until: "1942", source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "taken up again in a long drought"}
+    - {value: drinking water supply, from: "1892", until: "1929", source: "https://en.wikipedia.org/wiki/Manly_Dam", note: "until a pipe from the city's main supply took its place"}
+  stood: {from: "1892", source: "https://en.wikipedia.org/wiki/Manly_Dam"}
+  access: {value: open, source: "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam", note: "gate for cars open from 7:00 to 17:30, in summer time to 20:30; parking is paid for; parts are shut on days of extreme fire danger and all of it on the worst ones (page of 2026)"}
+  visible: something
+  website: "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manly_Dam"
+  picture: "Manly Dam Wall.jpg"
+  outline: {osm: way/724653634}
+kinds:
+  national-parks-and-reserves: {}
+  bridges-and-engineering: {type: dam}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manly_Dam"
+  - "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam"
+  - "https://www.northernbeaches.nsw.gov.au/things-to-do/parks-and-trails/parks/manly-dam/access-maps-information"
+  - "https://www.northernbeaches.nsw.gov.au/council/news/media-releases/council-to-put-manly-dam-forward-national-heritage-honours"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/manly-dam"
+  - "https://www.northernbeaches.nsw.gov.au/council/news/help-guide-future-decisions-manly-dam"
+  - "https://www.wikidata.org/wiki/Q21946714"
+unmodelled:
+  - fact: "Manly Dam was put on the New South Wales State Heritage Register on 18 November 1999 and is on the National Trust Register, and in June 2019 the council decided to nominate its park for the National Heritage List"
+    missing: "a state's listing of a dam and its year, and a nomination that is not a listing"
+notes: |
+  A concrete dam 250 metres long and some 20 high at Manly Vale, and the bush park of 375 hectares round its lake. It
+  was built for the town of Manly, and it once gave water as far north as Mona Vale. The lake has a part for motor
+  boats and water skis and a part for swimmers and kayaks; a trail of 7.3 km goes round it, and the mountain bike
+  trail is one of the city's best known. The item is of the dam; another item, Q21933112, is of the park. No page read
+  says that it was put on the national list.

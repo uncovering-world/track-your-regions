@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-hands-cave-glenbrook
+ids: {wikidata: Q124306008}
+statements:
+  name: Red Hands Cave
+  shape: point
+  location: {lat: -33.78234, lon: 150.59103}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/red-hands-cave", note: "in the Glenbrook area of the park"}
+  stood: true
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/red-hands-cave", note: "on foot by a loop of 8 km from the causeway near the park entrance, or 1 km there and back from a car park at the end of 13 km of road, unsealed in part; $8 a vehicle at the Bruce Road entrance, gates 8:30-19:00 from October to April and to 18:00 in the rest of the year (page of 2026). Do not touch the art or use a flash"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/red-hands-cave
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_Hands_Cave"
+  picture: "Red Hands Cave.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/red-hands-cave"
+  - "https://en.wikipedia.org/wiki/Red_Hands_Cave"
+  - "https://www.wikidata.org/wiki/Q124306008"
+unmodelled:
+  - fact: "The hands of Red Hands Cave at Glenbrook were painted between about 500 and 1,600 years ago"
+    missing: "the bounds of an age: the paintings, in several layers, were made at unknown times between them"
+notes: |
+  A rock shelter near Glenbrook with layers of Aboriginal hand prints and stencils in red, yellow and white; a stencil
+  was made by blowing chewed ochre and water over a hand laid on the wall. The article's first settlers to see it came
+  on it on 10 August 1913, in the search for Ruby Hunter, lost while she picked wild flowers. The shire council put up
+  a wire screen before it in the early 1930s, against vandals. Axes were ground in the rocks beside Camp Fire Creek on
+  the way. The Red Hands Cave of West Head, in Ku-ring-gai Chase, is another place.

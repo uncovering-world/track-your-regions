@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berowra-valley-national-park
+ids: {wikidata: Q39080126}
+statements:
+  name: Berowra Valley National Park
+  alias: ["Berowra Valley Bushland Park", "Berowra Valley Regional Park"]
+  shape: area
+  location: {value: {lat: -33.65692, lon: 151.09863}, source: "https://www.openstreetmap.org/relation/5993629", note: "inside OpenStreetMap's outline of the park; the article's point lies 282 m outside it. Wikidata's point is about 5 km to the north"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park", note: "always, but it may close in bad weather or fire danger; the page names no fee (page of 2026); Crosslands Reserve is open 8:00-19:30 in summer time and 9:00-17:00 in the rest of the year, and Barnetts lookout is shut from sunset to sunrise"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park
+  wikipedia_url: "https://en.wikipedia.org/wiki/Berowra_Valley_National_Park"
+  picture: "Berowra Valley Lookout (10835294264).jpg"
+  outline: {osm: relation/5993629}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berowra_Valley_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park/learn-more"
+  - "https://www.wikidata.org/wiki/Q39080126"
+  - "https://www.openstreetmap.org/relation/5993629"
+unmodelled:
+  - fact: "Berowra Valley National Park was gazetted in September 2012, after a bushland park reserved in 1964 and 1987 and the Berowra Valley Regional Park of 27 March 1998"
+    missing: "the gazettal of a national park and of the reserves before it, and their dates"
+notes: |
+  3,884 hectares of bush along Berowra Creek between the suburbs of Hornsby, Galston and Pennant Hills, about 20 km
+  north-west of the city's centre. Twenty-five kilometres of the Great North Walk lead through it. It is the country
+  of the Dharug; the name means a place of many winds, by the article. Barnetts lookout gives a wide view over the
+  valley.

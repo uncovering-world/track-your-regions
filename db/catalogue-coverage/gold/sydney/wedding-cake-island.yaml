@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wedding-cake-island
+ids: {wikidata: Q7979055}
+statements:
+  name: Wedding Cake Island
+  alias: [Lemo's Island]
+  shape: area
+  location: {lat: -33.9259, lon: 151.2654}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Wedding_Cake_Island", note: "swimmers go round it, surfers paddle out to it from Coogee Beach and divers go down beside it; no page read names a boat to it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wedding_Cake_Island"
+  picture: "(1)Wedding Cake Island.jpg"
+  outline: {osm: way/172986494}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wedding_Cake_Island"
+  - "https://www.wikidata.org/wiki/Q7979055"
+notes: |
+  A small island of rock in the sea a kilometre east of Coogee Beach, which it shelters from most of the swell. Nobody
+  lives on it. Its name is most likely from the white water that breaks over it like icing; another account has the
+  birds' droppings for the icing. Twice a year a race of 2.4 km is swum round it from the beach, and on Anzac Day
+  surfers paddle out to it. Midnight Oil named a tune after it, released in 1980. Wedding Cake Rock, in Royal National
+  Park, is another place.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-harbour-national-park
+ids: {wikidata: Q746452}
+statements:
+  name: Sydney Harbour National Park
+  shape: area
+  location: {lat: -33.81306, lon: 151.29167}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park", note: "sunrise to sunset; $8 a vehicle a day at Bradleys Head and $5 at North Head, and $7 a person to land on Shark, Clark or Rodd Island (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Harbour_National_Park"
+  picture: "North and South Heads from Sydney harbour.jpg"
+  outline: {osm: relation/296933}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park"
+  - "https://en.wikipedia.org/wiki/Sydney_Harbour_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/local-alerts"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/learn-more"
+  - "https://www.wikidata.org/wiki/Q746452"
+unmodelled:
+  - fact: "Sydney Harbour National Park was gazetted on 4 April 1975; Nielsen Park was added in 1978, land of the Commonwealth in 1979 and the Quarantine Station in 1984"
+    missing: "the declaration of a national park and its year, with the years its parts were added"
+  - fact: "At North Head, in Sydney Harbour National Park, Bluefish Point, Old Man's Hat, Cannae Point and Quarantine Head are closed after fire damage and because the ground is unstable (December 2026)"
+    missing: "the state of a part of a park that is shut while the rest is open"
+notes: |
+  A park in pieces, 392 hectares in all: headlands, beaches and islands on both sides of the harbour, from Bradleys
+  Head, Middle Head, Dobroyd Head and North Head to Nielsen Park, South Head and The Gap, with Fort Denison and Clark,
+  Shark, Goat and Rodd islands. Much of the shore had been left wild because the army and navy held it. Aboriginal
+  people have been reburied at Reef Beach and at the Quarantine Station; access to them is restricted at the
+  community's request. The article's point is at Manly, nearly 2 km north of Wikidata's, which is on North Head.

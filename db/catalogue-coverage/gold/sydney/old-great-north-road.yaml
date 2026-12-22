@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-great-north-road
+ids: {wikidata: Q38150598, whc: "1306-006"}
+statements:
+  name: Old Great North Road
+  alias: [Great North Road Convict Trail]
+  shape: line
+  length_km: {value: 43, source: "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)", note: "from Devine's Hill, by Wisemans Ferry, to Mount Manning; of the road, 7.5 km are on the World Heritage List by the article on the Convict Sites, some 16 km by that on Dharug National Park"}
+  location: {lat: -33.379, lon: 150.995}
+  placed_in: {value: Australia > New South Wales, source: "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)", note: "north of the Hawkesbury, on the way from Sydney to the Hunter Valley"}
+  part_of: {value: australian-convict-sites, role: component, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "component 1306-006, since 2010"}
+  construction: {from: "1826", until: "1834", source: "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)", note: "by gangs of convicts, some in chains; the parks service and the tourist board have the work end in 1836, and a line of the article in 1833"}
+  maker:
+    - {value: Thomas Mitchell, role: designer, source: "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)", note: "Surveyor-General"}
+  use:
+    - {value: road for walkers and cyclists in two national parks, source: "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/old-great-north-road-bike-ride", note: "closed to motor traffic"}
+    - {value: main road from Sydney to the Hunter Valley, from: "1834~", until: "", source: "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)", note: "left by most travellers soon after it was finished, for want of water and grass"}
+  stood: {from: "1834~", source: "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/old-great-north-road-world-heritage-walk", note: "free, on foot, always open; the whole takes two or three days on foot or a day by bicycle, which is walked down Devine's Hill (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/old-great-north-road-world-heritage-walk"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)"
+  picture: "devines hill.jpg"
+  line: {osm: relation/3487690}
+kinds:
+  historical-sites: {}
+  bridges-and-engineering: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Old_Great_North_Road_(Devine's_Hill_to_Mount_Manning_Section)"
+  - "https://en.wikipedia.org/wiki/Australian_Convict_Sites"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/old-great-north-road-bike-ride"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/old-great-north-road-world-heritage-walk"
+  - "https://en.wikipedia.org/wiki/Great_North_Road_(New_South_Wales)"
+  - "https://en.wikipedia.org/wiki/Dharug_National_Park"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/hawkesbury/attractions/the-great-north-road-convict-trail"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dharug-national-park"
+  - "https://www.wikidata.org/wiki/Q38150598"
+unmodelled:
+  - fact: "The Old Great North Road was put on the New South Wales State Heritage Register on 2 April 1999 and on the Australian National Heritage List on 1 August 2007"
+    missing: "a state's and a nation's own listing, besides the World Heritage one"
+notes: |
+  The best kept stretch of a road of over 240 km from Sydney to the Hunter Valley, built by up to 720 convicts at a
+  time; the road engineer Percy Simpson is among the men tied to it. From Devine's Hill it climbs between stone walls
+  up to 13 metres high, laid without mortar, with buttresses, drains and quarries where the men cut marks into the
+  rock. Clares Bridge and Circuit Flat Bridge on it are the oldest stone bridges left in mainland Australia. It runs
+  through Dharug and Yengo national parks. Other pieces of the Great North Road are still in use as ordinary roads.

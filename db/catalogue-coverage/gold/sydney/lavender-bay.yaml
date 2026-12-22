@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lavender-bay
+ids: {wikidata: Q21907230}
+statements:
+  name: Lavender Bay
+  alias: [Gooweebahree, Quiberee, Hulk Bay, Phoenix Bay]
+  shape: area
+  location: {lat: -33.84672, lon: 151.20781}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Lavender_Bay", note: "just west of the Harbour Bridge, between Milsons Point and McMahons Point"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Lavender_Bay", note: "a wharf for private boats, and a public garden on its slope"}
+  visible: something
+  picture: "Lavenderbay.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lavender_Bay"
+  - "https://www.wikidata.org/wiki/Q21907230"
+unmodelled:
+  - fact: "The Lavender Bay Baths, also Cavill's Baths, a tidal swimming pool of 1910, once lay beside the ferry wharf of Lavender Bay"
+    missing: "a lost work on a natural bay, which states no construction of its own"
+notes: |
+  A small bay of the harbour beside the Harbour Bridge. The painters Brett Whiteley and Peter Kingston lived above it,
+  and Kingston drew it often. It is named after George Lavender, boatswain of the prison hulk Phoenix, which lay here
+  for many years; the older name is in the language of the Cammeraygal. Wendy's Secret Garden, begun by Wendy Whiteley
+  in 1992, is a place of its own. The suburb round the bay has the same name, and the English article is about the
+  suburb, so its address is not stated.

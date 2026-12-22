@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: long-reef
+ids: {wikidata: Q55621212}
+statements:
+  name: Long Reef
+  alias: [Long Reef Headland]
+  shape: area
+  location: {value: {lat: -33.74265, lon: 151.31632}, source: "https://www.openstreetmap.org/way/199301883", note: "inside OpenStreetMap's outline of the reef; Wikidata's point lies 34 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.northernbeaches.nsw.gov.au/council/news/long-reef-boardwalk-gets-fresh-new-look", note: "on foot by a new boardwalk and paths; the rock shelf is walked at low tide, by the article, and parking is free"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Long_Reef_(New_South_Wales)"
+  picture: "Long Reef from Dee Why.jpg"
+  outline: {osm: way/199301883}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.northernbeaches.nsw.gov.au/council/news/long-reef-boardwalk-gets-fresh-new-look"
+  - "https://en.wikipedia.org/wiki/Long_Reef_(New_South_Wales)"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/long-reef-beach"
+  - "https://www.northernbeaches.nsw.gov.au/environment/coast-and-waterways/aquatic-reserves"
+  - "https://www.wikidata.org/wiki/Q55621212"
+  - "https://www.openstreetmap.org/way/199301883"
+unmodelled:
+  - fact: "The rock shelf and the sea round Long Reef are an aquatic reserve"
+    missing: "the declaration of a marine reserve"
+  - fact: "Copper was mined at Long Reef in the 1880s, and the Salvation Army owned the headland from 1900 to 1912"
+    missing: "former uses and owners of a natural headland, which states no use of its own"
+notes: |
+  A headland 45 metres high between Collaroy and Long Reef Beach, joined to the land by a neck of sand, with a wide
+  shelf of rock pools below. Its red and grey cliffs are some of the oldest rock in Sydney, and part of the jaw of a
+  giant amphibian was found in them in 1986. The Kuringgai were its people; Arthur Phillip came by on 22 August 1788,
+  and the name was in use by 1814. Many ships were wrecked on it, and two old Manly ferries were sunk off it on
+  purpose to make reefs. Birds that fly between the ends of the earth rest on it. A golf course covers its top. Long
+  Reef Beach beside it is another place.

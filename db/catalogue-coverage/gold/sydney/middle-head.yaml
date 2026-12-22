@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: middle-head
+ids: {wikidata: [Q6841450, Q21908836]}
+statements:
+  name: Middle Head
+  alias: [Gubbuh Gubbuh, Middle Head Fortifications, Middle Head Military Fortifications, The Old Fort]
+  shape: area
+  location: {lat: -33.8272, lon: 151.268}
+  placed_in: Australia > New South Wales > Sydney
+  within:
+    - {value: mosman, source: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications"}
+    - {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/middle-head-gubbuh-gubbuh", note: "since 1979; another part of it is a precinct of Headland Park, of the Sydney Harbour Federation Trust"}
+  construction:
+    - {from: "1942", until: "1942", source: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications", note: "the last batteries"}
+    - {from: "1870", until: "1911", source: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications", note: "most of the forts, the battery of 1871 among them; from 1877 the guns were changed for bigger ones on the advice of two British officers"}
+    - {from: "1801", until: "1801", source: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications", note: "the first fort"}
+  maker:
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications", note: "Colonial Architect: the battery of 1871 and the Officers' Quarters"}
+  use:
+    - {value: training soldiers to withstand capture and questioning, from: "195X", until: "", source: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications", note: "rooms under the ground served for it before men were sent to Vietnam; the park calls what is left the tiger cages and has structures up to the 1960s; its page on the fort has the training in the 1950s and 1960s"}
+    - {value: school of artillery, from: "1885", until: "", source: "https://www.nationalparks.nsw.gov.au/things-to-do/immersive-stories/outer-fort-middle-head"}
+    - {value: coastal forts, from: "1801", until: "", source: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications"}
+  stood: {from: "1801", source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/middle-head-gubbuh-gubbuh", note: "the battery of 1801, the oldest fort on the headland"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/middle-head-gubbuh-gubbuh", note: "on foot from paid parking 100 m away on Middle Head Road or Chowder Bay Road, no cars on the headland; bats winter in the tunnels from June to September (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/middle-head-gubbuh-gubbuh"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Middle_Head_Fortifications"
+  picture: "Middheadfort.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+  castles-and-fortresses: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/middle-head-gubbuh-gubbuh"
+  - "https://en.wikipedia.org/wiki/Middle_Head_Fortifications"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/immersive-stories/outer-fort-middle-head"
+  - "https://www.harbourtrust.gov.au/our-places/middle-head/"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/attractions/middle-head-0"
+  - "https://en.wikipedia.org/wiki/Sydney_Heads"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park/learn-more"
+  - "https://www.wikidata.org/wiki/Q6841450"
+  - "https://www.wikidata.org/wiki/Q21908836"
+unmodelled:
+  - fact: "The Middle Head Military Fortifications were put on the New South Wales State Heritage Register on 2 April 1999, and the Chowder Bay Barracks Group beside them on the Commonwealth Heritage List in 2004"
+    missing: "a state's and a nation's own listing of a fort and their years"
+notes: |
+  A headland of Mosman that faces the gap between North Head and South Head, in the country of the Borogegal. The
+  Inner fort has two large gun pits over tunnels; the Outer one is a maze of gun pits cut by hand into the sandstone,
+  seven of them in the first plan. Middle Harbour, the water to its north, is another place. The Officers' Quarters, a
+  hospital of the Red Cross in the Second World War, is let to guests by the park. Obelisk Beach and Cobblers Beach
+  below have files of their own.

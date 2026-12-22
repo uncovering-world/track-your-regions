@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dobroyd-head
+ids: {wikidata: Q5286863}
+statements:
+  name: Dobroyd Head
+  alias: [Dobroyd Point]
+  shape: area
+  location: {lat: -33.81, lon: 151.27333}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/Dobroyd_Head", note: "since 1975; in the suburb of Balgowlah Heights"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head", note: "by car or public transport to the lookout, or on foot from the walk between the Spit and Manly; the park is open from sunrise to sunset (pages of 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dobroyd_Head"
+  picture: "Sydney - North Head & South Head from Dobroyd Head (4158833320).jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dobroyd_Head"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/arabanoo-lookout-at-dobroyd-head"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/sydney-harbour-national-park"
+  - "https://www.wikidata.org/wiki/Q5286863"
+unmodelled:
+  - fact: "Dobroyd Head was set aside as a defence reserve of 100 hectares in 1871 and became part of Sydney Harbour National Park in 1975"
+    missing: "the setting aside of land and its years"
+  - fact: "Small cabins were built round Crater Cove on Dobroyd Head between 1923 and 1963 and were lived in until the 1980s"
+    missing: "buildings on a natural headland, which states no construction or use of its own"
+notes: |
+  A headland of heath opposite the harbour's mouth, between Middle Harbour and North Harbour. Simeon Lord, who owned
+  land here, named it Dobroyd Point after the home of his mother in England; Dobroyd Point is now a place in
+  Haberfield, on the other side of the city. Arabanoo Lookout, the engravings of Grotto Point and Reef Beach have
+  files of their own.

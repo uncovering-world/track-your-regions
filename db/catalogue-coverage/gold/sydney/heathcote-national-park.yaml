@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heathcote-national-park
+ids: {wikidata: Q948585}
+statements:
+  name: Heathcote National Park
+  alias: ["Heathcote State Park"]
+  shape: area
+  location: {lat: -34.09833, lon: 150.97611}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park", note: "sunrise to sunset, on foot or by bicycle from Heathcote and Waterfall; no private cars in the park (pages of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Heathcote_National_Park"
+  picture: "Heathcote National Park 8.jpg"
+  outline: {osm: relation/1282169}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park"
+  - "https://en.wikipedia.org/wiki/Heathcote_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/visitor-info"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/heathcote-national-park/learn-more"
+  - "https://www.wikidata.org/wiki/Q948585"
+unmodelled:
+  - fact: "Heathcote National Park has been a national park since 1974 by its page, after a primitive area of 1943 and a state park of 1967; its article has it established in January 1943"
+    missing: "the declaration of a national park and its year, with what it was before, and that two years are told"
+notes: |
+  A bush park of 2,679 hectares by the article and 2,250 by its page across the railway from Royal National Park, with
+  sandstone gorges, pools and small waterfalls along Heathcote Creek. It grew from a piece of land that bushwalkers'
+  clubs leased, in the early 1930s by the article and in 1937 by the park's page. Shield trees and charcoal drawings
+  are left from the Dharawal. The Bullawarring Track runs through it from Waterfall to Heathcote, and people camp at
+  Kingfisher Pool. The article's point is nearly 4 km south of Wikidata's; both are in the park.
