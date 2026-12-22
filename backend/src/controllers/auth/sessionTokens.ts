@@ -34,9 +34,9 @@ export function clearRefreshCookie(res: Response): void {
   });
 }
 
-/** Read refresh token from cookie, falling back to request body for migration */
+/** The refresh token the request carries, which is in its httpOnly cookie and nowhere else. */
 export function getRefreshToken(req: Request): string | null {
-  return req.cookies?.[REFRESH_COOKIE_NAME] || req.body?.refreshToken || null;
+  return req.cookies?.[REFRESH_COOKIE_NAME] || null;
 }
 
 // =============================================================================
