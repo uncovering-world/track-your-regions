@@ -10271,6 +10271,7 @@ Every call the web makes here lives in `frontend/src/api/visited.ts` and `fronte
 | POST | `/api/users/me/visited-regions/:regionId/moved-answer` |
 | GET | `/api/users/me/visited-regions/by-world-view/:worldViewId/sides` |
 | POST | `/api/users/me/visited-experiences/:experienceId/side` |
+| GET | `/api/users/me/export` and `/api/users/me/export/csv`: the caller's visits among all they own, as a file ([data-export.md](data-export.md)) |
 
 **One table holds every visit** (#2653, [ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
 decisions 1 to 3). `user_visits` (`db/init/12-visits.sql`) is one row per traveller and thing met,
