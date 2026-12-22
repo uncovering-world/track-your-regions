@@ -29,7 +29,7 @@ import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig 
 import { orchestrateSync } from '../syncOrchestrator.js';
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
-import { MAP_SUBJECT, type CommemoratedSubject } from '@tyr/shared/commemorates';
+import { lifeOf, MAP_SUBJECT, type CommemoratedSubject } from '@tyr/shared/commemorates';
 import type { LifeMarkersTally, SyncProgress, SyncRunOptions } from '../types.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
 import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
@@ -163,8 +163,7 @@ export function admittedFor({ lives }: Pick<ChosenMarker, 'lives'>): AdmissionWh
 export function subjectsOf({ marker, lives }: Pick<ChosenMarker, 'marker' | 'lives'>, acts: ReadonlyMap<string, ActsReading>): CommemoratedSubject[] {
   return lives.map(({ person }) => {
     const read = acts.get(pairKey(person.wikidata, marker.inscription ?? ''));
-    const near = read !== undefined && read.near && read.acts.length > 0;
-    return { item: person.wikidata, label: person.name, articleUrl: null, readFrom: 'map-tag', ...(read ? { acts: read.acts, near } : {}) };
+    return { item: person.wikidata, label: person.name, articleUrl: null, readFrom: 'map-tag', ...(read ? lifeOf(read) : {}) };
   });
 }
 

@@ -25,6 +25,13 @@ describe('whom a place commemorates, as stored (#2144)', () => {
     expect(read({ acts: ['lived'], near: true })).toMatchObject({ near: true });
     // Near nothing, where no act was read.
     expect(read({ acts: [], near: true })).toMatchObject({ acts: [], near: false });
+    // The years only beside the acts, each where it is a year, and never backwards.
+    expect(read({ acts: ['lived'], fromYear: 1926, untilYear: 1949 })).toMatchObject({ fromYear: 1926, untilYear: 1949 });
+    expect(read({ acts: ['lived'], fromYear: null, untilYear: 1949 })).toEqual({ ...elinPelin, acts: ['lived'], near: false, untilYear: 1949 });
+    for (const years of [{ fromYear: 1949, untilYear: 1926 }, { fromYear: 0 }, { untilYear: 1926.5 }]) {
+      expect(read({ acts: ['lived'], ...years })).toEqual({ ...elinPelin, acts: ['lived'], near: false });
+    }
+    expect(read({ fromYear: 1926 })).toEqual(elinPelin);
     expect(read({})).not.toHaveProperty('acts');
     expect(read({ readFrom: 'category', acts: ['lived'] })).not.toHaveProperty('acts');
     const said = { item: elinPelin.item, label: elinPelin.label, articleUrl: null };

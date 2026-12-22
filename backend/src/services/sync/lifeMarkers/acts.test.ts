@@ -23,6 +23,8 @@ const villa = (...people: ListedPerson[]) => ({
   lives: people.map(person => ({ person, confidence: 0.9 })),
 }) as unknown as ChosenMarker;
 
+const NO_YEARS = { fromYear: null, untilYear: null };
+
 function storeOf(held: KeptActs[] = []): ActsStore & { asked: AskedActs[] } {
   const asked: AskedActs[] = [];
   return { asked, kept: vi.fn().mockResolvedValue(held), keep: async (one) => { asked.push(one); } };
@@ -47,19 +49,19 @@ describe('what each person did at a chosen marker (ADR-0279)', () => {
     const read = await readActs([villa(CEZANNE)], { store });
     // Signac's life was not read there, so nothing is asked of him.
     expect(askJevChoices).toHaveBeenCalledTimes(1);
-    expect(read).toEqual({ byPair: new Map([[pairKey('Q35548', VILLA), { acts: ['lived', 'worked'], near: false }]]), why: null, unread: 0 });
+    expect(read).toEqual({ byPair: new Map([[pairKey('Q35548', VILLA), { acts: ['lived', 'worked'], near: false, ...NO_YEARS }]]), why: null, unread: 0 });
     expect(store.asked).toEqual([{
       person: 'Q35548', inscription: 'Dans cette maison ont vécu et travaillé Paul Cézanne, Paul Signac', question: ACTS_QUESTION_VERSION, model: JEV_MODEL,
-      reading: { acts: ['lived', 'worked'], near: false }, answers: said('lived', 'worked'), inputTokens: 1180,
+      reading: { acts: ['lived', 'worked'], near: false, ...NO_YEARS }, answers: said('lived', 'worked'), inputTokens: 1180,
     }]);
   });
 
   it('asks nothing that a kept answer holds', async () => {
-    const store = storeOf([{ person: 'Q35548', inscription: VILLA.replaceAll('\n', ' '), reading: { acts: ['worked'], near: false } }]);
+    const store = storeOf([{ person: 'Q35548', inscription: VILLA.replaceAll('\n', ' '), reading: { acts: ['worked'], near: false, ...NO_YEARS } }]);
     const read = await readActs([villa(CEZANNE, SIGNAC)], { store });
     expect(store.kept).toHaveBeenCalledWith(['Q35548', 'Q151573'], ACTS_QUESTION_VERSION, JEV_MODEL);
     expect(askJevChoices).toHaveBeenCalledTimes(1);
-    expect(read.byPair.get(pairKey('Q35548', VILLA))).toEqual({ acts: ['worked'], near: false });
+    expect(read.byPair.get(pairKey('Q35548', VILLA))).toEqual({ acts: ['worked'], near: false, ...NO_YEARS });
   });
 
   it('leaves a person unread where one answer was refused, kept for its cost, and where the call failed', async () => {

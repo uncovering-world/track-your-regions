@@ -8,6 +8,7 @@
  * measuring the same thing.
  */
 
+import { LIFE_MARKERS_SOURCE_ID } from '@tyr/shared/commemorates';
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import {
   lifecycleSelectSql,
@@ -54,6 +55,18 @@ export function notRejectedInSql(regionsSql: string, experience = 'e'): string {
  */
 const knownWorldwideSql = (m: string): string =>
   `(${membershipAdmittedSql(m)} AND ${m}.admission_code = 'famous-life' AND ${m}.admission_evidence->>'list' = 'world')`;
+
+/**
+ * What each person did at a marker of a famous person's life, and when, for the
+ * line under its name (ADR-0280); NULL on every other row, whose subjects are
+ * not read.
+ */
+const markedLivesSql = (experience: string, m: string): string =>
+  `CASE WHEN ${m}.source_id = ${LIFE_MARKERS_SOURCE_ID} THEN (
+          SELECT jsonb_agg(jsonb_build_object('label', s.label, 'acts', s.acts, 'near', s.near,
+                                              'from_year', s.from_year, 'until_year', s.until_year) ORDER BY s.ordinal)
+            FROM experience_subjects s
+           WHERE s.experience_id = ${experience}.id AND s.line = 'commemorates' AND s.acts IS NOT NULL) END`;
 
 /**
  * The rejection columns of a read that includes children: aggregated where the
@@ -138,6 +151,7 @@ export function rowColumnsSql(
         -- Whether it marks the life of one of the world list's people, off the
         -- row's own membership (ADR-0277).
         ${knownWorldwideSql('m')} AS person_known_worldwide,
+        ${markedLivesSql('e', 'm')} AS marked_lives,
         ${lifecycleSelectSql()},
         ${isNewSql('e', readerParam)} AS is_new
         ${rejectionSelect}

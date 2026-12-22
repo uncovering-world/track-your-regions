@@ -103,8 +103,8 @@ describe('experienceDetailOf', () => {
     const ada = { item: 'Q7259', label: 'Ada Lovelace', articleUrl: null, readFrom: 'map-tag' as const };
     const plaque = (subject: CommemoratedSubject, via: 'map-subject' | 'curator' = 'map-subject') =>
       experienceDetailOf(ACROPOLIS, [], undefined, { commemorates: { value: { via, subjects: [subject] }, sourceIds: [14] } });
-    const read = plaque({ ...ada, acts: ['lived'], near: true });
-    expect(read.commemorates).toEqual([{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'], near: true }]);
+    const read = plaque({ ...ada, acts: ['lived'], near: true, fromYear: 1843, untilYear: 1852 });
+    expect(read.commemorates).toEqual([{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'], near: true, from_year: 1843, until_year: 1852 }]);
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(read))).success).toBe(true);
     expect(plaque(ada).commemorates).toMatchObject([{ acts: [], near: false }]);
     // A curator's own list says what they did there where the curator did, and else whom alone.
@@ -141,7 +141,7 @@ const ACROPOLIS_ROW: ExperienceListRow = {
   kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, kinds: null,
   image_url: null, image_credit: null, latitude: 37.9715, longitude: 23.7263, focus: null,
   in_danger: false, danger_since: null, location_count: 1, cast_group: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
-  person_known_worldwide: false, source_membership: 'present', gone: false, missing_since: null, is_new: false,
+  person_known_worldwide: false, marked_lives: null, source_membership: 'present', gone: false, missing_since: null, is_new: false,
 };
 
 describe('experienceOf', () => {
@@ -153,6 +153,14 @@ describe('experienceOf', () => {
     expect(Experience.safeParse(wire).success).toBe(true);
     // A place that is not a whole pays no bytes for a frame it has none of.
     expect(wire).not.toHaveProperty('focus');
+  });
+
+  it('says whose life a marker marks, the years only where they are known, and nothing on any other row (ADR-0280)', () => {
+    const life = { label: 'Franz Schubert', acts: ['died' as const], near: false, from_year: null, until_year: 1828 };
+    const marker = experienceOf({ ...ACROPOLIS_ROW, marked_lives: [life] });
+    expect(marker.marked_lives).toEqual([{ label: 'Franz Schubert', acts: ['died'], near: false, until_year: 1828 }]);
+    expect(Experience.safeParse(JSON.parse(JSON.stringify(marker))).success).toBe(true);
+    expect(experienceOf({ ...ACROPOLIS_ROW, marked_lives: null })).not.toHaveProperty('marked_lives');
   });
 
   it('says that a person is known worldwide only where the row marks one who is (ADR-0277)', () => {

@@ -159,13 +159,15 @@ describe('a place\'s subject lines as rows (#2650)', () => {
     await inTransaction(async (client, lock) => {
       const gate = await lock(INDIA_GATE);
       const ada = { item: 'Q7259', label: 'Ada Lovelace', articleUrl: null, readFrom: 'map-tag' as const };
-      for (const subject of [{ ...ada, acts: ['lived' as const, 'died' as const], near: true }, { ...ada, acts: [], near: false }, ada]) {
+      for (const subject of [{ ...ada, acts: ['lived' as const, 'died' as const], near: true, fromYear: 1843, untilYear: 1852 }, { ...ada, acts: [], near: false }, ada]) {
         await writeSubjectLines(client, gate, { commemorates: { value: { via: 'map-subject', subjects: [subject] }, sourceId: MONUMENTS } });
         expect((await placeSubjectLines(client, INDIA_GATE)).commemorates?.value).toEqual({ via: 'map-subject', subjects: [subject] });
       }
       const set = (what: string) => refused(client, () => client.query(`UPDATE experience_subjects SET ${what} WHERE experience_id = $1`, [INDIA_GATE]));
       const constraintOf = (error: unknown) => (error as { constraint?: string } | null)?.constraint;
       expect(constraintOf(await set("acts = '{married}', near = false"))).toBe('experience_subjects_acts_check');
+      expect(constraintOf(await set("acts = '{lived}', near = false, from_year = 1852, until_year = 1843"))).toBe('experience_subjects_years_check');
+      expect(constraintOf(await set('acts = NULL, near = NULL, from_year = 1843'))).toBe('experience_subjects_years_read');
       for (const broken of ["acts = '{lived}'", "acts = '{}', near = true", "acts = '{lived}', near = false, read_from = 'category'", "acts = '{lived}', near = false, line = 'depicts'"]) {
         expect(constraintOf(await set(broken))).toBe('experience_subjects_acts_read');
       }

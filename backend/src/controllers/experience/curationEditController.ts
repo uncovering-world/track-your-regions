@@ -158,8 +158,8 @@ function curatorList(subjects: CommemoratedSubject[] | undefined): Commemorates 
   if (subjects === undefined) return undefined;
   return {
     via: CURATOR_COMMEMORATION,
-    subjects: subjects.map(({ item, label, articleUrl, role, acts, near }) => ({
-      item, label, articleUrl, ...(role ? { role } : {}), ...(acts ? lifeOf(acts, near === true) : {}),
+    subjects: subjects.map(({ item, label, articleUrl, role, acts, near, fromYear, untilYear }) => ({
+      item, label, articleUrl, ...(role ? { role } : {}), ...(acts ? lifeOf({ acts, near, fromYear, untilYear }) : {}),
     })),
   };
 }

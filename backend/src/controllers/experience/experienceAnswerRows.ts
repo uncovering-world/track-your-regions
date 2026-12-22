@@ -17,7 +17,7 @@ import type {
   ListedImageCredit,
   LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
-import type { CommemoratedSubject } from '../../api/responses/placePeople.js';
+import type { CommemoratedSubject, MarkedLife } from '../../api/responses/placePeople.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
 import { MAP_SUBJECT, type Commemorates } from '@tyr/shared/commemorates';
@@ -68,6 +68,22 @@ export function toSixDecimals(degrees: number): number {
   return Math.round(degrees * 1e6) / 1e6;
 }
 
+/** The years of a life at a marker as the answer names them, each only where it is known. */
+function servedYears(from: number | null | undefined, until: number | null | undefined): Pick<MarkedLife, 'from_year' | 'until_year'> {
+  return { ...(from ? { from_year: from } : {}), ...(until ? { until_year: until } : {}) };
+}
+
+/** One life of a marker as `markedLivesSql` builds it. */
+interface MarkedLifeRow extends Pick<MarkedLife, 'label' | 'acts' | 'near'> {
+  from_year: number | null;
+  until_year: number | null;
+}
+
+/** A marker's life, key by key. */
+function markedLifeOf({ label, acts, near, from_year, until_year }: MarkedLifeRow): MarkedLife {
+  return { label, acts, near, ...servedYears(from_year, until_year) };
+}
+
 /**
  * A line's subjects as the answer names them (`subjectWriter.ts`, #2650): none
  * where the place holds no line, or a curator's line naming nobody. On a famous
@@ -78,7 +94,7 @@ export function toSixDecimals(degrees: number): number {
 function servedSubjects(line: Commemorates | undefined): CommemoratedSubject[] {
   return (line?.subjects ?? []).map(subject => ({
     qid: subject.item, label: subject.label, article_url: subject.articleUrl, role: subject.role ?? null,
-    ...(line?.via === MAP_SUBJECT || subject.acts ? { acts: subject.acts ?? [], near: subject.near ?? false } : {}),
+    ...(line?.via === MAP_SUBJECT || subject.acts ? { acts: subject.acts ?? [], near: subject.near ?? false, ...servedYears(subject.fromYear, subject.untilYear) } : {}),
   }));
 }
 
@@ -168,6 +184,8 @@ export interface ExperienceListRow extends PlacePosition {
   finds_count: number;
   /** A marker of one of the world list's people (`knownWorldwideSql`). */
   person_known_worldwide: boolean | null;
+  /** Whose life a marker marks (`markedLivesSql`); null on every other place, and on a marker nobody has read. */
+  marked_lives: MarkedLifeRow[] | null;
   source_membership: Membership;
   /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
@@ -203,6 +221,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     leaf_count: row.leaf_count,
     treasure_count: row.treasure_count,
     finds_count: row.finds_count,
+    ...(row.marked_lives ? { marked_lives: row.marked_lives.map(markedLifeOf) } : {}),
     ...(row.person_known_worldwide ? { person_known_worldwide: true as const } : {}),
     is_rejected: row.is_rejected,
     can_curate: row.can_curate,

@@ -22,9 +22,10 @@ describe('what a run writes of a marker of a famous life (ADR-0277)', () => {
   });
 
   it('says of each person what the inscription says they did, near it or there, and nothing where that is unread', () => {
-    const read = (acts: ('lived' | 'studied')[], near: boolean) => new Map([[pairKey('Q9047', 'Leibniz\n1663'), { acts, near }]]);
+    const read = (acts: ('lived' | 'studied')[], near: boolean) =>
+      new Map([[pairKey('Q9047', 'Leibniz\n1663'), { acts, near, fromYear: 1663, untilYear: null }]]);
     const [suttner, leibniz] = subjectsOf(chosen(), read(['studied'], true));
-    expect(leibniz).toEqual({ item: 'Q9047', label: 'Gottfried Wilhelm Leibniz', articleUrl: null, readFrom: 'map-tag', acts: ['studied'], near: true });
+    expect(leibniz).toEqual({ item: 'Q9047', label: 'Gottfried Wilhelm Leibniz', articleUrl: null, readFrom: 'map-tag', acts: ['studied'], near: true, fromYear: 1663 });
     expect(suttner).not.toHaveProperty('acts');
     // Near nothing: Karl Marx in Hamburg, whose inscription names no act of the five.
     expect(subjectsOf(chosen(), read([], true))[1]).toMatchObject({ acts: [], near: false });

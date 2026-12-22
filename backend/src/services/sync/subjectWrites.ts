@@ -33,7 +33,7 @@
  *   again under this run, so the curator's question stays asked where the
  *   pointer moves.
  * - **What a famous person did at their marker is no question of its own**
- *   (`acts` and `near`, ADR-0279): two values that differ there alone name the
+ *   or when (`acts`, `near` and the years, ADR-0279, ADR-0280): two values that differ there alone name the
  *   same subjects, so the run refreshes them as it does a label. Where the run
  *   read no acts of a person, it writes those the line holds (`withHeldActs`).
  * - **A line is kept while a reader stands behind it** (ADR-0190): a run of a
@@ -47,7 +47,7 @@
 
 import type { PoolClient } from 'pg';
 import {
-  commemoratesOf, depictsOf, MAP_SUBJECT, sameSubjects, subjectLineOf, SUBJECT_LINE_FIELDS, SUBJECT_LINE_SOURCE_IDS, SUBJECT_LINES,
+  commemoratesOf, depictsOf, lifeOf, MAP_SUBJECT, sameSubjects, subjectLineOf, SUBJECT_LINE_FIELDS, SUBJECT_LINE_SOURCE_IDS, SUBJECT_LINES,
   type Commemorates, type Depicts, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import { jsonEquals } from '@tyr/shared/equality';
@@ -121,8 +121,8 @@ export function withHeldActs(old: Commemorates | null, next: Commemorates | null
   return {
     ...next,
     subjects: next.subjects.map((subject) => {
-      const { acts, near } = held.get(subject.item) ?? {};
-      return subject.acts || !acts ? subject : { ...subject, acts, near };
+      const { acts, near, fromYear, untilYear } = held.get(subject.item) ?? {};
+      return subject.acts || !acts ? subject : { ...subject, ...lifeOf({ acts, near, fromYear, untilYear }) };
     }),
   };
 }
