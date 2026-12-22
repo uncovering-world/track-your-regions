@@ -115,13 +115,15 @@ export type FieldSignificance = 'major' | 'minor';
  * `lifetimeWrites.ts`, and so does a list of makers where the place shows
  * none (`first-makers`), decided by `makerWrites.ts`. A name where the place
  * holds its own Wikidata item as its name (`first-name`, #3164) fills a name a
- * reader never had: an id is never a name.
+ * reader never had: an id is never a name. A Wikipedia article where the place
+ * shows none (`first-article`, #1964) gives a reader a page to open and takes
+ * none away.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
   'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
-  'first-name',
+  'first-name', 'first-article',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 
@@ -147,7 +149,7 @@ export function passesAsUnseen(field: string): boolean {
  * null. `sameImage` is whether the place keeps its picture: a credit passes
  * only beside the same file, and only one that names a licence. A
  * value that disappears, or one that appears other than as the file's first
- * credit or the place's first Wikidata item, is no re-reading.
+ * credit, the place's first Wikidata item or its first article, is no re-reading.
  */
 export function metadataPassesTheGate(key: string, old: unknown, next: unknown, sameImage: boolean): GatePass | null {
   if (key === 'imageCredit') {
@@ -166,6 +168,11 @@ export function metadataPassesTheGate(key: string, old: unknown, next: unknown, 
   // item replaced by another is a different object, and stays a question.
   if (key === 'wikidataQid' && isEmptyValue(old) && typeof next === 'string' && WIKIDATA_ITEM.test(next)) {
     return 'own-item';
+  }
+  // The article its item links, English or not, where the place shows none
+  // (#1964). An article replaced or removed stays a question.
+  if (key === 'wikipediaUrl' && isEmptyValue(old) && typeof next === 'string' && !isEmptyValue(next)) {
+    return 'first-article';
   }
   return metadataKeyPassesUnseen(key, next) ? 'unseen' : null;
 }

@@ -478,6 +478,50 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
     }
   });
 
+  it('writes an article where the place shows none, and asks about another one (#1964)', async () => {
+    // Waltherplatz in Bolzano has no English article, so its first is the German one.
+    const GERMAN = 'https://de.wikipedia.org/wiki/Waltherplatz';
+    const created = await upsertExperienceRecord(site({}));
+    const stored = (await pool.query<{ metadata: Record<string, unknown> }>(
+      'SELECT metadata FROM experiences WHERE id = $1', [created.experienceId],
+    )).rows[0].metadata;
+    const record = (wikipediaUrl: string | null) => site({ ...stored, wikipediaUrl });
+    await upsertExperienceRecord(record(null));
+    await pool.query(
+      `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
+        WHERE experience_id = $1 AND source_id = $2`,
+      [created.experienceId, archaeology],
+    );
+    const log = (await pool.query<{ id: number }>(
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
+    )).rows[0].id;
+    const state = async () => (await pool.query<{ article: string | null; pointer: number | null; state: string }>(
+      `SELECT e.metadata->>'wikipediaUrl' AS article, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
+         FROM experiences e JOIN source_records m ON m.experience_id = e.id AND m.source_id = $2
+        WHERE e.id = $1`,
+      [created.experienceId, archaeology],
+    )).rows[0];
+    try {
+      // The question an earlier run left open closes with the write.
+      await pool.query('UPDATE source_records SET pending_change_sync_log_id = $2 WHERE experience_id = $1', [created.experienceId, log]);
+      expect((await state()).article).toBeNull();
+      const arrived = await upsertExperienceRecord(record(GERMAN), { syncLogId: log });
+      expect(arrived.changeSet.heldFields).toEqual([]);
+      expect(arrived.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([['metadata.wikipediaUrl', 'first-article']]);
+      expect(await state()).toEqual({ article: GERMAN, pointer: null, state: 'verified' });
+
+      const replaced = await upsertExperienceRecord(record('https://it.wikipedia.org/wiki/Piazza_Walther'), { syncLogId: log });
+      expect(replaced.changeSet.heldFields.map(f => f.field)).toEqual(['metadata.wikipediaUrl']);
+      expect(await state()).toEqual({ article: GERMAN, pointer: log, state: 'verified' });
+    } finally {
+      await pool.query('UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1', [created.experienceId]);
+      await pool.query('UPDATE experiences SET metadata = $2 WHERE id = $1', [created.experienceId, stored]);
+      await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);
+      await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [log]);
+    }
+  });
+
   it('writes a field no reader is shown and a typographic rewrite, and asks about the rest (#1834)', async () => {
     // Gondwana Rainforests of Australia's description, one apostrophe apart, beside
     // a local name no reader is shown.
