@@ -3,7 +3,7 @@
  * #1272, #1249, #1768, #1913, #2342).
  * GET /api/admin/jev/usage
  *
- * Six questions are asked of it, counted apart and added up. The sources
+ * Seven questions are asked of it, counted apart and added up. The sources
  * card's: the rows of `experience_view_suggestions`, one per call, and the
  * agreement compares each curator's choice of a source with the newest
  * suggestion made for the same views — a choice that kept the place's own
@@ -46,7 +46,10 @@
  * place's newest reading with what a curator did after it — a planned kind
  * with their answer about it (*belongs* agrees); a live kind, once the arrival
  * is answered, with whether the place is published in that kind; *none*, once
- * answered, with an arrival kept out and no kind added.
+ * answered, with an arrival kept out and no kind added. What a marker's
+ * inscription says of a famous person (ADR-0277): the rows of
+ * `life_marker_readings`, one per call. A run applies the reading and asks no
+ * curator, so nothing is compared.
  */
 
 import type { JevUsage } from '../../api/responses/admin.js';
@@ -238,12 +241,16 @@ export async function getJevUsage(): Promise<JevUsage> {
       ) v
      WHERE v.agreed IS NOT NULL
   `);
+  const markers = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
+    SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM life_marker_readings
+  `);
   const visits = arrivals.rows[0];
   const asked = questions.rows[0];
   const byQuestion = [
     figures('views', views.rows[0]), figures('componentItems', items.rows[0]), figures('mergeProposals', pairs.rows[0]),
     figures('visits', { ...visits, compared: visits.compared + asked.compared, agreed: visits.agreed + asked.agreed }),
     figures('pointHints', hints.rows[0]), figures('kinds', kinds.rows[0]),
+    figures('lifeMarkers', { ...markers.rows[0], compared: 0, agreed: 0 }),
   ];
   const inputTokens = byQuestion.reduce((sum, q) => sum + q.inputTokens, 0);
   return {

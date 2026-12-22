@@ -1863,7 +1863,7 @@ export interface PlacementCount {
 export type PlacementCounts = PlacementCount[];
 
 /**
- * Which card asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), or an arriving place's card on which kind it belongs to (#2342).
+ * What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on what an inscription says (#1884), which no curator answers, so its compared and agreed are 0.
  */
 export type JevUsageByQuestionItemQuestion = typeof JevUsageByQuestionItemQuestion[keyof typeof JevUsageByQuestionItemQuestion];
 
@@ -1875,10 +1875,11 @@ export const JevUsageByQuestionItemQuestion = {
   visits: 'visits',
   pointHints: 'pointHints',
   kinds: 'kinds',
+  lifeMarkers: 'lifeMarkers',
 } as const;
 
 export type JevUsageByQuestionItem = {
-  /** Which card asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), or an arriving place's card on which kind it belongs to (#2342). */
+  /** What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on what an inscription says (#1884), which no curator answers, so its compared and agreed are 0. */
   question: JevUsageByQuestionItemQuestion;
   /**
      * Suggestions asked for: one call each on the sources card and per reading of an arriving place, one question each on the component-items and near-places cards and per hint on the Where is it? card.
