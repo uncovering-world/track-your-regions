@@ -61,7 +61,7 @@ import { WORSHIP_KIND } from './worship/places.js';
 import { mergeSurroundings, surroundingsArrivals, type SurroundingsKind } from './places/surroundingsTier.js';
 import { buildingEnd, fetchStandingFacts, refuseNeverBuilt } from './places/gone.js';
 import { readAdmittedMuseums, refuseHeldInMuseums, statementsThrough } from './places/heldInMuseum.js';
-import { attachMakers } from './places/makers.js';
+import { attachMakers, worksBeside } from './places/attachMakers.js';
 import { worldHistory } from './places/worldMemory.js';
 import { typeOf, typeToday, worshipVerdict } from './worship/worshipTest.js';
 import type { WorshipTrees } from './worship/classes.js';
@@ -275,7 +275,7 @@ async function fetchWorshipItems(
     }), pool, surroundingsHeld, undefined, history.memory);
   mergeSurroundings(items, filtered, surroundings, (place) => place.qid, surroundingsHeld);
   // Who made each admitted place, as the pass's gather read its item (#2651).
-  await attachMakers(items, { gathered, run });
+  await attachMakers(items, { gathered, run }, await worksBeside(WORSHIP_SOURCE_ID));
   // Not read this run (`surroundings.skipped`): its rows stay as they are.
   const spareTier = surroundings.skipped ? 'surroundings' as const : undefined;
   // Each place's type is read from the classes that hold today, whichever door or tier typed it (#3255):

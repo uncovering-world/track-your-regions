@@ -169,6 +169,25 @@ describe("a place's makers (#2651)", () => {
     expect(await placeMakers()).toHaveLength(2);
   });
 
+  it('takes a building\'s creator off past the gate, filed as passed (unstated-maker), unless a curator refused it (#3376)', async () => {
+    // Tenryū-ji's case: a verified place showing a painter who made neither the building nor its garden.
+    await upsertExperienceRecord({ ...params(archaeology, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER, SCULPTOR] });
+    await pool.query(
+      `INSERT INTO experience_held_decisions (experience_id, field, answer, value) VALUES ($1, 'makers', 'refused', $2::jsonb)`,
+      [PLACE, JSON.stringify([BUILDER])],
+    );
+    const refused = await upsertExperienceRecord({ ...params(archaeology, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
+    expect(heldOf(refused)).toContain('makers');
+    expect(await placeMakers()).toHaveLength(2);
+    await pool.query('DELETE FROM experience_held_decisions WHERE experience_id = $1', [PLACE]);
+    const passed = await upsertExperienceRecord({ ...params(archaeology, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
+    expect(heldOf(passed)).not.toContain('makers');
+    expect(passed.changeSet.changedFields).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'makers', old: [BUILDER, SCULPTOR], new: [BUILDER], passedTheGate: 'unstated-maker' }),
+    ]));
+    expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
+  });
+
   it('holds a change to a shown list, and its removal, for a curator', async () => {
     await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
     const changed = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR] });

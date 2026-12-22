@@ -73,6 +73,20 @@ describe('decideMakers', () => {
     expect(decision.held).toEqual([expect.objectContaining({ old: null, new: [CHALGRIN, GOUST], held: true })]);
   });
 
+  it('takes off a building\'s creator whose part nothing states, and asks nobody (#3376)', () => {
+    const WORSHIP = { ...open, sourceId: 4, held: true };
+    const shonen: Maker = { item: 'Q9450402', label: 'Suzuki Shōnen', role: 'creator' };
+    const coyne: Maker = { item: 'Q9450403', label: 'André Coyne', role: 'creator' };
+    const engineer: Maker = { ...coyne, role: 'engineer' };
+    expect(decideMakers([shonen], [], WORSHIP)).toMatchObject({ write: [], held: [], written: [{ new: null, passedTheGate: 'unstated-maker' }] });
+    expect(decideMakers([coyne, BACON], [BACON, engineer], WORSHIP)).toMatchObject({ write: [BACON, engineer], held: [] });
+    // Nothing else of the list may move with it, and a curator's word against it stands.
+    expect(decideMakers([shonen, BACON], [], WORSHIP)).toMatchObject({ write: null, held: [{ new: null }] });
+    expect(decideMakers([shonen], [CHALGRIN], WORSHIP)).toMatchObject({ write: null, held: [{ new: [CHALGRIN] }] });
+    expect(decideMakers([shonen], [], { ...WORSHIP, refused: true })).toMatchObject({ write: null, held: [{ new: null }] });
+    expect(decideMakers([shonen], [], { ...WORSHIP, claimed: ['makers'] }).write).toBeNull();
+  });
+
   it('holds the removal of a shown list on a place a reader sees', () => {
     const decision = decideMakers([FRENCH, BACON], [], { ...open, held: true });
     expect(decision.write).toBeNull();

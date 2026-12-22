@@ -462,7 +462,7 @@ export interface WikidataLandmark {
   itemPictures: readonly string[];
   /**
    * Who made it and in what role, as the pass's gather read its item
-   * (`places/makers.ts attachMakers`, #2651). Absent where the gather read
+   * (`places/attachMakers.ts attachMakers`, #2651). Absent where the gather read
    * none of it, and the place's list then stands as it is.
    */
   makers?: Maker[];

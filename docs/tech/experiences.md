@@ -3293,7 +3293,8 @@ statement, by `lifetimeWrites.ts` (§ How a run writes a place's periods), which
 under the place's lock and files it with its class beside the run's other fields; like the others it raises no
 question, sets no held pointer and demotes no verified membership.
 A twelfth, `first-makers`, is a list of makers where the place shows none (#2710), decided by
-`makerWrites.ts` the same way (§ A place's makers).
+`makerWrites.ts` the same way (§ A place's makers). `unstated-maker` is a building's creator taken
+off, or filed under their trade, decided there too (#3376).
 Another, `first-name`, is a name where the place holds its own Wikidata item as its name
 (#3164): a run that found no label once wrote the id, and a reader saw "Q96781729" on the
 memorial to the children of Krasny Bereg. An id is never a name, so the first real one fills it
@@ -8775,7 +8776,7 @@ best-ranked statements, with each statement's role qualifiers `P3831` and `P2868
 (`P84`), through both doors: the live query in `fetchEntityFacts` (`publicArt/queries.ts`) and the
 subset in `subsetEntityFacts` (`subset/publicArt.ts`). A creator statement whose role qualifier
 names an architect (Q42973) is filed as an architect, and one naming a bell founder (Q474306) as
-*Cast by* (`ROLE_QUALIFIER_ITEMS`); every other creator is *Made by*. Measured on the dev
+*Cast by* (`ROLE_QUALIFIER_ITEMS`); every other creator of a work is *Made by*. Measured on the dev
 catalogue's subset over the creators of the seven place kinds (2026-12-01): 27 creator statements
 carry `P3831` and 6 carry `P2868`; their values are anonymous (13), sculptor (10), architect (5),
 landscape architect, bell founder, clockmaker and a handful of others, and none names an engineer
@@ -8796,6 +8797,20 @@ its creator or architect (`MAKER_PROPERTIES`, § The local Wikidata subset in `d
 built before that scope holds them for few makers (112 of the 2164 on the dev catalogue on
 2026-12-01), and those makers stay plain until the subset is rebuilt.
 
+**A building's creators** (#3376). Of a place that neither Public art nor Monuments & memorials
+admits (`worksBeside`), Wikidata names as creator anybody who had a part in it: a painter of a
+ceiling (Suzuki Shōnen, Tenryū-ji), the ruler who had it built (Hadrian, the Temple of Venus and
+Roma), the foundry of its bells (Paccard, the Basilica of the Visitation in Annecy). Such a creator
+is kept only where their own trade (`P106`) says what they did (`buildingRole`): an architect is the
+*Architect* (Libon, the Temple of Olympian Zeus), a civil engineer the *Engineer* (André Coyne, the
+Kariba Dam). A painter or a sculptor who is an architect too is no answer, since Michelangelo painted
+the Sistine Chapel. A creator the local subset does not hold is not read as one with no trade: the
+building's list is left as it stands. Read on the 119 such creators of the dev catalogue on
+2026-12-22: 12 become architects and 3 engineers, 6 were named as architects already, and 98 go.
+Known and accepted: an artist whose work a chapel is loses the line until a curator names them
+(Matisse in Vence, Domenico Chiocchetti's Italian Chapel on Orkney), and Kobori Enshū, who laid out
+a garden of Shōren-in, reads as its architect.
+
 Wikidata's roles are rough, and the card shows them as they come until a curator corrects them.
 The Statue of Liberty's creators are Bartholdi, Eiffel and Hunt, and only Bartholdi's statement
 says sculptor; The Thinker's are Rodin and the Fonderie Hébrard. A curator makes Eiffel the
@@ -8805,29 +8820,30 @@ engineer, Hunt the architect, and the foundry *Cast by*.
 membership every pass; the place's list is one field, `makers`, marked `shown` in
 `@tyr/shared/placeFields` and named so in a change record and a claim. A curator's claimed list is
 theirs: a reading naming other makers is filed as a conflict (`accept-source` takes it and releases
-the claim). While another admitted source's standing view names other makers, the place keeps
-what it holds and nothing is proposed (#1246). Otherwise, on a place a reader sees, a reading
-naming other makers than the place shows is held for a curator, and published as rows
-(`writeTakenMakers`); anywhere else it is written. The first list on a place that shows none only
-fills in a blank, so it is written past the gate and filed as passed (`first-makers`, #2710), as a
-first subtitle and a first date are: the verified Arc de Triomphe takes its four architects without
-a question. A change to a shown list, or its removal, stays held, and so does a first list a curator
-has already refused (their standing answer, matched as a set), which the queue then keeps not
-asking. The second of a place's kinds
-then finds the list written and asks nothing, so the Statue of Liberty, in Public art and in
-Monuments & memorials, is not asked twice. A change both kinds propose to a shown list still
-raises a held card on each membership, as every place field does (#1264); one answer settles both,
-since the answer is matched by the place and the value. An unchanged set is no change: the same makers in the same roles (`sameMakers`,
-by item or folded name, in any order) ask nothing and leave the list in its stored order. A name
-Wikidata re-worded for the same item is written in its row, held or not and without a question, so
-a label corrected there reaches the card, and so is an item's English article that arrived, moved
-or went (#2712), since it is the item's and no claim about the place; the same names in another
-order write nothing. For that reason an article also reaches a list a curator claimed, and one
-another source's view contradicts: each stored maker the reading names by its item takes the
-reading's article under the stored wording and role, and nothing else of the list moves. A curator's standing answer is matched to a proposal the same way, as a set
-(`answeredValueSql`, read by the queue's conflict and held reads and by `heldDecisions.ts`): the
-live service answers a list in no fixed order, and a reading the curator said no to is not a new
-question for coming back in another.
+the claim). While another admitted source's standing view names other makers, the place keeps what
+it holds and nothing is proposed (#1246). Otherwise, on a place a reader sees, a reading naming
+other makers than the place shows is held for a curator, and published as rows (`writeTakenMakers`);
+anywhere else it is written. The first list on a place that shows none only fills in a blank, so it
+is written past the gate and filed as passed (`first-makers`, #2710), as a first subtitle and a
+first date are: the verified Arc de Triomphe takes its four architects without a question. A
+building's creator that goes, or takes the role of their trade, passes too (`unstated-maker`,
+#3376), where nothing else of the list moves. Any other change to a shown list, or its removal,
+stays held, and so does a first list a curator has already refused (their standing answer, matched
+as a set), which the queue then keeps not asking. The second of a place's kinds then finds the list
+written and asks nothing, so the Statue of Liberty, in Public art and in Monuments & memorials, is
+not asked twice. A change both kinds propose to a shown list still raises a held card on each
+membership, as every place field does (#1264); one answer settles both, since the answer is matched
+by the place and the value. An unchanged set is no change: the same makers in the same roles
+(`sameMakers`, by item or folded name, in any order) ask nothing and leave the list in its stored
+order. A name Wikidata re-worded for the same item is written in its row, held or not and without a
+question, so a label corrected there reaches the card, and so is an item's English article that
+arrived, moved or went (#2712), since it is the item's and no claim about the place; the same names
+in another order write nothing. For that reason an article also reaches a list a curator claimed,
+and one another source's view contradicts: each stored maker the reading names by its item takes the
+reading's article under the stored wording and role, and nothing else of the list moves. A curator's
+standing answer is matched to a proposal the same way, as a set (`answeredValueSql`, read by the
+queue's conflict and held reads and by `heldDecisions.ts`): the live service answers a list in no
+fixed order, and a reading the curator said no to is not a new question for coming back in another.
 
 **The curator's field** (`MakersField` in `CurationDialog`): a row per maker with its name, its
 role from a menu that shows each role's hint under its name, and a button that takes the row off,

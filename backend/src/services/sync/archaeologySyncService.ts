@@ -93,7 +93,7 @@ import { wikipediaStructureFor } from './wikipediaStructure.js';
 import { readershipDoorFor, readUnderFloor, type UnderFloorReader } from './readershipDoor.js';
 import { POOL_MIN_SITELINKS as WORKS_POOL_FLOOR } from './museum/queries.js';
 import { worldHistory } from './places/worldMemory.js';
-import { attachMakers } from './places/makers.js';
+import { attachMakers, worksBeside } from './places/attachMakers.js';
 import { readAdmittedMuseums, refuseHeldInMuseums, statementsThrough } from './places/heldInMuseum.js';
 
 // =============================================================================
@@ -220,7 +220,9 @@ async function fetchArchaeologyItems(
     id: (item) => item.qid, name: (item) => item.label, type: (item) => item.type, judged: (item) => item.type !== 'museum',
   }, LOG_PREFIX);
   // Who made each admitted site, as the pass's gather read its item (#2651); a museum is read by none.
-  await attachMakers(items.filter((item): item is CollectedArchaeologySite => item.type !== 'museum'), await gather(progress));
+  await attachMakers(
+    items.filter((item): item is CollectedArchaeologySite => item.type !== 'museum'), await gather(progress), await worksBeside(ARCHAEOLOGY_SOURCE_ID),
+  );
 
   // The works floor is a question about museums and their finds (ADR-0044). A
   // site holds none, so counting sites here would compare what the catalogue

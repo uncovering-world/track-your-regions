@@ -37,7 +37,7 @@ import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type Surr
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
 import type { LifetimeReading } from './places/lifetime.js';
 import { MONUMENTS_KIND_ID, START_READINGS } from './places/kindStarts.js';
-import { attachMakers } from './places/makers.js';
+import { attachMakers, worksBeside } from './places/attachMakers.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { CLAUDE_LEAD_MODEL } from '../ai/leadDedicationModels.js';
 import { leadDedicationReader, settleUnavailableMark } from './places/leadDedication.js';
@@ -530,7 +530,7 @@ async function fetchLandmarkItems(
   await refuseNeverBuilt(items, filtered, sparql, { id: (item) => item.qid, name: (item) => item.label, type: (item) => item.type }, LOG_PREFIX);
   await classifier.retype?.(items, sparql);
   // Who made each admitted place, read once for the pass whichever kind asked (#2651).
-  await attachMakers(items, { gathered, run });
+  await attachMakers(items, { gathered, run }, await worksBeside(sourceId));
   // Whom or what each admitted place commemorates, and the people and figures
   // it depicts, once the kinds have decided (#2144, #2404, #2436): Public
   // art's and Monuments & memorials' alone. Every other kind leaves the lines.

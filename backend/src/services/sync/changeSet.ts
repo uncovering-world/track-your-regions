@@ -125,13 +125,15 @@ export type FieldSignificance = 'major' | 'minor';
  * holds its own Wikidata item as its name (`first-name`, #3164) fills a name a
  * reader never had: an id is never a name. A Wikipedia article where the place
  * shows none (`first-article`, #1964) gives a reader a page to open and takes
- * none away.
+ * none away. A building's creator whose part the source does not state
+ * (`unstated-maker`, #3376) goes, or takes the role of their trade: decided by
+ * `makerWrites.ts`.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
   'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
-  'first-name', 'first-article',
+  'first-name', 'first-article', 'unstated-maker',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 

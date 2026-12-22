@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Maker } from '@tyr/shared/makers';
-import { attachMakers, makersOfStatements, type MakerStatement } from './makers.js';
+import { attachMakers } from './attachMakers.js';
+import { buildingRole, makersOfBuilding, makersOfStatements, type MakerStatement } from './makers.js';
 import type { GatheredPlaces } from './gather.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 
@@ -36,6 +37,34 @@ describe('makersOfStatements (#2651)', () => {
   });
 });
 
+// The trades as the dev catalogue's subset held them on 2026-12-22, and their items.
+const ARCHITECT = 'Q42973';
+const PAINTER = 'Q1028181';
+const SCULPTOR = 'Q1281618';
+const CIVIL_ENGINEER = 'Q13582652';
+const MONARCH = 'Q116';
+
+describe('a building\'s creators (#3376)', () => {
+  it('are named by the trade that says what they did, and by no other', () => {
+    expect(buildingRole([ARCHITECT])).toBe('architect'); // Libon, the Temple of Olympian Zeus
+    expect(buildingRole([CIVIL_ENGINEER])).toBe('engineer'); // André Coyne, the Kariba Dam
+    expect(buildingRole([SCULPTOR, PAINTER, ARCHITECT])).toBeNull(); // Michelangelo, the Sistine Chapel
+    expect(buildingRole([PAINTER])).toBeNull(); // Suzuki Shōnen, Tenryū-ji
+    expect(buildingRole([MONARCH])).toBeNull(); // Mindon Min, the Kuthodaw Pagoda
+    expect(buildingRole([])).toBeNull(); // Fonderie Paccard, the Basilica of the Visitation
+  });
+
+  it('leave the makers whose role is stated as they are, each named once', () => {
+    // The Feldkapelle names Peter Zumthor as its creator and as its architect, the Sagrada Família Gaudí and, as a creator, its first architect.
+    const zumthor: Maker = { item: 'Q9450301', label: 'Peter Zumthor', role: 'architect' };
+    const villar: Maker = { item: 'Q9450302', label: 'Francisco de Paula del Villar y Lozano', role: 'creator' };
+    const trades = new Map([['Q9450301', [ARCHITECT]], ['Q9450302', [ARCHITECT]]]);
+    expect(makersOfBuilding([{ ...zumthor, role: 'creator' }, zumthor], trades)).toEqual([zumthor]);
+    expect(makersOfBuilding([villar, zumthor], trades)).toEqual([zumthor, { ...villar, role: 'architect' }]);
+    expect(makersOfBuilding([villar], new Map())).toEqual([]);
+  });
+});
+
 describe('attachMakers (#2712)', () => {
   // Saint Peter's Square (Q83425) and its architect Bernini (Q160538), as the dev catalogue's subset
   // holds them, with his English article; the second maker is the fixture's own item, with none.
@@ -58,7 +87,7 @@ describe('attachMakers (#2712)', () => {
 
   it('gives each maker the English article its item has, and leaves one with none plain', async () => {
     const records = [{ qid: SQUARE } as { qid: string; makers?: Maker[] }];
-    await attachMakers(records, { gathered: gathered(), run: runOf(door()) });
+    await attachMakers(records, { gathered: gathered(), run: runOf(door()) }, null);
     expect(records[0].makers).toEqual([{ ...BERNINI, article: BERNINI_ARTICLE }, UNLINKED]);
   });
 
@@ -67,11 +96,32 @@ describe('attachMakers (#2712)', () => {
     const pass = gathered();
     const publicArt = [{ qid: SQUARE } as { qid: string; makers?: Maker[] }];
     const monuments = [{ qid: SQUARE } as { qid: string; makers?: Maker[] }];
-    await attachMakers(publicArt, { gathered: pass, run: runOf(sparql) });
-    await attachMakers(monuments, { gathered: pass, run: runOf(sparql) });
+    await attachMakers(publicArt, { gathered: pass, run: runOf(sparql) }, null);
+    await attachMakers(monuments, { gathered: pass, run: runOf(sparql) }, null);
     expect(sparql).toHaveBeenCalledTimes(1);
     expect(monuments[0].makers?.[0].article).toBe(BERNINI_ARTICLE);
     // Each record holds its own copy: the gather's list is left as it was read.
     expect(pass.shares.values().next().value?.facts.get(SQUARE)?.makers).toEqual([BERNINI, UNLINKED]);
+  });
+
+  it('asks a building\'s creators for their trades once for the pass, and nothing of a work\'s (#3376)', async () => {
+    const TENRYUJI = 'Q9450401';
+    const shonen: Maker = { item: 'Q9450402', label: 'Suzuki Shōnen', role: 'creator' };
+    const pass: GatheredPlaces = {
+      shares: new Map([[{} as never, { facts: new Map([[TENRYUJI, { makers: [shonen] }]]) } as never]]), pooled: 1, classes: new Set(),
+    };
+    const sparql = vi.fn<SparqlFn>(async (query) => (query.includes('wdt:P106')
+      ? [{ entity: { value: `http://www.wikidata.org/entity/${shonen.item}` }, item: { value: `http://www.wikidata.org/entity/${PAINTER}` } }] : []));
+    const read = async (works: ReadonlySet<string> | null) => {
+      const records = [{ qid: TENRYUJI } as { qid: string; makers?: Maker[] }];
+      await attachMakers(records, { gathered: pass, run: runOf(sparql) }, works);
+      return records[0].makers;
+    };
+    expect(await read(new Set())).toEqual([]);
+    expect(await read(new Set())).toEqual([]);
+    expect(sparql.mock.calls.filter(([query]) => query.includes('wdt:P106'))).toHaveLength(1);
+    // The same item as a place of Public art, read by its own run and by another kind's.
+    expect(await read(null)).toEqual([shonen]);
+    expect(await read(new Set([TENRYUJI]))).toEqual([shonen]);
   });
 });

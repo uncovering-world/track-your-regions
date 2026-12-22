@@ -4,6 +4,9 @@ import { fetchClassPool, fetchContainerFacts, fetchEntitiesByIds, fetchEntityFac
 import { fetchSubjectFacts } from '../publicArt/subjects.js';
 import { fetchItemStatements } from '../publicArt/gardens.js';
 import { subsetOnlyDoor } from './reader.js';
+import { attachMakers } from '../places/attachMakers.js';
+import type { GatheredPlaces } from '../places/gather.js';
+import type { Maker } from '@tyr/shared/makers';
 
 /**
  * Public Art's questions answered from the local subset (#1459), against
@@ -184,6 +187,16 @@ describe('Public Art read from the subset (#1459)', () => {
   it('reads the makers a work names, items only, and nothing of one that names none (#2037)', async () => {
     const makers = await fetchItemStatements(door, [MONA_LISA, KAILASH], 'P170');
     expect([...makers]).toEqual([[MONA_LISA, [LEONARDO]]]);
+  });
+
+  it("takes a building's creator of no trade off, and leaves the list of one whose creator the subset does not hold (#3376)", async () => {
+    // The Buddha is kept with no trade here; Leonardo is named by the Mona Lisa and not kept.
+    const creator = (item: string): Maker => ({ item, label: item, role: 'creator' });
+    const facts = new Map([[KAILASH, { makers: [creator(THE_BUDDHA)] }], [LOUVRE, { makers: [creator(THE_BUDDHA), creator(LEONARDO)] }]]);
+    const gathered: GatheredPlaces = { shares: new Map([[{} as never, { facts } as never]]), pooled: 2, classes: new Set() };
+    const records: Array<{ qid: string; makers?: Maker[] }> = [{ qid: KAILASH }, { qid: LOUVRE }];
+    await attachMakers(records, { gathered, run: { sparql: door, phase: () => undefined, step: async () => undefined } }, new Set());
+    expect(records).toEqual([{ qid: KAILASH, makers: [] }, { qid: LOUVRE, makers: undefined }]);
   });
 
   it('reads where a work was found and the earliest year it was made in, and leaves both absent where none is stated (#2730)', async () => {
