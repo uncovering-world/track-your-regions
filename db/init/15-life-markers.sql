@@ -59,6 +59,25 @@ CREATE TABLE IF NOT EXISTS workbench.life_marker_readings (
 );
 CREATE INDEX IF NOT EXISTS life_marker_readings_person ON workbench.life_marker_readings (person, asked_at DESC);
 
+-- The photos of Wikimedia Commons taken within 60 m of a listed person's marker whose words the map
+-- does not hold, each with every category it shows (ADR-0294): beside node/671785382 in Berlin stands
+-- 'Gedenktafel Haberlandstr 8 (Schöb) Albert Einstein.JPG', filed under 'Here-lived plaques in Berlin'.
+-- One row per marker, the newest answer, asked again after 90 days or once the marker stands elsewhere.
+-- An ask that brought no answer writes nothing. Writer and reader: services/sync/lifeMarkers/photoStore.ts,
+-- for the run of source 14.
+CREATE TABLE IF NOT EXISTS workbench.life_marker_photos (
+    -- the marker's OpenStreetMap object: 'node/671785382'
+    marker   varchar(40) NOT NULL CONSTRAINT life_marker_photos_pkey PRIMARY KEY
+        CONSTRAINT life_marker_photos_marker_check CHECK (source_id_fits_scheme('osm-object', marker)),
+    -- where the marker stood when Commons was asked
+    lon      double precision NOT NULL,
+    lat      double precision NOT NULL,
+    -- the photos, the nearest first; empty where there is none:
+    -- [{"file": "Schild Einstein.JPG", "distanceM": 0.4, "categories": ["Here-lived plaques in Berlin"]}]
+    photos   jsonb NOT NULL CONSTRAINT life_marker_photos_photos_check CHECK (jsonb_typeof(photos) = 'array'),
+    asked_at timestamptz NOT NULL DEFAULT now()
+);
+
 -- What Jev read a listed person did at the place their marker marks, for a pair life_marker_readings
 -- holds as life: which of the five acts the inscription says, and whether it speaks of a house or a
 -- site near the marker rather than at it. Ada Lovelace's plaque at Fordhook in London says she lived

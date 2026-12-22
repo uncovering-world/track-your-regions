@@ -251,6 +251,10 @@ function subjectSource(subject: CommemoratedSubject, via: CommemorationVia, plac
   if (subject.readFrom === 'category') return { label: WIKIPEDIA_ENGLISH, href: article, detail: 'a category of its article' };
   // A marker's people are read off its object on the map (ADR-0277).
   if (subject.readFrom === 'map-tag') return { label: 'OpenStreetMap', href: null, detail: '© OpenStreetMap contributors' };
+  // What they did there is told by how a photo beside the marker is filed (ADR-0294); whose marker it is, by the map.
+  if (subject.readFrom === 'photo') return {
+    label: 'OpenStreetMap and Wikimedia Commons', href: null, detail: 'how a photo taken there is filed. © OpenStreetMap contributors',
+  };
   if (subject.readFrom === 'article') return { label: 'Wikipedia', href: article, detail: 'the place’s article' };
   // A house's statement is the person's own: where they were born, lived, worked or died (ADR-0293).
   if (subject.readFrom === 'statement' && via === LIFE_HOUSE) {

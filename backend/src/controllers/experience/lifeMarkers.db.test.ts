@@ -15,7 +15,8 @@ import { acceptSourceUnderLock } from './acceptSourceController.js';
 
 /**
  * Whole runs of Famous people's markers (ADR-0277) over a small layer, against
- * PostgreSQL. Jev and Commons are the only things not run: Jev answers by a
+ * PostgreSQL. Jev and Commons are the only things not run: what Commons holds beside
+ * KAFKA_SILENT is a kept answer, of no photo unless a case says otherwise; Jev answers by a
  * word of the inscription, for whether it was a life and for what they did there, and Commons credits every file it is asked about.
  *
  * The layer, in Prague, Harmannsdorf and Merano:
@@ -64,7 +65,8 @@ async function answerByWord({ state }: JevChoiceQuestion) {
 async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
   const answers = Object.fromEntries(Object.keys(questions).map((key) => {
     const years = Object.keys(questions[key].criteria).filter(option => option !== 'none');
-    const said = String(state.inscription).includes(key) ? 'yes' : 'no';
+    // By the whole word: "studied" holds "died".
+    const said = String(state.inscription).split(/\W+/).includes(key) ? 'yes' : 'no';
     const choice = { from: years[0], until: years.at(-1) }[key] ?? said;
     return [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }];
   }));
@@ -104,7 +106,17 @@ async function layerOf(objects: readonly Mapped[]): Promise<void> {
 
 async function clearPlaces(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE source_id = $1)', [LIFE_MARKERS]);
-  await pool.query('TRUNCATE workbench.life_marker_readings, workbench.life_act_readings');
+  await pool.query('TRUNCATE workbench.life_marker_readings, workbench.life_act_readings, workbench.life_marker_photos');
+  await pool.query("DELETE FROM wikidata_sitelinks WHERE id = 'Q905' AND site = 'cswiki'");
+}
+
+/** What Commons answered of the photos beside KAFKA_SILENT, and the name a copy holds of Kafka, without which nothing found is no answer. */
+async function photosBesideSilent(...photos: { file: string; distanceM: number; categories: string[] }[]): Promise<void> {
+  await pool.query(
+    `INSERT INTO workbench.life_marker_photos (marker, lon, lat, photos) VALUES ($1, 14.5, 50.1, $2)
+     ON CONFLICT (marker) DO UPDATE SET photos = EXCLUDED.photos`, [refOf(KAFKA_SILENT), JSON.stringify(photos)],
+  );
+  await pool.query("INSERT INTO wikidata_sitelinks (id, site, title) VALUES ('Q905', 'cswiki', 'Franz Kafka') ON CONFLICT DO NOTHING");
 }
 
 /** The name accepted of the marker's record on the place (ADR-0287). */
@@ -165,6 +177,7 @@ beforeEach(async () => {
   vi.mocked(askJevChoice).mockReset().mockImplementation(answerByWord);
   vi.mocked(askJevChoices).mockReset().mockImplementation(actsByWord);
   await clearPlaces();
+  await photosBesideSilent();
   await layerOf(LAYER);
 });
 
@@ -182,7 +195,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'admitted', [refOf(SUTTNER_HOME)]: 'admitted' });
     expect(status).toBe('success');
     expect(line).toMatch(/2 created/);
-    expect(line).toContain('Markers without an inscription on OpenStreetMap, not read: 1');
+    expect(line).toContain('Markers without an inscription on OpenStreetMap: 0 told by a photo on Commons, 1 by nothing');
 
     const { rows } = await pool.query(
       `SELECT e.name, m.type, k.name AS kind, m.curation_state, e.image_url, e.metadata->>'inscription' AS inscription,
@@ -277,9 +290,9 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
       await pool.query('DELETE FROM enwiki_page_items WHERE page = 990018841');
       await pool.query('DELETE FROM enwiki_pages WHERE id = 990018841');
     };
+    await forget();
     await run();
     expect(await written()).toEqual(['Q18456', 'Q905'].map(item => ({ item, article_url: null, description: null })));
-    await forget();
     try {
       // Kafka's English article is known by the structure alone, as most people's is; von Suttner is given none, and a German one.
       await pool.query("INSERT INTO enwiki_pages (id, namespace, title) VALUES (990018841, 0, 'Franz_Kafka')");
@@ -504,6 +517,36 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await run();
     expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'admitted', [refOf(SUTTNER_HOME)]: 'refused' });
   });
+
+  it('admits a marker without words by the photo beside it, and leaves it standing where Commons does not answer (ADR-0294)', async () => {
+    await photosBesideSilent({ file: 'Franz Kafka plaque.jpg', distanceM: 3, categories: ['Here-lived plaques in Prague'] });
+    expect((await run()).line).toContain('on OpenStreetMap: 1 told by a photo on Commons, 0 by nothing');
+    const place = async () => (await pool.query(
+      `SELECT e.name, m.type, m.curation_state, e.image_url, e.metadata ? 'inscription' AS inscribed, e.metadata->'markerObject'->>'photo' AS photo, s.read_from, s.acts, s.near
+         FROM source_records m JOIN experiences e ON e.id = m.experience_id JOIN experience_subjects s ON s.experience_id = e.id
+        WHERE m.source_id = $1 AND m.external_id = $2 AND m.admission = 'admitted'`, [LIFE_MARKERS, refOf(KAFKA_SILENT)],
+    )).rows;
+    const lived = [{
+      name: 'Franz Kafka: lived here', type: 'residence', curation_state: 'auto', image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Franz%20Kafka%20plaque.jpg',
+      inscribed: false, photo: 'Franz Kafka plaque.jpg', read_from: 'photo', acts: ['lived'], near: false,
+    }];
+    expect(await place()).toEqual(lived);
+    expect((await run()).line).toMatch(/0 created, 0 updated, 3 unchanged/);
+
+    await pool.query("UPDATE workbench.life_marker_photos SET asked_at = now() - interval '91 days'");
+    const door = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('{"error":{"code":"badvalue","info":"no"}}', { status: 200 }));
+    try {
+      expect((await run()).line).toContain('Commons did not answer about 1 left as they are and 0 the next run asks about');
+    } finally {
+      door.mockRestore();
+    }
+    expect(await place()).toEqual(lived);
+    // An answer that no photo speaks of him takes it off.
+    await photosBesideSilent();
+    await pool.query('UPDATE workbench.life_marker_photos SET asked_at = now()');
+    await run();
+    expect(await place()).toEqual([]);
+  }, 30_000);
 
   it('fails by name and removes nothing without a layer, or with one that names nobody listed', async () => {
     await run();

@@ -981,6 +981,12 @@
    "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about one inscription and one person it names"
   },
   {
+   "table": "life_marker_photos",
+   "writer": "services/sync/lifeMarkers/photoStore.ts",
+   "reader": "services/sync/lifeMarkers/photoStore.ts",
+   "when": "a run of Famous people's markers, a dry run included: one row per marker with no words, as Commons answers about the photos beside it"
+  },
+  {
    "table": "life_act_readings",
    "writer": "services/sync/lifeMarkers/actsStore.ts",
    "reader": "services/sync/lifeMarkers/actsStore.ts",

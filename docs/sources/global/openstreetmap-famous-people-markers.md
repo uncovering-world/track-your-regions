@@ -67,8 +67,9 @@ sources the terms hold there: Wikidata's English description (CC0) and the artic
 the item. On 2026-12-22, 457 of the 459 people held had a description, and all 459 an English article.
 
 **Scorecard notes.**
-- **Completeness: 1.** 641 of the 1,763 markers have no inscription, the one at Einstein's
-  home on Haberlandstraße in Berlin among them (`node/671785382`): a transparent board of 2013, tagged
+- **Completeness: 1.** 641 of the 1,763 markers have no inscription, and a photo on Commons speaks for 34 of them
+  (ADR-0294, [`wikimedia-commons-geosearch.md`](wikimedia-commons-geosearch.md)). The one at Einstein's
+  home on Haberlandstraße in Berlin is among these (`node/671785382`): a transparent board of 2013, tagged
   `plaque`, with an older stone beside it. The genre is European: 124 of the study's 127 places of the world
   list are in or around Europe.
 - **Identity: 1.** An object re-mapped under another id is another place to the run.

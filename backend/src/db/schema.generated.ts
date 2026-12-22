@@ -1183,6 +1183,15 @@ export interface LifeHomeReadingsRow {
   asked_at: Date;
 }
 
+/** The table `life_marker_photos`. */
+export interface LifeMarkerPhotosRow {
+  marker: string;
+  lon: number;
+  lat: number;
+  photos: unknown;
+  asked_at: Date;
+}
+
 /** The table `life_marker_readings`. */
 export interface LifeMarkerReadingsRow {
   id: number;
@@ -2191,6 +2200,7 @@ export const RELATION_SCHEMAS = {
   life_home_articles: "workbench",
   life_home_links: "workbench",
   life_home_readings: "workbench",
+  life_marker_photos: "workbench",
   life_marker_readings: "workbench",
   membership_crowding: "public",
   membership_fame: "public",
@@ -2592,6 +2602,9 @@ export const COLUMN_WIDTHS = {
     model: 40,
     reading: 8,
   },
+  life_marker_photos: {
+    marker: 40,
+  },
   life_marker_readings: {
     person: 16,
     model: 40,
@@ -2868,7 +2881,7 @@ export const CHECK_VALUES = {
   },
   experience_subjects: {
     acts: ["born", "lived", "studied", "worked", "died"],
-    read_from: ["statement", "category", "lead-reading", "map-tag", "article", "curator"],
+    read_from: ["statement", "category", "lead-reading", "map-tag", "photo", "article", "curator"],
   },
   experience_sync_bars: {
     signal: ["editions", "readers", "guided_readers"],

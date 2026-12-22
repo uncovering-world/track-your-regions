@@ -1,7 +1,7 @@
 # ADR-0281: Famous people's places are a kind, named by what happened there
 
 **Date:** 2026-12-22
-**Status:** Accepted — decision 1 narrowed by [ADR-0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md): a kept house of a person on neither list enters too; decisions 3 and 6 narrowed by [ADR-0289](0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md): the title starts with the person, then says what they did there
+**Status:** Accepted — decision 1 narrowed by [ADR-0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md): a kept house of a person on neither list enters too, and by [ADR-0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md): a place where the person only studied is out; decisions 3 and 6 narrowed by [ADR-0289](0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md): the title starts with the person, then says what they did there
 **Narrows:** [ADR-0277](0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md) decision 1, [ADR-0153](0153-a-field-belongs-to-the-place-or-to-one-kind.md) decision 1, [ADR-0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) decision 4
 
 ---

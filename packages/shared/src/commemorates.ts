@@ -340,11 +340,12 @@ export function subjectLineOf(field: string): SubjectLine | null {
 /**
  * Where a subject was read (`experience_subjects.read_from`): a statement of the
  * place's item, a category of its English Wikipedia article, the lead of that
- * article, the `subject:wikidata` tag of its OpenStreetMap object, the article
- * of a house in any edition, or a curator's list. A statement that names a house
- * is the person's own.
+ * article, the `subject:wikidata` tag of its OpenStreetMap object, that tag
+ * with a photo of Wikimedia Commons that says what they did there (ADR-0294),
+ * the article of a house in any edition, or a curator's list. A statement that
+ * names a house is the person's own.
  */
-export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'map-tag', 'article', 'curator'] as const;
+export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'map-tag', 'photo', 'article', 'curator'] as const;
 
 export type SubjectReadFrom = (typeof SUBJECT_READ_FROM)[number];
 
@@ -368,9 +369,10 @@ export interface CommemoratedSubject {
   /**
    * What they did there, on a place of a famous person's life, in the order of
    * `LIFE_ACTS`: as a run read it off the inscription (`readFrom: 'map-tag'`),
-   * the house's article or the person's statement, or as a curator says. Empty
-   * where none of them is known, absent where no run has read it and on every
-   * subject whose life the place was no part of.
+   * as a photo beside a marker with no words is filed (`photo`), off the house's
+   * article or the person's statement, or as a curator says. Empty where none of
+   * them is known, absent where no run has read it and on every subject whose
+   * life the place was no part of.
    */
   acts?: LifeAct[];
   /** With `acts`: whether they did it near the marker rather than at it. */
@@ -450,7 +452,7 @@ export function lifeOf(held: { acts: readonly unknown[]; near?: unknown; fromYea
 }
 
 /** Where a run reads what someone did at a place; a curator's own list names none. */
-const ACTS_READ_FROM: ReadonlySet<unknown> = new Set([undefined, 'map-tag', 'article', 'statement']);
+const ACTS_READ_FROM: ReadonlySet<unknown> = new Set([undefined, 'map-tag', 'photo', 'article', 'statement']);
 
 /** Whether a run that read a subject from there may say what they did (`experience_subjects_acts_read`). */
 export const readsActs = (readFrom: CommemoratedSubject['readFrom']): boolean => ACTS_READ_FROM.has(readFrom);

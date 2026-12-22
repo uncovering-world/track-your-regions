@@ -1,7 +1,7 @@
 # ADR-0277: A marker of a famous person's life enters on the person's fame
 
 **Date:** 2026-12-22
-**Status:** Accepted — decision 1 narrowed by [ADR-0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md): the places are a kind of their own
+**Status:** Accepted — decision 1 narrowed by [ADR-0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md): the places are a kind of their own; decision 5 narrowed by [ADR-0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md): a marker without an inscription is read by a photo beside it
 
 ---
 

@@ -44,8 +44,8 @@ scorecard:
   cadence: 2
   total: 12
   verdict: adoptable
-status: looked-at
-issue: 1306
+status: adopted
+issue: 3349
 looked_at: 2026-10-10
 ---
 
@@ -81,9 +81,25 @@ item that Wikipedia geosearch or a register code finds (`wikipedia-geosearch`, `
 from, each with its extmetadata credit, never written unasked. The terms are the product's own
 already.
 
-**Read for a curator's pick (#1341, 2026-10-12)**, and the status stays `looked-at` because no sync
-reads it: a point with no picture of its
+**Read for a curator's pick (#1341, 2026-10-12)**: a point with no picture of its
 own, opened for correction by a curator, is offered the picture files geotagged within 300 m,
 nearest first, at most twelve, each with its distance and extmetadata credit — one request when
-the curator asks, under `userAgent()`. The pick is the point's edit. Nothing is read by a run,
+the curator asks, under `userAgent()`. The pick is the point's edit. Nothing of it is written by a run,
 and nothing is proposed in the review queue (`docs/tech/experiences.md`, the point's edit).
+
+**Read by a run for the markers without words (#3349, 2026-12-23, ADR-0294).** The run of Famous people's
+markers (`experience_sources` id 14) asks for the files within 60 m of a marker whose inscription the map does not hold, 200 at most, with
+the categories each shows. The files bring no place of their own. They say what a place OpenStreetMap already ties to a
+person was in their life, where a photo names the person in full and is filed by what they did there.
+
+| Measured on 2026-12-22 | |
+|---|---|
+| Markers asked about | 640 |
+| No file within 60 m | 162 |
+| The 200-file cap hit | 14 |
+| Files read | 15,177 |
+| Markers a photo speaks for | 34 |
+
+Read on Commons: the categories are "Here-lived plaques" and its like, by country and town, and London's blue
+plaques by their own sentence, "Noël Coward lived here (blue plaque), Belgravia". The dump of
+2026-12-01 publishes no table of categories, so they are asked live.

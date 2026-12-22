@@ -59,6 +59,24 @@ describe('fieldEvidence (#2650)', () => {
     expect(fieldEvidence('name', { ...plaque, metadata: null }, READ_AT)).toBeNull();
   });
 
+  it("vouches for no tag where a photo says whose life a marker without words marks (ADR-0294)", () => {
+    const board = {
+      sourceId: 14, externalId: 'node/671785382',
+      metadata: { markerObject: { object: 'node/671785382', readAt: '2026-12-14T00:00:00.000Z', photo: 'Schild Einstein.JPG', picturedBy: 'photo' } },
+    };
+    for (const field of ['name', 'type', 'imageUrl', 'metadata.imageCredit']) expect(fieldEvidence(field, board, READ_AT)).toBeNull();
+    expect(fieldEvidence('location', board, READ_AT)?.statement).toBe('geometry');
+  });
+
+  it("names the marker's own tag for its picture where the photo says only what happened there", () => {
+    const board = {
+      sourceId: 14, externalId: 'node/671785382',
+      metadata: { markerObject: { object: 'node/671785382', readAt: '2026-12-14T00:00:00.000Z', photo: 'Schild Einstein.JPG' } },
+    };
+    for (const field of ['imageUrl', 'metadata.imageCredit']) expect(fieldEvidence(field, board, READ_AT)?.statement).toBe('wikimedia_commons or image');
+    expect(fieldEvidence('name', board, READ_AT)).toBeNull();
+  });
+
   it('says nothing where no statement or item is known', () => {
     expect(fieldEvidence('tags', { sourceId: 8, externalId: 'Q600139', metadata: null }, READ_AT)).toBeNull();
     expect(fieldEvidence('location', { sourceId: 3, externalId: 'not-an-item', metadata: null }, READ_AT)).toBeNull();

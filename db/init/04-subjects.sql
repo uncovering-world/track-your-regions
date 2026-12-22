@@ -36,7 +36,8 @@ ALTER TABLE experience_subject_lines ADD CONSTRAINT experience_subject_lines_via
 -- event), with the statement's id; a category of its English Wikipedia article ('Monuments and
 -- memorials to Abraham Lincoln'); the lead of its article, read by two language models alike
 -- (ADR-0201, ADR-0208) or as the event within a war it links; the subject:wikidata tag of the
--- marker's OpenStreetMap object (ADR-0277); the article of a house, read by Jev, or a statement of
+-- marker's OpenStreetMap object (ADR-0277), alone or with the photo of Wikimedia Commons that says
+-- what they did there ('photo', ADR-0294); the article of a house, read by Jev, or a statement of
 -- the person's own item that names the house (ADR-0293); or a curator's list. A subject is
 -- a Wikidata item: the card links its name to its article. Writer: db/subjectWriter.ts, with its
 -- line. Readers: controllers/experience/experienceQueryController.ts, the run's step and the publish.
@@ -71,7 +72,7 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 );
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_read_from_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_read_from_check
-    CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'article', 'curator'));
+    CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'photo', 'article', 'curator'));
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_article_url_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_article_url_check
     CHECK (article_url ~ '^https://[a-z][a-z-]{1,15}\.wikipedia\.org/wiki/.+');
@@ -86,6 +87,7 @@ ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_description_c
 -- says they did there (ADR-0279, ADR-0293), a list of
 -- LIFE_ACTS of @tyr/shared/commemorates in the order of a life: {lived,worked,died} on Elin Pelin's
 -- stele in Sofia. Empty where the inscription says none of the five: J. R. R. Tolkien's in Oxford.
+-- At a marker with no words a photo beside it says it: {lived} on Albert Einstein's in Berlin (ADR-0294).
 -- NULL on every other subject and on a place whose acts no run has read yet. The runs of sources 14
 -- and 15 write them with the line and leave the ones the place holds where no answer came; a curator who
 -- corrects them writes them on their own list: Giacomo Leopardi {died} at his marker in Naples.
@@ -99,7 +101,7 @@ ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_check
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_acts_read;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_read
     CHECK ((acts IS NULL) = (near IS NULL) AND NOT (near AND acts = '{}')
-        AND (acts IS NULL OR (line = 'commemorates' AND read_from IN ('map-tag', 'article', 'statement', 'curator'))));
+        AND (acts IS NULL OR (line = 'commemorates' AND read_from IN ('map-tag', 'photo', 'article', 'statement', 'curator'))));
 -- The years the inscription or the article says they were there (ADR-0280): 1723 and 1759 on George Frideric Handel's
 -- plaque in London, the same year twice where it names one, and one of the two where it says only when
 -- they came or left: Golda Meir lived at her marker in Kyiv until 1903. NULL where it says neither, on
