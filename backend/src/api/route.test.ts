@@ -156,14 +156,49 @@ const routes: Route[] = [
   }),
 ];
 
+/** The routes of the body's own tests, answered beside the ones above. */
+const bodyRoutes: Route[] = [
+  defineRoute({
+    method: 'post', path: '/guarded', access: 'signed-in', cache: 'no-store', limiter,
+    summary: 'The POST /guarded fixture',
+    body: z.object({ text: z.string() }),
+    response: Count,
+    handler: async ({ body }) => ({ n: body.text.length }),
+  }),
+  defineRoute({
+    method: 'post', path: '/large', access: 'signed-in', cache: 'no-store',
+    summary: 'The POST /large fixture',
+    body: z.object({ text: z.string() }),
+    bodyLimit: { megabytes: 2, why: 'a fixture larger than the rest' },
+    bodyLimiter: (req, res, next) => {
+      if ((req.body as { text?: string }).text === 'refuse me') res.status(429).json({ error: 'Too many requests' });
+      else next();
+    },
+    response: Count,
+    handler: async ({ body }) => ({ n: body.text.length }),
+  }),
+  defineRoute({
+    method: 'post', path: '/bodiless', access: 'public', cache: 'no-store',
+    summary: 'The POST /bodiless fixture',
+    response: Count,
+    handler: async (_input, { req }) => ({ n: req.body === undefined ? 0 : 1 }),
+  }),
+  defineRoute({
+    method: 'post', path: '/posted-form', access: 'public', cache: 'no-store',
+    summary: 'The POST /posted-form fixture',
+    foreignForm: 'The provider posts its answer as a form',
+    response: Count,
+    handler: async (_input, { req }) => ({ n: Number((req.body as { state?: string }).state) }),
+  }),
+];
+
 let server: Server;
 let port: number;
 
 beforeAll(async () => {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json());
-  app.use(routerOf(routes));
+  app.use(routerOf([...routes, ...bodyRoutes]));
   app.use(errorHandler);
   server = app.listen(0);
   await new Promise<void>((resolve) => server.once('listening', resolve));
@@ -243,6 +278,87 @@ describe('the order the registry builds', () => {
     limiterRefuses = true;
     expect((await send('GET', '/public')).status).toBe(429);
     expect(handled).not.toHaveBeenCalled();
+  });
+});
+
+/** Post `text` as it stands, with its length said or, `chunked`, unsaid. */
+function post(path: string, text: string, { token, type = 'application/json', chunked = false }: { token?: string; type?: string; chunked?: boolean } = {}): Promise<{ status?: number; body: unknown }> {
+  return new Promise((resolve, reject) => {
+    const headers: Record<string, string> = { 'content-type': type };
+    if (token) headers.authorization = `Bearer ${token}`;
+    if (!chunked) headers['content-length'] = String(Buffer.byteLength(text));
+    const req = request({ port, path, method: 'POST', headers }, (res) => {
+      let answer = '';
+      res.on('data', (chunk) => { answer += chunk; });
+      res.on('end', () => resolve({ status: res.statusCode, body: JSON.parse(answer) }));
+    });
+    req.on('error', reject);
+    req.write(text);
+    req.end();
+  });
+}
+
+const MB = 1024 * 1024;
+const textOf = (bytes: number) => JSON.stringify({ text: 'x'.repeat(bytes) });
+
+describe('a request body (ADR-0296)', () => {
+  // A body that is not JSON answers 400 once it is read, so a 401 or a 429 to one says it was not.
+  it('is not read from a caller the route refuses', async () => {
+    expect((await post('/guarded', '{not json')).status).toBe(401);
+    expect((await post('/guarded', textOf(3 * MB))).status).toBe(401);
+    signedIn('user');
+    expect((await post('/guarded', '{not json', { token: 't' })).status).toBe(400);
+  });
+
+  it('is not read once the limiter has refused', async () => {
+    signedIn('user');
+    limiterRefuses = true;
+    expect((await post('/guarded', '{not json', { token: 't' })).status).toBe(429);
+  });
+
+  it('holds a megabyte where the route names no other limit, and the answer past it says so', async () => {
+    signedIn('user');
+    expect(await post('/guarded', textOf(MB - 100), { token: 't' })).toEqual({ status: 200, body: { n: MB - 100 } });
+    const over = { status: 413, body: { error: 'This is too large to send: at most 1 MB is accepted.' } };
+    expect(await post('/guarded', textOf(MB), { token: 't' })).toEqual(over);
+    expect(await post('/guarded', textOf(MB), { token: 't', chunked: true })).toEqual(over);
+  });
+
+  it('holds what the route says it needs, and no more', async () => {
+    signedIn('user');
+    expect((await post('/large', textOf(2 * MB - 100), { token: 't' })).status).toBe(200);
+    expect(await post('/large', textOf(2 * MB), { token: 't' }))
+      .toEqual({ status: 413, body: { error: 'This is too large to send: at most 2 MB is accepted.' } });
+  });
+
+  it('is read before a limiter that decides by it', async () => {
+    signedIn('user');
+    expect((await post('/large', JSON.stringify({ text: 'refuse me' }), { token: 't' })).status).toBe(429);
+    expect((await post('/large', JSON.stringify({ text: 'let me in' }), { token: 't' })).status).toBe(200);
+  });
+
+  it('is not read on a route that takes none', async () => {
+    expect(await post('/bodiless', '{not json')).toEqual({ status: 200, body: { n: 0 } });
+  });
+
+  it('is read as a form only where a third party posts one', async () => {
+    expect(await post('/posted-form', 'state=7&code=x', { type: 'application/x-www-form-urlencoded' })).toEqual({ status: 200, body: { n: 7 } });
+    signedIn('user');
+    expect((await post('/guarded', 'text=x', { token: 't', type: 'application/x-www-form-urlencoded' })).status).toBe(400);
+  });
+
+  const declared = {
+    method: 'post', path: '/x', summary: 'A fixture', access: 'admin', cache: 'no-store', response: Count, handler: async () => ({ n: 1 }),
+  } as const;
+  const body = z.object({ n: z.number() });
+  it.each<[string, Partial<Route>]>([
+    ['a larger limit with no reason', { body, bodyLimit: { megabytes: 2, why: ' ' } }],
+    ['a limit no larger than the rest\'s', { body, bodyLimit: { megabytes: 1, why: 'a reason' } }],
+    ['a limit on a body it does not take', { bodyLimit: { megabytes: 2, why: 'a reason' } }],
+    ['a third party\'s form with no reason', { foreignForm: '' }],
+    ['a third party\'s form beside a body', { body, foreignForm: 'a reason' }],
+  ])('refuses to start with %s', (_what, change) => {
+    expect(() => routerOf([{ ...declared, ...change } as unknown as Route])).toThrow(/POST|GET/);
   });
 });
 

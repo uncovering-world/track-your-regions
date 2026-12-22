@@ -263,7 +263,8 @@ const EXTRACTION_ACTIONS_THAT_ASK: ReadonlySet<unknown> = new Set(['answer', 'de
  * that ask the interview model, and none for the rest. Accepting or skipping a
  * question, or saving or discarding a proposed rule, asks no model, so a run
  * of quick presses neither meets a refusal nor spends the budget the other
- * model routes share. The body is parsed before any route's middleware.
+ * model routes share. A route mounts it as its `bodyLimiter`, since it reads the
+ * body the route has parsed.
  */
 export const extractionAnswerLimiter: RequestHandler = (req, res, next) => {
   const action: unknown = (req.body as { action?: unknown } | undefined)?.action;

@@ -35,7 +35,6 @@ let port: number;
 beforeAll(async () => {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json());
   app.use(routerOf(adminDeclaredRoutes.filter(route => route.path === '/dumps/:dump/rederive')));
   app.use(errorHandler);
   server = app.listen(0);

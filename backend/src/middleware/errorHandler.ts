@@ -78,6 +78,14 @@ export function errorHandler(
     return;
   }
 
+  // A body over its route's limit (`express.json()`'s `entity.too.large`), refused before it is read.
+  if ('type' in err && err.type === 'entity.too.large') {
+    const megabytes = 'limit' in err && typeof err.limit === 'number' ? err.limit / (1024 * 1024) : null;
+    console.error('Error: a request body over %s MB', megabytes);
+    res.status(413).json({ error: `This is too large to send${megabytes && megabytes >= 1 ? `: at most ${megabytes} MB is accepted` : ''}.` });
+    return;
+  }
+
   console.error('Error:', loggedError(err));
 
   if (err instanceof z.ZodError) {
