@@ -43,6 +43,10 @@ beforeEach(() => {
       entry(1, {
         action: 'published', experience_id: 9711, experience_name: 'Kinkaku-ji', curator_id: 1, curator_name: 'Administrator',
       }),
+      // A merge as the catalogue's above, by a curator whose account is deleted (#1176).
+      entry(0, {
+        action: 'merged', experience_id: 9712, experience_name: 'Ginkaku-ji', curator_id: null, curator_name: 'a deleted account',
+      }),
     ],
   });
 });
@@ -71,6 +75,7 @@ describe('the curation activity feed (#611)', () => {
     // No region column until the log records one (#863): it was empty on every row (#956).
     expect(screen.queryByRole('columnheader', { name: 'Region' })).toBeNull();
     expect(within(screen.getByText('Cologne Cathedral').closest('tr')!).getByText('The catalogue')).toBeInTheDocument();
+    expect(within(screen.getByText('Ginkaku-ji').closest('tr')!).getByText('A deleted account')).toBeInTheDocument();
     expect(within(screen.getByText('Kinkaku-ji').closest('tr')!).getByText('Administrator')).toBeInTheDocument();
     expect(lastAsked()).toMatchObject({ limit: 50, offset: 0 });
   });

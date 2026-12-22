@@ -12,7 +12,7 @@ import { Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { getCurationActivity, type CurationActivityFilters, type CuratorActivityEntry } from '../../api/admin';
 import { queryKeys } from '../../api/queryKeys';
-import { displayNameOf } from '../../utils/displayName';
+import { leadingNameOf } from '../../utils/displayName';
 import { CuratePlaceButton } from '../curation/CuratePlaceButton';
 import { CurationActTable, type ActEntry } from '../shared/CurationActTable';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
@@ -22,8 +22,9 @@ const BATCH_PAGE = 200;
 
 /** Who acted, as a reader can name them: a run's own merge has no curator, and says so. */
 export function actorName(entry: Pick<CuratorActivityEntry, 'curator_id' | 'curator_name'>): string {
-  if (entry.curator_id === null) return 'The catalogue';
-  return displayNameOf(entry.curator_name) ?? `User #${entry.curator_id}`;
+  const name = leadingNameOf(entry.curator_name);
+  if (name) return name;
+  return entry.curator_id === null ? 'The catalogue' : `User #${entry.curator_id}`;
 }
 
 function actEntryOf(entry: CuratorActivityEntry): ActEntry {

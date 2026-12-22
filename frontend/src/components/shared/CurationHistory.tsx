@@ -35,7 +35,7 @@ import {
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { worldViewList } from '../../utils/worldViewList';
-import { displayNameOf } from '../../utils/displayName';
+import { leadingNameOf } from '../../utils/displayName';
 import { LoadingSpinner } from './LoadingSpinner';
 import { CurationActTable, type ActEntry } from './CurationActTable';
 import {
@@ -122,7 +122,7 @@ function actEntryOf(entry: CurationLogEntry): ActEntry {
     created_at: entry.created_at,
     // A curator who set no display name, or a blank one, is still somebody; the
     // catalogue's own acts are nobody's (ADR-0086, ADR-0141).
-    who: catalogueActor(entry) ?? displayNameOf(entry.curator_name) ?? 'A curator',
+    who: catalogueActor(entry) ?? leadingNameOf(entry.curator_name) ?? 'A curator',
     about: entry.folded_id === null ? undefined : `${entry.folded_name ?? 'an entry'} (#${entry.folded_id}), since merged into this place`,
     batchOf: entry.batch?.count,
   };

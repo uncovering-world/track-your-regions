@@ -39,7 +39,7 @@ import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { SyncChangeList } from './SyncChangeList';
 import { dumpDate } from './DumpBuildProgress';
 import { ComponentItemsSummary } from './ComponentItemsSummary';
-import { displayNameOf } from '../../utils/displayName';
+import { leadingNameOf } from '../../utils/displayName';
 import { queryKeys } from '../../api/queryKeys';
 
 export function SyncHistoryPanel() {
@@ -244,7 +244,7 @@ function SyncLogRow({ log, onViewDetails }: SyncLogRowProps) {
           '0'
         )}
       </TableCell>
-      <TableCell>{displayNameOf(log.triggered_by_name) ?? 'System'}</TableCell>
+      <TableCell>{leadingNameOf(log.triggered_by_name) ?? 'An admin'}</TableCell>
       <TableCell>
         <IconButton aria-label="View run details" size="small" onClick={onViewDetails}>
           <InfoIcon />

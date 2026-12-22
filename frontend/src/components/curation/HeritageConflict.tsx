@@ -29,6 +29,7 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { useAuth } from '../../hooks/useAuth';
 import { formatApproximateDate } from '../../utils/dateFormat';
 import { areaText, criteriaApart, heritageValueText, inWords, staysText, type HeritageSpan } from '../../utils/heritageWords';
+import { leadingNameOf } from '../../utils/displayName';
 import { safeHref } from '../../utils/safeHref';
 import { CriteriaChips } from './CriteriaChips';
 import { heritagePage } from './HeritageArrival';
@@ -71,7 +72,8 @@ function isMine(entry: Proposed, viewer: string | null): boolean {
 function claimants(proposed: readonly Proposed[], viewer: string | null): string[] {
   const names = proposed.map((entry) => (isMine(entry, viewer) ? 'You' : entry.claim!.by));
   // "You" first, as a sentence names the reader: "You and Ben", never "Ben and You".
-  return [...new Set(names)].sort((a, b) => Number(b === 'You') - Number(a === 'You'));
+  const [first, ...rest] = [...new Set(names)].sort((a, b) => Number(b === 'You') - Number(a === 'You'));
+  return [leadingNameOf(first)!, ...rest];
 }
 
 /** Whether two values of a fact say the same: criteria in any order, the area, the stays as read. */
@@ -245,7 +247,7 @@ export function HeritageConflictCard({ item, busy, refusal, onKeep, onUse }: {
                       {known ? valueOf(entry.field, entry.old) : RECORD_STATE_CELL[state]}
                       {mixed && (
                         <Typography variant="caption" display="block" sx={{ mt: 0.5 }}>
-                          {isMine(entry, viewer) ? 'Yours' : `${entry.claim!.by}’s`}
+                          {isMine(entry, viewer) ? 'Yours' : `${leadingNameOf(entry.claim!.by)}’s`}
                         </Typography>
                       )}
                     </TableCell>

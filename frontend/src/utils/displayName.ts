@@ -1,3 +1,5 @@
+import { DELETED_ACCOUNT } from '@tyr/shared/curationLog';
+
 /**
  * A person's display name as a screen should say it: trimmed, or null for a
  * missing or blank one, so that the caller's own fallback applies (#998).
@@ -11,4 +13,10 @@
 export function displayNameOf(name: string | null | undefined): string | null {
   const trimmed = name?.trim();
   return trimmed ? trimmed : null;
+}
+
+/** `displayNameOf` where a cell or a sentence begins with it: "A deleted account", and a person's name as they wrote it. */
+export function leadingNameOf(name: string | null | undefined): string | null {
+  const named = displayNameOf(name);
+  return named === DELETED_ACCOUNT ? `A${named.slice(1)}` : named;
 }
