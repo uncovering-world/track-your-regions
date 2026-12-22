@@ -87,7 +87,7 @@ export async function login(
 /**
  * POST /api/auth/refresh
  * Rotate tokens (refresh token rotation)
- * Reads refresh token from httpOnly cookie (or body for migration)
+ * Reads the refresh token from its httpOnly cookie
  */
 export async function refresh(_input: unknown, { req, res }: RouteExchange): Promise<SessionStarted> {
   const refreshToken = getRefreshToken(req);

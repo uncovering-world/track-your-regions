@@ -129,12 +129,19 @@ describe('refresh', () => {
     expect(res.json).toHaveBeenCalledWith({ error: 'No refresh token provided' });
   });
 
+  it('reads the refresh token from the cookie alone, never from a body', async () => {
+    const res = makeRes();
+    await expect(postRefresh.handler({ params: undefined, query: undefined, body: undefined }, {
+      req: { cookies: {}, body: { refreshToken: 'live' } } as never, res: res as never,
+    })).rejects.toMatchObject({ statusCode: 401, message: 'No refresh token provided' });
+    expect(mocked(verifyRefreshToken)).not.toHaveBeenCalled();
+  });
+
   it('clears the cookie of a token it refuses, so the web stops offering it', async () => {
     mocked(verifyRefreshToken).mockResolvedValue(null);
     const res = makeRes();
-    // The harness hands the handler an empty request; the token rides in the body here.
     await expect(postRefresh.handler({ params: undefined, query: undefined, body: undefined }, {
-      req: { cookies: {}, body: { refreshToken: 'stale' } } as never, res: res as never,
+      req: { cookies: { 'tyr-refresh-token': 'stale' } } as never, res: res as never,
     })).rejects.toMatchObject({ statusCode: 401, message: 'Invalid or expired refresh token' });
     expect(res.clearCookie).toHaveBeenCalledWith('tyr-refresh-token', expect.objectContaining({ path: '/api/auth' }));
   });
