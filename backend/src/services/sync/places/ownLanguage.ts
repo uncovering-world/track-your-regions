@@ -6,39 +6,45 @@
  * whom it was raised to; the Democracy Monument in Bangkok on the Thai one
  * what it commemorates.
  *
- * The language is the country's, as Wikidata states it: the place's standing
- * countries (`P17` at its best rank, no end time), each country's official
- * languages (`P37`, the same, and none confined to a part of the country by
- * `REGIONAL_QUALIFIERS`), each language's Wikimedia language code (`P424`, or,
- * where it has none, its nearest ancestor's up its `P279` chain that names an
- * edition, `codesOfLanguages`: Standard Chinese reads Chinese's `zh`), and
- * the edition that code names (`wikiOfLanguage`). The first of them, country by
- * country and language by language, whose edition holds an article about the
- * place is its own (`ownArticleOf`); English is passed over, since the step has
- * read the English lead already: a place in the United States has none, a
- * place in India is read in Hindi, a place in Canada in French. The order is
- * the statements' own in the subset, which is the order Wikidata's editors
- * list them in, and the items' order where the live query service answers,
- * which keeps none (as `fetchSubjectClaims` sorts its live answer).
+ * The language is the one of the country the place stands in: its placement's
+ * countries under the neutral point of view, or, for an arrival not placed
+ * yet, the one its own coordinate lies in (`placedCountriesOf`, #2977), never
+ * a country its item names (`P17`, ADR-0252); each country's official
+ * languages as Wikidata states them (`P37` at its best rank, no end time, and
+ * none confined to a part of the country by `REGIONAL_QUALIFIERS`), each
+ * language's Wikimedia language code (`P424`, or, where it has none, its
+ * nearest ancestor's up its `P279` chain that names an edition,
+ * `codesOfLanguages`: Standard Chinese reads Chinese's `zh`), and the edition
+ * that code names (`wikiOfLanguage`). The first of them, country by country in
+ * item order and language by language, whose edition holds an article about
+ * the place is its own (`ownArticleOf`); English is passed over, since the
+ * step has read the English lead already: a place in the United Kingdom has
+ * none, a place in India is read in Hindi, a place in Canada in French. A
+ * place whose countries give no language, since it stands in none that is
+ * known, or in one Wikidata states no nationwide official language of (the
+ * United States; Martinique, where Fort-de-France Cathedral stands), is read
+ * in any: the reading languages after English (`FALLBACK_LANGUAGES`), as the
+ * target model looks for a name past the reading languages, in the country's,
+ * then in any. Languages are taken in their statements' order in the subset
+ * and in item order where the live query service answers, which keeps none (as
+ * `fetchSubjectClaims` sorts its live answer).
  *
  * The rule is a country's, and it is temporary (ADR-0208): it is replaced by
  * the languages each region lists once regions store them (#1905), and this
  * module and its subset twin are then deleted, not kept beside them. Until
- * then two cases read coarsely. A regional language its country does not hold
- * officially is not read: a monument in Barcelona is read in Spanish, since
- * Catalan is Catalonia's official language and not Spain's, and one in Kazan
- * in Russian, not Tatar. And a place whose `P17` names more than one country,
- * as Crimea's name Ukraine and Russia, is read in the first country's language
- * by that order, which is an order and no judgement about the territory.
+ * then a regional language its country does not hold officially is not read: a
+ * monument in Barcelona is read in Spanish, since Catalan is Catalonia's
+ * official language and not Spain's, and one in Kazan in Russian, not Tatar.
  */
 
 import { editionHost } from '@tyr/shared/wikipedia';
 import { readsSubset } from '../subset/reader.js';
 import { REGIONAL_QUALIFIERS, subsetLanguageFacts, type LanguageFacts } from '../subset/ownLanguage.js';
 import { chunk, EDITION_SITE, fetchWikipediaArticles, standing, values, type SparqlFn } from '../wikidataQueries.js';
-import { extractQid, isQid } from '../wikidataUtils.js';
+import { extractQid, isQid, LABEL_LANGS } from '../wikidataUtils.js';
 import { wikiOfLanguage } from '../../wikipediaEditionNames.js';
 import { codesOfLanguages, type LanguageNode } from './languageCodes.js';
+import { placedCountriesOf, type ItemPoint } from './placedCountries.js';
 
 const BATCH = 50;
 
@@ -64,16 +70,26 @@ export interface OwnArticle {
   title: string;
 }
 
-/** The place's article in the first language of its countries that has one and is not English, or null. */
+/**
+ * The languages a place whose countries give none is read in: the reading
+ * languages (`LABEL_LANGS`) after English, whose lead the step has read, and
+ * leaving out `mul`, which names no edition.
+ */
+export const FALLBACK_LANGUAGES: readonly string[] = LABEL_LANGS.split(',').filter((code) => code !== 'mul' && !code.startsWith('en'));
+
+/**
+ * The place's article in the first language of its countries that has one and
+ * is not English, in the reading languages where its countries give no
+ * language at all, or null.
+ */
 export function ownArticleOf(qid: string, facts: LanguageFacts): OwnArticle | null {
   const sitelinks = facts.sitelinks.get(qid) ?? {};
-  for (const country of facts.countries.get(qid) ?? []) {
-    for (const language of facts.languages.get(country) ?? []) {
-      const wiki = wikiOfLanguage(language);
-      const title = wiki === ENGLISH ? undefined : sitelinks[wiki];
-      const host = editionHost(wiki);
-      if (title && EDITION_HOST.test(host)) return { wiki, host, language, title };
-    }
+  const ofCountries = (facts.countries.get(qid) ?? []).flatMap((country) => facts.languages.get(country) ?? []);
+  for (const language of ofCountries.length ? ofCountries : FALLBACK_LANGUAGES) {
+    const wiki = wikiOfLanguage(language);
+    const title = wiki === ENGLISH ? undefined : sitelinks[wiki];
+    const host = editionHost(wiki);
+    if (title && EDITION_HOST.test(host)) return { wiki, host, language, title };
   }
   return null;
 }
@@ -81,36 +97,23 @@ export function ownArticleOf(qid: string, facts: LanguageFacts): OwnArticle | nu
 /** Item ids by their number. */
 const byItem = (a: string, b: string) => Number(a.slice(1)) - Number(b.slice(1));
 
-/** `value` added to the list `key` holds in `map`, once. */
-function addOnce(map: Map<string, string[]>, key: string, value: string): void {
-  const list = map.get(key) ?? [];
-  if (!list.includes(value)) list.push(value);
-  map.set(key, list);
-}
-
-/** Each place's standing countries and each country's nationwide official languages, live, in item order. */
-async function liveLanguagesOf(sparql: SparqlFn, qids: string[]): Promise<Pick<LanguageFacts, 'countries'> & { languagesOf: Map<string, string[]> }> {
-  const rows: Array<{ place: string; country: string; language: string }> = [];
-  for (const batch of chunk(qids, BATCH)) {
+/** Each country's nationwide official languages, live, in item order. */
+async function liveLanguagesOf(sparql: SparqlFn, countries: string[]): Promise<Map<string, string[]>> {
+  const languagesOf = new Map<string, string[]>();
+  for (const batch of chunk(countries, BATCH)) {
     const answer = await sparql(`
-      SELECT ?e ?country ?language WHERE {
-        VALUES ?e { ${values(batch)} }
-        ${standing('?e', 'P17', '?country')}
+      SELECT ?country ?language WHERE {
+        VALUES ?country { ${values(batch)} }
         ${standing('?country', 'P37', '?language')}
         ${REGIONAL_QUALIFIERS.map((qualifier) => `FILTER NOT EXISTS { ?st37 pq:${qualifier} ?confined${qualifier.slice(1)} }`).join('\n        ')}
-      }`, { kind: 'edges', label: `the official languages of ${batch.length} places' countries` });
+      }`, { kind: 'edges', label: `the official languages of ${batch.length} countries` });
     for (const row of answer) {
-      const [place, country, language] = [row.e, row.country, row.language].map((cell) => extractQid(cell?.value ?? ''));
-      if (isQid(place) && isQid(country) && isQid(language)) rows.push({ place, country, language });
+      const [country, language] = [row.country, row.language].map((cell) => extractQid(cell?.value ?? ''));
+      if (isQid(country) && isQid(language)) languagesOf.set(country, [...(languagesOf.get(country) ?? []), language]);
     }
   }
-  const countries = new Map<string, string[]>();
-  const languagesOf = new Map<string, string[]>();
-  for (const row of rows.sort((a, b) => byItem(a.country, b.country) || byItem(a.language, b.language))) {
-    addOnce(countries, row.place, row.country);
-    addOnce(languagesOf, row.country, row.language);
-  }
-  return { countries, languagesOf };
+  for (const [country, languages] of languagesOf) languagesOf.set(country, [...new Set(languages)].sort(byItem));
+  return languagesOf;
 }
 
 /** What each language item says of itself, live (`codesOfLanguages`): its codes sorted, its parents in item order. */
@@ -154,13 +157,12 @@ async function liveEditionCodes(sparql: SparqlFn, codes: string[]): Promise<Set<
 }
 
 /**
- * The facts live: the places' countries and their languages, each language's
- * code by the same walk as the subset's (`codesOfLanguages`), and the places'
- * articles. Countries, languages and parents are taken in item order, the
- * live answer keeping none.
+ * The facts live: the countries' languages, each language's code by the same
+ * walk as the subset's (`codesOfLanguages`), and the places' articles.
+ * Languages and parents are taken in item order, the live answer keeping none.
  */
-async function fetchLanguageFacts(sparql: SparqlFn, qids: string[]): Promise<LanguageFacts> {
-  const { countries, languagesOf } = await liveLanguagesOf(sparql, qids);
+async function fetchLanguageFacts(sparql: SparqlFn, qids: string[], countries: Map<string, string[]>): Promise<LanguageFacts> {
+  const languagesOf = await liveLanguagesOf(sparql, [...new Set([...countries.values()].flat())]);
   const codesOf = await codesOfLanguages(
     [...new Set([...languagesOf.values()].flat())],
     (ids) => liveLanguageNodes(sparql, ids),
@@ -169,19 +171,24 @@ async function fetchLanguageFacts(sparql: SparqlFn, qids: string[]): Promise<Lan
   const languages = new Map<string, string[]>([...languagesOf].map(([country, official]) => [
     country, [...new Set(official.flatMap((language) => codesOf.get(language) ?? []))],
   ]));
-  const sitelinks = countries.size ? await fetchWikipediaArticles(sparql, [...countries.keys()]) : new Map();
+  const sitelinks = await fetchWikipediaArticles(sparql, qids);
   return { countries, languages, sitelinks };
 }
 
 /**
- * Each place's article in its country's language, where it has one that is
- * not English, read through the run's door: the local subset where the run
- * reads it, the live query service otherwise.
+ * Each place's article in its country's language (in a reading language where
+ * its country gives none, `ownArticleOf`), where it has one that is not
+ * English, read through the run's door: the local subset where the run reads
+ * it, the live query service otherwise. `points` says where each place stands,
+ * for the ones the catalogue has not placed yet.
  */
-export async function fetchOwnLanguageArticles(sparql: SparqlFn, qids: string[]): Promise<Map<string, OwnArticle>> {
+export async function fetchOwnLanguageArticles(
+  sparql: SparqlFn, qids: string[], points: ReadonlyMap<string, ItemPoint> = new Map(),
+): Promise<Map<string, OwnArticle>> {
   const asked = [...new Set(qids)];
   if (!asked.length) return new Map();
-  const facts = readsSubset(sparql) ? await subsetLanguageFacts(asked) : await fetchLanguageFacts(sparql, asked);
+  const countries = await placedCountriesOf(asked, points);
+  const facts = readsSubset(sparql) ? await subsetLanguageFacts(asked, countries) : await fetchLanguageFacts(sparql, asked, countries);
   return new Map(asked.flatMap((qid) => {
     const own = ownArticleOf(qid, facts);
     return own ? [[qid, own] as const] : [];

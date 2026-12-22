@@ -7,28 +7,34 @@
  * Khanum shrine at Nardaran (Q16413649, with Azerbaijani, Persian, Armenian,
  * Russian and Ukrainian articles), all three without a label in any language
  * the subset keeps, and Cologne Cathedral (Q4176), which has one. Belarus is
- * Q184 and Azerbaijan Q227; the language facts are written for the test, as
- * `subsetLanguageFacts` would answer them.
+ * Q184, Azerbaijan Q227 and Russia Q159; the language facts are written for the test, as
+ * `subsetLanguageFacts` would answer them. St Anastasia's monastery in Zhytomyr
+ * (Q4180734) has Polish, Russian and Ukrainian articles and no label.
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('./entities.js', () => ({ termsOf: vi.fn() }));
+vi.mock('./entities.js', () => ({ termsOf: vi.fn(), entitiesOf: vi.fn() }));
 vi.mock('./ownLanguage.js', () => ({ subsetLanguageFacts: vi.fn() }));
+vi.mock('../places/placedCountries.js', () => ({ placedCountriesOf: vi.fn() }));
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 vi.mock('./kit.js', () => ({ NOT_WIKIPEDIA: ['commonswiki'] }));
 
-import { termsOf, type Terms } from './entities.js';
+import { entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
 import { subsetLanguageFacts, type LanguageFacts } from './ownLanguage.js';
+import { placedCountriesOf } from '../places/placedCountries.js';
 import { pool } from '../../../db/index.js';
 import { namedTermsOf } from './names.js';
 
 const KRASNY_BEREG_MEMORIAL = 'Q96781729';
 const GRODNO_WATER_TOWERS = 'Q13028907';
 const NARDARAN_SHRINE = 'Q16413649';
+const ST_ANASTASIA = 'Q4180734';
 const COLOGNE_CATHEDRAL = 'Q4176';
 const BELARUS = 'Q184';
 const AZERBAIJAN = 'Q227';
+const RUSSIA = 'Q159';
+const UKRAINE = 'Q212';
 
 const SITELINKS: Record<string, Record<string, string>> = {
   [KRASNY_BEREG_MEMORIAL]: {
@@ -59,11 +65,13 @@ function indexOf(facts: LanguageFacts) {
   vi.mocked(pool.query).mockImplementation((async (_sql: string, [ids]: [string[]]) => ({
     rows: ids.filter((id) => Object.keys(facts.sitelinks.get(id) ?? {}).length).map((id) => ({ id })),
   })) as never);
-  vi.mocked(subsetLanguageFacts).mockResolvedValue(facts);
+  vi.mocked(placedCountriesOf).mockResolvedValue(facts.countries);
+  vi.mocked(subsetLanguageFacts).mockImplementation(async (_ids, countries) => ({ ...facts, countries }));
 }
 
 beforeEach(() => {
   vi.mocked(termsOf).mockReset().mockResolvedValue(labelled([[COLOGNE_CATHEDRAL, 'Cologne Cathedral']]));
+  vi.mocked(entitiesOf).mockReset().mockResolvedValue(new Map());
   vi.mocked(subsetLanguageFacts).mockReset();
   indexOf(facts());
 });
@@ -76,6 +84,34 @@ describe('namedTermsOf (#3164)', () => {
     expect(terms.get(NARDARAN_SHRINE)?.label).toBe('Rəhimə xanım ziyarətgahı');
   });
 
+  it('reads the country from where the item stands, never from the item (#2977)', async () => {
+    // Were its placement in Russia, its Russian article would name it, and not the Belarusian one.
+    vi.mocked(placedCountriesOf).mockResolvedValue(new Map([[KRASNY_BEREG_MEMORIAL, [RUSSIA]]]));
+    vi.mocked(subsetLanguageFacts).mockImplementation(async (_ids, countries) => (
+      { ...facts(), countries, languages: new Map([[BELARUS, ['be', 'ru']], [RUSSIA, ['ru']]]) }));
+
+    const terms = await namedTermsOf([KRASNY_BEREG_MEMORIAL]);
+
+    expect(placedCountriesOf).toHaveBeenCalledWith([KRASNY_BEREG_MEMORIAL], new Map());
+    expect(terms.get(KRASNY_BEREG_MEMORIAL)?.label).toBe('Памятник детям — жертвам Великой Отечественной войны');
+  });
+
+  it('gives an arrival\'s own point to say its country, so it is not named by the first edition until it is placed', async () => {
+    const point = { latitude: 50.2661, longitude: 28.6181, globe: 'http://www.wikidata.org/entity/Q2' };
+    vi.mocked(entitiesOf).mockResolvedValue(new Map([[ST_ANASTASIA, { entity: { claims: { P625: [{ value: point }] } } } as unknown as Kept]]));
+    indexOf(facts({
+      countries: new Map([[ST_ANASTASIA, [UKRAINE]]]), languages: new Map([[UKRAINE, ['uk']]]),
+      sitelinks: new Map([[ST_ANASTASIA, {
+        plwiki: 'Monaster św. Anastazji Rzymianki w Żytomierzu', ruwiki: 'Житомирский Свято-Анастасиевский монастырь', ukwiki: 'Свято-Анастасіївський ставропігійний жіночий монастир',
+      }]]),
+    }));
+
+    const terms = await namedTermsOf([ST_ANASTASIA]);
+
+    expect(placedCountriesOf).toHaveBeenCalledWith([ST_ANASTASIA], new Map([[ST_ANASTASIA, { lat: 50.2661, lon: 28.6181 }]]));
+    expect(terms.get(ST_ANASTASIA)?.label).toBe('Свято-Анастасіївський ставропігійний жіночий монастир');
+  });
+
   it('leaves out the edition\'s disambiguation in brackets', async () => {
     const terms = await namedTermsOf([GRODNO_WATER_TOWERS]);
 
@@ -86,7 +122,7 @@ describe('namedTermsOf (#3164)', () => {
     const terms = await namedTermsOf([COLOGNE_CATHEDRAL, KRASNY_BEREG_MEMORIAL]);
 
     expect(terms.get(COLOGNE_CATHEDRAL)?.label).toBe('Cologne Cathedral');
-    expect(subsetLanguageFacts).toHaveBeenCalledWith([KRASNY_BEREG_MEMORIAL]);
+    expect(subsetLanguageFacts).toHaveBeenCalledWith([KRASNY_BEREG_MEMORIAL], expect.any(Map));
   });
 
   it('takes the English article first, as the label service\'s first language', async () => {

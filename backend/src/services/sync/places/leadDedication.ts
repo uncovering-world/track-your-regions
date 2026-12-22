@@ -465,7 +465,7 @@ async function agreedLinks(
 export interface LeadWikidata {
   /** The run's reading of what a subject is. */
   kindsOf(items: string[]): Promise<Map<string, SubjectKind>>;
-  /** Each place's article in its country's language, where it has one that is not English (`ownLanguage.ts`). */
+  /** Each place's article in its country's language, or in a reading language where its country gives none, where it has one that is not English (`ownArticleOf`). */
   ownArticles(qids: string[]): Promise<Map<string, OwnArticle>>;
   /** Each item's English Wikipedia article, as `fetchEnglishArticles` answers. */
   englishArticles(items: string[]): Promise<Map<string, string>>;

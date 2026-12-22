@@ -1,7 +1,8 @@
 /**
  * What the local Wikidata subset says of the language a place's country
- * reads (#2491), as `fetchLanguageFacts` asks it live: the place's standing
- * countries (`P17`), each country's official languages (`P37`) as their
+ * reads (#2491), as `fetchLanguageFacts` asks it live: the official languages
+ * (`P37`) of the countries the place stands in (`placedCountriesOf`, read from
+ * its placement and never from its item's `P17`, #2977) as their
  * Wikimedia language codes (`P424`, or the nearest ancestor's,
  * `codesOfLanguages`), and the place's Wikipedia articles. The
  * choice among them is `ownArticleOf`'s (`places/ownLanguage.ts`).
@@ -21,7 +22,7 @@ import { codesOfLanguages, type LanguageNode } from '../places/languageCodes.js'
 
 /** What decides the language of a place's own article: its countries, their languages and its articles. */
 export interface LanguageFacts {
-  /** Each place's standing countries (`P17` at its best rank, with no end time), once each. */
+  /** Each place's countries, from its placement (`placedCountriesOf`), in item order. */
   countries: Map<string, string[]>;
   /** Each country's official languages (`P37`, standing and nationwide) as Wikimedia language codes (`P424`), once each. */
   languages: Map<string, string[]>;
@@ -42,20 +43,18 @@ function nationwide(statement: CompactStatement): boolean {
 }
 
 /**
- * The facts of `qids`, in the items' own statement order. A country, or a
- * language, the subset does not keep names none; a place it does not keep has
- * no entry.
+ * The facts for these places, out of the subset: the official languages of the
+ * countries they stand in (`countries`, from their placement) and their
+ * Wikipedia articles.
  */
-export async function subsetLanguageFacts(qids: string[]): Promise<LanguageFacts> {
-  const facts: LanguageFacts = { countries: new Map(), languages: new Map(), sitelinks: new Map() };
-  const places = await entitiesOf(qids);
-  for (const [qid, { entity }] of places) {
-    facts.countries.set(qid, [...new Set(itemsOf(standingStatements(entity.claims.P17)))]);
+export async function subsetLanguageFacts(qids: string[], countries: Map<string, string[]>): Promise<LanguageFacts> {
+  const facts: LanguageFacts = { countries, languages: new Map(), sitelinks: new Map() };
+  for (const [qid, { entity }] of await entitiesOf(qids)) {
     facts.sitelinks.set(qid, Object.fromEntries(Object.entries(entity.sitelinks)
       .filter(([site]) => site.endsWith('wiki') && !NOT_WIKIPEDIA.includes(site))));
   }
-  const countries = await entitiesOf([...new Set([...facts.countries.values()].flat())]);
-  const languagesOf = new Map([...countries].map(([country, { entity }]) => [
+  const countryItems = await entitiesOf([...new Set([...countries.values()].flat())]);
+  const languagesOf = new Map([...countryItems].map(([country, { entity }]) => [
     country, [...new Set(itemsOf(standingStatements(entity.claims.P37).filter(nationwide)))],
   ] as const));
   const codesOf = await codesOfLanguages([...new Set([...languagesOf.values()].flat())], subsetLanguageNodes, subsetEditionCodes);

@@ -249,6 +249,9 @@ export interface CommemorationPlace {
   articleUrl: string | null;
   /** The place's name, which says whom of a group scene it is for (`MAX_DEDICATED_FIGURES`). */
   label?: string;
+  /** Where it stands, which says the country of one the catalogue has not placed yet (`placedCountriesOf`). */
+  lat?: number;
+  lon?: number;
 }
 
 /**
@@ -656,6 +659,10 @@ export class CommemorationReadings extends Map<string, PlaceReading> {
   readonly unreadLeads = new Set<string>();
 }
 
+/** Where each place that has a point stands, by its item. */
+const pointsOf = (places: readonly CommemorationPlace[]) => new Map(places.flatMap(({ qid, lat, lon }) => (
+  lat === undefined || lon === undefined ? [] : [[qid, { lat, lon }] as const])));
+
 /**
  * The reading of every place asked about, by its item; a place no step
  * answers has no entry. `sparql` is the run's door to Wikidata, `wiki` its
@@ -690,7 +697,7 @@ export async function readCommemorates(
   const unreadLeads = leads
     ? await readLeadDedications(places, out, { kinds: known, articles }, wiki, {
       kindsOf,
-      ownArticles: (qids) => fetchOwnLanguageArticles(sparql, qids),
+      ownArticles: (qids) => fetchOwnLanguageArticles(sparql, qids, pointsOf(places)),
       englishArticles: (items) => fetchEnglishArticles(sparql, items),
     }, leads)
     // ADR-0201 decision 7: without both keys no lead is read, and nothing it would have read changes.
