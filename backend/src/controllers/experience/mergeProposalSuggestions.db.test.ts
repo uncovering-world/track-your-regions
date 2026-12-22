@@ -8,7 +8,8 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
  * Jev calling the first a part of the other and the second one place. Asked
  * once per pair as it stands, in one call for the card, kept while the pair
  * stands, asked again once the pass refreshes its measures; and what curators
- * then answered is compared with it.
+ * then answered is compared with it. After a run, the same question is asked
+ * about every open pair no judgement is kept for (`readOpenPairs`, #3370).
  */
 
 vi.mock('../../services/jev/jevClient.js', async (importOriginal) => ({
@@ -25,9 +26,10 @@ vi.mock('./mergeProposalController.js', async (importOriginal) => ({
 
 import { pool } from '../../db/index.js';
 import { askJevChoices } from '../../services/jev/jevClient.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerMergeProposalsOneByOne, type AdmittedPairs } from './mergeProposalController.js';
-import { suggestMergeProposals } from './mergeProposalSuggestionController.js';
+import { readOpenPairs, suggestMergeProposals } from './mergeProposalSuggestionController.js';
 
 /** Every pair admitted, with no region: the scope is `mergeProposalsScope`'s, read in its own specs. */
 const ANY_PAIR: AdmittedPairs = { has: () => true, get: () => null };
@@ -336,5 +338,82 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
 
     const pairs = (await getJevUsage()).byQuestion.find(q => q.question === 'mergeProposals')!;
     expect(pairs).toMatchObject({ compared: 1, agreed: 1 });
+  });
+});
+
+describe("Jev's reading of every open near pair after a run (#3370)", () => {
+  const going = { isCancelled: () => false };
+  const both = () => [`p${PAIRS.cathedral}`, `p${PAIRS.plaque}`];
+  /** The questions of each call, by pair. */
+  const asked = () => mockedAsk.mock.calls.map(call => Object.keys(call[1]));
+  /** Jev calls every pair it is asked about two places. */
+  const answersAll = () => mockedAsk.mockImplementation(async (_state: unknown, questions: Record<string, unknown>) => (
+    jevSays(Object.fromEntries(Object.keys(questions).map(key => [key, { choice: 'two', confidence: 0.96 }])))
+  ));
+
+  it('asks about the open pairs with no judgement as the card does, keeps the answers, and neither it nor the card asks again', async () => {
+    expect(await readOpenPairs(going)).toEqual({ read: 2, places: 1, left: 0, kept: 0 });
+    expect(asked()).toEqual([both()]);
+    expect(mockedAsk.mock.calls[0][0]).toEqual({ place: 'Durham Castle and Cathedral', kinds: ['World Heritage Sites'], countries: ['United Kingdom'] });
+    expect((await stored()).map(row => [row.place_b, row.judgement])).toEqual([[CATHEDRAL, 'part_of'], [PLAQUE, 'one']]);
+
+    expect(await readOpenPairs(going)).toEqual({ read: 0, places: 0, left: 0, kept: 2 });
+    expect((await ask()).suggestions).toHaveLength(2);
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
+    // It only reads: both pairs are still a curator's to answer.
+    const open = await pool.query('SELECT id FROM experience_merge_proposals WHERE place_a = $1 AND answer IS NULL', [SITE]);
+    expect(open.rowCount).toBe(2);
+  });
+
+  it('asks nothing of a run cancelled already, and says what is left', async () => {
+    expect(await readOpenPairs({ isCancelled: () => true })).toEqual({ read: 0, places: 0, left: 2, kept: 0 });
+    expect(mockedAsk).not.toHaveBeenCalled();
+  });
+
+  it('asks only about the pair with no judgement kept, and again about one whose facts changed', async () => {
+    await pool.query("UPDATE experience_merge_proposals SET answer = 'two', answered_at = NOW() WHERE id = $1", [PAIRS.plaque]);
+    answersAll();
+    expect(await readOpenPairs(going)).toEqual({ read: 1, places: 1, left: 0, kept: 0 });
+    await pool.query('UPDATE experience_merge_proposals SET answer = NULL, answered_at = NULL WHERE id = $1', [PAIRS.plaque]);
+    expect(await readOpenPairs(going)).toEqual({ read: 1, places: 1, left: 0, kept: 1 });
+    // A run renamed the cathedral: its pair is another question now, the plaque's is not.
+    await pool.query("UPDATE experiences SET name = 'Cathedral of Durham' WHERE id = $1", [CATHEDRAL]);
+    expect(await readOpenPairs(going)).toEqual({ read: 1, places: 1, left: 0, kept: 1 });
+
+    expect(asked()).toEqual([[`p${PAIRS.cathedral}`], [`p${PAIRS.plaque}`], [`p${PAIRS.cathedral}`]]);
+    expect(mockedAsk.mock.calls[2][1][`p${PAIRS.cathedral}`].instructions).toContain('"Cathedral of Durham"');
+  });
+
+  it('asks nothing about a pair a Wikidata statement proposed, which the card asks nothing about either', async () => {
+    await pool.query(
+      `INSERT INTO experience_merge_proposals (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, found_statement)
+       VALUES ($1, $2, 119, 0.6, false, 10000, 'statement', jsonb_build_object('property', 'P361', 'subject', 'Q1', 'value', 'Q2', 'partId', $2::int))`,
+      [CATHEDRAL, PLAQUE],
+    );
+    answersAll();
+
+    expect(await readOpenPairs(going)).toEqual({ read: 2, places: 1, left: 0, kept: 0 });
+    expect(asked()).toEqual([both()]);
+  });
+
+  it('leaves a place whose call failed for the next pass, and reads the next place', async () => {
+    const other = await propose(CATHEDRAL, PLAQUE, 119, 0.6, false);
+    answersAll();
+    mockedAsk.mockRejectedValueOnce(new Error('Jev answered 503'));
+
+    expect(await readOpenPairs(going)).toEqual({ read: 1, places: 1, left: 2, kept: 0 });
+    expect(await stored()).toEqual([]);
+
+    expect(await readOpenPairs(going)).toEqual({ read: 2, places: 1, left: 0, kept: 1 });
+    expect(asked()).toEqual([both(), [`p${other}`], both()]);
+  });
+
+  it("stops at the AI spending limit's first refusal", async () => {
+    await propose(CATHEDRAL, PLAQUE, 119, 0.6, false);
+    mockedAsk.mockReset();
+    mockedAsk.mockRejectedValue(new AISpendingLimitReached('month'));
+
+    expect(await readOpenPairs(going)).toEqual({ read: 0, places: 0, left: 3, kept: 0 });
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
   });
 });

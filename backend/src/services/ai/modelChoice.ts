@@ -45,7 +45,7 @@ export function requireWebSearchModel(modelId: string): void {
 export function requireSettingValue(key: string, value: string): void {
   if (key === JEV_COMPONENT_RUNS_SETTING) {
     if (!(JEV_COMPONENT_RUNS_VALUES as readonly string[]).includes(value)) {
-      throw badRequest('Jev reads new component candidates by itself on or off.');
+      throw badRequest('Jev reads component candidates and near places by itself on or off.');
     }
     return;
   }

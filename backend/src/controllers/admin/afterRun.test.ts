@@ -44,6 +44,7 @@ vi.mock('../../services/sync/osm/placesOutlines.js', async (importOriginal) => (
 import { pool } from '../../db/index.js';
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { runComponentItemSearch } from '../../services/sync/componentItemJob.js';
+import { refreshCrowding } from '../../services/sync/crowding.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { readPlacesOutlines } from '../../services/sync/osm/placesOutlines.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
@@ -57,6 +58,7 @@ const accept = vi.fn(async () => ({ accepted: 0, refused: 0, sites: 0, leftForNe
 const jev = {
   read: vi.fn(async () => ({ read: 0, sites: 0, left: 0, kept: 0 })),
   answerRead: vi.fn(async () => ({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 })),
+  readPairs: vi.fn(async (_run: { isCancelled: () => boolean }) => ({ read: 0, places: 0, left: 0, kept: 0 })),
 };
 
 function ended(logId: number, status: SyncProgress['status'] = 'complete', dryRun = false): SyncProgress {
@@ -257,6 +259,95 @@ describe('the steps after a run', () => {
     expect(drainPairing).toHaveBeenCalledTimes(1);
     expect(run.status).toBe('complete');
     expect(run.statusMessage).toBe('Sync completed: 403; 2 new components left without an item, since the local Wikidata subset is not built: build it under Public Dumps, then Find component items; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
+  });
+});
+
+describe("Jev's reading of the open near pairs, after the pairing (#3370)", () => {
+  const PAIRED = '2 changed places paired again with near places, 1 near pair open among them';
+  const CROWDED = '124 places crowded out of crowded cities';
+  beforeEach(() => {
+    vi.useFakeTimers();
+    runningSyncs.clear();
+    mockedQuery.mockReset();
+    vi.mocked(drainPairing).mockClear();
+    vi.mocked(refreshCrowding).mockClear();
+    jev.readPairs.mockClear();
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('reads once for the pass, right after the pairing, and says what it read, what it kept and what is left', async () => {
+    const run = ended(701);
+    runningSyncs.set(10, run);
+    jev.readPairs.mockResolvedValueOnce({ read: 12, places: 9, left: 3, kept: 370 });
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(jev.readPairs).toHaveBeenCalledTimes(1);
+    const [asked] = jev.readPairs.mock.invocationCallOrder;
+    expect(asked).toBeGreaterThan(vi.mocked(drainPairing).mock.invocationCallOrder[0]);
+    expect(asked).toBeLessThan(vi.mocked(refreshCrowding).mock.invocationCallOrder[0]);
+    expect(run.statusMessage).toBe(`Sync completed: 701; ${PAIRED}; read 12 near pairs with Jev, 370 kept, 3 left for the next run; ${CROWDED}`);
+  });
+
+  it('is a step of its own, so the last step a run takes is the count it announced', async () => {
+    const run = ended(702);
+    runningSyncs.set(4, run);
+    const steps: string[] = [];
+    const log = vi.spyOn(console, 'log').mockImplementation((line: string) => { steps.push(...(/Step \d+ of \d+:/.exec(line) ?? [])); });
+
+    await afterRun(4, [4], accept, jev);
+    log.mockRestore();
+
+    expect(steps).toEqual(['Step 1 of 5:', 'Step 2 of 5:', 'Step 3 of 5:', 'Step 4 of 5:', 'Step 5 of 5:']);
+  });
+
+  it('says nothing where every open pair had its judgement', async () => {
+    const run = ended(703);
+    runningSyncs.set(10, run);
+    jev.readPairs.mockResolvedValueOnce({ read: 0, places: 0, left: 0, kept: 382 });
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(run.statusMessage).toBe(`Sync completed: 703; ${PAIRED}; ${CROWDED}`);
+  });
+
+  it('asks nothing where AI Settings turned it off, and says nothing of it', async () => {
+    const run = ended(704);
+    runningSyncs.set(10, run);
+    jevSwitch.on.mockResolvedValueOnce(false);
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(jev.readPairs).not.toHaveBeenCalled();
+    expect(run.statusMessage).toBe(`Sync completed: 704; ${PAIRED}; ${CROWDED}`);
+  });
+
+  it('waits for the next run when a Cancel comes before it, and says so', async () => {
+    const run = ended(705);
+    runningSyncs.set(10, run);
+    vi.mocked(drainPairing).mockImplementationOnce(async () => {
+      run.cancel = true;
+      return { places: 2, wholeCatalogue: false, open: 1, fromWikidata: 0, fromList: 0 };
+    });
+    // As the controller answers a run cancelled already: nothing asked, everything left.
+    jev.readPairs.mockImplementationOnce(async ({ isCancelled }) => (
+      isCancelled() ? { read: 0, places: 0, left: 5, kept: 1 } : { read: 5, places: 5, left: 0, kept: 1 }
+    ));
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(run.statusMessage).toBe(`Sync completed: 705; ${PAIRED}; the reading of near pairs with Jev waits for the next run; the display of crowded cities waits for the next run`);
+  });
+
+  it('names a failed reading and still runs the steps after it', async () => {
+    const run = ended(706);
+    runningSyncs.set(10, run);
+    jev.readPairs.mockRejectedValueOnce(new Error('the database went away'));
+
+    await afterRun(10, [10], accept, jev);
+
+    expect(run.status).toBe('complete');
+    expect(run.statusMessage).toBe(`Sync completed: 706; ${PAIRED}; the reading of near pairs with Jev failed; the server log has the cause; ${CROWDED}`);
   });
 });
 

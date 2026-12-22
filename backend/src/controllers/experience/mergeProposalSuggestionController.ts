@@ -13,6 +13,10 @@
  * beside the pair and never applied: a curator decides. A POST because a call
  * may be made, and paid for.
  *
+ * After a run has paired the near places, the same question is asked about every
+ * open pair with no kept judgement (`readOpenPairs`, #3370, a step of
+ * `afterRun.ts`), so the card finds its judgements on hand.
+ *
  * What Jev is sent is the catalogue's: both places' names, kinds, Wikidata
  * items and countries, the distance between them, how alike the names are
  * and whether they are the same name, and the reach the pair was found under.
@@ -25,6 +29,8 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
+import { askCardsInTurn, sharedOut, type PassReadings } from '../../services/jev/jevPass.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import type { idParamSchema } from '../../types/index.js';
 import { mergeProposalsScope } from './mergeProposalController.js';
 import {
@@ -174,6 +180,27 @@ export function questionFor(anchor: Anchor, pair: PairRow): JevChoiceAsked {
   };
 }
 
+/**
+ * The pair `p` is one Jev is asked about: one a rule found by the places' names
+ * or outline. A pair one item proposes is the curator's to answer (#2126), and
+ * so is one a Wikidata statement proposed, whose evidence is the statement the
+ * card says (ADR-0259): Jev is asked neither.
+ */
+const askedOfJevSql = (p: string): string => `${p}.found_by NOT IN ('shared_item', 'statement')`;
+
+/**
+ * The newest judgement kept for the pair `p` of the places `a` and `b` as it
+ * stands (`askedPairSql`), `{ judgement, confidence }` as jsonb, or NULL where
+ * Jev has not been asked about it so. A refused answer has a null judgement:
+ * asked, so not asked again.
+ */
+function storedJudgementSql(p: string, a: string, b: string): string {
+  return `(SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
+             FROM experience_merge_suggestions g
+            WHERE g.place_a = ${p}.place_a AND g.place_b = ${p}.place_b AND g.asked = ${askedPairSql(p, a, b)}
+            ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)`;
+}
+
 async function openPairsOf(anchorId: number): Promise<Anchor | null> {
   const result = await pool.query<{
     name: string; kinds: string[]; part_of: string | null; part_of_reason: PartReason | null; item: string | null; item_claimed: boolean; countries: string[] | null;
@@ -189,16 +216,10 @@ async function openPairsOf(anchorId: number): Promise<Anchor | null> {
                       'distanceM', p.distance_m, 'similarity', p.name_similarity, 'exact', p.exact, 'reachM', p.reach_m, 'foundBy', p.found_by,
                       'matchedWords', p.matched_words,
                       'asked', ${askedPairSql('p', 'a', 'b')},
-                      'stored', (SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
-                                   FROM experience_merge_suggestions g
-                                  WHERE g.place_a = p.place_a AND g.place_b = p.place_b
-                                    AND g.asked = ${askedPairSql('p', 'a', 'b')}
-                                  ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY p.id)
+                      'stored', ${storedJudgementSql('p', 'a', 'b')}) ORDER BY p.id)
                FROM experience_merge_proposals p
                JOIN experiences b ON b.id = p.place_b
-              -- A pair one item proposes is the curator's to answer (#2126), and so is one a Wikidata
-              -- statement proposed, whose evidence is the statement the card says (ADR-0259): Jev is asked neither.
-              WHERE p.place_a = a.id AND p.found_by NOT IN ('shared_item', 'statement') AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
+              WHERE p.place_a = a.id AND ${askedOfJevSql('p')} AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
        FROM experiences a WHERE a.id = $1`,
     [anchorId],
   );
@@ -235,24 +256,22 @@ function shown(pair: PairRow, judgement: PairJudgement | null, confidence: numbe
   return judgement === null ? null : { proposalId: pair.proposalId, judgement, confidence: Number(confidence) };
 }
 
-/**
- * What the ask's calls cost in input tokens, shared out over its questions,
- * whole tokens each, the remainder on the first: the rows added up are what
- * the calls cost.
- */
-function sharedOut(inputTokens: number, count: number): number[] {
-  const each = Math.floor(inputTokens / count);
-  return Array.from({ length: count }, (_, i) => each + (i === 0 ? inputTokens - each * count : 0));
+/** What one ask came to: what the card may show, the pairs it recorded an answer for, and whether the spending limit stopped it. */
+interface Judged {
+  shown: Suggestion[];
+  read: number;
+  atTheLimit: boolean;
 }
 
 /**
  * Ask Jev about the pairs not yet judged as they stand (`askJevChoices`), and
  * record every answer: a refused one with no judgement, so the same pair is
- * not paid for again. Answers what the card may show. A call that fails
- * leaves those pairs without a judgement; the next opening asks again.
+ * not paid for again. A call that fails, or that the AI spending limit refuses
+ * before it is sent, leaves those pairs without a judgement and reads none: the
+ * next opening or pass asks again.
  */
-async function judge(anchorId: number, anchor: Anchor, pairs: readonly PairRow[]): Promise<Suggestion[]> {
-  if (pairs.length === 0) return [];
+async function judge(anchorId: number, anchor: Anchor, pairs: readonly PairRow[]): Promise<Judged> {
+  if (pairs.length === 0) return { shown: [], read: 0, atTheLimit: false };
   try {
     const questions = Object.fromEntries(pairs.map(pair => [`p${pair.proposalId}`, questionFor(anchor, pair)]));
     const { answers, model, inputTokens } = await askJevChoices(
@@ -270,14 +289,15 @@ async function judge(anchorId: number, anchor: Anchor, pairs: readonly PairRow[]
         };
     });
     await store(anchorId, model, judged);
-    return judged
+    const shownNow = judged
       .map(s => shown(pairs.find(pair => pair.proposalId === s.proposalId)!, s.judgement, s.confidence))
       .filter((s): s is Suggestion => s !== null);
+    return { shown: shownNow, read: judged.length, atTheLimit: false };
   } catch (error) {
     // No judgement for these pairs: the card shows them without one, exactly
     // as on a deployment without Jev.
     console.error('[jev] no judgement for the near places of experience %d:', anchorId, error);
-    return [];
+    return { shown: [], read: 0, atTheLimit: error instanceof AISpendingLimitReached };
   }
 }
 
@@ -289,7 +309,7 @@ async function judge(anchorId: number, anchor: Anchor, pairs: readonly PairRow[]
 async function lowerPlacesOf(placeId: number): Promise<number[]> {
   const result = await pool.query<{ place_a: number }>(
     `SELECT DISTINCT p.place_a FROM experience_merge_proposals p
-      WHERE p.found_by NOT IN ('shared_item', 'statement') AND p.answer IS NULL AND ${pairOnCardSql('p', '$1')}
+      WHERE ${askedOfJevSql('p')} AND p.answer IS NULL AND ${pairOnCardSql('p', '$1')}
       ORDER BY p.place_a`,
     [placeId],
   );
@@ -307,7 +327,7 @@ async function suggestionsOf(placeA: number): Promise<Suggestion[]> {
     .map(pair => shown(pair, pair.stored!.judgement, pair.stored!.confidence))
     .filter((s): s is Suggestion => s !== null);
   const fresh = await judge(placeA, anchor, anchor.pairs.filter(pair => !pair.stored));
-  return [...kept, ...fresh];
+  return [...kept, ...fresh.shown];
 }
 
 export async function suggestMergeProposals(
@@ -320,4 +340,37 @@ export async function suggestMergeProposals(
   const suggestions: Suggestion[] = [];
   for (const placeA of await lowerPlacesOf(id)) suggestions.push(...await suggestionsOf(placeA));
   return { configured: true, suggestions };
+}
+
+/** What one pass read with Jev of the open near pairs, and of how many places, each pair counted under its lower id. */
+export interface PairReadings extends PassReadings {
+  places: number;
+}
+
+/**
+ * Ask Jev about every open near pair with no judgement kept for it as it stands
+ * (#3370), lower id by lower id as the card asks it (`openPairsOf`, `judge`),
+ * under the pass's cap and its stop at the AI spending limit
+ * (`askCardsInTurn`). It only reads: no pair is answered by it. Nothing where
+ * Jev is not set up. What it read counts only the answers recorded.
+ */
+export async function readOpenPairs(run: { isCancelled: () => boolean }): Promise<PairReadings> {
+  if (!jevConfigured()) return { read: 0, places: 0, left: 0, kept: 0 };
+  const byPlace = await pool.query<{ place: number; unread: number; kept: number }>(
+    `SELECT place, count(*) FILTER (WHERE stored IS NULL)::int AS unread, count(stored)::int AS kept
+       FROM (SELECT p.place_a AS place, ${storedJudgementSql('p', 'a', 'b')} AS stored
+               FROM experience_merge_proposals p
+               JOIN experiences a ON a.id = p.place_a
+               JOIN experiences b ON b.id = p.place_b
+              WHERE ${askedOfJevSql('p')} AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
+      GROUP BY place ORDER BY place`,
+  );
+  const kept = byPlace.rows.reduce((sum, row) => sum + row.kept, 0);
+  const { read, cards: places, left } = await askCardsInTurn(byPlace.rows, run, async ({ place }, room) => {
+    const anchor = await openPairsOf(place);
+    if (!anchor) return { asked: 0, read: 0, atTheLimit: false };
+    const unread = anchor.pairs.filter(pair => !pair.stored).slice(0, room);
+    return { asked: unread.length, ...await judge(place, anchor, unread) };
+  });
+  return { read, places, left, kept };
 }

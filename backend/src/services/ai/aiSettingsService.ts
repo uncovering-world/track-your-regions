@@ -80,7 +80,7 @@ export async function getSetting(key: string): Promise<string | undefined> {
   return settings.get(key);
 }
 
-/** Whether Jev reads new component candidates by itself (#3138): on unless an admin turned it off. */
+/** Whether Jev reads component candidates (#3138) and near places (#3370) by itself: on unless an admin turned it off. */
 export async function jevComponentRunsOn(): Promise<boolean> {
   return (await getSetting(JEV_COMPONENT_RUNS_SETTING)) !== 'off';
 }

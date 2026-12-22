@@ -28,6 +28,7 @@ import { recordsAnsweredUnderSql } from '../../db/membership.js';
 import { recordRoughSql } from '../../db/placePins.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
+import { sharedOut } from '../../services/jev/jevPass.js';
 import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
 import { hintReadingShownSql } from './candidateReading.js';
@@ -155,16 +156,6 @@ function shown(hint: Pick<HintRow, 'recordId' | 'source' | 'ref'>, judgement: Hi
   return judgement === null
     ? null
     : { recordId: hint.recordId, source: hint.source, ref: hint.ref, judgement, confidence: Number(confidence) };
-}
-
-/**
- * What the ask's calls cost in input tokens, shared out over its questions,
- * whole tokens each, the remainder on the first: the rows added up are what
- * the calls cost.
- */
-function sharedOut(inputTokens: number, count: number): number[] {
-  const each = Math.floor(inputTokens / count);
-  return Array.from({ length: count }, (_, i) => each + (i === 0 ? inputTokens - each * count : 0));
 }
 
 /**
