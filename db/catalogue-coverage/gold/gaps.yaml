@@ -3771,3 +3771,267 @@
   subject: berlin/museum-for-film-and-television
   class: designation
   missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Alexanderhaus and the Berolinahaus on Alexanderplatz are protected monuments"
+  subject: berlin/alexanderplatz
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Building sites stand at the edges of Alexanderplatz in 2026: two towers are due at the end of 2028, a third in 2027, and a fourth has lain idle since December 2023"
+  subject: berlin/alexanderplatz
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "Between Friedrichstraße and Charlottenstraße only the northern of the four rows of trees on Unter den Linden stands in 2026"
+  subject: berlin/unter-den-linden
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "Pariser Platz is in Berlin's list of monuments, as a garden monument, number 09010204"
+  subject: berlin/pariser-platz
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The clock tower with traffic lights on Potsdamer Platz is a copy of 1997 of the one of 1924, taken down in October 1937"
+  subject: berlin/potsdamer-platz
+  class: lost-original
+  missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+- fact: "Gendarmenmarkt has been a protected monument since 5 February 2021, number 09065281 in Berlin's list, and the buildings round it stand there as a group, 09065014"
+  subject: berlin/gendarmenmarkt
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The traffic pulpit on Joachimsthaler Platz, on the Kurfürstendamm, is a protected monument"
+  subject: berlin/kurfuerstendamm
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Bikini Berlin is a protected monument, number 09040473 in Berlin's list, as part of the Zentrum am Zoo"
+  subject: berlin/bikini-berlin
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Hackesche Höfe have been a protected monument since 1977, number 09080215 in Berlin's list; the tourist office says since 1972"
+  subject: berlin/hackesche-hoefe
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The S-Bahn station on Hackescher Markt, a brick hall by Johannes Vollmer opened on 7 February 1882, is a protected monument, number 09011325"
+  subject: berlin/hackescher-markt
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Barns stood on the ground of the Scheunenviertel from 1672, when the elector banned them inside the walls, and it was built over with houses from about 1780"
+  subject: berlin/scheunenviertel
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "The Nikolaiviertel is the oldest settled ground of Berlin, from about 1200"
+  subject: berlin/nikolaiviertel
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "The Nikolaiviertel has been a protected monument since the start of 2018, number 09011266 in Berlin's list"
+  subject: berlin/nikolaiviertel
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The front of the Ephraim-Palais in the Nikolaiviertel, taken down in 1936, was set up again with its old stones 12 m from its place"
+  subject: berlin/nikolaiviertel
+  class: reused-part
+  missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "While Berlin was divided the Wall cut Friedrichstraße in two, with the crossing of Checkpoint Charlie on it"
+  subject: berlin/friedrichstrasse
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The houses of Karl-Marx-Allee are protected monuments, the shop pavilions of the west part under number 09011370"
+  subject: berlin/karl-marx-allee
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Mitte was made a borough of Berlin in 1920 out of the old city and its suburbs, and has been a quarter of the larger borough of the same name since 2001"
+  subject: berlin/mitte
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "Kreuzberg was made a borough of Berlin in 1920, called Hallesches Tor until September 1921, and has been a quarter of the borough of Friedrichshain-Kreuzberg since 2001"
+  subject: berlin/kreuzberg
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "Friedrichshain was made a borough of Berlin in 1920 and has been a quarter of the borough of Friedrichshain-Kreuzberg since 2001"
+  subject: berlin/friedrichshain
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "The ground of Prenzlauer Berg came to Berlin in 1829-1831; it was a borough from 1920 and has been a quarter of the borough of Pankow since 2001"
+  subject: berlin/prenzlauer-berg
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "Neukölln grew from the Templars' farm Richardsdorp, made a village in 1360; it became a town in 1899, took the name Neukölln on 27 January 1912 and joined Berlin on 1 October 1920"
+  subject: berlin/neukoelln
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "Schöneberg is first named on 3 November 1264; it became a town on 1 April 1898 and joined Berlin on 1 October 1920, and has been a quarter of the borough of Tempelhof-Schöneberg since 2001"
+  subject: berlin/schoeneberg
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "Charlottenburg was founded as a town on 5 April 1705, joined Berlin in 1920 and has been a quarter of the borough of Charlottenburg-Wilmersdorf since 2001, within smaller borders since 2004"
+  subject: berlin/charlottenburg
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "Köpenick is first named in 1209, had a town's rights from about 1232 and joined Berlin on 1 October 1920; it has been a quarter of the borough of Treptow-Köpenick since 2001"
+  subject: berlin/koepenick
+  class: founding
+  missing: "a quarter's founding or its joining to the city, which is no time of standing"
+- fact: "Many houses, two schools, the transformer station and the graveyards on Bergmannstraße are protected monuments, the station under number 09031137"
+  subject: berlin/bergmannstrasse
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The garden on Kollwitzplatz is a protected monument, as the German article says"
+  subject: berlin/kollwitzplatz
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Boxhagener Platz is a protected garden monument, number 09046076 in Berlin's list"
+  subject: berlin/boxhagener-platz
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "38 houses on Kastanienallee were protected monuments in 2024"
+  subject: berlin/kastanienallee
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The block of flats and workshops at Oranienstraße 6 is a protected monument, as other houses of the street have been since the 1990s"
+  subject: berlin/oranienstrasse
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The 300 m of the inner Wall on the bank in Mauerpark have been a protected monument since 2001"
+  subject: berlin/mauerpark
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Großer Tiergarten has been a protected garden monument since 1991, number 09046318 in Berlin's list, all but the Großer Stern"
+  subject: berlin/tiergarten
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Treptower Park is a protected garden monument, number 09046091 in Berlin's list, and the Zenner inn in it is listed with its garden"
+  subject: berlin/treptower-park
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Viktoriapark has been a protected garden monument in full since 1980, number 09046157 in Berlin's list; the monument on the hill is number 09031258"
+  subject: berlin/viktoriapark
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The waterfall in Viktoriapark runs in summer only, while the park is open all year"
+  subject: berlin/viktoriapark
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "Parts of the Natur-Park Südgelände have been a nature reserve and the rest protected landscape since spring 1999"
+  subject: berlin/natur-park-suedgelaende
+  class: designation
+  missing: "a protected area over a place, which is no membership of a kind, and since when"
+- fact: "The Botanic Garden is a protected monument, number 09046297 in Berlin's list, and the museum at its gate number 09065932"
+  subject: berlin/botanic-garden-berlin
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Botanical Museum and the upper floor of the Victoria House are closed in 2026 while the garden is open, the museum until about 2027"
+  subject: berlin/botanic-garden-berlin
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "Berlin's botanic garden was in Schöneberg, on the ground of today's Kleistpark, before it moved to Dahlem from 1897"
+  subject: berlin/botanic-garden-berlin
+  class: founding
+  missing: "an institution's founding or its years at another site, before the place came to its present one"
+- fact: "The Grunewald is a protected landscape and in parts a nature reserve"
+  subject: berlin/grunewald
+  class: designation
+  missing: "a protected area over a place, which is no membership of a kind, and since when"
+- fact: "The Grunewaldturm is a protected monument, number 09046482 in Berlin's list"
+  subject: berlin/grunewald-tower
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Strandbad Wannsee on the lake's east bank is a protected monument, number 09075289 in Berlin's list"
+  subject: berlin/wannsee
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The lido on the Wannsee opens in summer only, and its sun decks and upper walk have been shut since 2012"
+  subject: berlin/wannsee
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "Parts of the Müggelsee's banks and water have been a nature reserve since 2017, and the lake a protected landscape and a part of a Natura 2000 area"
+  subject: berlin/mueggelsee
+  class: designation
+  missing: "a protected area over a place, which is no membership of a kind, and since when"
+- fact: "The Strandbad Müggelsee on the north bank is a protected monument, number 09045770 in Berlin's list"
+  subject: berlin/mueggelsee
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The houses of the Strandbad Müggelsee have been under repair since July 2021 while its beach stays open"
+  subject: berlin/mueggelsee
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "The Müggelturm and its restaurant have been a protected monument since May 1995, number 09045793 in Berlin's list"
+  subject: berlin/mueggel-tower
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "A wooden tower stood on the same hill before the Müggelturm, 10 m high from about 1880, made larger as a pagoda by Max Jacob in 1889 and burnt down on 19 May 1958"
+  subject: berlin/mueggel-tower
+  class: founding
+  missing: "a building on the same ground before the present one, whose times and makers the place does not hold"
+- fact: "The Landwehrkanal is a canal, which travellers walk along for its banks and cafés"
+  subject: berlin/landwehr-canal
+  class: no-kind
+  missing: "a kind for a canal as a whole: the bridges kind takes its locks and lifts and leaves the canal itself out"
+- fact: "The walls of the Landwehrkanal with their railings and stairs are a protected monument, number 09050364 in Berlin's list"
+  subject: berlin/landwehr-canal
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Spreewald has been a biosphere reserve since 1 October 1990, with UNESCO's name for it since 1991"
+  subject: berlin/spreewald
+  class: designation
+  missing: "a protected area over a place, which is no membership of a kind, and since when"
+- fact: "The Berlin Zoo, with the aquarium on its ground, is a protected monument, number 09050439 in Berlin's list"
+  subject: berlin/berlin-zoo
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Elephant Gate of the Berlin Zoo, of 1899, was built anew in 1984 and the Lion Gate in 1987, both after the old ones"
+  subject: berlin/berlin-zoo
+  class: lost-original
+  missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+- fact: "Aquarium Berlin is protected together with the zoo, number 09050439 in Berlin's list"
+  subject: berlin/aquarium-berlin
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Alfred-Brehm-Haus in the Tierpark Berlin is a protected monument, number 09040206 in Berlin's list"
+  subject: berlin/tierpark-berlin
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The elephants' house of the Tierpark Berlin is being rebuilt from 2020 to 2027, its snake farm has been shut since September 2017 and its crocodile house since the spring of 2021, while the park is open"
+  subject: berlin/tierpark-berlin
+  class: part-state
+  missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+- fact: "Travellers go to the Zoologischer Garten station as the place of the book and the film Christiane F. – Wir Kinder vom Bahnhof Zoo"
+  subject: berlin/zoo-station
+  class: no-kind
+  missing: "a kind for the places of films and books, which no kind of the list takes"
+- fact: "The Zoologischer Garten station is a protected monument, number 09040500 in Berlin's list"
+  subject: berlin/zoo-station
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Markthalle Neun is a protected monument, number 09031223 in Berlin's list"
+  subject: berlin/markthalle-neun
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Arminiusmarkthalle has been a protected monument since 1982, number 09050252 in Berlin's list"
+  subject: berlin/arminiusmarkthalle
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The old workshop buildings of the RAW-Gelände along Revaler Straße are protected as a group, number 09070001 in Berlin's list, and its air-raid tower by itself, number 09040002"
+  subject: berlin/raw-gelaende
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The Kulturbrauerei has been a protected monument since 1974, number 09070261 in Berlin's list"
+  subject: berlin/kulturbrauerei
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "FEZ-Berlin is a leisure centre for children and families, with a theatre, a pool, a space centre and a children's museum"
+  subject: berlin/fez-wuhlheide
+  class: no-kind
+  missing: "a kind for a children's leisure centre: no kind of the list takes it whole"
+- fact: "FEZ-Berlin has been a protected monument since 28 May 2025"
+  subject: berlin/fez-wuhlheide
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "Some of the theme gardens in the Gardens of the World are closed in the winter months while the park is open"
+  subject: berlin/gardens-of-the-world
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The ground of FEZ Wuhlheide was opened as a pioneer park, laid out by Reinhold Lingner, on 27 July 1951"
+  subject: berlin/fez-wuhlheide
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The tea house in the English Garden of the Tiergarten burnt in the night to 8 September 2024, its thatched roof and its inside lost"
+  subject: berlin/tiergarten
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"

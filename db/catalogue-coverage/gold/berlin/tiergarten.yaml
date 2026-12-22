@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiergarten
+ids: {wikidata: Q694020}
+statements:
+  name: Tiergarten
+  alias: [Großer Tiergarten]
+  shape: area
+  location: {lat: 52.51667, lon: 13.36667}
+  placed_in: Germany > Berlin
+  stood: {from: "174X", source: "https://en.wikipedia.org/wiki/Tiergarten_(park)", note: "a park for the people since Frederick the Great: the first public gardens are given to 1740 and the fences came down after 1742. It was a royal hunting ground before"}
+  construction:
+    - {from: "1949", until: "1959", source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "planted anew after the trees had been burnt for fuel"}
+    - {from: "1833", until: "1840", source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "made a landscape park"}
+    - {until: "1792", source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "the part with the Rousseau island"}
+    - {from: "1742", until: "", source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "made a baroque pleasure park; no page read gives the end"}
+  maker:
+    - {value: Wilhelm Alverdes, role: designer, source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "the park of after the war, and the English Garden of 1952"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "the landscape park"}
+    - {value: Justus Ehrenreich Sello, role: designer, source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "the part with the Rousseau island, 1792"}
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: designer, source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "the baroque park"}
+  use:
+    - {value: park, from: "174X", source: "https://en.wikipedia.org/wiki/Tiergarten_(park)"}
+    - {value: vegetable plots, from: "1945~", until: "194X", source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "some 2,550 of them on the bared ground"}
+    - {value: hunting ground, from: "1527", until: "1742", source: "https://de.wikipedia.org/wiki/Großer_Tiergarten", note: "of the electors and kings; the first of 1527 lay nearer the palace"}
+  access: {value: open, source: judgement, note: "an open park crossed by streets, free at any time; no page read gives hours"}
+  visible: something
+  website: https://www.visitberlin.de/en/tiergarten
+  wikipedia_url: https://en.wikipedia.org/wiki/Tiergarten_(park)
+  picture: "Bln Tiergtn8.jpg"
+  outline: {osm: relation/7643526}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Tiergarten_(park)"
+  - "https://de.wikipedia.org/wiki/Großer_Tiergarten"
+  - "https://www.visitberlin.de/en/tiergarten"
+unmodelled:
+  - fact: "The Großer Tiergarten has been a protected garden monument since 1991, number 09046318 in Berlin's list, all but the Großer Stern"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The tea house in the English Garden of the Tiergarten burnt in the night to 8 September 2024, its thatched roof and its inside lost"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
+notes: |
+  Berlin's great inner park, 210 hectares of trees, lawns, ponds and statues between the Brandenburg Gate and the Zoo, with the Victory Column in
+  the middle and Straße des 17. Juni through it.
+  This is the park. The quarter of Tiergarten round it is another thing with an item of its own, and so was the old borough.
+  After the war 700 of its 200,000 trees were left. Towns of West Germany gave saplings. The Love Parade danced along its main street from 1996 to
+  2006.

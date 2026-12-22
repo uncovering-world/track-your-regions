@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tierpark-berlin
+ids: {wikidata: Q702771}
+statements:
+  name: Tierpark Berlin
+  alias: [Tierpark Friedrichsfelde, Berlin Tierpark]
+  shape: area
+  location: {lat: 52.50028, lon: 13.5325}
+  placed_in: Germany > Berlin
+  stood: {from: "1955-07-02", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "as the animal park; its ground is an older palace park"}
+  construction:
+    - {from: "2021", until: "2022", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the hill of rubble made a Himalaya landscape"}
+    - {from: "2020", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the elephants' house rebuilt; to be done in 2027"}
+    - {from: "2018", until: "2020-07", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the Alfred-Brehm-Haus rebuilt as a rainforest house, closed meanwhile"}
+    - {until: "1986", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the terrace café"}
+    - {from: "1956", until: "1963-06-30", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the Alfred-Brehm-Haus, for the big cats"}
+    - {from: "1954-11-30", until: "1955-07-02", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "made by volunteers on the run-down palace park"}
+    - {until: "1821", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the palace park, laid out as a landscape garden"}
+  maker:
+    - {value: Hager Partner AG, role: designer, source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the Himalaya landscape"}
+    - {value: Heinz Graffunder, role: architect, source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the Alfred-Brehm-Haus"}
+    - {value: Gerd Pieper, role: architect, source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "head of the plan of the terrace café"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://de.wikipedia.org/wiki/Tierpark_Berlin", note: "the palace park of 1821 that the animal park was laid into"}
+  use:
+    - {value: zoo, from: "1955-07-02", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin"}
+    - {value: palace park, until: "1954", source: "https://de.wikipedia.org/wiki/Tierpark_Berlin"}
+  closure: {from: "2025-01-11", until: "2025-01-30", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "for foot-and-mouth disease on a farm in Brandenburg; it opened six days after the zoo"}
+  access: {value: open, source: "https://www.tierpark-berlin.de/en/tickets-service/opening-hours", note: "every day: 9:00-16:30 from 1 to 19 November, 9:00-16:00 to 9 January, 9:00-16:30 to 21 February, 9:00-18:00 to 28 March, 9:00-18:30 to 19 September, 9:00-18:00 to 31 October, the last way in at 15:30 in winter and 17:00 in the rest; to 14:00 on 24 December. 14.50-22.50 euros online by the day, children 7-11; read in December 2026"}
+  visible: something
+  address: "Am Tierpark 125, 10319 Berlin"
+  website: https://www.tierpark-berlin.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Tierpark_Berlin
+  picture: "Elefanten im Tierpark Friedrichsfelde (Berlin).jpg"
+  outline: {osm: way/356446013}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tierpark_Berlin"
+  - "https://de.wikipedia.org/wiki/Tierpark_Berlin"
+  - "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin"
+  - "https://www.visitberlin.de/en/tierpark-berlin"
+  - "https://www.tierpark-berlin.de/en/tickets-service/opening-hours"
+  - "https://www.tierpark-berlin.de/en/tickets-service/tickets-pricing"
+unmodelled:
+  - fact: "The Alfred-Brehm-Haus in the Tierpark Berlin is a protected monument, number 09040206 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The elephants' house of the Tierpark Berlin is being rebuilt from 2020 to 2027, its snake farm has been shut since September 2017 and its crocodile house since the spring of 2021, while the park is open"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+notes: |
+  East Berlin's answer to the zoo, which lay in the west: 160 hectares of old palace park with wide avenues and big
+  enclosures behind ditches, the largest landscape zoo of Europe. 8,491 animals of 626 kinds at the end of 2024.
+  Heinrich Dathe led it from the start to 1990. In it stand Schloss Friedrichsfelde of 1695, the graves of the Treskow
+  family and a stone for the prisoners of the Gestapo's labour camp Wuhlheide of 1940 to 1945.
+  The Himalaya landscape climbs a hill of 67 metres heaped from the rubble of the war.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: botanic-garden-berlin
+ids: {wikidata: Q163255}
+statements:
+  name: Botanic Garden Berlin
+  alias: [Botanischer Garten Berlin, Botanischer Garten Dahlem, Bo Berlin]
+  shape: area
+  location: {lat: 52.455, lon: 13.3036}
+  placed_in: Germany > Berlin
+  stood: {from: "1904", source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "the open ground, which visitors have walked since then; first shown for some hours on 13 April 1903, opened in form with all its buildings on 24 May 1910"}
+  construction:
+    - {from: "1979", until: "1987", source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "the front row of greenhouses pulled down and built anew"}
+    - {from: "1949", until: "1968", source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "built again after the war"}
+    - {from: "1897", until: "1910", source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "the Great Tropical Greenhouse from 1905 to 1907"}
+  maker:
+    - {value: Adolf Engler, role: designer, source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "the planting"}
+    - {value: Alfred Koerner, role: architect, source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "the greenhouses, the museum and the pavilions"}
+    - {value: Heinrich Müller-Breslau, role: designer, source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "the engineer of the Great Tropical Greenhouse"}
+    - {value: Engelbert Kremser, role: architect, source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "the front row of greenhouses, 1979-1987"}
+  use: {value: botanical garden, from: "1904", source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin"}
+  closure: {until: "1945", source: "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin", note: "open again by autumn 1945; no page read gives the start"}
+  access: {value: open, source: "https://www.bo.berlin/en/visit-us/opening-hours-and-box-office", note: "from April to September 10:00-20:00, from October to March 9:00-19:00, to 16:00 from 18 November to 10 January; closed on 24 December. A ticket"}
+  visible: something
+  website: https://www.bo.berlin/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Botanical_Garden_and_Botanical_Museum
+  picture: "Botanischer Garten Berlin-Dahlem 10-2014 photo01 pond.jpg"
+  outline: {osm: way/125194752}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Botanical_Garden_and_Botanical_Museum"
+  - "https://de.wikipedia.org/wiki/Botanischer_Garten_und_Botanisches_Museum_Berlin"
+  - "https://www.bo.berlin/en/visit-us/opening-hours-and-box-office"
+  - "https://www.visitberlin.de/en/botanic-garden-and-botanical-museum"
+unmodelled:
+  - fact: "The Botanic Garden is a protected monument, number 09046297 in Berlin's list, and the museum at its gate number 09065932"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The Botanical Museum and the upper floor of the Victoria House are closed in 2026 while the garden is open, the museum until about 2027"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+  - fact: "Berlin's botanic garden was in Schöneberg, on the ground of today's Kleistpark, before it moved to Dahlem from 1897"
+    missing: "an institution's founding or its years at another site, before the place came to its present one"
+notes: |
+  43 hectares with some 22,000 kinds of plants, laid out by where they grow in the world, and a range of greenhouses, the tropical one 25 m high and one of
+  the largest halls of steel and glass on earth.
+  Its own name says Dahlem, after the royal farm it was laid out on, though all of it is in the quarter of Lichterfelde now.
+  Bombs broke the greenhouses in 1943 and burnt the herbarium; the open ground was vegetable plots until the end of the blockade.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grunewald-tower
+ids: {wikidata: Q833787}
+statements:
+  name: Grunewald Tower
+  alias: [Grunewaldturm, Kaiser-Wilhelm-Turm]
+  shape: point
+  location: {value: {lat: 52.4782, lon: 13.19674}, source: "https://www.openstreetmap.org/way/23722446", note: "inside OpenStreetMap's outline; the articles' point lies some metres outside it"}
+  placed_in: Germany > Berlin
+  within: {value: grunewald, source: "https://de.wikipedia.org/wiki/Grunewaldturm"}
+  stood: {from: "1899-03-22", source: "https://de.wikipedia.org/wiki/Grunewaldturm", note: "finished that day and opened on 9 June 1899"}
+  construction:
+    - {from: "1902", until: "1908", source: "https://de.wikipedia.org/wiki/Grunewaldturm", note: "the emperor's statue and then the four reliefs put into the hall"}
+    - {from: "1897-10", until: "1899-03-22", source: "https://de.wikipedia.org/wiki/Grunewaldturm"}
+  maker:
+    - {value: Franz Schwechten, role: architect, source: "https://de.wikipedia.org/wiki/Grunewaldturm"}
+    - {value: Ludwig Manzel, role: artist, source: "https://de.wikipedia.org/wiki/Grunewaldturm", note: "the statue of the emperor, 1902, and four reliefs"}
+    - {value: August Oetken, role: artist, source: "https://de.wikipedia.org/wiki/Grunewaldturm", note: "the mosaics of the hall"}
+  commemorates: {value: Q150652, source: "https://de.wikipedia.org/wiki/Grunewaldturm", note: "Wilhelm I, King of Prussia and German Emperor, for his hundredth birthday"}
+  use:
+    - {value: lookout tower, from: "1899-06-09", source: "https://de.wikipedia.org/wiki/Grunewaldturm"}
+    - {value: memorial, from: "1899-06-09", source: "https://de.wikipedia.org/wiki/Grunewaldturm"}
+  closure: {from: "2007-10-12", until: "2011-04-22", source: "https://de.wikipedia.org/wiki/Grunewaldturm", note: "the stairs were unsafe"}
+  access: {value: open, source: "https://www.visitberlin.de/en/grunewaldturm", note: "204 steps and no lift; no page read gives the hours or the price of 2026, and the tower's own site is empty"}
+  visible: something
+  address: "Havelchaussee 61, 14193 Berlin"
+  website: https://www.visitberlin.de/en/grunewaldturm
+  wikipedia_url: https://en.wikipedia.org/wiki/Grunewald_Tower
+  picture: "Berlin Grunewaldturm.JPG"
+  outline: {osm: way/23722446}
+kinds:
+  viewpoints: {}
+  towers: {type: observation-tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Grunewald_Tower"
+  - "https://de.wikipedia.org/wiki/Grunewaldturm"
+  - "https://www.visitberlin.de/en/grunewaldturm"
+  - "https://www.openstreetmap.org/way/23722446"
+unmodelled:
+  - fact: "The Grunewaldturm is a protected monument, number 09046482 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A red brick tower 55 m high in the style of the old Mark's Gothic churches, on a hill above the Havel. From the platform at 36 m one sees the
+  river, Wannsee and the forest.
+  The district of Teltow built it to its king, and the emperor's telegram made it the Kaiser-Wilhelm-Turm; it has its present name since 15 September 1948.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: prenzlauer-berg
+ids: {wikidata: Q313186}
+statements:
+  name: Prenzlauer Berg
+  alias: Berlin-Prenzlauer Berg
+  shape: area
+  location: {lat: 52.53417, lon: 13.41861}
+  placed_in: Germany > Berlin
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Prenzlauer_Berg
+  picture: "Kastanienallee, U-Bhf Eberswalder Str, Konnopke.jpg"
+  outline: {osm: relation/407713}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Prenzlauer_Berg"
+  - "https://de.wikipedia.org/wiki/Berlin-Prenzlauer_Berg"
+unmodelled:
+  - fact: "The ground of Prenzlauer Berg came to Berlin in 1829-1831; it was a borough from 1920 and has been a quarter of the borough of Pankow since 2001"
+    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+notes: |
+  Whole streets of tenements of about 1890 to 1905, which the war spared more than elsewhere and which were let go until 1990 and done up since. It was the quarter of East
+  Berlin's artists, dissidents and squatters, and is one of cafés, small shops and young families now. Kollwitzplatz, Kastanienallee, the Kulturbrauerei
+  and Mauerpark have files of their own.
+  The hill is the edge of the Barnim plateau, where windmills stood.

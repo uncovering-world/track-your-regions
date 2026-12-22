@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tempelhofer-feld
+ids: {wikidata: Q2402748}
+statements:
+  name: Tempelhofer Feld
+  alias: [Tempelhofer Park, Tempelhofer Freiheit]
+  shape: area
+  location: {lat: 52.4733, lon: 13.4014}
+  placed_in: Germany > Berlin
+  stood: {from: "2010-05-08", source: "https://de.wikipedia.org/wiki/Tempelhofer_Feld", note: "opened as a park that day, on ground that had been an airfield and before it a parade ground"}
+  use:
+    - {value: park, from: "2010-05-08", source: "https://de.wikipedia.org/wiki/Tempelhofer_Feld"}
+    - {value: airfield, from: "1923", until: "2008", source: "https://de.wikipedia.org/wiki/Tempelhofer_Feld", note: "Tempelhof airport, first levelled in 1922; closed to civil flights in the 1970s and opened to them again in 1985"}
+    - {value: parade ground, from: "1722", until: "1914", source: "https://de.wikipedia.org/wiki/Tempelhofer_Feld", note: "of the Prussian army; Berliners walked and played football on it as well"}
+  access: {value: open, source: "https://www.tempelhoferfeld.de/service-infos/besuch-planen/", note: "every day, from 6:00 to 23:00 in June and July and from 7:30 to 17:00 in December and January, other months between; free"}
+  visible: something
+  website: https://www.tempelhoferfeld.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Tempelhofer_Feld
+  picture: "Tempelhofer Feld Pano Berlin (47035445234).jpg"
+  outline: {osm: relation/7317281}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Tempelhofer_Feld"
+  - "https://de.wikipedia.org/wiki/Tempelhofer_Feld"
+  - "https://www.visitberlin.de/en/tempelhofer-feld-berlin"
+  - "https://www.tempelhoferfeld.de/service-infos/besuch-planen/"
+  - "https://gruen-berlin.de/en/projects/parks/tempelhofer-feld"
+notes: |
+  The runways and meadows of the old Tempelhof airport, more than 300 hectares of open ground where people skate, fly kites, garden and watch
+  the sun set. The planes of the Berlin airlift landed here in 1948 and 1949. In a vote of 25 May 2014 Berlin chose to
+  keep it free of houses; the senate went on looking at building on its edge.
+  The entry is the field. The airport's building beside it, by Ernst Sagebiel, is another place, shown by guided tour only, and the survey does not name it.
+  Before the airport the field was the Prussian army's, and Orville Wright flew over it in 1909. Prisoners' camps stood on its edge under the Nazis, the
+  Columbia camp first.
+  It lies in the quarters of Neukölln and Tempelhof, so no quarter is stated.

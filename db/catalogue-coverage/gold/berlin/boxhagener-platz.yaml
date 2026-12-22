@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boxhagener-platz
+ids: {wikidata: Q895648}
+statements:
+  name: Boxhagener Platz
+  alias: Boxi
+  shape: area
+  location: {lat: 52.5108, lon: 13.4597}
+  placed_in: Germany > Berlin
+  within: {value: friedrichshain, source: "https://de.wikipedia.org/wiki/Boxhagener_Platz"}
+  stood: {from: "1903", source: "https://de.wikipedia.org/wiki/Boxhagener_Platz", note: "it has had its name since 1900"}
+  construction:
+    - {from: "1925~", until: "1925~", source: "https://de.wikipedia.org/wiki/Boxhagener_Platz", note: "the paddling pool with its penguins and ducks"}
+    - {until: "1903", source: "https://de.wikipedia.org/wiki/Boxhagener_Platz", note: "no page read gives the start"}
+    - {from: "189X", until: "189X", source: "https://de.wikipedia.org/wiki/Boxhagener_Platz", note: "the iron lavatory, towards the end of the 19th century"}
+  maker:
+    - {value: Erwin Barth, role: designer, source: "https://de.wikipedia.org/wiki/Boxhagener_Platz", note: "the paddling pool"}
+    - {value: Carl Theodor Rospatt, role: architect, source: "https://de.wikipedia.org/wiki/Boxhagener_Platz", note: "the iron lavatory with eight sides"}
+  use:
+    - {value: green square with playgrounds, from: "1903", source: "https://de.wikipedia.org/wiki/Boxhagener_Platz"}
+    - {value: market, from: "1905", source: "https://de.wikipedia.org/wiki/Boxhagener_Platz", note: "food on Saturday; a flea market on Sunday, which is older than 2004"}
+  access: {value: open, source: judgement, note: "a square, open at any time; the lawn is fenced and closed to dogs"}
+  visible: something
+  wikipedia_url: https://de.wikipedia.org/wiki/Boxhagener_Platz
+  picture: "Boxhagener Platz Berlin.jpg"
+  outline: {osm: way/237788251}
+kinds:
+  squares-and-streets: {type: square}
+  markets: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Boxhagener_Platz"
+  - "https://www.berlin.de/en/shopping/markets/flea-markets/"
+unmodelled:
+  - fact: "Boxhagener Platz is a protected garden monument, number 09046076 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A lawn with a playground in the middle of Friedrichshain's bars and small shops, known for its Sunday flea market and its Saturday food market.
+  The quarter round it was a workers' one, and Mainzer Straße nearby was known for its squatted houses in 1990.
+  Torsten Schulz's novel of 2004 and the film made from it carry the square's name.
+  There is no English article on it. The city's list of flea markets has the one here in December 2026; the days are the German article's.

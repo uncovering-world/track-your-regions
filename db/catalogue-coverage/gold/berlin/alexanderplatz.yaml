@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alexanderplatz
+ids: {wikidata: Q152783}
+statements:
+  name: Alexanderplatz
+  alias: [Alex, Königs Thor Platz, Ochsenmarkt]
+  shape: area
+  location: {lat: 52.52167, lon: 13.41361}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Alexanderplatz"}
+  stood: {from: "16XX", source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "a cattle market grew up before the Georgentor after the city banned the trade inside its walls in 1681"}
+  construction:
+    - {from: "2006-02", until: "2007", source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the paving of yellow granite and the steps round the fountain"}
+    - {from: "1966-03", until: "1971", source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the square made four times as large and closed to traffic; the paving is of 1969, the last of the houses round it of 1971"}
+    - {from: "1929", until: "1932", source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the oval roundabout with the Alexanderhaus and the Berolinahaus, all that was built of Behrens's plan"}
+    - {from: "1889", until: "1889", source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the garden on the old parade ground in the south half"}
+  maker:
+    - {value: "Gerkan, Marg und Partner", role: architect, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "2006-2007"}
+    - {value: WES LandschaftsArchitektur, role: designer, source: "https://en.wikipedia.org/wiki/Alexanderplatz", note: "2006-2007"}
+    - {value: Schweizer, role: architect, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "of the city building office's collective that won the competition of 1964; the page gives surnames only"}
+    - {value: Tscheschner, role: architect, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "of the same collective"}
+    - {value: Schulz, role: architect, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "of the same collective"}
+    - {value: Näther, role: architect, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "of the same collective"}
+    - {value: Walter Womacka, role: artist, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the Fountain of Friendship between Peoples"}
+    - {value: Peter Behrens, role: architect, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the oval and its two houses, 1929-1932"}
+    - {value: Martin Wagner, role: designer, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the plan of a roundabout that Behrens followed"}
+    - {value: Hermann Mächtig, role: designer, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the garden of 1889"}
+    - {value: Hans Kollhoff, role: designer, source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the plan of 1993 for towers round the square"}
+  use:
+    - {value: pedestrian square, from: "1967", source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "the last tram crossed on 2 January 1967; trams have crossed again since 1998"}
+    - {value: roundabout, from: "193X", until: "1966", source: "https://de.wikipedia.org/wiki/Alexanderplatz"}
+    - {value: parade ground, from: "1800~", until: "185X", source: "https://www.visitberlin.de/en/alexanderplatz", note: "the south half; the drill hall beside it was opened in 1800"}
+    - {value: market, from: "16XX", until: "1896", source: "https://de.wikipedia.org/wiki/Alexanderplatz", note: "cattle and wool, then the weekly market, banned from the square when the central market hall had been built"}
+  access: {value: open, source: judgement, note: "a square for people on foot, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/alexanderplatz
+  wikipedia_url: https://en.wikipedia.org/wiki/Alexanderplatz
+  picture: "Alexanderplatz in Berlin - Panorama.jpg"
+  outline: {osm: way/783052052}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Alexanderplatz"
+  - "https://de.wikipedia.org/wiki/Alexanderplatz"
+  - "https://www.visitberlin.de/en/alexanderplatz"
+unmodelled:
+  - fact: "The Alexanderhaus and the Berolinahaus on Alexanderplatz are protected monuments"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "Building sites stand at the edges of Alexanderplatz in 2026: two towers are due at the end of 2028, a third in 2027, and a fourth has lain idle since December 2023"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+notes: |
+  The big open square of the old East Berlin, called Alex, between the railway station and Karl-Marx-Allee. The World Clock stands on it and
+  has a file of its own; so has the TV tower, which stands behind the station and not on the square.
+  Tsar Alexander I was received here on 25 October 1805, and the king gave the square his name on 2 November. Alfred Döblin's novel Berlin
+  Alexanderplatz is of 1929. In the war most of the houses fell. On 4 November 1989, five days before the Wall opened, one of the largest
+  demonstrations in the city's history was held here.
+  The German article gives the square 8 ha, the English infobox 3.4 ha. The park with the Neptune Fountain and St Mary's Church on the other
+  side of the station is often taken for it and is no part of it.

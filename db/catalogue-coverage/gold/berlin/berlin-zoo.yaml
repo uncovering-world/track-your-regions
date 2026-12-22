@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-zoo
+ids: {wikidata: Q154828}
+statements:
+  name: Berlin Zoo
+  alias: [Zoologischer Garten Berlin, Berlin Zoological Garden, Zoo Berlin]
+  shape: area
+  location: {lat: 52.50833, lon: 13.3375}
+  placed_in: Germany > Berlin
+  stood: {from: "1844-08-01", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "Germany's oldest zoo still there"}
+  construction:
+    - {until: "2026-06", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "the new enclosures round the antelope house; no page read says when they were begun"}
+    - {from: "2018", until: "2022-02", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "the predators' house of 1974, opened again on 25 February 2022"}
+    - {until: "2017-06", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "the Panda Garden"}
+    - {until: "1997", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "the hippopotamus house"}
+    - {from: "1945", until: "1956", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "rebuilt after the war under Katharina Heinroth; the bombs of November 1943 and the fighting of April 1945 had wrecked it"}
+    - {from: "1871", until: "1871", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "the antelope house"}
+    - {from: "1841", until: "1844-08-01", source: "https://www.visitberlin.de/en/zoo-berlin", note: "three years of work; the king's order is of 31 January 1841"}
+  maker:
+    - {value: Peter Joseph Lenné, role: designer, source: "https://www.visitberlin.de/en/zoo-berlin", note: "the grounds of 1844"}
+    - {value: Jörg Gribl, role: architect, source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "the hippopotamus house, opened in 1997"}
+  closure:
+    - {from: "2025-01-11", until: "2025-01-24", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "for foot-and-mouth disease on a farm in Brandenburg"}
+    - {from: "2022-11-18", until: "2022-12-24", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "the page gives no more than the days"}
+  use: {value: zoo, from: "1844-08-01", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin"}
+  access: {value: open, source: "https://www.zoo-berlin.de/en/tickets-service/opening-hours", note: "every day: 9:00-16:30 from 1 November to 21 February, 9:00-18:00 to 28 March, 9:00-18:30 to 19 September, 9:00-18:00 to 31 October, the last way in at 15:30 in winter and 17:00 in the rest; to 14:00 on 24 December. 16-25 euros by the day, 24-37 with the aquarium, children 7.50-12.50; read in December 2026"}
+  visible: something
+  address: "Hardenbergplatz 8, 10787 Berlin"
+  website: https://www.zoo-berlin.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Zoo
+  picture: "Giraffe-berlin-zoo.jpg"
+  outline: {osm: way/9393789}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Zoo"
+  - "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin"
+  - "https://www.visitberlin.de/en/zoo-berlin"
+  - "https://www.zoo-berlin.de/en/tickets-service/opening-hours"
+  - "https://www.zoo-berlin.de/en/tickets-service/tickets-pricing"
+unmodelled:
+  - fact: "The Berlin Zoo, with the aquarium on its ground, is a protected monument, number 09050439 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The Elephant Gate of the Berlin Zoo, of 1899, was built anew in 1984 and the Lion Gate in 1987, both after the old ones"
+    missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+notes: |
+  About 20,000 animals of 1,000 kinds on 33 hectares by the Tiergarten, the most visited zoo of Europe, with 3.6 million visitors in 2024. The pages tell the
+  giant pandas as the thing to see: Germany's only ones, here since the summer of 2017, with two young born in August 2024.
+  Of 3,715 animals 91 were alive at the end of the war. The antelope house of 1871 and the bison house of 1905, built in the styles of the animals' homelands, still stand.
+  From 1878 people from other parts of the world were shown here as if they were exhibits, last in the early 1930s.
+  The aquarium has a file and a ticket of its own. The zoo's former gorilla Bobby, hippopotamus Knautschke and polar bear Knut have statues.

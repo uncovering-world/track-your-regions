@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: friedrichstrasse
+ids: {wikidata: Q316893}
+statements:
+  name: Friedrichstraße
+  shape: line
+  location: {lat: 52.51667, lon: 13.38917}
+  placed_in: Germany > Berlin
+  length_km: 3.3
+  stood: {from: "16XX", source: "https://de.wikipedia.org/wiki/Friedrichstraße", note: "the cross street of the new Dorotheenstadt at the end of the 17th century, named after the elector Frederick III"}
+  construction:
+    - {from: "1992", until: "1996", source: "https://de.wikipedia.org/wiki/Friedrichstraße", note: "the shopping blocks 205, 206 and 207 between Französische Straße and Mohrenstraße; the last gaps were filled by 2010"}
+    - {from: "173X", until: "173X", source: "https://de.wikipedia.org/wiki/Friedrichstraße", note: "made longer, south to Hallesches Tor and north to Oranienburger Tor"}
+  maker:
+    - {value: Johann Arnold Nering, role: architect, source: "https://de.wikipedia.org/wiki/Friedrichstraße", note: "houses of the Friedrichstadt, before 1695"}
+    - {value: Jean Nouvel, role: architect, source: "https://en.wikipedia.org/wiki/Friedrichstraße", note: "block 207"}
+    - {value: "Pei Cobb Freed & Partners", role: architect, source: "https://en.wikipedia.org/wiki/Friedrichstraße", note: "block 206"}
+    - {value: Oswald Mathias Ungers, role: architect, source: "https://en.wikipedia.org/wiki/Friedrichstraße", note: "block 205"}
+  use: {value: shopping street, from: "18XX", source: "https://de.wikipedia.org/wiki/Friedrichstraße", note: "with hotels, restaurants and theatres, from the 19th century"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/shopping-around-friedrichstrasse
+  wikipedia_url: https://en.wikipedia.org/wiki/Friedrichstraße
+  picture: "Berlin Downtown Friedrichstraße.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Friedrichstraße"
+  - "https://de.wikipedia.org/wiki/Friedrichstraße"
+  - "https://www.visitberlin.de/en/shopping-around-friedrichstrasse"
+unmodelled:
+  - fact: "While Berlin was divided the Wall cut Friedrichstraße in two, with the crossing of Checkpoint Charlie on it"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
+notes: |
+  The old north-south street of the centre, from Oranienburger Tor over the Weidendammer Bridge and Unter den Linden to Mehringplatz. It was the
+  street of the night in the 1900s and 1920s. Much of it fell in the war. On it stand the Friedrichstadt-Palast, the
+  Admiralspalast, the station with the Tränenpalast, and Checkpoint Charlie.
+  A stretch of it was closed to cars from August 2020 to November 2022 and again from 30 January to July 2023, and cars drive on it since. In November 2025 the
+  mayor said he wanted wider pavements and trees; no date is set.
+  It runs through two quarters, Mitte and Kreuzberg, so no quarter is stated.

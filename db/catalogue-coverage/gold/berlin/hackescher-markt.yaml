@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hackescher-markt
+ids: {wikidata: Q648165}
+statements:
+  name: Hackescher Markt
+  shape: area
+  location: {lat: 52.52333, lon: 13.40278}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Hackescher_Markt"}
+  stood: {from: "1750~", source: "https://de.wikipedia.org/wiki/Hackescher_Markt"}
+  construction: {from: "1750~", until: "1750~", source: "https://de.wikipedia.org/wiki/Hackescher_Markt", note: "laid out when the moat of the fortress had been filled; made anew for walkers after 1990, in years no page gives"}
+  use:
+    - {value: square with cafes and a weekly market, from: "199X", source: "https://de.wikipedia.org/wiki/Hackescher_Markt", note: "the market is on Thursday and Saturday, by the English article"}
+    - {value: market, from: "1750~", until: "", source: "https://de.wikipedia.org/wiki/Hackescher_Markt", note: "no page read gives its end"}
+  access: {value: open, source: judgement, note: "a square, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/going-out-hackescher-markt-oranienburger-strasse
+  wikipedia_url: https://en.wikipedia.org/wiki/Hackescher_Markt
+  picture: "Berlin - Biergärten Hackescher Markt + S-Bahnhof.jpg"
+  outline: {osm: relation/6137529}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Hackescher_Markt"
+  - "https://de.wikipedia.org/wiki/Hackescher_Markt"
+  - "https://www.visitberlin.de/en/going-out-hackescher-markt-oranienburger-strasse"
+unmodelled:
+  - fact: "The S-Bahn station on Hackescher Markt, a brick hall by Johannes Vollmer opened on 7 February 1882, is a protected monument, number 09011325"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A small square by the S-Bahn station of the same name, where the trams meet and the evening begins, with cafés in the arches under the railway. It is named after Count
+  Hacke, the town commandant who laid it out for Frederick the Great; the name became official on 23 July 1840.
+  The war broke part of its houses, and East Germany left the gaps; they were filled after 1990. The station was called Börse until 1951 and
+  Marx-Engels-Platz until 31 May 1992.
+  The Hackesche Höfe on its north side have a file of their own.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oranienstrasse
+ids: {wikidata: Q952727}
+statements:
+  name: Oranienstraße
+  alias: Orangenstraße
+  shape: line
+  location: {lat: 52.50333, lon: 13.41222}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Oranienstraße"}
+  length_km: {value: 2.08, source: "https://de.wikipedia.org/wiki/Oranienstraße"}
+  stood: {from: "171X", source: "https://de.wikipedia.org/wiki/Oranienstraße", note: "a short lane before 1720; it has its full length since the middle of the 19th century and its name since 24 March 1849"}
+  maker:
+    - {value: Adolf Gerstenberg, role: architect, source: "https://de.wikipedia.org/wiki/Oranienstraße", note: "the school of 1864 at number 26, the Institute for the Blind since 1902"}
+    - {value: Victor Ash, role: artist, source: "https://de.wikipedia.org/wiki/Oranienstraße", note: "the mural Astronaut Cosmonaut at number 195"}
+  construction:
+    - {from: "1863", until: "1864", source: "https://de.wikipedia.org/wiki/Oranienstraße", note: "the school at number 26, one of the few houses the pages date"}
+    - {from: "184X", until: "184X", source: "https://de.wikipedia.org/wiki/Oranienstraße", note: "laid out in its full length"}
+  use: {value: "street of bars, clubs, restaurants and shops", from: "197X", source: "https://www.visitberlin.de/en/going-out-oranienstrasse", note: "since artists and the political left gathered here in the 1970s"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/going-out-oranienstrasse
+  wikipedia_url: https://de.wikipedia.org/wiki/Oranienstraße
+  picture: "Berlin-kreuzberg oranienstrasse 20051019 316.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://de.wikipedia.org/wiki/Oranienstraße"
+  - "https://www.visitberlin.de/en/going-out-oranienstrasse"
+unmodelled:
+  - fact: "The block of flats and workshops at Oranienstraße 6 is a protected monument, as other houses of the street have been since the 1990s"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The main street of SO 36, the east of Kreuzberg: bars, kebab shops, bookshops and the club SO36 between Görlitzer Bahnhof and Moritzplatz, in
+  tenements of the late 19th century. West of Moritzplatz the bombs left little, and the houses are of after the war. The street's May Day fights
+  between the police and the far left were known all over Germany.
+  Konrad Zuse worked on his Z4 computer in the yard of number 6 in 1944 and 1945. The brush shop of the old Institute for the Blind is at number 26.
+  Not to be taken for Oranienburger Straße in Mitte. There is no English article on it.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mauerpark
+ids: {wikidata: Q639887}
+statements:
+  name: Mauerpark
+  shape: area
+  location: {lat: 52.54361, lon: 13.40333}
+  placed_in: Germany > Berlin
+  within: {value: prenzlauer-berg, source: "https://de.wikipedia.org/wiki/Mauerpark"}
+  stood: {from: "1994-11-09", source: "https://de.wikipedia.org/wiki/Mauerpark"}
+  construction:
+    - {from: "2022-12", source: "https://de.wikipedia.org/wiki/Mauerpark", note: "repairs and new planting in the east half, finished part by part and still going on by the page of Grün Berlin in 2026"}
+    - {from: "2013", until: "2020", source: "https://de.wikipedia.org/wiki/Mauerpark", note: "made twice as large to the west"}
+    - {until: "2005", source: "https://de.wikipedia.org/wiki/Mauerpark", note: "the part to the north, round the climbing wall and the children's farm"}
+    - {from: "1993", until: "1994-11-09", source: "https://de.wikipedia.org/wiki/Mauerpark", note: "the first part"}
+  maker: {value: Gustav Lange, role: designer, source: "https://de.wikipedia.org/wiki/Mauerpark"}
+  use:
+    - {value: park, from: "1994-11-09", source: "https://de.wikipedia.org/wiki/Mauerpark"}
+    - {value: flea market, from: "2004-07-11", source: "https://de.wikipedia.org/wiki/Mauerpark", note: "on Sunday 10:00-18:00, by the tourist office"}
+    - {value: border strip, from: "1961", until: "1989", source: "https://en.wikipedia.org/wiki/Mauerpark"}
+    - {value: goods station, from: "1877-10-01", until: "1985", source: "https://de.wikipedia.org/wiki/Mauerpark", note: "the first Nordbahnhof, on most of the ground; little used from the 1970s"}
+    - {value: parade ground, from: "1825", until: "19XX", source: "https://de.wikipedia.org/wiki/Mauerpark", note: "of the Kaiser Alexander regiment, on the east side, into the early 20th century; the city bought it in 1912 for sports"}
+  access: {value: open, source: judgement, note: "an open park, free at any time; no page read gives hours"}
+  visible: something
+  address: "Bernauer Straße 63-64, 13355 Berlin"
+  website: https://www.mauerpark.info/
+  wikipedia_url: https://en.wikipedia.org/wiki/Mauerpark
+  picture: "Voller mauerpark.jpg"
+  outline: {osm: way/233994267}
+kinds:
+  parks-and-gardens: {type: park}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mauerpark"
+  - "https://de.wikipedia.org/wiki/Mauerpark"
+  - "https://www.visitberlin.de/en/mauerpark"
+  - "https://www.visitberlin.de/en/flea-market-mauerpark"
+  - "https://www.mauerpark.info/"
+  - "https://gruen-berlin.de/projekte/parks/mauerpark"
+  - "https://gruen-berlin.de/projekte/parks/mauerpark/service-infos"
+unmodelled:
+  - fact: "The 300 m of the inner Wall on the bank in Mauerpark have been a protected monument since 2001"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A long meadow on the old death strip, full on Sundays: the flea market with some 400 stalls, street musicians, and from spring to autumn karaoke
+  in the stone amphitheatre, begun by Gareth Lennon, called Joe Hatchiban, in 2009. The park's friends tell of all three in 2026.
+  A stretch of the inner Wall stands on the bank by the stadium, painted over each day by sprayers, who may do so since 2019. The English article gives it
+  800 m, the German one 300 m.
+  It lies on the border of East and West: the park of 1994 is in Prenzlauer Berg, and its west side runs along Gesundbrunnen.

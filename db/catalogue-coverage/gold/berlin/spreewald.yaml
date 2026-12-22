@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spreewald
+ids: {wikidata: Q148859}
+statements:
+  name: Spreewald
+  alias: [Spree Forest, "Błota"]
+  shape: area
+  location: {lat: 51.88, lon: 14.16667}
+  placed_in:
+    - {value: "Germany > Brandenburg > Dahme-Spreewald", source: "https://de.wikipedia.org/wiki/Spreewald"}
+    - {value: "Germany > Brandenburg > Oberspreewald-Lausitz", source: "https://de.wikipedia.org/wiki/Spreewald"}
+    - {value: "Germany > Brandenburg > Spree-Neiße", source: "https://de.wikipedia.org/wiki/Spreewald"}
+  use:
+    - {value: punt trips for visitors, from: "1882", source: "https://de.wikipedia.org/wiki/Spreewald", note: "begun from Lübbenau by the teacher Paul Fahlisch"}
+    - {value: farmed wetland, source: "https://de.wikipedia.org/wiki/Biosphärenreservat_Spreewald"}
+  access: {value: open, source: judgement, note: "villages, paths and waterways, free at any time; the core zones, 3 of each 100 hectares, may be entered for research only"}
+  visible: something
+  website: https://www.spreewald.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Spree_Forest
+  picture: "Im Spreewald 03.jpg"
+  outline: {osm: relation/534268}
+kinds:
+  cultural-landscapes: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spree_Forest"
+  - "https://de.wikipedia.org/wiki/Spreewald"
+  - "https://de.wikipedia.org/wiki/Biosphärenreservat_Spreewald"
+  - "https://www.visitberlin.de/en/spreewald-biosphere-reserve-biospharenreservat-spreewald"
+unmodelled:
+  - fact: "The Spreewald has been a biosphere reserve since 1 October 1990, with UNESCO's name for it since 1991"
+    missing: "a protected area over a place, which is no membership of a kind, and since when"
+notes: |
+  A lowland in Brandenburg, some 90 km south-east of Berlin, where the Spree splits into hundreds of channels, and digging made more of them. Visitors are
+  punted from Lübbenau and Lübben past farms and alder woods, or paddle themselves, and eat its gherkins.
+  The land was shaped by the Sorbs, a Slav people who still live here, and signs are in two languages.
+  The survey means the day trip from Berlin, and the item is the landscape's. The reserve of 475 square km has an article of its own and covers most of
+  what is called Spreewald.

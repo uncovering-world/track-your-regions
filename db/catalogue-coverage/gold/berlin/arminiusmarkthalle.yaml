@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arminiusmarkthalle
+ids: {wikidata: Q32654564}
+statements:
+  name: Arminiusmarkthalle
+  alias: [Moabiter Markthalle, Markthalle X, "Zunft[halle]"]
+  shape: point
+  location: {lat: 52.5278, lon: 13.3386}
+  placed_in: Germany > Berlin
+  stood: {from: "1891", source: "https://de.wikipedia.org/wiki/Moabiter_Markthalle"}
+  construction:
+    - {from: "195X", until: "195X", source: "https://de.wikipedia.org/wiki/Moabiter_Markthalle", note: "built up again after heavy damage in the war"}
+    - {from: "1890", until: "1891", source: "https://de.wikipedia.org/wiki/Moabiter_Markthalle", note: "in one year, from parts made beforehand"}
+  maker: {value: Hermann Blankenstein, role: architect, source: "https://de.wikipedia.org/wiki/Moabiter_Markthalle"}
+  use: {value: market hall, from: "1891", source: "https://de.wikipedia.org/wiki/Moabiter_Markthalle", note: "mostly places to eat since it opened again on 20 November 2010"}
+  access: {value: open, source: "https://www.die-zunft.com/arminiusmarkthalle/en/", note: "Monday to Saturday 8:00-22:00, single stalls less; closed on Sundays, on public holidays and at times for private parties; read in December 2026"}
+  visible: something
+  address: "Arminiusstraße 2-4, 10551 Berlin"
+  website: https://www.die-zunft.com/arminiusmarkthalle/en/
+  wikipedia_url: https://de.wikipedia.org/wiki/Moabiter_Markthalle
+  picture: "Berlin Moabit market hall.jpg"
+  outline: {osm: way/4703544}
+kinds:
+  markets: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Moabiter_Markthalle"
+  - "https://www.visitberlin.de/en/arminiusmarkthalle"
+  - "https://www.die-zunft.com/arminiusmarkthalle/en/"
+unmodelled:
+  - fact: "The Arminiusmarkthalle has been a protected monument since 1982, number 09050252 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The tenth of Berlin's fourteen old market halls, brick outside and iron within, in the quarter of Moabit, which has no file here. It is lit from high windows like a church's, and has
+  long tables, small kitchens, a fishmonger, artists' studios and a gallery.
+  Oliver Sturm's Gebetomat in the middle aisle is a photo booth that plays over 330 prayers in more than 65 languages.
+  It was called Zunfthalle for some time after November 2010.

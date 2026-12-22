@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: scheunenviertel
+ids: {wikidata: Q896209}
+statements:
+  name: Scheunenviertel
+  alias: Barn Quarter
+  shape: area
+  location: {lat: 52.52611, lon: 13.41}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Scheunenviertel_(Berlin)"}
+  construction: {from: "1906", until: "1908-08", source: "https://de.wikipedia.org/wiki/Scheunenviertel_(Berlin)", note: "the old lanes pulled down and the streets of today laid out; most of the 40 plots stayed empty for decades"}
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Scheunenviertel
+  picture: "Volksbühne1999 gobeirne.jpg"
+  outline: {osm: relation/7670015}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Scheunenviertel"
+  - "https://de.wikipedia.org/wiki/Scheunenviertel_(Berlin)"
+unmodelled:
+  - fact: "Barns stood on the ground of the Scheunenviertel from 1672, when the elector banned them inside the walls, and it was built over with houses from about 1780"
+    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+notes: |
+  The barn quarter north-west of Alexanderplatz. The name has meant different ground: first the lanes round today's Rosa-Luxemburg-Platz, a poor
+  quarter pulled down in 1906 and 1907; from about 1920 the streets west of them, where Jews who had fled Eastern Europe lived; and since the
+  1990s, in shops and guidebooks, the whole Spandauer Vorstadt with its courts and galleries. The German article takes the east part of
+  the Spandauer Vorstadt for it, and that is what is meant here.
+  The Volksbühne theatre and the Babylon cinema stand on the ground of the old lanes. The New Synagogue and the Hackesche Höfe
+  lie in the Spandauer Vorstadt outside the narrow meaning, so neither is said to be within it.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kulturbrauerei
+ids: {wikidata: Q70890984}
+statements:
+  name: Kulturbrauerei
+  alias: [KulturBrauerei, Schultheiss-Brauerei Schönhauser Allee]
+  shape: area
+  location: {lat: 52.53889, lon: 13.41361}
+  placed_in: Germany > Berlin
+  within: {value: prenzlauer-berg, source: "https://de.wikipedia.org/wiki/Kulturbrauerei"}
+  stood: {from: "1873", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "the first big brewhouse; most of what stands is of 1887-1898"}
+  construction:
+    - {from: "1998-09-19", until: "2000", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "the whole done up for its new uses"}
+    - {from: "1925", until: "1930", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "the boiler and engine house pulled down in part, and later replaced by a house with air-raid shelters"}
+    - {from: "1887", until: "1898", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "rebuilt and enlarged after the pattern of a medieval castle with courtyards"}
+    - {from: "1871", until: "1873", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "a brewhouse on what is now Sredzkistraße"}
+  maker:
+    - {value: weiss & faust, role: architect, source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "the renewal of 1998-2000"}
+    - {value: Franz Schwechten, role: architect, source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "1887-1898"}
+  use:
+    - {value: arts centre, from: "1991", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "a cinema, clubs, theatres, a museum and restaurants"}
+    - {value: furniture store and sports club, from: "1967~", until: "", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "in some of the houses; no page read gives the years"}
+    - {value: brewery, from: "1873", until: "1967", source: "https://de.wikipedia.org/wiki/Kulturbrauerei", note: "Schultheiss; its cellars on this street were rented by a small brewery before"}
+  access: {value: open, source: "https://www.visitberlin.de/en/kulturbrauerei", note: "six courtyards among houses that keep hours of their own; no page read gives the hours of the yards"}
+  visible: something
+  address: "Schönhauser Allee 36, 10435 Berlin"
+  website: https://www.kulturbrauerei.de
+  wikipedia_url: https://en.wikipedia.org/wiki/Kulturbrauerei
+  picture: "Berlin-Kulturbrauerei.jpg"
+  outline: {osm: way/32294784}
+kinds:
+  architecture: {}
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kulturbrauerei"
+  - "https://de.wikipedia.org/wiki/Kulturbrauerei"
+  - "https://www.visitberlin.de/en/kulturbrauerei"
+unmodelled:
+  - fact: "The Kulturbrauerei has been a protected monument since 1974, number 09070261 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Twenty houses of red and yellow brick round six courtyards, with towers and the old lettering on the walls: once the
+  main works of Schultheiss, the biggest brewery of Germany after 1891, and now a place to go out in. The museum of
+  everyday life in the GDR in it has a file of its own. From 1942 women from Ukraine were forced to work in the deep
+  cellars for Telefunken. In the last days of the war deserters and people who hung out white flags were shot there.
+  At Advent the Lucia market is held in the yards, and on Sundays trucks sell street food there.
+  The survey names two items: Q70890984 is the buildings, which the articles are on, and Q467867 the arts centre in
+  them.

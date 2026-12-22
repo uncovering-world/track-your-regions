@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nikolaiviertel
+ids: {wikidata: Q703927}
+statements:
+  name: Nikolaiviertel
+  alias: Nicholas Quarter
+  shape: area
+  location: {lat: 52.51667, lon: 13.40722}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Nikolaiviertel"}
+  construction: {from: "1980", until: "1987-05-14", source: "https://de.wikipedia.org/wiki/Nikolaiviertel", note: "built anew round the church for the city's 750th birthday"}
+  maker:
+    - {value: Günter Stahn, role: architect, source: "https://de.wikipedia.org/wiki/Nikolaiviertel", note: "led the rebuilding"}
+    - {value: Gerhard Thieme, role: artist, source: "https://de.wikipedia.org/wiki/Nikolaiviertel", note: "the fountain of the city's founding, 1987"}
+  use:
+    - {value: quarter of houses and shops, from: "1987-05-14", source: "https://de.wikipedia.org/wiki/Nikolaiviertel"}
+    - {value: cleared ground, from: "1945~", until: "1980", source: "https://de.wikipedia.org/wiki/Nikolaiviertel", note: "bombs and street fighting destroyed the quarter between 1943 and 1945, and what was left was taken away after the war, but for the church and a few houses"}
+  access: {value: open, source: judgement, note: "lanes for people on foot, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/nikolai-quarter
+  wikipedia_url: https://en.wikipedia.org/wiki/Nikolaiviertel
+  picture: "Nikolaivrtl 1a.jpg"
+  outline: {osm: way/312391532}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nikolaiviertel"
+  - "https://de.wikipedia.org/wiki/Nikolaiviertel"
+  - "https://www.visitberlin.de/en/nikolai-quarter"
+unmodelled:
+  - fact: "The Nikolaiviertel is the oldest settled ground of Berlin, from about 1200"
+    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+  - fact: "The Nikolaiviertel has been a protected monument since the start of 2018, number 09011266 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The front of the Ephraim-Palais in the Nikolaiviertel, taken down in 1936, was set up again with its old stones 12 m from its place"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  Where Berlin began, by the mill dam over the Spree, and at the same time East Germany's last great piece of building: a few old houses, some
+  copies, and concrete blocks with gables, on lanes that follow the medieval ones. About 2,000 people live in it.
+  St Nicholas' Church in its middle is a museum. The Knoblauchhaus of 1760 is the one old burgher's house that came through the war; the inn Zum Nussbaum
+  is a copy of one that stood on the Fischerinsel until 1943; the court arcade is a copy too.
+  The quarter is to be repaired until 2027.

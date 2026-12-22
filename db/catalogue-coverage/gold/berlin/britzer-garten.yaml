@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: britzer-garten
+ids: {wikidata: Q565659}
+statements:
+  name: Britzer Garten
+  shape: area
+  location: {lat: 52.43333, lon: 13.41667}
+  placed_in: Germany > Berlin
+  stood: {from: "1985", source: "https://gruen-berlin.de/en/projects/parks/britzer-garten", note: "made for the federal garden show of that year; the German article has it opened as Britzer Garten on 8 July 1989"}
+  construction:
+    - {until: "1989-07-08", source: "https://de.wikipedia.org/wiki/Britzer_Garten", note: "the ground of the show made larger and turned into a park"}
+    - {until: "1985", source: "https://de.wikipedia.org/wiki/Britzer_Garten", note: "no page read gives the start"}
+  maker:
+    - {value: Wolfgang Miller, role: designer, source: "https://de.wikipedia.org/wiki/Britzer_Garten"}
+    - {value: Georg Penker, role: designer, source: "https://de.wikipedia.org/wiki/Britzer_Garten"}
+    - {value: Engelbert Kremser, role: architect, source: "https://de.wikipedia.org/wiki/Britzer_Garten", note: "the café by the lake, built of shaped earth"}
+    - {value: Jasper Halfmann, role: architect, source: "https://de.wikipedia.org/wiki/Britzer_Garten", note: "the calendar square with its sundial"}
+    - {value: Klaus Zillich, role: architect, source: "https://de.wikipedia.org/wiki/Britzer_Garten", note: "the calendar square, with Halfmann and Zilling"}
+    - {value: Jürgen Zilling, role: architect, source: "https://de.wikipedia.org/wiki/Britzer_Garten", note: "the calendar square, with Halfmann and Zillich"}
+  use:
+    - {value: park, from: "1989-07-08", source: "https://de.wikipedia.org/wiki/Britzer_Garten"}
+    - {value: garden show, from: "1985", until: "1985", source: "https://de.wikipedia.org/wiki/Britzer_Garten", note: "the Bundesgartenschau"}
+  access: {value: open, source: "https://www.britzergarten.de/besuch-planen/besucherinformationen/oeffnungszeiten/", note: "every day from 9:00; the tills shut at 16:00 from November to February, at 18:00 in March, in October and on summer weekdays, and at 19:00 on summer weekends; the gates that sell by machine let in from 7:00 to 18:00, 20:00 or 22:00 by the season. 5 euros in summer, 2 in winter"}
+  visible: something
+  website: https://www.britzergarten.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Britzer_Garten
+  picture: "Festwiese im Britzer Garten.JPG"
+  outline: {osm: relation/19376753}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Britzer_Garten"
+  - "https://de.wikipedia.org/wiki/Britzer_Garten"
+  - "https://www.britzergarten.de/besuch-planen/besucherinformationen/oeffnungszeiten/"
+  - "https://www.britzergarten.de/besuch-planen/besucherinformationen/tickets/"
+  - "https://gruen-berlin.de/en/projects/parks/britzer-garten"
+notes: |
+  A park of 90 hectares in the south, made on farmland for West Berlin's garden show of 1985: lakes and hills shaped by hand, tulips in April and
+  May, dahlias in autumn, a little railway, and what the article calls the largest sundial in Europe, 99 m across.
+  The old windmill nearby, the Britzer Mühle, belongs to it and still grinds.
+  Most of it is in the quarter of Britz and a strip in Mariendorf, so no quarter is stated.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: charlottenburg
+ids: {wikidata: Q162049}
+statements:
+  name: Charlottenburg
+  alias: Berlin-Charlottenburg
+  shape: area
+  location: {lat: 52.51667, lon: 13.3}
+  placed_in: Germany > Berlin
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Charlottenburg
+  picture: "Charlottenburg Hohenzollern 2.jpg"
+  outline: {osm: relation/110126}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Charlottenburg"
+  - "https://de.wikipedia.org/wiki/Berlin-Charlottenburg"
+unmodelled:
+  - fact: "Charlottenburg was founded as a town on 5 April 1705, joined Berlin in 1920 and has been a quarter of the borough of Charlottenburg-Wilmersdorf since 2001, within smaller borders since 2004"
+    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+notes: |
+  The well-to-do west, a city of its own for two hundred years, named after Queen Sophie Charlotte, for whom the palace was built. In the south is the
+  shopping quarter round Breitscheidplatz, the Kurfürstendamm and the zoo's gate, the centre of West Berlin until 1990.
+  This file is the quarter of today. The borough of 1920-2001 took in Westend with the Olympic Stadium and Charlottenburg-Nord, which are quarters of their own
+  since 2004. The old town near the palace came through the war almost whole.
