@@ -40,17 +40,23 @@ function parsedQueryOf(route: Route, query: Record<string, unknown>): unknown {
   return route.query ? parsed : undefined;
 }
 
+/** The answers that are not a JSON body, and what a spec does with each instead. */
+const NOT_JSON = {
+  events: 'a stream: drive its handler with a send of the spec\'s own',
+  image: 'an image: drive its handler directly',
+  csv: 'CSV text: drive its handler directly',
+  redirect: 'a redirect its handler writes: drive the handler directly',
+};
+
+function refuseUnlessJson(route: Route): void {
+  if ('safeParse' in route.response) return;
+  const kind = Object.entries(NOT_JSON).find(([key]) => key in route.response);
+  if (kind) throw new Error(`${route.method.toUpperCase()} ${route.path} answers with ${kind[1]}`);
+}
+
 /** Answer `req` on `route` into `res`, which needs `status` and `json`. */
 export async function answer(route: Route, req: SpecRequest, res: unknown): Promise<void> {
-  if ('events' in route.response && !('safeParse' in route.response)) {
-    throw new Error(`${route.method.toUpperCase()} ${route.path} answers with a stream: drive its handler with a send of the spec's own`);
-  }
-  if ('image' in route.response && !('safeParse' in route.response)) {
-    throw new Error(`${route.method.toUpperCase()} ${route.path} answers with an image: drive its handler directly`);
-  }
-  if ('redirect' in route.response && !('safeParse' in route.response)) {
-    throw new Error(`${route.method.toUpperCase()} ${route.path} answers with a redirect its handler writes: drive the handler directly`);
-  }
+  refuseUnlessJson(route);
   const out = res as Response;
   const parts = {
     params: route.params ? route.params.parse(req.params ?? {}) : undefined,

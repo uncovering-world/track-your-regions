@@ -143,7 +143,6 @@ export function isRedirect(response: Answer): response is RedirectAnswer {
   return 'redirect' in response && !('safeParse' in response);
 }
 
-/** What a route may answer with: a body's schema, a stream, or a redirect. */
 /**
  * An image, answered as its bytes: the handler returns them with their type,
  * and says whether a page on another origin may draw them (an `<img>` whose
@@ -161,7 +160,20 @@ export function isImage(response: Answer): response is ImageAnswer {
   return 'image' in response && !('safeParse' in response);
 }
 
-type Answer = z.ZodType | StreamAnswer<z.ZodType> | RedirectAnswer | ImageAnswer;
+/**
+ * A table for a spreadsheet, answered as CSV text: the handler returns the
+ * whole text, byte-order mark included where a spreadsheet needs one to read
+ * it as UTF-8.
+ */
+export const CSV = { csv: true } as const;
+export type CsvAnswer = typeof CSV;
+
+export function isCsv(response: Answer): response is CsvAnswer {
+  return 'csv' in response && !('safeParse' in response);
+}
+
+/** What a route may answer with: a body's schema, a stream, a redirect, an image or a CSV table. */
+type Answer = z.ZodType | StreamAnswer<z.ZodType> | RedirectAnswer | ImageAnswer | CsvAnswer;
 
 /**
  * Run `start`, which hands the response to middleware of its own (passport),
@@ -272,6 +284,8 @@ export type RouteDeclaration<
     ? (input: RouteInput<OutputOf<PS>, OutputOf<QS>, OutputOf<BS>, A>, exchange: StreamExchange<z.output<E>>) => Promise<void>
     : RS extends ImageAnswer
     ? (input: RouteInput<OutputOf<PS>, OutputOf<QS>, OutputOf<BS>, A>, exchange: RouteExchange) => Promise<ImageBody>
+    : RS extends CsvAnswer
+    ? (input: RouteInput<OutputOf<PS>, OutputOf<QS>, OutputOf<BS>, A>, exchange: RouteExchange) => Promise<string>
     : RS extends RedirectAnswer
     ? (input: RouteInput<OutputOf<PS>, OutputOf<QS>, OutputOf<BS>, A>, exchange: RouteExchange) => Promise<void>
     : (
@@ -390,6 +404,17 @@ function partsOf(route: Route, query: z.ZodType | undefined, req: Request): { pa
   return { params, query: route.query ? parsedQuery : undefined, body: parsed(route.body, req.body) };
 }
 
+/** Send an image's bytes, or a CSV table's text, with its type. */
+function sendBytes(res: Response, answer: ImageBody | string): void {
+  if (typeof answer === 'string') {
+    res.type('text/csv').send(answer);
+    return;
+  }
+  res.type(answer.contentType);
+  if (answer.crossOrigin) res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  res.end(answer.bytes);
+}
+
 /** The chain one declaration builds, in the order the module comment gives; `scope` is checked after the body. */
 function chainOf(route: Route): RequestHandler[] {
   const query = strictQueryOf(route);
@@ -416,12 +441,10 @@ function chainOf(route: Route): RequestHandler[] {
         await openStream(route.response.events, input, route, req, res);
         return;
       }
-      if (isImage(route.response)) {
-        const image = await route.handler(input, { req, res }) as ImageBody;
+      if (isImage(route.response) || isCsv(route.response)) {
+        const answer = await route.handler(input, { req, res }) as ImageBody | string;
         res.setHeader('Cache-Control', cacheHeaderOf(route.cache));
-        res.type(image.contentType);
-        if (image.crossOrigin) res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
-        res.end(image.bytes);
+        sendBytes(res, answer);
         return;
       }
       if (isRedirect(route.response)) {

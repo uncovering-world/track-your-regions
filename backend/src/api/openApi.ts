@@ -24,7 +24,7 @@ import {
   type ZodOpenApiResponsesObject,
 } from 'zod-openapi';
 import type { Mount } from '../routes/mounts.js';
-import { isImage, isRedirect, isStream, NO_BODY, type Route } from './route.js';
+import { isCsv, isImage, isRedirect, isStream, NO_BODY, type Route } from './route.js';
 
 /** The named schemas a component can be: the response schemas and the request schemas, each by export name. */
 export interface NamedSchemas {
@@ -104,6 +104,7 @@ function answersOf(route: Route, nameOf: (schema: z.ZodType) => string | undefin
   if (isStream(answer)) return { 200: streamAnswer(answer.events, nameOf), default: failure };
   if (isRedirect(answer)) return { 302: { description: 'A redirect, to the address in `Location`.' }, default: failure };
   if (isImage(answer)) return { 200: { description: 'The image.', content: { 'image/*': {} } }, default: failure };
+  if (isCsv(answer)) return { 200: { description: 'The table, as CSV.', content: { 'text/csv': { schema: { type: 'string', format: 'binary' } } } }, default: failure };
   if (answer === NO_BODY) return { 204: { description: 'Done; there is no body.' }, default: failure };
   const status = route.status ?? 200;
   return {
