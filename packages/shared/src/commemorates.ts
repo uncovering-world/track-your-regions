@@ -205,6 +205,10 @@ export interface CommemoratedSubject {
   acts?: LifeAct[];
   /** With `acts`: whether they did it near the marker rather than at it. */
   near?: boolean;
+  /** With `acts`: the year the inscription, or a curator, says they were first there; absent where none is said. */
+  fromYear?: number;
+  /** With `acts`: the year they were last there. One year alone is both. */
+  untilYear?: number;
 }
 
 /** The line `commemorates`: the subjects, and the step or the curator that named them. */
@@ -251,27 +255,45 @@ function readAt(value: Record<string, unknown>): Pick<CommemoratedSubject, 'read
   return readFrom === 'statement' && typeof value.statement === 'string' ? { readFrom, statement: value.statement } : { readFrom };
 }
 
-/** Acts as they are stored: each once, in the order of a life, and near only where there is one. */
-export function lifeOf(held: readonly unknown[], near: boolean): Required<Pick<CommemoratedSubject, 'acts' | 'near'>> {
-  const acts = LIFE_ACTS.filter(act => held.includes(act));
-  return { acts, near: near && acts.length > 0 };
+/** The latest year a marker may name: the bound of the columns that hold one. */
+export const LAST_MARKER_YEAR = 2100;
+
+/** Whether a value is a year a marker may name (`experience_subjects.from_year`). */
+const isMarkerYear = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= LAST_MARKER_YEAR;
+
+/** What a subject says of a person's life at their marker. */
+export type MarkedLife = Required<Pick<CommemoratedSubject, 'acts' | 'near'>> & Pick<CommemoratedSubject, 'fromYear' | 'untilYear'>;
+
+/**
+ * A life at a marker as it is stored: each act once, in the order of a life, near
+ * only where there is one, and a year only where one is said. Two years that run
+ * backwards are none.
+ */
+export function lifeOf(held: { acts: readonly unknown[]; near?: unknown; fromYear?: unknown; untilYear?: unknown }): MarkedLife {
+  const acts = LIFE_ACTS.filter(act => held.acts.includes(act));
+  const life = { acts, near: held.near === true && acts.length > 0 };
+  const from = isMarkerYear(held.fromYear) ? { fromYear: held.fromYear } : {};
+  const until = isMarkerYear(held.untilYear) ? { untilYear: held.untilYear } : {};
+  const backwards = from.fromYear !== undefined && until.untilYear !== undefined && from.fromYear > until.untilYear;
+  return backwards ? life : { ...life, ...from, ...until };
 }
 
 /**
- * What a subject value says the person did at their marker, key by key, or
+ * What a subject value says the person did at their marker and when, key by key, or
  * nothing where it holds no acts: only a marker's map object and a curator
  * bring any. An empty list is near nothing.
  */
-function actsAt(value: Record<string, unknown>): Pick<CommemoratedSubject, 'acts' | 'near'> {
-  const { acts: held } = value;
-  if ((value.readFrom !== undefined && value.readFrom !== 'map-tag') || !Array.isArray(held)) return {};
-  return lifeOf(held, value.near === true);
+function lifeAt(value: Record<string, unknown>): Partial<MarkedLife> {
+  const { acts, near, fromYear, untilYear } = value;
+  if ((value.readFrom !== undefined && value.readFrom !== 'map-tag') || !Array.isArray(acts)) return {};
+  return lifeOf({ acts, near, fromYear, untilYear });
 }
 
 /** One subject value, key by key, or null where it names no item or no label; a role only where one is said. */
 function subjectOf(value: unknown): CommemoratedSubject | null {
   if (!isRecord(value) || typeof value.item !== 'string' || typeof value.label !== 'string' || !value.label) return null;
-  const subject = { item: value.item, label: value.label, articleUrl: typeof value.articleUrl === 'string' ? value.articleUrl : null, ...readAt(value), ...actsAt(value) };
+  const subject = { item: value.item, label: value.label, articleUrl: typeof value.articleUrl === 'string' ? value.articleUrl : null, ...readAt(value), ...lifeAt(value) };
   const role = typeof value.role === 'string' ? tidyRole(value.role) : '';
   return role ? { ...subject, role } : subject;
 }
@@ -310,7 +332,7 @@ function subjectKeys(value: unknown): Set<string> {
 
 /**
  * Whether two stored values name the same items in the same roles, whatever
- * their order, labels, articles, acts or step: a curator's empty list and no
+ * their order, labels, articles, acts, years or step: a curator's empty list and no
  * value both name nobody. A line `depicts` is compared the same way, its
  * steps being steps of the reading. A role is part of the subject (#2485): a
  * curator's "the Rhine as women" is not the run's plain "the Rhine", so a

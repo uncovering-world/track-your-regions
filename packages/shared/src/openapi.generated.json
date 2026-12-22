@@ -25165,6 +25165,18 @@
           "near": {
             "description": "Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth.",
             "type": "boolean"
+          },
+          "from_year": {
+            "description": "Beside `acts`: the year they were first there, where the inscription, or a curator, says it. George Frideric Handel: 1723. The same as `until_year` where one year is named.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "until_year": {
+            "description": "Beside `acts`: the year they were last there. George Frideric Handel: 1759.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
           }
         },
         "required": [
@@ -30647,6 +30659,16 @@
                 },
                 "near": {
                   "type": "boolean"
+                },
+                "fromYear": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2100
+                },
+                "untilYear": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2100
                 }
               },
               "required": [
@@ -31002,6 +31024,13 @@
           },
           "person_known_worldwide": {
             "$ref": "#/components/schemas/PersonKnownWorldwide"
+          },
+          "marked_lives": {
+            "description": "Only on a marker of a famous person's life: whose, in the marker's order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarkedLife"
+            }
           },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
@@ -38358,6 +38387,51 @@
           }
         }
       },
+      "MarkedLife": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The person."
+          },
+          "acts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "born",
+                "lived",
+                "studied",
+                "worked",
+                "died"
+              ]
+            },
+            "description": "What they did there, in the order of a life. Empty where the marker says none of these."
+          },
+          "near": {
+            "type": "boolean"
+          },
+          "from_year": {
+            "description": "Beside `acts`: the year they were first there, where the inscription, or a curator, says it. George Frideric Handel: 1723. The same as `until_year` where one year is named.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "until_year": {
+            "description": "Beside `acts`: the year they were last there. George Frideric Handel: 1759.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "label",
+          "acts",
+          "near"
+        ],
+        "additionalProperties": false,
+        "description": "One person whose life a marker marks, as a row of a list says it under the marker's name (ADR-0280), which tells apart the Franz Schubert plaques of Vienna."
+      },
       "MarkerPoint": {
         "type": "object",
         "properties": {
@@ -40221,6 +40295,13 @@
           "person_known_worldwide": {
             "$ref": "#/components/schemas/PersonKnownWorldwide"
           },
+          "marked_lives": {
+            "description": "Only on a marker of a famous person's life: whose, in the marker's order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarkedLife"
+            }
+          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -41076,6 +41157,13 @@
           },
           "person_known_worldwide": {
             "$ref": "#/components/schemas/PersonKnownWorldwide"
+          },
+          "marked_lives": {
+            "description": "Only on a marker of a famous person's life: whose, in the marker's order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarkedLife"
+            }
           },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",

@@ -1,6 +1,6 @@
 /**
  * What each famous person did at the place their marker marks, for its card
- * (ADR-0279): "Elin Pelin lived, worked and died here". Read by Jev in one ask
+ * and when (ADR-0279, ADR-0280): "Elin Pelin lived, worked and died here". Read by Jev in one ask
  * per person and inscription (`jev/actsQuestion.ts`), asked and kept as
  * `askPairs.ts` says, and only of the lives the run has already chosen, since a
  * marker that brought no life shows no card.
@@ -25,11 +25,11 @@ export interface ActsOptions extends AskOptions {
 const pairsOf = (chosen: readonly ChosenMarker[]): Pair[] => chosen.flatMap(({ marker: { inscription }, lives }) =>
   (inscription === null ? [] : lives.map(({ person }) => ({ person: person.wikidata, name: person.name, inscription }))));
 
-/** One pair asked its six questions; an answer outside its options leaves the pair unread, and is kept for its cost. */
+/** One pair asked its questions; an answer outside its options leaves the pair unread, and is kept for its cost. */
 async function askActs(pair: Pair, store: ActsStore): Promise<Answered<ActsReading>> {
   const { state, questions } = actsQuestion(pair.name, pair.inscription);
   const { answers, model, inputTokens } = await askJevChoices(state, questions);
-  const reading = actsOf(answers);
+  const reading = actsOf(questions, answers);
   return {
     reading,
     keep: () => store.keep({

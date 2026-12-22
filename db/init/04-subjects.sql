@@ -86,6 +86,18 @@ ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_ac
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_read
     CHECK ((acts IS NULL) = (near IS NULL) AND NOT (near AND acts = '{}')
         AND (acts IS NULL OR (line = 'commemorates' AND read_from IN ('map-tag', 'curator'))));
+-- The years the inscription says they were there (ADR-0280): 1723 and 1759 on George Frideric Handel's
+-- plaque in London, the same year twice where it names one, and one of the two where it says only when
+-- they came or left: Golda Meir lived at her marker in Kyiv until 1903. NULL where it says neither, on
+-- every other subject, and never a life's years beside a name. Written and corrected as the acts are.
+ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS from_year smallint;
+ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS until_year smallint;
+ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_years_check;
+ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_years_check
+    CHECK (from_year BETWEEN 1 AND 2100 AND until_year BETWEEN 1 AND 2100 AND from_year <= until_year);
+ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_years_read;
+ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_years_read
+    CHECK (acts IS NOT NULL OR (from_year IS NULL AND until_year IS NULL));
 -- A subject stands on one line only (#2421): Big Vishnu's Garuda is whom it commemorates or what
 -- it depicts, never both. A curator's edit that would list one twice is refused by this index.
 CREATE UNIQUE INDEX IF NOT EXISTS experience_subjects_one_line ON experience_subjects (experience_id, item);

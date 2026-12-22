@@ -86,6 +86,12 @@ describe("a curator's correction of a famous person's marker (ADR-0279)", () => 
   it('takes what each person did there from the closed list, and only on Commemorates', () => {
     expect(parse([{ ...LEOPARDI, acts: ['died'], near: false }]).success).toBe(true);
     expect(parse([{ ...LEOPARDI, acts: [] }]).success).toBe(true);
+    expect(parse([{ ...LEOPARDI, acts: ['died'], untilYear: 1837 }]).success).toBe(true);
+    expect(parse([{ ...LEOPARDI, acts: ['lived'], fromYear: 1837, untilYear: 1833 }]).success).toBe(false);
+    expect(parse([{ ...LEOPARDI, acts: ['lived'], fromYear: 0 }]).success).toBe(false);
+    expect(parse([{ ...LEOPARDI, acts: [], fromYear: 1833 }]).success).toBe(true);
+    expect(parse([{ ...LEOPARDI, fromYear: 1833 }]).success).toBe(false);
+    expect(parse([{ ...LEOPARDI, untilYear: 1837 }]).success).toBe(false);
     expect(parse([{ ...LEOPARDI, acts: ['married'] }]).success).toBe(false);
     expect(editExperienceBodySchema.safeParse({ depicts: [{ ...LEOPARDI, acts: ['died'] }] }).success).toBe(false);
   });

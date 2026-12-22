@@ -13,7 +13,7 @@ import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
-import { CommemoratedSubject, InscriptionTyped, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
+import { CommemoratedSubject, InscriptionTyped, MarkedLife, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -441,6 +441,7 @@ export const Experience = z.strictObject({
   finds_count: z.number().int()
     .describe('Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.'),
   person_known_worldwide: PersonKnownWorldwide.optional(),
+  marked_lives: z.array(MarkedLife).optional().describe('Only on a marker of a famous person\'s life: whose, in the marker\'s order.'),
   is_rejected: z.boolean().optional().describe('Only for a curator whose scope reaches the region.'),
   can_curate: z.boolean().optional()
     .describe('Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613).'),

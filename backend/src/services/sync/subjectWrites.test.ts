@@ -59,7 +59,7 @@ describe('a run writing a place\'s lines', () => {
   });
 
   it('keeps what the line holds of a person whose acts the run did not read', () => {
-    const lived = { ...ADA, acts: ['lived' as const], near: true };
+    const lived = { ...ADA, acts: ['lived' as const], near: true, untilYear: 1852 };
     const stored: HeldLines = { commemorates: held(line('map-subject', lived), 14) };
     const unread = { commemorates: line('map-subject', ADA), depicts: null };
     expect(decideSubjects(stored, unread, { ...open, sourceId: 14 }).write).toEqual({});

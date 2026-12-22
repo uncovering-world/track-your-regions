@@ -2324,6 +2324,40 @@ export interface ListedKind {
  */
 export type PersonKnownWorldwide = true;
 
+export type MarkedLifeActsItem = typeof MarkedLifeActsItem[keyof typeof MarkedLifeActsItem];
+
+
+export const MarkedLifeActsItem = {
+  born: 'born',
+  lived: 'lived',
+  studied: 'studied',
+  worked: 'worked',
+  died: 'died',
+} as const;
+
+/**
+ * One person whose life a marker marks, as a row of a list says it under the marker's name (ADR-0280), which tells apart the Franz Schubert plaques of Vienna.
+ */
+export interface MarkedLife {
+  /** The person. */
+  label: string;
+  /** What they did there, in the order of a life. Empty where the marker says none of these. */
+  acts: MarkedLifeActsItem[];
+  near: boolean;
+  /**
+     * Beside `acts`: the year they were first there, where the inscription, or a curator, says it. George Frideric Handel: 1723. The same as `until_year` where one year is named.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  from_year?: number;
+  /**
+     * Beside `acts`: the year they were last there. George Frideric Handel: 1759.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  until_year?: number;
+}
+
 export type ExperienceSourceMembership = typeof ExperienceSourceMembership[keyof typeof ExperienceSourceMembership];
 
 
@@ -2510,6 +2544,8 @@ export interface Experience {
      */
   finds_count: number;
   person_known_worldwide?: PersonKnownWorldwide;
+  /** Only on a marker of a famous person's life: whose, in the marker's order. */
+  marked_lives?: MarkedLife[];
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -2698,6 +2734,8 @@ export interface NoLongerExperience {
      */
   finds_count: number;
   person_known_worldwide?: PersonKnownWorldwide;
+  /** Only on a marker of a famous person's life: whose, in the marker's order. */
+  marked_lives?: MarkedLife[];
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -2850,6 +2888,8 @@ export interface NotYetExperience {
      */
   finds_count: number;
   person_known_worldwide?: PersonKnownWorldwide;
+  /** Only on a marker of a famous person's life: whose, in the marker's order. */
+  marked_lives?: MarkedLife[];
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -3975,6 +4015,18 @@ export interface CommemoratedSubject {
   acts?: CommemoratedSubjectActsItem[];
   /** Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth. */
   near?: boolean;
+  /**
+     * Beside `acts`: the year they were first there, where the inscription, or a curator, says it. George Frideric Handel: 1723. The same as `until_year` where one year is named.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  from_year?: number;
+  /**
+     * Beside `acts`: the year they were last there. George Frideric Handel: 1759.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  until_year?: number;
 }
 
 /**
@@ -5374,6 +5426,16 @@ export type EditExperienceBodyCommemoratesItem = {
   /** @maxItems 5 */
   acts?: EditExperienceBodyCommemoratesItemActsItem[];
   near?: boolean;
+  /**
+     * @minimum 1
+     * @maximum 2100
+     */
+  fromYear?: number;
+  /**
+     * @minimum 1
+     * @maximum 2100
+     */
+  untilYear?: number;
 };
 
 export type EditExperienceBodyDepictsItem = {

@@ -2,10 +2,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { pool } from '../../db/index.js';
 import { keepOutUnderLock } from './keepOutController.js';
 import { editExperience } from './curationEditController.js';
-import { getExperience } from './experienceQueryController.js';
-import { editExperienceBodySchema } from '../../types/index.js';
+import { getExperience, getExperiencesByRegion } from './experienceQueryController.js';
+import { editExperienceBodySchema, experiencesByRegionQuerySchema } from '../../types/index.js';
 import { CHANGE_FIELDS } from '../../db/changeFields.js';
-import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
+import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
 
@@ -54,10 +54,15 @@ async function answerByWord({ state }: JevChoiceQuestion) {
   return { choice, confidence: 0.9, probabilities: { [choice]: 0.9 }, model: JEV_MODEL, inputTokens: 600 };
 }
 
-/** What Jev answers of what the person did there: a yes to each act the inscription holds the word of, and to near. */
-async function actsByWord(state: Record<string, unknown>, questions: Record<string, unknown>) {
+/**
+ * What Jev answers of what the person did there: a yes to each act the inscription
+ * holds the word of, and to near, and the first and the last year it writes.
+ */
+async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
   const answers = Object.fromEntries(Object.keys(questions).map((key) => {
-    const choice = String(state.inscription).includes(key) ? 'yes' : 'no';
+    const years = Object.keys(questions[key].criteria).filter(option => option !== 'none');
+    const said = String(state.inscription).includes(key) ? 'yes' : 'no';
+    const choice = { from: years[0], until: years.at(-1) }[key] ?? said;
     return [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }];
   }));
   return { answers, model: JEV_MODEL, inputTokens: 1180 };
@@ -197,6 +202,28 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(await acts()).toEqual(said);
   });
 
+  it('says on the marker\'s row in a list who did what there and when (ADR-0280)', async () => {
+    await layerOf([[KAFKA_HOME, plaque('Q905', { inscription: 'Franz Kafka lived here 1916-17' }), 14.42, 50.087]]);
+    await run();
+    const { rows: [region] } = await pool.query<{ id: number }>(
+      "INSERT INTO regions (world_view_id, name) SELECT MIN(id), 'Prague (marker fixture)' FROM world_views RETURNING id",
+    );
+    try {
+      await pool.query(
+        `INSERT INTO experience_regions (experience_id, region_id, assignment_type)
+         SELECT experience_id, $2, 'manual' FROM source_records WHERE source_id = $1 AND external_id = $3`, [LIFE_MARKERS, region.id, refOf(KAFKA_HOME)],
+      );
+      const { experiences } = await getExperiencesByRegion({
+        params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      });
+      expect(experiences).toMatchObject([
+        { subtitle: null, marked_lives: [{ label: 'Franz Kafka', acts: ['lived'], near: false, from_year: 1916, until_year: 1917 }] },
+      ]);
+    } finally {
+      await pool.query('DELETE FROM regions WHERE id = $1', [region.id]);
+    }
+  });
+
   it('admits a marker whose acts did not come, reads them in the next run, and never takes one off', async () => {
     vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev answered 500'));
     const { status, line } = await run();
@@ -273,7 +300,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await editExperience({
       params: { id: home.experience_id }, caller: { id: adminId, role: 'admin' } as Express.User,
       body: editExperienceBodySchema.parse({
-        commemorates: [{ item: 'Q905', label: 'Franz Kafka', articleUrl: null, acts: ['worked', 'born'], near: true }], inscription,
+        commemorates: [{ item: 'Q905', label: 'Franz Kafka', articleUrl: null, acts: ['worked', 'born'], near: true, untilYear: 1908 }], inscription,
       }),
     });
     await run();
@@ -281,7 +308,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     const { rows: [after] } = await pool.query('SELECT metadata FROM experiences WHERE id = $1', [home.experience_id]);
     expect(after.metadata.inscription).toBe(inscription);
     const served = await getExperience({ params: { id: home.experience_id }, caller: { id: adminId, role: 'admin' } as Express.User });
-    expect(served).toMatchObject({ inscription_typed: true, metadata: { inscription } });
+    expect(served).toMatchObject({ inscription_typed: true, metadata: { inscription }, commemorates: [{ until_year: 1908 }] });
     // The run still reads the map's text, which the curator turned down by typing theirs.
     const { rows: asked } = await pool.query(
       `SELECT cf.field, cf.new = d.declined AS answered

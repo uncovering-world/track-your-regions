@@ -741,6 +741,8 @@ export interface ExperienceSubjectsRow {
   statement: string | null;
   acts: string[] | null;
   near: boolean | null;
+  from_year: number | null;
+  until_year: number | null;
 }
 
 /** The table `experience_sync_bars`. */
@@ -1117,6 +1119,8 @@ export interface LifeActReadingsRow {
   answers: unknown;
   input_tokens: number;
   asked_at: Date;
+  from_year: number | null;
+  until_year: number | null;
 }
 
 /** The table `life_marker_readings`. */

@@ -6,7 +6,7 @@
 
 import { z } from 'zod/v4';
 import { tidyLabel } from '@tyr/shared/labels';
-import { LIFE_ACTS, MAX_COMMEMORATED_SUBJECTS, MAX_SUBJECT_ROLE_LENGTH, tidyRole } from '@tyr/shared/commemorates';
+import { LAST_MARKER_YEAR, LIFE_ACTS, MAX_COMMEMORATED_SUBJECTS, MAX_SUBJECT_ROLE_LENGTH, tidyRole } from '@tyr/shared/commemorates';
 import { COLUMN_WIDTHS } from '../db/schema.generated.js';
 import {
   ENGLISH_WIKIPEDIA_ARTICLE_MESSAGE, isEnglishWikipediaArticleUrl, normalizeStorableUrl,
@@ -37,15 +37,26 @@ const commemoratedSubjectSchema = z.strictObject({
   role: z.string().transform(tidyRole).pipe(z.string().max(MAX_SUBJECT_ROLE_LENGTH)).optional(),
 });
 
+const markerYearSchema = z.number().int().min(1).max(LAST_MARKER_YEAR);
+
 /**
  * One whom a place commemorates: on a famous person's marker, also what they
- * did there and whether near it (ADR-0279), as the curator says. Stored in the
- * order of a life, each act once (`lifeOf`).
+ * did there, whether near it, and the years (ADR-0279, ADR-0280), as the curator says. Stored in the
+ * order of a life, each act once (`lifeOf`). A year is of a life, so one sent without
+ * `acts` is refused rather than dropped.
  */
 const lifeSubjectSchema = commemoratedSubjectSchema.extend({
   acts: z.array(z.enum(LIFE_ACTS)).max(LIFE_ACTS.length).optional(),
   near: z.boolean().optional(),
-});
+  fromYear: markerYearSchema.optional(),
+  untilYear: markerYearSchema.optional(),
+}).refine(
+  ({ acts, fromYear, untilYear }) => acts !== undefined || (fromYear === undefined && untilYear === undefined),
+  { message: 'A year needs what the person did there', path: ['acts'] },
+).refine(
+  ({ fromYear, untilYear }) => fromYear === undefined || untilYear === undefined || fromYear <= untilYear,
+  { message: 'The first year is after the last', path: ['untilYear'] },
+);
 
 /** A list whole, each item at most once. */
 const listOf = <T extends z.ZodType<{ item: string }>>(subject: T) => z.array(subject).max(MAX_COMMEMORATED_SUBJECTS).refine(

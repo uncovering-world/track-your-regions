@@ -35,25 +35,26 @@ export interface ActsStore {
   keep(asked: AskedActs): Promise<void>;
 }
 
-type KeptRow = Pick<LifeActReadingsRow, 'person' | 'inscription'> & { acts: CheckValue<'life_act_readings', 'acts'>[]; near: boolean };
+type KeptRow = Pick<LifeActReadingsRow, 'person' | 'inscription' | 'from_year' | 'until_year'> & { acts: CheckValue<'life_act_readings', 'acts'>[]; near: boolean };
 
 export const databaseActs: ActsStore = {
   async kept(people, question, model) {
     const { rows } = await pool.query<KeptRow>(
-      `SELECT DISTINCT ON (person, inscription) person, inscription, acts, near
+      `SELECT DISTINCT ON (person, inscription) person, inscription, acts, near, from_year, until_year
          FROM life_act_readings
         WHERE person = ANY($1::text[]) AND question = $2 AND model = $3 AND acts IS NOT NULL
         ORDER BY person, inscription, asked_at DESC, id DESC`,
       [people, question, model],
     );
-    return rows.map(({ person, inscription, acts, near }) => ({ person, inscription, reading: { acts, near } }));
+    return rows.map(({ person, inscription, acts, near, from_year, until_year }) =>
+      ({ person, inscription, reading: { acts, near, fromYear: from_year, untilYear: until_year } }));
   },
   async keep(asked) {
     await pool.query(
-      `INSERT INTO workbench.life_act_readings (person, inscription, question, model, acts, near, answers, input_tokens)
-       VALUES ($1, $2, $3, $4, $5::text[], $6, $7::jsonb, $8)`,
+      `INSERT INTO workbench.life_act_readings (person, inscription, question, model, acts, near, from_year, until_year, answers, input_tokens)
+       VALUES ($1, $2, $3, $4, $5::text[], $6, $7, $8, $9::jsonb, $10)`,
       [asked.person, asked.inscription, asked.question, asked.model, asked.reading?.acts ?? null, asked.reading?.near ?? null,
-        JSON.stringify(asked.answers), asked.inputTokens],
+        asked.reading?.fromYear ?? null, asked.reading?.untilYear ?? null, JSON.stringify(asked.answers), asked.inputTokens],
     );
   },
 };

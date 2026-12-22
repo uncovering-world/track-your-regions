@@ -53,7 +53,7 @@ CREATE INDEX IF NOT EXISTS life_marker_readings_person ON workbench.life_marker_
 -- What Jev read a listed person did at the place their marker marks, for a pair life_marker_readings
 -- holds as life: which of the five acts the inscription says, and whether it speaks of a house or a
 -- site near the marker rather than at it. Ada Lovelace's plaque at Fordhook in London says she lived
--- near it. One row per call, which asks the six questions together, found and asked again by the rule
+-- near it. One row per call, which asks the questions together, found and asked again by the rule
 -- of life_marker_readings. Writer and reader: services/sync/lifeMarkers/actsStore.ts, for the run of
 -- source 14; services/jev/jevSpend.ts sums what the calls cost.
 CREATE TABLE IF NOT EXISTS workbench.life_act_readings (
@@ -77,4 +77,11 @@ CREATE TABLE IF NOT EXISTS workbench.life_act_readings (
     asked_at      timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT life_act_readings_read_whole CHECK ((acts IS NULL) = (near IS NULL))
 );
+-- The years they were first and last there, picked from the years written in the inscription, each NULL
+-- where none was picked surely enough (ADR-0280): 1904 and 1908 of "lived here 1904-08".
+ALTER TABLE workbench.life_act_readings ADD COLUMN IF NOT EXISTS from_year smallint;
+ALTER TABLE workbench.life_act_readings ADD COLUMN IF NOT EXISTS until_year smallint;
+ALTER TABLE workbench.life_act_readings DROP CONSTRAINT IF EXISTS life_act_readings_years_check;
+ALTER TABLE workbench.life_act_readings ADD CONSTRAINT life_act_readings_years_check
+    CHECK (from_year <= until_year AND (acts IS NOT NULL OR (from_year IS NULL AND until_year IS NULL)));
 CREATE INDEX IF NOT EXISTS life_act_readings_person ON workbench.life_act_readings (person, asked_at DESC);

@@ -8,6 +8,15 @@ import { z } from 'zod/v4';
 import { LIFE_ACTS } from '@tyr/shared/commemorates';
 import { MAKER_ROLES } from '@tyr/shared/makers';
 
+/** When a famous person was at the place their marker marks (ADR-0280). */
+const LIFE_YEARS = {
+  from_year: z.number().int().optional().describe(
+    'Beside `acts`: the year they were first there, where the inscription, or a curator, says it. George Frideric Handel: 1723.'
+    + ' The same as `until_year` where one year is named.',
+  ),
+  until_year: z.number().int().optional().describe('Beside `acts`: the year they were last there. George Frideric Handel: 1759.'),
+};
+
 export const CommemoratedSubject = z.strictObject({
   qid: z.string().describe('The subject\'s Wikidata item.'),
   label: z.string(),
@@ -23,8 +32,20 @@ export const CommemoratedSubject = z.strictObject({
   near: z.boolean().optional().describe(
     'Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth.',
   ),
+  ...LIFE_YEARS,
 }).describe('One person or event a place commemorates (#2144), or a person or figure a work depicts (#2404, #2436).');
 export type CommemoratedSubject = z.infer<typeof CommemoratedSubject>;
+
+export const MarkedLife = z.strictObject({
+  label: z.string().describe('The person.'),
+  acts: z.array(z.enum(LIFE_ACTS)).describe('What they did there, in the order of a life. Empty where the marker says none of these.'),
+  near: z.boolean(),
+  ...LIFE_YEARS,
+}).describe(
+  'One person whose life a marker marks, as a row of a list says it under the marker\'s name (ADR-0280), which tells apart the'
+  + ' Franz Schubert plaques of Vienna.',
+);
+export type MarkedLife = z.infer<typeof MarkedLife>;
 
 export const PersonKnownWorldwide = z.literal(true).describe(
   'Only on a marker of a famous person\'s life that names one of the world list\'s people (ADR-0277 decision 2): Ada'
