@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q135415816}
+statements:
+  name: Powerhouse Parramatta
+  shape: point
+  location: {value: {lat: -33.81231, lon: 151.00614}, source: "https://www.openstreetmap.org/way/907626857", note: "inside OpenStreetMap's outline of the building; Wikidata's point lies 13 m outside it"}
+  address: "1 Danyamada Place (34 Phillip Street), Parramatta NSW 2150"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: parramatta, source: "https://powerhouse.com.au/visit/parramatta", note: "1 Danyamada Place, Parramatta, by the river"}
+  construction:
+    - {from: "2022", until: "2026", source: "https://en.wikipedia.org/wiki/Powerhouse_Parramatta"}
+  maker:
+    - {value: Moreau Kusunoki, role: architect, source: "https://en.wikipedia.org/wiki/Powerhouse_Parramatta", note: "French-Japanese practice, the lead"}
+    - {value: Genton, role: architect, source: "https://en.wikipedia.org/wiki/Powerhouse_Parramatta", note: "Australian firm"}
+    - {value: Lendlease, role: builder, source: "https://en.wikipedia.org/wiki/Powerhouse_Parramatta", note: "main contractor"}
+  use: {value: museum, from: "2026-11-07", source: "https://en.wikipedia.org/wiki/Powerhouse_Parramatta"}
+  stood: {from: "2026", source: "https://en.wikipedia.org/wiki/Powerhouse_Parramatta", note: "opened on 7 November 2026"}
+  access: {value: open, source: "https://powerhouse.com.au/visit/parramatta", note: "general entry free, a ticket for some exhibitions; daily 10:00-17:00, to 21:00 on Friday, closed on Christmas Day (page of December 2026)"}
+  visible: something
+  website: https://powerhouse.com.au/visit/parramatta
+  wikipedia_url: "https://en.wikipedia.org/wiki/Powerhouse_Parramatta"
+  picture: "Powerhouse Parramatta - North Forecourt.jpg"
+  outline: {osm: way/907626857}
+kinds:
+  science-and-nature-museums: {}
+  architecture: {}
+sources:
+  - "https://powerhouse.com.au/visit/parramatta"
+  - "https://en.wikipedia.org/wiki/Powerhouse_Parramatta"
+  - "https://www.thnsw.com.au/post/thnsw-celebrates-powerhouse-parramatta-opening"
+  - "https://www.openstreetmap.org/way/907626857"
+unmodelled:
+  - fact: "Willow Grove, a villa of the 1890s, stood on the ground of Powerhouse Parramatta and was pulled down for it"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  The Powerhouse's new house on the Parramatta River, the largest museum in New South Wales, open since 7 November 2026: too new for the
+  survey, whose guides know only the one at Ultimo. Seven column-free halls inside a steel lattice, with a theatre and a roof garden.
+  The engineers were Arup. It opened with shows on space flight, shopping centres and water, and an installation of James
+  Turrell's; the largest show and Turrell's room are charged. Willow Grove, a villa of the 1890s, was taken down for it, and the plan to
+  put it up again elsewhere was given up in September 2023.

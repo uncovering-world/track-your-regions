@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vaucluse-house
+ids: {wikidata: Q7917248}
+statements:
+  name: Vaucluse House
+  shape: area
+  location: {lat: -33.855512, lon: 151.27364}
+  address: "Wentworth Road, Vaucluse NSW 2030"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: vaucluse, source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "69A Wentworth Road, Vaucluse"}
+  construction:
+    - {until: "1917", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "two towers on the east front, and its battlements carried on across"}
+    - {from: "1861", until: "1862", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "the bathroom at the back of the bedroom wing"}
+    - {from: "1834~", until: "1842~", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "Wentworth's second enlargement"}
+    - {from: "1828~", until: "1830~", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "Wentworth's first enlargement; the stables are of 1829"}
+    - {from: "1803", until: "1805", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "Hayes's cottage, whose walls are inside the house; the museum's page has it built in 1805"}
+  maker:
+    - {value: George Cookney, role: architect, source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "the stables of 1829"}
+  use:
+    - {value: historic house museum, from: "1915", source: "https://mhnsw.au/stories/museum-stories/not-a-lovelier-site/", note: "regular visiting hours from 1915; the ground floor was let to visitors by 1912"}
+    - {value: home of the Wentworth family, from: "1828", until: "1910", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "resumed by the state in 1910, by the museum's page in 1911; bought by William Charles Wentworth in 1827, let to John Hosking in 1854-1856, later kept by relations and servants"}
+    - {value: home of Henry Browne Hayes, from: "1803", until: "1812", source: "https://en.wikipedia.org/wiki/Vaucluse_House"}
+  stood: {from: "1805", source: "https://mhnsw.au/stories/museum-stories/not-a-lovelier-site/", note: "the cottage at the heart of the house"}
+  access: {value: open, source: "https://mhnsw.au/visit-us/vaucluse-house/plan-your-visit/", note: "the house free, Wednesday to Sunday, by a ticket booked ahead; the grounds daily in daylight (page of December 2026)"}
+  visible: something
+  website: https://mhnsw.au/visit-us/vaucluse-house/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vaucluse_House"
+  picture: "AUS-sydney-vaucluse.jpg"
+  outline: {osm: way/8142216}
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Vaucluse_House"
+  - "https://mhnsw.au/stories/museum-stories/not-a-lovelier-site/"
+  - "https://mhnsw.au/visit-us/vaucluse-house/plan-your-visit/"
+  - "https://www.wikidata.org/wiki/Q7917248"
+unmodelled:
+  - fact: "Vaucluse House was put on the New South Wales State Heritage Register on 2 April 1999 and was declared a historic site under the National Parks and Wildlife Act in 1968"
+    missing: "a state's listing and its declaration of a house, and their years"
+  - fact: "The design of Vaucluse House is attributed to its owner William Charles Wentworth"
+    missing: "a maker held as probable, apart from one known for certain"
+notes: |
+  The house with turrets of the explorer and politician William Charles Wentworth and of Sarah Cox, grown round the cottage of an Irish convict knight who named it
+  after Petrarch's spring in the south of France. Eleven hectares of gardens and grounds lie round it, so its shape is an area.

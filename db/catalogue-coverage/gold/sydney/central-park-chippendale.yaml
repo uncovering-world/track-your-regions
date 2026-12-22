@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-park-chippendale
+ids: {wikidata: Q5061591}
+statements:
+  name: Central Park
+  alias: [One Central Park, "Central Park, Sydney", Central Park Chippendale]
+  shape: area
+  location: {lat: -33.8853, lon: 151.2}
+  address: "Broadway, Chippendale NSW 2008"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: chippendale, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "on Broadway in the suburb of Chippendale"}
+  construction:
+    - {from: "2011-09", until: "2014-08", source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "The Mark, of the second stage"}
+    - {until: "2013-10", source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "One Central Park, the towers with the hanging gardens"}
+    - {until: "2012-12-17", source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the main park, Chippendale Green, opened on that day"}
+  maker:
+    - {value: Jean Nouvel, role: architect, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "One Central Park"}
+    - {value: Patrick Blanc, role: designer, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the vertical gardens"}
+    - {value: Yann Kersalé, role: artist, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the light work on One Central Park"}
+    - {value: Johnson Pilton Walker, role: architect, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "The Mark"}
+    - {value: Foster + Partners, role: architect, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the first commercial buildings, with the shopping centre"}
+    - {value: Watpac, role: builder, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "One Central Park and The Mark"}
+    - {value: Tzannes, role: architect, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the old brewery buildings put to new use"}
+    - {value: Jennifer Turpin, role: artist, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the moving sculpture Halo, 2012"}
+    - {value: Michaelie Crawford, role: artist, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the moving sculpture Halo, 2012"}
+  stood: {from: "2012", source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "the main park opened in December 2012 and One Central Park was finished in October 2013"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Central_Park,_Sydney", note: "a public park and a shopping centre; the flats above are private"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Park,_Sydney"
+  picture: "One Central Park Sydney 3.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Park,_Sydney"
+  - "https://www.wikidata.org/wiki/Q5061591"
+unmodelled:
+  - fact: "The brewery yard, its brick stack and administration building, and terraces and warehouses of Kensington Street, older than Central Park, were kept in the new quarter"
+    missing: "the parts of a quarter made before it and kept in it: they have no time or origin of their own"
+  - fact: "A brewery stood for many decades on the ground of Central Park and closed in the 2000s"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  A quarter of flats, shops and a park on the ground of a brewery that closed in the 2000s, known for One Central Park: a tower 117 m high with plants hung down its walls and a
+  frame of mirrors, a heliostat, held out from it to throw sun on the park. The kinetic sculpture Halo stands on the green. A smaller
+  park on Balfour Street opened in April 2010, before the rest. The infobox shows The Mark, one building of the
+  quarter, and its point; Wikidata's point of the whole is stated. White Rabbit Gallery is across the way and has a file of its
+  own.

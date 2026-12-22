@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: archibald-fountain
+ids: {wikidata: Q585241}
+statements:
+  name: Archibald Fountain
+  alias: [J. F. Archibald Memorial Fountain]
+  shape: point
+  location: {lat: -33.87099, lon: 151.21182}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: hyde-park, source: "https://en.wikipedia.org/wiki/Archibald_Fountain", note: "in Hyde Park"}
+  commemorates: [Q3188587, Q361]
+  depicts: [Q37340, Q39503, Q132582, Q1320718]
+  construction:
+    - {until: "1932-03-14", source: "https://en.wikipedia.org/wiki/Archibald_Fountain", note: "unveiled on that day; the bronzes were finished in Paris in 1926"}
+  maker:
+    - {value: François-Léon Sicard, role: artist, source: "https://en.wikipedia.org/wiki/Archibald_Fountain"}
+  stood: {from: "1932", source: "https://en.wikipedia.org/wiki/Archibald_Fountain"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Archibald_Fountain", note: "in an open space of a public park, lit at night"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Archibald_Fountain"
+  picture: "SydneyArchibaldFountain gobeirne.jpg"
+  outline: {osm: relation/21781072}
+kinds:
+  public-art: {type: fountain}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Archibald_Fountain"
+  - "https://www.wikidata.org/wiki/Q585241"
+unmodelled:
+  - fact: "François-Léon Sicard finished the bronzes of the Archibald Fountain in Paris in 1926, six years before they were set up in Sydney"
+    missing: "when and where a monument's figures were made, apart from the time it was put up"
+notes: |
+  Apollo over a wide basin, with Artemis, Pan and Theseus killing the Minotaur below him, in the middle of Hyde Park. J. F. Archibald, who
+  owned the magazine The Bulletin, left the money for it and asked for a French artist, for his love of French culture and to mark that Australia and
+  France had stood together in the First World War. The Archibald Prize for portraits is another gift of his name. The bronzes were
+  cleaned and waxed in 2013.

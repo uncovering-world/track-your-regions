@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: argyle-cut
+ids: {wikidata: Q59872265}
+statements:
+  name: Argyle Cut
+  shape: point
+  location: {lat: -33.8588, lon: 151.2066}
+  address: "Argyle Street, The Rocks NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://en.wikipedia.org/wiki/Argyle_Cut", note: "Argyle Street, The Rocks, on the way to Millers Point"}
+  construction:
+    - {until: "1932", source: "https://en.wikipedia.org/wiki/Argyle_Cut", note: "widened at the western end and the Bradfield Highway laid over it"}
+    - {from: "1911", until: "1912", source: "https://en.wikipedia.org/wiki/Argyle_Cut", note: "one bridge at Cumberland Street in place of two, and the Argyle Stairs"}
+    - {from: "1862", until: "1868", source: "https://en.wikipedia.org/wiki/Argyle_Cut", note: "three bridges over it"}
+    - {from: "1843~", until: "1859", source: "https://en.wikipedia.org/wiki/Argyle_Cut", note: "begun by 1843 by convicts, left half done, finished by the city's council with explosives"}
+  maker:
+    - {value: Edward Hallen, role: designer, source: "https://en.wikipedia.org/wiki/Argyle_Cut", note: "the plan of 1832"}
+  stood: {from: "1859", source: "https://en.wikipedia.org/wiki/Argyle_Cut"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Argyle_Cut", note: "a public street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Argyle_Cut"
+  picture: "Argyle Cut 001.jpg"
+  outline: {osm: way/1270332070}
+kinds:
+  bridges-and-engineering: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Argyle_Cut"
+  - "https://www.wikidata.org/wiki/Q59872265"
+unmodelled:
+  - fact: "The Argyle Cut was put on the New South Wales State Heritage Register on 10 May 2002, and is on the National Trust's register and on the former Register of the National Estate"
+    missing: "a state's listing of a cutting and its year"
+notes: |
+  A street cut deep through the rock between The Rocks and Millers Point. Convicts in chain gangs
+  began it. Two bridges cover it: Cumberland Street's and the highway of the Harbour Bridge. An inscription on the wall names the mayor of 1867-1868.

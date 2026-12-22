@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-harbour-bridge
+ids: {wikidata: Q54495}
+statements:
+  name: Sydney Harbour Bridge
+  alias: [Harbour Bridge, The Coathanger]
+  shape: line
+  length_km: 1.149
+  location: {lat: -33.85222, lon: 151.21056}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1923-07-28", until: "1932-01-19", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "from the turning of the first sod to the first test train; the steel arch and its four pylons"}
+  maker:
+    - {value: Dorman Long, role: builder, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "of Middlesbrough, by a contract of 24 March 1924; the bridge is of its own design, on the general one of John Bradfield's department"}
+    - {value: Ralph Freeman, role: designer, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "consulting engineer of Dorman Long, for the detailed design"}
+    - {value: Georges Imbault, role: designer, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "Freeman's associate, for the detailed design and the way it was put up"}
+    - {value: Thomas S. Tait, role: architect, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "the pylons, as a partner of John Burnet & Partners"}
+  stood: {from: "1932", source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "opened on 19 March 1932"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge", note: "free on foot by the eastern path and by bicycle along the western side"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  picture: "Sydney Harbour Bridge-16 October 2025.jpg"
+  outline: {osm: relation/3178788}
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  - "https://www.wikidata.org/wiki/Q54495"
+unmodelled:
+  - fact: "The Sydney Harbour Bridge was put on the New South Wales State Heritage Register on 25 June 1999 and on the Australian National Heritage List on 19 March 2007"
+    missing: "a state's and a nation's listing of a bridge and their years; listed is of a World Heritage site alone"
+  - fact: "The eastern side of the Sydney Harbour Bridge carried trams until 1958, when the tracks became two more road lanes"
+    missing: "the use of one side of a bridge that carried road and rail besides"
+notes: |
+  The steel arch from Dawes Point in The Rocks to Milsons Point, 48.8 m wide, its top 134 m above the water. John Bradfield
+  of the state's Public Works Department championed and oversaw the work; the design built is the contractor's, so he is
+  no maker here. The article's infobox gives the arch a span of 503 m and its text 504 m.
+  The bridge is 1,149 m long with its approach spans, by the infobox, and longer than a kilometre, so its shape is a line. The climb over the arch, the walk across it and the lookout in
+  the south-east pylon have survey lines of their own.

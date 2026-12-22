@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: australian-convict-sites
+ids: {wikidata: Q391496, whc: "1306"}
+statements:
+  name: Australian Convict Sites
+  shape: none
+  placed_in:
+    - {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "Old Government House and Domain at Parramatta, Hyde Park Barracks and Cockatoo Island"}
+    - {value: Australia > New South Wales, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "the Old Great North Road, on the way from Sydney to the Hunter Valley"}
+    - {value: Australia > Tasmania, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "Brickendon and Woolmers Estates, Darlington Probation Station, Cascades Female Factory, Port Arthur and the Coal Mines Historic Site"}
+    - {value: Australia > Western Australia, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "Fremantle Prison"}
+    - {value: Australia > Norfolk Island, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "Kingston and Arthur's Vale Historic Area"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Australian_Convict_Sites"
+  picture: "PortArthurPenitentiary.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2010", source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "the article's infobox"}
+    criterion: [iv, vi]
+    area_ha: {value: 1502.51, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "the article's infobox"}
+    buffer_ha: {value: 3887.63, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "the article's infobox"}
+sources:
+  - "https://en.wikipedia.org/wiki/Australian_Convict_Sites"
+  - "https://www.wikidata.org/wiki/Q391496"
+notes: |
+  The World Heritage property 1306: eleven places of the convict system in four parts of Australia. Four have files here and
+  name the property with the role component: Old Government House at Parramatta (1306-002), Hyde Park Barracks
+  (1306-003), the Old Great North Road (1306-006) and Cockatoo Island (1306-010). The other seven are far
+  from Sydney and have no survey line: Kingston and Arthur's Vale on Norfolk Island (1306-001), Brickendon and
+  Woolmers (1306-004), Darlington (1306-005), the Cascades Female Factory (1306-007), Port Arthur (1306-008) and
+  the Coal Mines (1306-009) in Tasmania, and Fremantle Prison (1306-011).
+  Its shape is none: a site of listed components, met at each, holds no point of its own (ADR-0255 decision 1).
+  Wikidata's point lies on the Old Great North Road, one of the eleven. The picture is the penitentiary at Port Arthur,
+  Wikidata's; those of the Sydney components are on their own files.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-alamein-fountain
+ids: {wikidata: Q5350715}
+statements:
+  name: El Alamein Fountain
+  alias: [El Alamein Memorial Fountain, Kings Cross Fountain]
+  shape: point
+  location: {lat: -33.8729, lon: 151.225}
+  address: "Fitzroy Gardens, Macleay Street, Kings Cross NSW 2011"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: kings-cross, source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain", note: "in Fitzroy Gardens, Kings Cross"}
+  commemorates: [Q153376, Q162250]
+  construction:
+    - {from: "1959", until: "1961", source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain"}
+  maker:
+    - {value: Robert Woodward, role: architect, source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain"}
+    - {value: Phill Taranto, role: architect, source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain"}
+  stood: {from: "1961", source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/El_Alamein_Fountain", note: "in a public park"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/El_Alamein_Fountain"
+  picture: "El Alamein Fountain, Sydney.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  public-art: {type: fountain}
+sources:
+  - "https://en.wikipedia.org/wiki/El_Alamein_Fountain"
+  - "https://www.wikidata.org/wiki/Q5350715"
+unmodelled:
+  - fact: "The El Alamein Fountain was put on the New South Wales State Heritage Register on 14 January 2011"
+    missing: "a state's listing of a fountain and its year"
+notes: |
+  A ball of water like a dandelion, sprayed from a sphere of thin pipes, in memory of the Australian 9th Division, which fought at El Alamein in 1942. Its
+  shape has been copied round the world. Woodward and Taranto won the council's competition for it in 1959.

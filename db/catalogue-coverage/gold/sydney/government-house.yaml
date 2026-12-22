@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: government-house
+ids: {wikidata: Q2680709}
+statements:
+  name: Government House
+  alias: ["Government House, Sydney"]
+  shape: area
+  location: {lat: -33.859919, lon: 151.215008}
+  address: "Conservatorium Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-botanic-garden-sydney, source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "the infobox: in the Royal Botanic Gardens"}
+  construction:
+    - {from: "1899", until: "1901", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "the ballroom and the governor's study extended"}
+    - {until: "1890~", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "the Chalet, a smaller house in the grounds"}
+    - {from: "1879", until: "1880", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "the eastern verandah"}
+    - {until: "1873", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "the front portico"}
+    - {from: "1837", until: "1847", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "the house; the governor moved in in 1845, and the introduction has it built by 1843"}
+  maker:
+    - {value: Edward Blore, role: architect, source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "drew the plans in England"}
+    - {value: Mortimer Lewis, role: architect, source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "Colonial Architect, who carried them out"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "additions between 1870 and 1902"}
+    - {value: Walter Liberty Vernon, role: architect, source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "the Chalet and other additions to 1902"}
+  use:
+    - {value: residence of the Governor of New South Wales, from: "2011-10", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney"}
+    - {value: historic house open to the public, from: "1996-03", until: "2011-10", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "run by the Historic Houses Trust, to December 2013; the governor lived elsewhere"}
+    - {value: residence of the Governor of New South Wales, from: "1914", until: "1996", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney"}
+    - {value: residence of the Governor-General of Australia, from: "1901", until: "1914", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney"}
+    - {value: residence of the Governor of New South Wales, from: "1845", until: "1901", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney"}
+  stood: {from: "1845", source: "https://en.wikipedia.org/wiki/Government_House,_Sydney", note: "lived in from 1845, finished in 1847"}
+  access: {value: open, source: "https://www.governor.nsw.gov.au/government-house/visit-us", note: "the grounds and the state rooms, on a free tour most Fridays, Saturdays and Sundays, 10:30-15:00; shut from 14 December 2026 to 7 January 2027 (page of 2026)"}
+  visible: something
+  website: https://www.governor.nsw.gov.au/government-house/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Government_House,_Sydney"
+  picture: "Sídney-Australia11.JPG"
+  outline: {osm: way/156581638}
+kinds:
+  historic-houses: {}
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Government_House,_Sydney"
+  - "https://www.governor.nsw.gov.au/government-house/visit-us"
+  - "https://www.governor.nsw.gov.au/government-house/history"
+  - "https://www.wikidata.org/wiki/Q2680709"
+unmodelled:
+  - fact: "Government House in Sydney was put on the New South Wales State Heritage Register on 13 December 2011"
+    missing: "a state's listing of a house and its year"
+notes: |
+  The governor's stone house near the Opera House, in a Gothic style with battlements and towers. The governor lives and works here, so a visit
+  follows the calendar. A public ball was held in it in 1843, before it was finished. It is the second: the first Government House of 1788 stood
+  where the Museum of Sydney is. Old Government House at Parramatta is another house.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bondi-pavilion
+ids: {wikidata: Q4941403}
+statements:
+  name: Bondi Pavilion
+  alias: [The Pav, Bondi Surf Pavilion]
+  shape: point
+  location: {lat: -33.8902, lon: 151.277}
+  address: "Queen Elizabeth Drive, Bondi Beach NSW 2026"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: bondi-beach, source: "https://en.wikipedia.org/wiki/Bondi_Pavilion", note: "beside the beach, in the suburb of the same name"}
+  construction:
+    - {from: "2020", until: "2022-09", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "restored"}
+    - {from: "1995", until: "2000", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "a hall and rooms to rehearse music"}
+    - {until: "1978", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "the changing rooms and the baths taken down, and an art gallery, a gymnasium and an amphitheatre built"}
+    - {from: "1928-05", until: "1929", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "opened on 21 December 1929; the changing rooms were in use from the end of 1928"}
+  maker:
+    - {value: Robertson and Marks, role: architect, source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "winners of the competition of 1923"}
+  use:
+    - {value: community and arts centre, from: "1978", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "since the rebuilding of 1978"}
+    - {value: theatre, from: "1974", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion"}
+    - {value: American officers' club, from: "1944~", until: "1945", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "in the Second World War"}
+    - {value: "bathing pavilion with changing rooms, baths and a ballroom", from: "1928", until: "1978", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion", note: "the changing rooms and the baths were taken down in 1977 and 1978, by the article"}
+  stood: {from: "1929", source: "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion"}
+  access: {value: open, source: "https://www.waverley.nsw.gov.au/explore-waverley/places-to-go/explore-the-bondi-pavilion", note: "the courtyards are free to walk through; shows and exhibitions by their own programme (page of 2026)"}
+  visible: something
+  website: https://www.waverley.nsw.gov.au/explore-waverley/places-to-go/explore-the-bondi-pavilion
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bondi_Pavilion"
+  picture: "AUS Sydney, Waverley, Bondi Pavillon 001.jpg"
+  outline: {osm: way/1100815717}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bondi_Pavilion"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/local-stories-and-history/story-bondi-pavilion"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/places-to-go/explore-the-bondi-pavilion"
+  - "https://www.wikidata.org/wiki/Q4941403"
+unmodelled:
+  - fact: "Bondi Pavilion is on the New South Wales State Heritage Register with Bondi Beach and its park, as the Bondi Beach Cultural Landscape, since 2008, and on the former Register of the National Estate since 22 June 1993"
+    missing: "a state's listing of a building and its year"
+  - fact: "An older pavilion of 1911, called the Castle Pavilion, stood by Bondi Beach until June 1928"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  The pavilion between Bondi's park and its sand, built for thousands of bathers to change in. American officers had it as a club in the Second World
+  War. Two murals of the ballroom came to light in the last restoration. The council's page has the listing of the state register as that of the whole
+  beach landscape.

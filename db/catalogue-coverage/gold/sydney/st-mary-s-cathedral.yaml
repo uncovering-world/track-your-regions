@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-mary-s-cathedral
+ids: {wikidata: Q971514}
+statements:
+  name: St Mary's Cathedral
+  alias: ["St Mary's Cathedral, Sydney", Cathedral Church and Minor Basilica of the Immaculate Mother of God]
+  shape: point
+  location: {lat: -33.87111, lon: 151.21333}
+  address: "2 St Mary's Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  dedicated_to: [Q1895556, Q185606]
+  construction:
+    - {until: "2000-06", source: "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/", note: "the two spires on the south front, to the first design"}
+    - {until: "1961", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the crypt"}
+    - {from: "1912", until: "1928", source: "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/", note: "the second stage, the nave"}
+    - {from: "1866", until: "1900", source: "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/", note: "the first stage; the foundation stone was laid in 1868 and the unfinished church opened in 1882"}
+  maker:
+    - {value: William Wardell, role: architect, source: "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/"}
+    - {value: "Hennessy, Hennessy and Co", role: architect, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the nave, to Wardell's design"}
+    - {value: Peter Melocco, role: artist, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the mosaic floor of the crypt"}
+    - {value: John Young, role: builder, source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the stage of 1868-1882"}
+  use:
+    - {value: cathedral of the Catholic archdiocese of Sydney, from: "1882-09-08", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney", note: "the day of the dedication Mass"}
+  stood: {from: "1882", source: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney"}
+  access: {value: open, source: "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/", note: "free; daily 6:30-18:30, to 19:00 on Saturday and Sunday, with a free tour on Sunday at 14:00; upgrade works from March 2027 will close parts at times (pages of 2026)"}
+  visible: something
+  website: https://www.stmaryscathedral.org.au
+  wikipedia_url: "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney"
+  picture: "St. Marys Cathedral 1.jpg"
+  outline: {osm: way/16749128}
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://stmaryscathedral.org.au/explore/history-art/history-of-the-cathedral/"
+  - "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney"
+  - "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/"
+  - "https://www.stmaryscathedral.org.au/"
+  - "https://stmaryscathedral.org.au/explore/history-art/"
+  - "https://www.wikidata.org/wiki/Q971514"
+unmodelled:
+  - fact: "The first St Mary's was founded as a chapel in 1821, became a cathedral in 1835 and burnt down in 1865; the present cathedral stands in its place"
+    missing: "a church's founding and its earlier building, apart from the construction of what stands"
+  - fact: "St Mary's Cathedral was put on the New South Wales State Heritage Register on 3 September 2004"
+    missing: "a state's listing of a cathedral and its year"
+notes: |
+  The Catholic cathedral of golden sandstone across the road from Hyde Park, 107 metres long, with a floor of mosaic in the crypt. It faces south, not
+  west. The spires that Wardell had drawn, 74.6 metres high, were only put on in 2000, their frames lowered by helicopter.

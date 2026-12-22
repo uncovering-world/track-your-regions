@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: crown-sydney
+ids: {wikidata: Q16890775}
+statements:
+  name: Crown Sydney
+  alias: [One Barangaroo]
+  shape: point
+  location: {lat: -33.862469, lon: 151.20116}
+  address: "1 Barangaroo Avenue, Barangaroo NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2016-10", until: "2020-12", source: "https://en.wikipedia.org/wiki/Crown_Sydney"}
+  maker:
+    - {value: WilkinsonEyre, role: architect, source: "https://en.wikipedia.org/wiki/Crown_Sydney", note: "winner of a competition"}
+    - {value: Lendlease, role: builder, source: "https://en.wikipedia.org/wiki/Crown_Sydney"}
+  use:
+    - {value: casino, from: "2022-08", source: "https://en.wikipedia.org/wiki/Crown_Sydney", note: "licensed in June 2022, after an inquiry"}
+    - {value: "hotel, restaurants and flats", from: "2020-12-28", source: "https://en.wikipedia.org/wiki/Crown_Sydney"}
+  stood: {from: "2020", source: "https://en.wikipedia.org/wiki/Crown_Sydney", note: "opened on 28 December 2020"}
+  access: {value: open, source: "https://www.crownsydney.com.au/casino", note: "restaurants and hotel; the casino from 10:00 to 4:00, to 6:00 from Thursday to Saturday, with a free membership and smart dress (page of December 2026)"}
+  visible: something
+  website: https://www.crownsydney.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Crown_Sydney"
+  picture: "AUS Sydney, Central Business District, Darling Harbour 046.jpg"
+  outline: {osm: way/581013658}
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+  casinos: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Crown_Sydney"
+  - "https://www.crownsydney.com.au/casino"
+  - "https://www.wikidata.org/wiki/Q16890775"
+notes: |
+  The tallest building in Sydney, 271.3 metres and 75 floors, a tower of three twisting petals clad in glass on the harbour at Barangaroo. The flats above the
+  hotel are private. An inquiry of 2020 into money laundering kept its casino shut until August 2022. The Sydney Tower is higher and is
+  counted apart.

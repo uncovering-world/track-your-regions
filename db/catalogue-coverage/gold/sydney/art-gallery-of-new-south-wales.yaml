@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: art-gallery-of-new-south-wales
+ids: {wikidata: Q705551}
+statements:
+  name: Art Gallery of New South Wales
+  alias: [AGNSW, National Art Gallery of New South Wales, Naala Nura, Naala Badu, Sydney Modern]
+  shape: area
+  location: {lat: -33.86861, lon: 151.21722}
+  address: "Art Gallery Road, The Domain, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-domain, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "in The Domain"}
+  construction:
+    - {until: "2022-12-02", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the north building, called Sydney Modern in the making and Naala Badu since April 2024; opened on that day"}
+    - {until: "2003-10-25", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the Asian galleries, a lit glass box above the older ones"}
+    - {until: "1988-12", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the Bicentennial extension to the east"}
+    - {from: "1969", until: "1972-05-02", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the Captain Cook Wing, decided on in 1968"}
+    - {from: "1896", until: "1909", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "Vernon's building in four stages, from the first rooms of 1897 to the front"}
+  maker:
+    - {value: Walter Liberty Vernon, role: architect, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the building of 1896-1909"}
+    - {value: Andrew Andersons, role: architect, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the wings of 1972 and 1988"}
+    - {value: Richard Johnson, role: architect, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the Asian galleries of 2003"}
+    - {value: Kazuyo Sejima, role: architect, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "of SANAA, the north building"}
+    - {value: Ryue Nishizawa, role: architect, source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "of SANAA, the north building"}
+  stood: {from: "1897", source: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales", note: "the first stage opened in May 1897"}
+  access: {value: open, source: "https://www.artgallery.nsw.gov.au/visit/", note: "general entry free, a ticket for some exhibitions; daily 10:00-17:00, to 22:00 on Wednesday, closed on Christmas Day and Good Friday (page of 2026)"}
+  visible: something
+  website: https://www.artgallery.nsw.gov.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales"
+  picture: "Art Gallery of New South Wales, 2022, 09.jpg"
+  outline: {osm: way/1265404795}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales"
+  - "https://www.artgallery.nsw.gov.au/visit/"
+  - "https://www.artgallery.nsw.gov.au/about-us/history/history-of-the-building"
+  - "https://www.wikidata.org/wiki/Q705551"
+unmodelled:
+  - fact: "The Art Gallery of New South Wales grew from an Academy of Art set up after a meeting of 24 April 1871, was given public money in 1874 and showed its pictures in a dance hall, in the Fine Arts Annexe of the International Exhibition and in a shed of 1885 before its own building of 1896"
+    missing: "an institution's founding and the three houses it had before the building it is in"
+  - fact: "The Tank, an underground oil bunker of the Second World War, is now a gallery of the north building of the Art Gallery of New South Wales"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  The state's art museum: two buildings in The Domain, the old one (Naala Nura) behind Vernon's portico and the new one
+  to its north (Naala Badu, seeing waters). An old concrete oil tank under
+  the new one is a gallery called The Tank.
+  The Fine Arts Annexe was William Wardell's and the shed, the art barn, John Horbury Hunt's: neither stands, so
+  neither is a maker here. Wikidata's point lies on the old building. The Brett Whiteley Studio, which the
+  gallery runs, has a file of its own.

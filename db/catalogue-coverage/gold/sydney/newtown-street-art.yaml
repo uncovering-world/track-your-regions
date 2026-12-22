@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: newtown-street-art
+ids: {wikidata: Q17016839}
+statements:
+  name: Newtown street art
+  alias: [Newtown area graffiti and street art, Newtown murals]
+  shape: area
+
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art", note: "in Newtown and in the suburbs round it, Enmore, Erskineville, Camperdown and St Peters"}
+  construction:
+    - {from: "2000~", source: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art", note: "the Three Proud People mural, painted about that year"}
+    - {from: "1991-08", source: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art", note: "the I Have a Dream mural, painted over two nights"}
+  maker:
+    - {value: Andrew Aiken, role: artist, source: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art", note: "I Have a Dream and other murals of the early 1990s"}
+    - {value: Juilee Pryor, role: artist, source: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art", note: "I Have a Dream, with Aiken"}
+  stood: {from: "198X", source: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art", note: "known for its walls since the 1980s"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art", note: "on walls in public streets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art"
+  picture: "Newtown area graffiti and street art 13.jpg"
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://en.wikipedia.org/wiki/Newtown_area_graffiti_and_street_art"
+  - "https://www.wikidata.org/wiki/Q17016839"
+unmodelled:
+  - fact: "The street art of Newtown was painted by many people over forty years, of whom the page names a few"
+    missing: "works by many makers, most of them unnamed, held as one place"
+  - fact: "The I Have a Dream mural in King Street, Newtown, is heritage-listed"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Murals, stencils and tags on the walls along King Street and the lanes by the railway. The survey's second name, I Have a Dream, is one mural: Martin Luther King and his words
+  beside a globe, on King Street, painted in August 1991 and now listed as heritage. It is a part of this place and no
+  name of it. Many others have been painted over or stripped. No page read gives a point for the whole, so none is stated.

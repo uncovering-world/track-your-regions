@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyrmont-bridge
+ids: {wikidata: Q7263617}
+statements:
+  name: Pyrmont Bridge
+  shape: point
+  location: {lat: -33.870575, lon: 151.200667}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "across Cockle Bay in Darling Harbour, from the city side to Pyrmont"}
+  construction:
+    - {from: "1980", until: "1981", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "most of the eastern abutment taken down for a motorway and the bridge made one for walkers"}
+    - {from: "1899-12-06", until: "1902-06-28", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "from the foundation stone to the opening; another passage has the stone laid on 6 September 1899"}
+  maker:
+    - {value: Percy Allan, role: designer, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "engineer in chief of bridge design in the Public Works Department"}
+    - {value: J. J. C. Bradfield, role: designer, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "as a young engineer, the sandstone abutment walls"}
+  use:
+    - {value: bridge for walkers and cyclists, from: "1988", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "with the monorail on it from 1988 to 2013; the article's introduction has walkers on it from 1981"}
+    - {value: road bridge, from: "1902", until: "1981-08-07", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"}
+  closure: {from: "1981-08-07", until: "1988", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "to all traffic, until it was opened again to walkers"}
+  stood: {from: "1902", source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Pyrmont_Bridge", note: "free, on foot and by bicycle"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyrmont_Bridge"
+  picture: "Pyrmont Bridge February 2014.jpg"
+  outline: [{osm: way/545747466}, {osm: way/826091637}, {osm: way/826091636}]
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyrmont_Bridge"
+  - "https://www.wikidata.org/wiki/Q7263617"
+unmodelled:
+  - fact: "The first Pyrmont Bridge, a wooden toll bridge opened on 17 March 1858, crossed the bay here until the present one took its place in 1902"
+    missing: "a bridge's predecessor on its site: stood and construction speak of the bridge that is here"
+  - fact: "Pyrmont Bridge was named a National Engineering Landmark in 1992 and was put on the New South Wales State Heritage Register on 28 June 2002"
+    missing: "a state's listing and an engineers' body's own of a bridge, and their years"
+notes: |
+  The bridge between the city and Pyrmont, 369 metres long, whose two steel spans in the middle swing aside for ships; it was one of the first swing bridges in the world
+  to be moved by electricity, and it still runs on its first motors. The government ordered it demolished in 1981 and took the order back.

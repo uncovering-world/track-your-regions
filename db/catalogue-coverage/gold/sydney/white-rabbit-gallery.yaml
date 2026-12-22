@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: white-rabbit-gallery
+ids: {wikidata: Q7995247}
+statements:
+  name: White Rabbit Gallery
+  shape: point
+  location: {lat: -33.88653, lon: 151.20014}
+  address: "30 Balfour Street, Chippendale NSW 2008"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: chippendale, source: "https://en.wikipedia.org/wiki/White_Rabbit_Gallery", note: "30 Balfour Street, Chippendale"}
+  construction:
+    - {until: "2009", source: "https://whiterabbitcollection.org/about/", note: "a service depot wholly refitted as a gallery"}
+  maker:
+    - {value: William Smart, role: architect, source: "https://whiterabbitcollection.org/about/", note: "the refitting; the article names his firm, Smart Design Studio"}
+  use:
+    - {value: museum of contemporary art, from: "2009", source: "https://whiterabbitcollection.org/about/"}
+    - {value: Rolls-Royce service depot, from: "194X", until: "", source: "https://whiterabbitcollection.org/about/", note: "in the 1940s; the article adds a warehouse"}
+  stood: {from: "194X", source: "https://whiterabbitcollection.org/about/", note: "it was a depot in the 1940s; no page read gives the year it was built"}
+  access: {value: open, source: "https://whiterabbitcollection.org/visit/", note: "free; Wednesday to Sunday, 10:00-17:00; shut from 21 December 2026 to 1 January 2027 and while a show is changed, usually in May and November (page of December 2026)"}
+  visible: something
+  website: https://whiterabbitcollection.org/
+  wikipedia_url: "https://en.wikipedia.org/wiki/White_Rabbit_Gallery"
+  picture: "White Rabbit gallery.jpg"
+  outline: {osm: way/411511917}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/White_Rabbit_Gallery"
+  - "https://whiterabbitcollection.org/about/"
+  - "https://whiterabbitcollection.org/visit/"
+  - "https://www.wikidata.org/wiki/Q7995247"
+unmodelled:
+  - fact: "The White Rabbit Gallery shuts twice a year, usually in May and November, while its show is changed"
+    missing: "a yearly closure without fixed days"
+notes: |
+  Judith Neilson's collection of Chinese art of this century, over 3,000 works shown a part at a time in two shows a year, with a tea house
+  in the building. The rest of the collection is kept at Dangrove in Alexandria, another building.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-contemporary-art-australia
+ids: {wikidata: Q690242}
+statements:
+  name: Museum of Contemporary Art Australia
+  alias: [MCA, MCA Australia, Museum of Contemporary Art, "Museum of Contemporary Art, Sydney"]
+  shape: point
+  location: {lat: -33.86, lon: 151.2089}
+  address: "140 George Street, The Rocks NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "on George Street in The Rocks, on the western side of Circular Quay"}
+  construction:
+    - {from: "2010", until: "2012", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "the Mordant Wing on the north side and shops filled in on the west front"}
+    - {from: "1990", until: "1991", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "refitted as the museum"}
+    - {from: "1944", until: "1952", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "the steel frame went up in late 1944 and the offices were opened eight years later; the site was cleared by 1939 and the war stopped the work in late 1940"}
+  maker:
+    - {value: Sam Marshall, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "the Mordant Wing"}
+    - {value: William Henry Withers, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "the building of the Maritime Services Board"}
+    - {value: Andrew Andersons, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "the refitting of 1990-1991, with Peddle Thorp; the text writes Anderson"}
+  use:
+    - {value: museum of contemporary art, from: "1991", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "shut from 2010 for the new wing; open again whole in 2012"}
+    - {value: offices of the Maritime Services Board, from: "1952", until: "1989", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia"}
+  closure: {from: "2010", until: "2012-03", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "for the new wing"}
+  stood: {from: "1952", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia", note: "the offices opened eight years after late 1944"}
+  access: {value: open, source: "https://www.mca.com.au/visit/", note: "a ticket, since 31 January 2025 by the article, free for members and under 18s; 10:00-17:00, to 21:00 on Thursday, closed on Tuesday and on 25 December (page of 2026)"}
+  visible: something
+  website: https://www.mca.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia"
+  picture: "Museum of Contemporary Art (30698581125).jpg"
+  outline: {osm: way/16599528}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia"
+  - "https://www.mca.com.au/visit/"
+  - "https://www.wikidata.org/wiki/Q690242"
+unmodelled:
+  - fact: "The Museum of Contemporary Art Australia grew from J. W. Power's bequest of 1943 to the University of Sydney, shown as the Power Gallery of Contemporary Art before the museum was set up in 1991"
+    missing: "the collection's founding, before the museum it became and apart from its building"
+  - fact: "The former Maritime Services Board building of the Museum of Contemporary Art is on the New South Wales State Heritage Register and on the former Register of the National Estate"
+    missing: "a state's listing of a building; no page read gives its year"
+  - fact: "Two Commissariat Stores built by convicts stood on the ground of the Museum of Contemporary Art until 1939"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  Contemporary art of Australia and beyond, in the stone offices of the Maritime Services Board, whose clock tower was meant to echo the
+  pylons of the bridge near by. Two Commissariat Stores built by convicts stood here until 1939. Admission was charged
+  in the first years, was free from about 2000 to January 2025, and is charged again. The museum was shut for 114 days of 2020 for
+  the epidemic, and opened whole again in October 2021. Its own page places it at Tallawoladah on Gadigal Country: a
+  name of the place it stands on, and no alias of the museum.

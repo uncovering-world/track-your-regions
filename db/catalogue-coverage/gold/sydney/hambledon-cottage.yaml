@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hambledon-cottage
+ids: {wikidata: Q56279901}
+statements:
+  name: Hambledon Cottage
+  alias: [Hambledon Cottage Museum, Macarthur Cottage, Firholme, Valley Cottage]
+  shape: point
+  location: {value: {lat: -33.81892, lon: 151.01477}, source: "https://www.openstreetmap.org/way/255874384", note: "inside OpenStreetMap's outline of the cottage; Wikidata's point lies 4 m outside it"}
+  address: "63 Hassall Street, Parramatta NSW 2150"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: harris-park, source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the article has it in Harris Park; its own page writes Parramatta"}
+  construction:
+    - {from: "1959", until: "1960", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "renovations that almost amounted to rebuilding"}
+    - {from: "1826", until: "1826", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the coach house and stable added in that year"}
+    - {from: "1821", until: "1824", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the introduction has it finished in 1825"}
+  maker:
+    - {value: Henry Kitchen, role: architect, source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the main wing, built more simply than he drew it"}
+    - {value: Buckland and Druce, role: architect, source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "the renovations of 1959"}
+  use:
+    - {value: historic house museum, from: "1966-02", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "run by the Parramatta and District Historical Society"}
+    - {value: folk museum, from: "1960~", until: "1963", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "opened by its caretaker"}
+    - {value: home of Francis John Wickham, from: "1883", until: "1892", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage", note: "who called it Firholme"}
+    - {value: "house of the Macarthur estate, lent or let", from: "1824", until: "", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage"}
+  stood: {from: "1824", source: "https://en.wikipedia.org/wiki/Hambledon_Cottage"}
+  access: {value: open, source: "https://www.hambledoncottagemuseum.org.au/", note: "Friday to Sunday 11:00-15:00, by guided tour; shut from 14 December 2026 to 28 January 2027 and on days of great heat (page of December 2026)"}
+  visible: something
+  website: https://www.hambledoncottagemuseum.org.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hambledon_Cottage"
+  picture: "Parramatta hambledon cottage.jpg"
+  outline: {osm: way/255874384}
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hambledon_Cottage"
+  - "https://www.hambledoncottagemuseum.org.au/"
+  - "https://www.parramattahistorical.org.au/"
+  - "https://www.wikidata.org/wiki/Q56279901"
+  - "https://www.openstreetmap.org/way/255874384"
+unmodelled:
+  - fact: "Hambledon Cottage was put on the New South Wales State Heritage Register on 21 September 2012, and its keepers' page says that it is now on the National Heritage List as part of Parramatta's Colonial Farms"
+    missing: "a state's and a nation's own listing of a house, and their years"
+notes: |
+  A cottage of the 1820s on the Macarthurs' land, across the way from their Elizabeth Farm. The family lent it to friends such as the archdeacon Thomas Hobbes Scott. The historical society
+  says that it is closed on the first Sunday of the month as well. The house number is 63 on the museum's page and 47 in the article.

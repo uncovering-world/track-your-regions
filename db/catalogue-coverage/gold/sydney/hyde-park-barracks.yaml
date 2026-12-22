@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hyde-park-barracks
+ids: {wikidata: Q1577600, whc: "1306-003"}
+statements:
+  name: Hyde Park Barracks
+  alias: ["Hyde Park Barracks, Sydney", Hyde Park Barracks Museum]
+  shape: point
+  location: {lat: -33.86961, lon: 151.21281}
+  address: "Queens Square, Macquarie Street, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  part_of: {value: australian-convict-sites, role: component, source: "https://en.wikipedia.org/wiki/Australian_Convict_Sites", note: "component 1306-003"}
+  construction:
+    - {from: "1975", until: "1984", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "conserved by the Department of Public Works"}
+    - {from: "1817-04-06", until: "1819", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "from the foundation stone; built by convicts"}
+  maker:
+    - {value: Francis Greenway, role: architect, source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "himself a convict"}
+    - {value: Tonkin Zulaikha Greer, role: architect, source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "conserved and adapted from 1994"}
+    - {value: Clive Lucas Stapleton and Partners, role: architect, source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "conservation architects of the same work"}
+  use:
+    - {value: history museum, from: "1984", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "of the Museum of Applied Arts and Sciences until 1990, then of the Historic Houses Trust, now Museums of History NSW"}
+    - {value: law courts and government offices, from: "1887", until: "1979", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "more than a dozen courts, the last of them, of marine enquiry, to 1979; some had sat in the side buildings since 1856"}
+    - {value: asylum for infirm and destitute women, from: "1862", until: "1886", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney"}
+    - {value: immigration depot for women, from: "1848", until: "1886", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney"}
+    - {value: convict barracks, from: "1819", until: "1848", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "the last convicts were moved to Cockatoo Island"}
+  closure: {from: "2019-01", until: "2020-02", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney", note: "restored and given a new exhibition"}
+  stood: {from: "1819", source: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney"}
+  access: {value: open, source: "https://mhnsw.au/visit-us/hyde-park-barracks/", note: "free; daily 10:00-18:00, last entry 16:30 (page of 2026)"}
+  visible: something
+  website: https://mhnsw.au/visit-us/hyde-park-barracks/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney"
+  picture: "HydeParkBarracks.JPG"
+  outline: {osm: way/16749595}
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Australian_Convict_Sites"
+  - "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney"
+  - "https://mhnsw.au/stories/museum-stories/short-history-hyde-park-barracks/"
+  - "https://mhnsw.au/visit-us/hyde-park-barracks/"
+  - "https://www.wikidata.org/wiki/Q1577600"
+unmodelled:
+  - fact: "The Hyde Park Barracks was put on the New South Wales State Heritage Register on 2 April 1999 and on the Australian National Heritage List on 1 August 2007"
+    missing: "a state's and a nation's own listing, besides the World Heritage one that listed holds"
+notes: |
+  The brick barracks that Governor Macquarie had built for convict men and boys, with hammocks in the upper rooms. It stands across the road
+  from Hyde Park and is no part of the park. Thousands of small things that women lost under the floors between 1848 and 1886
+  are among its finds. The state register lists it together with the Mint next door, which is another building.

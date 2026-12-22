@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blender-gallery
+statements:
+  name: Blender Gallery
+  shape: point
+  address: "37B Elizabeth Street, Paddington NSW 2021"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: paddington, source: "https://blendergallery.com/pages/about", note: "37B Elizabeth Street, Paddington"}
+  use: {value: commercial gallery of music photography, source: "https://blendergallery.com/pages/about"}
+  stood: true
+  access: {value: restricted, source: "https://blendergallery.com/pages/contact", note: "Monday to Saturday by appointment, closed on Sunday (page of 2026)"}
+  visible: something
+  website: https://blendergallery.com/
+  picture: {rule: "the front of 37B Elizabeth Street, Paddington, or one of its rooms with photographs hung", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+  shops: {}
+sources:
+  - "https://blendergallery.com/pages/about"
+  - "https://blendergallery.com/pages/contact"
+  - "https://concreteplayground.com/sydney/things-to-do/blender-gallery"
+unmodelled:
+  - fact: "Blender Gallery was established in 2001"
+    missing: "an institution's founding apart from the use or the building of its house, whose year no page gives"
+notes: |
+  A commercial gallery of music photography, with prints of rock stars for sale. No page read gives the point of its
+  door: the one a city guide has is of its older address, number 16 of the same street. It is a shop that shows art
+  and no museum; the kind follows the survey.

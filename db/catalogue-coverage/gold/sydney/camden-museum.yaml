@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camden-museum
+statements:
+  name: Camden Museum
+  shape: point
+  location: {lat: -34.05362, lon: 150.695634}
+  address: "40 John Street, Camden NSW 2570"
+  placed_in: Australia > New South Wales > Sydney
+  use:
+    - {value: local history museum, from: "1970", source: "https://mgnsw.org.au/organisations/camden-museum/"}
+    - {value: school of arts and municipal council building, until: "", source: "https://mgnsw.org.au/organisations/camden-museum/"}
+  stood: true
+  access: {value: open, source: "https://www.camdenhistory.org.au/cmindex.html", note: "free; Thursday to Sunday 11:00-16:00, shut from 13 December 2026 to 21 January 2027 (page of 2026)"}
+  visible: something
+  website: https://www.camdenhistory.org.au/
+  picture: {rule: "the front of 40 John Street, Camden, with the museum's name, or its display rooms", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://mgnsw.org.au/organisations/camden-museum/"
+  - "https://www.camdenhistory.org.au/cmindex.html"
+  - "https://www.camdenhistory.org.au/"
+notes: |
+  The museum of the Camden Historical Society, run by volunteers in one complex with the town's library, on the south-western edge of the metropolis. It shows the
+  things of daily life in the district. No page read gives the year its building went up.

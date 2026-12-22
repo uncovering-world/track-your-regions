@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chau-chak-wing-museum
+ids: {wikidata: Q113059363}
+statements:
+  name: Chau Chak Wing Museum
+  alias: [CCWM]
+  shape: point
+  location: {lat: -33.88528, lon: 151.19028}
+  address: "University Place, Camperdown NSW 2006"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2020", source: "https://en.wikipedia.org/wiki/Chau_Chak_Wing_Museum"}
+  maker:
+    - {value: Johnson Pilton Walker, role: architect, source: "https://en.wikipedia.org/wiki/Chau_Chak_Wing_Museum"}
+  stood: {from: "2020", source: "https://www.sydney.edu.au/museum/about-us.html", note: "officially opened in 2020"}
+  access: {value: open, source: "https://www.sydney.edu.au/museum/whats-on/visit.html", note: "free; Monday to Friday 10:00-17:00, Saturday and Sunday 12:00-16:00; shut from 19 December 2026 to 3 January 2027 (page of 2026)"}
+  visible: something
+  website: https://www.sydney.edu.au/museum/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chau_Chak_Wing_Museum"
+  picture: "Chau Chak Wing Museum April 2021.jpg"
+  outline: {osm: way/1079380690}
+kinds:
+  archaeology: {type: museum}
+  art-museums: {}
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chau_Chak_Wing_Museum"
+  - "https://www.sydney.edu.au/museum/about-us.html"
+  - "https://www.sydney.edu.au/museum/whats-on/visit.html"
+  - "https://www.wikidata.org/wiki/Q113059363"
+unmodelled:
+  - fact: "The Chau Chak Wing Museum joins the Nicholson Collection of antiquities, founded in 1860, the Macleay Collections of natural history and the University Art Collection, each older than it"
+    missing: "the founding of the collections that a museum joined, before it was built"
+notes: |
+  The University of Sydney's museum on its Camperdown campus, across from the Main Quadrangle: antiquities of Egypt, Greece and Rome, the oldest natural history
+  collection in Australia and the university's art, in one building. The Nicholson and the Macleay museums that the survey names as aliases were
+  earlier museums of the university whose collections came here, so they are no names of this one.

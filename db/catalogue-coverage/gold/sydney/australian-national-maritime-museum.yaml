@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: australian-national-maritime-museum
+ids: {wikidata: Q844329}
+statements:
+  name: Australian National Maritime Museum
+  alias: [ANMM, National Maritime Museum]
+  shape: point
+  location: {lat: -33.8692, lon: 151.1986}
+  address: "2 Murray Street, Darling Harbour, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://www.sea.museum/visit", note: "in Darling Harbour, next to the Pyrmont Bridge; the article adds Pyrmont, the suburb"}
+  construction:
+    - {until: "2015-11-08", source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum", note: "the navy pavilion Action Stations beside the ships"}
+    - {until: "1989-11-17", source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum", note: "the museum building, finished two years before it opened"}
+  maker:
+    - {value: Philip Cox, role: architect, source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"}
+    - {value: Richardson Taylor & Partners, role: architect, source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"}
+  use: {value: maritime museum, from: "1991-11-30", source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"}
+  stood: {from: "1989", source: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum", note: "finished on 17 November 1989, opened in 1991"}
+  access: {value: open, source: "https://www.sea.museum/visit", note: "a ticket; daily 10:00-16:00, 9:30-17:00 in school holidays, closed on Christmas Day; the last boarding of the ships is 50 minutes before closing (page of 2026)"}
+  visible: something
+  website: https://www.sea.museum/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"
+  picture: "AusNatMM.JPG"
+  outline: {osm: way/16598528}
+kinds:
+  science-and-nature-museums: {}
+  history-museums: {}
+sources:
+  - "https://www.sea.museum/visit"
+  - "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"
+  - "https://www.sea.museum/en/about/history"
+  - "https://www.sea.museum/en/about/visitor-information"
+  - "https://www.wikidata.org/wiki/Q844329"
+unmodelled:
+  - fact: "The Australian National Maritime Museum was founded by the federal government in June 1985, before it had a building"
+    missing: "an institution's opening, two years after its building was finished"
+  - fact: "The Cape Bowling Green Lighthouse of 1874 at the Australian National Maritime Museum was moved here in 1987 from its cape near Townsville in Queensland"
+    missing: "a building made elsewhere and set up on the museum's ground: it has no time or origin of its own"
+  - fact: "Action Stations at the Australian National Maritime Museum shut on 19 October 2026, to give way to a new navy pavilion"
+    missing: "the closure of one pavilion of a museum that is open"
+notes: |
+  Galleries under roofs shaped like sails, and ships at the wharf: the destroyer HMAS Vampire, the submarine HMAS
+  Onslow, and copies of the Endeavour and the Duyfken, which a ticket lets a visitor board. The replica of the
+  Endeavour and the barque James Craig have files of their own. Its own page said in December 2026 that the new
+  pavilion was to open that month; no page read says that it has. Entry was free from 2004 to December 2011.

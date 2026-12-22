@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: university-of-sydney-quadrangle
+ids: {wikidata: Q17028094}
+statements:
+  name: University of Sydney Quadrangle
+  alias: [Main Quadrangle, The Quadrangle]
+  shape: point
+  location: {lat: -33.8859, lon: 151.1888}
+  address: "University of Sydney, Camperdown NSW 2006"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "1966", source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "the last stage"}
+    - {until: "1926", source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "the fourth side closed"}
+    - {from: "1902", until: "1904", source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "MacLaurin Hall"}
+    - {from: "1854", until: "1862", source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "the first building with the Great Hall; another line has it from 1855"}
+  maker:
+    - {value: Edmund Blacket, role: architect, source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "the first building"}
+    - {value: James Barnet, role: architect, source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle"}
+    - {value: Walter Liberty Vernon, role: architect, source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "MacLaurin Hall"}
+    - {value: Leslie Wilkinson, role: architect, source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle"}
+  use:
+    - {value: university building, from: "1862~", source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "the year is a judgement, from the end of the first building"}
+  stood: {from: "1862", source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle", note: "the court; ropes keep visitors off the grass, and a heritage tour of an hour is told of"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle"
+  picture: "Sydneyquadrangle1.jpg"
+  outline: {osm: way/233704540}
+kinds:
+  universities-and-libraries: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/University_of_Sydney_Quadrangle"
+  - "https://www.wikidata.org/wiki/Q17028094"
+unmodelled:
+  - fact: "The University of Sydney's main quadrangle was put on the local government heritage list on 14 December 2012"
+    missing: "a city's own listing of a building and its year"
+  - fact: "The Nicholson Museum was in the Quadrangle; its antiquities are now in the Chau Chak Wing Museum across the way"
+    missing: "a part of a building that was a museum and is one no more"
+notes: |
+  The first building of Australia's first university, a sandstone court after those of Oxford and Cambridge with gargoyles, among them a kangaroo, and a carillon in the clock tower. The
+  jacaranda planted in it in 1928 died in 2016, and a new one was planted in July 2017. The article still counts the Nicholson Museum among
+  its parts.

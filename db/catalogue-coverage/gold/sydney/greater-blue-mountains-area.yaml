@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: greater-blue-mountains-area
+ids: {wikidata: Q934627, whc: "917"}
+statements:
+  name: Greater Blue Mountains Area
+  alias: [Greater Blue Mountains, Greater Blue Mountains World Heritage Area]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Blue Mountains, source: "https://en.wikipedia.org/wiki/Greater_Blue_Mountains_Area", note: "in the Blue Mountains of New South Wales, on a sandstone plateau 60 to 180 km inland from Sydney's centre; none of its eight parks is in Sydney"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Greater_Blue_Mountains_Area"
+  picture: "Jamison Valley, Blue Mountains, Australia - Nov 2008.jpg"
+kinds:
+  world-heritage:
+    type: natural
+    listed: {from: "2000", source: "https://en.wikipedia.org/wiki/Greater_Blue_Mountains_Area", note: "at the 24th session of the World Heritage Committee, in Cairns, on 29 November 2000"}
+    criterion: [ix, x]
+    area_ha: {value: 1032649, source: "https://en.wikipedia.org/wiki/Greater_Blue_Mountains_Area", note: "the article's infobox"}
+    buffer_ha: {value: 86200, source: "https://en.wikipedia.org/wiki/Greater_Blue_Mountains_Area", note: "the article's infobox"}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Greater_Blue_Mountains_Area"
+  - "https://www.wikidata.org/wiki/Q934627"
+notes: |
+  The World Heritage property 917: eight protected areas in two blocks, with a corridor of road, railway and towns between
+  them. They are the national parks Blue Mountains, Wollemi, Yengo, Nattai, Kanangra-Boyd, Gardens of Stone and
+  Thirlmere Lakes, and the Jenolan Caves Karst Conservation Reserve. Those the survey lists name the property from their
+  side with the role component: Blue Mountains National Park, Wollemi National Park and Jenolan Caves; the other five
+  have no survey line. Its shape is none: a site of listed components, met at each, holds no point of its own (ADR-0255
+  decision 1), and the article's point, 33.7 S 150 E, is only the middle of the map.
+  It is forest on a deeply cut plateau, home to some ninety species of eucalypt and to the Wollemi pine, found in 1994.
+  The picture is the Jamison Valley, in the Blue Mountains National Park. UNESCO's own page was not read: it is closed
+  to programs.
