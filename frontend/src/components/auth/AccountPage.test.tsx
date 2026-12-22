@@ -12,6 +12,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { PublicUser } from '../../api/auth';
 
 let currentUser: PublicUser | null = null;
@@ -47,34 +48,44 @@ beforeEach(() => {
   loading = false;
 });
 
+const renderPage = () => render(<QueryClientProvider client={new QueryClient()}><AccountPage /></QueryClientProvider>);
+
 const passwordForm = () => screen.queryByLabelText(/current password/i);
 
 describe('AccountPage', () => {
   it('asks a signed-out visitor to sign in', () => {
     currentUser = null;
-    render(<AccountPage />);
+    renderPage();
 
     expect(screen.getByText(/sign in to see your account/i)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Your data' })).toBeNull();
     expect(passwordForm()).not.toBeInTheDocument();
   });
 
   it("offers a signed-out visitor the maps app setting, kept in this browser (#1604)", () => {
     currentUser = null;
-    render(<AccountPage />);
+    renderPage();
     expect(screen.getByRole('radiogroup')).toBeTruthy();
     expect(screen.getByLabelText('Ask each time: every map side by side')).toBeTruthy();
     expect(screen.getByText('Kept in this browser.')).toBeTruthy();
   });
 
+  it('offers a signed-in visitor their own data as two files (#591)', () => {
+    renderPage();
+    expect(screen.getByRole('heading', { name: 'Your data' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Download JSON' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Download spreadsheet (CSV)' })).toBeEnabled();
+  });
+
   it('offers a signed-in visitor the same setting, saved with the account (#1604)', () => {
     currentUser = user();
-    render(<AccountPage />);
+    renderPage();
     expect(screen.getByLabelText('Google Maps')).toBeTruthy();
     expect(screen.getByText('Saved with your account, on every device you sign in on.')).toBeTruthy();
   });
 
   it('offers the form to an email-and-password account', () => {
-    render(<AccountPage />);
+    renderPage();
 
     expect(screen.getByText('Traveller')).toBeInTheDocument();
     expect(screen.getByText('traveller@example.com')).toBeInTheDocument();
@@ -84,7 +95,7 @@ describe('AccountPage', () => {
 
   it('sends a Google account to Google instead of offering a form', () => {
     currentUser = user({ authProvider: 'google' });
-    render(<AccountPage />);
+    renderPage();
 
     expect(passwordForm()).not.toBeInTheDocument();
     expect(screen.getByText(/signs in with Google, so it has no password here/i)).toBeInTheDocument();
@@ -92,21 +103,21 @@ describe('AccountPage', () => {
 
   it('still offers the form when the profile names no provider', () => {
     currentUser = user({ authProvider: null });
-    render(<AccountPage />);
+    renderPage();
 
     expect(passwordForm()).toBeInTheDocument();
   });
 
   it('names the role of anyone who has one', () => {
     currentUser = user({ role: 'curator' });
-    render(<AccountPage />);
+    renderPage();
 
     expect(screen.getByText('Curator')).toBeInTheDocument();
   });
 
   it('shows nothing while the session is still being resolved', () => {
     loading = true;
-    const { container } = render(<AccountPage />);
+    const { container } = renderPage();
 
     expect(container).toBeEmptyDOMElement();
   });
