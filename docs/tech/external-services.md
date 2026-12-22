@@ -166,8 +166,8 @@ and is switched off in June 2027, and its hostname does not move over.
     `statements` with a second call for the labels of the items its statements name, #3183).
   - Wikipedia: `sync/wikipediaCategories.ts` `askWikipediaOnce` → `postWikipedia` (categories,
     articles, extracts), `sync/plainLeads.ts` `fetchPlainLeads` (extracts with each article's
-    revision, twenty titles an ask, one ask at a time), which `sync/visit/visitReading.ts`
-    `articleLeads` calls (also behind a review card's first two sentences,
+    revision, twenty titles an ask, one ask at a time), which the check of a *Commemorates* line and
+    `sync/visit/visitReading.ts` `articleLeads` call (`articleLeads` also behind a review card's first two sentences,
     `controllers/experience/reviewArticleLeads.ts`: a curator opening any review card, the articles
     not read in the last day, twenty titles an ask, waiting at most 5 s) and `articleLead`, and
     `services/wikipediaCoordinate.ts`. A run of Famous people's houses asks no Wikipedia: the articles
@@ -210,8 +210,11 @@ and is switched off in June 2027, and its hostname does not move over.
   Identification, batching and the callers' own retries are as before (`sourceRetry.ts`). The turn
   is per process: the coverage `lookup` runs as a process of its own and keeps its own.
 - *What reaches a model:* English Wikipedia leads read from the `extracts` API (`articleLeads`,
-  1,500 characters) are sent to Jev for a visit reading (#1996) and for a kind reading (#2342), and
-  the wikitext of a monument's lead (`fetchLeads`, section 0, 50 pages an ask, kept in `workbench.article_openings` and asked of Wikipedia
+  1,500 characters) are sent to Jev for a visit reading (#1996) and for a kind reading (#2342). The
+  same extracts, in English or on the edition a line was read from, are sent to Claude and an OpenAI
+  model to check a monument's *Commemorates* line (`fetchPlainLeads`, #3365, ADR-0295), and
+  the wikitext of a monument's lead (`fetchLeads`, section 0, 50 pages an ask; both kept, in `workbench.article_plain_openings` and
+  `workbench.article_openings`, and asked of Wikipedia
   once, then renewed a few at a time after 90 days, `sync/places/articleOpenings.ts`) to Claude and an
   OpenAI model for its dedication (#2472, ADR-0201): its English lead, and, where that names none
   or there is none, its lead on the edition of its country's language, read from that
@@ -533,7 +536,11 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
   question to OpenAI, and none once the AI spending limit is reached or a model answers 404: the pass then stops asking and its run names the model (#3086). A model is asked about a lead, English or in the place's country's language,
   only where no answer of its own holds that lead's current revision on its edition
   (`workbench.lead_dedication_readings`), so only a lead edited since its last reading is asked
-  again.
+  again. The same two models then check each place's whole *Commemorates* line
+  (`sync/places/lineCheck.ts`, #3365, ADR-0295): the place's name, the line's names and the lead in
+  plain words, one question a line at four lines at a time, kept in
+  `workbench.subject_line_checks` by the article's revision and stopped by the same limit, by the
+  same 404, or once the run has asked `LINE_CALLS_PER_RUN` questions.
 - *Rules:* the commercial terms and the usage policy govern API use; neither was read for this line.
 - *Unverified* until a person reads them. The SDK sends its own User-Agent, an exception to
   `userAgent.ts`.
