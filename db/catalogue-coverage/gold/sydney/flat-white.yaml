@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: flat-white
+ids: {wikidata: Q62449}
+statements:
+  name: Flat white
+  shape: none
+  placed_in:
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Flat_white"}
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Flat_white"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Flat_white"
+  picture: "Flat white at an Adelaide cafe.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Flat_white"
+unmodelled:
+  - fact: "Where the flat white began is disputed: Alan Preston put it on his menu in Sydney in 1985 and said that he brought it from far north Queensland, cafés of Auckland and Wellington claim it for New Zealand in the 1980s, and the historian Ian Bersten thinks that it began in England in the 1950s"
+    missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+  - fact: "A review of a Sydney café named a flat white in May 1983"
+    missing: "a dish's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+notes: |
+  Espresso with hot milk and only a thin skin of fine foam: more coffee to the milk than in a latte, and without the
+  thick foam of a cappuccino. In Australia it usually comes in a ceramic cup with a handle, often as large as the
+  glass of a latte.

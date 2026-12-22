@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aboriginal-cultural-tours
+statements:
+  name: Aboriginal cultural tours
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/aboriginal-cultural-tours-and-experiences"}
+  access: {value: open, source: "https://www.sydney.com/articles/aboriginal-cultural-tours-and-experiences", note: "by booking"}
+  picture: {rule: "A First Nations guide with a group on Sydney's harbour front, shown with the guide's consent", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.sydney.com/articles/aboriginal-cultural-tours-and-experiences"
+  - "https://www.sydney.com/things-to-do/tours/dreamtime-southern-x/the-rocks-aboriginal-dreaming-tour"
+  - "https://www.botanicgardens.org.au/whats-on/aboriginal-harbour-heritage-tour"
+  - "https://www.tribalwarrior.org/cultural-cruises"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/aboriginal-cultural-cruise-sydney-harbour"
+unmodelled:
+  - fact: "Aboriginal guides lead tours in The Rocks, the Royal Botanic Garden, Barangaroo and Bondi, on the water and over the arch of the bridge"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The city as the Gadigal and their neighbours know it, told by First Nations guides. In The Rocks the Aboriginal
+  Dreaming Tour walks for ninety minutes from Cadman's Cottage. In the Royal Botanic Garden the Aboriginal Harbour
+  Heritage Tour follows the shore of Warrane, Sydney Cove, for an hour, from Thursday to Saturday. The Tribal Warrior
+  corporation of Redfern sails its Mari Nawi, "big canoe", from Circular Quay, with a landing on Clark Island,
+  Be-lang-le-wool. The Burrawa climb goes over the bridge and is told of under bridgeclimb; the bush tucker tour has a
+  file of its own.

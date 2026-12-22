@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: craft-beer-and-the-historic-pubs-of-the-rocks
+statements:
+  name: Craft beer and the historic pubs of The Rocks
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/things-to-do/food-and-drink/drink/bars/craft-beer-and-breweries"}
+  held_at: {value: the-rocks, source: "https://www.sydney.com/things-to-do/food-and-drink/drink/bars/craft-beer-and-breweries", note: "the Hero of Waterloo stands just over the line, at Millers Point"}
+  access: {value: open, source: "https://www.sydney.com/things-to-do/food-and-drink/drink/bars/craft-beer-and-breweries", note: "on one's own, or with a guide on a tour of the pubs"}
+  picture: "Lord Nelson Brewery Sydney.jpg"
+kinds:
+  food-experiences: {}
+
+sources:
+  - "https://www.sydney.com/things-to-do/food-and-drink/drink/bars/craft-beer-and-breweries"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/lord-nelson-brewery"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/walsh-bay/food-and-drink/the-hero-waterloo"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/fortune-war"
+unmodelled:
+  - fact: "The old pubs of The Rocks and Millers Point are the Lord Nelson, the Hero of Waterloo and the Fortune of War, with the Endeavour Tap Rooms and Harts Pub for newer beer"
+    missing: "the houses of a round of pubs, for which the gold has no files that held_at could name"
+notes: |
+  Three old houses, two of which claim to be the oldest. The Lord Nelson in Kent Street, a block of sandstone, calls
+  itself Australia's oldest pub brewery. The Hero of Waterloo in Lower Fort Street, built in 1843 by the stonemason
+  George Paton of stone from the Argyle Cut, has fires and music and a cellar to be shown. The Fortune of War in
+  George Street calls itself Sydney's oldest pub, of 1828. Those who come for the beer more than the walls go on to
+  the breweries of the Inner West.

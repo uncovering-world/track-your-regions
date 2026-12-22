@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: archibald-prize-exhibition
+ids: {wikidata: Q425596}
+statements:
+  name: Archibald Prize exhibition
+  alias: [The Archibald, "Archibald, Wynne and Sulman Prizes"]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Archibald_Prize"}
+  held_at: {value: art-gallery-of-new-south-wales, source: "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/archibald-wynne-and-sulman-prizes-2027/", note: "lower level 2 of the older building, Naala Nura, in 2026 and 2027"}
+  season: {value: "held:05/08", source: "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/archibald-wynne-and-sulman-prizes-2027/", note: "9 May to 16 August in 2026"}
+  occurrence: {from: "2027-05-08", until: "2027-08-22", source: "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/archibald-wynne-and-sulman-prizes-2027/"}
+  access: {value: open, source: "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/archibald-wynne-and-sulman-prizes-2026/", note: "a ticket is charged, one for the three prizes"}
+  website: https://www.artgallery.nsw.gov.au/art/prizes/archibald/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Archibald_Prize"
+  picture: "Archibald 06 AGNSW.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Archibald_Prize"
+  - "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/archibald-wynne-and-sulman-prizes-2027/"
+  - "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/archibald-wynne-and-sulman-prizes-2026/"
+  - "https://www.artgallery.nsw.gov.au/art/prizes/archibald/"
+unmodelled:
+  - fact: "The Archibald Prize was first awarded in 1921"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Every year the finalists of Australia's best known portrait prize hang together, and the country argues about the winner. With them hang those of the Wynne and the Sulman Prize.
+  J. F. Archibald, editor of The Bulletin, left the money. The gallery's trustees judge; the staff who unpack the pictures give their own prize, the Packing Room Prize, and the visitors vote for another.
+  Young Archie, a prize for artists of five to eighteen years, is shown in the same months.

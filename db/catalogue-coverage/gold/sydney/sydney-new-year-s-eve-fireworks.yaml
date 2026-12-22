@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-new-year-s-eve-fireworks
+ids: {wikidata: Q7660053}
+statements:
+  name: Sydney New Year's Eve fireworks
+  alias: [Sydney New Year's Eve]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Sydney_New_Year's_Eve"}
+  held_at:
+    - {value: sydney-harbour-port-jackson, source: "https://en.wikipedia.org/wiki/Sydney_New_Year's_Eve", note: "fired from barges"}
+    - {value: sydney-harbour-bridge, source: "https://en.wikipedia.org/wiki/Sydney_New_Year's_Eve"}
+    - {value: sydney-opera-house, source: "https://en.wikipedia.org/wiki/Sydney_New_Year's_Eve"}
+  season: {value: "held:12-31/01-01", source: "https://www.sydneynewyearseve.com/fireworks"}
+  season_rule: {value: "Every 31 December: a first display at 9 pm and the great one at midnight", source: "https://www.sydneynewyearseve.com/fireworks"}
+  occurrence: {from: "2026-12-31", until: "2027-01-01", source: "https://www.sydneynewyearseve.com/fireworks"}
+  access: {value: open, source: "https://www.sydneynewyearseve.com/vantage-points", note: "49 vantage points in 2026, some free and some ticketed; some need a ticket though it is free"}
+  website: https://www.sydneynewyearseve.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_New_Year's_Eve"
+  picture: "OperaSydney-Fuegos2006-342289398.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_New_Year's_Eve"
+  - "https://www.sydneynewyearseve.com/fireworks"
+  - "https://www.sydneynewyearseve.com/vantage-points"
+  - "https://www.sydneynewyearseve.com/guide"
+unmodelled:
+  - fact: "The fireworks on the harbour at the New Year began in 1976"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Among the first great cities to greet the New Year, Sydney does it with fireworks from the bridge, from barges along
+  the harbour and from roofs. More than a million people watch from the shores. The evening opens with a smoking
+  ceremony and a Welcome to Country. The display at 9 pm, Calling Country, follows from them and is led by Aboriginal
+  and Torres Strait Islander artists; it was long known as the family fireworks. The city's advice is to choose a
+  vantage point beforehand and to be there early in the day; camping there the night before is discouraged, and
+  alcohol is often banned. In 2020 the display was cut down.

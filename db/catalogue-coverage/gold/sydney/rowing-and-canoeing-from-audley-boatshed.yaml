@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rowing-and-canoeing-from-audley-boatshed
+
+statements:
+  name: Rowing and canoeing from Audley Boatshed
+  alias: [Audley Boatshed, Audley Boat Shed]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/audley-boatshed"}
+  held_at:
+    - {value: audley, source: "https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed"}
+    - {value: hacking-river, source: "https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed", note: "and Kangaroo Creek, which joins it there"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed", note: "boats are hired from 10 am to 5 pm, Tuesday to Sunday and on Mondays that are public holidays; a life jacket is worn, and the park charges for entry"}
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed
+  picture: "Audley Boatshed.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/audley-boatshed"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed"
+unmodelled:
+  - fact: "Boats have been let at Audley Boatshed since 1893"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A rowing boat, a canoe or a kayak for an hour or an afternoon on still water in the Royal National Park. Paddlers go
+  two kilometres up Kangaroo Creek, between sandstone and gum trees, and back; families stay on the Hacking River with
+  the ducks. The item is of the shed; the subject is what one does from it.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: newtown-festival
+statements:
+  name: Newtown Festival
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales"}
+  held_at: {value: camperdown-memorial-rest-park, from: "1978", until: "2019", source: "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales"}
+  season: {value: "held:11/11", until: "2019", source: "https://en.wikivoyage.org/wiki/Sydney%27s_Inner_West"}
+  occurrence: {from: "2019", until: "2019", source: "https://concreteplayground.com/sydney/arts-entertainment/newtown-festival-cancelled", note: "the last edition"}
+  picture: {rule: "A photograph of the crowd, the stalls or a stage of the Newtown Festival in Camperdown Memorial Rest Park", note: "Commons has pictures of a Newtown Festival, but they are of the one in Wellington, New Zealand"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales"
+  - "https://concreteplayground.com/sydney/arts-entertainment/newtown-festival-cancelled"
+  - "https://en.wikivoyage.org/wiki/Sydney%27s_Inner_West"
+  - "https://www.cimbusinessevents.com.au/newtown-festival-calls-it-quits-after-40-years/"
+unmodelled:
+  - fact: "The Newtown Festival was held yearly from 1978"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  It is no longer held. For forty years bands and hundreds of stalls filled the park beside St Stephen's Church in
+  November, free of charge, for the benefit of the Newtown Neighbourhood Centre. More than forty thousand people came
+  in 2019. In May 2023 the centre said that the festival had outgrown it and would not return.

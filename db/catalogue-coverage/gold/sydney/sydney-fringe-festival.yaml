@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-fringe-festival
+ids: {wikidata: Q7767794}
+statements:
+  name: Sydney Fringe Festival
+  alias: [The Sydney Fringe]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/The_Sydney_Fringe"}
+  held_at:
+    - {value: newtown, source: "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales", note: "where it began"}
+    - {value: enmore, source: "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales", note: "one of the three quarters of its first year"}
+    - {value: marrickville, source: "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales", note: "one of the three quarters of its first year"}
+  season: {value: "held:09/09", source: "https://sydneyfringe.com/about-us/"}
+  season_rule: {value: "All through September", source: "https://sydneyfringe.com/about-us/"}
+  occurrence: {from: "2026-09", until: "2026-09", source: "https://sydneyfringe.com/article/sydney-fringe-festival-2026-celebrating-the-award-winners-and-the-artists-taking-big-creative-risks/", note: "that of 2027 opens on 1 September"}
+  access: {value: open, source: "https://sydneyfringe.com/about-us/", note: "ticketed by show"}
+  website: https://sydneyfringe.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Sydney_Fringe"
+  picture: {rule: "A photograph of a show or a street event of the Sydney Fringe", note: "no such picture was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Sydney_Fringe"
+  - "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales"
+  - "https://sydneyfringe.com/about-us/"
+  - "https://sydneyfringe.com/article/sydney-fringe-festival-2026-celebrating-the-award-winners-and-the-artists-taking-big-creative-risks/"
+  - "https://sydneyfringe.com/for-artists-producers/"
+unmodelled:
+  - fact: "The Sydney Fringe was first held in September 2010"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Sydney Fringe puts on more than 350 events in over 70 venues all over the city"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+  - fact: "An earlier Sydney Fringe Festival was held at Bondi from 1994 to 2002"
+    missing: "an earlier festival of the same name; a place has no field for what bore its name before"
+notes: |
+  The largest independent arts festival of the state: comedy, cabaret, theatre and music by whoever puts a show on, in
+  more than seventy places for a month. It is open to all who want to take part.

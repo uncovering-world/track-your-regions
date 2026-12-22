@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carols-in-the-domain
+ids: {wikidata: Q5045290}
+statements:
+  name: Carols in the Domain
+  alias: ["The Salvation Army's Carols in the Domain", Woolworths Carols in the Domain]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Carols_in_the_Domain"}
+  held_at: {value: the-domain, source: "https://www.salvationarmy.org.au/our-faith/christmas/events/carols-in-the-domain/"}
+  season: {value: "held:12-15/12-21", source: "https://en.wikipedia.org/wiki/Carols_in_the_Domain"}
+  season_rule: {value: "The third Saturday of December; the concert begins in the evening", source: "https://en.wikipedia.org/wiki/Carols_in_the_Domain"}
+  occurrence: {from: "2026-12-19", until: "2026-12-19", source: "https://www.salvationarmy.org.au/our-faith/christmas/events/carols-in-the-domain/", note: "from 1 pm, the concert at 7:15 pm"}
+  access: {value: open, source: "https://www.salvationarmy.org.au/our-faith/christmas/events/carols-in-the-domain/", note: "the Festive Lawn is free and needs no ticket; seats nearer the stage are sold"}
+  website: https://www.salvationarmy.org.au/our-faith/christmas/events/carols-in-the-domain/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Carols_in_the_Domain"
+  picture: "SydDomStage2.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Carols_in_the_Domain"
+  - "https://www.salvationarmy.org.au/our-faith/christmas/events/carols-in-the-domain/"
+unmodelled:
+  - fact: "Carols in the Domain was first held in 1983"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  One of Australia's largest free Christmas events: people sit on the grass of the park on a summer evening and sing with the stars, the orchestra and the choirs on the stage. It is broadcast live, and candle bags are sold for charity.
+  The sponsor's name changes: it was long the Woolworths Carols in the Domain, and has been the Salvation Army's since 2025. In 2020 it was held without the public.

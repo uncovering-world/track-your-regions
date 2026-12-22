@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: meat-pie
+ids: {wikidata: Q1915495}
+statements:
+  name: Meat pie
+  shape: none
+  placed_in:
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Meat_pie_(Australia_and_New_Zealand)"}
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Meat_pie_(Australia_and_New_Zealand)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Meat_pie_(Australia_and_New_Zealand)"
+  picture: "Meat pie.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Meat_pie_(Australia_and_New_Zealand)"
+  - "https://www.harryscafedewheels.com.au/aboutus"
+  - "https://www.harryscafedewheels.com.au/"
+  - "https://en.wikipedia.org/wiki/Harry's_Cafe_de_Wheels"
+unmodelled:
+  - fact: "The meat pie is eaten all over Australia and New Zealand, and is not a dish of Sydney's own"
+    missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
+notes: |
+  A pie for one hand: minced beef and gravy in pastry, with tomato sauce on top, eaten at the football or from a bakery. A premier of New South Wales called it the national dish in 2003.
+  Sydney's own way to eat it is at the caravan in Woolloomooloo that has a file as harry-s-cafe-de-wheels: the Tiger, a pie under mashed potato, mushy peas and gravy, named after Harry "Tiger" Edwards who began the stall.

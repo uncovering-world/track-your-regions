@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: portuguese-food-in-petersham
+statements:
+  name: Portuguese food in Petersham
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Petersham,_New_South_Wales"}
+  held_at: {value: petersham, source: "https://en.wikipedia.org/wiki/Petersham,_New_South_Wales"}
+  picture: {rule: "Chicken on the charcoal grill, or custard tarts, in a Portuguese shop of Petersham", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+
+sources:
+  - "https://en.wikipedia.org/wiki/Petersham,_New_South_Wales"
+  - "https://www.innerwest.nsw.gov.au/whats-on/bairro-portugues"
+unmodelled:
+  - fact: "Portuguese food is sold in Petersham by several restaurants, bakeries and shops, none of which is the one"
+    missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+notes: |
+  Chicken grilled over flames, dishes of cod, and small tarts of custard in pastry, in the few streets called Little Portugal. The Portuguese came here from Paddington in the late twentieth century, for cheaper housing; few still live here, but the shops have stayed.
+  The street festival Bairro Português closes the road for a day; it was held in 2026 and is announced again for 2027.

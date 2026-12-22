@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kayaking-on-the-harbour
+statements:
+  name: Kayaking on Sydney Harbour
+  alias: [Kayaking on the harbour]
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/water-activities-in-sydney"}
+  held_at: {value: sydney-harbour-port-jackson, source: "https://www.sydney.com/articles/water-activities-in-sydney"}
+  access: {value: open, source: "https://www.nsw.gov.au/driving-boating-and-transport/boating-and-marine/waterways-safety-and-rules/staying-safe/paddle-safety", note: "with one's own boat, a hired one or on a guided tour; a lifejacket is worn"}
+  picture: "Kayakers on Manly Cove near Manly Wharf, Sydney.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.sydney.com/articles/water-activities-in-sydney"
+  - "https://www.nsw.gov.au/driving-boating-and-transport/boating-and-marine/waterways-safety-and-rules/staying-safe/paddle-safety"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/sydney-harbour-kayak-adventures-to-goat-island"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/guided-kayak-tours-at-manly-beach"
+  - "https://www.sydneyharbourkayaks.com.au/"
+  - "https://sydneybykayak.com.au/"
+unmodelled:
+  - fact: "Kayaks are hired and tours begin at many places of the harbour, among them the Spit Bridge, Manly, Kirribilli and Lavender Bay"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The harbour from just above the water: past the Opera House and under the bridge, at sunrise for choice, or up
+  Middle Harbour between bush and cliffs. Boats are hired beside the Spit Bridge, where the house is closed on Mondays
+  and Tuesdays outside the holidays, and at Manly; tours for the sunrise leave from Lavender Bay beside the bridge,
+  and one goes to Goat Island, Me-mel. Keep near the shore, and pass behind large vessels, never before them.

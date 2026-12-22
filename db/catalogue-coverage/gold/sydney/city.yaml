@@ -1,4 +1,4 @@
-complete: false
+complete: true
 # The fields Sydney's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.
@@ -51,4 +51,10 @@ fields:
   ruined: 1
   not_in_worship: 1
 notes: |
-  Being written.
+  Every line of the survey has a file; none is skipped. Two files have no line: the Sea Cliff Bridge, which the survey
+  joins to the Grand Pacific Drive under one name, and Powerhouse Parramatta, the new house of the museum the survey
+  names at Ultimo. The outlines and lines are read from OpenStreetMap's planet data of
+  December 2026. A place with neither is one it draws only as a point, or draws otherwise than the place its pages
+  describe: most headlands and small bays, the markets in a square or a schoolyard, the quarters known by their use, as
+  Koreatown and Kings Cross, the walks it holds in dozens of pieces or as another route, and the day trips. The dishes,
+  events, activities and tours are at no point.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aboriginal-bush-tucker-tour-of-the-royal-botanic-garden
+statements:
+  name: Aboriginal Bush Tucker Tour of the Royal Botanic Garden
+  alias: [Aboriginal Bush Tucker Tour]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: judgement, note: "the garden's"}
+  held_at: {value: royal-botanic-garden-sydney, source: "https://www.botanicgardens.org.au/whats-on/aboriginal-bush-tucker-tour"}
+  access: {value: open, source: "https://www.botanicgardens.org.au/whats-on/aboriginal-bush-tucker-tour", note: "by booking, from Thursday to Saturday from 11 am to noon, except on public holidays; an adult pays 36 dollars"}
+  picture: {rule: "A guide showing food plants in the Cadi Jam Ora garden of the Royal Botanic Garden", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.botanicgardens.org.au/whats-on/aboriginal-bush-tucker-tour"
+  - "https://www.sydney.com/things-to-do/tours/aboriginal-bush-tucker-tour"
+  - "https://www.botanicgardens.org.au/whats-on/aboriginal-experiences"
+notes: |
+  An hour with a First Nations guide among the plants the people of this shore ate, and still eat: what each was used
+  for, and what cooks do with it today, with some to taste. It goes through Cadi Jam Ora, a garden on the land of the
+  Gadigal. The meeting place is the Garden Shop.

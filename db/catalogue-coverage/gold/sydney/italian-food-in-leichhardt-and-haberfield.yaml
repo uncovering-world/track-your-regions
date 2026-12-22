@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: italian-food-in-leichhardt-and-haberfield
+statements:
+  name: Italian food in Leichhardt and Haberfield
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/destinations/sydney/inner-sydney/leichhardt"}
+  held_at:
+    - {value: leichhardt, source: "https://www.sydney.com/destinations/sydney/inner-sydney/leichhardt", note: "on Norton Street"}
+    - {value: haberfield, source: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales"}
+  picture: "Bar Italia.jpg"
+kinds:
+  food-experiences: {}
+
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/leichhardt"
+  - "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Leichhardt,_New_South_Wales"
+unmodelled:
+  - fact: "Italian food is sold in Leichhardt and Haberfield by many cafés, pastry shops and restaurants, none of which is the one"
+    missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+notes: |
+  Leichhardt was Sydney's Little Italy: two houses of 1952, a cake shop and a café, are still there among the
+  restaurants of Norton Street. The name is less deserved than it was. Haberfield, next door, is Italian too: three in
+  ten of its people have Italian forebears.

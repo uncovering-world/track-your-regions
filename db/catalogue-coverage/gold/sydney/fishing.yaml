@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fishing
+statements:
+  name: Fishing
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikivoyage.org/wiki/Sydney"}
+  access: {value: open, source: "https://www.nsw.gov.au/regional-and-primary-industries/fishing/recreational-fishing-fee", note: "once the state's licence fee is paid, 7 dollars for three days and 14 for a month, for fresh and salt water alike"}
+  picture: "Rock fishermen at Dover Heights SLNSW FL9331229.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.nsw.gov.au/regional-and-primary-industries/fishing/recreational-fishing-fee"
+  - "https://en.wikivoyage.org/wiki/Sydney"
+  - "https://www.nsw.gov.au/sport-and-recreation/recreational-fishing/rock-fishing-safety-tips"
+unmodelled:
+  - fact: "Sydney is fished from wharves, rocks and boats all over the harbour, Pittwater, Botany Bay and the coast"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  From the shore, or on a chartered boat outside the Heads. Fish from the harbour west of the bridge are not to be
+  eaten: they hold dioxin. Carry the proof that the licence fee is paid. Some waters are closed to fishing, Cabbage
+  Tree Bay at Manly among them. Fishing from the ocean rocks is one of the most dangerous sports in Australia; about
+  eight people a year die of it in the state. A lifejacket is worn, by law in the places declared as of high risk.

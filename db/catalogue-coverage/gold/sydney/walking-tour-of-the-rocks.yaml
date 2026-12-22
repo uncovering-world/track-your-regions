@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: walking-tour-of-the-rocks
+statements:
+  name: Walking tour of The Rocks
+  
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.rockswalkingtours.com.au/walking-tour/daily-tour/"}
+  held_at: {value: the-rocks, source: "https://www.rockswalkingtours.com.au/walking-tour/daily-tour/"}
+  access: {value: open, source: "https://www.rockswalkingtours.com.au/walking-tour/daily-tour/", note: "by booking: The Rocks Walking Tours at 10:30 am and 1:30 pm daily, 50 dollars for an adult; I'm Free Tours at 6 pm daily, free of charge"}
+  picture: {rule: "A guide with a group in a lane or court of The Rocks", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.rockswalkingtours.com.au/walking-tour/daily-tour/"
+  - "https://www.rockswalkingtours.com.au/about-us/"
+  - "https://imfree.tours/sydney/"
+  - "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales"
+unmodelled:
+  - fact: "Guided walks through The Rocks have been led since 1978"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  An hour and a half through the lanes, courtyards and stairs of the oldest quarter, where the colony of 1788 began
+  and where a guide makes the difference: convicts, sailors, the plague of 1900 and the fight that saved the houses in
+  the 1970s. Two firms are the usual choice. The Rocks Walking Tours, from Reynolds Cottage at 28 Harrington Street,
+  calls itself the oldest of its sort in Australia; I'm Free Tours asks for no price. For the Aboriginal view of the
+  same ground see aboriginal-cultural-tours.

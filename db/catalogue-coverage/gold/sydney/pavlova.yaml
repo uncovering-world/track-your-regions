@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pavlova
+ids: {wikidata: Q1419824}
+statements:
+  name: Pavlova
+  
+  shape: none
+  placed_in:
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Pavlova"}
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Pavlova"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pavlova"
+  picture: "Australian pavlova.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pavlova"
+unmodelled:
+  - fact: "Australia and New Zealand both claim the pavlova: a New Zealand recipe of 1929 is set against the cake of Bert Sachse at a hotel in Perth in 1935, and two writers trace it to a German and Austrian meringue cake"
+    missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+  - fact: "A recipe by the name of pavlova was printed in New Zealand in 1911 for a frozen sweet and in Sydney in 1926 for a jelly; the first for a cake is New Zealand's, of 1929"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A cake of meringue, crisp outside and soft within, under whipped cream and fresh fruit: passionfruit in Australia,
+  kiwifruit in New Zealand. It is the pudding of Christmas in the summer. It is named after the dancer Anna Pavlova,
+  who toured both countries in the 1920s. The food writer Michael Symons holds that it was born in no single place.

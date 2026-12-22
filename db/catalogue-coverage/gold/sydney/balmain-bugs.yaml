@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balmain-bugs
+ids: {wikidata: Q2215329}
+statements:
+  name: Balmain bugs
+  alias: [Balmain bug, Butterfly fan lobster, Flapjack]
+  shape: none
+  placed_in: {value: Australia > New South Wales, source: "https://en.wikipedia.org/wiki/Ibacus_peronii", note: "where most are landed; it lives in the sea from southern Queensland around the south to Western Australia"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ibacus_peronii"
+  picture: "Balmain Bug (841993847).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ibacus_peronii"
+  - "https://australian.museum/learn/animals/crustaceans/balmain-bug/"
+notes: |
+  A slipper lobster: flat, reddish brown, without claws, and up to 23 cm long. Only the tail is eaten, and some find
+  that it tastes of garlic by itself. Supply is best in January and February. It is named after the harbour suburb.
+  The Moreton Bay bug of the menus is another animal, and three near relatives are sold as Balmain bugs too.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hunter-valley-wine
+
+statements:
+  name: Hunter Valley wine
+  alias: [Hunter wine]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Hunter Valley, source: "https://en.wikipedia.org/wiki/Hunter_Valley_wine_region"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hunter_Valley_wine_region"
+  picture: "Grape vines in the Hunter Valley.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hunter_Valley_wine_region"
+  - "https://www.sydney.com/articles/top-wine-tours-from-sydney"
+unmodelled:
+  - fact: "Vines were first planted in the Hunter Valley in the 1820s; James Busby made the first large planting in 1825"
+    missing: "a dish's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Hunter Valley has been a protected geographical indication for wine since 1 May 1996, and Hunter, the region within it, since 18 March 1997"
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  One of Australia's first wine countries, north of Sydney, with more than 150 wineries, though the Riverina makes
+  more wine. The wine it is known for is Semillon, a white that keeps for very many years. Shiraz and Chardonnay are
+  grown beside it. Pokolbin and the districts about Cessnock are where much of its history was made. Day tours leave
+  from Sydney in the morning and bring one back at night, which spares the driving. The item and the article are of
+  the wine region; the subject is the wine and the tasting of it.

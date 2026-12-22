@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bridgeclimb
+ids: {wikidata: Q4966184}
+statements:
+  name: BridgeClimb
+  alias: [Bridge Climb, BridgeClimb Sydney]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: judgement, note: "the bridge's"}
+  held_at: {value: sydney-harbour-bridge, source: "https://en.wikipedia.org/wiki/BridgeClimb_Sydney"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/BridgeClimb_Sydney", note: "by booking, with a guide; from eight years of age and in good health, from 198 Australian dollars"}
+  website: https://www.bridgeclimb.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/BridgeClimb_Sydney"
+  picture: "BridgeClimb Sydney. (21273323798).jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/BridgeClimb_Sydney"
+  - "https://www.sydney.com/things-to-do/tours/bridgeclimb-sydney/bridgeclimb-summit"
+  - "https://www.sydney.com/things-to-do/tours/bridgeclimb-sydney/bridgeclimb-summit-insider"
+  - "https://www.sydney.com/things-to-do/tours/bridgeclimb-sydney/bridgeclimb-ultimate"
+  - "https://www.sydney.com/articles/aboriginal-cultural-tours-and-experiences"
+unmodelled:
+  - fact: "BridgeClimb was launched on 1 October 1998"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  With a guide one climbs over the arch of the harbour bridge to its top, 134 metres above the water, in about three
+  hours. The Summit goes along the upper arch; the Insider, along the lower arch and through the steel, is half an
+  hour shorter; the Ultimate crosses from the south to the north and back. On the Burrawa climb, in a small group, a
+  First Nations guide tells of the harbour as the Gadigal people know it; the word is Aboriginal, for above or
+  upwards. The bridge's south-east pylon with its lookout and museum, and the footpath, which is free, are the cheaper
+  views. Paul Cave, who began the climb, needed nearly ten years to have it allowed.

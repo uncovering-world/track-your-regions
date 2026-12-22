@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-rock-oysters
+ids: {wikidata: Q61681722}
+statements:
+  name: Sydney rock oysters
+  alias: [Sydney rock oyster]
+  shape: none
+  placed_in:
+    - {value: Australia > New South Wales, source: "https://en.wikipedia.org/wiki/Saccostrea_glomerata"}
+    - {value: Australia > Queensland, source: "https://en.wikipedia.org/wiki/Saccostrea_glomerata", note: "farmed in the south of it"}
+    - {value: Australia > Western Australia, source: "https://en.wikipedia.org/wiki/Saccostrea_glomerata", note: "farmed at Albany"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saccostrea_glomerata"
+  picture: "Oysters at Sydney Fish Market.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Saccostrea_glomerata"
+  - "https://www.sydney.com/articles/native-ingredients-in-sydney-restaurants-and-cafes"
+notes: |
+  An oyster of the bays and sheltered estuaries, slower to grow than the Pacific oyster. It is best eaten as soon as
+  it is opened. Sydney's restaurants dress it too: with desert lime at one, a guava vinaigrette at another. The
+  Georges River in Sydney's south was once one of the great places for it, and has not been farmed since 2023, so
+  those on a Sydney plate come from farther along the coast.

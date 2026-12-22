@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: harbour-cruise-or-sailing-on-sydney-harbour
+statements:
+  name: Harbour cruise or sailing on Sydney Harbour
+  alias: [Sydney Harbour cruise]
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/sailing-and-cruising-on-sydney-harbour"}
+  held_at:
+    - {value: sydney-harbour-port-jackson, source: "https://www.sydney.com/articles/sailing-and-cruising-on-sydney-harbour"}
+    - {value: circular-quay, source: "https://www.sydney.com/things-to-do/tours/captain-cook-cruises-sydney-harbour", note: "Captain Cook Cruises leaves from Wharf 6"}
+    - {value: darling-harbour, source: "https://www.captaincook.com.au/dining-experiences/", note: "where the dinner cruises call too"}
+    - {value: manly, source: "https://www.sydney.com/articles/sailing-and-cruising-on-sydney-harbour", note: "sailing lessons and yachts"}
+  access: {value: open, source: "https://www.sydney.com/things-to-do/tours/captain-cook-cruises-sydney-harbour", note: "by ticket, daily"}
+  picture: "Sydney Harbour Bridge and MV Elizabeth Cook from Sydney Ferry Supply Sydney Harbour P1350156.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.sydney.com/articles/sailing-and-cruising-on-sydney-harbour"
+  - "https://www.sydney.com/things-to-do/tours/captain-cook-cruises-sydney-harbour"
+  - "https://www.captaincook.com.au/"
+  - "https://www.captaincook.com.au/dining-experiences/"
+unmodelled:
+  - fact: "Many firms take people out on the harbour, from Circular Quay, Darling Harbour, Manly Cove and other wharves"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The harbour is what Sydney is built around, and it is best seen from the water. Boats go out for an hour of
+  sightseeing, for lunch, for dinner under the lit bridge, or from wharf to wharf all day on one ticket. Captain Cook
+  Cruises has sailed for more than 55 years; it is one firm of many. Those who want to hold the wheel take a yacht
+  with a skipper, at Manly Cove or from the city, for some three hours. The public ferry to Manly, much cheaper, has a
+  file of its own.

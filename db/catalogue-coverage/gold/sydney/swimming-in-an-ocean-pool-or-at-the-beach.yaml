@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: swimming-in-an-ocean-pool-or-at-the-beach
+statements:
+  name: Swimming in an ocean pool or at the beach
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/best-ocean-pools-in-sydney"}
+  season_rule: {value: "All year; the beaches are generally patrolled from the end of October", source: "https://en.wikivoyage.org/wiki/Sydney"}
+  access: {value: open, source: "https://www.sydney.com/articles/best-ocean-pools-in-sydney", note: "the beaches are free; the Bondi Icebergs charges for entry"}
+  picture: "BronteBaths27073504317 1d6ae52c05 o.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bondi_Beach"
+  - "https://www.sydney.com/articles/best-ocean-pools-in-sydney"
+  - "https://en.wikivoyage.org/wiki/Sydney"
+unmodelled:
+  - fact: "Sydney swims at dozens of beaches and ocean pools, the Bondi Icebergs, Bronte Baths, Wylie's Baths, McIver's Ladies Baths and Mahon Pool among them"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The ocean pools, filled by the sea, are where to swim when the surf is too much.
+  On an open beach swim only between the red and yellow flags, which mark the part the lifeguards watch, for the
+  currents are dangerous. Keep out of the water at dusk and dawn and after storms, when sharks come nearer; attacks
+  are rare. Bluebottles, jellyfish that sting, are blown in on a few days of the summer. The pools and beaches named
+  have files of their own. McIver's is for women and children only.

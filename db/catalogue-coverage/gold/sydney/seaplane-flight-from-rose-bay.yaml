@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seaplane-flight-from-rose-bay
+statements:
+  name: Seaplane flight from Rose Bay
+  
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/things-to-do/tours/sydney-seaplanes"}
+  held_at: {value: rose-bay, source: "https://www.sydney.com/things-to-do/tours/sydney-seaplanes", note: "from Lyne Park"}
+  access: {value: open, source: "https://www.seaplanes.com.au/", note: "by booking; Sydney Seaplanes flies from Wednesday to Sunday, when the weather lets it"}
+  website: https://www.seaplanes.com.au/
+  picture: "Sydney (AU), Sydney Seaplanes -- 2019 -- 2291.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.sydney.com/things-to-do/tours/sydney-seaplanes"
+  - "https://www.seaplanes.com.au/faq"
+  - "https://www.seaplanes.com.au/history"
+  - "https://www.seaplanes.com.au/"
+  - "https://www.sydney.com/things-to-do/tours/sydney-seaplane"
+unmodelled:
+  - fact: "The first flying boat left Rose Bay on 5 July 1938, for London, a journey of ten days"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A small floatplane runs along the harbour, lifts off, and for a quarter of an hour or longer shows the bridge, the Opera House and the ocean beaches from above. Others fly out to lunch at a restaurant on the Hawkesbury or at Palm Beach and home again.
+  Two firms fly from here, Sydney Seaplanes and Sydney by Seaplane. The aircraft carry six to ten.

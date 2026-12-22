@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jet-boat-ride-on-the-harbour
+statements:
+  name: Jet boat ride on Sydney Harbour
+  alias: [Jet boat ride on the harbour]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://thunderjetboat.com.au/rides/"}
+  held_at:
+    - {value: sydney-harbour-port-jackson, source: "https://thunderjetboat.com.au/rides/"}
+    - {value: circular-quay, source: "https://www.sydney.com/things-to-do/tours/thunder-jet-boat", note: "where the boats leave"}
+  access: {value: open, source: "https://thunderjetboat.com.au/rides/", note: "by ticket, 85 dollars with Thunder Jet, booking advised; from 120 cm of height, and not for the pregnant or those who lately hurt their neck or back"}
+  picture: "Jet Boat Sydney Harbour (15967179529).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://thunderjetboat.com.au/rides/"
+  - "https://www.sydney.com/things-to-do/tours/thunder-jet-boat"
+  - "https://thunderjetboat.com.au/booking-tour/thunder-thrill-ride/"
+  - "https://www.sydney.com/things-to-do/tours/oz-jet-boating"
+  - "https://thunderjetboat.com.au/about-us/"
+  - "https://www.sydney.com/articles/sailing-and-cruising-on-sydney-harbour"
+notes: |
+  Half an hour of speed, spins and sudden stops in an open boat, past the Opera House and the bridge; everyone gets
+  wet. A longer ride goes out to the Heads. Two firms run them from Circular Quay, Thunder Jet, since 2005, and Oz Jet
+  Boating; Harbour Jet is a third. It is a thrill more than a tour.

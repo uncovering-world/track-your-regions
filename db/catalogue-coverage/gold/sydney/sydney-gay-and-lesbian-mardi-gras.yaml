@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-gay-and-lesbian-mardi-gras
+ids: {wikidata: Q1809145}
+statements:
+  name: Sydney Gay and Lesbian Mardi Gras
+  alias: [Mardi Gras, Sydney Mardi Gras]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras"}
+  held_at:
+    - {value: oxford-street, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "the parade, which goes on by Flinders Street to Anzac Parade"}
+    - {value: victoria-park, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "Fair Day"}
+    - {value: carriageworks, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "two evenings of 2027"}
+    - {value: enmore-theatre, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "the comedy gala of 2027"}
+    - {value: sydney-cricket-ground, from: "2021", until: "2021", source: "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras", note: "the parade of 2021, in the pandemic"}
+    - {value: art-gallery-of-new-south-wales, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "a late opening on 3 March 2027"}
+    - {value: vaucluse-house, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "the Rainbow Picnic, on 7 March 2027"}
+    - {value: the-beresford, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "the Laneway party, on 7 and 8 March 2027"}
+  season: {value: "held:02/03", source: "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras"}
+  season_rule: {value: "Some three weeks in February and March; the parade is on the first Saturday of March, after dark", source: "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras"}
+  occurrence: {from: "2027-02-12", until: "2027-03-07", source: "https://www.mardigras.org.au/2027-festival/", note: "the 49th; Fair Day on 14 February and the parade on 6 March"}
+  access: {value: open, source: "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras", note: "the parade and Fair Day are free to watch; the parties and shows are ticketed"}
+  website: https://www.mardigras.org.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras"
+  picture: "Sydney Mardi Gras 2013 - 8524122410.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Gay_and_Lesbian_Mardi_Gras"
+  - "https://www.sydney.com/events/sydney-gay-and-lesbian-mardi-gras"
+  - "https://www.mardigras.org.au/2027-festival/"
+unmodelled:
+  - fact: "The first Mardi Gras was a march on the night of 24 June 1978, which ended in 53 arrests; it moved to the summer in 1981"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The first Mardi Gras of 1978 was held in June, and the event was called the Sydney Gay Mardi Gras from 1981 and the Sydney Gay and Lesbian Mardi Gras from 1988"
+    missing: "a festival's earlier form and names; a place has no period for a name and none for what it was before"
+  - fact: "The Sydney Gay and Lesbian Mardi Gras has more than a hundred events, in theatres, clubs and cinemas all over the city"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  Sydney's festival of LGBTQIA+ life, and the great night of it is the parade: more than twelve thousand people march or ride on some two hundred floats, before the crowds in Oxford Street.
+  It began as a protest, on the anniversary of the Stonewall riots, and those who marched in 1978, the 78ers, have led the parade since 1998.
+  The organisation went bankrupt in 2002 and was founded again. In 2026 the party after the parade was called off; the programme of 2027 has it back.

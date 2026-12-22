@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golf
+statements:
+  name: Golf
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/golf-courses-and-driving-ranges"}
+  access: {value: open, source: "https://www.sydney.com/articles/golf-courses-and-driving-ranges", note: "public courses by booking; the private clubs let visitors in on some days, or as a member's guest"}
+  picture: "New South Wales Golf Club - Fifth Hole.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.sydney.com/articles/golf-courses-and-driving-ranges"
+  - "https://mooreparkgolf.com.au/"
+unmodelled:
+  - fact: "Golf is played on many courses, public Moore Park and the private New South Wales Golf Club at La Perouse among them"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Moore Park, a public course of 18 holes fifteen minutes from the centre, is the easiest to reach. The New South Wales Golf Club, on the cliffs of La Perouse at the mouth of Botany Bay, was laid out by Alister MacKenzie and is the famous one; it takes visitors during the week. Bondi has nine holes above the sea.

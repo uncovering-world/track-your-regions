@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: snorkelling-cabbage-tree-bay-gordons-bay
+statements:
+  name: Snorkelling in Cabbage Tree Bay and Gordons Bay
+  
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/best-snorkelling-in-sydney"}
+  held_at:
+    - {value: cabbage-tree-bay, source: "https://www.sydney.com/articles/best-snorkelling-in-sydney", note: "from Shelly Beach"}
+    - {value: gordons-bay, source: "https://www.sydney.com/articles/best-snorkelling-in-sydney", note: "over the underwater nature trail"}
+  access: {value: open, source: "https://www.sydney.com/articles/best-snorkelling-in-sydney", note: "free, from the shore"}
+  picture: "Cuttlefish (Cabbage Tree Bay).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cabbage_Tree_Bay_Aquatic_Reserve"
+  - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
+notes: |
+  No boat is needed for it. At Shelly Beach, in the no-take reserve of Cabbage Tree Bay beside Manly, giant cuttlefish, wobbegongs and Port Jackson sharks live a few strokes from the sand, and young dusky whaler sharks come in the warm months. In Gordons Bay a chain links sunken drums into a trail on the sea floor; blue gropers are the ones that swim up.
+  Nothing may be fished or taken in Cabbage Tree Bay.
