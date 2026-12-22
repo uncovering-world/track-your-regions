@@ -16,6 +16,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Gezira_Sporting_Club"
   stood: {from: "1882", source: "https://en.wikipedia.org/wiki/Gezira_Sporting_Club"}
   picture: "Gezira Sporting Club on Zamalek island (14792851861).jpg"
+  outline: {osm: way/24763945}
 kinds:
   sports-venues: {}
 sources:

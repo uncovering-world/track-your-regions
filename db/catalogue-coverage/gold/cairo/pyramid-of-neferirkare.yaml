@@ -16,6 +16,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Neferirkare"
   picture: "Abousir Neferirkare 04.jpg"
+  outline: {osm: way/48808492}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Modern_Egyptian_Art"
   stood: {from: "1936", source: "https://www.elwatannews.com/news/details/8188692"}
   picture: "Cairo ModernArts byDanielCsorfoly.JPG"
+  outline: {osm: way/97229402}
 kinds:
   art-museums: {}
 sources:

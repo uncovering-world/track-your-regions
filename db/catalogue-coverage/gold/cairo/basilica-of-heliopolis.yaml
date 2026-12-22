@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral"
   stood: {from: "1913", source: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral"}
   picture: "Baselik church.jpg"
+  outline: {osm: way/24783991}
 kinds:
   places-of-worship: {type: cathedral}
 sources:

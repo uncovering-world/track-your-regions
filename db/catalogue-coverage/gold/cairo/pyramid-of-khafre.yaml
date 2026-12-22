@@ -16,6 +16,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-khafre-khefren/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
   picture: "Khafre Pyramid Giza.JPG"
+  outline: {osm: way/4420396}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

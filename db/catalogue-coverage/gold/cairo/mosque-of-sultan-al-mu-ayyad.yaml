@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad"
   stood: {from: "1419-11", source: "https://en.wikipedia.org/wiki/Mosque_of_Sultan_al-Muayyad", note: "opened then; the works ended in 1422"}
   picture: "مسجد المؤيد شيخ.jpg"
+  outline: {osm: way/29973662}
 kinds:
   places-of-worship: {type: mosque}
   historic-colleges: {}

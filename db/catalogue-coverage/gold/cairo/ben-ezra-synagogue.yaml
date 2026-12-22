@@ -23,6 +23,7 @@ statements:
     - {until: "1012~", reason: destroyed, source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", note: "torn down at the order of the caliph al-Hakim; it stood by 882"}
     - {from: "1040", source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"}
   picture: "Ben Ezra Synagogue-1.jpg"
+  outline: {osm: way/1240459640}
 kinds:
   places-of-worship: {type: synagogue}
 sources:

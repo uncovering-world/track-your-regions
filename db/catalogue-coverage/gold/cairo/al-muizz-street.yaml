@@ -17,6 +17,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Al-Mu'izz_Street"
   stood: {from: "0970", source: "https://en.wikipedia.org/wiki/Al-Mu'izz_Street"}
   picture: "Al-Moez interface.jpg"
+  line: [{osm: way/770724529}, {osm: way/770724528}, {osm: way/1228409817}, {osm: way/28831547}, {osm: way/1472244042}, {osm: way/1472244043}, {osm: way/1472381279}, {osm: way/1296528790}, {osm: way/1296528789}, {osm: way/28831600}]
 kinds:
   squares-and-streets: {type: street}
 sources:

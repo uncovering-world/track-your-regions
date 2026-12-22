@@ -17,6 +17,7 @@ statements:
   dedicated_to: [Q1252904]
   wikipedia_url: "https://en.wikipedia.org/wiki/Sun_Temple_of_Userkaf"
   picture: {rule: "The low rubble mound of the temple in the desert north of the Abusir pyramids", note: "no photograph of it was found on Commons in December 2026; its category holds a reconstruction, plans and finds"}
+  outline: {osm: way/102555362}
 kinds:
   archaeology: {type: site}
 sources:

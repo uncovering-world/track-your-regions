@@ -5,6 +5,7 @@ statements:
   name: Panorama Point (Giza plateau)
   alias: ["Panorama Station"]
   shape: point
+  location: {value: {lat: 29.973, lon: 31.11963}, source: "https://www.openstreetmap.org/node/5216248042", note: "OpenStreetMap's node of the site bus's stop Panorama, west of the pyramids; no page read gives coordinates"}
   placed_in: Egypt > Giza Governorate
   part_of: {value: giza-pyramid-complex, role: feature, source: "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/", note: "a stop of the buses that run inside the ticketed area: Panorama 1, between the visitor centre and Menkaure's pyramid"}
   access: {value: open, source: "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/", note: "with the plateau's ticket, on foot or by the site's bus; the page is of September 2022"}
@@ -16,10 +17,10 @@ sources:
   - "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/"
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
   - "https://www.egypttoday.com/Article/4/93397/2-days-after-opening-Tourists-enjoy-dining-in-the-9"
+  - "https://www.openstreetmap.org/node/5216248042"
 notes: |
   The spot in the desert west of the pyramids from which they are seen and photographed together; Wikivoyage sends
   walkers there for the panorama. The 9 Pyramids Lounge, a restaurant opened on 20 October 2020, stands in the
   panorama area, and from it nine pyramids are seen at once. The site's buses also stop at a second one, Panorama 4,
   on the way back from the Sphinx.
-  A natural lookout, so it states no construction and no time of standing. No Wikidata item was found and no page
-  read gives its coordinates, so no location is written.
+  A natural lookout, so it states no construction and no time of standing. No Wikidata item was found and no page read gives its coordinates: the point is OpenStreetMap's, of the bus stop.

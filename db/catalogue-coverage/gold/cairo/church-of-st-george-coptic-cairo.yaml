@@ -21,6 +21,7 @@ statements:
     - {from: "09XX", until: "1904", reason: destroyed, source: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)", note: "by fire"}
     - {from: "1909", source: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)"}
   picture: "Cairo, rotonda di san giorgio, 01.JPG"
+  outline: {osm: way/1244575533}
 kinds:
   places-of-worship: {type: church}
 sources:

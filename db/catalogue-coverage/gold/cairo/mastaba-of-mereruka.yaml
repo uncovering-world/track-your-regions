@@ -16,6 +16,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/tomb-of-mereruka/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Mereruka"
   picture: "Mereruka False Door.jpg"
+  outline: {osm: way/1247572460}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

@@ -16,6 +16,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Menkaure"
   picture: "Cairo, Gizeh, Pyramid of Menkaure, Egypt, Oct 2005.jpg"
+  outline: {osm: way/4420398}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

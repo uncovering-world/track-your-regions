@@ -18,6 +18,7 @@ statements:
   stood: true
   wikipedia_url: "https://en.wikipedia.org/wiki/Memphis,_Egypt"
   picture: "Memphis, Ramses II, Ancient Egypt.jpg"
+  outline: {osm: way/653703867}
 kinds:
   archaeology: {type: site}
 sources:

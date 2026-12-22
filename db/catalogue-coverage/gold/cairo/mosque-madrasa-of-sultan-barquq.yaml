@@ -19,6 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq"
   stood: {from: "1386-04", source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Barquq"}
   picture: "Barqouqy mosque - Moez street.jpg"
+  outline: {osm: relation/16821945}
 kinds:
   places-of-worship: {type: mosque}
   historic-colleges: {}

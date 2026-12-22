@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Aqsunqur_Mosque"
   stood: {from: "1347", source: "https://en.wikipedia.org/wiki/Aqsunqur_Mosque"}
   picture: "Aqsunqur DSCF8246.jpg"
+  outline: {osm: way/29973707}
 kinds:
   places-of-worship: {type: mosque}
   tombs-and-mausoleums: {}

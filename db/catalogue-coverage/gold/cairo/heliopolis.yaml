@@ -17,6 +17,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo"
   picture: "Eliopoli, edifici esotici in sharia ibrahim laqqany, 05.JPG"
+  outline: {osm: way/1248798299}
 kinds:
   neighbourhoods: {}
 sources:

@@ -16,6 +16,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Bab_al-Futuh"
   stood: {from: "1087", source: "https://en.wikipedia.org/wiki/Bab_al-Futuh"}
   picture: "Cairo, porte settentrionali, 01.JPG"
+  outline: {osm: way/34204554}
 kinds:
   city-gates-and-walls: {}
 sources:

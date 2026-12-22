@@ -13,6 +13,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Garden_City,_Cairo"
   picture: "Garden City, Cairo 2022 01.jpg"
+  outline: {osm: way/707036948}
 kinds:
   neighbourhoods: {}
 sources:

@@ -16,6 +16,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
   picture: "Great Pyramid of Giza - Pyramid of Khufu.jpg"
+  outline: {osm: way/4420397}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

@@ -16,6 +16,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
   picture: "Great Sphinx of Giza May 2015.JPG"
+  outline: {osm: way/540058405}
 kinds:
   archaeology: {type: site}
 sources:

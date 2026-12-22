@@ -17,6 +17,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/tomb-of-horemheb/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Horemheb_in_Saqqara"
   picture: "Saqq Horemheb 06.jpg"
+  outline: {osm: way/1246333012}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

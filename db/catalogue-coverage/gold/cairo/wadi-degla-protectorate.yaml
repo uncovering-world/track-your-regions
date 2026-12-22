@@ -12,6 +12,7 @@ statements:
   visible: something
   wikipedia_url: "https://ar.wikipedia.org/wiki/محمية_وادي_دجلة"
   picture: "Degla Valley Protectorate 1.jpg"
+  outline: {osm: way/773773382}
 kinds:
   national-parks-and-reserves: {}
 sources:

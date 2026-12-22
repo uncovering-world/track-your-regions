@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Ptahshepses"
   picture: "AbuSirPtahshepsesEntrance.jpg"
+  outline: {osm: way/458613695}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

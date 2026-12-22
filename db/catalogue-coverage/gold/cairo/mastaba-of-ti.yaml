@@ -6,7 +6,7 @@ statements:
   name: Mastaba of Ti
   alias: ["Tomb of Ti", "مصطبة تي"]
   shape: point
-  location: {lat: 29.87725, lon: 31.21175}
+  location: {value: {lat: 29.87759, lon: 31.21192}, source: "https://www.openstreetmap.org/way/1014557172", note: "inside OpenStreetMap's outline of the mastaba; the encyclopedias' point lies 35 m outside it"}
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "listed among the sights of the site"}
   construction: {from: "-2400~", until: "-2400~", source: "https://en.wikipedia.org/wiki/Mastaba_of_Ti", note: "the infobox; by the text the building went on from at least Neferirkare's reign to Nyuserre's"}
@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Mastaba_of_Ti"
   picture: "Mastaba of Ti 10.JPG"
+  outline: {osm: way/1014557172}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}
@@ -23,6 +24,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Saqqara"
   - "https://ar.wikipedia.org/wiki/مصطبة_تي"
   - "https://fr.wikipedia.org/wiki/Mastaba_de_Ti"
+  - "https://www.openstreetmap.org/way/1014557172"
 notes: |
   The tomb of Ti, an official of the Fifth Dynasty who oversaw pyramids and sun temples at Abusir. It is one of the
   richest of Saqqara, with reliefs of farming, fishing, boat building and a hunt in the marshes. A slit in the wall

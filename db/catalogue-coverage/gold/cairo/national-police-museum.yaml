@@ -17,6 +17,7 @@ statements:
   visible: something
   stood: true
   picture: "متحف الشرطة القومي 9.jpg"
+  outline: [{osm: relation/16842115}, {osm: way/1232407709}, {osm: way/1232407711}]
 kinds:
   history-museums: {}
   viewpoints: {}

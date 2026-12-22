@@ -1,6 +1,7 @@
-complete: false
-# The fields Cairo's gold is planned in, each at the field table's version (ADR-0270 decision 3), from Rome's
-# declaration; the declaration is settled when the city closes (/gold-annotate step 5).
+complete: true
+# The fields Cairo's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
 fields:
   name: 1
   stood: 1
@@ -49,3 +50,9 @@ fields:
   found_at_item: 1
   ruined: 1
   not_in_worship: 1
+notes: |
+  Every line of the survey has a file; none is skipped. The outlines and lines are read from OpenStreetMap's planet
+  data of December 2026. A place with neither is one OpenStreetMap draws only as a point, or does not draw, as most
+  restaurants, the pyramid fields of Abusir and Dahshur and the day trips are, or draws otherwise than the place its
+  pages describe: its Abu Sir is a ground west of the pyramids, its Serapeum a fenced ground south of the vaults, its
+  Azbakeya the garden alone, and its Mokattam a district of the city and not the plateau.

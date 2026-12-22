@@ -18,6 +18,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Egyptian_Civilization"
   stood: {from: "2017-02", source: "https://ar.wikipedia.org/wiki/المتحف_القومي_للحضارة_المصرية", note: "opened in part"}
   picture: "NMEC-MainEntrance.jpg"
+  outline: {osm: way/400424568}
 kinds:
   history-museums: {}
   archaeology: {type: museum}

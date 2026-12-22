@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Al-Azhar_Park"
   stood: {from: "2005-05", source: "https://en.wikipedia.org/wiki/Al-Azhar_Park"}
   picture: "Azhar_Park_Cairo_View.jpg"
+  outline: {osm: way/24745061}
 kinds:
   parks-and-gardens: {type: park}
   viewpoints: {}

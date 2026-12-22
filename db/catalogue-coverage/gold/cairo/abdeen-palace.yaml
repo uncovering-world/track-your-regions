@@ -5,7 +5,7 @@ ids: {wikidata: Q307747}
 statements:
   name: Abdeen Palace
   alias: [Abdin Palace, قصر عابدين]
-  shape: point
+  shape: area
   location: {lat: 30.04167, lon: 31.24833}
   placed_in: Egypt > Cairo Governorate
   within: {value: downtown-cairo, source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "part of the Khedival Cairo Area of Value"}
@@ -25,6 +25,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Abdeen_Palace"
   stood: {from: "1874", source: "https://en.wikipedia.org/wiki/Abdeen_Palace"}
   picture: "GD-EG-Caire-Abedin001.JPG"
+  outline: {osm: way/24942979}
 kinds:
   palaces-and-residences: {}
 sources:

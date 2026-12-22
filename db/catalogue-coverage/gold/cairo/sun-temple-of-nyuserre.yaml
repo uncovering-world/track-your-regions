@@ -17,6 +17,7 @@ statements:
   dedicated_to: [Q1252904]
   wikipedia_url: "https://en.wikipedia.org/wiki/Abu_Gorab"
   picture: "AbuGhurabSunNiuserre.jpg"
+  outline: {osm: way/58169333}
 kinds:
   archaeology: {type: site}
 sources:

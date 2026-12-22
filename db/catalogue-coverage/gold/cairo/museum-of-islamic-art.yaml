@@ -23,6 +23,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"
   stood: {from: "1902", source: "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"}
   picture: "CairoIslamicMuseum.jpg"
+  outline: {osm: way/46579853}
 kinds:
   art-museums: {}
 sources:

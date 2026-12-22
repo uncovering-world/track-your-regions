@@ -15,6 +15,7 @@ statements:
   address: {value: "Saray El Gezirah Street", source: "https://en.wikivoyage.org/wiki/Cairo/Gezira"}
   stood: true
   picture: {rule: "The moored boat from the river or the bank", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/97229401}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

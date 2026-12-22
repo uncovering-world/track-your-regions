@@ -22,6 +22,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum"
   stood: {from: "1929", source: "https://egymonuments.gov.eg/en/museums/manial-palace-museum/"}
   picture: "GD-EG-Caire-AlManyal020.JPG"
+  outline: {osm: way/25011349}
 kinds:
   palaces-and-residences: {}
 sources:

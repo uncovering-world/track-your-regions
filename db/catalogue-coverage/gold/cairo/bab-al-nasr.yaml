@@ -6,7 +6,7 @@ statements:
   name: Bab al-Nasr
   alias: [Gate of Victory, باب النصر]
   shape: point
-  location: {lat: 30.0542, lon: 31.2647}
+  location: {value: {lat: 30.05423, lon: 31.26501}, source: "https://www.openstreetmap.org/way/1253190280", note: "inside OpenStreetMap's outline of the gate; the encyclopedias' point lies just outside it"}
   placed_in: Egypt > Cairo Governorate
   within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "a northern gate of the Fatimid city"}
   construction: {from: "1087", until: "1087", source: "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)", note: "begun in Muharram 480 AH, April-May 1087; the pages give the year only, and no later end"}
@@ -16,6 +16,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)"
   stood: {from: "1087", source: "https://en.wikipedia.org/wiki/Bab_al-Nasr_(Cairo)"}
   picture: "Bab al-Nasr DSCF9983 (retouched).jpg"
+  outline: {osm: way/1253190280}
 kinds:
   city-gates-and-walls: {}
 sources:
@@ -24,6 +25,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/bab-al-nasr"
   - "https://ar.wikipedia.org/wiki/باب_النصر_(القاهرة)"
   - "https://en.wikipedia.org/wiki/Bab_Zuwayla"
+  - "https://www.openstreetmap.org/way/1253190280"
 unmodelled:
   - fact: "The first Bab al-Nasr was built by Jawhar in 969 south of today's gate"
     missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"

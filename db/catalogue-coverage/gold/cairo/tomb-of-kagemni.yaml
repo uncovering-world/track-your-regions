@@ -6,7 +6,7 @@ statements:
   name: Tomb of Kagemni
   alias: ["Mastaba of Kagemni"]
   shape: point
-  location: {lat: 29.87588, lon: 31.22113}
+  location: {value: {lat: 29.87588, lon: 31.22147}, source: "https://www.openstreetmap.org/way/1247572461", note: "inside OpenStreetMap's outline of the mastaba; the encyclopedias' point lies 25 m outside it"}
   placed_in: Egypt > Giza Governorate
   part_of: {value: saqqara, role: feature, source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "in the cemetery of officials before the pyramid of Teti"}
   construction: {from: "-2345~", until: "-2323~", source: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/", note: "bounds: the reign of Teti, c. 2345-2323 BC, whose vizier Kagemni was"}
@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Kagemni"
   picture: "Kagemni titles in the mastaba door lintel.jpg"
+  outline: {osm: way/1247572461}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}
@@ -24,6 +25,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Saqqara"
   - "https://ar.wikipedia.org/wiki/كاجمني"
   - "https://www.egypttoday.com/Article/4/143258/King-of-Belgium-Explores-Saqqara-and-Abu-Sir-Following-the"
+  - "https://www.openstreetmap.org/way/1247572461"
 unmodelled:
   - fact: "The tomb of Kagemni was built when he was vizier in Teti's reign, c. 2345-2323 BC; no page gives the years of its building"
     missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"

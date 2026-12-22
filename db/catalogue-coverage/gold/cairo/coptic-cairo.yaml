@@ -8,11 +8,12 @@ statements:
   shape: area
   location: {lat: 30.0063, lon: 31.2318}
   placed_in: Egypt > Cairo Governorate
-  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo", note: "the page counts the Hanging Church and the Ben Ezra Synagogue with al-Fustat, one of the property's grounds"}
+  part_of: {value: historic-cairo-world-heritage, role: component, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo", note: "the page counts the Hanging Church and the Ben Ezra Synagogue with al-Fustat, one of the property's grounds"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Coptic_Cairo"
   picture: "Kairo Hanging Church BW 1.jpg"
+  outline: {osm: way/28827708}
 kinds:
   neighbourhoods: {}
 sources:

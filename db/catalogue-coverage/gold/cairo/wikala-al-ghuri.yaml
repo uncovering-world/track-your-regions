@@ -20,6 +20,7 @@ statements:
   address: {value: "2 Muhammad Abduh Street, Cairo", source: "https://ar.wikipedia.org/wiki/وكالة_الغوري"}
   stood: {from: "1505", source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"}
   picture: "Cairo, wikala di al-ghouri 02.jpg"
+  outline: {osm: way/29973724}
 kinds:
   architecture: {}
   entertainment-venues: {}

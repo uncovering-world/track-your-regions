@@ -21,6 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Cairo_Opera_House"
   stood: {from: "1988", source: "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية"}
   picture: "Cairo opera house.jpg"
+  outline: {osm: relation/2844528}
 kinds:
   entertainment-venues: {}
 sources:

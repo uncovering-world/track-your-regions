@@ -16,6 +16,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Qasaba_of_Radwan_Bey"
   stood: {from: "1650~", source: "https://en.wikipedia.org/wiki/Qasaba_of_Radwan_Bey"}
   picture: "Cairo, mercato delle tende, 02.JPG"
+  line: {osm: way/691435865}
 kinds:
   markets: {}
 sources:

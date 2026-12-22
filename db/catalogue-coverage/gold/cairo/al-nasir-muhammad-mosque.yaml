@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Al-Nasir_Muhammad_Mosque"
   stood: {from: "1318", source: "https://en.wikipedia.org/wiki/Al-Nasir_Muhammad_Mosque"}
   picture: "Cairo, cittadella, moschea di an-nasr mohammed, 1318-1335, 01.JPG"
+  outline: {osm: relation/446129}
 kinds:
   places-of-worship: {type: mosque}
 sources:

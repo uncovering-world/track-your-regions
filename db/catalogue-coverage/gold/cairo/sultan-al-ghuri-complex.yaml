@@ -23,6 +23,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex"
   stood: {from: "1503", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the mosque opened then"}
   picture: "مسجد ومدرسة قنصوه الغوري.jpg"
+  outline: [{osm: way/1147716102}, {osm: way/1147717184}]
 kinds:
   places-of-worship: {type: mosque}
   tombs-and-mausoleums: {}

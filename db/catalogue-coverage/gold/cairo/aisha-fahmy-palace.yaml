@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)"
   stood: {from: "1907", source: "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)"}
   picture: "قصر عائشة فهمي (مجمع الفنون)-الخارج.jpg"
+  outline: {osm: way/1243656706}
 kinds:
   palaces-and-residences: {}
 sources:

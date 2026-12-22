@@ -6,7 +6,7 @@ statements:
   name: Mausoleum of Imam al-Shafi'i
   alias: [Dome of Imam al-Shafi'i, قبة الإمام الشافعي, ضريح الإمام الشافعي]
   shape: point
-  location: {lat: 30.0106, lon: 31.2579}
+  location: {value: {lat: 30.01173, lon: 31.25807}, source: "https://www.openstreetmap.org/way/1176141274", note: "inside OpenStreetMap's outline of the mausoleum, and by the English article's point; Wikidata's lies 120 m south of it"}
   placed_in: Egypt > Cairo Governorate
   within: {value: city-of-the-dead, source: "https://en.wikipedia.org/wiki/Mausoleum_of_Imam_al-Shafi'i", note: "on Imam al-Shafi'i Street in the Southern Cemetery"}
   construction:
@@ -22,6 +22,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mausoleum_of_Imam_al-Shafi'i"
   stood: {from: "1178", source: "https://en.wikipedia.org/wiki/Mausoleum_of_Imam_al-Shafi'i"}
   picture: "Schafi'i-Mausoleum in Kairo.jpg"
+  outline: {osm: way/1176141274}
 kinds:
   tombs-and-mausoleums: {}
   places-of-worship: {type: shrine}
@@ -31,6 +32,7 @@ sources:
   - "https://egymonuments.gov.eg/en/news/the-opening-of-the-dome-of-al-imam-al-shafei"
   - "https://ar.wikipedia.org/wiki/قبة_الإمام_الشافعي"
   - "https://www.dailynewsegypt.com/2021/04/19/egypt-reopens-countrys-largest-mausoleum-dome-of-al-imam-al-shafie-after-restoration/"
+  - "https://www.openstreetmap.org/way/1176141274"
 notes: |
   The tomb of the founder of the Shafi'i school of Sunni law, who died in Cairo in 819 or 820, under a wooden
   dome with a copper boat on top: the largest free-standing tomb in Egypt. The mother of al-Kamil lies here too.
@@ -39,5 +41,5 @@ notes: |
   The dome of today is al-Kamil's for the Arabic article, Qaytbay's for the others, who are followed. The survey
   files it with the places of worship alone. It is a mausoleum and a shrine: the mosque beside it, of 1762 and
   later, is another building, with a page of its own on the ministry's site.
-  The English article's point, 30.0117, 31.25805, is about 120 m north of Wikidata's. The Arabic article is
+  Wikidata's point, 30.0106, 31.2579, is about 120 m south of the building. The Arabic article is
   https://ar.wikipedia.org/wiki/قبة_الإمام_الشافعي.

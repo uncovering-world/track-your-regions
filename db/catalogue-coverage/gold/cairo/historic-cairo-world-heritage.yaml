@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {whc: "89"}
+statements:
+  name: Historic Cairo
+  alias: [القاهرة التاريخية]
+  shape: none
+  placed_in: Egypt > Cairo Governorate
+  website: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo"
+  picture: "Flickr - archer10 (Dennis) - Egypt-13A-061.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1979", source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "the infobox: the committee's third session"}
+    criterion: [i, v, vi]
+    area_ha: {value: 523.66, source: "https://en.wikipedia.org/wiki/Islamic_Cairo", note: "the infobox"}
+sources:
+  - "https://en.wikipedia.org/wiki/Islamic_Cairo"
+  - "https://egymonuments.gov.eg/en/world-heritage/historic-cairo"
+notes: |
+  The World Heritage property 89, five grounds by its component records: al-Fustat (89-001); the Mosque of Ahmad ibn
+  Tulun, the Citadel area, the Fatimid nucleus and its necropolis (89-002); the Imam al-Shafi'i necropolis (89-003);
+  the Sayyida Nafisa necropolis (89-004); the Qaytbay necropolis (89-005). A traveller meets it at its parts, so its
+  shape is none. The old city, historic-cairo, is the second ground, and what stands in it states `within` that file.
+  What stands in the others names the property itself: Coptic Cairo, the Mosque of Amr and the Nilometer, which the
+  ministry counts with al-Fustat, and the City of the Dead, whose cemeteries are the last three.
+  No page read gives a buffer zone. Wikidata's Q1100964, which holds the property's number, is the item of the
+  article on the old city, so it is written there.

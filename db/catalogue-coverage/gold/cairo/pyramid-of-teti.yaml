@@ -17,6 +17,7 @@ statements:
   website: "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-teti/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Pyramid_of_Teti"
   picture: "Pyramid of Teti 2010.jpg"
+  outline: {osm: way/41765792}
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

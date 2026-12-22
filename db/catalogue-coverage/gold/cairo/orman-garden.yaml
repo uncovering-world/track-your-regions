@@ -20,6 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Orman_Garden"
   stood: {from: "1875", source: "https://en.wikipedia.org/wiki/Orman_Garden"}
   picture: "Orman Garden - Lotus pond 01.jpg"
+  outline: {osm: way/24763819}
 kinds:
   parks-and-gardens: {type: botanical-garden}
 sources:

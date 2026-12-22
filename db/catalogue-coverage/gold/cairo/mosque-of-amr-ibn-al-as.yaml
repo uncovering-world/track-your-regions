@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 30.01014, lon: 31.23316}
   placed_in: Egypt > Cairo Governorate
-  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo", note: "the page counts it with al-Fustat, one of the property's grounds"}
+  part_of: {value: historic-cairo-world-heritage, role: component, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo", note: "the page counts it with al-Fustat, one of the property's grounds"}
   construction:
     - {from: "0641", until: "0642~", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "a hall of palm trunks and mud brick, 29 by 17 m; the ministry writes 21 AH"}
     - {from: "0673", until: "0673", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "wholly rebuilt and doubled by the governor Maslama, with the first four minarets"}
@@ -27,6 +27,7 @@ statements:
     - {from: "1179", until: "17XX", reason: demolished, source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque", note: "pulled down by Murad Bey, for it was falling"}
     - {from: "1796", source: "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"}
   picture: "Mosque Amr ibn Al-As Entrance.jpg"
+  outline: {osm: way/28827688}
 kinds:
   places-of-worship: {type: mosque}
 sources:
