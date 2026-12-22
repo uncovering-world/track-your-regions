@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ulugh-beg-observatory
+ids: {wikidata: Q608580, whc: "603rev-003"}
+statements:
+  name: Ulugh Beg Observatory
+  alias: [Ulugbek's Observatory, Samarkand Observatory, Ulugʻbek rasadxonasi, Обсерватория Улугбека]
+  shape: area
+  location: {lat: 39.67472, lon: 67.00556}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: samarkand-crossroad-of-cultures, role: component, source: "UNESCO's list of components, read with lookup unesco", note: "the third of the property's five parts: Ulugh Bek's Observatory"}
+  construction:
+    - {from: "142X", until: "1428~", source: "https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory", note: "founded in the earlier half of the 1420s; the year it was finished is debated. The Russian article has 1424-1428, and the building ready by 1428-29"}
+    - {from: "1915", until: "1915", source: "https://uz.wikipedia.org/wiki/Ulugʻbek_rasadxonasi", note: "the brick vault over the arc, to keep it"}
+    - {from: "2010", until: "2010", source: "https://samarkandmuseum.uz/muzei-dlya-menyu/memorialnyi-muzei-i-observatoriya-mirzo-ulugbeka", note: "the new building of the museum, on the place of the old one"}
+  use:
+    - {value: observatory, from: "1428~", until: "1469", source: "https://ru.wikipedia.org/wiki/Обсерватория_Улугбека", note: "worked on for two decades after Ulugh Beg was killed, under Ali Qushji. The English article and the Registan's directorate end it with his death in 1449, which the Russian calls a mistake of Soviet writers"}
+    - {value: museum, from: "1964", source: "https://samarkandmuseum.uz/muzei-dlya-menyu/memorialnyi-muzei-i-observatoriya-mirzo-ulugbeka", note: "opened beside the ruins; the English article has 1970"}
+  ruined: {from: "15XX~", source: "https://ru.wikipedia.org/wiki/Обсерватория_Улугбека", note: "taken apart for its bricks at the end of the 16th century; the foundations and the underground part of the arc are what is left"}
+  access: {value: open, source: "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna", note: "until 23:00 since September 2026. Wikivoyage has 08:00-19:00 and 75,000 som in February 2026; the museum's own page has 09:00-17:00 without a day off"}
+  visible: something
+  website: "https://samarkandmuseum.uz/muzei-dlya-menyu/memorialnyi-muzei-i-observatoriya-mirzo-ulugbeka"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory"
+  stood: {from: "1428~", source: "https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory", note: "as a ruin since the end of the 16th century"}
+  picture: "Обсерватория Улугбека, Самарканд (Ulugh Beg Observatory, Samarkand).jpg"
+  outline: {osm: way/167457601}
+kinds:
+  archaeology: {type: site}
+  observatories-and-planetariums: {}
+sources:
+  - "UNESCO's list of components, read with lookup unesco"
+  - "https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory"
+  - "https://ru.wikipedia.org/wiki/Обсерватория_Улугбека"
+  - "https://uz.wikipedia.org/wiki/Ulugʻbek_rasadxonasi"
+  - "https://samarkandmuseum.uz/muzei-dlya-menyu/memorialnyi-muzei-i-observatoriya-mirzo-ulugbeka"
+  - "https://registon.uz/ru/heritage/monuments/item/42-observatoriya-ulugbeka"
+  - "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+unmodelled:
+  - fact: "The architect of the Ulugh Beg Observatory in Samarkand is al-Kashi in the English and Uzbek articles, while the Russian one says that its scholars, Ulugh Beg and Qadi Zada al-Rumi, set its form"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+  - fact: "Al-Kashi, Qadi Zada al-Rumi (died 1436) and Ali Qushji directed the Ulugh Beg Observatory in Samarkand one after another, and Ulugh Beg worked there"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  What a visitor sees is the trench with the lower part of a great marble-lined arc, under a vault of 1915, the
+  foundations of the round building, and a museum beside it. The house of three storeys, 30.4 m high and some 46 m
+  across, is known from digs and drawings only: nothing of it stands above the ground.
+  The arc, a sextant or a quadrant, had a radius of 40.2 m. With it the star catalogue of 1018 stars was made by 1437.
+  V. L. Vyatkin found the place in 1908 by a deed of the 17th century; the last digs ended in 1948 under V. A.
+  Shishkin. The statue of Ulugh Beg on the way up is by Ravshan Mirtojiev.

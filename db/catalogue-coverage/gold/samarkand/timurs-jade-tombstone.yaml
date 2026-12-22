@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: timurs-jade-tombstone
+statements:
+  name: Timur's jade tombstone
+  held_at: {value: gur-e-amir, source: "https://en.wikipedia.org/wiki/Gur-e-Amir", note: "in the hall, over the place of the grave, which is in the crypt below"}
+  commemorates: [Q8462]
+  iconic: true
+  picture: "Tomb of Timur, Gur-e-Amir.jpg"
+  work_type: tombstone
+kinds:
+  notable-works: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Гур-Эмир"
+  - "https://en.wikipedia.org/wiki/Gur-e-Amir"
+  - "https://uz.wikipedia.org/wiki/Goʻri_Amir"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+unmodelled:
+  - fact: "Timur's tombstone was made of two pieces of jade that Ulugh Beg brought from his campaign of 1425"
+    class: work-date
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  The block of dark green nephrite that marks Timur's grave among the marble slabs of his family. Ulugh Beg brought
+  two pieces of it from his campaign of 828 AH (1425), and they were worked and joined; by the English article the stone
+  had stood before in a palace of the Chinese emperor and served a khan as a throne.
+  Nader Shah had it carried off when he took Samarkand in 1740; it broke in two, and he sent it back.
+  It is counted iconic: both guides read, Wikivoyage and wander-lush.org, name it as a thing to see in the hall.

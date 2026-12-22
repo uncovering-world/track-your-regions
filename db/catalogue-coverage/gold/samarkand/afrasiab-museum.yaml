@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: afrasiab-museum
+ids: {wikidata: Q4306302}
+statements:
+  name: Afrasiab Museum
+  alias: [Afrosiab Museum, Afrasiab Museum of Samarkand, Afrosiyob muzeyi, Музей истории Самарканда «Афрасиаб»]
+  shape: point
+  location: {lat: 39.66934, lon: 66.99335}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: afrasiab, source: "https://uz.wikipedia.org/wiki/Afrosiyob_muzeyi", note: "in the eastern part of the old city's ground"}
+  construction: {until: "1970", source: "https://ru.wikipedia.org/wiki/Афрасиаб_(музей)", note: "built for the 2,500th anniversary of Samarkand"}
+  maker:
+    - {value: Bagdasar Arzumanyan, role: architect, source: "https://ru.wikipedia.org/wiki/Афрасиаб_(музей)"}
+    - {value: Sh. R. Azatyan, role: architect, source: "https://ru.wikipedia.org/wiki/Афрасиаб_(музей)", note: "the English article names Arzumanyan alone"}
+  use: {value: museum, from: "1970-10-24", source: "https://uz.wikipedia.org/wiki/Afrosiyob_muzeyi"}
+  access: {value: open, source: "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna", note: "until 23:00 by the page of 9 September 2026; Wikivoyage has 09:00-18:00, and prices of 2024 that are out of date"}
+  visible: something
+  website: "https://samarkandmuseum.uz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Afrasiab_Museum_of_Samarkand"
+  stood: {from: "1970", source: "https://ru.wikipedia.org/wiki/Афрасиаб_(музей)"}
+  picture: "Afrasiab Museum of Samarkand.jpg"
+  outline: {osm: relation/2554586}
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://ru.wikipedia.org/wiki/Афрасиаб_(музей)"
+  - "https://en.wikipedia.org/wiki/Afrasiab_Museum_of_Samarkand"
+  - "https://uz.wikipedia.org/wiki/Afrosiyob_muzeyi"
+  - "https://en.wikipedia.org/wiki/Afrasiab_murals"
+  - "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The museum of the old city, on the road past its hills. Its treasure is the central hall with the murals of the king
+  Varkhuman's reception room, of the 7th century: envoys of many lands, a hunt, a procession to the tombs. They were found in
+  1965 a few hundred metres to the west and have been shown here since 1985 (the Uzbek article). Five more
+  rooms go through the history of the site. A pavilion of Azerbaijan was opened in December 2015.

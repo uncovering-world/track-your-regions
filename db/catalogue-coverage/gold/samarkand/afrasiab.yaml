@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: afrasiab
+ids: {wikidata: Q2167520, whc: "603rev-001"}
+statements:
+  name: Afrasiab
+  alias: [Afrosiab, Afrasiyab, Ancient Samarkand, Marakanda, Afrosiyob, Афрасиаб]
+  shape: area
+  location: {lat: 39.67133, lon: 66.98771}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: samarkand-crossroad-of-cultures, role: component, source: "https://ru.wikipedia.org/wiki/Афрасиаб_(городище)", note: "the infobox puts it on the World Heritage List as 603; it is the first of the property's five parts"}
+  construction:
+    - {from: "08XX", until: "09XX", source: "https://ru.wikipedia.org/wiki/Афрасиаб_(городище)", note: "the Samanids' palace in the western part"}
+    - {from: "1178", until: "1202", source: "https://ru.wikipedia.org/wiki/Афрасиаб_(городище)", note: "the painted palace of the Karakhanid Ibrahim ibn Husayn, in the citadel; the years are his reign"}
+  use:
+    - {value: city, from: "-0500~", until: "1220", source: "https://en.wikipedia.org/wiki/Afrasiyab_(Samarkand)", note: "the Registan's directorate puts its beginning in the 8th century BC"}
+    - {value: archaeological reserve, from: "1966-07-13", source: "https://uz.wikipedia.org/wiki/Afrosiyob"}
+  ruined: {from: "1220", source: "https://registon.uz/ru/heritage/monuments/item/57-gorodishche-afrosiab", note: "destroyed by the Mongols, and those who survived moved to the southern suburb, the Samarkand of today"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "free, with no gate: one walks in from anywhere"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Afrasiyab_(Samarkand)"
+  stood: {from: "-0500~", source: "https://en.wikipedia.org/wiki/Afrasiyab_(Samarkand)", note: "the oldest layers are of the middle of the first millennium BC"}
+  picture: "Afrosiab (8145369219).jpg"
+  outline: {osm: way/110296439}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://ru.wikipedia.org/wiki/Афрасиаб_(городище)"
+  - "https://en.wikipedia.org/wiki/Afrasiyab_(Samarkand)"
+  - "https://uz.wikipedia.org/wiki/Afrosiyob"
+  - "https://registon.uz/ru/heritage/monuments/item/57-gorodishche-afrosiab"
+  - "https://uz.kursiv.media/2026-09-09/muzej-pod-otkrytym-nebom-sozdadut-v-gorodishhe-afrosiab/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The hills of loess where Samarkand stood until the Mongols came, some 219 ha on the north of the city. The Greeks'
+  Marakanda was here. A walker meets grass, hollows and open digs, no standing buildings: the guide warns of faceless
+  hills. The name, of a king of legend, is known only since the 17th century.
+  Excavations have gone on since the 1870s. The 7th-century murals of a Sogdian hall came to light in 1965 and hang in the
+  Afrasiab Museum on the eastern edge, which has its own file, door and ticket. Shah-i-Zinda, Hazrat Khizr and the tomb
+  of Daniel stand along the slopes and are filed apart.
+  In September 2026 officials talked of paths, signs, viewing platforms and an open-air museum here; none of it is built,
+  by the page of 9 September 2026.

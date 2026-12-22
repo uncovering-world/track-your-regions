@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khoja-abdi-darun-mausoleum
+ids: {wikidata: Q1622717}
+statements:
+  name: Khoja Abdi Darun Mausoleum
+  alias: [Abdi Darun Complex, Hoja Abdi Darun, Abdidarun Complex, Abdidarun majmuasi, Абди-Дарун]
+  shape: point
+  location: {lat: 39.64169, lon: 66.99172}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: samarkand-crossroad-of-cultures, role: component, source: "UNESCO's list of components, read with lookup unesco", note: "with Ishratkhana beside it the fourth of the property's five parts"}
+  construction:
+    - {from: "11XX", until: "11XX", source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "the mausoleum over the grave, in the first half of the 12th century, by the order of Sultan Sanjar"}
+    - {from: "14XX", until: "14XX", source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "the domed hall with its portal in front of the tomb, under Ulugh Beg, in the first half of the 15th century"}
+    - {from: "18XX", until: "18XX", source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "in the first half of the century: a mosque, since replaced, a small minaret and a gate"}
+    - {from: "1905", until: "1905", source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "the small madrasa on the north"}
+    - {from: "1909", until: "1909", source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "the mosque with its porch on the west, in the place of an older one"}
+    - {from: "199X~", until: "200X~", source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "at the turn of the 21st century: the outer shell of the hall's dome, a terrace on wooden columns, a new minaret and a new entrance"}
+  maker:
+    - {value: Sabir Najjar, role: artist, source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "his name is among the paintings of the mosque of 1909"}
+    - {value: Siddiq, role: artist, source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "his name is among the paintings of the mosque of 1909"}
+    - {value: Abduzahid, role: artist, source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "his name is among the paintings of the mosque of 1909"}
+    - {value: Abdugani Hasankhan Taylaqi, role: artist, source: "https://ru.wikipedia.org/wiki/Абди-Дарун", note: "his name is among the paintings of the mosque of 1909"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "daily 08:00-20:00, in November 2024; no page read gives a price or keeps anybody out"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abdidarun_Complex"
+  stood: {from: "11XX", source: "https://ru.wikipedia.org/wiki/Абди-Дарун"}
+  picture: "Xoʻja Abdi-Darun majmuasi 777.jpg"
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "UNESCO's list of components, read with lookup unesco"
+  - "https://ru.wikipedia.org/wiki/Абди-Дарун"
+  - "https://en.wikipedia.org/wiki/Abdidarun_Complex"
+  - "https://uz.wikipedia.org/wiki/Abdidarun_majmuasi"
+  - "https://registon.uz/ru/heritage/monuments/item/29-ansambl-khodzha-abdi-darun"
+  - "https://www.orexca.com/uzbekistan/samarkand/mausoleum-abdi-darunee.htm"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The shrine of Abd al-Mazeddin, a judge of the 9th century who died about 861, at the old cemetery in the south-east
+  of the city: a courtyard with a pool under plane trees, a blue-domed hall before the tomb, a mosque and cells.
+  Pilgrims honour it among the holiest of the region; some hold that seven rounds of it on the feast of the sacrifice
+  equal a pilgrimage to Mecca. Darun, inner, means inside the city's outer wall, against Abdi Birun outside it.
+  What is seen is mostly younger than the saint's tomb. The buildings cover some 125 by 70 m by the Russian article;
+  the English one gives the whole 15 ha. A first mosque of the 15th century and its successor of the 19th are gone.

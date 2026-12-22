@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bibi-khanym-mosque
+ids: {wikidata: Q679218}
+statements:
+  name: Bibi-Khanym Mosque
+  alias: [Bibi Khanum Mosque, Bibi-Hanum Mosque, Bibixonim jome masjidi, Amir Temur jome masjidi, Мечеть Биби-Ханым]
+  shape: area
+  location: {lat: 39.66056, lon: 66.97972}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: samarkand-crossroad-of-cultures, source: "https://www.orexca.com/uzbekistan/samarkand/bibi_khanim_mosque.htm", note: "listed as a World Heritage Site"}
+  construction:
+    - {from: "1399-05-10", until: "1404", source: "https://uz.wikipedia.org/wiki/Bibixonim_jome_masjidi", note: "founded on 4 Ramadan 801 AH, finished in 806 AH by the words on the gate"}
+    - {from: "1404-09", until: "", source: "https://ru.wikipedia.org/wiki/Мечеть_Биби-Ханым", note: "Timur, back from the wars, had the entrance portal pulled down as too low and a larger one begun; snow stopped the work"}
+    - {from: "1974", source: "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque", note: "rebuilding from the ruin: the three domed halls, the entrance portal and the four corner minarets, with new tiles; still going on in 2016"}
+  use:
+    - {value: Friday mosque, from: "1404", until: "", source: "https://ru.wikipedia.org/wiki/Мечеть_Биби-Ханым"}
+    - {value: museum, source: "https://ru.wikipedia.org/wiki/Мечеть_Биби-Ханым", note: "a branch of the Samarkand State Museum-Reserve"}
+  ruined: {until: "1974", source: "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque", note: "bricks fell from the great dome a few years after it was built; left without repairs from the late 16th century, it became a ruin, and the arch of the portal fell in the earthquake of 1897. No page says since when it was one"}
+  access: {value: open, source: "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna", note: "until 23:00 by the page of 9 September 2026; the museum's own page has 09:00-18:00, Wikivoyage 09:00-20:00 and 75,000 som in February 2026"}
+  visible: something
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque", note: "the infobox has it as a museum; no page read says when prayer ended"}
+  address: "Islom Karimov koʻchasi, Samarqand"
+  website: "https://samarkandmuseum.uz/muzei-dlya-menyu/mecet-bibi-xanym"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque"
+  stood: {from: "1404", source: "https://uz.wikipedia.org/wiki/Bibixonim_jome_masjidi"}
+  picture: "Bibi-Khanym Mosque (8145400614).jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мечеть_Биби-Ханым"
+  - "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque"
+  - "https://uz.wikipedia.org/wiki/Bibixonim_jome_masjidi"
+  - "https://samarkandmuseum.uz/muzei-dlya-menyu/mecet-bibi-xanym"
+  - "https://registon.uz/ru/heritage/monuments/item/44-mechet-bibi-khanym"
+  - "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna"
+  - "https://uz.kursiv.media/2026-09-14/restavracziya-bibi-hanim/"
+  - "https://www.orexca.com/uzbekistan/samarkand/bibi_khanim_mosque.htm"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  Timur's Friday mosque, begun after his Indian campaign and named after his eldest wife; its walls enclose 167 by 109 m.
+  The legend has her build it as a gift for his return.
+  Most of what one sees is of the late 20th century and after. By then six pieces stood apart from each
+  other: the main domed hall, the two smaller ones at the sides, the two halves of the entrance portal and one minaret,
+  of which the lower 18.2 m were left. The domes, the portal and the other corner minarets were rebuilt, first by the
+  Uzbek SSR from 1974, then after a government decree of 29 December 1994. The four larger minarets at the portals were not finished, and of
+  the galleries on more than 400 marble columns there are only traces. The names of Timur's builders are not known.
+  A further conservation of the main dome is being prepared with the Aga Khan Trust for Culture, under an agreement of
+  3 October 2024: research comes first, and the project was shown to the president on 10 September 2026. The page tells
+  of no closure. The Quran stand in the courtyard and the mausoleum opposite have files of their own.

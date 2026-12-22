@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chorsu-samarkand
+ids: {wikidata: Q4517232}
+statements:
+  name: Chorsu trading dome (Samarkand)
+  alias: [Chorsu art gallery, Chorsu, Charsu, Чорсу]
+  shape: point
+  location: {value: {lat: 39.65539, lon: 66.97694}, source: "https://www.openstreetmap.org/way/183108084"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within:
+    - {value: registan, source: "https://www.openstreetmap.org/relation/17141748", note: "by its point, inside OpenStreetMap's outline of the whole complex"}
+    - {value: samarkand-crossroad-of-cultures, source: "https://ru.wikipedia.org/wiki/Чорсу_(Самарканд)", note: "on the World Heritage List with the city's other monuments"}
+  construction: {from: "1785", until: "1785", source: "https://ru.wikipedia.org/wiki/Чорсу_(Самарканд)", note: "under the emir Shahmurad; the Registan's directorate says the 1790s"}
+  use:
+    - {value: covered market, from: "1785", until: "190X", source: "https://ru.wikipedia.org/wiki/Чорсу_(Самарканд)", note: "merchants of clothes, headgear, medicines and books, until the beginning of the 20th century"}
+    - {value: souvenir market, until: "", source: "https://ru.wikipedia.org/wiki/Чорсу_(Самарканд)", note: "from the Soviet period"}
+    - {value: art gallery, from: "2005", source: "https://en.wikipedia.org/wiki/Registan", note: "handed to the Academy of Arts of Uzbekistan in that year"}
+  access: {value: open, source: "https://www.orexca.com/uzbekistan/samarkand/chorsu-art-gallery.htm", note: "as an art gallery; no page read gives its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chorsu_(Samarkand)"
+  stood: {from: "1785", source: "https://ru.wikipedia.org/wiki/Чорсу_(Самарканд)"}
+  picture: "Chorsu.JPG"
+  outline: {osm: way/183108084}
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Чорсу_(Самарканд)"
+  - "https://en.wikipedia.org/wiki/Chorsu_(Samarkand)"
+  - "https://en.wikipedia.org/wiki/Registan"
+  - "https://uz.wikipedia.org/wiki/Chorsu_(Samarqand)"
+  - "https://registon.uz/ru/heritage/monuments/item/38-chorsu"
+  - "https://www.orexca.com/uzbekistan/samarkand/chorsu-art-gallery.htm"
+  - "https://www.openstreetmap.org/relation/17141748"
+  - "https://www.openstreetmap.org/way/183108084"
+notes: |
+  A domed market hall behind Sher-Dor, at an old crossing of roads: hexagonal, with a passage in each side and a large
+  dome in the middle (registon.uz). It was the centre of the trade in headgear.
+  An earlier building stood here. The Russian infobox puts it at the end of the 14th century, built by Tuman-aga;
+  others say the 15th century. The one that stands is Shahmurad's.
+  In 2005 the hall was restored and 3 m of soil were cleared away, so that it is seen in its full height again.
+  Q122884858 is a second item for the same building.

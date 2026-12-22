@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: islam-karimov-street
+ids: {wikidata: Q18409806}
+statements:
+  name: Islam Karimov Street
+  alias: [Tashkent Street, Tashkentskaya Street, Toshkent koʻchasi, Улица Ислама Каримова, Сиябская улица]
+  shape: line
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  stood: true
+  access: {value: open, source: "https://ru.wikipedia.org/wiki/Улица_Ислама_Каримова_(Самарканд)", note: "free of cars from the Registan to Shahi-Zinda Street by a decision of 2009, and on past Hazrat Khizr since 2017; cars run on the rest. The tourism committee announced it as a car-free zone of 1.5 km in November 2025 (spot.uz)"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Улица_Ислама_Каримова_(Самарканд)"
+  picture: "A view of Islam Karimov Street in Samarkand..jpg"
+  line: [{osm: way/721798193}, {osm: way/721797726}, {osm: way/110296423}, {osm: way/662380072}, {osm: way/520541458}, {osm: way/617493098}, {osm: way/622201274}, {osm: way/110296364}, {osm: way/527238880}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.spot.uz/ru/2025/11/21/pedestrian-areas/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://ru.wikipedia.org/wiki/Еврейская_махалля_Самарканда"
+  - "https://registon.uz/ru/heritage/history/item/22-rynok-siab"
+  - "https://ru.wikipedia.org/wiki/Улица_Ислама_Каримова_(Самарканд)"
+  - "https://uz.wikipedia.org/wiki/Islom_Karimov_koʻchasi_(Samarqand)"
+notes: |
+  The walking street of the old city, from the Registan past Bibi-Khanym and the Siab Bazaar towards Shah-i-Zinda.
+  Until 2017 it was Tashkent Street (the Russian article on the Jewish quarter), and some pages still use that name. The
+  Registan's directorate says it was the main artery of trade, beginning at the bazaar.
+  It is 3 km long and goes on over Afrasiab to the ring road. It arose in the Middle Ages, by the Russian article, which
+  names no century, so `stood` has no year. Wikidata's point lies on the stretch over Afrasiab, away from the walking
+  part, and is not stated.

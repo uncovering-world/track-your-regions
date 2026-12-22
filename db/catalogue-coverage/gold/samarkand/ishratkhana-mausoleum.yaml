@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ishratkhana-mausoleum
+ids: {wikidata: Q4205684}
+statements:
+  name: Ishratkhana Mausoleum
+  alias: [Ishrat-Khana, Ishratxona, Ashratkhona, Ишратхона]
+  shape: point
+  location: {value: {lat: 39.64307, lon: 66.991}, source: "https://www.openstreetmap.org/way/189129099"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: samarkand-crossroad-of-cultures, role: component, source: "UNESCO's list of components, read with lookup unesco", note: "with Khoja Abdi Darun beside it the fourth of the property's five parts"}
+  construction: {from: "1459~", until: "1463-05", source: "https://uz.wikipedia.org/wiki/Ishratxona", note: "built in three to four years by the deed of 1464; the infobox starts it in 1459"}
+  ruined: {from: "1903", source: "https://en.wikipedia.org/wiki/Ishratkhana_Mausoleum", note: "the dome and its high drum fell in the earthquake of that year; avesta.tj has the dome fall in that of 1897. By the Uzbek article it was unfit already in the 16th century, and stripped of its marble in the 17th"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "daily 09:00-18:00, free, in November 2024"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ishratkhana_Mausoleum"
+  stood: {from: "1463-05", source: "https://uz.wikipedia.org/wiki/Ishratxona"}
+  picture: "Ishratxona.jpg"
+  outline: {osm: way/189129099}
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - "UNESCO's list of components, read with lookup unesco"
+  - "https://en.wikipedia.org/wiki/Ishratkhana_Mausoleum"
+  - "https://uz.wikipedia.org/wiki/Ishratxona"
+  - "https://ru.wikipedia.org/wiki/Ишратхона"
+  - "https://registon.uz/ru/heritage/monuments/item/32-mavzolej-ishratkhona"
+  - "https://www.orexca.com/rus/uzbekistan/samarkand/ishratkhana-mausoleum.htm"
+  - "https://www.advantour.com/rus/uzbekistan/samarkand/ishratkhan.htm"
+  - "https://avesta.tj/2024/10/26/ishrathona/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.openstreetmap.org/way/189129099"
+notes: |
+  The one great Timurid building of the city left as a ruin: advantour.com and avesta.tj say it was never
+  restored, and the English article captions one picture "Partial restoration work" and tells no more of it. A tall portal and high brick walls stand round a hall that has lost its dome, once
+  painted and richly gilded within.
+  Habiba Sultan, the wife of the Timurid ruler Abu Said, had it built over the grave of a daughter who died young, and
+  the vault became the tomb of 23 women and children of the house. Digs of 1939-40 found the burials.
+  The name means the house of pleasure. A legend tied to it makes it Timur's palace, and the English and Uzbek
+  articles repeat that in part; the deed of 1464 settles that it is a tomb. Some want it read as Ashratkhona, ten
+  rooms.

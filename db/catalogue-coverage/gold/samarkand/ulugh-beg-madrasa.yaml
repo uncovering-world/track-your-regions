@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ulugh-beg-madrasa
+ids: {wikidata: Q492144}
+statements:
+  name: Ulugh Beg Madrasa
+  alias: [Ulugbek Medressa, Ulugʻbek madrasasi, Медресе Улугбека]
+  shape: point
+  location: {lat: 39.65472, lon: 66.97467}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: registan, role: component, source: "https://en.wikipedia.org/wiki/Registan"}
+  construction:
+    - {from: "1417", until: "1420", source: "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)", note: "the portal's inscription has the year 820 AH (1417), when work was already under way: the article infers a start by 1415. The English article ends it in 1421"}
+    - {from: "1992", until: "199X", source: "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)", note: "the second storey of cells built anew"}
+  use:
+    - {value: college, from: "1420", until: "", source: "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)", note: "no page read says when the last lessons were given"}
+    - {value: observatory, until: "1428~", source: "https://en.wikipedia.org/wiki/Ulugh_Beg_Madrasa", note: "in part of the building, until the observatory on the hill was ready"}
+    - {value: shops and craft workshops, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "most of the students' rooms"}
+    - {value: exhibition, source: "https://en.wikipedia.org/wiki/Ulugh_Beg_Madrasa", note: "documents and engravings in the mosque room at the back"}
+  ruined: {from: "1818~", until: "195X", source: "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)", note: "destroyed by the earthquake of 1817/18, partly roofed again under Emir Haydar, and brought to ruins by that of 1897"}
+  access: {value: open, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "with the Registan's ticket and in its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ulugh_Beg_Madrasa"
+  stood: {from: "1420", source: "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)"}
+  picture: "Samarkand, Registan, Ulugbek Medressa (6238565020).jpg"
+  outline: {osm: relation/2437665}
+kinds:
+  historic-colleges: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Медресе_Улугбека_(Самарканд)"
+  - "https://en.wikipedia.org/wiki/Ulugh_Beg_Madrasa"
+  - "https://uz.wikipedia.org/wiki/Ulugʻbek_madrasasi_(Samarqand)"
+  - "https://en.wikipedia.org/wiki/Registan"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+unmodelled:
+  - fact: "The Ulugh Beg Madrasa in Samarkand is usually held to be by Qavam al-Din Shirazi, while the historian Vasifi names Kamal al-Din Muhandis and the English article also suggests Ismail ibn Tahir Isfahani, the architect of the madrasa in Bukhara"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+  - fact: "The stairs to the upper galleries of the Ulugh Beg Madrasa in Samarkand are often shut to visitors, while the courtyard is open"
+    class: part-state
+    missing: "a part often shut while the rest is open; access speaks of the whole"
+  - fact: "Ulugh Beg, Ali Qushji, al-Kashi and Qadi Zada al-Rumi lectured at the Ulugh Beg Madrasa in Samarkand, Maulana Muhammad Khavafi was its first head, and Khoja Ahror and the poet Alisher Navoi studied there"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  The oldest building of the Registan, on its west side, 81 by 56 m, with a courtyard of cells behind a portal of
+  mosaic stars. By tradition the poet Jami studied here.
+  What is not Ulugh Beg's: a governor had the upper storey pulled down in the wars of the 18th century, lest rebels
+  shoot from it, and today's is of the 1990s. The two minarets on the square leaned and were set upright, the
+  north-eastern one in 1932 to the design of V. G. Shukhov and M. F. Mauer, the south-eastern one in 1965 by the engineers
+  E. M. Gendel and E. O. Nelle. The portal and parts of the
+  decoration were restored in the 1950s and 1960s, and the ground lowered by 2 m. Missing are the outer domes over the corner halls and the south-western
+  minaret; the north-western one stands in part.
+  Wikivoyage still writes that the upper floor is lost. Climbing a minaret has a file of its own.

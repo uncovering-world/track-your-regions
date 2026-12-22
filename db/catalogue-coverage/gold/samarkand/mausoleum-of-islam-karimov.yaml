@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mausoleum-of-islam-karimov
+ids: {wikidata: Q121125180}
+statements:
+  name: Mausoleum of Islam Karimov
+  alias: [President's Tomb, Islom Karimov maqbarasi, Мавзолей Ислама Каримова]
+  shape: point
+  location: {value: {lat: 39.66355, lon: 66.98346}, source: "https://www.openstreetmap.org/relation/19075595"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: hazrat-khizr-mosque, role: feature, source: "https://en.wikipedia.org/wiki/Hazrat_Khizr_Mosque", note: "in the grounds of the mosque"}
+  commemorates: [Q57558]
+  construction: {from: "2016", until: "2018", source: "https://uz.wikipedia.org/wiki/Islom_Karimov_maqbarasi", note: "over the grave of 3 September 2016; about 2,000 people worked on it, masters from India among them"}
+  access: {value: open, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "a stop of the guide of October 2025; no page read gives hours of its own, and the mosque's are 08:00-18:00. A lift serves visitors and people with disabilities (uza.uz)"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Мавзолей_Ислама_Каримова"
+  stood: {from: "2018-01-30", source: "https://ru.wikipedia.org/wiki/Мавзолей_Ислама_Каримова"}
+  picture: "Visit of the Minister of Defense of the Russian Federation 02.jpg"
+  outline: {osm: relation/19075595}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Ислама_Каримова"
+  - "https://uz.wikipedia.org/wiki/Islom_Karimov_maqbarasi"
+  - "https://en.wikipedia.org/wiki/Hazrat_Khizr_Mosque"
+  - "https://uza.uz/en/posts/memorial-complex-of-islam-karimov-has-been-opened-in-samarka-30-01-2018"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+  - "https://www.openstreetmap.org/relation/19075595"
+notes: |
+  The tomb of the first president of independent Uzbekistan, who was born in Samarkand and died on 2 September 2016: a
+  small building of white marble under one dome, 7.55 m high, with a gravestone of white onyx, beside the old mosque.
+  The point is OpenStreetMap's; Wikidata and the Russian and Uzbek articles give it the mosque's own.

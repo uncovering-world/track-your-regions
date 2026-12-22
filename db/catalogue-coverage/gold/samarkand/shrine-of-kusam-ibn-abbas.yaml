@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shrine-of-kusam-ibn-abbas
+ids: {wikidata: Q20536429}
+statements:
+  name: Shrine of Kusam ibn Abbas
+  alias: [Qusam ibn Abbas complex, Mausoleum of Kusam ibn Abbas, Qusam ibn Abbos majmuasi, Мавзолей Кусама ибн Аббаса]
+  shape: point
+  location: {lat: 39.663, lon: 66.98823}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  part_of: {value: shah-i-zinda, role: feature, source: "https://en.wikipedia.org/wiki/Qusam_Ibn_Abbas_Complex"}
+  commemorates: [Q12232298]
+  construction:
+    - {from: "10XX", until: "10XX", source: "https://ru.wikipedia.org/wiki/Мавзолей_Кусама_ибн_Аббаса", note: "the mausoleum over the grave; the dome was laid anew many times"}
+    - {from: "10XX", until: "11XX", source: "https://en.wikipedia.org/wiki/Qusam_Ibn_Abbas_Complex", note: "the minaret: the article gives both the 11th and the 12th century"}
+    - {from: "133X", until: "1335", source: "https://en.wikipedia.org/wiki/Qusam_Ibn_Abbas_Complex", note: "the prayer room beside the tomb given its present form, dated 735 AH (1334-35) in the ornament"}
+    - {from: "15XX", until: "15XX", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "the mosque; the English article on the shrine dates it to the 11th century, and the whole to the 11th to 15th"}
+  maker: {value: Said Yusuf Shirazi, role: artist, source: "https://en.wikipedia.org/wiki/Qusam_Ibn_Abbas_Complex", note: "the carved door at the entrance, of 1404-05, by the order of Timur"}
+  access: {value: open, source: "https://wander-lush.org/things-to-do-in-samarkand-itinerary/", note: "through Shah-i-Zinda, with its ticket and in its hours; no page read keeps non-Muslims out. OrexCA asks visitors of the necropolis to dress modestly"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qusam_Ibn_Abbas_Complex"
+  stood: {from: "10XX", source: "https://ru.wikipedia.org/wiki/Мавзолей_Кусама_ибн_Аббаса"}
+  picture: "Mausoleum Qassim-ibn-Abbas.jpg"
+  outline: {osm: way/203544250}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Qusam_Ibn_Abbas_Complex"
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Кусама_ибн_Аббаса"
+  - "https://uz.wikipedia.org/wiki/Qusam_ibn_Abbos_majmuasi"
+  - "https://ru.wikipedia.org/wiki/Шахи-Зинда"
+  - "https://www.orexca.com/uzbekistan/samarkand/shahi_zinda_necropolis.htm"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+notes: |
+  The oldest and holiest part of Shah-i-Zinda, behind a door of two carved leaves: a corridor with a small minaret, a
+  mosque, a prayer room and the tomb, which is seen through a wooden grille. The grave is Kusam ibn Abbas's by tradition,
+  and the Russian article calls it imaginary. The minaret is 12 m high, of the 11th or 12th century: the
+  English article gives both. The gravestone in tiers was set up in the 1380s.
+  Of the first tomb traces of the southern entrance and an arched niche are left. The prayer room was wholly
+  redecorated in the 14th century. The shrine was repaired in 1998-2000 with money from Jordan.

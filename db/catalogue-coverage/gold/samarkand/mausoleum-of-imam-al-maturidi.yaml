@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mausoleum-of-imam-al-maturidi
+ids: {wikidata: Q4273745}
+statements:
+  name: Mausoleum of Imam al-Maturidi
+  alias: [Abu Mansur al-Maturidi Mausoleum, Mausoleum of Abu Mansur al-Moturudiy, Moturidiy yodgorlik majmui, Мавзолей Абу Мансура Матуриди]
+  shape: area
+  location: {lat: 39.65454, lon: 66.9862}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  commemorates: [Q12827721]
+  construction: {from: "2000", until: "2000", source: "https://ru.wikipedia.org/wiki/Мавзолей_Абу_Мансура_Матуриди", note: "a new complex on the place of the destroyed mausoleum"}
+  access: {value: open, source: "https://www.orexca.com/uzbekistan/samarkand/mausoleum-of-maturidi.htm", note: "pilgrims come from many countries; no page read gives hours or a price, or keeps anybody out"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Мавзолей_Абу_Мансура_Матуриди"
+  stood:
+    - {from: "09XX", until: "1940~", reason: destroyed, source: "https://www.orexca.com/uzbekistan/samarkand/mausoleum-of-maturidi.htm", note: "destroyed in 1940; the Russian article has the 1930s in its infobox, with the 10th century as the beginning, and the gravestone destroyed in the 1940s"}
+    - {from: "2000", source: "https://ru.wikipedia.org/wiki/Мавзолей_Абу_Мансура_Матуриди"}
+  picture: "Imammaturidi.jpg"
+  outline: {osm: way/411621247}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Абу_Мансура_Матуриди"
+  - "https://uz.wikipedia.org/wiki/Moturidiy_yodgorlik_majmui"
+  - "https://registon.uz/ru/heritage/monuments/item/34-memorial-al-moturudi"
+  - "https://www.orexca.com/uzbekistan/samarkand/mausoleum-of-maturidi.htm"
+notes: |
+  A garden of 4 ha on the old cemetery of Chokardiza, with a new mausoleum in the middle: brick, 12 m square, under a
+  ribbed blue dome 15 m high on a drum of 24 small arches. It marks the supposed grave of Abu Mansur al-Maturidi, the
+  theologian who gave his name to a school of Sunni thought, born in 870 and dead in 944 or 945. The Uzbek article
+  calls the tomb a symbolic one. Nothing of the older mausoleum is told to be left.
+  By tradition more than 3000 scholars lie in the cemetery, the jurist al-Marghinani among them. Gravestones of the
+  9th to 18th centuries stand on a platform, and the vault of the city's sayyids is behind the mausoleum.

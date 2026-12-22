@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shah-i-zinda
+ids: {wikidata: Q671935}
+statements:
+  name: Shah-i-Zinda
+  alias: [Shahi Zinda, Shakhi-Zinda, Shohizinda, Шахи-Зинда, Mazar Shah]
+  shape: area
+  location: {lat: 39.66262, lon: 66.98788}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: samarkand-crossroad-of-cultures, source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "on the World Heritage List since 2001 with the city's other old buildings"}
+  commemorates: [Q12232298]
+  construction:
+    - {from: "10XX", until: "11XX", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "the Karakhanids' tombs, of which foundations and gravestones are left; the Uzbek article has a madrasa of 1066 too"}
+    - {from: "1360", until: "1406", source: "https://uz.wikipedia.org/wiki/Shohizinda", note: "most of the mausoleums of the street, from an unnamed one of 1360-61 to Tuman-aga's of 1405-06; Khoja Ahmad's is older, of the 1340s by the Russian article"}
+    - {from: "1434", until: "1435", source: "https://en.wikipedia.org/wiki/Shah-i-Zinda", note: "the entrance portal, under Ulugh Beg"}
+    - {from: "1812", until: "1813", source: "https://uz.wikipedia.org/wiki/Shohizinda", note: "the Davlat Kushbegi madrasa"}
+    - {from: "1909", until: "1910", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "the summer mosque"}
+  maker:
+    - {value: Mahmud, role: builder, source: "https://uz.wikipedia.org/wiki/Shohizinda", note: "a master of Samarkand; the summer mosque, with Muhammad Siddiq"}
+    - {value: Muhammad Siddiq, role: builder, source: "https://uz.wikipedia.org/wiki/Shohizinda", note: "a master of Samarkand; the summer mosque, with Mahmud"}
+  use:
+    - {value: cemetery, from: "10XX", until: "1977", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "no burials since 1977; the travel firm OrexCA has none since the 19th century"}
+    - {value: place of pilgrimage, from: "10XX", source: "https://uz.wikipedia.org/wiki/Shohizinda", note: "visited as a holy grave already in the 11th and 12th centuries; an active one today (wander-lush.org)"}
+  closure: {until: "1945-03-27", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда", note: "one of seven shrines the Soviet state had closed, handed that day to the Spiritual Directorate of Muslims; no page read says when it was closed"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "daily 07:00-22:00, 80,000 som, in February 2026. A holy place: visitors are asked to dress modestly (OrexCA); tourists and pilgrims go in together (wander-lush.org)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shah-i-Zinda"
+  stood: {from: "10XX", source: "https://ru.wikipedia.org/wiki/Шахи-Зинда"}
+  picture: "Shah-i-Zinda, Samarkand (Shohi-Zinda majmuasi, Samarqand, Шахи Зинда).jpg"
+  outline: {osm: relation/17141908}
+kinds:
+  tombs-and-mausoleums: {}
+  cemeteries: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Шахи-Зинда"
+  - "https://en.wikipedia.org/wiki/Shah-i-Zinda"
+  - "https://uz.wikipedia.org/wiki/Shohizinda"
+  - "https://registon.uz/ru/heritage/monuments/item/40-ansambl-shakhi-zinda"
+  - "https://www.orexca.com/uzbekistan/samarkand/shahi_zinda_necropolis.htm"
+  - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  A street of tombs climbing the southern slope of Afrasiab, the most revered place of pilgrimage in Central Asia
+  (registon.uz). The name, "the living king", is Kusam ibn Abbas's, a cousin of the Prophet Muhammad, who by the legend
+  went alive into a well; until the 16th century it was called Mazar Shah. His shrine at the inner end, Shadi Mulk Aga's
+  mausoleum and Shirin Bika Aga's have files and state `part_of` this one.
+  The older tombs were ruined in the Mongol conquest of the 13th century, and burials began again in the 14th. Most of
+  what one sees was built for Timur's family, officers and clergy. The double-domed tomb near the stair is told of
+  as that of the astronomer Qadi Zada al-Rumi; the grave was opened in 1979 and held a woman's bones (the Uzbek
+  article), and the building was cleared of soil and rebuilt in 1949-1952. More than twenty structures stand, of which two
+  unnamed mausoleums of the late 14th century keep only the entrance wall. The ensemble was restored throughout in 2004-2005.
+  The way up is a stair of 40 steps, and people count them going up and down and make a wish.
+  Q141435667 is a second item for the same place.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-jewish-quarter
+ids: {wikidata: Q65175157}
+statements:
+  name: Old Jewish quarter
+  alias: [Jewish mahalla, Yahudiylar mahallasi, Mahallai Yahudien, Mahallai Shark, Еврейская махалля Самарканда]
+  shape: area
+  location: {lat: 39.65787, lon: 66.98505}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: samarkand-crossroad-of-cultures, source: "https://ru.wikipedia.org/wiki/Еврейская_махалля_Самарканда", note: "on the World Heritage List with the city's other monuments and quarters"}
+  founded: {from: "17XX", source: "https://ru.wikipedia.org/wiki/Бухарские_евреи", note: "at the end of the 18th century; official since 1843, when the emir Nasrulla sold the land to the Bukharan Jews"}
+  access: {value: open, source: "https://visitsilkroad.org/destination/samarkand-old-jewish-quarter/", note: "streets where people live"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Еврейская_махалля_Самарканда"
+  picture: "Old City (Jewish Quarter) Street Scene - Samarkand - Uzbekistan - 03 (7488671272).jpg"
+  outline: {osm: way/1386133977}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Еврейская_махалля_Самарканда"
+  - "https://ru.wikipedia.org/wiki/Бухарские_евреи"
+  - "https://ru.wikipedia.org/wiki/Хаммоми_Довуди"
+  - "https://visitsilkroad.org/destination/samarkand-old-jewish-quarter/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The quarter of the Bukharan Jews in the east of the old city, with narrow lanes of old houses. Its bounds today are
+  roughly Islam Karimov Street on the west, Gijduvan on the east, Vabkent on the south and Shahi-Zinda on the north.
+  It was run as a town of its own under an elder, the kalontar, with schools, a bathhouse, workshops and synagogues.
+  Most of its Jews left from the 1970s on, and by the late 1990s most of the people here were Tajiks. No more than 50
+  Jews are left, by the Russian article. The Gumbaz Synagogue has a file of its own; the bathhouse near it, Hammomi
+  Dovudi, open since 1893, still works. Some of the old houses are guesthouses.

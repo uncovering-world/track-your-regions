@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gur-e-amir
+ids: {wikidata: Q1256223}
+statements:
+  name: Gur-e-Amir
+  alias: [Gur-i Amir, Gur Emir, Mausoleum of Timur, Amir Temur Mausoleum, Goʻri Amir, Гур-Эмир]
+  shape: point
+  location: {lat: 39.64833, lon: 66.96889}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: samarkand-crossroad-of-cultures, source: "https://www.orexca.com/uzbekistan/samarkand/gur_emir_mausoleum.htm", note: "listed as a World Heritage Site"}
+  commemorates: [Q8462, Q486088]
+  construction:
+    - {from: "13XX", until: "", source: "https://en.wikipedia.org/wiki/Gur-e-Amir", note: "the madrasa and khanaka of Timur's grandson Muhammad Sultan, of the end of the 14th century; the Registan's directorate has the madrasa begun in 1401"}
+    - {from: "1403", until: "", source: "https://en.wikipedia.org/wiki/Gur-e-Amir", note: "the mausoleum; still unfinished when Timur was buried in 1405, and completed under Ulugh Beg, who ruled from 1409. The Russian infobox ends it in 1404"}
+    - {from: "1424", until: "1424", source: "https://uz.wikipedia.org/wiki/Goʻri_Amir", note: "Ulugh Beg's domed gallery on the east, which became the way in"}
+    - {from: "1996", until: "1996", source: "https://ru.wikipedia.org/wiki/Гур-Эмир", note: "two minarets rebuilt from photographs and measured drawings of the 19th century"}
+  maker: {value: Muhammad ibn Mahmud Isfahani, role: architect, source: "https://en.wikipedia.org/wiki/Gur-e-Amir", note: "his name is written over the entrance portal (the Uzbek article)"}
+  use:
+    - {value: college, until: "", source: "https://en.wikipedia.org/wiki/Gur-e-Amir", note: "the madrasa of Muhammad Sultan, of which foundations are left"}
+    - {value: burial place of the Timurids, from: "1404", until: "", source: "https://ru.wikipedia.org/wiki/Гур-Эмир", note: "Ulugh Beg, killed in 1449, was brought here in 1450-1451, and no later burial is known"}
+    - {value: museum, source: "https://samarkandmuseum.uz/muzei-dlya-menyu/mavzolei-amira-temura", note: "one of the Samarkand State Museum-Reserve"}
+  access: {value: open, source: "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna", note: "until 23:00 by the page of 9 September 2026; the museum's own page has 09:00-18:00, Wikivoyage 09:00-19:00 and 75,000 som in August 2025"}
+  visible: something
+  address: "Oqsaroy koʻchasi 1, Samarqand"
+  website: "https://samarkandmuseum.uz/muzei-dlya-menyu/mavzolei-amira-temura"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gur-e-Amir"
+  stood: {from: "1404", source: "https://ru.wikipedia.org/wiki/Гур-Эмир"}
+  picture: "ShrineofAmirTimur.jpg"
+  outline: {osm: relation/17144889}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Гур-Эмир"
+  - "https://en.wikipedia.org/wiki/Gur-e-Amir"
+  - "https://uz.wikipedia.org/wiki/Goʻri_Amir"
+  - "https://registon.uz/ru/heritage/monuments/item/43-mavzolej-amira-temura"
+  - "https://samarkandmuseum.uz/muzei-dlya-menyu/mavzolei-amira-temura"
+  - "https://registon.uz/ru/media-center/news/item/274-v-samarkande-razvivaetsya-nochnoj-turizm-ulitsy-rynki-i-muzei-rabotayut-dopozdna"
+  - "https://www.orexca.com/uzbekistan/samarkand/gur_emir_mausoleum.htm"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  Timur's tomb, under a ribbed blue dome. He had it built for his grandson and heir Muhammad Sultan, who died in 1403,
+  and was laid here himself in 1405. His sons Miran Shah and Shah Rukh, his grandson Ulugh Beg and his teacher Mir Said
+  Baraka lie here too. The gravestones in the hall only mark the places: the graves are in the crypt below.
+  What is Timur's and what is not: of his time is the main building. Of the madrasa and khanaka there are only foundations,
+  the portal and part of one of four minarets. The vault of the crypt was laid anew in 1924-1926, the outer dome and its
+  glaze were restored in the 1950s, the interior in the 1970s, and the two minarets beside the dome are of 1996.
+  The tombs were opened in June 1941, days before Germany invaded the Soviet Union, which made the legend of Timur's
+  curse; he was buried again on 20 December 1942. In the courtyard is Kuktash, the stone on which rulers of later
+  dynasties were enthroned, moved here in the 1960s.
+  The inscription over the carved side door is a copy: the original and the first doors are in the Hermitage. Timur's jade tombstone has a file of its own.
