@@ -12784,6 +12784,11 @@ away on the one word *london*, as against any place of that city's name. Compare
 names, a cast is still asked about against a near place that carries the work's name, and against
 a near cast of another group of the same work. The card still prints the cast's own name; the
 words it says matched are the work's.
+A name made of the lives a place in Famous people's places was part of takes no part in this rule or the
+next (`madeOfLivesSql`, `db/lifePlaceNames.ts`, #3349): it says who lived there, never what the place is called. So "Where
+John Wesley lived" is not asked about against Wesley's Chapel 12 m away on the one word *wesley*. A name
+of the place's own is compared as any other, whichever of its names it is, and a place outside the
+kind may be called "Birthplace of Charles de Gaulle" and is compared by it.
 A second rule finds a pair whose names fail that line when every significant word of one name stands
 in the other's (#1652, ADR-0120, `nameWithinSql`): words of three letters or more, less the connectives, the
 words that say what kind of place a name is and the words a World Heritage title adds around the

@@ -6,6 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { madeOfLivesSql } from '../../db/lifePlaceNames.js';
 import { BASE_REACH_M, EXACT_DISTANCE_M, MIN_SIMILARITY, WIDEST_REACH_M, candidatePairsSql, foldedNamesSql, reachSql, GENERIC_NAME_WORDS, MIN_WORD_LENGTH, pairingSentence } from './mergeProposalFinder.js';
 
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
@@ -58,7 +59,7 @@ describe('the pairs the rule finds', () => {
 
   it('asks the best similarity over every folded name of each, at the threshold ADR-0046 fixes', () => {
     expect(MIN_SIMILARITY).toBe(0.5);
-    expect(sql).toContain('(SELECT max(similarity(an, bn)) FROM unnest(a.names) AS an, unnest(b.names) AS bn)::real AS name_similarity');
+    expect(sql).toContain('COALESCE((SELECT max(similarity(an, bn)) FROM unnest(a.names) AS an, unnest(b.names) AS bn), 0)::real AS name_similarity');
     expect(sql).toContain(`WHERE (m.name_similarity >= ${MIN_SIMILARITY} OR EXISTS`);
     expect(sql).toContain(`CASE WHEN m.name_similarity >= ${MIN_SIMILARITY} THEN 'similar' ELSE 'words' END AS found_by`);
   });
@@ -124,6 +125,10 @@ describe('a place\'s folded names', () => {
       "WHERE nm.id IN (SELECT cw.whole_id FROM experience_parts cw WHERE cw.part_id = e.id AND cw.reason = 'copy' UNION ALL "
       + "SELECT e.id WHERE NOT EXISTS (SELECT 1 FROM experience_parts cc WHERE cc.part_id = e.id AND cc.reason = 'copy'))",
     );
+  });
+
+  it('leave out a name made of the lives a place was part of, which says who and not what it is called (#3349)', () => {
+    expect(sql).toContain(`AND NOT ${collapse(madeOfLivesSql('named.n', 'nm.id'))}`);
   });
 
   it('leave out a missing or blank name rather than matching on it', () => {

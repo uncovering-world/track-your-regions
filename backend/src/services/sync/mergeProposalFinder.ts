@@ -58,7 +58,9 @@
  * a part of the Historical Monuments of Mtskheta, 62 m from the Places of
  * worship row of the same name; the merge moves the part's relations onto the
  * place that stays. A cast is such a part too, compared by its work's names,
- * since its own name says where it stands (`foldedNamesSql`, #2940). Left
+ * since its own name says where it stands (`foldedNamesSql`, #2940). A name
+ * made of a person's life, "Where John Wesley lived", is compared with nothing,
+ * since it says who lived there and not what the place is called (#3349). Left
  * out, on purpose: a serial object (`place_is_whole()`) — a serial site is
  * never merged as a whole with one of its parts' twins (ADR-0100 decision 6),
  * while an area or a line with parts is paired as any place is (ADR-0218
@@ -89,6 +91,7 @@ import type { PoolClient } from 'pg';
 import { pool } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, membershipAdmittedInKindSql } from '../../db/membership.js';
+import { madeOfLivesSql } from '../../db/lifePlaceNames.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { ownPartSql } from '../../db/placeWholes.js';
@@ -217,7 +220,11 @@ function namedPlacesSql(e: string): string {
  * The names a place is known by, folded for comparison: its own name, each
  * source's view of it (`reported_name`, a part's in its site among them) and its names in other languages
  * (`name_local`), unaccented and in lower case, as an array of distinct
- * strings. A cast is known by its work's (`namedPlacesSql`).
+ * strings. A cast is known by its work's (`namedPlacesSql`). A name made of
+ * the lives a place was part of is none of them (`madeOfLivesSql`): "Where John
+ * Wesley lived" says who, not what the place is called, and Wesley's Chapel
+ * 12 m away is no other name of it. A place with no other name has an empty
+ * list, which no name is like.
  */
 export function foldedNamesSql(e = 'e'): string {
   return `ARRAY(SELECT DISTINCT unaccent(lower(btrim(named.n)))
@@ -232,7 +239,7 @@ export function foldedNamesSql(e = 'e'): string {
                     CASE WHEN jsonb_typeof(nm.name_local) = 'object' THEN nm.name_local ELSE '{}'::jsonb END) AS loc(k, v)
                  ) named
            WHERE nm.id IN (${namedPlacesSql(e)})
-             AND named.n IS NOT NULL AND btrim(named.n) <> '')`;
+             AND named.n IS NOT NULL AND btrim(named.n) <> '' AND NOT ${madeOfLivesSql('named.n', 'nm.id')})`;
 }
 
 /**
@@ -306,7 +313,7 @@ export function candidatePairsSql(among: string | null = null): string {
      GROUP BY LEAST(n.due_id, n.other_id), GREATEST(n.due_id, n.other_id), GREATEST(pd.reach_m, po.reach_m)
   ), measured AS (
     SELECT n.place_a, n.place_b, n.distance_m, n.reach_m,
-           (SELECT max(similarity(an, bn)) FROM unnest(a.names) AS an, unnest(b.names) AS bn)::real AS name_similarity,
+           COALESCE((SELECT max(similarity(an, bn)) FROM unnest(a.names) AS an, unnest(b.names) AS bn), 0)::real AS name_similarity,
            (n.distance_m <= ${EXACT_DISTANCE_M}
             AND EXISTS (SELECT 1 FROM unnest(a.names) AS an JOIN unnest(b.names) AS bn ON an = bn)) AS exact,
            a.kind_ids && b.kind_ids AS shared_kind,
@@ -326,7 +333,7 @@ export function candidatePairsSql(among: string | null = null): string {
     SELECT o.place_a, o.place_b,
            round(ST_Distance(oa.pin::geography, ob.pin::geography))::int AS distance_m,
            GREATEST(${reachSql('oa')}, ${reachSql('ob')}) AS reach_m,
-           (SELECT max(similarity(an, bn)) FROM unnest(${foldedNamesSql('oa')}) AS an, unnest(${foldedNamesSql('ob')}) AS bn)::real
+           COALESCE((SELECT max(similarity(an, bn)) FROM unnest(${foldedNamesSql('oa')}) AS an, unnest(${foldedNamesSql('ob')}) AS bn), 0)::real
              AS name_similarity,
            EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ka JOIN ${MEMBERSHIPS} kb ON kb.kind_id = ka.kind_id
                     WHERE ka.experience_id = o.place_a AND kb.experience_id = o.place_b) AS shared_kind
@@ -696,9 +703,10 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[])
  * 12 keeps apart only two components of one site, so a section of a site by a
  * statement is asked about the site's components (ADR-0263, #3120); 13 answers
  * two places to two components of one site that nothing ties further, from the
- * World Heritage list (ADR-0272, #3162).
+ * World Heritage list (ADR-0272, #3162); 14 compares no name made of the lives
+ * a place was part of (#3349).
  */
-export const PAIRING_RULE_VERSION = 13;
+export const PAIRING_RULE_VERSION = 14;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran
