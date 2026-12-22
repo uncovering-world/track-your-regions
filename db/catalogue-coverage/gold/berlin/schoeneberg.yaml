@@ -21,6 +21,8 @@ sources:
 unmodelled:
   - fact: "Schöneberg is first named on 3 November 1264; it became a town on 1 April 1898 and joined Berlin on 1 October 1920, and has been a quarter of the borough of Tempelhof-Schöneberg since 2001"
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
+  - fact: "In Schöneberg Marlene Dietrich was born at Leberstraße 65 on 27 December 1901, Christopher Isherwood lived at Nollendorfstraße 17 from 1930, and David Bowie at Hauptstraße 155 from 1976 to 1978"
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   A quarter of the old West Berlin between Kreuzberg and the Kurfürstendamm. Round Nollendorfplatz it has been the city's gay quarter since the 1920s.
   Christopher Isherwood lived in Nollendorfstraße 17, where Goodbye to Berlin is set; Marlene Dietrich was born in Leberstraße, and David Bowie lived at Hauptstraße 155 from 1976 to 1978.

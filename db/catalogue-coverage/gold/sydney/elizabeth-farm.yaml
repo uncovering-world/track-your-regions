@@ -41,6 +41,8 @@ unmodelled:
     missing: "a state's listing of a house and its year"
   - fact: "The refacing of the servants' quarters of Elizabeth Farm about 1833 is possibly John Verge's"
     missing: "a value held as attributed or probable, apart from one known for certain"
+  - fact: "Elizabeth Macarthur lived at Elizabeth Farm from 1793 until she died in 1850, and her husband John until he moved to Camden about 1833"
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The oldest European dwelling left in Australia, a low house with deep verandahs grown round the cottage of 1793, where the Macarthurs bred sheep.
   Its garden holds olive trees that seem to be the oldest left in the country. The rooms have no barriers: visitors walk through them and handle

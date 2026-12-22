@@ -5923,3 +5923,79 @@
   subject: sydney/the-wharf-theatre
   class: designation
   missing: "a state's listing of a wharf precinct and its year"
+- fact: "The painter Antonio Blanco lived and worked in the house of the Blanco Renaissance Museum from about 1952 until he died on 10 December 1999"
+  subject: bali/blanco-renaissance-museum
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "The painter Adrien-Jean Le Mayeur lived and worked in the house of the Museum Le Mayeur from the 1930s until 1958, and the dancer Ni Pollok, his wife, lived in it until she died on 18 July 1985"
+  subject: bali/museum-le-mayeur
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Käthe and Karl Kollwitz lived on Kollwitzplatz from 1891 to 1943, in a corner house that the war destroyed"
+  subject: berlin/kollwitzplatz
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "In Schöneberg Marlene Dietrich was born at Leberstraße 65 on 27 December 1901, Christopher Isherwood lived at Nollendorfstraße 17 from 1930, and David Bowie at Hauptstraße 155 from 1976 to 1978"
+  subject: berlin/schoeneberg
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Frederick the Great died in Sanssouci Palace on 17 August 1786"
+  subject: berlin/sanssouci-palace
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Aisha Fahmy lived in the Aisha Fahmy Palace with the actor Youssef Wahbi for six years"
+  subject: cairo/aisha-fahmy-palace
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Robert Gayer-Anderson lived in the houses of the Gayer-Anderson Museum from 1935 to 1942"
+  subject: cairo/gayer-anderson-museum
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "The chronicler Inca Garcilaso de la Vega was born and lived in the house of the Museo Histórico Regional in Cusco"
+  subject: cusco-region/museo-historico-regional
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Kūkai lived at Jingo-ji before he had Tō-ji and Kōya-san"
+  subject: kyoto/jingo-ji
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "The potter Kawai Kanjirō lived and worked in his house in Kyoto from 1937 until he died on 18 November 1966"
+  subject: kyoto/kawai-kanjiro-s-house
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "John Keats died in the apartment of the Keats–Shelley House on 23 February 1821"
+  subject: rome/keats-shelley-house
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "The popes Pius XII and Paul VI died in the Papal Palace of Castel Gandolfo"
+  subject: rome/papal-palace-of-castel-gandolfo
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "The painter Brett Whiteley worked in the Brett Whiteley Studio from 1985 and lived in it from 1987 until he died in 1992"
+  subject: sydney/brett-whiteley-studio
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "John Cadman, the government's coxswain, lived in Cadman's Cottage from 1827 to 1845"
+  subject: sydney/cadman-s-cottage
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Alexander Macleay, then his son William Sharp and his nephew William John Macleay lived in Elizabeth Bay House from 1839 to 1903"
+  subject: sydney/elizabeth-bay-house
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Elizabeth Macarthur lived at Elizabeth Farm from 1793 until she died in 1850, and her husband John until he moved to Camden about 1833"
+  subject: sydney/elizabeth-farm
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "William Charles Wentworth, who bought Vaucluse House in 1827, and his family lived in it from 1828 to 1853"
+  subject: sydney/vaucluse-house
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "The painters Brett Whiteley and Peter Kingston lived above Lavender Bay"
+  subject: sydney/lavender-bay
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "Edmund Barton, the first prime minister of Australia, died in the Hydro Majestic at Medlow Bath in 1920"
+  subject: sydney/the-hydro-majestic
+  class: person-tie
+  missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"

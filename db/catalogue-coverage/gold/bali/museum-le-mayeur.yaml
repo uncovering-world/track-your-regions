@@ -25,7 +25,7 @@ statements:
   outline: {osm: way/1507519314}
 kinds:
   art-museums: {}
-  famous-peoples-places: {}
+  famous-peoples-places: {type: residence}
 sources:
   - "https://en.wikipedia.org/wiki/Le_Mayeur_Museum"
   - "https://en.wikipedia.org/wiki/Adrien-Jean_Le_Mayeur"
@@ -33,6 +33,9 @@ sources:
   - "https://en.wikivoyage.org/wiki/Sanur"
   - "https://ebooks.denpasartourism.com/en/museum-le-mayur/"
   - "https://www.balipost.com/news/2026/11/28/600659/Penghormatan-pada-Maestro-Legong,Patung...html"
+unmodelled:
+  - fact: "The painter Adrien-Jean Le Mayeur lived and worked in the house of the Museum Le Mayeur from the 1930s until 1958, and the dancer Ni Pollok, his wife, lived in it until she died on 18 July 1985"
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The beach house of the Belgian painter Adrien-Jean Le Mayeur and the legong dancer Ni Pollok, his model and wife, with a small
   garden on the promenade of Sanur. About 88 of his pictures hang here, some on sacking and plywood from the years of
