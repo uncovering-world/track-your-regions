@@ -18,3 +18,10 @@ export type UserRole = (typeof USER_ROLES)[number];
 export const AUTH_PROVIDERS = ['local', 'google', 'apple'] as const;
 
 export type AuthProvider = (typeof AUTH_PROVIDERS)[number];
+
+/**
+ * How many days an account waits between its owner asking for it to be deleted
+ * and its erasure (#1176, ADR-0282): the person is told the date before they
+ * ask, and the server erases by it.
+ */
+export const ACCOUNT_DELETION_DAYS = 14;

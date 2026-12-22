@@ -14,7 +14,8 @@ import { isReadOnlyPreview } from '../config/previewMode.js';
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-in-production';
 const JWT_ISSUER = 'track-your-regions';
 const JWT_AUDIENCE = 'track-your-regions-app';
-const ACCESS_TOKEN_EXPIRY = '15m';
+/** How long an access token lives. */
+export const ACCESS_TOKEN_MINUTES = 15;
 export const REFRESH_TOKEN_EXPIRY_DAYS = 7;
 
 // =============================================================================
@@ -39,15 +40,27 @@ function generateRefreshToken(): string {
 // JWT Generation
 // =============================================================================
 
-export function generateAccessToken(user: User): string {
+/** Now, in the seconds a JWT counts time by. */
+const nowInSeconds = (): number => Date.now() / 1000;
+
+/**
+ * `signedInAt`, in a JWT's seconds, goes into the token of a session that a
+ * sign-in starts and into no other: a refreshed token names none, so it never
+ * reads as a sign-in just made (`signedInWithin`).
+ */
+export function generateAccessToken(user: User, signedInAt?: number): string {
   const payload: JWTPayload = {
     sub: user.id,
     uuid: user.uuid,
     role: user.role,
+    // To the millisecond (RFC 7519 allows a fraction), so a token issued in the
+    // same second as a deletion request is told from one issued before it.
+    iat: nowInSeconds(),
+    ...(signedInAt === undefined ? {} : { auth_time: signedInAt }),
   };
 
   return jwt.sign(payload, JWT_SECRET, {
-    expiresIn: ACCESS_TOKEN_EXPIRY,
+    expiresIn: `${ACCESS_TOKEN_MINUTES}m`,
     issuer: JWT_ISSUER,
     audience: JWT_AUDIENCE,
     jwtid: crypto.randomUUID(),
@@ -62,13 +75,35 @@ export function generateAccessToken(user: User): string {
 
 const tokenBlacklist = new Map<string, number>(); // jti → expiry timestamp (ms)
 
-// Clean up expired blacklist entries every 5 minutes
+/**
+ * The accounts whose tokens issued up to a moment are refused, because the
+ * account was asked to be deleted then (#1176): user id → that moment (ms). A
+ * cut lasts as long as a token does, and cancelling the deletion does not lift
+ * it: the tokens from before stay refused. `access_token_cuts` holds the same
+ * for the next start of the server (`services/accountDeletion.ts`).
+ */
+const tokenCuts = new Map<number, number>();
+
+/** Refuses every access token of the account issued up to `cutMs`. */
+export function refuseTokensIssuedBefore(userId: number, cutMs: number): void {
+  tokenCuts.set(userId, cutMs);
+}
+
+function isCut(payload: JWTPayload): boolean {
+  const cutMs = tokenCuts.get(payload.sub);
+  return cutMs !== undefined && Math.round((payload.iat ?? 0) * 1000) <= cutMs;
+}
+
+// Clean up expired blacklist entries and cuts every 5 minutes
 setInterval(() => {
   const now = Date.now();
   for (const [jti, expiresAt] of tokenBlacklist) {
     if (expiresAt <= now) {
       tokenBlacklist.delete(jti);
     }
+  }
+  for (const [userId, cutMs] of tokenCuts) {
+    if (cutMs + ACCESS_TOKEN_MINUTES * 60_000 <= now) tokenCuts.delete(userId);
   }
 }, 5 * 60 * 1000).unref();
 
@@ -109,7 +144,14 @@ export function verifyAccessToken(token: string): JWTPayload | null {
   if (payload.jti && isBlacklisted(payload.jti)) {
     return null;
   }
+  // So is one of an account asked to be deleted since.
+  if (isCut(payload)) return null;
   return payload;
+}
+
+/** Whether the session's own sign-in was at most `minutes` ago. False for a refreshed token, which names none. */
+export function signedInWithin(payload: JWTPayload | undefined, minutes: number): boolean {
+  return payload?.auth_time !== undefined && nowInSeconds() - payload.auth_time <= minutes * 60;
 }
 
 // =============================================================================
@@ -118,17 +160,29 @@ export function verifyAccessToken(token: string): JWTPayload | null {
 
 const MAX_REFRESH_TOKENS_PER_USER = 10;
 
-export async function createRefreshToken(userId: number, familyId?: string): Promise<string> {
+/**
+ * Null, with nothing written, for an account waiting to be erased or gone: no
+ * session starts for it (ADR-0282). The account's row is held in the mode a
+ * deletion request conflicts with, so of the two the second sees the first:
+ * the request revokes the token written here, or this finds the account waiting.
+ * The caller makes the access token first, so that one issued beside a request
+ * is older than its cut (`refuseTokensIssuedBefore`).
+ */
+export async function createRefreshToken(userId: number, familyId?: string): Promise<string | null> {
   const token = generateRefreshToken();
   const tokenHash = hashToken(token);
   const family = familyId || crypto.randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRY_DAYS * 24 * 60 * 60 * 1000);
 
-  await pool.query(
-    `INSERT INTO refresh_tokens (user_id, token_hash, family_id, expires_at)
-     VALUES ($1, $2, $3, $4)`,
+  const { rowCount } = await pool.query(
+    `WITH open_account AS (
+       SELECT id FROM users WHERE id = $1 AND deletion_requested_at IS NULL FOR SHARE
+     )
+     INSERT INTO refresh_tokens (user_id, token_hash, family_id, expires_at)
+     SELECT id, $2, $3, $4 FROM open_account`,
     [userId, tokenHash, family, expiresAt]
   );
+  if (rowCount === 0) return null;
 
   // Enforce concurrent session limit — revoke oldest tokens beyond the cap
   await pool.query(
@@ -457,11 +511,12 @@ export async function deleteVerificationTokensForUser(userId: number): Promise<v
 // Token Pair Generation
 // =============================================================================
 
-export async function generateTokenPair(user: User): Promise<AuthTokens> {
-  const accessToken = generateAccessToken(user);
+/** A session's two tokens, or null where the account starts none (`createRefreshToken`). `signedInAt`: `generateAccessToken`. */
+export async function generateTokenPair(user: User, signedInAt?: number): Promise<AuthTokens | null> {
+  const accessToken = generateAccessToken(user, signedInAt);
   const refreshToken = await createRefreshToken(user.id);
 
-  return { accessToken, refreshToken };
+  return refreshToken === null ? null : { accessToken, refreshToken };
 }
 
 // =============================================================================

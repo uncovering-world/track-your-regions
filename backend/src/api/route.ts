@@ -193,8 +193,9 @@ export function whenAnswered(res: Response, start: (next: NextFunction) => void)
   });
 }
 
-/** Whether a response schema hands the caller an access token. */
+/** Whether a response schema hands the caller an access token, in any of the answers it may be. */
 function declaresAccessToken(response: Answer): boolean {
+  if (response instanceof z.ZodUnion) return response.options.some(option => declaresAccessToken(option as z.ZodType));
   const shape = (response as { shape?: Record<string, unknown> }).shape;
   return typeof shape === 'object' && shape !== null && 'accessToken' in shape;
 }

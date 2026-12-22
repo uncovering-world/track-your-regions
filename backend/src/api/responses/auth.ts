@@ -54,6 +54,33 @@ export const CodeExchanged = z.strictObject({
 }).describe('An OAuth sign-in\'s one-time code exchanged for a session. The account is read afterwards.');
 export type CodeExchanged = z.infer<typeof CodeExchanged>;
 
+const erasedAfter = timestamp
+  .describe('The moment the account and everything recorded about the person is erased after (#1176).');
+
+export const DeletionPending = z.strictObject({
+  deletionToken: z.string()
+    .describe('Cancels the deletion or erases the account now, once and within ten minutes, and opens nothing else.'),
+  erasedAfter,
+}).describe('A right sign-in to an account its owner asked to delete: no session, only the choice between keeping the account and erasing it now.');
+export type DeletionPending = z.infer<typeof DeletionPending>;
+
+export const SignInAnswer = z.union([SessionStarted, DeletionPending])
+  .describe('What a sign-in answers: a session, or that the account waits to be erased.');
+export type SignInAnswer = z.infer<typeof SignInAnswer>;
+
+export const CodeExchangeAnswer = z.union([CodeExchanged, DeletionPending])
+  .describe('What an OAuth sign-in\'s one-time code is exchanged for: a session, or that the account waits to be erased.');
+export type CodeExchangeAnswer = z.infer<typeof CodeExchangeAnswer>;
+
+export const DeletionRequested = z.strictObject({ erasedAfter })
+  .describe('An account asked to be deleted: hidden and signed out everywhere from now on, and erased after the moment named unless its owner signs in and cancels.');
+export type DeletionRequested = z.infer<typeof DeletionRequested>;
+
+export const AccountErased = z.strictObject({
+  erased: z.literal(true),
+}).describe('An account erased, with everything recorded about the person.');
+export type AccountErased = z.infer<typeof AccountErased>;
+
 export const PasswordChanged = z.strictObject({
   accessToken,
   message: z.string().describe('The sentence to show, which says the other sessions were signed out.'),

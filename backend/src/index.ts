@@ -91,6 +91,10 @@ const startServer = async () => {
   // answer rather than die on a refusal while it finishes starting (#775).
   const { waitForDatabase } = await import('./db/waitForDatabase.js');
   await waitForDatabase(pool);
+  // Before anything is served: an access token outlives a restart, and those of
+  // an account just asked to be deleted stay refused (#1176).
+  const { restoreTokenCuts } = await import('./services/accountDeletion.js');
+  await restoreTokenCuts();
   // Every write the boot makes, and the timers that keep writing, unless this
   // process is a read-only preview of a branch (#2966).
   const { startBootWriters } = await import('./bootWriters.js');

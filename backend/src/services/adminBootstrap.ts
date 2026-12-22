@@ -51,7 +51,7 @@ export async function maybePromoteToAdmin(userId: number, accountEmail: string, 
     });
     let promoted = false;
     if (shouldPromote) {
-      const result = await client.query("UPDATE users SET role = 'admin' WHERE id = $1", [userId]);
+      const result = await client.query("UPDATE users SET role = 'admin' WHERE id = $1 AND deletion_requested_at IS NULL", [userId]);
       promoted = result.rowCount === 1;
     }
     await client.query('COMMIT');
@@ -60,7 +60,7 @@ export async function maybePromoteToAdmin(userId: number, accountEmail: string, 
       // The user id names the grant; the address stays out of the log (SECURITY.md § Data Classification).
       console.warn(`🔑 ADMIN GRANT: user id=${userId} reason=${adminEmail ? 'ADMIN_EMAIL match' : 'first-user dev fallback'}`);
     } else if (shouldPromote) {
-      console.warn(`⚠️  ADMIN GRANT SKIPPED: user id=${userId} not found (UPDATE matched 0 rows)`);
+      console.warn(`⚠️  ADMIN GRANT SKIPPED: user id=${userId} is gone or waiting to be erased (UPDATE matched 0 rows)`);
     }
     return promoted;
   } catch (err) {

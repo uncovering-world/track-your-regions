@@ -62,6 +62,8 @@ export interface JWTPayload {
   role: UserRole;
   iat?: number;
   exp?: number;
+  /** When the person signed in, in a token a sign-in issued; a refreshed one has none (#1176). */
+  auth_time?: number;
 }
 
 // =============================================================================
@@ -125,6 +127,16 @@ export const resendVerificationSchema = z.object({
 /** `POST /api/auth/exchange-code`: the one-time code an OAuth callback put in the address, 64 hex characters. */
 export const exchangeCodeSchema = z.object({
   code: z.string().min(1, 'Authorization code is required').max(128),
+});
+
+/** `POST /api/auth/delete-account`: the password, for an account that has one. */
+export const deleteAccountSchema = z.object({
+  password: z.string().min(1, 'Password is required').optional(),
+});
+
+/** `POST /api/auth/cancel-deletion` and `/erase-account`: the token a sign-in during the 14 days answered, 64 hex characters. */
+export const deletionTokenSchema = z.object({
+  deletionToken: z.string().min(1, 'Token is required').max(128),
 });
 
 /** `GET /api/auth/google`: the address Google may pre-select, as long as an email address can be. */

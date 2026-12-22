@@ -10,7 +10,9 @@
 import passport from 'passport';
 import type { z } from 'zod/v4';
 import type { RouteExchange } from '../../api/route.js';
-import type { AuthMessage, CodeExchanged, LoggedOut, PasswordChanged, PublicUser, SessionStarted } from '../../api/responses/auth.js';
+import type {
+  AuthMessage, CodeExchangeAnswer, LoggedOut, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
+} from '../../api/responses/auth.js';
 import { badRequest, createError, failure, notFound } from '../../middleware/errorHandler.js';
 import {
   hashPassword,
@@ -37,7 +39,8 @@ import { sendVerificationEmail } from '../../services/emailService.js';
 import type {
   changePasswordSchema, exchangeCodeSchema, loginSchema, registerSchema, resendVerificationSchema, verifyEmailSchema,
 } from '../../types/auth.js';
-import { clearRefreshCookie, consumeAuthCode, getRefreshToken, setRefreshCookie } from './sessionTokens.js';
+import { authCodes, clearRefreshCookie, getRefreshToken, setRefreshCookie } from './sessionTokens.js';
+import { answerSignIn } from './signIn.js';
 
 /** The sentence a breached password is refused with, naming how often it leaked. */
 function breachedPassword(breachCount: number): Error {
@@ -105,14 +108,15 @@ export async function register(
 
 /**
  * POST /api/auth/login
- * Login with email/password.
+ * Login with email/password. An account waiting to be erased is answered with
+ * that and no session (`answerSignIn`), once its password was right.
  * Rejects unverified local accounts with a specific error code so the
  * frontend can show a "resend verification email" option.
  */
 export async function login(
   _input: { body: z.output<typeof loginSchema> },
   { req, res }: RouteExchange,
-): Promise<SessionStarted> {
+): Promise<SignInAnswer> {
   // The local strategy reads the body passport sees; the schema has already
   // held it to an email and a password.
   let user: Express.User | false;
@@ -143,16 +147,7 @@ export async function login(
     throw failure('Please verify your email before logging in', 403, 'EMAIL_NOT_VERIFIED');
   }
 
-  let accessToken: string;
-  try {
-    const tokens = await generateTokenPair(fullUser);
-    setRefreshCookie(res, tokens.refreshToken);
-    accessToken = tokens.accessToken;
-  } catch (error) {
-    console.error('Login error:', error);
-    throw failure('Login failed', 500);
-  }
-  return { accessToken, user: toPublicUser(fullUser) };
+  return answerSignIn(fullUser, res, Date.now() / 1000);
 }
 
 // =============================================================================
@@ -175,17 +170,17 @@ export async function verifyEmail(
     console.error('Email verification error:', error);
     throw failure('Email verification failed', 500);
   }
-  if (!user) throw badRequest('Invalid or expired verification link');
 
-  try {
-    // Generate tokens (auto-login after verification)
-    const tokens = await generateTokenPair(user);
-    setRefreshCookie(res, tokens.refreshToken);
-    return { accessToken: tokens.accessToken, user: toPublicUser(user) };
-  } catch (error) {
+  // Generate tokens (auto-login after verification)
+  const tokens = user && await generateTokenPair(user).catch((error: unknown) => {
     console.error('Email verification error:', error);
     throw failure('Email verification failed', 500);
-  }
+  });
+  // No tokens: the account was asked to be deleted since the link was read,
+  // which ends its links with its sessions.
+  if (!user || !tokens) throw badRequest('Invalid or expired verification link');
+  setRefreshCookie(res, tokens.refreshToken);
+  return { accessToken: tokens.accessToken, user: toPublicUser(user) };
 }
 
 /**
@@ -240,12 +235,13 @@ export async function refresh(_input: unknown, { req, res }: RouteExchange): Pro
     const user = await findUserById(tokenData.userId);
     if (!user) throw refuse('User not found');
 
+    // The access token before the refresh token, as `createRefreshToken` asks,
+    // and naming no sign-in: a refresh is not one.
+    const accessToken = generateAccessToken(user);
     // Rotate refresh token (revoke old, create new)
     const newRefreshToken = await rotateRefreshToken(refreshToken);
     if (!newRefreshToken) throw refuse('Token rotation failed');
 
-    // Generate new access token (refresh token already created by rotateRefreshToken)
-    const accessToken = generateAccessToken(user);
     setRefreshCookie(res, newRefreshToken);
     return { accessToken, user: toPublicUser(user) };
   } catch (error) {
@@ -343,16 +339,14 @@ export async function changePassword(
   const user = await findUserById(userId).catch(changeFailed);
   if (!user) throw failure('User not found', 500);
 
-  try {
-    const tokens = await generateTokenPair(user);
-    setRefreshCookie(res, tokens.refreshToken);
-    return {
-      accessToken: tokens.accessToken,
-      message: 'Password changed successfully. All other sessions have been logged out.',
-    };
-  } catch (error) {
-    return changeFailed(error);
-  }
+  const tokens = await generateTokenPair(user).catch(changeFailed);
+  // The account was asked to be deleted meanwhile, which ended this session too.
+  if (!tokens) throw createError('Invalid or expired token', 401);
+  setRefreshCookie(res, tokens.refreshToken);
+  return {
+    accessToken: tokens.accessToken,
+    message: 'Password changed successfully. All other sessions have been logged out.',
+  };
 }
 
 function changeFailed(error: unknown): never {
@@ -366,17 +360,21 @@ function changeFailed(error: unknown): never {
 
 /**
  * POST /api/auth/exchange-code
- * Exchange a one-time authorization code for tokens.
- * Sets refresh token as httpOnly cookie, returns access token in body.
+ * Exchange a one-time authorization code for the session the sign-in starts.
+ * Sets refresh token as httpOnly cookie, returns access token in body; an
+ * account waiting to be erased is answered as at the login (`answerSignIn`).
  */
 export async function exchangeCode(
   { body: { code } }: { body: z.output<typeof exchangeCodeSchema> },
   { res }: RouteExchange,
-): Promise<CodeExchanged> {
-  const pending = consumeAuthCode(code);
-  if (!pending) throw createError('Invalid or expired authorization code', 401);
+): Promise<CodeExchangeAnswer> {
+  const signIn = authCodes.take(code);
+  const user = signIn && await findUserById(signIn.userId).catch((error: unknown) => {
+    console.error('Code exchange error:', error);
+    throw failure('Login failed', 500);
+  });
+  if (!signIn || !user) throw createError('Invalid or expired authorization code', 401);
 
-  setRefreshCookie(res, pending.refreshToken);
-  return { accessToken: pending.accessToken };
+  const answer = await answerSignIn(user, res, signIn.signedInAt);
+  return 'accessToken' in answer ? { accessToken: answer.accessToken } : answer;
 }
-

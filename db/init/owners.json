@@ -699,6 +699,12 @@
  ],
  "table_writers": [
   {
+   "table": "access_token_cuts",
+   "writer": "services/accountDeletion.ts",
+   "reader": "services/accountDeletion.ts",
+   "when": "an account is asked to be deleted, in the request's transaction; read when the server starts, deleted by the hourly erasure once no token of that moment lives"
+  },
+  {
    "table": "group_certifications",
    "writer": "db/groupCertificationWriter.ts",
    "reader": "whole_counted_expected()",

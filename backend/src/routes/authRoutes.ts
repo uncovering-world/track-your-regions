@@ -10,7 +10,8 @@
 
 import { defineRoute, REDIRECT } from '../api/route.js';
 import {
-  AuthMessage, CodeExchanged, LoggedOut, PasswordChanged, PublicUser, SessionStarted,
+  AuthMessage, CodeExchangeAnswer, LoggedOut, PasswordChanged, PublicUser, SessionStarted,
+  SignInAnswer,
 } from '../api/responses/auth.js';
 import {
   changePassword, exchangeCode, getProfile, login, logout, refresh, register, resendVerification, verifyEmail,
@@ -42,9 +43,9 @@ export const authRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/login', access: 'public', cache: 'token', limiter: loginLimiter,
-    summary: 'Sign in with email and password and set the refresh-token cookie',
+    summary: 'Sign in with email and password and set the refresh-token cookie, or learn that the account waits to be erased',
     body: loginSchema,
-    response: SessionStarted,
+    response: SignInAnswer,
     handler: login,
   }),
 
@@ -108,9 +109,9 @@ export const authRoutes = [
   // ===========================================================================
   defineRoute({
     method: 'post', path: '/exchange-code', access: 'public', cache: 'token', limiter: exchangeCodeLimiter,
-    summary: 'Exchange a one-time sign-in code for an access token and refresh cookie',
+    summary: 'Exchange a one-time sign-in code for an access token and refresh cookie, or learn that the account waits to be erased',
     body: exchangeCodeSchema,
-    response: CodeExchanged,
+    response: CodeExchangeAnswer,
     handler: exchangeCode,
   }),
 

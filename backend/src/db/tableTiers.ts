@@ -27,6 +27,7 @@ export type Tier = 'serving' | 'workbench';
 export type RelationName = keyof typeof RELATION_SCHEMAS;
 
 export const TABLE_TIERS: Record<RelationName, Tier> = {
+  access_token_cuts: 'serving',
   administrative_divisions: 'serving',
   ai_learned_rules: 'workbench',
   ai_settings: 'workbench',

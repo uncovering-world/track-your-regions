@@ -41,3 +41,15 @@ DROP TRIGGER IF EXISTS trg_keep_one_admin ON users;
 CREATE TRIGGER trg_keep_one_admin
     BEFORE UPDATE OF role, deletion_requested_at OR DELETE ON users
     FOR EACH ROW EXECUTE FUNCTION keep_one_admin();
+
+-- It references no account on purpose: it outlives the row it is about. An access token is valid for
+-- its 15 minutes whatever the database says, so the refusal of an account erased at once has to
+-- survive both the account and a restart. It holds an account's number and a moment, nothing else.
+CREATE TABLE IF NOT EXISTS access_token_cuts (
+    user_id INTEGER PRIMARY KEY,
+    cut_at TIMESTAMPTZ NOT NULL
+);
+
+COMMENT ON TABLE access_token_cuts IS 'The accounts whose access tokens issued up to a moment are refused, since the account was asked to be deleted then (#1176, ADR-0282). Written by services/accountDeletion.ts in the request''s own transaction, read by it when the server starts, and deleted by its hourly pass once a token of that moment has expired.';
+COMMENT ON COLUMN access_token_cuts.user_id IS 'The account, by its number alone: no key, since the row stays when the account is erased.';
+COMMENT ON COLUMN access_token_cuts.cut_at IS 'The moment of the request by the server''s clock, which dates its tokens too: one issued at it or before is refused.';
