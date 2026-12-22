@@ -695,6 +695,13 @@
     "backend/src/services/sync/mergeProposalFinder.ts (drainPairing, after the proposals it writes)",
     "backend/src/controllers/experience/liesWithinController.ts (a curator's no to a place lying within another, at once)"
    ]
+  },
+  {
+   "function": "shown_reading",
+   "does": "answers what the accepted readings of a place in a kind make it show of its five view fields, and with a record a run brings, what they would make it show with that reading accepted; it writes nothing",
+   "called_by": [
+    "backend/src/db/shownReading.db.test.ts (its specs)"
+   ]
   }
  ],
  "table_writers": [
