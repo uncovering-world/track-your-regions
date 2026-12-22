@@ -41,6 +41,7 @@ import type {
 } from '../../types/auth.js';
 import { authCodes, clearRefreshCookie, getRefreshToken, setRefreshCookie } from './sessionTokens.js';
 import { answerSignIn } from './signIn.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 /** The sentence a breached password is refused with, naming how often it leaked. */
 function breachedPassword(breachCount: number): Error {
@@ -98,7 +99,7 @@ export async function register(
       }
     }
   } catch (error) {
-    console.error('Registration error:', error);
+    console.error('Registration error:', loggedError(error));
     throw failure('Registration failed', 500);
   }
   if (breachCount > 0) throw breachedPassword(breachCount);
@@ -128,7 +129,7 @@ export async function login(
       })(req, res, reject);
     });
   } catch (error) {
-    console.error('Login error:', error);
+    console.error('Login error:', loggedError(error));
     throw failure('Authentication failed', 500);
   }
 
@@ -137,7 +138,7 @@ export async function login(
   if (!user) throw createError('Invalid email or password', 401);
 
   const fullUser = await findUserById(user.id).catch((error: unknown) => {
-    console.error('Login error:', error);
+    console.error('Login error:', loggedError(error));
     throw failure('Login failed', 500);
   });
   if (!fullUser) throw failure('User not found', 500);
@@ -167,13 +168,13 @@ export async function verifyEmail(
   try {
     user = await verifyEmailToken(token);
   } catch (error) {
-    console.error('Email verification error:', error);
+    console.error('Email verification error:', loggedError(error));
     throw failure('Email verification failed', 500);
   }
 
   // Generate tokens (auto-login after verification)
   const tokens = user && await generateTokenPair(user).catch((error: unknown) => {
-    console.error('Email verification error:', error);
+    console.error('Email verification error:', loggedError(error));
     throw failure('Email verification failed', 500);
   });
   // No tokens: the account was asked to be deleted since the link was read,
@@ -201,7 +202,7 @@ export async function resendVerification(
       await sendVerificationEmail(email, token);
     }
   } catch (error) {
-    console.error('Resend verification error:', error);
+    console.error('Resend verification error:', loggedError(error));
     throw failure('Failed to resend verification email', 500);
   }
   // Always return the same response (credential enumeration resistance)
@@ -246,7 +247,7 @@ export async function refresh(_input: unknown, { req, res }: RouteExchange): Pro
     return { accessToken, user: toPublicUser(user) };
   } catch (error) {
     if ((error as { statusCode?: unknown }).statusCode === 401) throw error;
-    console.error('Refresh error:', error);
+    console.error('Refresh error:', loggedError(error));
     throw failure('Token refresh failed', 500);
   }
 }
@@ -268,7 +269,7 @@ export async function logout(_input: unknown, { req, res }: RouteExchange): Prom
       await revokeRefreshToken(refreshToken);
     }
   } catch (error) {
-    console.error('Logout error:', error);
+    console.error('Logout error:', loggedError(error));
     // Still answer success - we don't want to leak info
   }
   clearRefreshCookie(res);
@@ -284,7 +285,7 @@ export async function getProfile({ caller }: { caller: Express.User }): Promise<
   try {
     user = await findUserById(caller.id);
   } catch (error) {
-    console.error('Get profile error:', error);
+    console.error('Get profile error:', loggedError(error));
     throw failure('Failed to get profile', 500);
   }
   if (!user) throw notFound('User not found');
@@ -350,7 +351,7 @@ export async function changePassword(
 }
 
 function changeFailed(error: unknown): never {
-  console.error('Change password error:', error);
+  console.error('Change password error:', loggedError(error));
   throw failure('Password change failed', 500);
 }
 
@@ -370,7 +371,7 @@ export async function exchangeCode(
 ): Promise<CodeExchangeAnswer> {
   const signIn = authCodes.take(code);
   const user = signIn && await findUserById(signIn.userId).catch((error: unknown) => {
-    console.error('Code exchange error:', error);
+    console.error('Code exchange error:', loggedError(error));
     throw failure('Login failed', 500);
   });
   if (!signIn || !user) throw createError('Invalid or expired authorization code', 401);

@@ -24,6 +24,7 @@ import type {
   experienceIdParamSchema, movedRegionVisitAnswerBodySchema, placeSideBodySchema, regionIdParamSchema,
   visitedRegionBodySchema, worldViewIdParamSchema,
 } from '../../types/index.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 /**
  * Why a region with neither a division nor an outline takes no tick
@@ -53,7 +54,7 @@ export async function getRegionVisitStates(
   try {
     rows = await regionVisitStates(caller.id, worldViewId);
   } catch (error) {
-    console.error('Error reading visited regions:', error);
+    console.error('Error reading visited regions:', loggedError(error));
     throw failure('Failed to get visited regions', 500);
   }
   return rows.map(row => ({
@@ -85,7 +86,7 @@ async function tickRegionAnswer(caller: Express.User, regionId: number, notes: s
   try {
     written = await tickRegion(caller.id, regionId, notes);
   } catch (error) {
-    console.error('Error marking region as visited:', error);
+    console.error('Error marking region as visited:', loggedError(error));
     throw failure('Failed to mark region as visited', 500);
   }
   if (!written.found) throw notFound('Region not found');

@@ -12,6 +12,7 @@ import { waitingAccount } from '../../services/accountDeletion.js';
 import { generateTokenPair, toPublicUser } from '../../services/authService.js';
 import type { User } from '../../types/auth.js';
 import { deletionTokens, setRefreshCookie } from './sessionTokens.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 /** A session of the account: its refresh cookie set, its access token in the body. Null where the account starts none. */
 export async function startSession(user: User, res: Response, signedInAt: number): Promise<SessionStarted | null> {
@@ -34,7 +35,7 @@ export async function answerSignIn(user: User, res: Response, signedInAt: number
       };
     }
   } catch (error) {
-    console.error('Login error:', error);
+    console.error('Login error:', loggedError(error));
     throw failure('Login failed', 500);
   }
   // Cancelled or erased in another tab between the two reads.

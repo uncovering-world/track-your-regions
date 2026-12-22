@@ -13,6 +13,7 @@
 import { ACCOUNT_DELETION_DAYS } from '@tyr/shared/auth';
 import { pool, rollbackQuietly } from '../db/index.js';
 import type { AccessTokenCutsRow } from '../db/schema.generated.js';
+import { loggedError } from '../middleware/loggedError.js';
 import { ACCESS_TOKEN_MINUTES, refuseTokensIssuedBefore } from './authService.js';
 
 /** The interval between the request and the erasure. In hours, so no change of clocks in the session's time zone moves it. */
@@ -117,12 +118,11 @@ export async function eraseAccount(userId: number, requestedAt: string): Promise
  * next pass. The delete asks the date again, so an account cancelled since the
  * list was read stays, and of two processes erasing one account the second
  * finds it gone. The cuts no living token is older than go with the same pass.
- * Failures are logged by the account's id and the error's message, never its
- * detail, which quotes the row; none is thrown.
+ * Failures are logged by the account's id; none is thrown.
  */
 export async function eraseDueAccounts(): Promise<void> {
   const failed = (what: string, error: unknown): void =>
-    console.error('%s: %s', what, error instanceof Error ? error.message : 'unknown error');
+    console.error('%s:', what, loggedError(error));
   await pool.query('DELETE FROM access_token_cuts WHERE cut_at <= $1', [oldestLivingToken()])
     .catch((error: unknown) => failed('Deleting the access token cuts that are over failed', error));
   let due: { id: number }[];

@@ -430,7 +430,7 @@ cancel that or to erase it now
   most ten minutes old and sends nothing (403 `RECENT_SIGN_IN_REQUIRED`). The last admin gets 409
   `LAST_ADMIN`. It revokes every refresh token, deletes the verification links, refuses the access
   tokens issued so far, clears the cookie, and sends the person a letter with the date. The letter is
-  not waited for, and one that fails is logged by the mailer's code and never by the address.
+  not waited for, and one that fails is logged through `loggedError`, with every address masked.
 - **A right sign-in during the days** answers `{ deletionToken, erasedAfter }` and no cookie. The
   token lives ten minutes, works once, and answers only the request it was given for.
 - **`POST /api/auth/cancel-deletion`**, body `{ deletionToken }`, clears the date and answers a

@@ -7,6 +7,7 @@ import { maybePromoteToAdmin } from './adminBootstrap.js';
 import { userAgent } from '../config/userAgent.js';
 import { ANSWER_MEGABYTES, readTextAnswer } from './outsideAnswer.js';
 import { isReadOnlyPreview } from '../config/previewMode.js';
+import { loggedError } from '../middleware/loggedError.js';
 
 // =============================================================================
 // Configuration
@@ -495,7 +496,7 @@ export async function verifyEmailToken(token: string): Promise<User | null> {
         user = await findUserById(userId);
       }
     } catch (err) {
-      console.error('Admin promotion failed after email verification (continuing):', err);
+      console.error('Admin promotion failed after email verification (continuing):', loggedError(err));
     }
   }
   return user;

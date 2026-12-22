@@ -7,6 +7,7 @@ import { CURATOR_SCOPES_SQL, curatorScopeOf, type CuratorScopeOfUserRow } from '
 import { pool } from '../../db/index.js';
 import type { UsersRow } from '../../db/schema.generated.js';
 import { failure, notFound } from '../../middleware/errorHandler.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 type AccountRow = Pick<UsersRow, 'id' | 'uuid' | 'email' | 'display_name' | 'role' | 'avatar_url'>;
 
@@ -28,7 +29,7 @@ export async function getMyAccount({ caller }: { caller: Express.User }): Promis
       curatorScopes = scopesResult.rows.map(curatorScopeOf);
     }
   } catch (error) {
-    console.error('Error getting user:', error);
+    console.error('Error getting user:', loggedError(error));
     throw failure('Failed to get user', 500);
   }
   if (!account) throw notFound('User not found');
