@@ -6353,7 +6353,7 @@ plaques and stones that mark them, and admits them on the fame of the person (#1
 [ADR-0277](../decisions/0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md)).
 The marker is how the place is known and no part of what it is, so neither its name nor its type speaks of
 one. What was raised to remember a person stays in Monuments & memorials. The kind has no
-`crowding_limit`, so a city lists every one of its places. The source has a card and a run of its own on the sync panel: it reads no Wikidata, so it is outside the
+`crowding_limit`, so a city lists every one of its places. The source has a card and a run of its own on the sync panel: it asks Wikidata nothing, so it is outside the
 place pass.
 
 **Who counts** is committed data: `db/famous-people/people.jsonl`, the world list and the local one.
@@ -6407,11 +6407,11 @@ here". A marker that says "about a block from" reads *here*, as Martin Luther Ki
 Version 2 read the acts of 9 of 613 differently, all near the line (ADR-0280).
 
 The acts admit nothing. They make the place's name, its types and the card's line. A call that failed, or gave an answer outside its
-options, leaves the acts the place holds (`withHeldActs` in `subjectWrites.ts`), and a new place is
+options, leaves the acts the place holds (`withHeldFacts` in `subjectWrites.ts`), and a new place is
 "…: spent time here", with no type, until a later run reads them. The closing line says how many were left unread and why.
 
 **What is written** (`service.ts`). The place is known by its object, `node/12853567920`. *Commemorates* names the people whose life the marker marks, `via`
-`map-subject`, each with their acts and years (`acts`, `near`, `from_year`, `until_year` in § Whom or what a place commemorates). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
+`map-subject`, each with their acts and years (`acts`, `near`, `from_year`, `until_year` in § Whom or what a place commemorates), and with who they were and their article (below). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
 which also pins the object in later layers; it is no `metadata.osm`, which speaks of an outline and
 goes with it, so a marker merged with a place Wikidata names keeps both. `metadata.inscription` holds the inscription as the map writes
 it, a field readers are shown. The picture is the first Commons file the object's `wikimedia_commons` or
@@ -6421,6 +6421,17 @@ code `famous-life`, with the people and their list (`world` where any of them is
 reading was stays in `workbench.life_marker_readings`. The place's card and Discover's panel show
 "© OpenStreetMap contributors", since its name and point are read from the map (`PlaceMapCredit`,
 ADR-0059 decision 3).
+
+**Who each person was** (`places/whoTheyWere.ts`, [ADR-0290](../decisions/0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md), #3363). `whoTheyWere(items)` answers a short description and an
+article of any person, on our lists or not. The description is Wikidata's English one from the kept copy, "Austrian
+dramatist and poet (1791-1872)". The English article is the one the kept structure of English Wikipedia ties
+to the item, since the copy of Wikidata holds the sitelinks of few people; a person without one
+takes the article in another language `chosenArticles` picks for a work. Nothing is asked of an outside
+service. The run stores both on the subject, `description` and `article_url`, and a reader never reads the
+copies. Neither is a change of the place: `sameSubjects` compares neither, so the run writes them as it does
+a label, with no change record, no review card and no *New* badge. What a copy does not say, or a copy that is
+not held, takes nothing off the card (`withHeldFacts`). On a list a curator saved, the run fills in the two
+where the list says neither and leaves the rest of it (`curatorListFilled`).
 
 **The name and the types** are made from the people and their acts, by one rule the run, a curator's edit and
 the filters share. `lifePlaceName` (`@tyr/shared/commemorates`) gives the name, the person first
@@ -6475,21 +6486,30 @@ place only Famous people's markers' own record holds, so the curator's words sta
 **What the card says** (`MarkedLives`, on Map mode's open card and in Discover's panel). Each person has
 a line in place of *Commemorates*: "Elin Pelin lived, worked and died here", "Ada Lovelace lived near
 here", "George Frideric Handel lived and died here, 1723–1759", or, with no act read, "A place in the life of J. R. R. Tolkien". Under it the inscription is
-quoted in its own language. A marker that names anyone of the world list carries the badge *Person known
+quoted in its own language. The person's name is a link to their article, and under their line, smaller,
+stands who they were: "Austrian dramatist and poet (1791–1872)". Nothing stands there where Wikidata has no words. A marker that names anyone of the world list carries the badge *Person known
 worldwide* (`KnownWorldwideChip`) on its row in the list, on its open card, on Discover's card and in
 its panel. A region list's row carries it as `person_known_worldwide`, read off the admission evidence of the
 membership the row is shown under while that membership admits the place (`knownWorldwideSql`), and
 absent everywhere else. A marker a curator let back in holds no evidence, so it shows no badge until a
 run admits it again.
 
-**What a list says** (ADR-0280, narrowed by ADR-0281). The name says whose place it is and what happened, so
-the line under it says when: "1924–1927" under one "Kurt Gödel: lived here" and "1939–1940" under another,
+**What a list says** (ADR-0280, narrowed by ADR-0281 and ADR-0290). The name says whose place it is and what happened, so
+the line under it says who they were and when: "Austrian dramatist and poet, here 1812–1813". The years in
+brackets at the end of the description are left out there (`withoutLastYears`), since two pairs of years
+would be read as one another. Of several people it says each in the name's order, parted by semicolons, by name
+only where one of them has no description. The line takes two lines and is cut after them (`saysWho` of
+`PlaceSubtitle`). With no description at all it says when alone: "1924–1927" under one "Kurt Gödel: lived here" and "1939–1940" under another,
 "1828" under "Franz Schubert: died here", "From 1945", "Until 1903". A year of one of several acts says
 which: "Died in 1929". A place with no year read has no line. It
 stands where a place's subtitle does, on the list's row, Discover's card and both hover cards (`subtitleOf`
-in `lifeWords.ts`), and gives way to a subtitle a curator writes. The row carries the people, their acts and
+in `lifeWords.ts`), and gives way to a subtitle of the place's own. The row carries the people, who they were (`who`), their acts and
 their years as `marked_lives` (`markedLivesSql`), and the words are made from them, so a curator's
 correction moves the row and the card alike. Two people whose years differ are named, each with theirs.
+
+**Who a person was is not corrected here** (ADR-0290 decision 5). A wrong person is corrected by naming another,
+and the search that finds them brings their description and English article with no extra step. The words themselves are
+Wikidata's about the person, so a wrong one is corrected on Wikidata and the next copy brings it.
 
 **A curator's correction** (ADR-0279 decision 6). On a marker the curation dialog asks, for each person
 under *Commemorates*, what they did there: a box per act, one for *Near the marker, not at it*, the years
@@ -8948,7 +8968,8 @@ keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines
 `war-narrowed-by-lead`, `war-narrowed-to-person`) where one replaced its war, `map-subject`
 (`MAP_SUBJECT`) for a famous person's marker, or `curator`
 (`CURATOR_COMMEMORATION`) for a curator's list. `experience_subjects` holds its subjects in order:
-the item, the label, the English article, the role (below), the source whose run read it (or the
+the item, the label, the article (the English one, or a famous person's in another language where there is no English one), who they were
+(`description`, read by Famous people's markers' run and a curator's search alone), the role (below), the source whose run read it (or the
 curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`). A subject read from a marker's
 map tag also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
 reads them, and `from_year` and `until_year`, each null where the marker does not say it. A curator's *Commemorates* list holds them where the curator says them, and every other
@@ -8977,7 +8998,7 @@ read" with a line of no subjects; no reader or screen asks that yet, so a run wr
 and the distinction arrives with the first reader that needs it, a curator's "what does this
 commemorate?" question for one. A place's own line is the place's whichever kind offers it: a
 memorial church keeps it under Places of worship. The object read serves the lines as
-`ExperienceDetail.commemorates` and `ExperienceDetail.depicts`, `[{ qid, label, article_url, role }]`,
+`ExperienceDetail.commemorates` and `ExperienceDetail.depicts`, `[{ qid, label, article_url, description?, role }]`,
 empty where the place holds none (`placeSubjectLines` in `experienceQueryController.ts`), and
 `CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …". On a line `via` `map-subject` each
 subject also carries `acts` and `near`, an empty list where none is read, and `from_year` and `until_year` where they
@@ -9023,8 +9044,9 @@ the subjects as chips under *Commemorates* (`CommemoratesField`); a chip is remo
 person or event* finds one on Wikidata by name. The edit (`PATCH /api/experiences/:id/edit`,
 `commemorates` in `editExperienceBodySchema`) sends the list whole, and the server holds each
 subject to the shape a run stores (`commemoratesSchemas.ts`): an item `Q` and its number, a label
-tidied as every stored name is and within Wikidata's limit on one, and an article that is an
-`https://en.wikipedia.org/wiki/…` page or null (`isEnglishWikipediaArticleUrl` in
+tidied as every stored name is and within Wikidata's limit on one, a description held to the same limit
+where the search showed one, and an article that is a page of a Wikipedia edition,
+`https://en.wikipedia.org/wiki/…`, or null (`isWikipediaArticleUrl` in
 `urlSafety.ts`), each item once. `editExperience` writes the line as the curator's (`via: 'curator'`,
 `read_from: 'curator'`) through `subjectWriter.ts` under the place's lock, and claims
 `subjects.commemorates` in `curated_fields`, with the old and new lists on the `edited` row of the

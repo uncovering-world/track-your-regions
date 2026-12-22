@@ -20,7 +20,13 @@ const LIFE_YEARS = {
 export const CommemoratedSubject = z.strictObject({
   qid: z.string().describe('The subject\'s Wikidata item.'),
   label: z.string(),
-  article_url: z.string().nullable().describe('Its English Wikipedia article, or null where it has none.'),
+  article_url: z.string().nullable().describe(
+    'Its Wikipedia article: the English one, or on a famous person\'s place one in another language where there is no English one. Null where it has none.',
+  ),
+  description: z.string().optional().describe(
+    'Who they were, as Wikidata\'s short English description says it (#3363): `Austrian dramatist and poet (1791-1872)` of Franz Grillparzer.'
+    + ' Absent where none is known, which is so of most subjects of a monument: only the famous people\'s run and a curator\'s search read it.',
+  ),
   role: z.string().nullable().describe(
     'The form the work shows it in, without "as" (#2485): the Neptune Fountain shows the Rhine as `women`. Null where none is said.',
   ),
@@ -38,12 +44,16 @@ export type CommemoratedSubject = z.infer<typeof CommemoratedSubject>;
 
 export const MarkedLife = z.strictObject({
   label: z.string().describe('The person.'),
+  who: z.string().optional().describe(
+    'Who they were (#3363), the `description` of the place\'s own read without the years of their life in brackets, which would'
+    + ' stand beside the years they were there: `Austrian dramatist and poet`. Absent where none is known.',
+  ),
   acts: z.array(z.enum(LIFE_ACTS)).describe('What they did there, in the order of a life. Empty where the marker says none of these.'),
   near: z.boolean(),
   ...LIFE_YEARS,
 }).describe(
-  'One person whose life a place was part of: a row\'s type filters read the acts, and the line under its name the years'
-  + ' (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.',
+  'One person whose life a place was part of: a row\'s type filters read the acts, and the line under its name who they were'
+  + ' and the years (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.',
 );
 export type MarkedLife = z.infer<typeof MarkedLife>;
 

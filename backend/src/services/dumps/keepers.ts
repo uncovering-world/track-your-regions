@@ -174,7 +174,7 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     schedule: scheduled('pageviews-user', WEEKLY),
   },
   'enwiki-page': {
-    title: 'English Wikipedia\'s structure', feeds: 'Its articles and categories: what a memorial commemorates, a museum\'s holdings, the street art a city lists.', build: buildStructure, latest: latestStructure, samples: false, fromCopy: false,
+    title: 'English Wikipedia\'s structure', feeds: 'Its articles and categories: what a memorial commemorates, a museum\'s holdings, the street art a city lists, a famous person\'s article.', build: buildStructure, latest: latestStructure, samples: false, fromCopy: false,
     schedule: scheduled('enwiki-page', WEEKLY),
   },
   'wikipedia-redirects': {

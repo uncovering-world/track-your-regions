@@ -745,6 +745,7 @@ export interface ExperienceSubjectsRow {
   source_id: number;
   read_from: string;
   statement: string | null;
+  description: string | null;
   acts: string[] | null;
   near: boolean | null;
   from_year: number | null;
@@ -2415,6 +2416,7 @@ export const COLUMN_WIDTHS = {
     role: 60,
     read_from: 12,
     statement: 80,
+    description: 250,
     acts: 8,
   },
   experience_sync_bars: {

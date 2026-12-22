@@ -250,17 +250,17 @@ export function normalizeStorableUrl(value: string): string {
 }
 
 /**
- * Is this an English Wikipedia article, over TLS? The one link a subject a place
- * commemorates may carry (#2144): what a curator's correction stores is what
- * the run stores, Wikidata's English sitelink, so no other host, no other
- * protocol and no page that is not under `/wiki/` is a subject's article. Read
- * off the parser, as every rule here is, so `JAVASCRIPT:` or a tab inside the
- * scheme is no article either.
+ * Is this an article of a Wikipedia edition, over TLS? The one link a subject a
+ * place commemorates may carry (#2144): the English article, or for a famous
+ * person without one an article in another language (#3363), so no other host,
+ * no other protocol and no page that is not under `/wiki/` is a subject's
+ * article. Read off the parser, as every rule here is, so `JAVASCRIPT:` or a
+ * tab inside the scheme is no article either.
  */
-export function isEnglishWikipediaArticleUrl(value: string): boolean {
+export function isWikipediaArticleUrl(value: string): boolean {
   if (!isStorableHttpUrl(value)) return false;
   const url = new URL(value);
-  return isHttpsUrl(url) && url.hostname === 'en.wikipedia.org' && url.port === ''
+  return isHttpsUrl(url) && /^(?!www\.)[a-z][a-z-]{1,15}\.wikipedia\.org$/.test(url.hostname) && url.port === ''
     && url.username === '' && url.password === ''
     && url.pathname.startsWith('/wiki/') && url.pathname.length > '/wiki/'.length;
 }
@@ -270,4 +270,4 @@ export const STORABLE_HTTP_URL_MESSAGE = 'URL must be an absolute http(s) URL';
 export const DISPLAYABLE_PICTURE_URL_MESSAGE =
   'Image URL must be a Wikimedia Commons picture file or an /images/ path on this site';
 export const PICTURE_FETCH_URL_MESSAGE = 'Only Wikimedia Commons URLs are allowed';
-export const ENGLISH_WIKIPEDIA_ARTICLE_MESSAGE = 'An article must be an https://en.wikipedia.org/wiki/ page';
+export const WIKIPEDIA_ARTICLE_MESSAGE = 'An article must be a Wikipedia page, such as https://en.wikipedia.org/wiki/Franz_Kafka';

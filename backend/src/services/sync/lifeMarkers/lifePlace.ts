@@ -20,7 +20,7 @@ import { typesOfActs, type PlaceTypeOf } from '@tyr/shared/placeTypes';
 import { claimedSql } from '../../../db/claims.js';
 import { MEMBERSHIPS, membershipAdmittedSql, sourcePlacesSql } from '../../../db/membership.js';
 import { placeSubjectLines } from '../../../db/subjectWriter.js';
-import { withHeldActs } from '../subjectWrites.js';
+import { withHeldFacts } from '../subjectWrites.js';
 
 /** A place as Famous people's markers hold it: its names and type, whether the names stay, and its line of lives. */
 export interface HeldLifePlace {
@@ -79,5 +79,5 @@ export function madeOf(held: HeldLifePlace | null, lives: readonly CommemoratedS
 /** The lives the place holds once a run has written `read`: a curator's own list, or the run's with the acts it could not read. */
 export function livesAfter(held: HeldLifePlace | null, read: Commemorates): readonly CommemoratedSubject[] {
   if (held?.livesClaimed && held.lives) return held.lives.subjects;
-  return withHeldActs(held?.lives ?? null, read)?.subjects ?? [];
+  return withHeldFacts(held?.lives ?? null, read)?.subjects ?? [];
 }

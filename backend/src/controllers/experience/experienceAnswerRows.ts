@@ -77,13 +77,33 @@ function servedYears(from: number | null | undefined, until: number | null | und
 
 /** One life of a marker as `markedLivesSql` builds it. */
 interface MarkedLifeRow extends Pick<MarkedLife, 'label' | 'acts' | 'near'> {
+  description: string | null;
   from_year: number | null;
   until_year: number | null;
 }
 
+/**
+ * Who somebody was without the years in brackets at the end, the span of their
+ * life or a term: "Austrian dramatist and poet (1791-1872)" is "Austrian
+ * dramatist and poet". A row says when they were at the place, and two pairs of
+ * years on one line would be read as one another. Years inside the words stay.
+ */
+export function withoutLastYears(description: string): string {
+  let words = description.trim();
+  while (words.endsWith(')')) {
+    const bracket = words.lastIndexOf('(');
+    if (bracket < 0 || !/\d/.test(words.slice(bracket))) break;
+    words = words.slice(0, bracket).trimEnd();
+    // "(1948–1953) - (1886–1973)": what parted the two goes with the second.
+    if (/[,–-]$/.test(words)) words = words.slice(0, -1).trimEnd();
+  }
+  return words;
+}
+
 /** A marker's life, key by key. */
-function markedLifeOf({ label, acts, near, from_year, until_year }: MarkedLifeRow): MarkedLife {
-  return { label, acts, near, ...servedYears(from_year, until_year) };
+function markedLifeOf({ label, description, acts, near, from_year, until_year }: MarkedLifeRow): MarkedLife {
+  const who = withoutLastYears(description ?? '');
+  return { label, ...(who ? { who } : {}), acts, near, ...servedYears(from_year, until_year) };
 }
 
 /**
@@ -95,7 +115,8 @@ function markedLifeOf({ label, acts, near, from_year, until_year }: MarkedLifeRo
  */
 function servedSubjects(line: Commemorates | undefined): CommemoratedSubject[] {
   return (line?.subjects ?? []).map(subject => ({
-    qid: subject.item, label: subject.label, article_url: subject.articleUrl, role: subject.role ?? null,
+    qid: subject.item, label: subject.label, article_url: subject.articleUrl, ...(subject.description ? { description: subject.description } : {}),
+    role: subject.role ?? null,
     ...(line?.via === MAP_SUBJECT || subject.acts ? { acts: subject.acts ?? [], near: subject.near ?? false, ...servedYears(subject.fromYear, subject.untilYear) } : {}),
   }));
 }

@@ -62,6 +62,10 @@ of them as a place of the person's life at 0.6 or more, and one place per person
 609 places: 126 of people on the world list (76 people) and 483 of the local one (381 people). 143
 name a picture on Commons.
 
+**Who the people are** (#3363, ADR-0290) is not on the map. The run reads it from two kept copies, of whose
+sources the terms hold there: Wikidata's English description (CC0) and the article English Wikipedia's structure ties to
+the item. On 2026-12-22, 457 of the 459 people held had a description, and all 459 an English article.
+
 **Scorecard notes.**
 - **Completeness: 1.** 641 of the 1,763 markers have no inscription, the one at Einstein's
   home on Haberlandstraße in Berlin among them (`node/671785382`): a transparent board of 2013, tagged

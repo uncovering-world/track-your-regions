@@ -2575,11 +2575,13 @@ export const MarkedLifeActsItem = {
 } as const;
 
 /**
- * One person whose life a place was part of: a row's type filters read the acts, and the line under its name the years (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.
+ * One person whose life a place was part of: a row's type filters read the acts, and the line under its name who they were and the years (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.
  */
 export interface MarkedLife {
   /** The person. */
   label: string;
+  /** Who they were (#3363), the `description` of the place's own read without the years of their life in brackets, which would stand beside the years they were there: `Austrian dramatist and poet`. Absent where none is known. */
+  who?: string;
   /** What they did there, in the order of a life. Empty where the marker says none of these. */
   acts: MarkedLifeActsItem[];
   near: boolean;
@@ -4244,10 +4246,12 @@ export interface CommemoratedSubject {
   qid: string;
   label: string;
   /**
-     * Its English Wikipedia article, or null where it has none.
+     * Its Wikipedia article: the English one, or on a famous person's place one in another language where there is no English one. Null where it has none.
      * @nullable
      */
   article_url: string | null;
+  /** Who they were, as Wikidata's short English description says it (#3363): `Austrian dramatist and poet (1791-1872)` of Franz Grillparzer. Absent where none is known, which is so of most subjects of a monument: only the famous people's run and a curator's search read it. */
+  description?: string;
   /**
      * The form the work shows it in, without "as" (#2485): the Neptune Fountain shows the Rhine as `women`. Null where none is said.
      * @nullable
@@ -5664,6 +5668,7 @@ export type EditExperienceBodyCommemoratesItem = {
   label: string;
   /** @nullable */
   articleUrl: string | null;
+  description?: string;
   role?: string;
   /** @maxItems 5 */
   acts?: EditExperienceBodyCommemoratesItemActsItem[];
@@ -5689,6 +5694,7 @@ export type EditExperienceBodyDepictsItem = {
   label: string;
   /** @nullable */
   articleUrl: string | null;
+  description?: string;
   role?: string;
 };
 

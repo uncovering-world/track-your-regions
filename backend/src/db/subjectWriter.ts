@@ -55,7 +55,7 @@ function rowOf(line: SubjectLine, subject: CommemoratedSubject, ordinal: number,
   const acts = byCurator || readFrom === 'map-tag' ? subject.acts ?? null : null;
   return {
     line, ordinal, item: subject.item, label: subject.label, article_url: subject.articleUrl,
-    role: subject.role ?? null,
+    description: subject.description ?? null, role: subject.role ?? null,
     source_id: sourceId, read_from: readFrom, statement: readFrom === 'statement' ? subject.statement ?? null : null,
     acts, near: acts === null ? null : acts.length > 0 && subject.near === true,
     from_year: acts === null ? null : subject.fromYear ?? null, until_year: acts === null ? null : subject.untilYear ?? null,
@@ -86,12 +86,12 @@ export async function writeSubjectLines(
   const rows = written.flatMap(({ line, write }) => write.value.subjects.map((subject, index) => rowOf(line, subject, index, write.sourceId)));
   if (rows.length === 0) return;
   await client.query(
-    `INSERT INTO experience_subjects (experience_id, line, ordinal, item, label, article_url, role, source_id, read_from, statement, acts, near,
+    `INSERT INTO experience_subjects (experience_id, line, ordinal, item, label, article_url, description, role, source_id, read_from, statement, acts, near,
                                       from_year, until_year)
-     SELECT $1, s.line, s.ordinal, s.item, s.label, s.article_url, s.role, s.source_id, s.read_from, s.statement, s.acts, s.near,
+     SELECT $1, s.line, s.ordinal, s.item, s.label, s.article_url, s.description, s.role, s.source_id, s.read_from, s.statement, s.acts, s.near,
             s.from_year, s.until_year
        FROM jsonb_to_recordset($2::jsonb)
-            AS s(line text, ordinal smallint, item text, label text, article_url text, role text,
+            AS s(line text, ordinal smallint, item text, label text, article_url text, description text, role text,
                  source_id integer, read_from text, statement text, acts text[], near boolean,
                  from_year smallint, until_year smallint)`,
     [lock.id, JSON.stringify(rows)],
@@ -102,7 +102,7 @@ interface LineRow {
   line: SubjectLine;
   via: string;
   subjects: Array<{
-    item: string; label: string; article_url: string | null; role: string | null;
+    item: string; label: string; article_url: string | null; description: string | null; role: string | null;
     source_id: number; read_from: string; statement: string | null; acts: string[] | null; near: boolean | null;
     from_year: number | null; until_year: number | null;
   }>;
@@ -113,7 +113,7 @@ function heldOf(row: LineRow): HeldLine | null {
   const value = {
     via: row.via,
     subjects: row.subjects.map((s) => ({
-      item: s.item, label: s.label, articleUrl: s.article_url, ...(s.role ? { role: s.role } : {}),
+      item: s.item, label: s.label, articleUrl: s.article_url, ...(s.description ? { description: s.description } : {}), ...(s.role ? { role: s.role } : {}),
       ...(s.read_from === 'curator' ? {} : { readFrom: s.read_from }), ...(s.statement ? { statement: s.statement } : {}),
       ...(s.acts ? { acts: s.acts, near: s.near, fromYear: s.from_year, untilYear: s.until_year } : {}),
     })),
@@ -134,7 +134,7 @@ export async function subjectLinesOf(client: Pick<PoolClient, 'query'>, placeIds
   const result = await client.query<LineRow & { experience_id: number }>(
     `SELECT l.experience_id, l.line, l.via,
             COALESCE(jsonb_agg(jsonb_build_object(
-              'item', s.item, 'label', s.label, 'article_url', s.article_url, 'role', s.role,
+              'item', s.item, 'label', s.label, 'article_url', s.article_url, 'description', s.description, 'role', s.role,
               'source_id', s.source_id, 'read_from', s.read_from, 'statement', s.statement,
               'acts', s.acts, 'near', s.near, 'from_year', s.from_year, 'until_year', s.until_year) ORDER BY s.ordinal)
               FILTER (WHERE s.item IS NOT NULL), '[]'::jsonb) AS subjects

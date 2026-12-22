@@ -152,15 +152,16 @@ function metadataPatchOf(payload: EditPayload): Record<string, unknown> | null {
 /**
  * The value a curator's list of subjects is stored as, or undefined where the
  * edit does not touch it. A role travels with its subject (#2485), and one left
- * empty is stored as none, the shape a subject without a role always had. So does
- * what a famous person did at their marker, where the list says it (ADR-0279).
+ * empty is stored as none, the shape a subject without a role always had. So do
+ * who they were (#3363) and what a famous person did at their marker, where the
+ * list says it (ADR-0279).
  */
 function curatorList(subjects: CommemoratedSubject[] | undefined): Commemorates | undefined {
   if (subjects === undefined) return undefined;
   return {
     via: CURATOR_COMMEMORATION,
-    subjects: subjects.map(({ item, label, articleUrl, role, acts, near, fromYear, untilYear }) => ({
-      item, label, articleUrl, ...(role ? { role } : {}), ...(acts ? lifeOf({ acts, near, fromYear, untilYear }) : {}),
+    subjects: subjects.map(({ item, label, articleUrl, description, role, acts, near, fromYear, untilYear }) => ({
+      item, label, articleUrl, ...(description ? { description } : {}), ...(role ? { role } : {}), ...(acts ? lifeOf({ acts, near, fromYear, untilYear }) : {}),
     })),
   };
 }

@@ -3,6 +3,7 @@ import type { CommemoratedSubject } from '@tyr/shared/commemorates';
 import { Experience, ExperienceDetail } from '../../api/responses/experiences.js';
 import {
   creditOf, experienceDetailOf, experienceOf, treasureOf, type ExperienceDetailRow, type ExperienceListRow, type TreasureRow,
+  withoutLastYears,
 } from './experienceAnswerRows.js';
 
 /** The Acropolis's one kind, as `placeKindsSql` builds it. */
@@ -156,11 +157,34 @@ describe('experienceOf', () => {
   });
 
   it('says whose life a marker marks, the years only where they are known, and nothing on any other row (ADR-0280)', () => {
-    const life = { label: 'Franz Schubert', acts: ['died' as const], near: false, from_year: null, until_year: 1828 };
+    const life = { label: 'Franz Schubert', description: null, acts: ['died' as const], near: false, from_year: null, until_year: 1828 };
     const marker = experienceOf({ ...ACROPOLIS_ROW, marked_lives: [life] });
     expect(marker.marked_lives).toEqual([{ label: 'Franz Schubert', acts: ['died'], near: false, until_year: 1828 }]);
     expect(Experience.safeParse(JSON.parse(JSON.stringify(marker))).success).toBe(true);
     expect(experienceOf({ ...ACROPOLIS_ROW, marked_lives: null })).not.toHaveProperty('marked_lives');
+  });
+
+  it('says who a marked person was, and the place\'s own read says it whole (#3363)', () => {
+    const description = 'Austrian dramatist and poet (1791-1872)';
+    const life = { label: 'Franz Grillparzer', description, acts: ['lived' as const], near: false, from_year: 1812, until_year: 1813 };
+    const row = experienceOf({ ...ACROPOLIS_ROW, marked_lives: [life] });
+    expect(row.marked_lives?.[0].who).toBe('Austrian dramatist and poet');
+    expect(Experience.safeParse(JSON.parse(JSON.stringify(row))).success).toBe(true);
+    const subject = { item: 'Q154438', label: 'Franz Grillparzer', articleUrl: null, description, acts: ['lived' as const], near: false };
+    const card = experienceDetailOf(ACROPOLIS, [], undefined, { commemorates: { value: { via: 'map-subject', subjects: [subject] }, sourceIds: [14] } });
+    expect(card.commemorates[0].description).toBe(description);
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(card))).success).toBe(true);
+  });
+
+  it.each([
+    ['Israeli politician, prime minister of Israel (1948–1953, 1955–1963) - (born1886–1973)', 'Israeli politician, prime minister of Israel'],
+    ['Swiss physician and alchemist (c. 1493–1541)', 'Swiss physician and alchemist'],
+    ['Prime Minister of India from 1947 to 1964', 'Prime Minister of India from 1947 to 1964'],
+    ['German politician, Chancellor of West Germany (1949–1963), Zentrum and CDU', 'German politician, Chancellor of West Germany (1949–1963), Zentrum and CDU'],
+    ['composer (Baroque)', 'composer (Baroque)'],
+    ['(1791–1872)', ''],
+  ])('leaves the last years in brackets out of "%s"', (description, short) => {
+    expect(withoutLastYears(description)).toBe(short);
   });
 
   it('says that a person is known worldwide only where the row marks one who is (ADR-0277)', () => {

@@ -24,11 +24,19 @@ describe('what a run writes of a marker of a famous life (ADR-0277)', () => {
   it('says of each person what the inscription says they did, near it or there, and nothing where that is unread', () => {
     const read = (acts: ('lived' | 'studied')[], near: boolean) =>
       new Map([[pairKey('Q9047', 'Leibniz\n1663'), { acts, near, fromYear: 1663, untilYear: null }]]);
-    const [suttner, leibniz] = subjectsOf(chosen(), read(['studied'], true));
+    const [suttner, leibniz] = subjectsOf(chosen(), { acts: read(['studied'], true), who: new Map() });
     expect(leibniz).toEqual({ item: 'Q9047', label: 'Gottfried Wilhelm Leibniz', articleUrl: null, readFrom: 'map-tag', acts: ['studied'], near: true, fromYear: 1663 });
     expect(suttner).not.toHaveProperty('acts');
     // Near nothing: Karl Marx in Hamburg, whose inscription names no act of the five.
-    expect(subjectsOf(chosen(), read([], true))[1]).toMatchObject({ acts: [], near: false });
+    expect(subjectsOf(chosen(), { acts: read([], true), who: new Map() })[1]).toMatchObject({ acts: [], near: false });
+  });
+
+  it('says who each person was and links their article, where the kept copies say (#3363)', () => {
+    const articleUrl = 'https://en.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz';
+    const who = new Map([['Q9047', { articleUrl, description: 'German mathematician (1646–1716)' }], ['Q18456', { articleUrl: null, description: null }]]);
+    const [suttner, leibniz] = subjectsOf(chosen(), { acts: new Map(), who });
+    expect(leibniz).toMatchObject({ articleUrl, description: 'German mathematician (1646–1716)' });
+    expect(suttner).toEqual({ item: 'Q18456', label: 'Bertha von Suttner', articleUrl: null, readFrom: 'map-tag' });
   });
 
   it('shows a picture with its credit, and none without', () => {

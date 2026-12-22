@@ -35,7 +35,8 @@
  * - **What a famous person did at their marker is no question of its own**
  *   or when (`acts`, `near` and the years, ADR-0279, ADR-0280): two values that differ there alone name the
  *   same subjects, so the run refreshes them as it does a label. Where the run
- *   read no acts of a person, it writes those the line holds (`withHeldActs`).
+ *   read no acts, article or description of a person, it writes those the line
+ *   holds (`withHeldFacts`).
  * - **A line is kept while a reader stands behind it** (ADR-0190): a run of a
  *   source that reads no line sends none and leaves the place's lines alone
  *   while a Public art or Monuments & memorials membership stands on the place
@@ -48,12 +49,12 @@
 import type { PoolClient } from 'pg';
 import {
   commemoratesOf, depictsOf, lifeOf, MAP_SUBJECT, sameSubjects, subjectLineOf, SUBJECT_LINE_FIELDS, SUBJECT_LINE_SOURCE_IDS, SUBJECT_LINES,
-  type Commemorates, type Depicts, type SubjectLine,
+  type CommemoratedSubject, type Commemorates, type Depicts, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import { jsonEquals } from '@tyr/shared/equality';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { CHANGE_FIELDS } from '../../db/changeFields.js';
-import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
+import { CURATOR_SOURCE_ID, MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { placeSubjectLines, writeSubjectLines, type HeldLines, type LineWrite } from '../../db/subjectWriter.js';
 import type { ChangeSetResult } from './changeSet.js';
@@ -108,21 +109,42 @@ function readingOf(stored: HeldLines, reading: SubjectReading, gate: SubjectGate
   return subjects.length > 0 ? { ...read, subjects } : null;
 }
 
+/** A subject with the article and the description `other` has of them where it has none itself. */
+function withWhoFrom(subject: CommemoratedSubject, other: CommemoratedSubject | undefined): CommemoratedSubject {
+  const description = subject.description ?? other?.description;
+  return { ...subject, articleUrl: subject.articleUrl ?? other?.articleUrl ?? null, ...(description ? { description } : {}) };
+}
+
 /**
- * A reading with the acts the line holds of each person the run read none of
- * (ADR-0277): an answer that did not come is not a no, and takes nothing off
- * the card. A person whose acts nobody has read keeps none.
+ * A reading with what the line holds of each person the run read none of: the
+ * acts (ADR-0277), the article and the description (#3363). An answer that did
+ * not come, or a copy of Wikidata that is not held, is not a no, and takes
+ * nothing off the card. A person whose acts nobody has read keeps none.
  */
-export function withHeldActs(old: Commemorates | null, next: Commemorates | null): Commemorates | null {
+export function withHeldFacts(old: Commemorates | null, next: Commemorates | null): Commemorates | null {
   if (next?.via !== MAP_SUBJECT) return next;
   const held = new Map(old?.subjects.map((subject) => [subject.item, subject]));
   return {
     ...next,
     subjects: next.subjects.map((subject) => {
       const { acts, near, fromYear, untilYear } = held.get(subject.item) ?? {};
-      return subject.acts || !acts ? subject : { ...subject, ...lifeOf({ acts, near, fromYear, untilYear }) };
+      const who = withWhoFrom(subject, held.get(subject.item));
+      return subject.acts || !acts ? who : { ...who, ...lifeOf({ acts, near, fromYear, untilYear }) };
     }),
   };
+}
+
+/**
+ * A curator's list at a famous person's marker with the article and the
+ * description the run read of each person it says neither of (#3363): a list
+ * saved before the run had read them. Whom it names, their order and what they
+ * did there stay the curator's. Null where the run has nothing to add.
+ */
+function curatorListFilled(old: Commemorates | null, next: Commemorates | null): Commemorates | null {
+  if (!old || next?.via !== MAP_SUBJECT) return null;
+  const read = new Map(next.subjects.map((subject) => [subject.item, subject]));
+  const filled = { ...old, subjects: old.subjects.map((subject) => withWhoFrom(subject, read.get(subject.item))) };
+  return jsonEquals(old, filled) ? null : filled;
 }
 
 /** A line's change as it is filed. */
@@ -135,6 +157,8 @@ function decideLine(
 ): void {
   if (old === null && next === null) return;
   const write = () => { decision.write[line] = { value: next, sourceId: gate.sourceId }; };
+  const filled = claimed ? curatorListFilled(old, next) : null;
+  if (filled) decision.write[line] = { value: filled, sourceId: CURATOR_SOURCE_ID };
   if (sameSubjects(old, next)) {
     if (!claimed && !gate.held && !jsonEquals(old, next)) write();
     return;
@@ -169,7 +193,7 @@ export function decideSubjects(stored: HeldLines, reading: SubjectReading, gate:
       continue;
     }
     const old = stored[line]?.value ?? null;
-    decideLine(decision, line, old, withHeldActs(old, readingOf(stored, reading, gate, line)), gate, claimedLine(stored, gate, line));
+    decideLine(decision, line, old, withHeldFacts(old, readingOf(stored, reading, gate, line)), gate, claimedLine(stored, gate, line));
   }
   return decision;
 }
