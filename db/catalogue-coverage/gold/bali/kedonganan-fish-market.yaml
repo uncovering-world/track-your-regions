@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kedonganan-fish-market
+statements:
+  name: Kedonganan Fish Market
+  alias: [Pasar Ikan Kedonganan, Jimbaran Fish Market]
+  shape: point
+  location: {value: {lat: -8.75704, lon: 115.16835}, source: "https://en.wikivoyage.org/wiki/Jimbaran"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: jimbaran, source: "https://en.wikivoyage.org/wiki/Jimbaran", note: "Kedonganan is the middle one of the bay's three stretches of beach"}
+  stood: true
+  access: {value: open, source: "https://www.nusabali.com/berita/216342/sempat-ditutup-pasar-ikan-kedonganan-kembali-dibuka", note: "open again on 23 March 2026, after two days shut for work on the drains; before the pandemic the hours were 07:00-22:00"}
+  visible: something
+  picture: "Pasar Ikan Tradisional Kedonganan (40230049363).jpg"
+  outline: {osm: way/386307269}
+kinds:
+  markets: {}
+sources:
+  - "https://www.nusabali.com/berita/216342/sempat-ditutup-pasar-ikan-kedonganan-kembali-dibuka"
+  - "https://www.nusabali.com/berita/72012/pasar-ikan-kedonganan-berlakukan-jam-operasional"
+  - "https://www.nusabali.com/berita/74496/ikan-di-pasar-kedonganan-dipasok-dari-banyuwangi-dan-karangasem"
+  - "https://en.wikivoyage.org/wiki/Jimbaran"
+notes: |
+  The fish market by the beach at the northern end of Jimbaran Bay, where the catch comes in every morning and the island's restaurants buy: fish and shellfish of
+  every kind. Cooks in the market grill for a fee what one has bought.
+  When few boats go out, fish comes by road from Muncar on Java and from Karangasem.
+  It has no Wikidata item.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aling-aling-waterfall
+statements:
+  name: Aling-Aling Waterfall
+  alias: [Air Terjun Aling-Aling, Grobogan Aling-Aling]
+  shape: point
+  location: {value: {lat: -8.17679, lon: 115.10628}, source: "https://www.openstreetmap.org/node/275573945", note: "OpenStreetMap's node of the fall; no page read gives a point"}
+  placed_in: Indonesia > Bali > Buleleng
+  access: {value: open, source: "https://rri.co.id/denpasar/hiburan/1292691/contact.html", note: "Rp 10,000 in January 2025; bathing under the main fall is strictly forbidden, for it is holy"}
+  visible: something
+  wikipedia_url: "https://ban.wikipedia.org/wiki/Grobogan_Aling-Aling"
+  picture: {rule: "The main fall with its two streams side by side", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://rri.co.id/denpasar/hiburan/1292691/contact.html"
+  - "https://www.detik.com/bali/wisata/d-6099555/healing-di-air-terjun-aling-aling-sambangan-buleleng"
+  - "https://www.detik.com/bali/wisata/d-6505923/10-air-terjun-paling-populer-di-buleleng-yang-wajib-dikunjungi"
+  - "https://www.balipost.com/news/2024/12/19/432793/Menjauh-dari-Kebisingan-Kota,5...html"
+  - "https://ban.wikipedia.org/wiki/Grobogan_Aling-Aling"
+  - "https://www.openstreetmap.org/node/275573945"
+notes: |
+  A double waterfall in the village of Sambangan, some 8 km from Singaraja, reached down a stairway. The main fall is
+  only looked at. The three smaller falls near by, Kroya, Kembar and Pucuk, are where people slide down the rock and
+  jump from ledges up to 15 m high, with a local guide.
+  The Balinese article's point, -8.29031, 115.17935, lies in the mountains south of Gitgit, far from Sambangan. It has
+  no Wikidata item.

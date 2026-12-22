@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: west-bali-national-park
+ids: {wikidata: Q1381311}
+statements:
+  name: West Bali National Park
+  alias: [Taman Nasional Bali Barat, TNBB, Bali Barat National Park]
+  shape: area
+  location: {lat: -8.15, lon: 114.5}
+  placed_in: [Indonesia > Bali > Buleleng, Indonesia > Bali > Jembrana]
+  access: {value: open, source: "https://thehoneycombers.com/bali/hiking-in-bali-outdoor-activities/", note: "a trek in the guide of April 2026. Wikivoyage adds that only a small part is open to visitors, with a guide and a permit"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/West_Bali_National_Park"
+  picture: "Bali Barat NP 2009.jpg"
+  outline: {osm: relation/15027066}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/West_Bali_National_Park"
+  - "https://id.wikipedia.org/wiki/Taman_Nasional_Bali_Barat"
+  - "https://en.wikivoyage.org/wiki/West_Bali_National_Park"
+  - "https://thehoneycombers.com/bali/hiking-in-bali-outdoor-activities/"
+  - "https://www.detik.com/bali/wisata/d-6080779/menjelajah-taman-wisata-bali-barat-sambil-nikmati-pesona-satwa-endemik"
+  - "https://www.wikidata.org/wiki/Q1381311"
+unmodelled:
+  - fact: "West Bali was named a nature park by Bali's rulers in 1917 and protected in 1941; it was named a candidate national park on 14 October 1982 and made a national park on 15 September 1995"
+    missing: "the day a protected area was given its rank; stood and construction are a building's"
+notes: |
+  Bali's only national park: dry savanna, lowland forest, mangroves and coral at the island's western end, 15,588
+  hectares of land and 3,415 of sea by the Indonesian article. Permits and guides are had at the park office at Cekik,
+  3 km from the ferry, and at Labuan Lalang, where the boats to menjangan-island leave.
+  It is the oldest home of the bali-starling, which lived nowhere else in the wild until birds were set free on Nusa
+  Penida.

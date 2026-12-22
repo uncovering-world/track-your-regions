@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-lagoon-ceningan
+statements:
+  name: Blue Lagoon, Nusa Ceningan
+  alias: [Blue Lagoon Ceningan]
+  shape: point
+  location: {value: {lat: -8.70734, lon: 115.43857}, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-ceningan, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan", note: "free, through a club's grounds or by a dirt path"}
+  visible: something
+  picture: {rule: "The cove from the cliff above it", note: "a picture on Commons named after a Blue Lagoon of Nusa Lembongan does not say which island it shows"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nusa_Lembongan"
+  - "https://www.detik.com/bali/wisata/d-8409328/spot-spot-menarik-yang-wajib-dikunjungi-saat-liburan-ke-nusa-ceningan"
+  - "https://www.detik.com/bali/wisata/d-8733221/cliff-jumping-olahraga-ekstrem-yang-makin-populer-di-bali"
+notes: |
+  A small cove of bright blue water under cliffs, on the coast of Nusa Ceningan. The path is rocky and the edge has no
+  barrier. People used to jump from the cliff. A page of March 2026 calls that strictly forbidden, with no one in
+  charge and nothing to keep a jumper safe; one of November 2026 still names it among Bali's best-known jumping
+  places. The platforms of Mahana Point, near by, are made for it. Blue Lagoon at Padangbai is another place. This one
+  has no Wikidata item.

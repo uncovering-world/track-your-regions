@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: menjangan-island
+ids: {wikidata: Q1842938}
+statements:
+  name: Menjangan Island
+  alias: [Pulau Menjangan, Menjangan]
+  shape: area
+  location: {lat: -8.09583, lon: 114.51528}
+  placed_in: Indonesia > Bali > Buleleng
+  within: {value: west-bali-national-park, source: "https://id.wikipedia.org/wiki/Taman_Nasional_Bali_Barat"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6877772/pesona-pulau-menjangan-bali-spot-diving-hingga-rumah-rusa-liar", note: "by boat from Labuan Lalang; in August 2023 a ticket was Rp 15,000, and 200,000 for foreigners, with the crossing on top"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Menjangan_Island"
+  picture: "Menjangan Island from the air.jpg"
+  outline: {osm: way/24056423}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Menjangan_Island"
+  - "https://id.wikipedia.org/wiki/Pulau_Menjangan"
+  - "https://id.wikipedia.org/wiki/Taman_Nasional_Bali_Barat"
+  - "https://en.wikivoyage.org/wiki/West_Bali_National_Park"
+  - "https://www.detik.com/bali/wisata/d-6877772/pesona-pulau-menjangan-bali-spot-diving-hingga-rumah-rusa-liar"
+  - "https://www.wikidata.org/wiki/Q1842938"
+notes: |
+  An uninhabited island of about 175 hectares off Bali's north-west corner. Its coral is among the best kept in the area, and the clear, calm sea makes
+  it perhaps the best place on Bali to snorkel. Its name means deer, and wild deer are all that lives on it.
+  Pilgrims cross to its temples, Pura Gili Kencana among them.
+  The English article says that it falls under a Javanese district and, a paragraph earlier, that it is part of Buleleng; the Indonesian ones
+  know Buleleng only.

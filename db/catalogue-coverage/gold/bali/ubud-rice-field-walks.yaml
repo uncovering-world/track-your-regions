@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ubud-rice-field-walks
+statements:
+  name: Ubud rice-field walks
+  alias: [Kajeng Rice Field Walk, Sari Organik Walk]
+  shape: line
+  location: {value: {lat: -8.50063, lon: 115.26182}, source: "https://en.wikivoyage.org/wiki/Ubud", note: "the start of the Kajeng walk"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikivoyage.org/wiki/Ubud", note: "both begin in the middle of the town"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "public paths, by the listings of July 2026"}
+  visible: something
+  picture: {rule: "The path between the rice fields north of Ubud", note: "no picture that names either walk was found on Commons in December 2026"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ubud"
+notes: |
+  Two easy walks that leave central Ubud for the rice fields within minutes. The Kajeng walk sets out from Jalan Kajeng, past houses and small cafés, and is quieter than the
+  campuhan-ridge-walk. The Sari Organik walk keeps just north of the centre, under coconut palms; go early, or near sunset.
+  The survey makes one line of them, and so does the file. No Wikidata item.

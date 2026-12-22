@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gitgit-waterfall
+ids: {wikidata: Q37648}
+statements:
+  name: Gitgit Waterfall
+  alias: [Air Terjun Gitgit, Grobogan Gitgit, Gitgit Waterfalls]
+  shape: point
+  location: {value: {lat: -8.19356, lon: 115.13508}, source: "https://id.wikipedia.org/wiki/Air_Terjun_Gitgit", note: "within 50 m of the point of Wikivoyage; the English article's is 250 m away"}
+  placed_in: Indonesia > Bali > Buleleng
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7448944/air-terjun-gitgit-daya-tarik-harga-tiket-rute", note: "every day 08:00-18:00, by ticket, by the page of July 2024, the last dated one that was read"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gitgit_Waterfall"
+  picture: "Gitgit.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gitgit_Waterfall"
+  - "https://id.wikipedia.org/wiki/Air_Terjun_Gitgit"
+  - "https://en.wikivoyage.org/wiki/Singaraja"
+  - "https://www.detik.com/bali/wisata/d-7448944/air-terjun-gitgit-daya-tarik-harga-tiket-rute"
+  - "https://www.detik.com/bali/wisata/d-6505923/10-air-terjun-paling-populer-di-buleleng-yang-wajib-dikunjungi"
+  - "https://www.wikidata.org/wiki/Q37648"
+notes: |
+  The waterfall most travellers of the north see first, by the main road from Singaraja to Bedugul: a single plunge between green walls, with a
+  path down to it past the stalls of the village of Gitgit. There are two more falls near the village, spread along the road.
+  Its height is 35 m by the Indonesian article, which calls it the highest on Bali, and 48 m by a page of 2024. sekumpul-waterfall is
+  higher by either.

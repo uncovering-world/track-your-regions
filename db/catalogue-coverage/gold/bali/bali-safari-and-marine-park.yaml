@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-safari-and-marine-park
+ids: {wikidata: Q4850846}
+statements:
+  name: Bali Safari and Marine Park
+  alias: [Bali Safari & Marine Park, Taman Safari Bali, Bali Safari Park, Taman Safari III]
+  shape: area
+  location: {lat: -8.581, lon: 115.3441}
+  placed_in: Indonesia > Bali > Gianyar
+  stood: {from: "2007-11-13", source: "https://www.wikidata.org/wiki/Q4850846", note: "its opening"}
+  access: {value: open, source: "https://www.balipost.com/news/2025/06/05/462635/Libur-Idul-Adha-2025,Kunjungi...html", note: "by ticket: from Rp 175,000 for residents, in June 2025; from Rp 650,000 for foreigners by the English article, of 2023"}
+  visible: something
+  website: https://www.balisafarimarinepark.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bali_Safari_and_Marine_Park"
+  picture: "Bali Safari & Marine Park.jpg"
+  outline: {osm: way/474491505}
+kinds:
+  zoos-and-aquariums: {}
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bali_Safari_and_Marine_Park"
+  - "https://id.wikipedia.org/wiki/Bali_Safari_%26_Marine_Park"
+  - "https://de.wikipedia.org/wiki/Taman_Safari_Bali"
+  - "https://www.balisafarimarinepark.com/"
+  - "https://www.balipost.com/news/2025/06/05/462635/Libur-Idul-Adha-2025,Kunjungi...html"
+  - "https://travel.detik.com/travel-news/d-8325267/akhirnya-atraksi-gajah-tunggang-di-bali-berhasil-dihentikan"
+  - "https://www.wikidata.org/wiki/Q4850846"
+notes: |
+  The Bali branch of Indonesia's Taman Safari parks, about 40 hectares near the coast of Gianyar, where a bus drives
+  visitors through open enclosures of Asian and African animals. There are animal shows, rides and a water park as
+  well.
+  The state told every animal park in the country to stop elephant rides; no page read says when they ended here.

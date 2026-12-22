@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-starling
+ids: {wikidata: Q756868}
+statements:
+  name: Bali Starling
+  alias: [Bali Myna, Bali Mynah, Rothschild's Mynah, Jalak Bali, Curik Bali]
+  shape: none
+  is_class: true
+  placed_in: [Indonesia > Bali > Jembrana, Indonesia > Bali > Buleleng, Indonesia > Bali > Klungkung]
+  held_at:
+    - {value: west-bali-national-park, source: "https://www.detik.com/bali/berita/d-7143605/populasi-jalak-bali-di-taman-nasional-bali-barat-berkurang-48-ekor", note: "552 birds were counted in the park in November 2023"}
+    - {value: nusa-penida, source: "https://en.wikipedia.org/wiki/Bali_starling", note: "released there since 2006; fewer than 15 were seen in 2015"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6080779/menjelajah-taman-wisata-bali-barat-sambil-nikmati-pesona-satwa-endemik", note: "seen at the release site beside the park office at Cekik, by the page of May 2022"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bali_starling"
+  picture: "Bali Myna 0A2A9443.jpg"
+kinds:
+  wildlife: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bali_starling"
+  - "https://id.wikipedia.org/wiki/Jalak_bali"
+  - "https://www.detik.com/bali/berita/d-7143605/populasi-jalak-bali-di-taman-nasional-bali-barat-berkurang-48-ekor"
+  - "https://www.detik.com/bali/wisata/d-6080779/menjelajah-taman-wisata-bali-barat-sambil-nikmati-pesona-satwa-endemik"
+  - "https://mongabay.co.id/2025/04/13/jalak-bali-burung-eksotis-indonesia-yang-terancam-punah/"
+  - "https://www.nowbali.co.id/for-the-people-the-environment-and-the-birds/"
+  - "https://www.wikidata.org/wiki/Q756868"
+notes: |
+  A snow-white starling with a drooping crest, bare blue skin round the eye and black tips to wings and tail, which lives wild on Bali and nowhere else. It has been the island's
+  emblem since 1991, and has been close to dying out since at least 1994.
+  Birds bred in cages are set free in the park and on Nusa Penida. The park counted 600 in April 2023 and 552 that November, after a long drought; the
+  English article's fewer than 50 adults is an estimate of 2020. Caged ones can be seen at bali-bird-park.

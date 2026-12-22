@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasar-badung
+statements:
+  name: Pasar Badung
+  alias: [Badung Market, Peken Badung]
+  shape: point
+  location: {value: {lat: -8.6565, lon: 115.21242}, source: "https://www.openstreetmap.org/way/847886880", note: "inside OpenStreetMap's outline of the hall; no page read gives a point"}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.balipost.com/news/2026/02/26/531132/Sudah-Ada-Sejak-Zaman-Kolonial,...html"}
+  construction:
+    - {until: "2019-02", source: "https://news.detik.com/berita/d-4478035/menengok-pasar-badung-bali-yang-bakal-diresmikan-jokowi-besok", note: "the present hall of six storeys; no page read says when the work began"}
+    - {until: "1984~", source: "https://www.balipost.com/news/2026/02/26/531132/Sudah-Ada-Sejak-Zaman-Kolonial,...html", note: "the first storeyed hall"}
+  stood:
+    - {from: "1984~", until: "2016-02-29", reason: destroyed, source: "https://www.balipost.com/news/2026/02/26/531132/Sudah-Ada-Sejak-Zaman-Kolonial,...html", note: "the first storeyed hall; the fire and its day are detik's of 1 March 2016"}
+    - {from: "2019-02", source: "https://news.detik.com/berita/d-4478035/menengok-pasar-badung-bali-yang-bakal-diresmikan-jokowi-besok", note: "in use from the end of the month; its opening by the president was set for 22 March"}
+  access: {value: open, source: "https://www.detik.com/bali/kuliner/d-7114573/7-spot-kuliner-malam-di-denpasar-cocok-untuk-malam-tahun-baru", note: "open 24 hours every day by a page of December 2023, with food stalls from 16:00; at work in February 2026"}
+  visible: something
+  address: "Jalan Gajah Mada, Denpasar"
+  picture: "Badung market 2019.jpg"
+  outline: {osm: way/847886880}
+kinds:
+  markets: {}
+sources:
+  - "https://www.balipost.com/news/2026/02/26/531132/Sudah-Ada-Sejak-Zaman-Kolonial,...html"
+  - "https://news.detik.com/berita/d-3154581/kebakaran-di-pasar-badung-ludeskan-300-an-kios-1-600-pedagang-terimbas"
+  - "https://news.detik.com/berita/d-4478035/menengok-pasar-badung-bali-yang-bakal-diresmikan-jokowi-besok"
+  - "https://www.nusabali.com/berita/203044/relokasi-pedagang-pasar-kumbasari-capai-75-persen"
+  - "https://www.openstreetmap.org/way/847886880"
+  - "https://www.detik.com/bali/kuliner/d-7114573/7-spot-kuliner-malam-di-denpasar-cocok-untuk-malam-tahun-baru"
+notes: |
+  The largest market on Bali and the one with the most to choose from, on six floors in the middle of Denpasar. Some
+  160 porters, the tukang suwun, most of them women, carry buyers' loads on their heads.
+  A fire that burnt for 17 hours destroyed the old hall, where 1,668 traders worked. The flood of 10 September 2025
+  reached the basements of the new one. pasar-kumbasari stands across the small river beside it.
+  It has no Wikidata item.

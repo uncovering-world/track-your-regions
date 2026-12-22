@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-bird-park
+ids: {wikidata: Q16744229}
+statements:
+  name: Bali Bird Park
+  alias: [Taman Burung Bali]
+  shape: area
+  location: {lat: -8.6, lon: 115.251}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: batubulan, source: "https://www.openstreetmap.org/relation/20447691", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "1995-10", source: "https://en.wikipedia.org/wiki/Bali_Bird_Park", note: "its opening; Wikidata has 1 January 1994"}
+  access: {value: open, source: "https://www.balipost.com/news/2025/06/05/462635/Libur-Idul-Adha-2025,Kunjungi...html", note: "09:00-17:00, in June 2025; Wikivoyage has every day 09:30-17:30 and US$26"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bali_Bird_Park"
+  website: https://www.balibirdpark.com/
+  address: "Jalan Serma Cok Ngurah Gambir, Singapadu"
+  picture: "Bali Bird Park.jpg"
+  outline: {osm: way/491507214}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-6367398/bali-bird-park-harga-tiket-peta-lokasi-dan-jadwal-shownya"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://www.balipost.com/news/2025/06/05/462635/Libur-Idul-Adha-2025,Kunjungi...html"
+  - "https://www.balibirdpark.com/"
+  - "https://www.wikidata.org/wiki/Q16744229"
+  - "https://en.wikipedia.org/wiki/Bali_Bird_Park"
+  - "https://www.openstreetmap.org/relation/20447691"
+notes: |
+  Two hectares of gardens and walk-in aviaries at Singapadu with more than 250 kinds of birds, from the Indonesian islands above all: birds of paradise, cassowaries,
+  hornbills, and the bali-starling, which is bred here. It was founded by a German who lived on Bali.

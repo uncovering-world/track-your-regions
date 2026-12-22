@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bunut-bolong
+ids: {wikidata: Q116266150}
+statements:
+  name: Bunut Bolong
+  alias: [Bunut Bolong Tree, Bunut Bolong Manggissari]
+  shape: point
+  location: {lat: -8.38677, lon: 114.87353}
+  placed_in: Indonesia > Bali > Jembrana
+  access: {value: open, source: "https://www.nusabali.com/berita/137565/wisata-bunut-bolong-di-jembrana-perhatikan-pantangannya-bagi-pengantin-baru", note: "on the public road, by the page of 2023, the last one that was read"}
+  visible: something
+  picture: {rule: "The road through the tree", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nusabali.com/berita/137565/wisata-bunut-bolong-di-jembrana-perhatikan-pantangannya-bagi-pengantin-baru"
+  - "https://www.detik.com/bali/wisata/d-6135363/mengunjungi-bunut-bolong-objek-wisata-bersejarah-mistis-di-jembrana"
+  - "https://www.detik.com/bali/wisata/d-7115495/5-desa-wisata-di-jembrana-yang-indah-tapi-kurang-populer"
+  - "https://www.wikidata.org/wiki/Q116266150"
+unmodelled:
+  - fact: "Bunut Bolong has been a sight for visitors since the 1980s"
+    missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+notes: |
+  A giant fig tree on the hill road from Pekutatan to Pupuan with the road running straight through it. A footpath passed under its roots before; the
+  Dutch had the hole widened for their cars by forced labour, and many of the workers died.
+  The tree is holy, with a shrine beside it. A couple about to marry, or whose wedding rites are not over, does not pass through it: a
+  side road goes round.

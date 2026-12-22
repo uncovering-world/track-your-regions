@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sukawati-art-market
+ids: {wikidata: Q12503486}
+statements:
+  name: Sukawati Art Market
+  alias: [Pasar Seni Sukawati, Pasar Sukawati]
+  shape: area
+  location: {lat: -8.5965, lon: 115.2826}
+  placed_in: Indonesia > Bali > Gianyar
+  construction:
+    - {from: "2019-11", until: "2023-02-01", source: "https://id.wikipedia.org/wiki/Pasar_Sukawati", note: "all three blocks renewed"}
+    - {from: "1990", until: "", source: "https://id.wikipedia.org/wiki/Pasar_Sukawati", note: "enlarged; the page gives no end"}
+    - {from: "1983~", until: "1985-05-25", source: "https://id.wikipedia.org/wiki/Pasar_Sukawati", note: "the first hall; its ground was got in the middle of 1983"}
+  stood: {from: "1985-05-25", source: "https://id.wikipedia.org/wiki/Pasar_Sukawati", note: "the first hall, opened by the governor"}
+  access: {value: open, source: "https://id.wikipedia.org/wiki/Pasar_Sukawati", note: "every day 08:00-18:00; the Balinese article has it open from 06:00"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Pasar_Sukawati"
+  picture: {rule: "The new halls from the main road", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: relation/6241812}
+kinds:
+  markets: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Pasar_Sukawati"
+  - "https://ban.wikipedia.org/wiki/Pasar_Seni_Sukawati"
+  - "https://www.balipost.com/news/2026/02/01/524705/Pasar-Seni-Sukawati-Sepi,Pedagang...html"
+  - "https://www.detik.com/bali/bisnis/d-8337547/pedagang-pasar-seni-sukawati-keluhkan-sepinya-pengunjung"
+  - "https://www.wikidata.org/wiki/Q12503486"
+notes: |
+  The market where Bali buys its souvenirs: clothes, bags, sandals, beads, paintings and wood carving, in three large
+  blocks on both sides of the main road. Bargaining is expected.
+  It grew from carvers of Sukawati who hawked their work in Denpasar until the city's wardens drove them off. Traders
+  said in February 2026 that fewer buyers come since the halls were rebuilt; the second and third floors were quiet.

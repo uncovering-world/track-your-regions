@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: unda-river
+ids: {wikidata: Q25294411}
+statements:
+  name: Unda River
+  alias: [Tukad Unda, Kali Unda, Sungai Unda]
+  shape: line
+  location: {lat: -8.5746, lon: 115.4305}
+  placed_in: [Indonesia > Bali > Klungkung, Indonesia > Bali > Karangasem]
+  length_km: {value: 24.85, source: "https://ban.wikipedia.org/wiki/Tukad_Unda"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6820943/wisata-bendungan-tukad-unda-lokasi-daya-tarik-tiket-masuk", note: "the dam by Semarapura, Rp 10,000 in July 2023; a river to keep out of in the rains"}
+  visible: something
+  wikipedia_url: "https://ban.wikipedia.org/wiki/Tukad_Unda"
+  picture: {rule: "The curtain of water over the dam at Semarapura", note: "no picture of it was found on Commons in December 2026"}
+  line: [{osm: way/1097565019}, {osm: way/1097565020}, {osm: way/1097565021}, {osm: way/132848794}]
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://ban.wikipedia.org/wiki/Tukad_Unda"
+  - "https://www.detik.com/bali/wisata/d-6820943/wisata-bendungan-tukad-unda-lokasi-daya-tarik-tiket-masuk"
+  - "https://www.detik.com/bali/berita/d-8775046/debit-air-naik-warga-bantaran-tukad-unda-di-klungkung-mulai-waspada"
+  - "https://www.balipost.com/news/2025/12/22/515000/Bupati-Satria-Melayat-ke-Korban...html"
+  - "https://www.nusabali.com/berita/218476/embung-tukad-unda-sempat-terbengkalai-kini-mulai-berbenah"
+  - "https://www.wikidata.org/wiki/Q25294411"
+notes: |
+  The river that comes down from Mount Agung to the sea by Semarapura. The line drawn is its lower 9 km, which is what
+  OpenStreetMap names. Travellers know one spot of it, by the bridge on the road to Karangasem: a stepped dam of Dutch
+  times where the water falls in a wide white curtain, a favourite of wedding photographers. In the rains it runs
+  brown and fast and no one bathes. Under the curtain the pool is deep: two people drowned there on 21 December 2025.

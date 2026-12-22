@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-inna-bali-beach
+ids: {wikidata: Q110774947}
+statements:
+  name: Bali Beach Hotel
+  alias: [Grand Inna Bali Beach, Inna Grand Bali Beach, Grand Bali Beach Hotel, Bali Beach Inter-Continental]
+  shape: area
+  location: {lat: -8.67748, lon: 115.2638}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: sanur, source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "on the beach"}
+  construction:
+    - {from: "1962", until: "1966", source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel"}
+    - {until: "1974", source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "the southern wing, now the Meru Sanur"}
+    - {from: "1993", until: "1993-10-04", source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "rebuilt within, nine months' work after the fire"}
+    - {from: "2022-08-01", until: "2024-04-02", source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "renewed, and brought back to its first look"}
+  stood: {from: "1966-11-01", source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "its opening"}
+  maker:
+    - {value: Rusdi Hatamarrasjid, role: architect, source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel"}
+    - {value: Hatmadi, role: architect, source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel"}
+    - {value: Team 4, role: architect, source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "of the rebuilding of 1993"}
+    - {value: Yolodi+Maria Architects, role: architect, source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "of the renewal of 2024"}
+  closure:
+    - {from: "1993-01-20", until: "1993-10-04", source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel", note: "after a fire that burnt nearly every room of the old building"}
+    - {from: "2022-08-01", until: "2024-04-02", source: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel"}
+  access: {value: open, source: "https://balibeachsanur.com/", note: "a hotel, with restaurants for others too"}
+  visible: something
+  website: https://balibeachsanur.com/
+  wikipedia_url: "https://id.wikipedia.org/wiki/Bali_Beach_Hotel"
+  picture: "Bali Beach Hotel, Sanur.jpg"
+  outline: {osm: way/1097019117}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Bali_Beach_Hotel"
+  - "https://balibeachsanur.com/"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+  - "https://www.wikidata.org/wiki/Q110774947"
+notes: |
+  The ten storeys with which Bali's mass tourism began, built on President Sukarno's wish with Japanese war reparations, and the island's first five-star hotel. No other could be as tall after the
+  rule of 1971 on the height of buildings. A relief by the sculptor Gregorius Sidharta shows the life of the Balinese.
+  Room 327, the only one of the old building the fire of 1993 spared, is held sacred.
+  The survey's name, Grand Inna, went with the closing of 2022. The old tower is Bali Beach Hotel again; its wing of 1974 is sold as the Meru Sanur, a hotel within the hotel.

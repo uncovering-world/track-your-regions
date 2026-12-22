@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sekumpul-waterfall
+ids: {wikidata: Q110660812}
+statements:
+  name: Sekumpul Waterfall
+  alias: [Air Terjun Sekumpul, Grobogan Sekumpul, Sekumpul Waterfalls]
+  shape: point
+  location: {lat: -8.1776, lon: 115.18255}
+  placed_in: Indonesia > Bali > Buleleng
+  access: {value: open, source: "https://thehoneycombers.com/bali/hiking-in-bali-outdoor-activities/", note: "a trek in the guide of April 2026, which says to pay at the official entrance only, by the Welcome to Sekumpul sign"}
+  visible: something
+  wikipedia_url: "https://ban.wikipedia.org/wiki/Grobogan_Sekumpul"
+  picture: "Air Terjun Sekumpul.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://ban.wikipedia.org/wiki/Grobogan_Sekumpul"
+  - "https://www.detik.com/bali/wisata/d-6123276/melihat-indahnya-pelangi-di-air-terjun-tertinggi-bali"
+  - "https://www.detik.com/bali/wisata/d-7040653/terungkap-tiket-masuk-rp-300-ke-air-terjun-sekumpul-ternyata-tidak-resmi"
+  - "https://www.nusabali.com/berita/155241/4-loket-mandiri-ditutup-permanen"
+  - "https://thehoneycombers.com/bali/hiking-in-bali-outdoor-activities/"
+  - "https://www.wikidata.org/wiki/Q110660812"
+notes: |
+  Two tall streams side by side in a jungle valley, about 90 m high and among the highest falls on Bali; they stand on the land of Lemukih, and
+  the way in runs through Sekumpul. It is a walk of some 300 steps, and wet at the bottom. Fiji Waterfall is 150 m further on,
+  with a ticket of its own.
+  In November 2023 a visitor was asked for Rp 300,000 on the road here, where the entrance cost 20,000. The regency shut the four private booths for
+  good, yet the guide of 2026 still warns of false checkpoints.

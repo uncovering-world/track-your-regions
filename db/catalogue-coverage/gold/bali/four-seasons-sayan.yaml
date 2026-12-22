@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: four-seasons-sayan
+ids: {wikidata: Q110775043}
+statements:
+  name: Four Seasons Resort Bali at Sayan
+  alias: [Four Seasons Sayan]
+  shape: point
+  location: {lat: -8.50206, lon: 115.24379}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://id.wikipedia.org/wiki/Four_Seasons_Resort_Bali_at_Sayan", note: "at Sayan, on the bank of the Ayung"}
+  stood: {from: "1998-02", source: "https://id.wikipedia.org/wiki/Four_Seasons_Resort_Bali_at_Sayan", note: "its opening"}
+  maker: {value: John Heah, role: architect, source: "https://id.wikipedia.org/wiki/Four_Seasons_Resort_Bali_at_Sayan"}
+  access: {value: open, source: "https://www.nowbali.co.id/discover-the-living-art-of-bali-this-festive-holiday-at-four-seasons-resort-bali-at-sayan/", note: "as a hotel, at work in November 2026"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Four_Seasons_Resort_Bali_at_Sayan"
+  picture: "Bali Urwald SvG.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Four_Seasons_Resort_Bali_at_Sayan"
+  - "https://www.nowbali.co.id/discover-the-living-art-of-bali-this-festive-holiday-at-four-seasons-resort-bali-at-sayan/"
+  - "https://thehoneycombers.com/bali/michelin-key-hotels-in-bali-indonesia/"
+  - "https://www.wikidata.org/wiki/Q110775043"
+notes: |
+  A hotel sunk into the green valley of the Ayung west of Ubud, entered by a footbridge onto the roof of its round main building, which carries a lotus pond. The architect called the
+  building a rice bowl; others saw a spaceship. It opened with 60 rooms, the smallest Four Seasons in the world then, in the year of Indonesia's crisis.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tukad-cepung-waterfall
+ids: {wikidata: Q124343186}
+statements:
+  name: Tukad Cepung Waterfall
+  alias: [Air Terjun Tukad Cepung]
+  shape: point
+  location: {lat: -8.44233, lon: 115.3879}
+  placed_in: Indonesia > Bali > Bangli
+  closure: {from: "2023-07-07", until: "2023-07~", source: "https://www.balipost.com/news/2023/07/20/351561/Longsor-Tutup-Akses-Masuk,Air...html", note: "a landslide buried the way in; still shut on 20 July, with the clearing almost done"}
+  access: {value: open, source: "https://www.balipost.com/news/2025/06/14/465006/Liburan-ke-Air-Terjun-Tukad...html", note: "visited in June 2025. A page of March 2024 gives 07:00-18:00 and Rp 30,000"}
+  visible: something
+  picture: "Tukad Cepung Waterfall (52462237566).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-7244765/tukad-cepung-waterfall-surga-tersembunyi-di-bali-yang-wajib-dikunjungi"
+  - "https://www.balipost.com/news/2023/07/20/351561/Longsor-Tutup-Akses-Masuk,Air...html"
+  - "https://www.balipost.com/news/2025/06/14/465006/Liburan-ke-Air-Terjun-Tukad...html"
+  - "https://www.balipost.com/news/2026/12/18/606446/Kerja-Sama-dengan-3-Air...html"
+  - "https://www.wikidata.org/wiki/Q124343186"
+notes: |
+  A fall of 15 m inside a round, cave-like gorge at Tembuku, where the morning sun comes down in rays through the spray: the picture people come for.
+  A quarter of an hour's walk leads down steps and then along the stream between the rock walls.

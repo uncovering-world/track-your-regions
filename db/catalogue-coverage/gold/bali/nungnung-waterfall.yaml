@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nungnung-waterfall
+ids: {wikidata: Q116266077}
+statements:
+  name: Nungnung Waterfall
+  alias: [Air Terjun Nungnung]
+  shape: point
+  location: {value: {lat: -8.32867, lon: 115.22919}, source: "https://www.openstreetmap.org/node/5234482708", note: "OpenStreetMap's node of the fall; no page read gives a point"}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8312894/megahnya-air-terjun-nungnung-usai-menaklukkan-500-anak-tangga", note: "Rp 15,000, and 30,000 for foreigners, in January 2026"}
+  visible: something
+  picture: {rule: "The fall from the foot of the stairs", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-8312894/megahnya-air-terjun-nungnung-usai-menaklukkan-500-anak-tangga"
+  - "https://www.detik.com/bali/wisata/d-7508808/menikmati-keindahan-air-terjun-nungnung-destinasi-wajib-di-bali"
+  - "https://www.nusabali.com/berita/209460/tahun-baru-harga-tiket-air-terjun-nungnung-naik"
+  - "https://www.wikidata.org/wiki/Q116266077"
+  - "https://www.openstreetmap.org/node/5234482708"
+notes: |
+  A powerful fall of 50 m at the bottom of a steep forest valley, 900 m up, on the road north past Sangeh. About 500
+  concrete steps lead down to it, damp and slippery in places, with a rail; the way back up is the price. The spray
+  soaks everyone near it.
+  Its item has no point.

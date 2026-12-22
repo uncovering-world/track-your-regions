@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ibu-oka
+statements:
+  name: Warung Babi Guling Ibu Oka
+  alias: [Ibu Oka, Ibu Oka 1, Warung Ibu Oka]
+  shape: point
+  location: {value: {lat: -8.50648, lon: 115.2624}, source: "https://www.openstreetmap.org/node/4135957789", note: "OpenStreetMap's node of the first house, in Jalan Suweta; the guide's point, -8.505953, 115.26434, is by another of the family's houses, in Jalan Tegal Sari"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikivoyage.org/wiki/Ubud"}
+  stood: true
+  use: {value: restaurant, from: "1985~", source: "https://thehoneycombers.com/bali/best-restaurants-in-ubud/", note: "a warung running for over 40 years, by the guide of August 2026"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-restaurants-in-ubud/", note: "named in August 2026; Wikivoyage gives 11:00-15:00 every day"}
+  visible: something
+  address: "Jalan Suweta, Ubud"
+  picture: "Ibu Oka Babi Guling.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://thehoneycombers.com/bali/best-restaurants-in-ubud/"
+  - "https://eatbook.sg/warung-babi-guling-ibu-oka-3/"
+  - "https://www.openstreetmap.org/node/4135957789"
+notes: |
+  Ubud's best-known place for babi guling, spit-roasted pig with Balinese spices, served with rice, crisp skin and blood sausage. It is a plain eating house up a lane
+  near the palace, for lunch. Anthony Bourdain's television show made it known abroad.
+  The family has three houses round Ubud. The one written is the first, in Jalan Suweta. It has no Wikidata item.
+  The picture shows the dish.

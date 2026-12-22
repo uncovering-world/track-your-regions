@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: perancak-fishing-fleet
+statements:
+  name: Fishing Fleet at Perancak
+  alias: [Selerek boats of Perancak, Perahu Selerek]
+  shape: area
+  location: {value: {lat: -8.4036, lon: 114.6261}, source: "https://www.wikidata.org/wiki/Q14656084", note: "the item is the village's, whose inlet the boats lie in"}
+  placed_in: Indonesia > Bali > Jembrana
+  access: {value: open, source: "https://rri.co.id/daerah/1286623/perahu-selerek-perahu-tangkap-ikan-lemuru-khas-selat-bali", note: "often to be seen at Perancak, by the page of January 2025; none gives hours or a charge"}
+  visible: something
+  picture: {rule: "The painted boats moored in the inlet", note: "no picture of them was found on Commons in December 2026"}
+kinds:
+  harbours-and-marinas: {}
+sources:
+  - "https://rri.co.id/daerah/1286623/perahu-selerek-perahu-tangkap-ikan-lemuru-khas-selat-bali"
+  - "https://www.balipost.com/news/2021/03/19/181499/Nelayan-Perahu-Selerek-Kesulitan-Peroleh...html"
+  - "https://www.wikidata.org/wiki/Q14656084"
+notes: |
+  Large painted fishing boats moored in the inlet at Perancak, and in greater number at the port of Pengambengan near
+  by. They are selerek, purse seiners that work in pairs after the sardines of the Bali Strait: 36 pairs in Jembrana
+  by a page of 2021, more than 70 at Pengambengan and Perancak by one of January 2025.
+  The type came over from Muncar on Java when the canneries needed more fish than the small outriggers could bring.
+  The survey's item, Q14656084, is the village, so it is not written.

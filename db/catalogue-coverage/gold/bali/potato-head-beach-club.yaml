@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: potato-head-beach-club
+ids: {wikidata: Q111441898}
+statements:
+  name: Potato Head Beach Club
+  alias: [Potato Head Bali]
+  shape: point
+  location: {lat: -8.67944, lon: 115.14993}
+  placed_in: Indonesia > Bali > Badung
+  within:
+    - {value: seminyak, source: "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/", note: "on the beach at Petitenget"}
+    - {value: kerobokan, source: "https://www.openstreetmap.org/relation/17841135", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "2010", source: "https://www.nowbali.co.id/art-in-construction-artist-rostarrs-monumental-mural-enveloping-potato-head-beach-club/", note: "its opening"}
+  maker: {value: Andra Matin, role: architect, source: "https://www.nowbali.co.id/art-in-construction-artist-rostarrs-monumental-mural-enveloping-potato-head-beach-club/"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/", note: "every day from 09:00, by the guide of August 2026"}
+  visible: something
+  website: https://seminyak.potatohead.co/
+  address: "Jalan Petitenget 51B, Seminyak"
+  picture: {rule: "The curved wall of old shutters", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/260611621}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.nowbali.co.id/art-in-construction-artist-rostarrs-monumental-mural-enveloping-potato-head-beach-club/"
+  - "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/"
+  - "https://www.tatlerasia.com/homes/architecture-design/andra-matin-unconventional-architecture-reshape-indonesia"
+  - "https://seminyak.potatohead.co/"
+  - "https://www.wikidata.org/wiki/Q111441898"
+  - "https://www.openstreetmap.org/relation/17841135"
+unmodelled:
+  - fact: "The wall of Potato Head Beach Club is made of some 6,500 old teak window shutters"
+    missing: "old pieces from elsewhere built into a younger building; their age and origin have no field"
+notes: |
+  A pool, bars and restaurants on a lawn by the sea inside a great oval, whose outer wall, 66 m long and 20 high, is a mosaic of old shutters in every faded colour. The hotels and
+  workshops that grew round it since call themselves a village without waste.
+  In July 2026 the wall was being renewed behind a mural by the artist Rostarr.

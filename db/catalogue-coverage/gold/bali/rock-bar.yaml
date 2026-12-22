@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rock-bar
+statements:
+  name: Rock Bar
+  alias: [Rock Bar Bali, Rock Bar at Ayana]
+  shape: point
+  location: {value: {lat: -8.78445, lon: 115.13818}, source: "https://www.openstreetmap.org/node/1515848746", note: "OpenStreetMap's node of the bar; no page read gives a point"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: jimbaran, source: "https://en.wikivoyage.org/wiki/Jimbaran", note: "below the hotel Ayana, on the coast south-west of the bay"}
+  stood: {from: "2009", source: "https://www.ayana.com/media-center/press-release/rock-bar-rebrand/", note: "its opening"}
+  access: {value: open, source: "https://www.ayana.com/bali/dining/rock-bar/details", note: "16:00-24:00; those who do not stay at the hotel must spend a set sum, by the seat"}
+  visible: something
+  website: https://www.ayana.com/bali/dining/rock-bar/details
+  address: "Jalan Karang Mas Sejahtera, Jimbaran"
+  picture: {rule: "The deck on its rock above the waves", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.ayana.com/bali/dining/rock-bar/details"
+  - "https://www.ayana.com/media-center/press-release/rock-bar-rebrand/"
+  - "https://bali.com/places/rock-bar/"
+  - "https://en.wikivoyage.org/wiki/Jimbaran"
+  - "https://www.openstreetmap.org/node/1515848746"
+notes: |
+  A bar on the rocks at the foot of the cliff, 14 m above the waves, which guests reach by a lift that slides down the
+  cliff side. It is for the sunset, and has been enlarged to hold up to 880.
+  It has no Wikidata item.

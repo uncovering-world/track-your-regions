@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mangrove-forest-suwung
+ids: {wikidata: Q124806413}
+statements:
+  name: Mangrove Forest of Suwung
+  alias: [Hutan Mangrove Suwung, Tahura Ngurah Rai, Taman Hutan Raya Ngurah Rai]
+  shape: area
+  location: {lat: -8.72485, lon: 115.19422}
+  placed_in:
+    - Indonesia > Bali > Denpasar
+    - {value: Indonesia > Bali > Badung, source: "https://www.balipost.com/tag/tahura-ngurah-rai", note: "its part at Tanjung Benoa"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sanur", note: "every day 08:00-18:00, Rp 200,000 for foreigners and 50,000 for locals; in January 2020 a ticket was Rp 10,000 by the Bali Post"}
+  
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  visible: something
+  picture: {rule: "The boardwalk between the mangroves", note: "the pictures on Commons are of the mangroves of Lembongan and Benoa"}
+kinds:
+  natural-landmarks: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.balipost.com/news/2020/01/14/98506/Wisata-Tahura-Ngurah-Rai,Minim-Sarana...html"
+  - "https://www.balipost.com/tag/tahura-ngurah-rai"
+  - "https://rri.co.id/denpasar/regional/2608954/pemkot-denpasar-perkuat-komitmen-pelestarian-lingkungan"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+  - "https://www.wikidata.org/wiki/Q124806413"
+  - "https://www.openstreetmap.org/relation/7789828"
+unmodelled:
+  - fact: "The mangroves round Benoa Bay are the grand forest park Ngurah Rai, a protected forest of about 1,373 hectares"
+    missing: "a forest park of the state, a designation that is neither a kind nor a listing of the model"
+  - fact: "The mangrove forest of Suwung has been run as a sight for visitors since 2006"
+    missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+notes: |
+  The mangrove belt of the coast south of Sanur, with an information centre at Suwung Kauh for schoolchildren and
+  visitors, whose name the Wikidata item bears. Wikivoyage gives it 600 hectares, and the Bali Post the whole forest
+  park 1,373. Wooden walks lead from it through the trees to the water.
+  Eighteen kinds of mangrove have been planted. In July 2026 15,000 more seedlings went into the ground at Batu
+  Lumbang, another entrance to the forest.

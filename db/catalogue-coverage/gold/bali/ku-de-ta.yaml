@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ku-de-ta
+ids: {wikidata: Q111441885}
+statements:
+  name: Ku De Ta
+  alias: [KU DE TA]
+  shape: point
+  location: {value: {lat: -8.68691, lon: 115.15493}, source: "https://www.openstreetmap.org/way/436831604", note: "inside OpenStreetMap's outline of the club; Wikidata's point lies just outside it"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: seminyak, source: "https://www.nowbali.co.id/25-years-of-ku-de-ta-balis-pioneering-beach-club-celebrates-significant-milestone/"}
+  stood: {from: "2000", source: "https://www.nowbali.co.id/25-years-of-ku-de-ta-balis-pioneering-beach-club-celebrates-significant-milestone/", note: "its opening"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/", note: "every day from 08:00, no charge to enter, by the guide of August 2026"}
+  visible: something
+  website: https://kudeta.com/
+  address: "Jalan Kayu Aya 9, Seminyak"
+  picture: "Seminyak Kudeta.JPG"
+  outline: {osm: way/436831604}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.nowbali.co.id/25-years-of-ku-de-ta-balis-pioneering-beach-club-celebrates-significant-milestone/"
+  - "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/"
+  - "https://kudeta.com/"
+  - "https://en.wikivoyage.org/wiki/Seminyak"
+  - "https://www.wikidata.org/wiki/Q111441885"
+  - "https://www.openstreetmap.org/way/436831604"
+notes: |
+  The first of Bali's beach clubs, and the pattern for those that followed: a terrace and a lawn on the sand at Seminyak for a long lunch, a drink at sunset and music after it. It has a
+  pool and a steakhouse, and families come by day.
+  Once a year it gives a white party, with a new theme each time.

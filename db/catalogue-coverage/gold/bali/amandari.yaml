@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amandari
+ids: {wikidata: Q30527988}
+statements:
+  name: Amandari
+  shape: point
+  location: {lat: -8.48858, lon: 115.2447}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://id.wikipedia.org/wiki/Amandari", note: "at Kedewatan, on the edge of the Ayung valley"}
+  construction: {from: "1988~", until: "1989", source: "https://www.aman.com/resorts/amandari/story", note: "opened in that year; designed the year before, in eight days"}
+  stood: {from: "1989", source: "https://www.aman.com/resorts/amandari/story"}
+  maker: {value: Peter Muller, role: architect, source: "https://www.aman.com/resorts/amandari/story"}
+  access: {value: open, source: "https://www.aman.com/resorts/amandari", note: "as a hotel; the page lists its rooms and tables"}
+  visible: something
+  website: https://www.aman.com/resorts/amandari
+  wikipedia_url: "https://id.wikipedia.org/wiki/Amandari"
+  picture: {rule: "The curved pool above the valley", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/598491172}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Amandari"
+  - "https://www.aman.com/resorts/amandari/story"
+  - "https://www.aman.com/resorts/amandari"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://thehoneycombers.com/bali/michelin-key-hotels-in-bali-indonesia/"
+  - "https://www.wikidata.org/wiki/Q30527988"
+notes: |
+  A hotel laid out as a Balinese village on the edge of the Ayung gorge: 31 thatched houses behind walls, and a pool of 32 metres that curves like a
+  rice terrace. It was the second Aman hotel and the first in Indonesia, and the first large resort of the Ubud country.
+  Down 129 steps from it an old shrine stands, guarded by a mossy stone tiger, which the hotel has copied.

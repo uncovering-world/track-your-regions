@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: angseri-hot-springs
+ids: {wikidata: Q123401268}
+statements:
+  name: Angseri Hot Springs
+  alias: [Air Panas Angseri, Pemandian Air Panas Angseri]
+  shape: area
+  location: {lat: -8.35364, lon: 115.15622}
+  placed_in: Indonesia > Bali > Tabanan
+  stood: true
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7792067/mengobati-penyakit-gatal-dan-rematik-di-air-panas-angseri", note: "08:00-18:00, Rp 10,000 for the two warm pools and 30,000 for the healing pool, in February 2025"}
+  visible: something
+  picture: {rule: "The pools among the trees", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-7792067/mengobati-penyakit-gatal-dan-rematik-di-air-panas-angseri"
+  - "https://www.detik.com/bali/wisata/d-6366948/pemandian-air-panas-angseri-fasilitas-dan-harga-tiketnya"
+  - "https://en.wikivoyage.org/wiki/Bedugul"
+  - "https://www.wikidata.org/wiki/Q123401268"
+notes: |
+  A quiet bath among bamboo and rice terraces south of Bedugul. The healing pool, at up to
+  40 degrees, is sought for itching and rheumatism; the other two are cooler. Small cabins can be had for a private bath.

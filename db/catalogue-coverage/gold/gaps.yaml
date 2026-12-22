@@ -2899,3 +2899,67 @@
   subject: bali/padangbai
   class: founding
   missing: "the year a place was given its rank by law; stood and construction are a building's"
+- fact: "In January 2023 Klungkung regency forbade going down to the pool of Angel's Billabong and bathing there, while the place itself stayed open"
+  subject: bali/angels-billabong
+  class: part-state
+  missing: "a closure of one part of a place while the rest is open; access and closure speak of the whole"
+- fact: "The canyon at Guwang was opened to visitors in October 2015"
+  subject: bali/hidden-canyon-beji-guwang
+  class: first-date
+  missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+- fact: "Kanto Lampo Waterfall was opened to visitors in 2015; before, it was a spring that the villagers hold holy"
+  subject: bali/kanto-lampo-waterfall
+  class: first-date
+  missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+- fact: "Tibumana Waterfall has been open to visitors since 2015"
+  subject: bali/tibumana-waterfall
+  class: first-date
+  missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+- fact: "The mangroves round Benoa Bay are the grand forest park Ngurah Rai, a protected forest of about 1,373 hectares"
+  subject: bali/mangrove-forest-suwung
+  class: designation
+  missing: "a forest park of the state, a designation that is neither a kind nor a listing of the model"
+- fact: "The holy parts of the Monkey Forest's three temples are closed to all but those who come to pray, while the forest is open"
+  subject: bali/sacred-monkey-forest
+  class: part-state
+  missing: "access to one part of a place that differs from the rest; access speaks of the whole"
+- fact: "The forest of Sangeh was made a nature reserve on 21 February 1919, the oldest on Bali, and has been a nature recreation park of the state since 16 February 1993"
+  subject: bali/sangeh-monkey-forest
+  class: designation
+  missing: "a nature reserve or park of the state and its dates, a designation that is neither a kind nor a listing of the model"
+- fact: "West Bali was named a nature park by Bali's rulers in 1917 and protected in 1941; it was named a candidate national park on 14 October 1982 and made a national park on 15 September 1995"
+  subject: bali/west-bali-national-park
+  class: designation
+  missing: "the day a protected area was given its rank; stood and construction are a building's"
+- fact: "The basement of Ubud's market burnt on 17 August 2024; the eastern block was shut from 20 August 2024 and blessed for use again on 16 February 2026"
+  subject: bali/ubud-art-market
+  class: part-state
+  missing: "a closure of one part of a place while the rest works; closure speaks of the whole"
+- fact: "Locavore was opened in 2013 in the middle of Ubud and closed there in 2023, before it began again as Locavore NXT at Lodtunduh"
+  subject: bali/locavore
+  class: founding
+  missing: "a business's founding and years at another address before it came to its present one"
+- fact: "Biku is housed in a teak joglo about 150 years old, which was brought over from East Java"
+  subject: bali/biku
+  class: reused-part
+  missing: "an old building moved to where it stands: its own age and origin, apart from the place's construction"
+- fact: "The wall of Potato Head Beach Club is made of some 6,500 old teak window shutters"
+  subject: bali/potato-head-beach-club
+  class: reused-part
+  missing: "old pieces from elsewhere built into a younger building; their age and origin have no field"
+- fact: "Desa Seni stood at Berawa, by Canggu, before it moved to the hills of Baturiti"
+  subject: bali/desa-seni
+  class: founding
+  missing: "a business's years at another address before it came to its present one"
+- fact: "Each guest house of Desa Seni is an old wooden house from elsewhere in Indonesia, restored"
+  subject: bali/desa-seni
+  class: reused-part
+  missing: "old buildings moved to where they stand: their age and origin, apart from the place's construction"
+- fact: "The mangrove forest of Suwung has been run as a sight for visitors since 2006"
+  subject: bali/mangrove-forest-suwung
+  class: first-date
+  missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+- fact: "Bunut Bolong has been a sight for visitors since the 1980s"
+  subject: bali/bunut-bolong
+  class: first-date
+  missing: "the year a natural place was opened to visitors; stood and construction are a building's"

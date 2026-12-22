@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mades-warung
+statements:
+  name: Made's Warung
+  alias: [Made's Warung Kuta, Made's Warung I]
+  shape: point
+  location: {value: {lat: -8.722116, lon: 115.174951}, source: "https://en.wikivoyage.org/wiki/Kuta"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: kuta, source: "https://en.wikivoyage.org/wiki/Kuta"}
+  stood: true
+  use: {value: restaurant, from: "1969", source: "https://madeswarung.com/"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/tempat-makan-di-kuta-bali", note: "every day 10:00-21:00, by the guide of January 2026"}
+  visible: something
+  website: https://madeswarung.com/
+  address: "Jalan Pantai Kuta, Banjar Pande Mas, Kuta"
+  picture: {rule: "The open front on Jalan Pantai Kuta", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://madeswarung.com/"
+  - "https://thehoneycombers.com/bali/tempat-makan-di-kuta-bali"
+  - "https://en.wikivoyage.org/wiki/Kuta"
+  - "https://en.wikivoyage.org/wiki/Seminyak"
+notes: |
+  A family's roadside stall of 1969 that the eldest daughter, Made, turned into a restaurant for Kuta's first foreign guests,
+  and still a family's business: Balinese and Indonesian dishes, nasi campur above all.
+  The later house in Seminyak is as well known; the survey's item, Q111028822, is that one and is not written. There are more in Jakarta and
+  Amsterdam.

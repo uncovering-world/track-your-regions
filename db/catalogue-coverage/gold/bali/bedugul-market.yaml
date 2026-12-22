@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bedugul-market
+statements:
+  name: Bedugul Market
+  alias: [Bukit Mungsu Market, Pasar Candikuning, Pasar Candi Kuning, Bedugul Traditional Market]
+  shape: area
+  location: {value: {lat: -8.28288, lon: 115.16155}, source: "https://www.openstreetmap.org/way/460354893", note: "inside OpenStreetMap's outline of the market; no page read gives a point"}
+  placed_in: Indonesia > Bali > Tabanan
+  within: {value: bedugul, source: "https://en.wikivoyage.org/wiki/Bedugul", note: "at Candikuning"}
+  stood: true
+  access: {value: open, source: "https://www.nusabali.com/berita/69916/dampak-shortcut-pasar-candikuning-sepi", note: "at work with 113 traders in March 2020, by the last dated page that was read; none gives hours"}
+  visible: something
+  picture: {rule: "The stalls of strawberries and orchids", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/460354893}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bedugul"
+  - "https://www.nusabali.com/berita/69916/dampak-shortcut-pasar-candikuning-sepi"
+  - "https://www.openstreetmap.org/way/460354893"
+notes: |
+  The highland market at Candikuning, near bali-botanic-garden and lake-bratan: strawberries, corn, tropical fruit,
+  orchids and bags of spices. Since the short cut on the road from Denpasar to Singaraja opened, the big buses pass it
+  by, and it has grown quieter. It has no Wikidata item.

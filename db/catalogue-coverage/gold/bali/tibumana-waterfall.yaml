@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tibumana-waterfall
+ids: {wikidata: Q123511543}
+statements:
+  name: Tibumana Waterfall
+  alias: [Air Terjun Tibumana, Grobogan Tibumana]
+  shape: point
+  location: {lat: -8.5068, lon: 115.33307}
+  placed_in: Indonesia > Bali > Bangli
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8222939/pesona-air-terjun-tibumana-gerojokan-di-tebing-setengah-lingkaran", note: "every day 07:00-19:00, Rp 25,000 for foreigners, in November 2025"}
+  visible: something
+  wikipedia_url: "https://ban.wikipedia.org/wiki/Grobogan_Tibumana"
+  picture: {rule: "The single fall into its round pool", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-8222939/pesona-air-terjun-tibumana-gerojokan-di-tebing-setengah-lingkaran"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://www.balipost.com/news/2026/12/18/606446/Kerja-Sama-dengan-3-Air...html"
+  - "https://www.wikidata.org/wiki/Q123511543"
+  - "https://ban.wikipedia.org/wiki/Grobogan_Tibumana"
+unmodelled:
+  - fact: "Tibumana Waterfall has been open to visitors since 2015"
+    missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+notes: |
+  One straight fall of 18 m into a calm pool, in a half circle of green cliff at the village of Apuan. The path from the car park is
+  300 m long, down steps the villagers made, through bamboo and forest. People swim here; the pool is deep under the fall.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: turtle-conservation-and-education-center
+ids: {wikidata: Q124962509}
+statements:
+  name: Turtle Conservation and Education Center
+  alias: [TCEC, Serangan Turtle Conservation Centre]
+  shape: point
+  location: {lat: -8.7241, lon: 115.23814}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "2006-01-20", source: "https://tcecserangan.jimdofree.com/", note: "opened by the governor"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sanur", note: "every day 09:00-17:00, for a donation"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Turtle_Conservation_And_Education_Center"
+  website: https://tcecserangan.jimdofree.com/
+  picture: {rule: "Young turtles in the tanks of the centre", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://tcecserangan.jimdofree.com/"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+  - "https://rri.co.id/en/archipelago/2159548/bali-s-serangan-turtle-conservation-center-handles-stranded-turtles"
+  - "https://www.nusabali.com/berita/194960/pulau-serangan-jadi-rumah-aman-penyu-bertelur-4000-tukik-berhasil-ditetaskan"
+  - "https://www.wikidata.org/wiki/Q124962509"
+  - "https://de.wikipedia.org/wiki/Turtle_Conservation_And_Education_Center"
+  - "https://www.openstreetmap.org/relation/7789828"
+notes: |
+  The place that hatches and nurses sea turtles on Serangan, the island by Sanur that was once the hub of Bali's trade in turtle meat. Visitors see the
+  tanks, and at times hatchlings are let go into the sea.
+  It was at work in February 2026, taking in turtles found stranded round the island. The turtle island offered on boat trips
+  from Tanjung Benoa is another place, and Wikivoyage calls it a scam.

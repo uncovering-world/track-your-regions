@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: single-fin
+statements:
+  name: Single Fin
+  alias: [Single Fin Bali, Single Fin Uluwatu]
+  shape: point
+  location: {value: {lat: -8.81501, lon: 115.08894}, source: "https://www.openstreetmap.org/way/560610083", note: "inside OpenStreetMap's outline of the house; no page read gives a point"}
+  placed_in: Indonesia > Bali > Badung
+  stood: true
+  access: {value: open, source: "https://www.therooftopguide.com/rooftop-bars-in-bali/single-fin-bar.html", note: "08:00-22:00, Wednesday and Sunday until 02:00, by an undated guide; named among the bars for a sunset in August 2026"}
+  visible: something
+  website: https://www.singlefinbali.com/
+  address: "Jalan Mamo, Labuan Sait, Pecatu"
+  picture: {rule: "The terraces on the cliff above the surf", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/560610083}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.singlefinbali.com/"
+  - "https://en.wikivoyage.org/wiki/Bukit_Peninsula"
+  - "https://www.therooftopguide.com/rooftop-bars-in-bali/single-fin-bar.html"
+  - "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/"
+  - "https://www.openstreetmap.org/way/560610083"
+notes: |
+  A bar and restaurant on several terraces at the edge of the cliff above suluban-beach, from which one looks straight
+  down on the surfers of Uluwatu and out to the sunset. Two surfers, Made Kasim and Tai Graham, founded it. The Sunday
+  session is the big evening of the week, until two in the morning.
+  It has no Wikidata item, and no page read says when it opened.
