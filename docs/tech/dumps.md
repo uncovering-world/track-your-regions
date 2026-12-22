@@ -109,8 +109,10 @@ taken. Every other consumer gets one call per line.
 
 gzip is decoded in-process (`createGunzip`), in 1 MB pieces (`GUNZIP_CHUNK`):
 at zlib's default 16 KB the image's Node 22 decoded the entities dump at
-207 MB/s, at 1 MB at 392 MB/s, and the decoder bounds a subset build's passes
-once their work runs in worker threads. bzip2 runs as a child process,
+207 MB/s, at 1 MB at 392 MB/s, both with the build's consumer attached. The decoder
+does not bound a subset build's passes: alone it gives 892 MB/s in the image, against
+938 to 1,039 MB/s for `pigz` on zlib-ng (#2597), so a pass is bound by what follows it
+(splitting lines, hashing, handing pieces to the workers, and the workers). bzip2 runs as a child process,
 `/usr/bin/bzip2 -dc` by its absolute path, whose exit code is what says the
 stream ended cleanly: Node has no bzip2 of its own, and the worker's image
 installs `bzip2` only, no parallel decoder (no `lbzip2` or `pbzip2`), so a gzip file is preferred
