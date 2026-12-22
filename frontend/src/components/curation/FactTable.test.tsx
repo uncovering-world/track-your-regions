@@ -96,6 +96,17 @@ describe('FactTable', () => {
     expect(within(cells[1]).getByText('Axum').tagName).toBe('INS');
   });
 
+  it.each([
+    ['before', { old: null, new: 'The ruins of Axum' }, ['—', 'The ruins of Axum']],
+    ['after', { old: 'The ruins of Aksum', new: null }, ['The ruins of Aksum', '—']],
+  ])('draws a dash where a text has nothing on the %s side, never a blank', (_side, change, drawn) => {
+    const proposed = [{ field: 'description', ...change }];
+    render(<FactTable groups={objectGroup(proposed, { proposed })} labels={HELD_LABELS} />);
+    const [row] = screen.getAllByRole('row').slice(1);
+    const cells = within(row).getAllByRole('cell');
+    drawn.forEach((text, i) => expect(within(cells[i]).getByText(text)).toBeInTheDocument());
+  });
+
   it('answers each field once, in its own column', () => {
     const answer = vi.fn((field: string) => <button type="button">answer {field}</button>);
     render(<FactTable groups={objectGroup(BAMIYAN, BAMIYAN_CONTEXT)} labels={{ before: 'yours', after: 'the source proposes' }} answer={answer} />);

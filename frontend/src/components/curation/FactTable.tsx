@@ -178,13 +178,15 @@ function Marked({ parts, side }: { parts: DiffPart[]; side: FactSide }) {
 
 const EMPTY = '—';
 
+/** Whether a side holds nothing to read. */
+const isAbsent = (value: unknown) => value === null || value === undefined || value === ''
+  || (Array.isArray(value) && value.length === 0);
+
 /** A value as readers see it, or as stored where the vocabulary has nothing to add; nothing as a dash. */
 function Value({ value, meaning, context, side }: {
   value: unknown; meaning: FieldMeaning; context: ChangeContext; side: FactSide;
 }) {
-  const absent = value === null || value === undefined || value === ''
-    || (Array.isArray(value) && value.length === 0);
-  if (absent && !meaning.render) return <Typography variant="body2" color="text.disabled">{EMPTY}</Typography>;
+  if (isAbsent(value) && !meaning.render) return <Typography variant="body2" color="text.disabled">{EMPTY}</Typography>;
   const content = meaning.render ? meaning.render(value, context, side) : readable(value);
   return (
     <Typography variant="body2" component="div" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
@@ -210,9 +212,10 @@ function diffOf(row: FactRow) {
 
 /** One side's value alone: the text with its changed words marked, or the value as the vocabulary draws it. */
 export function FactValue({ row, side }: { row: FactRow; side: FactSide }) {
+  const value = side === 'before' ? row.before : row.after;
   const diff = diffOf(row);
-  if (diff) return <Marked parts={diff[side]} side={side} />;
-  return <Value value={side === 'before' ? row.before : row.after} meaning={row.meaning} context={row.context} side={side} />;
+  if (diff && !isAbsent(value)) return <Marked parts={diff[side]} side={side} />;
+  return <Value value={value} meaning={row.meaning} context={row.context} side={side} />;
 }
 
 export function FactSideValue({ row, side }: { row: FactRow; side: FactSide }) {
