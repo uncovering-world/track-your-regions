@@ -418,7 +418,7 @@ A person asks for their own account to be deleted; it is hidden and signed out a
 14 days later (`ACCOUNT_DELETION_DAYS`, `@tyr/shared/auth`). Until then a sign-in offers only to
 cancel that or to erase it now
 ([ADR-0282](../decisions/0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md),
-#1176). No screen offers to ask for it yet.
+#1176).
 
 ### Asking, cancelling, erasing
 
@@ -460,6 +460,24 @@ An admin waiting to be erased does not count, nor does one with no password and 
 the build's own account, nor one with a password alone whose address was never verified.
 
 ### On the web
+
+**Asking.** `DeleteAccountSection`, last on the Account page, opens `DeleteAccountDialog`. The dialog
+names the account, the day and what goes, offers the two files of `YourDataSection` first, and asks for
+the password. `deleteAccount` (`frontend/src/api/auth.ts`) asks whether the session stands and then
+sends the request with the `strict` token policy, and asks once more after a 401, so what the dialog
+says under the field is a wrong password and never a session another tab has ended. A refusal is said in the dialog: a wrong password under its field, the rest above
+the buttons. Once the server has answered, `useAuth().deleteAccount` leaves the tab as a sign-out does
+(`endSession`), and the page holds one statement, `DeletionAsked`. Every other tab is signed out by its
+next call, since the server refuses its token and renews nothing.
+
+**An account with no password** is offered its provider's sign-in once the server asks for a fresh one.
+The tab keeps that it left for this in its `sessionStorage` (`deletionReturn.ts`): a moment, good for ten
+minutes and read once, with no account named. Opening the sign-in or sign-up form forgets it
+(`SignInDialogs`). `AuthCallbackHandler` then leads back to the Account page,
+which says once to press the button again (`useSignedInAgain`, read by the route in the shell and handed
+to the page). The callback exchanges its code only when the page load's own
+refresh has settled, or the older session's token could replace the fresh one, which alone says when the
+sign-in was.
 
 **A sign-in during the days.** `login` and `exchangeAuthCode` answer the session or `DeletionPending`,
 and for the latter both doors open `WaitingAccountDialog`: *Keep my account*, or *Erase it now*, which
@@ -581,7 +599,7 @@ To add a new OAuth provider (e.g., Facebook, GitHub):
    }),
    ```
 
-5. Add button in `LoginDialog.tsx`
+5. Add button in `LoginDialog.tsx`, and the provider in `frontend/src/components/auth/providers.ts`: its accounts have no password, so deleting one asks for its sign-in
 
 6. Add environment variables for client ID/secret
 

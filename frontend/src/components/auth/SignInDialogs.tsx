@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import type { DeletionPending } from '../../api/auth';
+import { forgetDeletionReturn } from './deletionReturn';
 import { LoginDialog } from './LoginDialog';
 import { RegisterDialog } from './RegisterDialog';
 
@@ -11,6 +13,9 @@ export function SignInDialogs({ showing, onShow, waiting }: {
   /** A sign-in already made to an account that waits to be erased, for the first to open on. */
   waiting?: DeletionPending;
 }) {
+  useEffect(() => {
+    if (showing) forgetDeletionReturn();
+  }, [showing]);
   return (
     <>
       <LoginDialog

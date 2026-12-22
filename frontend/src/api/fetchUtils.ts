@@ -149,7 +149,7 @@ export function getHeldAccount(): number | null {
 }
 
 /** The account a call is made as: the one its token names, or the tab's where it holds no token. */
-function accountMadeAs(): number | null {
+export function accountMadeAs(): number | null {
   return accountOf(accessToken) ?? heldAccount;
 }
 
@@ -161,9 +161,10 @@ function accountMadeAs(): number | null {
  * call fails instead, and `useAuth` forgets the first traveller on the same
  * refresh (`forgetIdentity`). Only a tab that has held no account, as before
  * the first refresh on page load, makes a call as no one, which any session
- * may then take; a send with no token goes as no one.
+ * may then take; a send with no token goes as no one. An act of two requests
+ * asks it between them too (`deleteAccount`).
  */
-function refuseAnotherAccount(madeAs: number | null): void {
+export function refuseAnotherAccount(madeAs: number | null): void {
   const sending = accountOf(accessToken);
   if (madeAs !== null && sending !== null && sending !== madeAs) throw new Error(ACCOUNT_CHANGED);
 }

@@ -11,8 +11,9 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter, useLocation } from 'react-router';
 import type { PublicUser } from '../../api/auth';
 
 let currentUser: PublicUser | null = null;
@@ -23,10 +24,12 @@ vi.mock('../../hooks/useAuth', () => ({
     isAuthenticated: currentUser !== null,
     isLoading: loading,
     changePassword: vi.fn(),
+    deleteAccount: vi.fn(),
   }),
 }));
 
 import { AccountPage } from './AccountPage';
+import { useSignedInAgain } from './useSignedInAgain';
 
 function user(overrides: Partial<PublicUser> = {}): PublicUser {
   return {
@@ -48,7 +51,20 @@ beforeEach(() => {
   loading = false;
 });
 
-const renderPage = () => render(<QueryClientProvider client={new QueryClient()}><AccountPage /></QueryClientProvider>);
+function State() {
+  return <output aria-label="state">{JSON.stringify(useLocation().state)}</output>;
+}
+
+/** As the shell's route draws it. */
+function Route() {
+  return <AccountPage {...useSignedInAgain()} />;
+}
+
+const renderPage = (state: unknown = null) => render(
+  <QueryClientProvider client={new QueryClient()}>
+    <MemoryRouter initialEntries={[{ pathname: '/account', state }]}><Route /><State /></MemoryRouter>
+  </QueryClientProvider>,
+);
 
 const passwordForm = () => screen.queryByLabelText(/current password/i);
 
@@ -59,6 +75,7 @@ describe('AccountPage', () => {
 
     expect(screen.getByText(/sign in to see your account/i)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Your data' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Delete account' })).toBeNull();
     expect(passwordForm()).not.toBeInTheDocument();
   });
 
@@ -117,8 +134,24 @@ describe('AccountPage', () => {
 
   it('shows nothing while the session is still being resolved', () => {
     loading = true;
-    const { container } = renderPage();
+    renderPage();
 
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('ends with the way to delete the account, which says what it does (#1176)', () => {
+    renderPage();
+    expect(screen.getAllByRole('heading').at(-1)).toHaveTextContent('Delete account');
+    expect(screen.getByText(/hidden at once and erased for good 14 days later/)).toBeInTheDocument();
+    expect(screen.queryByText(/signed in again/)).toBeNull();
+  });
+
+  it('tells a person sent back from their provider to press the button again, and only once', async () => {
+    currentUser = user({ authProvider: 'google' });
+    renderPage({ signedInAgain: true });
+    expect(screen.getByText('You have signed in again. Press “Delete account” to go on.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete account' })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole('status', { name: 'state' })).toHaveTextContent('null'));
   });
 });
