@@ -31,7 +31,7 @@ export function moveBetweenLines(lines: Lines, from: SubjectLine, subject: Comme
 /**
  * One line's subjects as the detail read serves them, in the shape the edit
  * sends: who they were (#3363) and a role (#2485) only where the subject has one, and what they did there
- * only on a marker (ADR-0279), so any other line compares and sends as it always did.
+ * only on a place of their life (ADR-0279), so any other line compares and sends as it always did.
  */
 export function subjectValues(
   read: readonly (Pick<CommemoratedSubject, 'qid' | 'label' | 'article_url' | 'description' | 'acts' | 'near' | 'from_year' | 'until_year'> & { role?: string | null })[] | undefined,
@@ -52,8 +52,8 @@ export function SubjectLinesFields({ lines, errors, onChange, showsDepicts, mark
   onChange: (line: SubjectLine, subjects: CommemoratedSubjectValue[]) => void;
   /** Whether the card can carry the *Depicts* line, and so the dialog corrects it. */
   showsDepicts: boolean;
-  /** On a famous person's marker: its inscription, corrected under the people with what each did there. */
-  marker?: { inscription: FieldProps<string>; cut: boolean };
+  /** On a place of a famous person's life: a marker's inscription, corrected under the people with what each did there. */
+  marker?: { house: boolean; inscription: FieldProps<string>; cut: boolean };
   disabled: boolean;
 }) {
   // A person who joins a marker's list, found or moved from *Depicts*, joins it as one whose life it marks.
@@ -78,6 +78,7 @@ export function SubjectLinesFields({ lines, errors, onChange, showsDepicts, mark
         <LifeMarkerFields
           subjects={lines.commemorates}
           onChange={subjects => onChange('commemorates', subjects)}
+          house={marker.house}
           inscription={marker.inscription}
           cut={marker.cut}
           disabled={disabled}

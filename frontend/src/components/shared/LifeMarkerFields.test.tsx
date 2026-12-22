@@ -13,14 +13,14 @@ vi.mock('../../api/curation', () => ({ searchCommemorationSubjects: vi.fn(async 
 
 import type { ExperienceDetail } from '../../api/experiences';
 import type { CommemoratedSubjectValue } from './CommemoratesField';
-import { marksALife, withLives } from './LifeMarkerFields';
+import { isHouseOfALife, marksALife, withLives } from './LifeMarkerFields';
 import { SubjectLinesFields } from './SubjectLinesFields';
 
 const LEOPARDI: CommemoratedSubjectValue = { item: 'Q172599', label: 'Giacomo Leopardi', articleUrl: null };
 const READ: CommemoratedSubjectValue = { ...LEOPARDI, acts: ['lived'], near: false };
 
 /** The fields with their lists held as the dialog's form holds them, and the lists as they stand. */
-function show({ cut = false, marker = true, subject = READ } = {}) {
+function show({ cut = false, marker = true, house = false, subject = READ } = {}) {
   const held: { lines: Record<'commemorates' | 'depicts', CommemoratedSubjectValue[]> } = { lines: { commemorates: [subject], depicts: [] } };
   function Form() {
     const [lines, setLines] = useState(held.lines);
@@ -31,7 +31,7 @@ function show({ cut = false, marker = true, subject = READ } = {}) {
         errors={{}}
         onChange={(line, subjects) => setLines(prev => ({ ...prev, [line]: subjects }))}
         showsDepicts
-        marker={marker ? { inscription: { value: 'Qui morì', onChange: vi.fn(), error: false, helperText: undefined }, cut } : undefined}
+        marker={marker ? { house, inscription: { value: 'Qui morì', onChange: vi.fn(), error: false, helperText: undefined }, cut } : undefined}
         disabled={false}
       />
     );
@@ -111,6 +111,14 @@ describe('the fields of a famous person\'s marker', () => {
     expect(screen.getByText('Visitors read “A place in the life of Giacomo Leopardi”')).toBeInTheDocument();
   });
 
+  it('asks of a house the same acts and years, and of no inscription (ADR-0293)', () => {
+    const held = show({ house: true });
+    expect(screen.queryByLabelText('Inscription')).toBeNull();
+    fireEvent.click(screen.getByLabelText('Was born'));
+    fireEvent.click(screen.getByLabelText('Near the house, not at it'));
+    expect(held.lines.commemorates).toEqual([{ ...LEOPARDI, acts: ['born', 'lived'], near: true }]);
+  });
+
   it('is not asked on any other place', () => {
     show({ marker: false });
     expect(screen.queryByLabelText('Inscription')).toBeNull();
@@ -134,5 +142,13 @@ describe('marksALife', () => {
     expect(marksALife([{ source_id: 6 }], details({ metadata: { inscription: 'Qui morì' } }))).toBe(true);
     expect(marksALife([], details({ commemorates: [{ qid: 'Q172599', label: 'Giacomo Leopardi', article_url: null, role: null, acts: [] }] }))).toBe(true);
     expect(marksALife([{ source_id: 6 }], details({}))).toBe(false);
+  });
+
+  it('knows a famous person\'s house, which has no inscription to correct, and corrects one a marker became as the marker', () => {
+    const kinds = [{ source_id: 6 }, { source_id: 15 }];
+    expect(marksALife(kinds, undefined)).toBe(true);
+    expect(isHouseOfALife(kinds, details({}))).toBe(true);
+    expect(isHouseOfALife(kinds, details({ metadata: { inscription: 'Ernest Hemingway lived here' } }))).toBe(false);
+    expect(isHouseOfALife([{ source_id: 14 }], details({}))).toBe(false);
   });
 });

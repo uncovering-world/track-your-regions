@@ -68,7 +68,7 @@ import { ReadFailedNote } from './ReadFailedNote';
 import { CurationPlaces } from './CurationPlaces';
 import { CurationHistory } from './CurationHistory';
 import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
-import { marksALife } from './LifeMarkerFields';
+import { isHouseOfALife, marksALife } from './LifeMarkerFields';
 import { inscriptionLines, isCutInscription } from '../../utils/inscription';
 import { MakersField, makerValues, tidyMakers } from './MakersField';
 import { PlacePins } from './AdmissionPins';
@@ -516,8 +516,11 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             errors={{ commemorates: form.errors.commemorates, depicts: form.errors.depicts }}
             onChange={(line, subjects) => form.set(line, subjects)}
             showsDepicts={showsDepicts}
-            marker={marker
-              ? { inscription: form.field('inscription'), cut: isCutInscription(metadata?.inscription, detailQuery.data?.inscription_typed) } : undefined}
+            marker={marker ? {
+              house: isHouseOfALife(experience.kinds, detailQuery.data),
+              inscription: form.field('inscription'),
+              cut: isCutInscription(metadata?.inscription, detailQuery.data?.inscription_typed),
+            } : undefined}
             // Editable only once the stored lists are read: an unread list is not an empty one.
             disabled={isPending || !detailQuery.isSuccess}
           />

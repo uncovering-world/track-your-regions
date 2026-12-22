@@ -173,6 +173,20 @@ describe('where it was read', () => {
       .toEqual(['a category of its article', 'opening paragraph']);
   });
 
+  it('names a famous person\'s house by its article, and by the person\'s own statement (ADR-0293)', () => {
+    const house = {
+      via: 'life-house',
+      subjects: [
+        { item: 'Q5588', label: 'Frida Kahlo', articleUrl: null, readFrom: 'article' },
+        { item: 'Q7327', label: 'Yuri Gagarin', articleUrl: null, readFrom: 'statement', statement: 'Q7327$1c76' },
+      ],
+    };
+    expect(readFromOf({ field: 'subjects.commemorates', new: house, evidence: P547 }, place)).toEqual([
+      { label: 'Wikipedia', href: place.wikipediaUrl, detail: 'the place’s article' },
+      { label: 'Wikidata Q7327', href: 'https://www.wikidata.org/wiki/Q7327', detail: 'a statement about Yuri Gagarin' },
+    ]);
+  });
+
   it('falls back to the evidence for any other field, and to nothing where none says', () => {
     expect(readFromOf({ field: 'location', new: SALONE, evidence: READ }, place).map(s => s.label)).toEqual(['Wikidata Q600139']);
     expect(readFromOf({ field: 'location', new: SALONE }, place)).toEqual([]);
