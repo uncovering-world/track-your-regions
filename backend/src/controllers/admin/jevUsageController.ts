@@ -248,6 +248,12 @@ export async function getJevUsage(): Promise<JevUsage> {
   const acts = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
     SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM life_act_readings
   `);
+  const homes = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
+    SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM life_home_readings
+  `);
+  const homeActs = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
+    SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM life_home_act_readings
+  `);
   const visits = arrivals.rows[0];
   const asked = questions.rows[0];
   const byQuestion = [
@@ -256,6 +262,8 @@ export async function getJevUsage(): Promise<JevUsage> {
     figures('pointHints', hints.rows[0]), figures('kinds', kinds.rows[0]),
     figures('lifeMarkers', { ...markers.rows[0], compared: 0, agreed: 0 }),
     figures('lifeActs', { ...acts.rows[0], compared: 0, agreed: 0 }),
+    figures('lifeHomes', { ...homes.rows[0], compared: 0, agreed: 0 }),
+    figures('lifeHomeActs', { ...homeActs.rows[0], compared: 0, agreed: 0 }),
   ];
   const inputTokens = byQuestion.reduce((sum, q) => sum + q.inputTokens, 0);
   return {

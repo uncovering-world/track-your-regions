@@ -32,6 +32,8 @@ export const JEV_ASKED_TABLES = [
   'experience_view_suggestions',
   'experience_visit_suggestions',
   'life_act_readings',
+  'life_home_act_readings',
+  'life_home_readings',
   'life_marker_readings',
 ] as const;
 

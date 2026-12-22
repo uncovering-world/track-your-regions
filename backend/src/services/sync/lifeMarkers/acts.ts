@@ -14,7 +14,8 @@ import { askJevChoices, JEV_MODEL } from '../../jev/jevClient.js';
 import { actsOf, actsQuestion, ACTS_QUESTION_VERSION, type ActsReading } from '../../jev/actsQuestion.js';
 import { sentInscription } from '../../jev/lifeQuestion.js';
 import type { ActsStore } from './actsStore.js';
-import { askPairs, pairKey, type Answered, type AskOptions, type Pair, type Readings } from './askPairs.js';
+import { askPairs, type Answered, type AskOptions, type Readings } from '../../jev/askPairs.js';
+import { keyOfPair, pairKey, type Pair } from './pairs.js';
 import type { ChosenMarker } from './choice.js';
 
 export interface ActsOptions extends AskOptions {
@@ -48,8 +49,10 @@ export interface ReadActs extends Readings<ActsReading> {
 export async function readActs(chosen: readonly ChosenMarker[], { store, ...options }: ActsOptions): Promise<ReadActs> {
   const pairs = pairsOf(chosen);
   const { byPair, why } = await askPairs(pairs, {
-    kept: people => store.kept(people, ACTS_QUESTION_VERSION, JEV_MODEL),
+    keyOf: keyOfPair,
+    kept: async people => new Map((await store.kept(people, ACTS_QUESTION_VERSION, JEV_MODEL))
+      .map(({ person, inscription, reading }) => [pairKey(person, inscription), reading])),
     ask: pair => askActs(pair, store),
   }, options);
-  return { byPair, why, unread: pairs.filter(pair => !byPair.has(pairKey(pair.person, pair.inscription))).length };
+  return { byPair, why, unread: pairs.filter(pair => !byPair.has(keyOfPair(pair))).length };
 }

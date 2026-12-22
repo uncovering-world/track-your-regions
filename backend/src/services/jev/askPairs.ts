@@ -1,8 +1,10 @@
 /**
- * How a run asks Jev about its markers' inscriptions, whatever the question
- * (`reading.ts`, `acts.ts`): one ask per person and inscription, a dozen at once.
+ * How a run of Famous people's places asks Jev about a text and a person it
+ * names, whatever the question: a marker's inscription (`sync/lifeMarkers/`) or
+ * a house's article (`sync/lifeHomes/`), one ask per person and text, a dozen
+ * at once.
  *
- * - **An answer is kept** and asked again only when the inscription, the
+ * - **An answer is kept** and asked again only when the text, the
  *   question's version or the model changes. An unsure one comes out
  *   differently when asked twice, so asking every run would change places back
  *   and forth. It is kept under the model Jev says answered, and looked for
@@ -12,34 +14,29 @@
  *   pair unread, which the caller treats as nothing known.
  */
 
-import { jevConfigured } from '../../jev/jevClient.js';
-import { sentInscription } from '../../jev/lifeQuestion.js';
-import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
+import { AISpendingLimitReached } from '../ai/spendingLimit.js';
+import { jevConfigured } from './jevClient.js';
 
-/** Inscriptions asked about at once. */
+/** Texts asked about at once. */
 const CONCURRENT_ASKS = 12;
 
 /** Failures in a row after which the service is taken as down, and nothing more is asked this run. */
 const FAILURES_IN_A_ROW = 12;
 
-/** One question: a person, by their item and name, and what the marker says. */
-export interface Pair {
+/** Whom one ask is about: a person, by their item and name. The caller adds the text. */
+export interface AskedPerson {
   person: string;
   name: string;
-  inscription: string;
 }
 
 /** Why the pairs left unread were: the first cause met, for the run's closing line. */
 export type UnreadWhy = 'not-configured' | 'spending-limit' | 'failed';
 
-/** The readings of a run's pairs, by `pairKey`, and why any is missing. */
+/** The readings of a run's pairs, by the question's own key, and why any is missing. */
 export interface Readings<R> {
   byPair: Map<string, R>;
   why: UnreadWhy | null;
 }
-
-/** What a pair is known by: the person and the inscription as sent. */
-export const pairKey = (person: string, inscription: string): string => `${person}\n${sentInscription(inscription)}`;
 
 export interface AskOptions {
   isCancelled?: () => boolean;
@@ -53,11 +50,14 @@ export interface Answered<R> {
   keep: () => Promise<void>;
 }
 
-/** One question put to pairs: the answers already kept about these people, and how one pair is asked. */
-export interface PairQuestion<R> {
-  kept: (people: readonly string[]) => Promise<ReadonlyArray<{ person: string; inscription: string; reading: R }>>;
+/** One question put to pairs of a person and a text. */
+export interface PairQuestion<P extends AskedPerson, R> {
+  /** What a pair is known by: the person and the text as sent. */
+  keyOf: (pair: P) => string;
+  /** The answers already kept about these people, by `keyOf`. */
+  kept: (people: readonly string[]) => Promise<ReadonlyMap<string, R>>;
   /** One call; it throws where the call failed. */
-  ask: (pair: Pair) => Promise<Answered<R>>;
+  ask: (pair: P) => Promise<Answered<R>>;
 }
 
 /** What the workers of one run share. */
@@ -68,7 +68,7 @@ interface Asking<R> extends Readings<R> {
 }
 
 /** Nothing came of a call: why, and whether anything more is asked this run. */
-function noteFailure(error: unknown, pair: Pair, asking: Asking<unknown>): void {
+function noteFailure(error: unknown, pair: AskedPerson, asking: Asking<unknown>): void {
   if (error instanceof AISpendingLimitReached) {
     asking.why = 'spending-limit';
     asking.stopped = true;
@@ -77,11 +77,11 @@ function noteFailure(error: unknown, pair: Pair, asking: Asking<unknown>): void 
   asking.why ??= 'failed';
   asking.failuresInARow += 1;
   if (asking.failuresInARow >= FAILURES_IN_A_ROW) asking.stopped = true;
-  console.error('[jev] no reading of a marker of %s:', pair.person, error);
+  console.error('[jev] no reading about %s:', pair.person, error);
 }
 
 /** One pair asked and its answer kept; a call that fails leaves the pair unread. */
-async function askOne<R>(pair: Pair, question: PairQuestion<R>, asking: Asking<R>): Promise<void> {
+async function askOne<P extends AskedPerson, R>(pair: P, question: PairQuestion<P, R>, asking: Asking<R>): Promise<void> {
   let answered: Answered<R>;
   try {
     answered = await question.ask(pair);
@@ -93,7 +93,7 @@ async function askOne<R>(pair: Pair, question: PairQuestion<R>, asking: Asking<R
     noteFailure('an answer outside its options', pair, asking);
   } else {
     asking.failuresInARow = 0;
-    asking.byPair.set(pairKey(pair.person, pair.inscription), answered.reading);
+    asking.byPair.set(question.keyOf(pair), answered.reading);
   }
   // Kept either way, for what the call cost.
   await answered.keep();
@@ -103,12 +103,13 @@ async function askOne<R>(pair: Pair, question: PairQuestion<R>, asking: Asking<R
  * What is read of every pair: the answer kept for it, or a new one. The pairs
  * missing from the answer are unread, for the one cause named.
  */
-export async function askPairs<R>(pairs: readonly Pair[], question: PairQuestion<R>, options: AskOptions): Promise<Readings<R>> {
-  const wanted = new Map(pairs.map(pair => [pairKey(pair.person, pair.inscription), pair]));
+export async function askPairs<P extends AskedPerson, R>(
+  pairs: readonly P[], question: PairQuestion<P, R>, options: AskOptions,
+): Promise<Readings<R>> {
+  const wanted = new Map(pairs.map(pair => [question.keyOf(pair), pair]));
   const byPair = new Map<string, R>();
-  for (const kept of await question.kept([...new Set(pairs.map(pair => pair.person))])) {
-    const key = pairKey(kept.person, kept.inscription);
-    if (wanted.has(key)) byPair.set(key, kept.reading);
+  for (const [key, reading] of await question.kept([...new Set(pairs.map(pair => pair.person))])) {
+    if (wanted.has(key)) byPair.set(key, reading);
   }
   const left = [...wanted].filter(([key]) => !byPair.has(key)).map(([, pair]) => pair);
   if (left.length === 0) return { byPair, why: null };

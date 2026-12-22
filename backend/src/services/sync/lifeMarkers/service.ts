@@ -41,7 +41,7 @@ import type { ActsReading } from '../../jev/actsQuestion.js';
 import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
 import { readActs } from './acts.js';
 import { databaseActs } from './actsStore.js';
-import { pairKey } from './askPairs.js';
+import { pairKey } from './pairs.js';
 import { readLifeMarkers, type LifeMarker } from './candidates.js';
 import { chooseMarkers, type Choice, type ChosenMarker, type Held } from './choice.js';
 import { heldLifePlace, livesAfter, madeOf } from './lifePlace.js';

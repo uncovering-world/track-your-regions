@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { LifeMarker } from './candidates.js';
 import { chooseMarkers, compareRefs, type Held } from './choice.js';
-import { pairKey } from './askPairs.js';
+import { pairKey } from './pairs.js';
 import type { PairReading } from './reading.js';
 
 /**

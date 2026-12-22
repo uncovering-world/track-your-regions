@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ImageCredit, StoredCredit } from '../imageCredit.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ChosenMarker } from './choice.js';
-import { pairKey } from './askPairs.js';
+import { pairKey } from './pairs.js';
 import { admittedFor, creditedPicture, subjectsOf } from './service.js';
 
 const LEIBNIZ: ListedPerson = { wikidata: 'Q9047', name: 'Gottfried Wilhelm Leibniz', list: 'world' };

@@ -3,7 +3,7 @@ import type { JevChoiceQuestion } from '../../jev/jevClient.js';
 import { askJevChoice, JEV_MODEL, JevAnswerRefused, jevConfigured } from '../../jev/jevClient.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 import { lifeQuestion, LIFE_QUESTION_VERSION, sentInscription } from '../../jev/lifeQuestion.js';
-import { pairKey, type Pair } from './askPairs.js';
+import { pairKey, type Pair } from './pairs.js';
 import { admits, readPairs } from './reading.js';
 import type { AskedReading, KeptReading, ReadingStore } from './readingStore.js';
 

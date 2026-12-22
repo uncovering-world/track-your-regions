@@ -42,10 +42,12 @@ const QUESTION_WORDS: Record<JevUsage['byQuestion'][number]['question'], string>
   kinds: 'which kind, live or planned, an arriving place belongs to',
   lifeMarkers: 'whether a marker stands where a famous person lived, studied or worked',
   lifeActs: 'what a famous person did at the place their marker stands on',
+  lifeHomes: 'whether a house was part of a famous person’s life, by its Wikipedia article',
+  lifeHomeActs: 'what a famous person did at the house, by its Wikipedia article',
 };
 
-/** What is read of a marker's inscription, which no curator answers, so their lines compare nothing. */
-const UNANSWERED: ReadonlySet<string> = new Set(['lifeMarkers', 'lifeActs']);
+/** What is read of a marker's inscription or a house's article, which no curator answers, so their lines compare nothing. */
+const UNANSWERED: ReadonlySet<string> = new Set(['lifeMarkers', 'lifeActs', 'lifeHomes', 'lifeHomeActs']);
 
 /** What one question's line says of its calls. */
 function questionLine({ question, calls, usd, compared, agreed }: JevUsage['byQuestion'][number]): string {
