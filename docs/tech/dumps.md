@@ -980,7 +980,7 @@ and every month is folded again once the redirects copy moves (§ Every copy
 updates itself). The copies on disk make that refold a read of the disk rather
 than a second download of all twelve (#2415). An earlier year's build, read
 once for a comparison, still removes its months' copies once kept. A copy of a
-month not kept yet stays too, so a cut download resumes from it. The three tables are unlogged, the
+month not kept yet stays too, so a cut download resumes from it. Readership's tables are unlogged, the
 record of the months kept among them: a crash that empties the months empties
 that record too, and the next build reads the year again rather than skipping
 months it no longer holds. The panel's
@@ -1029,7 +1029,7 @@ place and ending before it, stays clear, and the cleanup never meets a month
 of two years.
 The row lists the earlier years kept, each by the month it ends on
 (`keeps.archives` in the dumps list). The first use is 2024-10 to 2025-09
-beside 2025-10 to 2026-09: about 19 GB more, read in five to eight hours on the
+beside 2025-10 to 2026-09: about 14 GB more, read in five to eight hours on the
 development machine. How many earlier years to keep is a product call not
 taken yet.
 
@@ -1058,12 +1058,11 @@ becomes U+FFFD too: PostgreSQL refuses a NUL in text, and November 2025's file
 carries one.
 
 **Kept per item and edition.** The staged rows go to `readership_staging` in
-batches, and once the file is verified `keepMonth` (`readershipMonth.ts`) sums
-them per title, joins them to items through the local subset's sitelinks
-(`wikidata_sitelinks`, on site and title) and swaps the month into
-`readership_months` (month, item, site, views, mobile, daily) in one
-transaction. Every edition is kept, which adds 2.7 % to the rows of the
-editions ADR-0055 counts (36.9M titles over 10 views against 35.9M in September
+batches, and once the file is verified `foldMonth` (`readershipMonth.ts`) sums
+them per title and joins them to items through the local subset's sitelinks
+(`wikidata_sitelinks`, on site and title) into the month's rows (month, item,
+site, views, mobile, daily). Every edition is kept, which adds 2.7 % to the
+rows of the editions ADR-0055 counts (36.9M titles over 10 views against 35.9M in September
 2026): an edition near the counted line crosses it from month to month, so which
 editions count is not decided by one month. Every Wikipedia edition's total that
 month is kept beside it (`readership_month_files.editions`), the denominator a
@@ -1073,6 +1072,38 @@ door divides by. A month under 50 million lines or 80 Wikipedia editions in all
 is the day-by-day sum of the series its rows carry, its redirects' included
 (#1650): a renamed article is read mostly under a redirect, and the series the
 burst flag reads has to cover the views it is read against.
+
+**A month is a table of its own** (`monthTables.ts`, ADR-0284).
+`readership_months` is partitioned by month, and each month kept is one
+partition, `readership_months_2026_09`. A build never writes to one:
+- **The fold** writes the month into `readership_months_2026_09_next`, a table
+  no reader sees, in order of item and edition. It then builds the key and runs
+  `VACUUM (FREEZE, ANALYZE)` (`finishNextMonth`). The key carries `views` and
+  `mobile`, so a read that sums them never goes to the rows, as long as the
+  pages are marked visible, which is what the `VACUUM` does. Only the burst
+  flag reads the rows, for `daily`.
+- **The swap** (`swapMonthIn`) drops the month's old partition, attaches the new
+  one and records the file it came from, in one transaction of milliseconds: a
+  reader sees the old month whole or the new one. A check on the `_next` table
+  says which month it holds, so attaching it reads no row.
+- **The swap waits for readers without holding others up** (`changeYear`,
+  `readershipBuild.ts`). It waits for the runs as every swap does (§ Every copy
+  updates itself). Dropping a partition also needs the whole table to itself,
+  so a query that reads the year outside the runs is waited for too. The swap
+  gives its lock up after `LOCK_TIMEOUT`, so later readers do not queue behind
+  it, says on the row what it waits for, and tries again.
+- **A fold that fails or is cancelled** drops its `_next` table. A killed worker
+  leaves it, and the next month folded drops it, whichever month it was for
+  (`dropNextMonths`).
+- **A month that leaves the twelve** is dropped with its partition
+  (`dropMonthsBefore`).
+
+No row is ever deleted, so a month takes as long to fold as the one before it
+and the table keeps its size. The build ends by vacuuming and analyzing the
+whole table (`settleYear`): autovacuum analyzes each partition and never the
+table they make up, and a month folded while an older transaction was open has
+its pages marked only then. The partitions are unlogged; the table they make up
+holds no row, and PostgreSQL 18 refuses `UNLOGGED` on it.
 
 A door reads readership by item: `readership_months` for the item's sitelinks,
 summed over the current year's twelve months `readership_month_files` lists, in the editions
@@ -1085,7 +1116,7 @@ English article (#2717, #2736, #1964).
 
 **A redirect's views count under the article it points to** (ADR-0055
 decision 2, #1650). A month's staged title that is a redirect in
-`wikipedia_redirects` is joined to items by its target's title (`keepMonth`,
+`wikipedia_redirects` is joined to items by its target's title (`foldMonth`,
 `readershipMonth.ts`), so the 388,094 English views a year of *Wanderer Above
 the Sea of Fog* under its redirect *Wanderer above the Sea of Fog*, one
 capital letter apart, are its own.
@@ -1098,7 +1129,7 @@ site and title (`foldTitles` in `readershipMonth.ts`, the set `FoldTitles`
 in `foldTitles.ts`; 26.2M redirects to 9.5M articles, some 140 MB once read,
 on the development database), and a title in it is
 staged whatever its count. A hash that collides stages a title for nothing,
-since `keepMonth` joins on the title; a title in the set is never missed. A
+since `foldMonth` joins on the title; a title in the set is never missed. A
 title that is neither is still not staged under 10, and the month keeps an
 item's edition only where the sum reaches 10.
 The month records the build of the redirects it was folded with and its dump
