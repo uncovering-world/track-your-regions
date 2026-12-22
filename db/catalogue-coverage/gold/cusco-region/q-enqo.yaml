@@ -6,7 +6,7 @@ statements:
   name: Q'enqo
   alias: [Qenqo, Qenko, Kenko, Quenco, "Q'inqu"]
   shape: area
-  location: {lat: -13.51056, lon: -71.97167}
+  location: {value: {lat: -13.509, lon: -71.97043}, source: https://www.openstreetmap.org/way/49887276, note: "the centre of OpenStreetMap's outline of the site; the encyclopedias' point lies 160 m outside it"}
   placed_in: Peru > Cusco Region > Cusco
   ruined: {source: https://es.wikipedia.org/wiki/Kenko, note: "a carved rock with the remains of its semicircular wall; at a date no page gives"}
   stood: true
@@ -14,6 +14,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Qenko
   picture: "10.24 Cusco Q'enqo-18.jpg"
+  outline: {osm: way/49887276}
 kinds:
   archaeology: {type: site}
 sources:
@@ -21,6 +22,7 @@ sources:
   - https://es.wikipedia.org/wiki/Kenko
   - https://www.culturacusco.gob.pe/parques/saqsaywaman/
   - https://en.wikivoyage.org/wiki/Cuzco
+  - https://www.openstreetmap.org/way/49887276
 notes: |
   An Inca shrine cut into a rock outcrop at 3,580 m: a semicircle of niches before an upright stone, zigzag channels
   on top and a passage underneath with a carved table. A second, smaller outcrop, Q'enqo Chico, is 350 m to the west.

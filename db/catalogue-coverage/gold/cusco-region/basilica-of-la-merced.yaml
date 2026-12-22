@@ -22,6 +22,7 @@ statements:
   stood:
     - {from: "1538~", until: "1650", reason: destroyed, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)", note: "the first church, begun about 1538 and destroyed by the earthquake of 1650"}
     - {from: "1670", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Merced_(Cusco)"}
+  outline: [{osm: way/448924563}, {osm: relation/7087477}]
 kinds:
   places-of-worship: {type: church}
 sources:

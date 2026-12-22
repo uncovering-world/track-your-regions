@@ -19,6 +19,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_the_Moon_(Peru)
   picture: "Templo de la Luna - Huayna Picchu.jpg"
+  outline: {osm: way/363418345}
 kinds:
   archaeology: {type: site}
 sources:

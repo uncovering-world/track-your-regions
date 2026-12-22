@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Puka_Pukara
   picture: "Puka Pukara Inca site, Peru.jpg"
+  outline: {osm: way/37082862}
 kinds:
   archaeology: {type: site}
 sources:

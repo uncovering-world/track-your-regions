@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: -13.16068, lon: -72.53944}
   placed_in: Peru > Cusco Region > Urubamba
+  within: {value: historic-sanctuary-of-machu-picchu, source: https://www.openstreetmap.org/relation/3891114, note: "by its point, inside the sanctuary's outline"}
   construction: {from: "196X", until: "197X", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3687", note: "conceived in the 1960s and not finished until the 1970s"}
   closure: {until: "2005-07-25", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3687", note: "a long spell out of use, whose start no page dates, ended with its remodelling and reopening"}
   access: {value: open, source: "https://museos.cultura.pe/museos/museo-de-sitio-manuel-ch%C3%A1vez-ball%C3%B3n", note: "every day 9:00-16:00, by a ticket of its own; about 30 minutes on foot from Machu Picchu Pueblo"}
@@ -21,6 +22,7 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3687
   - "https://museos.cultura.pe/museos/museo-de-sitio-manuel-ch%C3%A1vez-ball%C3%B3n"
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
+  - https://www.openstreetmap.org/relation/3891114
 notes: |
   The site museum of Machu Picchu, by the river at the foot of the climb to the ruins, 2,050 m up, with a small
   botanical garden of orchids and other native plants. Seven rooms by the state inventory, five by the

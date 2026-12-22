@@ -15,6 +15,7 @@ statements:
   picture: "Lascar Iglesia de San Blas (San Blas church) (Cuzco) (4578175980).jpg"
   dedicated_to: [Q151967]
   stood: {from: "1563~", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=899"}
+  outline: {osm: way/23799145}
 kinds:
   places-of-worship: {type: church}
 sources:

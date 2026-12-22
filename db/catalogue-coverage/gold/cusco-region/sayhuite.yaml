@@ -14,6 +14,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Sayhuite
   picture: "Sayhuite Archaeological site - rock sculpture.jpg"
+  outline: {osm: way/1351977610}
 kinds:
   archaeology: {type: site}
 sources:

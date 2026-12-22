@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: -13.50955, lon: -71.97813}
   placed_in: Peru > Cusco Region > Cusco
+  within: {value: sacsayhuaman, source: https://www.openstreetmap.org/way/83130621, note: "by its point, inside OpenStreetMap's outline of the reserve"}
   construction: {from: "1945", until: "1945", source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "erected in 1945; one page has the first stone laid at Inti Raymi, without a year"}
   maker:
     - {value: Ernesto Olazo Allende, role: artist, source: "https://es.wikipedia.org/wiki/Cristo_Blanco", note: "the author by the infobox, and the maker by the Brazil-Arab News Agency"}
@@ -26,6 +27,7 @@ sources:
   - https://imachupicchu.com/representative-monuments-cusco/
   - https://es.wikipedia.org/wiki/Cristo_Blanco
   - https://terandes.com/en/blog/cusco/viewpoints/white-christ/
+  - https://www.openstreetmap.org/way/83130621
 unmodelled:
   - fact: "The Cristo Blanco is given to Ernesto Olazo Allende, to his brother Francisco, or to both"
     missing: "a maker that sources give differently, apart from a maker known for certain"

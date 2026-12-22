@@ -20,6 +20,7 @@ statements:
   website: https://www.culturacusco.gob.pe/parques/ollantaytambo/
   wikipedia_url: https://en.wikipedia.org/wiki/Ollantaytambo
   picture: "Ollantaytambo - Heiliges Tal.jpg"
+  outline: [{osm: way/74094073}, {osm: way/23896335}]
 kinds:
   archaeology: {type: site}
   towns-and-villages: {}

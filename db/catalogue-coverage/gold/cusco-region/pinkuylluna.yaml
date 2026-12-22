@@ -15,6 +15,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Pinkuylluna
   picture: "Ollantaytambo granaries Stevage.jpg"
+  outline: {osm: way/679964230}
 kinds:
   archaeology: {type: site}
 sources:

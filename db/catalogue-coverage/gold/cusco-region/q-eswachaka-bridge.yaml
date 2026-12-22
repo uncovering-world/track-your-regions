@@ -19,6 +19,7 @@ statements:
   visible: something
   wikipedia_url: https://en.wikipedia.org/wiki/Queshuachaca
   picture: "Inka suspension bridge Qeswachaka DSC 2730.jpg"
+  line: {osm: way/37642880}
 kinds:
   bridges-and-engineering: {type: bridge}
 sources:

@@ -17,6 +17,7 @@ statements:
   website: https://www.culturacusco.gob.pe/parques/tipon2/
   wikipedia_url: https://en.wikipedia.org/wiki/Tipón
   picture: "Tiponperu.jpg"
+  outline: {osm: way/37084951}
 kinds:
   archaeology: {type: site}
 sources:

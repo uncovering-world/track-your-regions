@@ -5,7 +5,7 @@ ids: {wikidata: Q105122163}
 statements:
   name: Cocalmayo hot springs (Santa Teresa)
   alias: [Cocalmayo hot springs, Baños Termales de Cocalmayo, Aguas Termales de Cocalmayo, Santa Teresa hot springs]
-  shape: point
+  shape: area
   location: {lat: -13.1096, lon: -72.60071}
   placed_in: {value: Peru > Cusco Region > La Convención, source: https://es.wikipedia.org/wiki/Baños_termales_de_Cocalmayo, note: "in the district of Santa Teresa"}
   part_of: {value: inca-jungle-trek, role: member, ordinal: 2, source: https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/, note: "the trek stops here to bathe before Hidroeléctrica and Aguas Calientes"}
@@ -15,6 +15,7 @@ statements:
   access: {value: open, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3628", note: "all year, 06:00-18:30, with shorter hours in the rains; S/10 for foreigners, S/5 for nationals"}
   wikipedia_url: https://es.wikipedia.org/wiki/Baños_termales_de_Cocalmayo
   picture: "AGUAS TERMALES COLCAMAYO.jpg"
+  outline: {osm: way/730138356}
 kinds:
   baths-and-spas: {}
 sources:

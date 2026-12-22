@@ -5,13 +5,14 @@ statements:
   name: Chinchero Market
   alias: [Mercado de Chinchero, Feria de Chinchero, Mercado Artesanal de Chinchero]
   shape: area
-  location: {value: {lat: -13.39606, lon: -72.05689}, source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2686"}
+  location: {value: {lat: -13.39132, lon: -72.04945}, source: https://www.openstreetmap.org/way/965296505, note: "the centre of OpenStreetMap's market ground, which its mapper notes as the Sunday textile market; the state inventory's point, -13.39606, -72.05689, lies 900 m west, though its text sets the market by the tour buses' car park"}
   placed_in: Peru > Cusco Region > Urubamba
   within: {value: sacred-valley, source: "https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas", note: "the article counts Chinchero and its weavers among the valley's towns, though the town lies on the plateau above the river"}
   season_rule: {value: "Held on Sundays", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2686"}
   access: open
   picture: "Chinchero market.jpg"
   stood: true
+  outline: {osm: way/965296505}
 kinds:
   markets: {}
 sources:
@@ -19,9 +20,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Chinchero
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2686
   - https://es.wikipedia.org/wiki/Valle_Sagrado_de_los_Incas
+  - https://www.openstreetmap.org/way/965296505
 notes: |
   The Sunday market of the weavers' town of Chinchero, on ground the town runs near the car park of the tour buses:
   cloth, crafts, and the old barter of potatoes, salt, coca and fruit between villages, the chalay, which mostly
   older people keep up.
-  No Wikidata item and no Wikipedia article. The point is the state inventory's.
+  No Wikidata item and no Wikipedia article. The point is OpenStreetMap's, by the ruins.
   The picture is of the market on the church square in 1984.

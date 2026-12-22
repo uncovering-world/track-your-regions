@@ -13,6 +13,7 @@ statements:
   picture: "Iglesia de Chinchero, Cusco.jpg"
   address: Plaza principal, Chinchero
   stood: {from: "1607", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=1830"}
+  outline: {osm: way/255537476}
 kinds:
   places-of-worship: {type: church}
 sources:

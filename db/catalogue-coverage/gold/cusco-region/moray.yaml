@@ -6,7 +6,7 @@ statements:
   name: Moray
   alias: [Muray]
   shape: area
-  location: {lat: -13.32925, lon: -72.19644}
+  location: {value: {lat: -13.33016, lon: -72.1969}, source: https://www.openstreetmap.org/way/71895742, note: "the centre of OpenStreetMap's outline of the terraces; the encyclopedias' point lies just outside it"}
   placed_in: Peru > Cusco Region > Urubamba
   within: {value: sacred-valley, source: "https://es.wikipedia.org/wiki/Moray_(sitio_arqueológico)", note: "\"en el Valle Sagrado de los Incas\""}
   stood: true
@@ -15,6 +15,7 @@ statements:
   website: https://www.culturacusco.gob.pe/parques/moray/
   wikipedia_url: https://en.wikipedia.org/wiki/Moray_(Inca_ruin)
   picture: "Moray - Qechuyoq.JPG"
+  outline: {osm: way/71895742}
 kinds:
   archaeology: {type: site}
 sources:
@@ -22,6 +23,7 @@ sources:
   - "https://es.wikipedia.org/wiki/Moray_(sitio_arqueológico)"
   - https://en.wikivoyage.org/wiki/Maras
   - https://www.culturacusco.gob.pe/parques/moray/
+  - https://www.openstreetmap.org/way/71895742
 notes: |
   Rings of Inca terraces sunk in natural hollows of the plateau, the largest some 30 m deep, 7 km from Maras at
   about 3,500 m. They are widely held to have been a farm for trials with crops.

@@ -8,14 +8,17 @@ statements:
   shape: area
   location: {lat: -13.15483, lon: -72.52533}
   placed_in: Peru > Cusco Region > Urubamba
+  within: {value: historic-sanctuary-of-machu-picchu, source: https://www.openstreetmap.org/relation/3891114, note: "by its point, inside the sanctuary's outline"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru", note: "by train from Cusco or Ollantaytambo, or on foot"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru"
   picture: "Machu Picchu, Peru - Laslovarga (262).jpg"
+  outline: {osm: way/36115052}
 kinds:
   towns-and-villages: {}
 sources:
   - "https://es.wikipedia.org/wiki/Aguas_Calientes_(Perú)"
   - "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru"
+  - https://www.openstreetmap.org/relation/3891114
 notes: |
   The town at the foot of Machu Picchu, about 2,040 m up in the gorge of the Vilcanota, where the trains end and
   the buses to the ruins start; 6 km from them, or 90 minutes on foot. It is named after its

@@ -17,6 +17,7 @@ statements:
   access: {value: restricted, source: https://en.wikivoyage.org/wiki/Inca_Trail, note: "never walked alone: only with a group of an authorised operator and a licensed guide, on a permit issued against the walker's passport; the network takes 750 people a day (Ministry of Culture, 22 September 2026)"}
   wikipedia_url: https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu
   picture: "Inca Trail Phuyupatamarka.jpg"
+  line: {osm: relation/15703494}
 kinds:
   hiking-trails-and-walks: {}
 sources:
@@ -47,7 +48,6 @@ notes: |
   What changed in 2026 is the sale: since 22 September places are sold directly, with the payment confirmed at once,
   and from 1 January 2027 they are on sale up to a year ahead. The capacity is 750 a day (the Ministry,
   22 September 2026); both articles still print 500, of whom 200 are walkers.
-  Both articles' coordinates and Wikidata's (-13.2581, -72.2633) stand at Ollantaytambo and not on the trail, so
-  no point is written. The line is not drawn. "stood" is the road's; no page read says when
+  Both articles' coordinates and Wikidata's (-13.2581, -72.2633) stand at Ollantaytambo and not on the trail, so no point is written. "stood" is the road's; no page read says when
   the walk began. The Spanish infobox gives the trail as part of Machu Picchu's inscription and the English one as part of
   the Inca road system's; no page read lists it among the components of either, so neither is stated.

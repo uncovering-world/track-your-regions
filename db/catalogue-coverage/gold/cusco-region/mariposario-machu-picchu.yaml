@@ -7,6 +7,7 @@ statements:
   shape: point
   location: {value: {lat: -13.16179, lon: -72.53461}, source: https://en.wikivoyage.org/wiki/Aguas_Calientes}
   placed_in: {value: Peru > Cusco Region > Urubamba, source: judgement, note: "below Machu Picchu, a walk from Aguas Calientes, in the province of Urubamba"}
+  within: {value: historic-sanctuary-of-machu-picchu, source: https://www.openstreetmap.org/relation/3891114, note: "by its point, inside the sanctuary's outline"}
   stood: true
   access: {value: open, source: https://airial.travel/attractions/peru/butterfly-house-mariposario-Yh3ZNTsr, note: "seen on a guided tour in English or Spanish"}
   picture: {rule: "A photograph of the butterfly house or of a butterfly in it", note: "no picture of it was found on Commons in December 2026"}
@@ -15,6 +16,7 @@ kinds:
 sources:
   - https://en.wikivoyage.org/wiki/Aguas_Calientes
   - https://airial.travel/attractions/peru/butterfly-house-mariposario-Yh3ZNTsr
+  - https://www.openstreetmap.org/relation/3891114
 notes: |
   A small house where butterflies are bred and fly free, with their caterpillars and cocoons to see, 15 to 20 minutes on foot from Aguas
   Calientes, by the camping ground and before the bridge to Machu Picchu. Some butterflies settle on visitors' hands.

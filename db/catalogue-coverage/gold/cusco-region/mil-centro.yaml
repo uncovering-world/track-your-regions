@@ -15,6 +15,7 @@ statements:
   website: https://milcentro.pe/
   picture: {rule: "A photograph of the restaurant's building beside the terraces of Moray, its patio or its tables", note: "no picture of it was found on Commons in December 2026"}
   stood: {from: "2018-03", source: "https://en.wikipedia.org/wiki/Virgilio_Martínez_Véliz", note: "\"In March 2018, he opened Mil\""}
+  outline: {osm: way/669732112}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

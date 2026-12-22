@@ -6,7 +6,7 @@ statements:
   name: Raqchi
   alias: ["Raqch'i", Racchi, Temple of Wiracocha, Templo de Viracocha]
   shape: area
-  location: {lat: -14.175, lon: -71.36667}
+  location: {value: {lat: -14.17469, lon: -71.3693}, source: https://www.openstreetmap.org/way/73910106, note: "the centre of OpenStreetMap's outline of the site; the encyclopedias' point lies 60 m outside it"}
   placed_in: Peru > Cusco Region > Canchis
   construction: {from: "1493?", until: "1527?", source: "https://en.wikipedia.org/wiki/Raqch'i", note: "bounds, not dates: by Inca tradition Huayna Cápac (1493-1527) ordered the great temple; the Incas built the rest at dates no page gives"}
   ruined: {source: "https://en.wikipedia.org/wiki/Raqch'i", note: "the temple was destroyed by the Spaniards; at a date no page gives"}
@@ -16,6 +16,7 @@ statements:
   website: https://www.culturacusco.gob.pe/parques/raqchi/
   wikipedia_url: "https://en.wikipedia.org/wiki/Raqch'i"
   picture: "Raqchi 2006.jpg"
+  outline: {osm: way/73910106}
 kinds:
   archaeology: {type: site}
 sources:
@@ -24,6 +25,7 @@ sources:
   - https://en.wikipedia.org/wiki/Sacred_Valley
   - https://www.culturacusco.gob.pe/parques/raqchi/
   - https://en.wikivoyage.org/wiki/Cuzco
+  - https://www.openstreetmap.org/way/73910106
 unmodelled:
   - fact: "By Inca tradition the temple of Wiracocha at Raqchi was built on the order of Huayna Cápac, who reigned 1493-1527"
     missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"

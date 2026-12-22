@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {whc: "273"}
+statements:
+  name: City of Cuzco
+  alias: [City of Cusco, Ciudad del Cusco]
+  shape: none
+  placed_in: Peru > Cusco Region > Cusco
+  picture: "Vista de Cusco, Perú, 2015-07-31, DD 47.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1983-12-09", source: https://es.wikipedia.org/wiki/Cuzco, note: "the last day of the committee's seventh session, held in Florence on 5-9 December; the page says Paris"}
+    criterion: [iii, iv]
+    area_ha: {value: 142.48, source: https://en.wikipedia.org/wiki/Historic_Centre_of_Cusco, note: "the infobox; the article gives 139.35 ha to the main square and historic centre, 1.35 to Almudena, 0.9 to Santiago and 0.88 to Belén"}
+    buffer_ha: {value: 284.93, source: https://en.wikipedia.org/wiki/Historic_Centre_of_Cusco, note: "the infobox"}
+sources:
+  - https://en.wikipedia.org/wiki/Historic_Centre_of_Cusco
+  - https://es.wikipedia.org/wiki/Cuzco
+notes: |
+  The World Heritage property 273: four grounds inside the larger Monumental Zone, the main square and historic
+  centre, and the squares and churches of Almudena, Santiago and Belén, which stand apart from it in the district of
+  Santiago. The first has a file, city-of-cuzco-historic-centre; the other three are on no survey line.
+  Wikidata's Q5582862, which holds the property's number, is the city of Cusco itself, so no item is written.
+  The English infobox of Sacsayhuamán names the property 273 for that site. The property's 142.48 ha are the four
+  grounds above, and Sacsayhuamán's hill is none of them, so it is not written as a part.
