@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: futurium
+ids: {wikidata: [Q20829682, Q26821693]}
+statements:
+  name: Futurium
+  alias: [House of Futures, Haus der Zukunft]
+  shape: point
+  location: {lat: 52.52388, lon: 13.37434}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://en.wikipedia.org/wiki/Futurium"}
+  construction: {from: "2015", until: "2017-09-13", source: "https://de.wikipedia.org/wiki/Futurium", note: "to the handing over of the keys"}
+  maker: {value: Richter Musikowski, role: architect, source: "https://de.wikipedia.org/wiki/Futurium"}
+  use: {value: museum, from: "2019-09-05", source: "https://en.wikipedia.org/wiki/Futurium"}
+  stood: {from: "2017", source: "https://de.wikipedia.org/wiki/Futurium"}
+  access: {value: open, source: "https://futurium.de/en/visit", note: "10:00-18:00, Thursday to 20:00, closed on Tuesday; free"}
+  visible: something
+  address: "Alexanderufer 2, 10117 Berlin"
+  website: https://futurium.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Futurium
+  picture: "Mitte Kapelle-Ufer Futurium-001.jpg"
+  outline: {osm: way/500735910}
+kinds:
+  science-and-nature-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Futurium"
+  - "https://de.wikipedia.org/wiki/Futurium"
+  - "https://futurium.de/en/visit"
+  - "https://www.visitberlin.de/en/futurium"
+unmodelled:
+  - fact: "The Skywalk, the walk on the roof of the Futurium, is closed from 1 November 2026 to March 2027"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+notes: |
+  A house about the future by the Spree near the main station: how people may live with nature, technology and one another, with a workshop
+  to try things in. The two items are the institution and the building; both articles lead to one page.

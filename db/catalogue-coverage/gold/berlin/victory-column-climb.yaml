@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victory-column-climb
+statements:
+  name: Victory Column climb
+  alias: [Viewing platform of the Victory Column, Aussichtsplattform der Siegessäule]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: judgement, note: "the column's"}
+  held_at: {value: victory-column, source: "https://www.visitberlin.de/en/siegessaule"}
+  season_rule: {value: "Daily; 9:30-17:30 in winter", source: "https://www.visitberlin.de/en/siegessaule"}
+  closure: 
+    - {from: "2010-03", until: "2011-05-21", source: "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)", note: "for the restoration of the column"}
+    - {from: "1991-01-15", until: "1991-11~", source: "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)", note: "for ten months after a bomb of the Revolutionary Cells"}
+  access: {value: open, source: "https://www.visitberlin.de/en/siegessaule", note: "with a ticket"}
+  website: https://www.visitberlin.de/en/siegessaule
+  picture: "Berlin Siegessaeule Gelaender.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.visitberlin.de/en/siegessaule"
+  - "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)"
+notes: |
+  A winding stair of 285 steps, narrower as it rises and with no lift, to an open platform about 51 m up, at the feet of Victoria. It looks
+  over the Tiergarten to the Brandenburg Gate and the television tower. A small museum on the column's history is in the base. The stair
+  opened again on 21 May 2011 after repair of the column. No page read says since when visitors have been let up.

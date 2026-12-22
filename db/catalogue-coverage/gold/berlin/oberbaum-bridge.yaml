@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oberbaum-bridge
+ids: {wikidata: Q695082}
+statements:
+  name: Oberbaum Bridge
+  alias: [Oberbaumbrücke]
+  shape: point
+  location: {value: {lat: 52.5017, lon: 13.44567}, source: "https://www.openstreetmap.org/way/288514442", note: "inside OpenStreetMap's outline; the articles' point lies 3 m outside it"}
+  placed_in: Germany > Berlin
+  within:
+    - {value: friedrichshain, source: "https://de.wikipedia.org/wiki/Oberbaumbrücke"}
+    - {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Oberbaumbrücke"}
+  construction:
+    - {from: "1992-01", until: "1995", source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge", note: "rebuilt with a new middle span and the towers, which had been taken down in the 1970s; open to walkers and cars from 9 November 1994, and to trains the year after"}
+    - {from: "1894", until: "1896", source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge", note: "the upper deck for the underground was in use from 1902"}
+  maker:
+    - {value: Otto Stahn, role: architect, source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge"}
+    - {value: Georg Pinkenburg, role: designer, source: "https://de.wikipedia.org/wiki/Oberbaumbrücke", note: "head of the city's office for the bridge"}
+    - {value: Santiago Calatrava, role: architect, source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge", note: "the middle span of the 1990s"}
+    - {value: Thorsten Goldberg, role: artist, source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge", note: "the neon work Stone, Paper, Scissors, 1997"}
+  use:
+    - {value: bridge, from: "1896", source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge", note: "for walkers and traffic below, trains above"}
+    - {value: border crossing, from: "1963-12-21", until: "1989-11", source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge", note: "for walkers from West Berlin, for some days at a time until 1966 and lasting from 1972"}
+  stood: {from: "1896", source: "https://en.wikipedia.org/wiki/Oberbaum_Bridge"}
+  closure: {from: "1961-08-13", until: "1972", source: "https://de.wikipedia.org/wiki/Oberbaumbrücke", note: "by the Wall, save four short openings for walkers from 1963 to 1966; cars came back only in 1994"}
+  access: {value: open, source: judgement, note: "a public street"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Oberbaum_Bridge
+  picture: "Oberbaumbrücke mit U-Bahn.jpg"
+  outline: {osm: way/288514442}
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Oberbaum_Bridge"
+  - "https://de.wikipedia.org/wiki/Oberbaumbrücke"
+  - "https://www.visitberlin.de/en/oberbaumbrucke"
+  - "https://www.openstreetmap.org/way/288514442"
+unmodelled:
+  - fact: "A wooden bridge stood at the Oberbaum from the 18th century until the present one was built"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+  - fact: "The Oberbaum Bridge is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A landmark of the city: seven arches in the Brick Gothic manner over the Spree with two towers like a town gate, trains above and a
+  covered walk below. A wooden bridge with a gate of the customs wall was here from the 1720s, and the tree trunk that shut the river at
+  night, the Oberbaum, gave the name. The Wehrmacht blew up its middle in April 1945.
+  From 1961 the whole width of the river was the East's, and children who fell in from the western bank drowned before anyone might help
+  them.

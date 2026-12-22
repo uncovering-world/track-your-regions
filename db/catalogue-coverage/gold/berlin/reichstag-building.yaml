@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: reichstag-building
+ids: {wikidata: Q151897, osm: relation/2201742}
+statements:
+  name: Reichstag building
+  alias: [Reichstag, Reichstagsgebäude, Bundestag, Plenarbereich Reichstagsgebäude]
+  shape: area
+  location: {lat: 52.51861, lon: 13.37611}
+  placed_in: Germany > Berlin
+  within: {value: government-district, source: "https://de.wikipedia.org/wiki/Regierungsviertel_(Berlin)", note: "the core of the government quarter"}
+  construction:
+    - {from: "1995", until: "1999-04-19", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "gutted and rebuilt inside, with the glass dome"}
+    - {from: "1961", until: "1973", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "rebuilt in a plain modern form without a dome; the English article ends it in 1971"}
+    - {from: "1884-06-09", until: "1894-12-05", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "from the foundation stone to the last stone"}
+  maker:
+    - {value: Paul Wallot, role: architect, source: "https://de.wikipedia.org/wiki/Reichstagsgebäude"}
+    - {value: Hermann Zimmermann, role: designer, source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "the steel and glass structure of the first dome"}
+    - {value: Philipp Holzmann, role: builder, source: "https://en.wikipedia.org/wiki/Reichstag_building", note: "the company that finished the building in 1894"}
+    - {value: Otto Lessing, role: artist, source: "https://en.wikipedia.org/wiki/Reichstag_building", note: "some of the sculptures, reliefs and inscriptions"}
+    - {value: Peter Behrens, role: designer, source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "the letters of the inscription Dem deutschen Volke, 1916"}
+    - {value: Paul Baumgarten, role: architect, source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "the rebuilding from 1961"}
+    - {value: Norman Foster, role: architect, source: "https://en.wikipedia.org/wiki/Reichstag_building", note: "the rebuilding of 1995-1999 and the dome"}
+    - {value: Gottfried Böhm, role: designer, source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "his design of 1988 of a glass dome with spiral ramps, on which the built one rests"}
+    - {value: Waagner-Biro, role: builder, source: "https://en.wikipedia.org/wiki/Reichstag_dome", note: "the dome of 1999"}
+  use:
+    - {value: seat of the Bundestag, from: "1999-04-19", source: "https://en.wikipedia.org/wiki/Reichstag_building", note: "its first sitting here; regular work from 8 September 1999"}
+    - {value: exhibition hall, from: "1971", until: "1994", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "the exhibition on German history; also meetings and events, the last on 2 December 1994"}
+    - {value: air-raid shelter, until: "1945", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "in the war, with a factory of radio valves, a sick bay and, from 1943, a ward of the Charité where children were born"}
+    - {value: exhibition hall, from: "1933", until: "1939", source: "https://en.wikipedia.org/wiki/Reichstag_building", note: "political exhibitions after the fire"}
+    - {value: seat of parliament, from: "1894", until: "1933-02-27", source: "https://en.wikipedia.org/wiki/Reichstag_building", note: "of the German Empire and then of the Weimar Republic"}
+  stood: {from: "1894", source: "https://en.wikipedia.org/wiki/Reichstag_building"}
+  ruined: {from: "1945", until: "1961", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "half a ruin after the battle for Berlin; the chamber had been a burnt shell since the fire of 27 February 1933, and what was left of the dome was blown up on 22 November 1954"}
+  closure: {from: "1994-12-02", until: "1999-04-19", source: "https://de.wikipedia.org/wiki/Reichstagsgebäude", note: "for the rebuilding, from the last event to the first sitting"}
+  access: {value: open, source: "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant", note: "free, and only with a booking made before; the dome and the roof every day, the chamber on a sitting or a talk"}
+  visible: something
+  address: "Platz der Republik 1, 11011 Berlin"
+  website: https://www.bundestag.de/besuche
+  wikipedia_url: https://en.wikipedia.org/wiki/Reichstag_building
+  picture: "Reichstagsgebäude von Westen.jpg"
+  outline: {osm: relation/2201742}
+kinds:
+  architecture: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Reichstag_building"
+  - "https://de.wikipedia.org/wiki/Reichstagsgebäude"
+  - "https://de.wikipedia.org/wiki/Regierungsviertel_(Berlin)"
+  - "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant"
+  - "https://www.visitberlin.de/en/reichstag-in-berlin"
+  - "https://en.wikipedia.org/wiki/Reichstag_dome"
+notes: |
+  The parliament building of 1894 in the quarter of Tiergarten, which no file holds; the survey's Tiergarten is the park. It is 137 m long,
+  and its ground plan is 13,290 m² by the German infobox, so it is an area.
+  Burnt in the arson of 27 February 1933, four weeks after Hitler became chancellor, it was never a seat of the Nazi parliament, which sat
+  in the Kroll Opera opposite. Soviet soldiers took it at the end of April and the start of May 1945, and their writing is kept on the
+  walls. Christo and Jeanne-Claude wrapped it in cloth until 7 July 1995. The visit of the dome has a file of its own, reichstag-dome-visit.
+  A ditch before the west front has been under construction since 2024 and a visitors' centre is planned, both for 2030.

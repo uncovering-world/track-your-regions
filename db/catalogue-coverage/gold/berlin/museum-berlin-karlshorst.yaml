@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-berlin-karlshorst
+ids: {wikidata: Q536614}
+statements:
+  name: Museum Berlin-Karlshorst
+  alias: [German-Russian Museum, Deutsch-Russisches Museum Berlin-Karlshorst]
+  shape: area
+  location: {lat: 52.48611, lon: 13.53972}
+  placed_in: Germany > Berlin
+  construction: {from: "1936", until: "1938", source: "https://de.wikipedia.org/wiki/Museum_Berlin-Karlshorst", note: "as the officers' mess of a school for army engineers; the museum says the late 1930s"}
+  use:
+    - {value: museum, from: "1995-05-10", source: "https://www.museum-karlshorst.de/en/about-us/the-historic-location/", note: "the German-Russian Museum until 2022, when it dropped that name after Russia's attack on Ukraine"}
+    - {value: museum of the Soviet forces, from: "1967-11-05", until: "1994", source: "https://de.wikipedia.org/wiki/Museum_Berlin-Karlshorst"}
+    - {value: seat of the Soviet administration, from: "1945-05", until: "1954", source: "https://de.wikipedia.org/wiki/Museum_Berlin-Karlshorst", note: "the military administration, its control commission from 1949 and the high commissioner from 1953"}
+    - {value: officers' mess, from: "1938", until: "1945", source: "https://www.museum-karlshorst.de/en/about-us/the-historic-location/", note: "of the German army; 1938 by the German article"}
+  stood: {from: "1938", source: "https://de.wikipedia.org/wiki/Museum_Berlin-Karlshorst"}
+  closure: {from: "2012~", until: "2013-04-24", source: "https://de.wikipedia.org/wiki/Museum_Berlin-Karlshorst", note: "about a year, for the new exhibition"}
+  access: {value: open, source: "https://www.museum-karlshorst.de/en/", note: "Tuesday to Sunday 10:00-18:00; free"}
+  visible: something
+  address: "Zwieseler Straße 4, 10318 Berlin"
+  website: https://www.museum-karlshorst.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Museum_Berlin-Karlshorst
+  picture: "Museum Karlshorst Mai 2022.jpg"
+  outline: {osm: way/290220610}
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://www.museum-karlshorst.de/en/"
+  - "https://www.museum-karlshorst.de/en/about-us/the-historic-location/"
+  - "https://www.museum-karlshorst.de/en/about-us/the-museum/"
+  - "https://en.wikipedia.org/wiki/Museum_Berlin-Karlshorst"
+  - "https://de.wikipedia.org/wiki/Museum_Berlin-Karlshorst"
+  - "https://www.visitberlin.de/en/museum-berlin-karlshorst"
+unmodelled:
+  - fact: "The house of the Museum Berlin-Karlshorst is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The house in which the commanders of the German forces signed the unconditional surrender before those of the Soviet Union, the United
+  States, Britain and France in the night of 8 to 9 May 1945. The hall of the signing is kept. The museum tells of the war of extermination
+  that Germany waged on the Soviet Union from 1941 to 1945. Representatives of Russia and Belarus were taken out of its board in 2025
+  (English article).

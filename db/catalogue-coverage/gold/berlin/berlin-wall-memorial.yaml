@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-wall-memorial
+ids: {wikidata: [Q95517, Q76632437], osm: relation/14375945}
+statements:
+  name: Berlin Wall Memorial
+  alias: [Gedenkstätte Berliner Mauer]
+  shape: area
+  location: {value: {lat: 52.53502, lon: 13.38986}, source: "https://www.openstreetmap.org/relation/14375945", note: "inside OpenStreetMap's outline; the articles' point lies 2 m outside it"}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://www.openstreetmap.org/relation/16566", note: "by its point, inside OpenStreetMap's outline"}
+  part_of:
+    - {value: berlin-wall, role: section, source: "https://de.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer", note: "a stretch of the border strip on Bernauer Straße"}
+    - {value: berlin-wall-trail, role: member, source: "https://en.wikipedia.org/wiki/Berliner_Mauerweg"}
+  construction: {from: "1998", until: "2014-11-09", source: "https://de.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer", note: "the monument of 1998, then the documentation centre, the visitor centre of 2009 and the open-air exhibition, whose last part opened in 2014"}
+  maker: {value: Kohlhoff & Kohlhoff, role: architect, source: "https://de.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer", note: "the monument of 1998, a piece of the border between two walls of steel"}
+  use:
+    - {value: memorial, from: "1998", source: "https://de.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer"}
+    - {value: border strip, from: "1961-08-13", until: "1990", source: "https://de.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer", note: "the wall with its death strip; the western end was cut out of the Sophien graveyard in the 1960s"}
+  stood: {from: "1998", source: "https://de.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer", note: "the memorial; the pieces of wall in it are of the time of the border"}
+  access: {value: open, source: "https://www.stiftung-berliner-mauer.de/en/visit/information", note: "the ground 8:00-22:00 every day; the documentation centre with its tower Tuesday to Sunday 10:00-18:00; free"}
+  visible: something
+  commemorates:
+    - {value: Q5086, source: "https://en.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer", note: "the city's division by the Wall, 13 August 1961 to 9 November 1989, and those who died at it"}
+  website: https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial
+  wikipedia_url: https://en.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer
+  picture: "Mémorial du mur de Berlin (6330924243).jpg"
+  outline: {osm: relation/14375945}
+kinds:
+  historical-sites: {}
+  monuments-and-memorials: {type: memorial}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer"
+  - "https://de.wikipedia.org/wiki/Gedenkstätte_Berliner_Mauer"
+  - "https://en.wikipedia.org/wiki/Berliner_Mauerweg"
+  - "https://www.stiftung-berliner-mauer.de/en/visit/information"
+  - "https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial"
+  - "https://www.visitberlin.de/en/berlin-wall-memorial"
+  - "https://www.openstreetmap.org/relation/14375945"
+  - "https://www.openstreetmap.org/relation/16566"
+unmodelled:
+  - fact: "The remains of the Wall on Bernauer Straße were put under protection as a monument on 2 October 1990"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The 70 m of border at the Berlin Wall Memorial were set up again in 1998, some of the wall's pieces and the watchtower from other stretches"
+    missing: "a structure built with parts of other places: no relation says it holds them"
+notes: |
+  1.4 km of the former border strip along Bernauer Straße, where the housefronts were in the East and the pavement in the West. The one
+  place where the whole depth of the border can be seen: wall, strip, patrol road, signal fence and inner wall, looked at from the tower of
+  the documentation centre across the street. The visitor centre is at Gartenstraße.
+  The Window of Remembrance of 2010 shows the 130 people shot or killed by accident at the Berlin Wall as they fled or by chance; the eight
+  border guards who were killed are named on a column beside it. A field of rye has grown on the death strip since 2005.
+  Q76632437 is the museum record of the same memorial. The Chapel of Reconciliation is on its ground. The street lies between Mitte and
+  Wedding, and no page read gives the quarter.

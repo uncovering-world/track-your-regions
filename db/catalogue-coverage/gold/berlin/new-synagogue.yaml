@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-synagogue
+ids: {wikidata: [Q246474, Q67921113]}
+statements:
+  name: New Synagogue
+  alias: [Neue Synagoge, Centrum Judaicum]
+  shape: point
+  location: {value: {lat: 52.52494, lon: 13.39426}, source: "https://www.openstreetmap.org/way/24054915", note: "inside OpenStreetMap's outline; the articles' point lies 9 m outside it, on the street"}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)"}
+  construction:
+    - {from: "1988", until: "1993", source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "the front with its dome and the rooms behind it rebuilt, from the first stone on 10 November 1988; opened on 7 May 1995"}
+    - {from: "1859-05-20", until: "1866-09-05", source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "to its dedication"}
+  maker:
+    - {value: Eduard Knoblauch, role: architect, source: "https://en.wikipedia.org/wiki/New_Synagogue_(Berlin)"}
+    - {value: Friedrich August Stüler, role: architect, source: "https://en.wikipedia.org/wiki/New_Synagogue_(Berlin)", note: "from 1859, when Knoblauch fell ill"}
+    - {value: Gustav Knoblauch, role: architect, source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "finished it after 1865"}
+    - {value: Edmund Knoblauch, role: architect, source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "finished it after 1865"}
+  use:
+    - {value: museum, from: "1995-05-07", source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "the Centrum Judaicum foundation"}
+    - {value: synagogue, from: "1995-05", source: "https://en.wikipedia.org/wiki/New_Synagogue_(Berlin)", note: "a small room of prayer in the former women's cloakroom"}
+    - {value: army store, from: "1943-01", until: "194X", source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "uniforms of the German army"}
+    - {value: synagogue, from: "1866-09-05", until: "1943-01-14", source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "the last service was in the small room; the great hall was last used on 31 March 1940"}
+  stood: {from: "1866", source: "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)", note: "the front part, which is what stands"}
+  ruined: {from: "1943-11~", until: "1988", source: "https://en.wikipedia.org/wiki/New_Synagogue_(Berlin)", note: "burnt out in the British air raids of the winter of 1943-1944"}
+  access: {value: open, source: "https://centrumjudaicum.de/en/besucherinformationen/", note: "April to September Monday to Friday 10:00-18:00, Sunday to 19:00; October to March Sunday to Thursday 10:00-18:00, Friday to 15:00; closed on Saturdays"}
+  visible: something
+  address: "Oranienburger Straße 28-31, 10117 Berlin"
+  website: https://centrumjudaicum.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/New_Synagogue_(Berlin)
+  picture: "Neue Synagoge, Berlin-Mitte, 160328, ako.jpg"
+  outline: {osm: way/24054915}
+kinds:
+  places-of-worship: {type: synagogue}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Synagogue_(Berlin)"
+  - "https://de.wikipedia.org/wiki/Neue_Synagoge_(Berlin)"
+  - "https://centrumjudaicum.de/en/besucherinformationen/"
+  - "https://www.openstreetmap.org/way/24054915"
+unmodelled:
+  - fact: "The ruined main hall of the New Synagogue, with its 3,000 seats, was pulled down in 1958 and never rebuilt; the front with the dome stands"
+    missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+  - fact: "The dome of the New Synagogue is closed to visitors in 2026, while the exhibition is open"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+  - fact: "The New Synagogue is a protected monument on Berlin's list, number 09080249"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Once Germany's largest synagogue, in brick and coloured tiles with a gilded dome after the Alhambra. In the night of 9 to 10 November 1938
+  men of the SA set fire to it, and the police officer Wilhelm Krützfeld, who sent them away and called the fire brigade, saved it. (The
+  English article names Otto Bellgardt, an officer under him, and has Krützfeld answer for it later.) It served for worship again from April
+  1939. Bombs burnt it out in the winter of 1943-1944.
+  Behind the restored front the outline of the great hall is open ground. Q67921113 is the foundation and museum in it.
+  The Jewish community was formed anew next door in 1946.

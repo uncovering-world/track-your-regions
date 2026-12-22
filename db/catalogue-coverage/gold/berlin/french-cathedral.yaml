@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: french-cathedral
+ids: {wikidata: [Q315694, Q1450554]}
+statements:
+  name: French Cathedral
+  alias: [Französischer Dom, French Church of Friedrichstadt, Französische Friedrichstadtkirche]
+  shape: point
+  location: {lat: 52.51444, lon: 13.39222}
+  placed_in: Germany > Berlin
+  within:
+    - {value: gendarmenmarkt, source: "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin"}
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Französischer_Dom"}
+  construction:
+    - {from: "1978", until: "1987-08-09", source: "https://de.wikipedia.org/wiki/Französischer_Dom", note: "rebuilt after the war: the church first, opened at Easter 1983, and the tower from 1981"}
+    - {from: "1905", until: "1905", source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "the church changed outside and inside"}
+    - {from: "1780", until: "1785", source: "https://de.wikipedia.org/wiki/Französischer_Dom", note: "the tower with the dome"}
+    - {from: "1701-07-01", until: "1705-03-01", source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "the church, from the first stone to its consecration"}
+  maker:
+    - {value: Jean Louis Cayart, role: architect, source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "the church"}
+    - {value: Abraham Quesnay, role: architect, source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "finished the church"}
+    - {value: Carl von Gontard, role: architect, source: "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin", note: "the tower"}
+    - {value: Georg Christian Unger, role: architect, source: "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin", note: "the building of the tower"}
+    - {value: Otto March, role: architect, source: "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin", note: "the church's form of 1905"}
+    - {value: Manfred Prasser, role: architect, source: "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin", note: "the rebuilding"}
+    - {value: Roland Steiger, role: architect, source: "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin", note: "the rebuilding"}
+    - {value: Uwe Karl, role: architect, source: "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin", note: "the rebuilding"}
+    - {value: Richard Paulick, role: architect, source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "named by the German article for the rebuilding of the church"}
+  use:
+    - {value: museum, from: "1935", source: "https://de.wikipedia.org/wiki/Französischer_Dom", note: "the Huguenot Museum in the tower, with a break in the war and one from 1981, when it moved into the church until 1987; one German article starts it in 1931"}
+    - {value: church, from: "1705-03-01", source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "of the Huguenots, the French Calvinists who had fled to Berlin; after 1944 they met in a hall of the tower until 1982"}
+    - {value: school, from: "18XX", until: "18XX", source: "https://de.wikipedia.org/wiki/Französischer_Dom", note: "the French cathedral school, for boys and for girls, in the tower"}
+  stood: {from: "1705", source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "the church; the tower from 1785"}
+  ruined: {from: "1944-05-07", until: "1983", source: "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche", note: "the church, bombed to its outer walls; the tower's dome burnt on 24 May 1944"}
+  access: {value: open, source: "https://www.franzoesische-kirche.de/de/unsere-orte/hugenottenmuseum", note: "the museum in the tower Tuesday to Sunday 11:30-16:30; the church opens only now and then"}
+  visible: something
+  website: https://www.franzoesische-kirche.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/French_Cathedral,_Berlin
+  picture: "Berlin, Französischer Dom -- 2013 -- 4581.jpg"
+  outline: [{osm: way/28248283}, {osm: way/43346292}]
+kinds:
+  places-of-worship: {type: church}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/French_Cathedral,_Berlin"
+  - "https://de.wikipedia.org/wiki/Französischer_Dom"
+  - "https://de.wikipedia.org/wiki/Französische_Friedrichstadtkirche"
+  - "https://www.franzoesische-kirche.de/de/unsere-orte/hugenottenmuseum"
+  - "https://www.franzoesische-kirche.de/de/ueber-uns/oeffnungszeiten-offene-kirche"
+  - "https://www.visitberlin.de/en/franzosischer-dom"
+unmodelled:
+  - fact: "The Huguenot Museum in the French Cathedral was closed for long before October 2021, when it opened again with a new exhibition"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
+  - fact: "The French Cathedral is a protected monument on Berlin's list, number 09065017"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Two buildings joined, which guides take for one: the plain Huguenot church of 1705 and the domed tower that Frederick the Great had put
+  against it for the look of the square, with no use of its own. Q315694 is the tower and Q1450554 the church. "Dom" is the French word
+  dôme, a dome; it was never a cathedral. The tower's twin is the German Cathedral across the square.
+  The tourist office tells of 284 steps to the balustrade of the dome; no page read says whether the climb is open in 2026. The tower has a
+  set of 60 bells played by hand or machine.

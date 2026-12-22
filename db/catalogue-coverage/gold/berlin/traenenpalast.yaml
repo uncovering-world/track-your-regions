@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: traenenpalast
+ids: {wikidata: Q314446}
+statements:
+  name: Tränenpalast
+  alias: [Palace of Tears]
+  shape: point
+  location: {lat: 52.52083, lon: 13.38694}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Tränenpalast"}
+  construction: {until: "1962", source: "https://de.wikipedia.org/wiki/Tränenpalast", note: "opened about a year after the Wall was built"}
+  maker:
+    - {value: Horst Lüderitz, role: architect, source: "https://de.wikipedia.org/wiki/Tränenpalast"}
+    - {value: Günter Matzko, role: designer, source: "https://de.wikipedia.org/wiki/Tränenpalast", note: "the engineer of the hall"}
+  use:
+    - {value: museum, from: "2011-09-15", source: "https://de.wikipedia.org/wiki/Tränenpalast", note: "of the Haus der Geschichte foundation, on everyday life in the divided country"}
+    - {value: club and stage, from: "1991", until: "2006-07", source: "https://de.wikipedia.org/wiki/Tränenpalast"}
+    - {value: border crossing, from: "1962", until: "1990", source: "https://de.wikipedia.org/wiki/Tränenpalast", note: "the hall where travellers left East Berlin by train"}
+  stood: {from: "1962", source: "https://de.wikipedia.org/wiki/Tränenpalast"}
+  closure: {from: "2006-07", until: "2011-09-14", source: "https://de.wikipedia.org/wiki/Tränenpalast"}
+  access: {value: open, source: "https://www.hdg.de/en/traenenpalast/visitor-information", note: "Tuesday to Friday 9:00-18:00, weekends 10:00-18:00, closed on Mondays; free"}
+  visible: something
+  address: "Reichstagufer 17, 10117 Berlin"
+  website: https://www.hdg.de/en/traenenpalast
+  wikipedia_url: https://en.wikipedia.org/wiki/Tränenpalast
+  picture: "Berlin Tränenpalast asv2023-10 img1.jpg"
+  outline: {osm: way/43173495}
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Tränenpalast"
+  - "https://en.wikipedia.org/wiki/Tränenpalast"
+  - "https://www.hdg.de/en/traenenpalast/visitor-information"
+  - "https://www.hdg.de/en/traenenpalast"
+  - "https://www.visitberlin.de/en/tranenpalast"
+unmodelled:
+  - fact: "The Tränenpalast was put under protection as a monument on 2 October 1990, a day before German unity"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The glass and steel hall beside Friedrichstraße station where people from West Germany and West Berlin took leave of those who were not
+  allowed to go with them. In it the passports and bags of all who left were checked. Those who came in passed through the station, not
+  through this hall. A Polish man, Czesław Kukuczka, was shot from behind as he passed it on 29 March 1974 and died.
+  The exhibition shows some of the control booths. The passage that joined it to the station was taken away after 1990.

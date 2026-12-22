@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: neue-wache
+ids: {wikidata: Q152341}
+statements:
+  name: Neue Wache
+  alias: [New Guardhouse, Central Memorial of the Federal Republic of Germany to the Victims of War and Tyranny]
+  shape: point
+  location: {value: {lat: 52.51787, lon: 13.39554}, source: "https://www.openstreetmap.org/way/24240381", note: "inside OpenStreetMap's outline; the articles' point lies 29 m south of it, on the avenue"}
+  placed_in: Germany > Berlin
+  within:
+    - {value: unter-den-linden, source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "at number 4 of the avenue"}
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Neue_Wache"}
+  construction:
+    - {from: "1951", until: "1960", source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "rebuilt after the war, the outside by 1957 and the hall by 1960"}
+    - {from: "1931", until: "1931", source: "https://en.wikipedia.org/wiki/Neue_Wache", note: "the inside made one hall with an opening in the roof"}
+    - {from: "1816", until: "1818", source: "https://en.wikipedia.org/wiki/Neue_Wache"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://en.wikipedia.org/wiki/Neue_Wache"}
+    - {value: Johann Gottfried Schadow, role: artist, source: "https://en.wikipedia.org/wiki/Neue_Wache", note: "the figures of Victory"}
+    - {value: Heinrich Tessenow, role: architect, source: "https://en.wikipedia.org/wiki/Neue_Wache", note: "the hall of 1931"}
+    - {value: Heinz Mehlan, role: architect, source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "the restoration ended in 1960"}
+    - {value: Lothar Kwasnitza, role: designer, source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "the hall with the flame, 1969 to 1993, gone"}
+    - {value: Käthe Kollwitz, role: artist, source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "Mother with her Dead Son, made for a height of 38 cm"}
+    - {value: Harald Haacke, role: artist, source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "the enlarged cast of Kollwitz's figure that stands here"}
+    - {value: August Kiß, role: artist, source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "the relief of the gable, 1842-1846"}
+  use:
+    - {value: memorial to the victims of war and tyranny, from: "1993-11-14", source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "Germany's central one"}
+    - {value: memorial to the victims of fascism and militarism, from: "1960-05-08", until: "1990", source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "of East Germany, with a weekly change of the guard; an unknown soldier and an unknown prisoner of a concentration camp were buried in it in 1969"}
+    - {value: war memorial, from: "1931", until: "1945", source: "https://en.wikipedia.org/wiki/Neue_Wache", note: "to the dead of the First World War, and from 1933 the place of the Nazis' yearly day of heroes"}
+    - {value: guardhouse, from: "1818-09-18", until: "1918", source: "https://en.wikipedia.org/wiki/Neue_Wache", note: "of the king's palace across the road"}
+  stood: {from: "1818", source: "https://en.wikipedia.org/wiki/Neue_Wache"}
+  ruined: {from: "1945", until: "1951", source: "https://de.wikipedia.org/wiki/Neue_Wache", note: "burnt out by bombs towards the end of the war; the front was repaired from 1951"}
+  access: {value: open, source: "https://www.visitberlin.de/en/neue-wache-memorial", note: "no hours are given"}
+  visible: something
+  address: "Unter den Linden 4, 10117 Berlin"
+  website: https://www.visitberlin.de/en/neue-wache-memorial
+  wikipedia_url: https://en.wikipedia.org/wiki/Neue_Wache
+  picture: "150214 Neue Wache Berlin.jpg"
+  outline: {osm: way/24240381}
+kinds:
+  monuments-and-memorials: {type: memorial}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Neue_Wache"
+  - "https://de.wikipedia.org/wiki/Neue_Wache"
+  - "https://www.visitberlin.de/en/neue-wache-memorial"
+  - "https://www.openstreetmap.org/way/24240381"
+unmodelled:
+  - fact: "The Neue Wache is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Schinkel's small guardhouse with a front of Doric columns, one empty hall inside. A mother with her dead son sits under the round opening
+  of the roof, in the rain and the snow. It has honoured the dead of four states in turn: Prussia's wars against Napoleon in its reliefs,
+  the First World War, East Germany's victims of fascism, and since 1993 all victims of war and tyranny. No Wikidata item says "the victims
+  of war and tyranny", so commemorates is not written. The marble generals Bülow and Scharnhorst stood beside it until 1950 and were on the
+  Bebelplatz from 2002 to 2021.

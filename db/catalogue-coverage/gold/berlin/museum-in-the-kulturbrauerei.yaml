@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-in-the-kulturbrauerei
+ids: {wikidata: Q19963744}
+statements:
+  name: Museum in the Kulturbrauerei
+  alias: [Museum in der Kulturbrauerei, Everyday Life in the GDR]
+  shape: point
+  location: {lat: 52.54037, lon: 13.41399}
+  placed_in: Germany > Berlin
+  within: {value: kulturbrauerei, source: "https://en.wikipedia.org/wiki/Museum_in_the_Kulturbrauerei"}
+  use:
+    - {value: museum, from: "2013-11-15", source: "https://de.wikipedia.org/wiki/Museum_in_der_Kulturbrauerei"}
+    - {value: brewery, until: "1967", source: "https://de.wikipedia.org/wiki/Museum_in_der_Kulturbrauerei", note: "Schultheiss; the first stone of the brewery is of 1842"}
+  stood: true
+  access: {value: open, source: "https://www.hdg.de/en/museum-in-der-kulturbrauerei/visitor-information", note: "Tuesday to Friday 9:00-18:00, weekends 10:00-18:00, closed on Monday; free"}
+  visible: something
+  address: "Knaackstraße 97, 10435 Berlin"
+  website: https://www.hdg.de/en/museum-in-der-kulturbrauerei
+  wikipedia_url: https://en.wikipedia.org/wiki/Museum_in_the_Kulturbrauerei
+  picture: "Museo nel Kulturbrauerei.jpg"
+  outline: {osm: way/132555271}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_in_the_Kulturbrauerei"
+  - "https://de.wikipedia.org/wiki/Museum_in_der_Kulturbrauerei"
+  - "https://www.hdg.de/en/museum-in-der-kulturbrauerei/visitor-information"
+  - "https://www.visitberlin.de/en/museum-der-kulturbrauerei"
+unmodelled:
+  - fact: "The brewery that the Museum in the Kulturbrauerei is in has been a protected monument since 1974"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Everyday life in the GDR in 800 things, by the foundation that also runs the Tränenpalast: the work brigade, the shops with little in
+  them, the weekend hut and a Trabant with a tent on its roof. It sets what the state promised beside what people had. No page read dates
+  the hall of the brewery it is in.

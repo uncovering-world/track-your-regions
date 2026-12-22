@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: german-historical-museum
+ids: {wikidata: Q688335}
+statements:
+  name: German Historical Museum
+  alias: [Deutsches Historisches Museum, DHM, Zeughaus]
+  shape: point
+  location: {lat: 52.51806, lon: 13.39694}
+  placed_in: Germany > Berlin
+  within:
+    - {value: unter-den-linden, source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "the oldest building on the avenue"}
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Deutsches_Historisches_Museum"}
+  construction:
+    - {from: "1998", until: "2003", source: "https://en.wikipedia.org/wiki/German_Historical_Museum", note: "the hall by I. M. Pei behind the Zeughaus, and the glass roof of the courtyard"}
+    - {from: "1948", until: "1965", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "rebuilt after the war; everything inside was taken out from 1950"}
+    - {from: "1877", until: "1880", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "made into a hall of fame of the army, with a dome that is gone"}
+    - {from: "1695-05-28", until: "1706", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "the last work was paid for in 1729, and the army took the arsenal over then"}
+  maker:
+    - {value: Johann Arnold Nering, role: architect, source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)"}
+    - {value: Martin Grünberg, role: architect, source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)"}
+    - {value: Andreas Schlüter, role: architect, source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "also the heads of dying warriors in the courtyard"}
+    - {value: Jean de Bodt, role: architect, source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)"}
+    - {value: Guillaume Hulot, role: artist, source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "the main door, 1706"}
+    - {value: Friedrich Hitzig, role: architect, source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "the rebuilding of 1877-1880"}
+    - {value: I. M. Pei, role: architect, source: "https://en.wikipedia.org/wiki/German_Historical_Museum", note: "the exhibition hall"}
+    - {value: Winfried Brenne, role: architect, source: "https://en.wikipedia.org/wiki/German_Historical_Museum", note: "the restoration of 1998-2003"}
+  use:
+    - {value: museum, from: "1990-10-03", source: "https://en.wikipedia.org/wiki/German_Historical_Museum", note: "the German Historical Museum"}
+    - {value: museum of German history, from: "1952", until: "1990-09", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "of East Germany"}
+    - {value: army museum and hall of fame, from: "1880", until: "1944-09", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)"}
+    - {value: arsenal, from: "1730", until: "1876", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "with a collection of arms open to the public from 1831"}
+  stood: {from: "1706", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "burnt out in the Second World War and rebuilt in its walls"}
+  closure: {from: "1998", until: "2003", source: "https://en.wikipedia.org/wiki/German_Historical_Museum", note: "for the restoration"}
+  ruined: {from: "1945", until: "1948", source: "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)", note: "the roof burnt out and the walls broken through by bombs and shells"}
+  access: {value: open, source: "https://www.dhm.de/en/visit/opening-hours/", note: "the Pei building, with changing exhibitions, daily 10:00-18:00; the Zeughaus with the exhibition on German history is closed"}
+  visible: something
+  address: "Unter den Linden 2, 10117 Berlin"
+  website: https://www.dhm.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/German_Historical_Museum
+  picture: "Berlin, Mitte, Unter den Linden, Zeughaus 09.jpg"
+  outline: {osm: way/15971186}
+kinds:
+  history-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/German_Historical_Museum"
+  - "https://de.wikipedia.org/wiki/Zeughaus_(Berlin)"
+  - "https://de.wikipedia.org/wiki/Deutsches_Historisches_Museum"
+  - "https://www.dhm.de/en/visit/opening-hours/"
+  - "https://www.dhm.de/en/visit/renovations/"
+  - "https://www.visitberlin.de/en/deutsches-historisches-museum"
+unmodelled:
+  - fact: "The Zeughaus and the museum's permanent exhibition have been closed since 28 June 2021, and are not expected to open before 2031, while the Pei building beside it stays open"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+  - fact: "The German Historical Museum was founded on 28 October 1987 in West Berlin, before it had this building"
+    missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
+  - fact: "The Zeughaus is a protected monument on Berlin's list, number 09095948"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The baroque arsenal of Prussia, the oldest building on Unter den Linden, and the glass and stone hall that I. M. Pei built behind it. A
+  traveller of late 2026 sees the changing exhibitions in the Pei building and the Zeughaus from outside. The work inside had not begun
+  early in 2026 (German article), and the museum names no day for the reopening. On 21 March 1943 Rudolf-Christoph von Gersdorff meant to
+  kill Hitler and himself with a bomb during a visit here.

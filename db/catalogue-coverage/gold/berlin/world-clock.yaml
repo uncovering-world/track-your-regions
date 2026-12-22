@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: world-clock
+ids: {wikidata: Q186173}
+statements:
+  name: World Clock
+  alias: [Weltzeituhr, Urania World Clock, Urania-Weltzeituhr]
+  shape: point
+  location: {lat: 52.52117, lon: 13.41331}
+  placed_in: Germany > Berlin
+  within: {value: alexanderplatz, source: "https://en.wikipedia.org/wiki/World_Clock_(Alexanderplatz)"}
+  construction: {from: "1969", until: "1969-09-30", source: "https://de.wikipedia.org/wiki/Weltzeituhr_(Alexanderplatz)", note: "nine months of work, to its handing over"}
+  maker:
+    - {value: Erich John, role: designer, source: "https://en.wikipedia.org/wiki/World_Clock_(Alexanderplatz)"}
+    - {value: Hans-Joachim Kunsch, role: artist, source: "https://en.wikipedia.org/wiki/World_Clock_(Alexanderplatz)", note: "the metalwork"}
+  stood: {from: "1969-09-30", source: "https://en.wikipedia.org/wiki/World_Clock_(Alexanderplatz)"}
+  access: {value: open, source: judgement, note: "it stands in the open square"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/World_Clock_(Alexanderplatz)
+  picture: "2009-04-07 Berlin 506.jpg"
+  outline: {osm: way/417529567}
+kinds:
+  public-art: {type: clock}
+sources:
+  - "https://en.wikipedia.org/wiki/World_Clock_(Alexanderplatz)"
+  - "https://de.wikipedia.org/wiki/Weltzeituhr_(Alexanderplatz)"
+unmodelled:
+  - fact: "The World Clock on Alexanderplatz has been a protected monument since July 2015"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A drum of aluminium with 24 sides on a column, 10 m high with the turning planets above it: each side has the names of cities of one time
+  zone, and a ring of hours moves past them. It is where Berliners meet, and where a march of 7 October 1989 against the GDR's rule set out.
+  In 1997 names were changed and 20 cities added, Jerusalem and Tel Aviv among them, which the GDR had left out. The English article counts
+  148 cities, the German one 146.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bebelplatz
+ids: {wikidata: Q699504}
+statements:
+  name: Bebelplatz
+  alias: [Opernplatz, Forum Fridericianum]
+  shape: area
+  location: {lat: 52.51639, lon: 13.39389}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Bebelplatz"}
+  construction:
+    - {from: "1740", until: "1743", source: "https://de.wikipedia.org/wiki/Bebelplatz", note: "the English article has the square laid out between 1741 and 1743"}
+  maker:
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: architect, source: "https://de.wikipedia.org/wiki/Bebelplatz"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://de.wikipedia.org/wiki/Bebelplatz", note: "planted it in 1845, gone since 1928"}
+    - {value: Eduard Fürstenau, role: architect, source: "https://de.wikipedia.org/wiki/Bebelplatz", note: "cleared it again in 1928 with the rebuilding of the opera"}
+    - {value: Micha Ullman, role: artist, source: "https://de.wikipedia.org/wiki/Bebelplatz", note: "the memorial of the book burning, 1995"}
+  use:
+    - {value: square, from: "174X", source: "https://en.wikipedia.org/wiki/Bebelplatz"}
+    - {value: car park, from: "1928", until: "1990", source: "https://de.wikipedia.org/wiki/Bebelplatz", note: "the open part, for the most part"}
+  access: {value: open, source: judgement, note: "a square, open at any time"}
+  visible: something
+  commemorates: {value: Q3927614, source: "https://www.visitberlin.de/en/book-burning-memorial-bebelplatz", note: "the Nazi book burnings: the memorial sunk in the middle of the square, since 20 March 1995"}
+  website: https://www.visitberlin.de/en/bebelplatz
+  wikipedia_url: https://en.wikipedia.org/wiki/Bebelplatz
+  picture: "Berlin Bebelplatz asv2018-05 img3.jpg"
+  outline: {osm: way/205728152}
+kinds:
+  squares-and-streets: {type: square}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bebelplatz"
+  - "https://de.wikipedia.org/wiki/Bebelplatz"
+  - "https://www.visitberlin.de/en/bebelplatz"
+  - "https://www.visitberlin.de/en/book-burning-memorial-bebelplatz"
+unmodelled:
+  - fact: "The buildings round the Bebelplatz are a protected ensemble"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The square of Frederick the Great's forum, south of Unter den Linden, between the State Opera, the Old Library, the Old Palace and St
+  Hedwig's Cathedral. Students and Nazis burnt some 20,000 books here in the evening of 10 May 1933. A pane in the paving shows a white room
+  with empty shelves for as many. The square was named for the emperor Franz Joseph in 1910 and for August Bebel, a founder of the Social
+  Democrats, on 31 August 1947. Its houses were largely destroyed in the war and rebuilt in the 1950s. The square has some 19,000 m². A car
+  park has been beneath it since December 2004.

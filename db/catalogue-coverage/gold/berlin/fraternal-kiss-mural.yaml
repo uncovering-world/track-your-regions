@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: fraternal-kiss-mural
+ids: {wikidata: Q2410932}
+statements:
+  name: "My God, Help Me to Survive This Deadly Love"
+  alias: [The Fraternal Kiss, Fraternal Kiss, Der Bruderkuss, "Mein Gott, hilf mir, diese tödliche Liebe zu überleben"]
+  maker: {value: Dmitri Vrubel, role: artist, source: "https://en.wikipedia.org/wiki/My_God,_Help_Me_to_Survive_This_Deadly_Love"}
+  held_at: {value: east-side-gallery, from: "1990", source: "https://de.wikipedia.org/wiki/Mein_Gott,_hilf_mir,_diese_tödliche_Liebe_zu_überleben"}
+  depicts:
+    - {value: Q765165, note: "Leonid Brezhnev"}
+    - {value: Q2607, note: "Erich Honecker"}
+  iconic: true
+  work_type: mural
+  wikipedia_url: https://en.wikipedia.org/wiki/My_God,_Help_Me_to_Survive_This_Deadly_Love
+  picture: "Bundesarchiv B 145 Bild-F088809-0038, Berlin, East Side Gallery.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/My_God,_Help_Me_to_Survive_This_Deadly_Love"
+  - "https://de.wikipedia.org/wiki/Mein_Gott,_hilf_mir,_diese_tödliche_Liebe_zu_überleben"
+  - "https://www.visitberlin.de/en/east-side-gallery"
+unmodelled:
+  - fact: "The Fraternal Kiss was painted in the spring of 1990 and painted again by the same artist in 2009, when the wall was repaired"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  The best known of the paintings on the East Side Gallery, after Régis Bossu's photograph of Brezhnev and Honecker kissing at the 30th
+  birthday of East Germany in October 1979. The first painting was taken off the wall in March 2009, and Vrubel, asked to do it again in
+  lasting paint, was photographed before the new one on 16 June 2009.

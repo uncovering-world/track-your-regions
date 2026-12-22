@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victory-column
+ids: {wikidata: Q154987, osm: relation/4639168}
+statements:
+  name: Victory Column
+  alias: [Siegessäule, Goldelse]
+  shape: point
+  location: {lat: 52.51451, lon: 13.35011}
+  placed_in: Germany > Berlin
+  within: {value: tiergarten, source: "https://www.visitberlin.de/en/siegessaule"}
+  construction: {from: "1938", until: "1939-04-19", source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "set up here from the square before the Reichstag, and raised by a fourth drum; rededicated on that day"}
+  maker:
+    - {value: Heinrich Strack, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column"}
+    - {value: Friedrich Drake, role: artist, source: "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)", note: "the gilded Victoria on top"}
+    - {value: Anton von Werner, role: designer, source: "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)", note: "the mosaic in the hall of columns"}
+    - {value: Moritz Schulz, role: artist, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "a relief of the base"}
+    - {value: Karl Keil, role: artist, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "a relief of the base"}
+    - {value: Alexander Calandrelli, role: artist, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "a relief of the base"}
+    - {value: Albert Wolff, role: artist, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "a relief of the base"}
+    - {value: Philipp Holzmann, role: builder, source: "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)", note: "the company that moved the column"}
+    - {value: Johannes Huntemüller, role: architect, source: "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)", note: "the four gatehouses of the tunnels"}
+  stood: {from: "1939-04-19", source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "on this ground"}
+  access: {value: open, source: "https://www.visitberlin.de/en/siegessaule", note: "the way up 9:30-17:30 in winter, with a ticket; the column is seen from the street at any hour"}
+  visible: something
+  commemorates:
+    - {value: Q154981, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "the war with Denmark, 1864"}
+    - {value: Q153650, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "the war with Austria, 1866"}
+    - {value: Q46083, source: "https://en.wikipedia.org/wiki/Berlin_Victory_Column", note: "the war with France, 1870-1871"}
+  address: "Großer Stern 1, 10785 Berlin"
+  website: https://www.visitberlin.de/en/siegessaule
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Victory_Column
+  picture: "Siegessaeule Berlin09072023.png"
+  outline: {osm: way/718035022}
+kinds:
+  monuments-and-memorials: {type: column}
+  public-art: {type: sculpture}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Victory_Column"
+  - "https://de.wikipedia.org/wiki/Siegessäule_(Berlin)"
+  - "https://www.visitberlin.de/en/siegessaule"
+unmodelled:
+  - fact: "The Victory Column was built from 1864 for the Königsplatz before the present Reichstag, inaugurated there on 2 September 1873, and stood there until 1938"
+    missing: "a structure's making and its years at another site before it was set up here"
+notes: |
+  A column 67 m high in the middle of the Great Star, the roundabout of the Tiergarten, with a gilded Victoria the Berliners call Golden
+  Else. It was begun for one war and finished for three. Rows of gilded cannon taken in them are set in its flutes.
+  Albert Speer had it moved for the parade ground he planned, with the monuments of Bismarck, Roon and Moltke, and made the roundabout
+  wider. Pedestrian tunnels lead to it. The bronze reliefs of its base were taken off in 1945, went to France, and were put back in 1987.
+  The climb is victory-column-climb.

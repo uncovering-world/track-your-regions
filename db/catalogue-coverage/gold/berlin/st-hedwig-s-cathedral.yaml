@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-hedwig-s-cathedral
+ids: {wikidata: Q170123}
+statements:
+  name: St. Hedwig's Cathedral
+  alias: [St.-Hedwigs-Kathedrale, Sankt Hedwigs-Kathedrale]
+  shape: point
+  location: {lat: 52.51583, lon: 13.39472}
+  placed_in: Germany > Berlin
+  within:
+    - {value: bebelplatz, source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral", note: "at the square's southern corner"}
+    - {value: mitte, source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral"}
+  construction:
+    - {from: "2018-09", until: "2024-11-24", source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "the inside made new, the opening to the crypt closed and an altar set in the middle"}
+    - {from: "1952", until: "1963-11-01", source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral", note: "rebuilt after the war, with a dome of concrete"}
+    - {from: "1930", until: "1932", source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "the inside changed when it became a cathedral, gone in the war"}
+    - {from: "1886", until: "1887", source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "finished as first designed, with the copper, the lantern and the cross of the dome"}
+    - {from: "1747", until: "1773", source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral", note: "with long stops for want of money"}
+  maker:
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: architect, source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral"}
+    - {value: Johann Boumann, role: builder, source: "https://www.hedwigs-kathedrale.de/kathedrale/geschichte", note: "the elder"}
+    - {value: Max Hasak, role: architect, source: "https://www.hedwigs-kathedrale.de/kathedrale/geschichte", note: "the dome's copper and cross of the 1880s"}
+    - {value: Clemens Holzmeister, role: architect, source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "the inside of 1930-1932"}
+    - {value: Hans Schwippert, role: architect, source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral", note: "the rebuilding of 1952-1963"}
+    - {value: Johannes Klais Orgelbau, role: builder, source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "the organ of 1977, set up again in 2025"}
+    - {value: Nikolaus Geiger, role: artist, source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "the relief of the gable, 1897"}
+    - {value: Sichau & Walter, role: architect, source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "the works of 2018-2024"}
+    - {value: Leo Zogmayer, role: artist, source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "the altar and the design of the inside of 2024"}
+  use:
+    - {value: cathedral, from: "1930", source: "https://www.hedwigs-kathedrale.de/kathedrale/geschichte", note: "of the diocese, since 1994 archdiocese, of Berlin"}
+    - {value: church, from: "1773-11-01", until: "1930", source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral"}
+  stood: {from: "1773", source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral"}
+  ruined: {from: "1943-03-02", until: "1952", source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "burnt out to its outer walls in the air raid of the night before"}
+  closure: {from: "2018-09-01", until: "2024-11-24", source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale"}
+  not_in_worship: {from: "2018-09-01", until: "2024-11-24", source: "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale", note: "during the works; the pages give no day when worship came back after the bombs of 1943"}
+  access: {value: open, source: "https://www.hedwigs-kathedrale.de/besuchen", note: "Monday to Thursday and Saturday 11:00-18:00, Friday to 20:00, Sunday 13:00-18:00"}
+  visible: something
+  dedicated_to: {value: Q57520, source: "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral", note: "Saint Hedwig of Silesia"}
+  website: https://www.hedwigs-kathedrale.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral
+  picture: "Berlin Bebelplatz asv2018-05 img1.jpg"
+  outline: {osm: way/58608090}
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/St._Hedwig's_Cathedral"
+  - "https://de.wikipedia.org/wiki/St.-Hedwigs-Kathedrale"
+  - "https://www.hedwigs-kathedrale.de/kathedrale/geschichte"
+  - "https://www.hedwigs-kathedrale.de/besuchen"
+  - "https://www.visitberlin.de/en/st-hedwigs-kathedrale"
+unmodelled:
+  - fact: "St. Hedwig's Cathedral is a protected monument on Berlin's list, number 09065001"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The first Catholic church built in Berlin after the Reformation, a round building under a dome after the Pantheon in Rome, on ground that
+  Frederick the Great gave. It was closed for six years and opened again on 24 November 2024, white and plain inside, round a half-sphere
+  altar of small stones after an idea of Leo Zogmayer. Bernhard Lichtenberg, who prayed here in public for the Jews after November 1938, was
+  jailed for it and died on the way to Dachau in 1943.

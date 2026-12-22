@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: friedrichswerder-church
+ids: {wikidata: Q833817}
+statements:
+  name: Friedrichswerder Church
+  alias: [Friedrichswerdersche Kirche, Temple du Werder]
+  shape: point
+  location: {value: {lat: 52.51595, lon: 13.39747}, source: "https://www.openstreetmap.org/way/24044937", note: "inside OpenStreetMap's outline; the articles' point lies 10 m outside it"}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://en.wikipedia.org/wiki/Friedrichswerder_Church"}
+  construction:
+    - {from: "1982", until: "1987", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "rebuilt after the war; the ruin had been made safe in the 1950s"}
+    - {from: "1824", until: "1831-07-10", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "to its consecration; the building was finished in 1830"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://en.wikipedia.org/wiki/Friedrichswerder_Church"}
+    - {value: Ludwig Ferdinand Hesse, role: builder, source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "led the works, and drew the windows of the nave"}
+    - {value: Friedrich August Stüler, role: architect, source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "the pinnacles of the 1840s"}
+  use:
+    - {value: museum, from: "1987", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "sculpture of the 19th century, of the National Gallery"}
+    - {value: church, from: "1831-07-10", until: "1945", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "of a German Protestant and, until 1872, a French Calvinist parish"}
+  stood: {from: "1831", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche"}
+  ruined: {from: "1945-04-29", until: "1982", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "after bombs and, on that day, the guns"}
+  closure: {from: "2012-10", until: "2020-01-18", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "cracked by the building of houses beside it; the sculptures came back at the end of October 2020"}
+  not_in_worship: {from: "1945", source: "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche", note: "a museum since it was rebuilt"}
+  access: {value: open, source: "https://www.visitberlin.de/en/friedrichswerdersche-kirche", note: "10:00-17:00; the page is not dated"}
+  visible: something
+  address: "Werderscher Markt, 10117 Berlin"
+  website: https://www.visitberlin.de/en/friedrichswerdersche-kirche
+  wikipedia_url: https://en.wikipedia.org/wiki/Friedrichswerder_Church
+  picture: "Berlin friedrichswerdersche kirche.jpg"
+  outline: {osm: way/24044937}
+kinds:
+  architecture: {}
+  places-of-worship: {type: church}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Friedrichswerder_Church"
+  - "https://de.wikipedia.org/wiki/Friedrichswerdersche_Kirche"
+  - "https://www.visitberlin.de/en/friedrichswerdersche-kirche"
+  - "https://www.openstreetmap.org/way/24044937"
+unmodelled:
+  - fact: "The parishes of the Friedrichswerder had a church in a rebuilt riding house from 1701, before the present church was built"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+  - fact: "The Friedrichswerder Church is a protected monument on Berlin's list, number 09065027"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Schinkel's church of red brick, the first Neo-Gothic one in Berlin, with two square towers and one nave, now a hall of sculpture of
+  Schinkel's time, with Schadow's plaster of the princesses Luise and Friederike, back on show since April 2023.
+  The parish had used a rebuilt riding house on another plot from 1701; this church was set back from the market, on ground of its own. No
+  page read says when the last service was held. The page of the Berlin museums on it was not read, so the hours are the tourist office's.

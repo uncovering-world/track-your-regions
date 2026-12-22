@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kaiser-wilhelm-memorial-church
+ids: {wikidata: Q153951}
+statements:
+  name: Kaiser Wilhelm Memorial Church
+  alias: [Kaiser-Wilhelm-Gedächtniskirche, Gedächtniskirche]
+  shape: point
+  location: {lat: 52.50472, lon: 13.33528}
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://de.wikipedia.org/wiki/Kaiser-Wilhelm-Gedächtniskirche"}
+  construction:
+    - {from: "1959-05-09", until: "1963", source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the new church, consecrated on 17 December 1961, with its bell tower, foyer and chapel round the ruin"}
+    - {from: "1891-03-22", until: "1906-02-22", source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the old church, dedicated on 1 September 1895; its entrance hall came last"}
+  maker:
+    - {value: Egon Eiermann, role: architect, source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the new church"}
+    - {value: Franz Schwechten, role: architect, source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the old church"}
+    - {value: Gabriel Loire, role: artist, source: "https://de.wikipedia.org/wiki/Kaiser-Wilhelm-Gedächtniskirche", note: "the blue glass of the new church"}
+    - {value: Hermann Schaper, role: artist, source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the mosaics of the old entrance hall"}
+    - {value: Adolf Brütt, role: artist, source: "https://de.wikipedia.org/wiki/Kaiser-Wilhelm-Gedächtniskirche", note: "the reliefs of the old entrance hall"}
+    - {value: Karl Hemmeter, role: artist, source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the Christ over the altar"}
+    - {value: Karl Schuke, role: builder, source: "https://de.wikipedia.org/wiki/Kaiser-Wilhelm-Gedächtniskirche", note: "the organ of 1962"}
+  use:
+    - {value: memorial hall, from: "1987-01-07", source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "in the ruined tower"}
+    - {value: church, from: "1961-12-17", source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the new one"}
+    - {value: church, from: "1895-09-01", until: "1943-11-22", source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the old one"}
+  stood: {from: "1895", source: "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church", note: "the tower of the old church, which stands as a ruin; the new church from 1961"}
+  ruined: {from: "1943-11-23", until: "..", source: "https://de.wikipedia.org/wiki/Kaiser-Wilhelm-Gedächtniskirche", note: "the old church, burnt in an air raid in the night before; its choir was taken down from 1956 and its tower kept as a warning against war"}
+  access: {value: open, source: "https://www.gedaechtniskirche-berlin.de/besuch/offene-kirche/oeffnungszeiten", note: "the new church daily 10:00-18:00 save during services and concerts; the hall in the ruin is closed"}
+  visible: something
+  commemorates: {value: Q150652, source: "https://de.wikipedia.org/wiki/Kaiser-Wilhelm-Gedächtniskirche", note: "a church in memory of the emperor Wilhelm I"}
+  address: "Breitscheidplatz, 10789 Berlin"
+  website: https://www.gedaechtniskirche-berlin.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church
+  picture: "Gedächtniskirche1.JPG"
+  outline: [{osm: way/15218371}, {osm: way/15218373}, {osm: way/363921743}]
+kinds:
+  places-of-worship: {type: church}
+  monuments-and-memorials: {type: memorial}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kaiser_Wilhelm_Memorial_Church"
+  - "https://de.wikipedia.org/wiki/Kaiser-Wilhelm-Gedächtniskirche"
+  - "https://www.gedaechtniskirche-berlin.de/besuch/offene-kirche/oeffnungszeiten"
+  - "https://www.visitberlin.de/en/kaiser-wilhelm-memorial-church"
+unmodelled:
+  - fact: "The memorial hall in the ruined tower of the Kaiser Wilhelm Memorial Church has been closed for repair since 29 August 2026, while the new church is open"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+  - fact: "The body of the old Kaiser Wilhelm Memorial Church was cleared from 1956 on, and only its tower stands"
+    missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+  - fact: "The old and the new Kaiser Wilhelm Memorial Church are a protected monument together"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  West Berlin's landmark: the broken tower of the emperor's church, 71 m high where it was 113 m, and beside it an eight-sided church of
+  1961 whose walls are over 20,000 panes of blue glass. Eiermann had wanted the ruin gone, and the anger of Berliners saved it. In the hall
+  are a cross of nails from burnt Coventry Cathedral and, in the new church, a drawing of a mother and child made in Stalingrad at Christmas
+  1942.
+  Works on the façades of both towers began in 2026 and are to last until about 2029. The victims of the attack on the Christmas market at
+  its foot in 2016 are named on its steps, which a golden crack runs through. Wikidata's end of 1943 is of the old nave, not of the place.

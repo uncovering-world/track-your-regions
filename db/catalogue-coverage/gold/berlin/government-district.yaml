@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: government-district
+ids: {wikidata: Q1683614}
+statements:
+  name: Government district
+  alias: [Regierungsviertel, Spreebogen, Parlaments- und Regierungsviertel, Band des Bundes]
+  shape: area
+  location: {lat: 52.52, lon: 13.37194}
+  placed_in: Germany > Berlin
+  construction: {from: "1997-02", until: "2003-10", source: "https://de.wikipedia.org/wiki/Band_des_Bundes", note: "the row of new buildings in the bend of the Spree, from the first sod for the chancellery to the Marie-Elisabeth-Lüders-Haus"}
+  maker:
+    - {value: Axel Schultes, role: architect, source: "https://de.wikipedia.org/wiki/Band_des_Bundes", note: "the plan of the row, 1992, and the chancellery"}
+    - {value: Charlotte Frank, role: architect, source: "https://de.wikipedia.org/wiki/Band_des_Bundes", note: "with Schultes"}
+    - {value: Stephan Braunfels, role: architect, source: "https://de.wikipedia.org/wiki/Band_des_Bundes", note: "the Paul-Löbe-Haus and the Marie-Elisabeth-Lüders-Haus"}
+  access: {value: open, source: judgement, note: "streets, squares and river banks, open at any time; the buildings only on a booking or an open day"}
+  visible: something
+  website: https://www.visitberlin.de/en/government-district
+  wikipedia_url: https://de.wikipedia.org/wiki/Regierungsviertel_(Berlin)
+  picture: "Regierungsviertel Berlin.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Regierungsviertel_(Berlin)"
+  - "https://de.wikipedia.org/wiki/Band_des_Bundes"
+  - "https://www.visitberlin.de/en/government-district"
+notes: |
+  The quarter of the parliament and the federal government, in the quarters of Tiergarten and Mitte, with no fixed bounds: by the German
+  article it reaches from Bellevue Palace in the west to the Fischerinsel, and from Invalidenstraße to Zimmerstraße. Its core, which
+  travellers walk, is the Reichstag and the "Band des Bundes", some 900 m of white buildings that cross the Spree twice, over what was the
+  border of East and West. The point is the Band des Bundes's; the article on the quarter has none. The forum for citizens planned between
+  the chancellery and the Paul-Löbe-Haus was never built. The quarter took its form at the end of the 1990s; a quarter states no `stood`.

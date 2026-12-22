@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlin-cathedral-dome-walk
+statements:
+  name: Berlin Cathedral dome walk
+  alias: [360° view of the dome, Kuppelumgang im Berliner Dom]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: judgement, note: "the cathedral's"}
+  held_at: {value: berlin-cathedral, source: "https://www.berlinerdom.de/en/visiting/visitor-offers/360-view-of-the-dome/"}
+  season_rule: {value: "In the cathedral's hours: Monday to Saturday 9:00-18:00, Sunday 12:00-18:00; last way in at 17:00", source: "https://www.berlinerdom.de/en/visiting/service/visitors-service/"}
+  access: {value: open, source: "https://www.berlinerdom.de/en/visiting/service/visitors-service/", note: "with the cathedral's own ticket"}
+  website: https://www.berlinerdom.de/en/visiting/visitor-offers/360-view-of-the-dome/
+  picture: "Berlin Aussichten vom Dom asv2023-02 img05.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.berlinerdom.de/en/visiting/visitor-offers/360-view-of-the-dome/"
+  - "https://www.berlinerdom.de/en/visiting/service/visitors-service/"
+  - "https://www.visitberlin.de/en/berlin-cathedral"
+notes: |
+  A climb by stairs to an open walk round the dome, 50 m up, with no glass before the view: Museum Island, the Humboldt Forum, the Rotes
+  Rathaus, the New Synagogue and the television tower. The tourist office counts 270 steps, the cathedral says nearly 300.
+  No page read says since when visitors have been let up.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: memorial-to-the-murdered-jews-of-europe
+ids: {wikidata: Q160700}
+statements:
+  name: Memorial to the Murdered Jews of Europe
+  alias: [Denkmal für die ermordeten Juden Europas, Holocaust Memorial, Holocaust-Mahnmal]
+  shape: area
+  location: {lat: 52.51389, lon: 13.37889}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://www.openstreetmap.org/relation/16566", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {from: "2003-04", until: "2004-12-15", source: "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe", note: "begun on 1 April 2003 by the English article and on 4 April by the German one"}
+  maker:
+    - {value: Peter Eisenman, role: architect, source: "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-murdered-jews-of-europe/"}
+    - {value: Buro Happold, role: designer, source: "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe", note: "the engineers"}
+    - {value: Dagmar von Wilcken, role: designer, source: "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe", note: "the exhibition underground"}
+  use: {value: memorial, from: "2005-05-12", source: "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe", note: "open to all two days after its dedication on 10 May 2005"}
+  stood: {from: "2004-12-15", source: "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe"}
+  access: {value: open, source: "https://www.visitberlin.de/en/memorial-murdered-jews-europe", note: "the field at any time; the information centre under it 10:00-18:00, closed on Mondays; free"}
+  visible: something
+  commemorates: {value: Q2763, source: "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-murdered-jews-of-europe/", note: "the Holocaust: its up to six million Jewish victims"}
+  address: "Cora-Berliner-Straße 1, 10117 Berlin"
+  website: https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-murdered-jews-of-europe/
+  wikipedia_url: https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe
+  picture: "Berlin Holocaust-Mahnmal in Mitte 1.jpg"
+  outline: {osm: way/172234733}
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-murdered-jews-of-europe/"
+  - "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe"
+  - "https://de.wikipedia.org/wiki/Denkmal_für_die_ermordeten_Juden_Europas"
+  - "https://www.visitberlin.de/en/memorial-murdered-jews-europe"
+  - "https://www.openstreetmap.org/relation/16566"
+notes: |
+  Germany's central memorial of the Holocaust: a field of concrete blocks of unequal height on 19,000 m² of sloping ground south of the
+  Brandenburg Gate, walked through from every side, with an information centre beneath it. In its rooms are names, lives of families and
+  places of murder. 2,711 blocks were set up; two were taken out in December 2010 for tests and one came back, and the tourist office counts
+  2,710. Lea Rosh called for it in 1988, and parliament decided it on 25 June 1999. The information centre has the same makers and no file.
+  Richard Serra worked on the first design with Eisenman and left in 1998.

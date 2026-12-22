@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chapel-of-reconciliation
+ids: {wikidata: Q1728467}
+statements:
+  name: Chapel of Reconciliation
+  alias: [Kapelle der Versöhnung]
+  shape: point
+  location: {lat: 52.53583, lon: 13.39194}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://www.openstreetmap.org/relation/16566", note: "by its point, inside OpenStreetMap's outline"}
+  part_of: {value: berlin-wall-memorial, role: component, source: "https://de.wikipedia.org/wiki/Kapelle_der_Versöhnung", note: "a building on the memorial's ground, with a door of its own"}
+  construction:
+    - {from: "1999-06", until: "2000-11-09", source: "https://de.wikipedia.org/wiki/Kapelle_der_Versöhnung", note: "to its consecration"}
+    - {from: "1892", until: "1894-08-28", source: "https://de.wikipedia.org/wiki/Versöhnungskirche_(Berlin-Mitte)", note: "the first church, to its consecration"}
+  maker:
+    - {value: Peter Sassenroth, role: architect, source: "https://en.wikipedia.org/wiki/Chapel_of_Reconciliation"}
+    - {value: Rudolf Reitermann, role: architect, source: "https://en.wikipedia.org/wiki/Chapel_of_Reconciliation"}
+    - {value: Martin Rauch, role: builder, source: "https://en.wikipedia.org/wiki/Chapel_of_Reconciliation", note: "the walls of rammed earth"}
+    - {value: Gotthilf Ludwig Möckel, role: architect, source: "https://en.wikipedia.org/wiki/Chapel_of_Reconciliation", note: "the church of 1894"}
+    - {value: Karl Schuke Berliner Orgelbauwerkstatt, role: builder, source: "https://de.wikipedia.org/wiki/Kapelle_der_Versöhnung", note: "the organ of 2017"}
+  use:
+    - {value: chapel, from: "2000-11-09", source: "https://de.wikipedia.org/wiki/Kapelle_der_Versöhnung"}
+    - {value: watchtower, from: "1961", until: "1985", source: "https://kapelle-versoehnung.de/kapelle/baugeschichte/", note: "border guards watched from the tower of the closed church"}
+    - {value: church, from: "1894-08-28", until: "1961-10-23", source: "https://de.wikipedia.org/wiki/Versöhnungskirche_(Berlin-Mitte)", note: "shut to its western parish by the Wall in August 1961, and to all from 23 October"}
+  stood:
+    - {from: "2000-11-09", source: "https://de.wikipedia.org/wiki/Kapelle_der_Versöhnung"}
+    - {from: "1894", until: "1985-01", reason: demolished, source: "https://de.wikipedia.org/wiki/Versöhnungskirche_(Berlin-Mitte)", note: "the first church, blown up by East Germany on 22 January and its tower on 28 January 1985"}
+  closure: {from: "1961-10-23", until: "1985-01", source: "https://de.wikipedia.org/wiki/Versöhnungskirche_(Berlin-Mitte)", note: "the first church, in the death strip"}
+  not_in_worship: {from: "1961-10-23", until: "1985-01", source: "https://de.wikipedia.org/wiki/Versöhnungskirche_(Berlin-Mitte)", note: "the first church, in the death strip until it was blown up"}
+  access: {value: open, source: "https://kapelle-versoehnung.de/kapelle/oeffnungszeiten/", note: "Tuesday to Sunday 10:00-16:00, kept open by volunteers"}
+  visible: something
+  website: https://kapelle-versoehnung.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Chapel_of_Reconciliation
+  picture: "Kapelle der Versöhnung.jpg"
+  outline: {osm: way/45664095}
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - "https://en.wikipedia.org/wiki/Chapel_of_Reconciliation"
+  - "https://de.wikipedia.org/wiki/Kapelle_der_Versöhnung"
+  - "https://de.wikipedia.org/wiki/Versöhnungskirche_(Berlin-Mitte)"
+  - "https://kapelle-versoehnung.de/kapelle/baugeschichte/"
+  - "https://kapelle-versoehnung.de/kapelle/oeffnungszeiten/"
+  - "https://www.visitberlin.de/en/chapel-reconciliation"
+  - "https://www.openstreetmap.org/relation/16566"
+unmodelled:
+  - fact: "The foundations of the first Church of Reconciliation, blown up in 1985, are a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A small oval chapel of rammed earth with ground rubble of the lost church in it, inside a screen of wooden slats, on the foundations of
+  that church's choir. The outline of the old church is marked round it, its three bells hang outside in a frame, and its altarpiece is
+  inside.
+  The first church stood in the death strip with the border on both sides. The chapel is a new building for the same parish on the same
+  ground, so the file holds both. A life of one of those who died at the Wall is read at noon, Tuesday to Friday, since 13 August 2005. The
+  church was damaged in the war and mended in 1950, which is no phase.

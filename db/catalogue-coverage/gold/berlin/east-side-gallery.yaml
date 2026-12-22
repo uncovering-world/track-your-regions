@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: east-side-gallery
+ids: {wikidata: Q313746, osm: relation/6807791}
+statements:
+  name: East Side Gallery
+  shape: line
+  location: {value: {lat: 52.504974, lon: 13.439769}, source: "https://www.openstreetmap.org/relation/6807791", note: "inside OpenStreetMap's outline; the middle of the wall; Wikidata's point is by its eastern end"}
+  placed_in: Germany > Berlin
+  within: {value: friedrichshain, source: "https://de.wikipedia.org/wiki/East_Side_Gallery", note: "along Mühlenstraße in Friedrichshain"}
+  part_of: {value: berlin-wall, role: section, source: "https://www.visitberlin.de/en/east-side-gallery", note: "the longest stretch of the Wall that still stands"}
+  length_km: 1.3
+  use:
+    - {value: open-air gallery, from: "1990-09-28", source: "https://en.wikipedia.org/wiki/East_Side_Gallery", note: "the day of its opening, after artists had painted from the spring of 1990"}
+    - {value: border wall, until: "1989-11", source: "https://en.wikipedia.org/wiki/East_Side_Gallery", note: "the inner wall, on the side of East Berlin; no page read gives the year this stretch was built"}
+  stood: true
+  access: {value: open, source: "https://www.visitberlin.de/en/east-side-gallery", note: "in the street, free and at any time"}
+  visible: something
+  address: "Mühlenstraße, 10243 Berlin"
+  website: https://www.stiftung-berliner-mauer.de/en/east-side-gallery
+  wikipedia_url: https://en.wikipedia.org/wiki/East_Side_Gallery
+  picture: "East Side Gallery1.jpg"
+  outline: {osm: relation/6807791}
+kinds:
+  public-art: {type: street-art}
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/East_Side_Gallery"
+  - "https://de.wikipedia.org/wiki/East_Side_Gallery"
+  - "https://www.visitberlin.de/en/east-side-gallery"
+  - "https://www.stiftung-berliner-mauer.de/en/east-side-gallery"
+  - "https://www.openstreetmap.org/relation/6807791"
+unmodelled:
+  - fact: "The paintings of the East Side Gallery are by 118 artists from 21 countries"
+    missing: "the makers of a work of many hands: maker would state the few named as the whole"
+  - fact: "The East Side Gallery has been a protected monument since November 1991"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "Some 41 m of the East Side Gallery were cut out in July 2006 and set up 50 m to the west, and about six metres were taken out on 27 March 2013"
+    missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
+notes: |
+  1,316 m of the inner wall between the Ostbahnhof and the Oberbaum Bridge, with a good hundred paintings on the side that faced East Berlin.
+  What a visitor sees was painted again in 2009, when the worn wall was
+  repaired and opened anew on 6 November 2009; eight of the artists refused. The Berlin Wall Foundation has looked after it since 1 November 2018.
+  Wikidata's point stands at its eastern end; the German article's (52.50511, 13.43942) is nearer the middle.

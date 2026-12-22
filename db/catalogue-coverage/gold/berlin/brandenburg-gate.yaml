@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brandenburg-gate
+ids: {wikidata: Q82425}
+statements:
+  name: Brandenburg Gate
+  alias: [Brandenburger Tor, Friedenstor, Peace Gate]
+  shape: point
+  location: {lat: 52.51627, lon: 13.37772}
+  placed_in: Germany > Berlin
+  within:
+    - {value: pariser-platz, source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "on the western side of the square"}
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "in the quarter of Mitte"}
+  construction:
+    - {from: "1956-09-21", until: "1957-12-14", source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "rebuilt after the war, from East Berlin's decision to the end of the works; the side wings, destroyed in the war, got columns all round, and a new quadriga was set on top in 1958"}
+    - {from: "1867", until: "1868", source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "the side wings joined to the gate by new halls of columns when the customs wall came down"}
+    - {from: "1788", until: "1791", source: "https://en.wikipedia.org/wiki/Brandenburg_Gate", note: "opened to traffic in August 1791 before it was finished, and crowned with the quadriga in 1793; the German article's first lines say 1789 to 1793, and its text begins the pulling down of the old gate in the summer of 1788"}
+  maker:
+    - {value: Carl Gotthard Langhans, role: architect, source: "https://en.wikipedia.org/wiki/Brandenburg_Gate"}
+    - {value: Johann Gottfried Schadow, role: artist, source: "https://en.wikipedia.org/wiki/Brandenburg_Gate", note: "the quadriga, and the design of most of the sculpture"}
+    - {value: Bernhard Rode, role: designer, source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "the relief above the columns"}
+    - {value: Karl Friedrich Schinkel, role: designer, source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "the goddess's staff with the wreath and the Iron Cross, 1814"}
+    - {value: Heinrich Strack, role: architect, source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "the halls of columns at the sides, 1868"}
+    - {value: Otto Schnitzer, role: artist, source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "the quadriga that stands now, made after a plaster cast of 1942"}
+  use:
+    - {value: monument, from: "1868", source: "https://en.wikipedia.org/wiki/Brandenburg_Gate", note: "with the customs wall gone; closed to cars since 2002, and a room of silence is in the northern gatehouse since 1994"}
+    - {value: city gate, from: "1791-08", until: "1867", source: "https://de.wikipedia.org/wiki/Brandenburger_Tor", note: "in the customs wall, which came down in 1867 and 1868; the English article has the wall in force until 1860"}
+  stood: {from: "1791", source: "https://en.wikipedia.org/wiki/Brandenburg_Gate", note: "damaged in 1945, with both gatehouses burnt out, and repaired by December 1957"}
+  closure:
+    - {from: "1961-08-14", until: "1989-12-22", source: "https://en.wikipedia.org/wiki/Brandenburg_Gate", note: "behind the Wall, in the forbidden zone of the border; only East German guards and guests of the state came near"}
+  access: {value: open, source: judgement, note: "an open passage on a square for walkers, seen at any time; no page read gives hours"}
+  visible: something
+  website: https://www.visitberlin.de/en/brandenburg-gate
+  wikipedia_url: https://en.wikipedia.org/wiki/Brandenburg_Gate
+  picture: "Brandenburger Tor morgens.jpg"
+  outline: {osm: way/518071791}
+kinds:
+  city-gates-and-walls: {}
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Brandenburg_Gate"
+  - "https://de.wikipedia.org/wiki/Brandenburger_Tor"
+  - "https://www.visitberlin.de/en/brandenburg-gate"
+unmodelled:
+  - fact: "Ten and more sculptors, among them Conrad Nicolaus Boy, Christian Unger and Johannes Eckstein, carved the reliefs of the Brandenburg Gate to other men's models"
+    missing: "the makers of a work of many hands: maker would state the few named as the whole"
+  - fact: "The Brandenburg Gate is a protected monument on Berlin's list, number 09065019"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The one gate left of Berlin's customs wall, 26 m high, of sandstone, with six Doric columns on each front, after the gateway
+  of the Acropolis in Athens. An older gate by Philipp Gerlach stood here from 1734 to 1788. The quadriga was taken to Paris by
+  Napoleon in December 1806 and came back in 1814; it faces east, into the city. Of the first one a horse's head is left, in the Märkisches
+  Museum.
+  The gate was repaired from 1913 to 1926 and for 22 months until 3 October 2002, which is no phase. Its columns were sprayed with
+  paint on 17 September 2023 and cleaned by the middle of December 2023. Reagan spoke before it on 12 June 1987.

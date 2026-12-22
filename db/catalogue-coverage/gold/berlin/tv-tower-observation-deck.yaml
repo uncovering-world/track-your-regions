@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tv-tower-observation-deck
+statements:
+  name: Observation deck of the Berlin TV Tower
+  alias: [Aussichtsetage des Berliner Fernsehturms, Panoramaetage]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: judgement, note: "the tower's"}
+  held_at: {value: berlin-tv-tower, source: "https://tv-turm.de/en/observation-deck/"}
+  season_rule: {value: "Daily 9:00-23:00 from March to October, 10:00-23:00 from November to February; 24 December 10:00-16:00", source: "https://tv-turm.de/en/faqs/"}
+  access: {value: open, source: "https://tv-turm.de/en/faqs/", note: "with a ticket for a time slot"}
+  website: https://tv-turm.de/en/observation-deck/
+  picture: "Berlin - Berliner Fernsehturm - Turmkorb1.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://tv-turm.de/en/observation-deck/"
+  - "https://tv-turm.de/en/faqs/"
+  - "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"
+  - "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"
+unmodelled:
+  - fact: "Visitors have been let up to the deck of the Berlin TV Tower since October 1969"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A lift ride to a ring of 60 windows 203 m above the city, with a bar. On a clear day one sees some 40 km. The deck is behind glass; the
+  open ones are on the cathedral, the Reichstag's roof and the Victory Column.
