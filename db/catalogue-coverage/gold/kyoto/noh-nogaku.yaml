@@ -11,7 +11,8 @@ statements:
   picture: {rule: "A photograph of a noh or kyōgen performance on a noh stage", note: "Wikidata's picture is a noh mask in the Tokyo National Museum"}
 kinds:
   shows-and-performances: {}
-  intangible-heritage: {}
+  intangible-heritage:
+    listed: {from: "2008", source: https://en.wikipedia.org/wiki/Nōgaku, note: "UNESCO's Representative List, as Nōgaku theatre"}
 sources:
   - https://en.wikipedia.org/wiki/Nōgaku
   - https://ja.wikipedia.org/wiki/能楽

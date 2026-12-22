@@ -14,7 +14,8 @@ statements:
   picture: {rule: "A photograph of a kabuki performance, or of Minami-za's front hung with the maneki boards of the Kaomise", note: "Wikidata's picture is a print of an Edo theatre of the 1790s"}
 kinds:
   shows-and-performances: {}
-  intangible-heritage: {}
+  intangible-heritage:
+    listed: {from: "2008", source: https://en.wikipedia.org/wiki/Kabuki, note: "UNESCO's Representative List; proclaimed a Masterpiece in 2005"}
 sources:
   - https://en.wikipedia.org/wiki/Kabuki
   - https://ja.wikipedia.org/wiki/歌舞伎
