@@ -1,4 +1,4 @@
-complete: false
+complete: true
 # The fields Bali's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.
@@ -51,4 +51,8 @@ fields:
   ruined: 1
   not_in_worship: 1
 notes: |
-  Being written.
+  Every line of the survey has a file; none is skipped. subak-landscape-of-catur-angga-batukaru is no line of the survey: it is
+  a part of the World Heritage landscape that Jatiluwih lies in. The outlines are read from OpenStreetMap's planet data of
+  December 2026. A place with neither an outline nor a line is one it draws only as a point, or draws otherwise than the
+  place its pages describe: the high mountains and the treks up them, many of the beaches and the coast towns, and the zones of
+  the World Heritage landscape. The shows, rites, dishes, crafts and activities of the last block are at no point.
