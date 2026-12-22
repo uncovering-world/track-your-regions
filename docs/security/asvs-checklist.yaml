@@ -8,7 +8,7 @@ meta:
   last_audit: "2026-05-10"
   last_audit_pass: 3  # Two passes 2026-02-10 (Node) + one pass 2026-05-10 (cv-python expansion)
   app: track-your-regions
-  result: "270 rows. 87 audited: 82 pass, 5 partial (V6.5.5, V7.4.3, V14.1.2, V14.2.1, V16.2.5), 0 fail; 9 of them are project-specific checks outside the ASVS 5.0 ids, and 4 pass rows (V2.2.2, V7.2.1, V7.2.2, V8.3.1) were recorded on 2026-11-15 from what other rows' notes establish. 183 rows not yet checked: the ASVS 5.0 L1/L2 requirements no audit has read the code against, added 2026-11-15 (#2524). Last full report at audit-2026-05-10.md"
+  result: "270 rows. 87 audited: 81 pass, 6 partial (request_body_size_limits, V6.5.5, V7.4.3, V14.1.2, V14.2.1, V16.2.5), 0 fail; 9 of them are project-specific checks outside the ASVS 5.0 ids, and 4 pass rows (V2.2.2, V7.2.1, V7.2.2, V8.3.1) were recorded on 2026-11-15 from what other rows' notes establish. 183 rows not yet checked: the ASVS 5.0 L1/L2 requirements no audit has read the code against, added 2026-11-15 (#2524). Last full report at audit-2026-05-10.md"
   scope_notes: "v3 audit (2026-05-10) widened scope to include the cv-python FastAPI microservice introduced in rebuild/41-43. New items: V4.1.5_cvpy, V5.1.1_cvpy, V5.1.2_cvpy, V8.1.1_cvpy, V13.4.3_cvpy, V16.1.1_cvpy. The requirement ids follow the ASVS 5.0.0 text since 2026-11-15 (#2524): rows filed under ASVS 4.0 numbers or under an id whose 5.0 requirement checks something else were moved to the id that checks what they record, and the moves are listed in that pull request; the cv-python items named above are V5.2.1_cvpy, V5.2.2_cvpy, V8.1.1_cvpy, V16.5.1_cvpy and V16.1.1_cvpy since then."
 
 chapters:
@@ -368,8 +368,8 @@ chapters:
     request_body_size_limits:
       desc: "Request bodies are capped in size (project-specific check, not an ASVS 5.0 requirement id)"
       level: 1
-      status: pass
-      notes: "express.json({ limit: '10mb' }) configured; urlencoded defaults to 100KB. Kept under a descriptive key since 2026-11-15 (#2524): it was filed as V4.1.4, which ASVS 5.0 gives to blocking unused HTTP methods (L3). ASVS 5.0 has no requirement for a request body cap: the nearest are V5.2.1 (the size of accepted files) and V15.2.2 (defenses for resource-demanding functionality), neither of which names one."
+      status: partial
+      notes: "express.json({ limit: '50mb' }) on every route, for the size of one admin import, before the caller is known (corrected 2026-12-22, #3011: this row said 10mb, which the import raised in February 2026); urlencoded defaults to 100KB. The fix is #3388. Kept under a descriptive key since 2026-11-15 (#2524): it was filed as V4.1.4, which ASVS 5.0 gives to blocking unused HTTP methods (L3). ASVS 5.0 has no requirement for a request body cap: the nearest are V5.2.1 (the size of accepted files) and V15.2.2 (defenses for resource-demanding functionality), neither of which names one."
 
   V5_file_handling:
     V5.1.1:
