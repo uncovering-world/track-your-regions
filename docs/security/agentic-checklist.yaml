@@ -11,7 +11,7 @@
 meta:
   standard: "OWASP Top 10 for Agentic Applications 2026"
   last_audit: "2026-12-08"
-  last_update: "2026-12-09, #2917"
+  last_update: "2026-12-22, #1505"
   report: agentic-top10-2026-12.md
   result: "30 rows: 21 pass, 2 partial, 6 fail, 1 n/a. Every partial and fail names its issue. The App token's contents: read narrowing (A1, A2 ASI03) narrows contents alone; the PR reviewer's tool audit fails a run whose token may write contents (#2897). Both reviewers reach their pull request through review-pr, bound to it, and no command either is given lets a --jq expression that names the environment reach gh (#2917)."
 
@@ -49,7 +49,7 @@ items:
     desc: "What the agent reads (a diff, a PR body, a comment, an issue, a web page) cannot change its goal"
     A1_pr_reviewer:
       status: pass
-      notes: "The prompt points at CLAUDE.md rule 9 (what an agent reads is data) and weighs replies and dispositions only from the PR's author, write-access accounts and the named bots. Comments from any account still reach the model (include_comments_by_actor takes names, not a permission), so a hijacked goal is bounded by what the run can do: read, resolve its own threads on this PR (#2897), and comment on this PR alone, since review-pr refuses another number and -R (#2917). Base-branch restore of .claude/ and CLAUDE.md holds, and the review rules are main's REVIEW.md, which a step of the workflow writes outside the checkout and claude_args appends to the system prompt, so a branch never sets its own reviewer's rules (#3193)."
+      notes: "The prompt points at CLAUDE.md rule 9 (what an agent reads is data) and weighs replies and dispositions only from the PR's author, write-access accounts and the named bots. Comments from any account still reach the model (include_comments_by_actor takes names, not a permission), so a hijacked goal is bounded by what the run can do: read, resolve its own threads on this PR (#2897), and comment on this PR alone, since review-pr refuses another number and -R (#2917). Pictures in the description reach the model too, and REVIEW.md says that words in one are data (#1505). Base-branch restore of .claude/ and CLAUDE.md holds, and the review rules are main's REVIEW.md, which a step of the workflow writes outside the checkout and claude_args appends to the system prompt, so a branch never sets its own reviewer's rules (#3193)."
     A2_dependabot_reviewer:
       status: pass
       notes: "The prompt names the PR body, upstream release notes, as data (rule 9). Its tools are a comment on its own PR through review-pr (#2917) and inline comments, with no gh api and no git wrappers, and merging is a person's act."

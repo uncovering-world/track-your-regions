@@ -95,6 +95,7 @@ Ask the user to confirm before proceeding with the fix.
 
 ### 6. Implement the fix
 
+- If the bug is on a screen, take its *before* picture first (`docs/tech/development-guide.md` § Screenshots in a pull request) and keep it in a scratch directory of your own, outside the checkout, where `/pr-create` finds it
 - Make the minimal change needed to fix the bug
 - Follow existing code patterns and the conventions in `docs/tech/development-guide.md`
 - **Search for existing utilities** before writing new helper code — reuse shared code

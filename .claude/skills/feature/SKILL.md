@@ -128,6 +128,7 @@ Present the plan to the user for approval before writing any code.
 
 Once the user approves the plan:
 
+- **If a screen that exists will change, take its *before* picture first** (`docs/tech/development-guide.md` § Screenshots in a pull request) and keep it in a scratch directory of your own, outside the checkout, where `/pr-create` finds it
 - Implement the feature following the approved plan
 - Follow the code organization conventions in `docs/tech/development-guide.md`:
   - **Reuse first** — use existing utilities, hooks, and shared components
