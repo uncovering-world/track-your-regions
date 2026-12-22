@@ -2824,7 +2824,7 @@ export const CHECK_VALUES = {
     reading: ["visit", "part", "object", "gone", "nothing", "not-a-place", "group", "other-kind"],
   },
   experiences: {
-    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers", "founded", "ruined", "secular"],
+    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "metadata.inscription", "subjects.commemorates", "subjects.depicts", "makers", "founded", "ruined", "secular"],
     shape: ["point", "area", "line", "none"],
     source_membership: ["present", "former"],
     status: ["active", "draft", "archived"],

@@ -155,7 +155,7 @@ describe('a place\'s subject lines as rows (#2650)', () => {
     });
   });
 
-  it('holds what a person did at their marker, from the map\'s tag alone and from the closed list (ADR-0277)', async () => {
+  it('holds what a person did at their marker, as a run or a curator says it and from the closed list (ADR-0279)', async () => {
     await inTransaction(async (client, lock) => {
       const gate = await lock(INDIA_GATE);
       const ada = { item: 'Q7259', label: 'Ada Lovelace', articleUrl: null, readFrom: 'map-tag' as const };
@@ -166,14 +166,15 @@ describe('a place\'s subject lines as rows (#2650)', () => {
       const set = (what: string) => refused(client, () => client.query(`UPDATE experience_subjects SET ${what} WHERE experience_id = $1`, [INDIA_GATE]));
       const constraintOf = (error: unknown) => (error as { constraint?: string } | null)?.constraint;
       expect(constraintOf(await set("acts = '{married}', near = false"))).toBe('experience_subjects_acts_check');
-      for (const broken of ["acts = '{lived}'", "acts = '{}', near = true", "acts = '{lived}', near = false, read_from = 'category'"]) {
+      for (const broken of ["acts = '{lived}'", "acts = '{}', near = true", "acts = '{lived}', near = false, read_from = 'category'", "acts = '{lived}', near = false, line = 'depicts'"]) {
         expect(constraintOf(await set(broken))).toBe('experience_subjects_acts_read');
       }
-      // A curator's own list says whom, whatever acts its value carries.
-      await writeSubjectLines(client, gate, {
-        commemorates: { value: { via: 'curator', subjects: [{ ...ada, acts: ['lived'], near: false }] }, sourceId: CURATOR_SOURCE_ID },
-      });
-      expect((await placeSubjectLines(client, INDIA_GATE)).commemorates?.value.subjects[0]).not.toHaveProperty('acts');
+      // A curator's list says it too, where they do, and says no more than whom where they do not.
+      const named = { item: ada.item, label: ada.label, articleUrl: null };
+      for (const subject of [{ ...named, acts: ['lived' as const], near: false }, named]) {
+        await writeSubjectLines(client, gate, { commemorates: { value: { via: 'curator', subjects: [subject] }, sourceId: CURATOR_SOURCE_ID } });
+        expect((await placeSubjectLines(client, INDIA_GATE)).commemorates?.value).toEqual({ via: 'curator', subjects: [subject] });
+      }
     });
   });
 

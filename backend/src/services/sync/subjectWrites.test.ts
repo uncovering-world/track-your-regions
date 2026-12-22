@@ -70,6 +70,14 @@ describe('a run writing a place\'s lines', () => {
     expect(withHeldActs(line('map-subject', lived), line('commemorates', ADA))).toEqual(line('commemorates', ADA));
   });
 
+  it("leaves what a curator says a person did there, and asks them nothing while the marker names the same people (ADR-0279)", () => {
+    const ada = { item: ADA.item, label: ADA.label, articleUrl: null };
+    const stored: HeldLines = { commemorates: held({ via: 'curator', subjects: [{ ...ada, acts: ['died'], near: false }] }, 11) };
+    const gate = { ...open, sourceId: 14, claimed: ['subjects.commemorates'] };
+    expect(decideSubjects(stored, { commemorates: line('map-subject', { ...ADA, acts: ['lived'], near: true }), depicts: null }, gate))
+      .toEqual({ write: {}, written: [], held: [], claimed: [] });
+  });
+
   it('holds a change of subjects on a place a reader sees, and writes nothing', () => {
     const stored: HeldLines = { commemorates: held(line('commemorates', VISHNU)) };
     const decision = decideSubjects(stored, { commemorates: line('commemorates', VISHNU, GARUDA), depicts: null }, gated);

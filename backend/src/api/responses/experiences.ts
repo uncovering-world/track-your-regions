@@ -13,7 +13,7 @@ import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
-import { CommemoratedSubject, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
+import { CommemoratedSubject, InscriptionTyped, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -614,6 +614,7 @@ export const ExperienceDetail = z.strictObject({
     .describe("Whose photograph the picture is, off the place's metadata, as every list sends it beside `image_url`."),
   metadata: z.record(z.string(), z.unknown()).nullable()
     .describe("The source's metadata, as an open record until #574 settles its model."),
+  inscription_typed: InscriptionTyped.optional(),
   date_inscribed: z.string().nullable()
     .describe('The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).'),
   commemorates: z.array(CommemoratedSubject).describe(

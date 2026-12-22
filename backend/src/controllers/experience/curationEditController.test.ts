@@ -633,6 +633,29 @@ describe('editExperience and whom a place commemorates (#2144)', () => {
     expect(update()[0]).not.toContain('metadata =');
   });
 
+  it('keeps what a person did at their marker, each act once in the order of a life (ADR-0279)', async () => {
+    // Ada Lovelace (Q7259) at Fordhook in London, her marker standing near the house.
+    const ada = { item: 'Q7259', label: 'Ada Lovelace', articleUrl: null };
+    queueQueries({ lockedCurated: [] });
+
+    await editWith({ commemorates: [{ ...ada, acts: ['died', 'lived', 'died'], near: true }, { ...WAR, acts: [], near: true }] }).done;
+
+    const rows = mockClientQuery.mock.calls.find(([sql]) => String(sql).includes('INSERT INTO experience_subjects '));
+    expect(JSON.parse(String(rows?.[1][1]))).toMatchObject([
+      { item: 'Q7259', acts: ['lived', 'died'], near: true, read_from: 'curator' }, { item: 'Q361', acts: [], near: false },
+    ]);
+  });
+
+  it("writes and claims the marker's inscription, and an emptied one as none (ADR-0277)", async () => {
+    for (const [typed, stored] of [['In diesem Hause wohnte Hans Christian Andersen', 'In diesem Hause wohnte Hans Christian Andersen'], ['', null]]) {
+      mockClientQuery.mockReset();
+      queueQueries({ lockedCurated: [], lockedRow: { metadata: { inscription: 'In diesem Hause wohnte Hans Christian Anders' } } });
+      await editWith({ inscription: typed }).done;
+      expect(updatedClaims()).toEqual(['metadata.inscription']);
+      expect(audited()['metadata.inscription']).toEqual({ old: 'In diesem Hause wohnte Hans Christian Anders', new: stored });
+    }
+  });
+
   it('writes a list emptied of everyone as the line with no subjects, claimed', async () => {
     // India Gate: the curator's word that it commemorates nobody the runs name.
     queueQueries({ lockedCurated: [] });
