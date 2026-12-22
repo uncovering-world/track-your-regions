@@ -46,6 +46,19 @@ describe('fieldEvidence (#2650)', () => {
       .toEqual({ door: 'openstreetmap', of: 'relation/17435522', statement: 'outline', readAt: '2026-09-15' });
   });
 
+  it("names a marker's own object and tag for each field its run writes (ADR-0277)", () => {
+    const plaque = {
+      sourceId: 14, externalId: 'node/12853567920',
+      metadata: { markerObject: { object: 'node/12853567920', readAt: '2026-12-14T00:00:00.000Z' } },
+    };
+    expect(fieldEvidence('metadata.inscription', plaque, READ_AT))
+      .toEqual({ door: 'openstreetmap', of: 'node/12853567920', statement: 'inscription', readAt: '2026-12-14' });
+    expect(fieldEvidence('location', plaque, READ_AT)?.statement).toBe('geometry');
+    expect(fieldEvidence('imageUrl', plaque, READ_AT)?.statement).toBe('wikimedia_commons or image');
+    expect(fieldEvidence('tags', plaque, READ_AT)).toBeNull();
+    expect(fieldEvidence('name', { ...plaque, metadata: null }, READ_AT)).toBeNull();
+  });
+
   it('says nothing where no statement or item is known', () => {
     expect(fieldEvidence('tags', { sourceId: 8, externalId: 'Q600139', metadata: null }, READ_AT)).toBeNull();
     expect(fieldEvidence('location', { sourceId: 3, externalId: 'not-an-item', metadata: null }, READ_AT)).toBeNull();

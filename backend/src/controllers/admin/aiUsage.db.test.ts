@@ -60,7 +60,7 @@ describe('the usage page', () => {
   it('counts every table that keeps what a Jev answer cost toward the limit', async () => {
     const { rows } = await pool.query<{ table_name: string }>(`
       SELECT table_name FROM information_schema.columns
-       WHERE table_schema = 'public' AND column_name IN ('input_tokens', 'asked_at')
+       WHERE table_schema IN ('public', 'workbench') AND column_name IN ('input_tokens', 'asked_at')
        GROUP BY table_name HAVING count(*) = 2
        ORDER BY table_name`);
     expect(rows.map((row) => row.table_name)).toEqual([...JEV_ASKED_TABLES].sort());

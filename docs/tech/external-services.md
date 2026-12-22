@@ -389,7 +389,8 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
 - *Sent:* catalogue data — names, countries, kinds, each source's values, a picture's file name and
   credit, coordinates, an OSM tag — and up to 1,500 characters of an English Wikipedia lead for a
   visit reading and a kind reading, the kind reading with the catalogue's kinds and the coverage
-  register's planned place kinds and their definitions. No user's data.
+  register's planned place kinds and their definitions. For Famous people's markers, a person's name
+  and up to 900 characters of a marker's inscription as OpenStreetMap holds it. No user's data.
 - *Rules:* the [Master Customer Agreement](https://typesafe.ai/legal/mca) and the acceptable use
   policy, updated 2026-09-23:
   - the customer holds the rights to what it sends;
@@ -398,8 +399,11 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   - no reselling or distilling.
 
   No public rate limit; one retry on a 429 or 529.
-- *Complies*: Wikidata is CC0 and Wikipedia CC BY-SA. A curator decides on every reading (ADR-0087)
-  but two kinds: the *Find component items* pass, and the same search after a World Heritage run
+- *Complies*: Wikidata is CC0, Wikipedia CC BY-SA and OpenStreetMap ODbL. A run of Famous people's
+  markers admits a marker on its reading, with no curator asked (ADR-0277 decision 5). Its output was
+  evaluated independently before that use: 44 of 45 random answers were right. It asks at most twelve
+  questions at once, about 1,130 on its first run and only new or changed inscriptions after it. A
+  curator decides on every other reading (ADR-0087) but two kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently
   before that use: a traveller's check of every such reading in the pass of 2026-12-17, of

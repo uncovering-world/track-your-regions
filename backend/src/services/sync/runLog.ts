@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, TimeProposalTally } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeMarkersTally, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -141,6 +141,7 @@ export function completionMessage(
     + `${progress.errors} errors${skipped}${pinsSentence(progress.pins, progress.dryRun)}`
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
+    + lifeMarkersSentence(progress.lifeMarkers)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather)
     + unavailableModelSentence(progress.unavailableModel);
@@ -246,6 +247,26 @@ export function timeProposalsSentence(tally: TimeProposalTally | undefined, dryR
   if (!tally) return '';
   return `. Closures and seasons: ${tally.proposed} ${dryRun ? 'read' : 'proposed to a curator'}, `
     + `${tally.withdrawn} taken back, from ${tally.objects} OpenStreetMap objects with opening hours`;
+}
+
+/** Why a run left inscriptions unread, as its closing line says it. */
+const MARKERS_UNREAD_AS: Readonly<Record<NonNullable<LifeMarkersTally['why']>, string>> = {
+  'not-configured': 'no JEV_API_KEY is set',
+  'spending-limit': 'the AI spending limit was reached',
+  failed: 'Jev did not answer',
+};
+
+/**
+ * What a run of Famous people's markers knows nothing of (ADR-0277), for its
+ * closing line: the markers with no inscription, and, where Jev did not read
+ * one, how many places stand as they were and how many markers wait.
+ */
+export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string {
+  if (!tally) return '';
+  const silent = `. Markers without an inscription on OpenStreetMap, not read: ${tally.silent}`;
+  if (tally.why === null) return silent;
+  return `${silent}. Inscriptions left unread, as ${MARKERS_UNREAD_AS[tally.why]}: `
+    + `${tally.standing} on places left as they are, ${tally.waiting} on new markers the next run reads`;
 }
 
 export async function recordSyncFailure(

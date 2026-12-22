@@ -328,7 +328,7 @@ export async function orchestrateSync<T>(
     const unread = (fetched.unread ?? []).map((row) => row.externalId);
     if (unread.length) {
       const named = (fetched.unread ?? []).map((row) => row.name + ' (' + row.externalId + ')').join(', ');
-      console.log(`${logPrefix} Left as they are, unread on the local Wikidata subset: ${named}`);
+      console.log(`${logPrefix} Left as they are, unread this run: ${named}`);
     }
 
     // Unconditional, and before anything else touches admission: the run named

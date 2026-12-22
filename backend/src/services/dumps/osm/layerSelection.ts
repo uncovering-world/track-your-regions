@@ -228,7 +228,8 @@ export const PINNED_CUT = ['-r'] as const;
 /**
  * Every OSM object the catalogue names, as `osmium getid` names them: the
  * object a place's OSM facts were read from and the one its extent was drawn
- * from (`metadata.osm.object` and `extentFrom`, ADR-0059 decision 2). A cached
+ * from (`metadata.osm.object` and `extentFrom`, ADR-0059 decision 2), and the
+ * one a famous person's marker is (`metadata.markerObject`, ADR-0277). A cached
  * OSM answer names nothing beyond the selection: it was asked by a `wikidata`
  * tag or by the dig tags, both of which select.
  */
@@ -236,8 +237,9 @@ export async function pinnedObjects(): Promise<string[]> {
   const result = await pool.query<{ ref: string }>(
     `SELECT DISTINCT refs.ref
        FROM experiences e
-       CROSS JOIN LATERAL (VALUES (e.metadata->'osm'->>'object'), (e.metadata->'osm'->>'extentFrom')) AS refs(ref)
-      WHERE e.metadata ? 'osm' AND refs.ref IS NOT NULL`,
+       CROSS JOIN LATERAL (VALUES (e.metadata->'osm'->>'object'), (e.metadata->'osm'->>'extentFrom'),
+                                 (e.metadata->'markerObject'->>'object')) AS refs(ref)
+      WHERE e.metadata ?| ARRAY['osm', 'markerObject'] AND refs.ref IS NOT NULL`,
   );
   return result.rows.map(row => getidOf(row.ref)).filter((id): id is string => id !== null).sort();
 }

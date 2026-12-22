@@ -1,0 +1,200 @@
+/**
+ * Famous people's markers (source 14, ADR-0277): the second source of
+ * Monuments & memorials. A plaque where Franz Kafka was born is little known
+ * itself and usually has no Wikidata item, so the kind's own rule, which asks
+ * how famous the place is, never meets it. This source admits it on the
+ * person's fame, where its inscription says the place was part of their life.
+ *
+ * A run computes the whole membership again: the listed people
+ * (`famousPeople/people.ts`), the markers of the OpenStreetMap layer that name
+ * them (`candidates.ts`), what each inscription says (`reading.ts`), one
+ * marker per person within 150 m (`choice.ts`). What it does not choose leaves
+ * by the ordinary sweep (ADR-0024), except a held marker it could not read,
+ * which stands (`FetchResult.unread`).
+ *
+ * Without the lists, without a layer, or with a layer that names nobody listed
+ * the run fails by that name before it writes or removes anything.
+ *
+ * It runs alone, never in the place pass: it reads no Wikidata.
+ */
+
+import { pool } from '../../../db/index.js';
+import { admissionPinnedSql, membershipAdmittedSql, sourcePlacesSql } from '../../../db/membership.js';
+import { layerState } from '../../dumps/osm/layerTables.js';
+import { readFamousPeople } from '../../famousPeople/people.js';
+import { creditToWrite, fetchCommonsCredits, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
+import { upsertExperienceRecord } from '../experienceUpsert.js';
+import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig } from '../syncContract.js';
+import { orchestrateSync } from '../syncOrchestrator.js';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
+import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
+import { MAP_SUBJECT } from '@tyr/shared/commemorates';
+import type { SyncProgress, SyncRunOptions } from '../types.js';
+import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
+import { readLifeMarkers, type LifeMarker } from './candidates.js';
+import { chooseMarkers, type Choice, type ChosenMarker, type Held } from './choice.js';
+import { markerName } from './naming.js';
+import { readPairs, type ReadOptions } from './reading.js';
+import { databaseReadings } from './readingStore.js';
+
+export const LIFE_MARKERS_SOURCE_ID = 14;
+const LOG_PREFIX = '[Famous People\'s Markers Sync]';
+
+/** The type every marker is filed under within the kind. */
+const TYPE: PlaceTypeOf<'monuments-and-memorials'> = 'memorial';
+const TYPES = typeValues('monuments-and-memorials');
+
+/** How the source holds the markers it knows: those it admits, and those a curator refused. */
+async function heldMarkers(): Promise<Map<string, Held>> {
+  const { rows } = await pool.query<{ external_id: string; admitted: boolean }>(
+    `SELECT m.external_id, ${membershipAdmittedSql('m')} AS admitted
+       FROM ${sourcePlacesSql('e', 'm')}
+      WHERE m.source_id = $1 AND (${membershipAdmittedSql('m')} OR ${admissionPinnedSql('m')})`,
+    [LIFE_MARKERS_SOURCE_ID],
+  );
+  return new Map(rows.map(row => [row.external_id, row.admitted ? 'admitted' : 'refused-by-curator']));
+}
+
+/** The markers of the layer in place that name a listed person, and the instant the layer is current to. */
+export async function markersOfTheLayer(): Promise<{ markers: LifeMarker[]; currentTo: string }> {
+  const people = readFamousPeople();
+  const layer = await layerState();
+  if (!layer) throw new Error('No OpenStreetMap layer is held: build it under Public Dumps, then start this sync again');
+  const markers = await readLifeMarkers(people);
+  if (markers.length === 0) throw new Error('The OpenStreetMap layer in place holds no marker that names a listed person');
+  return { markers, currentTo: layer.currentTo.toISOString() };
+}
+
+/** What a run chooses of the layer's markers, and why any is unread. */
+export async function chooseFrom(
+  markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions,
+): Promise<Choice & Pick<NonNullable<SyncProgress['lifeMarkers']>, 'why'>> {
+  const pairs = markers.flatMap(({ inscription, people }) =>
+    (inscription === null ? [] : people.map(person => ({ person: person.wikidata, name: person.name, inscription }))));
+  const { byPair, why } = await readPairs(pairs, options);
+  return { ...chooseMarkers(markers, byPair, held), why };
+}
+
+/** What a run holds between its fetch and its writes. */
+interface RunState {
+  /** The instant the layer read is current to. */
+  currentTo: string;
+  credits: Map<string, ImageCredit>;
+  stored: Map<string, StoredCredit>;
+}
+
+/** Who took the chosen markers' pictures, asked of Commons as every run asks. */
+async function creditsOf(chosen: readonly ChosenMarker[], progress: SyncProgress): Promise<Map<string, ImageCredit>> {
+  progress.statusMessage = 'Asking Commons who took the pictures...';
+  const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
+  return fetchCommonsCredits(chosen.map(({ imageUrl }) => imageUrl), {
+    userAgent: WIKIDATA_USER_AGENT,
+    budget,
+    isCancelled: () => progress.cancel,
+    onWait: (wait) => { progress.statusMessage = waitMessage('Commons', wait, budget); },
+    pause: () => delay(SPARQL_DELAY_MS),
+  });
+}
+
+async function fetchMarkers(state: RunState, progress: SyncProgress): Promise<FetchResult<ChosenMarker>> {
+  progress.statusMessage = 'Reading the markers of famous people from the OpenStreetMap layer...';
+  const { markers, currentTo } = await markersOfTheLayer();
+  const { chosen, standing, waiting, silent, why } = await chooseFrom(markers, await heldMarkers(), {
+    store: databaseReadings,
+    isCancelled: () => progress.cancel,
+    onAsked: (asked, of) => { progress.statusMessage = `Reading what the markers say of each person: ${asked} of ${of}`; },
+  });
+  if (progress.cancel) throw new Error('Sync cancelled');
+  progress.lifeMarkers = { silent, standing: standing.length, waiting, why };
+  state.currentTo = currentTo;
+  state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
+  state.credits = await creditsOf(chosen, progress);
+  return {
+    items: chosen,
+    fetchedCount: markers.length,
+    typeVocabulary: TYPES,
+    unread: standing.map(marker => ({ externalId: marker.ref, name: markerName(marker.kind, marker.people) })),
+  };
+}
+
+/**
+ * The marker's picture with its credit, or neither: a file the map names may
+ * be gone from Commons, and a picture whose author nobody could name is not
+ * shown (ADR-0043). The credit the place already holds for the file stands
+ * where Commons did not answer.
+ */
+export function creditedPicture(
+  chosen: ChosenMarker, credits: ReadonlyMap<string, ImageCredit>, stored: StoredCredit | undefined,
+): { imageUrl: string | null; credit: { imageCredit?: ImageCredit | null } } {
+  const { imageUrl } = chosen;
+  const credit = creditToWrite(imageUrl === null ? undefined : credits.get(imageUrl), stored, imageUrl);
+  // A curator's own picture keeps its credit, and is not the run's to weigh.
+  if (stored?.imageClaimed) return { imageUrl, credit };
+  return credit.imageCredit ? { imageUrl, credit } : { imageUrl: null, credit: {} };
+}
+
+/** Why the rule admits a marker (ADR-0277): the people whose life it marks, and the world list where any of them is on it. */
+export function admittedFor({ lives }: Pick<ChosenMarker, 'lives'>): AdmissionWhy {
+  return why('famous-life', {
+    list: lives.some(({ person }) => person.list === 'world') ? 'world' : 'local',
+    people: lives.map(({ person }) => person.wikidata),
+  });
+}
+
+async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncRunContext): Promise<ProcessItemResult> {
+  const { marker, lives } = chosen;
+  const name = markerName(marker.kind, lives.map(({ person }) => person));
+  const { imageUrl, credit } = creditedPicture(chosen, state.credits, state.stored.get(marker.ref));
+  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
+    sourceId: LIFE_MARKERS_SOURCE_ID,
+    externalId: marker.ref,
+    name,
+    nameLocal: { en: name },
+    subtitle: null,
+    description: null,
+    type: TYPE,
+    typeVocabulary: TYPES,
+    tags: ['outdoor', TYPE],
+    lon: marker.lon,
+    lat: marker.lat,
+    imageUrl,
+    admissionWhy: admittedFor(chosen),
+    metadata: {
+      // The object the marker was read from, the tag, the door and the day (ADR-0059 decision 2).
+      // Its own key: `osm` is what the map said of a place's outline, and goes with the outline (ADR-0146).
+      markerObject: { object: marker.ref, tag: 'historic=memorial', readAt: state.currentTo, door: 'local' },
+      inscription: marker.inscription,
+      ...credit,
+    },
+    subjects: {
+      commemorates: {
+        via: MAP_SUBJECT,
+        subjects: lives.map(({ person }) => ({ item: person.wikidata, label: person.name, articleUrl: null, readFrom: 'map-tag' as const })),
+      },
+      depicts: null,
+    },
+  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
+  if (!context.dryRun && groundMoved) context.onLocationsChanged(experienceId);
+  return { outcome: changeSet.changeType, experienceId: experienceId || null, nameSnapshot, changeSet, returnedFromMissing };
+}
+
+/** The source's run, as the orchestrator takes it. */
+export function lifeMarkersSource(): SyncServiceConfig<ChosenMarker> {
+  const state: RunState = { currentTo: '', credits: new Map(), stored: new Map() };
+  return {
+    sourceId: LIFE_MARKERS_SOURCE_ID,
+    logPrefix: LOG_PREFIX,
+    // The rule chooses among the layer's markers, so one it no longer names has left the rule, not the ground.
+    sourceCompleteness: 'ranked',
+    recomputesMembership: true,
+    fetchItems: progress => fetchMarkers(state, progress),
+    processItem: (chosen, _progress, context) => writeMarker(state, chosen, context),
+    getItemName: ({ marker, lives }) => markerName(marker.kind, lives.map(({ person }) => person)),
+    getItemId: ({ marker }) => marker.ref,
+  };
+}
+
+/** Run Famous people's markers, as the admin panel starts it. */
+export async function syncLifeMarkers(triggeredBy: number | null, options: SyncRunOptions = {}): Promise<void> {
+  await orchestrateSync(lifeMarkersSource(), triggeredBy, options);
+}

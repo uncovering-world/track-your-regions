@@ -5,11 +5,14 @@
  * Optional: a deployment without `JEV_API_KEY` asks nothing and shows no
  * suggestion, and nothing else changes. What is sent is catalogue data only —
  * a place's name, its country and kinds, each source's value, a picture's file
- * name and credit, a coordinate, a component and the item found beside it —
- * and never anything about a user. Jev answers a `choice` with the option it
- * picks, a probability per option and a confidence; a curator decides, and
- * the answer is applied on its own only where ADR-0264 says: a component
- * candidate read as the same place, sure of it, with nothing against it.
+ * name and credit, a coordinate, a component and the item found beside it, a
+ * marker's inscription and the famous person it names (ADR-0277) — and never
+ * anything about a user. Jev answers a `choice` with the option it picks, a
+ * probability per option and a confidence; a curator decides, and the answer
+ * is applied on its own only where ADR-0264 says: a component candidate read
+ * as the same place, sure of it, with nothing against it. A marker's
+ * inscription is the exception: a run reads it as it reads its source, and
+ * the reading admits the marker with no curator asked (ADR-0277 decision 5).
  *
  * One ask carries one question or many (`askJevChoices`): the service's own
  * guidance is to batch the questions of one decision into one call, which is
@@ -37,7 +40,7 @@ const ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
  * served to at least 2028-12-16 with a year's notice before it retires. The
  * pin moves only after the new version's answers are compared with these.
  */
-const MODEL = 'jev-1.16.0';
+export const JEV_MODEL = 'jev-1.16.0';
 const TIMEOUT_MS = 15_000;
 /** The pause before the one retry a 429 or a 529 gets, where the service names none. */
 const BACKOFF_MS = 2_000;
@@ -204,7 +207,7 @@ async function askOneCall(
   key: string, state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>,
 ): Promise<JevChoicesAnswer> {
   const response = await send(key, JSON.stringify({
-    model: MODEL,
+    model: JEV_MODEL,
     state,
     questions: Object.fromEntries(Object.entries(questions).map(([id, asked]) => [
       id, { type: 'choice', instructions: asked.instructions, criteria: asked.criteria },
@@ -213,7 +216,7 @@ async function askOneCall(
   if (!response.ok) throw new Error(`Jev answered ${response.status}`);
   const body = await response.json() as SystemOneResponse;
   // The model's name is Jev's word, held to what the table keeps.
-  const model = (typeof body.model === 'string' ? body.model : MODEL).slice(0, 40);
+  const model = (typeof body.model === 'string' ? body.model : JEV_MODEL).slice(0, 40);
   const inputTokens = body.usage?.input_tokens ?? 0;
   const answers = Object.fromEntries(Object.entries(questions).map(([id, asked]) => [id, outcomeOf(asked, body.answers?.[id])]));
   return { answers, model, inputTokens };
@@ -240,7 +243,7 @@ export async function askJevChoices(
   // ask's later calls (a large decision only) finish, since stopping between
   // them would lose what the earlier ones cost before it is recorded.
   await assertWithinSpendingLimit();
-  const answered: JevChoicesAnswer = { answers: {}, model: MODEL, inputTokens: 0 };
+  const answered: JevChoicesAnswer = { answers: {}, model: JEV_MODEL, inputTokens: 0 };
   for (const [i, call] of callsFor(state, questions).entries()) {
     const one = await askOneCall(key, state, call);
     Object.assign(answered.answers, one.answers);

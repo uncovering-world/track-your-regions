@@ -1409,7 +1409,8 @@ command line.
    of a kept relation.
 3. **The objects the catalogue names** are kept whatever their tags
    (`pinnedObjects`): the `object` and `extentFrom` of every place's
-   `metadata.osm`, cut from the planet with `osmium getid -r` (with what they
+   `metadata.osm`, and the object of a famous person's marker
+   (`metadata.markerObject`), cut from the planet with `osmium getid -r` (with what they
    are drawn from) and merged into the cut. A cached OSM answer names nothing
    beyond the selection, since it was asked by a `wikidata` tag or by the dig
    tags. A named object may since have been deleted from OSM or redrawn under

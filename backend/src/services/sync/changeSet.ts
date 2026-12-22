@@ -267,6 +267,9 @@ export const SYNC_OWNED_METADATA_KEYS = [
   // card asking them to approve a re-tag on somebody else's wiki would be
   // asking about the rule rather than about the place.
   'osm',
+  // The object a famous person's marker was read from, and the day the map was
+  // current to (ADR-0277): stamped every pass, as `osm` is.
+  'markerObject',
   // Which of the row's fields came from UNESCO's dataset, and when it was read
   // (ADR-0149). The run's own record of what it took, stamped every pass, so a
   // new date is no change to the place.

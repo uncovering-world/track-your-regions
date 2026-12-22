@@ -114,7 +114,8 @@ export interface FetchResult<T> {
    * The source's rows this run could not read at all, so it says nothing
    * about them: on the local Wikidata subset, an item the subset does not
    * keep on a row a run listed on or after the dump's date — created, or
-   * given a coordinate, since (#1462).
+   * given a coordinate, since (#1462); a marker whose inscription Jev did not
+   * read (ADR-0277).
    * Missing detection, the admission sweep, the badge's clear and the pin
    * questions leave them as they are, and the run names them, rather than
    * reading "no answer" as "gone".

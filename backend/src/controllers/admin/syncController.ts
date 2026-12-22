@@ -55,6 +55,7 @@ import {
   fixMuseumImages,
   fixUnescoImages,
   syncPlacePass,
+  syncLifeMarkers,
   fixWorshipImages,
   fixArchaeologyImages,
   runningSyncs,
@@ -127,6 +128,8 @@ const syncRegistry: Record<
   8: syncPlacePass,
   9: syncPlacePass,
   13: syncPlacePass,
+  // Famous people's markers (ADR-0277): read from the OpenStreetMap layer, so a run of its own.
+  14: syncLifeMarkers,
 };
 
 /**

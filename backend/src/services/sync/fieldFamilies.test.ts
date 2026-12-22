@@ -36,6 +36,17 @@ describe('keeping the fields another family of sources brings (#1534)', () => {
     expect(kept.metadata).not.toHaveProperty('unesco');
   });
 
+  it("keeps what the map said of an outline and a marker's own object apart, whichever run writes (ADR-0277)", () => {
+    const outline = { object: 'way/152327656', verdict: 'ruin' };
+    const marker = { object: 'node/12853567920', tag: 'historic=memorial' };
+    const stored = { ...STORED, metadata: { osm: outline, markerObject: marker } };
+    const written = (own: object, others: number[], sourceId: number) =>
+      keptForFamilies({ ...RUN, metadata: { ...own } }, stored, fieldsOfOthers(sourceId, others)).metadata;
+    expect(written({ markerObject: { ...marker, readAt: 'today' } }, [6], 14))
+      .toEqual({ osm: outline, markerObject: { ...marker, readAt: 'today' } });
+    expect(written({ osm: { ...outline, readAt: 'today' } }, [14], 6)).toMatchObject({ osm: { readAt: 'today' }, markerObject: marker });
+  });
+
   it('changes nothing where no other family holds the place', () => {
     expect(keptForFamilies(RUN, STORED, { columns: [], metadata: [] })).toBe(RUN);
   });
