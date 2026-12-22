@@ -59,6 +59,7 @@ import { subsetOnlyDoor, wikidataReaderOf } from '../subset/reader.js';
 import type { SyncProgress, VisitQuestionTally } from '../types.js';
 import { withCache } from '../wikidataCache.js';
 import { enwikiTitleOf } from '../wikipediaCategories.js';
+import { LEADS_AT_ONCE } from '../plainLeads.js';
 import { chunk, type SparqlFn } from '../wikidataQueries.js';
 import {
   delay, sparqlQuery, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, waitMessage, WaitBudget, WIKIDATA_USER_AGENT,
@@ -66,7 +67,7 @@ import {
 import { commonsPhotoDoor, photographed, type PhotoPlace, type PhotoSend } from './commonsPhotos.js';
 import { readVisit, type Reading } from './readVisit.js';
 import { fetchVisitFacts } from './visitFacts.js';
-import { LEADS_AT_ONCE, VISIT_QUESTION_KEY, articleLeads, type VisitAsked, type VisitReading } from './visitReading.js';
+import { VISIT_QUESTION_KEY, articleLeads, type VisitAsked, type VisitReading } from './visitReading.js';
 import {
   ASKS_THE_END, answeredStandsSql, askedSql, keptAsAWholeSql, newestReadingSql, onWorldHeritageListSql,
 } from './visitSuggestions.js';

@@ -52,13 +52,10 @@
  */
 
 import { createHash } from 'node:crypto';
-import { z } from 'zod/v4';
 
-import {
-  askWikipediaOnce, askedTitles, enwikiTitleOf, pagesOf, type CategoryOptions,
-} from '../wikipediaCategories.js';
+import { askWikipediaOnce, enwikiTitleOf, pagesOf, type CategoryOptions } from '../wikipediaCategories.js';
+import { fetchPlainLeads, leadOfPage, plainLeadAnswerSchema } from '../plainLeads.js';
 import { WaitBudget } from '../sourceRetry.js';
-import { pagesAnswerSchema } from '../../actionApiAnswer.js';
 import { userAgent } from '../../../config/userAgent.js';
 import type { JevChoiceQuestion } from '../../jev/jevClient.js';
 
@@ -104,9 +101,6 @@ const INSTRUCTIONS = 'A travel catalogue offers `name` as a place to visit in th
 export const VISIT_QUESTION_KEY = createHash('sha256')
   .update(JSON.stringify({ INSTRUCTIONS, CRITERIA })).digest('hex').slice(0, 16);
 
-/** How much of a lead Jev is sent: the measurement's cut, enough for what a place is and what is left of it. */
-export const LEAD_CHARS = 1500;
-
 /** A place as the question is built from it: what `askedSql` records. */
 export interface VisitAsked {
   name: string;
@@ -142,9 +136,6 @@ export function visitQuestion(place: VisitAsked, lead: string | null): JevChoice
  */
 const LEAD_WAIT_MS = 5_000;
 
-/** The articles' leads as plain text. */
-const extractsAnswerSchema = pagesAnswerSchema({ extract: z.string().optional() });
-
 /**
  * The lead of a place's English Wikipedia article, cut to `LEAD_CHARS`, or
  * null where the place has no English Wikipedia article or its page is
@@ -159,77 +150,25 @@ export async function articleLead(articleUrl: string | null, fetchImpl?: typeof 
   const answer = await askWikipediaOnce({
     action: 'query', prop: 'extracts', exintro: '1', explaintext: '1', redirects: '1', titles: title,
     format: 'json', formatversion: '2',
-  }, { userAgent: userAgent(), fetchImpl, timeoutMs: LEAD_WAIT_MS, modelInput: true }, new WaitBudget(0), `the lead of ${title}`, extractsAnswerSchema);
-  const page = pagesOf(answer).find((one) => !one.missing);
-  const lead = page?.extract?.trim();
-  return lead ? lead.slice(0, LEAD_CHARS) : null;
+  }, { userAgent: userAgent(), fetchImpl, timeoutMs: LEAD_WAIT_MS, modelInput: true }, new WaitBudget(0), `the lead of ${title}`, plainLeadAnswerSchema);
+  return leadOfPage(pagesOf(answer).find((one) => !one.missing));
 }
 
-/** Titles per ask: the most extracts English Wikipedia gives in one answer (`exlimit`). */
-export const LEADS_AT_ONCE = 20;
-
 /**
- * The leads of many places' articles, for a run (#1770): `LEADS_AT_ONCE`
- * titles per ask, one ask at a time with `options.pause` between, each
- * retried as Wikipedia asks (a 429's `Retry-After`) within the run's
- * `budget`. Answered by article URL: a lead, or null for a place with no
- * English article or a page with none. An article whose ask failed is absent,
- * which the run reads as "not read this time", never as "no lead".
+ * The leads of many places' articles, for a run (#1770), read as
+ * `fetchPlainLeads` reads them. Answered by article URL: a lead, or null for a
+ * place with no English article or a page with none. An article whose ask
+ * failed or was refused is absent, which the run reads as "not read this
+ * time", never as "no lead".
  */
 export async function articleLeads(
   articleUrls: readonly (string | null)[], options: CategoryOptions, budget: WaitBudget,
 ): Promise<Map<string | null, string | null>> {
-  const out = new Map<string | null, string | null>();
-  // Each English title, with the URLs that name it; a URL with none has no lead.
-  const titled = new Map<string, string[]>();
-  for (const url of new Set(articleUrls)) {
-    const title = enwikiTitleOf(url);
-    if (!title) out.set(url, null);
-    else titled.set(title, [...(titled.get(title) ?? []), url as string]);
-  }
-  const titles = [...titled.keys()];
-  for (let i = 0; i < titles.length; i += LEADS_AT_ONCE) {
-    if (i > 0) await options.pause?.();
-    const batch = titles.slice(i, i + LEADS_AT_ONCE);
-    const answer = await askLeads(batch, options, budget);
-    // An answer with no pages, or one Wikipedia cut short, did not answer
-    // every title: none is filed, so none is read as having no lead.
-    if (answer?.query && !(answer.continue && Object.keys(answer.continue).length > 0)) {
-      fileLeads(batch, answer, titled, out);
-    }
-  }
-  return out;
-}
-
-/** One ask for a batch of titles, or null where Wikipedia did not answer it; a Cancel rethrows. */
-async function askLeads(batch: string[], options: CategoryOptions, budget: WaitBudget) {
-  try {
-    return await askWikipediaOnce({
-      action: 'query', prop: 'extracts', exintro: '1', explaintext: '1', exlimit: 'max', redirects: '1',
-      titles: batch.join('|'), format: 'json', formatversion: '2',
-    }, { ...options, modelInput: true }, budget, `the leads of ${batch.length} articles`, extractsAnswerSchema);
-  } catch (error) {
-    if (options.isCancelled?.()) throw error;
-    console.error('[jev] %s', error instanceof Error ? error.message : String(error));
-    return null;
-  }
-}
-
-/**
- * A batch's answer filed by URL, for the titles it holds a page for: the lead
- * where the page has one, null where the page is missing or has none. A title
- * the answer holds no page for stays out, unread.
- */
-function fileLeads(
-  batch: string[], answer: z.output<typeof extractsAnswerSchema>,
-  titled: ReadonlyMap<string, string[]>, out: Map<string | null, string | null>,
-): void {
-  const asked = askedTitles(batch, answer);
-  for (const page of pagesOf(answer)) {
-    if (!page.title) continue;
-    const lead = page.missing ? '' : page.extract?.trim() ?? '';
-    for (const title of asked.get(page.title) ?? []) {
-      for (const url of titled.get(title) ?? []) out.set(url, lead ? lead.slice(0, LEAD_CHARS) : null);
-    }
-  }
+  const titleOf = new Map([...new Set(articleUrls)].map((url) => [url, enwikiTitleOf(url)] as const));
+  const leads = await fetchPlainLeads([...titleOf.values()].filter((title): title is string => Boolean(title)), options, budget);
+  return new Map([...titleOf].flatMap(([url, title]): Array<[string | null, string | null]> => {
+    if (!title) return [[url, null]];
+    const lead = leads.get(title);
+    return lead === undefined ? [] : [[url, lead?.text ?? null]];
+  }));
 }
