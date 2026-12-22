@@ -8,12 +8,11 @@
 import passport from 'passport';
 import type { z } from 'zod/v4';
 import { whenAnswered, type RouteExchange } from '../../api/route.js';
-import { findUserById, generateTokenPair } from '../../services/authService.js';
 import { oauthRefusal } from '../../auth/strategies/oauthRefusals.js';
 import { isConfigured, type OAuthProvider } from '../../auth/strategies/index.js';
 import { failure } from '../../middleware/errorHandler.js';
 import type { googleStartQuerySchema } from '../../types/auth.js';
-import { createAuthCode } from './sessionTokens.js';
+import { authCodes } from './sessionTokens.js';
 
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 
@@ -73,7 +72,7 @@ export async function startApple(_input: unknown, { req, res }: RouteExchange): 
 function finishWith(provider: Provider, { req, res }: RouteExchange): Promise<void> {
   requireProvider(provider);
   const label = provider === 'google' ? 'Google' : 'Apple';
-  return whenAnswered(res, next => passport.authenticate(provider, { session: false }, async (
+  return whenAnswered(res, next => passport.authenticate(provider, { session: false }, (
     err: Error | null, user: Express.User | false, info: { message: string } | undefined,
   ) => {
     if (err || !user) {
@@ -86,22 +85,10 @@ function finishWith(provider: Provider, { req, res }: RouteExchange): Promise<vo
       return res.redirect(`${FRONTEND_URL}/auth/callback?error=${encodeURIComponent(refusal)}`);
     }
 
-    try {
-      const fullUser = await findUserById(user.id);
-      if (!fullUser) {
-        return res.redirect(`${FRONTEND_URL}/auth/callback?error=User%20not%20found`);
-      }
-
-      const tokens = await generateTokenPair(fullUser);
-
-      // Create a one-time auth code instead of passing tokens in URL
-      const code = createAuthCode(tokens.accessToken, tokens.refreshToken);
-
-      return res.redirect(`${FRONTEND_URL}/auth/callback?code=${code}`);
-    } catch (error) {
-      console.error('%s callback error:', label, error);
-      return res.redirect(`${FRONTEND_URL}/auth/callback?error=Authentication%20failed`);
-    }
+    // A one-time code instead of tokens in the address, and no session yet:
+    // the exchange starts it (`authCodes`).
+    const code = authCodes.issue({ userId: user.id, signedInAt: Date.now() / 1000 });
+    return res.redirect(`${FRONTEND_URL}/auth/callback?code=${code}`);
   })(req, res, next));
 }
 

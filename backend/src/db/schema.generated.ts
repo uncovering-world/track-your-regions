@@ -20,6 +20,12 @@ export type MapsApp = "device" | "osm" | "google";
 /** Postgres enum `user_role`. */
 export type UserRole = "user" | "curator" | "admin";
 
+/** The table `access_token_cuts`. */
+export interface AccessTokenCutsRow {
+  user_id: number;
+  cut_at: Date;
+}
+
 /** The table `administrative_divisions`. */
 export interface AdministrativeDivisionsRow {
   id: number;
@@ -2037,6 +2043,7 @@ export interface WorldViewsRow {
  * one's tier against this list.
  */
 export const RELATION_SCHEMAS = {
+  access_token_cuts: "public",
   administrative_divisions: "public",
   ai_learned_rules: "workbench",
   ai_settings: "workbench",

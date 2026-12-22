@@ -538,6 +538,9 @@ describe('what the registry refuses to build', () => {
     expect(() => routerOf([tokenRoute]))
       .toThrow('POST /login hands out an access token, and must declare the token cache policy');
     expect(() => routerOf([{ ...tokenRoute, cache: 'token' }])).not.toThrow();
+    // One of several answers hands it out just the same.
+    const oneOf = z.union([z.strictObject({ waits: z.string() }), z.strictObject({ accessToken: z.string() })]);
+    expect(() => routerOf([{ ...tokenRoute, response: oneOf }])).toThrow('must declare the token cache policy');
   });
 
   it('refuses a shared max-age whose reason is empty', () => {

@@ -22,9 +22,13 @@ vi.mock('../../services/authService.js', () => ({
   REFRESH_TOKEN_EXPIRY_DAYS: 7,
 }));
 vi.mock('../../services/emailService.js', () => ({ sendVerificationEmail: vi.fn() }));
+vi.mock('../../services/accountDeletion.js', () => ({ waitingAccount: vi.fn() }));
 
 import passport from 'passport';
-import { findUserById, getPasswordHash, verifyPassword, verifyRefreshToken } from '../../services/authService.js';
+import {
+  findUserById, generateAccessToken, generateTokenPair, getPasswordHash, rotateRefreshToken, verifyPassword, verifyRefreshToken,
+} from '../../services/authService.js';
+import { waitingAccount } from '../../services/accountDeletion.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { authRoutes } from '../../routes/authRoutes.js';
 
@@ -78,7 +82,34 @@ describe('login', () => {
   });
 });
 
+describe('a sign-in whose session could not start', () => {
+  it('answers that the account changed where it no longer waits to be erased either', async () => {
+    strategyAnswers({ id: 7 } as Express.User);
+    mocked(findUserById).mockResolvedValue({ id: 7, emailVerified: true, authProvider: 'local' });
+    mocked(generateTokenPair).mockResolvedValue(null);
+    mocked(waitingAccount).mockResolvedValue(null);
+    const res = makeRes();
+    await answerRoute(postLogin, { ...LOGIN }, res);
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(res.cookie).not.toHaveBeenCalled();
+  });
+});
+
 describe('refresh', () => {
+  it('makes the access token first, naming no sign-in, and hands it to nobody where the account starts no session', async () => {
+    mocked(verifyRefreshToken).mockResolvedValue({ userId: 7, familyId: 'f' });
+    mocked(findUserById).mockResolvedValue({ id: 7 });
+    mocked(rotateRefreshToken).mockResolvedValue(null);
+    const res = makeRes();
+    await expect(postRefresh.handler({ params: undefined, query: undefined, body: undefined }, {
+      req: { cookies: { 'tyr-refresh-token': 'live' } } as never, res: res as never,
+    })).rejects.toMatchObject({ statusCode: 401 });
+    expect(mocked(generateAccessToken).mock.calls).toEqual([[{ id: 7 }]]);
+    expect(mocked(generateAccessToken).mock.invocationCallOrder[0]).toBeLessThan(mocked(rotateRefreshToken).mock.invocationCallOrder[0]);
+    expect(res.clearCookie).toHaveBeenCalled();
+    expect(res.cookie).not.toHaveBeenCalled();
+  });
+
   it('refuses a request with no refresh token', async () => {
     const res = makeRes();
     await answerRoute(postRefresh, {}, res);
