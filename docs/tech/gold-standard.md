@@ -29,7 +29,8 @@ db/catalogue-coverage/gold/
 ```
 
 The coverage reader and its load never read this folder (`readCoverageFiles` reads `expectations/` and
-`calibration/`). A gold file names its survey line, and the survey lines are not changed, save to correct a line's Wikidata item with its source.
+`calibration/`). A gold file names its survey line, and the survey lines are not changed, save to correct a line's Wikidata item with its source, or to
+drop an alias that names another thing: a firm that offers the activity, or one house's dish.
 
 ### The field table
 
@@ -502,6 +503,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   `refresh_lies_within()` leaves out. So the Colosseum stands within the historic centre through the park,
   the Arch of Titus within the park through the Roman Forum, and the Arch of Constantine within the World
   Heritage property 91 through the historic centre, its first component.
+  A street that runs through several quarters is `within` each that a page names. A river, a bridge or a walk
+  that only crosses or touches an area is not `within` it: the walk from the Spit to Manly is not in the harbour.
 - **An area is drawn as travellers know it**, where its official bounds leave out what stands inside it.
   Nara Park's official 502 ha leave out every temple and shrine precinct in it. The park is written as
   the 660 ha that travellers and the prefecture call Nara Park, with the official figures in its notes, so
@@ -624,6 +627,14 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A café, restaurant or shop that moved or has branches is written as the branch the survey or the guides
     mean, else the best known, and its note names it. The `use` is the business at that address: the year it
     was founded elsewhere is a gap of the class `founding`.
+  - A business a guide names is looked for at its address. Where another trades there today, the file is of the
+    house as it trades now: today's name is its `name`, the guide's an `alias`, and each is a `use` with its
+    years. The Manly Wharf Bar of Sydney's guides is Felons Manly since October 2024.
+  - A business in an older house carries the house's phases, makers and `stood`, unless the house has a file of
+    its own: Cafe Sydney is `within` the Customs House and states its own rooms alone. Those are a phase only
+    where a page names who designed them; a refit with no designer stands in the notes.
+  - What the ground was before the place began is a gap of the class `founding`, never a `use`: the abattoir
+    where Sydney Olympic Park was laid out. An earlier use of the same building is a `use`.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
   - A dish has the shape `none` and is `placed_in` its region.
   - A dish many countries share lists each country a page gives a home or a way of making. Where the survey names
@@ -635,6 +646,13 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
   - A route has the shape `line`, given by OpenStreetMap, and its stops.
+    A stop of a trip or a drive that has a file states its `part_of` the route, with the role `member`. What a
+    walk only passes is no stop: the beaches between Bondi and Coogee are named in the walk's notes.
+    Where the survey joins a route and one thing on it under one name, the thing gets a file of its own: the Sea
+    Cliff Bridge has a designer and a year, and the Grand Pacific Drive that crosses it has neither.
+    `length_km` says in its note what was measured: one way, or a loop. A walk shut along a stretch is
+    `restricted` where one has to turn back, as the National Pass at Wentworth Falls, and `open` where most of it
+    can be walked, the shut stretch a gap of the class `part-state`.
 - **A recurrence is a season rule, not a gap.** `season_rule` is text, so it holds what months cannot: a
   day of the week, an hour of each day, a day fixed by a moveable feast. The Porta Portese market is held
   every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
