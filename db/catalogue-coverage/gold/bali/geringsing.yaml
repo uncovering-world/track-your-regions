@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: geringsing
+ids: {wikidata: Q5550863}
+statements:
+  name: Geringsing weaving in Tenganan
+  alias: [Geringsing, Gringsing, Double ikat of Tenganan]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Karangasem, source: "https://en.wikipedia.org/wiki/Geringsing"}
+  held_at: {value: tenganan, source: "https://en.wikipedia.org/wiki/Geringsing", note: "in Indonesia the technique is confined to this village"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Geringsing
+  picture: "Geringsing back-strap loom.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Geringsing
+  - https://id.wikipedia.org/wiki/Geringsing
+  - https://ban.wikipedia.org/wiki/Gringsing
+  - https://bali.idntimes.com/science/discovery/diantari-putri/64-budaya-bali-jadi-warisan-budaya-tak-benda-selama-7-tahun
+unmodelled:
+  - fact: "Indonesia listed the gringsing weaving of Tenganan as national intangible heritage between 2013 and 2019"
+    missing: "a state's designation of a craft and its year, which is no kind and no listing the model holds"
+  - fact: "Geringsing is named in the Nagarakretagama, an Old Javanese poem of 1365"
+    missing: "when a custom, a drink or a craft was first recorded; construction is a building's period"
+notes: |
+  Cloth in which both the warp and the weft are tied and dyed before weaving, so that the pattern appears only when the two
+  meet: double ikat, made in India, in Japan and here. One cloth takes from two to five years (the Indonesian page), in red,
+  dark and natural yarn on a loom held by the weaver's back.
+  Gering is sickness and sing is no: the cloth wards off harm, and is worn at the village's rites, some pieces for centuries.
+  By the myth Indra taught the women the patterns of the night sky.

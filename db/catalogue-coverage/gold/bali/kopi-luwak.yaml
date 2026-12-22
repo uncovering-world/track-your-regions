@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kopi-luwak
+ids: {wikidata: Q213908}
+statements:
+  name: Kopi luwak
+  alias: [Civet coffee, Luwak coffee]
+  shape: none
+  placed_in:
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Kopi_luwak", note: "Sumatra, Java, Bali and Sulawesi"}
+    - {value: Timor-Leste, source: "https://en.wikipedia.org/wiki/Kopi_luwak"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Kopi_luwak"}
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Kopi_luwak"}
+    - {value: Vietnam, source: "https://en.wikipedia.org/wiki/Kopi_luwak"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Kopi_luwak"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kopi_luwak
+  picture: "Kopi luwak 090910-0075 lamb.JPG"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kopi_luwak
+  - https://id.wikipedia.org/wiki/Kopi_luwak
+  - https://www.detik.com/bali/kuliner/d-6948079/3-rekomendasi-tempat-menikmati-kopi-luwak-di-ubud
+  - https://bali.idntimes.com/travel/destination/5-agrowisata-kopi-di-gianyar-belajar-sambil-menikmati-kopi-00-vthpp-fxb5p0
+unmodelled:
+  - fact: "Kopi luwak is made on many islands of Indonesia, and the coffee gardens on the road from Ubud to Kintamani sell tastings of it to nearly every tour of Bali"
+    missing: "a drink of a wider region that an island's travellers expect, and the open set of gardens that pour it, none of which has a file"
+notes: |
+  Coffee of cherries that a palm civet has eaten and passed, washed and roasted. Gardens around Ubud and Tegallalang
+  show how it is done and pour it beside other coffees and teas; a tasting cost from Rp 100,000 in September 2023
+  (detik). It was once gathered from wild civets. Most of it now comes from animals kept in small cages and force-fed
+  on cherries, with many deaths.
+  By the story, pickers of the 19th century, forbidden the Dutch planters' coffee, found the beans on the ground.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: water-sports-at-tanjung-benoa
+statements:
+  name: Water sports at Nusa Dua and Tanjung Benoa
+  alias: [Tanjung Benoa water sports]
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali > Badung, source: "https://bali.idntimes.com/travel/destination/harga-terbaru-10-aktivitas-water-sport-di-tanjung-benoa-01-z9kr1-tv5bv6"}
+  access: {value: open, source: "https://bali.idntimes.com/travel/destination/harga-terbaru-10-aktivitas-water-sport-di-tanjung-benoa-01-z9kr1-tv5bv6", note: "paid by the ride: in November 2022 six minutes of parasailing were Rp 200,000 and a banana boat Rp 45,000 a head"}
+  picture: "Parasailing in Tanjung Benoa.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://bali.idntimes.com/travel/destination/harga-terbaru-10-aktivitas-water-sport-di-tanjung-benoa-01-z9kr1-tv5bv6
+  - https://www.detik.com/bali/wisata/d-6889224/10-rekomendasi-water-sport-seru-dan-menantang-di-tanjung-benoa-bali
+  - https://en.wikivoyage.org/wiki/Nusa_Dua
+unmodelled:
+  - fact: "The water sports are run by many companies along the beach of Tanjung Benoa, north of Nusa Dua"
+    missing: "a peninsula with a beach that has no file, and the open row of companies on it, for held_at to name"
+notes: |
+  Bali's playground on calm water: parasailing, banana boats, jet skis, flyboards, snorkelling, a first dive, and walking on
+  the sea bed under a helmet, which has a file, seawalker.
+  Drivers bring guests here to a "turtle island" too: Wikivoyage warns that the one of Tanjung Benoa is an unlicensed show,
+  and that the true turtle centre is on Serangan, which has a file.

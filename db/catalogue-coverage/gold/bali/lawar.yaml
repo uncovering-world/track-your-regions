@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lawar
+ids: {wikidata: Q4199436}
+statements:
+  name: Lawar
+  alias: [Lawar Bali]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Lawar_(food)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lawar_(food)"
+  picture: "Lawar.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://www.detik.com/bali/kuliner/d-6497351/9-makanan-khas-bali-yang-selalu-ada-saat-perayaan-galungan
+  - "https://en.wikipedia.org/wiki/Lawar_(food)"
+  - https://id.wikipedia.org/wiki/Lawar
+  - https://ban.wikipedia.org/wiki/Lawar
+  - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
+unmodelled:
+  - fact: "Indonesia listed Lawar Bali as national intangible heritage in 2024"
+    missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+notes: |
+  Chopped green beans or young jackfruit with grated coconut, minced meat and spices. The red one, lawar merah, has
+  blood in it; the white one, lawar putih, has none. It spoils within half a day. It is on the table at every great
+  feast, Galungan above all (detik, January 2023).
+  It looks like a salad and is not vegetarian.

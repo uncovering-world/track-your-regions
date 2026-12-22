@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bubur-mengguh
+statements:
+  name: Bubur mengguh
+  alias: [Bubuh mengguh]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Buleleng, source: "https://bali.idntimes.com/food/dining-guide/bubur-khas-bali-c1c2-01-z9kr1-f9nknj", note: "the villages of Tejakula, Penuktukan and Les on the north coast"}
+  picture: {rule: "A plate of Balinese rice porridge in a thick yellow broth with shredded chicken or fish and urab", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - https://food.detik.com/info-kuliner/d-5334362/mengenal-bubur-mengguh-khas-bali-yang-mirip-bubur-ayam
+  - https://bali.idntimes.com/food/dining-guide/bubur-khas-bali-c1c2-01-z9kr1-f9nknj
+notes: |
+  Rice porridge cooked in coconut milk, under a thick yellow broth full of spices, with peanuts and a salad of long
+  beans, bean sprouts and coconut. It is served at rites, and sold as a breakfast from about Rp 5,000 (IDN Times, June
+  2024). detik has it with chicken, IDN Times with a broth of fish: the pages differ.
+  No Wikidata item was found.

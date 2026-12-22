@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tum-ayam
+statements:
+  name: Tum ayam
+  alias: [Tum ayam Bali]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://rri.co.id/bengkalis/kuliner/1812036/tum-ayam-bali-gurih-pedas-beraroma-daun-pisang"}
+  picture: {rule: "Minced spiced chicken steamed in a folded banana-leaf parcel, opened or closed, as made on Bali", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - https://rri.co.id/bengkalis/kuliner/1812036/tum-ayam-bali-gurih-pedas-beraroma-daun-pisang
+  - https://id.wikipedia.org/wiki/Tum
+notes: |
+  Minced chicken with chillies, coconut milk, egg and the Balinese spice paste, folded in a banana leaf and steamed for some
+  forty minutes. It is eaten from the leaf with rice.
+  Tum is the way of folding, found in Java's cooking too (the Indonesian page). No Wikidata item was found.

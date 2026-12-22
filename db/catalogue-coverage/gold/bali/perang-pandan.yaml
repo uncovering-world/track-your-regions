@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: perang-pandan
+ids: {wikidata: Q16738595}
+statements:
+  name: Perang pandan
+  alias: [Mekare-kare, Makare-kare, Mageret pandan, Pandan war]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Karangasem, source: "https://en.wikipedia.org/wiki/Perang_pandan"}
+  held_at: {value: tenganan, source: "https://www.detik.com/bali/budaya/d-8526380/tradisi-sakral-perang-pandan-di-karangasem-diserbu-wisatawan"}
+  season: {value: "held:06/06~", source: "https://en.wikipedia.org/wiki/Perang_pandan", note: "around June, in the fifth month of the village's own calendar"}
+  season_rule: {value: "Once a year in Sasih Kalima, as part of the month-long Usaba Sambah; from 14:00, for about three hours", source: "https://id.wikipedia.org/wiki/Perang_pandan", note: "the name of the feast by the English page; about two days running by the Indonesian one"}
+  occurrence: {from: "2026-06-10", until: "2026-06-10", source: "https://www.detik.com/bali/budaya/d-8526380/tradisi-sakral-perang-pandan-di-karangasem-diserbu-wisatawan", note: "the day the paper tells of"}
+  access: {value: open, source: "https://www.detik.com/bali/budaya/d-8526380/tradisi-sakral-perang-pandan-di-karangasem-diserbu-wisatawan", note: "hundreds of visitors stood round the fighters in 2026"}
+  dedicated_to: {value: Q128335, source: "https://en.wikipedia.org/wiki/Perang_pandan", note: "Indra, as god of war"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Perang_pandan
+  picture: "Perang pandan.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Perang_pandan
+  - https://id.wikipedia.org/wiki/Perang_pandan
+  - https://www.detik.com/bali/budaya/d-8526380/tradisi-sakral-perang-pandan-di-karangasem-diserbu-wisatawan
+  - https://travel.detik.com/travel-news/d-8527637/tradisi-perang-pandan-jadi-magnet-penarik-wisatawan
+  - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
+unmodelled:
+  - fact: "Indonesia listed the kare-kare of Tenganan Pagringsingan as national intangible heritage in 2017"
+    missing: "a state's designation of a custom and its year; no kind of a feast holds a listing"
+notes: |
+  The men and boys of Tenganan fight bare-chested, one pair after another, each with a bundle of thorny pandan leaves and a
+  shield of rattan, to the iron gamelan selonding. Blood is meant to flow, as an offering, and nobody bears a grudge; the
+  scratches are rubbed with a paste of turmeric, galangal and arak.
+  It honours Indra, whom this village sets above the other gods. By legend it recalls his war on the king Mayadenawa, who
+  had forbidden the people their rites.

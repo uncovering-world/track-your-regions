@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gamelan
+ids: {wikidata: Q11210968}
+statements:
+  name: Balinese gamelan
+  alias: [Gamelan, Gamelan Bali, Gambelan]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Gamelan_Bali"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Gamelan_Bali"
+  picture: "Bali musicians.jpg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2021-12-15", source: "https://en.wikipedia.org/wiki/Gamelan", note: "UNESCO's Representative List; the element is Indonesia's gamelan as a whole, and the page names the Balinese one among those it consists of"}
+sources:
+  - https://id.wikipedia.org/wiki/Gamelan_Bali
+  - https://en.wikipedia.org/wiki/Gamelan
+  - https://id.wikipedia.org/wiki/Gamelan
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Balinese gamelan is played at temple feasts, dances, shadow plays and cremations all over the island, and no one hall or village is its place"
+    missing: "the open set of places where a music is played; held_at would have to state it whole"
+  - fact: "Gamelan traditions were made part of Indonesia's national intangible cultural heritage in 2014"
+    missing: "a country's own list of living heritage and the year of the entry; listed holds the UNESCO list the kind stands for"
+notes: |
+  The Balinese form of the percussion orchestra of Java and Bali: bronze keys and gongs, drums and the small ceng-ceng
+  cymbals, played faster and louder than the Javanese, in sudden bursts. It goes with every rite, dance and shadow play, and
+  with cremations. Sets are of bronze, of bamboo, or, the rarest, of iron, the selonding.
+  The oldest group, the gamelan wayah, is put before the 15th century (the Indonesian page).
+  The survey's Q194492 is gamelan as a whole, Javanese and Sundanese too; Q11210968 is the Balinese one, and only it is
+  written.

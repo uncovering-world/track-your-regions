@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gado-gado
+ids: {wikidata: Q209304}
+statements:
+  name: Gado-gado
+  shape: none
+  placed_in: {value: Indonesia, source: "https://en.wikipedia.org/wiki/Gado-gado", note: "a dish of western Java and Jakarta, sold in almost every part of the country"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gado-gado
+  picture: "Gado-gado - Bali 2025-09-25.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Gado-gado
+  - https://id.wikipedia.org/wiki/Gado-gado
+unmodelled:
+  - fact: "Gado-gado, a dish of Java, is one of the five that Indonesia promoted in 2018 as its national dishes, and is served to travellers on Bali"
+    missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+notes: |
+  Boiled vegetables, potato, egg, fried tofu and tempeh and slices of rice cake under a thick peanut sauce, with crackers.
+  It is the standby of those who eat no meat. Bali's own dish of the kind is tipat-cantok.
+  The pages differ on its home: the English one leans to the Sundanese of western Java and has it Betawi, the Indonesian
+  one's infobox names Surabaya and East Java, and its text tells of the siege of Batavia in 1628 and 1629, a story and no
+  record. The picture was taken on Bali.

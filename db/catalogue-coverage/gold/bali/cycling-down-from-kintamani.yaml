@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cycling-down-from-kintamani
+statements:
+  name: Downhill cycling from Kintamani
+  alias: [Downhill cycling to Ubud]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Indonesia > Bali > Bangli, source: "https://thehoneycombers.com/bali/kintamani-bali-travel-guide/", note: "where the ride starts"}
+    - {value: Indonesia > Bali > Gianyar, source: "https://thehoneycombers.com/bali/kintamani-bali-travel-guide/", note: "Ubud, where it ends"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/kintamani-bali-travel-guide/", note: "with a guide, a bicycle and a car behind; five hours, starting in the morning, as of May 2026"}
+  picture: {rule: "Riders on a village road or among rice fields on the way down from Kintamani", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://thehoneycombers.com/bali/kintamani-bali-travel-guide/
+  - https://www.nowbali.co.id/cycling-kintamani/
+  - https://indonesiaexpat.id/travel/its-all-downhill-on-a-cycling-tour-of-ubud/
+  - https://en.wikivoyage.org/wiki/Ubud
+  - "https://en.wikivoyage.org/wiki/Bali"
+unmodelled:
+  - fact: "Several companies ride down from Kintamani to the villages around Ubud, each by back roads of its own"
+    missing: "an open set of tours over several routes; no one line and no one venue holds them"
+notes: |
+  The day begins with breakfast on the rim of the crater, facing Mount Batur, and then rolls downhill for some 25
+  kilometres (NOW! Bali, October 2015; 36 by Wikivoyage, to Gianyar) through villages, past temples and rice fields,
+  often after a stop at a coffee garden.
+  It is downhill nearly all the way.
+  No Wikidata item: it is a class of tour.

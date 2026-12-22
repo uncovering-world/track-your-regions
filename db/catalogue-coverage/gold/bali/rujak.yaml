@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rujak
+ids: {wikidata: Q12509008}
+statements:
+  name: Rujak kuah pindang
+  alias: [Rujak with fish broth]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Rujak_kuah_pindang"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Rujak_kuah_pindang
+  picture: "Rujak kuah pindang.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://id.wikipedia.org/wiki/Rujak_kuah_pindang
+  - https://ban.wikipedia.org/wiki/Rujak
+  - https://rri.co.id/singaraja/kuliner/1508311/rujak-kuah-pindang-rujak-khas-pulau-dewata
+  - https://en.wikipedia.org/wiki/Rujak
+notes: |
+  Sour and crisp fruit, green mango, yam bean, pineapple, papaya and cucumber, sliced into a clear fish broth with
+  chilli, salt and shrimp paste. Small stalls of Denpasar sold it for Rp 10,000 to 15,000 in May 2025 (RRI).
+  The survey's aliases "Rujak" and "Rujak bulung" are other dishes: the fruit salad of all Indonesia, Malaysia and
+  Singapore, and one of seaweed.

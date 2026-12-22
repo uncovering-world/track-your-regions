@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: urab
+statements:
+  name: Urab
+  alias: [Urap, Urab sayur, Jukut urab]
+  shape: none
+  placed_in: {value: Indonesia, source: "https://en.wikipedia.org/wiki/Urap", note: "a dish of Java first, known on Bali as urab sayur"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Urap
+  picture: "Urap.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Urap
+  - https://id.wikipedia.org/wiki/Urap
+unmodelled:
+  - fact: "Urab is Javanese by origin and part of Balinese cooking too, so that a traveller meets it on Bali"
+    missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+  - fact: "The name urap is recorded in the Linggasuntan inscription of 929"
+    missing: "a dish's first recorded date; construction is a building's period"
+notes: |
+  Boiled greens, long beans and bean sprouts tossed with grated coconut that has been pounded with chilli, garlic and
+  galangal. It comes beside rice, and by itself is a meal without meat. It is kin to lawar, which has meat in it. No
+  Wikidata item was found.

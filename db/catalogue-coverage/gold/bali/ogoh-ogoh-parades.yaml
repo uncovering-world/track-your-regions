@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ogoh-ogoh-parades
+ids: {wikidata: Q3181109}
+statements:
+  name: Ogoh-ogoh parades
+  alias: [Ogoh-ogoh, Pengerupukan parades]
+  shape: none
+  placed_in:
+    - {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Ogoh-ogoh"}
+  season: {value: "held:03/04~", source: "https://en.wikivoyage.org/wiki/Bali", note: "the eve of Nyepi, which comes in March or April"}
+  season_rule: {value: "The evening before Nyepi, called Pengerupukan", source: "https://en.wikipedia.org/wiki/Ogoh-ogoh"}
+  occurrence: {from: "2026-03-18", until: "2026-03-18", source: "https://www.detik.com/bali/berita/d-8404838/pawai-ogoh-ogoh-saat-pengerupukan-di-catur-muka-dibatasi-hingga-pukul-00-00", note: "from 16:00 to midnight at the Catur Muka crossing in Denpasar"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Nyepi", note: "in the streets; many roads are closed from the afternoon on"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Ogoh-ogoh
+  picture: "Ogoh-ogoh carried during the Ngrupuk parade in Ubud 01.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ogoh-ogoh
+  - https://id.wikipedia.org/wiki/Ogoh-ogoh
+  - https://en.wikipedia.org/wiki/Nyepi
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://www.detik.com/bali/berita/d-8404838/pawai-ogoh-ogoh-saat-pengerupukan-di-catur-muka-dibatasi-hingga-pukul-00-00
+unmodelled:
+  - fact: "The ogoh-ogoh parades as they are known today are thought to have grown up in the 1980s"
+    missing: "when a custom began, and that only as an estimate; construction is a building's period"
+  - fact: "Every banjar of Bali makes its ogoh-ogoh and carries it through its own streets; 78 of them were put down for the Catur Muka crossing of Denpasar in 2026"
+    missing: "a custom kept in every village and quarter at once; held_at would have to state all of them"
+notes: |
+  Giant demons of bamboo, paper and foam, weeks or months in the making by the young people of each banjar, are
+  carried shaking through the streets to noise and gamelan on the eve of Nyepi, to draw off the evil of the old year,
+  and are burnt afterwards, mostly at the village graveyard. Many are now gods, beasts or figures of the shadow play,
+  and compete for prizes. In 2024 there were none, because of the election (the English page on Nyepi). Q3181109 is
+  the effigy; the pages under it tell of the parade as well. Hindus carry them in other parts of Indonesia too, as in
+  East Java, Lampung and West Nusa Tenggara: the file is of Bali's, where the custom comes from.

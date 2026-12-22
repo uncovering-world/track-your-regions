@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ubud-to-singaraja-over-the-mountains
+statements:
+  name: Ubud to Singaraja over the mountains
+  alias: [Ubud to Lovina by the lakes]
+  shape: line
+  placed_in:
+    - {value: Indonesia > Bali > Gianyar, source: "https://finnsbeachclub.com/guides/bali-road-trip/"}
+    - {value: Indonesia > Bali > Tabanan, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "Lake Bratan"}
+    - {value: Indonesia > Bali > Buleleng, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "Lake Buyan and the north coast"}
+  access: {value: open, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "public roads"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - https://finnsbeachclub.com/guides/bali-road-trip/
+  - https://finnsbeachclub.com/guides/singaraja-ultimate-guide/
+  - https://finnsbeachclub.com/guides/north-bali-things-to-do/
+  - https://en.wikivoyage.org/wiki/Bedugul
+notes: |
+  The road across the island from the rice terraces to the north coast, by car or scooter in a day. Finns, of
+  November 2025, has it the other way round: from Lovina up to Lakes Buyan and Bratan and down by Tegallalang to Ubud.
+  Its stops, from the south: Ubud, the terraces of Tegallalang, Bedugul with Lake Bratan and its water temple, Lake Buyan,
+  Munduk and its waterfalls, the waterfall of Gitgit, and Singaraja or Lovina. Gitgit lies on the main road from
+  Bedugul to Singaraja and Munduk to the west of it (Wikivoyage). It can be chilly at the top.
+  The stops have files of their own, and their membership is theirs to state. The line is not drawn. No Wikidata item.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-arts-festival
+ids: {wikidata: Q25454527}
+statements:
+  name: Bali Arts Festival
+  alias: [Pesta Kesenian Bali, PKB]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Denpasar, source: "https://en.wikipedia.org/wiki/Bali_Arts_Festival"}
+  held_at:
+    - {value: taman-werdhi-budaya, source: "https://en.wikipedia.org/wiki/Bali_Arts_Festival", note: "its main venue"}
+    - {value: bajra-sandhi-monument, source: "https://www.detik.com/bali/berita/d-8526232/jadwal-lengkap-pesta-kesenian-bali-pkb-xlviii-2026", note: "the opening parade, before the monument"}
+  season: {value: "held:06/07", source: "https://id.wikipedia.org/wiki/Pesta_Kesenian_Bali", note: "every June and July"}
+  occurrence: {from: "2026-06-13", until: "2026-07-11", source: "https://www.nowbali.co.id/upcoming-events/48th-bali-arts-festival/", note: "the 48th"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Bali_Arts_Festival", note: "performances every day, most of them free or cheap (Wikivoyage)"}
+  website: https://pestakesenianbali.id/
+  wikipedia_url: https://en.wikipedia.org/wiki/Bali_Arts_Festival
+  picture: {rule: "The opening parade, or a troupe on the stage of Taman Werdhi Budaya, during the festival", note: "the picture of the articles was taken in September 2010, when no festival was on"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bali_Arts_Festival
+  - https://id.wikipedia.org/wiki/Pesta_Kesenian_Bali
+  - https://www.nowbali.co.id/upcoming-events/48th-bali-arts-festival/
+  - https://www.detik.com/bali/berita/d-8526232/jadwal-lengkap-pesta-kesenian-bali-pkb-xlviii-2026
+  - "https://en.wikivoyage.org/wiki/Bali"
+unmodelled:
+  - fact: "The Bali Arts Festival was first held from 20 June to 23 August 1979, at the wish of the governor Ida Bagus Mantra"
+    missing: "the first edition of a yearly festival; occurrence holds the days of the latest"
+notes: |
+  A month of dance, music, shadow plays, crafts and food from every regency of Bali, with guests from other islands and
+  countries, at the art centre of Denpasar. A great parade opens it. Troupes play here for their own people, and forms that a
+  visitor finds nowhere else on a stage are on the programme, topeng and the old gambuh among them.

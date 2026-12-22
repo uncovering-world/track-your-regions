@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: betutu
+ids: {wikidata: Q4899060}
+statements:
+  name: Betutu
+  alias: [Bebek betutu, Ayam betutu]
+  shape: none
+  placed_in:
+    - {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Betutu"}
+    - {value: Indonesia > Nusa Tenggara Barat, source: "https://en.wikipedia.org/wiki/Betutu", note: "Lombok, where it is popular"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Betutu
+  picture: "Bebek Betutu.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Betutu
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
+  - "https://en.wikivoyage.org/wiki/Gilimanuk"
+unmodelled:
+  - fact: "Betutu is known as the dish of Gilimanuk, where Men Tempeh serves it, and is cooked in other ways in Gianyar, Klungkung and Karangasem"
+    missing: "a tie from a dish to the houses and towns known for it, an open set of which few have files"
+  - fact: "Indonesia listed betutu as national intangible heritage in 2017"
+    missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+notes: |
+  Duck (bebek) or chicken (ayam) rubbed and filled with a paste of shallots, garlic, turmeric, ginger, galangal, candlenuts
+  and chillies, and steamed or roasted. In Klungkung and Karangasem the bird is stuffed, in Gianyar wrapped in leaves, and
+  in Gilimanuk the dish is at its hottest.
+  Men Tempeh has a file of its own.

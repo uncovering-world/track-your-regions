@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saraswati-day
+statements:
+  name: Saraswati Day
+  alias: [Hari Raya Saraswati, Rahina Saraswati]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Hari_Raya_Saraswati"}
+  season_rule: {value: "Every 210 days, on the Saturday Saniscara Umanis Watugunung, the last day of the pawukon calendar", source: "https://id.wikipedia.org/wiki/Hari_Raya_Saraswati", note: "the day's name by this page"}
+  occurrence: {from: "2026-10-31", until: "2026-10-31", source: "https://news.detik.com/berita/d-8258056/libur-fakultatif-hari-raya-hindu-2026-ini-aturan-dan-daftar-tanggalnya", note: "the second of 2026, after 4 April; the next, 210 days on, is on 29 May 2027"}
+  dedicated_to: {value: Q58838, source: "https://id.wikipedia.org/wiki/Hari_Raya_Saraswati", note: "goddess of knowledge and the arts"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Hari_Raya_Saraswati
+  picture: {rule: "Books or palm-leaf manuscripts under offerings, or pupils at prayer in a school, on Saraswati Day on Bali", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://id.wikipedia.org/wiki/Hari_Raya_Saraswati
+  - https://ban.wikipedia.org/wiki/Rahina_Saraswati
+  - https://news.detik.com/berita/d-8258056/libur-fakultatif-hari-raya-hindu-2026-ini-aturan-dan-daftar-tanggalnya
+  - https://bali.idntimes.com/news/bali/jadwal-lengkap-hari-raya-besar-hindu-2026-c1c2-01-8hpcx-5m444q
+  - https://www.idntimes.com/life/inspiration/kalender-bali-2026-00-17z4g-xvz4fx
+unmodelled:
+  - fact: "Saraswati Day comes every 210 days, in 2026 on 4 April and on 31 October"
+    missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+notes: |
+  The day knowledge came down to earth. Books, palm-leaf manuscripts and whatever holds learning are laid out and given
+  offerings; pupils and teachers pray at their schools in the morning, and books at home are sprinkled with holy water (the
+  Balinese page). The day after, Banyu Pinaruh, people bathe for a clear mind.
+  No Wikidata item was found. The lotus temple Pura Taman Saraswati in Ubud has a file of its own.

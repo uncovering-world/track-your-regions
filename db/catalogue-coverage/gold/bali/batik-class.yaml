@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: batik-class
+statements:
+  name: Batik-making class
+  alias: [Batik workshop, Batik painting class]
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://finnsbeachclub.com/guides/best-art-classes/", note: "the classes the guides name are in and around Ubud; studios give them elsewhere on Bali too"}
+  access: {value: open, source: "https://finnsbeachclub.com/guides/best-art-classes/", note: "by booking, for beginners too"}
+  picture: {rule: "A visitor drawing with hot wax on cloth in a studio on Bali", note: "no picture of it from Bali was found on Commons in December 2026"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://finnsbeachclub.com/guides/best-art-classes/
+  - https://www.nowbali.co.id/unique-art-and-culture-classes-in-bali/
+  - https://en.wikipedia.org/wiki/Batik
+unmodelled:
+  - fact: "Batik classes are given at Threads of Life, Nirvana Batik and Five Art Studio around Ubud, and at other studios"
+    missing: "an open set of studios; held_at states its venues whole, and none of these has a file"
+notes: |
+  A half-day or longer in which one draws on white cotton with hot wax, dyes it and boils the wax out, and takes the cloth
+  home. One class works with plant dyes in the garden where they grow; Nirvana Batik is in the middle of Ubud.
+  Batik is Java's more than Bali's. UNESCO listed Indonesian batik as intangible heritage on 2 October 2009; that is the craft
+  itself and not a class, so no listing is written here. The survey's item is of batik too and is not written.

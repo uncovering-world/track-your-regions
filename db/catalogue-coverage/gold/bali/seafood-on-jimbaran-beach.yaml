@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seafood-on-jimbaran-beach
+statements:
+  name: Seafood dinner on Jimbaran beach
+  alias: [Ikan bakar Jimbaran, Jimbaran seafood barbecue]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Badung, source: "https://finnsbeachclub.com/guides/best-seafood-jimbaran-bali/"}
+  held_at: {value: jimbaran, source: "https://www.nowbali.co.id/seafood-in-jimbaran-whats-the-best-seafood-restaurant-in-jimbaran/", note: "a row of more than thirty restaurants with tables on the sand"}
+  access: {value: open, source: "https://www.nowbali.co.id/seafood-in-jimbaran-whats-the-best-seafood-restaurant-in-jimbaran/", note: "the fish is chosen from a display at the door, or a set meal is taken"}
+  picture: "Seafood in Jimbaran.jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - https://www.nowbali.co.id/seafood-in-jimbaran-whats-the-best-seafood-restaurant-in-jimbaran/
+  - https://finnsbeachclub.com/guides/best-seafood-jimbaran-bali/
+  - https://en.wikivoyage.org/wiki/Jimbaran
+unmodelled:
+  - fact: "The dinner is served by more than thirty restaurants side by side on the beach, none of which is the one"
+    missing: "an experience of an open row of houses; held_at names the bay and cannot name them"
+notes: |
+  Snapper, grouper, prawns, squid or lobster grilled on the spot and eaten at a table in the sand, best while the sun
+  sets over the bay. It grew up because the boats land their catch next door at Kedonganan, whose fish market has a
+  file. The houses offer nearly the same. Wikivoyage counts about fifty of them, in three groups along the bay. The
+  fish is mostly paid for by weight (Wikivoyage).
+  No Wikidata item: it is a custom of one beach.

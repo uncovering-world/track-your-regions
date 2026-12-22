@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: legong-at-ubud-palace
+statements:
+  name: Legong at Ubud Palace
+  alias: [Legong dance at Puri Saren Agung]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://en.wikivoyage.org/wiki/Ubud", note: "Ubud, in Gianyar"}
+  held_at: {value: ubud-palace, source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/"}
+  season_rule: {value: "Balinese dance every night from 19:30, legong and barong among it", source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/", note: "as of March 2026"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/", note: "typically Rp 100,000 as of March 2026, bought from the sellers at the entrance"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Legong
+  picture: "Legong Kraton Farewell.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - https://thehoneycombers.com/bali/things-to-do-in-ubud/
+  - https://www.nowbali.co.id/balis-nightly-cultural-performances/
+  - https://finnsbeachclub.com/guides/barong-dance-bali/
+  - https://en.wikipedia.org/wiki/Legong
+  - https://id.wikipedia.org/wiki/Tari_Legong
+  - https://en.wikipedia.org/wiki/Balinese_dance
+  - https://en.wikivoyage.org/wiki/Ubud
+notes: |
+  The dance of the courts in a court: two girls and an attendant, the condong, in gold and flowers before the carved
+  gate of the palace, to a gamelan. In rain it moves under a roof to the west of the palace. Legong was made in the
+  palaces of Bali in the 19th century, by the story after the dream of a sick prince of Sukawati, by another view out
+  of the trance dance sanghyang dedari. The piece staged most, Legong Lasem or Kraton, tells of the king of Lasem who
+  carries off Princess Rangkesari. The troupes and the pieces change with the night.
+  The dance is Q1209720, wherever it is staged; this show has no item. Legong Kraton is one of the nine dances of
+  UNESCO's listing of 2015 (see balinese-dance).

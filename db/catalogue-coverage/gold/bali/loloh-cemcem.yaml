@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: loloh-cemcem
+statements:
+  name: Loloh cemcem
+  shape: none
+  placed_in: {value: Indonesia > Bali > Bangli, source: "https://www.detik.com/bali/berita/d-6407134/sandiaga-ingin-minuman-loloh-cemcem-dari-penglipuran-bali-mendunia", note: "from the village of Penglipuran; sold in warungs elsewhere on Bali too (Bali Post, June 2025)"}
+  held_at: {value: penglipuran, source: "https://www.balipost.com/news/2025/06/19/466516/Loloh-Cemcem,Minuman-Tradisional-Bali...html", note: "sold by the houses of the village in small bottles"}
+  picture: {rule: "Small bottles of the green drink loloh cemcem, as sold in Penglipuran", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.balipost.com/news/2025/06/19/466516/Loloh-Cemcem,Minuman-Tradisional-Bali...html"
+  - https://www.detik.com/bali/berita/d-6407134/sandiaga-ingin-minuman-loloh-cemcem-dari-penglipuran-bali-mendunia
+  - https://www.detik.com/bali/kuliner/d-6379637/12-minuman-khas-bali-yang-enak-dan-menyegarkan
+notes: |
+  The pressed leaves of the cemcem, a wild relative of the ambarella, with young coconut, tamarind, sugar, salt and chilli:
+  green, and sour, salty, sweet and hot at once. Loloh is the Balinese word for jamu, and it is drunk for one's health.
+  No Wikidata item was found.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sate
+ids: {wikidata: Q209253}
+statements:
+  name: Sate
+  alias: [Satay]
+  shape: none
+  placed_in:
+    - {value: Indonesia, source: "https://id.wikipedia.org/wiki/Sate", note: "it comes from Java and is found all over the country"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Satay"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Satay"}
+    - {value: Brunei, source: "https://en.wikipedia.org/wiki/Satay"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Satay"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Satay", note: "its south"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Satay
+  picture: "Chicken satay on banana leaf in Java.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Satay
+  - https://id.wikipedia.org/wiki/Sate
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Sate is grilled at stalls all over Bali, of pork as well as chicken, and is a dish of six countries"
+    missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+notes: |
+  Small pieces of meat on thin sticks, grilled over charcoal and eaten with a peanut or sweet soy sauce and rice cake.
+  Bali's own, of minced meat round a flat stick, is sate-lilit and has a file. The picture is of chicken satay on Java, as
+  the dish is made all over Indonesia.

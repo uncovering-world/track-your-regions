@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balinese-dance
+ids: {wikidata: Q713965}
+statements:
+  name: Balinese dance
+  alias: [Three genres of traditional dance in Bali, Tari Bali, Igélan Bali]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Balinese_dance"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Balinese_dance
+  picture: "Traditional performing arts 001, Ubud, Bali.JPG"
+kinds:
+  intangible-heritage:
+    listed: {from: "2015", source: "https://en.wikipedia.org/wiki/Balinese_dance", note: "UNESCO's Representative List, as the three genres of traditional dance in Bali, at the session of 29 November to 4 December 2015 in Windhoek"}
+  shows-and-performances: {}
+sources:
+  - https://en.wikipedia.org/wiki/Balinese_dance
+  - https://id.wikipedia.org/wiki/Tari_Bali
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://www.nowbali.co.id/balis-nightly-cultural-performances/
+unmodelled:
+  - fact: "Balinese dance is danced in the courtyards of temples all over the island and staged for visitors every night in many places, Uluwatu, Batubulan and Ubud among them"
+    missing: "the open set of temples and stages where a dance tradition is met; held_at would have to state it whole"
+notes: |
+  The dances of the Balinese, angular and intensely expressive, told with the fingers, the hands, the head and the eyes.
+  UNESCO's listing is of three genres: the sacred wali, danced in a temple's inner court; the bebali of its middle court, half
+  rite and half show; and the balih-balihan, danced outside for pleasure. Nine dances stand for them: Rejang, Sanghyang Dedari
+  and Baris Upacara; Topeng Sidhakarya, Gambuh and Wayang Wong; Legong Kraton, Joged Bumbung and Barong Ket. The wali and the
+  bebali may be danced only at set places and times (the Indonesian page).
+  What a visitor sees on an ordinary evening is mostly the third genre, or a sacred dance altered for the stage since tourism
+  grew in the 1950s. The barong and kris dance, the legong at Ubud's palace, the kecak at Uluwatu, sanghyang and topeng have
+  files of their own.

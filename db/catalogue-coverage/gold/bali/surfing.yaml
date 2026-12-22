@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing
+statements:
+  name: Surfing on Bali
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali, source: "https://bali.com/surfing/"}
+  season_rule: {value: "All year: the west coast and the Bukit from about April to October, the east coast from about November to March", source: "https://bali.com/surfing/"}
+  access: {value: open, source: "https://bali.com/surfing/"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Surfing_in_Indonesia
+  picture: "Kuta Indonesia Surfer.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://bali.com/surfing/
+  - https://thehoneycombers.com/bali/surfing-in-bali/
+  - https://en.wikipedia.org/wiki/Surfing_in_Indonesia
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - https://en.wikivoyage.org/wiki/Kuta
+unmodelled:
+  - fact: "Bali is surfed at dozens of breaks, Kuta for the first lesson, and Uluwatu, Padang Padang, Impossibles, Bingin and Medewi for the skilled among them"
+    missing: "an open set of breaks along several coasts; held_at would have to state it whole"
+  - fact: "Bob Koke, an American, surfed at Kuta in the mid to late 1930s, the first in Indonesia"
+    missing: "when a sport began at a place; construction is a building's period"
+notes: |
+  Warm water and waves in every month, because the coasts face different ways and one of them always has the wind behind it.
+  Beginners take the sand-bottomed beaches of Kuta, Legian, Seminyak and Batu Bolong. The famous waves of the Bukit break over
+  shallow, sharp coral and are for those who know how.
+  The film Morning of the Earth, of 1972, made the island known to surfers. The beaches named have files of their own.

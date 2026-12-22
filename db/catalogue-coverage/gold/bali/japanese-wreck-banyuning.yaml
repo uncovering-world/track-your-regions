@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: japanese-wreck-banyuning
+statements:
+  name: Snorkelling the Japanese wreck at Banyuning
+  alias: [Japanese Wreck, Amed shipwreck]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Karangasem, source: "https://www.snorkeling-report.com/spot/snorkeling-japanese-wreck-amed/"}
+  access: {value: open, source: "https://www.snorkeling-report.com/spot/snorkeling-japanese-wreck-amed/", note: "from the beach, without a tour; free by this guide, with a small fee for the beach by another"}
+  picture: {rule: "The small wreck under water off the beach of Banyuning", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.snorkeling-report.com/spot/snorkeling-japanese-wreck-amed/
+  - https://indopacificimages.com/indonesia/diving-indonesia-bali-japanese-wreck-in-amed-north-east-bali/
+  - https://en.wikivoyage.org/wiki/Amed
+  - https://thehoneycombers.com/bali/amed-bali-travel-guide/
+unmodelled:
+  - fact: "The wreck is called Japanese, and one guide has it a patrol boat that ran aground in the Second World War, while another finds it not even clear that it is Japanese"
+    missing: "what a thing is held to be, kept apart from what is known of it"
+  - fact: "The wreck lies off the beach of Banyuning, a village of the Amed coast"
+    missing: "the wreck and its beach as places for held_at to name; neither has a file"
+notes: |
+  A small wreck 15 to 20 metres from the beach at the far end of the Amed coast, some 20 minutes by road south of Amed itself.
+  It begins two metres under the surface, so a mask is enough; coral and sea fans have covered it, and small fish live in it.
+  A sign on the road shows the way down.
+  One guide holds it for a tug by its shape, and Japanese because of the toilet found in it. No Wikidata item.

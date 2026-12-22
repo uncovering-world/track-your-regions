@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nyepi
+ids: {wikidata: Q1139591}
+statements:
+  name: Nyepi
+  alias: [Day of Silence, Balinese New Year, Saka New Year, Hari Raya Nyepi]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Nyepi"}
+  season: {value: "held:03/04~", source: "https://en.wikivoyage.org/wiki/Bali", note: "sometime in March or April; the English page gives 29 March 2025, 19 March 2026 and 9 March 2027"}
+  season_rule: {value: "The day after the ninth dark moon, Tilem Kasanga, of the Balinese saka year: from 06:00 for 24 hours", source: "https://www.balipost.com/news/2026/01/24/522692/PHDI-Bali-Terbitkan-Edaran-Nyepi...html"}
+  occurrence: {from: "2026-03-19", until: "2026-03-19", source: "https://www.balipost.com/news/2026/01/24/522692/PHDI-Bali-Terbitkan-Edaran-Nyepi...html", note: "the new year 1948 of the saka era; until 06:00 on the 20th"}
+  access: {value: restricted, source: "https://en.wikipedia.org/wiki/Nyepi", note: "visitors stay inside their hotels, where they may do as they please; nobody may be on a street or a beach, and the airport is shut for the day"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Nyepi
+  picture: "Nyepi2012.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nyepi
+  - https://id.wikipedia.org/wiki/Nyepi
+  - https://en.wikivoyage.org/wiki/Bali
+  - "https://www.balipost.com/news/2026/01/24/522692/PHDI-Bali-Terbitkan-Edaran-Nyepi...html"
+  - https://news.detik.com/berita/d-8258056/libur-fakultatif-hari-raya-hindu-2026-ini-aturan-dan-daftar-tanggalnya
+  - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
+unmodelled:
+  - fact: "Indonesia listed Nyepi as national intangible heritage in 2023"
+    missing: "a state's designation of a feast and its year; no kind of a feast holds a listing"
+notes: |
+  The new year of the saka calendar, kept by silence: no fire or light, no work, no travel, no pleasure. The roads are empty
+  but for the pecalang, the wardens of the villages, and only an ambulance may pass. A Swiss visitor who went out and mocked
+  the day was sent to prison for a year in 2026 (the English page). Nobody lands on Bali or leaves it by air that day.
+  The days around it are the feast too: melasti, the processions to the sea; ogoh-ogoh-parades on the night before; and on the
+  day after, Ngembak Geni, when people visit and forgive one another. Each of the first two has a file.
+  It has been a holiday of all Indonesia since a decree of 1983 (the Indonesian page). The saka era is counted from AD 78,
+  which is the start of the calendar and no date of the feast on Bali.

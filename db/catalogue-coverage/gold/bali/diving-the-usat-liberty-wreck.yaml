@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-the-usat-liberty-wreck
+statements:
+  name: Diving the USAT Liberty wreck at Tulamben
+  alias: [Liberty wreck, Tulamben wreck dive]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Karangasem, source: "https://finnsbeachclub.com/guides/usat-liberty-wreck-diving-tulamben-bali/"}
+  access: {value: open, source: "https://finnsbeachclub.com/guides/usat-liberty-wreck-diving-tulamben-bali/", note: "a short swim from the beach, with the dive centres of the village"}
+  wikipedia_url: https://en.wikipedia.org/wiki/USAT_Liberty
+  picture: "USAT Liberty Wreck Dive.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.nowbali.co.id/diving-around-island-bali-manta-rays/
+  - https://finnsbeachclub.com/guides/usat-liberty-wreck-diving-tulamben-bali/
+  - https://en.wikipedia.org/wiki/USAT_Liberty
+  - https://bali.com/bali/destinations/amed-tulamben/
+  - https://en.wikivoyage.org/wiki/Amed
+unmodelled:
+  - fact: "The dive is at the wreck of the USAT Liberty off the beach of Tulamben, which has a name and an item, Q2468064"
+    missing: "the wreck as a place for held_at to name; the survey has the dive and not the ship"
+notes: |
+  An American cargo ship lies on a slope of sand some 30 to 40 metres from the beach, from about 4 metres down
+  to 30, so close that no boat is needed, and shallow enough at the top for snorkellers. It is grown over with coral;
+  humphead parrotfish sleep in it and leave at dawn (NOW! Bali), and it is dived by night as well.
+  A Japanese submarine torpedoed her on 11 January 1942 near Lombok, and she was beached at Tulamben. There she lay until the
+  eruption of Mount Agung in 1963 pushed her into the sea.
+  Guides write USS Liberty, her name in the navy in 1918 and 1919. Q2468064 is the ship and is not this dive's item.

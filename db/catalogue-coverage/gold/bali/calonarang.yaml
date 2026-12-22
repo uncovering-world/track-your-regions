@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calonarang
+ids: {wikidata: Q57979845}
+statements:
+  name: Calonarang
+  alias: [Calon Arang, Calonarang dance drama]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://bali.idntimes.com/science/discovery/ari-budiadnyana/adegan-calonarang-c1c2"}
+  access: {value: open, source: "https://www.balipost.com/news/2026/04/24/545557/Desa-Adat-Bebalang-Gelar-Pementasan...html", note: "people came from other regencies and lined the road to the graveyard; no page tells of a ticket"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Calon_Arang
+  picture: "Calon Arang dance, Bali The Isle of the Gods, pp74-75.jpg"
+kinds:
+  shows-and-performances: {}
+  intangible-heritage: {}
+sources:
+  - https://bali.idntimes.com/science/discovery/ari-budiadnyana/adegan-calonarang-c1c2
+  - https://www.nusabali.com/berita/228953/setelah-12-tahun-calonarang-gumi-kebonkuri-kesiman-kembali-digelar-jelang-karya-agung-2027
+  - "https://www.balipost.com/news/2026/04/24/545557/Desa-Adat-Bebalang-Gelar-Pementasan...html"
+  - https://en.wikipedia.org/wiki/Calon_Arang
+  - https://id.wikipedia.org/wiki/Calonarang
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "A Calonarang is given at a village's own temple, most often the temple of the dead by the graveyard, when its rites call for one: at Bebalang in Bangli every three years, at Kesiman in Denpasar in August 2026 after about twelve"
+    missing: "an open set of villages, each with a rhythm of its own of several years, which neither held_at nor a season holds"
+notes: |
+  The night-long drama of the widow of Dirah, queen of the black arts, who sends a plague on the kingdom of Airlangga
+  because the king has broken off his marriage with her daughter; in the story as Wikipedia tells it, no one will
+  marry the girl. It is among the most sacred things staged on Bali. At Bebalang in April 2026 it ran from 21:00 to
+  04:30 and led the crowd out to the graveyard, where a living man was laid out as a corpse. The story is folklore of
+  Java and Bali set in the 12th century, its author unknown; it is no date of the drama. Which part is played varies,
+  and Kautus Rarung, the sending of her pupil, is given most.
+  The barong shows borrow its Rangda. Wikidata's item is of the dance; the Wikipedia pages are of the witch and her
+  story.

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: canyoning
+statements:
+  name: Canyoning on Bali
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikivoyage.org/wiki/Bali", note: "at Gitgit in the north; Finns adds Maya Dewa in Tabanan"}
+  access: {value: open, source: "https://finnsbeachclub.com/guides/zipline-bali/", note: "with a guide and by booking, as the weather allows"}
+  picture: "Bali canyoning.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://finnsbeachclub.com/guides/zipline-bali/
+unmodelled:
+  - fact: "Canyons are descended at Gitgit in the north and at Maya Dewa in Tabanan, among others"
+    missing: "an open set of canyons; held_at would have to state it whole, and none has a file"
+notes: |
+  Down a stream on foot, by rope, by slide, by jump and by swimming, through gorges. A short training comes first.
+  The picture is of a descent at Gitgit, whose waterfall has a file of its own. No Wikidata item: it is a class of activity.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: horse-riding-on-the-beach
+statements:
+  name: Horse riding on the beach
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Indonesia > Bali > Denpasar, source: "https://www.detik.com/bali/wisata/d-8443881/serunya-berkuda-sembari-menikmati-sunset-di-pantai-mertasari-sanur", note: "Mertasari beach in Sanur"}
+    - {value: Indonesia > Bali > Gianyar, source: "https://www.detik.com/bali/wisata/d-7056085/menapaki-keindahan-bali-dengan-berkuda-olahraga-elit-langganan-artis", note: "Saba beach"}
+    - {value: Indonesia > Bali > Tabanan, source: "https://finnsbeachclub.com/guides/bali-horseback-riding/", note: "by Yeh Gangga beach"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8443881/serunya-berkuda-sembari-menikmati-sunset-di-pantai-mertasari-sanur", note: "every day with a guide, beginners too; from 10:00 to 18:00 on Mondays to Thursdays at the stable in Sanur, April 2026"}
+  picture: {rule: "Riders on a beach of Bali", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.detik.com/bali/wisata/d-8443881/serunya-berkuda-sembari-menikmati-sunset-di-pantai-mertasari-sanur
+  - https://www.detik.com/bali/wisata/d-7056085/menapaki-keindahan-bali-dengan-berkuda-olahraga-elit-langganan-artis
+  - https://finnsbeachclub.com/guides/bali-horseback-riding/
+unmodelled:
+  - fact: "Stables at Sanur, Saba, Yeh Gangga, Canggu and elsewhere take riders out"
+    missing: "an open set of stables; held_at would have to state it whole, and none has a file"
+notes: |
+  A ride along the sand on a quiet horse, with a guide beside it.
+  At Sanur the ride at sunset is the one offered. The stable at Saba goes back to 2000 (detik).
+  No Wikidata item: it is a class of activity.

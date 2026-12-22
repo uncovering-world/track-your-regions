@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bakso
+ids: {wikidata: Q843795}
+statements:
+  name: Bakso
+  alias: [Baso, Indonesian meatball soup]
+  shape: none
+  placed_in: {value: Indonesia, source: "https://en.wikipedia.org/wiki/Bakso", note: "nationwide"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Bakso
+  picture: "Mi Bakso Bali.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bakso
+  - https://id.wikipedia.org/wiki/Bakso
+unmodelled:
+  - fact: "Bakso is sold from carts and stalls all across Indonesia, Bali among it, where pork bakso is found as well"
+    missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+notes: |
+  Springy balls of finely ground beef and tapioca in a clear beef broth with noodles, greens and fried shallots,
+  seasoned at the table with chilli and sweet soy sauce. It is of Chinese descent. On Bali the balls may be of pork.
+  The picture is of a bowl at Tanah Lot.

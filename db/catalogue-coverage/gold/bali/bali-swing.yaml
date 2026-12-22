@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-swing
+statements:
+  name: Bali Swing
+  alias: [Jungle swing, Real Bali Swing]
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali, source: "https://www.detik.com/bali/wisata/d-6367354/12-tempat-bali-swing-di-bali-yang-terkenal", note: "a dozen places, most of them around Ubud"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8146654/siapa-pemilik-bali-swing-ubud-wisata-ikonik-yang-ramai-dikunjungi", note: "Rp 145,000 to 510,000 at the first of them in October 2025"}
+  picture: "Bali Swing.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.detik.com/bali/wisata/d-8146654/siapa-pemilik-bali-swing-ubud-wisata-ikonik-yang-ramai-dikunjungi
+  - https://www.detik.com/bali/wisata/d-6367354/12-tempat-bali-swing-di-bali-yang-terkenal
+  - https://thehoneycombers.com/bali/swings-in-bali-attractions/
+unmodelled:
+  - fact: "Swings over a valley stand at a dozen places of Bali, the first, Bali Swing on the slope of the Ayung, opened in January 2017"
+    missing: "an open set of places that copy one; held_at states its venues whole, and none has a file"
+notes: |
+  A long swing hung from trees or poles at the edge of a drop, on which one is pushed out over the jungle in a harness,
+  often in a flowing dress, while someone takes the picture. That picture is what it is for.
+  The first, Bali Swing, spread through social media and was copied all over the island. The pages differ on where it is:
+  detik puts it on the slope of the Ayung and in "Sidan Village", Honeycombers at Abiansemal in Badung.
+  No page read tells of an accident or a closure there. No Wikidata item.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seawalker
+statements:
+  name: Seawalker
+  alias: [Sea walker, Helmet diving]
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali > Badung, source: "https://bali.idntimes.com/travel/destination/harga-terbaru-10-aktivitas-water-sport-di-tanjung-benoa-01-z9kr1-tv5bv6", note: "Tanjung Benoa"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6889224/10-rekomendasi-water-sport-seru-dan-menantang-di-tanjung-benoa-bali", note: "Rp 300,000 to 350,000 in August 2023; one need not swim"}
+  picture: {rule: "Visitors walking on the sea bed off Bali in glass-fronted helmets", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://bali.idntimes.com/travel/destination/harga-terbaru-10-aktivitas-water-sport-di-tanjung-benoa-01-z9kr1-tv5bv6
+  - https://www.detik.com/bali/wisata/d-6889224/10-rekomendasi-water-sport-seru-dan-menantang-di-tanjung-benoa-bali
+unmodelled:
+  - fact: "Sea walks are offered by several companies off Tanjung Benoa"
+    missing: "an open set of companies and a peninsula that has no file, for held_at to name"
+notes: |
+  A walk on the sea bed under a helmet with a window, into which air is pumped, so that the head stays dry: for those who
+  cannot swim or dive and want to stand among the fish. It is one of the water sports of Tanjung Benoa.
+  No Wikidata item.

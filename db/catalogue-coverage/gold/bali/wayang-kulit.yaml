@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wayang-kulit
+ids: {wikidata: Q12524367}
+statements:
+  name: Wayang kulit
+  alias: [Shadow puppet theatre, Shadow play]
+  shape: none
+  placed_in: {value: Indonesia, source: "https://en.wikipedia.org/wiki/Wayang_kulit", note: "found in the cultures of Java and Bali; nothing makes it Bali's alone"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Wayang_kulit
+  picture: "Bali Wayang Kulit shadow puppet Ramayana Hanoman dramatic show.jpg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2008", source: "https://id.wikipedia.org/wiki/Wayang", note: "UNESCO's Representative List, as the wayang puppet theatre of Indonesia; proclaimed a Masterpiece of the Oral and Intangible Heritage of Humanity on 7 November 2003"}
+  shows-and-performances: {}
+sources:
+  - https://en.wikipedia.org/wiki/Wayang_kulit
+  - https://id.wikipedia.org/wiki/Wayang_kulit
+  - https://en.wikipedia.org/wiki/Wayang
+  - https://id.wikipedia.org/wiki/Wayang
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://finnsbeachclub.com/guides/shadow-puppets-bali-indonesia-wayang-kulit/
+unmodelled:
+  - fact: "Wayang kulit is a theatre of Java and Bali both, which a traveller on Bali expects to see there"
+    missing: "a custom of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali, and placing it in Bali too would claim it as Bali's"
+  - fact: "Shadow plays are given at rites all over Bali and for visitors in Ubud, at Oka Kartini three days a week among others"
+    missing: "an open set of stages, none of which has a file; held_at states its venues whole"
+notes: |
+  One man, the dalang, sits behind a lit cloth and moves, voices and conducts a whole cast of cut leather, through stories of
+  the Mahabharata and the Ramayana, to a small gamelan. It was already played on Java in the reign of Airlangga, in the 11th
+  century (the Indonesian page). The Balinese plays keep more of the Hindu matter than the Javanese (Finns, 2024).
+  At Oka Kartini in Ubud the play is in Indonesian, with the story told beforehand in English (Finns, September 2024). A guide
+  that calls it World Heritage is mistaken: the listing is of living heritage.

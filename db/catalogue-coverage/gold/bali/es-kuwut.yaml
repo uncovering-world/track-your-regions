@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: es-kuwut
+statements:
+  name: Es kuwut
+  alias: [Es kuwut Bali]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://www.detik.com/bali/kuliner/d-6379637/12-minuman-khas-bali-yang-enak-dan-menyegarkan"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Es_kuwut
+  picture: {rule: "A glass of iced young coconut water with lime and basil seeds, from Bali", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://www.detik.com/bali/kuliner/d-6379637/12-minuman-khas-bali-yang-enak-dan-menyegarkan
+  - "https://id.wikipedia.org/wiki/Es_kuwut"
+notes: |
+  The water of a young coconut with its flesh and melon or cucumber in shreds, lime juice, basil seeds, melon syrup
+  and ice: sweet, sour and without alcohol, for the hot hours on a beach. No Wikidata item was found.

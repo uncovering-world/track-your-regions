@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: odalan
+ids: {wikidata: Q30588202}
+statements:
+  name: Odalan
+  alias: [Piodalan, Temple anniversary, Pujawali]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Odalan"}
+  season_rule: {value: "Every 210 days by the pawukon calendar, at some temples once a year by the saka calendar, for each temple on its own day", source: "https://id.wikipedia.org/wiki/Odalan"}
+  dedicated_to: {value: Q4674185, source: "https://id.wikipedia.org/wiki/Odalan", note: "Sang Hyang Widhi in all his forms"}
+  access: {value: restricted, source: "https://bali.com/bali/travel-guide/practical-tips-must-know/etiquette-how-to-behave/", note: "a visitor goes in temple dress and keeps out of the way of the rite"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Odalan
+  picture: "Odalan procession.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Odalan
+  - https://id.wikipedia.org/wiki/Odalan
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://bali.com/bali/travel-guide/practical-tips-must-know/etiquette-how-to-behave/
+unmodelled:
+  - fact: "Every temple of Bali keeps its odalan on a day of its own, so that one is held somewhere on the island almost every day"
+    missing: "a feast of thousands of temples, each on its own day; held_at and occurrence would have to state every one"
+  - fact: "Most odalan come round every 210 days, in other months each time"
+    missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+notes: |
+  A temple's birthday: the day it was founded or hallowed. The gods are asked down as guests for three days or more,
+  and the village brings towers of fruit on the heads of its women, prays, plays and dances for them. It is where a
+  traveller meets Balinese music and dance as they are meant, mostly by luck, or by asking which temple has one.
+  Bali has thousands of temples, at least three to a village.
