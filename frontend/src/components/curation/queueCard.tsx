@@ -14,6 +14,7 @@
  */
 
 import { Box, Typography, Stack } from '@mui/material';
+import { STACK_CONTAINER, STACKED } from './stackedRows';
 
 /**
  * Which place a card is about: the one head every card opens with (`CardHead`,
@@ -44,15 +45,26 @@ export const ANSWERED_ROW = {
  * the same column. The 56px label gutter is what lines them up, so it is one
  * decision: kept in two copies it would drift the first time a longer label
  * needed room, and nothing would fail.
+ *
+ * On a narrow card the label stands over its row instead (`stackedRows.tsx`): on a phone
+ * the gutter would take almost a third of the card's width from the values.
  */
 export function GatedRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <Stack direction="row" spacing={2} alignItems="flex-start">
-      <Typography variant="caption" color="text.secondary" sx={{ minWidth: 56, pt: 0.25 }}>
-        {label}
-      </Typography>
-      <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
-    </Stack>
+    <Box sx={STACK_CONTAINER}>
+      <Stack
+        direction="row"
+        spacing={2}
+        useFlexGap
+        alignItems="flex-start"
+        sx={{ [STACKED]: { flexDirection: 'column', alignItems: 'stretch', gap: 0.5 } }}
+      >
+        <Typography variant="caption" color="text.secondary" sx={{ minWidth: 56, pt: 0.25 }}>
+          {label}
+        </Typography>
+        <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
+      </Stack>
+    </Box>
   );
 }
 

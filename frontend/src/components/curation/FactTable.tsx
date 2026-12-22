@@ -25,6 +25,9 @@
  * is its heading. A part's group (a place of a serial site, a work in a museum) is headed
  * by the part's name and a way to open it, so a change inside the object reads on the
  * object's card and can be looked at where it lives.
+ *
+ * On a narrow card each fact stacks into a block (`stackedRows.tsx`): its name and kind,
+ * the two values under their columns' names, then its answers.
  */
 
 import { type ReactNode } from 'react';
@@ -35,7 +38,9 @@ import {
 import { wordDiff, type DiffPart } from '../../utils/wordDiff';
 import type { ChangeContext, FactSide, FieldMeaning } from './fieldMeaning';
 import { summarize, type FactGroup, type FactKind, type FactRow, type FactSubject } from './factRows';
+import { rowsByField } from './fieldRowWords';
 import { ProvenanceTrail } from './ProvenanceTrail';
+import { STACKED, STACKED_CELL, STACKED_ROW, STACKED_VALUE, StackLabel } from './stackedRows';
 
 /** Whose two columns these are — the caller's to say, since the same table answers two questions. */
 export interface FactLabels {
@@ -240,12 +245,16 @@ export function FactSideValue({ row, side }: { row: FactRow; side: FactSide }) {
   );
 }
 
-/** The two value cells of a row. */
-function ValueCells({ row }: { row: FactRow }) {
+/** The two value cells of a row, each named by its column where the row stacks. */
+function ValueCells({ row, labels }: { row: FactRow; labels: FactLabels }) {
   return (
     <>
-      <TableCell sx={{ verticalAlign: 'top' }}><FactSideValue row={row} side="before" /></TableCell>
-      <TableCell sx={{ verticalAlign: 'top' }}><FactSideValue row={row} side="after" /></TableCell>
+      {(['before', 'after'] as const).map(side => (
+        <TableCell key={side} sx={{ verticalAlign: 'top', [STACKED]: STACKED_VALUE }}>
+          <StackLabel>{labels[side]}</StackLabel>
+          <Box sx={{ minWidth: 0, flex: 1 }}><FactSideValue row={row} side={side} /></Box>
+        </TableCell>
+      ))}
     </>
   );
 }
@@ -258,8 +267,8 @@ function SubjectRow({ group, columns }: { group: FactGroup; columns: number }) {
   const { subject } = group;
   if (subject.kind === 'object') return null;
   return (
-    <TableRow>
-      <TableCell colSpan={columns} sx={{ bgcolor: 'action.hover', py: 0.75 }}>
+    <TableRow sx={{ [STACKED]: { display: 'block' } }}>
+      <TableCell colSpan={columns} sx={{ bgcolor: 'action.hover', py: 0.75, [STACKED]: { display: 'block', border: 0 } }}>
         <Stack direction="row" spacing={1} alignItems="baseline" flexWrap="wrap" useFlexGap>
           <Typography color="text.secondary" sx={{ fontSize: 13 }}>
             {subject.kind === 'place' ? 'a place of this object' : 'a work in this object'}
@@ -291,16 +300,6 @@ function SubjectRow({ group, columns }: { group: FactGroup; columns: number }) {
   );
 }
 
-/**
- * How many rows share a field, counted from a row forward — an answer applies to a field,
- * never to a key inside one, so the answer cell spans them.
- */
-function fieldSpan(rows: FactRow[], from: number): number {
-  let span = 1;
-  while (from + span < rows.length && rows[from + span].field === rows[from].field) span += 1;
-  return span;
-}
-
 export function FactTable({ groups, labels, answer }: {
   groups: FactGroup[];
   labels: FactLabels;
@@ -329,8 +328,8 @@ export function FactTable({ groups, labels, answer }: {
     // a curator reading a value has to cross the table to answer it, and a long
     // measure is the harder half of that to read in the first place.
     <TableContainer sx={{ overflowX: 'auto' }}>
-      <Table size="small" sx={{ '& td, & th': { px: 1.5 }, minWidth: 640, maxWidth: 1180 }}>
-        <TableHead>
+      <Table size="small" sx={{ '& td, & th': { px: 1.5 }, minWidth: 640, maxWidth: 1180, [STACKED]: { display: 'block', minWidth: 0 } }}>
+        <TableHead sx={{ [STACKED]: { display: 'none' } }}>
           <TableRow>
             {head('Fact')}
             {head(labels.before)}
@@ -338,59 +337,78 @@ export function FactTable({ groups, labels, answer }: {
             {answer && head('Your answer')}
           </TableRow>
         </TableHead>
-        <TableBody>
-          {groups.map(group => (
-            // The subject's own key where it has one: two works with one name are
-            // two groups, and a key built from the label would hand one the other's rows.
-            <GroupRows key={group.subject.key ?? `${group.subject.kind}:${group.subject.label}`} group={group} columns={columns} answer={answer} />
-          ))}
-        </TableBody>
+        {groups.map(group => (
+          // The subject's own key where it has one: two works with one name are
+          // two groups, and a key built from the label would hand one the other's rows.
+          <GroupRows key={group.subject.key ?? `${group.subject.kind}:${group.subject.label}`} group={group} labels={labels} columns={columns} answer={answer} />
+        ))}
       </Table>
     </TableContainer>
   );
 }
 
-function GroupRows({ group, columns, answer }: {
+/**
+ * A group's heading and its facts, one table body per field: an answer applies to a field,
+ * never to a key inside one, so its cell spans the field's rows. Where the field stacks its
+ * body is one block, and the answer goes under every row it answers rather than under the
+ * first: that row steps out of the layout (`contents`), which leaves its answer cell beside
+ * the other rows, to be ordered after them.
+ */
+function GroupRows({ group, labels, columns, answer }: {
   group: FactGroup;
+  labels: FactLabels;
   columns: number;
   answer?: (field: string, rows: FactRow[], subject: FactSubject) => ReactNode;
 }) {
-  const { rows } = group;
   return (
     <>
-      <SubjectRow group={group} columns={columns} />
-      {rows.map((row, i) => {
-        const first = i === 0 || rows[i - 1].field !== row.field;
-        const span = first ? fieldSpan(rows, i) : 0;
+      <TableBody sx={{ [STACKED]: { display: 'block' } }}><SubjectRow group={group} columns={columns} /></TableBody>
+      {rowsByField(group.rows).map(([field, rows]) => {
+        const span = rows.length;
         return (
-          <TableRow key={row.id} sx={{ verticalAlign: 'top' }}>
-            <TableCell sx={{ verticalAlign: 'top', borderLeft: '3px solid', borderLeftColor: KIND_COLOR[row.kind], width: 180 }}>
-              <Term meaning={row.meaning} />
-              <Box sx={{ mt: 0.75 }}><KindMark kind={row.kind} /></Box>
-            </TableCell>
-            <ValueCells row={row} />
-            {answer && first && (
-              // Centred rather than top-aligned wherever the cell spans more
-              // than its own row: pinned to the top, the buttons sat beside the
-              // first row and every row under it read as a fact with no answer,
-              // which is how a curator comes to think a fact cannot be answered
-              // at all. What spans is a key whose value is an object the
-              // vocabulary cannot draw, split into rows that all carry one field
-              // (`rowsFor`). There this caption is the only thing on screen
-              // saying that one answer covers several rows.
-              <TableCell
-                rowSpan={span}
-                sx={{ verticalAlign: span > 1 ? 'middle' : 'top', width: 160 }}
-              >
-                {answer(row.field, rows.slice(i, i + span), group.subject)}
-                {span > 1 && (
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
-                    {`Answers all ${span}.`}
-                  </Typography>
+          <TableBody key={field} sx={{ [STACKED]: { ...STACKED_ROW, display: 'flex', flexDirection: 'column' } }}>
+            {rows.map((row, i) => (
+              <TableRow key={row.id} sx={{ verticalAlign: 'top', [STACKED]: { display: i === 0 ? 'contents' : 'block' } }}>
+                <TableCell
+                  component="th"
+                  scope="row"
+                  sx={{
+                    verticalAlign: 'top', borderLeft: '3px solid', borderLeftColor: KIND_COLOR[row.kind], width: 180,
+                    // The mark beside the name says the kind in the stripe's colour.
+                    [STACKED]: { ...STACKED_CELL, gap: 1 },
+                  }}
+                >
+                  <Term meaning={row.meaning} />
+                  <Box sx={{ mt: 0.75, [STACKED]: { mt: 0 } }}><KindMark kind={row.kind} /></Box>
+                </TableCell>
+                <ValueCells row={row} labels={labels} />
+                {answer && i === 0 && (
+                  // Centred rather than top-aligned wherever the cell spans more
+                  // than its own row: pinned to the top, the buttons sat beside the
+                  // first row and every row under it read as a fact with no answer,
+                  // which is how a curator comes to think a fact cannot be answered
+                  // at all. What spans is a key whose value is an object the
+                  // vocabulary cannot draw, split into rows that all carry one field
+                  // (`rowsFor`). There this caption is the only thing on screen
+                  // saying that one answer covers several rows.
+                  <TableCell
+                    rowSpan={span}
+                    sx={{
+                      verticalAlign: span > 1 ? 'middle' : 'top', width: 160,
+                      [STACKED]: { ...STACKED_CELL, display: 'block', order: 1 },
+                    }}
+                  >
+                    {answer(field, rows, group.subject)}
+                    {span > 1 && (
+                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
+                        {`Answers all ${span}.`}
+                      </Typography>
+                    )}
+                  </TableCell>
                 )}
-              </TableCell>
-            )}
-          </TableRow>
+              </TableRow>
+            ))}
+          </TableBody>
         );
       })}
     </>
