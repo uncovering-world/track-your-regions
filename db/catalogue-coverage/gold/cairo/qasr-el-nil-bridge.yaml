@@ -5,7 +5,7 @@ ids: {wikidata: Q1973889}
 statements:
   name: Qasr el-Nil Bridge
   alias: [Khedive Ismail Bridge, كوبري قصر النيل]
-  shape: line
+  shape: point
   location: {lat: 30.043747, lon: 31.229464}
   placed_in: Egypt > Cairo Governorate
   construction: {from: "1931-02-04", until: "1933-06-06", source: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge", note: "from the foundation stone to the opening, both by King Fuad I"}
