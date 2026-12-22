@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: puputan-square-denpasar
+statements:
+  name: Puputan Square (Denpasar)
+  alias: [Alun-Alun Puputan, Lapangan Puputan Badung, Lapangan Puputan Badung I Gusti Ngurah Made Agung, Taman Puputan]
+  shape: area
+  location: {lat: -8.657139, lon: 115.21767}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  stood: true
+  access: {value: open, source: "https://ebooks.denpasartourism.com/en/lapangan-i-gusti-ngurah-made-agung/", note: "free, with paths, a playground and a skate park"}
+  visible: something
+  address: "Dauh Puri Kangin, Denpasar"
+  commemorates: [Q4141647]
+  picture: "1906 Puputan monument in Denpasar.jpg"
+  outline: {osm: way/37107816}
+kinds:
+  squares-and-streets: {type: square}
+  historical-sites: {}
+sources:
+  - "https://ebooks.denpasartourism.com/en/lapangan-i-gusti-ngurah-made-agung/"
+  - "https://ebooks.denpasartourism.com/en/patung-catur-muka/"
+  - "https://en.wikivoyage.org/wiki/Denpasar"
+  - "https://en.wikipedia.org/wiki/Dutch_intervention_in_Bali_(1906)"
+  - "https://en.wikipedia.org/wiki/Bali_Museum"
+  - "https://www.openstreetmap.org/relation/7789828"
+notes: |
+  The green in the middle of Denpasar, 35,691 square metres, where the raja of Badung and his people walked out of the
+  palace into the fire of the Dutch in September 1906, the puputan. The Puputan Badung Monument on it, a man, a woman and a child
+  with a kris and a spear, was set up on 12 November 1997, and in 2009 the mayor gave the square the raja's name. At the crossing
+  beside it stands the four-faced Catur Muka, nine metres high, made by I Gusti Nyoman Lempad in 1973; neither has a
+  file of its own.
+  bali-museum and pura-jagatnatha-denpasar stand on the eastern side. The square of Renon, with nearly the same name, is
+  lapangan-puputan-margarana. No Wikidata item of the square was found.

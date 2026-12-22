@@ -2711,3 +2711,75 @@
   subject: bali/pura-lempuyang
   class: part-state
   missing: "courts shut to visitors: access and closure speak of the whole temple"
+- fact: "Ubud Palace took its present form in the reign of Tjokorda Putu Kandel, 1800 to 1823, and no page says in which years"
+  subject: bali/ubud-palace
+  class: bounded-date
+  missing: "a building's date known only by the reign of its builder; a period holds a start and an end, not the bounds between which it was built"
+- fact: "Ida Bagus Giri founded the monastery in 1958 by the hot springs of Banjar, and it moved to its present ground in 1969 because the first was hard to reach"
+  subject: bali/brahmavihara-arama
+  class: founding
+  missing: "the founding of a community at another site, before the buildings that stand"
+- fact: "Pura Goa Lawah is held to have been founded in the 11th century by Mpu Kuturan, in the Shaka year 929, 1007, by palm-leaf books"
+  subject: bali/pura-goa-lawah
+  class: uncertain
+  missing: "a maker or founder known by tradition alone: maker states one as known"
+- fact: "Tradition says that the priest Dang Hyang Nirartha, on his way through Jembrana about the 16th century, left a lock of his hair at an older shrine on the cliff, from which Pura Rambut Siwi has its name"
+  subject: bali/pura-rambut-siwi
+  class: uncertain
+  missing: "a maker or founder known by tradition alone: maker states one as known"
+- fact: "The paintings were probably first done in the middle of the 19th century and were renewed in 1918, 1933 and 1963, with single panels repaired in the 1980s and 1990s"
+  subject: bali/kerta-gosa-ceiling-paintings
+  class: field-scope
+  missing: "a work's date of making and the dates of its repainting; construction is a place's field, and a work has no period of its own"
+- fact: "The repaintings of the 20th century are by artists of Kamasan village such as Kaki Rambut, Pan Seken, Mangku Mura and Nyoman Mandra, and the first painters are not named"
+  subject: bali/kerta-gosa-ceiling-paintings
+  class: many-hands
+  missing: "the makers of a work repainted by one village over a century: maker would give the four named for the whole"
+- fact: "Raden Saleh signed and dated the portrait in 1837, in The Hague by all indications"
+  subject: bali/raden-saleh-portrait-at-arma
+  class: field-scope
+  missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+- fact: "The couple of the portrait are most probably Raden Saleh's own parents, by Werner Kraus"
+  subject: bali/raden-saleh-portrait-at-arma
+  class: uncertain
+  missing: "a sitter held as probable; depicts states a subject as certain"
+- fact: "Legend says that the priest Rsi Markandya founded Pura Gunung Lebah in the 8th century, where two rivers meet at Campuhan"
+  subject: bali/pura-gunung-lebah
+  class: uncertain
+  missing: "a maker or founder known by tradition alone: maker states one as known"
+- fact: "The chronicle Babad Wongayah Dalem gives the shrine Candi Raras Maospahit of Pura Maospahit to the builder Kebo Iwa in 1278 and its twin, Candi Raras Majapahit, to I Pasek in 1553"
+  subject: bali/pura-maospahit
+  class: uncertain
+  missing: "a maker or founder known by tradition alone: maker states one as known"
+- fact: "Pura Petitenget is said to have been founded by Dang Hyang Dwijendra, who had the people of Kerobokan build it on haunted ground, and to have stood since at least the 16th century"
+  subject: bali/pura-petitenget
+  class: uncertain
+  missing: "a maker or founder known by tradition alone: maker states one as known"
+- fact: "The houses of the Setia Darma museum are antique teak joglo of East and Central Java, each of its own origin and age, put up again in Bali"
+  subject: bali/setia-darma-house-of-masks-and-puppets
+  class: reused-part
+  missing: "buildings older than the place, brought from elsewhere and put up again; stood dates the place as a whole"
+- fact: "Most of Ubud Palace is the family's and shut: a visitor sees a part of the front court"
+  subject: bali/ubud-palace
+  class: part-state
+  missing: "courts shut to visitors: access and closure speak of the whole palace"
+- fact: "The inner sanctum of Pura Taman Saraswati is for worshippers; a visitor sees the pond and the outer court"
+  subject: bali/pura-taman-saraswati
+  class: part-state
+  missing: "courts shut to visitors: access and closure speak of the whole temple"
+- fact: "The cave Goa Mayan Sati below Pura Rambut Siwi is kept for priests and forbidden to visitors"
+  subject: bali/pura-rambut-siwi
+  class: part-state
+  missing: "a part shut to visitors: access and closure speak of the whole temple"
+- fact: "Dewa Agung Jambe, the founder of the kingdom, is believed to have designed the palace of Klungkung"
+  subject: bali/klungkung-palace
+  class: uncertain
+  missing: "a maker held as probable: maker states him as known"
+- fact: "Pura Goa Lawah is of the god Maheswara and the dragon Basukih"
+  subject: bali/pura-goa-lawah
+  class: field-scope
+  missing: "a Balinese god for whom no Wikidata item was found; dedicated_to holds items"
+- fact: "Pura Meduwe Karang is of Batara Meduwe Karang, the lord who owns the ground"
+  subject: bali/pura-meduwe-karang
+  class: field-scope
+  missing: "a Balinese god for whom no Wikidata item was found; dedicated_to holds items"

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-beji-sangsit
+ids: {wikidata: Q43608052}
+statements:
+  name: Pura Beji
+  alias: [Pura Beji Sangsit, Pura Subak Beji]
+  shape: point
+  location: {lat: -8.083646, lon: 115.134199}
+  placed_in: Indonesia > Bali > Buleleng
+  construction: {from: "14XX?", until: "14XX?", source: "https://id.wikipedia.org/wiki/Pura_Beji_Sangsit", note: "by oral tradition; there is no written record of the temple's history"}
+  stood: {from: "14XX?", source: "https://id.wikipedia.org/wiki/Pura_Beji_Sangsit", note: "by oral tradition"}
+  access: {value: open, source: "https://id.wikipedia.org/wiki/Pura_Beji_Sangsit", note: "visitors never cease to come; no page read gives hours or a ticket"}
+  dedicated_to: [Q2746595]
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Beji_Sangsit"
+  address: "Banjar Beji, Sangsit, Sawan, Buleleng"
+  picture: "Pura Beji Sangsit - panoramio.jpg"
+  outline: {osm: way/262477782}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Pura_Beji_Sangsit"
+  - "https://id.wikipedia.org/wiki/Pura_Beji_Sangsit"
+  - "https://en.wikivoyage.org/wiki/Singaraja"
+notes: |
+  The temple of the rice goddess Dewi Sri, revered by the farmers of Sangsit for the water of their fields: a model of
+  the northern style, with every wall and stair carved over in leaves, flowers, demons and serpents, and traces of old
+  paint. On the gate to the inner court are two Dutchmen, one with a guitar and one with a rebab. It has been restored
+  several times. The English article calls one Truna Pesaren its architect and keeper; the Indonesian one knows such a
+  name for its keepers alone, so no maker is written.
+  The stone is pink by Wikivoyage and white by the English article. Another Pura Beji is one of the temples of the
+  sacred-monkey-forest in Ubud.

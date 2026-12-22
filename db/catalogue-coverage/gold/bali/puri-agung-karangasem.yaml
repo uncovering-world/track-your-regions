@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: puri-agung-karangasem
+ids: {wikidata: Q125420167}
+statements:
+  name: Puri Agung Karangasem
+  alias: [Puri Agung Amlapura, Puri Kanginan, Karangasem Palace]
+  shape: area
+  location: {lat: -8.4435, lon: 115.61644}
+  placed_in: Indonesia > Bali > Karangasem
+  within: {value: amlapura, source: "https://visitbali.id/property/puri-agung-karangasem-palace-traditional-iconography-in-bali", note: "in the heart of the town"}
+  construction: {from: "18XX", until: "18XX", source: "https://www.detik.com/bali/budaya/d-6607523/deretan-puri-atau-kerajaan-di-bali-yang-masih-eksis-hingga-kini"}
+  stood: {from: "18XX", source: "https://www.detik.com/bali/budaya/d-6607523/deretan-puri-atau-kerajaan-di-bali-yang-masih-eksis-hingga-kini"}
+  use:
+    - {value: residence of the royal family of Karangasem, source: "https://visitbali.id/property/puri-agung-karangasem-palace-traditional-iconography-in-bali", note: "descendants of the kings still live here"}
+    - {value: seat of the kings of Karangasem, from: "18XX", until: "", source: "https://visitbali.id/property/puri-agung-karangasem-palace-traditional-iconography-in-bali"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan", note: "Rp 30,000 for foreigners, in June 2026; open every day by the Jakarta Post"}
+  visible: something
+  address: "Jalan Sultan Agung, Amlapura, Karangasem"
+  picture: "006 The Main Gateway, Karagasem Palaces, Bali, photograph by Anandajoti Bhikkhu.jpg"
+  outline: {osm: way/204904050}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.detik.com/bali/budaya/d-6607523/deretan-puri-atau-kerajaan-di-bali-yang-masih-eksis-hingga-kini"
+  - "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan"
+  - "https://visitbali.id/property/puri-agung-karangasem-palace-traditional-iconography-in-bali"
+  - "https://www.thejakartapost.com/news/2015/02/26/the-good-king-karangasem.html"
+notes: |
+  The palace of the rajas of Karangasem in the middle of Amlapura, where Balinese reliefs, Chinese doors and tiles and
+  a European house stand side by side. The king's own house is called Maskerdam, after Amsterdam, for his good terms
+  with the Dutch; behind it is a building called London. An open pavilion, the Bale Kambang, stands in a pond in the
+  middle court. One page has Gede Jelantik as its first king, another has it built by Anak Agung Agung Anglurah Ketut,
+  the raja who also made taman-ujung and tirta-gangga, born in 1887 and so too late to have built a palace of the 19th
+  century; neither gives a year. There is no Wikipedia article of it.

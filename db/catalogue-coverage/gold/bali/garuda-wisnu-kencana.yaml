@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garuda-wisnu-kencana
+ids: {wikidata: [Q1132052, Q12498977]}
+statements:
+  name: Garuda Wisnu Kencana
+  alias: [GWK Cultural Park, GWK, Garuda Wisnu Kencana Cultural Park, Taman Budaya Garuda Wisnu Kencana, Patung Garuda Wisnu Kencana]
+  shape: area
+  location: {lat: -8.813951, lon: 115.166882}
+  placed_in: Indonesia > Bali > Badung
+  construction:
+    - {from: "1997-06-08", until: "199X", source: "https://id.wikipedia.org/wiki/Patung_Garuda_Wisnu_Kencana", note: "the first stone, laid by President Suharto; the English article has the work halted in the late 1990s by the financial crisis; both infoboxes begin the works in 1993"}
+    - {from: "2013", until: "2018-07-31", source: "https://en.wikipedia.org/wiki/Garuda_Wisnu_Kencana_statue", note: "taken up again when a property developer agreed to pay for it"}
+  maker:
+    - {value: Nyoman Nuarta, role: designer, source: "https://en.wikipedia.org/wiki/Garuda_Wisnu_Kencana_statue", note: "the sculptor; the design is of 1990"}
+  stood: {from: "199X", source: "https://en.wikipedia.org/wiki/Garuda_Wisnu_Kencana_statue", note: "the park with its first parts, Vishnu's bust and Garuda's head; the whole statue since 31 July 2018"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8489030/wisata-edukasi-asana-artseum-bali-lokasi-harga-tiket-fasilitas", note: "every day 09:00-21:00, Rp 150,000, in May 2026"}
+  visible: something
+  website: "https://www.gwkbali.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Garuda_Wisnu_Kencana_Cultural_Park"
+  address: "Jalan Raya Uluwatu, Ungasan, Kuta Selatan, Badung"
+  depicts: [Q11380]
+  picture: "GWK Cultural Park in Bali.jpg"
+  outline: {osm: way/544229222}
+kinds:
+  public-art: {type: religious-statue}
+sources:
+  - "https://en.wikipedia.org/wiki/Garuda_Wisnu_Kencana_statue"
+  - "https://en.wikipedia.org/wiki/Garuda_Wisnu_Kencana_Cultural_Park"
+  - "https://id.wikipedia.org/wiki/Patung_Garuda_Wisnu_Kencana"
+  - "https://id.wikipedia.org/wiki/Taman_Budaya_Garuda_Wisnu_Kencana"
+  - "https://en.wikivoyage.org/wiki/Bukit_Peninsula"
+  - "https://www.gwkbali.com/discover-the-untold-story-of-garuda-wisnu-kencana"
+  - "https://www.detik.com/bali/wisata/d-6597011/garuda-wisnu-kencana-gwk-hasil-karya-selama-28-tahun-yang-mendunia"
+  - "https://www.detik.com/bali/wisata/d-8489030/wisata-edukasi-asana-artseum-bali-lokasi-harga-tiket-fasilitas"
+notes: |
+  Vishnu riding Garuda in copper and brass on a steel frame, 121 metres high with its pedestal of 46, on a limestone
+  hill of the Bukit at Ungasan: the tallest statue in Indonesia, seen from Kuta, Sanur and Nusa Dua. President Joko
+  Widodo inaugurated it on 22 September 2018. Around it lies a park of about 60 hectares with Plaza Wisnu, where a bust
+  of the god 23 metres high stands, Plaza Garuda and the Lotus Pond between cut limestone walls, a stage for up to
+  7,000 people.
+  The point is the statue's; Wikidata's and the articles' point of the park (-8.81, 115.168) lies about 450 m north. The
+  infobox has the park opened in 1989, which is the year Nuarta made his proposal by another page, so it is not written.

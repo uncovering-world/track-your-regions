@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: raden-saleh-portrait-at-arma
+statements:
+  name: "Portrait of a Javanese Nobleman and his Wife (Raden Saleh)"
+  alias: [Javanese Couple, Portrait of a Javanese Regent Couple]
+  maker: {value: Raden Saleh, role: artist, source: "https://senirupapura.blogspot.com/2012", note: "signed and dated \"R. Saleh 1837\"; the restorer and the historian Werner Kraus hold it for his beyond doubt"}
+  held_at: {value: agung-rai-museum-of-art, source: "https://senirupapura.blogspot.com/2012", note: "a centrepiece of the museum; the restorers were shown it in 1995"}
+  iconic: true
+  work_type: painting
+  picture: "Raden Saleh - Javanese Nobleman and his Wife.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://senirupapura.blogspot.com/2012"
+  - "https://www.armabali.com/museum/"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+unmodelled:
+  - {fact: "Raden Saleh signed and dated the portrait in 1837, in The Hague by all indications", missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"}
+  - {fact: "The couple of the portrait are most probably Raden Saleh's own parents, by Werner Kraus", missing: "a sitter held as probable; depicts states a subject as certain"}
+notes: |
+  A Javanese nobleman and his wife, life-size on an empty brown ground, in oil on canvas, 194 by 128 cm. Raden Saleh
+  painted it as a young man in Holland, far from home. Unknown to the literature until the 1990s and in a pitiful
+  state, it was restored in Lüneburg in Germany. The museum's page and Wikivoyage call its Raden Saleh the only one to
+  be seen on Bali, though the Indonesian article of museum-pasifika names him there too. No Wikidata item of it was
+  found by its titles.

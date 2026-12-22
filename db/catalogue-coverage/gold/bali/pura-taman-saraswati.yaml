@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-taman-saraswati
+ids: {wikidata: Q48841813}
+statements:
+  name: Pura Taman Saraswati
+  alias: [Saraswati Temple, Ubud Water Palace, Pura Taman Kemuda Saraswati]
+  shape: point
+  location: {lat: -8.505951, lon: 115.261492}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikipedia.org/wiki/Pura_Taman_Saraswati"}
+  construction: {from: "1951", until: "1952", source: "https://en.wikipedia.org/wiki/Pura_Taman_Saraswati"}
+  maker:
+    - {value: I Gusti Nyoman Lempad, role: architect, source: "https://en.wikipedia.org/wiki/Pura_Taman_Saraswati", note: "he designed the temple and carved many of its statues"}
+  stood: {from: "1952", source: "https://en.wikipedia.org/wiki/Pura_Taman_Saraswati"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "the lotus pond and the outer court, Rp 60,000 by the listing of June 2025; the inner sanctum is for worshippers"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Taman_Saraswati"
+  address: "Jalan Raya Ubud 4, Ubud, Gianyar"
+  dedicated_to: [Q58838]
+  picture: "Pura Taman Saraswati.JPG"
+  outline: {osm: way/238194818}
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Pura_Taman_Saraswati"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+unmodelled:
+  - fact: "The inner sanctum of Pura Taman Saraswati is for worshippers; a visitor sees the pond and the outer court"
+    missing: "courts shut to visitors: access and closure speak of the whole temple"
+notes: |
+  The temple of the goddess of learning in the middle of Ubud, at the end of a straight walk between two halves of a
+  lotus pond. Cokorda Gede Agung Sukawati, the prince of Ubud, had it built. Three brick gates lead inside, where a
+  figure of Jero Gede Mecaling three metres high blocks the straight way against evil spirits, and a golden empty throne
+  stands for the highest god. Dances are given in front of it in the evening.

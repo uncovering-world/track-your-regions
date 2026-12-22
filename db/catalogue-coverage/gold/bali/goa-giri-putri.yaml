@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goa-giri-putri
+ids: {wikidata: Q102234328}
+statements:
+  name: Pura Goa Giri Putri
+  alias: [Goa Giri Putri, Goa Karang Sari, Giri Putri Cave Temple, Karangsari Cave]
+  shape: point
+  location: {lat: -8.70895, lon: 115.58612}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: "https://en.wikivoyage.org/wiki/Nusa_Penida"}
+  stood: true
+  dedicated_to: [Q170485]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nusa_Penida", note: "in a sarong, hired at the roadside, with a donation and a line in the visitors' book; one page of July 2024 asks 10,000 rupiah, and one of August 2025 nothing"}
+  visible: something
+  address: "Karangsari, Suana, Nusa Penida, Klungkung"
+  picture: "Goa-giri-putri.jpg"
+kinds:
+  places-of-worship: {type: temple}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nusa_Penida"
+  - "https://www.detik.com/bali/wisata/d-7438267/pura-goa-giri-putri-sejarah-lokasi-jam-buka-harga-tiket"
+  - "https://www.detik.com/bali/wisata/d-8066015/rekomendasi-wisata-gua-di-bali-yang-wajib-dikunjungi"
+  - "https://ban.wikipedia.org/wiki/Pura_Goa_Giri_Putri"
+notes: |
+  A temple inside a large limestone cave on the east coast of Nusa Penida, reached by a short climb from the road. Shrines, Hindu and
+  Buddhist, statues and reliefs stand among the stalactites and stalagmites. Giri Putri, the daughter of the mountain,
+  is Dewi Parwati, who guards the holy water here. Bats sleep in it, and two species of freshwater crab are known from
+  nowhere else in the world; both are close to dying out as the cave is built up for prayer and visits.
+  The hours both pages print, 17:00 to 10:00 from Tuesday to Saturday, cannot be a visitor's day and are not written.
+  No page read says when the shrines were made; the chronicle's Shaka years 45 to 60 are of the gods' coming.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-blanjong
+ids: {wikidata: [Q124808061, Q12506367]}
+statements:
+  name: Pura Blanjong
+  alias: [Blanjong Temple, Belanjong pillar, Prasasti Blanjong, Blanjong inscription]
+  shape: point
+  location: {lat: -8.70591, lon: 115.25414}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: sanur, source: "https://en.wikivoyage.org/wiki/Sanur"}
+  construction: {from: "0914-02-04", until: "0914-02-04", source: "https://en.wikipedia.org/wiki/Belanjong_pillar", note: "the pillar, by the date cut in it, the seventh day of Phalguna of the Shaka year 835 as Damais reckoned it; 913 also stands in the Indonesian article, and 911 on the page of Denpasar's tourist office"}
+  stood: true
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Belanjong_pillar"
+  address: "Jalan Danau Poso, Blanjong, Sanur Kauh, Denpasar"
+  picture: "Blanjong temple Bali-02.jpg"
+  outline: {osm: way/1026006584}
+kinds:
+  places-of-worship: {type: temple}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Belanjong_pillar"
+  - "https://id.wikipedia.org/wiki/Prasasti_Blanjong"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+  - "https://ebooks.denpasartourism.com/en/prasasti-blanjong/"
+notes: |
+  A small temple with a few ancient statues, visited for the inscribed stone pillar in it, the oldest written record of
+  Bali: 177 cm high and about 62 cm across, in two languages and two scripts, by which King Sri Kesari Warmadewa told of his victory over Gurun, taken for Nusa Penida, and
+  Swal. It was found in 1932, or about 1930 by the tourist office, and stands where it was found, under a shelter and often wrapped in cloth.
+  The first item is the temple's and the second the pillar's. No page read dates the temple or gives its hours.

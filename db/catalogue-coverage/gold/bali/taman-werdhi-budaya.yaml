@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taman-werdhi-budaya
+ids: {wikidata: Q72336824}
+statements:
+  name: Taman Werdhi Budaya Arts Centre
+  alias: [Taman Wedhi Budaya, Bali Arts Centre, Taman Budaya Bali, Bali Art Center, Taman Werdhi Budaya Art Centre]
+  shape: area
+  location: {lat: -8.654624, lon: 115.233957}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "1973", source: "https://ebooks.denpasartourism.com/en/menikmati-seni-dan-budaya-di-taman-budaya-bali-pusat-pementasan-terbesar-di-denpasar/", note: "the year it opened"}
+  access: {value: open, source: "https://ebooks.denpasartourism.com/en/menikmati-seni-dan-budaya-di-taman-budaya-bali-pusat-pementasan-terbesar-di-denpasar/", note: "every day from morning to evening; entry is free, by the tourist office"}
+  visible: something
+  website: "https://disbud.baliprov.go.id/taman-budaya/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taman_Werdhi_Budaya_Art_Centre"
+  address: "Jalan Nusa Indah, Denpasar"
+  picture: {rule: "the carved gates and the open stage of the arts centre, or its gardens, not a performance indoors", note: "Commons has only a picture of musicians on a stage here, in December 2026"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taman_Werdhi_Budaya_Art_Centre"
+  - "https://id.wikipedia.org/wiki/Taman_Werdhi_Budaya_Art_Centre"
+  - "https://disbud.baliprov.go.id/taman-budaya/"
+  - "https://ebooks.denpasartourism.com/en/taman-budaya-art-center/"
+  - "https://ebooks.denpasartourism.com/en/menikmati-seni-dan-budaya-di-taman-budaya-bali-pusat-pementasan-terbesar-di-denpasar/"
+  - "https://www.detik.com/bali/wisata/d-6642134/taman-werdhi-budaya-art-centre-denpasar-sejarah-lokasi-tiket-masuk"
+  - "https://www.openstreetmap.org/relation/7789828"
+notes: |
+  The province's centre for dance, music and theatre, in Balinese buildings and gardens along a small river: the
+  open stage Ardha Candra for 6,000 people, the covered Ksirarnawa, smaller stages, the Mahudara gallery of painting and
+  sculpture, a library and a temple. Governor Ida Bagus Mantra had the idea and opened it. It fills in June and July with
+  bali-arts-festival, held here since 1979.
+  The ground is five hectares by the articles and most pages, 14 by one page of the city. No page read names an architect.

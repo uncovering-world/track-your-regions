@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iam-bali
+statements:
+  name: I AM Bali 3D museum
+  alias: [Interactive Art Museum Bali, I AM Bali, Museum I Am Bali]
+  shape: point
+  location: {lat: -8.671667, lon: 115.233889}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: bajra-sandhi-monument, source: "https://ebooks.denpasartourism.com/en/museum-3d-i-am-bali/", note: "on the ground floor, with a ticket of its own"}
+  stood: {from: "2001", source: "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"}
+  use: {value: museum, from: "2016", source: "https://www.enidhi.net/2016/10/i-am-bali-interactive-art-museum-bali-latest.html", note: "opened about a month and a half before a visit told of in October 2016"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7054576/rekomendasi-tempat-wisata-akhir-tahun-di-bali-ada-indoor-dan-outdoor", note: "Monday to Saturday 09:00-16:20 by the page of November 2023, the last one read that has it at work"}
+  visible: something
+  address: "Bajra Sandhi Monument, Jalan Raya Puputan, Renon, Denpasar"
+  picture: {rule: "one of the painted 3D rooms or the entrance under the monument, not the monument from outside", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://ebooks.denpasartourism.com/en/museum-3d-i-am-bali/"
+  - "https://www.enidhi.net/2016/10/i-am-bali-interactive-art-museum-bali-latest.html"
+  - "https://www.detik.com/bali/wisata/d-7054576/rekomendasi-tempat-wisata-akhir-tahun-di-bali-ada-indoor-dan-outdoor"
+  - "https://djawanews.com/travel/keseruan-menikmati-karya-3d-interactive-art-museum-bali-yang-perlu-anda-ketahui-11478"
+  - "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"
+notes: |
+  Rooms of trick paintings to be photographed in, about a hundred of them, with an upside-down room and optical illusions; visitors
+  walk on the paintings in socks. The point is the monument's.
+  No page read of 2025 or 2026 names it, and pages that list the monument's ticket do not mention it, so whether it still
+  opens is not certain. No Wikidata item of it was found.

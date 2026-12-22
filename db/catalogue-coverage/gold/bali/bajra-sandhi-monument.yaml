@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bajra-sandhi-monument
+ids: {wikidata: Q4848938}
+statements:
+  name: Bajra Sandhi Monument
+  alias: [Monumen Perjuangan Rakyat Bali, Monumen Bajra Sandhi, Bajra Sandhi]
+  shape: point
+  location: {lat: -8.671667, lon: 115.233889}
+  placed_in: Indonesia > Bali > Denpasar
+  within:
+    - {value: lapangan-puputan-margarana, source: "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument", note: "it stands on the 13.8 hectares of the field in front of the governor's office"}
+    - {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  construction:
+    - {from: "1981", until: "", source: "https://id.wikipedia.org/wiki/Monumen_Bajra_Sandhi", note: "begun in 1981 and then halted; no page read says when"}
+    - {from: "1987", until: "2001", source: "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument", note: "taken up again in 1987; the end from the infobox"}
+  maker:
+    - {value: Ida Bagus Gede Yadnya, role: architect, source: "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument", note: "winner of the competition of 1981"}
+  stood: {from: "2001", source: "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8095656/4-museum-di-bali-yang-menyimpan-kisah-perjuangan-rakyat-melawan-penjajah", note: "every day 08:00-18:00, on Sundays from 10:00, by the page of September 2025; Rp 25,000, and Rp 100,000 for foreigners by Wikivoyage"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"
+  address: "Jalan Raya Puputan 142, Renon, Panjer, Denpasar"
+  picture: "Monumen-Bajra-Sandhi.jpg"
+  outline: {osm: way/311690139}
+kinds:
+  monuments-and-memorials: {type: monument}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"
+  - "https://id.wikipedia.org/wiki/Monumen_Bajra_Sandhi"
+  - "https://en.wikivoyage.org/wiki/Denpasar"
+  - "https://www.detik.com/bali/wisata/d-8095656/4-museum-di-bali-yang-menyimpan-kisah-perjuangan-rakyat-melawan-penjajah"
+  - "https://ebooks.denpasartourism.com/en/monumen-perjuangan-rakyar-bali-bajra-sandhi/"
+  - "https://www.openstreetmap.org/relation/7789828"
+notes: |
+  The monument to the struggle of the people of Bali, shaped like the bell a high priest rings: 45 metres high, with 17
+  gates and 8 pillars for 17 August 1945. Inside, 33 dioramas run from prehistory to independence, and stairs go up to
+  a view over Denpasar. Governor Ida Bagus Mantra had the idea in 1980. President Megawati inaugurated it on 14 June
+  2003; the infobox has it opened in 2004, and the Indonesian article misprints 2013.
+  The I AM Bali museum on the ground floor is iam-bali.

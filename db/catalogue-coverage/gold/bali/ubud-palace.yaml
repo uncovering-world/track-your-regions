@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ubud-palace
+ids: {wikidata: Q19646466}
+statements:
+  name: Ubud Palace
+  alias: [Puri Saren Agung, Puri Saren, Puri Agung Ubud, Istana Ubud, Puri Ubud]
+  shape: point
+  location: {lat: -8.5068, lon: 115.2626}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikipedia.org/wiki/Ubud_Palace"}
+  construction:
+    - {from: "1800", until: "1823", source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "bounds, not dates: the reign of Tjokorda Putu Kandel, under whom the palace took its present form"}
+    - {from: "1917", until: "", source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "restored after the earthquake of 1917, quickly by the article"}
+  maker:
+    - {value: I Gusti Nyoman Lempad, role: artist, source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "of many of the stone carvings"}
+  stood: {from: "1823", source: "https://en.wikipedia.org/wiki/Ubud_Palace", note: "by the end of the reign"}
+  use:
+    - {value: residence of the royal family of Ubud, source: "https://travel.detik.com/domestic-destination/d-7203999/cek-harga-tiket-dan-jam-operasional-puri-ubud-dan-megah-itu", note: "their official seat since the late 19th century; the family still lives here"}
+    - {value: dance stage, source: "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan", note: "legong and barong every evening, about Rp 100,000"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan", note: "only a small part, the front court; free, 09:00-17:00 by Wikivoyage"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ubud_Palace"
+  address: "Jalan Raya Ubud 8, Ubud, Gianyar"
+  picture: "Entrance Gate, Ubud Palace, Bali 1639.jpg"
+  outline: {osm: way/284575978}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ubud_Palace"
+  - "https://id.wikipedia.org/wiki/Istana_Ubud"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://travel.detik.com/domestic-destination/d-7203999/cek-harga-tiket-dan-jam-operasional-puri-ubud-dan-megah-itu"
+  - "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan"
+unmodelled:
+  - {fact: "Ubud Palace took its present form in the reign of Tjokorda Putu Kandel, 1800 to 1823, and no page says in which years", missing: "a building's date known only by the reign of its builder; a period holds a start and an end, not the bounds between which it was built"}
+  - fact: "Most of Ubud Palace is the family's and shut: a visitor sees a part of the front court"
+    missing: "courts shut to visitors: access and closure speak of the whole palace"
+notes: |
+  The palace of the royal family at the crossroads of Ubud, across the street from the market: carved gates and
+  pavilions, whose front court a visitor may walk about in ten minutes. The family's own courts are shut. It took foreign guests
+  from 1928. The Pura Marajan Agung to the north is the family's private temple. The dances in the evening are
+  legong-at-ubud-palace.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lapangan-puputan-margarana
+statements:
+  name: Lapangan Puputan Margarana (Renon)
+  alias: [Renon Square, Lapangan Niti Mandala Renon, Lapangan Puputan Renon, Puputan Park]
+  shape: area
+  location: {lat: -8.671991, lon: 115.233936}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  stood: true
+  access: {value: open, source: "https://ebooks.denpasartourism.com/en/museum-3d-i-am-bali/", note: "a green field where people of the city rest and do sport; car-free on Sundays"}
+  visible: something
+  address: "Jalan Raya Puputan, Renon, Denpasar"
+  picture: "008 View South from the Platform, Bajra Sandhi Monument, Denpasar City, Bali, photograph by Anandajoti Bhikkhu.jpg"
+  outline: {osm: way/225169977}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikivoyage.org/wiki/Denpasar"
+  - "https://id.wikipedia.org/wiki/Monumen_Bajra_Sandhi"
+  - "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"
+  - "https://ebooks.denpasartourism.com/en/museum-3d-i-am-bali/"
+  - "https://www.openstreetmap.org/relation/7789828"
+notes: |
+  The great lawn of the government quarter of Denpasar, 13.8 hectares around bajra-sandhi-monument, with the governor's office
+  on its northern edge.
+  The Indonesian article tells two fields apart beside the monument, Niti Mandala to the west and Puputan Renon to the
+  north; the guide and the survey take the whole as one. The name is of the battle of Marga, whose own ground is
+  margarana-memorial. No Wikidata item of it was found, and no page read says when it was laid out.

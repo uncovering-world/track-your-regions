@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-dalem-ped
+ids: {wikidata: Q102234419}
+statements:
+  name: Pura Dalem Ped
+  alias: [Pura Dalem Penataran Ped, Pura Ped, Pura Dalem Nusa]
+  shape: point
+  location: {lat: -8.67785, lon: 115.51827}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: "https://en.wikivoyage.org/wiki/Nusa_Penida"}
+  stood: true
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nusa_Penida", note: "in full ceremonial dress, sarong and sash, for men and women alike"}
+  visible: something
+  address: "Ped, Nusa Penida, Klungkung"
+  picture: {rule: "the split gate or the shrines of the temple at Ped, by the north coast road", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nusa_Penida"
+  - "https://ban.wikipedia.org/wiki/Pura_Dalem_Ped"
+  - "https://www.detik.com/bali/budaya/d-6405439/mengulik-sejarah-asal-usul-pura-dalem-ped-dan-pantangannya"
+  - "https://www.balipost.com/news/2025/07/06/470592/Lokasinya-Nempel-Pura-Dalem-Ped,...html"
+notes: |
+  The great temple of Nusa Penida, on the north coast road, to which many Balinese come on pilgrimage every year: four
+  temples in one ground, Pura Segara, Pura Taman, that of Ratu Gede and the Penataran Agung. At the full moon the ceremony goes
+  on into the night. It was Pura Dalem Nusa until its three wonder-working masks made it famous as Ped; the masks had been lost by the
+  priest Ida Pedanda Abiansemal, who found them here and left them.
+  In July 2025 the regent stopped a tourist building set against its wall. Wikivoyage's point lies 240 m to the west.
+  No page read says when it was founded.

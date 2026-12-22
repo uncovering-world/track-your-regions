@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blanco-renaissance-museum
+ids: {wikidata: Q4924960}
+statements:
+  name: Blanco Renaissance Museum
+  alias: [Museum Blanco Renaissance, The Blanco Renaissance Museum, Museum Blanco]
+  shape: point
+  location: {lat: -8.5058, lon: 115.2543}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikipedia.org/wiki/Blanco_Renaissance_Museum"}
+  stood: {from: "1952~", source: "https://en.wikipedia.org/wiki/Blanco_Renaissance_Museum", note: "the painter's house; no page dates the museum's own building surely"}
+  use:
+    - {value: museum, from: "1998-12-28", source: "https://en.wikipedia.org/wiki/Blanco_Renaissance_Museum", note: "a page of detik has that day as the start of the building, and the Indonesian article the formal opening on 15 September 2001, the painter's birthday"}
+    - {value: house and studio of Antonio Blanco, from: "1952~", until: "1999-12-10", source: "https://en.wikipedia.org/wiki/Blanco_Renaissance_Museum", note: "he came in 1952 and lived and worked here for the rest of his life; the day of his death is the other articles'"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6651273/mengenal-museum-blanco-renaissance-sejarah-jam-buka-dan-harga-tiket", note: "every day 09:00-17:00; Rp 100,000 for foreigners"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blanco_Renaissance_Museum"
+  address: "Jalan Raya Campuhan, Ubud, Gianyar"
+  picture: "Antonio Blanco le musée.JPG"
+kinds:
+  art-museums: {}
+  famous-peoples-places: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Blanco_Renaissance_Museum"
+  - "https://id.wikipedia.org/wiki/Museum_Blanco_Renaissance"
+  - "https://en.wikipedia.org/wiki/Antonio_Blanco_(painter)"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://www.detik.com/bali/wisata/d-6651273/mengenal-museum-blanco-renaissance-sejarah-jam-buka-dan-harga-tiket"
+notes: |
+  The house of the painter Antonio Blanco, born in Manila, above the Campuhan valley, on ground the king of Ubud gave him:
+  about 300 of his paintings, most of them of women, his studio, where his son Mario paints, a family temple, a restaurant and a
+  garden of rare birds that the museum breeds.
+  The museum has no website to name: blancomuseum.com no longer belongs to it.

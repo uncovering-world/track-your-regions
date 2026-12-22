@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-rudana
+ids: {wikidata: Q6940689}
+statements:
+  name: Museum Rudana
+  alias: [Rudana Art Museum, Museum dan Galeri Seni Rudana]
+  shape: point
+  location: {lat: -8.52964, lon: 115.27128}
+  placed_in: Indonesia > Bali > Gianyar
+  within:
+    - {value: ubud, source: "https://id.wikipedia.org/wiki/Museum_dan_Galeri_Seni_Rudana", note: "in the village of Peliatan, in its district"}
+    - {value: peliatan, source: "https://www.openstreetmap.org/relation/20447654", note: "by its point, inside OpenStreetMap's outline"}
+  construction: {from: "1990-12-22", until: "1995-12-26", source: "https://id.wikipedia.org/wiki/Museum_dan_Galeri_Seni_Rudana", note: "from the first stone to the opening by President Suharto; blessed on 11 August 1995"}
+  maker:
+    - {value: Nyoman Rudana, role: architect, source: "https://en.wikipedia.org/wiki/Museum_Rudana", note: "the founder"}
+  stood: {from: "1995-12-26", source: "https://id.wikipedia.org/wiki/Museum_dan_Galeri_Seni_Rudana"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "Monday to Saturday 09:00-17:00, Sunday from 12:00; 20,000 rupiah"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_Rudana"
+  address: "Jalan Cok Rai Pudak 44, Peliatan, Ubud, Gianyar"
+  picture: "Museum Rudana in Ubud, Bali, Indonesia.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_Rudana"
+  - "https://id.wikipedia.org/wiki/Museum_dan_Galeri_Seni_Rudana"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://news.detik.com/berita/d-8714936/hari-museum-indonesia-menbud-dorong-museum-jadi-motor-pertumbuhan-ekonomi"
+  - "https://www.openstreetmap.org/relation/20447654"
+notes: |
+  More than 400 paintings and sculptures in a house of three storeys built to Balinese rules, of red brick and
+  white sandstone: Affandi, Basuki Abdullah, Srihadi and Gunarsa below, and the old masters of Ubud and Batuan, Lempad and Kobot, on the
+  top floor. Indonesia's Museum Day was kept here in October 2026.
+  The English article misprints the first stone as the day of the opening, and its infobox takes the blessing for the
+  founding. The two articles give its land as 10,000 and 2,500 square metres.

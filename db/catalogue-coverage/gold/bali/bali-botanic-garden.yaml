@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-botanic-garden
+ids: {wikidata: Q2563728}
+statements:
+  name: Bali Botanic Garden
+  alias: [Kebun Raya Eka Karya, Kebun Raya Bali, Kebun Raya Bedugul, Bali Botanical Gardens]
+  shape: area
+  location: {lat: -8.2778, lon: 115.1544}
+  placed_in: Indonesia > Bali > Tabanan
+  within: {value: bedugul, source: "https://en.wikipedia.org/wiki/Bali_Botanic_Garden"}
+  stood: {from: "1959-07-15", source: "https://id.wikipedia.org/wiki/Kebun_Raya_Bali", note: "the day it was inaugurated, then of 50 hectares"}
+  closure: {from: "1965", until: "1975-04-30", source: "https://en.wikipedia.org/wiki/Bali_Botanic_Garden", note: "work stopped in the political turmoil and the garden was reopened ten years later; the Indonesian article dates the return of the garden's own staff to 1 April 1975"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7950759/10-rekomendasi-objek-wisata-di-tabanan-untuk-menikmati-libur-idul-adha-2025", note: "every day from 08:00 to 16:00 or 17:00; Rp 15,500, at weekends and on holidays Rp 25,500"}
+  visible: something
+  website: "https://kebunraya.id/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bali_Botanic_Garden"
+  address: "Candikuning, Baturiti, Tabanan"
+  picture: "Bali Botanic Garden entrance gate Indonesia.jpg"
+  outline: {osm: way/460354842}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Bali_Botanic_Garden"
+  - "https://id.wikipedia.org/wiki/Kebun_Raya_Bali"
+  - "https://en.wikivoyage.org/wiki/Bedugul"
+  - "https://kebunraya.id/"
+  - "https://www.detik.com/bali/wisata/d-7950759/10-rekomendasi-objek-wisata-di-tabanan-untuk-menikmati-libur-idul-adha-2025"
+notes: |
+  The largest botanic garden in Indonesia, at about 1,300 metres on the slopes of Tapak Hill above Lake Bratan: begonias,
+  orchids, ferns, bamboo, cacti and the plants of Balinese medicine and rites, between lawns and remnants of mountain forest,
+  17 to 25 degrees by day. Eka Karya, the first work, is its name as the first garden of independent Indonesia. It grew
+  from 50 hectares to 129.2 after 1975 and to 157.5 in 2001. The national research agency BRIN owns it, and a company
+  has run it since 2020.
+  Its three points, of the two articles and Wikivoyage, lie within 500 m of each other in the garden. The old address
+  www.kebunrayabali.com no longer belongs to it.

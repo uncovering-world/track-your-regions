@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-dalem-agung-padangtegal
+ids: {wikidata: Q7260781}
+statements:
+  name: Pura Dalem Agung Padangtegal
+  alias: [Padangtegal Great Temple of Death, Main Temple of the Monkey Forest]
+  shape: point
+  location: {lat: -8.518822, lon: 115.258383}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: sacred-monkey-forest, source: "https://en.wikipedia.org/wiki/Pura_Dalem_Agung_Padangtegal", note: "in the south-west of its grounds"}
+  construction: {from: "1350%", until: "1350%", source: "https://en.wikipedia.org/wiki/Pura_Dalem_Agung_Padangtegal", note: "the middle of the 14th century, by the palm-leaf book Pura Purana as the forest's own page reads it"}
+  stood: {from: "1350%", source: "https://en.wikipedia.org/wiki/Pura_Dalem_Agung_Padangtegal"}
+  dedicated_to: [Q11378]
+  access: {value: restricted, source: "https://monkeyforestubud.com/temples/", note: "open for the prayers of the local community only"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Dalem_Agung_Padangtegal"
+  address: "Padangtegal, Ubud, Gianyar"
+  picture: "Pura Dalem Agung Padantegal 200507.jpg"
+  outline: {osm: way/372549486}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Pura_Dalem_Agung_Padangtegal"
+  - "https://id.wikipedia.org/wiki/Pura_Dalem_Agung_Padangtegal"
+  - "https://monkeyforestubud.com/temples/"
+notes: |
+  The temple of the dead of Padangtegal village and the main one of the three in the Monkey Forest, where God is
+  worshipped as Shiva, who dissolves and transforms. The ground before it belongs to one of the forest's troops of macaques.
+  By Pura Prajapati, the cremation temple of the forest, the village buries its dead until the common cremation, held every five years.

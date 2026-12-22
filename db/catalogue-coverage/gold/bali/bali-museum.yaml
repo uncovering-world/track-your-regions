@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-museum
+ids: {wikidata: Q1992789}
+statements:
+  name: Bali Museum
+  alias: [Museum Bali, Museum Negeri Propinsi Bali, UPTD Museum Bali]
+  shape: point
+  location: {lat: -8.6575, lon: 115.218528}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  construction:
+    - {from: "1910", until: "1910", source: "https://id.wikipedia.org/wiki/Museum_Bali", note: "the first building, the Gedung Arca; Wikivoyage has it brought down by the earthquake of 1917"}
+    - {from: "1931", until: "1931", source: "https://en.wikipedia.org/wiki/Bali_Museum", note: "the museum as it was opened in 1932"}
+    - {from: "1969", until: "", source: "https://id.wikipedia.org/wiki/Museum_Bali", note: "extended to the south, for a library, an auditorium, a store and temporary shows"}
+  maker:
+    - {value: P.J. Moojen, role: architect, source: "https://en.wikipedia.org/wiki/Bali_Museum", note: "of 1931"}
+    - {value: I Gusti Gede Ketut Kandel, role: architect, source: "https://id.wikipedia.org/wiki/Museum_Bali", note: "of 1910"}
+    - {value: I Gusti Ketut Rai, role: architect, source: "https://id.wikipedia.org/wiki/Museum_Bali", note: "of 1910"}
+    - {value: Curt Grundler, role: architect, source: "https://id.wikipedia.org/wiki/Museum_Bali", note: "of 1910; a German"}
+  stood:
+    - {from: "1910", until: "1917", reason: collapsed, source: "https://en.wikivoyage.org/wiki/Denpasar", note: "in the earthquake"}
+    - {from: "1931", source: "https://en.wikipedia.org/wiki/Bali_Museum"}
+  use:
+    - {value: museum, from: "1910", until: "1917", source: "https://en.wikivoyage.org/wiki/Denpasar"}
+    - {value: museum, from: "1932-12-08", source: "https://id.wikipedia.org/wiki/Museum_Bali", note: "the day it opened to the public"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8610972/museum-bali-etalase-kebudayaan-pulau-dewata", note: "08:00-16:30, shut on national holidays; Rp 100,000 for foreigners, in August 2026"}
+  visible: something
+  website: "https://disbud.baliprov.go.id/museum-bali/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bali_Museum"
+  address: "Jalan Mayor Wisnu 1, Denpasar"
+  picture: "Bali Museum.jpg"
+  outline: {osm: way/311676978}
+kinds:
+  history-museums: {}
+  art-museums: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Museum_Bali"
+  - "https://en.wikipedia.org/wiki/Bali_Museum"
+  - "https://en.wikivoyage.org/wiki/Denpasar"
+  - "https://ebooks.denpasartourism.com/en/museum-bali/"
+  - "https://www.detik.com/bali/wisata/d-8610972/museum-bali-etalase-kebudayaan-pulau-dewata"
+  - "https://www.openstreetmap.org/relation/7789828"
+notes: |
+  The museum of the province on the eastern side of Puputan Square, with walls, courts and gates after the palaces of
+  Denpasar, and pavilions named for Tabanan, Karangasem and Buleleng, each in its regency's style. It holds 16,891
+  objects: masks, textiles, krises, manuscripts, coins and finds of the first people of the island.
+  The Dutch assistant resident W.F.J. Kroon started it with the help of the rajas of Buleleng, Tabanan, Badung and
+  Karangasem, and Walter Spies sat on its board. The state took it in 1965 and gave it back to the province in 2000.
+  pura-jagatnatha-denpasar next door is a temple of its own.

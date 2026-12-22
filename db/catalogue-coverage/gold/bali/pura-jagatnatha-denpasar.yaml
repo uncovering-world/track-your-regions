@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-jagatnatha-denpasar
+ids: {wikidata: Q126048760}
+statements:
+  name: Pura Jagatnatha
+  alias: [Pura Agung Jagatnatha, Pura Agung Jagatnata, Jagatnata Temple]
+  shape: point
+  location: {lat: -8.65667, lon: 115.21889}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  construction:
+    - {from: "1965", until: "1968-05-13", source: "https://ebooks.denpasartourism.com/en/pura-agung-jagatnata/", note: "designed from 1 January 1965, halted after 30 September; the lotus throne finished on 13 December 1967, the temple inaugurated at the full moon of 13 May 1968. Wikivoyage and the article of Denpasar give 1953"}
+    - {from: "2023-03", until: "", source: "https://ebooks.denpasartourism.com/en/pura-agung-jagatnatha-titik-awal-wisata-kota-denpasar-yang-sarat-nilai-spiritual-dan-sejarah/", note: "walls, shrines and pavilions renewed in red stone; the lotus throne was kept as it was"}
+  maker:
+    - {value: Anak Agung Ketut Anggara, role: architect, source: "https://ebooks.denpasartourism.com/en/pura-agung-jagatnata/", note: "he drew the design and led the builders"}
+  stood: {from: "1968-05-13", source: "https://ebooks.denpasartourism.com/en/pura-agung-jagatnata/"}
+  dedicated_to: [Q4674185]
+  access: {value: open, source: "https://ebooks.denpasartourism.com/en/pura-agung-jagatnatha-titik-awal-wisata-kota-denpasar-yang-sarat-nilai-spiritual-dan-sejarah/", note: "day and night, tourists too, who must not disturb the prayers; a donation and a sarong at the door by Wikivoyage"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Pura_Jagatnatha"
+  address: "Jalan Mayor Wisnu, Denpasar"
+  picture: "Pura Jagatnatha in Bali; David Stanley; November 2011.jpg"
+  outline: {osm: way/311676979}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://ebooks.denpasartourism.com/en/pura-agung-jagatnata/"
+  - "https://ebooks.denpasartourism.com/en/pura-agung-jagatnatha-titik-awal-wisata-kota-denpasar-yang-sarat-nilai-spiritual-dan-sejarah/"
+  - "https://pt.wikipedia.org/wiki/Pura_Jagatnatha"
+  - "https://en.wikipedia.org/wiki/Denpasar"
+  - "https://en.wikivoyage.org/wiki/Denpasar"
+  - "https://www.openstreetmap.org/relation/7789828"
+notes: |
+  The largest temple in Denpasar, east of Puputan Square and wall to wall with bali-museum. It belongs to the state and
+  to no village, and so is open to every Hindu; it is dedicated to Sang Hyang Widhi Wasa, the one supreme god, whose tall
+  lotus throne on the cosmic turtle is its main shrine. Great ceremonies come twice a month, at the full and the dark moon.

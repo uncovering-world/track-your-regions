@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: kerta-gosa-ceiling-paintings
+statements:
+  name: Ceiling paintings of the Kerta Gosa
+  alias: [Kamasan-style ceiling of the Hall of Justice]
+  held_at: {value: klungkung-palace, source: "https://en.wikipedia.org/wiki/Klungkung_Palace", note: "on the ceiling of the Kerta Gosa pavilion"}
+  iconic: true
+  work_type: painting
+  picture: "Bali, Kerta Gosa 1.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Klungkung_Palace"
+  - "https://id.wikipedia.org/wiki/Istana_Klungkung"
+  - "https://en.wikivoyage.org/wiki/Klungkung"
+  - "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung"
+unmodelled:
+  - {fact: "The paintings were probably first done in the middle of the 19th century and were renewed in 1918, 1933 and 1963, with single panels repaired in the 1980s and 1990s", missing: "a work's date of making and the dates of its repainting; construction is a place's field, and a work has no period of its own"}
+  - {fact: "The repaintings of the 20th century are by artists of Kamasan village such as Kaki Rambut, Pan Seken, Mangku Mura and Nyoman Mandra, and the first painters are not named", missing: "the makers of a work repainted by one village over a century: maker would give the four named for the whole"}
+notes: |
+  Rows of painted panels under the roof of the old court of justice, in the wayang style of Kamasan: the punishments
+  and rewards of the afterlife, which the accused looked up at while they waited, told by the journey of Bima through hell and
+  heaven, with the Tantri tales, the story of Garuda and the omens of earthquakes. The Bale Kambang beside it has a
+  painted ceiling of its own. For the
+  palace's paintings of the 18th century an infobox names Gde Marsadi and the people of Kamasan. No Wikidata item of the paintings was found.
