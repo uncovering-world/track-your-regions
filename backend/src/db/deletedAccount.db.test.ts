@@ -156,7 +156,7 @@ beforeEach(async () => {
      VALUES ($2, 'closure', 'node/912711', 'off', NOW(), 'b', 2023, $1, NOW())`, [leaver, ART],
   );
   await pool.query('INSERT INTO experience_treasure_periods (link_id, ordinal, source_id, decided_by, decided_at) VALUES ($2, 1, 11, $1, NOW())', [leaver, link]);
-  await pool.query(`INSERT INTO experience_view_choices (experience_id, field, views, decided_by) VALUES ($2, 'name', '[]', $1)`, [leaver, ART]);
+  await pool.query(`INSERT INTO experience_view_choices (experience_id, field, views, decided_by) VALUES ($2, 'name', '{}', $1)`, [leaver, ART]);
   await pool.query(
     `INSERT INTO experience_visit_questions (membership_id, reading, confidence, answer, answered_by, answered_at)
      VALUES ($2, 'nothing', 0.9, 'kept', $1, NOW())`, [leaver, art],

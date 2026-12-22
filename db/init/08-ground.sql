@@ -324,10 +324,10 @@ END;
 $$;
 
 -- Class (b): where a part of a serial site stands (ADR-0242 decision 3, ADR-0244), the one rule both
--- writers of its coordinate read: the follower of the site's list (partFollowsSql) and a kind's run
--- (partNamedGround.ts). here is the point it stands at otherwise, the list's point or the coordinate the
--- run writes; seen is the run's own view where it differs, as a kind's record on a church's walls
--- beside the list's point the place keeps. A part with no outline of its own stands here. One with
+-- writers of its coordinate read: the follower of the site's list (partFollowsSql) and the derivation
+-- of a part in a kind (shown_reading(), db/init/17-shown-values.sql). here is the point it stands at
+-- otherwise, the list's point or the first of its sources' in their order; seen is the next source's,
+-- as a kind's record on a church's walls beside the list's point. A part with no outline of its own stands here. One with
 -- an outline stands here where that lies on it, else at seen where that does (within 10 m,
 -- LOCATION_UNCHANGED_METERS of @tyr/shared/moves: a nearer point is no move); else on it, at a point on
 -- the surface of its piece nearest those points (on_outline), where the object names the part by
@@ -365,23 +365,29 @@ LANGUAGE sql STABLE AS $$
     FROM (SELECT 1) one LEFT JOIN verdict v ON true
 $$;
 
+-- The bodies are not checked here: 17-shown-values.sql, loaded after this file, makes what the function reads.
+SET check_function_bodies = off;
+
 -- Class (b): the point a place that must hold a coordinate again takes back (ADR-0218 decision 5),
 -- and the point an outline or a line is tested against while it holds none: the coordinate a curator
--- claimed, where one is kept; else where part_stands_at() stands the point the place is given, as
--- each writer of a part's coordinate asks it (ADR-0244 decision 1). The point given is the one its
--- kind records report, an admitted record's before a refused one's, the kind with the lowest id
--- first: the Canal du Midi's is its World Heritage record's. A part of a serial site that no kind
--- offers has none, and is given the point the site's list gives its line, on its record in the whole
--- (source 10, ADR-0198, ADR-0242). A place with no outline of its own stands at the point given; a
--- part with one stands on the object naming it by its component's reference and its item, at any
--- distance, or on an outline of its own within 500 m, a point given on it staying where it is. Suyab,
--- whose Archaeology record states a point 5 km from the ruins the object naming it by both ids
--- outlines, stands on them and stays an area; Weiße Stadt stands at its list point again if
--- OpenStreetMap stops drawing it; Khor Rori, whose list point lies 106 km from its walls, stands on
--- them.
+-- claimed, where one is kept; else the coordinate the order of its sources shows (shown_reading(),
+-- db/init/17-shown-values.sql, ADR-0287), where a record that counts gives one, so the point its
+-- outline is tested against is the one it would stand at without it. Where none does, as on a place
+-- whose every kind refused it, the point its kind records report, an admitted record's before a
+-- refused one's, the kind with the lowest id first; and for a part of a serial site that no kind
+-- offers, the point the site's list gives its line, on its record in the whole (source 10, ADR-0198,
+-- ADR-0242). Either point is stood by part_stands_at(), as each writer of a part's coordinate asks it
+-- (ADR-0244 decision 1): a place with no outline of its own stands at the point given; a part with one
+-- stands on the object naming it by its component's reference and its item, at any distance, or on an
+-- outline of its own within 500 m, a point given on it staying where it is. Suyab, whose Archaeology
+-- record states a point 5 km from its ruins, stands on them where the list does and stays an area;
+-- Weiße Stadt stands at its list point again if OpenStreetMap stops drawing it; Khor Rori, whose list
+-- point lies 106 km from its walls, stands on them.
 CREATE OR REPLACE FUNCTION place_reference_point(place integer, claimed geometry) RETURNS geometry
 LANGUAGE sql STABLE AS $$
   SELECT coalesce(claimed, (
+    SELECT shown.location FROM shown_reading(place) shown
+     WHERE EXISTS (SELECT 1 FROM counted_views(place) v WHERE v.location IS NOT NULL)), (
     SELECT stood.point
       FROM (SELECT coalesce((
               SELECT r.reported_location FROM source_records r
@@ -395,6 +401,7 @@ LANGUAGE sql STABLE AS $$
      CROSS JOIN LATERAL part_stands_at(place, given.point, NULL) stood
      WHERE given.point IS NOT NULL))
 $$;
+RESET check_function_bodies;
 
 -- What part_stands_at() and part_own_outline() replaced (#2816).
 DROP FUNCTION IF EXISTS part_named_point(integer);
