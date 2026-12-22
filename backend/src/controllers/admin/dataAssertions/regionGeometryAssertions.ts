@@ -357,10 +357,10 @@ const publicViewRegionWithoutGeometry: CatalogueAssertion = {
  * Both halves are exact rather than thresholds, because simplification does not
  * add rings and the rungs at 5 km and finer keep every part. And the second half
  * is what a *library* change would trip: `ST_CoverageSimplify` neither drops a
- * piece nor closes a hole on PostGIS 3.5.6 / GEOS 3.14.1 — measured, a 100 m
+ * piece nor closes a hole on PostGIS 3.7.0 / GEOS 3.15.1 — measured, a 100 m
  * speck 50 km from a square and a 200 m lake inside it both survive a 5 km
- * pass — but `docker-compose.yml` pins `postgis/postgis:17-3.5-alpine`, which
- * floats GEOS. This is the rule that notices when it stops being true.
+ * pass — but a new image in `docker-compose.yml` can bring a new GEOS. This is
+ * the rule that notices when it stops being true.
  *
  * Counting rings and parts is not a second copy of what the pass computes, so
  * this cannot agree with a broken writer the way a re-derivation would. What it

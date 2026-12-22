@@ -362,6 +362,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) | Famous people's places are a kind, named by what happened there | Accepted | 2026-12-22 |
 | [0282](0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md) | A sign-in while an account waits to be erased only cancels that or erases it now | Accepted | 2026-12-22 |
 | [0283](0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) | The target model's ideas are taken where one thing has several writers, and its storage is not | Accepted | 2026-12-22 |
+| [0285](0285-the-database-runs-on-debians-postgresql-18-and-orders-text-by-code-point.md) | The database runs on Debian's PostgreSQL 18 and PostGIS 3.7, and orders text by code point | Accepted | 2026-12-22 |
 | [0292](0292-the-land-is-divided-three-ways-and-each-division-has-one-name.md) | The land is divided three ways, and each division has one name | Accepted | 2026-12-22 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 

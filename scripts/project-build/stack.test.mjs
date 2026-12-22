@@ -1,8 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildTarget, envFileText, readEnvFile, stackVariables } from './stack.mjs';
+import { repoFile } from '../repo-root.mjs';
+import { buildTarget, databaseVolume, envFileText, readEnvFile, stackVariables } from './stack.mjs';
 
 const ROOT = '/checkout';
 
@@ -100,6 +101,18 @@ describe('buildTarget', () => {
   it('takes a data directory elsewhere, a sample continent, the kept gates of a deployment and the copies on disk', () => {
     expect(buildTarget({ BUILD_DATA_DIR: '/srv/build-data', BUILD_GADM_CONTINENT: 'Oceania', BUILD_GATE: 'keep', BUILD_DUMPS_FROM: 'local' }, ROOT))
       .toMatchObject({ dataDir: '/srv/build-data', continent: 'Oceania', gate: 'keep', dumpsFrom: 'local' });
+  });
+});
+
+describe('databaseVolume', () => {
+  it('is the volume docker-compose.yml mounts for the cluster and declares', () => {
+    const compose = readFileSync(repoFile('docker-compose.yml'), 'utf8');
+    expect(compose.slice(compose.indexOf('\nvolumes:\n'))).toContain(`\n  ${databaseVolume(compose)}:`);
+  });
+
+  it('refuses a file whose db service keeps its cluster in no volume', () => {
+    const elsewhere = 'services:\n  db:\n    image: x\n  backend:\n    volumes:\n      - data:/var/lib/postgresql\n';
+    expect(() => databaseVolume(elsewhere)).toThrow(/no data volume/);
   });
 });
 

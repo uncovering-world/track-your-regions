@@ -398,11 +398,11 @@ the signature because narrowing it would leave the four-argument function behind
 on every database that already holds it, beside the new one — the same hazard
 `simplify_coverage_regions()` names about widening its own.
 
-The two fallback stages are gone. Measured on PostGIS 3.5.6 / GEOS 3.14.1,
+The two fallback stages are gone. Measured on PostGIS 3.7.0 / GEOS 3.15.1,
 coverage simplification drops neither a part nor a hole — a 100 m speck 50 km
 from a square and a 200 m lake inside it both survive a 5 km pass — so the retry
 at a tolerance scaled to the largest part's width has nothing left to catch. That
-is a measurement, not a documented guarantee, and the image tag floats GEOS: the
+is a measurement, not a documented guarantee, and a new image brings a new GEOS: the
 catalogue check `rung-unlike-its-source` is what notices if it stops holding, and
 the last resort stays — a rung that came back empty keeps the unsimplified shape
 rather than nothing.
@@ -871,12 +871,12 @@ the rule keeps having exactly one implementation.
 
 ## PostGIS requirements
 
-**PostGIS 3.4+ with GEOS 3.12+** is the floor, and `docker-compose.yml` pins
-`postgis/postgis:17-3.5-alpine` to clear it — the Debian image's GEOS 3.9 lacks
-`ST_CoverageSimplify` entirely. Measured here at PostGIS 3.5.6 / GEOS 3.14.1;
-the tag floats within 3.5, which is why what the pass does about pieces and
-holes is watched by a catalogue check rather than asserted from a version. What
-needs it:
+**PostGIS 3.4+ with GEOS 3.12+** is the floor. `docker-compose.yml` runs
+`postgis/postgis:18-3.7` (PostGIS 3.7.0, GEOS 3.15.1), pinned by digest
+([ADR-0285](../decisions/0285-the-database-runs-on-debians-postgresql-18-and-orders-text-by-code-point.md)).
+A new digest can bring a new GEOS, so what the pass does about pieces and holes
+is watched by a catalogue check rather than asserted from a version. What needs
+the floor:
 - `ST_CoverageSimplify` — the four rungs `simplify_for_zoom()` fills (ADR-0036):
   topology-preserving Visvalingam-Whyatt within one row. It is also what
   `simplify_coverage_regions()` runs over a sibling set, which is where a border

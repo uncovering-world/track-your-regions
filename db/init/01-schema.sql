@@ -1614,13 +1614,13 @@ $$ LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE;
 -- 610 -- for 1.1 % and 2.1 % fewer vertices rather than more. See ADR-0036.
 --
 -- Nothing is annihilated, which is what the two fallback stages the VW version
--- carried existed for. Measured on PostGIS 3.5.6 / GEOS 3.14.1, coverage
+-- carried existed for. Measured on PostGIS 3.7.0 / GEOS 3.15.1, coverage
 -- simplification drops neither a part nor a hole: a 100 m speck 50 km from a
 -- square and a 200 m lake inside it both survive a 5 km pass, and all 26,151 of
 -- Asia's pieces survive both rungs. VW did not -- it dropped 436 of them at the
--- 1 km rung on the vertex floor below, against rule 12. docker-compose.yml pins
--- postgis/postgis:17-3.5-alpine, which floats GEOS, so the day that stops being
--- true is caught by the catalogue check rung-unlike-its-source rather than by
+-- 1 km rung on the vertex floor below, against rule 12. A new image in
+-- docker-compose.yml can bring a new GEOS, so the day that stops being true is
+-- caught by the catalogue check rung-unlike-its-source rather than by
 -- this comment. The last resort below stays for the same reason: a rung that
 -- came back empty keeps the unsimplified shape rather than nothing.
 --

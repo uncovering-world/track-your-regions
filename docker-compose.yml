@@ -1,15 +1,23 @@
 services:
   db:
-    image: postgis/postgis:17-3.5-alpine  # Alpine has GEOS 3.12+; Debian has 3.9 which lacks ST_CoverageSimplify
+    # PostgreSQL 18 and PostGIS 3.7 on Debian, pinned by digest (ADR-0285).
+    image: postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
     container_name: ${STACK_NAME:-tyr-ng}-db
     environment:
       POSTGRES_DB: ${DB_NAME:-track_regions}
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      # Text is ordered by Postgres itself, by code point, so an image update
+      # with another C library cannot reorder an index (ADR-0285). Read by
+      # initdb alone, on an empty volume.
+      POSTGRES_INITDB_ARGS: --locale-provider=builtin --builtin-locale=C.UTF-8
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      # The image keeps its cluster in a directory per major version
+      # (18/docker) and takes the volume one level up. The volume is named for
+      # the major version: a cluster of 17 stays whole in postgres_data.
+      - postgres18_data:/var/lib/postgresql
       - ./db/init:/docker-entrypoint-initdb.d:ro,z
     # Over TCP, not the socket: a fresh volume runs db/init on a temporary
     # server that listens on the socket alone and then restarts, so a probe
@@ -159,7 +167,7 @@ services:
       - ${DATA_DIR:-./data}:/app/data:z
       # The database's volume, read-only and only so its disk's free space can
       # be read (DB_DISK_DIR above): the files in it are the postgres user's.
-      - postgres_data:/app/db-disk:ro
+      - postgres18_data:/app/db-disk:ro
     depends_on:
       db:
         condition: service_healthy
@@ -331,4 +339,4 @@ services:
         condition: service_healthy
 
 volumes:
-  postgres_data:
+  postgres18_data:

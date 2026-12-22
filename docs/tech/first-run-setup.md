@@ -333,8 +333,8 @@ geometry computation (`geometry_computations.status`) in `running` or
    are deleted at the end.
 2. **Stop.** `docker compose stop backend dump-worker martin db` on the
    development stack, then the build stack's backend, dump worker and database.
-3. **The old database, aside.** A new volume named after the move (for
-   example `<project>_postgres_data_pre2129`, refused if it exists) receives a
+3. **The old database, aside.** A new volume, named after the old one and
+   the issue (`<project>_<volume>_pre<issue>`, refused if it exists), receives a
    reflink copy of the development volume (`cp -a --reflink=always`), and the
    copy is checked by file count and apparent size before anything else
    changes.
@@ -377,6 +377,47 @@ admin grants each one again in the panel: a region scope could not be carried
 anyway, since the regions' ids are new. The old
 volume and the stopped build stack stay until the reconciliation of the two
 catalogues (#2130) is accepted; removing either is the maintainer's call.
+
+## Moving a database to a new major version
+
+PostgreSQL does not open a cluster of another major version. So the data volume
+in `docker-compose.yml` is named for the version it holds (`postgres18_data`,
+[ADR-0285](../decisions/0285-the-database-runs-on-debians-postgresql-18-and-orders-text-by-code-point.md)),
+and a stack that pulls such a change starts with an empty database. The old
+volume is not touched. A database with nothing worth keeping is set up again
+from the start (§ What `npm run setup` does). One worth keeping is moved:
+
+1. **Before the pull**, with no source run, dump build or geometry computation
+   going, stop what writes and take a dump:
+
+   ```bash
+   docker compose stop backend dump-worker martin
+   npm run db:dump
+   ```
+
+   Compare the free space with the database's size first: the disk holds the
+   old volume, the dump and the new volume together.
+2. **Pull**, then start the database alone. It creates its new volume and the
+   schema.
+
+   ```bash
+   docker compose up -d --wait db
+   ```
+
+3. **Restore** the dump. It replaces the empty database.
+
+   ```bash
+   npm run db:restore <file.dump>
+   ```
+
+4. **Check, then start the rest.** `spatial_ref_sys` holds 8,500 rows, the row
+   counts of `experiences` and `administrative_divisions` match the old
+   database's, and `npm run db:migrate:status` lists nothing pending. Then
+   `VACUUM (ANALYZE)` over the database, and `npm run dev`.
+
+To go back, check out the commit before the change and start the stack: it opens
+the old volume as it was left. Remove that volume only once the new database is
+trusted.
 
 ## Resetting to a clean slate
 
