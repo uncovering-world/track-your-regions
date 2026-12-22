@@ -1935,10 +1935,6 @@
   subject: cairo/egyptian-national-military-museum
   class: founding
   missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
-- fact: "The National Police Museum is in the Citadel's former prison, and no page dates that building"
-  subject: cairo/national-police-museum
-  class: first-date
-  missing: "a building that stands and that no page dates"
 - fact: "The museum stands on the Tower of the Lions of Sultan Baybars, found in the works for it"
   subject: cairo/national-police-museum
   class: part-state
