@@ -34,6 +34,7 @@ import { DiscoverPointCard } from './DiscoverPointCard';
 import { locationLabel, pointOfRow } from '../../utils/locationLabel';
 import { partOfPin } from '../experienceMarkers/partOfPin';
 import { kindColor, shortKindName } from '../../utils/kindColors';
+import { nameInKind } from '../../utils/placeKinds';
 import { queryKeys } from '../../api/queryKeys';
 
 const LEFT_PANEL_WIDTH = 380;
@@ -148,7 +149,7 @@ export function DiscoverPage() {
   // The tab names the place: the open card, then the region in question — the
   // list's region when one is open, otherwise the level the tree stands at.
   const placeName = activeView?.regionName ?? breadcrumbs[breadcrumbs.length - 1]?.regionName;
-  useDocumentTitle([selectedExperience?.name, placeName].filter(Boolean).join(' · ') || null);
+  useDocumentTitle([selectedExperience && nameInKind(selectedExperience), placeName].filter(Boolean).join(' · ') || null);
 
   // Curation dialog state (for detail panel curate button)
   const [detailCurationTarget, setDetailCurationTarget] = useState<Experience | null>(null);

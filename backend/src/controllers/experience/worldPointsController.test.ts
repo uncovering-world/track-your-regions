@@ -32,6 +32,7 @@ vi.mock('../../db/index.js', () => ({
 import { pool } from '../../db/index.js';
 import { hasPinSql } from '../../db/readerPredicates.js';
 import { placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
+import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
 import { pinRoughSql } from '../../db/placePins.js';
@@ -165,6 +166,25 @@ describe('getWorldPoints', () => {
     it("reads whether a marker's place is placed only roughly, and an overview one's never (#1912)", async () => {
       expect((await ask({ detail: 'markers' })).sql).toContain(`${pinRoughSql('e')} IS NOT NULL AS approximate`);
       expect((await ask()).sql).not.toContain('approximate');
+    });
+  });
+
+  describe("what the pins of Famous people's places are called (ADR-0281)", () => {
+    const manor = {
+      lng: -0.63, lat: 52.81, place_id: 91, arm: 0, experience_id: 91, experience_name: 'Woolsthorpe Manor', kind_id: 11,
+      naming_lives: [{ label: 'Isaac Newton', acts: ['born'], near: false }],
+    };
+
+    it("is that kind's name for the place on its own map", async () => {
+      expect((await answer([manor], { detail: 'markers', kindId: 11 })).experienceName).toEqual(['Birthplace of Isaac Newton (Woolsthorpe Manor)']);
+      expect((await ask({ detail: 'markers', kindId: 11 })).sql).toContain(`${namingLivesSql('e')} AS naming_lives`);
+    });
+
+    it("is the place's own name on the map of every kind and of another, which read no life", async () => {
+      for (const query of [{ detail: 'markers' }, { detail: 'markers', kindId: 6 }]) {
+        expect((await answer([manor], query)).experienceName).toEqual(['Woolsthorpe Manor']);
+        expect((await ask(query)).sql).not.toContain('naming_lives');
+      }
     });
   });
 

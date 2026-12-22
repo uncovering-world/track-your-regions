@@ -972,7 +972,8 @@ than copies of them:
   filter. The row and its places are rows of the list's own virtual window, after the list's
   rows: read with the subregions, a country's tail holds every crowded city's places of the kind.
 - **The order.** A kind's list in Discover is ordered as Map mode's groups are, best known first by
-  the kind's fame (`byFame`, `utils/placeKinds.ts`), name order for a kind that measures none.
+  the kind's fame (`byFame`, `utils/placeKinds.ts`), and by the name the kind calls each place for a kind that
+  measures none (`inNameOrder`).
 - **The map.** Discover's map draws the list's places only. A tail place appears on it once its card
   is open, through the card's own points, as any selected place does.
 

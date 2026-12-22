@@ -248,3 +248,28 @@ describe('treasureOf', () => {
     expect(work.wikipedia_url).toBe('https://en.wikipedia.org/wiki/Mask_of_Agamemnon');
   });
 });
+
+describe("what each kind calls a place (ADR-0281)", () => {
+  const kind = (kind_id: number, kind_name: string) => ({
+    kind_id, kind_name, kind_priority: kind_id, type: null, source_id: 1, external_id: 'Q1', source_membership: 'present' as const,
+  });
+  const MANOR: ExperienceDetailRow = {
+    ...ACROPOLIS, name: 'Woolsthorpe Manor', kinds: [kind(6, 'Monuments & memorials'), kind(11, "Famous people's places")],
+    naming_lives: [{ label: 'Isaac Newton', acts: ['born'], near: false }],
+  };
+  const named = (row: ExperienceDetailRow) => experienceDetailOf(row, []).kinds.map(entry => entry.place_name);
+
+  it("is said of Famous people's places alone, and the place keeps its own name", () => {
+    expect(named(MANOR)).toEqual([undefined, 'Birthplace of Isaac Newton (Woolsthorpe Manor)']);
+    const detail = experienceDetailOf(MANOR, []);
+    expect(detail.name).toBe('Woolsthorpe Manor');
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(detail))).success).toBe(true);
+    const listed = experienceOf(MANOR as unknown as ExperienceListRow);
+    expect(listed.kinds.map(entry => entry.place_name)).toEqual([undefined, 'Birthplace of Isaac Newton (Woolsthorpe Manor)']);
+  });
+
+  it('is left out where it is the own name: a marker, and a place nobody is named at', () => {
+    expect(named({ ...MANOR, name: 'Birthplace of Isaac Newton' })).toEqual([undefined, undefined]);
+    expect(named({ ...MANOR, naming_lives: null })).toEqual([undefined, undefined]);
+  });
+});

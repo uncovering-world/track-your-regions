@@ -5,9 +5,11 @@
  * (`kinds`), none of them the primary one. A surface that shows one kind — a
  * Discover list of Archaeology, say — shows the place as that kind sees it: in
  * that kind's colour and with that kind's type, since the Capitoline Museums
- * are a museum in Archaeology and have no type in Art Museums.
+ * are a museum in Archaeology and have no type in Art Museums. A kind may call
+ * the place by a name of its own too (`nameInKind`).
  */
 
+import { foldLabel } from '@tyr/shared/labels';
 import { hasExtent } from './experienceTypes';
 
 interface PlaceKind {
@@ -17,6 +19,8 @@ interface PlaceKind {
   type: string | null;
   /** The kind's own listing (#1289); absent on a row cached from an answer older than the field. */
   source_membership?: 'present' | 'former';
+  /** What the kind calls the place, where that is not its own name (`nameInKind`). */
+  place_name?: string;
 }
 
 interface WithKinds {
@@ -57,6 +61,47 @@ export function shownInKind<T extends WithKinds>(row: T, kindId: number): T | nu
     kind_priority: kind.kind_priority,
     type: kind.type,
   };
+}
+
+/** What a row must carry to be named by its kind. */
+interface KindNamed {
+  name: string;
+  kind_id: number;
+  kinds?: ReadonlyArray<{ kind_id: number; place_name?: string }> | null;
+}
+
+/**
+ * What the row's kind calls the place (ADR-0281): in Famous people's places a
+ * house museum is "Birthplace of Isaac Newton (Woolsthorpe Manor)", and
+ * everywhere else it is its own name, `row.name`. Asked by every surface that
+ * shows a place under one kind. A surface over all of a place's kinds (Map
+ * mode's pins, the search) and a curator's screen read `row.name`, and a row
+ * that may stand for either says so with `ownName`. The server makes the name;
+ * nothing here words one.
+ */
+export function nameInKind(row: KindNamed, ownName = false): string {
+  if (ownName) return row.name;
+  return row.kinds?.find(kind => kind.kind_id === row.kind_id)?.place_name ?? row.name;
+}
+
+/**
+ * Whether the name the row shows holds what a reader typed, both sides folded,
+ * so a search finds what the screen shows whatever the row holds (#835). A name
+ * a kind makes holds the place's own, so either finds it. Nothing typed finds
+ * every row.
+ */
+export function nameHolds(row: KindNamed, typed: string): boolean {
+  return foldLabel(nameInKind(row)).includes(foldLabel(typed));
+}
+
+/**
+ * A kind's rows in the order of the names it calls them by. The answer lists
+ * the places by their own names, so rows no kind renames are in order already
+ * and are handed back as they came.
+ */
+export function inNameOrder<T extends KindNamed>(rows: T[]): T[] {
+  if (rows.every(row => nameInKind(row) === row.name)) return rows;
+  return [...rows].sort((a, b) => nameInKind(a).localeCompare(nameInKind(b)));
 }
 
 /**

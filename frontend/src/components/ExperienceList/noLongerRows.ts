@@ -10,6 +10,7 @@
 
 import { noLongerSectionWords } from '../shared/noLongerWords';
 import { sectionKey, sectionOf, type SectionExperience, type SectionKind } from '../shared/sectionMarks';
+import { inNameOrder } from '../../utils/placeKinds';
 import type { KindGroup } from './kindRows';
 
 /** One of a kind's sections, as the list draws it at the end of the kind's group. */
@@ -24,7 +25,7 @@ export interface NoLongerSection {
   info: string;
   count: number;
   open: boolean;
-  /** Its places, by name; drawn while open. */
+  /** Its places, by the name the kind calls them; drawn while open. */
   places: SectionExperience[];
 }
 
@@ -51,6 +52,7 @@ export function noLongerSections(
     const words = noLongerSectionWords(row.no_longer.kept_outside, row.kind_id, which, year);
     kind.push({ kindId: row.kind_id, key, section: which, ...words, count: 1, open: open.has(key), places: [row] });
   }
+  for (const section of [...sections.values()].flat()) section.places = inNameOrder(section.places);
   return sections;
 }
 

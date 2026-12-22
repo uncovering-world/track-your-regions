@@ -28,7 +28,7 @@ import {
 } from '../../api/experiences';
 import { cardPlacesQuery, siteFindsQuery } from '../../api/experienceCardQueries';
 import { typeWordsOf } from '../../utils/typeChoices';
-import { cardAsksFinds } from '../../utils/placeKinds';
+import { cardAsksFinds, nameInKind } from '../../utils/placeKinds';
 import { SiteFinds } from '../shared/SiteFinds';
 import { useAuth } from '../../hooks/useAuth';
 import { LazyPinCorrectionDialog, LazyWorkPreviewDialog } from '../shared/lazyCurationDialogs';
@@ -214,7 +214,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }} noWrap>
-            {experience.name}
+            {nameInKind(experience)}
           </Typography>
           <PlaceSubtitle subtitle={experience.subtitle} />
         </Box>
@@ -235,7 +235,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
               // the last object's photograph meanwhile (#844).
               key={imageUrl}
               src={toThumbnailUrl(imageUrl, 960)}
-              alt={experience.name}
+              alt={nameInKind(experience)}
               sx={{
                 width: '100%',
                 maxHeight: 300,

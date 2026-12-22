@@ -75,7 +75,7 @@ import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
 import { CardLocationList } from './CardLocationList';
 import type { LocationRowData } from './LocationRow';
 import { typeChipsFor } from './typeChips';
-import { cardAsksFinds } from '../../utils/placeKinds';
+import { cardAsksFinds, nameInKind } from '../../utils/placeKinds';
 
 /** A curator's *Remove ▾* on a rejected row, fetched when one is drawn: no visitor's card holds it (#863). */
 const RemoveFromRegionMenuChunk = lazyChunk(
@@ -309,6 +309,8 @@ function ExperienceExpandedDetailsComponent({
   // The row's own type, or every kind of the place beside its type on the card
   // above the groups (#1915) — built where the two cards' rule is stated once.
   const typeChips = typeChipsFor(experience, everyKind);
+  // A curator's rejected row and the card above the groups are under no kind.
+  const shownName = nameInKind(experience, everyKind || isRejected);
 
   return (
     <Box
@@ -347,7 +349,7 @@ function ExperienceExpandedDetailsComponent({
         <Box
           component="img"
           src={thumbnailUrl}
-          alt={experience.name}
+          alt={shownName}
           sx={{
             width: '100%',
             // A fixed height, not a maximum: by the time this renders the bytes
@@ -555,7 +557,7 @@ function ExperienceExpandedDetailsComponent({
         )}
         {/* The visitor's second verb, beside the first: send the place (#1192).
             Only where the page's address can name this card. */}
-        {shareUrl && <ShareButton url={shareUrl} title={experience.name} />}
+        {shareUrl && <ShareButton url={shareUrl} title={shownName} />}
 
         {/* Curator actions */}
         {onCurate && !isRejected && (

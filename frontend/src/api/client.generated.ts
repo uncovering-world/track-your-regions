@@ -2554,6 +2554,8 @@ export interface ListedKind {
      * @nullable
      */
   fame?: number | null;
+  /** What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is "Birthplace of Isaac Newton (Woolsthorpe Manor)" (ADR-0281). */
+  place_name?: string;
 }
 
 /**
@@ -3570,6 +3572,8 @@ export interface PlaceKind {
      * @nullable
      */
   fame?: number | null;
+  /** What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is "Birthplace of Isaac Newton (Woolsthorpe Manor)" (ADR-0281). */
+  place_name?: string;
 }
 
 /**
@@ -3873,6 +3877,7 @@ export interface WorldPointsResponse {
      */
   experienceId?: number[];
   name?: (string | null)[];
+  /** Markers only: what the object is called: what the kind asked for calls it, and its own name on the map of every kind. */
   experienceName?: string[];
   /** Markers only: what the pin is coloured by (`kindColors.ts` owns the palette). */
   kindId?: (number | null)[];
