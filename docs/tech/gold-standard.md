@@ -485,10 +485,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     `location`, and no `outline` either: each part holds its own (ADR-0242).
 - **A whole the survey does not name is still written** when the ground makes it one, with `expectation:
   null`. Its parts name it. A World Heritage property wider than the place the survey names is such a
-  whole: the inscription and its hectares are the Historic Sanctuary's, and Machu Picchu is part of it.
-  The Colosseum, the Roman Forum and the Palatine are `part_of` the Colosseum Archaeological Park with the
-  role `component`, and the park has no survey line. The whole's own kinds are the ones a traveller would
-  file it under.
+  whole: the inscription and its hectares are the Historic Sanctuary's, and Machu Picchu is part of it. A
+  place on another of the property's grounds, one that has no file, is `part_of` the property itself:
+  Coptic Cairo and the Nilometer, beside the old city of Historic Cairo. The Colosseum, the Roman Forum
+  and the Palatine are `part_of` the Colosseum Archaeological Park with the role `component`, and the park
+  has no survey line. The whole's own kinds are the ones a traveller would file it under.
 - **A place that stands inside an area of the gold carries `within` it**: the Arch of Constantine within
   Rome's historic centre, St Peter's within Vatican City. This is the containment a tick reads, so a tick on
   the Arch of Constantine also visits the historic centre. The model derives most of these from geometry
@@ -524,7 +525,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     dated only by a long period, such as the Kamakura, is named in the notes.
   - A ritual rebuilding cycle is no phase, and a move within the precinct does not redate a building.
   - Where a page prints an era year beside a Western year that does not match it, the era year is followed and
-    the note says so: Jōjakkō-ji's bell tower, of Kan'ei 18, is `1641`, though the page prints 1642.
+    the note says so: Jōjakkō-ji's bell tower, of Kan'ei 18, is `1641`, though the page prints 1642. The Hijri
+    year of a Cairo mosque is followed in the same way.
   - A hall moved in from a palace, a castle or another temple ends its phase in the year it was set up here
     (Tō-ji's Nandaimon, built in 1601 for Sanjūsangen-dō and moved in 1895, is `until: "1895"`), and its own
     making is a gap of the class `reused-part`.
@@ -582,6 +584,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     The model, too, holds a past span only where a dated class sets it or a curator dates it (ADR-0274
     decisions 3 and 4). So the field is closed on today's
     condition and on the spans a page dates, and the Pantheon and San Lorenzo in Miranda have none.
+  - A mosque built to hold a madrasa, or known as a college, takes `historic-colleges` beside its worship, and
+    one its pages also call a mausoleum takes `tombs-and-mausoleums`: al-Azhar, the Sultan Hassan. A mosque
+    where lessons were merely given takes neither.
   - The type under `places-of-worship` is today's: the Temple of Antoninus and Faustina is a `church`, the
     church of San Lorenzo in Miranda built into it.
 - **An area of many structures has no construction of its own.** The Roman Forum, Ostia Antica or an
@@ -603,9 +608,17 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
   - Every architect or builder a source credits with a phase is a maker.
-  - Patrons and assistants are not makers.
+  - Patrons, assistants and those who only oversaw the works are not makers. An infobox's "architect" is
+    often one of them, so the text decides: Hassan Bey Nur al-Din, who oversaw the building of Cairo's
+    Gezirah Palace, stands in its notes.
+  - A café, restaurant or shop that moved or has branches is written as the branch the survey or the guides
+    mean, else the best known, and its note names it. The `use` is the business at that address: the year it
+    was founded elsewhere is a gap of the class `founding`.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
   - A dish has the shape `none` and is `placed_in` its region.
+  - A dish many countries share lists each country a page gives a home or a way of making. Where the survey names
+    one country's own form of a wider family, as Egypt's ta'amiya beside falafel, the file is of that form: it is
+    placed only where a page gives the thing that name, and it takes no item of the family.
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
