@@ -5221,17 +5221,21 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.readership_month_files (
 );
 COMMENT ON TABLE workbench.readership_month_files IS 'Each month of readership kept (#1436): the pageview file it was read from, the build that read it, its lines, every Wikipedia edition''s total views that month (editions, by sitelink site code: the denominator a door divides by, and what says which editions ADR-0055 counts, those over 15M views a year) and the rows kept.';
 
-CREATE UNLOGGED TABLE IF NOT EXISTS workbench.readership_months (
+-- A month is a partition of its own, readership_months_2026_09, which the build
+-- fills beside the year and swaps in (backend/src/services/dumps/readership/
+-- monthTables.ts, ADR-0284). The partitions are UNLOGGED; the table they make
+-- up holds no row, and PostgreSQL 18 refuses UNLOGGED on it. The key carries the
+-- views, so the readers that sum them read it alone.
+CREATE TABLE IF NOT EXISTS workbench.readership_months (
     month DATE NOT NULL,
     item TEXT NOT NULL,
     site TEXT NOT NULL,
     views INTEGER NOT NULL CHECK (views >= 0),
     mobile INTEGER NOT NULL CHECK (mobile >= 0 AND mobile <= views),
     daily INTEGER[],
-    PRIMARY KEY (item, site, month)
-);
-CREATE INDEX IF NOT EXISTS idx_readership_months_month ON workbench.readership_months (month);
-COMMENT ON TABLE workbench.readership_months IS 'A month''s views of a Wikidata item''s article in one Wikipedia edition (ADR-0055, #1436): the article''s title and its redirects (#1650), in all three of the dump''s spellings and every access method, summed; mobile is the views on a phone (mobile web and app), for the automated-traffic check; daily is the month''s series, summed day by day over the titles whose plain spelling reaches 400 views. A title is staged where its plain spelling reaches 10 views in the month, every encoded spelling always, and kept where they sum to 10.';
+    PRIMARY KEY (item, site, month) INCLUDE (views, mobile)
+) PARTITION BY LIST (month);
+COMMENT ON TABLE workbench.readership_months IS 'A month''s views of a Wikidata item''s article in one Wikipedia edition (ADR-0055, #1436): the article''s title and its redirects (#1650), in all three of the dump''s spellings and every access method, summed; mobile is the views on a phone (mobile web and app), for the automated-traffic check; daily is the month''s series, summed day by day over the titles whose plain spelling reaches 400 views. A title is staged where its plain spelling reaches 10 views in the month, every encoded spelling always, and kept where they sum to 10. One partition a month, readership_months_2026_09, UNLOGGED, which the readership build swaps in whole (ADR-0284); the daily series is the one column the key does not carry.';
 
 -- The redirects readership folds under an article (#1650).
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikipedia_redirect_builds (
