@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sambal
+ids: {wikidata: Q1056554}
+statements:
+  name: Sambal
+  alias: [Sambel]
+  shape: none
+  placed_in:
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Sambal"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Sambal"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Sambal"}
+    - {value: Brunei, source: "https://en.wikipedia.org/wiki/Sambal"}
+    - {value: Timor-Leste, source: "https://en.wikipedia.org/wiki/Sambal"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Sambal", note: "its south"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Sambal", note: "its south"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Sambal
+  picture: "SAMBAL MATAH.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Sambal
+  - https://id.wikipedia.org/wiki/Sambal
+  - https://id.wikipedia.org/wiki/Sambal_matah
+  - https://rri.co.id/kuliner/1065462/sambal-matah-sensasi-pedas-segar-khas-bali
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Sambal stands on every table of Bali, which has a sambal of its own, the raw sambal matah"
+    missing: "a food of many countries that an island's travellers expect: placed in Indonesia it is not listed in Bali, and its Balinese form is one of its kinds and no file"
+notes: |
+  A paste of chillies pounded with shallots, garlic, salt and mostly shrimp paste, raw or fried, put beside nearly every
+  dish. The Balinese one a traveller asks for is sambal matah, "raw": shallots, chillies and lemongrass cut fine, with hot
+  coconut oil and lime poured over; it goes with grilled fish and with chicken.
+  The item and the countries are of sambal as a whole; the picture is of sambal matah.
+  Such pastes were eaten before the chilli came from America in the 16th century, with long pepper and ginger. Sambal is
+  eaten too in Sri Lanka, as sambol, and where people of the islands settled: South Africa, Suriname and the Netherlands.

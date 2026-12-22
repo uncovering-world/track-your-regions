@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golf
+statements:
+  name: Golf on Bali
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali, source: "https://www.nowbali.co.id/5-best-golf-courses-in-bali/"}
+  access: {value: open, source: "https://www.nowbali.co.id/5-best-golf-courses-in-bali/", note: "by booking; at New Kuta Golf the public is let in by choice, a day ahead"}
+  picture: {rule: "A hole of one of Bali's courses, by the sea or in the hills of Bedugul", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.nowbali.co.id/5-best-golf-courses-in-bali/
+  - "https://www.balipost.com/news/2026/11/23/598856/Dua-Kali-Beruntun,Handara-Golf...html"
+  - https://www.nowbali.co.id/upcoming-events/marriott-international-bali-charity-golf-day-2026/
+unmodelled:
+  - fact: "Bali is played on five courses that a guide ranks best, Bali National at Nusa Dua, New Kuta on the Bukit and Handara at Bedugul among them"
+    missing: "an open set of courses; held_at states its venues whole, and none has a file"
+notes: |
+  Bali has a course at Nusa Dua, one on the cliffs of Pecatu above the sea and one in the cool hills of Bedugul, Handara,
+  begun in 1974.
+  Handara and New Kuta were in play in 2026. No Wikidata item: it is a class of activity.

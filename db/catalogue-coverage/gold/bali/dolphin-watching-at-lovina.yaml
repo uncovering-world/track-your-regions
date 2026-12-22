@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dolphin-watching-at-lovina
+statements:
+  name: Dolphin watching at Lovina
+  alias: [Lovina dolphins]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Buleleng, source: "https://rri.co.id/singaraja/wisata/1011009/tips-asik-melihat-lumba-lumba-di-lovina-bali"}
+  held_at: {value: lovina, source: "https://rri.co.id/singaraja/wisata/1011009/tips-asik-melihat-lumba-lumba-di-lovina-bali", note: "by boat from the beach, 15 to 20 minutes out"}
+  season_rule: {value: "All year at sunrise, between 05:30 and 07:00; the dry months from April to October are best", source: "https://rri.co.id/singaraja/wisata/1011009/tips-asik-melihat-lumba-lumba-di-lovina-bali"}
+  access: {value: open, source: "https://rri.co.id/singaraja/wisata/1011009/tips-asik-melihat-lumba-lumba-di-lovina-bali", note: "Rp 100,000 to 150,000 a person in September 2024"}
+  picture: "Lovina Dolphins - panoramio.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - https://rri.co.id/singaraja/wisata/1011009/tips-asik-melihat-lumba-lumba-di-lovina-bali
+  - https://www.mongabay.co.id/2016/09/27/mencari-tips-wisata-melihat-lumba-lumba-yang-aman-di-lovina-seperti-apa/
+  - https://thehoneycombers.com/bali/guide-to-lovina-north-bali/
+  - https://en.wikivoyage.org/wiki/Lovina
+notes: |
+  Outrigger boats put out in the dark and wait for the dolphins that feed off the coast at sunrise. They are wild and
+  mostly come. So do the boats: Mongabay counted nearly fifty in one morning of 2016, racing to each fin that showed,
+  though 50 metres is the distance that leaves the animals in peace.
+  Honeycombers has the tours running in August 2025. No Wikidata item.

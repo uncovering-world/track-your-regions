@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galungan
+ids: {wikidata: Q5519388}
+statements:
+  name: Galungan
+  alias: [Hari Raya Galungan]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Galungan"}
+  season_rule: {value: "Every 210 days, on the Wednesday Buda Kliwon Dungulan of the pawukon calendar, and for ten days until Kuningan", source: "https://id.wikipedia.org/wiki/Galungan"}
+  occurrence: {from: "2026-06-17", until: "2026-06-27", source: "https://thehoneycombers.com/bali/galungan-and-kuningan-bali/", note: "the one Galungan of 2026, with Kuningan as its last day; the next begins on 13 January 2027 (the Indonesian page)"}
+  dedicated_to: {value: Q4674185, source: "https://bali.idntimes.com/news/bali/jadwal-lengkap-hari-raya-besar-hindu-2026-c1c2-01-8hpcx-5m444q", note: "Sang Hyang Widhi, with the ancestors"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Galungan
+  picture: "Penjor2025.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Galungan
+  - https://id.wikipedia.org/wiki/Galungan
+  - https://thehoneycombers.com/bali/galungan-and-kuningan-bali/
+  - https://bali.idntimes.com/news/bali/jadwal-lengkap-hari-raya-besar-hindu-2026-c1c2-01-8hpcx-5m444q
+  - https://news.detik.com/berita/d-8258056/libur-fakultatif-hari-raya-hindu-2026-ini-aturan-dan-daftar-tanggalnya
+  - "https://www.balipost.com/news/2026/09/24/583957/Galungan-Kuningan-Jadi-WBTB,Pemprov-Bali...html"
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Galungan comes every 210 days, so in most years twice and in 2026 once, in other months each time"
+    missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+  - fact: "Galungan is told to have been first kept in the saka year 804, AD 882"
+    missing: "the year a feast began, known by tradition alone"
+  - fact: "Indonesia listed Galungan and Kuningan as national intangible heritage in 2025"
+    missing: "a state's designation of a feast and its year; no kind of a feast holds a listing"
+notes: |
+  The victory of dharma over adharma, and the ten days when the ancestors come home. The streets are lined with penjor, tall
+  curved bamboo poles hung with offerings; families go to the temples and to their own shrines, and lawar, sate lilit and
+  pork are on the table. By the story it marks Indra's defeat of the tyrant Mayadenawa.
+  A visitor meets it by chance of the calendar: many people are off work, and the penjor stand for weeks. It is no holiday of
+  all Indonesia. Kuningan, its last day, has a file of its own.
+  The people of Tengger on Java kept a Galungan of another meaning (the Indonesian page).

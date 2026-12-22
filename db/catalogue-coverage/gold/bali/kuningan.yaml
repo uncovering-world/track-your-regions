@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuningan
+ids: {wikidata: Q12492951}
+statements:
+  name: Kuningan
+  alias: [Hari Raya Kuningan, Tumpek Kuningan]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Kuningan_(Bali)"}
+  season_rule: {value: "Every 210 days, on the Saturday Saniscara Kliwon Kuningan of the pawukon calendar, ten days after Galungan; the rites end by midday", source: "https://en.wikipedia.org/wiki/Kuningan_(Bali)"}
+  occurrence: {from: "2026-06-27", until: "2026-06-27", source: "https://bali.idntimes.com/news/bali/jadwal-lengkap-hari-raya-besar-hindu-2026-c1c2-01-8hpcx-5m444q", note: "the one Kuningan of 2026; the next is ten days after the Galungan of 13 January 2027, on the 23rd"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kuningan_(Bali)"
+  picture: "KUNINGAN DAY.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kuningan_(Bali)"
+  - https://id.wikipedia.org/wiki/Hari_raya_Kuningan
+  - https://bali.idntimes.com/news/bali/jadwal-lengkap-hari-raya-besar-hindu-2026-c1c2-01-8hpcx-5m444q
+  - https://thehoneycombers.com/bali/galungan-and-kuningan-bali/
+  - https://finnsbeachclub.com/guides/bali-tumpek/
+  - "https://www.balipost.com/news/2026/09/24/583957/Galungan-Kuningan-Jadi-WBTB,Pemprov-Bali...html"
+unmodelled:
+  - fact: "Kuningan comes ten days after Galungan, every 210 days, and so in other months each time"
+    missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+  - fact: "Indonesia listed Galungan and Kuningan as national intangible heritage in 2025"
+    missing: "a state's designation of two feasts together and its year; no kind of a feast holds a listing"
+notes: |
+  The last day of Galungan, when the ancestors go back. Yellow rice is offered, and the shrines are hung with tamiang, round
+  shields of palm leaf, and endongan, bags of provisions for the way. All is done before noon, while the blessing is still
+  there. In Tabanan families throw money into the air for the crowd to catch, mesuryak, to see the ancestors off.
+  It is also one of the six tumpek days. The infobox of the Indonesian page prints 29 November 2025 as its date in 2026.

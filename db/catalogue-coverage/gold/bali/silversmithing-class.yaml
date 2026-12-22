@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silversmithing-class
+statements:
+  name: Silversmithing class
+  alias: [Silver jewellery workshop]
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://thebalisun.com/tourists-love-all-things-shiny-learning-silversmithing-in-bali/", note: "in Celuk and in Ubud"}
+  held_at: {value: celuk, source: "https://www.nowbali.co.id/4-places-to-make-your-own-unique-bali-gift/", note: "the village of the gold and silver trade; Ubud has classes too"}
+  access: {value: open, source: "https://thebalisun.com/tourists-love-all-things-shiny-learning-silversmithing-in-bali/", note: "Rp 450,000 for three hours with five grams of silver at one workshop, in June 2025"}
+  picture: {rule: "A visitor making a ring or pendant at a silversmith's bench in Celuk or Ubud", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://thebalisun.com/tourists-love-all-things-shiny-learning-silversmithing-in-bali/
+  - https://www.nowbali.co.id/4-places-to-make-your-own-unique-bali-gift/
+  - https://bali.com/places/celuk-village/
+unmodelled:
+  - fact: "Silver classes are given at many workshops, in Celuk and in Ubud"
+    missing: "an open set of workshops; held_at names the village and cannot name them"
+notes: |
+  A few hours at a smith's bench, with his tools and his help, for a ring, a bangle or a pendant of one's own to wear home.
+  Celuk farmed until the 1970s, when it became the centre of Bali's silver (The Bali Sun). No Wikidata item: it is a class
+  of activity.

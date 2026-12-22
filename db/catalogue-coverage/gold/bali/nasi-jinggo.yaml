@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nasi-jinggo
+ids: {wikidata: Q13096849}
+statements:
+  name: Nasi jinggo
+  alias: [Nasi jenggo]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Nasi_jinggo"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Nasi_jinggo
+  picture: "Nasi Jinggo.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://id.wikipedia.org/wiki/Nasi_jinggo
+  - https://en.wikipedia.org/wiki/Nasi_jinggo
+  - https://ban.wikipedia.org/wiki/Nasi_Jinggo
+  - https://www.detik.com/bali/kuliner/d-6310820/asal-usul-nasi-jinggo-nasi-kucing-dari-bali-pemadam-kelaparan
+unmodelled:
+  - fact: "Nasi jinggo was first sold in the 1980s by a couple on Jalan Gajah Mada in Denpasar, by the market of Kumbasari, open at all hours"
+    missing: "when a dish was first made, and at what place; construction is a building's period"
+notes: |
+  A fistful of rice in a banana leaf with a spoonful of shredded chicken or beef, fried noodles, tempeh and a hot sambal,
+  sold at the roadside in the morning and from the late afternoon into the night. One is a bite and two or three are a meal:
+  it cost about Rp 5,000 in September 2022 (detik).
+  Where the name comes from is not known: Hokkien for 1,500, once its price in rupiah; the film Django; or a word for tough
+  fellows. Pasar Kumbasari has a file of its own.

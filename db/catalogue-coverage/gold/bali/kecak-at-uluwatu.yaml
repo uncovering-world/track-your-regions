@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kecak-at-uluwatu
+statements:
+  name: Kecak at Uluwatu
+  alias: [Kecak and fire dance at Uluwatu, Tari Kecak Uluwatu]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Badung, source: "https://www.detik.com/bali/berita/d-8345313/4-tempat-nonton-tari-kecak-di-bali-lengkap-lokasi-jadwal-dan-harga-tiket"}
+  held_at: {value: pura-luhur-uluwatu, source: "https://www.detik.com/bali/berita/d-8345313/4-tempat-nonton-tari-kecak-di-bali-lengkap-lokasi-jadwal-dan-harga-tiket", note: "on an open stage in the temple's grounds"}
+  season_rule: {value: "Every day at about 18:00, before sunset, for an hour; a second show at 19:00", source: "https://www.detik.com/bali/berita/d-8345313/4-tempat-nonton-tari-kecak-di-bali-lengkap-lokasi-jadwal-dan-harga-tiket", note: "as of February 2026; in April 2024 the second was added only for the busiest weeks (NusaBali)"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8345313/4-tempat-nonton-tari-kecak-di-bali-lengkap-lokasi-jadwal-dan-harga-tiket", note: "Rp 100,000 for an adult and Rp 75,000 for a child of 2 to 9, beside the temple's own ticket; as of February 2026. NusaBali of April 2024 and IDN Times of November 2025 give Rp 150,000 for an adult"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kecak
+  picture: "Kecak dancers cliffside Uluwatu.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://www.detik.com/bali/berita/d-8345313/4-tempat-nonton-tari-kecak-di-bali-lengkap-lokasi-jadwal-dan-harga-tiket"
+  - https://www.nusabali.com/berita/164968/wisatawan-membludak-kecak-uluwatu-tambah-jam-pertunjukan
+  - https://en.wikipedia.org/wiki/Kecak
+  - https://id.wikipedia.org/wiki/Kecak
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.idntimes.com/travel/tips/perbedaan-nonton-tari-kecak-di-melasti-dan-uluwatu-00-z5hk4-291gwx"
+notes: |
+  The Ramayana told by a ring of bare-chested men who are the monkey army and the orchestra at once, chanting "cak" with no
+  instrument but the voice, while the sun goes down behind the cliff; it ends with fire. The stage holds about a thousand, and
+  both shows can fill (NusaBali, April 2024). The temple's monkeys take what is loose.
+  Kecak grew out of the trance rite sanghyang. In the 1930s the painter Walter Spies and the dancer Wayan Limbak made of it a
+  drama for a paying public; I Wayan Dibia holds that the Balinese were already at work on the form.
+  The dance itself is Q1737691, wherever it is staged; this show has no item. It is staged too at Garuda Wisnu Kencana, on
+  Melasti beach, at Batubulan and in Ubud.

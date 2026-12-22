@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: serombotan
+ids: {wikidata: Q12516138}
+statements:
+  name: Serombotan
+  alias: [Serombotan Klungkung]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Klungkung, source: "https://id.wikipedia.org/wiki/Serombotan", note: "its home; it is sold all over Bali (detik, September 2022)"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Serombotan
+  picture: "Serombotan.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://id.wikipedia.org/wiki/Serombotan
+  - https://www.detik.com/bali/kuliner/d-6270294/liburan-ke-bali-wajib-coba-serombotan-sayur-urap-dari-klungkung
+unmodelled:
+  - fact: "Indonesia listed serombotan as national intangible heritage in 2022"
+    missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+notes: |
+  A salad of half-boiled greens, winged beans, long beans, bean sprouts, round aubergine and bitter gourd, sharper
+  than an urab. What makes it is the kalas, a thick sauce of coconut milk with turmeric, galangal and coriander; fried
+  peanuts and soya beans go on top. detik tells of three dressings instead: grated roast coconut, ground peanuts, or
+  chilli and lime.

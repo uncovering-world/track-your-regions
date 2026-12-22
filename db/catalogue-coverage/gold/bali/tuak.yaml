@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tuak
+ids: {wikidata: Q12683133}
+statements:
+  name: Tuak
+  alias: [Palm wine]
+  shape: none
+  placed_in:
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Tuak"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Tuak", note: "in its east, of rice"}
+    - {value: Brunei, source: "https://en.wikipedia.org/wiki/Tuak"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Tuak
+  picture: {rule: "Fresh palm wine, or a tapper at the palm with his bamboo tube, on Bali", note: "no picture of it from Bali was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tuak
+  - https://id.wikipedia.org/wiki/Tuak
+  - https://ban.wikipedia.org/wiki/Tuak
+  - https://www.detik.com/bali/kuliner/d-6379637/12-minuman-khas-bali-yang-enak-dan-menyegarkan
+unmodelled:
+  - fact: "Balinese tuak is tapped from coconut, sugar and lontar palms in Karangasem, Buleleng and Klungkung, and tuak as a whole is a drink of three countries"
+    missing: "a drink of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+  - fact: "Tuak is named, as twak, in an Old Javanese inscription of AD 902"
+    missing: "when a custom, a drink or a craft was first recorded; construction is a building's period"
+notes: |
+  The sap of a palm's flower stalk, tapped in the morning into a bamboo tube and fetched in the evening (the Balinese
+  page). Fresh it is sweet and nearly without alcohol, tuak manis, and is boiled down to palm sugar; left standing it
+  turns fizzy and sour, and that is what arak is distilled from. Elsewhere, on Borneo above all, tuak is made of rice.
+  Malaysia has it on its own list of heritage since 2012. The item is of tuak in every country.

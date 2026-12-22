@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: releasing-turtle-hatchlings
+statements:
+  name: Releasing turtle hatchlings
+  alias: [Baby turtle release]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Indonesia > Bali > Badung, source: "https://www.nusabali.com/berita/219240/awal-musim-peneluran-sarang-penyu-di-pantai-kuta-mulai-meningkat", note: "Kuta beach, where it is open to everyone"}
+    - {value: Indonesia > Bali > Denpasar, source: "https://www.nusabali.com/berita/194960/pulau-serangan-jadi-rumah-aman-penyu-bertelur-4000-tukik-berhasil-ditetaskan", note: "Serangan"}
+  held_at:
+    - {value: kuta, source: "https://www.nusabali.com/berita/219240/awal-musim-peneluran-sarang-penyu-di-pantai-kuta-mulai-meningkat", note: "from the hatchery of the Kuta Beach Sea Turtle Conservation Center"}
+    - {value: turtle-conservation-and-education-center, source: "https://www.nusabali.com/berita/194960/pulau-serangan-jadi-rumah-aman-penyu-bertelur-4000-tukik-berhasil-ditetaskan", note: "most of its visitors help to let hatchlings go into the sea"}
+  season: {value: "held:03/09~", source: "https://en.wikivoyage.org/wiki/Kuta", note: "the nesting season on Kuta beach; in 2026 the first nests were laid in February (NusaBali)"}
+  season_rule: {value: "At about 17:00, on days when enough have hatched", source: "https://www.nusabali.com/berita/219240/awal-musim-peneluran-sarang-penyu-di-pantai-kuta-mulai-meningkat", note: "the hour as of April 2026; the condition is Wikivoyage's"}
+  access: {value: open, source: "https://www.nusabali.com/berita/219240/awal-musim-peneluran-sarang-penyu-di-pantai-kuta-mulai-meningkat", note: "free"}
+  picture: "Sea turtles prepared for release to the sea on Kuta Beach, Bali, 20220825 1650 0849.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - https://www.nusabali.com/berita/219240/awal-musim-peneluran-sarang-penyu-di-pantai-kuta-mulai-meningkat
+  - https://en.wikivoyage.org/wiki/Kuta
+  - https://en.wikivoyage.org/wiki/Bali
+  - "https://www.nusabali.com/berita/194960/pulau-serangan-jadi-rumah-aman-penyu-bertelur-4000-tukik-berhasil-ditetaskan"
+unmodelled:
+  - fact: "Hatchlings are released on other beaches of Bali as well"
+    missing: "an open set of beaches; held_at names Kuta and the centre on Serangan"
+notes: |
+  Volunteers gather the eggs that sea turtles lay on the beach, where dogs and feet would break them, and let them
+  hatch in safety. In the late afternoon the hatchlings are let go into the sea, and anyone may join.
+  Not every place that sells it is honest: Wikivoyage warns of the "turtle island" at Tanjung Benoa, where the animals are
+  kept in bad pens for show. The centre on Serangan, turtle-conservation-and-education-center, has a file of its own.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bintang-beer
+ids: {wikidata: Q971751}
+statements:
+  name: Bintang beer
+  alias: [Bir Bintang]
+  shape: none
+  placed_in: {value: Indonesia, source: "https://en.wikipedia.org/wiki/Bintang_Beer", note: "first brewed in Surabaya on Java"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Bintang_Beer
+  picture: "Bintang Beer by the Beach.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bintang_Beer
+  - https://id.wikipedia.org/wiki/Bir_Bintang
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Bintang is Indonesia's best-known beer and the one a traveller on Bali is handed on the beach"
+    missing: "a national brand that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+  - fact: "The brewery in Surabaya was begun in 1929"
+    missing: "the year a drink or its maker began; construction is a building's period, and the subject is the beer"
+notes: |
+  A light lager of 4.7 per cent with a red star on the bottle, made by Multi Bintang, a company of Heineken's, and close to
+  Heineken in taste. The state took the brewery in 1957, and Heineken came back in 1967. Bintang is Indonesian for star. The
+  mix with lemon, Radler, has 2 per cent, and Bintang Zero has none.

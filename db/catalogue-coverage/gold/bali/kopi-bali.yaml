@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kopi-bali
+ids: {wikidata: Q60995889}
+statements:
+  name: Kopi Bali
+  alias: [Balinese coffee, Kintamani coffee, Kopi Kintamani]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Kopi_Bali", note: "grown in the highlands of the north, by Kintamani"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Kopi_Bali
+  picture: "Balinese Coffee.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://id.wikipedia.org/wiki/Kopi_Bali
+  - https://id.wikipedia.org/wiki/Kopi_tubruk
+  - https://www.detik.com/bali/kuliner/d-6268612/mengenal-kopi-kintamani-bali-jadi-yang-terpopuler-punya-cita-rasa-unik
+  - https://food.detik.com/info-kuliner/d-8280266/bali-punya-harta-karun-kopi-ini-4-tempat-menikmati-biji-kopi-lokal-terbaik
+  - https://finnsbeachclub.com/guides/bali-coffee/
+unmodelled:
+  - fact: "Kintamani's arabica was given a geographical indication in 2008"
+    missing: "a protected name of origin and its year, which is no kind and no listing the model holds"
+notes: |
+  Coffee made without a filter: boiling water goes over a spoonful of fine powder in the glass, and one waits until
+  the grounds have sunk and leaves them there. On Bali it is called kopi selem, black coffee, with sugar or without.
+  Most of the coffee drunk is robusta (Finns, 2024). The beans of the highlands by Mount Batur are arabica, grown
+  among orange trees and with a taste of citrus. The pages differ on where they came from: brought by the Dutch in
+  1699 with the coffee of all the Indies (the Indonesian page), or by farmers from Lombok (detik).
+  Coffee from the droppings of civets is another thing and has a file, kopi-luwak.

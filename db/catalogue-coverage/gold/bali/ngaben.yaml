@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ngaben
+ids: {wikidata: Q7021848}
+statements:
+  name: Ngaben
+  alias: [Balinese cremation, Pelebon, Pitra Yadnya]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Ngaben"}
+  season_rule: {value: "On a day the priest and the family choose by the Balinese calendar", source: "https://finnsbeachclub.com/guides/ngaben-cremation-ceremony-bali/"}
+  access: {value: open, source: "https://bali.com/bali/travel-guide/culture/balinese-cremation-ngaben/", note: "visitors are welcome who dress and behave as at a funeral"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Ngaben
+  picture: "Gaben balinese funeral 2007-06-10.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ngaben
+  - https://id.wikipedia.org/wiki/Ngaben
+  - https://finnsbeachclub.com/guides/ngaben-cremation-ceremony-bali/
+  - https://bali.com/bali/travel-guide/culture/balinese-cremation-ngaben/
+  - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
+unmodelled:
+  - fact: "A ngaben is held at the cremation ground of the dead one's own village, anywhere on Bali"
+    missing: "a rite held wherever someone has died; held_at would have to state every village"
+  - fact: "Indonesia listed Ngaben as national intangible heritage in 2023"
+    missing: "a state's designation of a rite and its year, which is no kind and no listing the model holds"
+notes: |
+  The cremation that frees the soul for the upper world or for its next birth. The body goes to the burning ground in a tower
+  of bamboo and paper, turned three times at each crossing so that evil spirits lose the way, and is burnt in a coffin shaped
+  like a bull or another beast to the beating of a marching gamelan. Later the ashes are given to the sea.
+  It costs much, so many families bury their dead for a time and burn them together, or join a rich house's rite. The
+  cremation of a prince or a high priest, a pelebon, draws thousands.
+  It is a funeral, and more cheerful than a stranger expects.

@@ -56,8 +56,8 @@
 - class: moving-season
   definition: >-
     A recurrence set by a calendar that wanders through the solar year, so that no months or days of a season hold
-    it: a month or a feast of the Islamic calendar, which comes about eleven days earlier each year. A feast that
-    keeps to a month or two, such as Easter, is held by season.
+    it: a month or a feast of the Islamic calendar, which comes about eleven days earlier each year, or a feast
+    of Bali's 210-day pawukon calendar. A feast that keeps to a month or two, such as Easter, is held by season.
 - class: one-of-many-places
   definition: >-
     A subject kept, held or offered in many places, where the gold can name only one or a few of them: a

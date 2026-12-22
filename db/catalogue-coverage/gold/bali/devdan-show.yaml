@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: devdan-show
+statements:
+  name: Devdan Show
+  alias: ["Devdan: Treasure of the Archipelago"]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Badung, source: "https://bali.idntimes.com/travel/destination/ari-budiadnyana/harga-tiket-pertunjukan-tari-umum-di-bali-c1c2"}
+  held_at: {value: nusa-dua, source: "https://devdanshow.com/", note: "at the Bali Nusa Dua Theatre in the ITDC complex, which has no file"}
+  season_rule: {value: "Monday, Wednesday, Friday and Saturday at 19:30, for 75 minutes", source: "https://devdanshow.com/", note: "as of December 2026; bali.com leaves out the Friday"}
+  access: {value: open, source: "https://bali.idntimes.com/travel/destination/ari-budiadnyana/harga-tiket-pertunjukan-tari-umum-di-bali-c1c2", note: "from Rp 250,000 for an adult in November 2022"}
+  website: https://devdanshow.com/
+  picture: {rule: "The dancers or acrobats of Devdan on the stage of the Bali Nusa Dua Theatre", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - https://devdanshow.com/
+  - "https://bali.idntimes.com/travel/destination/ari-budiadnyana/harga-tiket-pertunjukan-tari-umum-di-bali-c1c2"
+  - https://bali.com/places/devdan-show-at-bali-nusa-dua-theatre/
+  - "https://www.balipost.com/news/2025/06/12/464518/Berlibur-di-Nusa-Dua,Ini...html"
+unmodelled:
+  - fact: "The Devdan show has been given at the Bali Nusa Dua Theatre since 2011"
+    missing: "the year a show began; construction is a building's period"
+notes: |
+  A theatre show under a roof with air conditioning: two children stray from their tour, open a chest and are carried through
+  the dances of Bali, Java, Sumatra, Kalimantan and Papua, with aerial acrobatics, fire and stage effects.
+  It is running: its own site takes bookings and tells of a tour aboard two cruise ships in December 2026. No Wikidata item.

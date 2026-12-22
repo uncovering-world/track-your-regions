@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: es-daluman
+statements:
+  name: Es daluman
+  alias: [Daluman, Balinese green grass jelly drink]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://rri.co.id/singaraja/kuliner/2579975/meneguk-segarnya-es-daluman-minuman-tradisional-bali-kaya-manfaat"}
+  picture: {rule: "A glass of green daluman jelly in coconut milk and palm sugar, from Bali", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://rri.co.id/singaraja/kuliner/2579975/meneguk-segarnya-es-daluman-minuman-tradisional-bali-kaya-manfaat
+  - "https://www.balipost.com/news/2025/06/18/466222/Segar,Tradisional,dan-Kaya-Manfaat...html"
+  - https://www.detik.com/bali/kuliner/d-6379637/12-minuman-khas-bali-yang-enak-dan-menyegarkan
+  - https://id.wikipedia.org/wiki/Cincau_hijau
+notes: |
+  Soft green jelly, made by rubbing the leaves of the vine Cyclea barbata in water, with coconut milk, palm sugar and ice. On
+  Bali the coconut is roasted first, which leaves a trace of smoke in the glass and tells it from the cincau of other islands.
+  The plant and the jelly in general, cincau, have items of their own, which are not this drink's.

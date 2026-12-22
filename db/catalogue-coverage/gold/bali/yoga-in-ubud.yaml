@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yoga-in-ubud
+statements:
+  name: Yoga in Ubud
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://finnsbeachclub.com/guides/yoga-in-ubud/"}
+  held_at: {value: ubud, source: "https://finnsbeachclub.com/guides/yoga-in-ubud/", note: "at a dozen studios and more in the town and the villages by it"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-yoga-studios-in-bali/", note: "classes every day that one may join without a course, as of March 2026"}
+  picture: {rule: "A class at one of Ubud's open-sided yoga halls among trees or rice fields", note: "no picture of it from Ubud was found on Commons in December 2026"}
+kinds:
+  wellness: {}
+sources:
+  - https://finnsbeachclub.com/guides/yoga-in-ubud/
+  - https://thehoneycombers.com/bali/best-yoga-studios-in-bali/
+  - https://thehoneycombers.com/bali/things-to-do-in-ubud/
+  - https://en.wikivoyage.org/wiki/Ubud
+unmodelled:
+  - fact: "Yoga is taught at many studios of Ubud, The Yoga Barn the one named most"
+    missing: "an open set of studios; held_at names the town and cannot name them"
+notes: |
+  Ubud is where Bali's yoga gathered: halls open to the trees, classes for every level, breathing, sound
+  and meditation beside them, and courses for teachers. Studios stand in Canggu and Uluwatu as well.
+  No Wikidata item: it is an activity in one town.

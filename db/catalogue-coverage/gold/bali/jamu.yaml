@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jamu
+ids: {wikidata: Q4200773}
+statements:
+  name: Jamu
+  shape: none
+  placed_in: {value: Indonesia, source: "https://en.wikipedia.org/wiki/Jamu", note: "found throughout the country, most of all in Java"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Jamu
+  picture: "Jamu.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Jamu
+  - https://id.wikipedia.org/wiki/Jamu
+  - https://www.detik.com/bali/berita/d-6407134/sandiaga-ingin-minuman-loloh-cemcem-dari-penglipuran-bali-mendunia
+unmodelled:
+  - fact: "Jamu is a custom of Java first, and travellers on Bali are offered it in cafes and spas as part of the island"
+    missing: "a custom of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+  - fact: "Indonesia listed jamu as national intangible heritage in 2019"
+    missing: "a state's designation of a custom and its year, which is no kind and no listing the model holds"
+  - fact: "UNESCO put jamu wellness culture on its list of living heritage in December 2023"
+    missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
+notes: |
+  Medicine to drink: roots, bark, leaves and fruit, boiled or pressed and taken against an ill or to stay well. In
+  Java women in kebaya carry the bottles from door to door in a basket on the back. Bali has drinks of the kind under
+  its own word, loloh; loloh-cemcem has a file.
+  The Indonesian page gives 2018 for the national listing.

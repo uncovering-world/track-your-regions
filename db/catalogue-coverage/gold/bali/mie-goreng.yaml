@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mie-goreng
+ids: {wikidata: Q1188729}
+statements:
+  name: Mie goreng
+  alias: [Mi goreng, Bakmi goreng]
+  shape: none
+  placed_in: {value: Indonesia, source: "https://en.wikipedia.org/wiki/Mie_goreng", note: "nationwide"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Mie_goreng
+  picture: "Mie Goreng in Bali.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Mie_goreng
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Mie goreng is found at street stalls and in restaurants all over Indonesia, and a traveller on Bali meets it on nearly every menu"
+    missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+notes: |
+  Thin yellow noodles fried with garlic, shallots, cabbage, egg and chicken or prawns, sweetened with soy sauce, with fried
+  shallots on top: nasi goreng's twin, made in the same pan. It came with Chinese settlers and is taken from their chow mein.
+  The picture is of a plate on Bali.

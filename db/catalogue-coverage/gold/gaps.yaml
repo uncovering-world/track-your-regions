@@ -2971,3 +2971,395 @@
   subject: kyoto/gion-matsuri
   class: designation
   missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
+- fact: "Balinese dance is danced in the courtyards of temples all over the island and staged for visitors every night in many places, Uluwatu, Batubulan and Ubud among them"
+  subject: bali/balinese-dance
+  class: one-of-many-places
+  missing: "the open set of temples and stages where a dance tradition is met; held_at would have to state it whole"
+- fact: "Balinese gamelan is played at temple feasts, dances, shadow plays and cremations all over the island, and no one hall or village is its place"
+  subject: bali/gamelan
+  class: one-of-many-places
+  missing: "the open set of places where a music is played; held_at would have to state it whole"
+- fact: "Gamelan traditions were made part of Indonesia's national intangible cultural heritage in 2014"
+  subject: bali/gamelan
+  class: designation
+  missing: "a country's own list of living heritage and the year of the entry; listed holds the UNESCO list the kind stands for"
+- fact: "The barong dance in its sacred form is danced in temples all over Bali"
+  subject: bali/barong-and-kris-dance
+  class: one-of-many-places
+  missing: "the open set of stages and temples of one dance; held_at names the stages for visitors"
+- fact: "Indonesia listed the barong dance as national intangible heritage between 2013 and 2019"
+  subject: bali/barong-and-kris-dance
+  class: designation
+  missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
+- fact: "The sacred sanghyang is danced in the temples of single villages, such as Banjarangkan in Klungkung and Bungamekar on Nusa Penida, and its fire dance is staged for visitors after a kecak, as at Pura Dalem Taman Kaja in Ubud"
+  subject: bali/sanghyang-fire-dance
+  class: one-of-many-places
+  missing: "the villages that keep a rite and the stages that show it, an open set that held_at would have to state whole"
+- fact: "At Banjarangkan the Sang Hyang Jaran is danced on every Buda Umanis Medangsia, once in the 210 days of the pawukon"
+  subject: bali/sanghyang-fire-dance
+  class: moving-season
+  missing: "a day of the 210-day calendar, which falls in other months each time, so no season holds it"
+- fact: "Indonesia listed the sanghyang dance as national intangible heritage between 2013 and 2019"
+  subject: bali/sanghyang-fire-dance
+  class: designation
+  missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
+- fact: "Wayang kulit is a theatre of Java and Bali both, which a traveller on Bali expects to see there"
+  subject: bali/wayang-kulit
+  class: belongs-elsewhere
+  missing: "a custom of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali, and placing it in Bali too would claim it as Bali's"
+- fact: "Shadow plays are given at rites all over Bali and for visitors in Ubud, at Oka Kartini three days a week among others"
+  subject: bali/wayang-kulit
+  class: one-of-many-places
+  missing: "an open set of stages, none of which has a file; held_at states its venues whole"
+- fact: "Topeng is danced at temple rites all over Bali, and no page read names a stage where a visitor finds it on an ordinary evening"
+  subject: bali/topeng
+  class: one-of-many-places
+  missing: "the open set of temples where a dance is given; held_at would have to state it whole"
+- fact: "Topeng Sidakarya is traced to a priest from Java, Brahmana Keling, who was turned away from Besakih in the reign of Dalem Waturenggong and cursed the king's rite"
+  subject: bali/topeng
+  class: uncertain
+  missing: "an origin told as a legend, apart from a history known for certain"
+- fact: "Indonesia listed Topeng Sidakarya as national intangible heritage in 2015"
+  subject: bali/topeng
+  class: designation
+  missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
+- fact: "A Calonarang is given at a village's own temple, most often the temple of the dead by the graveyard, when its rites call for one: at Bebalang in Bangli every three years, at Kesiman in Denpasar in August 2026 after about twelve"
+  subject: bali/calonarang
+  class: one-of-many-places
+  missing: "an open set of villages, each with a rhythm of its own of several years, which neither held_at nor a season holds"
+- fact: "The Devdan show has been given at the Bali Nusa Dua Theatre since 2011"
+  subject: bali/devdan-show
+  class: first-date
+  missing: "the year a show began; construction is a building's period"
+- fact: "Indonesia listed Nyepi as national intangible heritage in 2023"
+  subject: bali/nyepi
+  class: designation
+  missing: "a state's designation of a feast and its year; no kind of a feast holds a listing"
+- fact: "The ogoh-ogoh parades as they are known today are thought to have grown up in the 1980s"
+  subject: bali/ogoh-ogoh-parades
+  class: first-date
+  missing: "when a custom began, and that only as an estimate; construction is a building's period"
+- fact: "Every banjar of Bali makes its ogoh-ogoh and carries it through its own streets; 78 of them were put down for the Catur Muka crossing of Denpasar in 2026"
+  subject: bali/ogoh-ogoh-parades
+  class: one-of-many-places
+  missing: "a custom kept in every village and quarter at once; held_at would have to state all of them"
+- fact: "Each village takes its sacred objects to a beach, a lake or a river of its own; Sanur, Kuta, Seminyak and Nusa Dua are beaches where visitors see it"
+  subject: bali/melasti
+  class: one-of-many-places
+  missing: "a rite kept at an open set of beaches and lakes, of which held_at could name only the few with files"
+- fact: "Omed-omedan is held in the street before the hall of Banjar Kaja in Sesetan, in the south of Denpasar"
+  subject: bali/omed-omedan
+  class: belongs-elsewhere
+  missing: "a quarter of a city, which is no region and has no file for held_at to name"
+- fact: "Omed-omedan is thought to have been held since the 17th century"
+  subject: bali/omed-omedan
+  class: uncertain
+  missing: "a beginning held as probable only, and of a custom, which has no construction"
+- fact: "Indonesia listed Omed-omedan as national intangible heritage on 9 December 2026"
+  subject: bali/omed-omedan
+  class: designation
+  missing: "a state's designation of a custom and its day; no kind of a feast holds a listing"
+- fact: "Galungan comes every 210 days, so in most years twice and in 2026 once, in other months each time"
+  subject: bali/galungan
+  class: moving-season
+  missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+- fact: "Galungan is told to have been first kept in the saka year 804, AD 882"
+  subject: bali/galungan
+  class: uncertain
+  missing: "the year a feast began, known by tradition alone"
+- fact: "Indonesia listed Galungan and Kuningan as national intangible heritage in 2025"
+  subject: bali/galungan
+  class: designation
+  missing: "a state's designation of a feast and its year; no kind of a feast holds a listing"
+- fact: "Kuningan comes ten days after Galungan, every 210 days, and so in other months each time"
+  subject: bali/kuningan
+  class: moving-season
+  missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+- fact: "Indonesia listed Galungan and Kuningan as national intangible heritage in 2025"
+  subject: bali/kuningan
+  class: designation
+  missing: "a state's designation of two feasts together and its year; no kind of a feast holds a listing"
+- fact: "Saraswati Day comes every 210 days, in 2026 on 4 April and on 31 October"
+  subject: bali/saraswati-day
+  class: moving-season
+  missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+- fact: "A tumpek comes every 35 days, and each of the six every 210 days"
+  subject: bali/tumpek
+  class: moving-season
+  missing: "days of a 210-day calendar, which wander through the solar year; no months of a season hold them"
+- fact: "Every temple of Bali keeps its odalan on a day of its own, so that one is held somewhere on the island almost every day"
+  subject: bali/odalan
+  class: one-of-many-places
+  missing: "a feast of thousands of temples, each on its own day; held_at and occurrence would have to state every one"
+- fact: "Most odalan come round every 210 days, in other months each time"
+  subject: bali/odalan
+  class: moving-season
+  missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
+- fact: "A ngaben is held at the cremation ground of the dead one's own village, anywhere on Bali"
+  subject: bali/ngaben
+  class: one-of-many-places
+  missing: "a rite held wherever someone has died; held_at would have to state every village"
+- fact: "Indonesia listed Ngaben as national intangible heritage in 2023"
+  subject: bali/ngaben
+  class: designation
+  missing: "a state's designation of a rite and its year, which is no kind and no listing the model holds"
+- fact: "Indonesia listed the kare-kare of Tenganan Pagringsingan as national intangible heritage in 2017"
+  subject: bali/perang-pandan
+  class: designation
+  missing: "a state's designation of a custom and its year; no kind of a feast holds a listing"
+- fact: "The Bali Arts Festival was first held from 20 June to 23 August 1979, at the wish of the governor Ida Bagus Mantra"
+  subject: bali/bali-arts-festival
+  class: first-date
+  missing: "the first edition of a yearly festival; occurrence holds the days of the latest"
+- fact: "The Bali Kite Festival is held on the beach of Padang Galak at Kesiman Petilan, north of Sanur"
+  subject: bali/bali-kite-festival
+  class: belongs-elsewhere
+  missing: "a beach at the edge of a city, which is no region and has no file for held_at to name"
+- fact: "Makepung grew out of the ploughing of the rice fields and spread around 1930"
+  subject: bali/makepung
+  class: first-date
+  missing: "about when a sport began; construction is a building's period"
+- fact: "The races are run on several tracks around Negara, the All In One circuit at Pengambengan and the fields of Kaliakah among them"
+  subject: bali/makepung
+  class: one-of-many-places
+  missing: "an open set of tracks, none of which has a file; held_at states its venues whole"
+- fact: "Indonesia listed Makepung as national intangible heritage in 2013"
+  subject: bali/makepung
+  class: designation
+  missing: "a state's designation of a sport and its year, which is no kind and no listing the model holds"
+- fact: "Tajen is held in villages all over Bali, at temples when a rite calls for blood and in rings out of the law's sight"
+  subject: bali/cockfighting
+  class: one-of-many-places
+  missing: "a custom of an open set of villages; held_at would have to state every one"
+- fact: "Inscriptions of 933 and 944 of the saka reckoning, about AD 1011 and 1022, tell of tabuh rah, the rite of shed blood"
+  subject: bali/cockfighting
+  class: first-date
+  missing: "the first record of a custom; construction is a building's period"
+- fact: "Sambal stands on every table of Bali, which has a sambal of its own, the raw sambal matah"
+  subject: bali/sambal
+  class: belongs-elsewhere
+  missing: "a food of many countries that an island's travellers expect: placed in Indonesia it is not listed in Bali, and its Balinese form is one of its kinds and no file"
+- fact: "Indonesia listed sate lilit as national intangible heritage in 2022"
+  subject: bali/sate-lilit
+  class: designation
+  missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+- fact: "Babi guling is eaten at stalls and houses all over Bali, Ibu Oka in Ubud the one visitors know best"
+  subject: bali/babi-guling
+  class: one-of-many-places
+  missing: "a tie from a dish to the houses that serve it, an open set of which one has a file"
+- fact: "Betutu is known as the dish of Gilimanuk, where Men Tempeh serves it, and is cooked in other ways in Gianyar, Klungkung and Karangasem"
+  subject: bali/betutu
+  class: one-of-many-places
+  missing: "a tie from a dish to the houses and towns known for it, an open set of which few have files"
+- fact: "Indonesia listed betutu as national intangible heritage in 2017"
+  subject: bali/betutu
+  class: designation
+  missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+- fact: "Nasi campur Bali, with lawar and sate lilit on the plate, is the everyday meal a traveller on Bali expects, and a form of a dish of five countries"
+  subject: bali/nasi-campur
+  class: belongs-elsewhere
+  missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali, and its Balinese form is one of its kinds and no file"
+- fact: "Indonesia listed Lawar Bali as national intangible heritage in 2024"
+  subject: bali/lawar
+  class: designation
+  missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+- fact: "Nasi goreng is on the menu of nearly every warung and hotel of Bali, and a dish of all Indonesia and its neighbours"
+  subject: bali/nasi-goreng
+  class: belongs-elsewhere
+  missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "Indonesia listed serombotan as national intangible heritage in 2022"
+  subject: bali/serombotan
+  class: designation
+  missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+- fact: "Nasi jinggo was first sold in the 1980s by a couple on Jalan Gajah Mada in Denpasar, by the market of Kumbasari, open at all hours"
+  subject: bali/nasi-jinggo
+  class: first-date
+  missing: "when a dish was first made, and at what place; construction is a building's period"
+- fact: "Urab is Javanese by origin and part of Balinese cooking too, so that a traveller meets it on Bali"
+  subject: bali/urab
+  class: belongs-elsewhere
+  missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "The name urap is recorded in the Linggasuntan inscription of 929"
+  subject: bali/urab
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period"
+- fact: "Bali has a cultivar of its own, salak Bali, crunchy and moist, whose best-known gardens are at Sibetan in Karangasem"
+  subject: bali/salak
+  class: belongs-elsewhere
+  missing: "a fruit of all Indonesia that an island's travellers expect: placed in Indonesia it is not listed in Bali, and the village of its gardens has no file"
+- fact: "The FAO named the salak gardens of Sibetan a Globally Important Agricultural Heritage System in 2024, the first in Indonesia"
+  subject: bali/salak
+  class: designation
+  missing: "an agency's designation of a way of farming and its year, which is no kind and no listing the model holds"
+- fact: "Sate is grilled at stalls all over Bali, of pork as well as chicken, and is a dish of six countries"
+  subject: bali/sate
+  class: belongs-elsewhere
+  missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "Bakso is sold from carts and stalls all across Indonesia, Bali among it, where pork bakso is found as well"
+  subject: bali/bakso
+  class: belongs-elsewhere
+  missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "Mie goreng is found at street stalls and in restaurants all over Indonesia, and a traveller on Bali meets it on nearly every menu"
+  subject: bali/mie-goreng
+  class: belongs-elsewhere
+  missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "Gado-gado, a dish of Java, is one of the five that Indonesia promoted in 2018 as its national dishes, and is served to travellers on Bali"
+  subject: bali/gado-gado
+  class: belongs-elsewhere
+  missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "The dinner is served by more than thirty restaurants side by side on the beach, none of which is the one"
+  subject: bali/seafood-on-jimbaran-beach
+  class: one-of-many-places
+  missing: "an experience of an open row of houses; held_at names the bay and cannot name them"
+- fact: "Kintamani's arabica was given a geographical indication in 2008"
+  subject: bali/kopi-bali
+  class: designation
+  missing: "a protected name of origin and its year, which is no kind and no listing the model holds"
+- fact: "Indonesia listed Arak Bali as national intangible heritage in 2022"
+  subject: bali/arak
+  class: designation
+  missing: "a state's designation of a drink and its year; no kind of drink holds a listing"
+- fact: "Balinese tuak is tapped from coconut, sugar and lontar palms in Karangasem, Buleleng and Klungkung, and tuak as a whole is a drink of three countries"
+  subject: bali/tuak
+  class: belongs-elsewhere
+  missing: "a drink of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "Jamu is a custom of Java first, and travellers on Bali are offered it in cafes and spas as part of the island"
+  subject: bali/jamu
+  class: belongs-elsewhere
+  missing: "a custom of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "Indonesia listed jamu as national intangible heritage in 2019"
+  subject: bali/jamu
+  class: designation
+  missing: "a state's designation of a custom and its year, which is no kind and no listing the model holds"
+- fact: "Bintang is Indonesia's best-known beer and the one a traveller on Bali is handed on the beach"
+  subject: bali/bintang-beer
+  class: belongs-elsewhere
+  missing: "a national brand that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+- fact: "The brewery in Surabaya was begun in 1929"
+  subject: bali/bintang-beer
+  class: first-date
+  missing: "the year a drink or its maker began; construction is a building's period, and the subject is the beer"
+- fact: "Ida Bagus Rai Budarsa made the first Hatten wine, a rosé, in 1994"
+  subject: bali/hatten-wines
+  class: first-date
+  missing: "the year a drink or its maker began; construction is a building's period, and the subject is the wine"
+- fact: "Hatten's wines are tasted at its Cellardoor on the bypass road in Sanur"
+  subject: bali/hatten-wines
+  class: belongs-elsewhere
+  missing: "a tie from a drink to the house where it is tasted, which has no file"
+- fact: "Kopi luwak is made on many islands of Indonesia, and the coffee gardens on the road from Ubud to Kintamani sell tastings of it to nearly every tour of Bali"
+  subject: bali/kopi-luwak
+  class: belongs-elsewhere
+  missing: "a drink of a wider region that an island's travellers expect, and the open set of gardens that pour it, none of which has a file"
+- fact: "Canang sari lie in temples, on house shrines, on the pavements and before the shops of every village of Bali"
+  subject: bali/canang-sari
+  class: one-of-many-places
+  missing: "a custom kept at every door of an island; held_at would have to state them all"
+- fact: "Indonesia listed the gringsing weaving of Tenganan as national intangible heritage between 2013 and 2019"
+  subject: bali/geringsing
+  class: designation
+  missing: "a state's designation of a craft and its year, which is no kind and no listing the model holds"
+- fact: "Batik classes are given at Threads of Life, Nirvana Batik and Five Art Studio around Ubud, and at other studios"
+  subject: bali/batik-class
+  class: one-of-many-places
+  missing: "an open set of studios; held_at states its venues whole, and none of these has a file"
+- fact: "Silver classes are given at many workshops, in Celuk and in Ubud"
+  subject: bali/silversmithing-class
+  class: one-of-many-places
+  missing: "an open set of workshops; held_at names the village and cannot name them"
+- fact: "Balinese massage is given at spas, salons and on beaches in every resort of the island"
+  subject: bali/balinese-massage
+  class: one-of-many-places
+  missing: "the open set of places that offer a treatment; held_at would have to state it whole"
+- fact: "Yoga is taught at many studios of Ubud, The Yoga Barn the one named most"
+  subject: bali/yoga-in-ubud
+  class: one-of-many-places
+  missing: "an open set of studios; held_at names the town and cannot name them"
+- fact: "Guides name fourteen cooking schools across Bali and two dozen in Ubud alone"
+  subject: bali/balinese-cooking-class
+  class: one-of-many-places
+  missing: "an open set of schools; held_at would have to state it whole, and none has a file"
+- fact: "Swings over a valley stand at a dozen places of Bali, the first, Bali Swing on the slope of the Ayung, opened in January 2017"
+  subject: bali/bali-swing
+  class: one-of-many-places
+  missing: "an open set of places that copy one; held_at states its venues whole, and none has a file"
+- fact: "Bali is surfed at dozens of breaks, Kuta for the first lesson, and Uluwatu, Padang Padang, Impossibles, Bingin and Medewi for the skilled among them"
+  subject: bali/surfing
+  class: one-of-many-places
+  missing: "an open set of breaks along several coasts; held_at would have to state it whole"
+- fact: "Bob Koke, an American, surfed at Kuta in the mid to late 1930s, the first in Indonesia"
+  subject: bali/surfing
+  class: first-date
+  missing: "when a sport began at a place; construction is a building's period"
+- fact: "The dive is at the wreck of the USAT Liberty off the beach of Tulamben, which has a name and an item, Q2468064"
+  subject: bali/diving-the-usat-liberty-wreck
+  class: belongs-elsewhere
+  missing: "the wreck as a place for held_at to name; the survey has the dive and not the ship"
+- fact: "The mantas come to Manta Point off the south coast of Nusa Penida, a dive site without a file"
+  subject: bali/diving-nusa-penida
+  class: belongs-elsewhere
+  missing: "a point in the sea where an activity is held, beside the island and the bay that have files"
+- fact: "The wreck is called Japanese, and one guide has it a patrol boat that ran aground in the Second World War, while another finds it not even clear that it is Japanese"
+  subject: bali/japanese-wreck-banyuning
+  class: uncertain
+  missing: "what a thing is held to be, kept apart from what is known of it"
+- fact: "The wreck lies off the beach of Banyuning, a village of the Amed coast"
+  subject: bali/japanese-wreck-banyuning
+  class: belongs-elsewhere
+  missing: "the wreck and its beach as places for held_at to name; neither has a file"
+- fact: "Several companies ride down from Kintamani to the villages around Ubud, each by back roads of its own"
+  subject: bali/cycling-down-from-kintamani
+  class: one-of-many-places
+  missing: "an open set of tours over several routes; no one line and no one venue holds them"
+- fact: "The water sports are run by many companies along the beach of Tanjung Benoa, north of Nusa Dua"
+  subject: bali/water-sports-at-tanjung-benoa
+  class: one-of-many-places
+  missing: "a peninsula with a beach that has no file, and the open row of companies on it, for held_at to name"
+- fact: "Sea walks are offered by several companies off Tanjung Benoa"
+  subject: bali/seawalker
+  class: one-of-many-places
+  missing: "an open set of companies and a peninsula that has no file, for held_at to name"
+- fact: "The rafts run down the Ayung for some 17 kilometres, by an older page 12 from Payangan to Kedewatan, west of Ubud"
+  subject: bali/rafting-on-the-ayung
+  class: belongs-elsewhere
+  missing: "a river, which has an item, Q1863583, and no file, for held_at to name"
+- fact: "Canyons are descended at Gitgit in the north and at Maya Dewa in Tabanan, among others"
+  subject: bali/canyoning
+  class: one-of-many-places
+  missing: "an open set of canyons; held_at would have to state it whole, and none has a file"
+- fact: "Bali is played on five courses that a guide ranks best, Bali National at Nusa Dua, New Kuta on the Bukit and Handara at Bedugul among them"
+  subject: bali/golf
+  class: one-of-many-places
+  missing: "an open set of courses; held_at states its venues whole, and none has a file"
+- fact: "Stables at Sanur, Saba, Yeh Gangga, Canggu and elsewhere take riders out"
+  subject: bali/horse-riding-on-the-beach
+  class: one-of-many-places
+  missing: "an open set of stables; held_at would have to state it whole, and none has a file"
+- fact: "The birds roost in the trees along the road of Petulu, a village north of Ubud"
+  subject: bali/herons-of-petulu
+  class: belongs-elsewhere
+  missing: "a village that has an item, Q12505389, and no file, for held_at to name"
+- fact: "The birds are said to be the souls of those killed on Bali in 1965, the year they first came in numbers"
+  subject: bali/herons-of-petulu
+  class: uncertain
+  missing: "a belief about an origin, kept apart from the date the pages give for it"
+- fact: "Hatchlings are released on other beaches of Bali as well"
+  subject: bali/releasing-turtle-hatchlings
+  class: one-of-many-places
+  missing: "an open set of beaches; held_at names Kuta and the centre on Serangan"
+- fact: "Tuak is named, as twak, in an Old Javanese inscription of AD 902"
+  subject: bali/tuak
+  class: first-date
+  missing: "when a custom, a drink or a craft was first recorded; construction is a building's period"
+- fact: "Geringsing is named in the Nagarakretagama, an Old Javanese poem of 1365"
+  subject: bali/geringsing
+  class: first-date
+  missing: "when a custom, a drink or a craft was first recorded; construction is a building's period"
+- fact: "Indonesia listed Bali's traditional kites as national intangible heritage in 2024"
+  subject: bali/bali-kite-festival
+  class: designation
+  missing: "a state's designation of a custom and its year; no kind of a feast holds a listing"
+- fact: "UNESCO put jamu wellness culture on its list of living heritage in December 2023"
+  subject: bali/jamu
+  class: designation
+  missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"

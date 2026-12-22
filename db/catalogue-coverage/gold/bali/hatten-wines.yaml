@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hatten-wines
+ids: {wikidata: Q12485444}
+statements:
+  name: Hatten Wines
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Hatten_Wines", note: "the vines on the north coast, the winery in Sanur"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Hatten_Wines
+  picture: {rule: "Bottles of Hatten wine, or its vines on the north coast of Bali", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://id.wikipedia.org/wiki/Hatten_Wines
+  - https://www.nowbali.co.id/balinese-winery-hatten-wines-successfully-harvest-syrah-grapes-bali/
+  - https://www.nowbali.co.id/join-bali-wine-tasting-experiences-at-the-cellardoor/
+unmodelled:
+  - fact: "Ida Bagus Rai Budarsa made the first Hatten wine, a rosé, in 1994"
+    missing: "the year a drink or its maker began; construction is a building's period, and the subject is the wine"
+  - fact: "Hatten's wines are tasted at its Cellardoor on the bypass road in Sanur"
+    missing: "a tie from a drink to the house where it is tasted, which has no file"
+notes: |
+  Wine of grapes grown on Bali, the first of them a rosé of Alphonse Lavallée, an eating grape the farmers of Buleleng
+  had already. The vines never sleep in this climate and bear all the year round. Syrah and Chenin Blanc were added
+  after years of trials. The Indonesian page puts the first wine factory in 1992 and the first rosé on sale in 1994.
+  The Cellardoor in Sanur gives tastings and sells by the bottle, seven days a week as of January 2021. By the
+  vineyards in the north stands a deck to look over them from (NOW! Bali).

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nasi-goreng
+ids: {wikidata: Q510666}
+statements:
+  name: Nasi goreng
+  alias: [Indonesian fried rice, Malaysian fried rice]
+  shape: none
+  placed_in:
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Nasi_goreng", note: "regarded as a national dish"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Nasi_goreng"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Nasi_goreng"}
+    - {value: Brunei, source: "https://en.wikipedia.org/wiki/Nasi_goreng"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Nasi_goreng", note: "its south"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Nasi_goreng
+  picture: "Nasi goreng at warung garasi ubud bali.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nasi_goreng
+  - "https://id.wikipedia.org/wiki/Nasi_goreng_(Nusantara)"
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Nasi goreng is on the menu of nearly every warung and hotel of Bali, and a dish of all Indonesia and its neighbours"
+    missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
+notes: |
+  Rice boiled beforehand and fried with shallots, garlic, chilli, shrimp paste and sweet soy sauce, dark and a little
+  smoky, mostly with a fried egg on top and crackers beside it. It is a breakfast as much as a supper. The
+  Chinese of the islands are held to have brought frying rice with them.
+  The picture is of a plate at a warung in Ubud.

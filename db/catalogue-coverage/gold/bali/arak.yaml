@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arak
+statements:
+  name: Arak Bali
+  alias: [Arak]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://food.detik.com/info-kuliner/d-6388980/sah-arak-bali-ditetapkan-jadi-warisan-budaya-takbenda-ri", note: "Karangasem is known for it (the Balinese page)"}
+  wikipedia_url: https://ban.wikipedia.org/wiki/Arak
+  picture: "Honesty system arak sun sun warung ubud.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://food.detik.com/info-kuliner/d-6388980/sah-arak-bali-ditetapkan-jadi-warisan-budaya-takbenda-ri
+  - https://news.detik.com/berita/d-4887649/sah-arak-bali-dan-brem-dilegalkan-gubernur-koster
+  - https://ban.wikipedia.org/wiki/Arak
+  - https://ban.wikipedia.org/wiki/Tuak
+  - "https://www.balipost.com/news/2025/01/29/439304/Hari-Arak-Bali-Jaga-Warisan...html"
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Indonesia listed Arak Bali as national intangible heritage in 2022"
+    missing: "a state's designation of a drink and its year; no kind of drink holds a listing"
+notes: |
+  The clear, strong spirit of Bali, distilled from soured palm wine, tuak, in village stills. The governor's rule of 2020 on
+  Bali's own drinks brought it out of hiding, and it is sold under labels now; 29 January is its day.
+  Arak without a label is a risk: Wikivoyage warns of drinks tainted with methanol, of which people have died.
+  The arak of the Levant, with anise, is another drink. The Balinese page of the name tells of the spirit in general and of
+  Bali's among it, and its picture is Sri Lanka's. No Wikidata item of Bali's own was found.

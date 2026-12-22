@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: canang-sari
+ids: {wikidata: Q5031120}
+statements:
+  name: Canang sari
+  alias: [Canang, Daily offering]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Canang_sari"}
+  season_rule: {value: "Every day", source: "https://en.wikipedia.org/wiki/Canang_sari"}
+  dedicated_to: {value: Q4674185, source: "https://en.wikipedia.org/wiki/Canang_sari", note: "Sang Hyang Widhi, in thanks for peace in the world"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Canang_sari
+  picture: "Canang sari 1.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Canang_sari
+  - https://id.wikipedia.org/wiki/Canang_sari
+  - https://ban.wikipedia.org/wiki/Canang
+unmodelled:
+  - fact: "Canang sari lie in temples, on house shrines, on the pavements and before the shops of every village of Bali"
+    missing: "a custom kept at every door of an island; held_at would have to state them all"
+notes: |
+  The small palm-leaf tray of flowers one steps round on every pavement of Bali. Under the flowers are betel leaf,
+  lime, gambier and betel nut, which stand for Shiva, Vishnu and Brahma; the flowers are laid by the compass, white to
+  the east, red to the south, yellow to the west, blue or green to the north; and a coin or a note goes on top as the
+  essence. None is laid out when someone in the family or the village has died.

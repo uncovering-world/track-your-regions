@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sate-lilit
+ids: {wikidata: Q19646375}
+statements:
+  name: Sate lilit
+  alias: [Satay lilit]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Sate_lilit", note: "the English page has it eaten all over Indonesia as well"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Sate_lilit
+  picture: "Satay Lilit.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Sate_lilit
+  - https://id.wikipedia.org/wiki/Sate_lilit
+  - https://ban.wikipedia.org/wiki/Sate_lilit
+  - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
+unmodelled:
+  - fact: "Indonesia listed sate lilit as national intangible heritage in 2022"
+    missing: "a state's designation of a dish and its year; no kind of food holds a listing"
+notes: |
+  The satay of Bali: minced pork, fish or chicken with grated coconut, coconut milk and spices, pressed round a flat stick of
+  bamboo or a stalk of lemongrass and grilled over charcoal. Lilit means to wrap. In fishing villages such as Kusamba it is
+  of fish. Restaurants outside Bali make it of chicken or beef for guests who eat no pork.
+  Satay as a whole has a file of its own, sate.

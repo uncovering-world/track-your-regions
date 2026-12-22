@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: barong-and-kris-dance
+ids: {wikidata: Q57979842}
+statements:
+  name: Barong and kris dance
+  alias: [Barong dance, Barong and Keris Dance, Tari Barong]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Barong_dance"}
+  held_at:
+    - {value: batubulan, source: "https://en.wikivoyage.org/wiki/Ubud", note: "every day at 09:30; the village has several stages (IDN Times, November 2022)"}
+    - {value: ubud-palace, source: "https://finnsbeachclub.com/guides/barong-dance-bali/"}
+    - {value: garuda-wisnu-kencana, source: "https://finnsbeachclub.com/guides/barong-dance-bali/", note: "every day at 15:00, in the park's amphitheatre, for its entrance fee"}
+    - {value: agung-rai-museum-of-art, source: "https://finnsbeachclub.com/guides/barong-dance-bali/", note: "on Sunday at 19:00"}
+  season_rule: {value: "At Batubulan every day at 09:30", source: "https://en.wikivoyage.org/wiki/Ubud"}
+  access: {value: open, source: "https://bali.idntimes.com/travel/destination/ari-budiadnyana/harga-tiket-pertunjukan-tari-umum-di-bali-c1c2", note: "by ticket: Rp 100,000 for an adult and Rp 50,000 for a child in November 2022; Rp 150,000 by Wikivoyage's entry of November 2024"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Barong_dance
+  picture: "Barong and Kris dance.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - https://en.wikipedia.org/wiki/Barong_dance
+  - https://id.wikipedia.org/wiki/Tari_Barong
+  - https://en.wikipedia.org/wiki/Balinese_dance
+  - https://en.wikivoyage.org/wiki/Ubud
+  - "https://bali.idntimes.com/travel/destination/ari-budiadnyana/harga-tiket-pertunjukan-tari-umum-di-bali-c1c2"
+  - https://bali.idntimes.com/science/discovery/diantari-putri/64-budaya-bali-jadi-warisan-budaya-tak-benda-selama-7-tahun
+  - https://finnsbeachclub.com/guides/barong-dance-bali/
+unmodelled:
+  - fact: "The barong dance in its sacred form is danced in temples all over Bali"
+    missing: "the open set of stages and temples of one dance; held_at names the stages for visitors"
+  - fact: "Indonesia listed the barong dance as national intangible heritage between 2013 and 2019"
+    missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
+notes: |
+  The fight of Barong, king of the good spirits, a shaggy masked beast danced by two men, with Rangda, queen of the demons.
+  Two monkeys open it by teasing the Barong. In the kris part Rangda bids the king's men kill themselves, and the Barong's
+  magic keeps their own daggers from hurting them. The Barong wins, and the fight is never over.
+  The morning show at Batubulan is made for visitors; the masks of a temple are sacred, and the trance of a temple's kris
+  dance is not play: a dancer of 16 died of his own kris in Denpasar in February 2021 (the English page; a guide puts such a
+  death in 2012).
+  Barong Ket is one of the nine dances of UNESCO's listing of 2015 (see balinese-dance). The Indonesian page derives the word
+  from bahruang, bear, and tells of a view that it is Old Javanese. The barong of Ponorogo in Java is another dance.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: makepung
+ids: {wikidata: Q12497894}
+statements:
+  name: Makepung
+  alias: [Mekepung, Makepung buffalo races]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Jembrana, source: "https://id.wikipedia.org/wiki/Makepung"}
+  season: {value: "held:07/11", source: "https://www.balipost.com/news/2026/11/01/593653/Dua-Piala-Makepung-Tahun-Ini...html", note: "ten rounds from July to November each year"}
+  occurrence: {from: "2026-11-15", until: "2026-11-15", source: "https://www.balipost.com/news/2026/11/16/597218/Makepung-Lampit-2026-Tutup-Musim...html", note: "the Makepung Lampit at Kaliakah, which closed the season; the last race on dry ground was on 1 November"}
+  access: {value: open, source: "https://www.balipost.com/news/2026/11/16/597218/Makepung-Lampit-2026-Tutup-Musim...html", note: "local people and visitors watched from the banks of the fields; no page read tells of a ticket"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Makepung
+  picture: "Makepung.jpg"
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - https://id.wikipedia.org/wiki/Makepung
+  - https://ban.wikipedia.org/wiki/Makepung
+  - "https://www.balipost.com/news/2026/11/01/593653/Dua-Piala-Makepung-Tahun-Ini...html"
+  - "https://www.balipost.com/news/2026/11/16/597218/Makepung-Lampit-2026-Tutup-Musim...html"
+  - https://www.detik.com/bali/budaya/d-6505822/melestarikan-balap-kerbau-dari-jembrana
+  - https://en.wikivoyage.org/wiki/Negara
+  - https://bali.idntimes.com/science/discovery/diantari-putri/64-budaya-bali-jadi-warisan-budaya-tak-benda-selama-7-tahun
+  - "https://www.nusabali.com/berita/150101/19-warisan-budaya-bali-lolos-wbtb-indonesia-tahun-2023"
+unmodelled:
+  - fact: "Makepung grew out of the ploughing of the rice fields and spread around 1930"
+    missing: "about when a sport began; construction is a building's period"
+  - fact: "The races are run on several tracks around Negara, the All In One circuit at Pengambengan and the fields of Kaliakah among them"
+    missing: "an open set of tracks, none of which has a file; held_at states its venues whole"
+  - fact: "Indonesia listed Makepung as national intangible heritage in 2013"
+    missing: "a state's designation of a sport and its year, which is no kind and no listing the model holds"
+notes: |
+  Pairs of water buffaloes in horns of paint and flags drag a small cart and its driver down an earth track at full run. The
+  farmers of Jembrana made a sport of their ploughing. The river Ijo Gading, which cuts Negara in two, parts the teams: red
+  flags for the east, green for the west. In the makepung lampit they race through the mud with the plough itself.
+  In 2026 money was short: the governor's cup was not held, and two others were made into one festival on 23 August.
+  The Balinese page puts the beginning in the 1920s. Wikivoyage takes the races to come from Madura, which no other page read
+  says, and gives Delod Berawah as the place and the second and fourth Sunday as the day; both may be old.

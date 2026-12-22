@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lembongan-mangrove-boat
+statements:
+  name: Boat through the Lembongan mangroves
+  alias: [Nusa Lembongan mangrove tour]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Klungkung, source: "https://www.detik.com/bali/wisata/d-7082018/tradisional-tour-hutan-mangrove-lembongan-seseru-itu"}
+  held_at: {value: nusa-lembongan, source: "https://www.detik.com/bali/wisata/d-7082018/tradisional-tour-hutan-mangrove-lembongan-seseru-itu", note: "from the eastern end of the village of Jungutbatu"}
+  season_rule: {value: "Every day until 18:00, for about half an hour, best between the tides", source: "https://www.detik.com/bali/wisata/d-7082018/tradisional-tour-hutan-mangrove-lembongan-seseru-itu", note: "as of December 2023; the word on the tides is NOW! Bali's of June 2026"}
+  access: {value: open, source: "https://www.nowbali.co.id/discover-nusa-lembongan-nusa-ceningan-in-three-days-an-island-hopping-itinerary/", note: "a boat with a boatman, or a paddle board or kayak on one's own; a boat for four was Rp 150,000 for Indonesians and Rp 300,000 for foreigners in December 2023 (detik)"}
+  picture: "Nusa Lembongan Mangroves and Jukung Boat.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - https://www.detik.com/bali/wisata/d-7082018/tradisional-tour-hutan-mangrove-lembongan-seseru-itu
+  - https://www.nowbali.co.id/discover-nusa-lembongan-nusa-ceningan-in-three-days-an-island-hopping-itinerary/
+  - https://www.nowbali.co.id/mangrove-tour-lembongan/
+  - https://en.wikivoyage.org/wiki/Nusa_Lembongan
+notes: |
+  A fisherman poles a small boat for up to four people, without a motor, down narrow channels between the roots, in a forest
+  of more than 200 hectares at the island's northern end. It is still and green, a change from the beaches. A cooperative of
+  the village, Surya Mandiri, runs trips at the end of Mangrove Beach. No Wikidata item.

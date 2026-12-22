@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tumpek
+ids: {wikidata: Q13098173}
+statements:
+  name: Tumpek days
+  alias: [Tumpek]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://finnsbeachclub.com/guides/bali-tumpek/"}
+  season_rule: {value: "Six Saturdays of each 210 days, where Saniscara, the last day of the seven-day week, meets Kliwon, the last of the five-day week", source: "https://www.detik.com/bali/budaya/d-8752099/umat-hindu-menyembah-kendaraan-saat-tumpek-landep-ini-makna-filosofinya", note: "the six by Finns, April 2024"}
+  occurrence: {from: "2026-12-19", until: "2026-12-19", source: "https://www.balipost.com/news/2026/12/19/606714/Tumpek-Wariga-di-Pura-Lokanatha,...html", note: "Tumpek Wariga, the latest; Tumpek Landep was on 14 November 2026 (detik)"}
+  picture: {rule: "Vehicles, tools or trees dressed with palm-leaf offerings on a tumpek day on Bali", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://finnsbeachclub.com/guides/bali-tumpek/
+  - https://www.detik.com/bali/budaya/d-8752099/umat-hindu-menyembah-kendaraan-saat-tumpek-landep-ini-makna-filosofinya
+  - "https://www.balipost.com/news/2026/12/19/606714/Tumpek-Wariga-di-Pura-Lokanatha,...html"
+  - https://ban.wikipedia.org/wiki/Tumpek_Landep
+  - https://id.wikipedia.org/wiki/Tumpek_Uduh
+unmodelled:
+  - fact: "A tumpek comes every 35 days, and each of the six every 210 days"
+    missing: "days of a 210-day calendar, which wander through the solar year; no months of a season hold them"
+notes: |
+  Six days, each for one sort of thing a life rests on. Landep: blades and all that is made of metal, and so today the
+  motorbikes and cars, which drive about hung with plaited palm leaf. Uduh, or Wariga, 25 days before Galungan: trees, which
+  are given porridge and a knock on the trunk. Kuningan: the feast that has a file of its own. Krulut and Kandang: the
+  Balinese page gives Krulut to birds and Kandang, or Uye, to beasts; Finns has Krulut as a day of affection. Wayang: the shadow puppets.
+  Each honours the god of its thing, at Landep Shiva as Pasupati. The offerings are made at home and in the temples; what a
+  visitor sees is the dressed-up traffic of Landep.
+  The item has a Javanese page only.

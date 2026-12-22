@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: topeng
+ids: {wikidata: Q3527856}
+statements:
+  name: Balinese topeng
+  alias: [Topeng, Mask dance, Topeng Bali]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://indonesiakaya.com/pustaka-indonesia/topeng-bali-beragam-karakter-dalam-seni-pentas-tradisional/"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Balinese_Topeng
+  picture: "Tari Topeng at Bangli, Bali.jpg"
+kinds:
+  shows-and-performances: {}
+  intangible-heritage: {}
+sources:
+  - https://indonesiakaya.com/pustaka-indonesia/topeng-bali-beragam-karakter-dalam-seni-pentas-tradisional/
+  - https://en.wikipedia.org/wiki/Balinese_Topeng
+  - https://id.wikipedia.org/wiki/Tari_Topeng
+  - https://id.wikipedia.org/wiki/Topeng_Sidakarya
+  - https://en.wikipedia.org/wiki/Balinese_dance
+  - https://www.nowbali.co.id/sacred-topeng-sidakarya-dance/
+  - "https://www.detik.com/bali/berita/d-8526232/jadwal-lengkap-pesta-kesenian-bali-pkb-xlviii-2026"
+  - https://bali.idntimes.com/science/discovery/diantari-putri/64-budaya-bali-jadi-warisan-budaya-tak-benda-selama-7-tahun
+unmodelled:
+  - fact: "Topeng is danced at temple rites all over Bali, and no page read names a stage where a visitor finds it on an ordinary evening"
+    missing: "the open set of temples where a dance is given; held_at would have to state it whole"
+  - fact: "Topeng Sidakarya is traced to a priest from Java, Brahmana Keling, who was turned away from Besakih in the reign of Dalem Waturenggong and cursed the king's rite"
+    missing: "an origin told as a legend, apart from a history known for certain"
+  - fact: "Indonesia listed Topeng Sidakarya as national intangible heritage in 2015"
+    missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
+notes: |
+  Dance drama in wooden masks, of kenanga or pule wood, on the chronicles of Bali's kings. The masks are types: the strong
+  man, the elder, the noble, and the bondres, the clowns of the people. The last to come is Sidakarya, white and buck-toothed,
+  who scatters rice and coins; without him a great rite is not complete, and he is danced only at its height.
+  Topeng Sidhakarya is one of the nine dances of UNESCO's listing of 2015 (see balinese-dance).
+  At the Bali Arts Festival it is danced for anyone who comes: a Topeng Panca was on the programme of June 2026.
+  The survey's Q1528272 is the masked dance of all Indonesia, Java's Cirebon and Malang included. The
+  Balinese one is Q3527856, French Wikipedia's Balinese masked theatre; its English page tells mostly of the wider dance.

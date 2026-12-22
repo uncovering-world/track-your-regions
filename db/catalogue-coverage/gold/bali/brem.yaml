@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brem
+statements:
+  name: Brem
+  alias: [Brem Bali, Balinese rice wine]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Brem", note: "where it is best known; the page has it made in Nusa Tenggara too and does not say in which part"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Brem
+  picture: "Balinese brem Eagle brand.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Brem
+  - https://id.wikipedia.org/wiki/Brem
+  - https://news.detik.com/berita/d-4887649/sah-arak-bali-dan-brem-dilegalkan-gubernur-koster
+notes: |
+  A sweet and sour wine of white and black glutinous rice, from pale to red with the share of the black, of 5 to 14
+  per cent (3 to 5 by detik). It is poured out at temple rites for the demons, Buto Kala, as well as drunk.
+  The pages under the name tell mostly of another brem, the dry sweet cake of Madiun and Wonogiri in Java, which is no
+  drink; its item is not written here.

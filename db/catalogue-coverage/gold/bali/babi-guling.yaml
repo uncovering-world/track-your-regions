@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: babi-guling
+ids: {wikidata: Q101115409}
+statements:
+  name: Babi guling
+  alias: [Be guling, Balinese roast suckling pig]
+  shape: none
+  placed_in:
+    - {value: Indonesia > Bali, source: "https://id.wikipedia.org/wiki/Babi_guling"}
+    - {value: Indonesia > Sulawesi Utara, source: "https://id.wikipedia.org/wiki/Babi_guling", note: "by the infobox"}
+    - {value: Indonesia > Sumatera Utara, source: "https://id.wikipedia.org/wiki/Babi_guling", note: "by the infobox"}
+  wikipedia_url: https://id.wikipedia.org/wiki/Babi_guling
+  picture: "Nasi babi guling.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://id.wikipedia.org/wiki/Babi_guling
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://en.wikivoyage.org/wiki/Ubud
+unmodelled:
+  - fact: "Babi guling is eaten at stalls and houses all over Bali, Ibu Oka in Ubud the one visitors know best"
+    missing: "a tie from a dish to the houses that serve it, an open set of which one has a file"
+notes: |
+  A young pig stuffed with spices and cassava leaves and turned over the coals until its skin is brown and brittle, and
+  eaten with rice. It was made for rites, and is sold today at stalls, in restaurants and in hotels. Whole, it is ordered
+  days ahead (Wikivoyage).
+  The Indonesian page traces it to the people of the Kei Islands and gives no source for that; no other page read says so.
+  Ibu Oka has a file of its own.

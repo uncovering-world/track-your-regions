@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cockfighting
+statements:
+  name: Cockfighting (tajen)
+  alias: [Tajen, Tabuh rah, Sabung ayam]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Cockfight"}
+  access: {value: restricted, source: "https://www.detik.com/bali/hukum-dan-kriminal/d-7980575/pro-kontra-legalisasi-tajen-di-bali-polda-tegaskan-tetap-tindak-perjudian", note: "a fight with betting is a crime; the blood rite of a temple belongs to its ceremony"}
+  wikipedia_url: https://ban.wikipedia.org/wiki/Tajen
+  picture: "Balinese Cockfighting.jpg"
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - https://en.wikipedia.org/wiki/Cockfight
+  - https://id.wikipedia.org/wiki/Sabung_ayam
+  - https://ban.wikipedia.org/wiki/Tajen
+  - "https://en.wikipedia.org/wiki/Deep_Play:_Notes_on_the_Balinese_Cockfight"
+  - https://www.detik.com/bali/hukum-dan-kriminal/d-7980575/pro-kontra-legalisasi-tajen-di-bali-polda-tegaskan-tetap-tindak-perjudian
+  - https://www.nusabali.com/berita/199941/disebut-netizen-sebagai-tajen-polisi-klarifikasi-bahwa-kegiatan-adat
+  - "https://id.wikipedia.org/wiki/Kitab_Undang-Undang_Hukum_Pidana_Indonesia"
+unmodelled:
+  - fact: "Tajen is held in villages all over Bali, at temples when a rite calls for blood and in rings out of the law's sight"
+    missing: "a custom of an open set of villages; held_at would have to state every one"
+  - fact: "Inscriptions of 933 and 944 of the saka reckoning, about AD 1011 and 1022, tell of tabuh rah, the rite of shed blood"
+    missing: "the first record of a custom; construction is a building's period"
+notes: |
+  Two things under one name. Tabuh rah is a rite: a few cocks fight at a temple, and the loser's blood is given to the
+  demons so that they leave the ceremony in peace. Tajen is the sport, with spurs and with bets. All gambling has been
+  illegal since 1981, and the temple rite is allowed (the English page). In June 2025 the police of Bali named article
+  303 of the criminal code then in force, with up to ten years in prison, and left a fight without betting to custom
+  (detik). A new code has been in force since 2 January 2026, and no page read gives its article. Members of Bali's
+  parliament talked in 2025 of making tajen legal, after a man was killed at a ring in Kintamani; no page read tells
+  that it was done.
+  At Sepang in Buleleng a rite was taken for a tajen on social media in August 2025, and the police made plain it was
+  none. Clifford Geertz's essay Deep Play, on a village of 1958, made the Balinese cockfight known the world over. No
+  Wikidata item: Q12518589 is a village named Tajen.

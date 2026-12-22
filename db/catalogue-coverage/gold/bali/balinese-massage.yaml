@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balinese-massage
+ids: {wikidata: Q4850942}
+statements:
+  name: Balinese massage and spa
+  alias: [Balinese massage]
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Balinese_massage"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-spas-in-bali/", note: "from a mat on the beach to a hotel's spa, where 70 minutes began at Rp 650,000 in one house and 90 at Rp 3,000,000 in another in 2026"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Balinese_massage
+  picture: "Massage in Bali Indonesia.jpg"
+kinds:
+  wellness: {}
+sources:
+  - https://en.wikipedia.org/wiki/Balinese_massage
+  - https://finnsbeachclub.com/guides/traditional-balinese-massage/
+  - https://thehoneycombers.com/bali/best-spas-in-bali/
+  - https://en.wikivoyage.org/wiki/Kuta
+unmodelled:
+  - fact: "Balinese massage is given at spas, salons and on beaches in every resort of the island"
+    missing: "the open set of places that offer a treatment; held_at would have to state it whole"
+notes: |
+  A firm massage with scented oil that presses, rolls and strokes the skin and works on points of the body, with something of
+  India's, China's and South-East Asia's medicine in it.
+  Spas add the boreh, a warming paste of spices that rice farmers rubbed on after a day in the field, and the mandi lulur, a
+  scrub with a bath, which is Javanese. The survey's aliases are those two and are parts of a spa, not names of the massage.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melasti
+statements:
+  name: Melasti
+  alias: [Melis, Mekiyis, Melasti ceremony]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Melasti"}
+  season: {value: "held:03/04~", source: "https://en.wikivoyage.org/wiki/Bali", note: "in the days before Nyepi, which comes in March or April"}
+  season_rule: {value: "In the days before Nyepi, mostly four to two, on a day each village chooses, and on the eve at the latest", source: "https://www.detik.com/bali/budaya/d-8397972/upacara-melasti-2026-digelar-sebelum-nyepi-ini-aturan-pakaian-untuk-wisatawan", note: "the eve by the Hindu council's letter for 2026 (Bali Post)"}
+  occurrence: {from: "2026-03-15", until: "2026-03-18", source: "https://www.balipost.com/news/2026/01/24/522692/PHDI-Bali-Terbitkan-Edaran-Nyepi...html", note: "the Hindu council let it be held until Wednesday 18 March; the start is counted back from Nyepi on the 19th by detik's rule of four days"}
+  access: {value: open, source: "https://bali.com/bali/travel-guide/culture/melasti-ceremony/", note: "to watch from the side, never from between the procession and the sea, modestly dressed"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Melasti
+  picture: "Melasti1.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Melasti
+  - https://id.wikipedia.org/wiki/Melasti
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://www.detik.com/bali/budaya/d-8397972/upacara-melasti-2026-digelar-sebelum-nyepi-ini-aturan-pakaian-untuk-wisatawan
+  - "https://www.balipost.com/news/2026/01/24/522692/PHDI-Bali-Terbitkan-Edaran-Nyepi...html"
+  - https://bali.com/bali/travel-guide/culture/melasti-ceremony/
+unmodelled:
+  - fact: "Each village takes its sacred objects to a beach, a lake or a river of its own; Sanur, Kuta, Seminyak and Nusa Dua are beaches where visitors see it"
+    missing: "a rite kept at an open set of beaches and lakes, of which held_at could name only the few with files"
+notes: |
+  Whole villages in white walk to the water with the images and vessels of their temples under parasols, to wash off the
+  year's dirt and to fetch the water of life for the new year. Before the days of Nyepi the roads to the coast fill with
+  them. At Sanur the beaches of Mertasari and Segara are named most (detik, March 2026).
+  bali.com's page prints a wrong weekday for 2026 and is not followed for the date.
+  Melasti beach on the Bukit has a file of its own. No Wikidata item was found.

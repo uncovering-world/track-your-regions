@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanghyang-fire-dance
+ids: {wikidata: Q1528262}
+statements:
+  name: Sanghyang
+  alias: [Sanghyang fire dance, Tari Sanghyang, Sang Hyang Dedari, Sang Hyang Jaran]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Sanghyang"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Sanghyang
+  picture: "Sanghyang Jaran Fire Dance.jpg"
+kinds:
+  shows-and-performances: {}
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Sanghyang
+  - https://id.wikipedia.org/wiki/Sanghyang
+  - https://en.wikipedia.org/wiki/Balinese_dance
+  - https://bali.idntimes.com/news/bali/tari-sakral-dari-klungkung-c1c2-01-8hpcx-bm2pqw
+  - https://bali.idntimes.com/news/bali/usulan-wbtb-nasional-tari-sang-hyang-dedari-nusa-penida-00-ttspd-b88vrm
+  - https://bali.idntimes.com/science/discovery/diantari-putri/64-budaya-bali-jadi-warisan-budaya-tak-benda-selama-7-tahun
+  - https://www.nowbali.co.id/balis-nightly-cultural-performances/
+unmodelled:
+  - fact: "The sacred sanghyang is danced in the temples of single villages, such as Banjarangkan in Klungkung and Bungamekar on Nusa Penida, and its fire dance is staged for visitors after a kecak, as at Pura Dalem Taman Kaja in Ubud"
+    missing: "the villages that keep a rite and the stages that show it, an open set that held_at would have to state whole"
+  - fact: "At Banjarangkan the Sang Hyang Jaran is danced on every Buda Umanis Medangsia, once in the 210 days of the pawukon"
+    missing: "a day of the 210-day calendar, which falls in other months each time, so no season holds it"
+  - fact: "Indonesia listed the sanghyang dance as national intangible heritage between 2013 and 2019"
+    missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
+notes: |
+  A trance rite older than Hinduism on Bali: a spirit, hyang, enters the dancer, to drive off sickness. In the dedari it is
+  girls not yet grown, who sway like legong dancers with their eyes shut; in the jaran it is boys on hobby horses who tread on
+  embers, to a chorus of voices. Smoke, song and a medium are always part of it.
+  The English page has it danced at religious ceremonies alone, and the Indonesian one never as a mere show. What visitors are
+  sold as the fire or trance dance is the jaran as the last act of a kecak evening: at Taman Kaja in Ubud on Wednesdays and
+  Saturdays at 19:30, by a page of November 2018. The item is of the sacred dance. Sanghyang Dedari is one of the nine dances
+  of UNESCO's listing of 2015 (see balinese-dance).

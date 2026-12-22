@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rafting-on-the-ayung
+statements:
+  name: White-water rafting on the Ayung River
+  alias: [Ayung rafting]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://www.nusabali.com/berita/220879/50-pemandu-arung-jeram-di-sungai-ayung-ikuti-sertifikasi", note: "the stretch by Ubud"}
+  access: {value: open, source: "https://www.balipost.com/news/2026/05/17/551116/Puluhan-Pemandu-Arung-Jeram-Bali...html", note: "with one of the companies on the river and its guide, in operation in May 2026"}
+  picture: "Ayung River Rafting.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.nusabali.com/berita/220879/50-pemandu-arung-jeram-di-sungai-ayung-ikuti-sertifikasi
+  - "https://www.balipost.com/news/2026/05/17/551116/Puluhan-Pemandu-Arung-Jeram-Bali...html"
+  - https://travel.detik.com/destination/d-2188145/wisata-arung-jeram-indonesia-surganya
+  - https://en.wikipedia.org/wiki/Ayung_River
+  - https://id.wikipedia.org/wiki/Sungai_Ayung
+  - https://en.wikivoyage.org/wiki/Ubud
+unmodelled:
+  - fact: "The rafts run down the Ayung for some 17 kilometres, by an older page 12 from Payangan to Kedewatan, west of Ubud"
+    missing: "a river, which has an item, Q1863583, and no file, for held_at to name"
+notes: |
+  About two and a half hours in a rubber raft (Bali Post, May 2026; two by detik in 2013) at the bottom of a green
+  gorge, over rapids of class two to three, which a beginner can take. Reliefs are carved in the rock along the way.
+  It is best in the wet season (Wikivoyage). In May 2026 fifty guides were examined for a state certificate, for many
+  had long worked without one (NusaBali). Q1863583 is the river and not the rafting, and is not written.

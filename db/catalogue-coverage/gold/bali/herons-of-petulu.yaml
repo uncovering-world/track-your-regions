@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: herons-of-petulu
+statements:
+  name: The white herons of Petulu
+  alias: [Kokokan of Petulu, Petulu herons]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://mongabay.co.id/2018/07/22/melihat-indahnya-kokokan-di-petulu-bali/"}
+  season_rule: {value: "Every evening from about 18:00, when the birds come home; most from the end of October to March", source: "https://www.nusabali.com/berita/60974/wisata-kokokan-petulu-masih-sepi-turis", note: "the hour by Mongabay, July 2018"}
+  access: {value: open, source: "https://bali.idntimes.com/travel/destination/bangau-dan-penduduk-desa-petulu-di-bali-hidup-berdampingan-01-vthpp-0ljpr6", note: "for a gift in the village's box in September 2023; Wikivoyage gives Rp 15,000"}
+  picture: "Couple Kokokan Bird.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - https://mongabay.co.id/2018/07/22/melihat-indahnya-kokokan-di-petulu-bali/
+  - https://www.nusabali.com/berita/60974/wisata-kokokan-petulu-masih-sepi-turis
+  - https://bali.idntimes.com/travel/destination/bangau-dan-penduduk-desa-petulu-di-bali-hidup-berdampingan-01-vthpp-0ljpr6
+  - https://www.detik.com/bali/berita/d-8310838/gerombolan-burung-kokokan-di-gundukan-sampah-tpa-landih-yang-diistimewakan
+  - https://en.wikivoyage.org/wiki/Ubud
+unmodelled:
+  - fact: "The birds roost in the trees along the road of Petulu, a village north of Ubud"
+    missing: "a village that has an item, Q12505389, and no file, for held_at to name"
+  - fact: "The birds are said to be the souls of those killed on Bali in 1965, the year they first came in numbers"
+    missing: "a belief about an origin, kept apart from the date the pages give for it"
+notes: |
+  At dusk the sky over one village street fills with white birds, which circle and drop into the tallest trees. They
+  are cattle egrets, in Balinese kokokan, with other herons among them: 5,000 out of season and over 10,000 in it by
+  the village (2019), 15,000 to 20,000 by Wikivoyage.
+  The village guards them and makes them an offering every six months, at Kuningan; it had the state's Kalpataru prize
+  for it in 1991. They are wild, and the village's custom protects them, not the law (detik, January 2026). Mongabay's
+  guide there denies the tale of the souls and puts their coming down to the trees.

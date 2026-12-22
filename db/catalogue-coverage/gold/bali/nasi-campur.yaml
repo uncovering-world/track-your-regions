@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nasi-campur
+ids: {wikidata: Q3273951}
+statements:
+  name: Nasi campur
+  alias: [Nasi rames, Mixed rice]
+  shape: none
+  placed_in:
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Nasi_campur"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Nasi_campur"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Nasi_campur"}
+    - {value: Brunei, source: "https://en.wikipedia.org/wiki/Nasi_campur"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Nasi_campur", note: "its south"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Nasi_campur
+  picture: "Nasi Campur Bali.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nasi_campur
+  - https://id.wikipedia.org/wiki/Nasi_campur
+  - https://food.detik.com/info-kuliner/d-7025111/jaen-5-nasi-campur-bali-lauk-komplet-ada-di-sini
+  - https://en.wikivoyage.org/wiki/Bali
+unmodelled:
+  - fact: "Nasi campur Bali, with lawar and sate lilit on the plate, is the everyday meal a traveller on Bali expects, and a form of a dish of five countries"
+    missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali, and its Balinese form is one of its kinds and no file"
+notes: |
+  A mound of white rice with a little of many things round it. On Bali these are shredded chicken, sate lilit, lawar, long
+  beans or urab, egg, peanuts and a sambal, all in the island's own spice paste; each stall has its own hand.
+  The item and the countries are of the dish as a whole, for there is no item of the Balinese form; the picture is of that
+  one.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-kite-festival
+ids: {wikidata: Q4850836}
+statements:
+  name: Bali Kite Festival
+  alias: [Festival Layang-Layang Bali, Lomba Layang-Layang Pelangi Bali]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Denpasar, source: "https://www.nusabali.com/berita/222601/ratusan-rare-angon-ramaikan-bali-kite-festival-2026"}
+  season: {value: "held:06/08~", source: "https://en.wikipedia.org/wiki/Bali_Kite_Festival", note: "the windy dry season, June to August; the page itself gives July, and in 2026 it was in June"}
+  occurrence: {from: "2026-06-06", until: "2026-06-07", source: "https://www.nusabali.com/berita/222601/ratusan-rare-angon-ramaikan-bali-kite-festival-2026", note: "the 48th"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Bali_Kite_Festival", note: "it draws many visitors and local watchers; no page read tells of a ticket"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Bali_Kite_Festival
+  picture: "Bali Kite Festival (Padang Galak).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bali_Kite_Festival
+  - https://id.wikipedia.org/wiki/Festival_Layang-Layang_Bali
+  - https://www.nusabali.com/berita/222601/ratusan-rare-angon-ramaikan-bali-kite-festival-2026
+  - https://www.nusabali.com/berita/222570/menjaga-kelestarian-tradisi-rare-angon
+  - https://www.nowbali.co.id/upcoming-events/rare-angon-international-kite-festival-2026/
+  - "https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html"
+unmodelled:
+  - fact: "The Bali Kite Festival is held on the beach of Padang Galak at Kesiman Petilan, north of Sanur"
+    missing: "a beach at the edge of a city, which is no region and has no file for held_at to name"
+  - fact: "Indonesia listed Bali's traditional kites as national intangible heritage in 2024"
+    missing: "a state's designation of a custom and its year; no kind of a feast holds a listing"
+notes: |
+  Teams of the banjars, each with its flags and its gamelan, fly kites up to ten metres long: the bebean, a fish; the
+  janggan, a bird with a tail of a hundred metres; and the pecukan, a leaf, the hardest to keep up. New shapes have a
+  contest of their own. 1,077 people took part in 2026. It is a prayer for good harvests as well as a contest.
+  Another festival, Rare Angon, flies kites of many countries on the beach of Mertasari in Sanur, on 23 to 26 July in
+  2026.

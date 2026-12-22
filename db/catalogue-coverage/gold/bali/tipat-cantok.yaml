@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tipat-cantok
+ids: {wikidata: Q19744214}
+statements:
+  name: Tipat cantok
+  alias: [Tipat santok]
+  shape: none
+  placed_in: {value: Indonesia > Bali, source: "https://en.wikipedia.org/wiki/Tipat_cantok", note: "the Indonesian page calls it a dish of Denpasar"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Tipat_cantok
+  picture: "Tipat Cantok.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tipat_cantok
+  - https://id.wikipedia.org/wiki/Tipat_cantok
+notes: |
+  Rice cake boiled in a plaited palm leaf, cut up with long beans, bean sprouts and water spinach in a peanut sauce ground to
+  order: tipat is the rice cake, cantok the grinding in the mortar. One says how many chillies. It is one of the few Balinese
+  dishes without meat. Its kin are Java's pecel and Jakarta's gado-gado.

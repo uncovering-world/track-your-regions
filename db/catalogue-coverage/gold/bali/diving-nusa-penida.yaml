@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-nusa-penida
+statements:
+  name: Diving with manta rays and mola mola off Nusa Penida
+  alias: [Diving Nusa Penida]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Klungkung, source: "https://www.nowbali.co.id/diving-around-island-bali-manta-rays/"}
+  held_at:
+    - {value: nusa-penida, source: "https://en.wikivoyage.org/wiki/Nusa_Penida"}
+    - {value: crystal-bay, source: "https://en.wikivoyage.org/wiki/Nusa_Penida", note: "among the most notable of its dive sites"}
+  season_rule: {value: "Manta rays all year, as the waves allow; mola mola from July to October", source: "https://en.wikivoyage.org/wiki/Nusa_Penida", note: "for the mola NOW! Bali has June to October, Mongabay of September 2020 has August to October, and a diver in it the end of July on"}
+  access: {value: open, source: "https://bali.com/code-of-conduct-scuba-diving/", note: "by boat with a dive operator; the code of conduct bars touching, feeding, flash and swimming behind or under the fish"}
+  picture: "19-Indonesia-Bali Nusa-Penida Manta-Point 14 (Manta Ray)-APiazza.JPG"
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.nowbali.co.id/diving-around-island-bali-manta-rays/
+  - https://en.wikivoyage.org/wiki/Nusa_Penida
+  - https://bali.com/code-of-conduct-scuba-diving/
+  - https://www.mongabay.co.id/2020/09/19/asyiknya-melihat-terapi-spa-ikan-mola-mola/
+  - https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/
+unmodelled:
+  - fact: "The mantas come to Manta Point off the south coast of Nusa Penida, a dive site without a file"
+    missing: "a point in the sea where an activity is held, beside the island and the bay that have files"
+notes: |
+  Manta rays are off the island all the year round; the mola mola, the ocean sunfish, lives in the cold deep and comes up to
+  be cleaned by small reef fish. The currents are strong and hard to foresee, and most of the dives are for those with
+  practice; the mantas can also be seen with a snorkel.
+  Operators of Bali and Nusa Lembongan bring divers over. No Wikidata item.

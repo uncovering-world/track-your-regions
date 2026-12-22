@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: omed-omedan
+ids: {wikidata: Q17151825}
+statements:
+  name: Omed-omedan
+  alias: [The Kissing Ritual, Med-medan, Sesetan Heritage Omed-omedan Festival]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Denpasar, source: "https://en.wikipedia.org/wiki/Omed-omedan"}
+  season: {value: "held:03/04~", source: "https://en.wikivoyage.org/wiki/Bali", note: "the day after Nyepi, which comes in March or April"}
+  season_rule: {value: "On Ngembak Geni, the day after Nyepi, until 17:00 or until all have taken part", source: "https://en.wikipedia.org/wiki/Omed-omedan"}
+  occurrence: {from: "2026-03-20", until: "2026-03-20", source: "https://rri.co.id/denpasar/budaya/2276937/wawali-denpasar-buka-sesetan-heritage-omed-omedan-festival-2026"}
+  access: {value: open, source: "https://finnsbeachclub.com/guides/omed-omedan", note: "to watch; only the unmarried young people of the quarter take part"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Omed-omedan
+  picture: "Festival Omed-omedan Setelah Nyepi.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Omed-omedan
+  - https://id.wikipedia.org/wiki/Omed-omedan
+  - https://en.wikivoyage.org/wiki/Bali
+  - https://rri.co.id/denpasar/budaya/2276937/wawali-denpasar-buka-sesetan-heritage-omed-omedan-festival-2026
+  - https://finnsbeachclub.com/guides/omed-omedan
+  - "https://www.balipost.com/news/2026/12/10/604122/Tiga-Budaya-Denpasar-Ditetapkan-Jadi...html"
+unmodelled:
+  - fact: "Omed-omedan is held in the street before the hall of Banjar Kaja in Sesetan, in the south of Denpasar"
+    missing: "a quarter of a city, which is no region and has no file for held_at to name"
+  - fact: "Omed-omedan is thought to have been held since the 17th century"
+    missing: "a beginning held as probable only, and of a custom, which has no construction"
+  - fact: "Indonesia listed Omed-omedan as national intangible heritage on 9 December 2026"
+    missing: "a state's designation of a custom and its day; no kind of a feast holds a listing"
+notes: |
+  Forty young men and sixty young women, 17 to 30 and unmarried, face each other in two rows in the street, and one from each
+  side is pushed forward to be pulled, held and kissed on the cheek, until buckets of water part them. The name means pulling
+  at each other. The people of the quarter hold that leaving it out brings misfortune: when it was stopped in 1984, two pigs
+  fought in the street, which was taken for a sign, and it went on.
+  By legend it began when a sick lord of Puri Oka came out to stop the noise of such a game and found himself well. The
+  festival around it, with food and music, has been held since 2009.
