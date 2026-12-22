@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bruecke-museum
+ids: {wikidata: Q833759, osm: relation/7868401}
+statements:
+  name: Brücke Museum
+  alias: [Brücke-Museum]
+  shape: point
+  location: {value: {lat: 52.46693, lon: 13.27472}, source: "https://www.openstreetmap.org/relation/7868401", note: "inside OpenStreetMap's outline of the museum; Wikidata's point lies 60 m west of it, in the wood"}
+  address: "Bussardsteig 9, 14195 Berlin"
+  placed_in: Germany > Berlin
+  construction: {from: "1966", until: "1967", source: "https://de.wikipedia.org/wiki/Brücke-Museum"}
+  maker: {value: Werner Düttmann, role: architect, source: "https://de.wikipedia.org/wiki/Brücke-Museum"}
+  use: {value: art museum, from: "1967-09-15", source: "https://de.wikipedia.org/wiki/Brücke-Museum"}
+  stood: {from: "1967-09-15", source: "https://de.wikipedia.org/wiki/Brücke-Museum"}
+  access: {value: open, source: "https://www.bruecke-museum.de/de/besuch/24/info", note: "a ticket; closed on Tuesday, 11:00-17:00"}
+  visible: something
+  website: https://www.bruecke-museum.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Brücke_Museum
+  picture: "Brücke Museum April 2025-7835.jpg"
+  outline: {osm: relation/7868401}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Brücke_Museum"
+  - "https://de.wikipedia.org/wiki/Brücke-Museum"
+  - "https://www.bruecke-museum.de/de/besuch/24/info"
+  - "https://www.bruecke-museum.de/de/museum/17/geschichte"
+  - "https://www.openstreetmap.org/relation/7868401"
+notes: |
+  The world's largest collection of the Expressionists of Die Brücke, Kirchner, Heckel, Schmidt-Rottluff and Nolde, a part at a time, in
+  a low modern house at the edge of the Grunewald forest that Schmidt-Rottluff asked for and began with a gift of his own works.

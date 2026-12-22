@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kaethe-kollwitz-museum
+ids: {wikidata: Q20892625}
+statements:
+  name: Käthe Kollwitz Museum
+  alias: [Käthe-Kollwitz-Museum Berlin]
+  shape: point
+  location: {lat: 52.52056, lon: 13.29194}
+  address: "Spandauer Damm 10, 14059 Berlin"
+  placed_in: Germany > Berlin
+  within:
+    - {value: charlottenburg, source: "https://en.wikipedia.org/wiki/Käthe_Kollwitz_Museum_(Berlin)"}
+    - {value: charlottenburg-palace, source: "https://de.wikipedia.org/wiki/Käthe-Kollwitz-Museum_Berlin", note: "in the theatre building of the palace since 24 September 2022"}
+  construction: {from: "1788", until: "1791", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the theatre of Charlottenburg Palace"}
+  maker: {value: Carl Gotthard Langhans, role: architect, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"}
+  use:
+    - {value: art museum, from: "2022-09-24", source: "https://de.wikipedia.org/wiki/Käthe-Kollwitz-Museum_Berlin"}
+    - {value: museum of prehistory, from: "1960~", until: "2009-04-26", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the State Museums' collection, now in the Neues Museum"}
+    - {value: furniture store, from: "1902", until: "", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg"}
+    - {value: theatre, from: "1791", until: "", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"}
+  stood: {from: "1791", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"}
+  access: {value: open, source: "https://www.kaethe-kollwitz.berlin/", note: "a ticket; every day 11:00-18:00"}
+  visible: something
+  website: https://www.kaethe-kollwitz.berlin/
+  wikipedia_url: https://en.wikipedia.org/wiki/Käthe_Kollwitz_Museum_(Berlin)
+  picture: "SchlosstheaterCharlottenburg.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Käthe_Kollwitz_Museum_(Berlin)"
+  - "https://de.wikipedia.org/wiki/Käthe-Kollwitz-Museum_Berlin"
+  - "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"
+  - "https://de.wikipedia.org/wiki/Schloss_Charlottenburg"
+  - "https://www.kaethe-kollwitz.berlin/"
+unmodelled:
+  - fact: "The Käthe Kollwitz Museum was opened in 1986 in a villa on Fasanenstraße, and moved to Charlottenburg Palace's theatre in September 2022"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  Some 200 prints, drawings, posters and sculptures by Käthe Kollwitz, who lived in Berlin's Prenzlauer Berg for over 50 years: the
+  lithograph Bread!, the woodcuts of War and a life of self-portraits. It has its own door and ticket at the palace's west end. Older
+  guides, and the point of the English article, send people to the villa on Fasanenstraße, which it left on 27 June 2022.

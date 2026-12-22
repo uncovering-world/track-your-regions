@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alte-nationalgalerie
+ids: {wikidata: Q162111, osm: relation/3083909}
+statements:
+  name: Alte Nationalgalerie
+  alias: [Old National Gallery, Nationalgalerie]
+  shape: point
+  location: {lat: 52.52081, lon: 13.39835}
+  placed_in: Germany > Berlin
+  part_of: {value: museum-island, role: component, source: "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)", note: "one of the five museums of the island, with a door and a ticket of its own"}
+  construction:
+    - {from: "1867", until: "1876", source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "the foundation stone in 1867, the roof in 1872, the opening in 1876; planned from 1862, the year the first lines of both articles start with"}
+    - {from: "1948", until: "1966", source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "the rebuilding after the war, by 1955 all its show rooms; the English article ends it in 1969"}
+  maker:
+    - {value: Friedrich August Stüler, role: architect, source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "the design; he died in 1865"}
+    - {value: Johann Heinrich Strack, role: architect, source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "carried it out"}
+    - {value: Carl Busse, role: architect, source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "worked out Stüler's plan after his death"}
+    - {value: HG Merz, role: architect, source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "the renovation of 1998-2001, with two new rooms for Friedrich and Schinkel"}
+  use: {value: museum, from: "1876-03-22", source: "https://en.wikipedia.org/wiki/Alte_Nationalgalerie"}
+  stood: {from: "1876-03-22", source: "https://en.wikipedia.org/wiki/Alte_Nationalgalerie"}
+  closure:
+    - {from: "1998", until: "2001-12-02", source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "for the renovation of the inside"}
+    - {from: "1939-09", until: "1949-06-18", source: "https://de.wikipedia.org/wiki/Alte_Nationalgalerie", note: "shut when the war began; a part of the building opened again in 1949"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/alte-nationalgalerie/plan-your-visit/", note: "Tuesday to Sunday 10:00-18:00, closed on Monday"}
+  visible: something
+  address: "Bodestraße, 10178 Berlin"
+  website: https://www.smb.museum/en/museums-institutions/alte-nationalgalerie/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Alte_Nationalgalerie
+  picture: "AlteNationalgalerie 1a.jpg"
+  outline: {osm: way/313670733}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Alte_Nationalgalerie"
+  - "https://de.wikipedia.org/wiki/Alte_Nationalgalerie"
+  - "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)"
+  - "https://www.smb.museum/en/museums-institutions/alte-nationalgalerie/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/alte-nationalgalerie/about-us/profile/"
+unmodelled:
+  - fact: "The National Gallery was founded in 1861 with the banker Wagener's bequest, and shown at the Academy of Arts until its building opened in 1876"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The temple-like gallery of 19th-century art on a tall base, with a bronze of Frederick William IV on horseback on
+  its stairs: Caspar David Friedrich, Schinkel, Menzel, and the French Impressionists. It gives on to a colonnaded garden, the
+  Kolonnadenhof. It has been called "Alte" since the reunification, the Neue Nationalgalerie having opened in West
+  Berlin in 1968. The war damaged it; no page read calls it a ruin.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alexandrowka
+ids: {wikidata: Q622264}
+statements:
+  name: Alexandrowka
+  alias: [Russian Colony, Russian Colony Alexandrowka, Russische Kolonie Alexandrowka]
+  shape: area
+  location: {lat: 52.41056, lon: 13.05694}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: potsdam, source: "https://en.wikipedia.org/wiki/Alexandrowka_(Potsdam)", note: "north of the centre"}
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, from: "1999", source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"}
+  construction: {from: "1826", until: "1827", source: "https://en.wikipedia.org/wiki/Alexandrowka_(Potsdam)", note: "the German article says 1826-1828"}
+  maker:
+    - {value: Peter Joseph Lenné, role: designer, source: "https://en.wikipedia.org/wiki/Alexandrowka_(Potsdam)", note: "the ground plan, a racecourse with a St Andrew's cross"}
+    - {value: Carlo Rossi, role: designer, source: "https://en.wikipedia.org/wiki/Alexandrowka_(Potsdam)", note: "his drawing of a Russian village was the pattern of the houses"}
+    - {value: Captain Snethlage, role: builder, source: "https://de.wikipedia.org/wiki/Alexandrowka_(Potsdam)", note: "whose idea it was to build frame houses faced with half logs"}
+  access: {value: open, source: "https://www.alexandrowka.de/", note: "the lanes at any time, the houses are homes; the museum in house 2 has a ticket, closed on Wednesday from April to October 2026"}
+  visible: something
+  website: https://www.alexandrowka.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Alexandrowka_(Potsdam)
+  picture: "Potsdam Alexandrowka 02-14 img2.jpg"
+kinds:
+  neighbourhoods: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Alexandrowka_(Potsdam)"
+  - "https://de.wikipedia.org/wiki/Alexandrowka_(Potsdam)"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.alexandrowka.de/"
+notes: |
+  Twelve homesteads in the look of Russian log houses among orchards, with an overseer's house and a fourteenth house by the church on the hill, built by Frederick William III
+  for the last twelve Russian singers of a soldiers' choir and in memory of Tsar Alexander I, who had died in 1825. The
+  walls are frames faced with half logs, not logs. The Alexander Nevsky church on the Kapellenberg, consecrated in September
+  1829, stands above the colony and has no file. The museum opened in January 2005.

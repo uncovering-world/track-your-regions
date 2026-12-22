@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: studio-babelsberg
+ids: {wikidata: Q705676}
+statements:
+  name: Studio Babelsberg
+  alias: [Babelsberg Studio, Babelsberg Film Studio, Filmstudio Babelsberg]
+  shape: area
+  location: {value: {lat: 52.38694, lon: 13.11944}, source: "https://en.wikipedia.org/wiki/Babelsberg_Studio"}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: potsdam, source: "https://en.wikipedia.org/wiki/Babelsberg_Studio"}
+  construction:
+    - {from: "1929", until: "1929", source: "https://de.wikipedia.org/wiki/Studio_Babelsberg", note: "the Tonkreuz, the first sound stage"}
+    - {from: "1926", until: "1926", source: "https://de.wikipedia.org/wiki/Studio_Babelsberg", note: "the great hall built for Metropolis, now called Marlene Dietrich Hall"}
+    - {from: "1911-11", until: "1912-02", source: "https://de.wikipedia.org/wiki/Studio_Babelsberg", note: "the first glasshouse studio, where filming began in February 1912"}
+  use: {value: film studios, from: "1912-02", source: "https://en.wikipedia.org/wiki/Babelsberg_Studio", note: "of Bioscop, Ufa from 1928, DEFA from 1946 and private owners since 1992"}
+  stood: {from: "1912", source: "https://en.wikipedia.org/wiki/Babelsberg_Studio"}
+  access: {value: restricted, source: judgement, note: "a working studio; its site offers its halls and services to film makers and no visit, and the public goes to the Filmpark beside it"}
+  visible: something
+  website: https://www.studiobabelsberg.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Babelsberg_Studio
+  picture: "Filmstudio Babelsberg Eingang.jpg"
+  outline: [{osm: way/96582443}, {osm: way/37824447}]
+kinds: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Babelsberg_Studio"
+  - "https://de.wikipedia.org/wiki/Studio_Babelsberg"
+  - https://www.studiobabelsberg.com/
+unmodelled:
+  - fact: "Studio Babelsberg is a working film studio known for the films made there, from Metropolis to The Grand Budapest Hotel"
+    missing: "a kind for the places of film: a studio, a set or a location known from a story"
+notes: |
+  The oldest large film studio in the world, by the English article, at work since 1912: Metropolis, The Blue Angel
+  and hundreds of others were made here, propaganda under the Nazis and over 700 films under East Germany by the
+  German article, over 800 by the English one. It covers 46 hectares by the same article, and its own site counts 42
+  acres, which is 17. The survey left it without a kind.

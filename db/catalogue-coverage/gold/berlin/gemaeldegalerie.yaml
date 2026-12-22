@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gemaeldegalerie
+ids: {wikidata: Q165631}
+statements:
+  name: Gemäldegalerie
+  alias: [Gemäldegalerie Berlin, Berlin Picture Gallery, Old Master Paintings]
+  shape: point
+  location: {lat: 52.50861, lon: 13.36472}
+  address: "Johanna-und-Eduard-Arnhold-Platz, 10785 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: kulturforum, source: "https://en.wikipedia.org/wiki/Gemäldegalerie,_Berlin"}
+  construction: {from: "1992", until: "1998", source: "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)", note: "the villa of the publisher Paul Parey is built into it"}
+  maker:
+    - {value: Heinz Hilmer, role: architect, source: "https://en.wikipedia.org/wiki/Gemäldegalerie,_Berlin"}
+    - {value: Christoph Sattler, role: architect, source: "https://en.wikipedia.org/wiki/Gemäldegalerie,_Berlin"}
+  use: {value: art museum, from: "1998-06-12", source: "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)"}
+  stood: {from: "1998", source: "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/plan-your-visit/", note: "a ticket; closed on Monday, 10:00-18:00"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/gemaeldegalerie/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Gemäldegalerie,_Berlin
+  picture: "Berlin Kulturforum 2002a.jpg"
+  outline: {osm: relation/3626233}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gemäldegalerie,_Berlin"
+  - "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)"
+  - "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/about-us/profile/"
+unmodelled:
+  - fact: "Berlin's Gemäldegalerie was opened in 1830 in what is now the Altes Museum, and moved to its present building in 1998"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  European painting from the 13th to the 18th century in 72 rooms round a long hall: van Eyck, Bruegel, Dürer, Raphael, Titian,
+  Caravaggio, Rembrandt and Vermeer. The collection was in the Altes Museum from 1830 and in what is now the Bode Museum from 1904; the
+  part left in the West was shown in Dahlem from 1950, and the two halves came together after 1990. Some of its paintings hang in the
+  Bode Museum.

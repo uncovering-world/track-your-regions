@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: neues-museum
+ids: {wikidata: Q157316}
+statements:
+  name: Neues Museum
+  alias: [New Museum]
+  shape: point
+  location: {lat: 52.5202, lon: 13.3976}
+  placed_in: Germany > Berlin
+  part_of: {value: museum-island, role: component, source: "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)", note: "one of the five museums of the island, with a door and a ticket of its own"}
+  construction:
+    - {from: "1841-06-19", until: "1855", source: "https://en.wikipedia.org/wiki/Neues_Museum", note: "both articles start the works on 19 June 1841 and lay the foundation stone on 6 April 1843, hence the \"1843 to 1855\" of their first lines; the wall paintings of the staircase went on to 1866"}
+    - {from: "1883", until: "1887", source: "https://de.wikipedia.org/wiki/Neues_Museum_(Berlin)", note: "a mezzanine floor, not seen from outside"}
+    - {from: "2003", until: "2009", source: "https://de.wikipedia.org/wiki/Neues_Museum_(Berlin)", note: "David Chipperfield's rebuilding, begun with a ceremony on 24 June 2003: the north-west wing and the south-east corner new, the rest kept with the marks of the war; the articles count it from 1999"}
+  maker:
+    - {value: Friedrich August Stüler, role: architect, source: "https://en.wikipedia.org/wiki/Neues_Museum"}
+    - {value: David Chipperfield, role: architect, source: "https://en.wikipedia.org/wiki/Neues_Museum", note: "the rebuilding, 1999-2009"}
+    - {value: Julian Harrap, role: architect, source: "https://en.wikipedia.org/wiki/Neues_Museum", note: "with Chipperfield's office"}
+  use: {value: museum, from: "1855", source: "https://en.wikipedia.org/wiki/Neues_Museum", note: "its collections were opened one after another, from 1850 to 1859 by the German article"}
+  stood: {from: "1855", source: "https://en.wikipedia.org/wiki/Neues_Museum"}
+  ruined: {from: "1943-11-23", until: "2009", source: "https://en.wikipedia.org/wiki/Neues_Museum", note: "the staircase burnt out in the raid of 23 November 1943 and the north-west wing was destroyed in February 1945; it stood as a ruin until the rebuilding"}
+  closure: {from: "1939", until: "2009-10-16", source: "https://en.wikipedia.org/wiki/Neues_Museum", note: "shut at the start of the war; the empty building was shown for a few days in March 2009"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/neues-museum/plan-your-visit/", note: "Tuesday to Sunday 10:00-18:00, closed on Monday; to be shut from 15 to 17 March 2027 for maintenance"}
+  visible: something
+  address: "Bodestraße, 10178 Berlin"
+  website: https://www.smb.museum/en/museums-institutions/neues-museum/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Neues_Museum
+  picture: "Berlin Neues Museum 001.JPG"
+  outline: {osm: way/18578139}
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Neues_Museum"
+  - "https://de.wikipedia.org/wiki/Neues_Museum_(Berlin)"
+  - "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)"
+  - "https://www.smb.museum/en/museums-institutions/neues-museum/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/neues-museum/about-us/profile/"
+notes: |
+  Stüler's museum of 1855 behind the Altes Museum, the house of the bust of Nefertiti in its northern dome room. It shows the
+  Egyptian Museum and papyrus collection, the Museum of Prehistory and Early History, and pieces of the classical
+  antiquities. It is 105 m long and 40 m wide, so it is a point.
+  Of the island's museums it was hurt most, and it stood as a ruin for over sixty years: East Germany began to secure it in
+  1986 and Chipperfield's office rebuilt it, leaving the scars to be seen. The address is the visitors' entrance's, by
+  the James Simon Gallery.

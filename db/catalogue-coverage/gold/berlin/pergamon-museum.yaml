@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pergamon-museum
+ids: {wikidata: Q157298, osm: relation/3107352}
+statements:
+  name: Pergamon Museum
+  alias: [Pergamonmuseum]
+  shape: area
+  location: {lat: 52.52103, lon: 13.39667}
+  placed_in: Germany > Berlin
+  part_of: {value: museum-island, role: component, source: "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)", note: "one of the five museums of the island, with a door and a ticket of its own"}
+  construction:
+    - {from: "1910", until: "1930", source: "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/", note: "the building that stands, planned by Alfred Messel and carried out by Ludwig Hoffmann; held up by the First World War, the revolution and the inflation"}
+    - {from: "1897", until: "1899", source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "the first Pergamon Museum on the ground, by Fritz Wolff, opened on 18 December 1901 and pulled down in 1908 or 1909"}
+  maker:
+    - {value: Alfred Messel, role: architect, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "planned it from 1907 to his death in 1909"}
+    - {value: Ludwig Hoffmann, role: architect, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "carried it out in a simpler form, 1910-1930"}
+    - {value: Fritz Wolff, role: architect, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "the first building"}
+    - {value: Wilhelm Wille, role: architect, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "the fitting out of the department of the Ancient Near East"}
+    - {value: Walter Andrae, role: architect, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "the fitting out of the department of the Ancient Near East"}
+    - {value: German Bestelmeyer, role: architect, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "the fitting out of the north wing for the German Museum"}
+    - {value: Oswald Mathias Ungers, role: architect, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "won the competition of 2000 for the rebuilding, with a fourth wing that is not yet built"}
+  use:
+    - {value: museum, from: "1930", source: "https://en.wikipedia.org/wiki/Pergamon_Museum", note: "four museums were opened in it in 1930; the name was the east wing's until 1958 and the whole building's since"}
+    - {value: museum, from: "1901-12-18", until: "1908", source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "in the first building"}
+  stood:
+    - {from: "1930", source: "https://de.wikipedia.org/wiki/Pergamonmuseum"}
+    - {from: "1899", until: "1908", reason: demolished, source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "the first building, whose foundation had sunk; the museum's own page and the article on the altar say 1909"}
+  closure:
+    - {from: "2023-10-23", source: "https://www.smb.museum/en/museums-institutions/pergamonmuseum/plan-your-visit/", note: "for the renovation, still shut in December 2026; the north wing and the northern central building are to open on 4 June 2027, the southern central building and the south wing in about 2037. The day it shut is the German article's"}
+    - {from: "1939", until: "1954", source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "shut for the war, by the article on the altar; its first hall, that of Miletus, opened again in 1954"}
+  access: {value: none, source: "https://www.smb.museum/en/museums-institutions/pergamonmuseum/plan-your-visit/", note: "\"completely closed to the public due to construction work\", read in December 2026; tickets are already sold for 4 June 2027 onwards"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/pergamonmuseum/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Pergamon_Museum
+  picture: "Pergamonmuseum Front.jpg"
+  outline: {osm: way/313659704}
+kinds:
+  art-museums: {}
+  archaeology: {type: museum}
+sources:
+  - "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)"
+  - "https://en.wikipedia.org/wiki/Pergamon_Museum"
+  - "https://de.wikipedia.org/wiki/Pergamonmuseum"
+  - "https://de.wikipedia.org/wiki/Pergamonaltar"
+  - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/"
+unmodelled:
+  - fact: "The hall of the Pergamon Altar was shut from 2014, nine years before the rest of the Pergamon Museum"
+    missing: "a closure of a part of a museum while the rest was open: closure speaks of the whole"
+  - fact: "The south wing of the Pergamon Museum, with the Ishtar Gate, is to stay shut until about 2037, ten years after the north wing opens"
+    missing: "a closure of a part of a museum that outlasts the closure of the whole: closure speaks of the whole"
+notes: |
+  The three-winged museum of ancient architecture, of three collections: the Antikensammlung with the Pergamon Altar
+  and the market gate of Miletus, the Vorderasiatisches Museum with the Ishtar Gate, and the Museum für Islamische
+  Kunst with the Mshatta façade. It has been renovated in stages since 2013 and is wholly shut since October 2023, so
+  nothing in it can be seen at the end of 2026. An exhibition building across the water, "Pergamonmuseum. Das Panorama", opened in
+  November 2018, shows Yadegar Asisi's panorama of the ancient city with some originals from Pergamon; it is a
+  house of its own and has no file.
+  The war damaged the building badly, and much of what was in it was taken to the Soviet Union in 1945 and given back
+  to East Germany in 1957 and 1958. No page read says that it stood as a ruin, so `ruined` is not stated.
+  It covers 1.1 hectares, so its shape is an area.

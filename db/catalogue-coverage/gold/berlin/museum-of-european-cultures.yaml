@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-european-cultures
+ids: {wikidata: Q318174}
+statements:
+  name: Museum of European Cultures
+  alias: [Museum Europäischer Kulturen, MEK]
+  shape: point
+  location: {lat: 52.4558, lon: 13.2928}
+  address: "Arnimallee 25, 14195 Berlin"
+  placed_in: Germany > Berlin
+  construction: {from: "1914", until: "1921", source: "https://en.wikipedia.org/wiki/Ethnological_Museum_of_Berlin", note: "begun for the Asian collections and halted by the war; the German article on the Gemäldegalerie says 1912-1916"}
+  maker: {value: Bruno Paul, role: architect, source: "https://en.wikipedia.org/wiki/Museum_Europäischer_Kulturen"}
+  use:
+    - {value: museum of everyday culture, from: "2005", source: "https://de.wikipedia.org/wiki/Museum_Europäischer_Kulturen", note: "the permanent exhibition opened in 2011 after a renovation of two years"}
+    - {value: art museum, from: "1950", until: "1998", source: "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)", note: "the Gemäldegalerie's paintings, from 1970 in the new wings as well"}
+    - {value: museum store, from: "1921", until: "", source: "https://de.wikipedia.org/wiki/Ethnologisches_Museum_(Berlin)", note: "of the ethnological collection"}
+  stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Ethnological_Museum_of_Berlin"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/plan-your-visit/", note: "closed on Monday and Tuesday"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Museum_Europäischer_Kulturen
+  picture: "Berlin, Museum Europäischer Kulturen, GLAM on Tour im Museum Europäischer Kulturen (2018) NIK 5719.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_Europäischer_Kulturen"
+  - "https://de.wikipedia.org/wiki/Museum_Europäischer_Kulturen"
+  - "https://en.wikipedia.org/wiki/Ethnological_Museum_of_Berlin"
+  - "https://de.wikipedia.org/wiki/Gemäldegalerie_(Berlin)"
+  - "https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/about-us/history/"
+  - "https://www.smb.museum/en/museums-institutions/museum-europaeischer-kulturen/plan-your-visit/"
+  - "https://de.wikipedia.org/wiki/Ethnologisches_Museum_(Berlin)"
+unmodelled:
+  - fact: "The Museum of European Cultures was formed in 1999 from two older museums, the first of them founded in 1889, and has been in its present building since 2005"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  How people in Europe lived from the 18th century to now: a Venetian gondola, bridal crowns, coffee cups, and a mechanical Christmas mountain. It is the
+  last of the State Museums still open in Dahlem, where the Ethnological Museum and the Gemäldegalerie used to be.

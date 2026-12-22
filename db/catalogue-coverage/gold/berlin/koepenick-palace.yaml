@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koepenick-palace
+ids: {wikidata: Q563805}
+statements:
+  name: Köpenick Palace
+  alias: [Schloss Köpenick]
+  shape: point
+  location: {lat: 52.44389, lon: 13.57278}
+  address: "Schlossinsel 1, 12557 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: koepenick, source: "https://en.wikipedia.org/wiki/Köpenick_Palace", note: "on an island in the river Dahme"}
+  construction: {from: "1677", until: "1690", source: "https://www.smb.museum/en/museums-institutions/schloss-koepenick/about-us/profile/", note: "on the site of a hunting palace of 1558; the third wing was never built, and the gatehouses are of 1804-1806"}
+  maker:
+    - {value: Rutger van Langervelt, role: architect, source: "https://www.smb.museum/en/museums-institutions/schloss-koepenick/about-us/profile/"}
+    - {value: Johann Arnold Nering, role: architect, source: "https://www.smb.museum/en/museums-institutions/schloss-koepenick/about-us/profile/"}
+  use:
+    - {value: museum of decorative arts, from: "1963", source: "https://de.wikipedia.org/wiki/Schloss_Köpenick", note: "the second house of the Kunstgewerbemuseum, East Berlin's until 1990"}
+    - {value: teachers' college, from: "1851", until: "1926", source: "https://de.wikipedia.org/wiki/Schloss_Köpenick"}
+    - {value: prison, from: "1830", until: "1848", source: "https://de.wikipedia.org/wiki/Schloss_Köpenick", note: "for political prisoners"}
+    - {value: royal residence, from: "1749", until: "1782", source: "https://de.wikipedia.org/wiki/Schloss_Köpenick", note: "of the widowed Princess Henriette Marie"}
+    - {value: royal residence, from: "1681", until: "1684", source: "https://de.wikipedia.org/wiki/Schloss_Köpenick", note: "of the electoral prince"}
+  stood: {from: "1690", source: "https://de.wikipedia.org/wiki/Schloss_Köpenick", note: "in its present form"}
+  closure: {from: "1994", until: "2004-05-27", source: "https://de.wikipedia.org/wiki/Schloss_Köpenick", note: "restored; the article says when the works began, and that the palace was opened again on 27 May 2004"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/schloss-koepenick/plan-your-visit/", note: "a ticket; April to September Wednesday to Friday 11:00-17:00, weekends 11:00-18:00; October to March Thursday to Sunday 11:00-17:00"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/schloss-koepenick/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Köpenick_Palace
+  picture: "Berlin-Koepenick Schloss1 05-2014.jpg"
+  outline: {osm: way/137219848}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Köpenick_Palace"
+  - "https://de.wikipedia.org/wiki/Schloss_Köpenick"
+  - "https://www.smb.museum/en/museums-institutions/schloss-koepenick/about-us/profile/"
+  - "https://www.smb.museum/en/museums-institutions/schloss-koepenick/plan-your-visit/"
+unmodelled:
+  - fact: "Köpenick Palace has been a listed monument since the 1980s"
+    missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+notes: |
+  A Baroque palace on an island beside the old town of Köpenick, with a chapel, a small park and rooms of Renaissance, Baroque and Rococo
+  furniture. In its hall of coats of arms a court martial sat over Crown Prince Frederick and his friend Katte in October 1730. The king had Katte put to death.

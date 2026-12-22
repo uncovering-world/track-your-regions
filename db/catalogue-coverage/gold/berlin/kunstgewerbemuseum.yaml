@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kunstgewerbemuseum
+ids: {wikidata: [Q477503, Q76632475]}
+statements:
+  name: Kunstgewerbemuseum
+  alias: [Museum of Decorative Arts, Kunstgewerbemuseum Berlin]
+  shape: point
+  location: {lat: 52.5097, lon: 13.3675}
+  address: "Johanna-und-Eduard-Arnhold-Platz, 10785 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: kulturforum, source: "https://en.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin"}
+  construction:
+    - {from: "2012", until: "2014-11-22", source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/about-us/profile/", note: "large parts of the building modernised by Kuehn Malvezzi"}
+    - {from: "1978", until: "1985", source: "https://de.wikipedia.org/wiki/Kulturforum_Berlin"}
+  maker:
+    - {value: Kuehn Malvezzi, role: architect, source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/about-us/profile/", note: "2012-2014"}
+    - {value: Rolf Gutbrod, role: architect, source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/about-us/profile/"}
+  use: {value: museum of decorative arts, from: "1985", source: "https://de.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin"}
+  stood: {from: "1985", source: "https://en.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin"}
+  closure: {from: "2012", until: "2014-11-22", source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/about-us/profile/"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/plan-your-visit/", note: "a ticket; closed on Monday and Tuesday, Wednesday to Friday 10:00-17:00, weekends 11:00-18:00"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin
+  picture: "Kulturforum 2007 5.jpg"
+  outline: {osm: relation/28134}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin"
+  - "https://de.wikipedia.org/wiki/Kunstgewerbemuseum_Berlin"
+  - "https://de.wikipedia.org/wiki/Kulturforum_Berlin"
+  - "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/about-us/profile/"
+  - "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/plan-your-visit/"
+unmodelled:
+  - fact: "The Guelph Treasure of the Kunstgewerbemuseum is not on display now, while the museum is open"
+    missing: "a closure of a part of a museum, or a chief work of it off show, while the rest is open"
+  - fact: "Berlin's Kunstgewerbemuseum was founded in 1868 as the Deutsches Gewerbe-Museum, and has been in its present building since 1985"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  The oldest museum of its kind in Germany: goldsmiths' work, porcelain, furniture, fashion and design. Its medieval church
+  treasure, the Guelph Treasure, is put away while a new display is made. The museum was in what is now the Gropius Bau
+  from 1881 and in the Berlin Palace from 1921. Its second house is Köpenick Palace.

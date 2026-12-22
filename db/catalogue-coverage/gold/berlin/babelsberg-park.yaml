@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: babelsberg-park
+ids: {wikidata: Q315105}
+statements:
+  name: Babelsberg Park
+  alias: [Park Babelsberg, Schlosspark Babelsberg]
+  shape: area
+  location: {lat: 52.40539, lon: 13.09272}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: potsdam, source: "https://en.wikipedia.org/wiki/Babelsberg_Park", note: "in the north-east of the town, on the Tiefer See"}
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "in the list of 1990, with Babelsberg Palace"}
+  stood: {from: "1833", source: "https://en.wikipedia.org/wiki/Babelsberg_Park"}
+  construction:
+    - {from: "1843", until: "1875", source: "https://en.wikipedia.org/wiki/Babelsberg_Park", note: "Pückler-Muskau's park, grown to its present size by 1875; the German article starts him in 1842"}
+    - {from: "1833", until: "1843", source: "https://en.wikipedia.org/wiki/Babelsberg_Park", note: "Lenné's park"}
+  maker:
+    - {value: Hermann von Pückler-Muskau, role: designer, source: "https://en.wikipedia.org/wiki/Babelsberg_Park", note: "from 1843"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://en.wikipedia.org/wiki/Babelsberg_Park", note: "from 1833"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/park-babelsberg", note: "every day from 8:00 to nightfall; no ticket"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/park-babelsberg
+  wikipedia_url: https://en.wikipedia.org/wiki/Babelsberg_Park
+  picture: "Park Babelsberg, Tiefer See-0441.jpg"
+  outline: {osm: way/117319367}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Babelsberg_Park"
+  - "https://de.wikipedia.org/wiki/Park_Babelsberg"
+  - "https://de.wikipedia.org/wiki/Schloss_Babelsberg"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/park-babelsberg"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-babelsberg"
+unmodelled:
+  - fact: "Babelsberg Palace is open only for special events while it is under repair, though the park round it is open every day"
+    missing: "a closure of a house in a park that is open: closure speaks of the whole"
+notes: |
+  The park of Prince William, later the Emperor, on the slope over the Havel: 114 hectares by the English article and 124 by the
+  German. In it stand Babelsberg Palace in English Gothic, built from 1834 by Schinkel and until 1849 by Persius and Strack, whose outside was
+  repaired by 2016; the Flatow Tower of 1853-1856; the Small Palace by the water; and Berlin's medieval court arbour, moved here in 1871. None has a file.
+  The Wall cut off its northern shore from 1961.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hamburger-bahnhof
+ids: {wikidata: [Q584756, Q15787829]}
+statements:
+  name: Hamburger Bahnhof
+  alias: [Hamburger Bahnhof – Nationalgalerie der Gegenwart, Nationalgalerie der Gegenwart, Museum für Gegenwart]
+  shape: area
+  location: {lat: 52.52833, lon: 13.37222}
+  address: "Invalidenstraße 50, 10557 Berlin"
+  placed_in: Germany > Berlin
+  construction:
+    - {until: "2004", source: "https://de.wikipedia.org/wiki/Hamburger_Bahnhof_–_Nationalgalerie_der_Gegenwart", note: "the Rieckhallen, goods sheds, made exhibition halls"}
+    - {from: "1990", until: "1996", source: "https://en.wikipedia.org/wiki/Hamburger_Bahnhof", note: "rebuilt and enlarged for the museum of contemporary art"}
+    - {from: "1909", until: "1916", source: "https://de.wikipedia.org/wiki/Hamburger_Bahnhof_–_Nationalgalerie_der_Gegenwart", note: "the east and west wings"}
+    - {until: "1906", source: "https://de.wikipedia.org/wiki/Berlin_Hamburger_Bahnhof", note: "the hall that stands, in the place of the old train shed, for the railway museum"}
+    - {from: "1846", until: "1847", source: "https://en.wikipedia.org/wiki/Hamburger_Bahnhof", note: "the station"}
+  maker:
+    - {value: Josef Paul Kleihues, role: architect, source: "https://en.wikipedia.org/wiki/Hamburger_Bahnhof", note: "1990-1996"}
+    - {value: Kuehn Malvezzi, role: architect, source: "https://de.wikipedia.org/wiki/Hamburger_Bahnhof_–_Nationalgalerie_der_Gegenwart", note: "the Rieckhallen, made exhibition halls in 2004"}
+    - {value: Friedrich Neuhaus, role: architect, source: "https://de.wikipedia.org/wiki/Berlin_Hamburger_Bahnhof", note: "the station"}
+    - {value: Ferdinand Wilhelm Holz, role: architect, source: "https://de.wikipedia.org/wiki/Berlin_Hamburger_Bahnhof", note: "the station"}
+  use:
+    - {value: museum of contemporary art, from: "1996-11-02", source: "https://de.wikipedia.org/wiki/Hamburger_Bahnhof_–_Nationalgalerie_der_Gegenwart"}
+    - {value: exhibition hall, from: "1987", until: "", source: "https://en.wikipedia.org/wiki/Hamburger_Bahnhof"}
+    - {value: railway museum, from: "1906-12-14", until: "1944", source: "https://de.wikipedia.org/wiki/Berlin_Hamburger_Bahnhof", note: "badly damaged in 1944 and shut to the public for the next decades"}
+    - {value: offices and flats, from: "1884", until: "", source: "https://en.wikipedia.org/wiki/Hamburger_Bahnhof"}
+    - {value: railway station, from: "1846-10-15", until: "1884-10-14", source: "https://de.wikipedia.org/wiki/Berlin_Hamburger_Bahnhof"}
+  stood: {from: "1847", source: "https://de.wikipedia.org/wiki/Berlin_Hamburger_Bahnhof", note: "trains ran from 15 October 1846, a year before the building was finished"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/hamburger-bahnhof/plan-your-visit/", note: "a ticket; closed on Monday, 10:00-18:00"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/hamburger-bahnhof/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Hamburger_Bahnhof
+  picture: "Hamburger Bahnhof, Berlin, Eingangsbereich-49290.jpg"
+  outline: [{osm: way/175464203}, {osm: way/237687067}, {osm: way/237687068}, {osm: way/104776772}, {osm: way/237687069}]
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hamburger_Bahnhof"
+  - "https://de.wikipedia.org/wiki/Hamburger_Bahnhof_–_Nationalgalerie_der_Gegenwart"
+  - "https://de.wikipedia.org/wiki/Berlin_Hamburger_Bahnhof"
+  - "https://www.smb.museum/en/museums-institutions/hamburger-bahnhof/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/hamburger-bahnhof/about-us/profile/"
+notes: |
+  The National Gallery's museum of art made since the 1960s, in the one old terminus left of Berlin's, lit at
+  night by Dan Flavin. The survey names the museum's item and the station's. The long goods sheds behind it, the
+  Rieckhallen, were to be pulled down after September 2021, and the state of Berlin bought them to keep them.

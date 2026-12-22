@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: c-o-berlin
+ids: {wikidata: Q1022620}
+statements:
+  name: C/O Berlin
+  alias: [C/O Berlin Foundation, Amerika Haus, Amerika-Haus]
+  shape: point
+  location: {lat: 52.50667, lon: 13.33056}
+  address: "Hardenbergstraße 22-24, 10623 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://en.wikipedia.org/wiki/C/O_Berlin"}
+  construction: {from: "1956", until: "1957-06-05", source: "https://de.wikipedia.org/wiki/Amerika-Haus_(Berlin)"}
+  maker:
+    - {value: Bruno Grimmek, role: architect, source: "https://de.wikipedia.org/wiki/Amerika-Haus_(Berlin)"}
+    - {value: "Skidmore, Owings & Merrill", role: architect, source: "https://de.wikipedia.org/wiki/C/O_Berlin", note: "the sketch, by the firm's Chicago office"}
+  use:
+    - {value: photography gallery, from: "2014-10-30", source: "https://en.wikipedia.org/wiki/C/O_Berlin"}
+    - {value: American cultural centre, from: "1957-06-05", until: "2006", source: "https://de.wikipedia.org/wiki/Amerika-Haus_(Berlin)"}
+  stood: {from: "1957-06-05", source: "https://de.wikipedia.org/wiki/Amerika-Haus_(Berlin)"}
+  access: {value: open, source: "https://co-berlin.org/de/besuch/oeffnungszeiten-und-anreise", note: "a ticket; every day 11:00-20:00"}
+  visible: something
+  website: https://co-berlin.org/
+  wikipedia_url: https://en.wikipedia.org/wiki/C/O_Berlin
+  picture: "C-O Berlin im Amerika Haus-2577.jpg"
+  outline: {osm: way/32493294}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/C/O_Berlin"
+  - "https://de.wikipedia.org/wiki/C/O_Berlin"
+  - "https://de.wikipedia.org/wiki/Amerika-Haus_(Berlin)"
+  - "https://co-berlin.org/de/besuch/oeffnungszeiten-und-anreise"
+unmodelled:
+  - fact: "C/O Berlin was founded in 2000 in the old Royal Post Office, and has been in the Amerika Haus since October 2014"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  Changing exhibitions of photography, with no collection on show, in the house of the 1950s from which the United States spoke to West Berlin, a target
+  of the protests against the war in Vietnam. It is by Zoo Station, near the Museum of Photography. One of the item's two points is the old post office,
+  which it left in 2013.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: filmmuseum-potsdam
+ids: {wikidata: Q964283}
+statements:
+  name: Filmmuseum Potsdam
+  alias: [Film Museum Potsdam, Filmmuseum der DDR]
+  shape: point
+  location: {value: {lat: 52.39528, lon: 13.05806}, source: "https://de.wikipedia.org/wiki/Filmmuseum_Potsdam"}
+  address: {value: "Breite Straße 1A, 14467 Potsdam", source: "https://www.filmmuseum-potsdam.de/impressum.html"}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: potsdam, source: "https://de.wikipedia.org/wiki/Filmmuseum_Potsdam", note: "in the old centre"}
+  construction:
+    - {from: "1746", until: "1746", source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)", note: "made longer, to 33 bays, and given its present form"}
+    - {from: "1685", until: "1685", source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)", note: "built as an orangery"}
+  maker:
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: architect, source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)", note: "the enlargement of 1746"}
+    - {value: Andreas Krüger, role: architect, source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)", note: "carried out Knobelsdorff's design"}
+    - {value: Johann Arnold Nering, role: architect, source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)", note: "the orangery of 1685"}
+  use:
+    - {value: film museum and cinema, from: "1981-04", source: "https://de.wikipedia.org/wiki/Filmmuseum_Potsdam", note: "called the Film Museum of the GDR until 1990"}
+    - {value: cipher office of the air force, from: "1939", until: "1945", source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)", note: "during the war"}
+    - {value: garrison museum, from: "1922", until: "", source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)"}
+    - {value: royal stables, from: "1714", until: "1918", source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)"}
+    - {value: orangery, from: "1685", until: "1714", source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)"}
+  stood: {from: "1685", source: "https://de.wikipedia.org/wiki/Marstall_(Potsdam)", note: "the oldest building left in the town, by the article"}
+  access: {value: open, source: "https://www.filmmuseum-potsdam.de/Oeffnungszeiten.html", note: "Tuesday to Sunday 10:00-18:00, the cinema from 17:00; a ticket"}
+  visible: something
+  website: https://www.filmmuseum-potsdam.de/
+  wikipedia_url: https://de.wikipedia.org/wiki/Filmmuseum_Potsdam
+  picture: "Potsdam Filmmuseum in April 2014.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Marstall_(Potsdam)"
+  - "https://de.wikipedia.org/wiki/Filmmuseum_Potsdam"
+  - "https://www.filmmuseum-potsdam.de/Oeffnungszeiten.html"
+  - "https://www.filmmuseum-potsdam.de/impressum.html"
+unmodelled:
+  - fact: "The Marstall at Potsdam, the house of the Filmmuseum, is a listed monument"
+    missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+notes: |
+  The history of film in Babelsberg and how a film is made, in the former stables of Potsdam's City Palace, with
+  a cinema whose Welte organ plays to silent films. The oldest film museum in Germany with a collection of its own, by the
+  article. It belongs to the state of Brandenburg and to the film university. The building was
+  restored from 1977 to 1980 and again in 2014.

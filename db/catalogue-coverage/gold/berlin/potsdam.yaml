@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: potsdam
+ids: {wikidata: Q1711}
+statements:
+  name: Potsdam
+  alias: [Poztupimi]
+  shape: area
+  location: {lat: 52.40093, lon: 13.05914}
+  placed_in: Germany > Brandenburg > Potsdam
+  access: {value: open, source: judgement, note: "a city, reached by train from Berlin"}
+  visible: something
+  website: https://www.potsdam.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Potsdam
+  picture: "Potsdam - Landtag (State Parliament) - geo.hlipp.de - 40841.jpg"
+  outline: {osm: relation/62369}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Potsdam"
+  - "https://de.wikipedia.org/wiki/Potsdam"
+  - https://www.potsdam.de/en
+unmodelled:
+  - fact: "Potsdam has been a member of UNESCO's network of creative cities, for film, since 2019"
+    missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+  - fact: "Potsdam was first named in a charter of 3 July 993 and has been a town since 1345"
+    missing: "the first mention of a place and the year it was given its rank; stood and construction are a building's"
+notes: |
+  The capital of the state of Brandenburg, on the Havel at Berlin's south-western border, with 185,137 people at the end of
+  2025. First named in a charter of 3 July 993 and a town since 1345, it was made the second residence of the Hohenzollerns from 1660 and
+  was one until 1918. British bombers burnt out much of the centre on 14 April 1945. The City Palace was pulled down after the war and built
+  again as the state parliament, opened in 2014; it has no file, nor have the Old Market, St Nicholas's, the Brandenburg Gate of
+  Potsdam and the Marble Palace. Those of its sights with files: Sanssouci's palace and park, the New Palace, the New Garden with
+  Cecilienhof, Babelsberg Park, the Dutch Quarter, Alexandrowka and the film places of Babelsberg. It is a member of UNESCO's network of
+  creative cities, for film, since 2019. A town states no stood.

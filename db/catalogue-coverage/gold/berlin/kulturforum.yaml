@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kulturforum
+ids: {wikidata: Q386482}
+statements:
+  name: Kulturforum
+  alias: [Kulturforum Berlin]
+  shape: area
+  location: {lat: 52.5083, lon: 13.3678}
+  address: "Johanna-und-Eduard-Arnhold-Platz, 10785 Berlin"
+  placed_in: Germany > Berlin
+  maker: {value: Hans Scharoun, role: architect, source: "https://de.wikipedia.org/wiki/Kulturforum_Berlin", note: "the Philharmonie and the State Library; his plan for the whole was not carried out. The architects of the museums stand in their files"}
+  use: {value: museums and concert halls, from: "1963", source: "https://de.wikipedia.org/wiki/Kulturforum_Berlin", note: "the Philharmonie, the first of its buildings"}
+  stood: {from: "1963", source: "https://de.wikipedia.org/wiki/Kulturforum_Berlin", note: "the ensemble starts with the Philharmonie, built 1960-1963; the church of St Matthew among them is of 1844-1846"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/kulturforum/plan-your-visit/", note: "walked freely; each museum has its own hours, and one ticket is sold for all the museums on a day"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/kulturforum/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kulturforum
+  picture: "19-11-01-Kulturforum-Berlin-RalfR DSF3889.jpg"
+  outline: {osm: way/43723722}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kulturforum"
+  - "https://de.wikipedia.org/wiki/Kulturforum_Berlin"
+  - "https://www.smb.museum/en/museums-institutions/kulturforum/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/kulturforum/about-us/profile/"
+  - "https://www.visitberlin.de/en/kulturforum"
+  - "https://de.wikipedia.org/wiki/Neue_Nationalgalerie"
+notes: |
+  West Berlin's answer to Museum Island, laid out from the late 1950s on ground cleared for Hitler's capital and by
+  the war: the Philharmonie, the State Library, the Neue Nationalgalerie, the Gemäldegalerie and three more museums
+  round an open space. Each has its own door and construction, in its own file where the survey names it. A new museum
+  of 20th-century art, Berlin Modern by Herzog & de Meuron, is a building site in the middle; it is to open in 2029 by
+  the German article on the Neue Nationalgalerie and in 2030 by the city's tourist office.

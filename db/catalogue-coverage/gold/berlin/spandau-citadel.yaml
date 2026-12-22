@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spandau-citadel
+ids: {wikidata: Q206211}
+statements:
+  name: Spandau Citadel
+  alias: [Zitadelle Spandau]
+  shape: area
+  location: {lat: 52.54096, lon: 13.21259}
+  address: "Am Juliusturm 64, 13599 Berlin"
+  placed_in: Germany > Berlin
+  construction:
+    - {until: "1821", source: "https://de.wikipedia.org/wiki/Zitadelle_Spandau", note: "the Queen's Bastion, rebuilt after a powder store blew up in the siege of April 1813"}
+    - {from: "1692", until: "1692", source: "https://de.wikipedia.org/wiki/Zitadelle_Spandau", note: "the Crown Prince's Bastion, built again after an explosion in 1691"}
+    - {from: "1559", until: "1594", source: "https://en.wikipedia.org/wiki/Spandau_Citadel", note: "round an older castle; the German article has the groundwork begin in 1557"}
+    - {from: "12XX", until: "12XX", source: "https://de.wikipedia.org/wiki/Zitadelle_Spandau", note: "the base of the Julius Tower, dated by its stone; no page read gives its years"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://en.wikipedia.org/wiki/Spandau_Citadel", note: "the battlements of the Julius Tower, 1838"}
+    - {value: Rochus Graf zu Lynar, role: architect, source: "https://en.wikipedia.org/wiki/Spandau_Citadel", note: "from 1578"}
+    - {value: Francesco Chiaramella de Gandino, role: architect, source: "https://en.wikipedia.org/wiki/Spandau_Citadel", note: "from 1562"}
+    - {value: Christoph Römer, role: architect, source: "https://en.wikipedia.org/wiki/Spandau_Citadel", note: "the first, engaged by 1560"}
+  use:
+    - {value: museums and events, from: "1960", source: "https://de.wikipedia.org/wiki/Zitadelle_Spandau", note: "the local history museum; the monuments' exhibition since 2016"}
+    - {value: school, from: "1950", until: "1986", source: "https://en.wikipedia.org/wiki/Spandau_Citadel"}
+    - {value: gas laboratory, from: "1935", until: "1945", source: "https://de.wikipedia.org/wiki/Zitadelle_Spandau", note: "the army's, which worked on nerve gas"}
+    - {value: treasury, from: "1874", until: "1919", source: "https://de.wikipedia.org/wiki/Zitadelle_Spandau", note: "the empire's war chest, in the Julius Tower"}
+    - {value: fortress, from: "1580", until: "1945", source: "https://de.wikipedia.org/wiki/Zitadelle_Spandau", note: "from the first garrison to the surrender of 1 May 1945"}
+    - {value: prison, until: "", source: "https://en.wikipedia.org/wiki/Spandau_Citadel", note: "for Prussia's state prisoners, Friedrich Ludwig Jahn among them; no page read gives the years"}
+  stood: {from: "1594", source: "https://en.wikipedia.org/wiki/Spandau_Citadel", note: "the citadel; the tower and the hall inside it are older"}
+  access: {value: open, source: "https://www.zitadelle-berlin.de/ihr-besuch/", note: "a ticket; every day 10:00-17:00, Thursday 13:00-20:00, and other hours when there are concerts"}
+  visible: something
+  website: https://www.zitadelle-berlin.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Spandau_Citadel
+  picture: "Zitadelle B-Spandau 07-2017 img2.jpg"
+  outline: {osm: way/4902365}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spandau_Citadel"
+  - "https://de.wikipedia.org/wiki/Zitadelle_Spandau"
+  - "https://www.zitadelle-berlin.de/ihr-besuch/"
+  - "https://www.zitadelle-berlin.de/festung/geschichte/"
+notes: |
+  One of the best kept fortresses of the Renaissance, four bastions in the water where the Spree meets the Havel, with a medieval tower of
+  30 m to climb. Jewish gravestones from 1244 on were built into its walls. The old food store shows the monuments taken down in
+  Berlin, the head of a great Lenin among them. Bats winter in its cellars.

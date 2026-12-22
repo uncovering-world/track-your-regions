@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: glienicke-bridge
+ids: {wikidata: Q694708}
+statements:
+  name: Glienicke Bridge
+  alias: [Glienicker Brücke, Bridge of Spies, Bridge of Unity, Brücke der Einheit, Kaiser-Wilhelm-Brücke]
+  shape: point
+  location: {lat: 52.41333, lon: 13.09028}
+  placed_in:
+    - {value: Germany > Berlin, source: "https://en.wikipedia.org/wiki/Glienicke_Bridge", note: "its eastern half"}
+    - {value: Germany > Brandenburg > Potsdam, source: "https://en.wikipedia.org/wiki/Glienicke_Bridge", note: "its western half; the border runs across the middle"}
+  construction:
+    - {from: "1947-11-03", until: "1949-12-19", source: "https://de.wikipedia.org/wiki/Glienicker_Brücke", note: "rebuilt after the damage of April 1945"}
+    - {from: "1906", until: "1907-11-16", source: "https://de.wikipedia.org/wiki/Glienicker_Brücke", note: "the iron bridge that stands, the fourth on the site"}
+  maker:
+    - {value: Johann Caspar Harkort of Duisburg, role: builder, source: "https://en.wikipedia.org/wiki/Glienicke_Bridge", note: "the company whose design won the competition of 1904"}
+    - {value: Eduard Fürstenau, role: architect, source: "https://de.wikipedia.org/wiki/Glienicker_Brücke", note: "of the colonnades at the Potsdam end"}
+  use:
+    - {value: road bridge, from: "1989-11-10", source: "https://en.wikipedia.org/wiki/Glienicke_Bridge", note: "opened to all on the evening after the Wall fell"}
+    - {value: border crossing, from: "1952-05-27", until: "1989-11-10", source: "https://en.wikipedia.org/wiki/Glienicke_Bridge", note: "shut to West Berliners and West Germans in 1952 and to East Germans in August 1961; prisoners were exchanged here in 1962, 1985 and 1986"}
+    - {value: road bridge, from: "1949-12-19", until: "1952-05-27", source: "https://de.wikipedia.org/wiki/Glienicker_Brücke", note: "with the name Bridge of Unity"}
+    - {value: road bridge, from: "1907-11-16", until: "1945-04", source: "https://en.wikipedia.org/wiki/Glienicke_Bridge"}
+  stood: {from: "1907-11-16", source: "https://en.wikipedia.org/wiki/Glienicke_Bridge", note: "badly damaged at the end of April 1945, when shells set off two of the charges laid on it, and passable again from 19 December 1949; a pontoon bridge stood in for it"}
+  access: {value: open, source: judgement, note: "a public road with footways, crossed at any time"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Glienicke_Bridge
+  picture: "Glienicker Brücke.JPG"
+  line: {osm: way/4425411}
+kinds:
+  bridges-and-engineering: {type: bridge}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Glienicke_Bridge"
+  - "https://de.wikipedia.org/wiki/Glienicker_Brücke"
+notes: |
+  A steel bridge of 128 m over the Havel between Berlin and Potsdam. The two halves are still painted in two greens, and since 2012 a strip of
+  metal in the footways marks where the border ran. Rudolf Abel was exchanged for Francis Gary Powers here on 10 February 1962, 23 agents for four on 11
+  June 1985, and Anatoly Shcharansky with three others on 11 February 1986. Earlier bridges here: a wooden one of about 1660,
+  another of 1777, and Schinkel's of 1834. The film of 2015 was shot on it.

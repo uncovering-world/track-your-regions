@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palaces-and-parks-of-potsdam-and-berlin
+ids: {wikidata: Q852427, whc: "532ter"}
+statements:
+  name: Palaces and Parks of Potsdam and Berlin
+  alias: [Schlösser und Parks von Potsdam und Berlin, Schlösser und Gärten von Potsdam und Berlin]
+  shape: none
+  placed_in:
+    - {value: Germany > Brandenburg > Potsdam, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "Sanssouci, the New Garden, Babelsberg, Sacrow, Alexandrowka, the Pfingstberg and others"}
+    - {value: Germany > Berlin, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "Glienicke, its hunting lodge, the Böttcherberg, Nikolskoe and Peacock Island"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin
+  picture: "Park Sanssouci, Belvedere auf dem Klausberg, Schloss Sanssouci, Neues Palais, Orangerieschloss, Universität Potsdam, Potsdam, Luftaufnahme, Vogelperspektive, aerial view, 1.jpg"
+  access: {value: open, source: judgement, note: "met at its parts, whose parks are open every day; each palace has its own hours in its file"}
+  visible: something
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1990", source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "extended in 1992 and 1999"}
+    criterion: [i, ii, iv]
+    area_ha: {value: 2064, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "the infobox of both articles"}
+sources:
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://de.wikipedia.org/wiki/Schlösser_und_Parks_von_Potsdam_und_Berlin"
+notes: |
+  The World Heritage property 532ter: the palaces and landscape gardens of the Prussian kings along the Havel, on both
+  sides of the border of Berlin and Potsdam. Its shape is none, a site of listed parts met at each. The parts with files name it with the role
+  component: Sanssouci's palace and park, the New Garden, Cecilienhof, Babelsberg Park, Glienicke, Peacock Island and
+  Alexandrowka. The New Palace stands in Sanssouci's park and is reached through it.
+  East Germany proposed the Potsdam part in October 1989 and West Germany the Berlin part in June 1990; it was
+  inscribed in 1990 with 500 hectares. Sacrow and its church joined in 1992, and Alexandrowka, the Pfingstberg, Lindstedt,
+  Bornstedt and other ground in 1999. The Wall ran through it from 1961: the shores of Sacrow, Babelsberg and the New
+  Garden were its closed zone. No page read gives a buffer zone.

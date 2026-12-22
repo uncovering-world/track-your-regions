@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: bust-of-nefertiti
+ids: {wikidata: Q582172}
+statements:
+  name: Bust of Nefertiti
+  alias: [Nefertiti Bust, Büste der Nofretete, Nofretete]
+  maker: {value: Thutmose, role: artist, source: "https://en.wikipedia.org/wiki/Nefertiti_Bust", note: "the sculptor in whose workshop it was found; \"believed to have been crafted\" by him"}
+  held_at:
+    - {value: neues-museum, from: "2009-10-16", source: "https://de.wikipedia.org/wiki/Büste_der_Nofretete", note: "in the northern dome room"}
+    - {value: altes-museum, from: "2005-08-13", until: "2009-10", source: "https://de.wikipedia.org/wiki/Büste_der_Nofretete"}
+    - {value: kulturforum, from: "2005-03", until: "2005-08", source: "https://de.wikipedia.org/wiki/Büste_der_Nofretete", note: "in an exhibition"}
+    - {value: museum-of-european-cultures, from: "1956-06-22", until: "1967", source: "https://de.wikipedia.org/wiki/Büste_der_Nofretete", note: "the building, then the picture gallery's at Dahlem"}
+    - {value: neues-museum, from: "1924", until: "1939", source: "https://de.wikipedia.org/wiki/Büste_der_Nofretete", note: "first shown to the public in 1924; the museum shut in 1939 by the English article"}
+  found_at_item: {value: Q5736, source: "https://en.wikipedia.org/wiki/Nefertiti_Bust", note: "Amarna in Egypt, in the sculptor's workshop, house P 47,2, on 6 December 1912"}
+  iconic: true
+  depicts: [Q40930]
+  wikipedia_url: https://en.wikipedia.org/wiki/Nefertiti_Bust
+  picture: "Nofretete Neues Museum.jpg"
+  work_type: sculpture
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nefertiti_Bust"
+  - "https://de.wikipedia.org/wiki/Büste_der_Nofretete"
+  - "https://www.smb.museum/en/museums-institutions/neues-museum/plan-your-visit/"
+unmodelled:
+  - fact: "The bust of Nefertiti is given to the sculptor Thutmose because it was found in his workshop"
+    missing: "a maker held as probable, apart from one known for certain"
+  - fact: "The bust of Nefertiti was made about 1345 BC"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  The painted limestone and stucco head of Queen Nefertiti, some 50 cm high, dug up by Ludwig Borchardt's team in 1912
+  and brought to Berlin in 1913. It stood in the house of James Simon, who had paid for the dig and gave it to Prussia
+  in 1920. It has had homes with no file: a bank's cellar, the flak tower at the Zoo and the salt mine of Merkers in
+  the war; the museum of Wiesbaden from 1946 to June 1956; and the Egyptian Museum in the eastern Stüler building at
+  Charlottenburg from 10 October 1967 to 28 February 2005. Egypt has asked for it since the 1920s.

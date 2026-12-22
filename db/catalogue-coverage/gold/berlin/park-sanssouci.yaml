@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: park-sanssouci
+ids: {wikidata: Q449256}
+statements:
+  name: Park Sanssouci
+  alias: [Sanssouci Park, Sanssouci]
+  shape: area
+  location: {lat: 52.402, lon: 13.0336}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: potsdam, source: "https://en.wikipedia.org/wiki/Sanssouci_Park"}
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "in the list of 1990, with the palace"}
+  stood: {from: "1744", source: "https://de.wikipedia.org/wiki/Park_Sanssouci", note: "begun with the vineyard terraces, ordered on 10 August 1744; the infobox says from 1745"}
+  construction:
+    - {from: "1826", until: "", source: "https://de.wikipedia.org/wiki/Park_Sanssouci", note: "the southern ground, given to the crown prince at Christmas 1825, laid out by Lenné round Charlottenhof; no page read gives an end"}
+    - {from: "1744", until: "", source: "https://de.wikipedia.org/wiki/Park_Sanssouci", note: "the terraces and Frederick the Great's garden, grown westward to the New Palace of 1769"}
+  maker:
+    - {value: Peter Joseph Lenné, role: designer, source: "https://en.wikipedia.org/wiki/Sanssouci_Park", note: "the landscape park of the 19th century"}
+    - {value: Friedrich Wilhelm Diterichs, role: architect, source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "led the making of the vineyard terraces"}
+    - {value: Joachim Ludwig Heydert, role: designer, source: "https://de.wikipedia.org/wiki/Park_Sanssouci", note: "the Dutch Garden of the 1760s"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/park-sanssouci", note: "every day from 8:00 to nightfall; no ticket, the buildings each have one"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/park-sanssouci
+  wikipedia_url: https://en.wikipedia.org/wiki/Sanssouci_Park
+  picture: "Luftbild Schloss und Park Sanssouci 2022.jpg"
+  outline: {osm: way/1132942523}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanssouci_Park"
+  - "https://de.wikipedia.org/wiki/Park_Sanssouci"
+  - "https://de.wikipedia.org/wiki/Schloss_Sanssouci"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/park-sanssouci"
+notes: |
+  Some 300 hectares, over two kilometres from the obelisk in the east to the New Palace in the west. Two of its palaces have files, Sanssouci and
+  the New Palace. Without one: the Picture Gallery of 1764, the New Chambers, the Chinese House, the
+  Orangery Palace, the Belvedere on the Klausberg, Charlottenhof, the Roman Baths, the Church of Peace, the Historic Mill
+  and the Ruinenberg.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dutch-quarter
+ids: {wikidata: Q895599}
+statements:
+  name: Dutch Quarter
+  alias: [Holländisches Viertel, Dutch Quarter of Potsdam]
+  shape: area
+  location: {lat: 52.4028, lon: 13.0611}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: potsdam, source: "https://de.wikipedia.org/wiki/Holländisches_Viertel", note: "in the centre of the town"}
+  construction: {from: "1733", until: "1742", source: "https://de.wikipedia.org/wiki/Holländisches_Viertel", note: "the English article ends it in 1740, and the town's page starts it in 1734; the two western blocks came first"}
+  maker: {value: Jan Bouman, role: architect, source: "https://en.wikipedia.org/wiki/Dutch_Quarter", note: "the Dutch master builder, for Frederick William I"}
+  access: {value: open, source: judgement, note: "public streets"}
+  visible: something
+  website: https://www.potsdam.de/de/hollaendisches-viertel
+  wikipedia_url: https://en.wikipedia.org/wiki/Dutch_Quarter
+  picture: "Holländisches Viertel, Mittelstraße, Potsdam 3.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dutch_Quarter"
+  - "https://de.wikipedia.org/wiki/Holländisches_Viertel"
+  - https://www.potsdam.de/de/hollaendisches-viertel
+notes: |
+  Four blocks of red brick houses with white joints, shutters and curved gables, 134 of them by both articles and about 150 by the town's page, built for Dutch
+  craftsmen whom the king wished to draw to Potsdam. Run down by the end of the 1980s and restored since 1990; now
+  shops, cafés and homes. The house at Mittelstraße 8 is a small museum of the quarter.

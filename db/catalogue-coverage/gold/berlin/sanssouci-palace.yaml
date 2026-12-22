@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanssouci-palace
+ids: {wikidata: Q151330}
+statements:
+  name: Sanssouci Palace
+  alias: [Schloss Sanssouci, Sanssouci]
+  shape: point
+  location: {value: {lat: 52.40426, lon: 13.03841}, source: "https://www.openstreetmap.org/way/142038726", note: "inside OpenStreetMap's outline of the palace; Wikidata's point lies 90 m south of it, on the terraces"}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: park-sanssouci, source: "https://en.wikipedia.org/wiki/Sanssouci_Park"}
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "in the list of 1990, \"Palace and Park of Sanssouci\""}
+  construction:
+    - {from: "1841", until: "1842", source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "the side wings pulled down and built again, longer and higher"}
+    - {from: "1745-04-14", until: "1747", source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "the first stone laid on 14 April 1745, inaugurated on 1 May 1747 with some rooms unfinished"}
+  maker:
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: architect, source: "https://en.wikipedia.org/wiki/Sanssouci", note: "to the king's sketches; dismissed in 1746"}
+    - {value: Friedrich Wilhelm Diterichs, role: architect, source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "the vineyard terraces of 1744, and the detailed drawings of Knobelsdorff's palace"}
+    - {value: Jan Bouman, role: architect, source: "https://en.wikipedia.org/wiki/Sanssouci", note: "finished the palace"}
+    - {value: Frederick the Great, role: designer, source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "his own sketches"}
+    - {value: Ludwig Persius, role: architect, source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "the drawings of the wings of 1841-1842"}
+    - {value: Ferdinand von Arnim, role: architect, source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "led the building of the wings of 1841-1842"}
+  use:
+    - {value: palace museum, from: "1873", source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "after the death of Queen Elisabeth, one of the oldest palace museums in Germany"}
+    - {value: residence of the Hohenzollerns, from: "1747", until: "1873", source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci", note: "the summer palace of Frederick the Great, who died here on 17 August 1786, and the home of Frederick William IV"}
+  stood: {from: "1747", source: "https://de.wikipedia.org/wiki/Schloss_Sanssouci"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/schloss-sanssouci", note: "a ticket for a fixed time; closed on Monday, Tuesday to Sunday 10:00-16:30 in November and December"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/schloss-sanssouci
+  wikipedia_url: https://en.wikipedia.org/wiki/Sanssouci
+  picture: "Schloss Sanssouci 2014.jpg"
+  outline: {osm: way/142038726}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanssouci"
+  - "https://de.wikipedia.org/wiki/Schloss_Sanssouci"
+  - "https://en.wikipedia.org/wiki/Sanssouci_Park"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-sanssouci"
+  - "https://www.openstreetmap.org/way/142038726"
+notes: |
+  Frederick the Great's small summer house over the vineyard terraces, a single storey with ten principal rooms, most of them with their
+  rococo inside of the 18th century. He is buried on the top terrace, where he had asked to be, since 17 August 1991. The palace came
+  through the war unharmed, while much of what was in it was carried off to the Soviet Union and little returned.

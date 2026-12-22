@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cecilienhof
+ids: {wikidata: Q321783}
+statements:
+  name: Cecilienhof
+  alias: [Schloss Cecilienhof, Cecilienhof Palace, Cecilienhof Country House]
+  shape: point
+  location: {value: {lat: 52.41941, lon: 13.07106}, source: "https://www.openstreetmap.org/relation/7661", note: "inside OpenStreetMap's outline; the item's point lies outside its walls"}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: new-garden-potsdam, source: "https://en.wikipedia.org/wiki/Cecilienhof"}
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "in the list of 1990"}
+  construction: {from: "1913-05", until: "1917-10-01", source: "https://de.wikipedia.org/wiki/Cecilienhof", note: "the crown prince laid the foundation stone in May 1913; the English article has the building contract on 13 April 1914. The work stood still at the start of the war"}
+  maker:
+    - {value: Paul Schultze-Naumburg, role: architect, source: "https://en.wikipedia.org/wiki/Cecilienhof"}
+    - {value: Paul Ludwig Troost, role: designer, source: "https://en.wikipedia.org/wiki/Cecilienhof", note: "some of the rooms, Cecilie's ship's cabin among them"}
+  use:
+    - {value: museum of the Potsdam Conference, from: "1945", until: "2024-11-01", source: "https://en.wikipedia.org/wiki/Cecilienhof", note: "first shown to the public after the conference; the end is the closure for repairs"}
+    - {value: hotel, from: "1960", until: "2013", source: "https://de.wikipedia.org/wiki/Cecilienhof", note: "in the west wing"}
+    - {value: seat of the Potsdam Conference, from: "1945-07-17", until: "1945-08-02", source: "https://www.spsg.de/schloesser-gaerten/objekt/schloss-cecilienhof"}
+    - {value: residence of the crown prince, from: "1917", until: "1945", source: "https://de.wikipedia.org/wiki/Cecilienhof", note: "of Wilhelm and Cecilie of Prussia"}
+  stood: {from: "1917", source: "https://en.wikipedia.org/wiki/Cecilienhof"}
+  closure: {from: "2024-11-01", source: "https://en.wikipedia.org/wiki/Cecilienhof", note: "for repairs; the palaces foundation's page of December 2026 says shut until further notice"}
+  access: {value: none, source: "https://www.spsg.de/schloesser-gaerten/objekt/schloss-cecilienhof", note: "the inside; the outside is seen from the New Garden"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/schloss-cecilienhof
+  wikipedia_url: https://en.wikipedia.org/wiki/Cecilienhof
+  picture: "Schloss Cecilienhof 2013.jpg"
+  outline: {osm: relation/7661}
+kinds:
+  palaces-and-residences: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cecilienhof"
+  - "https://de.wikipedia.org/wiki/Cecilienhof"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-cecilienhof"
+  - "https://www.openstreetmap.org/relation/7661"
+unmodelled:
+  - fact: "Cecilienhof has held the European Heritage Label since 2011"
+    missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+notes: |
+  The last palace the Hohenzollerns built, in the look of an English Tudor country house, with 176 rooms round its courts. Truman,
+  Churchill and then Attlee, and Stalin met here from 17 July to 2 August 1945, and the red star of flowers in the forecourt was planted
+  for them. The family's furniture burnt in the garden's dairy on 25 July 1945. It has held the European Heritage Label since 2011.

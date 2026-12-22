@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlinische-galerie
+ids: {wikidata: Q700222}
+statements:
+  name: Berlinische Galerie
+  alias: ["Landesmuseum für Moderne Kunst, Fotografie und Architektur"]
+  shape: point
+  location: {lat: 52.5039, lon: 13.3981}
+  address: "Alte Jakobstraße 124-128, 10969 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://en.wikipedia.org/wiki/Berlinische_Galerie"}
+  construction:
+    - {from: "2003~", until: "2004-10-22", source: "https://de.wikipedia.org/wiki/Berlinische_Galerie", note: "the warehouse made into a museum in a year"}
+    - {until: "1965", source: "https://de.wikipedia.org/wiki/Berlinische_Galerie", note: "built as a glass store of West Berlin's official reserves"}
+  maker: {value: Jörg Fricke, role: architect, source: "https://en.wikipedia.org/wiki/Berlinische_Galerie", note: "the conversion; no page read names who built the warehouse"}
+  use:
+    - {value: art museum, from: "2004-10-22", source: "https://de.wikipedia.org/wiki/Berlinische_Galerie"}
+    - {value: warehouse, from: "1965", until: "", source: "https://de.wikipedia.org/wiki/Berlinische_Galerie"}
+  stood: {from: "1965", source: "https://de.wikipedia.org/wiki/Berlinische_Galerie"}
+  closure: {until: "2015", source: "https://en.wikipedia.org/wiki/Berlinische_Galerie", note: "for a refurbishment; the article gives only the year it opened again"}
+  access: {value: open, source: "https://berlinischegalerie.de/besuch/service/", note: "a ticket; closed on Tuesday, 10:00-18:00"}
+  visible: something
+  website: https://berlinischegalerie.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlinische_Galerie
+  picture: "Berlinische Galerie aussen.JPG"
+  outline: {osm: way/33743630}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlinische_Galerie"
+  - "https://de.wikipedia.org/wiki/Berlinische_Galerie"
+  - "https://berlinischegalerie.de/besuch/service/"
+unmodelled:
+  - fact: "The Berlinische Galerie was founded in 1975 and had other houses, the Martin-Gropius-Bau from 1986 to 1998 among them, before the present one of 2004"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  Art made in Berlin since 1870: the Secession, Dada with a room for Hannah Höch, the New Objectivity, both halves of the divided city,
+  photography and architects' drawings. The Jewish Museum is a short walk away.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bauhaus-archiv
+ids: {wikidata: Q811389, osm: way/8256208}
+statements:
+  name: Bauhaus-Archiv
+  alias: [Bauhaus Archive, Museum für Gestaltung, Bauhaus-Archiv / Museum für Gestaltung]
+  shape: point
+  location: {lat: 52.50634, lon: 13.35383}
+  address: "Klingelhöferstraße 14, 10785 Berlin"
+  placed_in: Germany > Berlin
+  construction:
+    - {from: "2019-06-11", source: "https://de.wikipedia.org/wiki/Bauhaus-Archiv", note: "the old house repaired and a new one built beside it, to be opened in the winter of 2027/28"}
+    - {from: "1976", until: "1979", source: "https://de.wikipedia.org/wiki/Bauhaus-Archiv"}
+  maker:
+    - {value: Volker Staab, role: architect, source: "https://de.wikipedia.org/wiki/Bauhaus-Archiv", note: "the enlargement"}
+    - {value: Alexander Cvijanović, role: architect, source: "https://en.wikipedia.org/wiki/Bauhaus_Archive", note: "fitted the design of 1964, made for Darmstadt, to this site"}
+    - {value: Walter Gropius, role: architect, source: "https://en.wikipedia.org/wiki/Bauhaus_Archive"}
+  use: {value: design museum, from: "1979", source: "https://www.visitberlin.de/en/bauhaus-archive-museum-design"}
+  stood: {from: "1979", source: "https://de.wikipedia.org/wiki/Bauhaus-Archiv"}
+  closure: {from: "2018", source: "https://en.wikipedia.org/wiki/Bauhaus_Archive", note: "the reopening is planned for the winter of 2027/28"}
+  access: {value: none, source: "https://www.visitberlin.de/en/bauhaus-archive-museum-design", note: "closed for the works; a small free show stands in at the Temporary Bauhaus-Archiv, Knesebeckstraße 1"}
+  visible: something
+  website: https://www.bauhaus.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Bauhaus_Archive
+  picture: "Bauhaus archiv berlijn.JPG"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bauhaus_Archive"
+  - "https://de.wikipedia.org/wiki/Bauhaus-Archiv"
+  - "https://www.visitberlin.de/en/bauhaus-archive-museum-design"
+  - https://www.bauhaus.de/
+  - "https://www.bauhaus.de/besucherinformation/"
+  - "https://www.bauhaus.de/temporary-bauhaus-archiv/"
+unmodelled:
+  - fact: "The Bauhaus-Archiv was founded in 1960 in Darmstadt, moved to Berlin in 1971 and has shown its work in Knesebeckstraße since June 2018, while its own building is shut"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+  - fact: "The building of the Bauhaus-Archiv was listed as a monument in 1997"
+    missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+notes: |
+  The largest collection there is on the Bauhaus, the school of design of 1919-1933, in a house with a row of saw-tooth roofs that
+  Gropius drew at the end of his life. Until it opens again a traveller sees the roofs over the fence. The stand-in at Knesebeckstraße is open Monday to Saturday.

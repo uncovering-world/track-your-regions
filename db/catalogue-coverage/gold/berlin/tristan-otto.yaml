@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tristan-otto
+ids: {wikidata: Q21050301}
+statements:
+  name: Tristan Otto
+  alias: [Tristan, Tristan the T. rex, MB.R.91216]
+  held_at:
+    - {value: museum-fuer-naturkunde, from: "2022-08", source: "https://de.wikipedia.org/wiki/Tristan_Otto", note: "back from Copenhagen, in a new exhibition. The article on the museum ends that one in November 2024; the museum's page read in December 2026 has it on show in the one on dinosaurs"}
+    - {value: museum-fuer-naturkunde, from: "2015-12", until: "2020", source: "https://de.wikipedia.org/wiki/Tristan_Otto", note: "lent by its owners; it was shown in Copenhagen's natural history museum from June 2020 and through 2021"}
+  found_at_item: {value: Q917642, source: "https://de.wikipedia.org/wiki/Tristan_Otto", note: "the Hell Creek Formation in Montana, on private ground, in the summer of 2012"}
+  iconic: true
+  wikipedia_url: https://de.wikipedia.org/wiki/Tristan_Otto
+  picture: "Tristan Museum für Naturkunde.jpg"
+  work_type: skeleton
+kinds:
+  notable-works: {}
+  natural-history-specimens: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Tristan_Otto"
+  - "https://en.wikipedia.org/wiki/Museum_für_Naturkunde_Berlin"
+  - "https://www.museumfuernaturkunde.berlin/en/plan-your-visit/exhibition/dinosaurs-age-of-the-giant-lizards/"
+unmodelled:
+  - fact: "The Tyrannosaurus Tristan Otto belongs to two private collectors, who lend it to Berlin's natural history museum"
+    missing: "the owner of a work, apart from the museum that holds it"
+notes: |
+  A skeleton of Tyrannosaurus rex, one of the best kept known, with 170 of about 300 bones. The skull on the skeleton is a light
+  copy, and the real one stands in a case of its own. Niels Nielsen and Jens Peter Jensen bought it and named it after their sons.
+  Nature made it and people mounted it, so it has no maker.

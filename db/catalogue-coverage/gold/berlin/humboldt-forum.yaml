@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: humboldt-forum
+ids: {wikidata: [Q20196262, Q170119]}
+statements:
+  name: Humboldt Forum
+  alias: [Berlin Palace, Berliner Schloss, Humboldt Forum im Berliner Schloss, Stadtschloss]
+  shape: area
+  location: {lat: 52.5175, lon: 13.40278}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "on the Schloßplatz in Berlin-Mitte"}
+  construction:
+    - {from: "2013", until: "2020", source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the building that stands: the baroque façades, the dome and most of the Schlüterhof built again, a new front to the Spree and new rooms inside; the article on the forum starts in 2014"}
+    - {from: "1845", until: "1853", source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the old palace's dome with the chapel; the English article gives 1845 alone"}
+    - {from: "1698", until: "1713", source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the old palace made the baroque residence, by Schlüter until 1706 and then Eosander"}
+    - {from: "1538", until: "", source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "the Renaissance palace of Elector Joachim II in the castle's place; no page read gives the end"}
+    - {from: "1443-07-31", until: "1451", source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the first castle, its first stone laid on 31 July 1443; the end is the English article's"}
+  maker:
+    - {value: Franco Stella, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the rebuilding of 2013-2020"}
+    - {value: Andreas Schlüter, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the baroque palace, from 1699"}
+    - {value: Martin Grünberg, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "before Schlüter, in the enlargement for the first king"}
+    - {value: Johann Friedrich Eosander von Göthe, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "its western extension, from 1706"}
+    - {value: Martin Heinrich Böhme, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "finished the outside in a simpler form"}
+    - {value: Ernst von Ihne, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the White Hall, made over up to 1902"}
+    - {value: Friedrich August Stüler, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the dome of 1845-1853"}
+    - {value: Karl Friedrich Schinkel, role: designer, source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "the design of the dome that Stüler built"}
+    - {value: Caspar Theiss, role: builder, source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "the palace of 1538"}
+    - {value: Konrad Krebs, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "the plans of the palace of 1538"}
+    - {value: Rochus Graf zu Lynar, role: architect, source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "the Pharmacy Wing, at the end of the 16th century"}
+    - {value: Johann Arnold Nering, role: architect, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the gallery wing on the Spree"}
+  use:
+    - {value: museums and cultural centre, from: "2021-07-20", source: "https://de.wikipedia.org/wiki/Humboldt_Forum", note: "opened online on 16 December 2020 and to visitors on 20 July 2021; the last wing followed in late 2022 by the English article on the Museum Island"}
+    - {value: exhibition hall, from: "1945", until: "1950", source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "in the parts that had been repaired"}
+    - {value: museum, from: "1921", until: "", source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the Schlossmuseum, with the state rooms and the collections of the Museum of Decorative Arts; offices, institutes and other museums shared the building"}
+    - {value: residence of the Hohenzollerns, from: "1451", until: "1918", source: "https://en.wikipedia.org/wiki/Berlin_Palace", note: "of the electors of Brandenburg, the kings of Prussia and the German emperors"}
+  stood:
+    - {from: "2020", source: "https://de.wikipedia.org/wiki/Berliner_Schloss"}
+    - {from: "1451", until: "1950-12-30", reason: demolished, source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "blown up piece by piece from 7 September to 30 December 1950; the year of the first castle is the English article's"}
+  ruined: {from: "1945-02-03", until: "1950-12-30", source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "burnt out in the raid of 3 February 1945 save its north-west wing, until it was blown up"}
+  access: {value: open, source: "https://www.humboldtforum.org/en/visit/", note: "the exhibitions Wednesday to Monday 10:30-18:30, closed on Tuesday"}
+  visible: something
+  website: https://www.humboldtforum.org/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Humboldt_Forum
+  picture: "Berlin-Mitte Stadtschloss asv2023-10 (cropped).jpg"
+  outline: {osm: relation/3007958}
+kinds:
+  architecture: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Palace"
+  - "https://de.wikipedia.org/wiki/Berliner_Schloss"
+  - "https://de.wikipedia.org/wiki/Humboldt_Forum"
+  - "https://en.wikipedia.org/wiki/Humboldt_Forum"
+  - "https://en.wikipedia.org/wiki/Museum_Island"
+  - "https://www.humboldtforum.org/en/visit/"
+notes: |
+  The file is of the building of 2020 and the forum in it, on the ground of the old Berlin Palace, whose name and
+  alias it shares. They are one ground and two buildings: the palace of the Hohenzollerns stood from the 15th century to
+  1950, and the new one repeats its baroque outside on three sides, with some of the old carved stones set into it, and has no
+  royal rooms. Between them the ground held a parade square and then East Germany's Palace of the Republic, built
+  from 1973 to 1976 and pulled down from 2006 to 2009, which has no file. The new building is no `replica_of`: the
+  original's file would be this one.
+  Two items: Q20196262 is the forum and Q170119 the palace, which the longer articles are on.
+  The house holds the Ethnological Museum, the Museum of Asian Art, the city's exhibition Berlin Global and a hall of the Humboldt
+  University. The façades, the courts and the passage are walked freely, and there is a roof terrace. It covers some
+  20,500 m² with its courts, so it is an area.

@@ -3363,3 +3363,159 @@
   subject: bali/jamu
   class: designation
   missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
+- fact: "The National Gallery was founded in 1861 with the banker Wagener's bequest, and shown at the Academy of Arts until its building opened in 1876"
+  subject: berlin/alte-nationalgalerie
+  class: founding
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "Babelsberg Palace is open only for special events while it is under repair, though the park round it is open every day"
+  subject: berlin/babelsberg-park
+  class: part-state
+  missing: "a closure of a house in a park that is open: closure speaks of the whole"
+- fact: "The Bauhaus-Archiv was founded in 1960 in Darmstadt, moved to Berlin in 1971 and has shown its work in Knesebeckstraße since June 2018, while its own building is shut"
+  subject: berlin/bauhaus-archiv
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The Berlinische Galerie was founded in 1975 and had other houses, the Martin-Gropius-Bau from 1986 to 1998 among them, before the present one of 2004"
+  subject: berlin/berlinische-galerie
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The Bröhan Museum was opened in 1973 in a villa in Dahlem, and moved into its present building in 1983"
+  subject: berlin/broehan-museum
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The bust of Nefertiti is given to the sculptor Thutmose because it was found in his workshop"
+  subject: berlin/bust-of-nefertiti
+  class: uncertain
+  missing: "a maker held as probable, apart from one known for certain"
+- fact: "The bust of Nefertiti was made about 1345 BC"
+  subject: berlin/bust-of-nefertiti
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "C/O Berlin was founded in 2000 in the old Royal Post Office, and has been in the Amerika Haus since October 2014"
+  subject: berlin/c-o-berlin
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The New Pavilion in the garden of Charlottenburg Palace is shut at the end of 2026, while the garden is open"
+  subject: berlin/charlottenburg-palace-gardens
+  class: part-state
+  missing: "a closure of a house in a garden that is open: closure speaks of the whole"
+- fact: "Berlin's Ethnological Museum was founded in 1873, and was in a house of its own from 1886 and in Dahlem until January 2017 before the Humboldt Forum"
+  subject: berlin/ethnological-museum
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "Berlin's Gemäldegalerie was opened in 1830 in what is now the Altes Museum, and moved to its present building in 1998"
+  subject: berlin/gemaeldegalerie
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The Ishtar Gate was built in Babylon under Nebuchadnezzar II, who reigned from 605 to 562 BC"
+  subject: berlin/ishtar-gate
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The Käthe Kollwitz Museum was opened in 1986 in a villa on Fasanenstraße, and moved to Charlottenburg Palace's theatre in September 2022"
+  subject: berlin/kaethe-kollwitz-museum
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The Guelph Treasure of the Kunstgewerbemuseum is not on display now, while the museum is open"
+  subject: berlin/kunstgewerbemuseum
+  class: part-state
+  missing: "a closure of a part of a museum, or a chief work of it off show, while the rest is open"
+- fact: "Berlin's Kunstgewerbemuseum was founded in 1868 as the Deutsches Gewerbe-Museum, and has been in its present building since 1985"
+  subject: berlin/kunstgewerbemuseum
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The architect of the Kupferstichkabinett's building is Rolf Gutbrod by one article and Hilmer & Sattler und Albrecht by another"
+  subject: berlin/kupferstichkabinett
+  class: uncertain
+  missing: "a disputed or attributed maker: a maker is stated as certain"
+- fact: "Berlin's Kupferstichkabinett was founded in 1831 and first housed in what is now the Altes Museum"
+  subject: berlin/kupferstichkabinett
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The Monk by the Sea was painted between 1808 and 1810"
+  subject: berlin/monk-by-the-sea
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The historic Bird Hall of the Museum für Naturkunde is shut for restoration, while the dinosaur hall and the other galleries are open"
+  subject: berlin/museum-fuer-naturkunde
+  class: part-state
+  missing: "a closure of a part of a building while the rest is open"
+- fact: "Berlin's natural history museum was founded in 1810 with the university, and moved into its present building in 1889"
+  subject: berlin/museum-fuer-naturkunde
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "The Museum of European Cultures was formed in 1999 from two older museums, the first of them founded in 1889, and has been in its present building since 2005"
+  subject: berlin/museum-of-european-cultures
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "Berlin's museum of musical instruments was founded in 1888 at the Royal Academy of Music, and has been in its present building since 1984"
+  subject: berlin/musical-instrument-museum
+  class: founding
+  missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+- fact: "Netherlandish Proverbs was painted in 1559"
+  subject: berlin/netherlandish-proverbs
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "The King's Apartment in the New Palace at Potsdam is shut for repairs at the end of 2026, while the rest of the palace is open"
+  subject: berlin/new-palace-potsdam
+  class: part-state
+  missing: "a closure of a part of a palace while the rest is open: closure speaks of the whole"
+- fact: "The palace on Peacock Island is shut from November to March, while the island is open all year"
+  subject: berlin/peacock-island
+  class: part-state
+  missing: "a season of a house in a park: season and closure speak of the whole"
+- fact: "The Pergamon Altar was built in the 2nd century BC under King Eumenes II"
+  subject: berlin/pergamon-altar
+  class: field-scope
+  missing: "a work's time of making: construction is a place's field, and a work has none"
+- fact: "Some scholars give the design of the Pergamon Altar to the sculptor Phyromachos"
+  subject: berlin/pergamon-altar
+  class: uncertain
+  missing: "a maker held by some as probable, apart from one known for certain"
+- fact: "The hall of the Pergamon Altar was shut from 2014, nine years before the rest of the Pergamon Museum"
+  subject: berlin/pergamon-museum
+  class: part-state
+  missing: "a closure of a part of a museum while the rest was open: closure speaks of the whole"
+- fact: "The south wing of the Pergamon Museum, with the Ishtar Gate, is to stay shut until about 2037, ten years after the north wing opens"
+  subject: berlin/pergamon-museum
+  class: part-state
+  missing: "a closure of a part of a museum that outlasts the closure of the whole: closure speaks of the whole"
+- fact: "Studio Babelsberg is a working film studio known for the films made there, from Metropolis to The Grand Budapest Hotel"
+  subject: berlin/studio-babelsberg
+  class: no-kind
+  missing: "a kind for the places of film: a studio, a set or a location known from a story"
+- fact: "The Tyrannosaurus Tristan Otto belongs to two private collectors, who lend it to Berlin's natural history museum"
+  subject: berlin/tristan-otto
+  class: owner
+  missing: "the owner of a work, apart from the museum that holds it"
+- fact: "Cecilienhof has held the European Heritage Label since 2011"
+  subject: berlin/cecilienhof
+  class: designation
+  missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+- fact: "Köpenick Palace has been a listed monument since the 1980s"
+  subject: berlin/koepenick-palace
+  class: designation
+  missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+- fact: "The Marstall at Potsdam, the house of the Filmmuseum, is a listed monument"
+  subject: berlin/filmmuseum-potsdam
+  class: designation
+  missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+- fact: "The whole of Glienicke, its houses and its garden, was listed as a monument in 1982"
+  subject: berlin/glienicke-palace
+  class: designation
+  missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+- fact: "Peacock Island has been a nature reserve since 28 February 1924"
+  subject: berlin/peacock-island
+  class: designation
+  missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+- fact: "The building of the Bauhaus-Archiv was listed as a monument in 1997"
+  subject: berlin/bauhaus-archiv
+  class: designation
+  missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+- fact: "Potsdam has been a member of UNESCO's network of creative cities, for film, since 2019"
+  subject: berlin/potsdam
+  class: designation
+  missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+- fact: "Potsdam was first named in a charter of 3 July 993 and has been a town since 1345"
+  subject: berlin/potsdam
+  class: founding
+  missing: "the first mention of a place and the year it was given its rank; stood and construction are a building's"
