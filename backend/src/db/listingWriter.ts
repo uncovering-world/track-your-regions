@@ -26,6 +26,7 @@ import type { LockedExperience } from './experienceWriter.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import { dateColumns, dateOf } from './periodRows.js';
 import type { SourcedDate } from './placePeriodsWriter.js';
+import { DECIDED_TEXT, requireDecider, statedByOf, type DecidedRow, type StatedBy } from './statedBy.js';
 import type { ListingEnding } from '@tyr/shared/lifetime';
 
 
@@ -39,8 +40,8 @@ export interface ListingPeriod {
   ending: ListingEnding | null;
 }
 
-/** A listing as stored: who stated it, the record's source (`decidedBy` null) or a curator. */
-export type StoredListing = ListingPeriod & { sourceId: number; decidedBy: number | null };
+/** A listing as stored: who stated it, the record's source or a curator. */
+export type StoredListing = ListingPeriod & StatedBy;
 
 const COLUMNS = [
   ['from_year', 'integer'], ['from_month', 'smallint'], ['from_day', 'smallint'], ['from_span', 'text'],
@@ -58,12 +59,10 @@ const INCOMING = NAMES.map((name) => 'EXCLUDED.' + name).join(', ');
 
 /** A listing as the row the table holds, numbered. The outer days are the table's own, generated from the ends. */
 function rowOf(listing: StoredListing, ordinal: number): Record<string, unknown> {
-  if (listing.sourceId === CURATOR_SOURCE_ID && listing.decidedBy === null) {
-    throw new RangeError('listingWriter: a curator\'s listing names the curator who decided it');
-  }
+  requireDecider(listing);
   return {
     ordinal, ...dateColumns('from', listing.from), ended: listing.ended, ...dateColumns('until', listing.until),
-    ending: listing.ending, source_id: listing.sourceId, decided_by: listing.decidedBy,
+    ending: listing.ending, source_id: listing.sourceId, decided_by: listing.decidedBy, decided_at: listing.decidedAt ?? null,
   };
 }
 
@@ -71,12 +70,12 @@ function rowOf(listing: StoredListing, ordinal: number): Record<string, unknown>
 const listingOf = (row: Record<string, unknown>): StoredListing => ({
   from: dateOf(row, 'from'), ended: row.ended as boolean, until: dateOf(row, 'until'),
   ending: (row.ending ?? null) as ListingEnding | null,
-  sourceId: row.source_id as number, decidedBy: row.decided_by as number | null,
+  ...statedByOf(row as unknown as DecidedRow),
 });
 
 /** A record's listings, in time order, read on the caller's connection: under the place's lock where the caller writes after it. */
 export async function listingsOf(client: Pick<PoolClient, 'query'>, recordId: number): Promise<StoredListing[]> {
-  const { rows } = await client.query('SELECT * FROM record_listings WHERE record_id = $1 ORDER BY ordinal', [recordId]);
+  const { rows } = await client.query(`SELECT *, ${DECIDED_TEXT} FROM record_listings WHERE record_id = $1 ORDER BY ordinal`, [recordId]);
   return rows.map(listingOf);
 }
 
@@ -84,7 +83,9 @@ export async function listingsOf(client: Pick<PoolClient, 'query'>, recordId: nu
 export async function listingsOfRecords(
   client: Pick<PoolClient, 'query'>, recordIds: readonly number[],
 ): Promise<Map<number, StoredListing[]>> {
-  const { rows } = await client.query('SELECT * FROM record_listings WHERE record_id = ANY($1::int[]) ORDER BY record_id, ordinal', [recordIds]);
+  const { rows } = await client.query(
+    `SELECT *, ${DECIDED_TEXT} FROM record_listings WHERE record_id = ANY($1::int[]) ORDER BY record_id, ordinal`, [recordIds],
+  );
   const byRecord = new Map<number, StoredListing[]>();
   for (const row of rows) byRecord.set(row.record_id, [...(byRecord.get(row.record_id) ?? []), listingOf(row)]);
   return byRecord;
@@ -94,7 +95,7 @@ export async function listingsOfRecords(
  * Write a record's listings, whole and in time order, replacing every one it
  * held: the rows past the list's length go first, the rest are written in
  * order, and a row written as it stands is not rewritten. A curator's row is
- * stamped with when they decided it.
+ * stamped with when they decided it, a decision it held before with its own day.
  */
 export async function writeListings(
   client: PoolClient, _lock: LockedExperience, recordId: number, listings: readonly StoredListing[],
@@ -104,15 +105,15 @@ export async function writeListings(
   await client.query(
     `INSERT INTO record_listings (record_id, ordinal, ${NAMES.join(', ')}, decided_at)
      SELECT $1, p.ordinal, ${PICKED},
-            CASE WHEN p.decided_by IS NOT NULL THEN now() END
+            COALESCE(p.decided_at, CASE WHEN p.decided_by IS NOT NULL THEN now() END)
        FROM jsonb_to_recordset($2::jsonb)
-            AS p(ordinal smallint, ${TYPED})
+            AS p(ordinal smallint, ${TYPED}, decided_at timestamptz)
       ORDER BY p.ordinal
      ON CONFLICT (record_id, ordinal) DO UPDATE SET
        ${TAKEN},
-       decided_at = CASE WHEN EXCLUDED.decided_by IS NULL THEN NULL ELSE now() END, updated_at = now()
-     WHERE (${STORED})
-           IS DISTINCT FROM (${INCOMING})`,
+       decided_at = EXCLUDED.decided_at, updated_at = now()
+     WHERE (${STORED}, record_listings.decided_at IS NULL)
+           IS DISTINCT FROM (${INCOMING}, EXCLUDED.decided_at IS NULL)`,
     [recordId, JSON.stringify(listings.map((listing, index) => rowOf(listing, index + 1)))],
   );
 }
@@ -137,7 +138,7 @@ export async function closeListing(
   );
   const ending: ListingEnding = kept.rows[0]?.kept ? 'delisted' : 'dropped';
   const closed: StoredListing = last
-    ? { ...last, ended: true, until, ending, decidedBy: curatorId }
+    ? { ...last, ended: true, until, ending, decidedBy: curatorId, decidedAt: null }
     : { from: null, ended: true, until, ending, sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId };
   await writeListings(client, lock, recordId, [...listings.slice(0, -1), closed]);
   return true;
@@ -157,7 +158,8 @@ export async function reopenListing(
   if (!last?.ended) return false;
   const opened: StoredListing = {
     ...last, ended: false, until: null, ending: null,
-    decidedBy: curatorId ?? (last.sourceId === CURATOR_SOURCE_ID ? last.decidedBy : null),
+    // A run opens a curator's own listing as theirs, and any other as its source's.
+    ...(curatorId === null && last.sourceId === CURATOR_SOURCE_ID ? {} : { decidedBy: curatorId, decidedAt: null }),
   };
   await writeListings(client, lock, recordId, [...listings.slice(0, -1), opened]);
   return true;

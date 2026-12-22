@@ -110,7 +110,7 @@ export function shownByPartsSql(e = 'e'): string {
  * (ADR-0260): Hadrian's Wall, of its 182 listed stretches.
  */
 export function confirmedSeriesSql(e = 'e'): string {
-  return `((${e}.shape_pinned_by IS NOT NULL AND ${shownByPartsSql(e)}
+  return `((${e}.shape_pinned_at IS NOT NULL AND ${shownByPartsSql(e)}
             OR EXISTS (SELECT 1 FROM experience_series_proposals listed
                         WHERE listed.experience_id = ${e}.id AND listed.answer = 'series' AND listed.answered_by_catalogue))
            AND ${e}.class_item IS NULL)`;

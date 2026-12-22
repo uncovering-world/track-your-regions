@@ -68,6 +68,7 @@ import {
 import { updateExperienceColumns, type LockedExperience } from './experienceWriter.js';
 import { withClaimSql } from './claims.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
+import { DECIDED_TEXT, statedByCurator, statedByOf, type StatedBy } from './statedBy.js';
 import { bareWords } from '../services/sentenceDates.js';
 
 /** One end of a period as a source states it: the date, and the statement it was read from. */
@@ -131,22 +132,14 @@ export const isSite = (at: PastSite): boolean => Number.isFinite(at.lat) && Numb
   && Math.abs(at.lat) <= 90 && Math.abs(at.lon) <= 180 && !(at.lat === 0 && at.lon === 0);
 
 /** Whose view a place's periods were taken from. */
-export interface PeriodsBy {
-  /** The source whose view they are; `CURATOR_SOURCE_ID` for a curator's. */
-  sourceId: number;
-  /** The curator who set them, or null for a run's. */
-  decidedBy: number | null;
-}
+export type PeriodsBy = StatedBy;
 
 /** What may name a kind: a standing period and a closure (the schema's `place_periods_kind_of_standing`). */
 const OF_A_KIND: readonly PeriodSays[] = ['stood', 'closed'];
 
 /** The periods a place holds that say one thing, with whose view they were taken from. */
-export interface HeldPeriods {
+export interface HeldPeriods extends PeriodsBy {
   periods: readonly SourcedPeriod[];
-  sourceId: number;
-  /** The curator who set them, or null for a run's. */
-  decidedBy: number | null;
 }
 
 /** A source's whole view of a place's periods: each list it reports, by what it says. */
@@ -460,12 +453,12 @@ async function writeList(
     [lock.id, kindId, says, rows.length],
   );
   if (rows.length === 0) return;
-  const decided = by.decidedBy !== null || by.sourceId === CURATOR_SOURCE_ID;
+  const decided = statedByCurator(by);
   await client.query(
     `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ${COLUMN_NAMES.join(', ')}, location, proposal_id,
                                 source_id, decided_by, decided_at)
      SELECT $1, $5::int, p.says, p.ordinal, ${columnsOf('p')}, ${pointOf('p')}, p.proposal_id, $3, $4,
-            CASE WHEN $6::boolean THEN clock_timestamp() END
+            CASE WHEN $6::boolean THEN COALESCE($7::timestamptz, clock_timestamp()) END
        FROM jsonb_to_recordset($2::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES}, proposal_id integer)
       ORDER BY p.ordinal
      ON CONFLICT (experience_id, kind_id, says, ordinal) DO UPDATE
@@ -473,9 +466,9 @@ async function writeList(
             source_id = EXCLUDED.source_id, decided_by = EXCLUDED.decided_by, decided_at = EXCLUDED.decided_at,
             updated_at = clock_timestamp()
       WHERE ${differs('place_periods')}
-         OR (place_periods.proposal_id, place_periods.source_id, place_periods.decided_by)
-            IS DISTINCT FROM (EXCLUDED.proposal_id, EXCLUDED.source_id, EXCLUDED.decided_by)`,
-    [lock.id, JSON.stringify(rows), by.sourceId, by.decidedBy, kindId, decided],
+         OR (place_periods.proposal_id, place_periods.source_id, place_periods.decided_by, place_periods.decided_at IS NULL)
+            IS DISTINCT FROM (EXCLUDED.proposal_id, EXCLUDED.source_id, EXCLUDED.decided_by, EXCLUDED.decided_at IS NULL)`,
+    [lock.id, JSON.stringify(rows), by.sourceId, by.decidedBy, kindId, decided, by.decidedAt ?? null],
   );
 }
 
@@ -701,7 +694,7 @@ interface PeriodRow {
   until_property: string | null; until_statement: string | null;
   ending: SourcedPeriod['ending']; what: string | null; use_class: string | null;
   lat: number | null; lon: number | null; class_label?: string | null;
-  source_id: number; decided_by: number | null; proposal_id?: number | null;
+  source_id: number; decided_by: number | null; decided_text?: string | null; proposal_id?: number | null;
 }
 
 const endOf = (
@@ -712,6 +705,10 @@ const endOf = (
 const PERIOD_SELECT = `says, from_year, from_month, from_day, from_span, from_circa, from_property, from_statement, ended,
   until_year, until_month, until_day, until_span, until_circa, until_property, until_statement, ending, what, use_class,
   ST_Y(location) AS lat, ST_X(location) AS lon`;
+
+/** Whose a list is, off its rows: the curator who decided it, where one did. */
+const byOfRows = (rows: readonly PeriodRow[]): PeriodsBy =>
+  ({ ...statedByOf(rows.find((row) => row.decided_text) ?? rows[0]), sourceId: rows[0].source_id });
 
 /** A row as the period it holds. */
 const periodOfRow = (row: PeriodRow): SourcedPeriod => ({
@@ -736,7 +733,7 @@ export async function heldPeriodsOf(
   client: Pick<PoolClient, 'query'>, placeId: number, kindId: number | null = null,
 ): Promise<Partial<Record<PeriodSays, HeldPeriods>>> {
   const { rows } = await client.query<PeriodRow>(
-    `SELECT ${PERIOD_SELECT}, source_id, decided_by, proposal_id
+    `SELECT ${PERIOD_SELECT}, source_id, decided_by, ${DECIDED_TEXT}, proposal_id
        FROM place_periods WHERE experience_id = $1 AND kind_id IS NOT DISTINCT FROM $2 ORDER BY says, ordinal`,
     [placeId, kindId],
   );
@@ -744,11 +741,7 @@ export async function heldPeriodsOf(
   for (const says of PERIOD_SAYS) {
     const own = rows.filter((row) => row.says === says);
     if (own.length === 0) continue;
-    held[says] = {
-      sourceId: own[0].source_id,
-      decidedBy: own.find((row) => row.decided_by !== null)?.decided_by ?? null,
-      periods: own.map(periodOfRow),
-    };
+    held[says] = { ...byOfRows(own), periods: own.map(periodOfRow) };
   }
   return held;
 }
@@ -767,20 +760,14 @@ export async function membershipStandingsOf(
        FROM source_records s WHERE s.experience_id = $1 AND s.kind_id IS NOT NULL ORDER BY s.kind_id`, [placeId, PLACE_STOOD],
   )).rows;
   const { rows } = await client.query<PeriodRow & { kind_id: number }>(
-    `SELECT ${PERIOD_SELECT}, kind_id, source_id, decided_by FROM place_periods
+    `SELECT ${PERIOD_SELECT}, kind_id, source_id, decided_by, ${DECIDED_TEXT} FROM place_periods
       WHERE experience_id = $1 AND kind_id IS NOT NULL AND says = $2 ORDER BY kind_id, ordinal`,
     [placeId, PLACE_STOOD],
   );
   return kinds.map(({ kind_id: kindId, dated }) => {
     const own = rows.filter((row) => row.kind_id === kindId);
     if (own.length === 0) return { kindId, dated };
-    return {
-      kindId, dated,
-      held: {
-        periods: own.map(periodOfRow), sourceId: own[0].source_id,
-        decidedBy: own.find((row) => row.decided_by !== null)?.decided_by ?? null,
-      },
-    };
+    return { kindId, dated, held: { ...byOfRows(own), periods: own.map(periodOfRow) } };
   });
 }
 
@@ -920,7 +907,7 @@ export async function setPlaceFounding(
   const stood = held[PLACE_STOOD];
   const moved = stood ? standingFromFounding(stood.periods, change.was, change.now, today) : null;
   if (!stood || !moved || strandedPeriod(held, moved, today)) return { moved: null };
-  await writePlacePeriods(client, lock, PLACE_STOOD, moved, { sourceId: stood.sourceId, decidedBy: stood.decidedBy });
+  await writePlacePeriods(client, lock, PLACE_STOOD, moved, stood);
   return { moved: { from: stood.periods[0].from, to: change.now as SourcedDate } };
 }
 

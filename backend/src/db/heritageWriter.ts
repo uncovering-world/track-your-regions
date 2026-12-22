@@ -24,9 +24,9 @@ import { outerDaysOf } from '@tyr/shared/lifetime';
 import type { HeritageCriterion } from '@tyr/shared/heritage';
 import type { LockedExperience } from './experienceWriter.js';
 import { listingsOf, type StoredListing } from './listingWriter.js';
-import { CURATOR_SOURCE_ID } from './membership.js';
 import { dateColumns, dateOf } from './periodRows.js';
 import type { SourcedDate } from './placePeriodsWriter.js';
+import { DECIDED_TEXT, requireDecider, statedByOf, type DecidedRow, type StatedBy } from './statedBy.js';
 
 /** One period on a list, as a source or a curator states it. */
 export interface HeritagePeriod {
@@ -35,12 +35,6 @@ export interface HeritagePeriod {
   ended: boolean;
   /** When it ended; null on an open period, and on one that ended at a date not known. */
   until: SourcedDate | null;
-}
-
-/** Who stated a period: UNESCO's run (`decidedBy` null), or a curator. */
-export interface StatedBy {
-  sourceId: number;
-  decidedBy: number | null;
 }
 
 export type StoredStay = HeritagePeriod & StatedBy;
@@ -68,13 +62,11 @@ const PERIOD_COLUMNS = [
 
 /** A stay as the row its table holds, numbered. A period's outer days come from `outerDaysOf`, the one statement of that rule. */
 function rowOf(period: StoredStay, ordinal: number): Record<string, unknown> {
-  if (period.sourceId === CURATOR_SOURCE_ID && period.decidedBy === null) {
-    throw new RangeError('heritageWriter: a curator\'s period names the curator who decided it');
-  }
+  requireDecider(period);
   const { fromFirst, untilLast } = outerDaysOf(period);
   return {
     ordinal, ...dateColumns('from', period.from), ended: period.ended, ...dateColumns('until', period.until),
-    from_first: fromFirst, until_last: untilLast, source_id: period.sourceId, decided_by: period.decidedBy,
+    from_first: fromFirst, until_last: untilLast, source_id: period.sourceId, decided_by: period.decidedBy, decided_at: period.decidedAt ?? null,
   };
 }
 
@@ -82,7 +74,7 @@ function rowOf(period: StoredStay, ordinal: number): Record<string, unknown> {
  * Write a record's stays, replacing every one it held: the rows past the
  * list's length go first, the rest are written in order, and a row written as
  * it stands is not rewritten. A curator's row is stamped with when they
- * decided it.
+ * decided it, a decision it held before with its own day.
  */
 async function writeStays(client: PoolClient, recordId: number, stays: readonly StoredStay[]): Promise<void> {
   const columns = PERIOD_COLUMNS.map(([name]) => name);
@@ -91,29 +83,29 @@ async function writeStays(client: PoolClient, recordId: number, stays: readonly 
   await client.query(
     `INSERT INTO record_danger_periods (record_id, ordinal, ${columns.join(', ')}, decided_at)
      SELECT $1, p.ordinal, ${columns.map((name) => `p.${name}`).join(', ')},
-            CASE WHEN p.decided_by IS NOT NULL THEN now() END
+            COALESCE(p.decided_at, CASE WHEN p.decided_by IS NOT NULL THEN now() END)
        FROM jsonb_to_recordset($2::jsonb)
-            AS p(ordinal smallint, ${PERIOD_COLUMNS.map(([name, type]) => `${name} ${type}`).join(', ')})
+            AS p(ordinal smallint, ${PERIOD_COLUMNS.map(([name, type]) => `${name} ${type}`).join(', ')}, decided_at timestamptz)
       ORDER BY p.ordinal
      ON CONFLICT (record_id, ordinal) DO UPDATE SET
        ${columns.map((name) => name + ' = EXCLUDED.' + name).join(', ')},
-       decided_at = CASE WHEN EXCLUDED.decided_by IS NULL THEN NULL ELSE now() END
-     WHERE (${columns.map((name) => 'record_danger_periods.' + name).join(', ')})
-           IS DISTINCT FROM (${columns.map((name) => 'EXCLUDED.' + name).join(', ')})`,
+       decided_at = EXCLUDED.decided_at
+     WHERE (${columns.map((name) => 'record_danger_periods.' + name).join(', ')}, record_danger_periods.decided_at IS NULL)
+           IS DISTINCT FROM (${columns.map((name) => 'EXCLUDED.' + name).join(', ')}, EXCLUDED.decided_at IS NULL)`,
     [recordId, JSON.stringify(stays.map((stay, index) => rowOf(stay, index + 1)))],
   );
 }
 
 const storedOf = (row: Record<string, unknown>): StoredStay => ({
   from: dateOf(row, 'from'), ended: row.ended as boolean, until: dateOf(row, 'until'),
-  sourceId: row.source_id as number, decidedBy: row.decided_by as number | null,
+  ...statedByOf(row as unknown as DecidedRow),
 });
 
 /** What a record holds, read on the caller's connection: under the place's lock where the caller writes after it. */
 export async function heritageOf(client: Pick<PoolClient, 'query'>, recordId: number): Promise<HeldHeritage> {
   const [inscription, stays, listings] = await Promise.all([
     client.query('SELECT criteria, area_ha::float8 AS area_ha FROM record_heritage_inscriptions WHERE record_id = $1', [recordId]),
-    client.query('SELECT * FROM record_danger_periods WHERE record_id = $1 ORDER BY ordinal', [recordId]),
+    client.query(`SELECT *, ${DECIDED_TEXT} FROM record_danger_periods WHERE record_id = $1 ORDER BY ordinal`, [recordId]),
     listingsOf(client, recordId),
   ]);
   const row = inscription.rows[0];

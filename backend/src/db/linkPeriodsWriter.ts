@@ -26,7 +26,7 @@ import {
   DATE_SPANS, latestDayOnEarth, LINK_ENDINGS, periodOf, periodsFault, PLACE_STOOD, type CalendarDay, type LinkEnding,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from './experienceWriter.js';
-import { CURATOR_SOURCE_ID } from './membership.js';
+import { statedByCurator } from './statedBy.js';
 import type { PeriodsBy, SourcedDate } from './placePeriodsWriter.js';
 
 /** One period of a work at a place, as a source or a curator states it. */
@@ -152,10 +152,10 @@ export async function writeLinkPeriods(
   const rows = rowsOf(periods);
   await client.query('DELETE FROM experience_treasure_periods WHERE link_id = $1 AND ordinal > $2', [linkId, rows.length]);
   if (rows.length === 0) return;
-  const decided = by.decidedBy !== null || by.sourceId === CURATOR_SOURCE_ID;
   await client.query(
     `INSERT INTO experience_treasure_periods (link_id, ordinal, ${COLUMN_LIST}, source_id, decided_by, decided_at)
-     SELECT $1, p.ordinal, ${columnsOf('p')}, $3, $4, CASE WHEN $5::boolean THEN clock_timestamp() END
+     SELECT $1, p.ordinal, ${columnsOf('p')}, $3, $4,
+            CASE WHEN $5::boolean THEN COALESCE($6::timestamptz, clock_timestamp()) END
        FROM ${RECORDSET}
       ORDER BY p.ordinal
      ON CONFLICT (link_id, ordinal) DO UPDATE
@@ -164,7 +164,7 @@ export async function writeLinkPeriods(
       WHERE ${differs('experience_treasure_periods')}
          OR (experience_treasure_periods.source_id, experience_treasure_periods.decided_by)
             IS DISTINCT FROM (EXCLUDED.source_id, EXCLUDED.decided_by)`,
-    [linkId, JSON.stringify(rows), by.sourceId, by.decidedBy, decided],
+    [linkId, JSON.stringify(rows), by.sourceId, by.decidedBy, statedByCurator(by), by.decidedAt ?? null],
   );
 }
 

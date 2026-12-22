@@ -113,7 +113,8 @@ export interface TakenBackPair extends AnsweredPair {
  * the pass never answers it again. A curator's no to lying within (#2125) was never a question on the
  * queue: taking it back gives back the *two places* on the names it replaced,
  * as the history row of the no recorded it, or deletes the pair where there
- * was none. `expected` is the answer and the question the caller's scope was
+ * was none; an answerer whose account is deleted since is given back as no one,
+ * the answer still a curator's by its day (ADR-0225). `expected` is the answer and the question the caller's scope was
  * read for, so an answer another curator changed since is left. A pair of other places, an
  * open one, or one answered *one place* is left as it is. Answers what was
  * taken back, or null.
@@ -143,7 +144,8 @@ export async function takeBackMergeProposal(
         WHERE p.id = was.id AND was.found_by = 'within' AND $6::text IS NULL
      ), given_back AS (
        UPDATE experience_merge_proposals p
-          SET found_by = $6, answered_by = $7, answered_at = $8::timestamptz, answered_by_catalogue = $10
+          SET found_by = $6, answered_by = (SELECT u.id FROM users u WHERE u.id = $7), answered_at = $8::timestamptz,
+              answered_by_catalogue = $10
          FROM was
         WHERE p.id = was.id AND was.found_by = 'within' AND $6::text IS NOT NULL
      ), opened AS (

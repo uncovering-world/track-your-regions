@@ -24,7 +24,7 @@ export interface HeldStart {
 export const HELD_START_COLUMNS = `
   CASE WHEN rl.record_id IS NULL THEN to_jsonb('with-site'::text)
        WHEN rl.from_year IS NULL THEN to_jsonb('not-known'::text) ELSE to_jsonb(rl.from_year) END AS held_start,
-  COALESCE(rl.ended OR rl.decided_by IS NOT NULL OR rl.source_id = ${CURATOR_SOURCE_ID}, false) AS start_settled`;
+  COALESCE(rl.ended OR rl.decided_at IS NOT NULL OR rl.source_id = ${CURATOR_SOURCE_ID}, false) AS start_settled`;
 export const HELD_START_JOIN = 'LEFT JOIN record_listings rl ON rl.record_id = rec.id AND rl.ordinal = 1';
 
 /** A start to write on a record. */

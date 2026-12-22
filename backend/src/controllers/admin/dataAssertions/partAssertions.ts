@@ -333,8 +333,8 @@ const wholeShapeDrift: CatalogueAssertion = {
           FROM experiences e
          CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
          CROSS JOIN LATERAL (
-           SELECT default_shape(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_by IS NOT NULL) AS settled,
-                  e.shape_pinned_by IS NULL AND here.point IS NULL AS unlocated) d
+           SELECT default_shape(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_at IS NOT NULL) AS settled,
+                  e.shape_pinned_at IS NULL AND here.point IS NULL AS unlocated) d
          CROSS JOIN LATERAL (
            SELECT CASE WHEN d.unlocated AND d.settled <> 'none' AND unlocated_shape(d.settled, e.boundary, e.path) <> 'none'
                        THEN unlocated_shape(d.settled, e.boundary, e.path) ELSE d.settled END AS by_default) expected

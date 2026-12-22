@@ -11,6 +11,7 @@ import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 import { listingsOf, type StoredListing } from '../../db/listingWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
+import { statedByCurator } from '../../db/statedBy.js';
 
 /**
  * A line's dates on the List as its row shows them, off its record's listings
@@ -31,7 +32,7 @@ export function lineDates(listings: readonly StoredListing[], siteJoined: Source
     site_joined: siteJoined,
     ended: last?.ended ?? false,
     left: last?.until ?? null,
-    by_curator: listings.some((listing) => listing.decidedBy !== null || listing.sourceId === CURATOR_SOURCE_ID),
+    by_curator: listings.some(statedByCurator),
   };
 }
 

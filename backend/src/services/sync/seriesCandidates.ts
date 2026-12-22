@@ -101,7 +101,7 @@ function placesSql(ids: string): string {
   return `SELECT e.id, e.pin, i.item FROM experiences e
       CROSS JOIN LATERAL (SELECT ${seriesItemSql('e')} AS item) i
      WHERE i.item IS NOT NULL
-       AND e.merged_into_id IS NULL AND e.shape_pinned_by IS NULL AND e.class_item IS NULL
+       AND e.merged_into_id IS NULL AND e.shape_pinned_at IS NULL AND e.class_item IS NULL
        AND NOT EXISTS (SELECT 1 FROM experience_parts x WHERE x.whole_id = e.id)
        AND NOT EXISTS (SELECT 1 FROM place_identifiers pi JOIN experience_parts x ON x.whole_id = pi.experience_id
                         WHERE pi.scheme = 'wikidata' AND pi.value = i.item AND pi.experience_id <> e.id)
