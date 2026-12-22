@@ -42082,7 +42082,7 @@
           "becameWhole"
         ],
         "additionalProperties": false,
-        "description": "A curator's word that a place is a part of a whole, or is taken out of it, from either place's card (#2118)."
+        "description": "A curator's word that a place is a part of a whole, or is taken out of it, from the curation dialog of either place (#2118)."
       },
       "PartWordBody": {
         "type": "object",

@@ -55,7 +55,7 @@ export const experiencePartRoutes = [
     handler: findPartCandidates,
   }),
   // A curator's word that a place is a part of a whole, or taken out of it
-  // (#2118), from either place's card: a record in the whole and a log row on
+  // (#2118), from either place's dialog: a record in the whole and a log row on
   // each place in one transaction under both places' locks, limited as the
   // kind's add is.
   defineRoute({

@@ -1,6 +1,6 @@
 /**
  * What a curator's word on a place in a whole sends (#2118): the add, the
- * take-out and the search of the card's *Parts* and *Part of* sections. In a
+ * take-out and the search of the dialog's *Parts* and *Part of* sections. In a
  * module of its own because the barrel (`index.ts`) is at the size the
  * development guide allows.
  */
@@ -13,7 +13,7 @@ import { bodyRowIdSchema } from './rowId.js';
 
 /**
  * A curator's word that a place is a part of the whole `:id` (#2118), from
- * either place's card: the place, the curator's words, and whether the
+ * the dialog of either place: the place, the curator's words, and whether the
  * curator was told that the part makes the whole a place made of
  * parts.
  */

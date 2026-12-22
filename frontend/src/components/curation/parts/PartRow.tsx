@@ -1,5 +1,5 @@
 /**
- * One row of the card's *Parts* or *Part of* section (#2118): the other place,
+ * One row of the dialog's *Parts* or *Part of* section (#2118): the other place,
  * whose word makes it a part, and the curator's way to take it out or put it
  * back.
  *
@@ -25,6 +25,12 @@ import { claimLines, keptOutLine, placeLine, sourceNames } from './partWords';
 
 /** What a row outside the caller's scope says in place of its buttons. */
 const ANSWERED_ELSEWHERE = 'Outside the regions you curate';
+
+/** A row's buttons, beside what it says; on a phone they take a line of their own under it. */
+const ROW_ACTIONS = {
+  direction: { xs: 'row', sm: 'column' }, spacing: 0.5, useFlexGap: true,
+  sx: { flexShrink: 0, width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'flex-end', sm: 'flex-start' } },
+} as const;
 
 /** The row's ground: tinted while it asks, greyed once kept out. */
 function rowGround(theme: Theme, asking: boolean, keptOut: boolean): string | undefined {
@@ -65,9 +71,9 @@ export function PartRow({ row, wholeId, wholeName, side, pending, onTakeOut, onP
         bgcolor: (theme) => rowGround(theme, asking, keptOut),
       }}
     >
-      <Stack direction="row" spacing={1.25} alignItems="flex-start">
+      <Stack direction="row" spacing={1.25} useFlexGap alignItems="flex-start" sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
         <DenseThumbnail imageUrl={row.place.image_url} title={row.place.name} credit={row.place.image_credit} reserve />
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
           <Typography variant="body2" sx={{ fontWeight: 600, color: keptOut ? 'text.secondary' : undefined }}>
             {row.place.name}
           </Typography>
@@ -100,12 +106,12 @@ export function PartRow({ row, wholeId, wholeName, side, pending, onTakeOut, onP
           )}
         </Box>
         {keptOut && row.in_scope && (
-          <Button size="small" variant="outlined" disabled={pending} onClick={onPutBack} sx={{ flexShrink: 0 }}>
-            Put it back
-          </Button>
+          <Stack {...ROW_ACTIONS}>
+            <Button size="small" variant="outlined" disabled={pending} onClick={onPutBack}>Put it back</Button>
+          </Stack>
         )}
         {!keptOut && !asking && !replacing && row.in_scope && (
-          <Stack spacing={0.5} sx={{ flexShrink: 0 }}>
+          <Stack {...ROW_ACTIONS}>
             {line && (
               <Button size="small" variant="outlined" onClick={() => setReplacing(true)}>Replace with…</Button>
             )}

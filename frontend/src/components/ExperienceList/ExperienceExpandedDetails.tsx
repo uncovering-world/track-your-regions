@@ -53,7 +53,6 @@ import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
 import { CountedFromCaption, LiesWithinLines } from '../shared/LiesWithinLines';
-import { LazyPlaceParts } from '../curation/parts/LazyPlaceParts';
 import { PlaceLinks } from '../shared/PlaceLinks';
 import { descriptionBeyondSubtitle } from '../shared/PlaceSubtitle';
 import { OpenInMapsLink } from '../shared/OpenInMapsLink';
@@ -76,7 +75,7 @@ import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
 import { CardLocationList } from './CardLocationList';
 import type { LocationRowData } from './LocationRow';
 import { typeChipsFor } from './typeChips';
-import { cardAsksFinds, standsInWorldHeritage } from '../../utils/placeKinds';
+import { cardAsksFinds } from '../../utils/placeKinds';
 
 /** A curator's *Remove ▾* on a rejected row, fetched when one is drawn: no visitor's card holds it (#863). */
 const RemoveFromRegionMenuChunk = lazyChunk(
@@ -503,16 +502,6 @@ function ExperienceExpandedDetailsComponent({
           onHeightChange={onHeightChange}
           onOpen={onOpenPlace}
           onCorrect={onCorrectPlace}
-        />
-      )}
-
-      {/* A curator's Parts and Part of, on the card itself (#2118). */}
-      {onCurate && !isRejected && (
-        <LazyPlaceParts
-          experienceId={experience.id}
-          regionId={null}
-          isSite={standsInWorldHeritage(experience)}
-          onHeightChange={onHeightChange}
         />
       )}
 

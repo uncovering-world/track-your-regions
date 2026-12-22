@@ -1,5 +1,5 @@
 /**
- * The words of the card's *Parts* and *Part of* sections (#2118): whose word
+ * The words of the dialog's *Parts* and *Part of* sections (#2118): whose word
  * makes a place a part, how near a candidate stands, and why one cannot be
  * chosen. Plain functions, so the section and its spec read the same words.
  */

@@ -5,7 +5,8 @@
  * them. The Prehistoric Pile Dwellings around the Alps, opened over Switzerland.
  * A place read from an OpenStreetMap object carries the map's credit from the
  * same read, as Map mode's card does, and a famous person's marker says there
- * what happened and what it says.
+ * what happened and what it says. A curator's panel is a reader's with the
+ * Curate button on it: a place's parts are set in the dialog that opens (#2618).
  */
 
 import { describe, expect, it, vi } from 'vitest';
@@ -66,13 +67,13 @@ const place = (id: number, name: string) => ({
 });
 const PLACES = { experienceId: SITE, locations: [place(101, 'Zürich-Enge Alpenquai'), place(103, 'Zürich-Mozartstrasse')] };
 
-function panel(client: QueryClient, experience: Experience = SITE_ROW) {
+function panel(client: QueryClient, { experience = SITE_ROW, onCurate }: { experience?: Experience; onCurate?: () => void } = {}) {
   client.setQueryData(queryKeys.experience.contents(SITE), { treasures: [], total: 0, noLonger: [] });
   render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
         <HoverProvider>
-          <ExperienceDetailPanel experience={experience} onClose={() => {}} />
+          <ExperienceDetailPanel experience={experience} onClose={() => {}} onCurate={onCurate} />
         </HoverProvider>
       </QueryClientProvider>
     </MemoryRouter>,
@@ -125,6 +126,20 @@ describe("Discover's panel when an own read fails (#657)", () => {
   });
 });
 
+describe("a curator's panel (#2618)", () => {
+  it('lists the places of a site and offers Curate, and no control that edits its parts', async () => {
+    const onCurate = vi.fn();
+    const client = newClient();
+    client.setQueryData(queryKeys.experience.one(SITE), DETAILS);
+    client.setQueryData(queryKeys.experience.locationsIn(SITE, SWITZERLAND), PLACES);
+    panel(client, { onCurate });
+    expect(await screen.findByText('Locations (2)')).toBeInTheDocument();
+    expect(client.getQueryState(queryKeys.curation.placeParts(SITE))).toBeUndefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Curate' }));
+    expect(onCurate).toHaveBeenCalledOnce();
+  });
+});
+
 describe('what the panel owes OpenStreetMap (ADR-0059, ADR-0277)', () => {
   const credits = (details: object) => {
     const client = newClient();
@@ -153,7 +168,7 @@ describe("Discover's panel on a famous person's marker (ADR-0277)", () => {
       ...DETAILS, description: null, external_id: 'node/12853567920', metadata: { inscription: 'Pioneer of Computing' },
       commemorates: [{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'] }],
     });
-    panel(client, { ...SITE_ROW, name: 'Ada Lovelace plaque', has_parts: false, location_count: 1, person_known_worldwide: true } as Experience);
+    panel(client, { experience: { ...SITE_ROW, name: 'Ada Lovelace plaque', has_parts: false, location_count: 1, person_known_worldwide: true } as Experience });
     expect(screen.getByText('Person known worldwide')).toBeInTheDocument();
     expect(screen.getByText('Ada Lovelace lived here')).toBeInTheDocument();
     expect(screen.getByText('Pioneer of Computing').tagName).toBe('BLOCKQUOTE');

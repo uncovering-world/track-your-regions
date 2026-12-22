@@ -1,6 +1,6 @@
 /**
  * A curator makes a place a part of a place made of parts, or takes it out,
- * from either place's card (#2118).
+ * from the curation dialog of either place (#2118, #2618).
  *
  * POST /api/experiences/:id/parts            { partId, note?, makesWhole? }
  * POST /api/experiences/:id/parts/take-out   { partId, note? }

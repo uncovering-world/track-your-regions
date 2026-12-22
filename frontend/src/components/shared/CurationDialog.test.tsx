@@ -77,6 +77,15 @@ vi.mock('../../api/closures', () => ({
   changePlaceSeason: vi.fn(),
 }));
 
+// The parts and their answers have their own test (PlaceParts.test.tsx); here a place holds none.
+vi.mock('../../api/parts', () => ({
+  fetchPlaceParts: vi.fn(async (experienceId: number) => ({
+    experienceId, name: '', in_kind: false, merged_onto: false, parts: [], wholes: [], series: false, offered: [],
+  })),
+  findPartCandidates: vi.fn(async (experienceId: number) => ({ experienceId, role: 'part', near: true, candidates: [] })),
+  addPart: vi.fn(), takeOutPart: vi.fn(), replacePartLine: vi.fn(), setGroupCertification: vi.fn(),
+}));
+
 // The point dialog has its own test; here it only has to say which place it holds.
 vi.mock('./PointPreviewDialog', () => ({
   PointPreviewDialog: ({ correction }: { correction?: { place: { placeId: number } } }) => (
@@ -89,6 +98,7 @@ import {
   editExperience, fetchExperienceStanding, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceStanding,
   unrejectExperience,
 } from '../../api/curation';
+import { fetchPlaceParts, type PlaceParts } from '../../api/parts';
 import { ApiError } from '../../api/fetchUtils';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { CurationDialog } from './CurationDialog';
@@ -159,6 +169,29 @@ function renderDialog(experience: Experience = bamiyan, curatesRegion = true) {
     </QueryClientProvider>,
   );
 }
+
+describe("a place's parts and wholes (#2618)", () => {
+  const linked = (id: number, name: string): PlaceParts['parts'][number] => ({
+    place: {
+      id, name, subtitle: null, kind_name: null, waiting: false, image_url: null, image_credit: null, longitude: 0, latitude: 0,
+    },
+    in_scope: true, standing: true, list: { reference: '208-001', name: null }, statement: false, curator: null,
+  });
+
+  it('are set in the dialog, above the form, whose Save Changes does not touch them', async () => {
+    vi.mocked(fetchPlaceParts).mockResolvedValueOnce({
+      experienceId: 1, name: bamiyan.name, in_kind: true, merged_onto: false, series: false, offered: [],
+      parts: [linked(11, 'Bamiyan Cliff')], wholes: [linked(12, 'Silk Roads')],
+    });
+    renderDialog();
+    const parts = await screen.findByText('Parts (1)');
+    expect(screen.getByText('Bamiyan Cliff')).toBeInTheDocument();
+    expect(screen.getByText('Silk Roads')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /Take out/ })).toHaveLength(2);
+    expect(parts.compareDocumentPosition(screen.getByText('Edit Details')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
+  });
+});
 
 describe('rejecting from the region (#613)', () => {
   it('is offered in a region the caller curates', () => {

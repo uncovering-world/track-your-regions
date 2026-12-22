@@ -49,9 +49,10 @@ export function Candidate({ candidate, role, selfName, pending, onChoose, choose
         bgcolor: (theme) => (chosen ? alpha(theme.palette.primary.main, 0.06) : undefined),
       }}
     >
-      <Stack direction="row" spacing={1.25} alignItems="flex-start">
+      {/* On a phone a long button takes a line of its own, under what the row says. */}
+      <Stack direction="row" spacing={1.25} useFlexGap alignItems="flex-start" sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
         <DenseThumbnail imageUrl={candidate.place.image_url} title={candidate.place.name} credit={candidate.place.image_credit} reserve />
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <Box sx={{ flex: '1 1 0', minWidth: { xs: 100, sm: 0 } }}>
           <Typography variant="body2" sx={{ fontWeight: 600 }}>{candidate.place.name}</Typography>
           <Typography variant="caption" color="text.secondary" display="block">{placeLine(candidate.place)}</Typography>
           {near && <Typography variant="caption" color="text.secondary" display="block">{near}</Typography>}
@@ -73,7 +74,7 @@ export function Candidate({ candidate, role, selfName, pending, onChoose, choose
         {!candidate.taken && (
           <Button
             size="small" variant="outlined" color={chosen ? 'inherit' : 'primary'} aria-pressed={chosen ? true : undefined}
-            disabled={pending} onClick={() => onChoose(candidate)} sx={{ flexShrink: 0 }}
+            disabled={pending} onClick={() => onChoose(candidate)} sx={{ flexShrink: 0, ml: 'auto' }}
           >
             {buttonLabel(candidate, chosen, chooseLabel)}
           </Button>
@@ -85,7 +86,7 @@ export function Candidate({ candidate, role, selfName, pending, onChoose, choose
 
 export function PartSearch({ experienceId, selfName, role, pending, onChoose, chooseLabel, prompt, chosenId, leaveOut }: {
   experienceId: number;
-  /** The place the card is about, as a refusal names it. */
+  /** The place the parts are set of, as a refusal names it. */
   selfName: string;
   /** `part`: places to add as its parts; `whole`: wholes to add it to; `same`: the place it is the same place as. */
   role: PartSearchRole;
