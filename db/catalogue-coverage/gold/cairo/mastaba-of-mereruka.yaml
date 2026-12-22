@@ -27,6 +27,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Mastaba_de_Mérérouka"
 unmodelled:
   - fact: "The mastaba of Mereruka was built when he was vizier of Teti, c. 2345-2323 BC; no page gives the years of its building"
+    class: bounded-date
     missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
 notes: |
   The tomb of Mereruka, vizier and son-in-law of King Teti, with rooms for his wife Seshseshet Waatetkhethor and

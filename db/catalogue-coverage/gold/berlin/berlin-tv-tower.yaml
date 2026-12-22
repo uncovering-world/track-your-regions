@@ -41,6 +41,7 @@ sources:
   - "https://tv-turm.de/en/faqs/"
 unmodelled:
   - fact: "The Berlin TV Tower has been a protected monument since 1979"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The tallest building of Germany, 368 m, put up by the GDR as a sign of its strength on the cleared ground of the medieval quarter by St

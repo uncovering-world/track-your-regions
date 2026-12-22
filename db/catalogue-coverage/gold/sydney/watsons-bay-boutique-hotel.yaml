@@ -28,6 +28,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q111407811"
 unmodelled:
   - fact: "The Watsons Bay Hotel was the Palace Hotel until 1937, when it took the name of today; the archive of its brewery has it on Military Road"
+    class: founding
     missing: "a former name with the years it was borne"
 notes: |
   The big terrace by the ferry wharf: a seafood platter in the sun, with 32 rooms upstairs for those who miss the boat.

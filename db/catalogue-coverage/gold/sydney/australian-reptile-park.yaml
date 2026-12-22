@@ -33,6 +33,7 @@ sources:
   - "https://www.reptilepark.com.au/"
 unmodelled:
   - fact: "The Australian Reptile Park began as the Ocean Beach Aquarium of Eric Worrell at Umina Beach, moved to Wyoming near Gosford in 1958, opened there on 3 October 1959, and moved to Somersby in 1996"
+    class: founding
     missing: "a zoo's founding at other sites before it came to this one"
 notes: |
   A zoo of snakes, spiders, crocodiles and other Australian animals on the Central Coast, an hour's drive north of

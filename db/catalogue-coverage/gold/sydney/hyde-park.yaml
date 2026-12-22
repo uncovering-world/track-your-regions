@@ -33,8 +33,10 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/hyde-park"
 unmodelled:
   - fact: "Before it was Hyde Park, the ground in Sydney was known as the Common, the Exercising Ground, the Cricket Ground or the Racecourse"
+    class: founding
     missing: "what the ground was before the park, a use older than the place's own start"
   - fact: "Hyde Park in Sydney was put on the New South Wales State Heritage Register on 13 December 2011"
+    class: designation
     missing: "a state's listing of a park and its year"
 notes: |
   A park of 16.2 hectares at the eastern edge of the city centre, cut in two by Park Street, and the first public park

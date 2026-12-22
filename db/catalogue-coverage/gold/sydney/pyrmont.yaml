@@ -21,6 +21,7 @@ sources:
   - "https://www.sydneymetro.info/station/pyrmont-station"
 unmodelled:
   - fact: "Thomas Jones was granted 55 acres on the Pyrmont peninsula in 1795"
+    class: founding
     missing: "when a suburb was first granted: a quarter states no stood"
 notes: |
   The peninsula suburb west of Darling Harbour, joined to the city by the Pyrmont Bridge, a swing bridge now for

@@ -16,8 +16,10 @@ sources:
   - https://www.nowbali.co.id/join-bali-wine-tasting-experiences-at-the-cellardoor/
 unmodelled:
   - fact: "Ida Bagus Rai Budarsa made the first Hatten wine, a rosé, in 1994"
+    class: first-date
     missing: "the year a drink or its maker began; construction is a building's period, and the subject is the wine"
   - fact: "Hatten's wines are tasted at its Cellardoor on the bypass road in Sanur"
+    class: belongs-elsewhere
     missing: "a tie from a drink to the house where it is tasted, which has no file"
 notes: |
   Wine of grapes grown on Bali, the first of them a rosé of Alphonse Lavallée, an eating grape the farmers of Buleleng

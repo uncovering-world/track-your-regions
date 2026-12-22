@@ -22,6 +22,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/gumshara-ramen"
 unmodelled:
   - fact: "The food courts of Sydney's Chinatown are several halls in different buildings, not one place"
+    class: one-of-many-places
     missing: "a subject that is several places of one sort in one quarter; the gold can name it only as an area"
 notes: |
   Halls of small kitchens round shared tables in the buildings of Chinatown, where one eats noodles, roast meats, curry or ramen for little money. The tourist office names three: Eating World, the Sussex Centre and Dixon House.

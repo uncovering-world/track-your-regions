@@ -21,8 +21,10 @@ sources:
   - "https://en.wikipedia.org/wiki/National_Culture_Week_of_Burkina_Faso"
 unmodelled:
   - fact: "The Semaine nationale de la culture was first held in Ouagadougou in December 1983, came to Bobo-Dioulasso in 1986 and has stayed there since 1990"
+    class: first-date
     missing: "the year a recurring festival was first held, and where; occurrence holds the days of one edition"
   - fact: "The culture week of 2026 opened at the Aboubacar Sangoulé Lamizana stadium and fills several stages and grounds of the city"
+    class: one-of-many-places
     missing: "the places of a festival, which held_at would have to name whole and no page read lists"
 notes: |
   The country's great meeting of its peoples' music, dance, theatre, cooking, wrestling and archery, with prizes, a

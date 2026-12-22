@@ -20,8 +20,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Kuta
 unmodelled:
   - fact: "Bali is surfed at dozens of breaks, Kuta for the first lesson, and Uluwatu, Padang Padang, Impossibles, Bingin and Medewi for the skilled among them"
+    class: one-of-many-places
     missing: "an open set of breaks along several coasts; held_at would have to state it whole"
   - fact: "Bob Koke, an American, surfed at Kuta in the mid to late 1930s, the first in Indonesia"
+    class: first-date
     missing: "when a sport began at a place; construction is a building's period"
 notes: |
   Warm water and waves in every month, because the coasts face different ways and one of them always has the wind behind it.

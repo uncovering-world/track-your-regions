@@ -13,6 +13,7 @@ sources:
   - https://www.japan-guide.com/e/e3938.html
 unmodelled:
   - fact: "Fushimi sake is brewed in the breweries of the Fushimi sake district along the Horikawa canal, where nearly 40 breweries stand and several are open with shops, tastings and museums"
+    class: belongs-elsewhere
     missing: "a drink tied to the quarter of the city it is made in; placed_in names a region of the region tree, and the Fushimi sake district is a place"
 notes: |
   The sake of Fushimi, in southern Kyoto, brewed with the soft groundwater the name is said to come from (fushimizu,

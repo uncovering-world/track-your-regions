@@ -17,8 +17,10 @@ sources:
   - "https://www.visitberlin.de/en/mauerpark"
 unmodelled:
   - fact: "There were about 2,000 Spätis in Berlin around 2012, all over the city"
+    class: one-of-many-places
     missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
   - fact: "Shops with late hours for shift workers were opened in the GDR in the 1950s, and West Berlin used the word Spätkauf from the 1980s"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
 notes: |
   A small shop that is open when the others are shut, often round the clock, and counts as part of the life of a Berlin quarter. Taking a drink from there to the lawn of the Mauerpark is what the tourist office advises for a Sunday.

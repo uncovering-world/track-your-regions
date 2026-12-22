@@ -26,8 +26,10 @@ sources:
   - "https://www.openstreetmap.org/relation/5496187"
 unmodelled:
   - fact: "The Three Sisters were declared an Aboriginal Place of New South Wales in January 2014"
+    class: designation
     missing: "a state's declaration of a place of Aboriginal significance and its date"
   - fact: "The Honeymoon Bridge, from the Giant Stairway to the first of the Three Sisters, is closed for good for the risk of a rockfall, by the park's alert of 28 October 2026"
+    class: part-state
     missing: "the closing of the bridge onto a rock that is itself in full view"
 notes: |
   Three sandstone peaks at the edge of the Jamison Valley, beside Katoomba: Meehni (922 m), Wimlah (918 m) and

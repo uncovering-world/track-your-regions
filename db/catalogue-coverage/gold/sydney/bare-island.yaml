@@ -42,6 +42,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q4860286"
 unmodelled:
   - fact: "Bare Island was gazetted a historic site on 1 October 1967 and was put on the New South Wales State Heritage Register on 2 April 1999"
+    class: designation
     missing: "a state's listing and its declaration of a fort, and their years"
 notes: |
   An islet in Botany Bay with a concrete fort of the 1880s, tied to La Perouse by a wooden bridge. The work was so

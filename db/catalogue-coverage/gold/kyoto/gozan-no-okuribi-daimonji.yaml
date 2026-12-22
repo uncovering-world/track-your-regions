@@ -17,6 +17,7 @@ sources:
   - https://ja.wikipedia.org/wiki/五山送り火
 unmodelled:
   - fact: "The origin of the Gozan no Okuribi is unrecorded: it is placed variously in the Heian or the Edo period, and the sources that name the places and the act appear only in the early modern period"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The send-off fires of Obon: five giant figures lit on the hills round the city on 16 August to see the spirits of

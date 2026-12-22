@@ -25,6 +25,7 @@ sources:
   - "https://www.openstreetmap.org/relation/12498040"
 unmodelled:
   - fact: "The Mare aux Hippopotames was made a classified forest on 26 March 1937, a UNESCO biosphere reserve in 1986, by the English article in 1977, and a Ramsar wetland on 27 June 1990"
+    class: designation
     missing: "a protected area and an international designation over a place, with their dates, which are neither a kind nor a heritage listing"
 notes: |
   A freshwater lake in the flood plain of the Black Volta, some 60 km north of the city, with the forest round it:

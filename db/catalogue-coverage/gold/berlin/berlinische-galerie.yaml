@@ -33,6 +33,7 @@ sources:
   - "https://berlinischegalerie.de/besuch/service/"
 unmodelled:
   - fact: "The Berlinische Galerie was founded in 1975 and had other houses, the Martin-Gropius-Bau from 1986 to 1998 among them, before the present one of 2004"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   Art made in Berlin since 1870: the Secession, Dada with a room for Hannah Höch, the New Objectivity, both halves of the divided city,

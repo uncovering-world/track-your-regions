@@ -30,6 +30,7 @@ sources:
   - "https://www.visitberlin.de/en/mauermuseum-museum-haus-am-checkpoint-charlie-wall-museum"
 unmodelled:
   - fact: "The Wall Museum began as an exhibition in a flat on Bernauer Straße on 19 October 1962, before its house at Checkpoint Charlie"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
 notes: |
   The private museum that Rainer Hildebrandt founded beside the crossing, from whose window helpers watched the border. It shows the means of escape: a

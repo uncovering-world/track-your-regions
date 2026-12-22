@@ -52,6 +52,7 @@ sources:
   - "https://www.visitberlin.de/en/deutscher-dom"
 unmodelled:
   - fact: "The German Cathedral is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The twin of the French Cathedral on the Gendarmenmarkt: a church of 1708, with a domed tower added for the look of the square. "Dom" is

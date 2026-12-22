@@ -45,6 +45,7 @@ sources:
   - "https://gruen-berlin.de/en/projects/parks/gaerten-der-welt"
 unmodelled:
   - fact: "Some of the theme gardens in the Gardens of the World are closed in the winter months while the park is open"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   A park in Marzahn, in the east of the city, with a Chinese, a Japanese, a Balinese, a Korean, an Oriental, an Italian, a Christian, an English and a

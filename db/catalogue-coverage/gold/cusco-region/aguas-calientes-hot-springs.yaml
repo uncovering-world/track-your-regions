@@ -21,6 +21,7 @@ sources:
   - https://andina.pe/agencia/noticia-para-recargar-energias-las-otras-maravillas-machu-picchu-pueblo-858890.aspx
 unmodelled:
   - fact: "By the tradition of the townspeople the hot springs of Aguas Calientes were used in Inca times"
+    class: uncertain
     missing: "a use known only by oral tradition: a use is stated as a fact, with no mark that it is told"
 notes: |
   The springs that gave the town its name, up the hill about 800 m from it by the Spanish article: six pools, one cold and the others from 28 to

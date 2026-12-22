@@ -17,6 +17,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Nusa_Dua
 unmodelled:
   - fact: "The water sports are run by many companies along the beach of Tanjung Benoa, north of Nusa Dua"
+    class: one-of-many-places
     missing: "a peninsula with a beach that has no file, and the open row of companies on it, for held_at to name"
 notes: |
   Bali's playground on calm water: parasailing, banana boats, jet skis, flyboards, snorkelling, a first dive, and walking on

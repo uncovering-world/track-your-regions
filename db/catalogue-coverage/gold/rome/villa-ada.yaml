@@ -25,6 +25,7 @@ sources:
   - https://it.wikipedia.org/wiki/Villa_Ada
 unmodelled:
   - fact: "The Villa Reale and its grounds in Villa Ada are the Egyptian embassy and consulate and stay closed, while the rest of the park is open"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   A wooded park of about 160-180 ha in the quartiere Parioli, in the north of the city; entrance free. The House

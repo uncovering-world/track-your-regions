@@ -16,6 +16,7 @@ sources:
   - "https://www.nsw.gov.au/sport-and-recreation/recreational-fishing/rock-fishing-safety-tips"
 unmodelled:
   - fact: "Sydney is fished from wharves, rocks and boats all over the harbour, Pittwater, Botany Bay and the coast"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   From the shore, or on a chartered boat outside the Heads. Fish from the harbour west of the bridge are not to be

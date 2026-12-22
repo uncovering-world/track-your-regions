@@ -20,8 +20,10 @@ sources:
   - "https://egymonuments.gov.eg/en/news/opening-of-mummies-hall-at-the-nmec"
 unmodelled:
   - fact: "The royal mummies are 22 mummies of kings and queens, of which 20 are shown"
+    class: field-scope
     missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
   - fact: "The royal mummies were found in two caches at Thebes, the Royal Cache in 1881 and the tomb of Amenhotep II in 1898"
+    class: one-of-many-places
     missing: "a collection found at more than one place: found_at and found_at_item hold one value"
 notes: |
   The bodies of the kings and queens of the 17th to 20th dynasties. Twenty-two, eighteen kings and four queens, were

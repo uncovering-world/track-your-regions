@@ -25,6 +25,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo"
 unmodelled:
   - fact: "Tamarind juice is drunk from Mexico to Java, and a traveller in Cairo expects it in the coffee houses and in Ramadan"
+    class: belongs-elsewhere
     missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
 notes: |
   The sour brown pulp of tamarind pods steeped in water, strained, sweetened and served cold. In Egypt it is sold in

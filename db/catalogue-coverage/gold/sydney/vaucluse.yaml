@@ -19,6 +19,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-east/vaucluse"
 unmodelled:
   - fact: "Land at Vaucluse was granted to Thomas Laycock in 1793 and Robert Cardell in 1795, and Sir Henry Browne Hayes, who arrived in 1802, bought it and named his house"
+    class: founding
     missing: "when a suburb was first granted and named: a quarter states no stood"
 notes: |
   A wealthy residential suburb between the harbour and the ocean cliffs, eight kilometres east of the centre, visited

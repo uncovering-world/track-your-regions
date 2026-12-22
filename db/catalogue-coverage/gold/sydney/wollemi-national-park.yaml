@@ -25,6 +25,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q1811861"
 unmodelled:
   - fact: "Wollemi National Park was established in December 1979, and 361,113 hectares of it are the Wollemi Wilderness"
+    class: designation
     missing: "the gazettal of a national park and of the wilderness in it, and their dates"
 notes: |
   501,703 hectares of sandstone gorges and canyons north of the Blue Mountains, about 130 km north-west of Sydney and

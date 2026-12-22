@@ -29,6 +29,7 @@ sources:
   - "https://www.openstreetmap.org/way/480035623"
 unmodelled:
   - fact: "Tradition makes Dang Hyang Nirartha, a holy man of the 16th century, the maker of Pura Tanah Lot"
+    class: uncertain
     missing: "a maker known by tradition alone: maker states him as known"
 notes: |
   A temple on a rock in the surf off Beraban, cut off at high tide, and one of Bali's sea temples, dedicated to the sea god Baruna. The rock

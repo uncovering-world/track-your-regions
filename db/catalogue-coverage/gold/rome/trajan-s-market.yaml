@@ -29,6 +29,7 @@ sources:
   - https://en.wikipedia.org/wiki/Trajan%27s_Market
 unmodelled:
   - fact: "The design of Trajan's Market is attributed to Apollodorus of Damascus"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   Built probably between 100 and 110, inaugurated in 113. Since 2007 it holds the Museum of the Imperial

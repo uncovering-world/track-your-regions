@@ -35,6 +35,7 @@ sources:
   - "https://www.visitberlin.de/en/topography-terror"
 unmodelled:
   - fact: "The stretch of the Berlin Wall at the Topography of Terror has been a protected monument since 1990"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The ground from which the persecution and murder in Germany and the countries it occupied were directed, between Niederkirchnerstraße,

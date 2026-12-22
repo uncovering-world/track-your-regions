@@ -47,8 +47,10 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/"
 unmodelled:
   - fact: "The hall of the Pergamon Altar was shut from 2014, nine years before the rest of the Pergamon Museum"
+    class: part-state
     missing: "a closure of a part of a museum while the rest was open: closure speaks of the whole"
   - fact: "The south wing of the Pergamon Museum, with the Ishtar Gate, is to stay shut until about 2037, ten years after the north wing opens"
+    class: part-state
     missing: "a closure of a part of a museum that outlasts the closure of the whole: closure speaks of the whole"
 notes: |
   The three-winged museum of ancient architecture, of three collections: the Antikensammlung with the Pergamon Altar

@@ -18,6 +18,7 @@ sources:
   - https://en.wikipedia.org/wiki/Nara_Park
 unmodelled:
   - fact: "Shika senbei, the crackers fed to Nara's deer, were already sold in the 1670s, and the Yamato meisho zue of 1791 shows the guests of a Kasuga tea house feeding the deer"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
 notes: |
   Nara's deer, about 1,300 sika deer in Nara Park in July 2024 (the Japanese page on the deer), are wild animals that

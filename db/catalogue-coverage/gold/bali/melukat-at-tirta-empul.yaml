@@ -21,6 +21,7 @@ sources:
   - https://id.wikipedia.org/wiki/Pura_Tirta_Empul
 unmodelled:
   - fact: "Melukat is performed at temples all over Bali that have a spring, a river, a lake or the sea beside them, and Tirta Empul is the one its visitors go to"
+    class: one-of-many-places
     missing: "the open set of places where a rite is kept; held_at would have to state it whole, and the file names the one the survey means"
 notes: |
   The Balinese Hindu rite of cleansing mind and body with water, handed down for generations. A priest says mantras

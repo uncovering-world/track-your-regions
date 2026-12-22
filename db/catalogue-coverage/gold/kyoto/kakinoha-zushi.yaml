@@ -19,6 +19,7 @@ sources:
   - https://ja.wikipedia.org/wiki/柿の葉寿司
 unmodelled:
   - fact: "Kakinoha-zushi is the dish a traveller in Nara expects, though it is a dish of Gojō, Yoshino and Ōmine in the south of Nara Prefecture, of northern Wakayama, and in other forms of Kaga and Chizu"
+    class: belongs-elsewhere
     missing: "a dish of a wider region that a city's travellers expect: placed in Nara Prefecture it is not listed in Nara, and placing it in Nara would claim for the city a dish of the prefecture's south"
 notes: |
   Bite-sized sushi of vinegared rice and a slice of salted mackerel or salmon, wrapped in a persimmon leaf and

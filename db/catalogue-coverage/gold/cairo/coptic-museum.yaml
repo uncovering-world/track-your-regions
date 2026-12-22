@@ -31,6 +31,7 @@ sources:
   - "https://dailynewsegypt.com/2006/03/15/coptic-museum-receives-a-face-lift/"
 unmodelled:
   - fact: "The Old Wing of the Coptic Museum was closed in 1966 for damage, and the whole museum renovated in 1983-1984"
+    class: part-state
     missing: "a closure of one part of a place while the rest was open"
 notes: |
   The largest collection of Coptic Christian art in the world, about 16,000 pieces: stone, frescoes, icons, wood,

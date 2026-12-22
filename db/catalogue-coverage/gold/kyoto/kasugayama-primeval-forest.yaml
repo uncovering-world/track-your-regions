@@ -20,6 +20,7 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
 unmodelled:
   - fact: "The 9.4 km Kasugayama trail round the Kasugayama Primeval Forest is open only on some stretches"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   About 250 ha of forest on Mount Kasuga, east of the city, held sacred as Kasuga Taisha's mountain and its sacred

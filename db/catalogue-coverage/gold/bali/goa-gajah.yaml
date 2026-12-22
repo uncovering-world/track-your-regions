@@ -26,6 +26,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ubud
 unmodelled:
   - fact: "Goa Gajah is put in the 9th century by some and in the 11th by its letters and its style"
+    class: uncertain
     missing: "two datings of one building side by side; construction and stood hold one"
 notes: |
   A cave cut by hand into the rock at Bedulu, entered through the mouth of a carved demon with rolling eyes. Its passage,

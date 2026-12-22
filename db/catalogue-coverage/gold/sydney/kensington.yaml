@@ -18,6 +18,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Kensington,_New_South_Wales"
 unmodelled:
   - fact: "Kensington took its name in the late 1880s, when its residential land was issued, after the London suburb"
+    class: founding
     missing: "when a suburb was laid out and named: a quarter states no stood"
 notes: |
   A mostly residential suburb four kilometres south-east of the centre, along Anzac Parade, with the main campus of

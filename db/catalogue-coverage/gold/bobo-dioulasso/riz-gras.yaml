@@ -22,6 +22,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
 unmodelled:
   - fact: "Riz gras is a dish of all Burkina Faso and its neighbours that a traveller in Bobo-Dioulasso expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
 notes: |
   Rice cooked in the fat and tomato of its own stew, with meat, cabbage, aubergine and carrots laid on top. It is

@@ -16,6 +16,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
 unmodelled:
   - fact: "Grilled skewers are eaten in all of Burkina Faso, and a traveller in Bobo-Dioulasso expects them in its bars"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
 notes: |
   Mutton, goat or beef on a stick, grilled over an open flame in front of the bar and eaten with onions and bread.

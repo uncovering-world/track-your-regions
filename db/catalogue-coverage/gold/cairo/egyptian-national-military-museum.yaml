@@ -31,6 +31,7 @@ sources:
   - "https://egymonuments.gov.eg/en/museums/national-military-museum/"
 unmodelled:
   - fact: "The Egyptian National Military Museum was founded in 1937 in the old Ministry of War, and stood in Garden City from 1938 to 1949"
+    class: founding
     missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
 notes: |
   The army's museum in Muhammad Ali's Harem Palace, in the northern enclosure of the Citadel, with tanks and aircraft

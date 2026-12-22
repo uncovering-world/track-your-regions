@@ -23,8 +23,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q746452"
 unmodelled:
   - fact: "Sydney Harbour National Park was gazetted on 4 April 1975; Nielsen Park was added in 1978, land of the Commonwealth in 1979 and the Quarantine Station in 1984"
+    class: designation
     missing: "the declaration of a national park and its year, with the years its parts were added"
   - fact: "At North Head, in Sydney Harbour National Park, Bluefish Point, Old Man's Hat, Cannae Point and Quarantine Head are closed after fire damage and because the ground is unstable (December 2026)"
+    class: part-state
     missing: "the state of a part of a park that is shut while the rest is open"
 notes: |
   A park in pieces, 392 hectares in all: headlands, beaches and islands on both sides of the harbour, from Bradleys

@@ -22,6 +22,7 @@ sources:
   - https://ja.wikipedia.org/wiki/南座
 unmodelled:
   - fact: "Kabuki began in Kyoto in 1603, when Izumo no Okuni's troupe danced the kabuki odori on a stage in the dry bed of the Kamo River"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
 notes: |
   The survey line names the art, whose Wikidata item it carries, and Minami-za as its venue: the file is kabuki

@@ -24,11 +24,12 @@ sources:
   - https://www.museivaticani.va/content/museivaticani/en.html
 unmodelled:
   - fact: "The Vatican Museums date their beginning to 1506; the Pinacoteca's gallery is older than its 1932 building"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   One entrance, on Viale Vaticano, and one ticket for every museum, room and chapel inside. The museums
   date their beginning to 1506, when Julius II showed the Laocoön; the model's snapshot has no field for an
-  institution's founding (gaps.yaml).
+  institution's founding (unmodelled).
   The outline is OpenStreetMap's area of the museums, the galleries along the Belvedere courtyard; another way
   of the same name draws one building.
   The address is the museums' own site's, which gives no street number.

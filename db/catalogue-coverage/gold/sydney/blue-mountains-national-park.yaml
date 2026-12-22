@@ -23,10 +23,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q885558"
 unmodelled:
   - fact: "Blue Mountains National Park was gazetted in September 1959, with 63,000 hectares"
+    class: designation
     missing: "the gazettal of a national park and its date"
   - fact: "Blue Mountains National Park is on the Australian National Heritage List since 21 May 2007, with the Greater Blue Mountains, and its walking tracks are on the New South Wales State Heritage Register since 1999"
+    class: designation
     missing: "a nation's and a state's heritage listings of a park and of its tracks, and their years"
   - fact: "Tracks and lookouts of Blue Mountains National Park are closed after landslides, fires and storms, in the Jamison Valley and below Govetts Leap among others, by the park's alerts of October to December 2026"
+    class: part-state
     missing: "the closing of parts of a park while the rest is open"
 notes: |
   A plateau cut by the gorges of the Grose, the Coxs and the Wollondilly, about 80 km west of Sydney's centre: 267,954

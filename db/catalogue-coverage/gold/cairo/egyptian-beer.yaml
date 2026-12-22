@@ -18,8 +18,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Egypt"
 unmodelled:
   - fact: "Egyptian beer is a drink of the whole country that a traveller in Cairo expects to find in its bars"
+    class: belongs-elsewhere
     missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
   - fact: "Egypt's modern beer industry was founded by Belgian businessmen in 1897, and a brewery of the time of Narmer was confirmed at Abydos in 2021"
+    class: first-date
     missing: "when a drink was first made in a country, once in antiquity and again in the industry of today; a drink has no field for either"
 notes: |
   Lagers, above all Stella, which is not the Belgian Stella Artois, and Sakara, both of the Al Ahram Beverages

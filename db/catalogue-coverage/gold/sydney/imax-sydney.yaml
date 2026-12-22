@@ -30,6 +30,7 @@ sources:
   - "https://www.openstreetmap.org/node/11524009598"
 unmodelled:
   - fact: "An IMAX cinema of its own stood at Darling Harbour in Sydney from 26 September 1996 to 25 September 2016, when it was shut and demolished for The Ribbon, which holds the new one"
+    class: founding
     missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
 notes: |
   A cinema of 430 seats before a screen 29 metres wide and 24 high, inside The Ribbon, a curved building between two legs of the motorway that also holds the W Sydney hotel. By the article it is the second largest IMAX theatre of the Southern Hemisphere and the third in the world.

@@ -27,8 +27,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Bab_Zuwayla"
 unmodelled:
   - fact: "The first Bab al-Futuh stood in Jawhar's brick wall of the 10th century, and Badr al-Jamali set the gate where it is now"
+    class: founding
     missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
   - fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab al-Futuh with Cairo's two other surviving gates"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   The northern gate at the head of al-Muizz Street, two round-fronted towers 22 m high in the wall that Badr

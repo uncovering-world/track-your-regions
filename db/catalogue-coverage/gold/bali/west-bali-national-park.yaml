@@ -24,6 +24,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q1381311"
 unmodelled:
   - fact: "West Bali was named a nature park by Bali's rulers in 1917 and protected in 1941; it was named a candidate national park on 14 October 1982 and made a national park on 15 September 1995"
+    class: designation
     missing: "the day a protected area was given its rank; stood and construction are a building's"
 notes: |
   Bali's only national park: dry savanna, lowland forest, mangroves and coral at the island's western end, 15,588

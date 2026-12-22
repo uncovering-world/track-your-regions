@@ -19,6 +19,7 @@ sources:
   - "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/approaching-marine-mammals-in-nsw/approach-distances-for-whales-dolphins-and-dugongs"
 unmodelled:
   - fact: "Whales are watched from many headlands, Cape Solander, North Head, South Head and Barrenjoey among them, and from boats out of Circular Quay, Darling Harbour and Manly"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   Some forty thousand humpback whales pass Sydney every year, north to warm water in autumn and winter and back in

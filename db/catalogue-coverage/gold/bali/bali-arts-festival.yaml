@@ -26,6 +26,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Bali"
 unmodelled:
   - fact: "The Bali Arts Festival was first held from 20 June to 23 August 1979, at the wish of the governor Ida Bagus Mantra"
+    class: first-date
     missing: "the first edition of a yearly festival; occurrence holds the days of the latest"
 notes: |
   A month of dance, music, shadow plays, crafts and food from every regency of Bali, with guests from other islands and

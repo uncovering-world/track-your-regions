@@ -21,6 +21,7 @@ sources:
   - "https://www.pratergarten.de/gaststaette"
 unmodelled:
   - fact: "Spreewälder Gurken have been a protected geographical indication of the European Union since March 1999"
+    class: designation
     missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   Cucumbers pickled with basil, lemon balm and the leaves of vine, cherry or walnut, salted, spiced or in mustard.

@@ -32,6 +32,7 @@ sources:
   - https://andina.pe/INGLES/noticia-peru-tourists-will-be-able-to-visit-choquequirao-again-starting-this-week-1071975.aspx
 unmodelled:
   - fact: "Choquequirao's two stages of building are dated only to the reigns of Pachacútec and Túpac Yupanqui, between 1438 and 1493"
+    class: bounded-date
     missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the second one's end, which the statement gives as the years of building"
 notes: |
   An Inca city on a levelled spur at about 3,050 m, some 1,600 m above the Apurímac, much like Machu Picchu and only a

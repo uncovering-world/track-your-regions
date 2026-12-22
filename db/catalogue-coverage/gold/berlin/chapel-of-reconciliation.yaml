@@ -46,6 +46,7 @@ sources:
   - "https://www.openstreetmap.org/relation/16566"
 unmodelled:
   - fact: "The foundations of the first Church of Reconciliation, blown up in 1985, are a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A small oval chapel of rammed earth with ground rubble of the lost church in it, inside a screen of wooden slats, on the foundations of

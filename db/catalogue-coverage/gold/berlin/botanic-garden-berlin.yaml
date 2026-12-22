@@ -35,10 +35,13 @@ sources:
   - "https://www.visitberlin.de/en/botanic-garden-and-botanical-museum"
 unmodelled:
   - fact: "The Botanic Garden is a protected monument, number 09046297 in Berlin's list, and the museum at its gate number 09065932"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The Botanical Museum and the upper floor of the Victoria House are closed in 2026 while the garden is open, the museum until about 2027"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
   - fact: "Berlin's botanic garden was in Schöneberg, on the ground of today's Kleistpark, before it moved to Dahlem from 1897"
+    class: founding
     missing: "an institution's founding or its years at another site, before the place came to its present one"
 notes: |
   43 hectares with some 22,000 kinds of plants, laid out by where they grow in the world, and a range of greenhouses, the tropical one 25 m high and one of

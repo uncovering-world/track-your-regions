@@ -28,6 +28,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5710430"
 unmodelled:
   - fact: "Lady Bay Beach is designated as a nude bathing area"
+    class: designation
     missing: "a rule of who may bathe how at a beach; no page read gives its year"
 notes: |
   A tiny secluded beach between Camp Cove and South Head, looking across the harbour to Middle Head. The article of Watsons Bay calls it a

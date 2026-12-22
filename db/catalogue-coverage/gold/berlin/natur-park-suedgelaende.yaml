@@ -31,6 +31,7 @@ sources:
   - "https://gruen-berlin.de/en/projects/parks/natur-park-suedgelaende"
 unmodelled:
   - fact: "Parts of the Natur-Park Südgelände have been a nature reserve and the rest protected landscape since spring 1999"
+    class: designation
     missing: "a protected area over a place, which is no membership of a kind, and since when"
 notes: |
   A shunting yard that trees took over: 18 hectares of wood and dry grass grown up between rails, with a steam engine of 1940, a turntable, a water tower

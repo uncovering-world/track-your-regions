@@ -29,6 +29,7 @@ sources:
   - "https://www.detik.com/bali/wisata/d-6651273/mengenal-museum-blanco-renaissance-sejarah-jam-buka-dan-harga-tiket"
 unmodelled:
   - fact: "The painter Antonio Blanco lived and worked in the house of the Blanco Renaissance Museum from about 1952 until he died on 10 December 1999"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The house of the painter Antonio Blanco, born in Manila, above the Campuhan valley, on ground the king of Ubud gave him:

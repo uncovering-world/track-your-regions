@@ -26,8 +26,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
 unmodelled:
   - fact: "The Great Sphinx of Giza was carved at some time between 2600 and 2500 BC"
+    class: bounded-date
     missing: "a work known only to fall within a century: construction would read the bounds as the years it was carved in"
   - fact: "The Great Sphinx is thought to have been carved for Khafre, and by some scholars for Khufu or Djedefre"
+    class: uncertain
     missing: "the ruler a monument was made for, held as probable among several: no field holds a patron, and none holds doubt"
 notes: |
   A lion with a king's head, carved from the bedrock of the plateau, facing east: 73 m long from paw to tail, 20 m

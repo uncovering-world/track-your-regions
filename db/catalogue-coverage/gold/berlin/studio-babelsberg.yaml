@@ -28,6 +28,7 @@ sources:
   - https://www.studiobabelsberg.com/
 unmodelled:
   - fact: "Studio Babelsberg is a working film studio known for the films made there, from Metropolis to The Grand Budapest Hotel"
+    class: no-kind
     missing: "a kind for the places of film: a studio, a set or a location known from a story"
 notes: |
   The oldest large film studio in the world, by the English article, at work since 1912: Metropolis, The Blue Angel

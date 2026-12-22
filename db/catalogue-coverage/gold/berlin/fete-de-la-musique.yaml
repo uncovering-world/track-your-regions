@@ -21,8 +21,10 @@ sources:
   - "https://www.berlin.de/en/events/2102143-2842498-fete-de-la-musique.en.html"
 unmodelled:
   - fact: "Berlin has held the Fête de la Musique since 1995"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The Fête de la Musique began in Paris in 1982 and is kept in more than a thousand cities, Berlin among them"
+    class: belongs-elsewhere
     missing: "a festival of many cities held in this one: placed_in says where it is held, and no field says where it came from"
 notes: |
   On the longest day of the year music is played for nothing in streets, squares and parks all over Berlin, by amateurs and professionals, on some 300 stages. Kreuzberg and Friedrichshain have much of it; one borough is put

@@ -30,8 +30,10 @@ sources:
   - "https://www.openstreetmap.org/way/197960952"
 unmodelled:
   - fact: "Abu Serga is dated to the late 7th century, 685-705, by one page, to the 4th and 5th centuries by others; no page gives a year"
+    class: bounded-date
     missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
   - fact: "The crypt of Abu Serga is held to be where the Holy Family rested in Egypt"
+    class: uncertain
     missing: "an event held as a tradition, apart from one known to have happened"
 notes: |
   The Coptic church in the middle of the Roman fortress, built over the crypt that tradition calls a shelter of

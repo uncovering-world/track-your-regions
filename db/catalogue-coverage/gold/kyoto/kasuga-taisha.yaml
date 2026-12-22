@@ -43,6 +43,7 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
 unmodelled:
   - fact: "Kasuga Taisha's east, south and west outer corridors are dated only to the Keichō era (1596-1615)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Fujiwara clan's shrine, at the foot of Mount Mikasa, its sacred mountain, with the Kasugayama Primeval Forest,

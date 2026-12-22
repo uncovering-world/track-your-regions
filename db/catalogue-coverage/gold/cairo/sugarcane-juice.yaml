@@ -30,6 +30,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo"
 unmodelled:
   - fact: "Sugarcane juice is drunk from Brazil to Vietnam, and a traveller in Cairo expects it from the city's juice shops"
+    class: belongs-elsewhere
     missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
 notes: |
   The juice of the cane, pressed by machine and best drunk at once, since it spoils and turns to alcohol. It is

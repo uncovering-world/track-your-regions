@@ -28,6 +28,7 @@ sources:
   - https://www.openstreetmap.org/way/73910106
 unmodelled:
   - fact: "By Inca tradition the temple of Wiracocha at Raqchi was built on the order of Huayna Cápac, who reigned 1493-1527"
+    class: bounded-date
     missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
 notes: |
   An Inca sanctuary and way station at 3,480 m by the Vilcanota, 117 km from Cusco on the road to Puno. What stands

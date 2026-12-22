@@ -27,6 +27,7 @@ sources:
   - "https://www.openstreetmap.org/relation/6086230"
 unmodelled:
   - fact: "The Govetts Leap descent, the track from the Govetts Leap lookout to the foot of the falls, is closed below Williams Lookout, after the fires of 2019 and the storms of 2022"
+    class: part-state
     missing: "the closing of the track that leaves a lookout while the lookout is open"
 notes: |
   The lookout near Blackheath over the Grose Valley and the waterfall beside it, which drops 180 metres. The survey's

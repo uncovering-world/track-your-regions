@@ -18,6 +18,7 @@ sources:
   - "https://www.youm7.com/7335290"
 unmodelled:
   - fact: "The statues of Rahotep and Nofret were made about 2650-2610 BC"
+    class: field-scope
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   Two seated figures of painted limestone, a prince of the Fourth Dynasty and his wife, about 1.2 m high, their

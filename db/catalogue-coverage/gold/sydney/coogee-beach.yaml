@@ -22,8 +22,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Wylie's_Baths"
 unmodelled:
   - fact: "An amusement pier 180 metres long, with a theatre, a ballroom and a restaurant, stood at Coogee Beach from 24 July 1928 until 1934, when it was demolished after damage by the surf"
+    class: field-scope
     missing: "a lost work on a natural beach, which states no construction of its own"
   - fact: "Of the ocean pools of Coogee Beach, Giles Baths were built in 1902 and the Ross Jones Memorial Pool in 1947"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A sandy bay with a grassy reserve and a promenade behind it. Wedding Cake Island, a rocky reef about 800 metres off

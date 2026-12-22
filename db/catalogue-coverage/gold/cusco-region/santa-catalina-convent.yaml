@@ -28,8 +28,10 @@ sources:
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
 unmodelled:
   - fact: "The Dominican nuns of Santa Catalina were founded in Cusco in 1601, by the state inventory, or opened their house in 1605 on ground bought in 1603, by the Spanish article"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
   - fact: "Santa Catalina stands on the bases of the Inca Acllahuasi, the house of the chosen women"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A convent of enclosed Dominican nuns, still theirs, with a museum of monastic life and of the Cusco School in

@@ -17,6 +17,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Jimbaran
 unmodelled:
   - fact: "The dinner is served by more than thirty restaurants side by side on the beach, none of which is the one"
+    class: one-of-many-places
     missing: "an experience of an open row of houses; held_at names the bay and cannot name them"
 notes: |
   Snapper, grouper, prawns, squid or lobster grilled on the spot and eaten at a table in the sand, best while the sun

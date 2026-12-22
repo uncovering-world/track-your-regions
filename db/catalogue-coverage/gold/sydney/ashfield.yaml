@@ -18,6 +18,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Ashfield,_New_South_Wales"
 unmodelled:
   - fact: "Elizabeth Underwood laid out the village of Ashfield in 1838, the railway station opened in 1855 and the municipal council came in 1872"
+    class: founding
     missing: "when a village that became a suburb was laid out: a quarter states no stood"
 notes: |
   An inner-west suburb on the railway to Parramatta, with a shopping street along Liverpool Road, grand Victorian

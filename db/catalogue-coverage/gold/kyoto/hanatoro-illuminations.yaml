@@ -19,6 +19,7 @@ sources:
   - https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html
 unmodelled:
   - fact: "The Arashiyama Hanatōro was first lit in December 2005, after the Higashiyama one of 2003"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   An illumination of the Saga-Arashiyama district in December, with lanterns and ikebana along the lanes and the

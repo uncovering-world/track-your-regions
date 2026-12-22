@@ -23,6 +23,7 @@ sources:
   - "https://www.captaincook.com.au/dining-experiences/"
 unmodelled:
   - fact: "Many firms take people out on the harbour, from Circular Quay, Darling Harbour, Manly Cove and other wharves"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The harbour is what Sydney is built around, and it is best seen from the water. Boats go out for an hour of

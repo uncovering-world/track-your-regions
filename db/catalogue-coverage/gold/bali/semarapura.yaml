@@ -21,6 +21,7 @@ sources:
   - https://www.wikidata.org/wiki/Q7449126
 unmodelled:
   - fact: "Semarapura was founded by Ida Dewa Agung Jambe I, the first king of Klungkung, after he took Gelgel in 1686"
+    class: founding
     missing: "a town's founding: the founder and the year; stood and construction are a building's"
 notes: |
   The small capital of the regency of Klungkung, which most travellers and the guide simply call Klungkung. They come for what is left of

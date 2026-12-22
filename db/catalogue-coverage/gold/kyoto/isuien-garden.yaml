@@ -34,10 +34,13 @@ sources:
   - https://ja.wikipedia.org/wiki/依水園
 unmodelled:
   - fact: "Isuien's Front Garden is dated only to the Enpō era, 1673-1681"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The making of Isuien's Rear Garden is given to the 12th master of Urasenke, Yūmyōsai, by the Japanese page and to the garden maker Horitoku by the English page; the garden's own page names neither, and has Yūmyōsai guide only its Seishū-an teahouse"
+    class: uncertain
     missing: a maker held as an attribution, apart from a maker known for certain
   - fact: "Isuien's Sanshū-tei was a building Kiyosumi Dōsei moved here as his villa's main house, and its Yagyū-dō is the memorial hall of Hōtoku-ji, the Yagyū clan's temple, moved here in the Meiji era"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A Place of Scenic Beauty of two stroll gardens fed by the Yoshiki River: the enclosed Front Garden of the early Edo

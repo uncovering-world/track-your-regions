@@ -29,6 +29,7 @@ sources:
   - "https://www.openstreetmap.org/way/238194819"
 unmodelled:
   - fact: "The basement of Ubud's market burnt on 17 August 2024; the eastern block was shut from 20 August 2024 and blessed for use again on 16 February 2026"
+    class: part-state
     missing: "a closure of one part of a place while the rest works; closure speaks of the whole"
 notes: |
   Two markets in one: food, flowers and offerings for the town in the morning, then crafts for the visitors for the

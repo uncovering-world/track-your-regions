@@ -18,6 +18,7 @@ sources:
   - "https://egymonuments.gov.eg/en/museums/egyptian-museum/"
 unmodelled:
   - fact: "The treasures of Tanis are the burial goods of several kings of the 21st and 22nd dynasties, with the gold masks of Psusennes I, Amenemope and Shoshenq II"
+    class: field-scope
     missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
 notes: |
   The gold, silver and lapis lazuli that Pierre Montet found in 1939 and 1940 in the royal tombs of Tanis, today San

@@ -23,8 +23,10 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/warringah/queenscliff/freshwater"
 unmodelled:
   - fact: "Freshwater Beach is in the Manly-Freshwater World Surfing Reserve, declared on 10 March 2012 over the shore from Freshwater Beach to Shelly Beach"
+    class: designation
     missing: "a surfers' body's reserve over a stretch of coast and its date"
   - fact: "The rock pool of Freshwater Beach was built in 1925"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A beach between two headlands north of Manly, where the Hawaiian swimmer Duke Kahanamoku showed Australians how to ride a

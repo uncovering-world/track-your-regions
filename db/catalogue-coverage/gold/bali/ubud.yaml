@@ -23,6 +23,7 @@ sources:
   - "https://finnsbeachclub.com/guides/bali-road-trip/"
 unmodelled:
   - fact: "An eighth-century legend has the Javanese priest Rsi Markandya meditate where two rivers meet at Campuhan, in Ubud, and found the temple of Gunung Lebah there"
+    class: uncertain
     missing: "a beginning that only a legend tells; no field holds a doubtful founding"
 notes: |
   Bali's town of the arts, among rice fields and ravines: galleries and museums, dance or music somewhere every night, yoga,

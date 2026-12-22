@@ -48,6 +48,7 @@ sources:
   - "https://www.openstreetmap.org/way/24240381"
 unmodelled:
   - fact: "The Neue Wache is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Schinkel's small guardhouse with a front of Doric columns, one empty hall inside. A mother with her dead son sits under the round opening

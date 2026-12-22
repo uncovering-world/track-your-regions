@@ -38,6 +38,7 @@ sources:
   - "https://www.filmmuseum-potsdam.de/impressum.html"
 unmodelled:
   - fact: "The Marstall at Potsdam, the house of the Filmmuseum, is a listed monument"
+    class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
 notes: |
   The history of film in Babelsberg and how a film is made, in the former stables of Potsdam's City Palace, with

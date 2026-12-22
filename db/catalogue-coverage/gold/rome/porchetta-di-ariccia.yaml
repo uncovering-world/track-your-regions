@@ -14,6 +14,7 @@ sources:
   - https://it.wikipedia.org/wiki/Porchetta_di_Ariccia
 unmodelled:
   - fact: "Porchetta di Ariccia has been a protected geographical indication (IGP) of the European Union since 14 June 2011, its production area the whole comune of Ariccia"
+    class: designation
     missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   The porchetta of Ariccia, in the Alban Hills. The Italian page calls it a

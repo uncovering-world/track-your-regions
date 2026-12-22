@@ -17,8 +17,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Bintang is Indonesia's best-known beer and the one a traveller on Bali is handed on the beach"
+    class: belongs-elsewhere
     missing: "a national brand that an island's travellers expect: placed in Indonesia it is not listed in Bali"
   - fact: "The brewery in Surabaya was begun in 1929"
+    class: first-date
     missing: "the year a drink or its maker began; construction is a building's period, and the subject is the beer"
 notes: |
   A light lager of 4.7 per cent with a red star on the bottle, made by Multi Bintang, a company of Heineken's, and close to

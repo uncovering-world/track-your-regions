@@ -26,6 +26,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Pyramid_of_Unas"
 unmodelled:
   - fact: "The tomb of Niankhkhnum and Khnumhotep was built in the later Fifth Dynasty, under Nyuserre or Menkauhor, and Mehu's in the early Sixth, under Teti or Pepi I"
+    class: bounded-date
     missing: "tombs dated only by one of two reigns: construction would read one reign's bounds as the building's"
 notes: |
   A group of tombs of officials beside the causeway of Unas, sold on one ticket as the Saqqara New Tombs. The best

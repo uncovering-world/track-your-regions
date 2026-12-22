@@ -23,6 +23,7 @@ sources:
   - https://it.wikipedia.org/wiki/Fontana_delle_Tartarughe
 unmodelled:
   - fact: "The Turtle Fountain's design is given to Giacomo della Porta, as only probable on the Italian page, and its bronze turtles, added when it was restored in 1658 or 1659, are attributed to Gian Lorenzo Bernini or Andrea Sacchi"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   A late Renaissance fountain in the small Piazza Mattei, rione Sant'Angelo, built for Muzio Mattei on the

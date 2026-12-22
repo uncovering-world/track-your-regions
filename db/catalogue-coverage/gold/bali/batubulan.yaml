@@ -24,6 +24,7 @@ sources:
   - https://www.wikidata.org/wiki/Q2579243
 unmodelled:
   - fact: "Batubulan is told to have been named by Dewa Agung Kalesan, who settled the forest here in the 17th century, for a stone that shone like the moon"
+    class: uncertain
     missing: "a founding by legend: its founder and century; no field holds a doubtful founding"
 notes: |
   The stone carvers' village on the edge of Denpasar, on the road to Ubud. Gods and heroes of the Ramayana cut from paras, a soft

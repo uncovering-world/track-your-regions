@@ -30,6 +30,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q5028221"
 unmodelled:
   - fact: "The main galleries and the sculpture garden of Campbelltown Arts Centre were shut in December 2026 while its café and Japanese garden stayed open"
+    class: part-state
     missing: "the closure of parts of a place that is itself open"
 notes: |
   The gallery and theatre of a city on the south-western edge of Sydney, with a sculpture garden opened in 2001, before the building, and a Japanese garden. It is to

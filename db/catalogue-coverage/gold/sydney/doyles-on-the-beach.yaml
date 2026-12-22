@@ -29,6 +29,7 @@ sources:
   - "https://www.openstreetmap.org/way/1034473941"
 unmodelled:
   - fact: "Doyles on the Beach in Watsons Bay was put up for sale by the Doyle family in October 2026"
+    class: owner
     missing: "who owns a place, and a sale that is under way"
 notes: |
   Fish and chips by the beach of Watsons Bay, with the city's towers four miles off over the harbour. The Doyles have

@@ -29,10 +29,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q1265682"
 unmodelled:
   - fact: "About 277 hectares of the south of North Head were put on the Australian National Heritage List on 12 May 2006"
+    class: designation
     missing: "a nation's listing of a headland and its year"
   - fact: "North Fort was built on North Head in 1936 with two 9.2-inch guns, which stayed until 1952, and the Army School of Artillery was there from 1946 to 1998"
+    class: field-scope
     missing: "a fort and a school on a natural headland, which states no construction or use of its own"
   - fact: "Bluefish Point, Old Man's Hat, Cannae Point and Quarantine Head on North Head are closed after fire damage and because the ground is unstable (December 2026)"
+    class: part-state
     missing: "the state of a part of a headland that is shut while the rest is open"
 notes: |
   The northern gate of the harbour, a block of sandstone cliffs about 115 metres high tied to the mainland by the sand

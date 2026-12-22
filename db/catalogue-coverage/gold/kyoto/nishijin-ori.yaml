@@ -18,10 +18,13 @@ sources:
   - https://www.pref.kyoto.jp/senshoku/dento.html
 unmodelled:
   - fact: "Nishijin-ori is woven in the Nishijin district of Kyoto, bounded roughly by Imadegawa-dōri, Kitaōji-dōri, Horikawa-dōri and Senbon-dōri, and shown at the Nishijin Textile Center (Nishijin-ori Kaikan), which the Japanese page pictures"
+    class: belongs-elsewhere
     missing: "a craft tied to the quarter of the city it is made in; placed_in names a region of the region tree, and Nishijin is a place"
   - fact: "Nishijin-ori was designated a Traditional Craft of Japan on 26 February 1976, twelve of its weaving techniques under the designation, and is a Kyōmono designated craft of Kyoto Prefecture; Nishijin and Nishijin-ori are trademarks of the Nishijin Textile Industry Association"
+    class: designation
     missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Nishijin weaving traces its origin to the sericulture and weaving of the Hata clan in the 5th and 6th centuries; the Nishijin brand was established in 1548, when 31 weavers of the Ōtoneri-za became officials of the Ashikaga"
+    class: first-date
     missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
 notes: |
   The yarn-dyed silk weaving of Kyoto, in brocade, damask, tsuzure tapestry, kasuri, tsumugi and velvet, above all

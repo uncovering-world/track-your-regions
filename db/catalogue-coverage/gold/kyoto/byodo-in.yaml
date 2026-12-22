@@ -35,6 +35,7 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "The fire of 1336 burned nearly all of Byōdō-in but the Phoenix Hall"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The temple Fujiwara no Yorimichi made of his villa at Uji in 1052. Its Phoenix Hall, built as the Amida Hall in

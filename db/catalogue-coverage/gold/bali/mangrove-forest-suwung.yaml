@@ -27,8 +27,10 @@ sources:
   - "https://www.openstreetmap.org/relation/7789828"
 unmodelled:
   - fact: "The mangroves round Benoa Bay are the grand forest park Ngurah Rai, a protected forest of about 1,373 hectares"
+    class: designation
     missing: "a forest park of the state, a designation that is neither a kind nor a listing of the model"
   - fact: "The mangrove forest of Suwung has been run as a sight for visitors since 2006"
+    class: first-date
     missing: "the year a natural place was opened to visitors; stood and construction are a building's"
 notes: |
   The mangrove belt of the coast south of Sanur, with an information centre at Suwung Kauh for schoolchildren and

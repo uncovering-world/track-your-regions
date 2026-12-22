@@ -37,6 +37,7 @@ sources:
   - "https://www.elwatannews.com/news/details/6319533"
 unmodelled:
   - fact: "Van Gogh's Poppy Flowers was stolen from the Khalil Museum in August 2010, as it had been from another house in the 1970s"
+    class: field-scope
     missing: "an event at a place on one day that neither built nor closed it: a place holds its works, its uses and its closures"
 notes: |
   French painting and sculpture of the 19th century, collected by the politician Mohamed Mahmoud Khalil and his wife

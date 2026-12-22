@@ -22,6 +22,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "A Calonarang is given at a village's own temple, most often the temple of the dead by the graveyard, when its rites call for one: at Bebalang in Bangli every three years, at Kesiman in Denpasar in August 2026 after about twelve"
+    class: one-of-many-places
     missing: "an open set of villages, each with a rhythm of its own of several years, which neither held_at nor a season holds"
 notes: |
   The night-long drama of the widow of Dirah, queen of the black arts, who sends a plague on the kingdom of Airlangga

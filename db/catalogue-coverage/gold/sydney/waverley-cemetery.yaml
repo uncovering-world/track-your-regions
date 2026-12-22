@@ -35,6 +35,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q2972578"
 unmodelled:
   - fact: "Waverley Cemetery was put on the New South Wales State Heritage Register on 28 October 2016, and is on the list of the council's plan"
+    class: designation
     missing: "a state's listing of a cemetery and its year"
 notes: |
   White marble graves on the cliffs above the ocean, beside the walk from Bondi to Coogee. The writers Henry Lawson and Dorothea Mackellar and the swimmer Fanny Durack are buried here, and so is

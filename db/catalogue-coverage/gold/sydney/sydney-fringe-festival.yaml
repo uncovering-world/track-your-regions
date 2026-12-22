@@ -28,10 +28,13 @@ sources:
   - "https://sydneyfringe.com/for-artists-producers/"
 unmodelled:
   - fact: "The Sydney Fringe was first held in September 2010"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The Sydney Fringe puts on more than 350 events in over 70 venues all over the city"
+    class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
   - fact: "An earlier Sydney Fringe Festival was held at Bondi from 1994 to 2002"
+    class: founding
     missing: "an earlier festival of the same name; a place has no field for what bore its name before"
 notes: |
   The largest independent arts festival of the state: comedy, cabaret, theatre and music by whoever puts a show on, in

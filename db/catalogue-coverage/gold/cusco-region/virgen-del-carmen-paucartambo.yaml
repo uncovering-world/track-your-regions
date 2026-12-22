@@ -20,8 +20,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Pisac
 unmodelled:
   - fact: "The feast of the Virgen del Carmen in Paucartambo goes back to the 17th century, when the Spanish Crown sent the image to the town"
+    class: first-date
     missing: "the century a town's feast began in; it is no building, and no field holds a start of a feast"
   - fact: "Pisac keeps the feast of the Virgen del Carmen too, in July"
+    class: one-of-many-places
     missing: "a second town that keeps the same feast, with its own procession; this file holds Paucartambo's, and a traveller has to choose between the two"
 notes: |
   Four days of masked dance in a small town: some eighteen to twenty companies, each with its part and its band. On the 15th the

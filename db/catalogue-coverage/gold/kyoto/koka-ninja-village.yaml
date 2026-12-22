@@ -23,6 +23,7 @@ sources:
   - https://koka.ninpou.jp/
 unmodelled:
   - fact: "The village's trick ninja house (からくり忍者屋敷) is the house of the family of Fujibayashi Yasutake, author of the Bansenshūkai, taken down and re-erected here"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A ninja theme park in the forest outside Kōka, opened in 1983: old houses in a wooded compound, among them

@@ -35,6 +35,7 @@ sources:
   - "https://www.visitberlin.de/en/teufelsberg"
 unmodelled:
   - fact: "Teufelsberg has been a protected monument as a whole since 30 October 2018"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A hill of war rubble, 120 m above the sea, tipped over the shell of a Nazi military college that would not be blown up. On top are the

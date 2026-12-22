@@ -17,6 +17,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
 unmodelled:
   - fact: "Dinner cruises are run by several ships on the Nile in Cairo, the Nile Maxim among them"
+    class: one-of-many-places
     missing: "an activity offered on an open set of ships, none of which has a file"
 notes: |
   Dinner on a motor ship on the river after dark, with a belly dancer, a folklore show with a tanoura dancer and

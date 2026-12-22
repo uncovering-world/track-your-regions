@@ -37,8 +37,10 @@ sources:
   - "https://www.visitberlin.de/en/tiergarten"
 unmodelled:
   - fact: "The Großer Tiergarten has been a protected garden monument since 1991, number 09046318 in Berlin's list, all but the Großer Stern"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The tea house in the English Garden of the Tiergarten burnt in the night to 8 September 2024, its thatched roof and its inside lost"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   Berlin's great inner park, 210 hectares of trees, lawns, ponds and statues between the Brandenburg Gate and the Zoo, with the Victory Column in

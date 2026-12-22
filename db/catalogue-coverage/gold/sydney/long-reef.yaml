@@ -24,8 +24,10 @@ sources:
   - "https://www.openstreetmap.org/way/199301883"
 unmodelled:
   - fact: "The rock shelf and the sea round Long Reef are an aquatic reserve"
+    class: designation
     missing: "the declaration of a marine reserve"
   - fact: "Copper was mined at Long Reef in the 1880s, and the Salvation Army owned the headland from 1900 to 1912"
+    class: field-scope
     missing: "former uses and owners of a natural headland, which states no use of its own"
 notes: |
   A headland 45 metres high between Collaroy and Long Reef Beach, joined to the land by a neck of sand, with a wide

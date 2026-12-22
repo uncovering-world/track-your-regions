@@ -23,6 +23,7 @@ sources:
   - https://id.wikipedia.org/wiki/Kintamani,_Kintamani,_Bangli
 unmodelled:
   - fact: "Pura Puncak Penulisan is thought to have been first built in Bali's bronze age"
+    class: uncertain
     missing: "a founding that is only thought of, set by an age of prehistory and not by years"
 notes: |
   A temple on the summit of Penulisan, 1,745 m, the second-highest point of the Batur caldera's rim after Mount Abang, and

@@ -16,6 +16,7 @@ sources:
   - https://andina.pe/agencia/noticia-tasteatlas-highlights-andeanspanish-fusion-in-cuscos-cuisine-947791.aspx
 unmodelled:
   - fact: "Alpaca meat is a food of all the high Andes that a visitor to Cusco finds on its menus"
+    class: belongs-elsewhere
     missing: "a meat of a whole mountain range that a city's restaurants serve: it is Peru's here, and Cusco's part in it, the menus a traveller meets, is not stated"
 notes: |
   The meat of the alpaca, served in Cusco as steak and even on pizza, and in Ollantaytambo. Andean people have eaten it for

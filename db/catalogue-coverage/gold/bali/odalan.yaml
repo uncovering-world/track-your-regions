@@ -21,8 +21,10 @@ sources:
   - https://bali.com/bali/travel-guide/practical-tips-must-know/etiquette-how-to-behave/
 unmodelled:
   - fact: "Every temple of Bali keeps its odalan on a day of its own, so that one is held somewhere on the island almost every day"
+    class: one-of-many-places
     missing: "a feast of thousands of temples, each on its own day; held_at and occurrence would have to state every one"
   - fact: "Most odalan come round every 210 days, in other months each time"
+    class: moving-season
     missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
 notes: |
   A temple's birthday: the day it was founded or hallowed. The gods are asked down as guests for three days or more,

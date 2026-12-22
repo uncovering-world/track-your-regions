@@ -25,8 +25,10 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/westfield-sydney"
 unmodelled:
   - fact: "The Imperial Arcade of 1891 and its successor of 1965, the Centrepoint centre of 1972 and the Skygarden of 1988 were on the ground of Westfield Sydney: the arcade was demolished for it and the other two were refurbished into it"
+    class: founding
     missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
   - fact: "Westfield Sydney reaches across Pitt Street Mall into the old store of Farmer & Company, built in 1874"
+    class: reused-part
     missing: "an older part taken into a new building, which keeps no date of its own"
 notes: |
   The large shopping centre at the foot of the Sydney Tower, with over 280 shops, from Australian chains to the luxury houses of Castlereagh Street, and floors of places to eat. A bridge over the street joins it to the old David Jones house on Market Street.

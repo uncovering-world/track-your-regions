@@ -23,6 +23,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
 unmodelled:
   - fact: "The tombs of the pyramid builders at Giza were built at some time between Khufu's reign and the end of the Fifth Dynasty, c. 2589-2345 BC"
+    class: bounded-date
     missing: "tombs dated only by the reigns their town was lived in: construction would read the reigns' bounds as the building's"
 notes: |
   The cemetery of the people who built the pyramids, on the hillside west of their town, Heit al-Ghurab. Overseers

@@ -29,6 +29,7 @@ sources:
   - "https://www.visitberlin.de/en/kurfurstendamm"
 unmodelled:
   - fact: "The traffic pulpit on Joachimsthaler Platz, on the Kurfürstendamm, is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The grand street of the old West Berlin, from Breitscheidplatz and the Memorial Church to Halensee. The east part, with the dear shops, is the one

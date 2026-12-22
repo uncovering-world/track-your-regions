@@ -16,6 +16,7 @@ sources:
   - https://en.wikipedia.org/wiki/Feast_of_Saints_Peter_and_Paul
 unmodelled:
   - fact: "The feast of 29 June is kept by the whole Church, and Rome celebrates it as its patrons' day"
+    class: one-of-many-places
     missing: "a celebration in one place of a feast kept everywhere; the gold can name only one place for one subject"
 notes: |
   On 29 June, Rome's patron saints' day and a holiday in the city; the pope celebrates Mass in the basilica.

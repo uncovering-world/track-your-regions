@@ -23,6 +23,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Burkinabe_cuisine"
 unmodelled:
   - fact: "Tô is the national dish of Burkina Faso, which a traveller in Bobo-Dioulasso expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
 notes: |
   A stiff paste of millet, maize or sorghum flour, soured with tamarind or lemon, eaten by hand with a sauce of

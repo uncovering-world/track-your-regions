@@ -28,8 +28,10 @@ sources:
   - "https://de.wikivoyage.org/wiki/Kairo/Chān_el-Chalīlī"
 unmodelled:
   - fact: "The first Khan el-Khalili was built in Barquq's first reign, 1382-1389, and no page gives its year of completion"
+    class: bounded-date
     missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
   - fact: "Khan el-Khalili was attacked on 7 April 2005 and on 22 February 2009"
+    class: field-scope
     missing: "an event at a place on one day that neither built nor closed it: a place holds its works, its uses and its closures"
 notes: |
   Cairo's great bazaar, a quarter of lanes between al-Muizz Street on the west, al-Muski and al-Azhar Street on the

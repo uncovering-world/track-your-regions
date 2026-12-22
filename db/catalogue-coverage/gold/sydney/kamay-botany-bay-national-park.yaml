@@ -26,12 +26,16 @@ sources:
   - "https://www.wikidata.org/wiki/Q894672"
 unmodelled:
   - fact: "Kamay Botany Bay National Park was established on 23 November 1984 by the infobox of its article and gazetted in 1988 by its text; the ground at Kurnell had been a public reserve since 1899"
+    class: designation
     missing: "the declaration of a national park and its year, and that two years are told"
   - fact: "Kamay Botany Bay National Park was put on the New South Wales State Heritage Register on 29 November 2013 and its botanical collection sites on the Australian National Heritage List on 10 September 2017"
+    class: designation
     missing: "a state's and a nation's listing of a park and their years"
   - fact: "Kamay Botany Bay National Park is in a serial nomination to the World Heritage List, The Rise of Systemic Biology, by the English article"
+    class: designation
     missing: "a nomination that is not a listing"
   - fact: "In Kamay Botany Bay National Park the Kurnell Visitor Centre is closed while a new one is built, and Bare Island is closed from 24 August 2026 until late 2027"
+    class: part-state
     missing: "the state of a part of a park that is shut while the rest is open"
 notes: |
   Two headlands at the mouth of Botany Bay, 456 hectares in all: La Perouse in the north and Kurnell in the south,

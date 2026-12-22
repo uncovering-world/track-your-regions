@@ -22,8 +22,10 @@ sources:
   - https://andina.pe/agencia/noticia-qoyllur-riti-donde-y-cuando-se-realiza-esta-fiesta-significa-y-como-se-celebra-986737.aspx
 unmodelled:
   - fact: "By the Church's account the pilgrimage of Qoyllur Rit'i goes back to a miracle on Sinakara in the 1780s, on older Andean rites"
+    class: uncertain
     missing: "when a pilgrimage began, known only by a tradition; no field holds a feast's start, nor marks it as told and not proven"
   - fact: "UNESCO put the pilgrimage of Qoyllur Rit'i on its Representative List on 27 November 2011"
+    class: designation
     missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
 notes: |
   A pilgrimage of tens of thousands, in eight "nations" of dancers, to a rock with the image of Christ at Sinakara,

@@ -22,6 +22,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Peter_Kuruvita"
 unmodelled:
   - fact: "Flying Fish, a seafood restaurant of Sydney, opened in 2004 and came to The Star in Pyrmont about 2018"
+    class: founding
     missing: "a place's founding before it came to its last house"
 notes: |
   Gone: it served its last meal at The Star on 11 April 2026, after 22 years in two places. The chef Peter Kuruvita

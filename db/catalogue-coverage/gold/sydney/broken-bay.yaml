@@ -23,6 +23,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q925649"
 unmodelled:
   - fact: "James Cook named a Broken Bay on 7 May 1770, but Matthew Flinders and later writers hold that he meant the shore near Narrabeen Lagoon and not the Broken Bay of today"
+    class: uncertain
     missing: "a naming held by some and doubted by others"
 notes: |
   The bay where the Hawkesbury River, Pittwater and Brisbane Water meet the Tasman Sea, about 50 km north of Sydney,

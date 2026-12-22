@@ -29,6 +29,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Blue_Mountains_Botanic_Garden"
 unmodelled:
   - fact: "The Blue Mountains Botanic Garden at Mount Tomah is on the New South Wales heritage register, by the article, which gives no year"
+    class: designation
     missing: "a state's listing of a garden"
 notes: |
   A garden of plants of cool climates 1,000 metres up on the northern road over the Blue Mountains, 28 hectares, with

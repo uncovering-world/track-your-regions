@@ -20,6 +20,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/canoeing-paddling-experiences/audley-boatshed"
 unmodelled:
   - fact: "Boats have been let at Audley Boatshed since 1893"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   A rowing boat, a canoe or a kayak for an hour or an afternoon on still water in the Royal National Park. Paddlers go

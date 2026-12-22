@@ -17,6 +17,7 @@ sources:
   - "https://visiteburkina.com/culture/ethnies/ethnies-bobo"
 unmodelled:
   - fact: "The masks come out in Dioulassoba, in Tounouma and in the villages round the city, each for its own funerals"
+    class: one-of-many-places
     missing: "the places of a rite, which held_at would have to name whole; only Dioulassoba has a file"
 notes: |
   Dancers hidden under fibre, leaves or carved wood, who are the spirits of the bush and not men, whirl to drums and

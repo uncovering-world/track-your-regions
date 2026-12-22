@@ -18,11 +18,12 @@ sources:
   - https://en.wikipedia.org/wiki/Capitoline_Museums
 unmodelled:
   - fact: "The Capitoline Wolf was long held an Etruscan bronze of the 5th century BC, and radiocarbon dating puts it in the 11th-12th century; its twins were added in the late 15th century, probably by Antonio del Pollaiuolo"
+    class: uncertain
     missing: a maker held as an attribution, apart from a maker known for certain
 notes: |
   The bronze she-wolf with Romulus and Remus, recorded in the Middle Ages at the Lateran Palace and given by
   Sixtus IV to the people of Rome in 1471; it has been in the Palazzo dei Conservatori since. Its date and
-  maker are disputed, and the twins are attributed, so no maker is written (gaps.yaml). The Lateran Palace,
+  maker are disputed, and the twins are attributed, so no maker is written (unmodelled). The Lateran Palace,
   where it stood before, has no gold file.
   Depicts the she-wolf suckling Romulus and Remus. No find spot is written: the English page does not say where
   the bronze was found.

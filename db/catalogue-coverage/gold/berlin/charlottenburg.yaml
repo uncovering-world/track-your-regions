@@ -20,6 +20,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berlin-Charlottenburg"
 unmodelled:
   - fact: "Charlottenburg was founded as a town on 5 April 1705, joined Berlin in 1920 and has been a quarter of the borough of Charlottenburg-Wilmersdorf since 2001, within smaller borders since 2004"
+    class: founding
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
 notes: |
   The well-to-do west, a city of its own for two hundred years, named after Queen Sophie Charlotte, for whom the palace was built. In the south is the

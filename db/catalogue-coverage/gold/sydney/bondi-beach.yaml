@@ -26,12 +26,16 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/waverley/bondi-beach/bondi-beach"
 unmodelled:
   - fact: "Bondi Beach was added to the Australian National Heritage List on 25 January 2008"
+    class: designation
     missing: "a nation's heritage listing of a beach and its year"
   - fact: "Bondi Beach is on the New South Wales State Heritage Register with its park and pavilion, as the Bondi Beach Cultural Landscape, since 23 May 2008"
+    class: designation
     missing: "a state's heritage listing of a beach and its year"
   - fact: "Ten hectares at Bondi Beach were dedicated as a public reserve in 1882"
+    class: designation
     missing: "a public reserve over a beach and since when"
   - fact: "The sea wall of Bondi Beach was built between 1911 and 1920; two groynes on the beach were demolished in 1942"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   About a kilometre of sand that faces south, which few beaches of Sydney do. The surfers keep to the southern end,

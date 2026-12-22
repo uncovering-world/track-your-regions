@@ -35,6 +35,7 @@ sources:
   - "https://www.kaethe-kollwitz.berlin/"
 unmodelled:
   - fact: "The Käthe Kollwitz Museum was opened in 1986 in a villa on Fasanenstraße, and moved to Charlottenburg Palace's theatre in September 2022"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   Some 200 prints, drawings, posters and sculptures by Käthe Kollwitz, who lived in Berlin's Prenzlauer Berg for over 50 years: the

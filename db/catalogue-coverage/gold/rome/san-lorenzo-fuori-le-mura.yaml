@@ -29,6 +29,7 @@ sources:
   - https://it.wikipedia.org/wiki/Basilica_di_San_Lorenzo_fuori_le_mura
 unmodelled:
   - fact: "Pelagius II's church of San Lorenzo is dated only by its commission in the 580s and the end of his pontificate in 590"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Outside the walls, beside the Verano cemetery, over the tomb of St Lawrence. Pelagius II's church of the 580s

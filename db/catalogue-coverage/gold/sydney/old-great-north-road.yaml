@@ -38,6 +38,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q38150598"
 unmodelled:
   - fact: "The Old Great North Road was put on the New South Wales State Heritage Register on 2 April 1999 and on the Australian National Heritage List on 1 August 2007"
+    class: designation
     missing: "a state's and a nation's own listing, besides the World Heritage one"
 notes: |
   The best kept stretch of a road of over 240 km from Sydney to the Hunter Valley, built by up to 720 convicts at a

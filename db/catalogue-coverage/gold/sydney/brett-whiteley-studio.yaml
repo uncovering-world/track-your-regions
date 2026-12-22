@@ -29,6 +29,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q102188173"
 unmodelled:
   - fact: "The painter Brett Whiteley worked in the Brett Whiteley Studio from 1985 and lived in it from 1987 until he died in 1992"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The painter's last studio, with his unfinished pictures, books and music and a wall covered with sayings and images;

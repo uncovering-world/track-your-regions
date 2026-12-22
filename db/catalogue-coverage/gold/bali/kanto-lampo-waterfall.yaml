@@ -23,6 +23,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q113010681"
 unmodelled:
   - fact: "Kanto Lampo Waterfall was opened to visitors in 2015; before, it was a spring that the villagers hold holy"
+    class: first-date
     missing: "the year a natural place was opened to visitors; stood and construction are a building's"
 notes: |
   Water spreads over a stair of dark rock, 15 m high, and visitors stand on the steps of it for their picture. It

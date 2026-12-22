@@ -43,10 +43,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q6133813"
 unmodelled:
   - fact: "The State Library of New South Wales goes back to the Australian Subscription Library of 1826 and opened to all on 30 September 1869 as the Free Public Library of Sydney, forty years before its present building"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the building it is in"
   - fact: "The State Library of New South Wales was put on the New South Wales State Heritage Register on 2 April 1999"
+    class: designation
     missing: "a state's listing of a building and its year"
   - fact: "The Macquarie Street building of the State Library of New South Wales was shut from 12 May to 9 December 2025 to be refurbished"
+    class: part-state
     missing: "the closure of one of a library's two buildings"
 notes: |
   Two linked buildings: the sandstone Mitchell Building with its portico, whose vestibule has Tasman's map in a marble mosaic, and

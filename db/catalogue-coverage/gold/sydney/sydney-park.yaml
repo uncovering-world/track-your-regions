@@ -27,8 +27,10 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/sydney-park"
 unmodelled:
   - fact: "The brickworks area of Sydney Park was put on the City of Sydney's heritage list on 14 December 2012"
+    class: designation
     missing: "a council's listing of a part of a park and its year"
   - fact: "The brick kilns and chimneys of the Bedford Brickworks stand in Sydney Park as heritage items"
+    class: reused-part
     missing: "a part older than the park it stands in, whose own time has no field"
 notes: |
   A park of 41.6 hectares by St Peters station, all hills and wetlands made by hand: clay was dug there for bricks for

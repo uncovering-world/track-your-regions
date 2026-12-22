@@ -15,6 +15,7 @@ sources:
   - https://ja.wikipedia.org/wiki/にしんそば
 unmodelled:
   - fact: "Nishin soba was devised in Kyoto in 1882 (Meiji 15) by Matsuno Yosakichi, second master of the Matsuba, a theatre tea house of 1861 that then moved beside the Minamiza"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 notes: |
   Hot soba in a light Kansai broth of bonito, light soy and kelp, topped with sweet-simmered dried herring and

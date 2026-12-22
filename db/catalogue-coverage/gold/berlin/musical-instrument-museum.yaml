@@ -30,6 +30,7 @@ sources:
   - "https://www.simpk.de/museum/besuch-des-musikinstrumenten-museums/oeffnungszeiten-anfahrt.html"
 unmodelled:
   - fact: "Berlin's museum of musical instruments was founded in 1888 at the Royal Academy of Music, and has been in its present building since 1984"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   A house beside the Philharmonie with some 800 instruments on show out of 3,500: flutes from the collection of

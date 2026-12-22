@@ -35,6 +35,7 @@ sources:
   - "https://imperialerskineville.com.au/contact/"
 unmodelled:
   - fact: "The Imperial Hotel in Erskineville, Sydney, was put on the New South Wales State Heritage Register, as announced on 5 April 2025"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   The drag pub of The Adventures of Priscilla, Queen of the Desert, which was partly filmed here; a show made from the

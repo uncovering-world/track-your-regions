@@ -21,8 +21,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q21971995"
 unmodelled:
   - fact: "Malabar Headland became a national park, in 2012 by Wikidata"
+    class: designation
     missing: "the declaration of a national park and its year"
   - fact: "The eastern part of Malabar Headland National Park is closed whenever the ANZAC Rifle Range beside it is in use, and the western part stays open"
+    class: part-state
     missing: "a part of a park that is shut on some days while the rest is open"
 notes: |
   A headland of cliffs, heath and old dunes between Maroubra Beach and Malabar, with views to Bondi and La Perouse.

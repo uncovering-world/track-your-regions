@@ -27,8 +27,10 @@ sources:
   - "https://www.visitberlin.de/en/strandbad-wannsee"
 unmodelled:
   - fact: "The Strandbad Wannsee on the lake's east bank is a protected monument, number 09075289 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The lido on the Wannsee opens in summer only, and its sun decks and upper walk have been shut since 2012"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
 notes: |
   A wide bay of the Havel in the south-west, Berlin's bathtub, as people say. The survey names the lake and its lido together; the item is the lake's.

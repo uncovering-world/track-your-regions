@@ -15,6 +15,7 @@ sources:
   - https://id.wikipedia.org/wiki/Gado-gado
 unmodelled:
   - fact: "Gado-gado, a dish of Java, is one of the five that Indonesia promoted in 2018 as its national dishes, and is served to travellers on Bali"
+    class: belongs-elsewhere
     missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
 notes: |
   Boiled vegetables, potato, egg, fried tofu and tempeh and slices of rice cake under a thick peanut sauce, with crackers.

@@ -34,8 +34,10 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Tenryū-ji's imperial messenger's gate, a gate of the palace's Meishō-in built in the Keichō era, was moved here in 1641, and its Dharma hall is the meditation hall of its sub-temple Un'go-an, moved and made the Dharma hall in 1899"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Tenryū-ji's middle gate is dated only to the Keichō era (1596-1615)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Tenryū-ji school of Rinzai, built for Ashikaga Takauji with Musō Soseki as its first

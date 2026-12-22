@@ -24,8 +24,10 @@ sources:
   - "https://www.egyptindependent.com/pm-inspects-revitalization-of-historic-azbakeya-garden-ahead-of-opening/"
 unmodelled:
   - fact: "Azbakeya grew in the later 15th century around the pond and the residence of the emir Azbak, and was a large quarter by 1495"
+    class: founding
     missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
   - fact: "Azbakeya Garden, laid out in 1872 by Barillet-Deschamps on the filled pond, was restored by 6 September 2025, and no page read tells of its opening again"
+    class: part-state
     missing: "the closure of one part of a quarter, a garden with no file of its own, while the quarter is open"
 notes: |
   The district north-east of Downtown named for the emir Azbak, who dug its pond. In the 19th century it was the

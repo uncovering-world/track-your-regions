@@ -30,6 +30,7 @@ sources:
   - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Indonesia"
 unmodelled:
   - fact: "The subak, Bali's cooperative of rice farmers who share one source of water, was developed in the 9th century, and the property is inscribed for it"
+    class: first-date
     missing: "the age of a custom of sharing water that a landscape is inscribed for; construction is a building's period, and the terraces have no single one"
 notes: |
   The World Heritage property 1194: five places on Bali that show the subak, the self-governing association of rice

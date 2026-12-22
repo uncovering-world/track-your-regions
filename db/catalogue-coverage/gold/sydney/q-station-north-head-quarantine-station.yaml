@@ -47,10 +47,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q2122289"
 unmodelled:
   - fact: "The North Head Quarantine Station was put on the New South Wales State Heritage Register on 2 April 1999 and, with the whole of the 277 hectares at North Head, on the Australian National Heritage List on 12 May 2006"
+    class: designation
     missing: "a state's and a nation's own listing of a quarantine station and their years"
   - fact: "Ships were held in quarantine at Spring Cove from August 1828, when the Bussorah Merchant came with smallpox, and North Head was set aside for it by the act of 1832"
+    class: founding
     missing: "the start of a place's use before anything was built"
   - fact: "The Quarantine Wharf of Q Station is closed for repairs (December 2026)"
+    class: part-state
     missing: "the closing of the wharf of a place that is open"
 notes: |
   The station where ships' passengers and crews with a catching disease were kept until it was safe to let them into

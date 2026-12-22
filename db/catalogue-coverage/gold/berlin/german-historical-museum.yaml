@@ -52,10 +52,13 @@ sources:
   - "https://www.visitberlin.de/en/deutsches-historisches-museum"
 unmodelled:
   - fact: "The Zeughaus and the museum's permanent exhibition have been closed since 28 June 2021, and are not expected to open before 2031, while the Pei building beside it stays open"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
   - fact: "The German Historical Museum was founded on 28 October 1987 in West Berlin, before it had this building"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
   - fact: "The Zeughaus is a protected monument on Berlin's list, number 09095948"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The baroque arsenal of Prussia, the oldest building on Unter den Linden, and the glass and stone hall that I. M. Pei built behind it. A

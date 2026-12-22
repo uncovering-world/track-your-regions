@@ -26,8 +26,10 @@ sources:
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
   - fact: "Otagi Nenbutsu-ji was founded, by tradition, by Empress Shōtoku in 766 near Rokuharamitsu-ji on today's Matsubara-dōri in Higashiyama, and was restored by Senkan under Emperor Daigo after a Kamo River flood had washed it away"
+    class: founding
     missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Otagi Nenbutsu-ji's main hall, an Important Cultural Property rebuilt in the mid-Kamakura period, was moved from Higashiyama to Saga in 1922"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A Tendai temple at the end of the Saga-Toriimoto road, known for its 1,200 small stone rakan, each carved and

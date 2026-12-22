@@ -30,6 +30,7 @@ sources:
   - "https://www.visitberlin.de/en/futurium"
 unmodelled:
   - fact: "The Skywalk, the walk on the roof of the Futurium, is closed from 1 November 2026 to March 2027"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
 notes: |
   A house about the future by the Spree near the main station: how people may live with nature, technology and one another, with a workshop

@@ -18,6 +18,7 @@ sources:
   - "https://www.sydneycricketground.com.au/events"
 unmodelled:
   - fact: "Cricket is played above all at the Sydney Cricket Ground; rugby league is played on the home grounds of nine clubs and in the stadiums at Moore Park, Parramatta and Sydney Olympic Park"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The two games the city lives by. Rugby league, called the footy, has nine of the clubs of the national league here;

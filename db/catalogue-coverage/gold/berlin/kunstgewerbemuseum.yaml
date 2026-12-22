@@ -35,8 +35,10 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/kunstgewerbemuseum/plan-your-visit/"
 unmodelled:
   - fact: "The Guelph Treasure of the Kunstgewerbemuseum is not on display now, while the museum is open"
+    class: part-state
     missing: "a closure of a part of a museum, or a chief work of it off show, while the rest is open"
   - fact: "Berlin's Kunstgewerbemuseum was founded in 1868 as the Deutsches Gewerbe-Museum, and has been in its present building since 1985"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   The oldest museum of its kind in Germany: goldsmiths' work, porcelain, furniture, fashion and design. Its medieval church

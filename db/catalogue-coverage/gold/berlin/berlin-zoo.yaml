@@ -41,8 +41,10 @@ sources:
   - "https://www.zoo-berlin.de/en/tickets-service/tickets-pricing"
 unmodelled:
   - fact: "The Berlin Zoo, with the aquarium on its ground, is a protected monument, number 09050439 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The Elephant Gate of the Berlin Zoo, of 1899, was built anew in 1984 and the Lion Gate in 1987, both after the old ones"
+    class: lost-original
     missing: "the original of a copy that no longer exists: replica_of names a place that stands"
 notes: |
   About 20,000 animals of 1,000 kinds on 33 hectares by the Tiergarten, the most visited zoo of Europe, with 3.6 million visitors in 2024. The pages tell the

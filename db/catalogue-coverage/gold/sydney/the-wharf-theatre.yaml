@@ -40,8 +40,10 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/sydney-theatre-company"
 unmodelled:
   - fact: "The Sydney Theatre Company was formed in December 1978 and played in rented houses and at the Opera House before the Wharf Theatre became its home in 1984"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the building it is in"
   - fact: "The wharf of The Wharf Theatre is a part of the Walsh Bay Wharves Precinct in Sydney, which was put on the New South Wales State Heritage Register on 2 April 1999, number 559"
+    class: designation
     missing: "a state's listing of a wharf precinct and its year"
 notes: |
   Two theatres at the far end of a timber wharf over the harbour, reached by a wooden walkway of 200 metres lined with posters of old plays, with a bar that looks at the Harbour Bridge and Luna Park. Vivian Fraser won the argument for putting the stage at the water's end, not at the street.

@@ -20,6 +20,7 @@ sources:
   - "https://www.balipost.com/news/2025/06/12/464518/Berlibur-di-Nusa-Dua,Ini...html"
 unmodelled:
   - fact: "The Devdan show has been given at the Bali Nusa Dua Theatre since 2011"
+    class: first-date
     missing: "the year a show began; construction is a building's period"
 notes: |
   A theatre show under a roof with air conditioning: two children stray from their tour, open a chest and are carried through

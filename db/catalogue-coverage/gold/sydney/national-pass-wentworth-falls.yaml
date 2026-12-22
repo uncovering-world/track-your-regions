@@ -26,6 +26,7 @@ sources:
   - "https://infobluemountains.net.au/history/giant.htm"
 unmodelled:
   - fact: "The National Pass is closed west of the middle crossing of Wentworth Falls for a major landslide, and the Valley of the Waters below Sylvia Falls for rockfall, by the park's alert of 20 October 2026, while its eastern end stays open"
+    class: part-state
     missing: "the closing of one part of a walking track while another stays open"
 notes: |
   A path built into the face of the cliff halfway down, between the waterfalls of Wentworth Falls and the Valley of

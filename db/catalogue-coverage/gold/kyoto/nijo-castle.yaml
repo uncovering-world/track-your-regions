@@ -42,10 +42,13 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Nijo Castle's second keep came from Fushimi Castle, and its Honmaru Palace was moved in 1893-1894 from the former Katsura-no-miya residence in the Kyoto Imperial enclosure"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "The second keep of Nijō Castle burned by lightning in 1750 and was not rebuilt"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
   - fact: "The Ninomaru Palace of Nijō Castle was the Kyoto prefectural office from 1871 to 1885"
+    class: part-state
     missing: "the use of a part of a place: a use speaks of the whole"
 notes: |
   The Tokugawa shoguns' castle in Kyoto, about 500 m by 400 m within moats, 27.5 ha. Built from 1602 and finished

@@ -24,6 +24,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Gnamankoudji"
 unmodelled:
   - fact: "Ginger juice is drunk in all of West Africa, and a traveller in Bobo-Dioulasso expects it on its streets"
+    class: belongs-elsewhere
     missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
 notes: |
   Ginger pressed through a cloth, with sugar and lemon, pineapple or mint, hot in the throat and served cold.

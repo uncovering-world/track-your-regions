@@ -39,6 +39,7 @@ sources:
   - "https://www.openstreetmap.org/way/23722446"
 unmodelled:
   - fact: "The Grunewaldturm is a protected monument, number 09046482 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A red brick tower 55 m high in the style of the old Mark's Gothic churches, on a hill above the Havel. From the platform at 36 m one sees the

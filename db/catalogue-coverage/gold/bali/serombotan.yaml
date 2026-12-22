@@ -16,6 +16,7 @@ sources:
   - https://www.detik.com/bali/kuliner/d-6270294/liburan-ke-bali-wajib-coba-serombotan-sayur-urap-dari-klungkung
 unmodelled:
   - fact: "Indonesia listed serombotan as national intangible heritage in 2022"
+    class: designation
     missing: "a state's designation of a dish and its year; no kind of food holds a listing"
 notes: |
   A salad of half-boiled greens, winged beans, long beans, bean sprouts, round aubergine and bitter gourd, sharper

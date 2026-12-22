@@ -30,6 +30,7 @@ sources:
   - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
 unmodelled:
   - fact: "The Bent Pyramid was built in Sneferu's reign, 2613-2589 BC, before the Red Pyramid, about 2600 BC by its infobox"
+    class: bounded-date
     missing: "the years of building inside a reign that raised several pyramids: construction would read the reign's bounds as one pyramid's"
 notes: |
   King Sneferu's second pyramid, whose sides rise at about 54 degrees and then, from 47 m up, at 43 degrees. It is

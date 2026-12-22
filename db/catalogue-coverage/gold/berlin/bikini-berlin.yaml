@@ -38,6 +38,7 @@ sources:
   - "https://www.visitberlin.de/en/bikini-berlin"
 unmodelled:
   - fact: "Bikini Berlin is a protected monument, number 09040473 in Berlin's list, as part of the Zentrum am Zoo"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A long house of the 1950s opposite the Memorial Church, now a mall of small shops, with wooden boxes let to young firms for a time and a terrace

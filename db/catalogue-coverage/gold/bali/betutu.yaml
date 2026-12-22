@@ -20,8 +20,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Gilimanuk"
 unmodelled:
   - fact: "Betutu is known as the dish of Gilimanuk, where Men Tempeh serves it, and is cooked in other ways in Gianyar, Klungkung and Karangasem"
+    class: one-of-many-places
     missing: "a tie from a dish to the houses and towns known for it, an open set of which few have files"
   - fact: "Indonesia listed betutu as national intangible heritage in 2017"
+    class: designation
     missing: "a state's designation of a dish and its year; no kind of food holds a listing"
 notes: |
   Duck (bebek) or chicken (ayam) rubbed and filled with a paste of shallots, garlic, turmeric, ginger, galangal, candlenuts

@@ -24,6 +24,7 @@ sources:
   - "https://www.rolexsydneyhobart.com/about-the-race/history/historical-facts/"
 unmodelled:
   - fact: "The Sydney to Hobart Yacht Race was first sailed in 1945, when Rani won it"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   What a visitor sees is the start: the fleet, with the hundred-foot maxis in front, tacks down the harbour and out through the Heads, bound for Hobart, 628 nautical miles away. The item and the article are of the whole race.

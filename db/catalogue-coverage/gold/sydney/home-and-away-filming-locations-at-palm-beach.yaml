@@ -21,6 +21,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Home_and_Away"
 unmodelled:
   - fact: "Palm Beach has stood in for Summer Bay in the television series Home and Away since 1988"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   Summer Bay, the seaside town of the serial Home and Away, is Palm Beach at the northern tip of the city, an hour or

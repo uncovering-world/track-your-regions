@@ -20,6 +20,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ubud
 unmodelled:
   - fact: "Babi guling is eaten at stalls and houses all over Bali, Ibu Oka in Ubud the one visitors know best"
+    class: one-of-many-places
     missing: "a tie from a dish to the houses that serve it, an open set of which one has a file"
 notes: |
   A young pig stuffed with spices and cassava leaves and turned over the coals until its skin is brown and brittle, and

@@ -19,6 +19,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo"
 unmodelled:
   - fact: "Woolloomooloo was granted to John Palmer in 1793 and subdivided in the 1840s"
+    class: founding
     missing: "when a suburb was first granted and laid out: a quarter states no stood"
 notes: |
   The harbourside suburb 1.5 km east of the centre, between the Domain and Potts Point, with the Finger Wharf (now

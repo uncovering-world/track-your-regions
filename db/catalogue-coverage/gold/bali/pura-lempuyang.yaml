@@ -28,12 +28,16 @@ sources:
   - https://id.wikipedia.org/wiki/Pura_Penataran_Agung_Lempuyang
 unmodelled:
   - fact: "Worship on Mount Lempuyang is believed to be older than most of Bali's temples, and an inscription tells of a king sent to build a temple there"
+    class: uncertain
     missing: "a founding known from belief and legend; stood can only say that the temple stands"
   - fact: "Pura Lempuyang is closed to tourists for some days at every anniversary of the temple, once in 210 days"
+    class: moving-season
     missing: "a closing that returns by the 210-day calendar; season holds days of the solar year and closure single spells"
   - fact: "Pura Lempuyang Luhur is dedicated to Iswara, the guardian of the east"
+    class: field-scope
     missing: "a Balinese god of a direction, for whom no Wikidata item was found; dedicated_to holds items"
   - fact: "Not every court of Pura Lempuyang is open to visitors"
+    class: part-state
     missing: "courts shut to visitors: access and closure speak of the whole temple"
 notes: |
   Seven temples along a path up Mount Lempuyang in eastern Bali, from Pura Penataran Agung, about 600 m up, to Pura

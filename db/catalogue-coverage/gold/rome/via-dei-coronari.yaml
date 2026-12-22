@@ -22,6 +22,7 @@ sources:
   - https://it.wikipedia.org/wiki/Via_dei_Coronari
 unmodelled:
   - fact: "Via dei Coronari was paved by Sixtus IV, and only his reign, 1471-1484, dates it"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A street of about 500 m in the rione Ponte, between Largo di Tor Sanguigna and Piazza dei Coronari, on the old

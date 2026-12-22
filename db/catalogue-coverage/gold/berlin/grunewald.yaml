@@ -27,6 +27,7 @@ sources:
   - "https://www.visitberlin.de/en/grunewald"
 unmodelled:
   - fact: "The Grunewald is a protected landscape and in parts a nature reserve"
+    class: designation
     missing: "a protected area over a place, which is no membership of a kind, and since when"
 notes: |
   Some 3,000 hectares of pine and oak in the west of the city, between the Havel and the villas, with a chain of lakes

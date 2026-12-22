@@ -17,8 +17,10 @@ sources:
   - "https://ar.wikipedia.org/wiki/فلافل"
 unmodelled:
   - fact: "Ta'amiya is a street food of all Egypt that a traveller in Cairo expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
   - fact: "Falafel most likely began in Egypt by the English page, and in the Levant by the Arabic page's infobox"
+    class: uncertain
     missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
 notes: |
   Balls or flat patties of ground fava beans with herbs, fried, green inside when the herbs are many, sometimes with

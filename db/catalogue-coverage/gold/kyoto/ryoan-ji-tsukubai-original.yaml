@@ -12,6 +12,7 @@ sources:
   - https://ja.wikipedia.org/wiki/龍安寺
 unmodelled:
   - fact: "Ryōan-ji's Chisoku no tsukubai is said to have been given by Tokugawa Mitsukuni, lord of Mito"
+    class: uncertain
     missing: "a value held as attributed or probable, apart from one known for certain"
 notes: |
   Not a survey line: the original of the basin the survey names, written because the replica on the visitors'

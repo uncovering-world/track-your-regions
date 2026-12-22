@@ -34,6 +34,7 @@ sources:
   - "https://www.youm7.com/7429827"
 unmodelled:
   - fact: "The Egyptian Museum was founded in 1835 near the Ezbekieh Garden, and was at Boulaq from 1858 and at Giza until 1902"
+    class: founding
     missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
 notes: |
   The old museum of ancient Egypt on Tahrir Square, still open. What has left it: Tutankhamun's treasures, with the

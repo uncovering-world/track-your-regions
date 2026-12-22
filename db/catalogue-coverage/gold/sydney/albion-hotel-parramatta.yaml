@@ -28,6 +28,7 @@ sources:
   - "https://www.openstreetmap.org/way/561959838"
 unmodelled:
   - fact: "The Albion Hotel of Parramatta was built on the corner of George and Harris Streets in 1882 and pulled down in 1924 for the present hotel"
+    class: founding
     missing: "a place's founding before what stands today"
 notes: |
   Parramatta's old corner pub, with a sunny beer garden by day and a nightclub at the end of the week. It takes dogs,

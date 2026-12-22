@@ -23,6 +23,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/waverley/tamarama/tamarama"
 unmodelled:
   - fact: "An amusement park stood at Tamarama Beach from 1887 to 1911: the Bondi Aquarium, burnt on 11 July 1891 and open again that September, and Wonderland City, which took its place in 1906"
+    class: field-scope
     missing: "a lost work beside a natural beach, which states no construction of its own"
 notes: |
   A narrow cove of 80 metres of sand between two headlands, with a park behind it, on the coastal walk between Bondi and

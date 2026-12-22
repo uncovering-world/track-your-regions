@@ -22,8 +22,10 @@ sources:
   - "https://www.berlin.de/en/events/2091757-2842498-long-night-of-museums.en.html"
 unmodelled:
   - fact: "The first Long Night of Museums was held in Berlin in February 1997, with 18 museums"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The Long Night of 2026 was held in 75 museums of the city, and the list of them changes each year"
+    class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
 notes: |
   One night at the end of August when museums stay open until two in the morning, with shows and tours made for it and buses between them. Berlin invented it in 1997, and some 120 cities have taken it up.

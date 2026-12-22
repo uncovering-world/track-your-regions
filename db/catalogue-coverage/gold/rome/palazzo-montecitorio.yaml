@@ -37,6 +37,7 @@ sources:
   - https://visita.camera.it/sites/visita/files/media/documenti/CentenarioAulaMontecitorio.pdf
 unmodelled:
   - fact: "Carlo Fontana's completion of Palazzo Montecitorio is dated only by Innocent XII's pontificate, from 1691"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The seat of the Chamber of Deputies, on Piazza di Monte Citorio and Piazza del Parlamento in the rione Colonna.

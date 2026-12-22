@@ -21,8 +21,10 @@ sources:
   - "https://de.wikipedia.org/wiki/Berliner_Küche"
 unmodelled:
   - fact: "Heinrich Heine names Berliner Pfannkuchen in 1826, and a recipe under the name stands in Henriette Davidis's cookery book of 1847"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "Berliner Pfannkuchen are eaten all over Germany, and Berlin's visitor looks for them under the city's name"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
 notes: |
   A round bun of sweet yeast dough fried in fat, filled with jam and dusted with sugar or glazed. In Berlin one asks for a Pfannkuchen: a pancake there is an Eierkuchen. For a joke one bun on the plate may be filled with mustard.

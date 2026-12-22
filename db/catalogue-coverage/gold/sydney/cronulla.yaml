@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/articles/day-trip-to-cronulla"
 unmodelled:
   - fact: "The Cronulla area was subdivided in 1895, named Gunnamatta by the government in 1899 and renamed Cronulla on 26 February 1908"
+    class: founding
     missing: "when a suburb was laid out and named: a quarter states no stood"
 notes: |
   The city's southernmost suburb on the ocean, on a peninsula with surf beaches and rock pools on one side and

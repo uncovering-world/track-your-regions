@@ -26,6 +26,7 @@ sources:
   - https://it.wikipedia.org/wiki/Piazza_Navona
 unmodelled:
   - fact: "Piazza Navona's Baroque remaking is dated only by Innocent X's pontificate, 1644-1655"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The long oval square on the site of the Stadium of Domitian, whose arena it follows. It became a public

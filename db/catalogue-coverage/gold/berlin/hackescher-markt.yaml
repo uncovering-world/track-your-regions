@@ -27,6 +27,7 @@ sources:
   - "https://www.visitberlin.de/en/going-out-hackescher-markt-oranienburger-strasse"
 unmodelled:
   - fact: "The S-Bahn station on Hackescher Markt, a brick hall by Johannes Vollmer opened on 7 February 1882, is a protected monument, number 09011325"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A small square by the S-Bahn station of the same name, where the trams meet and the evening begins, with cafés in the arches under the railway. It is named after Count

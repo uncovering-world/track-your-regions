@@ -31,6 +31,7 @@ sources:
   - https://en.wikipedia.org/wiki/Shosei-en_Garden
 unmodelled:
   - fact: "Shōsei-en's great entrance was moved to it from the Ōmiya Palace about 1884"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The garden of Higashi Hongan-ji's head priests, a square of about 200 m, 3.4 ha, between Aino-machi and Kawaramachi

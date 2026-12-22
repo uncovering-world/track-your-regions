@@ -43,8 +43,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q1105244"
 unmodelled:
   - fact: "Cockatoo Island is on the Australian National Heritage List, and its docks, prison buildings and silos are on the Commonwealth Heritage List"
+    class: designation
     missing: "a nation's own listings, besides the World Heritage one"
   - fact: "On Cockatoo Island the south end of the Dog-Leg Tunnel, the ground beside it and a stretch of Bolt Wharf are shut for repairs (December 2026)"
+    class: part-state
     missing: "the state of a part of an island that is shut while the rest is open"
 notes: |
   The largest island of the harbour, 12.9 hectares made into 17.9: a prison for convicts who had offended again, then

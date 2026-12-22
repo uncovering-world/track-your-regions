@@ -34,6 +34,7 @@ sources:
   - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-babelsberg"
 unmodelled:
   - fact: "Babelsberg Palace is open only for special events while it is under repair, though the park round it is open every day"
+    class: part-state
     missing: "a closure of a house in a park that is open: closure speaks of the whole"
 notes: |
   The park of Prince William, later the Emperor, on the slope over the Havel: 114 hectares by the English article and 124 by the

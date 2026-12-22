@@ -21,6 +21,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Mohandiseen"
 unmodelled:
   - fact: "Mohandiseen was planned in 1948 by the Ministry of Awqaf on farm estates as Madinat al-Awqaf"
+    class: founding
     missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   Two neighbouring quarters on the Nile's west bank in Giza, across from Downtown and Zamalek, one entry in the survey

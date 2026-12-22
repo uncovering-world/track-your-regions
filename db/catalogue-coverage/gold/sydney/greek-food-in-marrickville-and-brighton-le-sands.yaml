@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
 unmodelled:
   - fact: "Greek food is sold in Marrickville and Brighton-Le-Sands by many cafés, cake shops and restaurants, the Corinthian Rotisserie, the Athena Cake Shop and the Lamia Super Deli among them"
+    class: one-of-many-places
     missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
 notes: |
   Marrickville was once the hub of Sydney's Greeks, and a stretch of it is now officially Little Greece. The

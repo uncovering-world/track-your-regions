@@ -17,8 +17,10 @@ sources:
   - https://ja.wikipedia.org/wiki/喫茶店
 unmodelled:
   - fact: "The kissaten is a coffee house of the whole country that a traveller in Kyoto expects to sit in there"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
   - fact: "The tea house Tsūsentei, opened in Kyoto's Higashiyama in 1735 by Baisaō, is said to be Japan's first kissaten; the first coffee house, Kahī Sakan, opened in Tokyo on 13 April 1888"
+    class: first-date
     missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
 notes: |
   The kissaten, literally a "tea-drinking shop", is a Japanese-style tearoom that is also a coffee shop; it grew in

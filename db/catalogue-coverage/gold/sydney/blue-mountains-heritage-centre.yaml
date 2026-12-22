@@ -25,6 +25,7 @@ sources:
   - "https://www.openstreetmap.org/relation/6086230"
 unmodelled:
   - fact: "The Blue Mountains Heritage Centre at Blackheath is the visitor centre of the national park, with a permanent exhibition"
+    class: no-kind
     missing: "a kind for a park's visitor centre, which is no museum"
 notes: |
   The national park's house at Blackheath for advice on walks, maps and safety beacons, with the permanent exhibition

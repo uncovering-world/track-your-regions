@@ -31,10 +31,13 @@ sources:
   - "https://ar.wikipedia.org/wiki/باب_زويلة_(القاهرة)"
 unmodelled:
   - fact: "The first Bab Zuweila was built of mudbrick in 969 about 100 m north of today's gate"
+    class: founding
     missing: "a place's predecessor on another site under the same name: stood and construction speak of the ground the place is on"
   - fact: "Al-Maqrizi says that three Christian monks from Edessa designed Bab Zuweila, Bab al-Futuh and Bab al-Nasr"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "A pharaonic lintel is set into Bab Zuweila"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The southern gate of the Fatimid city, two half-round towers with the minarets of the Mosque of al-Mu'ayyad on

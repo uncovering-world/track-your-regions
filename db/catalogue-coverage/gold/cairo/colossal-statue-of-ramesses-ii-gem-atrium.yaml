@@ -20,6 +20,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
 unmodelled:
   - fact: "The colossal statue of Ramesses II was carved some 3,200 years ago"
+    class: field-scope
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The king standing, of red granite, 11 m high and 83 tonnes, the first thing seen inside the Grand Egyptian Museum.

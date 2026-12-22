@@ -27,8 +27,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
 unmodelled:
   - fact: "The obelisk at the centre of Tahrir Square is of the reign of Ramses II, was unearthed at Tanis in 2019 and set up here in 2020, and the four ram-headed sphinxes around it came from Karnak"
+    class: reused-part
     missing: "a part made long before the place and elsewhere, and set into it: its time and origin have no field apart from the place's construction"
   - fact: "Tahrir Square was the focal point of the Egyptian revolution from 25 January to 11 February 2011"
+    class: field-scope
     missing: "an event at a place that neither built nor closed it, with its dates: a place holds its works, its uses and its closures"
 notes: |
   Cairo's central square, first Ismailia Square after Khedive Ismail, who commissioned the new downtown. It became

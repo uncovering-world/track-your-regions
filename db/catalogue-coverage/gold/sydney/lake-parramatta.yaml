@@ -42,10 +42,13 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/lake-parramatta-reserve-and-recreation-area"
 unmodelled:
   - fact: "The wall of Lake Parramatta Dam has been on the New South Wales State Heritage Register since 23 March 2012, and has an indicative listing on the former Register of the National Estate"
+    class: designation
     missing: "a state's listing of a dam and its year"
   - fact: "Lake Parramatta Reserve was proclaimed a Wildlife Refuge on 5 December 2012"
+    class: designation
     missing: "a protected area over a place and since when"
   - fact: "Swimming in Lake Parramatta was not allowed from 1940 until January 2015, for its poor water, while the reserve stayed open"
+    class: part-state
     missing: "the closure of one part of a place while the rest stands open"
 notes: |
   A lake of 10.5 hectares behind an old arch dam, in 73 hectares of bush two kilometres from the centre of Parramatta, with a swimming area,

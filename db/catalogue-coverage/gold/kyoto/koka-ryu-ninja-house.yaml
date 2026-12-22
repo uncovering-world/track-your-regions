@@ -26,6 +26,7 @@ sources:
   - https://www.japan-guide.com/e/e7025.html
 unmodelled:
   - fact: "The Kōka-ryū ninja house was built in the Genroku era (1688-1704)"
+    class: bounded-date
     missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
 notes: |
   The former house of the Mochizuki, the leading family of the Kōka ninja, built in the Genroku era and standing

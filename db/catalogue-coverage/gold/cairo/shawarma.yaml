@@ -28,8 +28,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
 unmodelled:
   - fact: "Shawarma is a dish of the Levant that a traveller in Cairo expects to eat there, in an Egyptian and a Syrian style"
+    class: belongs-elsewhere
     missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that Cairo's visitor looks for it"
   - fact: "The vertical spit of shawarma came up in the Ottoman Empire in the 19th century, and Britannica credits it to a butcher of Bursa named Iskender"
+    class: first-date
     missing: "when a way of cooking was first used, known only by its century; a dish has no field for it"
 notes: |
   Marinated slices of lamb, beef or chicken stacked on a turning upright spit and shaved off as they brown. Egypt's

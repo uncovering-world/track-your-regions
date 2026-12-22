@@ -15,6 +15,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Cabramatta"
 unmodelled:
   - fact: "Vietnamese food is sold in Cabramatta by many restaurants, bakeries and stalls, Pho Tau Bay, Tan Viet Noodle House and Viet Hoa Hot Bread among them"
+    class: one-of-many-places
     missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
 notes: |
   Pho at Pho Tau Bay, rolls of crusty bread with pork at Viet Hoa, rice paper rolls filled at the table at Phu Quoc,

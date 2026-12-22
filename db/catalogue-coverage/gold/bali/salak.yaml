@@ -18,8 +18,10 @@ sources:
   - "https://www.balipost.com/news/2024/10/04/420620/Sistem-Agroforestri-Salak-Sibetan-Karangasem...html"
 unmodelled:
   - fact: "Bali has a cultivar of its own, salak Bali, crunchy and moist, whose best-known gardens are at Sibetan in Karangasem"
+    class: belongs-elsewhere
     missing: "a fruit of all Indonesia that an island's travellers expect: placed in Indonesia it is not listed in Bali, and the village of its gardens has no file"
   - fact: "The FAO named the salak gardens of Sibetan a Globally Important Agricultural Heritage System in 2024, the first in Indonesia"
+    class: designation
     missing: "an agency's designation of a way of farming and its year, which is no kind and no listing the model holds"
 notes: |
   The fruit of a low, thorny palm, with a brown skin of scales like a snake's. Inside are three

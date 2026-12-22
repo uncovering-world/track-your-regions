@@ -43,6 +43,7 @@ sources:
   - "https://www.potsdamerplatz.de/en/"
 unmodelled:
   - fact: "The clock tower with traffic lights on Potsdamer Platz is a copy of 1997 of the one of 1924, taken down in October 1937"
+    class: lost-original
     missing: "the original of a copy that no longer exists: replica_of names a place that stands"
 notes: |
   Europe's busiest crossing in the 1920s, wasteland beside the Wall for a generation, and the largest building site of the 1990s. The name

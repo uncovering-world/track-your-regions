@@ -22,6 +22,7 @@ sources:
   - "https://concreteplayground.com/sydney/things-to-do/blender-gallery"
 unmodelled:
   - fact: "Blender Gallery was established in 2001"
+    class: founding
     missing: "an institution's founding apart from the use or the building of its house, whose year no page gives"
 notes: |
   A commercial gallery of music photography, with prints of rock stars for sale. No page read gives the point of its

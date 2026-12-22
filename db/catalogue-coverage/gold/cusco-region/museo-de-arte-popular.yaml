@@ -23,6 +23,7 @@ sources:
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
 unmodelled:
   - fact: "The Museo de Arte Popular was created in 1940 by the Instituto Americano de Arte, itself founded in 1937; no page read says when it came to Avenida El Sol"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   Folk art of Cusco in the basement of the city's tourist galleries: the grotesque clay figures of Edilberto

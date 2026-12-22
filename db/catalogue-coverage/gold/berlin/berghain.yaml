@@ -38,8 +38,10 @@ sources:
   - "https://www.visitberlin.de/en/berghain-panorama-bar"
 unmodelled:
   - fact: "Berghain grew out of the club Ostgut, which Norbert Thormann and Michael Teufele ran in a goods station's storehouse on Mühlenstraße from 1998 to 6 January 2003"
+    class: founding
     missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
   - fact: "The heating plant of Berghain is protected with the group of buildings of Karl-Marx-Allee, number 09085197 on Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   One of the most famous techno clubs in the world, in a stately heating plant of the Stalin years: a dance floor in

@@ -18,6 +18,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Woollahra"
 unmodelled:
   - fact: "Daniel Cooper laid the foundations of Woollahra House, from which Woollahra takes its name, in 1856"
+    class: founding
     missing: "when a suburb began and took its name: a quarter states no stood"
 notes: |
   A suburb of tree-lined streets five kilometres east of the centre, next to Paddington, with many art galleries,

@@ -31,6 +31,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "The Inca complex at Písac is dated by its text as no earlier than 1440 and to Pachacútec, who died in 1471"
+    class: bounded-date
     missing: "bounds on a construction no page dates by year: its from and until are the earliest year and the end of the reign, which the statement gives as the years of building"
 notes: |
   Terraces, a walled quarter, tombs in a cliff and a temple with its own Intihuatana, strung along a ridge above the

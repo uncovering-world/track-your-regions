@@ -22,6 +22,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/warringah/curl-curl/curl-curl"
 unmodelled:
   - fact: "The southern rock pool of Curl Curl Beach is of the 1920s, and the northern one was built in 1957 after a larger pool of the 1930s was destroyed by a storm in 1947"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A surf beach of about 1.2 kilometres between Dee Why Beach and Freshwater Beach, facing east-south-east. Its two

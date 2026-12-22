@@ -13,6 +13,7 @@ sources:
   - https://www.japan-guide.com/e/e3977.html
 unmodelled:
   - fact: "Hands-on classes in Kyoto's crafts are offered at many places, the Kyoto Handicraft Center's craft classes and the Nishijin Textile Center's making sessions and kimono classes among them"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The survey line gathers short classes for visitors in Kyoto's crafts and arts: calligraphy, dyeing, woodblock
@@ -20,5 +21,5 @@ notes: |
   classes are taken by school trips and by families and friends between sights (its own page), and the Nishijin
   Textile Center, with short making sessions beside its craftsmen's demonstrations and classes in kimono dressing
   and sewing (its own page); in Uji, Fukujuen's workshop holds tea-grinding classes (japan-guide). No page
-  read describes the classes of the line as one thing, and since the places are many, none is stated (gaps.yaml).
+  read describes the classes of the line as one thing, and since the places are many, none is stated (unmodelled).
   No Wikidata item; no picture, as the classes are of many crafts.

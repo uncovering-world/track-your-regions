@@ -30,6 +30,7 @@ sources:
   - "https://www.egypttoday.com/Article/4/105789/Egypt%E2%80%99s-ancient-Mit-Rahina-Memphis-city-developed-during-tenure-of"
 unmodelled:
   - fact: "Memphis was founded about 3100 BC by King Menes in the tradition Manetho records, and an inscription found in 2012 has it standing before him, under Iry-Hor"
+    class: founding
     missing: "the founding of a city, apart from the building of what stands: no field of a place holds it"
 notes: |
   The first capital of united Egypt, founded by tradition by King Menes about 3100 BC, city of the god Ptah,

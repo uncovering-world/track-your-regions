@@ -19,8 +19,10 @@ sources:
   - https://www.japan-guide.com/e/e3977.html
 unmodelled:
   - fact: "The Japanese tea ceremony is a custom of the whole country that a traveller in Kyoto expects to take part in there"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
   - fact: "A tea ceremony for visitors is offered at many places in and around Kyoto: Camellia in a former geisha house near Kiyomizu-dera, Shōren-in's Kōbun-tei on set days, the municipal tea house Taihō-an in Uji, and Gion Corner's show among them"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The ceremonial preparation of matcha. Eisai of Kennin-ji brought the way of making powdered tea from China
@@ -30,4 +32,4 @@ notes: |
   Kiyomizu-dera, with sessions every hour, and the ceremony held in Shōren-in's Kōbun-tei on the vernal equinox,
   5 May and through November; in Uji the city's tea house Taihō-an by Byōdō-in serves matcha with a lesson in
   the etiquette (japan-guide, Wikivoyage). Gion Corner's show includes one. Since the venues are many and change,
-  none is stated (gaps.yaml).
+  none is stated (unmodelled).

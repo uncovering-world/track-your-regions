@@ -21,6 +21,7 @@ sources:
   - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
 unmodelled:
   - fact: "Land at Strathfield was granted from 1793, subdivided from 1867, and the council that gave the suburb its name was proclaimed on 2 June 1885"
+    class: founding
     missing: "when a suburb was laid out and named: a quarter states no stood"
 notes: |
   An inner-west suburb 13.8 km west of the centre, at a major suburban, intercity and interstate station, whose centre

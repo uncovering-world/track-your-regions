@@ -31,10 +31,13 @@ sources:
   - "https://www.mardigras.org.au/2027-festival/"
 unmodelled:
   - fact: "The first Mardi Gras was a march on the night of 24 June 1978, which ended in 53 arrests; it moved to the summer in 1981"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The first Mardi Gras of 1978 was held in June, and the event was called the Sydney Gay Mardi Gras from 1981 and the Sydney Gay and Lesbian Mardi Gras from 1988"
+    class: founding
     missing: "a festival's earlier form and names; a place has no period for a name and none for what it was before"
   - fact: "The Sydney Gay and Lesbian Mardi Gras has more than a hundred events, in theatres, clubs and cinemas all over the city"
+    class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
 notes: |
   Sydney's festival of LGBTQIA+ life, and the great night of it is the parade: more than twelve thousand people march or ride on some two hundred floats, before the crowds in Oxford Street.

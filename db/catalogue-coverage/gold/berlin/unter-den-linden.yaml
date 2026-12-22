@@ -39,6 +39,7 @@ sources:
   - "https://www.visitberlin.de/en/unter-den-linden"
 unmodelled:
   - fact: "Between Friedrichstraße and Charlottenstraße only the northern of the four rows of trees on Unter den Linden stands in 2026"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
 notes: |
   Berlin's oldest boulevard, 60 m wide, from the Palace Bridge and the Humboldt Forum to Pariser Platz and the Brandenburg Gate, with a walk

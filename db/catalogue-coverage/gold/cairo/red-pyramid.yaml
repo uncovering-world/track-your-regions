@@ -29,6 +29,7 @@ sources:
   - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
 unmodelled:
   - fact: "The Red Pyramid was built in Sneferu's reign, 2613-2589 BC, after the Bent Pyramid, and the pages do not agree on its years"
+    class: bounded-date
     missing: "a construction known only to fall within a reign: construction holds a start and an end, not bounds on them"
 notes: |
   King Sneferu's third pyramid and the first true smooth-sided one that succeeded, the largest at Dahshur: 105 m

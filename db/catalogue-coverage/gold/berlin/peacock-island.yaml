@@ -39,8 +39,10 @@ sources:
   - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-pfaueninsel"
 unmodelled:
   - fact: "The palace on Peacock Island is shut from November to March, while the island is open all year"
+    class: part-state
     missing: "a season of a house in a park: season and closure speak of the whole"
   - fact: "Peacock Island has been a nature reserve since 28 February 1924"
+    class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
 notes: |
   An island of 67 hectares in the Havel, a landscape park with some 400 old oaks and free-walking peacocks. The white palace of 1794-1797

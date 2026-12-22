@@ -24,6 +24,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21916048"
 unmodelled:
   - fact: "A large circular swimming enclosure that could hold 3,000 spectators was built at Clifton Gardens on Chowder Bay by Sydney Ferries Limited after 1906 and burnt down in 1956"
+    class: field-scope
     missing: "a lost work on a natural bay, which states no construction of its own"
 notes: |
   A small bay of the harbour with a beach dotted with palms at Clifton Gardens, tables in the shade and a netted swimming enclosure

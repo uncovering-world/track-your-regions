@@ -40,6 +40,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21946714"
 unmodelled:
   - fact: "Manly Dam was put on the New South Wales State Heritage Register on 18 November 1999 and is on the National Trust Register, and in June 2019 the council decided to nominate its park for the National Heritage List"
+    class: designation
     missing: "a state's listing of a dam and its year, and a nomination that is not a listing"
 notes: |
   A concrete dam 250 metres long and some 20 high at Manly Vale, and the bush park of 375 hectares round its lake. It

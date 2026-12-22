@@ -40,8 +40,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q971514"
 unmodelled:
   - fact: "The first St Mary's was founded as a chapel in 1821, became a cathedral in 1835 and burnt down in 1865; the present cathedral stands in its place"
+    class: founding
     missing: "a church's founding and its earlier building, apart from the construction of what stands"
   - fact: "St Mary's Cathedral was put on the New South Wales State Heritage Register on 3 September 2004"
+    class: designation
     missing: "a state's listing of a cathedral and its year"
 notes: |
   The Catholic cathedral of golden sandstone across the road from Hyde Park, 107 metres long, with a floor of mosaic in the crypt. It faces south, not

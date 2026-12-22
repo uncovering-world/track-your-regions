@@ -49,8 +49,10 @@ sources:
   - "https://www.komische-oper-berlin.de/en/discover/renovation/"
 unmodelled:
   - fact: "While its house on Behrenstraße is rebuilt, the Komische Oper plays at the Schillertheater in Charlottenburg and, for some shows, in a hangar of Tempelhof airport and at the Konzerthaus"
+    class: institution-away
     missing: "a venue an institution uses for a time while its own house is shut; the file is of the house, and use and closure say nothing of where the company went"
   - fact: "The Komische Oper's house on Behrenstraße is a protected monument on Berlin's list, number 09065009"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Berlin's third opera, which sang every work in German until a few years ago, plays operettas and musicals beside

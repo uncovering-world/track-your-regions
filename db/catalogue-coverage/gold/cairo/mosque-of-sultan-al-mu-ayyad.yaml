@@ -32,6 +32,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/مسجد_السلطان_المؤيد_شيخ"
 unmodelled:
   - fact: "The bronze door and a chandelier of al-Mu'ayyad's mosque were taken from the mosque of Sultan Hasan"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   Al-Mu'ayyad Shaykh was held in the prison of Khizanat Shama'il by Bab Zuweila, and once sultan he put his mosque in

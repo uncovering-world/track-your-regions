@@ -24,6 +24,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Maras
 unmodelled:
   - fact: "Salt has been drawn at Maras since before the Incas, by finds of Chanapata pottery from about 700 BC"
+    class: first-date
     missing: "when the working of a site began: it is no building's construction, and the ponds in use are renewed all the time"
 notes: |
   Some 4,500 shallow ponds of stone and clay on a slope at 3,200 m, fed by one salt spring and still worked by

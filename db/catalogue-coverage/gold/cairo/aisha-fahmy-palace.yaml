@@ -31,6 +31,7 @@ sources:
   - "https://www.youm7.com/story/2017/5/18/أسبوع-وزارة-الثقافة-افتتاح-3-مشروعات-ثقافية-مجمع-الفنون-يعود/3240771"
 unmodelled:
   - fact: "Aisha Fahmy lived in the Aisha Fahmy Palace with the actor Youssef Wahbi for six years"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   A classical villa-palace of two floors on the Nile side of Zamalek, built for Ali Fahmy Pasha, with silk and linen

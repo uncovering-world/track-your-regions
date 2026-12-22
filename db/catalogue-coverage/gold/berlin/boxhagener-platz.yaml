@@ -33,6 +33,7 @@ sources:
   - "https://www.berlin.de/en/shopping/markets/flea-markets/"
 unmodelled:
   - fact: "Boxhagener Platz is a protected garden monument, number 09046076 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A lawn with a playground in the middle of Friedrichshain's bars and small shops, known for its Sunday flea market and its Saturday food market.

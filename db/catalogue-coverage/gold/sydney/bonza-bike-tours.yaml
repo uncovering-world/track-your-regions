@@ -18,6 +18,7 @@ sources:
   - "https://bonzabiketours.com/"
 unmodelled:
   - fact: "Bonza Bike Tours has led rides since 2004"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   A firm in The Rocks with guides, bicycles and red helmets. Its best known ride, the Sydney Classic, is an easy round

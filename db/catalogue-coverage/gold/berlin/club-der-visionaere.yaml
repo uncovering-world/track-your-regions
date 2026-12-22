@@ -31,8 +31,10 @@ sources:
   - "https://www.visitberlin.de/en/club-der-visionare"
 unmodelled:
   - fact: "In winter the Club der Visionäre plays on the ship Hoppetosse, which it calls its winter location"
+    class: seasonal-relation
     missing: "a venue that changes with the season; held_at is timed by dates, not by the months of each year"
   - fact: "A wooden annex of the Club der Visionäre burnt on 15 June 2019; the owners said that only a small part of the open deck was hit"
+    class: part-state
     missing: "the loss or the moving of a part, and when: ruined and stood speak of the whole place"
 notes: |
   A former boathouse and its floating planks on the Flutgraben, the ditch between Treptow and Kreuzberg, where people sit over the water in the afternoon and dance to minimal techno into the morning. It is above all

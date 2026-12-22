@@ -20,6 +20,7 @@ sources:
   - https://ja.wikipedia.org/wiki/時代祭
 unmodelled:
   - fact: "The first Jidai Matsuri procession was held on 25 October 1895, after the Heian Shrine was founded for the 1,100th year of the capital"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The Festival of the Ages, one of Kyoto's three great festivals: a costume procession of about 2,000 people in some

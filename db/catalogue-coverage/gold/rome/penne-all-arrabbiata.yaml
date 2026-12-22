@@ -16,6 +16,7 @@ sources:
   - https://it.wikipedia.org/wiki/Cucina_romana
 unmodelled:
   - fact: "Arrabbiata sauce was invented in Rome in the 1950s and 1960s, when spicy food was in fashion in Roman cuisine"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 notes: |
   Pasta in arrabbiata sauce. The item is the sauce, whose usual pasta, penne, the survey

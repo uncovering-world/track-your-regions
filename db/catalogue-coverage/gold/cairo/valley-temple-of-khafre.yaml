@@ -25,6 +25,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
 unmodelled:
   - fact: "The Valley Temple of Khafre was built in Khafre's reign, c. 2558-2532 BC, before the Great Sphinx was begun"
+    class: bounded-date
     missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   The lower temple of Khafre's pyramid complex, where the causeway from the pyramid ends, some 495 m long. It is

@@ -21,6 +21,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21952259"
 unmodelled:
   - fact: "An underwater nature trail, marked by sunken drums linked with chains, leads divers and snorkellers through Gordons Bay"
+    class: field-scope
     missing: "a trail under water inside a bay, which is no route with a line of its own"
 notes: |
   A small bay between Clovelly Beach and Coogee Beach, sheltered by a reef offshore, with only a tiny strip of sand; most

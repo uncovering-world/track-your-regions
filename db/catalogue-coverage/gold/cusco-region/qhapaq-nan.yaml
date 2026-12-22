@@ -29,6 +29,7 @@ sources:
   - https://www.gob.pe/institucion/cultura/noticias/1190409-ministerio-de-cultura-celebra-los-once-anos-de-inscripcion-del-qhapaq-nan-en-la-lista-del-patrimonio-mundial-de-la-unesco
 unmodelled:
   - fact: "The great works of the Inca road network began under Pachacútec and his successors carried them on"
+    class: first-date
     missing: "when a network of roads was begun: it is no building and is met only at its components, so no construction of the whole can be stated"
 notes: |
   The World Heritage property 1459: the listed stretches of the Inca road network, in six countries, with the sites

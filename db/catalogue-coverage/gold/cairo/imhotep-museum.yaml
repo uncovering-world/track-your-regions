@@ -27,6 +27,7 @@ sources:
   - "https://www.openstreetmap.org/way/34068277"
 unmodelled:
   - fact: "The Imhotep Museum opened on 26 April 2006, three years after its building was completed"
+    class: founding
     missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
 notes: |
   The site museum of Saqqara, at the foot of the plateau, named for the architect of the Step Pyramid. Its six halls

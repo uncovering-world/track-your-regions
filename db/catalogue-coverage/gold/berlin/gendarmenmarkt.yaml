@@ -40,6 +40,7 @@ sources:
   - "https://www.visitberlin.de/en/gendarmenmarkt"
 unmodelled:
   - fact: "Gendarmenmarkt has been a protected monument since 5 February 2021, number 09065281 in Berlin's list, and the buildings round it stand there as a group, 09065014"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Often called Berlin's finest square: the concert hall between two churches with the same domed towers, the French Cathedral in the north and

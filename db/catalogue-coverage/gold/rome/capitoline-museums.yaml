@@ -24,6 +24,7 @@ sources:
   - https://it.wikipedia.org/wiki/Musei_Capitolini
 unmodelled:
   - fact: "The Capitoline Museums date their beginning to 1471, when Sixtus IV gave the Lateran bronzes to the people of Rome, and opened to the public in 1734"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The Palazzo dei Conservatori and the Palazzo Nuovo face each other across Michelangelo's Piazza del

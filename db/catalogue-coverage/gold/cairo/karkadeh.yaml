@@ -35,6 +35,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Egypt"
 unmodelled:
   - fact: "Karkadeh is drunk from Senegal to Indonesia, and a traveller in Cairo expects it from the city's vendors and cafés"
+    class: belongs-elsewhere
     missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
 notes: |
   An infusion of the dried crimson calyces of the roselle, tart like cranberry and served very sweet. By the English

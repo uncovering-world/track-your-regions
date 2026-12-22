@@ -33,8 +33,11 @@ sources:
   - "https://travel.detik.com/domestic-destination/d-7203999/cek-harga-tiket-dan-jam-operasional-puri-ubud-dan-megah-itu"
   - "https://www.detik.com/bali/wisata/d-8535771/5-puri-di-bali-yang-terbuka-untuk-wisatawan"
 unmodelled:
-  - {fact: "Ubud Palace took its present form in the reign of Tjokorda Putu Kandel, 1800 to 1823, and no page says in which years", missing: "a building's date known only by the reign of its builder; a period holds a start and an end, not the bounds between which it was built"}
+  - fact: "Ubud Palace took its present form in the reign of Tjokorda Putu Kandel, 1800 to 1823, and no page says in which years"
+    class: bounded-date
+    missing: "a building's date known only by the reign of its builder; a period holds a start and an end, not the bounds between which it was built"
   - fact: "Most of Ubud Palace is the family's and shut: a visitor sees a part of the front court"
+    class: part-state
     missing: "courts shut to visitors: access and closure speak of the whole palace"
 notes: |
   The palace of the royal family at the crossroads of Ubud, across the street from the market: carved gates and

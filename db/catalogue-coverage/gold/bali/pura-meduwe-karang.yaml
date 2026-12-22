@@ -24,6 +24,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Singaraja"
 unmodelled:
   - fact: "Pura Meduwe Karang is of Batara Meduwe Karang, the lord who owns the ground"
+    class: field-scope
     missing: "a Balinese god for whom no Wikidata item was found; dedicated_to holds items"
 notes: |
   The temple of the lord who owns the ground, Batara Meduwe Karang, who guards the fields: one of the main temples of

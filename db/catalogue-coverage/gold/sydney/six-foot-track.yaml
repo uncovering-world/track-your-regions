@@ -33,8 +33,10 @@ sources:
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/six-foot-track"
 unmodelled:
   - fact: "The last part of the Six Foot Track, from the Binda Bush cabins to the Jenolan Caves, is closed while the Jenolan reserve is shut, until March 2027 by the park's alert"
+    class: part-state
     missing: "the closing of one part of a walking track while the rest stays open"
   - fact: "Bowtells Swing Bridge, which carries the Six Foot Track over the Coxs River, was built by the Royal Australian Engineers in 1991 and opened in 1992; it was closed for safety in March 2023 and a contract to rebuild it was given in 2024"
+    class: field-scope
     missing: "the building and closing of a bridge on a walking track"
 notes: |
   An old horse track from Katoomba to the Jenolan Caves, now a hard walk of three days. It goes down Nellies Glen into

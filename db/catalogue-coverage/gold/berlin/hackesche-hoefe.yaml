@@ -35,6 +35,7 @@ sources:
   - "https://www.visitberlin.de/en/hackesche-hofe"
 unmodelled:
   - fact: "The Hackesche Höfe have been a protected monument since 1977, number 09080215 in Berlin's list; the tourist office says since 1972"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Eight courts one behind the other between Rosenthaler Straße and Sophienstraße, the largest group of its sort in Germany. The first, by August Endell, has

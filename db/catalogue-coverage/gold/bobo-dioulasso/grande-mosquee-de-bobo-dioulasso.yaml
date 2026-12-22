@@ -39,8 +39,10 @@ sources:
   - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
 unmodelled:
   - fact: "The mosque of Dioulassoba is dated to 1812-1832, to 1870-1880, to 1880-1890 and to 1893, the last by its own community"
+    class: uncertain
     missing: "a construction the sources date in several ways; construction holds one span and not that it is disputed"
   - fact: "The central minaret of the mosque of Dioulassoba fell on 8 and 13 August 2021, a study for its rebuilding was handed over on 14 January 2022, and no page read says that it was rebuilt"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The largest earth mosque in the Sudano-Sahelian style in the country, whitewashed, with cone minarets bristling

@@ -43,8 +43,10 @@ sources:
   - "https://www.visitberlin.de/en/brandenburg-gate"
 unmodelled:
   - fact: "Ten and more sculptors, among them Conrad Nicolaus Boy, Christian Unger and Johannes Eckstein, carved the reliefs of the Brandenburg Gate to other men's models"
+    class: many-hands
     missing: "the makers of a work of many hands: maker would state the few named as the whole"
   - fact: "The Brandenburg Gate is a protected monument on Berlin's list, number 09065019"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The one gate left of Berlin's customs wall, 26 m high, of sandstone, with six Doric columns on each front, after the gateway

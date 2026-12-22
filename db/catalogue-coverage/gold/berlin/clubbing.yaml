@@ -23,10 +23,13 @@ sources:
   - "https://www.visitberlin.de/en/berghain-panorama-bar"
 unmodelled:
   - fact: "Berlin's techno culture was entered in Germany's list of living heritage on 13 March 2024"
+    class: designation
     missing: "a national list of living heritage and the year of the entry; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Berlin's techno nights are held in many clubs, Berghain, Tresor, the Kater and the Club der Visionäre among them"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
   - fact: "Berlin's first techno club, Tresor, opened on 13 March 1991"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
 notes: |
   The night may last until Monday morning. It grew up after the Wall fell, in vaults, power stations and storehouses that nobody used, and Germany counts Berlin's techno culture among its living heritage since March 2024.

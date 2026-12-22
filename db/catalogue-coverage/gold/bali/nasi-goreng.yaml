@@ -22,6 +22,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Nasi goreng is on the menu of nearly every warung and hotel of Bali, and a dish of all Indonesia and its neighbours"
+    class: belongs-elsewhere
     missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
 notes: |
   Rice boiled beforehand and fried with shallots, garlic, chilli, shrimp paste and sweet soy sauce, dark and a little

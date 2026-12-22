@@ -24,8 +24,10 @@ sources:
   - https://www.japan-guide.com/e/e3932.html
 unmodelled:
   - fact: "Hōsen-in began as the Ryōshō-bō, founded by Sōkai in the Katei era (1235-1238) as a sub-temple of Shōrin-in, which is last recorded in 1466-1467 and is held to have lapsed after"
+    class: founding
     missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Hōsen-in's corridor ceiling is made of the floorboards of Fushimi Castle on which Torii Mototada and his men killed themselves in 1600"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A small sub-temple in Ōhara, visited for its "picture-frame garden", seen through the open pillars of the study

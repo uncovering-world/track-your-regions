@@ -24,6 +24,7 @@ sources:
   - "https://egyptianstreets.com/2025/03/20/best-day-trips-from-cairo-hurghada-and-sharm-el-sheikh/"
 unmodelled:
   - fact: "Lake Qarun is a protected area under Egyptian law and was designated a Ramsar wetland, site 2040, on 4 June 2012"
+    class: designation
     missing: "a protected area and an international wetland designation over a place, with its date and number, which is neither a kind nor a heritage listing"
 notes: |
   A salt lake in the Fayoum depression, its surface about 43 m below the sea (45 by the Arabic article), and what is

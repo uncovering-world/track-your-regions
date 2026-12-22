@@ -18,6 +18,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Maquis_(restaurant)"
 unmodelled:
   - fact: "A night out in Bobo-Dioulasso is spent in any of its maquis and dancing bars, none of which has a file"
+    class: one-of-many-places
     missing: "a custom kept at an open set of houses, which held_at would have to state whole"
 notes: |
   Tables in a yard or on the street, cold beer, grilled chicken and fish, and a band or a sound system till late.

@@ -29,10 +29,13 @@ sources:
   - "https://museos.cultura.pe/museos/museo-hist%C3%B3rico-regional-de-cusco"
 unmodelled:
   - fact: "The house of the Inca Garcilaso is dated only by its style, of the end of the 16th century and the beginning of the 17th"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The house of the Inca Garcilaso stands on Inca terraces of the square of Cusipata"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "The chronicler Inca Garcilaso de la Vega was born and lived in the house of the Museo Histórico Regional in Cusco"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The house where the chronicler Inca Garcilaso de la Vega, son of a Spanish captain and an Inca princess, was born

@@ -23,8 +23,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Sydney's_Inner_West"
 unmodelled:
   - fact: "Richard Stanton bought 50 acres in 1901 and laid out Haberfield as a garden suburb"
+    class: founding
     missing: "when a planned suburb was laid out: a quarter states no stood, and a construction is of one building"
   - fact: "The entire suburb of Haberfield is heritage-listed"
+    class: designation
     missing: "a heritage listing of a whole suburb; no page read gives its year"
 notes: |
   A garden suburb of the Federation years, 6.5 km west of the centre: detached brick houses in gardens on tree-lined

@@ -26,8 +26,10 @@ sources:
   - "https://www.sydneyolympicpark.nsw.gov.au/about-us"
 unmodelled:
   - fact: "The ground of Sydney Olympic Park held brickworks from 1910 and the State Abattoir from 1913 to 1988 before it was made over for the Games of 2000"
+    class: founding
     missing: "what the ground was before the place, a use older than the place's own start"
   - fact: "Several sites of Sydney Olympic Park are listed as heritage, among them the cauldron of the Games of 2000"
+    class: designation
     missing: "a council's, a trust's or an institute's listing of a building, and its year"
 notes: |
   The ground of the Games of 2000, some 20 kilometres west of the city. In the stadium Cathy Freeman won her gold medal, and in the pool, where anyone may swim, Ian Thorpe won his medals. Matches, concerts and the Royal Easter Show fill it still.

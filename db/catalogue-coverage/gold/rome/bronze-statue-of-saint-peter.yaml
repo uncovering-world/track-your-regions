@@ -17,7 +17,8 @@ sources:
   - https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro
 unmodelled:
   - fact: "The bronze St Peter is attributed to Arnolfo di Cambio, and some date it to the 5th century"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   The seated bronze against the north-east pier of the crossing, its foot worn by pilgrims. It is attributed
-  to Arnolfo di Cambio, late 13th century; some date it to the 5th. An attribution is not held (gaps.yaml).
+  to Arnolfo di Cambio, late 13th century; some date it to the 5th. An attribution is not held (unmodelled).

@@ -17,6 +17,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Cirina_butyrospermi"
 unmodelled:
   - fact: "Shea caterpillars are eaten in all of Burkina Faso, and a traveller in Bobo-Dioulasso expects them on its streets in season"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
 notes: |
   The caterpillars of the moth Cirina butyrospermi, which live on the shea tree alone: fried till they crunch, and

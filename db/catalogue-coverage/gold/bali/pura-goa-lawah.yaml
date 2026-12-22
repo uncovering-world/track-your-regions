@@ -26,8 +26,11 @@ sources:
   - "https://www.balipost.com/news/2025/12/07/511259/Pedudusan-Agung-di-Pura-Goa...html"
   - "https://www.detik.com/bali/wisata/d-8066015/rekomendasi-wisata-gua-di-bali-yang-wajib-dikunjungi"
 unmodelled:
-  - {fact: "Pura Goa Lawah is held to have been founded in the 11th century by Mpu Kuturan, in the Shaka year 929, 1007, by palm-leaf books", missing: "a maker or founder known by tradition alone: maker states one as known"}
+  - fact: "Pura Goa Lawah is held to have been founded in the 11th century by Mpu Kuturan, in the Shaka year 929, 1007, by palm-leaf books"
+    class: uncertain
+    missing: "a maker or founder known by tradition alone: maker states one as known"
   - fact: "Pura Goa Lawah is of the god Maheswara and the dragon Basukih"
+    class: field-scope
     missing: "a Balinese god for whom no Wikidata item was found; dedicated_to holds items"
 notes: |
   A temple built round the mouth of a cave where thousands of bats sleep by day and from which they fly out in clouds

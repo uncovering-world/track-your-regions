@@ -18,8 +18,10 @@ sources:
   - "https://egyptianstreets.com/2022/05/22/el-ahwa-exploring-the-everyday-egyptian-mans-favourite-leisurely-haunt/"
 unmodelled:
   - fact: "Tea is the national drink of Egypt, ahead of coffee, and a traveller in Cairo expects to drink it with mint in a coffee house"
+    class: belongs-elsewhere
     missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
   - fact: "Egyptians have known tea since the 16th century, and it spread during the First World War"
+    class: first-date
     missing: "when a drink came into a country, known only by its century; a drink has no field for it"
 notes: |
   Black tea in a glass, very sweet, with fresh mint on request. Koshari tea, the way of Lower Egypt, is loose tea

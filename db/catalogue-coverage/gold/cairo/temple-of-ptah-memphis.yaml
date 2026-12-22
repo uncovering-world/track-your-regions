@@ -26,6 +26,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/معبد_بتاح"
 unmodelled:
   - fact: "The pillared hall of the Temple of Ptah at Memphis was built under Ramesses II, 1279-1213 BC, and the temple before it began at a date no page gives"
+    class: bounded-date
     missing: "a phase known only by a reign and a beginning that is not known: construction would read the reign's bounds as the years of building"
 notes: |
   The great temple of Memphis, Hut-ka-Ptah, the largest and most important of the city, from whose name the word

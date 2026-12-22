@@ -19,8 +19,10 @@ sources:
   - "https://ar.wikipedia.org/wiki/أم_علي_(حلوى)"
 unmodelled:
   - fact: "Umm Ali is a national dessert of Egypt that a traveller in Cairo expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
   - fact: "The first known recipe of Umm Ali is of the 19th century, though legend ties it to the death of Shajar al-Durr in 1257"
+    class: first-date
     missing: "a dish's first recorded date, apart from the date a legend gives it"
 notes: |
   Torn bread or puff pastry with nuts, coconut and raisins, under hot sweet milk and cream, baked till golden.

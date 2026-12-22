@@ -19,10 +19,13 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/redfern-and-waterloo"
 unmodelled:
   - fact: "William Redfern was granted the 100 acres that became Redfern in 1817; it became a borough in August 1859, and the Municipality of Redfern merged with the City of Sydney on 1 January 1949"
+    class: founding
     missing: "a suburb's first grant and its years as a town of its own: a quarter states no stood"
   - fact: "A Heritage Conservation Area covers much of Redfern"
+    class: designation
     missing: "a council's conservation area over a quarter; no page read gives its year"
   - fact: "Terraces of the Block on Eveleigh Street, Redfern, were demolished from 1997 and in 2004"
+    class: part-state
     missing: "the loss of part of a quarter whose other streets stand"
 notes: |
   The inner suburb three kilometres south of the centre, of Victorian terraces, small bars and galleries, with Redfern

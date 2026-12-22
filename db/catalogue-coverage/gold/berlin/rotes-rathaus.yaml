@@ -42,6 +42,7 @@ sources:
   - "https://www.berlin.de/rbmskzl/service/rotes-rathaus/architekturgeschichte/"
 unmodelled:
   - fact: "The Rotes Rathaus has been a protected monument since 1979"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Berlin's town hall, named after its red brick and not after its politics, with a tower 94 m high. A frieze of 36 terracotta panels round

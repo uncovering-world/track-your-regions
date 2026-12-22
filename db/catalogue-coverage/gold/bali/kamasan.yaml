@@ -27,8 +27,10 @@ sources:
   - https://www.wikidata.org/wiki/Q6356113
 unmodelled:
   - fact: "The name of Kamasan is mentioned as early as 1072, in the reign of King Anak Wungsu"
+    class: first-date
     missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
   - fact: "Indonesia listed the painting of Kamasan as intangible cultural heritage in 2015"
+    class: designation
     missing: "a state's designation of a craft, and its year; no field holds it"
 notes: |
   The village just south of Semarapura where Bali's classical painting comes from: flat figures of the shadow theatre,

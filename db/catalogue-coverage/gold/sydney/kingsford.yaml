@@ -19,6 +19,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Kingsford,_New_South_Wales"
 unmodelled:
   - fact: "Kingsford was known as South Kensington until it was renamed in 1936"
+    class: founding
     missing: "when a suburb took its name: a quarter states no stood"
 notes: |
   A suburb six kilometres south-east of the centre, next to the University of New South Wales, with a strip of shops

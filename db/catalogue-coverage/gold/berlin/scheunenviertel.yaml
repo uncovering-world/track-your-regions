@@ -22,6 +22,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Scheunenviertel_(Berlin)"
 unmodelled:
   - fact: "Barns stood on the ground of the Scheunenviertel from 1672, when the elector banned them inside the walls, and it was built over with houses from about 1780"
+    class: founding
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
 notes: |
   The barn quarter north-west of Alexanderplatz. The name has meant different ground: first the lanes round today's Rosa-Luxemburg-Platz, a poor

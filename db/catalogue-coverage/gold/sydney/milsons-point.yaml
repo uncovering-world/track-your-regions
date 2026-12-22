@@ -20,6 +20,7 @@ sources:
   - "https://www.northsydney.nsw.gov.au/"
 unmodelled:
   - fact: "James Milson, after whom Milsons Point is named, was granted 50 acres there in 1824"
+    class: founding
     missing: "when a suburb was first granted and named: a quarter states no stood"
 notes: |
   The small harbour suburb at the northern end of the Harbour Bridge, on its western side, with a railway station, a

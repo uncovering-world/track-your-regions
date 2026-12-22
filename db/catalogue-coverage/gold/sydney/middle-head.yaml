@@ -43,6 +43,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21908836"
 unmodelled:
   - fact: "The Middle Head Military Fortifications were put on the New South Wales State Heritage Register on 2 April 1999, and the Chowder Bay Barracks Group beside them on the Commonwealth Heritage List in 2004"
+    class: designation
     missing: "a state's and a nation's own listing of a fort and their years"
 notes: |
   A headland of Mosman that faces the gap between North Head and South Head, in the country of the Borogegal. The

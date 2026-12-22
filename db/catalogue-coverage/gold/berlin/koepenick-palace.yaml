@@ -37,6 +37,7 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/schloss-koepenick/plan-your-visit/"
 unmodelled:
   - fact: "Köpenick Palace has been a listed monument since the 1980s"
+    class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
 notes: |
   A Baroque palace on an island beside the old town of Köpenick, with a chapel, a small park and rooms of Renaissance, Baroque and Rococo

@@ -20,6 +20,7 @@ sources:
   - "https://egymonuments.gov.eg/en/news/the-grand-egyptian-museum-receives-163-pieces-from-the-treasures-of-the-golden-king-tutankhamun-1"
 unmodelled:
   - fact: "Tutankhamun's treasures are 5,398 objects, of which the mask, the throne and the coffins are works of their own"
+    class: field-scope
     missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
 notes: |
   What Howard Carter found from November 1922 in the tomb KV62 in the Valley of the Kings: 5,398 objects, among them

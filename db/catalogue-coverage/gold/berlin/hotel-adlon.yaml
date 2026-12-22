@@ -37,8 +37,10 @@ sources:
   - "https://www.openstreetmap.org/relation/4582978"
 unmodelled:
   - fact: "The first Hotel Adlon, built for Lorenz Adlon by Carl Gause and Robert Leibnitz from 1905 and opened by the emperor in October 1907, burnt out in the first days of May 1945; its walls were cleared by 1952, and a side wing went on as a hotel and then an apprentices' hostel until it was blown up in 1984"
+    class: founding
     missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
   - fact: "The Palais Redern, by Karl Friedrich Schinkel, stood on the ground of the Hotel Adlon and was pulled down in 1906 with the emperor's leave, against public protest"
+    class: founding
     missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
 notes: |
   The grand hotel beside the Brandenburg Gate, and a building of 1997: what looks like the emperor's time is a house with one storey more than the old one, put up in its manner on its ground after the Wall fell.

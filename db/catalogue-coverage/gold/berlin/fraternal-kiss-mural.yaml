@@ -22,6 +22,7 @@ sources:
   - "https://www.visitberlin.de/en/east-side-gallery"
 unmodelled:
   - fact: "The Fraternal Kiss was painted in the spring of 1990 and painted again by the same artist in 2009, when the wall was repaired"
+    class: field-scope
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The best known of the paintings on the East Side Gallery, after Régis Bossu's photograph of Brezhnev and Honecker kissing at the 30th

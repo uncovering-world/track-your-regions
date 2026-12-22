@@ -22,6 +22,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
 unmodelled:
   - fact: "Bissap is drunk in all of West Africa, and a traveller in Bobo-Dioulasso is offered it as a guest"
+    class: belongs-elsewhere
     missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
 notes: |
   The red calyces of the roselle steeped, sweetened and drunk cold, with mint or ginger. The file is of the West

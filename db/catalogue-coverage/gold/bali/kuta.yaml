@@ -25,6 +25,7 @@ sources:
   - "https://www.detik.com/bali/wisata/d-8494186/abrasi-pantai-kuta-kian-parah-penanganan-tunggu-pemerintah-pusat"
 unmodelled:
   - fact: "Waves have eaten into Kuta Beach: in May 2026 parts of its jogging path were broken, tilted or gone, and sand was being moved back until the central government's work begins"
+    class: part-state
     missing: "a part of a place in ruins or lost while the rest is open; closure and access speak of the whole"
 notes: |
   Bali's best-known beach resort, 12 km south of the centre of Denpasar and near the airport: a sandy beach facing west to

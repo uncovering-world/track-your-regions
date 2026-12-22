@@ -273,7 +273,7 @@ describe('what a change asks for', () => {
     // `.semgrepignore` leaves YAML and JSON out, which is every file of the gold folder, so the Semgrep job
     // would read nothing; gitleaks reads every file. The unit lane's comparison spec reads Rome's gold, and a
     // YAML file is prose too, whose notes the pointer lint reads.
-    for (const path of ['db/catalogue-coverage/gold/rome/colosseum.yaml', 'db/catalogue-coverage/gold/gaps.yaml']) {
+    for (const path of ['db/catalogue-coverage/gold/rome/colosseum.yaml', 'db/catalogue-coverage/gold/gap-classes.yaml']) {
       expect(applying([path]), path).toEqual(['security:secrets', 'lint:pointers', 'gold:check', 'lint:shrunk', 'test:backend']);
       const out = outputs([path]);
       expect(out.job_security_node, path).toBe('false');

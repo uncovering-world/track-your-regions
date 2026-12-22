@@ -34,8 +34,10 @@ sources:
   - https://ja.wikipedia.org/wiki/建仁寺
 unmodelled:
   - fact: "Kennin-ji's abbot's hall was built in 1487 at Ankoku-ji in Aki and moved to the temple in 1599, its Rōmon gate stood at Myōkō-ji in Narutaki until it was moved here in 1885, and its Sanmon, of the late Edo period, at Annei-ji in Shizuoka until 1923"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Kennin-ji's north gate is dated only to the Kan'ei era (1624-1645), its Chinese gate to the Kanbun era (1661-1673) and its west gate to the Bunka era (1804-1818)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Kennin-ji branch of Rinzai Zen, third of the Five Mountains of Kyoto, at the south end of

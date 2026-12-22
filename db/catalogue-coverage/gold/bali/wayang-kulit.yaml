@@ -22,8 +22,10 @@ sources:
   - https://finnsbeachclub.com/guides/shadow-puppets-bali-indonesia-wayang-kulit/
 unmodelled:
   - fact: "Wayang kulit is a theatre of Java and Bali both, which a traveller on Bali expects to see there"
+    class: belongs-elsewhere
     missing: "a custom of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali, and placing it in Bali too would claim it as Bali's"
   - fact: "Shadow plays are given at rites all over Bali and for visitors in Ubud, at Oka Kartini three days a week among others"
+    class: one-of-many-places
     missing: "an open set of stages, none of which has a file; held_at states its venues whole"
 notes: |
   One man, the dalang, sits behind a lit cloth and moves, voices and conducts a whole cast of cut leather, through stories of

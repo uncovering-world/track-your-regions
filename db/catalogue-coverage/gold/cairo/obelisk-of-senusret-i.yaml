@@ -25,6 +25,7 @@ sources:
   - "https://www.egypttoday.com/Article/4/118907/Meet-the-Obelisk-of-Senusret-I"
 unmodelled:
   - fact: "The Obelisk of Senusret I was raised in his reign, 1956-1911 BC; no page gives the year"
+    class: bounded-date
     missing: "a monument dated by a reign: construction would read the reign's first and last years as its own"
 notes: |
   The last standing monument of ancient Heliopolis, Iunu, the city of the sun god Ra: an obelisk of red Aswan

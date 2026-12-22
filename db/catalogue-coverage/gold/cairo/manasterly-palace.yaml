@@ -29,6 +29,7 @@ sources:
   - "https://aawsat.com/node/5136349"
 unmodelled:
   - fact: "The harem of the Manasterly Palace was demolished for a water station, and only the men's halls stand"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   What is left of the palace that Hassan Fuad Pasha al-Manasterly, governor of Cairo, had built at the southern tip of

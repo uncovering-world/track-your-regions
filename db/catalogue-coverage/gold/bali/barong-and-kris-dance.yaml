@@ -28,8 +28,10 @@ sources:
   - https://finnsbeachclub.com/guides/barong-dance-bali/
 unmodelled:
   - fact: "The barong dance in its sacred form is danced in temples all over Bali"
+    class: one-of-many-places
     missing: "the open set of stages and temples of one dance; held_at names the stages for visitors"
   - fact: "Indonesia listed the barong dance as national intangible heritage between 2013 and 2019"
+    class: designation
     missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
 notes: |
   The fight of Barong, king of the good spirits, a shaggy masked beast danced by two men, with Rangda, queen of the demons.

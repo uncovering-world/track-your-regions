@@ -32,6 +32,7 @@ sources:
   - "https://www.visitberlin.de/en/bergmannstrasse"
 unmodelled:
   - fact: "Many houses, two schools, the transformer station and the graveyards on Bergmannstraße are protected monuments, the station under number 09031137"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The main street of the Bergmannkiez in the west of Kreuzberg, from Mehringdamm to Südstern: thrift shops, cafés, restaurants, and the

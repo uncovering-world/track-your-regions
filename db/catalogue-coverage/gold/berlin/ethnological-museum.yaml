@@ -27,6 +27,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berliner_Schloss"
 unmodelled:
   - fact: "Berlin's Ethnological Museum was founded in 1873, and was in a house of its own from 1886 and in Dahlem until January 2017 before the Humboldt Forum"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   Outrigger boats of the Pacific, Benin bronzes, and voices recorded round the world, from a collection of some 500,000 objects, much of it gathered under

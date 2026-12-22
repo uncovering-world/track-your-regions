@@ -26,8 +26,10 @@ sources:
   - "https://www.berliner-unterwelten.de/en/the-association/general-information.html"
 unmodelled:
   - fact: "The association Berliner Unterwelten was founded in 1997 and led its first public tour in 1999, through the bunker in the underground station Gesundbrunnen"
+    class: first-date
     missing: "a start of an activity, which states no stood"
   - fact: "The seven public tours of Berliner Unterwelten go into bunkers and tunnels in several parts of the city, among them Gesundbrunnen, Humboldthain, Pankstraße, Dresdener Straße and Fichtestraße"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   An association opens what lies under Berlin, with guides: air-raid shelters behind a green door of the station Gesundbrunnen, the flak tower of Humboldthain, a nuclear shelter of the Cold War at Pankstraße, a tunnel at Dresdener Straße,

@@ -30,6 +30,7 @@ sources:
   - https://it.wikipedia.org/wiki/Villa_Falconieri
 unmodelled:
   - fact: "Cardinal Gonzaga's enlargement of Villa Falconieri is dated only from his purchase in 1587, and Borromini's renovation only from Orazio Falconieri's purchase in 1628"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   One of the Tusculan villas above Frascati, first called Villa Rufina after Monsignor Alessandro Rufini, who built

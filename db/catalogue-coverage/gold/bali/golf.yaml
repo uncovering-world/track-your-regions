@@ -16,6 +16,7 @@ sources:
   - https://www.nowbali.co.id/upcoming-events/marriott-international-bali-charity-golf-day-2026/
 unmodelled:
   - fact: "Bali is played on five courses that a guide ranks best, Bali National at Nusa Dua, New Kuta on the Bukit and Handara at Bedugul among them"
+    class: one-of-many-places
     missing: "an open set of courses; held_at states its venues whole, and none has a file"
 notes: |
   Bali has a course at Nusa Dua, one on the cliffs of Pecatu above the sea and one in the cool hills of Bedugul, Handara,

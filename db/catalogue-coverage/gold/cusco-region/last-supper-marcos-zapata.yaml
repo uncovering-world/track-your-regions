@@ -19,6 +19,7 @@ sources:
   - https://en.wikipedia.org/wiki/Marcos_Zapata
 unmodelled:
   - fact: "Marcos Zapata's Last Supper was painted in 1753"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   A large oil of the Cusco School whose table holds the food of the Andes: a roast cuy, or guinea pig, before

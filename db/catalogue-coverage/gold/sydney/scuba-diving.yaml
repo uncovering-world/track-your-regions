@@ -16,6 +16,7 @@ sources:
   - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
 unmodelled:
   - fact: "Sydney is dived at many sites, Shelly Beach, Bare Island, Chowder Bay, Gordons Bay, Long Reef and the wreck of the Valiant off Barrenjoey among them"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   Weedy sea dragons off Kurnell, sponge gardens at Bare Island, White's seahorses on the nets of Chowder Bay, and grey

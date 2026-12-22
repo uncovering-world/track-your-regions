@@ -35,6 +35,7 @@ sources:
   - "https://www.visitberlin.de/en/museum-berlin-karlshorst"
 unmodelled:
   - fact: "The house of the Museum Berlin-Karlshorst is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The house in which the commanders of the German forces signed the unconditional surrender before those of the Soviet Union, the United

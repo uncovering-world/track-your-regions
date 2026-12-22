@@ -30,6 +30,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/مسجد_ومدرسة_السلطان_الناصر_حسن"
 unmodelled:
   - fact: "The architect of Sultan Hasan's mosque is not known, and Max Herz guessed at a Byzantine trained in a Seljuk land"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   The giant of Mamluk building below the Citadel, 7,906 m2 by the article and just over a hectare

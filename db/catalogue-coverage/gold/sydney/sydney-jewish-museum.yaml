@@ -31,6 +31,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q1722305"
 unmodelled:
   - fact: "The hall of the Sydney Jewish Museum, the NSW Jewish War Memorial, is heritage-listed"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A museum founded by survivors of the Holocaust, John Saunders first among them, in the hall that Sydney's Jews built for those who served in the First

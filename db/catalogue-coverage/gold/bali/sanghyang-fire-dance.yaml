@@ -22,10 +22,13 @@ sources:
   - https://www.nowbali.co.id/balis-nightly-cultural-performances/
 unmodelled:
   - fact: "The sacred sanghyang is danced in the temples of single villages, such as Banjarangkan in Klungkung and Bungamekar on Nusa Penida, and its fire dance is staged for visitors after a kecak, as at Pura Dalem Taman Kaja in Ubud"
+    class: one-of-many-places
     missing: "the villages that keep a rite and the stages that show it, an open set that held_at would have to state whole"
   - fact: "At Banjarangkan the Sang Hyang Jaran is danced on every Buda Umanis Medangsia, once in the 210 days of the pawukon"
+    class: moving-season
     missing: "a day of the 210-day calendar, which falls in other months each time, so no season holds it"
   - fact: "Indonesia listed the sanghyang dance as national intangible heritage between 2013 and 2019"
+    class: designation
     missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
 notes: |
   A trance rite older than Hinduism on Bali: a spirit, hyang, enters the dancer, to drive off sickness. In the dedari it is

@@ -19,6 +19,7 @@ sources:
   - https://www.japan-guide.com/e/e3975.html
 unmodelled:
   - fact: "Jōchō's Amida of the Phoenix Hall was made for the hall's dedication in 1053"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   The jōroku seated Amida of joined-block Japanese cypress, gilt, about 2.8 m, under a carved wooden canopy, made by

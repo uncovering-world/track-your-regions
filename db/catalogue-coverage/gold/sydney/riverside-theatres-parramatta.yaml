@@ -34,6 +34,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/riverside-theatre-parramatta"
 unmodelled:
   - fact: "The Riverside Theatres of Parramatta stand where a public bath house stood"
+    class: founding
     missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
 notes: |
   Western Sydney's theatre centre on the river, with halls of 761, 213 and 88 seats, the largest of them after the

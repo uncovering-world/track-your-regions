@@ -44,6 +44,7 @@ sources:
   - "https://www.aquarium-berlin.de/en/tickets-service/tickets-pricing"
 unmodelled:
   - fact: "Aquarium Berlin is protected together with the zoo, number 09050439 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Fish, corals and jellyfish on the ground floor, reptiles above and insects at the top, in a house by the zoo's Elephant Gate. The hall in its middle, where one

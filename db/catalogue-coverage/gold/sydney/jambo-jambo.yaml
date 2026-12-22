@@ -22,6 +22,7 @@ sources:
   - "https://www.notquitenigella.com/2019/11/13/jambo-jambo-glebe/"
 unmodelled:
   - fact: "The Ethiopian restaurant Jambo Jambo of Sydney opened in Crows Nest in 2012 and moved to Glebe in 2018"
+    class: founding
     missing: "a place's founding before it came to its present house"
 notes: |
   Joseph Bekele's Ethiopian restaurant: stews on injera, the spongy flat bread, eaten by hand from one platter for two

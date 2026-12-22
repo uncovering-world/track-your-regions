@@ -20,10 +20,13 @@ sources:
   - "https://egyptianstreets.com/2026/06/14/the-emotional-role-of-el-ahwa-where-little-goes-a-long-way/"
 unmodelled:
   - fact: "The ahwa is a coffee house of all Egypt that a traveller in Cairo expects to sit in there"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
   - fact: "Some say that Cairo has more than 20,000 coffee houses; El Fishawy, El Horreya and Café Riche are the ones of the gold"
+    class: one-of-many-places
     missing: "a custom kept at an open set of houses, of which the gold can name only the few it has files for"
   - fact: "Coffee houses reached Cairo by the early 16th century, and by the same page Egypt's first ahwa opened around the 1850s"
+    class: first-date
     missing: "the date a class of houses first appeared in a place, which the source gives in two ways; a class object has no period of its own"
 notes: |
   Anything from a counter with plastic chairs and tables put out on the street to a decorated old room: tea more

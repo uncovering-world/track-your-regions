@@ -40,8 +40,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q42915912"
 unmodelled:
   - fact: "The buildings of the Justice and Police Museum were put on the New South Wales State Heritage Register on 2 April 1999"
+    class: designation
     missing: "a state's listing of a building and its year"
   - fact: "The collection of the Justice and Police Museum began as the Police Museum opened at Police Headquarters in 1910, which later moved to the Redfern Police Barracks"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   Three linked sandstone buildings behind Circular Quay, two courts and a police station, with cells, a dock, mug shots and weapons taken from

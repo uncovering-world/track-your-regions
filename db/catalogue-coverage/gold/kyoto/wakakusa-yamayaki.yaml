@@ -23,6 +23,7 @@ sources:
   - https://en.wikipedia.org/wiki/Mount_Wakakusa
 unmodelled:
   - fact: "The burning of Mount Wakakusa was done by the end of the Edo period, with Tōdai-ji, Kōfuku-ji and the Nara magistrate present, became an official event only in the Meiji period, and has been held at night since the late Meiji period"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The yearly burning of the dead grass of Mount Wakakusa, at the east end of Nara Park, after a display of fireworks;

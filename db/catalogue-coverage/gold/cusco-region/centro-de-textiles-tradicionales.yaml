@@ -26,6 +26,7 @@ sources:
   - https://www.textilescusco.org/
 unmodelled:
   - fact: "The Centro de Textiles Tradicionales del Cusco was founded in 1996, before it bought and rebuilt its house on Avenida El Sol"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The weavers' own centre, which works with ten communities of the region: a small museum of how the cloth is made,

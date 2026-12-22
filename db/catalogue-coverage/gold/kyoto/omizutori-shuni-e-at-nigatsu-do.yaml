@@ -19,6 +19,7 @@ sources:
   - https://ja.wikipedia.org/wiki/修二会
 unmodelled:
   - fact: "By the Tōdaiji yōroku, Jitchū first held the Shuni-e at Tōdai-ji in 752, for fourteen days from the 1st day of the 2nd month; it has never lapsed since, and 2023 was its 1,272nd time"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The Shuni-e of Tōdai-ji's Nigatsu-dō, the Eleven-Faced Kannon repentance (十一面悔過), held by eleven monks for two

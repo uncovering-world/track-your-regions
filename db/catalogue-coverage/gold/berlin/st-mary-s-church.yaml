@@ -42,6 +42,7 @@ sources:
   - "https://www.visitberlin.de/en/marienkirche"
 unmodelled:
   - fact: "St. Mary's Church is thought to be of about 1270, and is first named on 3 January 1292"
+    class: bounded-date
     missing: "a year that is the first word of a place, not its start"
 notes: |
   The oldest town church of Berlin still in use, of brick on walls of field stones, in a park where a dense quarter

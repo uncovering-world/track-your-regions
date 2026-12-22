@@ -27,10 +27,13 @@ sources:
   - "https://www.openstreetmap.org/way/317216617"
 unmodelled:
   - fact: "Der Kegel is a climbing tower and bouldering hall that travellers go to"
+    class: no-kind
     missing: "a kind for a sports hall or a climbing wall: no kind of the list takes it"
   - fact: "The tower of Der Kegel is an air-raid tower put up between the two world wars; no page read gives the year"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The tower of Der Kegel is a protected monument by itself"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A pointed concrete air-raid tower of the Winkel type on the RAW grounds, 18.7 m high, climbed today from the

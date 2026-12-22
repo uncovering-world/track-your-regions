@@ -44,6 +44,7 @@ sources:
   - "https://www.openstreetmap.org/way/607379151"
 unmodelled:
   - fact: "More than four fifths of the bricks and the barn doors of the Stables Theatre in Sydney, demolished in 2025, go into the front of the Griffin Theatre being built in its place"
+    class: reused-part
     missing: "an old part taken into a new building, which keeps no date and no place of its own"
 notes: |
   The theatre of 105 seats on a hill of Kings Cross where Australian playwriting was launched, by Nimrod and then by Griffin, which plays nothing but new Australian plays. The house no longer stands. Griffin bought it in November 2022, and builds in its place a larger one, to be named the Griffin Theatre.

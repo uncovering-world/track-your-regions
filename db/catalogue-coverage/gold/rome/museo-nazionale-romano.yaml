@@ -18,6 +18,7 @@ sources:
   - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
 unmodelled:
   - fact: "The Museo Nazionale Romano was established by a law of 7 March 1889 and opened the following year"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   One state museum on four sites, each in its own building with its own door: the Museum of the Baths of

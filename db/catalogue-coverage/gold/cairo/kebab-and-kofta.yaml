@@ -18,6 +18,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/كفتة"
 unmodelled:
   - fact: "Kebab and kofta are the grill of all Egypt that a traveller in Cairo expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
 notes: |
   Kebab, pieces of lamb or beef, and kofta, minced meat with spices, grilled over charcoal and set out together:

@@ -22,10 +22,13 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/randwick/clovelly/clovelly"
 unmodelled:
   - fact: "Clovelly Beach is inside the Bronte-Coogee Aquatic Reserve"
+    class: designation
     missing: "a protected water over a beach; no page read gives its year"
   - fact: "Concrete platforms and promenades line both sides of the bay of Clovelly Beach, and a wall at its mouth is what remains of a causeway tried in the 1930s"
+    class: field-scope
     missing: "works built at a natural beach, which states no construction of its own"
   - fact: "The rock pool of Clovelly Beach was built in the 1960s"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A small beach at the head of a long, narrow bay between two rocky ridges. Both sides of the bay are laid with concrete,

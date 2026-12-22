@@ -3,7 +3,7 @@
  *
  *   npm run gold:gaps      print, per class, the facts, the cities, the subjects and one example, in Markdown
  *
- * It reads `gold/gaps.yaml` and `gold/gap-classes.yaml` and refuses to count a register `gold:check` would refuse.
+ * It reads the gold's files and `gold/gap-classes.yaml`, and refuses to count a gold `gold:check` would refuse.
  */
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';

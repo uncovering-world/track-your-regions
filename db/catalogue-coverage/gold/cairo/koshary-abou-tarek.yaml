@@ -26,6 +26,7 @@ sources:
   - "https://www.localguidetoegypt.com/post/10-best-restaurants-in-downtown-cairo-egypt"
 unmodelled:
   - fact: "Abou Tarek began in 1963 as a koshari cart in Champollion Street, before the shop"
+    class: founding
     missing: "a business's founding before it had a building, apart from the use of the building it is in"
 notes: |
   The most famous koshari house of Cairo: several floors, one dish, of rice, lentils, chickpeas and pasta with tomato

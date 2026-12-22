@@ -25,6 +25,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q4391982"
 unmodelled:
   - fact: "Bobbin Head's inn was built by the park's trust in 1936 and opened on 5 March 1937; it now holds the visitor centre and a cafe"
+    class: field-scope
     missing: "a building at a natural place, which states no construction or use of its own"
 notes: |
   A point on Cowan Creek with lawns, picnic shelters, a playground, a boardwalk through mangroves and a marina. Some

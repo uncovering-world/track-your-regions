@@ -33,6 +33,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q98839256"
 unmodelled:
   - fact: "Captain Cook's Landing Place at Kurnell was set aside as a public reserve in 1899, run by a trust until 1974, and is within the national heritage listing of the Kurnell headland"
+    class: designation
     missing: "the setting aside of a historic place and its year"
 notes: |
   The shore at Kurnell where James Cook and men of the Endeavour first came ashore in Australia, on 29 April 1770, and

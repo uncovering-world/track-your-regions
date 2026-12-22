@@ -51,8 +51,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q5575300"
 unmodelled:
   - fact: "Goat Island was put on the New South Wales State Heritage Register on 2 April 1999"
+    class: designation
     missing: "a state's listing of an island and its year"
   - fact: "The government of New South Wales announced in October 2016, on 29 May 2022, to be done within four years, and again in July 2023 that Goat Island would go back to Aboriginal ownership; in December 2026 a committee still works on it and the parks service has the island"
+    class: owner
     missing: "who owns a place, and a transfer that is promised and not yet made"
 notes: |
   An island of 5.4 hectares between Balmain and Millers Point, close to the Harbour Bridge. Bennelong said that it had

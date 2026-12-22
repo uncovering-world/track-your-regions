@@ -27,6 +27,7 @@ sources:
   - "https://www.openstreetmap.org/way/434309411"
 unmodelled:
   - fact: "Mamak, a Malaysian restaurant of Sydney, began as a stall at Chinatown's Friday night market before it opened on Goulburn Street in 2007"
+    class: founding
     missing: "a place's founding at another site before it came to this one"
 notes: |
   Roti canai flipped by hand, satay and pulled tea, as at the roadside stalls of Kuala Lumpur, and a queue at the door.

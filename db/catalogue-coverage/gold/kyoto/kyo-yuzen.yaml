@@ -18,10 +18,13 @@ sources:
   - https://www.pref.kyoto.jp/senshoku/dento.html
 unmodelled:
   - fact: "Kyō-yūzen and Kyō-komon are a Kyōmono designated craft of Kyoto Prefecture"
+    class: designation
     missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Yūzen dyeing arose in the 17th century; the pattern book Yūzen hiinagata was published in 1688"
+    class: first-date
     missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
   - fact: "Kyō-yūzen is said to have been perfected by the fan painter Miyazaki Yūzensai, while the textile historian Kitano Yūko holds that Kyoto's drapers and craftsmen refined the technique"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   Kyoto's resist dyeing of silk for kimono: a sketch in dayflower ink, lines of rice-paste resist piped along it,

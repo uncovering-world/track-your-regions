@@ -30,6 +30,7 @@ sources:
   - "https://www.openstreetmap.org/relation/17841135"
 unmodelled:
   - fact: "The wall of Potato Head Beach Club is made of some 6,500 old teak window shutters"
+    class: reused-part
     missing: "old pieces from elsewhere built into a younger building; their age and origin have no field"
 notes: |
   A pool, bars and restaurants on a lawn by the sea inside a great oval, whose outer wall, 66 m long and 20 high, is a mosaic of old shutters in every faded colour. The hotels and

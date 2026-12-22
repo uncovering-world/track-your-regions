@@ -21,6 +21,7 @@ sources:
   - "https://www.detik.com/bali/berita/d-8384887/bale-gong-pura-di-ubud-roboh-diterpa-hujan-dan-angin-kencang"
 unmodelled:
   - fact: "The bale gong of the temple Pura Desa lan Puseh of Nyuh Kuning collapsed in rain and wind on the night of 4 March 2026"
+    class: part-state
     missing: "a building of a village's temple that fell while the village and the temple stand; stood speaks of the whole"
 notes: |
   A quiet village just south of Ubud's Monkey Forest, with wide streets under trees, cafés, gardens and traditional homes;

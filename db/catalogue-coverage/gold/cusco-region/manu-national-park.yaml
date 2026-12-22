@@ -29,8 +29,10 @@ sources:
   - https://andina.pe/agencia/noticia-aprueban-reglamento-uso-turistico-del-parque-nacional-manu-600909.aspx
 unmodelled:
   - fact: "The Manu was a national forest from 1963, a national reserve from 1968 and a national park from 29 May 1973, enlarged on 14 July 2002"
+    class: founding
     missing: "when a protected area was set up and enlarged: the land has no construction, and neither date is a listing by UNESCO"
   - fact: "UNESCO recognised the Manu as a Biosphere Reserve in 1977"
+    class: designation
     missing: "a biosphere reserve and its year: UNESCO's other programme, apart from the World Heritage list the kind holds"
 notes: |
   The park runs from the high Andean grasslands, about 4,000 m up, through cloud forest to the lowland Amazon, with more than

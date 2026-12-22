@@ -17,6 +17,7 @@ sources:
   - https://ja.wikipedia.org/wiki/京菓子
 unmodelled:
   - fact: "Yatsuhashi's beginning is unclear; many sources give 1689 (Genroku 2), when it was said to be first sold in the woods of Shōgoin, a date the Japanese page calls unproven, and nama yatsuhashi was devised in the 1960s"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 notes: |
   A thin, curved cracker of rice flour, sugar and cinnamon, shaped like a koto or a bridge, and its unbaked form,

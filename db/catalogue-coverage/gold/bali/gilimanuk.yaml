@@ -21,6 +21,7 @@ sources:
   - https://www.wikidata.org/wiki/Q3106013
 unmodelled:
   - fact: "Gilimanuk became a village in 1975 and a kelurahan in 1981"
+    class: founding
     missing: "the years a place was given its rank by law; stood and construction are a building's"
 notes: |
   The port at Bali's western tip, less than 3 km from Java. Ferries cross to Ketapang every 20 minutes, day and night,

@@ -16,6 +16,7 @@ sources:
   - https://it.wikipedia.org/wiki/Cucina_romana
 unmodelled:
   - fact: "The name spaghetti alla carbonara first appears in print in 1939, of a restaurant in Trastevere; the first recipe was published in Chicago in 1952, and the first in Italy in 1954"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 notes: |
   Pasta with guanciale, pecorino romano, eggs and black pepper. Its origin is obscure: the English page sets out

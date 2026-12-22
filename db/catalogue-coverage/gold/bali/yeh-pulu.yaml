@@ -26,6 +26,7 @@ sources:
   - "https://www.openstreetmap.org/way/664352767"
 unmodelled:
   - fact: "The relief of Yeh Pulu was carved in the 14th or 15th century"
+    class: bounded-date
     missing: "a carving known only to fall within two centuries: construction holds a start and an end, not bounds on them"
 notes: |
   A frieze about 25 m long and up to 2 m high carved in a rock face among rice fields at Bedulu, 500 m south-east of

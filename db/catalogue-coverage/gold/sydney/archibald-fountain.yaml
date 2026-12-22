@@ -29,6 +29,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q585241"
 unmodelled:
   - fact: "François-Léon Sicard finished the bronzes of the Archibald Fountain in Paris in 1926, six years before they were set up in Sydney"
+    class: field-scope
     missing: "when and where a monument's figures were made, apart from the time it was put up"
 notes: |
   Apollo over a wide basin, with Artemis, Pan and Theseus killing the Minotaur below him, in the middle of Hyde Park. J. F. Archibald, who

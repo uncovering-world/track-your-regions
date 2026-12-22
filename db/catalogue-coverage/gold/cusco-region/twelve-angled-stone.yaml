@@ -25,6 +25,7 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2235
 unmodelled:
   - fact: "The wall of Hatun Rumiyoc with the twelve-angled stone is dated only to the 14th century, the time of Inca Roca"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A block of green diorite about 1.2 m high and near 6 tonnes, cut with twelve angles to fit its neighbours without

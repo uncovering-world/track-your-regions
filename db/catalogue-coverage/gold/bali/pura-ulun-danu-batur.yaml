@@ -27,10 +27,13 @@ sources:
   - https://id.wikipedia.org/wiki/Kintamani,_Bangli
 unmodelled:
   - fact: "Pura Ulun Danu Batur was first established in the 17th century at the south-western foot of Mount Batur, and was moved to the caldera's rim after the eruption of 1926"
+    class: founding
     missing: "a temple's founding at another place, apart from the building of the one that stands"
   - fact: "A lontar tradition holds that Pura Ulun Danu Batur existed in the time of Mpu Kuturan, in the 10th or 11th century"
+    class: uncertain
     missing: "a founding by tradition that a dated one contradicts; no field holds a doubtful founding beside another"
   - fact: "The eleven-roofed meru of Pura Ulun Danu Batur survived the eruption of 1926 and was carried from the old temple to the new"
+    class: reused-part
     missing: "a shrine older than the temple it stands in, brought from another place; the temple holds one construction"
 notes: |
   The supreme water temple of Bali, on the road along the rim of the Batur caldera, dedicated to Vishnu and to Dewi Danu,

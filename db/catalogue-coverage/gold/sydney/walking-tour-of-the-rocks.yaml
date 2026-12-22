@@ -18,6 +18,7 @@ sources:
   - "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales"
 unmodelled:
   - fact: "Guided walks through The Rocks have been led since 1978"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   An hour and a half through the lanes, courtyards and stairs of the oldest quarter, where the colony of 1788 began

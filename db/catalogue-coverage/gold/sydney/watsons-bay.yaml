@@ -22,6 +22,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5710430"
 unmodelled:
   - fact: "Land at Camp Cove, Watsons Bay, was first granted in 1793, and subdivision of the suburb started in the 1850s"
+    class: founding
     missing: "when a suburb was granted and laid out: a quarter states no stood"
 notes: |
   The old fishing village at the end of the South Head peninsula, 11 km north-east of the centre: a small beach, a

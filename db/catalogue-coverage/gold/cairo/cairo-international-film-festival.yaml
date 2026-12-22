@@ -22,8 +22,10 @@ sources:
   - "https://ar.wikipedia.org/wiki/مهرجان_القاهرة_السينمائي_الدولي"
 unmodelled:
   - fact: "The Cairo International Film Festival was founded on 16 August 1976 and first held that year"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "Most of the festival's films are shown at cinemas in and around Downtown Cairo, beside the Opera House"
+    class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
 notes: |
   The one festival of competing feature films in Africa and the Arab world that the producers' federation FIAPF

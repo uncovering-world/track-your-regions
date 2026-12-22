@@ -24,10 +24,13 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Galungan comes every 210 days, so in most years twice and in 2026 once, in other months each time"
+    class: moving-season
     missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
   - fact: "Galungan is told to have been first kept in the saka year 804, AD 882"
+    class: uncertain
     missing: "the year a feast began, known by tradition alone"
   - fact: "Indonesia listed Galungan and Kuningan as national intangible heritage in 2025"
+    class: designation
     missing: "a state's designation of a feast and its year; no kind of a feast holds a listing"
 notes: |
   The victory of dharma over adharma, and the ten days when the ancestors come home. The streets are lined with penjor, tall

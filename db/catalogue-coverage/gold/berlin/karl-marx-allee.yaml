@@ -46,6 +46,7 @@ sources:
   - "https://www.visitberlin.de/en/stalinallee"
 unmodelled:
   - fact: "The houses of Karl-Marx-Allee are protected monuments, the shop pavilions of the west part under number 09011370"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   East Berlin's showpiece street, 90 m wide: palaces for workers in the style of Stalin's Moscow from Strausberger Platz to Frankfurter Tor, and

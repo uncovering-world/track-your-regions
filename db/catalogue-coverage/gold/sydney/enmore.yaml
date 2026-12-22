@@ -21,6 +21,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown"
 unmodelled:
   - fact: "Enmore was named after Enmore House, built there in 1835"
+    class: founding
     missing: "where a suburb began and when: a quarter states no stood"
 notes: |
   A small inner-west suburb beside Newtown, five kilometres south-west of the centre, gathered on Enmore Road, which

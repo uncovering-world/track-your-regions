@@ -27,8 +27,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
 unmodelled:
   - fact: "Babylon Fortress was built with stones taken from pharaonic temples"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "John of Nikiu reports that a fortress named Babylon was first founded by Nebuchadnezzar II about 568 BC, and others give the Roman fortress to Trajan, 98-117"
+    class: uncertain
     missing: "a founding held by some sources, apart from one known for certain"
 notes: |
   The Roman fortress at the mouth of the canal that joined the Nile to the Red Sea, on the border of Lower and

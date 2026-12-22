@@ -16,13 +16,14 @@ sources:
   - https://it.wikipedia.org/wiki/Castelli_Romani
 unmodelled:
   - fact: "The Castelli Romani, the towns of the Alban Hills, are visited as one destination, a day trip from Rome"
+    class: no-kind
     missing: "a kind of the register for a district of several towns visited as one destination; towns-and-villages holds a single town or village, and day-trips-and-itineraries is a route, and this is ground"
 notes: |
   The towns on the Alban Hills south-east of Rome, round the old volcano whose craters hold Lake Albano and Lake
   Nemi. The name goes back to the 14th century, when Romans took refuge in the feudal castles of the Savelli,
   Annibaldi, Orsini and Colonna, and came into common use in the 19th and 20th centuries. Which comuni belong is
   debated: the Italian page counts fourteen historic ones, with Velletri and Lariano sixteen, 435.86 km2 in all;
-  the English page lists the sixteen. The survey files it as a town, which it is not, and no kind of the register holds a district of towns, so it is filed under none (gaps.yaml); it is written as an area, the ground of those
+  the English page lists the sixteen. The survey files it as a town, which it is not, and no kind of the register holds a district of towns, so it is filed under none (unmodelled); it is written as an area, the ground of those
   comuni, since it has ground of its own and is no group: a tick on Frascati or Nemi is a tick inside it, and the
   towns, the lakes and Tusculum state their within. Which comuni it holds is left to the towns' files, so a comune
   the sources dispute (Velletri, Lariano, Ciampino) is not settled here.

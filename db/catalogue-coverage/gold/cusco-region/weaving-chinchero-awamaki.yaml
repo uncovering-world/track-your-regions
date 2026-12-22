@@ -16,6 +16,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ollantaytambo
 unmodelled:
   - fact: "Weaving is shown to visitors in the textile centres of Chinchero and in the villages of the Patacancha valley"
+    class: one-of-many-places
     missing: "the many workshops and villages where a craft can be watched: held_at would have to name them all, and only a centre in Cusco has a file"
 notes: |
   Weaving by Quechua women, with natural dyes, cochineal among them, and the chance to watch it and to learn. In Chinchero the

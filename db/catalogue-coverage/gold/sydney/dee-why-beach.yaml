@@ -24,6 +24,7 @@ sources:
   - "https://www.openstreetmap.org/way/4042355"
 unmodelled:
   - fact: "The baths of the rock pool at Dee Why Beach were opened in 1919"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A surf beach of about 1.2 kilometres, with dunes at its northern end that part it from Dee Why Lagoon, a refuge for birds since

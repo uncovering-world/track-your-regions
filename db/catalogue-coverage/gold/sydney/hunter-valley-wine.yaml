@@ -16,8 +16,10 @@ sources:
   - "https://www.sydney.com/articles/top-wine-tours-from-sydney"
 unmodelled:
   - fact: "Vines were first planted in the Hunter Valley in the 1820s; James Busby made the first large planting in 1825"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
   - fact: "Hunter Valley has been a protected geographical indication for wine since 1 May 1996, and Hunter, the region within it, since 18 March 1997"
+    class: designation
     missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   One of Australia's first wine countries, north of Sydney, with more than 150 wineries, though the Riverina makes

@@ -46,8 +46,10 @@ sources:
   - "https://www.visitberlin.de/en/alexanderplatz"
 unmodelled:
   - fact: "The Alexanderhaus and the Berolinahaus on Alexanderplatz are protected monuments"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "Building sites stand at the edges of Alexanderplatz in 2026: two towers are due at the end of 2028, a third in 2027, and a fourth has lain idle since December 2023"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
 notes: |
   The big open square of the old East Berlin, called Alex, between the railway station and Karl-Marx-Allee. The World Clock stands on it and

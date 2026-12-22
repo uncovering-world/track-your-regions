@@ -38,6 +38,7 @@ sources:
   - "https://www.visitberlin.de/en/kulturbrauerei"
 unmodelled:
   - fact: "The Kulturbrauerei has been a protected monument since 1974, number 09070261 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Twenty houses of red and yellow brick round six courtyards, with towers and the old lettering on the walls: once the

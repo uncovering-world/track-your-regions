@@ -23,6 +23,7 @@ sources:
   - https://en.wikipedia.org/wiki/Hadrian%27s_Villa
 unmodelled:
   - fact: "The Canopus of Hadrian's Villa was built before 132, the year of Hadrian's stay in Egypt, as the brick stamps suggest"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The long pool of Hadrian's Villa representing the Nile, named after the Egyptian city of Canopus, ringed by a

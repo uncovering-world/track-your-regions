@@ -20,6 +20,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"
 unmodelled:
   - fact: "Visitors have been let up to the deck of the Berlin TV Tower since October 1969"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   A lift ride to a ring of 60 windows 203 m above the city, with a bar. On a clear day one sees some 40 km. The deck is behind glass; the

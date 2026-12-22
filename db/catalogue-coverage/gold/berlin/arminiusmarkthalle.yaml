@@ -29,6 +29,7 @@ sources:
   - "https://www.die-zunft.com/arminiusmarkthalle/en/"
 unmodelled:
   - fact: "The Arminiusmarkthalle has been a protected monument since 1982, number 09050252 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The tenth of Berlin's fourteen old market halls, brick outside and iron within, in the quarter of Moabit, which has no file here. It is lit from high windows like a church's, and has

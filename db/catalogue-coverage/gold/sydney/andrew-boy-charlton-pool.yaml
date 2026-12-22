@@ -38,6 +38,7 @@ sources:
   - "https://oceanpoolsnsw.net.au/andrew-boy-charlton-pool-woolloomooloo-nsw-2518/"
 unmodelled:
   - fact: "Bathing places stood on the shore of the Andrew (Boy) Charlton Pool in Woolloomooloo Bay long before it, from Mrs Biggs's ladies' baths of 1833 on, and Australia's first official swimming races were held in the Gentlemen's Baths on 14 February 1846"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   A heated saltwater pool of 50 metres with eight lanes on Woolloomooloo Bay, with a shaded pool for learners and a cafe that looks

@@ -24,6 +24,7 @@ sources:
   - "https://concreteplayground.com/sydney/restaurants/porteno"
 unmodelled:
   - fact: "Porteño, an Argentine restaurant of Sydney, opened in 2011 on Cleveland Street and moved to Holt Street in Surry Hills"
+    class: founding
     missing: "a place's founding at another site before it came to this one"
 notes: |
   Meat over an open fire, as in Argentina. Ben Milgate, Elvis Abrahanowicz and Joe Valore began it on Cleveland Street

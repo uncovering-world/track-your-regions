@@ -31,10 +31,13 @@ sources:
   - https://www.japan-guide.com/e/e3938.html
 unmodelled:
   - fact: "The Teradaya inn of the incidents of 1862 and 1866 stood on the lot east of the present building, a memorial garden given in 1914 to the then town of Fushimi and now the city's, and was burned or damaged in the battle of Toba-Fushimi in 1868"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
   - fact: "Whether the present Teradaya was rebuilt in the Keiō era from the old inn's parts, as a 2023 study argues, or built later, as the City of Kyoto concluded in 2008, is disputed"
+    class: uncertain
     missing: "a value held as attributed or probable, apart from one known for certain"
   - fact: "The Teradaya's bath wing is dated only by its registration as an extension in 1908"
+    class: bounded-date
     missing: "a construction known only to fall before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The boat inn at Fushimi's river port where Satsuma loyalists were cut down in 1862 and Sakamoto Ryōma escaped an
@@ -43,5 +46,5 @@ notes: |
   (registered in 1905, its bath wing added in 1908); the shown "sword cuts" and "Oryō's bath" cannot be of 1866.
   A 2023 study, from diaries and later records, holds that it was rebuilt within the Keiō era (to 1868) with the
   old parts and much altered in 1906, so not a reconstruction. The stood period follows the study, with "?"; the
-  inn's earlier years on the next lot are filed (gaps.yaml).
+  inn's earlier years on the next lot are filed (unmodelled).
   No point is written: Wikidata's item has none, no page read gives one, and OpenStreetMap is not read live.

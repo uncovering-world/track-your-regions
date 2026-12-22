@@ -23,6 +23,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Sate is grilled at stalls all over Bali, of pork as well as chicken, and is a dish of six countries"
+    class: belongs-elsewhere
     missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
 notes: |
   Small pieces of meat on thin sticks, grilled over charcoal and eaten with a peanut or sweet soy sauce and rice cake.

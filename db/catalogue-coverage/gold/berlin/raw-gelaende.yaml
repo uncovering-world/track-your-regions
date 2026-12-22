@@ -35,6 +35,7 @@ sources:
   - "https://www.berlin.de/en/shopping/markets/flea-markets/3130505-2983302-flea-market-raw.en.html"
 unmodelled:
   - fact: "The old workshop buildings of the RAW-Gelände along Revaler Straße are protected as a group, number 09070001 in Berlin's list, and its air-raid tower by itself, number 09040002"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A former railway works with walls painted from end to end, gone over by day for the murals and by night for its clubs: Cassiopeia, Astra, Urban Spree and others. The climbing

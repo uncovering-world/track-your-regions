@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-east/la-perouse"
 unmodelled:
   - fact: "The first building at La Perouse, a stone tower, was put up in 1820-1822, and an Aboriginal reserve was established there by 1885"
+    class: founding
     missing: "when a quarter was first settled: a quarter states no stood"
 notes: |
   The headland suburb on the northern shore of Botany Bay, 14 km south-east of the centre, with a museum in the old

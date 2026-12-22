@@ -21,8 +21,10 @@ sources:
   - https://www.detik.com/bali/kuliner/d-6379637/12-minuman-khas-bali-yang-enak-dan-menyegarkan
 unmodelled:
   - fact: "Balinese tuak is tapped from coconut, sugar and lontar palms in Karangasem, Buleleng and Klungkung, and tuak as a whole is a drink of three countries"
+    class: belongs-elsewhere
     missing: "a drink of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
   - fact: "Tuak is named, as twak, in an Old Javanese inscription of AD 902"
+    class: first-date
     missing: "when a custom, a drink or a craft was first recorded; construction is a building's period"
 notes: |
   The sap of a palm's flower stalk, tapped in the morning into a bamboo tube and fetched in the evening (the Balinese

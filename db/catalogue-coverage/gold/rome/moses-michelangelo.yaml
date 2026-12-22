@@ -19,8 +19,9 @@ sources:
   - https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli
 unmodelled:
   - fact: "Michelangelo's Moses is the centrepiece of the tomb of Pope Julius II in San Pietro in Vincoli, a monument with other figures of its own"
+    class: field-scope
     missing: "a work that is part of another work; part_of is a place's field, and a work's parts and wholes cannot be stated"
 notes: |
   Carved about 1513-1515 for the tomb of Julius II, which the pope commissioned in 1505 and which was finished,
   far smaller than first planned, in 1545; Moses sits at the centre of its lower tier. The tomb itself has no
-  file and the statue's relation to it is not held (gaps.yaml).
+  file and the statue's relation to it is not held (unmodelled).

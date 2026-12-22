@@ -18,8 +18,10 @@ sources:
   - "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"
 unmodelled:
   - fact: "The pulpit of San Blas was carved in the 17th century"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The pulpit of San Blas is attributed to the Indian architect and sculptor Juan Tomás Tuyro Túpac, and the state inventory gives it to an unknown Indian artist"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   A cedar pulpit in the Churrigueresque manner, held among the finest wood carving of the Americas, and the reason

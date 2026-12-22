@@ -20,6 +20,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berlin-Köpenick"
 unmodelled:
   - fact: "Köpenick is first named in 1209, had a town's rights from about 1232 and joined Berlin on 1 October 1920; it has been a quarter of the borough of Treptow-Köpenick since 2001"
+    class: founding
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
 notes: |
   A small old town on an island where the Dahme meets the Spree, once a rival of Berlin, with the palace on an island of its own (koepenick-palace), the

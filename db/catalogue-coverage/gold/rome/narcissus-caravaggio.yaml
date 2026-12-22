@@ -18,9 +18,10 @@ sources:
   - https://it.wikipedia.org/wiki/Narciso_(Caravaggio)
 unmodelled:
   - fact: "Narcissus was attributed to Caravaggio by Roberto Longhi in 1916, and others give it to Spadarino"
+    class: uncertain
     missing: a maker held as an attribution, apart from a maker known for certain
 notes: |
   Found by Roberto Longhi in a Milan collection in 1913 and given by him to Caravaggio three years later; its
   date, about 1597-1599, follows that attribution. Donated to the Galleria Nazionale d'Arte Antica in 1916,
   before the state bought Palazzo Barberini in 1949; no page read says when it came to the palace, so the
-  holding has no start, and no maker is written (gaps.yaml).
+  holding has no start, and no maker is written (unmodelled).

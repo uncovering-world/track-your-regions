@@ -15,8 +15,10 @@ sources:
   - https://ja.wikipedia.org/wiki/扇子
 unmodelled:
   - fact: "Kyō-sensu and Kyō-uchiwa are a Kyōmono designated craft of Kyoto Prefecture"
+    class: designation
     missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "The folding fan is thought to have been created in Kyoto at the beginning of the Heian period, derived from the wooden writing tablet; the oldest surviving fan, a cypress fan dated 877 (Gangyō 1), was found in the arm of a Thousand-armed Kannon at Tō-ji"
+    class: first-date
     missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
 notes: |
   The folding fans of Kyoto, of bamboo ribs and paper, made by a chain of specialised craftsmen, where the Edo fan

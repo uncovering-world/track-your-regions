@@ -29,6 +29,7 @@ sources:
   - "https://aawsat.com/يوميات-الشرق/5078563-مصر-افتتاح-حديقة-الأندلس-ضمن-تطوير-القاهرة-التاريخية"
 unmodelled:
   - fact: "Al-Andalus Garden is registered on Egypt's list of Islamic and Coptic antiquities, the first garden to be registered as a monument"
+    class: designation
     missing: "a state's registration of a place as a monument, which is neither a kind nor a World Heritage listing"
 notes: |
   A formal garden of about two feddans (two and a half by the news of 2024) between the Nile and Gezira Street, made

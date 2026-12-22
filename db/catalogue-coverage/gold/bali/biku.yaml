@@ -26,6 +26,7 @@ sources:
   - "https://www.openstreetmap.org/node/14026373994"
 unmodelled:
   - fact: "Biku is housed in a teak joglo about 150 years old, which was brought over from East Java"
+    class: reused-part
     missing: "an old building moved to where it stands: its own age and origin, apart from the place's construction"
 notes: |
   A tea room, restaurant and bookshop in an old Javanese teak house, known for its afternoon tea: scones and

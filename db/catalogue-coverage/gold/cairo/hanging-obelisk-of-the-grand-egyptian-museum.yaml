@@ -23,6 +23,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/المتحف_المصري_الكبير"
 unmodelled:
   - fact: "The Hanging Obelisk was cut under Ramesses II and stood at San el-Hagar, the ancient Tanis, before it was set up at the museum"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   An obelisk of Ramesses II, 18 m of granite and more than 90 tonnes by the Arabic article, put together from three

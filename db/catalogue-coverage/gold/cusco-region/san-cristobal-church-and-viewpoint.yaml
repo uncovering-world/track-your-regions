@@ -31,6 +31,7 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=926
 unmodelled:
   - fact: "The present church of San Cristóbal was rebuilt after the earthquake of 1650 under Bishop Manuel de Mollinedo y Angulo; no page read gives the years of the work"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The highest church of the old town, on a terrace of Colcampata, the palace tradition gives to Manco Cápac, with a

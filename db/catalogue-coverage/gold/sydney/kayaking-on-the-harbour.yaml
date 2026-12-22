@@ -21,6 +21,7 @@ sources:
   - "https://sydneybykayak.com.au/"
 unmodelled:
   - fact: "Kayaks are hired and tours begin at many places of the harbour, among them the Spit Bridge, Manly, Kirribilli and Lavender Bay"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The harbour from just above the water: past the Opera House and under the bridge, at sunrise for choice, or up

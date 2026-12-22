@@ -37,6 +37,7 @@ sources:
   - "https://www.visitberlin.de/en/berlin-hohenschonhausen-memorial"
 unmodelled:
   - fact: "The prison at Hohenschönhausen has been a protected monument since 1992"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The central remand prison of East Germany's secret police, in a closed area that East Berlin's maps did not show, in the quarter of

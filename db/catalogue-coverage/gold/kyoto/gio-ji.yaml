@@ -25,6 +25,7 @@ sources:
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
   - fact: "Giō-ji's main hall is a teahouse of Kitagaki Kunimichi's villa in Saga, given and set up as the hall in 1895"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A small Shingon temple of the Daikaku-ji branch, known for its moss garden under maples and its thatched hall

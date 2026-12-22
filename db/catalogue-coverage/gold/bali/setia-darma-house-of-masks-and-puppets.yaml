@@ -26,7 +26,9 @@ sources:
   - "https://id.wikipedia.org/wiki/Rumah_Topeng_dan_Wayang_Setia_Darma"
   - "https://en.wikivoyage.org/wiki/Ubud"
 unmodelled:
-  - {fact: "The houses of the Setia Darma museum are antique teak joglo of East and Central Java, each of its own origin and age, put up again in Bali", missing: "buildings older than the place, brought from elsewhere and put up again; stood dates the place as a whole"}
+  - fact: "The houses of the Setia Darma museum are antique teak joglo of East and Central Java, each of its own origin and age, put up again in Bali"
+    class: reused-part
+    missing: "buildings older than the place, brought from elsewhere and put up again; stood dates the place as a whole"
 notes: |
   Some 1,300 masks and 5,700 puppets from all over Indonesia, with others from Asia, Africa and Mexico, in old Javanese
   wooden houses among gardens and rice fields, on more than a hectare. Hadi Sunyoto, a businessman, began to collect them because

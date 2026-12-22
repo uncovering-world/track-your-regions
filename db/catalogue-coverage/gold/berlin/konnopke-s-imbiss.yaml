@@ -26,6 +26,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß"
 unmodelled:
   - fact: "Max and Charlotte Konnopke began to sell sausages from folding tables on Schönhauser Allee on 4 October 1930 and had a fixed place from 1947; the family's first kiosk on the present spot is of 1960, and a second, of metal, followed in 1983 and was pulled down in 2010"
+    class: founding
     missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
 notes: |
   The sausage stand under the elevated railway at Eberswalder Straße, where the currywurst came to East Berlin in 1960: a son of the house had met it while he worked at a butcher's in the West. It was a stand for the end

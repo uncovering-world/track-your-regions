@@ -38,6 +38,7 @@ sources:
   - "https://www.openstreetmap.org/way/1361888445"
 unmodelled:
   - fact: "Sydney's fish market was at Woolloomooloo from 1871, at Haymarket from 1911 and at Blackwattle Bay in Pyrmont from 1966 until it moved to its new house at Glebe on 19 January 2026"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   The fish market of the city, since January 2026 in a new house over the water of Blackwattle Bay with a roof shaped like a wave, 200 metres long. The boats and the auction are still at work in it, and visitors look down on both from above; round them are fishmongers, food shops and restaurants. The article calls it the third largest fish market in the world.

@@ -24,6 +24,7 @@ sources:
   - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
 unmodelled:
   - fact: "Indonesia listed Nyepi as national intangible heritage in 2023"
+    class: designation
     missing: "a state's designation of a feast and its year; no kind of a feast holds a listing"
 notes: |
   The new year of the saka calendar, kept by silence: no fire or light, no work, no travel, no pleasure. The roads are empty

@@ -41,6 +41,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q3748475"
 unmodelled:
   - fact: "Fort Denison was put on the New South Wales State Heritage Register on 2 April 1999 and on the former Register of the National Estate in 1978"
+    class: designation
     missing: "a state's listing of a fort and its year"
 notes: |
   A small island in the middle of the harbour, a rock cut down and built over with a fort: one of the most complete Martello towers in the world, by the

@@ -29,8 +29,10 @@ sources:
   - "https://www.openstreetmap.org/way/62151542"
 unmodelled:
   - fact: "The Sydney Tramway Museum began in 1950 with one tram saved by four enthusiasts and opened in March 1965 on a first site at the edge of the Royal National Park"
+    class: founding
     missing: "an institution's founding and its earlier site, apart from the one it is on"
   - fact: "The Sydney Tramway Museum set up again the waiting shed that stood in Railway Square from 1907 to 1973 and the sandstone front of the YMCA building of the 1880s"
+    class: reused-part
     missing: "parts of a place made elsewhere before it and moved in: they have no time or origin of their own"
 notes: |
   Old trams of Sydney and of other cities that visitors ride, on a line towards Sutherland and on a second one into the Royal National Park. The museum's page has the site from 1957

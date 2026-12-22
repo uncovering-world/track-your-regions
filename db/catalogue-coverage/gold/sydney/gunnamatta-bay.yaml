@@ -24,6 +24,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q5618920"
 unmodelled:
   - fact: "The netted tidal baths of Gunnamatta Bay were built in 1915"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A calm bay off the Port Hacking estuary on the sheltered side of Cronulla, a few minutes' walk from the train station. People swim from its

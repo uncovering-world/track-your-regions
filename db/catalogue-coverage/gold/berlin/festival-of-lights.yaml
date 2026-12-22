@@ -22,8 +22,10 @@ sources:
   - "https://festival-of-lights.de/en/key-facts/"
 unmodelled:
   - fact: "The Festival of Lights was first held in 2005"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The Festival of Lights is thrown on some of Berlin's best-known buildings, such as the Brandenburg Gate, the Television Tower, the cathedral and the Victory Column, and which ones changes from year to year"
+    class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
 notes: |
   Ten nights in October when moving pictures of light are thrown on the city's great buildings, and people walk from one to the next. Its makers count some three million visitors.

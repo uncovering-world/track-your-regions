@@ -30,8 +30,10 @@ sources:
   - "https://www.sydneyfestival.org.au/"
 unmodelled:
   - fact: "The Sydney Festival was first held in January 1977"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The Sydney Festival uses theatres, halls and parks all over the city beside those named, among them the Roslyn Packer Theatre, the City Recital Hall and Redfern Park"
+    class: one-of-many-places
     missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
 notes: |
   The city's festival of the arts at the height of summer: theatre, dance, circus, music and large free works out of doors, more than a hundred events in three weeks.

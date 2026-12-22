@@ -38,10 +38,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q5362749"
 unmodelled:
   - fact: "Elizabeth Farm was the first property entered on the New South Wales State Heritage Register, on 2 April 1999"
+    class: designation
     missing: "a state's listing of a house and its year"
   - fact: "The refacing of the servants' quarters of Elizabeth Farm about 1833 is possibly John Verge's"
+    class: uncertain
     missing: "a value held as attributed or probable, apart from one known for certain"
   - fact: "Elizabeth Macarthur lived at Elizabeth Farm from 1793 until she died in 1850, and her husband John until he moved to Camden about 1833"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The oldest European dwelling left in Australia, a low house with deep verandahs grown round the cottage of 1793, where the Macarthurs bred sheep.

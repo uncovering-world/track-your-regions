@@ -16,8 +16,12 @@ sources:
   - "https://www.armabali.com/museum/"
   - "https://en.wikivoyage.org/wiki/Ubud"
 unmodelled:
-  - {fact: "Raden Saleh signed and dated the portrait in 1837, in The Hague by all indications", missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"}
-  - {fact: "The couple of the portrait are most probably Raden Saleh's own parents, by Werner Kraus", missing: "a sitter held as probable; depicts states a subject as certain"}
+  - fact: "Raden Saleh signed and dated the portrait in 1837, in The Hague by all indications"
+    class: field-scope
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - fact: "The couple of the portrait are most probably Raden Saleh's own parents, by Werner Kraus"
+    class: uncertain
+    missing: "a sitter held as probable; depicts states a subject as certain"
 notes: |
   A Javanese nobleman and his wife, life-size on an empty brown ground, in oil on canvas, 194 by 128 cm. Raden Saleh
   painted it as a young man in Holland, far from home. Unknown to the literature until the 1990s and in a pitiful

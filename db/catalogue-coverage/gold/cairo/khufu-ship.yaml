@@ -22,6 +22,7 @@ sources:
   - "https://egymonuments.gov.eg/en/news/the-grand-egyptian-museum-received-the-first-ship-of-king-khufu"
 unmodelled:
   - fact: "The Khufu ship was sealed into its pit about 2500 BC"
+    class: field-scope
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   A ship of Lebanon cedar, 43.4 m long, buried in pieces in a pit at the southern foot of the Great Pyramid, found

@@ -16,6 +16,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/حمام_محشي"
 unmodelled:
   - fact: "Hamam mahshi is a dish of all Egypt that a traveller in Cairo expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
 notes: |
   Pigeon stuffed with half-cooked rice or freekeh, the green wheat, with onion, the liver and cinnamon, simmered

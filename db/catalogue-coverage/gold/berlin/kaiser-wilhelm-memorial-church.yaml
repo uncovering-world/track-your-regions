@@ -45,10 +45,13 @@ sources:
   - "https://www.visitberlin.de/en/kaiser-wilhelm-memorial-church"
 unmodelled:
   - fact: "The memorial hall in the ruined tower of the Kaiser Wilhelm Memorial Church has been closed for repair since 29 August 2026, while the new church is open"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
   - fact: "The body of the old Kaiser Wilhelm Memorial Church was cleared from 1956 on, and only its tower stands"
+    class: part-state
     missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
   - fact: "The old and the new Kaiser Wilhelm Memorial Church are a protected monument together"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   West Berlin's landmark: the broken tower of the emperor's church, 71 m high where it was 113 m, and beside it an eight-sided church of

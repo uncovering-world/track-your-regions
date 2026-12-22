@@ -30,6 +30,7 @@ sources:
   - https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri
 unmodelled:
   - fact: "Vanvitelli's façade of Santa Maria degli Angeli was pulled down in 1911"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   On Piazza della Repubblica, built inside the frigidarium and tepidarium of the Baths of Diocletian (297-306).

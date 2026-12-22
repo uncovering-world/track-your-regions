@@ -33,6 +33,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
 unmodelled:
   - fact: "The Nilometer on Roda Island is given to al-Farghani as well as to Ahmad ibn Muhammad al-Hasib"
+    class: uncertain
     missing: "a maker by one source and another by the next: maker holds who made it, not who is said to have"
 notes: |
   A stone well with a marble column of 19 cubits in its middle, by which the height of the Nile's flood was read and

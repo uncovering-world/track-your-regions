@@ -23,8 +23,10 @@ sources:
   - "https://www.elbalad.news/7222605"
 unmodelled:
   - fact: "Sham el-Nessim is held to go back to ancient Egypt, by the Arabic page to about 2700 BC, while the English page calls its origin insufficiently documented and a guide says Shemu was a season and no known feast"
+    class: uncertain
     missing: "a claim of a feast's age held as attributed, and disputed; a festival has no beginning in the model"
   - fact: "Sham el-Nessim is kept in parks, in gardens and on the banks of the Nile all over Egypt"
+    class: one-of-many-places
     missing: "a feast kept in many places, which held_at would have to state whole"
 notes: |
   The spring holiday of all Egyptians: families go out to the parks and the banks of the Nile with a picnic of fesikh,

@@ -22,6 +22,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/wollongong/garie/north-era"
 unmodelled:
   - fact: "The campground of North Era Beach in Royal National Park was closed for good in 2023"
+    class: part-state
     missing: "the closure of one part of a place while the rest stands open"
 notes: |
   A remote surf beach on the Coast Track of Royal National Park, where surfers carry their boards in. Rips, sudden drop-offs and unexpected large waves make it

@@ -32,6 +32,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5728885"
 unmodelled:
   - fact: "The El Alamein Fountain was put on the New South Wales State Heritage Register on 14 January 2011"
+    class: designation
     missing: "a state's listing of a fountain and its year"
 notes: |
   A ball of water like a dandelion, sprayed from a sphere of thin pipes, in memory of the Australian 9th Division, which fought at El Alamein in 1942. Its

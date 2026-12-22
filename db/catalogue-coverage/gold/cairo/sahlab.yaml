@@ -23,6 +23,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo"
 unmodelled:
   - fact: "Sahlab is a winter drink of the lands of the Ottoman Empire that a traveller in Cairo expects in its coffee houses"
+    class: belongs-elsewhere
     missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
 notes: |
   Hot thick sweet milk with cinnamon and nuts on top. True salep is a flour of the tubers of wild orchids, dying out

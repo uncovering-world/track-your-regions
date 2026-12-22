@@ -41,8 +41,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q769416"
 unmodelled:
   - fact: "The Australian Museum was founded in 1827 and moved from place to place in Sydney until its own building of 1846-1857"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the building it stands in"
   - fact: "The Australian Museum and its collection were put on the New South Wales State Heritage Register on 2 April 1999"
+    class: designation
     missing: "a state's listing of a building with its collection, and its year"
 notes: |
   Australia's first museum, of natural history and of the cultures of Australia and the Pacific, facing Hyde Park. Its oldest gallery, the

@@ -17,6 +17,7 @@ sources:
   - https://it.wikipedia.org/wiki/Natale_di_Roma
 unmodelled:
   - fact: "Claudius was the first to have the anniversary of Rome celebrated, in 47, and the Natale di Roma became a national holiday from 21 April 1924 until after 1945"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The festival of 21 April, the day Romulus founded the city in 753 BC by the legend. Today it is kept with

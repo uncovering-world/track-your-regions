@@ -30,10 +30,13 @@ sources:
   - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "The mast of HMAS Sydney, taken off when the ship was broken up in 1928, was set up on Bradleys Head in 1934, and a Doric column of the old General Post Office has stood on the rocks since 1871"
+    class: field-scope
     missing: "memorials on a natural headland, which states no construction or maker of its own"
   - fact: "Convicts built a battery on Bradleys Head after four American warships came into the harbour unseen in 1839, and a light was built off the point in 1905"
+    class: field-scope
     missing: "a fort and a lighthouse on a natural headland, which states no construction or use of its own"
   - fact: "The Bradleys Head Light on Bradleys Head was put on the New South Wales State Heritage Register on 18 April 2000, no. 1430"
+    class: designation
     missing: "a state's listing of a lighthouse on a headland and its year"
 notes: |
   A wooded headland beside Taronga Zoo that looks straight at the Opera House and the Harbour Bridge; on New Year's

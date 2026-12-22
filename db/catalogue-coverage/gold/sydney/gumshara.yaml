@@ -24,6 +24,7 @@ sources:
   - "https://concreteplayground.com/sydney/restaurants/gumshara"
 unmodelled:
   - fact: "Gumshara, a ramen shop of Sydney's Chinatown, opened in 2009 in a food court on Dixon Street, which shut before it came to Kimber Lane"
+    class: founding
     missing: "a place's founding before it came to its present house"
 notes: |
   Ramen in a pork broth boiled for fourteen hours, thick and loved for it. Mori Higashida opened the stall in 2009; when

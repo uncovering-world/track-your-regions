@@ -29,6 +29,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q59872265"
 unmodelled:
   - fact: "The Argyle Cut was put on the New South Wales State Heritage Register on 10 May 2002, and is on the National Trust's register and on the former Register of the National Estate"
+    class: designation
     missing: "a state's listing of a cutting and its year"
 notes: |
   A street cut deep through the rock between The Rocks and Millers Point. Convicts in chain gangs

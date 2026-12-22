@@ -19,6 +19,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Harry's_Cafe_de_Wheels"
 unmodelled:
   - fact: "The meat pie is eaten all over Australia and New Zealand, and is not a dish of Sydney's own"
+    class: belongs-elsewhere
     missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
 notes: |
   A pie for one hand: minced beef and gravy in pastry, with tomato sauce on top, eaten at the football or from a bakery. A premier of New South Wales called it the national dish in 2003.

@@ -19,6 +19,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills"
 unmodelled:
   - fact: "Land in Surry Hills was granted from the 1790s, and an estate there was first subdivided and sold in 1814"
+    class: founding
     missing: "when a suburb was granted and laid out: a quarter states no stood"
 notes: |
   An inner-east suburb of terrace houses, cafés, restaurants, galleries and theatre within a walk of the city centre,

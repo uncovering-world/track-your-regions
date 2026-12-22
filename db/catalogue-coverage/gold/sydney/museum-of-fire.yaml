@@ -32,10 +32,13 @@ sources:
   - "https://www.openstreetmap.org/relation/5487638"
 unmodelled:
   - fact: "The Museum of Fire goes back to an association founded in March 1969 and to a museum completed in 1979 at Alexandria, which moved twice before it came to Penrith"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
   - fact: "Fire engines of the Museum of Fire were put on the New South Wales State Heritage Register one by one, some of them on 25 February 2013"
+    class: designation
     missing: "a state's listing of things that a museum keeps, and its years"
   - fact: "The former power station that the Museum of Fire is in is a heritage-listed building"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Fire engines from hand pumps to motor trucks in the old power station of Penrith, on the western edge of the metropolis. The year the power station was built is on no page read.

@@ -32,6 +32,7 @@ sources:
   - "https://www.openstreetmap.org/way/312068817"
 unmodelled:
   - fact: "David Jones, the department store of Sydney, was founded by a Welsh draper in 1838 at the corner of George Street and Barrack Street"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the building it is in"
 notes: |
   The flagship of the oldest department store of the city, on the corner of Elizabeth and Market Streets, in a house of nine floors built for it in the 1920s. A new food hall opened on the lower ground floor in April 2026.

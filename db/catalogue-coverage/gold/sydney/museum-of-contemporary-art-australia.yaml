@@ -37,10 +37,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q690242"
 unmodelled:
   - fact: "The Museum of Contemporary Art Australia grew from J. W. Power's bequest of 1943 to the University of Sydney, shown as the Power Gallery of Contemporary Art before the museum was set up in 1991"
+    class: founding
     missing: "the collection's founding, before the museum it became and apart from its building"
   - fact: "The former Maritime Services Board building of the Museum of Contemporary Art is on the New South Wales State Heritage Register and on the former Register of the National Estate"
+    class: designation
     missing: "a state's listing of a building; no page read gives its year"
   - fact: "Two Commissariat Stores built by convicts stood on the ground of the Museum of Contemporary Art until 1939"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   Contemporary art of Australia and beyond, in the stone offices of the Maritime Services Board, whose clock tower was meant to echo the

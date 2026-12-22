@@ -19,6 +19,7 @@ sources:
   - https://ban.wikipedia.org/wiki/Canang
 unmodelled:
   - fact: "Canang sari lie in temples, on house shrines, on the pavements and before the shops of every village of Bali"
+    class: one-of-many-places
     missing: "a custom kept at every door of an island; held_at would have to state them all"
 notes: |
   The small palm-leaf tray of flowers one steps round on every pavement of Bali. Under the flowers are betel leaf,

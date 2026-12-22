@@ -25,6 +25,7 @@ sources:
   - https://www.openstreetmap.org/way/771625884
 unmodelled:
   - fact: "Vilcabamba was a Wari settlement, dated about 700, long before the Incas made it their capital"
+    class: founding
     missing: "a settlement's earlier founding by another people, apart from the building of the town whose ruins stand"
 notes: |
   The last capital of the Incas, in the wet forest at 1,450 m, some 150 km from Cusco in a straight line: a scatter of

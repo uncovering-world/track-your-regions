@@ -21,6 +21,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/kings-cross"
 unmodelled:
   - fact: "The crossing at Kings Cross was named Queen's Cross in 1897 and renamed Kings Cross in 1905"
+    class: founding
     missing: "when a locality took its name: a quarter states no stood"
 notes: |
   The night-life quarter about two kilometres east of the centre, a locality and not a suburb, around the crossing of

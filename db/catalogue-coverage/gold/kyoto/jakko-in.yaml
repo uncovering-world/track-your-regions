@@ -10,7 +10,7 @@ statements:
   placed_in: Japan > Kyoto Prefecture > Kyoto
   within: {value: ohara, source: https://ja.wikipedia.org/wiki/寂光院, note: "its address is Ōhara Kusao-chō 676, in the village of Ōhara"}
   construction:
-    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/寂光院, note: "the main hall was restored by Katagiri Katsumoto at the order of Yodo-dono and Toyotomi Hideyori in the Keichō era (1596-1615), or repaired in 1603; the bounds of the era, not a period of building (gaps.yaml)"}
+    - {from: "1596", until: "1615", source: https://ja.wikipedia.org/wiki/寂光院, note: "the main hall was restored by Katagiri Katsumoto at the order of Yodo-dono and Toyotomi Hideyori in the Keichō era (1596-1615), or repaired in 1603; the bounds of the era, not a period of building (unmodelled)"}
     - {until: "2005-06-02", source: https://ja.wikipedia.org/wiki/寂光院, note: "the main hall burned in an arson on 9 May 2000 and was rebuilt, finished on 2 June 2005"}
   access: open
   website: https://www.jakkoin.jp/
@@ -25,6 +25,7 @@ sources:
   - https://ja.wikipedia.org/wiki/寂光院
 unmodelled:
   - fact: "Jakkō-in's main hall was restored in the Keichō era (1596-1615), in a year the pages do not fix (one account gives 1603)"
+    class: bounded-date
     missing: "a date known only by its bounds: the construction is written as the era's bounds"
 notes: |
   A Tendai nunnery in Ōhara, where Kenreimon-in, the mother of Emperor Antoku, lived out her life after the fall

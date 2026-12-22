@@ -40,8 +40,10 @@ sources:
   - "https://nawart-eg.com/blog/best-restaurants-in-zamalek"
 unmodelled:
   - fact: "An earlier palace on the site of the Gezirah Palace was built by Abd al-Rahman Katkhuda before 1759 and rebuilt by Ibrahim Pasha"
+    class: founding
     missing: "a place's earlier buildings on its site, before what stands: a founding apart from the construction"
   - fact: "The Arabic article names Del Rosso or Schmidt as the Gezirah Palace's architect by another account, beside Julius Franz"
+    class: uncertain
     missing: "a maker held by one account only, apart from one all accounts name"
 notes: |
   Khedive Ismail's palace for his guests at the opening of the Suez Canal, Empress Eugénie among them, today the

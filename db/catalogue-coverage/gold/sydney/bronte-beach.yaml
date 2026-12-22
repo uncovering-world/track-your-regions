@@ -27,6 +27,7 @@ sources:
   - "https://www.sydney.com/articles/best-beaches-in-sydney"
 unmodelled:
   - fact: "A promenade and a sea wall were built along Bronte Beach in 1914, which left far less sand than before"
+    class: field-scope
     missing: "a wall and a promenade built on a natural beach, which states no construction of its own"
 notes: |
   A small surf beach two kilometres south of Bondi Beach, with a wide grassy park behind it. It faces east and takes

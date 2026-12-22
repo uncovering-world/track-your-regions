@@ -24,6 +24,7 @@ sources:
   - "https://www.openstreetmap.org/relation/9465507"
 unmodelled:
   - fact: "Cabbage Tree Bay was made an aquatic reserve on 31 March 2002, after its rocky shore had been an Intertidal Protected Area from 1993"
+    class: designation
     missing: "the declaration of a marine reserve and its year"
 notes: |
   A clear bay between the south end of Manly Beach and Shelly Beach where nothing may be caught or taken, 17 hectares

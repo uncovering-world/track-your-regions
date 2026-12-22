@@ -19,12 +19,14 @@ sources:
   - https://www.japan-guide.com/e/e3902.html
 unmodelled:
   - fact: "Noh is a theatre of the whole country that a traveller in Kyoto expects to see there"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
   - fact: "Noh is performed at several noh theatres in Kyoto, the Kongō school's among them, and kyōgen is part of Gion Corner's show"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   Nōgaku, the traditional theatre made of the lyric drama noh and the comic kyōgen (the English page). Of the four
   old troupes the Kanze and Hōshō moved from Nara to Kyoto, and of the five schools today the Kongō keeps its noh
   theatre in Kyoto (the Japanese page). The Japanese page counsels seeing it live, and large cities have noh
-  theatres; none of Kyoto's has a file, so no venue is stated (gaps.yaml). Gion Corner's show for visitors
+  theatres; none of Kyoto's has a file, so no venue is stated (unmodelled). Gion Corner's show for visitors
   includes kyōgen (japan-guide).

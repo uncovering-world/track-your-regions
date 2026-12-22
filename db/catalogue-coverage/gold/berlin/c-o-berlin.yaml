@@ -33,6 +33,7 @@ sources:
   - "https://co-berlin.org/de/besuch/oeffnungszeiten-und-anreise"
 unmodelled:
   - fact: "C/O Berlin was founded in 2000 in the old Royal Post Office, and has been in the Amerika Haus since October 2014"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   Changing exhibitions of photography, with no collection on show, in the house of the 1950s from which the United States spoke to West Berlin, a target

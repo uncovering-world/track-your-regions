@@ -19,8 +19,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Balinese gamelan is played at temple feasts, dances, shadow plays and cremations all over the island, and no one hall or village is its place"
+    class: one-of-many-places
     missing: "the open set of places where a music is played; held_at would have to state it whole"
   - fact: "Gamelan traditions were made part of Indonesia's national intangible cultural heritage in 2014"
+    class: designation
     missing: "a country's own list of living heritage and the year of the entry; listed holds the UNESCO list the kind stands for"
 notes: |
   The Balinese form of the percussion orchestra of Java and Bali: bronze keys and gongs, drums and the small ceng-ceng

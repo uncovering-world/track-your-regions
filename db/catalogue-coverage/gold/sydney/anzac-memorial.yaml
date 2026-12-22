@@ -40,6 +40,7 @@ sources:
   - "https://www.openstreetmap.org/way/182821636"
 unmodelled:
   - fact: "The Anzac Memorial was put on the New South Wales State Heritage Register on 23 April 2010"
+    class: designation
     missing: "a state's listing of a memorial and its year"
 notes: |
   The Art Deco memorial of pink granite at the end of a long pool, built with money that people of New South Wales gave from 1916 on for

@@ -26,6 +26,7 @@ sources:
   - "https://finnsbeachclub.com/guides/bali-road-trip/"
 unmodelled:
   - fact: "Lake Buyan and Lake Tamblingan have been a nature recreation park of 1,703 hectares since 22 January 1997"
+    class: designation
     missing: "a nature park of the state, a designation with a day and an area that is neither a kind nor a listing of the model"
 notes: |
   The middle of the three lakes in the caldera above Bedugul, 336 hectares, at Pancasari: Tamblingan is 1 km west of it over a

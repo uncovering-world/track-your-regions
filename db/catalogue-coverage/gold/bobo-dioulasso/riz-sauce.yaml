@@ -14,6 +14,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
 unmodelled:
   - fact: "Riz sauce is a dish of all Burkina Faso that a traveller in Bobo-Dioulasso expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
 notes: |
   Boiled white rice under a ladle of sauce: tomato or leaves. The plainest street meal. No article or item is of it.

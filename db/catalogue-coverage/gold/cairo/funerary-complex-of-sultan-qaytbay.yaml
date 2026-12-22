@@ -31,6 +31,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/the-complex-of-sultan-qayitbay-in-the-mamluk-cemetery"
 unmodelled:
   - fact: "Much of Qaytbay's walled quarter is gone: many of the buildings that faced each other across its street have vanished"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The masterpiece of late Mamluk building, on the one-pound note: a madrasa now a mosque, with the sultan's tomb

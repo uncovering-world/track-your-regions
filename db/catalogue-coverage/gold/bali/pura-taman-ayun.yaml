@@ -30,6 +30,7 @@ sources:
   - https://www.detik.com/bali/berita/d-8708554/taman-ayun-barong-festival-2026-digelar-november-ini-jadwal-dan-acaranya
 unmodelled:
   - fact: "The inner sanctuary of Pura Taman Ayun is closed to visitors, who walk round it outside the wall"
+    class: part-state
     missing: "a courtyard shut to those who do not pray: access and closure speak of the whole temple"
 notes: |
   The family temple of the kings of Mengwi, where their ancestors are honoured with the gods, built by I Gusti Agung

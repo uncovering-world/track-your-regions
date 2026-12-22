@@ -38,8 +38,10 @@ sources:
   - "https://www.openstreetmap.org/way/288514442"
 unmodelled:
   - fact: "A wooden bridge stood at the Oberbaum from the 18th century until the present one was built"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
   - fact: "The Oberbaum Bridge is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A landmark of the city: seven arches in the Brick Gothic manner over the Spree with two towers like a town gate, trains above and a

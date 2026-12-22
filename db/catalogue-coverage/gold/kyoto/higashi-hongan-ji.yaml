@@ -41,8 +41,10 @@ sources:
   - https://ja.wikipedia.org/wiki/東本願寺
 unmodelled:
   - fact: "Higashi Hongan-ji traces itself to the Ōtani Hongan-ji founded in 1321; the temple on this ground dates from 1602"
+    class: founding
     missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Higashi Hongan-ji's Miya-goten is a part of the Ōmiya palace of 1867, set up here in 1901, and its Ōkatei a part of the abbot's Tokyo villa of 1909, moved here in 1939"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Ōtani branch of Jōdo Shinshū, formally Shinshū Honbyō since 1987. Its Goei-dō (76 by

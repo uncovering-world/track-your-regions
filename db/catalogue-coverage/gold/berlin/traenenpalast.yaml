@@ -37,6 +37,7 @@ sources:
   - "https://www.visitberlin.de/en/tranenpalast"
 unmodelled:
   - fact: "The Tränenpalast was put under protection as a monument on 2 October 1990, a day before German unity"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The glass and steel hall beside Friedrichstraße station where people from West Germany and West Berlin took leave of those who were not

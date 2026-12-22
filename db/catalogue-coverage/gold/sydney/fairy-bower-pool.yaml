@@ -27,6 +27,7 @@ sources:
   - "https://www.openstreetmap.org/way/32304591"
 unmodelled:
   - fact: "The builders of Fairy Bower Pool at Manly were local residents, who are not named"
+    class: many-hands
     missing: "the makers of a work made by many hands, most of them unnamed"
 notes: |
   A triangular saltwater pool of 20 metres beside the walk from Manly Beach to Shelly Beach. The sculptures on its

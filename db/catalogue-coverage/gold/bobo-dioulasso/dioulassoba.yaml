@@ -22,6 +22,7 @@ sources:
   - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
 unmodelled:
   - fact: "Sya, the village Bobo-Dioulasso grew from, was founded about 1050 by one tradition, between the 10th and the 15th century by another, and perhaps as early as the 5th or 6th"
+    class: founding
     missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   The old town of earth houses beside the mosque, fifteen hectares between the ravines of the Houët and the Sanyon,

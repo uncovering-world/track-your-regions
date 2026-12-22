@@ -26,6 +26,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "Obelisk Beach is designated by law as a beach where clothes are optional"
+    class: designation
     missing: "a rule of who may bathe how at a beach; no page read gives its year"
 notes: |
   A nude beach on the southern side of Middle Head, part of Obelisk Bay, used mostly by gay men. In 1815 Governor Macquarie gave

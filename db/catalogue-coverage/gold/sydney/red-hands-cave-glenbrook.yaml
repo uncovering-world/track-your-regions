@@ -22,6 +22,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q124306008"
 unmodelled:
   - fact: "The hands of Red Hands Cave at Glenbrook were painted between about 500 and 1,600 years ago"
+    class: bounded-date
     missing: "the bounds of an age: the paintings, in several layers, were made at unknown times between them"
 notes: |
   A rock shelter near Glenbrook with layers of Aboriginal hand prints and stencils in red, yellow and white; a stencil

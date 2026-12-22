@@ -26,6 +26,7 @@ sources:
   - https://www.basilicasanclemente.com/
 unmodelled:
   - fact: "The Mithraeum of San Clemente was made in the second quarter of the 3rd century, written as that quarter's years, 225-250"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   In the second quarter of the 3rd century the courtyard of an imperial-era house was turned into a mithraeum,

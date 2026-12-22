@@ -17,6 +17,7 @@ sources:
   - https://thehoneycombers.com/bali/swings-in-bali-attractions/
 unmodelled:
   - fact: "Swings over a valley stand at a dozen places of Bali, the first, Bali Swing on the slope of the Ayung, opened in January 2017"
+    class: one-of-many-places
     missing: "an open set of places that copy one; held_at states its venues whole, and none has a file"
 notes: |
   A long swing hung from trees or poles at the edge of a drop, on which one is pushed out over the jungle in a harness,

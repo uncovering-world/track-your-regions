@@ -41,6 +41,7 @@ sources:
   - "https://oceanpoolsnsw.net.au/north-sydney-olympic-pool-nsw-2000/"
 unmodelled:
   - fact: "North Sydney Olympic Pool has been a heritage item of the council's Local Environment Plan since 1989"
+    class: designation
     missing: "a council's heritage listing of a building and its year"
 notes: |
   An outdoor pool of 50 metres on the harbour's edge between the Harbour Bridge and Luna Park, with an indoor lap pool

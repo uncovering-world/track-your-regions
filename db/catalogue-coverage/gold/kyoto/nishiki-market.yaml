@@ -26,6 +26,7 @@ sources:
   - https://www.japan-guide.com/e/e3931.html
 unmodelled:
   - fact: "Fish is said to have been sold on Nishikikōji from the Enryaku era (782-805), unrecorded; a record of 1311 shows a few fish shops there; the shogunate's licence of 1615 began the fish market"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   "Kyoto's Kitchen": the food market along Nishikikōji-dōri, one block north of Shijō-dōri, from Teramachi-dōri

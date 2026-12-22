@@ -30,6 +30,7 @@ sources:
   - https://ja.wikipedia.org/wiki/修学院離宮
 unmodelled:
   - fact: "Shugakuin Imperial Villa's Middle Garden was built in 1668 as a palace for a daughter of Go-Mizunoo, became the temple Rinkyū-ji, and was joined to the villa only in 1885; its guest hall was moved there in 1678 from the palace of Tōfuku-mon'in"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The retired Emperor Go-Mizunoo's villa at the foot of Mount Hiei in Sakyō-ku: three gardens, the Lower, Middle

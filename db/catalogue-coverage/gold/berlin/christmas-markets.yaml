@@ -22,8 +22,10 @@ sources:
   - "https://de.wikipedia.org/wiki/Weihnachtsmärkte_in_Berlin"
 unmodelled:
   - fact: "More than a hundred Christmas markets are held in Berlin, on Gendarmenmarkt, before the Rotes Rathaus, in Spandau's old town and in many other places"
+    class: one-of-many-places
     missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
   - fact: "Christmas markets in Berlin are traced back to about 1530"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
 notes: |
   Berlin has more than a hundred of them, from the fair with a skating rink before the Rotes Rathaus to the few evenings of Alt-Rixdorf in Neukölln on one weekend of Advent; the one at Gendarmenmarkt runs to 31 December.

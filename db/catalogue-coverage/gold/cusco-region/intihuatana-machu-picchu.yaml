@@ -26,6 +26,7 @@ sources:
   - https://www.machupicchu.gob.pe/circuitos-y-rutas-de-visita/
 unmodelled:
   - fact: "Some authors hold that the Intihuatana stood at Machu Picchu before Pachacútec's builders came"
+    class: uncertain
     missing: "a second, disputed date for the carving: the construction holds the accepted one, and nothing marks it as contested"
 notes: |
   A carved outcrop of granite with an upright pillar, on top of a hill cut into terraces like a pyramid, at the

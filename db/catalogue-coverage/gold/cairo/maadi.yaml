@@ -20,6 +20,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/المعادي"
 unmodelled:
   - fact: "Modern Maadi began in 1904 with the railway between Cairo and Helwan, was planned in 1905 and was built by the Delta Land Company from 1907"
+    class: founding
     missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   A leafy district on the Nile's east bank, about 12 km upriver from Downtown, of villas, wide streets and

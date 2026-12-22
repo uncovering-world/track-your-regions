@@ -15,6 +15,7 @@ sources:
   - "https://www.sydney.com/articles/hikes-near-sydney-accessible-by-public-transport"
 unmodelled:
   - fact: "Sydney's walkers use many tracks, in the Royal, Ku-ring-gai Chase, Sydney Harbour and Blue Mountains national parks above all"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   What others call hiking. Much of the country round the city is national park, and a good part of it is reached by

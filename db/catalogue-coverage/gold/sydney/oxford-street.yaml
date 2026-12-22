@@ -29,6 +29,7 @@ sources:
   - "https://www.sydney.com/articles/best-shopping-streets-in-sydney"
 unmodelled:
   - fact: "Eight buildings and groups on Sydney's Oxford Street, among them Victoria Barracks and Paddington Town Hall, are on the Register of the National Estate"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   The street from the corner of Hyde Park through Darlinghurst and Paddington to Bondi Junction. Its city end, called

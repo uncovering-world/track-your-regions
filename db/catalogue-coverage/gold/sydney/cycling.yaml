@@ -16,6 +16,7 @@ sources:
   - "https://www.sydney.com/articles/best-bike-tours"
 unmodelled:
   - fact: "Sydney is cycled on many paths, the Bay Run, the Narrabeen Lagoon Trail, the Cooks River path and the drive round Centennial Park among them"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The best rides are on the paths apart from cars: seven kilometres round Iron Cove on the Bay Run, some eight round Narrabeen Lagoon, or the ring of 3.5 km in Centennial Park, where bicycles are hired.

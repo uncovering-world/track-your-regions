@@ -19,6 +19,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berliner_Küche"
 unmodelled:
   - fact: "Eisbein is a dish of all northern Germany, which Berlin serves with pease pudding"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
 notes: |
   The lower leg of a pig, cured and boiled long until the meat comes off the bone under a thick layer of fat. Berlin's way is with a purée of peas and sauerkraut.

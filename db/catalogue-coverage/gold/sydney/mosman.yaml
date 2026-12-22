@@ -20,8 +20,10 @@ sources:
   - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
 unmodelled:
   - fact: "Archibald Mosman was granted land on Mosman Bay in 1831, and Mosman became a municipality in 1893"
+    class: founding
     missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
   - fact: "Mosman Council has identified the early 20th-century shopping strip of Military Road as a conservation area"
+    class: designation
     missing: "a council's conservation area over a street of a suburb; no page read gives its year"
 notes: |
   The suburb on the harbour's northern shore, eight kilometres north-east of the centre and a ferry ride from Circular

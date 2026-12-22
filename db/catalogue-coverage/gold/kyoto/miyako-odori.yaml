@@ -26,6 +26,7 @@ sources:
   - https://miyako-odori.jp/miyako/
 unmodelled:
   - fact: "The Miyako Odori was first staged from 20 April to 5 July 1872, as an entertainment beside the first Kyoto Exhibition, in the Matsunoya yose hall at Shinbashi in the quarter, and was held from 1873 in the new Gion Shinchi Kaburenjo"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The spring dances of the geiko and maiko of Gion Kōbu, held every April since 1872: an ensemble dance in the Kyōmai

@@ -35,6 +35,7 @@ sources:
   - "https://markthalleneun.de/maerkte/street-food-thursday"
 unmodelled:
   - fact: "Markthalle Neun is a protected monument, number 09031223 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   One of the fourteen market halls that Berlin built at the end of the 19th century to take the markets off the squares, and one of the few still a market. Three

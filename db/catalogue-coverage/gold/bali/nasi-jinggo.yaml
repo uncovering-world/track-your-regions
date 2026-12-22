@@ -18,6 +18,7 @@ sources:
   - https://www.detik.com/bali/kuliner/d-6310820/asal-usul-nasi-jinggo-nasi-kucing-dari-bali-pemadam-kelaparan
 unmodelled:
   - fact: "Nasi jinggo was first sold in the 1980s by a couple on Jalan Gajah Mada in Denpasar, by the market of Kumbasari, open at all hours"
+    class: first-date
     missing: "when a dish was first made, and at what place; construction is a building's period"
 notes: |
   A fistful of rice in a banana leaf with a spoonful of shredded chicken or beef, fried noodles, tempeh and a hot sambal,

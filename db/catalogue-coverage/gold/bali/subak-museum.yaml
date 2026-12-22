@@ -29,6 +29,7 @@ sources:
   - https://www.detik.com/edu/foto/d-7604533/serunya-anak-anak-belajar-permainan-tradisional-di-museum-subak-bali
 unmodelled:
   - fact: "The Subak Museum was proposed in 1975 by I Gusti Ketut Kaler, six years before it opened"
+    class: founding
     missing: "a museum's own founding, by a founder and in a year before the building it has today"
 notes: |
   A small museum of the subak, the irrigation society of Bali's rice farmers, at Banjar Sanggulan by the town of Tabanan: farming tools from all Bali, a model

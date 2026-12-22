@@ -25,8 +25,10 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Kozan-ji's Kondō was moved from the Shinkō-in of Ninna-ji in the Kan'ei era (1624-1644)"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Kōzan-ji's Kondō was set up in the Kan'ei era (1624-1644), its Sekisui-in built in the Kamakura period and its founder's hall rebuilt in the Edo period, the only dates the Japanese page gives"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Myōe's temple, named by the plaque Emperor Go-Toba gave him in 1206. War and fire burned it again and again in

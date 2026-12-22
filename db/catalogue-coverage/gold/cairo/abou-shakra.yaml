@@ -23,6 +23,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Garden_City"
 unmodelled:
   - fact: "Abou Shakra was founded in 1947 on the banks of the Nile in Downtown Cairo, and is a chain today"
+    class: founding
     missing: "a business's founding at another address before it came to its present one, apart from its use of this building"
 notes: |
   The grill house of kebab and kofta that grew from one place of 1947 into a chain; the second branch opened in 1989.

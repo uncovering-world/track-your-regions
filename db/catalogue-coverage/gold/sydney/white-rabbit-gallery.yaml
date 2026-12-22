@@ -32,6 +32,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q7995247"
 unmodelled:
   - fact: "The White Rabbit Gallery shuts twice a year, usually in May and November, while its show is changed"
+    class: moving-season
     missing: "a yearly closure without fixed days"
 notes: |
   Judith Neilson's collection of Chinese art of this century, over 3,000 works shown a part at a time in two shows a year, with a tea house

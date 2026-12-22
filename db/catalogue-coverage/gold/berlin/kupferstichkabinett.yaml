@@ -31,8 +31,10 @@ sources:
   - "https://www.openstreetmap.org/way/22990276"
 unmodelled:
   - fact: "The architect of the Kupferstichkabinett's building is Rolf Gutbrod by one article and Hilmer & Sattler und Albrecht by another"
+    class: uncertain
     missing: "a disputed or attributed maker: a maker is stated as certain"
   - fact: "Berlin's Kupferstichkabinett was founded in 1831 and first housed in what is now the Altes Museum"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   The largest collection of graphic art in Germany, with 550,000 prints and 110,000 drawings, Botticelli's drawings for Dante and

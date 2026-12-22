@@ -32,6 +32,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/attractions/paddys-markets-haymarket"
 unmodelled:
   - fact: "Sydney's Paddy's Markets grew up beside the cattle, hay and grain markets moved to Campbell Street in 1834 and were in several halls of Haymarket, and for a time in Redfern, before Market City"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   The cheap market of the city, on the ground floor under Market City beside Chinatown: clothes, souvenirs, gadgets, fruit, vegetables and fish. Since it was given a food hall of stalls and bars on Hay Street, that side is open in the evening too.

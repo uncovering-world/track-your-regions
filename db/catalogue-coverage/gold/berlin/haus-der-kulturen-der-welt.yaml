@@ -41,6 +41,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Kongresshalle_(Berlin-Tiergarten)"
 unmodelled:
   - fact: "The Kongresshalle was made a protected monument seven months after it was finished in 1957"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   America's gift to West Berlin at the building exhibition of 1957: a hall under a wide curved roof, which Berliners call the Pregnant

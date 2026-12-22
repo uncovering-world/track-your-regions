@@ -26,8 +26,10 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/neues-museum/plan-your-visit/"
 unmodelled:
   - fact: "The bust of Nefertiti is given to the sculptor Thutmose because it was found in his workshop"
+    class: uncertain
     missing: "a maker held as probable, apart from one known for certain"
   - fact: "The bust of Nefertiti was made about 1345 BC"
+    class: field-scope
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The painted limestone and stucco head of Queen Nefertiti, some 50 cm high, dug up by Ludwig Borchardt's team in 1912

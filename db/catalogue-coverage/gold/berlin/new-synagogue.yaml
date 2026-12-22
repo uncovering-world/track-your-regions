@@ -41,10 +41,13 @@ sources:
   - "https://www.openstreetmap.org/way/24054915"
 unmodelled:
   - fact: "The ruined main hall of the New Synagogue, with its 3,000 seats, was pulled down in 1958 and never rebuilt; the front with the dome stands"
+    class: part-state
     missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
   - fact: "The dome of the New Synagogue is closed to visitors in 2026, while the exhibition is open"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
   - fact: "The New Synagogue is a protected monument on Berlin's list, number 09080249"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Once Germany's largest synagogue, in brick and coloured tiles with a gilded dome after the Alhambra. In the night of 9 to 10 November 1938

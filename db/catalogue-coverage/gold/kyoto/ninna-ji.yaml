@@ -37,12 +37,16 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Ninna-ji's Kondō was built in 1613 as the Shishinden of the Kyoto Imperial Palace and moved to the temple in the Kan'ei era; its Miei-dō was rebuilt with timber of the palace's Seiryōden, and its teahouse Ryōkaku-tei stood at the house of the painter Ogata Kōrin"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Ninna-ji's Kuro-shoin is the main hall of the former Yasui monzeki at Hanazono, moved and altered in 1909"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Ninna-ji burned whole (伽藍は全焼) in the Ōnin War (1467-1477), in a year the Japanese page does not give, and stood again by the Keichō era (1596-1615), when the front gate of its abbot's quarters was built; its rebuilding was finished in 1646"
+    class: bounded-date
     missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
   - fact: "Ninna-ji's Kondō was moved in the Kan'ei era (1624-1644), the front gate of its Honbō built in the Keichō era (1596-1615), its teahouse Ryōkaku-tei moved between 1661 and 1750 and its teahouse Hitō-tei built between 1830 and 1867, the only dates the Japanese page gives"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Omuro school of Shingon, whose abbots were imperial princes. Eastern troops burned it in

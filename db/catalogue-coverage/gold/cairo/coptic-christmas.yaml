@@ -21,6 +21,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Coptic_calendar"
 unmodelled:
   - fact: "Coptic Christmas is kept in every Coptic church of Cairo and of Egypt, and the pope's own liturgy in January 2026 was in the Cathedral of the Nativity in the New Administrative Capital"
+    class: one-of-many-places
     missing: "a feast kept in many places, which held_at would have to state whole; the cathedral has no file"
 notes: |
   Copts end a fast of 43 days with the liturgy on Christmas Eve, which begins in the evening and goes on to midnight

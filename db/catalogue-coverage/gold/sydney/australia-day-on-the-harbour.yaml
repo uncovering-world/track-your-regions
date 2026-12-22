@@ -33,6 +33,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/events/australia-day-regatta"
 unmodelled:
   - fact: "The Australia Day Regatta has been sailed on the harbour since 1837 and the Tall Ships Race since 1994"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The national day marks the landing of the First Fleet at Sydney Cove on 26 January 1788. On the harbour ferries race

@@ -34,6 +34,7 @@ sources:
   - "https://chamaeleonberlin.com/en/"
 unmodelled:
   - fact: "The Hackesche Höfe with the Chamäleon's hall have been a protected monument since 1977"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Contemporary circus, played before the tables of an Art Nouveau ballroom: about 270 seats, and food and drink are brought to them. One company's show stays for weeks.

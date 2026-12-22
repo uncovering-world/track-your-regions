@@ -32,6 +32,7 @@ sources:
   - https://ja.wikipedia.org/wiki/仙洞御所
 unmodelled:
   - fact: "The buildings of the Sentō Imperial Palace burned in 1854 and were never rebuilt, while its garden stands"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The garden of the palace built for the retired Emperor Go-Mizunoo in 1627-1630 in the south-east of the Kyoto

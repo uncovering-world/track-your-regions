@@ -37,8 +37,10 @@ sources:
   - "https://ar.wikipedia.org/wiki/مسجد_عمرو_بن_العاص"
 unmodelled:
   - fact: "The marble columns and capitals of the Mosque of Amr were brought from older buildings"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Nothing of the mosque of 642 is left, and the oldest parts of the Mosque of Amr are carved beams of 827 in its southern wall"
+    class: part-state
     missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
 notes: |
   The first mosque of Egypt and one of the first of Africa, where Amr ibn al-As had pitched his tent, in the middle of
