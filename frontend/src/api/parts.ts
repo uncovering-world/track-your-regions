@@ -8,10 +8,10 @@
 import {
   postExperiencesByIdPartsCertification, type CertificationBody,
   getExperiencesByIdPartCandidates, getExperiencesByIdParts, postExperiencesByIdParts, postExperiencesByIdPartsReplace,
-  postExperiencesByIdPartsTakeOut,
+  postExperiencesByIdPartsTakeOut, putExperiencesByIdPartsListing,
 } from './client.generated';
 import type {
-  PartCandidates, PartLineMoved, PartWordAnswered, PartWordBody, PlaceParts, ReplacePartBody, TakeOutPartBody,
+  PartCandidates, PartLineMoved, PartListingBody, PartListingCorrected, PartWordAnswered, PartWordBody, PlaceParts, ReplacePartBody, TakeOutPartBody,
 } from './client.generated';
 
 export function setGroupCertification(id: number, body: CertificationBody) {
@@ -58,4 +58,9 @@ export async function takeOutPart(wholeId: number, body: TakeOutPartBody): Promi
  */
 export async function replacePartLine(wholeId: number, body: ReplacePartBody): Promise<PartLineMoved> {
   return postExperiencesByIdPartsReplace(wholeId, body);
+}
+
+/** Correct when a part of the whole joined the World Heritage List, or when a former one left it (#2662). */
+export async function correctPartListing(wholeId: number, body: PartListingBody): Promise<PartListingCorrected> {
+  return putExperiencesByIdPartsListing(wholeId, body);
 }

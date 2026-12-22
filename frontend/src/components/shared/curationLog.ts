@@ -50,6 +50,7 @@ import { formatClosureChanged, formatSeasonChanged, formatTimeProposalAnswered }
 import { formatPastPositionChanged } from './pastPositionLogWords';
 import { formatConditionChanged } from './conditionLogWords';
 import { markedLineParts } from './lifeWords';
+import { listingWords, type LoggedListing } from '../curation/parts/partListingWords';
 
 // Six hues, and the sense each carries. The colour is the reader's first cue down a
 // column of chips, so two acts that mean opposite things must not share one.
@@ -263,6 +264,7 @@ export function datedValueWords(field: string, value: unknown): string | null {
   if (field === 'kindStart') return value ? `since ${periodDateWords(value as PeriodDate)}` : 'since it was built';
   if (field in FOUNDING_FIELDS) return value ? periodDateWords(value as PeriodDate) : 'none';
   if (field === 'use') return loggedUseWords(value);
+  if (field === 'partListing') return listingWords(value as LoggedListing);
   return null;
 }
 
@@ -272,13 +274,18 @@ export function datedValueWords(field: string, value: unknown): string | null {
  * "since 1966"", "Use: "none" → "A mosque from 786 until 1236""; null for
  * another field.
  */
-function datesChangeWords(field: string, val: { kind?: unknown }, change: { old?: unknown; new?: unknown }): string | null {
+function datesChangeWords(field: string, val: { kind?: unknown; part?: unknown }, change: { old?: unknown; new?: unknown }): string | null {
   const words = (value: unknown) => datedValueWords(field, value);
   if (field === 'made') return `made: "${words(change.old)}" → "${words(change.new)}"`;
   if (field === 'kindStart') return `In ${String(val.kind ?? 'its kind')}: "${words(change.old)}" → "${words(change.new)}"`;
+  if (field === 'partListing') return `${partListingLabel(val)}: "${words(change.old)}" → "${words(change.new)}"`;
   if (field === 'use') return `Use: "${words(change.old)}" → "${words(change.new)}"`;
   return null;
 }
+
+/** What a correction of a part's dates on the World Heritage List is of, which both places' histories carry (#2662). */
+export const partListingLabel = (value: unknown): string =>
+  `${String((value as { part?: unknown }).part ?? 'A part')} on the World Heritage List`;
 
 /** A use as the log keeps it (`usesController.ts`), in its Dates row's words, to the month and day it states, or "none". */
 function loggedUseWords(value: unknown): string {

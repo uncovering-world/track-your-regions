@@ -212,6 +212,13 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         side={side}
         wholeId={pair.wholeId}
         wholeName={side === 'parts' ? data.name : row.place.name}
+        partId={pair.partId}
+        partName={pair.partName}
+        regionId={regionId}
+        onDated={() => {
+          settled(pair);
+          setSaid({ message: `Dates of ${pair.partName} saved.` });
+        }}
         pending={word.busy}
         onTakeOut={note => say({ ...pair, note }, 'take-out')}
         onPutBack={() => say(pair, 'add')}

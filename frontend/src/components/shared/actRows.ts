@@ -16,7 +16,7 @@ import { fieldLabel as fieldWord } from '../curation/fieldMeaning';
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
-import { datedEndLine, datedValueWords, formatLogDetails, logValue as clippedValue, reconciledLines, releasedContents } from './curationLog';
+import { datedEndLine, datedValueWords, formatLogDetails, logValue as clippedValue, partListingLabel, reconciledLines, releasedContents } from './curationLog';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
 const logValue = (value: unknown) => clippedValue(value, Number.POSITIVE_INFINITY);
@@ -78,6 +78,12 @@ function kindOf(act: Act): string | null {
   return act.kind_name ?? text(act.details?.kind);
 }
 
+/** What a changed fact is of: a kind's start names its kind (#3133), "Start in Monuments & memorials", and a part's dates the part (#2662). */
+function factLabel(key: string, value: unknown): string {
+  if (key === 'kindStart') return `Start in ${String((value as { kind?: unknown }).kind ?? 'its kind')}`;
+  return key === 'partListing' ? partListingLabel(value) : fieldLabel(key);
+}
+
 /**
  * An edit's changed facts, each with its two values, and what it turned down of
  * a run's proposal. A point's or a work's edit names which one, since a serial
@@ -88,8 +94,7 @@ function editRows(d: Record<string, unknown>, part = ''): ActRow[] {
   const rows: ActRow[] = Object.entries(d)
     .filter(([key, value]) => !NOT_FACTS.has(key) && changeOf(value)?.old !== undefined && changeOf(value)?.new !== undefined)
     .map(([key, value]) => ({
-      // A kind's start names its kind (#3133): "Start in Monuments & memorials".
-      fact: part + (key === 'kindStart' ? `Start in ${String((value as { kind?: unknown }).kind ?? 'its kind')}` : fieldLabel(key)),
+      fact: part + factLabel(key, value),
       before: factValue(key, changeOf(value)!.old), after: factValue(key, changeOf(value)!.new),
     }));
   for (const settled of entriesOf(d.heldSettled)) {
