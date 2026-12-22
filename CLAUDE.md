@@ -69,6 +69,8 @@ Express backend + React/MUI frontend + PostgreSQL/PostGIS + Martin vector tile s
 
 ### Domain Model
 
+The land is divided three ways, each with one name for the whole and one for the piece: the **base substrate** of **base units** (what the map is assembled from), the **political territory set** of **political territories** (whose land it is) and the **travel canon** of **travel regions** (what a traveller ticks). "Canon" alone names nothing (`docs/tech/domain-model.md` § Ubiquitous Language, ADR-0292).
+
 What the main tables mean (`docs/tech/experiences.md` § The place and its memberships, `docs/tech/geometry-columns.md`, `docs/tech/world-views.md`):
 - `administrative_divisions` — GADM boundaries; `world_views` — regional hierarchies, GADM itself being the default one; `regions` and `region_members` — a view's regions and the divisions they hold
 - `experiences` — the *place* (ADR-0045 decision 4): a World Heritage site, a museum, a monument. A serial site's parts are places of their own (ADR-0198). No point is stored: a place stands where its record's coordinate puts it (ADR-0244)
