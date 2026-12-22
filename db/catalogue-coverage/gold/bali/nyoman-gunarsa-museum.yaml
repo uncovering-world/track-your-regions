@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nyoman-gunarsa-museum
+ids: {wikidata: [Q108940703, Q65203981]}
+statements:
+  name: Nyoman Gunarsa Museum
+  alias: [Museum Seni Lukis Klasik Bali, Museum Gunarsa Klungkung, Museum of Classical Balinese Painting]
+  shape: point
+  location: {lat: -8.55197, lon: 115.38687}
+  placed_in: Indonesia > Bali > Klungkung
+  construction: {from: "1990", until: "1994", source: "https://www.detik.com/bali/wisata/d-6638054/liburan-akhir-pekan-ke-museum-gunarsa-surganya-seni-lukisan-di-bali", note: "from the start of building to the inauguration by the minister Wardiman Djojonegoro"}
+  stood: {from: "1994", source: "https://www.detik.com/bali/wisata/d-6638054/liburan-akhir-pekan-ke-museum-gunarsa-surganya-seni-lukisan-di-bali"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6638054/liburan-akhir-pekan-ke-museum-gunarsa-surganya-seni-lukisan-di-bali", note: "Monday to Saturday 09:00-16:00, 25,000 rupiah, by this page of March 2023"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Museum_Seni_Lukis_Klasik_Bali"
+  address: "Jalan Raya Banda 1, Takmung, Banjarangkan, Klungkung"
+  picture: {rule: "the three-storey museum at the Banda crossroads in Takmung, or a painting in it that may be shown", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/326344517}
+kinds:
+  art-museums: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Museum_Seni_Lukis_Klasik_Bali"
+  - "https://id.wikipedia.org/wiki/Museum_Seni_Lukis_Kontemporer_Nyoman_Gunarsa"
+  - "https://www.detik.com/bali/wisata/d-6638054/liburan-akhir-pekan-ke-museum-gunarsa-surganya-seni-lukisan-di-bali"
+  - "https://www.detik.com/bali/berita/d-7530776/mengenang-sang-maestro-museum-nyoman-gunarsa-gelar-pameran-spesial"
+notes: |
+  The museum of the painter Nyoman Gunarsa near Klungkung: old Balinese painting of the Kamasan school, his own canvases,
+  masks, krises, puppets and antiques on two floors, and a third for exhibitions. He died on 10 September 2017.
+  A paper of September 2024 says that the museum had lain idle since his death, when his family opened a
+  month's exhibition in it, while the page of 2023 gives its hours as if nothing had happened: ask before going.
+  The survey's item Q2018178 is his other museum, in Sleman by Yogyakarta, opened on 31 March 1989 and moved here in 2010.

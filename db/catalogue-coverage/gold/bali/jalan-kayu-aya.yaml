@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jalan-kayu-aya
+statements:
+  name: Jalan Kayu Aya
+  alias: [Jalan Laksmana, Eat Street, Jalan Oberoi]
+  shape: line
+  location: {lat: -8.683567, lon: 115.163621}
+  placed_in: Indonesia > Bali > Badung
+  within:
+    - {value: seminyak, source: "https://en.wikivoyage.org/wiki/Seminyak"}
+    - {value: kerobokan, source: "https://www.openstreetmap.org/relation/17841135", note: "by its point, inside OpenStreetMap's outline"}
+  stood: true
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Seminyak", note: "a street with traffic, often jammed; the guide advises going on foot or by motorcycle"}
+  visible: something
+  picture: {rule: "the street itself with its shops and restaurants, not the beach nor the inside of one house", note: "no picture of it was found on Commons in December 2026"}
+  line: [{osm: way/37605492}, {osm: way/529620834}, {osm: way/794247510}, {osm: way/1549190032}, {osm: way/1549190033}, {osm: way/1550400585}, {osm: way/713250238}, {osm: way/1493241425}, {osm: way/476507222}, {osm: way/577970288}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikivoyage.org/wiki/Seminyak"
+  - "https://en.wikivoyage.org/wiki/Bali"
+  - "https://www.openstreetmap.org/relation/17841135"
+notes: |
+  The shopping and eating street of Seminyak, one street under three names: Jalan Laksmana, Jalan Oberoi and Jalan
+  Kayu Aya. Small boutiques and designers' stores stand on it beside restaurants and bars down to the beach.
+  No page read gives the street's own point or when it was laid out. The point is that of a listing on it in Wikivoyage,
+  at Gang Bugis. No Wikidata item of it was found.

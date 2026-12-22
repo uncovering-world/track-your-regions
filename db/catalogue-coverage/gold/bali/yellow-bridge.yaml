@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yellow-bridge
+ids: {wikidata: Q136762718}
+statements:
+  name: Yellow Bridge
+  alias: [Jembatan Kuning, Jembatan Cinta, Bridge of Love]
+  shape: point
+  location: {lat: -8.69392, lon: 115.45093}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-lembongan, source: "https://id.wikipedia.org/wiki/Jembatan_Kuning", note: "its western end; the other stands on Nusa Ceningan"}
+  construction:
+    - {from: "1996", until: "1996", source: "https://id.wikipedia.org/wiki/Jembatan_Kuning", note: "the first bridge"}
+    - {until: "2017-03-31", source: "https://id.wikipedia.org/wiki/Jembatan_Kuning", note: "rebuilt on the old supports, by the ministry's own page; no page says when the work began"}
+  stood:
+    - {from: "1996", until: "2016-10-16", reason: collapsed, source: "https://id.wikipedia.org/wiki/Jembatan_Kuning", note: "it fell under a procession of more than 100 people, and eight died"}
+    - {from: "2017-03-31", source: "https://id.wikipedia.org/wiki/Jembatan_Kuning"}
+  access: {value: open, source: "https://binamarga.pu.go.id/index.php/berita/jembatan-kuning-jadi-salah-satu-ikon-wisata-bali", note: "to walkers and two-wheelers only"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Jembatan_Kuning"
+  picture: "Nusa Lembongan Nusa Ceningan bridge.jpg"
+  line: {osm: way/41813096}
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://id.wikipedia.org/wiki/Jembatan_Kuning"
+  - "https://binamarga.pu.go.id/index.php/berita/jembatan-kuning-jadi-salah-satu-ikon-wisata-bali"
+  - "https://www.detik.com/bali/berita/d-8102355/jembatan-baru-lembongan-ceningan-dibangun-tahun-depan"
+notes: |
+  A narrow yellow suspension bridge over the strait between Nusa Lembongan and Nusa Ceningan, 138 metres long in three
+  spans and 1.8 wide: the way across for the islanders, and the place where every visitor takes a picture.
+  The ministry dates the fall only to the end of 2016, and blames erosion.
+  A second bridge, for cars, was announced in September 2025 to be built in 2026; no page read tells of its works.

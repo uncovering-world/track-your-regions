@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: agung-rai-museum-of-art
+ids: {wikidata: Q398622}
+statements:
+  name: Agung Rai Museum of Art
+  alias: [ARMA, Museum Seni Agung Rai]
+  shape: point
+  location: {value: {lat: -8.52294, lon: 115.26459}, source: "https://www.openstreetmap.org/relation/9785933", note: "inside OpenStreetMap's outline of the museum; Wikidata's point lies 560 m outside it"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikipedia.org/wiki/Agung_Rai_Museum_of_Art"}
+  stood: {from: "1996-06-09", source: "https://www.armabali.com/museum/", note: "the day it was opened; no page read says when the halls were built"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "every day 09:00-18:00, Rp 150,000 with a tea or a coffee, by the listing of November 2024"}
+  visible: something
+  website: "https://www.armabali.com/museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Agung_Rai_Museum_of_Art"
+  address: "Jalan Pengosekan, Ubud, Gianyar"
+  picture: "AgungRaiMuseum.JPG"
+  outline: {osm: relation/9785933}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.armabali.com/museum/"
+  - "https://www.armabali.com/about-arma/"
+  - "https://en.wikipedia.org/wiki/Agung_Rai_Museum_of_Art"
+  - "https://id.wikipedia.org/wiki/Museum_Seni_Agung_Rai"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://www.openstreetmap.org/relation/9785933"
+notes: |
+  The museum of the collector Agung Rai, opened by the Minister of Education and Culture, Wardiman Djojonegoro, and run by
+  the ARMA Foundation. Two halls, the Bale Daja and the Bale Dauh, stand among trees, ponds and rice fields. They show
+  Kamasan painting on tree bark, Batuan masters of the 1930s and 1940s, Lempad, Ida Bagus Made and Sobrat, and the
+  foreigners who worked here: Walter Spies, Bonnet, Hofker. The portrait of a Javanese couple by Raden Saleh is
+  raden-saleh-portrait-at-arma. The place also gives dances and classes in Balinese arts.

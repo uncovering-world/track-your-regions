@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tirta-gangga
+ids: {wikidata: Q7809285}
+statements:
+  name: Tirta Gangga
+  alias: [Taman Tirta Gangga, Tirta Gangga Water Palace, Taman Rijasa]
+  shape: area
+  location: {lat: -8.411944, lon: 115.586944}
+  placed_in: Indonesia > Bali > Karangasem
+  construction: {from: "1948-01-02", until: "1948-09-16", source: "https://travel.detik.com/travel-news/d-6997826/tercatat-dalam-prasasti-tirta-gangga-jadi-tempat-rekreasi-umum", note: "by the head of the garden's own board; the English and German articles and Wikivoyage give 1946, the Indonesian one both years"}
+  stood: {from: "1948-09-16", source: "https://travel.detik.com/travel-news/d-6997826/tercatat-dalam-prasasti-tirta-gangga-jadi-tempat-rekreasi-umum"}
+  ruined: {from: "1963", until: "", source: "https://id.wikipedia.org/wiki/Tirta_Gangga", note: "almost wholly destroyed by the eruption of Mount Agung, then rebuilt and restored; no page read says in which years"}
+  use:
+    - {value: garden open to visitors, from: "1970", source: "https://travel.detik.com/travel-news/d-6997826/tercatat-dalam-prasasti-tirta-gangga-jadi-tempat-rekreasi-umum", note: "the year from which tourists came"}
+    - {value: pleasure garden of the royal family of Karangasem, from: "1948", until: "", source: "https://travel.detik.com/travel-news/d-6997826/tercatat-dalam-prasasti-tirta-gangga-jadi-tempat-rekreasi-umum", note: "an inscription on black marble already opened it to people of every group"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7804540/guide-keluhkan-tiket-masuk-taman-tirta-gangga-naik-lagi", note: "by ticket, Rp 90,000 for a foreign adult since 1 March 2025; bathing in the pools costs a little more"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tirta_Gangga"
+  address: "Ababi, Abang, Karangasem"
+  picture: "Tirta Gangga water palace, Bali, Indonesia.JPG"
+  outline: {osm: way/364067332}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Tirta_Gangga"
+  - "https://id.wikipedia.org/wiki/Tirta_Gangga"
+  - "https://de.wikipedia.org/wiki/Tirta_Gangga"
+  - "https://en.wikivoyage.org/wiki/Tirta_Gangga"
+  - "https://travel.detik.com/travel-news/d-6997826/tercatat-dalam-prasasti-tirta-gangga-jadi-tempat-rekreasi-umum"
+  - "https://www.detik.com/bali/wisata/d-7804540/guide-keluhkan-tiket-masuk-taman-tirta-gangga-naik-lagi"
+notes: |
+  The water garden the last raja of Karangasem, Anak Agung Anglurah Ketut Karangasem, laid out at the springs of Ababi,
+  about 7 km north of Amlapura: pools, statues and an eleven-tiered fountain on one hectare, with the Patirthan temple.
+  The name is the water of the Ganges, and the water is used in temple rites. Taman Rijasa is its other name, for the
+  rijasa trees planted here. The raja and his palace in the town are puri-agung-karangasem's; the older water palace by
+  the sea is taman-ujung.

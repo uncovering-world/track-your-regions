@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: klungkung-palace
+ids: {wikidata: [Q1164385, Q6394777]}
+statements:
+  name: Klungkung Palace and Kerta Gosa
+  alias: [Puri Agung Semarapura, Kertha Gosa, Kerta Gosa, Taman Gili, Klungkung Palace, Istana Klungkung]
+  shape: area
+  location: {lat: -8.535556, lon: 115.403333}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: semarapura, source: "https://en.wikipedia.org/wiki/Klungkung_Palace"}
+  construction:
+    - {from: "1686", until: "1700", source: "https://id.wikipedia.org/wiki/Istana_Klungkung", note: "the start as estimated there; the end by the date Saka 1622 on the great gate"}
+    - {from: "17XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Klungkung_Palace", note: "the Kerta Gosa pavilion, at the end of the 18th century"}
+    - {from: "1815", until: "1815", source: "https://id.wikipedia.org/wiki/Istana_Klungkung", note: "a renovation, by the infobox"}
+    - {from: "1856", until: "1856", source: "https://id.wikipedia.org/wiki/Istana_Klungkung", note: "a renovation, by the infobox"}
+    - {from: "1883", until: "1883", source: "https://id.wikipedia.org/wiki/Istana_Klungkung", note: "a renovation, by the infobox"}
+    - {from: "194X", until: "194X", source: "https://id.wikipedia.org/wiki/Istana_Klungkung", note: "the renovation of the gate, the Kerta Gosa and the Bale Kambang; 1940 in the infobox"}
+  stood: {from: "1700", source: "https://id.wikipedia.org/wiki/Istana_Klungkung"}
+  ruined: {from: "1908-04", source: "https://id.wikipedia.org/wiki/Istana_Klungkung", note: "most of the palace was destroyed in the Dutch conquest and never rebuilt; the Kerta Gosa, the Bale Kambang and the gate stand"}
+  use:
+    - {value: sight open to visitors, source: "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung"}
+    - {value: palace of the kings of Klungkung, from: "1700", until: "1908", source: "https://id.wikipedia.org/wiki/Istana_Klungkung"}
+    - {value: court of justice in the Kerta Gosa, until: "1942", source: "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung", note: "under the kings, and from 1908 under the Dutch"}
+  access: {value: open, source: "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung", note: "08:00-18:00, on the city-tour ticket: Rp 50,000 for a foreign adult, in 2023"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Klungkung_Palace"
+  address: "Jalan Untung Surapati, Semarapura, Klungkung"
+  picture: "Klungkung-Palace-1.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Klungkung_Palace"
+  - "https://id.wikipedia.org/wiki/Istana_Klungkung"
+  - "https://id.wikipedia.org/wiki/Museum_Semarajaya"
+  - "https://en.wikivoyage.org/wiki/Klungkung"
+  - "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung"
+unmodelled:
+  - fact: "Dewa Agung Jambe, the founder of the kingdom, is believed to have designed the palace of Klungkung"
+    missing: "a maker held as probable: maker states him as known"
+notes: |
+  What is left of the palace of the Dewa Agung, the highest of Bali's kings, at the crossroads of Semarapura: the
+  Kerta Gosa, the open hall of justice whose ceiling is kerta-gosa-ceiling-paintings; the Bale Kambang, a pavilion in
+  a moat with paintings of the Sutasoma tale; and the great gate, the Pemedal Agung. Dewa Agung Jambe founded it after
+  the fall of Gelgel. In April 1908 the last king and his people walked out of the palace into the Dutch fire, the
+  puputan of Klungkung; the English article gives the 18th, the Indonesian infobox and the page of the regency's
+  museum the 28th. The Museum Semarajaya in the old Dutch school inside the grounds, opened on 28 April 1992, has no
+  file of its own. The descendants live in another Puri Agung to the west.
+  The Indonesian infobox names architects for 1686, for 1815 and 1856 and for 1883, half of them the rulers of the
+  day; the text says only that the founder, Dewa Agung Jambe, is believed to have designed it, so no maker is written.
+  A page of detik has the Kerta Gosa standing since 1700. Wikidata's item of the pavilion stands 20 m from the
+  palace's.

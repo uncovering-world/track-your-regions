@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-meduwe-karang
+ids: {wikidata: Q1899522}
+statements:
+  name: Pura Meduwe Karang
+  alias: [Pura Maduwe Karang]
+  shape: point
+  location: {lat: -8.077778, lon: 115.175833}
+  placed_in: Indonesia > Bali > Buleleng
+  construction: {from: "1890", until: "1890", source: "https://en.wikipedia.org/wiki/Pura_Meduwe_Karang", note: "by people who had come from the village of Bulian"}
+  stood: {from: "1890", source: "https://en.wikipedia.org/wiki/Pura_Meduwe_Karang"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Singaraja", note: "for a donation; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Meduwe_Karang"
+  address: "Kubutambahan, Buleleng"
+  picture: "Maduwe Karang temple-06.jpg"
+  outline: {osm: way/997668284}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Pura_Meduwe_Karang"
+  - "https://id.wikipedia.org/wiki/Pura_Meduwe_Karang"
+  - "https://en.wikivoyage.org/wiki/Singaraja"
+unmodelled:
+  - fact: "Pura Meduwe Karang is of Batara Meduwe Karang, the lord who owns the ground"
+    missing: "a Balinese god for whom no Wikidata item was found; dedicated_to holds items"
+notes: |
+  The temple of the lord who owns the ground, Batara Meduwe Karang, who guards the fields: one of the main temples of
+  Bali by its size, with 36 stone figures of the Ramayana in three rows on the terraces of its front, round Kumbhakarna.
+  It is known for a relief on the side of the main shrine: a man on a bicycle, the
+  Dutch artist W. O. J. Nieuwenkamp, who rode about Bali in 1904. The relief was badly damaged in the earthquake of 1917
+  and was given more flowers when it was restored.

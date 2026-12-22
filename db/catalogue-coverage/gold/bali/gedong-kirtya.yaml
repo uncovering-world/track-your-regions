@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gedong-kirtya
+ids: {wikidata: Q3100067}
+statements:
+  name: Gedong Kirtya
+  alias: [Museum Gedong Kirtya, Perpustakaan Gedong Kirtya, Kirtya Liefrinck-Van der Tuuk]
+  shape: point
+  location: {lat: -8.12484, lon: 115.0962}
+  placed_in: Indonesia > Bali > Buleleng
+  stood: {from: "1928-09-14", source: "https://id.wikipedia.org/wiki/Gedong_Kirtya", note: "the day it opened to the public; founded on 2 June"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Singaraja", note: "Monday to Friday 08:00-16:00; 10,000 rupiah"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gedong_Kirtya"
+  address: "Jalan Veteran 20, Paket Agung, Singaraja, Buleleng"
+  picture: "Gedong Kirtya museum exhibition 16.jpg"
+kinds:
+  universities-and-libraries: {}
+  specialty-museums: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Gedong_Kirtya"
+  - "https://en.wikipedia.org/wiki/Gedong_Kirtya"
+  - "https://en.wikivoyage.org/wiki/Singaraja"
+notes: |
+  The library of lontar, manuscripts cut into palm leaves, which the Dutch founded in Singaraja in memory of the
+  scholar Van der Tuuk; the raja of Buleleng, I Gusti Putu Djelantik, proposed its name, from the Sanskrit for effort.
+  Thousands of them lie in boxes sorted by subject, from prayers and medicine to chronicles and tales, with inscribed
+  copper plates and papers of 1901 to 1953. Its inner gate is dated 31 May 1933 and its outer one 3 June 1939. It
+  stands in the grounds of the old palace of Buleleng, the Sasana Budaya.

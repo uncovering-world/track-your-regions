@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-puri-lukisan
+ids: {wikidata: Q7261229}
+statements:
+  name: Museum Puri Lukisan
+  alias: [Museum Puri Lukisan Ratna Wartha, Puri Lukisan Museum, Palace of Paintings]
+  shape: point
+  location: {lat: -8.5051, lon: 115.26028}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikipedia.org/wiki/Puri_Lukisan_Museum"}
+  construction:
+    - {from: "1954-01-31", until: "1956-01-31", source: "https://id.wikipedia.org/wiki/Museum_Puri_Lukisan", note: "from the first stone, laid by the prime minister Ali Sastroamidjojo, to the opening"}
+    - {until: "1972", source: "https://en.wikipedia.org/wiki/Puri_Lukisan_Museum", note: "two new wings"}
+    - {until: "2011", source: "https://en.wikipedia.org/wiki/Puri_Lukisan_Museum", note: "the South Gallery, a meeting hall and a cafe"}
+  maker:
+    - {value: Rudolf Bonnet, role: architect, source: "https://id.wikipedia.org/wiki/Museum_Puri_Lukisan", note: "the painter; the design of 1953"}
+    - {value: I Gusti Nyoman Lempad, role: architect, source: "https://en.wikipedia.org/wiki/Puri_Lukisan_Museum", note: "of parts of it"}
+  stood: {from: "1956-01-31", source: "https://id.wikipedia.org/wiki/Museum_Puri_Lukisan"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7548775/5-museum-di-ubud-yang-wajib-dikunjungi-buat-menikmati-lukisan-karya-seni", note: "every day 09:00-17:00; 50,000 rupiah in 2024"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Puri_Lukisan_Museum"
+  address: "Jalan Raya Ubud, Ubud, Gianyar"
+  picture: "Puri Lukisan Museum (17032156926).jpg"
+  outline: {osm: relation/9772789}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Puri_Lukisan_Museum"
+  - "https://id.wikipedia.org/wiki/Museum_Puri_Lukisan"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://www.detik.com/bali/wisata/d-7548775/5-museum-di-ubud-yang-wajib-dikunjungi-buat-menikmati-lukisan-karya-seni"
+notes: |
+  The palace of paintings, the oldest art museum of Bali, in four buildings: Balinese painting and wood carving
+  from the 1930s on, above all of the Pitamaha circle, with Lempad's drawings, the estate of Ida Bagus Made and
+  shadow-puppet painting of Kamasan. The raja of Ubud, Tjokorda Gde Agung Sukawati, and Rudolf Bonnet founded it so that the best work should not
+  all leave the island. Wikivoyage opens it in 1954, the year of the first stone.

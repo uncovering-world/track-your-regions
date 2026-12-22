@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: setia-darma-house-of-masks-and-puppets
+ids: {wikidata: Q109433513}
+statements:
+  name: Setia Darma House of Masks and Puppets
+  alias: [Rumah Topeng dan Wayang Setia Darma, House of Masks and Puppets]
+  shape: area
+  location: {lat: -8.53382, lon: 115.28052}
+  placed_in: Indonesia > Bali > Gianyar
+  construction: {until: "2006", source: "https://www.maskandpuppets.com/about-us.html"}
+  stood: {from: "2006", source: "https://www.maskandpuppets.com/about-us.html"}
+  access: {value: open, source: "https://www.maskandpuppets.com/", note: "every day 08:00-16:00"}
+  visible: something
+  website: "https://www.maskandpuppets.com/"
+  wikipedia_url: "https://id.wikipedia.org/wiki/Rumah_Topeng_dan_Wayang_Setia_Darma"
+  address: "Jalan Tegal Bingin, Banjar Tengkulak Tengah, Kemenuh, Sukawati, Gianyar"
+  picture: "001 First House, Setia Darma Mask and Puppet House, Ubud, Bali, photograph by Anandajoti Bhikkhu.jpg"
+kinds:
+  art-museums: {}
+  specialty-museums: {}
+sources:
+  - "https://www.maskandpuppets.com/"
+  - "https://www.maskandpuppets.com/about-us.html"
+  - "https://www.maskandpuppets.com/contact-us.html"
+  - "https://id.wikipedia.org/wiki/Rumah_Topeng_dan_Wayang_Setia_Darma"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+unmodelled:
+  - {fact: "The houses of the Setia Darma museum are antique teak joglo of East and Central Java, each of its own origin and age, put up again in Bali", missing: "buildings older than the place, brought from elsewhere and put up again; stood dates the place as a whole"}
+notes: |
+  Some 1,300 masks and 5,700 puppets from all over Indonesia, with others from Asia, Africa and Mexico, in old Javanese
+  wooden houses among gardens and rice fields, on more than a hectare. Hadi Sunyoto, a businessman, began to collect them because
+  the craft was dying out. There are an open stage and an amphitheatre for 500.
+  A few miles from the middle of Ubud, but in the district of Sukawati.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-rambut-siwi
+ids: {wikidata: [Q47510225, Q56247114]}
+statements:
+  name: Pura Rambut Siwi
+  alias: [Pura Luhur Rambut Siwi, Pura Luhur Dangkahyangan Rambut Siwi]
+  shape: area
+  location: {lat: -8.403133, lon: 114.765855}
+  placed_in: Indonesia > Bali > Jembrana
+  stood: {from: "15XX?", source: "https://www.detik.com/bali/budaya/d-8116687/pura-rambut-siwi-dan-kisah-perjalanan-dang-hyang-nirartha", note: "by tradition"}
+  access: {value: open, source: "https://www.detik.com/bali/budaya/d-8116687/pura-rambut-siwi-dan-kisah-perjalanan-dang-hyang-nirartha", note: "in a sarong and sash; the cave Goa Mayan Sati on the beach is kept for priests, by the English article"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Rambut_Siwi"
+  address: "Yeh Embang Kangin, Mendoyo, Jembrana"
+  picture: "Pura Rambut Siwi entrance.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Pura_Rambut_Siwi"
+  - "https://ban.wikipedia.org/wiki/Pura_Rambut_Siwi"
+  - "https://www.detik.com/bali/budaya/d-8116687/pura-rambut-siwi-dan-kisah-perjalanan-dang-hyang-nirartha"
+  - "https://www.balipost.com/news/2018/03/05/39198/Pura-Rambut-Siwi,Cagar-Budaya...html"
+unmodelled:
+  - {fact: "Tradition says that the priest Dang Hyang Nirartha, on his way through Jembrana about the 16th century, left a lock of his hair at an older shrine on the cliff, from which Pura Rambut Siwi has its name", missing: "a maker or founder known by tradition alone: maker states one as known"}
+  - fact: "The cave Goa Mayan Sati below Pura Rambut Siwi is kept for priests and forbidden to visitors"
+    missing: "a part shut to visitors: access and closure speak of the whole temple"
+notes: |
+  The largest temple of Jembrana and one of the great sea temples of Bali, of red brick, on a cliff above a beach of
+  dark sand: two main temples and seven small ones over about three hectares, with cave shrines at the foot of a long flight of steps. The lock of hair is kept
+  in it still. Travellers on the road to Gilimanuk stop at its roadside shrine, Pura Pesanggrahan, for a blessing. Its
+  feast falls on Wednesday Umanis of the week Prangbakat, every 210 days.
+  It was moved to the top of the hill at some time, by the English article, which gives no year. The second item is a
+  duplicate of the first.

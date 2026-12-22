@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-bomb-memorial
+ids: {wikidata: Q126366293}
+statements:
+  name: Bali Bombings Memorial
+  alias: [Ground Zero Monument, Bali Bomb Memorial, Monumen Ground Zero, Monumen Panca Benua, Monumen Bom Bali]
+  shape: point
+  location: {lat: -8.71727, lon: 115.17449}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: kuta, source: "https://en.wikivoyage.org/wiki/Kuta"}
+  construction: {from: "2003-07-07", until: "2004-10-12", source: "https://www.detik.com/bali/berita/d-6976906/monumen-ground-zero-tugu-peringatan-bom-bali-daftar-nama-dan-negara-korban", note: "the start from this page, which has it inaugurated on 12 October 2003; the end from the report of the day itself, 12 October 2004"}
+  stood: {from: "2004-10-12", source: "https://news.detik.com/berita/d-222784/monumen-bom-bali-diresmikan"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8157501/suasana-haru-di-peringatan-23-tahun-bom-bali", note: "at the roadside; people laid flowers at it on 12 October 2025"}
+  visible: something
+  commemorates: [Q86584]
+  address: "Jalan Raya Legian, Kuta, Badung"
+  picture: "Memorial to the victims of the 2002 Bali bombings, Kuta, 20220827 1143 1198.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  historical-sites: {}
+sources:
+  - "https://news.detik.com/berita/d-222784/monumen-bom-bali-diresmikan"
+  - "https://www.detik.com/bali/berita/d-6976906/monumen-ground-zero-tugu-peringatan-bom-bali-daftar-nama-dan-negara-korban"
+  - "https://www.detik.com/bali/berita/d-8157501/suasana-haru-di-peringatan-23-tahun-bom-bali"
+  - "https://en.wikivoyage.org/wiki/Kuta"
+  - "https://en.wikipedia.org/wiki/2002_Bali_bombings"
+notes: |
+  The memorial to the 202 people killed by the bombs of 12 October 2002, with their names and countries, on the ground
+  of Paddy's Pub, where the first went off; the Sari Club stood across the street. Every year on that day flowers and candles
+  are laid here. The regent of Badung inaugurated it on the second anniversary.
+  The first reports counted 199 dead.

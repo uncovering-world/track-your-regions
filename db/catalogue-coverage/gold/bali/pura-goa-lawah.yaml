@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-goa-lawah
+ids: {wikidata: Q4845403}
+statements:
+  name: Pura Goa Lawah
+  alias: [Bat Cave Temple, Goa Lawah Temple]
+  shape: point
+  location: {lat: -8.551557, lon: 115.468844}
+  placed_in: Indonesia > Bali > Klungkung
+  stood: {from: "1007?", source: "https://id.wikipedia.org/wiki/Pura_Goa_Lawah", note: "by tradition: the Shaka year 929 of the palm-leaf books"}
+  closure: {from: "2025-12-09", until: "2025-12-16", source: "https://www.balipost.com/news/2025/12/07/511259/Pedudusan-Agung-di-Pura-Goa...html", note: "the innermost court, for the great ceremony Pedudusan Agung; tourists might watch from the outer one"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8066015/rekomendasi-wisata-gua-di-bali-yang-wajib-dikunjungi", note: "every day 08:00-18:00, Rp 25,000 for a foreign adult, in August 2025; in a sarong and sash, with a local guide, and in 2023 still as far as the innermost court"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Goa_Lawah"
+  address: "Jalan Raya Goa Lawah, Pesinggahan, Dawan, Klungkung"
+  picture: "Goa Lawah Bali53.jpg"
+kinds:
+  places-of-worship: {type: temple}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pura_Goa_Lawah"
+  - "https://id.wikipedia.org/wiki/Pura_Goa_Lawah"
+  - "https://en.wikivoyage.org/wiki/Klungkung"
+  - "https://www.detik.com/bali/wisata/d-6779374/5-fakta-menarik-pura-goa-lawah-klungkung-pura-utama-aturan-berwisata"
+  - "https://www.balipost.com/news/2025/12/07/511259/Pedudusan-Agung-di-Pura-Goa...html"
+  - "https://www.detik.com/bali/wisata/d-8066015/rekomendasi-wisata-gua-di-bali-yang-wajib-dikunjungi"
+unmodelled:
+  - {fact: "Pura Goa Lawah is held to have been founded in the 11th century by Mpu Kuturan, in the Shaka year 929, 1007, by palm-leaf books", missing: "a maker or founder known by tradition alone: maker states one as known"}
+  - fact: "Pura Goa Lawah is of the god Maheswara and the dragon Basukih"
+    missing: "a Balinese god for whom no Wikidata item was found; dedicated_to holds items"
+notes: |
+  A temple built round the mouth of a cave where thousands of bats sleep by day and from which they fly out in clouds
+  after sunset; small shrines stand in the opening itself. It is one of the holiest of Bali, on some lists of the six
+  sanctuaries of the world, of the god Maheswara and the dragon Basukih, on the coast road with the sea before it: families from all over the island
+  pray here after a cremation. In 1849 it was a key point of the War of Kusamba against the Dutch.
+  The Indonesian article dates Mpu Kuturan's coming to the 10th century and the reign of Anak Wungsu at once, which
+  do not agree.

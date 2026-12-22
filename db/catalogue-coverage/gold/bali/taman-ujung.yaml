@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taman-ujung
+ids: {wikidata: Q17489855}
+statements:
+  name: Taman Ujung
+  alias: [Ujung Water Palace, Taman Soekasada Ujung, Taman Sukasada, Waterpaleis]
+  shape: area
+  location: {value: {lat: -8.46451, lon: 115.63036}, source: "https://www.openstreetmap.org/way/240066436", note: "inside OpenStreetMap's outline of the ground; Wikidata's point lies 28 m outside it"}
+  placed_in: Indonesia > Bali > Karangasem
+  construction:
+    - {from: "1901", until: "1901", source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace", note: "the Dirah pool, from which the garden grew"}
+    - {from: "1909", until: "1921", source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace"}
+    - {from: "1998", until: "2001", source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace", note: "the renovation"}
+  maker:
+    - {value: van Den Hentz, role: architect, source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace"}
+    - {value: Loto Ang, role: architect, source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace"}
+  ruined: {from: "1963", until: "1998", source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace", note: "almost entirely destroyed by the eruption of Mount Agung in 1963 and the earthquake of 1975"}
+  stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace"}
+  use:
+    - {value: garden open to visitors, from: "2003", source: "https://www.detik.com/bali/wisata/d-6653129/taman-ujung-water-palace-karangasem-sejarah-daya-tarik-hingga-tarif", note: "visitors could enjoy it again from this year"}
+    - {value: water palace of the rajas of Karangasem, from: "1921", until: "", source: "https://en.wikipedia.org/wiki/Ujung_Water_Palace", note: "a place of rest where the king received his guests"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8415112/bosan-dengan-bali-yang-ramai-ini-5-spot-tenang-dan-estetik-di-bali-timur", note: "every day 07:00-19:00; Rp 100,000 for a foreign adult, in March 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ujung_Water_Palace"
+  address: "Ujung, Tumbu, Karangasem"
+  picture: "Ujung Water Palace - Main Building.JPG"
+  outline: {osm: way/240066436}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Ujung_Water_Palace"
+  - "https://id.wikipedia.org/wiki/Taman_Ujung"
+  - "https://www.detik.com/bali/wisata/d-6653129/taman-ujung-water-palace-karangasem-sejarah-daya-tarik-hingga-tarif"
+  - "https://www.detik.com/bali/wisata/d-8415112/bosan-dengan-bali-yang-ramai-ini-5-spot-tenang-dan-estetik-di-bali-timur"
+  - "https://www.openstreetmap.org/way/240066436"
+notes: |
+  The water palace of I Gusti Bagus Jelantik, the last king of Karangasem, about 5 km south-east of Amlapura near the
+  sea: three large pools, a white house of European look on an island reached by a bridge, and the Bale Kapal above
+  them on the western side. A Dutch and a Chinese architect worked with Balinese undagi, whom no page names; the look
+  is Balinese, European and Chinese at once. A marble stele of 1937 records the inauguration.
+  The ground was once almost 400 hectares and is now 10 by the Indonesian article, 12 by the English one. It belongs
+  to the family of the Puri Karangasem.

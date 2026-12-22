@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: neka-art-museum
+ids: {wikidata: Q924394}
+statements:
+  name: Neka Art Museum
+  alias: [Museum Seni Neka, Museum Neka, NAM]
+  shape: point
+  location: {lat: -8.492112, lon: 115.25381}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikipedia.org/wiki/Neka_Art_Museum"}
+  construction:
+    - {from: "1975", until: "1976", source: "https://nekaartmuseum.com/", note: "opened to the public on 17 July 1976 as the Neka Fine Art Exhibition"}
+    - {from: "1994", until: "1994", source: "https://nekaartmuseum.com/", note: "the Arie Smit Pavilion, established on 3 September"}
+    - {from: "2007", until: "2007", source: "https://nekaartmuseum.com/", note: "the pavilion of krises, inaugurated on 22 July"}
+    - {from: "2020", until: "2022-04-22", source: "https://en.wikipedia.org/wiki/Neka_Art_Museum", note: "old buildings renovated and new ones added during the pandemic; the museum celebrated its rebirth on 22 April 2022"}
+  stood: {from: "1976-07-17", source: "https://nekaartmuseum.com/"}
+  closure: {from: "2020", until: "2022-04-22", source: "https://nekaartmuseum.com/", note: "shut with every sight in the pandemic; the end is the day it kept as its rebirth, after the works"}
+  access: {value: open, source: "https://nekaartmuseum.com/plan-your-visits-nam/", note: "every day 09:00-17:00, the last entry half an hour before"}
+  visible: something
+  website: "https://nekaartmuseum.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Neka_Art_Museum"
+  address: "Jalan Raya Sanggingan, Kedewatan, Ubud, Gianyar"
+  picture: "Foliage at the Neka Art Museum.jpg"
+  outline: {osm: relation/15046234}
+kinds:
+  art-museums: {}
+sources:
+  - "https://nekaartmuseum.com/"
+  - "https://nekaartmuseum.com/history/"
+  - "https://nekaartmuseum.com/plan-your-visits-nam/"
+  - "https://en.wikipedia.org/wiki/Neka_Art_Museum"
+  - "https://id.wikipedia.org/wiki/Museum_Seni_Neka"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+notes: |
+  The collection of the teacher and dealer Suteja Neka and his wife Ni Gusti Made Srimin, in pavilions around gardens
+  like a Balinese family's compound, over a hectare in all: Balinese painting from the 17th century on, a pavilion for
+  Lempad and one for Arie Smit, Affandi, the foreigners who painted Bali, and a pavilion of krises opened in 2007. The
+  minister Daoed Joesoef inaugurated it on 7 July 1982, the year the articles count from.
+  The point is Wikivoyage's, at the address on the Sanggingan road; Wikidata's (-8.48899, 115.25364) lies some 350 m
+  north.

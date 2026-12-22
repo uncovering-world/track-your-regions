@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-gunung-lebah
+statements:
+  name: Pura Gunung Lebah
+  alias: [Gunung Lebah Temple]
+  shape: point
+  location: {value: {lat: -8.503661, lon: 115.2547}, source: "https://en.wikivoyage.org/wiki/Ubud", note: "the start of the Campuhan Ridge Walk, which begins beside the temple; the listing of the temple itself has the point of the museum Puri Lukisan, 600 m east of the meeting of the rivers where it says that the temple stands"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikivoyage.org/wiki/Ubud"}
+  stood: {from: "07XX?", source: "https://en.wikipedia.org/wiki/Ubud", note: "by legend; no page dates the buildings that stand"}
+  visible: something
+  address: "Campuhan, Ubud, Gianyar"
+  picture: "Purah Gunung Lebah4.JPG"
+  outline: {osm: way/556447402}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://en.wikipedia.org/wiki/Ubud"
+  - "https://en.wikipedia.org/wiki/Ubud_Palace"
+  - "https://www.detik.com/bali/wisata/d-6380973/25-tempat-wisata-di-ubud-favorit-wisatawan"
+unmodelled:
+  - {fact: "Legend says that the priest Rsi Markandya founded Pura Gunung Lebah in the 8th century, where two rivers meet at Campuhan", missing: "a maker or founder known by tradition alone: maker states one as known"}
+notes: |
+  The temple from which Ubud is said to have grown, on the valley floor where two rivers meet at Campuhan, below the
+  bridge: a place of pilgrimage still. The campuhan-ridge-walk begins beside it. The pictures on
+  Commons are of June 2013, when its stones were being restored.
+  No Wikidata item of it was found, and no page read gives hours.

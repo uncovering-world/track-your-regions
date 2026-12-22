@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: margarana-memorial
+ids: {wikidata: Q31174050}
+statements:
+  name: Margarana Memorial Park
+  alias: [Taman Pujaan Bangsa Margarana, Monumen Nasional Taman Pujaan Bangsa Margarana, TPB Margarana]
+  shape: area
+  location: {lat: -8.465029, lon: 115.163748}
+  placed_in: Indonesia > Bali > Tabanan
+  construction: {from: "1954", until: "", source: "https://id.wikipedia.org/wiki/Taman_Pujaan_Bangsa_Margarana", note: "the start in the infobox; a page of November 2026 has the plan of the ground under way since 1953 and still not carried out whole"}
+  stood: {from: "1954", source: "https://id.wikipedia.org/wiki/Taman_Pujaan_Bangsa_Margarana", note: "a page of detik has it built from early in 1950"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Tabanan", note: "every day from 08:00"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Taman_Pujaan_Bangsa_Margarana"
+  address: "Banjar Kelaci, Marga Dauh Puri, Marga, Tabanan"
+  commemorates: [Q19752611]
+  picture: "Taman pujaan bangsa Margarana, Bali.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  historical-sites: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Taman_Pujaan_Bangsa_Margarana"
+  - "https://en.wikivoyage.org/wiki/Tabanan"
+  - "https://www.detik.com/bali/berita/d-6415868/taman-pujaan-bangsa-margarana-dari-ladang-jagung-jadi-medan-puputan"
+  - "https://www.detik.com/bali/berita/d-8762094/tpb-margarana-minim-fasilitas-master-plan-pengembangan-tak-kunjung-terwujud"
+notes: |
+  The field where I Gusti Ngurah Rai and his 96 men fought the Dutch to the last on 20 November 1946; then it was maize.
+  A five-sided candi 17 metres high carries his answer to the Dutch commander, and 1,372 small stones in rows stand for
+  the dead of the whole struggle on Bali, one of them for an unknown fighter. A page of detik counts 1,231 stones and
+  misprints the year as 1949. A history building keeps things of the fight. The day is kept here every year on 20
+  November.
+  The ground is nine hectares by the article, ten by detik. No page read names the architect of the candi.

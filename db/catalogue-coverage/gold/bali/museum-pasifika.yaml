@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-pasifika
+ids: {wikidata: Q6940675}
+statements:
+  name: Museum Pasifika
+  alias: [Pasifika Museum]
+  shape: point
+  location: {value: {lat: -8.80013, lon: 115.23069}, source: "https://www.openstreetmap.org/relation/3579959", note: "inside OpenStreetMap's outline of the museum; Wikidata's point lies just outside it"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: nusa-dua, source: "https://en.wikipedia.org/wiki/Museum_Pasifika"}
+  maker:
+    - {value: Popo Danes, role: architect, source: "https://en.wikipedia.org/wiki/Museum_Pasifika"}
+  stood: {from: "2006-08", source: "https://www.museum-pasifika.com/about", note: "the month it opened"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nusa_Dua", note: "every day 10:00-18:00"}
+  visible: something
+  website: "https://www.museum-pasifika.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_Pasifika"
+  address: "Complex BTDC Area, Block P, Nusa Dua, Badung"
+  picture: "Museum Pasifika.jpg"
+  outline: {osm: relation/3579959}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.museum-pasifika.com/about"
+  - "https://en.wikipedia.org/wiki/Museum_Pasifika"
+  - "https://id.wikipedia.org/wiki/Museum_Pasifika"
+  - "https://en.wikivoyage.org/wiki/Nusa_Dua"
+  - "https://www.openstreetmap.org/relation/3579959"
+notes: |
+  Art of Asia and the Pacific in eleven rooms of eight pavilions, on 12,000 square metres beside the Bali Collection
+  shops: some 600 works by 200 artists of 25 countries, among them the Europeans who made Bali their home, Le Mayeur,
+  Bonnet and Theo Meier, with Raden Saleh, Affandi and Gauguin, and bark cloth and carving from Polynesia and Vanuatu.
+  Moetaryanto P. and Philippe Augier founded it.

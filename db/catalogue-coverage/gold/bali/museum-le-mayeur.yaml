@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-le-mayeur
+ids: {wikidata: Q6507227}
+statements:
+  name: Museum Le Mayeur
+  alias: [Le Mayeur Museum]
+  shape: point
+  location: {lat: -8.67501, lon: 115.263727}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: sanur, source: "https://en.wikipedia.org/wiki/Le_Mayeur_Museum", note: "on the seafront"}
+  construction: {from: "193X", until: "193X", source: "https://en.wikipedia.org/wiki/Adrien-Jean_Le_Mayeur", note: "on his return from Singapore, where he showed his pictures in 1933; the city's tourism page has the house built after the marriage of 1935"}
+  maker:
+    - {value: Adrien-Jean Le Mayeur, role: architect, source: "https://ebooks.denpasartourism.com/en/museum-le-mayur/", note: "the painter, who had studied building, designed his own house"}
+    - {value: Ida Bagus Made Mas, role: artist, source: "https://ebooks.denpasartourism.com/en/museum-le-mayur/", note: "of the Balinese ornaments"}
+  stood: {from: "193X", source: "https://en.wikipedia.org/wiki/Adrien-Jean_Le_Mayeur"}
+  use:
+    - {value: museum, from: "1957-08-28", source: "https://en.wikipedia.org/wiki/Adrien-Jean_Le_Mayeur", note: "the deed by which Ni Pollok gave it to the government for a museum"}
+    - {value: house and studio of Adrien-Jean Le Mayeur and Ni Pollok, from: "193X", until: "1985-07-18", source: "https://en.wikipedia.org/wiki/Adrien-Jean_Le_Mayeur", note: "he left it in 1958 and died in Belgium; she stayed until her death, which the tourism page puts on 27 July"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sanur", note: "Saturday to Thursday 08:00-16:30, Friday 08:00-14:30; Rp 100,000 for foreigners, by the listing of February 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Le_Mayeur_Museum"
+  address: "Jalan Hang Tuah, Sanur, Denpasar"
+  picture: "Museum Le Mayeur 2182 15.jpg"
+  outline: {osm: way/1507519314}
+kinds:
+  art-museums: {}
+  famous-peoples-places: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Le_Mayeur_Museum"
+  - "https://en.wikipedia.org/wiki/Adrien-Jean_Le_Mayeur"
+  - "https://id.wikipedia.org/wiki/Museum_Le_Mayeur"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+  - "https://ebooks.denpasartourism.com/en/museum-le-mayur/"
+  - "https://www.balipost.com/news/2026/11/28/600659/Penghormatan-pada-Maestro-Legong,Patung...html"
+notes: |
+  The beach house of the Belgian painter Adrien-Jean Le Mayeur and the legong dancer Ni Pollok, his model and wife, with a small
+  garden on the promenade of Sanur. About 88 of his pictures hang here, some on sacking and plywood from the years of
+  the Japanese occupation, when canvas was short. High steps make it hard for a wheelchair.
+  A concrete statue of Ni Pollok dancing, by Gusde Wanana, was set up in front on 26 November 2026.
+  The museum has no website to name: museumlemayeur.com, which the Indonesian infobox gives, no longer belongs to it.

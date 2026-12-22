@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-maospahit
+ids: {wikidata: Q48730124}
+statements:
+  name: Pura Maospahit
+  alias: [Maospahit Temple]
+  shape: point
+  location: {lat: -8.653794, lon: 115.210089}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://www.openstreetmap.org/relation/7789828", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "1278?", source: "https://en.wikipedia.org/wiki/Pura_Maospahit", note: "by a chronicle; Wikivoyage thinks it of the 14th century"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Denpasar", note: "Wikivoyage has it nearly always empty; no sure hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pura_Maospahit"
+  address: "Jalan Sutomo, Denpasar"
+  picture: "Pura Maospahit Denpasar Bali.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Pura_Maospahit"
+  - "https://id.wikipedia.org/wiki/Pura_Maospahit"
+  - "https://ebooks.denpasartourism.com/en/pura-maospahit/"
+  - "https://en.wikivoyage.org/wiki/Denpasar"
+  - "https://www.openstreetmap.org/relation/7789828"
+unmodelled:
+  - {fact: "The chronicle Babad Wongayah Dalem gives the shrine Candi Raras Maospahit of Pura Maospahit to the builder Kebo Iwa in 1278 and its twin, Candi Raras Majapahit, to I Pasek in 1553", missing: "a maker or founder known by tradition alone: maker states one as known"}
+notes: |
+  A temple of bare red brick like those of Majapahit in Java, and the only one in Bali laid out as Panca Mandala, with
+  the holiest of its five courts in the middle and not towards the mountain. In that court stand two
+  brick shrines, one with an old terracotta statue on each side of its door.
+  Wikivoyage thinks it of the 14th century, says that much of it fell in the earthquake of the early 20th century, and
+  puts a question mark to its hours of 09:00 to 18:00, which are therefore not written.
