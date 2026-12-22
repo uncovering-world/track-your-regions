@@ -3272,6 +3272,15 @@ Another, `first-name`, is a name where the place holds its own Wikidata item as 
 memorial to the children of Krasny Bereg. An id is never a name, so the first real one fills it
 (`heldItsIdAsName` in `changeSet.ts`). A name that only looks like an id stays a question to
 rewrite: the Warsaw skyscraper is called "Q22", and its item is Q15661493.
+And `first-article` is a Wikipedia article where the place shows none (#1964), in whichever
+language the run chose it (`articleChoice.ts`): Waltherplatz in Bolzano has no English one and
+takes the German. No curator is asked which language, so there is nothing to answer. An article
+replaced or removed is still held.
+
+**No pass overrules a curator who said no.** A value refused on a card (`experience_held_decisions`)
+is held whatever class it would pass as, and stays off the queue as before. The refusal is by value:
+another article, subtitle or name is a new one and may pass (`withoutRefusedPass`, `changeSet.ts`).
+A kind's type is not reached by it: its answer is one source's, and its classes are decided apart.
 
 **One function decides what a run does with a value it read** (`gateVerdict` in `services/sync/gate.ts`,
 [ADR-0283](../decisions/0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md)
