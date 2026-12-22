@@ -22,6 +22,31 @@ sites a catalogue-coverage *survey* reads are a separate register: `docs/sources
 interactive or fresh questions (ADR-0101, Epic #1312). Each service below says which route the
 product takes and why.
 
+**How an answer is read** (#3389). A service's answer is data from somebody else's server.
+`services/outsideAnswer.ts` is the one place the backend reads one whole. A client hands it the
+response with three things:
+- *The service's name.* It opens the message of every refusal.
+- *The most the answer may hold.* `ANSWER_MEGABYTES` lists the sizes, each with its reason. The bytes
+  are counted after decompression, as they arrive. Past the limit the rest is not read.
+- *A schema of the fields it reads*, declared beside the client. Fields it does not name are dropped.
+  A field the service may leave out is optional.
+
+An answer that does not fit is an `OutsideAnswerError`: not JSON, another shape, too large, or a
+refusal sent as an answer. Its message names the first path that did not fit and never the value
+found there. Nothing of the answer is used, and it is not asked for again, since the service would
+send the same. Two kinds of answer are asked again when they are not JSON, as an error page may
+pass: the Wikidata Query Service's, and the Action API's in the children review and the coverage
+`lookup`.
+
+A run meets such an answer as it meets an outage. The step that asked fails and names the service,
+or the value is read as *not read this time*. It is never read as "there is none": no place is
+marked missing, no stored credit is dropped, and no map file or marker is remembered as absent.
+
+Three readers stay outside it. A dump is streamed to disk (`services/dumps/`), the website check
+reads no body, and the language models are asked through their own SDKs. The lint refuses a body
+read anywhere else (`OUTSIDE_ANSWER_RULES` in `backend/eslint.config.mjs`), save in the clients of
+this product's own services: cv-python and the product's API.
+
 Every policy page was read on **2026-11-04** unless a line says otherwise. Rules are paraphrased;
 the policy page is the authority.
 
@@ -163,6 +188,13 @@ and is switched off in June 2027, and its hostname does not move over.
     refusal asks for (a run, not a curator's Save or card) and the coverage `lookup`; the picture
     credits, the Commons map files and the import's point matcher do not send it yet;
   - the turn is held until the answer's body has arrived, which the pause after a slow answer counts;
+    an answer past its caller's size ends the request there;
+  - a refusal arrives as an HTTP 200 whose body holds an `error`, so every client reads its answer
+    through `readActionApiAnswer` (`services/actionApiAnswer.ts`), which looks for one first. A
+    refusal that passes, such as `maxlag` or a busy search, is waited out like a 503 while the client
+    has attempts left. Any other fails the read by the wiki's name and the code;
+  - an empty map arrives as an empty list (`"extmetadata": []`), which the schemas read as an empty
+    map (`wikiMap` in `services/actionApiAnswer.ts`);
   - a request's timeout starts when its turn is given, not while it waits for it (`timeoutMs`), and a
     caller's abort stops its wait for the turn;
   - the import's live reads, which have no retry of their own, ask once more after the hold
@@ -253,6 +285,7 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   - The location picker and the add dialog search on Enter or a button only (the decision of
     2026-10-09).
   - The import's geocode match runs per region on an admin's click.
+  - An object without tags is answered `"extratags": null`, which the schema takes.
   - Wherever a result is shown it is credited "© OpenStreetMap contributors": the location
     picker's search list and the add dialog's *Found* line (`LookupOutcome`).
 - *Complies.* There is no switch to turn the service off without a deploy.
@@ -495,7 +528,8 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
   limit for the range API, optional `Add-Padding`.
 - *Code:* only the first 5 hex characters of the SHA-1 leave the server, with `Add-Padding` (a padded
   line, counted 0, is no breach), under a 3 s timeout (`BREACH_CHECK_TIMEOUT_MS`), and the check fails
-  open on a timeout, a refusal or an error, so it never holds a registration or a password change.
+  open on a timeout, a refusal, an error or an answer past its size, so it never holds a
+  registration or a password change.
 - *Complies.*
 
 **Google and Apple sign-in** (`auth/strategies/google.ts`, `apple.ts`).
@@ -509,7 +543,8 @@ choice, and its terms join this register when one is chosen. With no SMTP config
 development server prints the verification link instead.
 
 **LiteLLM's price list** (`raw.githubusercontent.com`, `services/ai/pricingService.ts`, an admin's
-*Update pricing*). One file, `userAgent({ purpose: 'model pricing update' })`, a 30 s timeout.
+*Update pricing*). One file, `userAgent({ purpose: 'model pricing update' })`, a 30 s timeout. An
+entry of another shape is left out alone. An answer that is no list changes no stored price.
 
 **GADM** (`geodata.ucdavis.edu`, `dumps/catalog.ts` `GADM_HOST`, the 4.1 GeoPackage zip, fetched by
 `npm run db:load-gadm` through `scripts/holdGadmCopy.ts`, #2075).
@@ -533,8 +568,8 @@ development server prints the verification link instead.
   *Find component items*, and only when a part of Dacia is still asked about. The request asks the
   robots check first, as a read that reaches a model, and is sent under the runs' User-Agent
   (`userAgent({ bot: true })`) with a 30 s timeout. A failed read gives no hints in that pass, and
-  the hints the last pass kept stand. The rows are kept only for the pass. A matched row's point
-  becomes a hint on the curator's card.
+  the hints the last pass kept stand. A page no row is read from is a failed read too. The rows
+  are kept only for the pass. A matched row's point becomes a hint on the curator's card.
 - *Rules:* no terms page; the footer reads "Copyright © - 2026 Limes".
 - *robots.txt* is none (404).
 - *Complies:* yes, on the terms read on 2026-12-16. The source record is
