@@ -111,7 +111,7 @@ For every place and work, `search` lists the Wikidata items the name could be; c
 
 Where Wikidata has two items for one place, the entry takes the one the Wikipedia articles are on and names the other in `same_as`: a building and the institution inside it, or a site and its heritage-register record. An item with no sitelinks beside a twin with many is the wrong choice; search the name again before keeping it.
 
-An entry farther from the centre than the reach stays on the list when it passed the test of step 7, with the distance and the reason in its `note`. An item Wikidata gives no coordinates has `lat` and `lon` null. When Wikidata's coordinates are plainly not the place's, keep the identifier, leave `lat` and `lon` null, and say so in the `note`.
+An entry farther from the centre than the reach stays on the list when it passed the test of step 7, with the distance and the reason in its `note`. An item Wikidata gives no coordinates has `lat` and `lon` null. When Wikidata's coordinates are plainly not the place's, keep the identifier, say so in the `note`, and give the point of a source the `note` names, or leave `lat` and `lon` null.
 
 An inscribed World Heritage property is one entry of the list, with its `unesco` id, filed under `world-heritage`; no second entry carries that id. A component of a serial property, one temple among Kyoto's, is an entry of its own when sources name it, filed under what it is, with no `unesco` id.
 

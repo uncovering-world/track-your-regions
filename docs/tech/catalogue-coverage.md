@@ -115,7 +115,8 @@ the product has a kind for it.
 | `unesco` | UNESCO's id of an inscribed World Heritage property, or `null` |
 | `venue` | The place a work is shown in, or an activity or an event is held at, in words; `null` when it is tied to no one place, and always on a place |
 | `sources` | How many sources named it. Two or more. Within a kind whose map shows a crowded city's best-known places of a type, it decides which entries are demanded (§ What a survey demands) |
-| `sitelinks`, `lat`, `lon` | As Wikidata gave them on the region's `surveyed` date |
+| `sitelinks` | As Wikidata gave them on the region's `surveyed` date |
+| `lat`, `lon` | As Wikidata gave them on that date. Where its point is missing or plainly wrong, `null`, or the point of a source the `note` names |
 | `note` | Anything a later reader needs: why an entry lies outside the region's reach, which of two Wikidata items was taken |
 
 A field with no value is `null`, except `note`, which is `""`, and the lists, which are `[]`.
