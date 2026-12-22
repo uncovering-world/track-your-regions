@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: circular-quay
+ids: {wikidata: Q1092910}
+statements:
+  name: Circular Quay
+  alias: ["Warrung", "Semi-Circular Quay"]
+  shape: area
+  location: {lat: -33.861, lon: 151.211}
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "1837", until: "1844", source: "https://en.wikipedia.org/wiki/Circular_Quay", note: "the southern part of Sydney Cove made over with an artificial shoreline; no builder is named"}
+  use:
+    - {value: ferry terminal, from: "1879", source: "https://en.wikipedia.org/wiki/Circular_Quay", note: "the first ferry wharf on the southern shore; the hub of the city's ferries from the 1890s"}
+    - {value: commercial wharf, from: "1844~", until: "", source: "https://en.wikipedia.org/wiki/Circular_Quay", note: "for wool above all, until ships left the harbour for others"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Circular_Quay"
+  picture: "North view of Sydney Opera House, the Rocks and Sydney CBD 20230223 1.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Circular_Quay"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay"
+unmodelled:
+  - fact: "The first wharf on the shore of Circular Quay dates from about 1792, and the Hospital Wharf of 1802 took its place"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  The quay at the head of Sydney Cove, between the Opera House and the Royal Botanic Garden on one side and the
+  Harbour Bridge on the other: the city's main ferry terminal, with a railway station, a bus interchange and a light
+  rail terminus in Alfred Street, and a public promenade around the water. The cove is where the First Fleet landed on
+  26 January 1788. The shore was the Cadigal's; the article gives the Aboriginal name Warrung, "little child". The
+  quay was first called Semi-Circular Quay, after its shape. The first ferry wharf on the southern shore dates from
+  1879, the railway station opened on 20 January 1956 and the elevated Cahill Expressway on 24 March 1958; the light
+  rail came in 2019. The Rocks begins on the western side, and the Museum of Contemporary Art there is written in it.

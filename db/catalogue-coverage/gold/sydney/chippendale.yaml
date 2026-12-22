@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chippendale
+ids: {wikidata: Q2916395}
+statements:
+  name: Chippendale
+  shape: area
+  location: {lat: -33.8863, lon: 151.1999}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chippendale,_New_South_Wales"
+  picture: "Chippendale 1.JPG"
+  outline: {osm: relation/5725737}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chippendale,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/chippendale"
+unmodelled:
+  - fact: "William Chippendale was granted the estate of 95 acres that gave Chippendale its name in 1819"
+    missing: "when a suburb was first granted and named: a quarter states no stood"
+notes: |
+  A small inner suburb on the southern edge of the city centre, beside Central station, once of industry and a brewery
+  and now of galleries, cafés and restaurants. Land of the Gadigal, by the article. The Carlton & United brewery
+  closed in December 2006, after 168 years by the article; the Central Park towers with their vertical garden, a park
+  and the restored terraces of Kensington Street and Spice Alley took its place. The White Rabbit Gallery shows
+  contemporary Chinese art. 7,803 people lived here at the 2021 census.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosman
+ids: {wikidata: Q1535327}
+statements:
+  name: Mosman
+  shape: area
+  location: {lat: -33.82908, lon: 151.24409}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mosman"
+  picture: "Mosman 5.JPG"
+  outline: {osm: relation/5652143}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mosman"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman"
+  - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
+unmodelled:
+  - fact: "Archibald Mosman was granted land on Mosman Bay in 1831, and Mosman became a municipality in 1893"
+    missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+  - fact: "Mosman Council has identified the early 20th-century shopping strip of Military Road as a conservation area"
+    missing: "a council's conservation area over a street of a suburb; no page read gives its year"
+notes: |
+  The suburb on the harbour's northern shore, eight kilometres north-east of the centre and a ferry ride from Circular
+  Quay, with Taronga Zoo, Balmoral Beach, Chowder Bay and Middle Head, and a high street of shops along Military Road.
+  The Borogegal lived here. It is named after Archibald Mosman and his twin brother George; he and John Bell were
+  given land on Mosman Bay in 1831 for a whaling station. The whole council area has been one suburb since 1997,
+  though names such as Balmoral and The Spit remain in use. 28,329 people lived here at the 2021 census.

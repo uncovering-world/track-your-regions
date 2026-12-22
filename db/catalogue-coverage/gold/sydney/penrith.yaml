@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: penrith
+ids: {wikidata: Q385155}
+statements:
+  name: Penrith
+  shape: area
+  location: {lat: -33.75111, lon: 150.69417}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Penrith,_New_South_Wales"
+  picture: "Penrith CBD.jpg"
+  outline: {osm: relation/5487638}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Penrith,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/penrith"
+unmodelled:
+  - fact: "A military depot was built at Penrith in 1815, the name was in use by 1819, and the town became a municipality in 1871 and a city in 1959"
+    missing: "the founding of a town and its rank as a city: a town states no stood"
+notes: |
+  The town on the eastern bank of the Nepean River, 55 km west of the centre at the foot of the Blue Mountains, about
+  an hour by train, and a base for whitewater rafting, indoor skydiving and walks along the river. This file is of the
+  suburb, the centre of the City of Penrith. The Mulgoa, whom the article counts among the Darug, lived here; most
+  were killed by smallpox soon after 1788. A military depot was built here in 1815 beside the new road over the
+  mountains. The origin of the name is not certain. 17,966 people lived in the suburb at the 2021 census.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: walsh-bay
+ids: {wikidata: Q59872373}
+statements:
+  name: Walsh Bay
+  alias: ["Walsh Bay Wharves Precinct", "Walsh Bay Arts Precinct"]
+  shape: area
+  location: {lat: -33.8569, lon: 151.205}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1906", until: "1922", source: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct", note: "the wharves, sheds, Hickson Road and the sea wall; the infobox writes 1912 to 1921"}
+    - {from: "2018", until: "2022", source: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct", note: "Wharf 4/5 and Pier 2/3 rebuilt inside for the arts"}
+  maker:
+    - {value: Henry Deane Walsh, role: designer, source: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct", note: "Engineer-in-Chief of the Sydney Harbour Trust, who designed and constructed the wharves"}
+    - {value: Tonkin Zulaikha Greer, role: architect, source: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct", note: "the rebuilding of 2018-2022"}
+    - {value: Richard Crookes Constructions, role: builder, source: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct", note: "the rebuilding of 2018-2022"}
+  use:
+    - {value: wharf, from: "1908", until: "197X", source: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct", note: "the first wharf was completed in 1906-1908; shipping outgrew the wharves in the 1970s"}
+    - {value: theatre, from: "198X", source: "https://www.sydney.com/destinations/sydney/sydney-city/walsh-bay", note: "the Sydney Theatre Company took up residence in the 1980s"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct"
+  picture: "Walsh Bay Sydney.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Walsh_Bay_Wharves_Precinct"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/walsh-bay"
+unmodelled:
+  - fact: "The Walsh Bay Wharves Precinct was put on the New South Wales State Heritage Register on 2 April 1999, as number 559"
+    missing: "a state's listing of a wharf precinct and its year"
+  - fact: "Wharf 10 at Walsh Bay was demolished in 1976"
+    missing: "the loss of a part of a precinct whose other parts stand"
+notes: |
+  The finger wharves on Hickson Road, west of the Harbour Bridge, in the suburb of Millers Point, which has no file. A
+  port of timber wharves, sheds and overhead bridges, it now holds theatres, dance and music companies, restaurants,
+  flats and a hotel. It was named an arts precinct in 2015. The name is first the bay's, given in 1918 after the
+  engineer Henry Deane Walsh; the bay has an item of its own (Q21961034), and this one is of the wharf precinct, which
+  the survey's alias names. The article dates Walsh's works 1912 to 1921 in its infobox, and the whole complex 1906 to
+  1922 in its history. Wharf 10 was demolished in 1976. In 2026 the state announced that ferries would call again from
+  early 2027. It is reached on foot along the water from The Rocks or from Barangaroo.

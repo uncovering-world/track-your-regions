@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: enmore
+ids: {wikidata: Q5379109}
+statements:
+  name: Enmore
+  shape: area
+  location: {lat: -33.90067, lon: 151.16768}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Enmore,_New_South_Wales"
+  picture: "Enmore Rd.JPG"
+  outline: {osm: relation/5702025}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Enmore,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales"
+  - "https://www.sydney.com/articles/best-things-to-do-in-enmore"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown"
+unmodelled:
+  - fact: "Enmore was named after Enmore House, built there in 1835"
+    missing: "where a suburb began and when: a quarter states no stood"
+notes: |
+  A small inner-west suburb beside Newtown, five kilometres south-west of the centre, gathered on Enmore Road, which
+  branches off King Street at Newtown Bridge: restaurants, bars, vintage shops and the Enmore Theatre of 1908, in
+  mostly Victorian buildings. It took its name from Enmore House, built in 1835 by Captain Sylvester Browne and
+  demolished in 1883. 3,871 people lived here at the 2021 census. The survey's alias Enmore Road is its main street, a
+  part, and is not copied.

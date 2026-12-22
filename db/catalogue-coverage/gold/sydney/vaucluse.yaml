@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vaucluse
+ids: {wikidata: Q2916383}
+statements:
+  name: Vaucluse
+  shape: area
+  location: {lat: -33.85583, lon: 151.27111}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vaucluse,_New_South_Wales"
+  picture: "Clifftop, hilly homes in Vaucluse in the eastern suburbs of Sydney, Australia b.png"
+  outline: {osm: relation/5710429}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Vaucluse,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/vaucluse"
+unmodelled:
+  - fact: "Land at Vaucluse was granted to Thomas Laycock in 1793 and Robert Cardell in 1795, and Sir Henry Browne Hayes, who arrived in 1802, bought it and named his house"
+    missing: "when a suburb was first granted and named: a quarter states no stood"
+notes: |
+  A wealthy residential suburb between the harbour and the ocean cliffs, eight kilometres east of the centre, visited
+  for Vaucluse House, the harbour beaches of Nielsen Park, Parsley Bay and Milk Beach, the Hermitage Foreshore walk
+  and the Federation Cliff Walk past the Macquarie Lighthouse. The Birrabirragal, a clan of the coastal Dharug, lived
+  here. The name comes from the house that Sir Henry Browne Hayes, who arrived in 1802, named after Petrarch's poem on
+  the Fontaine de Vaucluse. It lies partly in Woollahra and partly in Waverley. 9,510 people lived here at the 2021
+  census.

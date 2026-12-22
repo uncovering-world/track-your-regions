@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kings-cross
+ids: {wikidata: Q1324167}
+statements:
+  name: Kings Cross
+  alias: ["The Cross", "Queen's Cross"]
+  shape: area
+  location: {lat: -33.87373, lon: 151.22357}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: potts-point, source: "https://en.wikipedia.org/wiki/Kings_Cross,_New_South_Wales", note: "a locality that sits within the suburb of Potts Point; the article of Potts Point adds Elizabeth Bay"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kings_Cross,_New_South_Wales"
+  picture: "Kings Cross at night.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kings_Cross,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Potts_Point"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/kings-cross"
+unmodelled:
+  - fact: "The crossing at Kings Cross was named Queen's Cross in 1897 and renamed Kings Cross in 1905"
+    missing: "when a locality took its name: a quarter states no stood"
+notes: |
+  The night-life quarter about two kilometres east of the centre, a locality and not a suburb, around the crossing of
+  William Street, Darlinghurst Road and Victoria Street. It was long the city's red-light district. Under the lockout
+  laws of March 2014 several nightclubs and pubs closed; the state announced their end for March 2021. Today it has
+  bars, nightclubs, theatre, restaurants, brothels, strip clubs and a railway station, and since 2001 a supervised
+  injecting centre. Its landmarks are the El Alamein Fountain and the Coca-Cola sign, renewed in 2016. Its own article
+  puts it within Potts Point; that suburb's article says both that it lies in Potts Point and Elizabeth Bay together,
+  and that it straddles them.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: harris-park
+ids: {wikidata: Q3635148}
+statements:
+  name: Harris Park
+  alias: ["Little India"]
+  shape: area
+  location: {value: {lat: -33.82217, lon: 151.01096}, source: "https://www.openstreetmap.org/relation/5560624", note: "inside OpenStreetMap's outline of the suburb; Wikidata's point lies 191 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Harris_Park"
+  picture: "(1)Mayabazar restaurant.jpg"
+  outline: {osm: relation/5560624}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Harris_Park"
+  - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
+  - "https://www.sydney.com/articles/western-sydney-street-food"
+  - "https://www.openstreetmap.org/relation/5560624"
+unmodelled:
+  - fact: "James Ruse was granted land in Harris Park in 1791, and the surgeon John Harris, after whom it is named, had grants there in 1793 and 1805"
+    missing: "when a suburb was first granted and named: a quarter states no stood"
+notes: |
+  The small suburb next to Parramatta, 19 km west of the centre, whose Indian restaurants and sweet shops fill old
+  cottages on Wigram Street and Marion Street. The article calls a precinct of it Little India, a name the prime
+  minister announced for it on 23 May 2023; sydney.com gives the name to the suburb. 34.9% of the 5,043 people counted
+  in 2021 gave Indian ancestry. It is also where the colony's early farms lay: Experiment Farm Cottage and Hambledon
+  Cottage stand in it, and Elizabeth Farm is just over the line in Rosehill. It is named after the surgeon John
+  Harris.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyrmont
+ids: {wikidata: Q2916104}
+statements:
+  name: Pyrmont
+  alias: ["Pirrama"]
+  shape: area
+  location: {lat: -33.86861, lon: 151.19278}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pyrmont,_New_South_Wales"
+  picture: "Pyrmontbetter.jpg"
+  outline: {osm: relation/5724226}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pyrmont,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/pyrmont"
+  - "https://www.sydneymetro.info/station/pyrmont-station"
+unmodelled:
+  - fact: "Thomas Jones was granted 55 acres on the Pyrmont peninsula in 1795"
+    missing: "when a suburb was first granted: a quarter states no stood"
+notes: |
+  The peninsula suburb west of Darling Harbour, joined to the city by the Pyrmont Bridge, a swing bridge now for
+  walkers and cyclists. The land is Pirrama in the Dharug language; a cold mineral spring gave it the name of Bad
+  Pyrmont, a spa in Germany. Its sandstone was quarried in the 19th century; wharves, shipyards, factories and
+  woolstores followed, and after the Second World War the industries closed and people left. It has since been rebuilt
+  with flats and offices. Today it has The Star casino, Union Square, Pirrama Park and, by sydney.com, the Sydney Fish
+  Market, reopened in a new building on Blackwattle Bay, which the same site also lists under Glebe. A metro station
+  is to come between Pyrmont Bridge Road and Union Street. 12,658 people lived here at the 2021 census. The point is
+  Wikidata's; the article's stands some 800 m south.

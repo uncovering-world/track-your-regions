@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cronulla
+ids: {wikidata: Q2733536}
+statements:
+  name: Cronulla
+  shape: area
+  location: {lat: -34.0511, lon: 151.1522}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cronulla"
+  picture: "2019-09-22 Cronulla, New South Wales.jpg"
+  outline: {osm: relation/2911989}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cronulla"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla"
+  - "https://www.sydney.com/articles/day-trip-to-cronulla"
+unmodelled:
+  - fact: "The Cronulla area was subdivided in 1895, named Gunnamatta by the government in 1899 and renamed Cronulla on 26 February 1908"
+    missing: "when a suburb was laid out and named: a quarter states no stood"
+notes: |
+  The city's southernmost suburb on the ocean, on a peninsula with surf beaches and rock pools on one side and
+  Gunnamatta Bay on the other, a partly pedestrian main street, and the end of a railway line. Ferries cross Port
+  Hacking to Bundeena from its wharf. The Gweagal, a clan of the Dharawal, lived here; the name comes from Kurranulla,
+  "place of the small pink seashell". 17,899 people lived here at the 2021 census. Cronulla Beach has a file of its
+  own. In 2005 its beachfront was the scene of mob violence.

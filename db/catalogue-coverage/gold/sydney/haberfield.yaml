@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haberfield
+ids: {wikidata: Q938446}
+statements:
+  name: Haberfield
+  shape: area
+  location: {lat: -33.8833, lon: 151.1416}
+  placed_in: Australia > New South Wales > Sydney
+  maker:
+    - {value: J. Spencer Stansfeld, role: architect, source: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales", note: "the houses of the estate; the article also writes the firm as Spencer, Stansfield and Wormald"}
+    - {value: D. Wormald, role: architect, source: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales", note: "the houses of the estate"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales"
+  picture: "Haberfield shops 1.JPG"
+  outline: {osm: relation/5680223}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haberfield,_New_South_Wales"
+  - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
+  - "https://en.wikivoyage.org/wiki/Sydney's_Inner_West"
+unmodelled:
+  - fact: "Richard Stanton bought 50 acres in 1901 and laid out Haberfield as a garden suburb"
+    missing: "when a planned suburb was laid out: a quarter states no stood, and a construction is of one building"
+  - fact: "The entire suburb of Haberfield is heritage-listed"
+    missing: "a heritage listing of a whole suburb; no page read gives its year"
+notes: |
+  A garden suburb of the Federation years, 6.5 km west of the centre: detached brick houses in gardens on tree-lined
+  streets, and a village centre on Ramsay Street with Italian cake shops, delicatessens and cafés. Richard Stanton,
+  who bought the first 50 acres, named it after a benefactor of his wife's family, or after the English branch of his
+  own, for the article gives both, and claimed to have made it "slumless, laneless and publess". The Wangal or the
+  Cadigal are named as its first people. Of the 6,480 people counted in 2021, 30% gave Italian ancestry and 16.1%
+  spoke Italian at home. Most of its houses are protected, and second storeys are banned save within the roof.

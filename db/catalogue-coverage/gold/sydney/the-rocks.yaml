@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-rocks
+ids: {wikidata: Q14210737}
+statements:
+  name: The Rocks
+  alias: ["Tallawoladah"]
+  shape: area
+  location: {lat: -33.85985, lon: 151.20901}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales"
+  picture: "Sydney (AU), The Rocks -- 2019 -- 2133.jpg"
+  outline: {osm: relation/5729505}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks"
+unmodelled:
+  - fact: "The Rocks was settled shortly after the colony began in 1788"
+    missing: "when a quarter was first settled: a quarter states no stood"
+  - fact: "Hundreds of houses of The Rocks were demolished after the plague of 1900, and several hundred buildings more in the 1920s for the Sydney Harbour Bridge"
+    missing: "the loss of part of a quarter whose other streets stand"
+notes: |
+  The old quarter on the western side of Sydney Cove, just north-west of the city centre, of lanes, sandstone houses
+  and pubs; its formal limits run from the cove to the approaches of the Harbour Bridge. The Cadigal knew the place as
+  Tallawoladah. Its first houses were of wattle and daub, the later ones of the local sandstone that gave it its name.
+  After the plague of 1900 the state took the area over, meaning to pull it down and build anew, and hundreds of
+  houses went; several hundred buildings more went in the 1920s for the bridge, and a green ban by the builders'
+  union, in place by 1973 and kept until 1975, saved much of the rest. 629 people lived here at the 2021 census. A
+  market is held at weekends: about 100 stalls by the article, more than 200 by sydney.com.

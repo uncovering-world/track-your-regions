@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paddington
+ids: {wikidata: Q1027823}
+statements:
+  name: Paddington
+  shape: area
+  location: {lat: -33.88477, lon: 151.22621}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paddington,_New_South_Wales"
+  picture: "Paddington Town Hall.JPG"
+  outline: {osm: relation/2943469}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Paddington,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/paddington"
+unmodelled:
+  - fact: "James Underwood subdivided 50 acres in October 1839 as the Paddington Estate, after the London borough"
+    missing: "when a suburb was laid out and named: a quarter states no stood"
+  - fact: "Four hundred acres of terraces in Paddington were rezoned in 1968 as the first conservation area in Australia"
+    missing: "a planning designation of a quarter as a conservation area and its year"
+notes: |
+  The suburb three kilometres east of the centre known for its rows of Victorian terraces, its galleries and its
+  fashion shops along Oxford Street and William Street. North of Oxford Street it belongs to Woollahra, south of it to
+  the City of Sydney. The article associates the area with the stories of the Cadigal people, and says that Oxford
+  Street follows an Aboriginal walking track. It grew largely in thirty years from the mid-1870s. The market in the
+  grounds of the Uniting Church has been held every Saturday since 1973. 12,701 people lived here at the 2021 census.

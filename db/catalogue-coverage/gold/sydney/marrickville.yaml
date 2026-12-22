@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marrickville
+ids: {wikidata: Q4382582}
+statements:
+  name: Marrickville
+  alias: ["Bulanaming"]
+  shape: area
+  location: {lat: -33.91222, lon: 151.15944}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Marrickville"
+  picture: "Marrickville Road 2026-08-11 (1).jpg"
+  outline: {osm: relation/5701701}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Marrickville"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/marrickville"
+  - "https://en.wikipedia.org/wiki/Marrickville_railway_station"
+  - "https://www.sydneymetro.info/article/wait-almost-over-southwest-metro-gets-official-opening-date"
+unmodelled:
+  - fact: "The village of Marrickville was created in 1855 with the subdivision of the Marrick Estate, and became a municipality in 1861, which merged with those of St Peters and Petersham in 1948"
+    missing: "when a suburb was laid out and became a town of its own: a quarter states no stood"
+notes: |
+  The inner-west suburb seven kilometres south-west of the centre, on the Cooks River, of old workshops turned into
+  breweries, theatres and coffee roasters, with Vietnamese and Greek restaurants and bakeries on Illawarra Road and
+  Marrickville Road. The Cadigal called the area Bulanaming. Greek immigrants settled here after the Second World War,
+  and Vietnamese and Chinese ones in the 1980s; of the 26,570 people counted in 2021, 5.6% were born in Vietnam and
+  3.9% in Greece. The railway station closed on 30 September 2024 and opened again as a metro station on 30 October
+  2026. The point is Wikidata's; the article's stands some 900 m north-west.

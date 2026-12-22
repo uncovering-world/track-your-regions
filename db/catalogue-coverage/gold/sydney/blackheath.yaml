@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blackheath
+ids: {wikidata: Q526224}
+statements:
+  name: Blackheath
+  alias: ["Hounslow"]
+  shape: area
+  location: {lat: -33.63389, lon: 150.28472}
+  placed_in: Australia > New South Wales > Blue Mountains
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blackheath,_New_South_Wales"
+  picture: "2023-05-13 Blackheath, New South Wales.jpg"
+  outline: {osm: relation/6086230}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Blackheath,_New_South_Wales"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/blackheath"
+unmodelled:
+  - fact: "Governor Macquarie named Blackheath in 1815, and its first building, the Scotch Thistle Inn, was put up in 1831; it grew into a town after the railway came in 1869"
+    missing: "the naming and first building of a town: a town states no stood"
+notes: |
+  The town near the top of the Blue Mountains, at about 1,065 m and 11 km from Katoomba, from which one walks to
+  Govetts Leap, Evans Lookout and the Grand Canyon track over the Grose Valley. It has cafés, antique shops in an old
+  theatre and a growers' market on the second Sunday of the month, and keeps a Rhododendron Festival at the start of
+  November. The surroundings are thought to have been a summer meeting place of the Darug, Gundungurra and Wiradjuri.
+  It was first called Hounslow. 4,479 people lived here at the 2021 census. The article gives its height as 1,065 m in
+  the text and 1,066 m in the infobox.

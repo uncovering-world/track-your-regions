@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brighton-le-sands
+ids: {wikidata: Q4967581}
+statements:
+  name: Brighton-Le-Sands
+  alias: ["Brighton Le Sands", "Brighton", "New Brighton"]
+  shape: area
+  location: {lat: -33.965, lon: 151.15111}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Brighton-Le-Sands,_New_South_Wales"
+  picture: "Brighton-Le-Sands Bay Street SEP2019.jpg"
+  outline: {osm: relation/5663426}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Brighton-Le-Sands,_New_South_Wales"
+  - "https://en.wikivoyage.org/wiki/Botany_Bay"
+unmodelled:
+  - fact: "Thomas Saywell founded the seaside resort of New Brighton at Brighton-Le-Sands in the 1880s, with a tramway from Rockdale begun in 1885 and closed in September 1949"
+    missing: "a resort's founding: a quarter states no stood"
+notes: |
+  The suburb on the western shore of Botany Bay, 13 km south of the centre and 5 km from the airport, with a beach,
+  Lady Robinsons Beach, and a row of Greek cafés and restaurants along Bay Street and the Grand Parade; it has been
+  called "Little Greece by the Bay" since the late 1970s, and Wikivoyage has the centre of the city's Greek community
+  here. 12.1% of its 8,336 people spoke Greek at home in 2021. The Bidgigal, a clan of the Dharug, are the traditional
+  owners, and the bay was Kamay. The article writes the name today without hyphens. The point is Wikidata's; the
+  article's stands some 900 m north-east.

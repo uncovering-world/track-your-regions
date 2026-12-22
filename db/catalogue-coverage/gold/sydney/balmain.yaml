@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balmain
+ids: {wikidata: Q2881464}
+statements:
+  name: Balmain
+  shape: area
+  location: {lat: -33.85895, lon: 151.17906}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Balmain,_New_South_Wales"
+  picture: "Balmain Court House Post Office.JPG"
+  outline: {osm: relation/5680947}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Balmain,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/balmain"
+unmodelled:
+  - fact: "Balmain was granted to the surgeon William Balmain in 1800 and subdivided from 1836"
+    missing: "when a suburb was first granted and laid out: a quarter states no stood"
+  - fact: "Much of Balmain is a heritage conservation area"
+    missing: "a council's conservation area over a quarter; no page read gives its year"
+notes: |
+  The harbour peninsula two kilometres west of the centre, of workers' cottages, terraces and corner pubs, with shops
+  along Darling Street and ferries from its wharves. The Gadigal and Wangal lived here. It was a place of shipyards, a
+  coal mine (1897 to 1931) and the Lever Brothers factory, a rough working-class district where, by the article, the
+  Australian Labor Party was formed in 1891, and is now an expensive one. The Dawn Fraser Baths of the 1880s are its
+  harbour pool. 10,454 people lived here at the 2021 census. The point is the article's; Wikidata's stands 1.6 km to
+  the north-west.

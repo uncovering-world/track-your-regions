@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manly
+ids: {wikidata: Q509716}
+statements:
+  name: Manly
+  shape: area
+  location: {lat: -33.79833, lon: 151.28444}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manly,_New_South_Wales"
+  picture: "Manly Wharf 2006.jpg"
+  outline: {osm: relation/5653063}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manly,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly"
+  - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
+unmodelled:
+  - fact: "Manly was planned as a seaside resort by Henry Gilbert Smith in the 1850s, with a wharf completed in October 1855"
+    missing: "a resort's founding: a quarter states no stood"
+  - fact: "The four kilometres of shore from Freshwater Beach to Shelly Beach at Manly were declared the Manly-Freshwater World Surfing Reserve on 10 March 2012"
+    missing: "a surfers' body's reserve over a stretch of coast and its date"
+notes: |
+  The seaside suburb between the harbour and the Pacific, reached by ferry from Circular Quay to Manly Wharf. The
+  Corso, partly a pedestrian mall, runs from the wharf across to Manly Beach, which has a file of its own. Captain
+  Arthur Phillip named Manly Cove for the "confidence and manly behaviour" of the men he met there; they were of the
+  Kay-ye-my clan, of the Dharug-speaking Gayemaygal people. Henry Gilbert Smith planned a resort in the 1850s and
+  built a wharf, finished in October 1855. 16,296 people lived here at the 2021 census. The world surfing reserve of
+  2012 runs along the ocean beaches from Freshwater to Shelly Beach.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: strathfield
+ids: {wikidata: Q8272780}
+statements:
+  name: Strathfield
+  alias: ["Little Korea"]
+  shape: area
+  location: {lat: -33.88081, lon: 151.08308}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Strathfield"
+  picture: "Strathfield The Boulevarde.JPG"
+  outline: {osm: relation/5683354}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Strathfield"
+  - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
+  - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
+unmodelled:
+  - fact: "Land at Strathfield was granted from 1793, subdivided from 1867, and the council that gave the suburb its name was proclaimed on 2 June 1885"
+    missing: "when a suburb was laid out and named: a quarter states no stood"
+notes: |
+  An inner-west suburb 13.8 km west of the centre, at a major suburban, intercity and interstate station, whose centre
+  is full of Korean restaurants and shops, so that it is often called Little Korea; some of the large houses built
+  here after 1901 were bought by private schools. Koreans are no majority: of the 25,915 people counted in 2021, 7.7%
+  gave Korean and 21.7% Chinese ancestry. The Wangal lived here. The name was cut from Stratfieldsaye, a house of 1868
+  possibly named after the Duke of Wellington's.

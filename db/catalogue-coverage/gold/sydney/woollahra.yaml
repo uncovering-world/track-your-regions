@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: woollahra
+ids: {wikidata: Q2918297}
+statements:
+  name: Woollahra
+  shape: area
+  location: {lat: -33.88556, lon: 151.24139}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Woollahra"
+  picture: "(1)Woollahra cottages.jpg"
+  outline: {osm: relation/5718966}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Woollahra"
+unmodelled:
+  - fact: "Daniel Cooper laid the foundations of Woollahra House, from which Woollahra takes its name, in 1856"
+    missing: "when a suburb began and took its name: a quarter states no stood"
+notes: |
+  A suburb of tree-lined streets five kilometres east of the centre, next to Paddington, with many art galleries,
+  antique shops and cafés around Queen Street. It gives its name to the council, whose seat is in Double Bay. It is on
+  the land of the Birrabirragal and the Gadigal. An officer of the First Fleet took the word Woo-la-ra for "lookout";
+  others have translated it as "camp" or "meeting ground". Daniel Cooper gave it to Woollahra House, and the suburb
+  took it from the house. 7,189 people lived here at the 2021 census. The state plans 9,400 new homes and the opening
+  of the railway station left unfinished when the line was built, by 2029; until then the stations are Edgecliff and
+  Bondi Junction. The survey's alias Queen Street is a part and is not copied. The point is Wikidata's; the article's,
+  rounded, stands 800 m to the east.

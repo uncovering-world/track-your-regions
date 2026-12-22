@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kirribilli
+ids: {wikidata: Q495152}
+statements:
+  name: Kirribilli
+  shape: area
+  location: {lat: -33.84833, lon: 151.21778}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kirribilli"
+  picture: "AUS Sydney, Central Business District, Sydney Harbour Bridge, View 016.jpg"
+  outline: {osm: relation/2068545}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kirribilli"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney"
+unmodelled:
+  - fact: "Land in Kirribilli was first granted in the 1790s, and its old estates were subdivided from the 1860s"
+    missing: "when a suburb was granted and laid out: a quarter states no stood"
+notes: |
+  The harbour suburb at the northern end of the Harbour Bridge, on its eastern side, opposite the Opera House, of
+  terraces, Victorian villas and blocks of flats; the Sydney residences of the prime minister, Kirribilli House, and
+  of the governor-general, Admiralty House, stand side by side on its shore. The Ensemble Theatre plays in an old
+  boatshed. A market is held on the fourth Saturday of the month by the article, twice a month by sydney.com. The name
+  is taken from an Aboriginal word, Kiarabilli, "good fishing spot"; another theory has it from Carabella, the first
+  house of James Milson. 3,629 people lived here at the 2021 census. Milsons Point is its neighbour west of the
+  bridge.

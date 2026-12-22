@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: glenbrook
+ids: {wikidata: Q5568187}
+statements:
+  name: Glenbrook
+  alias: ["Brookdale", "Wascoe's Siding"]
+  shape: area
+  location: {lat: -33.76667, lon: 150.61944}
+  placed_in: Australia > New South Wales > Blue Mountains
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Glenbrook,_New_South_Wales"
+  picture: "(1)Ross Street Glenbrook-2.jpg"
+  outline: {osm: relation/5496316}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Glenbrook,_New_South_Wales"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/springwood/destination-information/glenbrook"
+unmodelled:
+  - fact: "The railway stop at Glenbrook was called Wascoe's Siding, then Brookdale in 1878, and was named Glenbrook in 1879; a village grew by the station and was proclaimed six years later"
+    missing: "the beginning and naming of a village: a town states no stood"
+notes: |
+  The village of the lower Blue Mountains, 63 km west of the centre of Sydney and at 163 m, with cafés, a visitor
+  centre on the highway, and the way into the Blue Mountains National Park for the waterholes of Glenbrook Creek,
+  Euroka Clearing and Red Hands Cave. It takes its name from the creek. The Lennox Bridge of 1833 near it is, by the
+  article, the oldest stone bridge that survives on the Australian mainland. 5,078 people lived here at the 2021
+  census.
