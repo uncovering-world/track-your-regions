@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chor-chinor
+ids: {wikidata: Q122886576}
+statements:
+  name: Chor-Chinor
+  alias: [Chor Chinor garden, Chor Chinor park, Chorchinor ziyoratgohi, Чор-Чинор, Чар-Чинар]
+  shape: area
+  location: {lat: 39.38623, lon: 67.24028}
+  placed_in: {value: Uzbekistan > Samarqand Region > Urgut District, source: "https://ru.wikipedia.org/wiki/Ургут", note: "in the town of Urgut"}
+  part_of: {value: day-trip-urgut, role: member, ordinal: 1, source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"}
+  construction: {from: "190X~", until: "190X~", source: "https://ru.wikipedia.org/wiki/Ургут", note: "the mosque in the grove, of the beginning of the 20th century"}
+  stood: true
+  access: {value: open, source: "https://caravanistan.com/uzbekistan/center/samarkand/", note: "a grove to rest in; no page read gives hours or a price"}
+  visible: something
+  picture: "Ургут, Чор-Чинор (2).jpg"
+  outline: {osm: way/1044085441}
+kinds:
+  parks-and-gardens: {type: garden}
+  places-of-worship: {type: holy site}
+sources:
+  - "https://ru.wikipedia.org/wiki/Ургут"
+  - "https://uz.wikipedia.org/wiki/Urgut"
+  - "https://en.wikipedia.org/wiki/Urgut"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+  - "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  "Four planes" in Persian and Tajik: an old grove of plane trees, some said to be more than 1,000 years old, with a
+  spring lake and a mosque. It is a place of pilgrimage too, as its Uzbek name says. Caravanistan
+  recommends a cup of tea in its shade.
+  Archaeologists found the remains of a church of the Nestorian Christians of the 9th century near by; it is not in the
+  grove. No page read dates the planting of the trees, so `stood` has no year. No article is of the grove alone.

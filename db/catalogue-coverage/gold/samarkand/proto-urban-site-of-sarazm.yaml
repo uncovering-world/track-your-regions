@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: proto-urban-site-of-sarazm
+ids: {wikidata: Q422929, whc: "1141"}
+statements:
+  name: Proto-urban Site of Sarazm
+  alias: [Sarazm, Саразм]
+  shape: area
+  location: {lat: 39.50789, lon: 67.45872}
+  placed_in: {value: Tajikistan > Sughd Region > Panjakent, source: "https://en.wikipedia.org/wiki/Sarazm", note: "15 km west of the town, on the left bank of the Zarafshan"}
+  part_of: {value: day-trip-penjikent, role: member, ordinal: 1, source: "https://en.wikivoyage.org/wiki/Panjakent", note: "very close to the border crossing, so the first stop from Samarkand; not every tour stops at it"}
+  stood: {from: "-3500~", source: "https://de.wikipedia.org/wiki/Sarasm", note: "https://en.wikipedia.org/wiki/Sarazm gives radiocarbon dates from 3900 to 2100 BC"}
+  ruined: {from: "-2000~", source: "https://de.wikipedia.org/wiki/Sarasm", note: "the end of the settlement"}
+  use: {value: archaeological reserve, from: "2001-09-21", source: "https://ru.wikipedia.org/wiki/Саразм", note: "the German article says 2000"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Panjakent", note: "30 somoni; a museum, and the dug ground under roofs"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sarazm"
+  picture: "Sarazm,area12-W.jpg"
+  outline: {osm: way/1167775132}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2010-07", source: "https://fr.wikipedia.org/wiki/Sarazm"}
+    criterion: [ii, iii]
+    area_ha: {value: 15.93, source: "https://de.wikipedia.org/wiki/Sarasm", note: "the infobox"}
+    buffer_ha: {value: 141.9, source: "https://de.wikipedia.org/wiki/Sarasm", note: "the infobox"}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Sarazm"
+  - "https://de.wikipedia.org/wiki/Sarasm"
+  - "https://ru.wikipedia.org/wiki/Саразм"
+  - "https://fr.wikipedia.org/wiki/Sarazm"
+  - "https://en.wikivoyage.org/wiki/Panjakent"
+  - "https://caravanistan.com/tajikistan/north/panjakent/"
+notes: |
+  A town of farmers, herders and metalworkers of 5,500 years ago, and Tajikistan's first World Heritage Site. Its walls and
+  doorways lie under five great roofs, 500 m north of the main road. The rich grave of a woman, the
+  "princess of Sarazm", was found in it; her beads and bronze mirror are in Dushanbe.
+  A villager, Ashurali Tailonov, showed a bronze axe to the archaeologist Abdullo Isakov in 1976 (a copper dagger in the French
+  article), and digs began the next year, with French archaeologists from 1984.
+  The point is the German article's, by the villages of Avazali and Sohibnazar, and the English one stands 200 m from it.
+  The Russian article's lies 2.7 km west of it.
+  Wikidata's, 39.5167, 67.5667, which the survey had too until this file corrected it, is 9 km to the east, almost in Penjikent, and wrong.
+  The settlement covered 90 to 100 hectares, 35 of them known; the inscribed property is a part of it, 15.93 ha. The border lies 10 km away: who may cross is in day-trip-penjikent.

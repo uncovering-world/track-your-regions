@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amir-timur-museum-shahrisabz
+ids: {wikidata: Q7462242}
+statements:
+  name: Amir Timur Museum (Shahrisabz)
+  alias: [Shahrisabz Museum of History and Material Culture, Amir Temur Museum of Shahrisabz, Chubin Madrasa, Chubin madrasasi, Shahrisabz moddiy madaniyat tarixi muzeyi]
+  shape: point
+  location: {lat: 39.05682, lon: 66.82994}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  within: {value: historic-centre-of-shakhrisyabz, source: "https://en.wikipedia.org/wiki/Shahrisabz_Museum_of_History_and_Material_Culture"}
+  address: Ipak Yoli
+  founded: {from: "1996", source: "https://en.wikipedia.org/wiki/Shahrisabz_Museum_of_History_and_Material_Culture", note: "for the 660th anniversary of Timur's birth"}
+  construction:
+    - {from: "15XX", until: "", source: "https://uz.wikipedia.org/wiki/Chubin_madrasasi", note: "the Chubin madrasa founded"}
+    - {until: "16XX", source: "https://uz.wikipedia.org/wiki/Chubin_madrasasi", note: "its cells, finished at the end of the 17th century on old foundations"}
+    - {from: "1993", until: "1996", source: "https://uz.wikipedia.org/wiki/Chubin_madrasasi", note: "repaired and rebuilt to hold the museum"}
+  stood: {from: "15XX", source: "https://uz.wikipedia.org/wiki/Chubin_madrasasi"}
+  use:
+    - {value: madrasa, from: "15XX", until: "", source: "https://uz.wikipedia.org/wiki/Chubin_madrasasi"}
+    - {value: museum, from: "1996", source: "https://en.wikipedia.org/wiki/Shahrisabz_Museum_of_History_and_Material_Culture"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "09:00-17:00, 2,000 som, at a date the page does not give"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shahrisabz_Museum_of_History_and_Material_Culture"
+  picture: "Chubin madrassah.jpg"
+  outline: {osm: relation/2278282}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shahrisabz_Museum_of_History_and_Material_Culture"
+  - "https://uz.wikipedia.org/wiki/Shahrisabz_moddiy_madaniyat_tarixi_muzeyi"
+  - "https://uz.wikipedia.org/wiki/Chubin_madrasasi"
+  - "https://ru.wikipedia.org/wiki/Шахрисабз"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+notes: |
+  The town's museum, in an old madrasa opposite Ak-Saray: more than 6,500 pieces of mosaic, majolica, pottery, copper, iron and
+  carved wood, found in the digs before the anniversary of 1996, and a model of Timur's empire. Caravanistan, updated in
+  January 2026, calls it "entirely skippable".
+  The English and the Uzbek article of the museum do not name its house; the Uzbek article of the Chubin madrasa, item
+  Q122878896, and the Russian one of the town put the museum in it. No page names the madrasa's founder. A government
+  decree of 30 May 2019 set up a museum-reserve of seven monuments in the town, the madrasa among them.
+  The point is the madrasa's. Wikidata puts the museum at Gur-e-Amir in Samarkand, and its picture shows the Registan.

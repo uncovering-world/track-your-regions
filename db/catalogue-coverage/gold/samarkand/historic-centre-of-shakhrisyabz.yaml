@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: historic-centre-of-shakhrisyabz
+ids: {wikidata: Q569766, whc: "885"}
+statements:
+  name: Historic Centre of Shakhrisyabz
+  alias: [Shahrisabz, Shakhrisabz, Kesh, Kish, Шахрисабз, Кеш]
+  shape: area
+  location: {lat: 39.05, lon: 66.83333}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  part_of: {value: day-trip-shahrisabz, role: member, ordinal: 2, source: "https://www.advantour.com/uzbekistan/tours/city-tour-shakhrisabz.htm", note: "the town over the pass, its goal"}
+  founded: {from: "-07XX?", source: "https://ru.wikipedia.org/wiki/Шахрисабз", note: "the town, \"by some data about the 8th century BC\"; https://en.wikipedia.org/wiki/Shahrisabz says more than 2,700 years ago"}
+  access: {value: open, source: "https://uzbekistan.travel/en/i/shakhrisabz/", note: "streets and a park to walk in; at the religious sights women are advised to cover shoulders, back and legs"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shahrisabz"
+  picture: "Walls of Shahrisabz.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2000", source: "https://en.wikipedia.org/wiki/Shahrisabz"}
+    danger: {from: "2016-07-13", source: "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger", note: "the day of UNESCO's announcement, as the list cites it; for the tourist works that changed the old quarters; still on the list: the Committee kept it there in 2026 by its decision 48 COM 7A.26 (https://en.wikipedia.org/wiki/Shahrisabz)"}
+    criterion: [iii, iv]
+    area_ha: {value: 240, source: "https://en.wikipedia.org/wiki/Shahrisabz", note: "the infobox"}
+    buffer_ha: {value: 82, source: "https://en.wikipedia.org/wiki/Shahrisabz", note: "the infobox"}
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shahrisabz"
+  - "https://ru.wikipedia.org/wiki/Шахрисабз"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://uzbekistan.travel/en/i/shakhrisabz/"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+  - "https://www.advantour.com/uzbekistan/tours/city-tour-shakhrisabz.htm"
+  - "https://www.rferl.org/a/bulldozing-history-ancient-uzbek-city-unesco-status-at-risk/28392139.html"
+  - "https://timesca.com/timurs-birthplace-languishes-on-unesco-list-of-endangered-sites/"
+  - "https://en.fergana.agency/news/139094/"
+unmodelled:
+  - fact: "Two of the seven old quarters (mahallas) of the Historic Centre of Shakhrisyabz were pulled down in the works of 2014-2016, a swath of 70 hectares and two kilometres; a boulevard, a car park and a plaza lie in their place"
+    class: part-state
+    missing: "the loss of a part of a place that stands: stood and ruined speak of the whole"
+  - fact: "Timur was born near Shahrisabz, then called Kesh, and planned to be buried in it"
+    class: person-tie
+    missing: "who was born by a town, and when"
+notes: |
+  Timur's home town, about 80 km south of Samarkand over the Takhtakaracha pass: a shared taxi takes about two hours
+  (caravanistan.com). It has been called Shahrisabz, the green city, since the Timurids; before that Kesh. What a
+  traveller comes for are Timur's and Ulugh Beg's buildings, each with a file of its own: Ak-Saray, Dorut Tilavat and
+  Dorus Saodat, with the Chorsu bazaar between them.
+  The town round them is largely gone. The government ordered the works to begin in 2014, and RFE/RL (26 March 2017) tells
+  of two mahallas of seven demolished, of old monuments hastily renovated, their brickwork scarred by power grinders,
+  and of walls rebuilt without the evidence UNESCO asked for. Caravanistan, updated in January 2026, says that not
+  much of the historic town is left and advises most travellers to skip it.
+  The danger listing stands. In July 2025 the Committee kept the town on the World Heritage List and supported
+  Uzbekistan's plan to narrow the property to Ak-Saray and the Timurid monuments, with the old town as a buffer zone
+  (Fergana, The Times of Central Asia); the papers are due by February 2029, so the inscription is still the old one.
+  One file holds the town and the property, as the survey does: the item is the town's, since the property has none.
+  The point is the articles'. The en infobox's buffer zone is smaller than the property. It is a town, so it states no
+  `stood`; its buildings state theirs.

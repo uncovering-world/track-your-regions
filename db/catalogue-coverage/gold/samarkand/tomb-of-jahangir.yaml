@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-jahangir
+ids: {wikidata: Q12823813}
+statements:
+  name: Tomb of Jahangir
+  alias: ["Jahongir's mausoleum", Tomb of Jehangir, Hazrat-i Imam, Jahongir maqbarasi, Мавзолей Джахангира, Хазрет-имам]
+  shape: point
+  location: {lat: 39.04995, lon: 66.82989}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  part_of: {value: dorus-saodat, role: component, source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "set in the one standing pier of its portal"}
+  construction: {from: "1380", until: "", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "begun with the ensemble, by masters from Konye-Urgench in Khorezm; no page read says when it was finished"}
+  stood: {from: "1380~", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "the start of the building; no page dates its end"}
+  commemorates:
+    - {value: Q4139069, source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "Jahangir, Timur's eldest son, who died in 1376 aged 22"}
+    - {value: Q4475316, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "Umar Shaykh, Timur's second son, killed in a siege in 1394 (the year is the Russian article's); the Uzbek article reports as a view that he lies in Dorus Saodat, and the English and Uzbek articles of Dorut Tilavat put his grave there, beside the sheikh's tomb"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "listed as a sight, with no hours and no price; https://caravanistan.com/uzbekistan/center/shahrisabz/ tells what a visitor reads inside"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Дорус-Саодат"
+  picture: "Jahangir Mausoleum in Shahrisabz 1.JPG"
+  outline: {osm: way/405107422}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дорус-Саодат"
+  - "https://dkm.gov.uz/ru/ansambl-dorus-saodat"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+  - "https://en.wikipedia.org/wiki/Shahrisabz"
+  - "https://uz.wikipedia.org/wiki/Dorussaodat"
+  - "https://en.wikipedia.org/wiki/Dorut_Tilavat"
+notes: |
+  The tomb of the son Timur meant to succeed him, and all that stands above the ground of Dorus Saodat: a tall chamber set in the
+  huge pier of a lost portal, under a cone on a drum of sixteen sides. The cone is of Khorezm, and unusual for Samarkand
+  and Bukhara. Inside, the walls were painted, with gilded ornament on ultramarine; the door is dated 1832.
+  Later tradition calls it Hazrat-i Imam. A mosque was built against it in the 19th century, and the English article
+  of the town says that an imam of the 8th century is held to be buried in that mosque.
+  Caravanistan gives the prince's age as 20 and says he fell from a horse. The Uzbek article of the tomb only points to Dorus
+  Saodat; the link here is the Russian article of the ensemble, which has a section on the tomb.

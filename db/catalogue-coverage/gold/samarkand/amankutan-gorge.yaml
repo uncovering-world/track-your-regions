@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amankutan-gorge
+statements:
+  name: Amankutan gorge
+  alias: [Aman-Kutan, "Omonqoʻton", Аманкутан]
+  shape: area
+  location: {lat: 39.30216, lon: 66.94519}
+  placed_in: {value: Uzbekistan > Samarqand Region > Urgut District, source: "https://ru.wikipedia.org/wiki/Аманкутан"}
+  access: {value: open, source: "https://uz.wikipedia.org/wiki/Omonqoʻton_gʻori", note: "people come from many parts of the region to rest in it from early spring; no page read gives hours or a price"}
+  visible: something
+  picture: "Аманкутан, ущелье (2).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Аманкутан"
+  - "https://ru.wikipedia.org/wiki/Аман-Кутан"
+  - "https://uz.wikipedia.org/wiki/Omonqoʻton_buyurtma_qoʻriqxonasi"
+  - "https://uz.wikipedia.org/wiki/Omonqoʻton_gʻori"
+  - "https://ru.wikipedia.org/wiki/Тахтакарача"
+  - "https://www.wikidata.org/wiki/Q125491748"
+notes: |
+  A valley with a stream and a wood north of the Takhtakaracha pass, liked for its cool air. The stream, the
+  Amankutansay, runs for 13 km from the Chaqilikalon mountains; the village of the name stands on its bank. The ground
+  is a national nature park, once a sanctuary, east of the pass.
+  A cave in the side gorge of Bulbulzarsay held a camp of Stone Age hunters, found by D. N. Lev in 1947.
+  No item is of the gorge itself: Q110319334 is the cave's, and Q125491748 the park's, made on 3 March 2022 by its own
+  statement. The point and the picture are the park item's.
+  The road to Shahrisabz passes by it. No page read of a day trip names it as a stop, so it states no membership of
+  day-trip-shahrisabz.

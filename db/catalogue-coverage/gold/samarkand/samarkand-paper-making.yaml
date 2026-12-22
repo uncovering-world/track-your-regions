@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-paper-making
+ids: {wikidata: Q97663464}
+statements:
+  name: Samarkand paper-making at the Meros mill, Konigil
+  alias: [Samarkand paper, Samarqand qogʻozi, Самаркандская бумага]
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region, source: "https://www.advantour.com/uzbekistan/samarkand/meros-konigil.htm", note: "the mill is in the village of Konigil, a stone's throw from the city; no page read names its district"}
+  access: {value: open, source: "https://www.homofaber.com/en/artisans/meros-paper-mill-nqdq1k", note: "daily 09:00-17:00 in winter and 08:00-19:00 in summer; guided visits and classes in which a visitor makes a sheet (https://www.advantour.com/uzbekistan/samarkand/meros-konigil.htm)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Samarkand_paper"
+  picture: "084 Molí paperer Meros (Konigil, Samarcanda), pelant les escorces de morera.jpg"
+kinds:
+  intangible-heritage: {}
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Samarkand_paper"
+  - "https://ru.wikipedia.org/wiki/Самаркандская_бумага"
+  - "https://www.advantour.com/uzbekistan/samarkand/meros-konigil.htm"
+  - "https://www.orexca.com/uzbekistan/samarkand/paper_mill.htm"
+  - "https://www.homofaber.com/en/artisans/meros-paper-mill-nqdq1k"
+unmodelled:
+  - fact: "Paper was first made in Samarkand in the middle of the 8th century"
+    class: first-date
+    missing: "when a craft began in a place: a craft states no stood"
+notes: |
+  Paper from the bark of the mulberry: stripped, boiled, pounded by a mill on the Siab, lifted from the tub on a sieve, pressed, dried,
+  and rubbed smooth with stone or horn. It is yellowish and lasts for centuries. Samarkand's paper was known
+  through the Islamic world; the tale that Chinese prisoners of the battle of Talas in 751 brought the craft is doubted by both
+  articles, for paper was in the region before.
+  The hand craft gave way in the 19th century. The brothers Zarif and Islam Mukhtarov opened their workshop in 1996 and, after
+  five years of study, built the mill at Konigil; orexca.com calls it the only workshop in the country that makes paper by the
+  old way by hand. A shop, a teahouse and a pottery stand beside it.
+  The survey's line is the craft, and its item the paper's. The mill has no item and no file; Q25534589 is the village. The
+  Russian article puts the mills of the past in the same meadows, Kan-i Gil.

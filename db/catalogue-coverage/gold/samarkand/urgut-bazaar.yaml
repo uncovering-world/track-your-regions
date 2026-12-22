@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: urgut-bazaar
+statements:
+  name: Urgut bazaar
+  alias: [Urgut market, Urgut bozori]
+  shape: area
+  location: {value: {lat: 39.42947, lon: 67.18435}, source: "https://www.openstreetmap.org/way/915107989", note: "the middle of its ground, about 5 km west of the town"}
+  placed_in: {value: Uzbekistan > Samarqand Region > Urgut District, source: "https://en.wikipedia.org/wiki/Urgut", note: "in the town of Urgut"}
+  part_of: {value: day-trip-urgut, role: member, ordinal: 2, source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"}
+  stood: {from: "199X", source: "https://caravanistan.com/uzbekistan/center/samarkand/", note: "the Sunday bazaar started in the 1990s, when people lost their work after the end of the Soviet Union"}
+  season_rule: {value: "Every day; Wednesday and Sunday are the best", source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"}
+  access: {value: open, source: "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"}
+  visible: something
+  picture: "Urgut Samarqand province sunday market.JPG"
+  outline: {osm: way/915107989}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Urgut"
+  - "https://uz.wikipedia.org/wiki/Urgut"
+  - "https://www.advantour.com/uzbekistan/tours/urgut-tour.htm"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.openstreetmap.org/way/915107989"
+notes: |
+  The big market of the hill town of Urgut, about 45 km from Samarkand, 40 minutes by car; shared taxis leave from the
+  Kaftarkhona station. Townspeople come from Samarkand for its low prices. Travellers come for old crafts and for the
+  section of suzani embroidery.
+  The guides disagree on its worth. Advantour sends people to it for antique crafts. Caravanistan finds mostly cheap
+  Chinese goods, and says that the suzanis are made in Gus and Shahrisabz and are sold in Samarkand and Bukhara too.
+  The survey names no item, and none was found: Q263808 is the town. The point and the ground are OpenStreetMap's,
+  which calls it the new bazaar; it lies west of the town, on the road from Samarkand.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kok-gumbaz-mosque
+ids: {wikidata: Q28822665}
+statements:
+  name: Kok Gumbaz Mosque
+  alias: [Kuk Gumbaz Mosque, Kok-Gumbaz, "Koʻk gumbaz masjidi", Blue Dome Mosque, Кок-Гумбаз]
+  shape: point
+  location: {lat: 39.04983, lon: 66.82731}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  part_of: {value: dorut-tilavat, role: component, source: "https://ru.wikipedia.org/wiki/Кок-Гумбаз_(Шахрисабз)", note: "its chief building, facing the mausoleum of Shamsiddin Kulal"}
+  construction:
+    - {from: "1434", until: "1435", source: "https://en.wikipedia.org/wiki/Kuk_Gumbaz_Mosque_(Shahrisabz)", note: "by Ulugh Beg for his father Shah Rukh; the inscription of the portal gives its end as 839 AH, 1435 (https://ru.wikipedia.org/wiki/Кок-Гумбаз_(Шахрисабз))"}
+    - {from: "1994", until: "1996", source: "https://uz.wikipedia.org/wiki/Dorut_Tilovat", note: "the galleries on both sides, built anew after a dig"}
+    - {from: "2014", until: "2016", source: "https://www.rferl.org/a/bulldozing-history-ancient-uzbek-city-unesco-status-at-risk/28392139.html", note: "domes added, with too little research into the old ones by UNESCO's monitors"}
+  stood: {from: "1435", source: "https://ru.wikipedia.org/wiki/Кок-Гумбаз_(Шахрисабз)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "09:00-18:00, 2,500 som, at a date the page does not give; public prayers are held on Fridays"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kuk_Gumbaz_Mosque_(Shahrisabz)"
+  picture: "Kuk Gumbaz mosque Shakhrisabz.jpg"
+  outline: {osm: way/171374621}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Kuk_Gumbaz_Mosque_(Shahrisabz)"
+  - "https://ru.wikipedia.org/wiki/Кок-Гумбаз_(Шахрисабз)"
+  - "https://uz.wikipedia.org/wiki/Koʻk_gumbaz_masjidi_(meʼmoriy_yodgorlik)"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://uzbekistan.travel/en/i/shakhrisabz/"
+  - "https://www.rferl.org/a/bulldozing-history-ancient-uzbek-city-unesco-status-at-risk/28392139.html"
+  - "https://uz.wikipedia.org/wiki/Dorut_Tilovat"
+notes: |
+  The Friday mosque of Shahrisabz, whose name means the blue dome: a square hall under a dome, painted inside in yellow, blue,
+  ochre and red. It stands on the ground of earlier Friday mosques: a dig found walls of the 11th and 12th centuries, and
+  Timur is thought to have built one there after 1370. Those are other buildings, so they are not in `construction`.
+  Much that a visitor sees is recent. The dome was there in 1870, and a book of 1969 calls it fallen. The repairs of 1975
+  and of the 1990s harmed the inscriptions and lost the first look of the mosque, say the articles. No page names the builder of 1435;
+  Habibulla Salih drew the inscriptions of 1995. RFE/RL's report of
+  2017 has UNESCO's monitors saying that domes were added to it and its neighbours with too little research, and that
+  power grinders were used on it.
+  The Uzbek state's tourism site asks women to cover shoulders, back and legs at religious sights. The point is the Russian
+  article's; Wikivoyage's lies more than half a kilometre away. Do not take it for the mosque of the same name in Qarshi.

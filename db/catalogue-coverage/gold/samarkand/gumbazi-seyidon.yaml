@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gumbazi-seyidon
+ids: {wikidata: Q12822824}
+statements:
+  name: Gumbazi Seyidon
+  alias: [Gumbazi Sayidon Mausoleum, Gumbazi Sayyidon, Gumbazi-Seyidan, Sayidlar gumbazi, "Ulugbek's mausoleum", Гумбази-Сейидан]
+  shape: point
+  location: {value: {lat: 39.04948, lon: 66.82766}, source: "https://www.openstreetmap.org/way/1311009829"}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  part_of: {value: dorut-tilavat, role: component, source: "https://en.wikipedia.org/wiki/Gumbazi_Sayidon_Mausoleum", note: "in its south, against the mausoleum of Shamsiddin Kulal"}
+  construction: {from: "1437", until: "1438", source: "https://en.wikipedia.org/wiki/Gumbazi_Sayidon_Mausoleum", note: "by order of Ulugh Beg; the inscription inside gives 841 AH (https://ru.wikipedia.org/wiki/Гумбази-Сейидан)"}
+  stood: {from: "1438", source: "https://en.wikipedia.org/wiki/Gumbazi_Sayidon_Mausoleum"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "listed as a sight, with no hours and no price"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gumbazi_Sayidon_Mausoleum"
+  picture: "20230614 106 Shahrisabz.jpg"
+  outline: {osm: way/1311009829}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gumbazi_Sayidon_Mausoleum"
+  - "https://ru.wikipedia.org/wiki/Гумбази-Сейидан"
+  - "https://uz.wikipedia.org/wiki/Gumbazi_sayidon"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://www.openstreetmap.org/way/1311009829"
+notes: |
+  "The dome of the sayyids": a slender tomb with a blue dome on a tall drum, painted inside in blue on white, that Ulugh Beg built
+  beside the grave of his great-grandfather's sheikh. Four marble gravestones and one of brick stand in it. The
+  portal and the outer dome had fallen; the dome has been put up again, at a date no page read gives.
+  Who lies in it is argued over: a family tomb of the Timurids of Shahrisabz, by its inscription, or of the sayyids of
+  Termez, whose line is carved on the largest stone. So no `commemorates` is stated.
+  The door is a copy made in the repair of 1996; the old one is in the museum in the Chubin madrasa.
+  The point is the Russian article's. Wikidata, the English and the Uzbek article give one about 37 km north-west of the
+  town, and it is wrong. The Russian article sets the tomb on the north of the sheikh's; the English, the Uzbek and
+  Wikivoyage set it on the south, as its own point does.

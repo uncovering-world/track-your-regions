@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: takhtakaracha-pass
+ids: {wikidata: Q25520639}
+statements:
+  name: Takhtakaracha Pass
+  alias: [Kitab Pass, Takhta-Karacha Pass, Taxtaqoracha dovoni, Kitob dovoni, Перевал Тахтакарача, Китабский перевал]
+  shape: point
+  location: {lat: 39.28494, lon: 66.94292}
+  placed_in:
+    - {value: Uzbekistan > Qashqadaryo Region > Kitob District, source: "https://uz.wikipedia.org/wiki/Taxtaqoracha"}
+    - {value: Uzbekistan > Samarqand Region, source: "https://ru.wikipedia.org/wiki/Тахтакарача", note: "the pass is the border of the two regions, and lies mostly in Qashqadaryo"}
+  part_of: {value: day-trip-shahrisabz, role: member, ordinal: 1, source: "https://caravanistan.com/uzbekistan/center/shahrisabz/", note: "shared taxis usually have time for a stop at the top"}
+  construction: {until: "1899", source: "https://ru.wikipedia.org/wiki/Тахтакарача", note: "the military road over the pass, planned in 1885; improved in the 1930s and the 1950s"}
+  season_rule: {value: "From mid-November to the end of March snow, rain and rockfall can shut the road for hours or days", source: "https://ru.wikipedia.org/wiki/Тахтакарача", note: "https://en.wikivoyage.org/wiki/Shakhrisabz: it may be closed from January to March, which makes a detour of about three hours"}
+  access: {value: open, source: "https://caravanistan.com/uzbekistan/center/shahrisabz/", note: "by car, shared taxi or minibus; buses and lorries are not let over (https://ru.wikipedia.org/wiki/Тахтакарача)"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Тахтакарача"
+  picture: "Вид с перевала Тахтакарача на Шахрисабз.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Тахтакарача"
+  - "https://uz.wikipedia.org/wiki/Taxtaqoracha"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+notes: |
+  The pass at 1,788 m on the short road from Samarkand to Shahrisabz, over the western Zarafshan range. People stop at the
+  lookouts on its hairpins and at the eating houses, whose dish is lamb from a clay oven, tandir-gosht; herbs and honey of
+  the mountains are sold at the top.
+  A caravan road since old times; a military road over it was planned in 1885 and has worked since 1899, and was improved
+  in the 1930s and the 1950s. In 2020 and 2022 it was shut for several days by ice and snow (Uzbek article). A tunnel
+  under it was being surveyed from 2023 and has not been begun, by the Russian article.
+  The pass is ground that nobody built, so it states no `stood`; the road over it is its `construction`.

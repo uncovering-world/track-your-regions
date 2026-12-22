@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: katta-langar
+ids: {wikidata: [Q12825796, Q122206086]}
+statements:
+  name: Katta Langar
+  alias: [Langar Ota mosque and mausoleum, Langarota Mosque, Langar Ota Mausoleum, Hazrati Langar Ota, Мечеть Лангар-Ота, Мавзолей Лангар ота]
+  shape: point
+  location: {lat: 38.68168, lon: 66.75811}
+  placed_in: {value: Uzbekistan > Qashqadaryo Region > Qamashi District, source: "https://en.wikipedia.org/wiki/Langarota_Mosque", note: "the Russian article of the mosque says Chiraqchi District, where another shrine of the name stands"}
+  construction:
+    - {from: "1448", until: "", source: "https://en.wikipedia.org/wiki/Langarota_Mosque", note: "the mosque, by Sheikh Abul Hasan with the help of donors; the articles also date it to the 16th century"}
+    - {from: "1519", until: "1520", source: "https://en.wikipedia.org/wiki/Langarota_Mosque", note: "the mosque, a year of building or rebuilding by its inscriptions"}
+    - {from: "1562", until: "1563", source: "https://en.wikipedia.org/wiki/Langarota_Mosque", note: "the mosque, a year of building or rebuilding by its inscriptions"}
+    - {from: "1748", until: "1748", source: "https://en.wikipedia.org/wiki/Langarota_Mosque", note: "the mosque, a year of building or rebuilding by its inscriptions"}
+    - {from: "1807", until: "1808", source: "https://en.wikipedia.org/wiki/Langarota_Mosque", note: "the mosque, a year of building or rebuilding by its inscriptions"}
+    - {from: "14XX", until: "15XX", source: "https://en.wikipedia.org/wiki/Langarota_Mosque", note: "the mausoleum, of the late 15th to the mid-16th century"}
+  stood: {from: "1448~", source: "https://en.wikipedia.org/wiki/Langarota_Mosque"}
+  use: {value: madrasa, until: "195X", source: "https://ru.wikipedia.org/wiki/Мечеть_Лангар-Ота", note: "in a part of the mosque that was pulled down in the 1950s"}
+  access: {value: open, source: "https://caravanistan.com/uzbekistan/center/samarkand/", note: "a village to visit, about an hour's drive beyond Shahrisabz; no page read gives hours or a price"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Langarota_Mosque"
+  picture: "Langarota ziyoratgohi.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Langarota_Mosque"
+  - "https://ru.wikipedia.org/wiki/Мечеть_Лангар-Ота"
+  - "https://uz.wikipedia.org/wiki/Langarota_masjidi"
+  - "https://en.wikipedia.org/wiki/Langar_Ota_Mausoleum"
+  - "https://ru.wikipedia.org/wiki/Мавзолей_Лангар_ота"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+  - "https://caravanistan.com/uzbekistan/center/shahrisabz/"
+notes: |
+  A mountain village with the shrine of the sheikhs of the Ishqiya order: a mosque on a hill, with nineteen wooden columns and
+  two prayer halls, the smaller the older, and beside it their mausoleum with five graves, among them Muhammad Sodiq's
+  (1465-1545) and Abul Hasan's. Caravanistan offers it as the rural side of the country after Shahrisabz.
+  The mosque is in use: the Russian article names its imam in 2023. In Soviet times people collected money and bought it
+  from the state to save it. The English article also tells of a rebuilding by an inscription on a column,
+  in "1362, according to the Hijri calendar (1905 AD)", two years that do not match, so it is no phase here. The mausoleum was restored in 2007. A facsimile of the Katta Langar Qur'an, an early copy in Kufic
+  script, is kept in the mosque.
+  The survey line is one for both buildings, so both items are written; the point is by the mausoleum on
+  OpenStreetMap, which marks a mosque of the name 230 m north-east of it.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dorus-saodat
+ids: {wikidata: Q28823388}
+statements:
+  name: Dorus Saodat
+  alias: [Dorus Siyadat, Dor as-Siadat, Dor us-Siyodat, Dorussaodat, Dor ussiyodat, Дорус-Саодат, Доруссиадат]
+  shape: point
+  location: {lat: 39.04998, lon: 66.82982}
+  placed_in: Uzbekistan > Qashqadaryo Region > Shahrisabz
+  within: {value: historic-centre-of-shakhrisyabz, source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "a part of the World Heritage property"}
+  construction:
+    - {from: "1380", until: "", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "the pages put the start between 1379 and 1392; Timur found fault with the entrance of his own tomb in 1404 and had it altered, and https://dkm.gov.uz/ru/ansambl-dorus-saodat says that the tomb was left unfinished"}
+    - {from: "18XX", until: "18XX", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "the mosque built against the mausoleum of Jahangir"}
+  stood: {from: "1380~", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "the start of the building; no page dates its end"}
+  ruined: {from: "15XX", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "the madrasa, pulled down by order of Abdullah Khan II in the second half of the 16th century; the mausoleum of Jahangir in the pier of the great portal and the crypt of Timur are left"}
+  use:
+    - {value: dynastic burial ground, until: "", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "planned as the tomb of the ruling family; Jahangir lies in it; Umar Shaykh does too in the view of some, which the Uzbek article reports"}
+    - {value: madrasa, until: "15XX", source: "https://ru.wikipedia.org/wiki/Дорус-Саодат", note: "for rites and prayers for the dead, not for lessons"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Shakhrisabz", note: "listed as a sight, with no hours and no price"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Дорус-Саодат"
+  picture: "20230614 130 Shahrisabz.jpg"
+  outline: {osm: way/499204351}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Дорус-Саодат"
+  - "https://uz.wikipedia.org/wiki/Dorussaodat"
+  - "https://dkm.gov.uz/ru/ansambl-dorus-saodat"
+  - "https://en.wikivoyage.org/wiki/Shakhrisabz"
+  - "https://www.rferl.org/a/bulldozing-history-ancient-uzbek-city-unesco-status-at-risk/28392139.html"
+notes: |
+  The burial place Timur planned for his family, begun after his eldest son Jahangir died in 1376 and built in the same years
+  as Ak-Saray. Its portal was only 1.7 m narrower than the palace's. What a traveller sees is one pier of that portal, with
+  Jahangir's tomb inside it, and the crypt made for Timur to the east; both have files and state `part_of` this one.
+  A mosque was built against the mausoleum in the 19th century. The name is read as "repository of power" or "lessons
+  of power".
+  The page of the state's building directorate (dkm.gov.uz) puts the destruction of the madrasa in the 17th century, by
+  the report of Malikho; the Russian article and Wikivoyage say the second half of the 16th, when Abdullah Khan II reigned,
+  and that is stated. The monument was conserved in 1973-1975, 1981-1985 and 1994-1995; RFE/RL's report of
+  2017 says that power grinders were used on its old brick.
+  The point is Wikidata's and the Russian article's. The World Heritage List's Historic Centre holds it.
