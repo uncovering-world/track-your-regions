@@ -266,8 +266,9 @@ class Database {
     }
   }
 
+  /** With the image's data volume, which a forced removal keeps unless told, --rm or not. */
   stop() {
-    run('docker', ['rm', '-f', this.container]);
+    run('docker', ['rm', '-f', '-v', this.container]);
   }
 
   /** psql inside the container, the SQL on stdin, notices kept out of the output. */
