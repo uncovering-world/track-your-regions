@@ -3,9 +3,19 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { Box, CircularProgress, Typography, Alert } from '@mui/material';
 import { exchangeAuthCode, type DeletionPending } from '../../api/auth';
 import { useAuth } from '../../hooks/useAuth';
+import { useStillHere } from '../../hooks/useStillHere';
 import { takeDeletionReturn } from './deletionReturn';
 import type { AccountPageState } from './useSignedInAgain';
 import { SignInDialogs, type SignInDialog } from './SignInDialogs';
+
+/**
+ * Hand the token to AuthProvider, whose effects have fired by the time the code is exchanged, so
+ * window.handleOAuthResult is there to update React state. Answers whether it took the session.
+ */
+async function takeSession(accessToken: string): Promise<boolean> {
+  const { handleOAuthResult } = window as unknown as { handleOAuthResult?: (token: string) => Promise<boolean> };
+  return handleOAuthResult ? handleOAuthResult(accessToken) : false;
+}
 
 /**
  * Handles OAuth callback by exchanging the authorization code for tokens.
@@ -29,6 +39,7 @@ export function AuthCallbackHandler() {
   const [signInDialog, setSignInDialog] = useState<SignInDialog>('login');
   const [error, setError] = useState<string | null>(null);
   const exchangeStarted = useRef(false);
+  const here = useStillHere();
 
   useEffect(() => {
     // Guard against StrictMode double-fire — the auth code is one-time-use
@@ -58,19 +69,13 @@ export function AuthCallbackHandler() {
           return;
         }
 
-        // After the await, AuthProvider's effects have fired and
-        // window.handleOAuthResult is available to update React state
-        const handleOAuthResult = (
-          window as unknown as { handleOAuthResult?: (token: string) => Promise<boolean> }
-        ).handleOAuthResult;
-
-        if (handleOAuthResult) {
-          const success = await handleOAuthResult(answer.accessToken);
-          if (success) {
-            const again: AccountPageState = { signedInAgain: true };
-            navigate(toDelete ? '/account' : '/', { replace: true, state: toDelete ? again : null });
-            return;
-          }
+        const signedIn = await takeSession(answer.accessToken);
+        // Signed in all the same where the person followed a link meanwhile, and left where they went.
+        if (!here.current) return;
+        if (signedIn) {
+          const again: AccountPageState = { signedInAgain: true };
+          navigate(toDelete ? '/account' : '/', { replace: true, state: toDelete ? again : null });
+          return;
         }
 
         // Fallback: cookie is set, reload to let AuthProvider pick up session
@@ -82,7 +87,7 @@ export function AuthCallbackHandler() {
     };
 
     handleCallback();
-  }, [searchParams, navigate, isLoading]);
+  }, [searchParams, navigate, isLoading, here]);
 
   if (waiting) {
     return (

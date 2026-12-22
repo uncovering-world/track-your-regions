@@ -1,9 +1,9 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { Container, Box, CssBaseline, ThemeProvider, IconButton, Tooltip, Alert } from '@mui/material';
 import CollapseIcon from '@mui/icons-material/ChevronLeft';
 import ExpandIcon from '@mui/icons-material/ChevronRight';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
+import { BrowserRouter, Link, Routes, Route, useLocation } from 'react-router';
 import { Header } from './components/Header';
 import { NavigationPane } from './components/NavigationPane';
 import { MainDisplay, setExplorationModeListener } from './components/MainDisplay';
@@ -12,6 +12,7 @@ import { AuthCallbackHandler, VerifyEmailPage } from './components/auth';
 import { useSignedInAgain } from './components/auth/useSignedInAgain';
 import { LoadingSpinner } from './components/shared/LoadingSpinner';
 import { ChunkBoundary } from './components/shared/ChunkBoundary';
+import { SiteFooter } from './components/shared/SiteFooter';
 import { VisitRefusedSnackbar } from './components/shared/VisitRefusedSnackbar';
 import { lazyChunk } from './utils/lazyChunk';
 import { NavigationProvider } from './hooks/useNavigation';
@@ -30,6 +31,8 @@ import { AppAddressProvider } from './hooks/useAppAddress';
 const AdminDashboard = lazyChunk(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
 const ReviewPage = lazyChunk(() => import('./components/curation/ReviewPage').then(m => ({ default: m.ReviewPage })));
 const AccountPage = lazyChunk(() => import('./components/auth/AccountPage').then(m => ({ default: m.AccountPage })));
+const PrivacyPage = lazyChunk(() => import('./components/site/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const LegalNoticePage = lazyChunk(() => import('./components/site/LegalNoticePage').then(m => ({ default: m.LegalNoticePage })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -79,7 +82,7 @@ function MainContent() {
       <Header />
       <Container
         maxWidth="xl"
-        sx={{ flex: 1, py: { xs: 1, sm: 3 }, minHeight: 0, overflow: 'auto', display: { xs: 'flex', sm: 'block' }, flexDirection: 'column' }}
+        sx={{ flex: 1, pt: { xs: 1, sm: 3 }, minHeight: 0, overflow: 'auto', display: { xs: 'flex', sm: 'block' }, flexDirection: 'column' }}
       >
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: { xs: 1, sm: 2 }, flex: { xs: '1 0 auto' } }}>
           {/* Left Navigation - Collapsible */}
@@ -145,6 +148,24 @@ function MainContent() {
           </Box>
         </Box>
       </Container>
+      {/* Under the scrolling part, in the place of its bottom margin: inside it, the line slid down as the map arrived. */}
+      <SiteFooter />
+    </Box>
+  );
+}
+
+/**
+ * A page that is no map: the header, a chunk of its own, and the line that ends every page. The
+ * router keeps this one component from page to page, so the boundary is the address's: a page that
+ * could not be loaded does not leave the next one blank.
+ */
+function TextPage({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'auto' }}>
+      <Header />
+      <ChunkBoundary key={pathname} fallback={<LoadingSpinner />}>{children}</ChunkBoundary>
+      <SiteFooter />
     </Box>
   );
 }
@@ -152,12 +173,15 @@ function MainContent() {
 /** The account area. The page itself says what a signed-out visitor sees. */
 function AccountContent() {
   const sentBack = useSignedInAgain();
+  return <TextPage><AccountPage {...sentBack} /></TextPage>;
+}
+
+/** Where a sign-in or a link in a letter lands: a few words in the middle of the screen, and the same last line. */
+function Landing({ children }: { children: ReactNode }) {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'auto' }}>
-      <Header />
-      <ChunkBoundary fallback={<LoadingSpinner />}>
-        <AccountPage {...sentBack} />
-      </ChunkBoundary>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      {children}
+      <SiteFooter />
     </Box>
   );
 }
@@ -174,23 +198,15 @@ function CurationReview() {
   if (isLoading) return null;
   if (!isCurator) {
     return (
-      <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-        <Header />
+      <TextPage>
         <Alert severity="info" sx={{ m: 3 }}>
           The review queue is for curators. Ask an admin for curator access if you need it.
         </Alert>
-      </Box>
+      </TextPage>
     );
   }
 
-  return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'auto' }}>
-      <Header />
-      <ChunkBoundary fallback={<LoadingSpinner />}>
-        <ReviewPage />
-      </ChunkBoundary>
-    </Box>
-  );
+  return <TextPage><ReviewPage /></TextPage>;
 }
 
 function DiscoverContent() {
@@ -205,6 +221,7 @@ function DiscoverContent() {
     >
       <Header />
       <DiscoverPage />
+      <SiteFooter />
     </Box>
   );
 }
@@ -222,10 +239,12 @@ function ThemedApp() {
           <ReadingLanguagesProvider>
           <NavigationProvider>
             <Routes>
-              <Route path="/auth/callback" element={<AuthCallbackHandler />} />
-              <Route path="/verify-email" element={<VerifyEmailPage />} />
+              <Route path="/auth/callback" element={<Landing><AuthCallbackHandler /></Landing>} />
+              <Route path="/verify-email" element={<Landing><VerifyEmailPage /></Landing>} />
               <Route path="/account" element={<AccountContent />} />
-              <Route path="/admin/*" element={<ChunkBoundary fallback={<LoadingSpinner />}><AdminDashboard /></ChunkBoundary>} />
+              <Route path="/privacy" element={<TextPage><PrivacyPage PageLink={Link} /></TextPage>} />
+              <Route path="/legal-notice" element={<TextPage><LegalNoticePage PageLink={Link} /></TextPage>} />
+              <Route path="/admin/*" element={<ChunkBoundary fallback={<LoadingSpinner />}><AdminDashboard footer={<SiteFooter sx={{ pt: 3 }} />} /></ChunkBoundary>} />
               <Route path="/discover/*" element={<DiscoverContent />} />
               <Route path="/review" element={<CurationReview />} />
               <Route path="/*" element={<MainContent />} />

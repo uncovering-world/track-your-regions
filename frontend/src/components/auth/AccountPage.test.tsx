@@ -10,7 +10,7 @@
  * no way to rotate a credential they actually have.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation } from 'react-router';
@@ -60,11 +60,12 @@ function Route() {
   return <AccountPage {...useSignedInAgain()} />;
 }
 
-const renderPage = (state: unknown = null) => render(
+const shell = (state: unknown = null) => (
   <QueryClientProvider client={new QueryClient()}>
     <MemoryRouter initialEntries={[{ pathname: '/account', state }]}><Route /><State /></MemoryRouter>
-  </QueryClientProvider>,
+  </QueryClientProvider>
 );
+const renderPage = (state: unknown = null) => render(shell(state));
 
 const passwordForm = () => screen.queryByLabelText(/current password/i);
 
@@ -153,5 +154,25 @@ describe('AccountPage', () => {
     expect(screen.getByText('You have signed in again. Press “Delete account” to go on.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete account' })).toHaveFocus();
     await waitFor(() => expect(screen.getByRole('status', { name: 'state' })).toHaveTextContent('null'));
+  });
+});
+
+describe('a link to a section of the page', () => {
+  const scrolled = vi.fn();
+  beforeEach(() => {
+    scrolled.mockReset();
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) { scrolled(this.id); };
+  });
+  afterEach(() => { window.location.hash = ''; });
+
+  it.each(['your-data', 'delete-account'])('brings #%s on screen once the account is read, and not before', (id) => {
+    window.location.hash = id;
+    loading = true;
+    const { rerender } = render(shell());
+    expect(scrolled).not.toHaveBeenCalled();
+    loading = false;
+    rerender(shell());
+    expect(scrolled.mock.calls).toEqual([[id]]);
+    expect(document.getElementById(id)).toHaveTextContent(id === 'your-data' ? 'Your data' : 'Delete account');
   });
 });

@@ -4,6 +4,7 @@ import { Box, CircularProgress, Typography, Alert, Button } from '@mui/material'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import { useAuth } from '../../hooks/useAuth';
+import { useStillHere } from '../../hooks/useStillHere';
 import { resendVerification } from '../../api/auth';
 
 /**
@@ -24,6 +25,7 @@ export function VerifyEmailPage() {
   const [resendLoading, setResendLoading] = useState(false);
   const [resendMessage, setResendMessage] = useState<string | null>(null);
   const verifyStarted = useRef(false);
+  const here = useStillHere();
 
   useEffect(() => {
     // Guard against StrictMode double-fire — the token is one-time-use
@@ -42,8 +44,8 @@ export function VerifyEmailPage() {
       try {
         await verifyEmail(token);
         setStatus('success');
-        // Redirect to home after a brief success message
-        setTimeout(() => navigate('/', { replace: true }), 2000);
+        // Redirect to home after a brief success message, unless the person followed a link meanwhile
+        setTimeout(() => { if (here.current) navigate('/', { replace: true }); }, 2000);
       } catch (err) {
         setStatus('error');
         setError(err instanceof Error ? err.message : 'Email verification failed');
@@ -51,7 +53,7 @@ export function VerifyEmailPage() {
     };
 
     handleVerification();
-  }, [searchParams, navigate, verifyEmail]);
+  }, [searchParams, navigate, verifyEmail, here]);
 
   const handleResend = async () => {
     if (!resendEmail) return;

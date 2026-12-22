@@ -36,6 +36,12 @@ export function AccountPage({ signedInAgain, onSignedInAgainSaid }: ReturnType<t
     setErasedAfter(null);
   }, [user]);
 
+  // The privacy page links to a section (`#your-data`, `#delete-account`), which
+  // is on screen only once the account is read, too late for the browser's own jump.
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [isAuthenticated, isLoading]);
+
   if (isLoading) return null;
   if (!isAuthenticated && erasedAfter) return <DeletionAsked erasedAfter={erasedAfter} />;
 
@@ -126,7 +132,7 @@ export function AccountPage({ signedInAgain, onSignedInAgainSaid }: ReturnType<t
       {maps(true)}
       {reading(true)}
 
-      <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
+      <Paper id="your-data" variant="outlined" sx={{ p: 3, mt: 3 }}>
         <Typography variant="h6" component="h2" gutterBottom>
           Your data
         </Typography>
@@ -134,7 +140,7 @@ export function AccountPage({ signedInAgain, onSignedInAgainSaid }: ReturnType<t
         <YourDataSection />
       </Paper>
 
-      <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
+      <Paper id="delete-account" variant="outlined" sx={{ p: 3, mt: 3 }}>
         <Typography variant="h6" component="h2" gutterBottom>
           Delete account
         </Typography>

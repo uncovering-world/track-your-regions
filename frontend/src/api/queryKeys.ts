@@ -29,6 +29,9 @@ type Caller = number | null | undefined;
 const caller = (userId: Caller) => userId ?? 'anon';
 
 export const queryKeys = {
+  /** Who runs this deployment, the same for every caller (#1177). */
+  site: ['site'] as const,
+
   preferences: {
     /** The signed-in visitor's own choices (#1604). */
     mine: (userId: Caller) => ['preferences', caller(userId)] as const,

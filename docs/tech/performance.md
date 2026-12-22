@@ -382,6 +382,20 @@ line ratcheted from 210 to 182 kB, and `startup-*.js` has a row of its own,
 148 kB over 142.5 kB measured (§ Budgets and the ratchet rule); what the shell
 loads in all is still Lighthouse's `resource-summary:script:size`.
 
+The group does not hold every shared module still: the bytes a visitor loads stay
+the same, but a lazy screen's new import can carry the router from `startup-*.js`
+into the entry chunk, whose own line it then breaks. So a lazy screen that needs a shell
+component or the router's link takes it as a prop, as the Account page, the admin panel and
+the privacy pages do. Measured on 2026-12-22 on one machine, `gzip` over each chunk of a
+production build, with the footer line of `SiteFooter` as the case:
+
+| Build | Entry chunk | `startup-*.js` |
+|-------|-------------|----------------|
+| without the footer and the privacy pages | 195 714 B | 136 723 B |
+| the admin panel imports `SiteFooter`, which the shell draws too, and the privacy pages import `react-router` | 209 348 B | 122 966 B |
+| the shell hands the admin panel its footer; the privacy pages import `react-router` | 199 471 B | 133 576 B |
+| the shell hands over both | 197 123 B | 135 843 B |
+
 ### Lighthouse — 2026-09-09, re-measured 2026-09-25
 
 Against the test stack's fixture (world view 9001, one region, three
