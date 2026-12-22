@@ -176,7 +176,10 @@ and is switched off in June 2027, and its hostname does not move over.
     as long as a 429 says, fifteen minutes in all, and the next goes on from what is kept
   - Commons: `sync/imageCredit.ts` (`extmetadata`, 50 titles a call), `sync/visit/commonsPhotos.ts`,
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
-    (a Commons `.map` file) and `services/pictureFetch.ts`.
+    (a Commons `.map` file), `services/pictureFetch.ts` and `sync/lifeMarkers/photos.ts` (the files within
+    60 m of a marker without words and their categories, through `askWikipediaOnce`: one marker an ask,
+    5 s between two, about 640 on a first run, each answer kept 90 days; no dump holds the categories,
+    ADR-0294 decision 5).
   - Wikivoyage: `wikivoyageExtract/fetcher.ts` (the AI *suggest children* review),
     `worldViewImport/pointMatcher.ts` `fetchWikitextForPage`, `wvImportMapshapeController.ts`,
     `wvImportMatchMarkers.ts` and the coverage `lookup`. The bulk extraction reads the dump (#2089).

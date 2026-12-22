@@ -30,6 +30,8 @@ describe('whom a place commemorates, as stored (#2144)', () => {
     const read = (over: object) => commemoratesOf({ via: 'map-subject', subjects: [{ ...elinPelin, ...over }] })?.subjects[0];
     expect(read({ acts: ['died', 'married', 'lived'] })).toEqual({ ...elinPelin, acts: ['lived', 'died'], near: false });
     expect(read({ acts: ['lived'], near: true })).toMatchObject({ near: true });
+    // A photo says it of a marker with no words.
+    expect(read({ readFrom: 'photo', acts: ['lived'] })).toMatchObject({ readFrom: 'photo', acts: ['lived'] });
     // Near nothing, where no act was read.
     expect(read({ acts: [], near: true })).toMatchObject({ acts: [], near: false });
     // The years only beside the acts, each where it is a year, and never backwards.

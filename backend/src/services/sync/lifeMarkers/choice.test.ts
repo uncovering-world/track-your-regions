@@ -3,6 +3,7 @@ import type { ListedPerson } from '../../famousPeople/people.js';
 import type { LifeMarker } from './candidates.js';
 import { chooseMarkers, compareRefs, type Held } from './choice.js';
 import { pairKey } from './pairs.js';
+import type { PhotoWord } from './photoLives.js';
 import type { PairReading } from './reading.js';
 
 /**
@@ -42,10 +43,10 @@ describe('which markers become places (ADR-0277)', () => {
     expect(refs(chooseMarkers(markers, readingsOf(markers, each => readings[markers.indexOf(each)]), none)).sort()).toEqual(['node/1', 'node/5']);
   });
 
-  it('leaves a marker without an inscription, and counts it', () => {
+  it('leaves a marker without an inscription no photo speaks for, held or not, and counts it', () => {
     const silent = marker(1, { inscription: null });
-    expect(chooseMarkers([silent], new Map(), new Map([['node/1', 'admitted']])))
-      .toEqual({ chosen: [], standing: [], waiting: 0, silent: 1 });
+    expect(chooseMarkers([silent], new Map(), new Map([['node/1', 'admitted']]), { photos: new Map([['node/1', null]]) }))
+      .toEqual({ chosen: [], standing: [], waiting: 0, photosWaiting: 0, silent: 1 });
   });
 
   it('leaves a held marker it could not read standing, and a new one waiting', () => {
@@ -116,19 +117,56 @@ describe('which markers become places (ADR-0277)', () => {
   it('takes no marker beside the person\'s house, and keeps one of somebody else besides (ADR-0293)', () => {
     const [plaque, shared] = [marker(1), marker(2, { people: [KAFKA, SUTTNER] })];
     const house = { lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
-    const choice = chooseMarkers([plaque, shared], readingsOf([plaque, shared]), new Map([['node/1', 'admitted']]), [house]);
+    const choice = chooseMarkers([plaque, shared], readingsOf([plaque, shared]), new Map([['node/1', 'admitted']]), { houses: [house] });
     expect(refs(choice)).toEqual(['node/2']);
-    expect(refs(chooseMarkers([plaque], readingsOf([plaque]), none, [{ ...house, lon: 14.43 }]))).toEqual(['node/1']);
+    expect(refs(chooseMarkers([plaque], readingsOf([plaque]), none, { houses: [{ ...house, lon: 14.43 }] }))).toEqual(['node/1']);
   });
 
   it('puts no new marker beside a house a curator refused, and keeps one already offered', () => {
     const refused = { lon: 14.42, lat: 50.087, people: ['Q905'], admitted: false };
     const one = marker(1);
-    expect(refs(chooseMarkers([one], readingsOf([one]), none, [refused]))).toEqual([]);
-    expect(refs(chooseMarkers([one], readingsOf([one]), new Map([['node/1', 'admitted']]), [refused]))).toEqual(['node/1']);
+    expect(refs(chooseMarkers([one], readingsOf([one]), none, { houses: [refused] }))).toEqual([]);
+    expect(refs(chooseMarkers([one], readingsOf([one]), new Map([['node/1', 'admitted']]), { houses: [refused] }))).toEqual(['node/1']);
   });
 
   it('orders objects as numbers, nodes before ways before relations', () => {
     expect(['relation/1', 'way/2', 'node/10', 'node/9'].sort(compareRefs)).toEqual(['node/9', 'node/10', 'way/2', 'relation/1']);
+  });
+});
+
+describe('markers a photo speaks for (ADR-0294)', () => {
+  const silent = (id: number, over: Partial<LifeMarker> = {}) => marker(id, { inscription: null, ...over });
+  const word = (over: Partial<PhotoWord> = {}): PhotoWord => ({ lives: [{ person: KAFKA, acts: ['lived'] }], file: 'Kafka.jpg', imageUrl: 'http://commons/Kafka.jpg', ...over });
+
+  it('takes one with what the photo says of each person, and the photo where the map names no picture', () => {
+    const { chosen } = chooseMarkers([silent(1)], new Map(), none, { photos: new Map([['node/1', word()]]) });
+    expect(chosen).toEqual([{
+      marker: silent(1), lives: [{ person: KAFKA, confidence: 1, filedAs: ['lived'] }], imageUrl: 'http://commons/Kafka.jpg', photo: 'Kafka.jpg',
+    }]);
+    const pictured = silent(1, { wikimediaCommons: 'File:Haus.jpg' });
+    expect(chooseMarkers([pictured], new Map(), none, { photos: new Map([['node/1', word()]]) }).chosen[0].imageUrl).toContain('Haus.jpg');
+  });
+
+  it('leaves a held one Commons did not answer about standing, and a new one waiting', () => {
+    const choice = chooseMarkers([silent(1), silent(2)], new Map(), new Map([['node/1', 'admitted']]), { photos: new Map() });
+    expect(choice).toMatchObject({ chosen: [], standing: [silent(1)], photosWaiting: 1, silent: 0, waiting: 0 });
+  });
+
+  it('makes one place of two within 150 m, the one with words of its own first', () => {
+    const both = [silent(1), marker(2, { lon: 14.4205 })];
+    expect(refs(chooseMarkers(both, readingsOf([both[1]]), none, { photos: new Map([['node/1', word()]]) }))).toEqual(['node/2']);
+    // Kafka's two boards in Grunewaldstraße in Berlin, neither with words.
+    const boards = [silent(1), silent(2, { lon: 14.4205 })];
+    expect(refs(chooseMarkers(boards, new Map(), none, { photos: new Map([['node/1', word()], ['node/2', word()]]) }))).toEqual(['node/1']);
+  });
+
+  it('takes none beside the person\'s house, as with one of its own words (ADR-0293)', () => {
+    const house = { lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    expect(refs(chooseMarkers([silent(1)], new Map(), none, { photos: new Map([['node/1', word()]]), houses: [house] }))).toEqual([]);
+  });
+
+  it('keeps the place the source holds before one with words beside it', () => {
+    const both = [silent(1), marker(2, { lon: 14.4205 })];
+    expect(refs(chooseMarkers(both, readingsOf([both[1]]), new Map([['node/1', 'admitted']]), { photos: new Map([['node/1', word()]]) }))).toEqual(['node/1']);
   });
 });

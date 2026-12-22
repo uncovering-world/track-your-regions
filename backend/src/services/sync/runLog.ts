@@ -259,18 +259,21 @@ const UNREAD_AS: Readonly<Record<NonNullable<LifeMarkersTally['why']>, string>> 
 
 /**
  * What a run of Famous people's markers knows nothing of (ADR-0277), for its
- * closing line: the markers with no inscription, and, where Jev did not read
- * one, how many places stand as they were and how many markers wait, and how
- * often it did not read what a person did at a marker it wrote.
+ * closing line: the markers with no inscription, how many of them a photo speaks
+ * for and how many Commons did not answer about (ADR-0294), and, where Jev did not read an inscription, how many places
+ * stand as they were and how many markers wait, and how often it did not read
+ * what a person did at a marker it wrote.
  */
 export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string {
   if (!tally) return '';
-  const silent = `. Markers without an inscription on OpenStreetMap, not read: ${tally.silent}`;
+  const silent = `. Markers without an inscription on OpenStreetMap: ${tally.fromPhotos} told by a photo on Commons, ${tally.silent} by nothing`;
+  const photos = tally.photosStanding + tally.photosWaiting === 0 ? '' : ', and Commons did not answer about '
+    + `${tally.photosStanding} left as they are and ${tally.photosWaiting} the next run asks about`;
   const unread = tally.why === null ? '' : `. Inscriptions left unread, as ${UNREAD_AS[tally.why]}: `
     + `${tally.standing} on places left as they are, ${tally.waiting} on new markers the next run reads`;
   const acts = tally.actsWhy === null ? '' : `. What the people did at the markers left unread, as ${UNREAD_AS[tally.actsWhy]}: `
     + `${tally.actsUnread}, which the next run reads`;
-  return `${silent}${unread}${acts}`;
+  return `${silent}${photos}${unread}${acts}`;
 }
 
 /**

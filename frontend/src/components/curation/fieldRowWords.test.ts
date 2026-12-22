@@ -160,6 +160,13 @@ describe('where it was read', () => {
     }]);
   });
 
+  it('names the map and Commons where a photo says what someone did at a marker without words (ADR-0294)', () => {
+    const einstein = { via: 'map-subject', subjects: [{ item: 'Q937', label: 'Albert Einstein', articleUrl: null, readFrom: 'photo', acts: ['lived'] }] };
+    expect(readFromOf({ field: 'subjects.commemorates', new: einstein }, place)).toEqual([{
+      label: 'OpenStreetMap and Wikimedia Commons', href: null, detail: 'how a photo taken there is filed. © OpenStreetMap contributors',
+    }]);
+  });
+
   it('names each kind of source once where a line’s subjects were read in different places', () => {
     const mixed = {
       via: 'memorials-category',

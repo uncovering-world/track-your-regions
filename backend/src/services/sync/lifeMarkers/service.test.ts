@@ -3,7 +3,7 @@ import type { ImageCredit, StoredCredit } from '../imageCredit.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ChosenMarker } from './choice.js';
 import { pairKey } from './pairs.js';
-import { admittedFor, creditedPicture, subjectsOf } from './service.js';
+import { admittedFor, creditedPicture, photoMark, subjectsOf } from './service.js';
 
 const LEIBNIZ: ListedPerson = { wikidata: 'Q9047', name: 'Gottfried Wilhelm Leibniz', list: 'world' };
 const SUTTNER: ListedPerson = { wikidata: 'Q18456', name: 'Bertha von Suttner', list: 'local' };
@@ -29,6 +29,22 @@ describe('what a run writes of a marker of a famous life (ADR-0277)', () => {
     expect(suttner).not.toHaveProperty('acts');
     // Near nothing: Karl Marx in Hamburg, whose inscription names no act of the five.
     expect(subjectsOf(chosen(), { acts: read([], true), who: new Map() })[1]).toMatchObject({ acts: [], near: false });
+  });
+
+  it('says what a photo of a marker without words is filed by, and that it was the photo (ADR-0294)', () => {
+    const silent = chosen({
+      marker: { ...chosen().marker, inscription: null }, lives: [{ person: LEIBNIZ, confidence: 1, filedAs: ['lived', 'died'] }], photo: 'Leibniz.jpg',
+    });
+    expect(subjectsOf(silent, { acts: new Map(), who: new Map() })).toEqual([{
+      item: 'Q9047', label: 'Gottfried Wilhelm Leibniz', articleUrl: null, readFrom: 'photo', acts: ['lived', 'died'], near: false,
+    }]);
+  });
+
+  it('keeps which photo said it, and that the picture is that photo only where the marker names none (ADR-0294)', () => {
+    const { marker } = chosen();
+    expect(photoMark({ marker })).toEqual({});
+    expect(photoMark({ marker, photo: 'Leibniz.jpg' })).toEqual({ photo: 'Leibniz.jpg', picturedBy: 'photo' });
+    expect(photoMark({ marker: { ...marker, wikimediaCommons: 'File:Leibniz in Jena.jpg' }, photo: 'Leibniz.jpg' })).toEqual({ photo: 'Leibniz.jpg' });
   });
 
   it('says who each person was and links their article, where the kept copies say (#3363)', () => {

@@ -166,11 +166,17 @@ export interface TimeProposalTally {
 
 /** The markers of famous people a run knows nothing of (ADR-0277): none of them is read as a no. */
 export interface LifeMarkersTally {
-  /** Markers the map gives no inscription of, which are not read. */
+  /** Markers the map gives no inscription of, and no photo beside them says anything of. */
   silent: number;
-  /** Held markers left as they are, unread. */
+  /** Markers without an inscription a photo beside them speaks for (ADR-0294). */
+  fromPhotos: number;
+  /** Held markers without an inscription left as they are, since Commons did not answer about their photos. */
+  photosStanding: number;
+  /** New ones left for the next run for the same reason. */
+  photosWaiting: number;
+  /** Held markers left as they are, their inscription unread. */
   standing: number;
-  /** New markers left for the next run, unread. */
+  /** New markers left for the next run, their inscription unread. */
   waiting: number;
   /** Why any was left unread; null where every inscription was read. */
   why: 'not-configured' | 'spending-limit' | 'failed' | null;

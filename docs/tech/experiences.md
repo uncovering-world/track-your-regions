@@ -6386,8 +6386,7 @@ named.
 `historic=memorial` with `memorial` one of `plaque`, `blue_plaque`, `stone`, `stele` or `tablet`,
 whose `subject:wikidata` names a listed person. Several people are parted by semicolons. An area
 stands at a point on its surface. The inscription is the `inscription` tag, or `inscription:en`
-where there is none. A marker with neither is not read and not admitted, and the closing line
-counts them. The object's own `wikidata` tag is not read. The scan of the layer takes about ten
+where there is none. A marker with neither is told by a photo beside it, or not at all (below). The object's own `wikidata` tag is not read. The scan of the layer takes about ten
 seconds, so it has no index of its own.
 
 **The reading** (`reading.ts`). Jev answers one closed question for each person and inscription:
@@ -6406,9 +6405,36 @@ people is unread is left as it is (`FetchResult.unread`), and a new one waits fo
 closing line says why and how many. Without the lists, without a layer, or with a layer that names
 nobody listed, the run fails by that name and removes nothing.
 
+**A marker without words** (`photos.ts`, `photoLives.ts`, [ADR-0294](../decisions/0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md)). The board at Haberlandstraße 8 in Berlin,
+where Albert Einstein lived, has no inscription on the map, as 641 of the 1,763 markers had none on
+2026-12-22. For each, Commons is asked for the files taken within 60 m and the categories they show. A photo
+speaks of a listed person where it names them in full and a category says what they did there:
+
+| What the category says | Example | Whose act it is |
+|---|---|---|
+| what the plaque says | "Here-lived plaques in Berlin", "Here-was-born plaques in Prague" | everybody's the photo names in full |
+| one person's name and their act | "William Blake lived here (blue plaque), Lambeth" | that person's |
+
+- The distance decides nothing. The photo of Rudolf Breitscheid's plaque was taken 9.5 m from Einstein's marker.
+- The full names (`personNames.ts`) are the list's, the labels and Wikipedia titles of the kept copy of Wikidata, and
+  the title of the English article, compared as whole words with case and accents aside. A name of one word
+  counts only where a category is that word, or begins with it and says the act.
+- The acts of several photos are joined. The picture is the map's, and where it names none, the nearest photo
+  that names the most of the people. `metadata.markerObject.photo` keeps the file that said it,
+  `picturedBy` says the picture is that photo too, and `metadata.inscription` stays absent. Jev is asked nothing of such a marker.
+
+An answer is a row of `workbench.life_marker_photos` (`photoStore.ts`) with every photo and category in it, so a
+change of the rule or of the lists asks nothing again. It stands for 90 days, or until the marker moves. One marker is one
+request, and there are five seconds between two, so the first run spends about an hour on them; a run that was
+cancelled goes on where it stopped. A marker Commons did not answer about is unread, never "no photo": a held place stands, a new
+one waits, and after three failures in a row nothing more is asked. Neither is it "no" where the kept copies hold no
+name of the person. The Action API refuses under HTTP 200 with an `error` in the body, which `readActionApiAnswer`
+(`services/actionApiAnswer.ts`) turns into a wait or a failure for every reader of Commons and Wikipedia.
+
 **One place per person within 150 m** (`choice.ts`). Of one person's markers standing together the
 run keeps the one the source already offers, so a place keeps its visits. Next comes one a curator
-refused, so a refusal is not answered with its neighbour; then one with a picture, the surer
+refused, so a refusal is not answered with its neighbour; then one whose own words say what happened,
+before one a photo speaks for; then one with a picture, the surer
 reading, the lower object id. A marker that names several listed people is one place with several
 subjects. One whose people each have a nearer marker of their own is dropped.
 
@@ -9098,7 +9124,7 @@ keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines
 the item, the label, the article (the English one, or a famous person's in another language where there is no English one), who they were
 (`description`, read by Famous people's markers' run and a curator's search alone), the role (below), the source whose run read it (or the
 curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`). A subject read from a marker's
-map tag, a house's article or the person's own statement also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
+map tag or from a photo beside it, a house's article or the person's own statement also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
 reads them, and `from_year` and `until_year`, each null where nothing read says it. A curator's *Commemorates* list holds them where the curator says them, and every other
 subject holds null:
 
@@ -9108,6 +9134,7 @@ subject holds null:
 | `category` | a category of the place's English article | the Statue of Unity, filed under *Monuments and memorials to Vallabhbhai Patel* |
 | `lead-reading` | the lead of its article, by two models alike or as the event a war is narrowed to | Shaheed Minar in Dhaka: the Bengali language movement |
 | `map-tag` | the `subject:wikidata` tag of the marker's OpenStreetMap object | Ada Lovelace's plaque in London |
+| `photo` | the same tag, and how a photo of Commons beside a marker without words is filed (ADR-0294) | Albert Einstein's board in Berlin |
 | `article` | the Wikipedia article of a famous person's house, in any edition | the Casa Azul: Frida Kahlo |
 | `curator` | a curator's list | Big Vishnu's *Depicts: Vishnu, Garuda* |
 

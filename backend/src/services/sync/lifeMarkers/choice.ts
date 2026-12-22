@@ -4,6 +4,9 @@
  *
  * - **A marker enters for each person its inscription reads "life" of**, and a
  *   marker of several people is one place with several subjects.
+ * - **A marker with no words enters for each person a photo beside it says
+ *   lived, worked, was born or died there** (ADR-0294, `photoLives.ts`). One whose
+ *   photos say nothing is left.
  * - **A held marker one of whose people is unread stands as it is.** Nothing
  *   is known of it this run, so the run neither writes nor removes it; a new
  *   one waits for the next run.
@@ -20,9 +23,11 @@
  */
 
 import { distanceMeters } from '@tyr/shared/moves';
+import type { LifeAct } from '@tyr/shared/commemorates';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import { pairKey } from './pairs.js';
 import type { LifeMarker } from './candidates.js';
+import type { PhotoWord } from './photoLives.js';
 import { pictureOf } from './picture.js';
 import { admits, type PairReading } from './reading.js';
 
@@ -36,6 +41,8 @@ export type Held = 'admitted' | 'refused-by-curator';
 export interface MarkedLife {
   person: ListedPerson;
   confidence: number;
+  /** What they did there, as the photo of a marker with no words is filed; absent where its own words are read. */
+  filedAs?: LifeAct[];
 }
 
 /** A marker that becomes a place. */
@@ -43,15 +50,22 @@ export interface ChosenMarker {
   marker: LifeMarker;
   lives: MarkedLife[];
   imageUrl: string | null;
+  /** The photo that says whose life it marks, by its title on Commons; absent where the marker's own words do. */
+  photo?: string;
 }
+
+/** What is read of the photos beside each marker with no words, by its ref: null where they say nothing. One that could not be read is missing. */
+export type PhotoWords = ReadonlyMap<string, PhotoWord | null>;
 
 export interface Choice {
   chosen: ChosenMarker[];
   /** Held markers that could not be read: they stand. */
   standing: LifeMarker[];
-  /** New markers that could not be read: they wait for the next run. */
+  /** New markers whose words could not be read: they wait for the next run. */
   waiting: number;
-  /** Markers with no inscription, which are not read. */
+  /** New markers with no words whose photos could not be read: they wait too. */
+  photosWaiting: number;
+  /** Markers with no words of which no photo says anything. */
   silent: number;
 }
 
@@ -63,6 +77,12 @@ export interface PlacedHouse extends Placed {
   people: readonly string[];
   /** Offered now; false for one a curator refused. */
   admitted: boolean;
+}
+
+/** What is known besides the markers' own words. */
+export interface Beside {
+  photos?: PhotoWords;
+  houses?: readonly PlacedHouse[];
 }
 
 const TYPE_ORDER = ['node', 'way', 'relation'];
@@ -83,6 +103,7 @@ function byPreference(held: ReadonlyMap<string, Held>): (a: ChosenMarker, b: Cho
     return how === 'refused-by-curator' ? 1 : 2;
   };
   return (a, b) => rank(a) - rank(b)
+    || Number(a.photo !== undefined) - Number(b.photo !== undefined)
     || Number(b.imageUrl !== null) - Number(a.imageUrl !== null)
     || surest(b) - surest(a)
     || compareRefs(a.marker.ref, b.marker.ref);
@@ -113,16 +134,33 @@ function livesOf(marker: LifeMarker, inscription: string, readings: ReadonlyMap<
   return lives;
 }
 
+/** A marker with no words as the photo beside it speaks for it; the picture the map names comes first. */
+const bySpeakingPhoto = (marker: LifeMarker, { lives, file, imageUrl }: PhotoWord): ChosenMarker => ({
+  marker,
+  // The photo names them in full and is filed by the act, so there is nothing to be unsure of.
+  lives: lives.map(({ person, acts }) => ({ person, confidence: 1, filedAs: acts })),
+  imageUrl: pictureOf(marker) ?? imageUrl,
+  photo: file,
+});
+
+/** Files one marker with no words by what its photos say. */
+function sortByPhoto(sorted: Sorted, marker: LifeMarker, word: PhotoWord | null | undefined, held: ReadonlyMap<string, Held>): void {
+  if (word) sorted.candidates.push(bySpeakingPhoto(marker, word));
+  else if (word === null) sorted.silent += 1;
+  else if (held.has(marker.ref)) sorted.standing.push(marker);
+  else sorted.photosWaiting += 1;
+}
+
 /** The markers by what is known of each, before any is weighed against its neighbours. */
 type Sorted = Omit<Choice, 'chosen'> & { candidates: ChosenMarker[] };
 
 function sortByReading(
-  markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>,
+  markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>, photos: PhotoWords,
 ): Sorted {
-  const sorted: Sorted = { candidates: [], standing: [], waiting: 0, silent: 0 };
+  const sorted: Sorted = { candidates: [], standing: [], waiting: 0, photosWaiting: 0, silent: 0 };
   for (const marker of markers) {
     if (marker.inscription === null) {
-      sorted.silent += 1;
+      sortByPhoto(sorted, marker, photos.get(marker.ref), held);
       continue;
     }
     const lives = livesOf(marker, marker.inscription, readings);
@@ -136,13 +174,13 @@ function sortByReading(
 /**
  * The markers that become places, given what was read (`readings`, by
  * `pairKey`), how the source holds each marker it knows (`held`, by ref) and
- * the houses of the kind.
+ * what the photos beside those with no words say, and the houses of the kind.
  */
 export function chooseMarkers(
   markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>,
-  houses: readonly PlacedHouse[] = [],
+  { photos = new Map(), houses = [] }: Beside = {},
 ): Choice {
-  const { candidates, ...known } = sortByReading(markers, readings, held);
+  const { candidates, ...known } = sortByReading(markers, readings, held, photos);
   const placed = new PlacesByPerson();
   const refused = new PlacesByPerson();
   for (const house of houses) {

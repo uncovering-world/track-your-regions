@@ -8,11 +8,13 @@
  *
  * A run computes the whole membership again: the listed people
  * (`famousPeople/people.ts`), the markers of the OpenStreetMap layer that name
- * them (`candidates.ts`), what each inscription says (`reading.ts`), one
- * marker per person within 150 m (`choice.ts`), and what each person did there,
- * for its name, its type and its card (`acts.ts`). What it does not choose leaves
- * by the ordinary sweep (ADR-0024), except a held marker it could not read,
- * which stands (`FetchResult.unread`).
+ * them (`candidates.ts`), what each inscription says (`reading.ts`), what the
+ * photos of Commons say beside a marker the map gives no words of (`photos.ts`,
+ * `photoLives.ts`, ADR-0294), one marker per person within 150 m (`choice.ts`),
+ * and what each person did there, for its name, its type and its card
+ * (`acts.ts`).
+ * What it does not choose leaves by the ordinary sweep (ADR-0024), except a held
+ * marker it could not read, which stands (`FetchResult.unread`).
  *
  * Without the lists, without a layer, or with a layer that names nobody listed
  * the run fails by that name before it writes or removes anything.
@@ -43,9 +45,14 @@ import { readActs } from './acts.js';
 import { databaseActs } from './actsStore.js';
 import { pairKey } from './pairs.js';
 import { readLifeMarkers, type LifeMarker } from './candidates.js';
-import { chooseMarkers, type Choice, type ChosenMarker, type Held, type PlacedHouse } from './choice.js';
+import { chooseMarkers, type Beside, type Choice, type ChosenMarker, type Held, type PhotoWords } from './choice.js';
 import { placesOfSource, type JoinMarkers } from './houses.js';
 import { heldLifePlace, livesAfter, madeOf } from './lifePlace.js';
+import { namesOfPeople } from './personNames.js';
+import { photoWord } from './photoLives.js';
+import { photosBeside } from './photos.js';
+import { databasePhotos } from './photoStore.js';
+import { pictureOf } from './picture.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { readPairs, type ReadOptions } from './reading.js';
 import { databaseReadings } from './readingStore.js';
@@ -75,14 +82,36 @@ export async function markersOfTheLayer(): Promise<{ markers: LifeMarker[]; curr
   return { markers, currentTo: layer.currentTo.toISOString() };
 }
 
+/**
+ * What the photos beside each marker with no words say of its people. A marker
+ * Commons did not answer about is missing, and so is one that names somebody the
+ * kept copies hold no name of, where nothing was found: neither is a no.
+ */
+async function photoWordsOf(markers: readonly LifeMarker[], progress: SyncProgress): Promise<PhotoWords> {
+  const silent = markers.filter(({ inscription }) => inscription === null);
+  const beside = await photosBeside(silent, {
+    store: databasePhotos,
+    isCancelled: () => progress.cancel,
+    onAsked: (asked, of) => { progress.statusMessage = `Asking Commons for photos beside the markers without words: ${asked} of ${of}`; },
+    onWait: (wait) => { progress.statusMessage = `Commons is busy (${wait.reason}), asking again in ${Math.round(wait.backoffMs / 1000)} s`; },
+  });
+  const names = await namesOfPeople(silent.flatMap(({ people }) => people));
+  return new Map(silent.flatMap(({ ref, people }) => {
+    const photos = beside.get(ref);
+    if (!photos) return [];
+    const word = photoWord(people, photos, names);
+    return word || people.every(({ wikidata }) => names.has(wikidata)) ? [[ref, word] as const] : [];
+  }));
+}
+
 /** What a run chooses of the layer's markers, and why any is unread. */
 export async function chooseFrom(
-  markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions, houses: readonly PlacedHouse[] = [],
+  markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions, beside: Beside,
 ): Promise<Choice & Pick<LifeMarkersTally, 'why'>> {
   const pairs = markers.flatMap(({ inscription, people }) =>
     (inscription === null ? [] : people.map(person => ({ person: person.wikidata, name: person.name, inscription }))));
   const { byPair, why } = await readPairs(pairs, options);
-  return { ...chooseMarkers(markers, byPair, held, houses), why };
+  return { ...chooseMarkers(markers, byPair, held, beside), why };
 }
 
 /** What a run holds between its fetch and its writes. */
@@ -113,16 +142,18 @@ async function creditsOf(chosen: readonly ChosenMarker[], progress: SyncProgress
 async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers: JoinMarkers): Promise<FetchResult<ChosenMarker>> {
   progress.statusMessage = 'Reading the markers of famous people from the OpenStreetMap layer...';
   const { markers, currentTo } = await markersOfTheLayer();
+  const photos = await photoWordsOf(markers, progress);
+  if (progress.cancel) throw new Error('Sync cancelled');
   const houses = await placesOfSource(LIFE_HOMES_SOURCE_ID);
   // A preview joins nothing, and shows the marker of a house as leaving.
   if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), await placesOfSource(LIFE_MARKERS_SOURCE_ID));
-  const { chosen, standing, waiting, silent, why } = await chooseFrom(markers, await heldMarkers(), {
+  const { chosen, standing, waiting, photosWaiting, silent, why } = await chooseFrom(markers, await heldMarkers(), {
     store: databaseReadings,
     isCancelled: () => progress.cancel,
     onAsked: (asked, of) => { progress.statusMessage = `Reading what the markers say of each person: ${asked} of ${of}`; },
-  }, houses);
+  }, { photos, houses });
   if (progress.cancel) throw new Error('Sync cancelled');
-  const acts = await readActs(chosen, {
+  const acts = await readActs(chosen.filter(({ photo }) => photo === undefined), {
     store: databaseActs,
     isCancelled: () => progress.cancel,
     onAsked: (asked, of) => { progress.statusMessage = `Reading what each person did there: ${asked} of ${of}`; },
@@ -130,7 +161,11 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   if (progress.cancel) throw new Error('Sync cancelled');
   state.acts = acts.byPair;
   state.who = await whoTheyWere(chosen.flatMap(({ lives }) => lives.map(({ person }) => person.wikidata)));
-  progress.lifeMarkers = { silent, standing: standing.length, waiting, why, actsUnread: acts.unread, actsWhy: acts.why };
+  const photosStanding = standing.filter(({ inscription }) => inscription === null).length;
+  progress.lifeMarkers = {
+    silent, fromPhotos: chosen.filter(({ photo }) => photo !== undefined).length, photosStanding, photosWaiting,
+    standing: standing.length - photosStanding, waiting, why, actsUnread: acts.unread, actsWhy: acts.why,
+  };
   state.currentTo = currentTo;
   state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
   state.credits = await creditsOf(chosen, progress);
@@ -167,20 +202,31 @@ export function admittedFor({ lives }: Pick<ChosenMarker, 'lives'>): AdmissionWh
 }
 
 /**
- * The people whose life the marker marks, each with what the inscription says
- * they did there, who they were and their article; one of whom any of these was
- * not read says nothing of it, so the line keeps what it holds.
+ * The people whose life the marker marks, each with what the inscription, or
+ * the photo beside a marker with no words, says they did there, who they were
+ * and their article; one of whom any of these was not read says nothing of it,
+ * so the line keeps what it holds.
  */
 export function subjectsOf(
   { marker, lives }: Pick<ChosenMarker, 'marker' | 'lives'>, { acts, who }: Pick<RunState, 'acts' | 'who'>,
 ): CommemoratedSubject[] {
-  return lives.map(({ person }) => {
-    const read = acts.get(pairKey(person.wikidata, marker.inscription ?? ''));
+  return lives.map(({ person, filedAs }) => {
+    const read = filedAs ? { acts: filedAs } : acts.get(pairKey(person.wikidata, marker.inscription ?? ''));
     const { articleUrl = null, description } = who.get(person.wikidata) ?? {};
     return {
-      item: person.wikidata, label: person.name, articleUrl, readFrom: 'map-tag', ...(description ? { description } : {}), ...(read ? lifeOf(read) : {}),
+      item: person.wikidata, label: person.name, articleUrl, readFrom: filedAs ? 'photo' : 'map-tag', ...(description ? { description } : {}), ...(read ? lifeOf(read) : {}),
     };
   });
+}
+
+/**
+ * The photo that says what happened there, where the marker has no words of its
+ * own (ADR-0294), and whether the picture is that photo too: a marker that names
+ * a picture keeps its own.
+ */
+export function photoMark({ marker, photo }: Pick<ChosenMarker, 'marker' | 'photo'>): { photo?: string; picturedBy?: 'photo' } {
+  if (photo === undefined) return {};
+  return pictureOf(marker) ? { photo } : { photo, picturedBy: 'photo' };
 }
 
 async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncRunContext): Promise<ProcessItemResult> {
@@ -207,8 +253,10 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
     metadata: {
       // The object the marker was read from, the tag, the door and the day (ADR-0059 decision 2).
       // Its own key: `osm` is what the map said of a place's outline, and goes with the outline (ADR-0146).
-      markerObject: { object: marker.ref, tag: 'historic=memorial', readAt: state.currentTo, door: 'local' },
-      inscription: marker.inscription,
+      markerObject: {
+        object: marker.ref, tag: 'historic=memorial', readAt: state.currentTo, door: 'local', ...photoMark(chosen),
+      },
+      ...(marker.inscription === null ? {} : { inscription: marker.inscription }),
       ...credit,
     },
     subjects: { commemorates, depicts: null },
