@@ -18,6 +18,13 @@ describe('whom a place commemorates, as stored (#2144)', () => {
     expect(commemoratesOf(null)).toBeNull();
   });
 
+  it('reads who somebody was, no key where nobody said, and asks nothing of a changed word (#3363)', () => {
+    const read = (description: unknown) => commemoratesOf({ via: 'map-subject', subjects: [{ ...MININ, description }] })?.subjects[0];
+    expect(read('merchant from Nizhny Novgorod')).toEqual({ ...MININ, description: 'merchant from Nizhny Novgorod' });
+    for (const none of [null, '  ', 7]) expect(read(none)).toEqual(MININ);
+    expect(sameSubjects({ via: 'map-subject', subjects: [{ ...MININ, description: 'merchant' }] }, { via: 'map-subject', subjects: [MININ] })).toBe(true);
+  });
+
   it('reads what a person did at their marker, off the marker or from a curator (ADR-0279)', () => {
     const elinPelin = { item: 'Q357980', label: 'Elin Pelin', articleUrl: null, readFrom: 'map-tag' };
     const read = (over: object) => commemoratesOf({ via: 'map-subject', subjects: [{ ...elinPelin, ...over }] })?.subjects[0];

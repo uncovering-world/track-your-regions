@@ -257,6 +257,54 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     }
   });
 
+  it('says who each person was and links their article, from the kept copies, as no change of the place (#3363)', async () => {
+    const written = async () => {
+      const { rows } = await pool.query<{ item: string; article_url: string | null; description: string | null }>(
+        `SELECT s.item, s.article_url, s.description FROM source_records m JOIN experience_subjects s ON s.experience_id = m.experience_id
+          WHERE m.source_id = $1 ORDER BY s.item`, [LIFE_MARKERS],
+      );
+      return rows;
+    };
+    const forget = async () => {
+      await pool.query("DELETE FROM wikidata_labels WHERE id IN ('Q905', 'Q18456')");
+      await pool.query("DELETE FROM wikidata_sitelinks WHERE id IN ('Q905', 'Q18456')");
+      await pool.query('DELETE FROM enwiki_page_items WHERE page = 990018841');
+      await pool.query('DELETE FROM enwiki_pages WHERE id = 990018841');
+    };
+    await run();
+    expect(await written()).toEqual(['Q18456', 'Q905'].map(item => ({ item, article_url: null, description: null })));
+    await forget();
+    try {
+      // Kafka's English article is known by the structure alone, as most people's is; von Suttner is given none, and a German one.
+      await pool.query("INSERT INTO enwiki_pages (id, namespace, title) VALUES (990018841, 0, 'Franz_Kafka')");
+      await pool.query("INSERT INTO enwiki_page_items (page, item) VALUES (990018841, 'Q905')");
+      await pool.query("INSERT INTO wikidata_sitelinks (id, site, title) VALUES ('Q18456', 'dewiki', 'Bertha von Suttner'), ('Q18456', 'commonswiki', 'Bertha von Suttner')");
+      await pool.query("INSERT INTO wikidata_labels (id, language, label, description) VALUES ('Q905', 'en', 'Franz Kafka', 'Czech writer (1883–1924)'), ('Q18456', 'de', 'Bertha von Suttner', 'Schriftstellerin')");
+      expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+      const told = [
+        { item: 'Q18456', article_url: 'https://de.wikipedia.org/wiki/Bertha_von_Suttner', description: null },
+        { item: 'Q905', article_url: 'https://en.wikipedia.org/wiki/Franz_Kafka', description: 'Czech writer (1883–1924)' },
+      ];
+      expect(await written()).toEqual(told);
+      const { rows: changes } = await pool.query("SELECT 1 FROM experience_sync_changes WHERE sync_log_id = $1 AND change_type <> 'unchanged'", [runs.at(-1)]);
+      expect(changes).toEqual([]);
+
+      // A curator's list keeps what it is saved with, and the run after it changes nothing.
+      const { id } = await called(KAFKA_HOME);
+      const { commemorates: [kafka] } = await getExperience({ params: { id }, caller: { id: adminId, role: 'admin' } as Express.User });
+      await edit(id, { commemorates: [{ item: 'Q905', label: 'Franz Kafka', articleUrl: kafka.article_url, description: kafka.description, acts: ['worked'], near: false }] });
+      await run();
+      expect(await written()).toEqual(told);
+
+      // Copies that are gone take nothing off a card.
+      await forget();
+      await run();
+      expect(await written()).toEqual(told);
+    } finally {
+      await forget();
+    }
+  });
+
   it('admits a marker whose acts did not come, reads them in the next run, and never takes one off', async () => {
     vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev answered 500'));
     const { status, line } = await run();

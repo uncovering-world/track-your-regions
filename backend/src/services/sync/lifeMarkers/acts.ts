@@ -6,7 +6,7 @@
  * marker that brought no life shows no card.
  *
  * The reading admits and refuses nothing. A pair it leaves unread keeps the
- * acts its place holds (`withHeldActs`), and a new place's card says only that
+ * acts its place holds (`withHeldFacts`), and a new place's card says only that
  * the place belongs to the person's life until a later run reads them.
  */
 

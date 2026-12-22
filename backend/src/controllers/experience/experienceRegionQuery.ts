@@ -58,13 +58,13 @@ const knownWorldwideSql = (m: string): string =>
   `(${membershipAdmittedSql(m)} AND ${m}.admission_code = 'famous-life' AND ${m}.admission_evidence->>'list' = 'world')`;
 
 /**
- * What each person did at a marker of a famous person's life, and when, for the
- * line under its name (ADR-0280); NULL on every other row, whose subjects are
+ * Who each person of a famous person's marker was, what they did there and when,
+ * for the line under its name (ADR-0280, #3363); NULL on every other row, whose subjects are
  * not read.
  */
 const markedLivesSql = (experience: string, m: string): string =>
   `CASE WHEN ${m}.source_id = ${LIFE_MARKERS_SOURCE_ID} THEN (
-          SELECT jsonb_agg(jsonb_build_object('label', s.label, 'acts', s.acts, 'near', s.near,
+          SELECT jsonb_agg(jsonb_build_object('label', s.label, 'description', s.description, 'acts', s.acts, 'near', s.near,
                                               'from_year', s.from_year, 'until_year', s.until_year) ORDER BY s.ordinal)
             FROM experience_subjects s
            WHERE s.experience_id = ${experience}.id AND s.line = 'commemorates' AND s.acts IS NOT NULL) END`;

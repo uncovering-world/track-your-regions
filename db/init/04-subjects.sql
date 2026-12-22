@@ -46,9 +46,9 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
     item          varchar(16) NOT NULL CONSTRAINT experience_subjects_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
     -- the shown name, tidied, within Wikidata's 250-character limit: 'Abraham Lincoln'
     label         varchar(250) NOT NULL CONSTRAINT experience_subjects_label_check CHECK (label <> ''),
-    -- the subject's English article, which the card links the name to
-    article_url   varchar(1000)
-        CONSTRAINT experience_subjects_article_url_check CHECK (article_url ~ '^https://en\.wikipedia\.org/wiki/.+'),
+    -- the subject's Wikipedia article, which the card links the name to: the English one, or for a
+    -- famous person without one an article in another language
+    article_url   varchar(1000),
     -- the form the work shows the subject in (P3831), without the 'as' the card says:
     -- 'equestrian' on the Lady Godiva statue in Coventry, on whichever line the figure stands
     role          varchar(60) CONSTRAINT experience_subjects_role_check CHECK (role <> ''),
@@ -69,6 +69,16 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_read_from_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_read_from_check
     CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'curator'));
+ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_article_url_check;
+ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_article_url_check
+    CHECK (article_url ~ '^https://[a-z][a-z-]{1,15}\.wikipedia\.org/wiki/.+');
+-- Who the subject was, as Wikidata's short English description says it (#3363): 'Austrian dramatist and
+-- poet (1791-1872)' of Franz Grillparzer in Vienna. Written by the run of source 14, and by a curator's
+-- list for whomever they find by name. NULL where Wikidata has none, and on what the other runs wrote,
+-- which read none.
+ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS description varchar(250);
+ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_description_check;
+ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_description_check CHECK (description <> '');
 -- What the inscription of a famous person's marker says they did there (ADR-0279), a list of
 -- LIFE_ACTS of @tyr/shared/commemorates in the order of a life: {lived,worked,died} on Elin Pelin's
 -- stele in Sofia. Empty where the inscription says none of the five: J. R. R. Tolkien's in Oxford.

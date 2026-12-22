@@ -296,14 +296,16 @@ export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'map-
 export type SubjectReadFrom = (typeof SUBJECT_READ_FROM)[number];
 
 /**
- * One subject: its Wikidata item, its label, its English Wikipedia article
- * where it has one, the form the work shows it in where one is said, and,
- * on a run's reading, where it was read.
+ * One subject: its Wikidata item, its label, its Wikipedia article where it
+ * has one, who they were and the form the work shows it in where either is
+ * said, and, on a run's reading, where it was read.
  */
 export interface CommemoratedSubject {
   item: string;
   label: string;
   articleUrl: string | null;
+  /** Who they were, as Wikidata's short English description says it (#3363): "Austrian dramatist and poet (1791-1872)". Absent, never empty, where none is known. */
+  description?: string;
   /** The role, without "as" (#2485): `women`, `equestrian`. Absent, never empty, where none is said. */
   role?: string;
   /** Where a run read it; absent on a curator's list, which is the curator's word. */
@@ -408,8 +410,9 @@ function lifeAt(value: Record<string, unknown>): Partial<MarkedLife> {
 function subjectOf(value: unknown): CommemoratedSubject | null {
   if (!isRecord(value) || typeof value.item !== 'string' || typeof value.label !== 'string' || !value.label) return null;
   const subject = { item: value.item, label: value.label, articleUrl: typeof value.articleUrl === 'string' ? value.articleUrl : null, ...readAt(value), ...lifeAt(value) };
+  const description = typeof value.description === 'string' ? value.description.trim() : '';
   const role = typeof value.role === 'string' ? tidyRole(value.role) : '';
-  return role ? { ...subject, role } : subject;
+  return { ...subject, ...(description ? { description } : {}), ...(role ? { role } : {}) };
 }
 
 /**
@@ -446,7 +449,7 @@ function subjectKeys(value: unknown): Set<string> {
 
 /**
  * Whether two stored values name the same items in the same roles, whatever
- * their order, labels, articles, acts, years or step: a curator's empty list and no
+ * their order, labels, articles, descriptions, acts, years or step: a curator's empty list and no
  * value both name nobody. A line `depicts` is compared the same way, its
  * steps being steps of the reading. A role is part of the subject (#2485): a
  * curator's "the Rhine as women" is not the run's plain "the Rhine", so a

@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { editExperienceBodySchema } from './index.js';
-import { isEnglishWikipediaArticleUrl } from './urlSafety.js';
+import { isWikipediaArticleUrl } from './urlSafety.js';
 
 // The Lincoln Memorial commemorates Abraham Lincoln (Q91).
 const LINCOLN = { item: 'Q91', label: 'Abraham Lincoln', articleUrl: 'https://en.wikipedia.org/wiki/Abraham_Lincoln' };
@@ -24,6 +24,10 @@ describe("a curator's list of whom a place commemorates", () => {
     expect(parse([{ ...LINCOLN, label: '  Abraham   Lincoln ' }]).data?.commemorates?.[0].label).toBe('Abraham Lincoln');
   });
 
+  it('takes who somebody was, as the search showed it (#3363)', () => {
+    expect(parse([{ ...LINCOLN, description: ' president of  the United States ' }]).data?.commemorates?.[0].description).toBe('president of the United States');
+  });
+
   it.each([
     ['an item that is not one', { ...LINCOLN, item: 'Lincoln' }],
     ['a property', { ...LINCOLN, item: 'P91' }],
@@ -31,11 +35,13 @@ describe("a curator's list of whom a place commemorates", () => {
     ['no label', { ...LINCOLN, label: '   ' }],
     ['a label longer than Wikidata allows', { ...LINCOLN, label: 'A'.repeat(251) }],
     ['an article on another site', { ...LINCOLN, articleUrl: 'https://example.com/wiki/Abraham_Lincoln' }],
-    ['an article on another Wikipedia', { ...LINCOLN, articleUrl: 'https://fr.wikipedia.org/wiki/Abraham_Lincoln' }],
+    ['a page of no edition', { ...LINCOLN, articleUrl: 'https://www.wikipedia.org/wiki/Abraham_Lincoln' }],
     ['an article over plain http', { ...LINCOLN, articleUrl: 'http://en.wikipedia.org/wiki/Abraham_Lincoln' }],
     ['a page that is not an article', { ...LINCOLN, articleUrl: 'https://en.wikipedia.org/w/index.php?title=Abraham_Lincoln' }],
     ['a javascript: address', { ...LINCOLN, articleUrl: 'javascript:alert(1)' }],
     ['a javascript: address with a tab in its scheme', { ...LINCOLN, articleUrl: 'java\tscript:alert(1)//en.wikipedia.org/wiki/X' }],
+    ['a description longer than Wikidata allows', { ...LINCOLN, description: 'p'.repeat(251) }],
+    ['an empty description', { ...LINCOLN, description: ' ' }],
     ['a key the stored value does not have', { ...LINCOLN, via: 'curator' }],
   ])('refuses %s', (_name, subject) => {
     expect(parse([subject]).success).toBe(false);
@@ -57,17 +63,21 @@ describe("a curator's list of whom a place commemorates", () => {
   it("refuses an item or an article longer than the subject's row holds, rather than failing the write (#2650)", () => {
     expect(parse([{ ...LINCOLN, item: `Q${'1'.repeat(15)}` }]).success).toBe(true);
     expect(parse([{ ...LINCOLN, item: `Q${'1'.repeat(16)}` }]).success).toBe(false);
-    // A fragment passes as an English article, and is kept with it.
+    // A fragment passes as an article, and is kept with it.
     const fragment = (length: number) => `${LINCOLN.articleUrl}#${'a'.repeat(length - LINCOLN.articleUrl.length - 1)}`;
     expect(parse([{ ...LINCOLN, articleUrl: fragment(1000) }]).success).toBe(true);
     expect(parse([{ ...LINCOLN, articleUrl: fragment(1001) }]).success).toBe(false);
   });
 });
 
-describe('an English Wikipedia article', () => {
+describe('a Wikipedia article', () => {
   it.each([
     ['https://en.wikipedia.org/wiki/Abraham_Lincoln', true],
     ['https://en.wikipedia.org/wiki/Bardo_National_Museum_(Tunis)', true],
+    ['https://de.wikipedia.org/wiki/Istv%C3%A1n_Fekete', true],
+    ['https://be-tarask.wikipedia.org/wiki/X', true],
+    ['https://www.wikipedia.org/wiki/Abraham_Lincoln', false],
+    ['https://en.m.wikipedia.org/wiki/Abraham_Lincoln', false],
     ['https://en.wikipedia.org/wiki/', false],
     ['https://en.wikipedia.org.example.com/wiki/Abraham_Lincoln', false],
     ['https://user@en.wikipedia.org/wiki/Abraham_Lincoln', false],
@@ -75,7 +85,7 @@ describe('an English Wikipedia article', () => {
     ['JAVASCRIPT:alert(1)', false],
     ['/wiki/Abraham_Lincoln', false],
   ])('%s → %s', (value, expected) => {
-    expect(isEnglishWikipediaArticleUrl(value)).toBe(expected);
+    expect(isWikipediaArticleUrl(value)).toBe(expected);
   });
 });
 

@@ -99,6 +99,20 @@ export async function structureItemsInCategories(match: string, except: string |
   return result.rows.map(row => row.item);
 }
 
+/** The title of each item's article, by item, spelt as the API spells it; an item with none has no entry. */
+export async function structureArticlesOfItems(items: readonly string[]): Promise<Map<string, string>> {
+  if (!items.length) return new Map();
+  const result = await pool.query<{ item: string; title: string }>(
+    `SELECT i.item, p.title
+       FROM enwiki_page_items i
+       JOIN enwiki_pages p ON p.id = i.page AND p.namespace = 0
+      WHERE i.item = ANY($1::text[])
+      ORDER BY i.item, p.id DESC`,
+    [items],
+  );
+  return new Map(result.rows.map(row => [row.item, shown(row.title)]));
+}
+
 /**
  * The categories matching `match` that each of `items` is filed directly
  * under, by item, titled as the API titles them (spaces, no `Category:`

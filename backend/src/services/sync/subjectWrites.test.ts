@@ -11,7 +11,7 @@ import type { HeldLines } from '../../db/subjectWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import type { ChangeSetResult } from './changeSet.js';
 import {
-  decideSubjects, otherLinesWritten, proposedLines, readingOfNobody, withHeldActs, type SubjectGate,
+  decideSubjects, otherLinesWritten, proposedLines, readingOfNobody, withHeldFacts, type SubjectGate,
 } from './subjectWrites.js';
 
 const MONUMENTS = 6;
@@ -68,7 +68,7 @@ describe('a run writing a place\'s lines', () => {
     expect(decideSubjects(stored, relabelled, { ...open, sourceId: 14 }).write.commemorates?.value)
       .toEqual(line('map-subject', { ...lived, label: 'Ada, Countess of Lovelace' }));
     // Another source's line of the same person says whom, and takes no acts over.
-    expect(withHeldActs(line('map-subject', lived), line('commemorates', ADA))).toEqual(line('commemorates', ADA));
+    expect(withHeldFacts(line('map-subject', lived), line('commemorates', ADA))).toEqual(line('commemorates', ADA));
   });
 
   it("leaves what a curator says a person did there, and asks them nothing while the marker names the same people (ADR-0279)", () => {
@@ -77,6 +77,32 @@ describe('a run writing a place\'s lines', () => {
     const gate = { ...open, sourceId: 14, claimed: ['subjects.commemorates'] };
     expect(decideSubjects(stored, { commemorates: line('map-subject', { ...ADA, acts: ['lived'], near: true }), depicts: null }, gate))
       .toEqual({ write: {}, written: [], held: [], claimed: [] });
+  });
+
+  // Who she was and her article, as the kept copies say (#3363).
+  const WHO = { articleUrl: 'https://en.wikipedia.org/wiki/Ada_Lovelace', description: 'English mathematician (1815–1852)' };
+
+  it('writes who a person was as it does a label, and keeps it where no copy says', () => {
+    const stored: HeldLines = { commemorates: held(line('map-subject', ADA), 14) };
+    const told = line('map-subject', { ...ADA, ...WHO });
+    const gate = { ...open, sourceId: 14 };
+    expect(decideSubjects(stored, { commemorates: told, depicts: null }, gate))
+      .toEqual({ write: { commemorates: { value: told, sourceId: 14 } }, written: [], held: [], claimed: [] });
+    expect(decideSubjects({ commemorates: held(told, 14) }, { commemorates: line('map-subject', ADA), depicts: null }, gate).write).toEqual({});
+  });
+
+  it("fills in who a person was on a curator's own list, and changes nothing else of it", () => {
+    const said = { item: ADA.item, label: 'Ada King', articleUrl: null, acts: ['died' as const], near: false };
+    const other = { item: LINCOLN.item, label: LINCOLN.label, articleUrl: null, acts: [], near: false };
+    const stored: HeldLines = { commemorates: held({ via: 'curator', subjects: [other, said] }, CURATOR_SOURCE_ID) };
+    const gate = { ...open, sourceId: 14, claimed: ['subjects.commemorates'] };
+    const read = { commemorates: line('map-subject', { ...ADA, ...WHO, acts: ['lived' as const], near: true }), depicts: null };
+    const filled = { via: 'curator' as const, subjects: [other, { ...said, ...WHO }] };
+    expect(decideSubjects(stored, read, gate).write).toEqual({ commemorates: { value: filled, sourceId: CURATOR_SOURCE_ID } });
+    // Their own words stay, and a line another source reads is not filled.
+    const own = { via: 'curator' as const, subjects: [other, { ...said, ...WHO, description: 'the first programmer' }] };
+    expect(decideSubjects({ commemorates: held(own, CURATOR_SOURCE_ID) }, read, gate).write).toEqual({});
+    expect(decideSubjects(stored, { ...read, commemorates: { ...read.commemorates, via: 'commemorates' } }, gate).write).toEqual({});
   });
 
   it('holds a change of subjects on a place a reader sees, and writes nothing', () => {
