@@ -51,7 +51,8 @@ import { writeListings, type ListingPeriod, type StoredListing } from '../../db/
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import { statedByCurator } from '../../db/statedBy.js';
-import { REMEASURED_SHARE, type ChangeSetResult, type FieldChange, type GatePass } from './changeSet.js';
+import { REMEASURED_SHARE, type GatePass } from './changeSet.js';
+import { fileChange, gateVerdict, nothingFiled, writes, type FiledChanges, type GateQuestion } from './gate.js';
 import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 
 export { UNESCO_SOURCE_ID };
@@ -76,16 +77,11 @@ export interface HeritageGate {
   claimed: readonly string[];
 }
 
-export interface HeritageDecision {
+/** What the gate filed of the inscription, and what of it the run writes. */
+export interface HeritageDecision extends FiledChanges {
   inscription?: Inscription;
   stays?: StoredStay[];
   listings?: StoredListing[];
-  /** What it wrote, a pass marked as such. */
-  written: FieldChange[];
-  /** What it holds back for a curator. */
-  held: FieldChange[];
-  /** What it reads against a curator's claim: neither written nor held, but asked (`curatedConflict`). */
-  claimed: FieldChange[];
 }
 
 const NEVER = Number.POSITIVE_INFINITY;
@@ -229,15 +225,11 @@ function listingsOf(reading: HeritageReading, stored: readonly StoredListing[]):
   return { listings: [...stored.slice(0, -1), { ...last, from: reading.listing.from }] };
 }
 
-/** One field's change, written or held. */
-function change(field: HeritageField, old: unknown, next: unknown, held: boolean, pass?: GatePass): FieldChange {
-  const significance = placeFieldUnseen(field) ? 'minor' : 'major';
-  return { field, old, new: next, significance, curatedConflict: false, held, ...(pass ? { passedTheGate: pass } : {}) };
-}
-
-/** A reading a curator's claim kept out: the claimed value stands, and the reading is asked about. */
-function conflict(field: HeritageField, claimed: unknown, read: unknown): FieldChange {
-  return { field, old: claimed, new: read, significance: placeFieldUnseen(field) ? 'minor' : 'major', curatedConflict: true, held: false };
+/** One field through the gate, filed under its verdict; whether the run writes it. */
+function fileField(decision: HeritageDecision, field: HeritageField, old: unknown, next: unknown, question: GateQuestion): boolean {
+  const verdict = gateVerdict(question);
+  fileChange(decision, verdict, { field, old, new: next, significance: placeFieldUnseen(field) ? 'minor' : 'major' }, question.pass);
+  return writes(verdict);
 }
 
 /** The pass an area's rewrite takes: re-taken within a tenth, or else unseen. */
@@ -276,19 +268,14 @@ function decideInscription(stored: HeldHeritage, reading: HeritageReading, gate:
   const before = stored.inscription ?? { criteria: null, areaHa: null };
   const next = { ...before };
   const criteria = reading.stated === null ? withSixth(reading.criteria, before.criteria) : reading.criteria;
+  const holds = gate.gated && gate.held;
   if (JSON.stringify(before.criteria) !== JSON.stringify(criteria)) {
-    if (gate.claimed.includes(HERITAGE_FIELDS.criteria)) decision.claimed.push(conflict(HERITAGE_FIELDS.criteria, before.criteria, criteria));
-    else {
-      next.criteria = criteria;
-      decision.written.push(change(HERITAGE_FIELDS.criteria, before.criteria, criteria, false, 'unseen'));
-    }
+    const question = { claimed: gate.claimed.includes(HERITAGE_FIELDS.criteria), held: holds, pass: 'unseen' as const };
+    if (fileField(decision, HERITAGE_FIELDS.criteria, before.criteria, criteria, question)) next.criteria = criteria;
   }
   if (before.areaHa !== reading.areaHa) {
-    if (gate.claimed.includes(HERITAGE_FIELDS.area)) decision.claimed.push(conflict(HERITAGE_FIELDS.area, before.areaHa, reading.areaHa));
-    else {
-      next.areaHa = reading.areaHa;
-      decision.written.push(change(HERITAGE_FIELDS.area, before.areaHa, reading.areaHa, false, areaPass(before.areaHa, reading.areaHa)));
-    }
+    const question = { claimed: gate.claimed.includes(HERITAGE_FIELDS.area), held: holds, pass: areaPass(before.areaHa, reading.areaHa) };
+    if (fileField(decision, HERITAGE_FIELDS.area, before.areaHa, reading.areaHa, question)) next.areaHa = reading.areaHa;
   }
   if (stored.inscription === null || next.criteria !== before.criteria || next.areaHa !== before.areaHa) decision.inscription = next;
 }
@@ -298,18 +285,15 @@ function decideInscription(stored: HeldHeritage, reading: HeritageReading, gate:
  * Pure: `stored` is what the record holds, read under the place's lock.
  */
 export function decideHeritage(stored: HeldHeritage, reading: HeritageReading, gate: HeritageGate): HeritageDecision {
-  const decision: HeritageDecision = { written: [], held: [], claimed: [] };
+  const decision: HeritageDecision = nothingFiled();
   decideInscription(stored, reading, gate, decision);
   const holds = gate.gated && gate.held;
 
   const listing = listingDecision(stored, reading, gate, holds);
   decideStays(stored, reading, gate, holds, listing.written ? listing.listings : stored.listings, decision);
-
-  if (listing.changed) {
-    const entry = change(HERITAGE_FIELDS.listing, filedPeriods(stored.listings), filedPeriods(listing.listings), !listing.written, listing.pass);
-    if (!listing.written) decision.held.push(entry);
-    else { decision.listings = listing.listings; decision.written.push(entry); }
-  }
+  if (listing.changed && fileField(
+    decision, HERITAGE_FIELDS.listing, filedPeriods(stored.listings), filedPeriods(listing.listings), listing.question,
+  )) decision.listings = listing.listings;
   return decision;
 }
 
@@ -323,7 +307,7 @@ function decideStays(
 ): void {
   if (gate.claimed.includes(HERITAGE_FIELDS.danger)) {
     const asked = claimedStaysQuestion(stored, reading, listings);
-    if (asked) decision.claimed.push(asked);
+    if (asked) fileField(decision, HERITAGE_FIELDS.danger, filedPeriods(stored.stays), filedPeriods(asked), { claimed: true, held: holds });
     return;
   }
   const stays = staysOf(reading, stored.stays, listings);
@@ -332,11 +316,10 @@ function decideStays(
   // or the first run after migration 269) takes its stays as a first date, as
   // the listing does: holding them would take every In Danger badge away until
   // a curator answered each site, which migration 035 turned down.
-  const first = stored.inscription === null;
-  const holdsStays = holds && !first;
-  const entry = change(HERITAGE_FIELDS.danger, filedPeriods(runs(stored.stays)), filedPeriods(stays), holdsStays, first ? 'first-date' : undefined);
-  if (holdsStays) decision.held.push(entry);
-  else { decision.stays = [...stays, ...curators(stored.stays)].sort(byStart); decision.written.push(entry); }
+  const question = { claimed: false, held: holds, pass: stored.inscription === null ? 'first-date' as const : null };
+  if (fileField(decision, HERITAGE_FIELDS.danger, filedPeriods(runs(stored.stays)), filedPeriods(stays), question)) {
+    decision.stays = [...stays, ...curators(stored.stays)].sort(byStart);
+  }
 }
 
 /**
@@ -347,17 +330,18 @@ function decideStays(
  * out that UNESCO still states does (Aleppo's open stay from 2013, which a
  * curator dated 2012).
  */
-function claimedStaysQuestion(stored: HeldHeritage, reading: HeritageReading, listings: readonly StoredListing[]): FieldChange | null {
+function claimedStaysQuestion(stored: HeldHeritage, reading: HeritageReading, listings: readonly StoredListing[]): StoredStay[] | null {
   const theirs = staysOf(reading, runs(stored.stays), listings);
   const unheld = theirs.filter((stay) => !stored.stays.some((kept) => samePeriods([kept], [stay])));
-  return unheld.length === 0 ? null : conflict(HERITAGE_FIELDS.danger, filedPeriods(stored.stays), filedPeriods(theirs));
+  return unheld.length === 0 ? null : theirs;
 }
 
 /** The listings the run proposes, and whether the gate lets them through: a first date and a reopening always pass. */
 function listingDecision(stored: HeldHeritage, reading: HeritageReading, gate: HeritageGate, holds: boolean) {
   const { listings, pass, always } = listingsOf(reading, stored.listings);
   const changed = !gate.claimed.includes(HERITAGE_FIELDS.listing) && !samePeriods(stored.listings, listings);
-  return { listings, pass, changed, written: changed && (!holds || pass !== undefined || always === true) };
+  const question: GateQuestion = { claimed: false, held: holds && !always, pass };
+  return { listings, changed, question, written: changed && writes(gateVerdict(question)) };
 }
 
 /**
@@ -373,22 +357,6 @@ export async function writeHeritage(
   if (decision.stays) await writeDangerStays(client, lock, recordId, decision.stays);
   if (decision.listings) await writeListings(client, lock, recordId, decision.listings);
   return decision;
-}
-
-/** The run's change set with what it wrote and held of a site's inscription. */
-export function withHeritageChanges(changeSet: ChangeSetResult, decision: HeritageDecision | undefined): ChangeSetResult {
-  if (!decision || (decision.written.length === 0 && decision.held.length === 0 && decision.claimed.length === 0)) return changeSet;
-  const all = [...decision.written, ...decision.held, ...decision.claimed];
-  const significance = all.some((entry) => entry.significance === 'major') ? 'major' : changeSet.significance ?? 'minor';
-  return {
-    ...changeSet,
-    changedFields: [...changeSet.changedFields, ...decision.written],
-    heldFields: [...changeSet.heldFields, ...decision.held],
-    curatedConflicts: [...changeSet.curatedConflicts, ...decision.claimed],
-    // Only what was written makes a row updated, as in `computeChangeSet`: a held row stays unchanged.
-    changeType: changeSet.changeType === 'unchanged' && decision.written.length > 0 ? 'updated' : changeSet.changeType,
-    significance,
-  };
 }
 
 /** Whether a field of a change record is one of the inscription's. */

@@ -16,6 +16,7 @@
 
 import { distanceMeters, LOCATION_MAJOR_METERS, LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import type { FieldChange, GatePass } from './changeSet.js';
+import { filedAs, gateVerdict, type StatedChange } from './gate.js';
 import { sameLabel } from '@tyr/shared/labels';
 import { sameLabelSet } from './labelFold.js';
 import { samePlaceDate, type PlaceDate } from '@tyr/shared/lifetime';
@@ -37,11 +38,8 @@ export interface WorkSnapshot {
   imageUrl: string | null;
 }
 
-/** A change with no claim and no hold, which is what most of them are. */
-function plain(field: string, before: unknown, after: unknown,
-  significance: FieldChange['significance']): FieldChange {
-  return { field, old: before, new: after, significance, curatedConflict: false, held: false };
-}
+const plain = (field: string, before: unknown, after: unknown, significance: FieldChange['significance']): StatedChange =>
+  ({ field, old: before, new: after, significance });
 
 /**
  * Mark the changes a curator's claim refused, and the ones the gate held.
@@ -67,12 +65,13 @@ function plain(field: string, before: unknown, after: unknown,
  * that carries it can never be cleared.
  */
 function underClaims(
-  changes: FieldChange[], curatedFields: readonly string[], heldFields: ReadonlySet<string>,
+  changes: StatedChange[], curatedFields: readonly string[], heldFields: ReadonlySet<string>, passes: Readonly<Record<string, GatePass>> = {},
 ): FieldChange[] {
   const claimed = new Set(curatedFields);
-  return changes.map(change => (claimed.has(change.field)
-    ? { ...change, curatedConflict: true }
-    : { ...change, held: heldFields.has(change.field) }));
+  return changes.map((change) => {
+    const pass = passes[change.field];
+    return filedAs(gateVerdict({ claimed: claimed.has(change.field), held: heldFields.has(change.field), pass }), change, pass);
+  });
 }
 
 /** What the treasures upsert's guard covers: every field the diff reports. */
@@ -98,7 +97,7 @@ export function lineChanges(
   held: { name: boolean; location: boolean },
   namePass?: Extract<GatePass, 'qualifier' | 'typography'>,
 ): FieldChange[] {
-  const changes: FieldChange[] = [];
+  const changes: StatedChange[] = [];
 
   // A source that offers a line without a name has said nothing about its
   // label, and a claimed name must not be reported as an argument with silence.
@@ -118,12 +117,9 @@ export function lineChanges(
   }
 
   const heldFields = new Set<string>([...(held.name ? ['name'] : []), ...(held.location ? ['location'] : [])]);
-  const out = underClaims(changes, claims, heldFields);
   // A name the gate let through says why: a qualifier added (#1353), or its
   // typesetting alone (#1834).
-  return namePass
-    ? out.map(f => (f.field === 'name' && !f.curatedConflict ? { ...f, passedTheGate: namePass } : f))
-    : out;
+  return underClaims(changes, claims, heldFields, namePass ? { name: namePass } : {});
 }
 
 /**
@@ -150,7 +146,7 @@ export function workChanges(
   curatedFields: readonly string[] = [],
   held = false,
 ): FieldChange[] {
-  const changes: FieldChange[] = [];
+  const changes: StatedChange[] = [];
 
   if (!sameLabel(before.name, after.name)) {
     changes.push(plain('name', before.name, after.name, 'minor'));

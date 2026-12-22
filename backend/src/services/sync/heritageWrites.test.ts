@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { withFiled } from './gate.js';
 import type { HeldHeritage, HeritagePeriod, StoredStay } from '../../db/heritageWriter.js';
 import type { StoredListing } from '../../db/listingWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
-import { decideHeritage, siteStays, staysOf, withHeritageChanges, type HeritageReading } from './heritageWrites.js';
+import { decideHeritage, siteStays, staysOf, type HeritageReading } from './heritageWrites.js';
 
 const day = (year: number, month: number | null = null, dayOf: number | null = null, statement: string | null = null): SourcedDate => ({
   year, month, day: dayOf, span: null, circa: false, property: statement ? 'P580' : null, statement,
@@ -303,7 +304,7 @@ describe('the change set a run files', () => {
   it('keeps a row whose only heritage change was held unchanged, and carries the held change', () => {
     const written: HeldHeritage = { ...nothing, inscription: { criteria: null, areaHa: null }, listings: [listing(day(1996))] };
     const decision = decideHeritage(written, reading(1996, { openStay: open(day(2004)) }), gatedHeld);
-    const changeSet = withHeritageChanges(none, decision);
+    const changeSet = withFiled(none, decision);
     expect(changeSet.changeType).toBe('unchanged');
     expect(changeSet.heldFields.map((c) => c.field)).toEqual(['heritage.danger']);
   });
@@ -312,7 +313,7 @@ describe('the change set a run files', () => {
     const seville: HeldHeritage = { ...nothing, inscription: { criteria: ['(i)', '(ii)', '(iii)', '(vi)'], areaHa: 12 }, listings: [listing(day(1987))] };
     const decision = decideHeritage(seville, reading(1987, { criteria: ['(i)', '(ii)', '(iii)'], areaHa: 12, stated: [] }),
       { ...ungated, claimed: ['heritage.criteria'] });
-    const changeSet = withHeritageChanges(none, decision);
+    const changeSet = withFiled(none, decision);
     expect(changeSet.changeType).toBe('unchanged');
     expect(changeSet.curatedConflicts.map((c) => c.field)).toEqual(['heritage.criteria']);
     expect(changeSet.significance).toBe('minor');
@@ -320,7 +321,7 @@ describe('the change set a run files', () => {
 
   it('makes a row updated where a heritage change was written, and leaves a created one created', () => {
     const decision = decideHeritage(nothing, reading(2021, { areaHa: 821.748 }), ungated);
-    expect(withHeritageChanges(none, decision).changeType).toBe('updated');
-    expect(withHeritageChanges({ ...none, changeType: 'created' }, decision).changeType).toBe('created');
+    expect(withFiled(none, decision).changeType).toBe('updated');
+    expect(withFiled({ ...none, changeType: 'created' }, decision).changeType).toBe('created');
   });
 });

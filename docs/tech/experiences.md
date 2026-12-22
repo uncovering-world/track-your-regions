@@ -3273,6 +3273,24 @@ memorial to the children of Krasny Bereg. An id is never a name, so the first re
 (`heldItsIdAsName` in `changeSet.ts`). A name that only looks like an id stays a question to
 rewrite: the Warsaw skyscraper is called "Q22", and its item is Q15661493.
 
+**One function decides what a run does with a value it read** (`gateVerdict` in `services/sync/gate.ts`,
+[ADR-0283](../decisions/0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md)
+decision 2). It is asked about a value that differs from the place's, and answers in this order: a
+curator's claim stands and the reading is a conflict (`claimed`); a value that is a curator's to
+settle whatever the source is asked (`held`); a rewrite of a passing class is written and says why
+(`passed`); any other is asked where the gate holds the place, and written where it does not. The
+fields of the diff, the makers, the subject lines, the inscription, the periods, a work's stay in a
+museum, a part's content and a museum's works all go through it, and `withFiled` puts what each filed
+on the run's change set. A field's own code says only what differs between fields: what counts as the
+same value (`sameMakers`, `sameSubjects`, `sameList`), which rewrites pass, and which are asked of
+any source, as the end of a place's last standing period is. A field that keeps its value for a
+reason of its own does not ask the gate. Some questions
+are not about a run's value against the place's, and the field's own code still asks them. In
+`lifetimeWrites.ts` they are a long gap in a standing list that nobody answered, an earlier site or
+a condition the new standing would leave outside it, a list another source or a curator decided that
+the reading contradicts, and a membership that would begin later than what it stands as. In
+`subjectWrites.ts` it is a line the run could not read, whose open proposal is filed again. A new field is gated by calling the function.
+
 **And a field of a part readers can already see is held the same way**
 ([ADR-0037](../decisions/0037-a-part-field-readers-see-is-held-like-the-objects.md)). A run rewrote a
 visible work's attribution or a visible place's name on the spot — 73 such changes on the dev database,

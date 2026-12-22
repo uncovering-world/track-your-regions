@@ -38,6 +38,7 @@ import {
 import { writePartPlaceFields, type PartField, type PartPlaceWrite } from '../../db/partFieldsWriter.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 import type { FieldChange } from './changeSet.js';
+import { filedAs, gateVerdict, writes } from './gate.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
 import type { ImageCredit } from './imageCredit.js';
 import type { ContentItemChange } from './types.js';
@@ -98,9 +99,9 @@ function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrit
     // A part's kind brought this value; the component only fills a gap.
     if (row.kinded && old != null) return;
     const claimed = claims.has(CLAIM[field]);
-    const held = !claimed && row.gated_visible && shown;
-    changes.push({ field, old: old ?? null, new: next ?? null, significance: 'minor', curatedConflict: claimed, held });
-    if (!claimed && !held) write[field] = next ?? null;
+    const verdict = gateVerdict({ claimed, held: row.gated_visible && shown });
+    changes.push(filedAs(verdict, { field, old: old ?? null, new: next ?? null, significance: 'minor' }));
+    if (writes(verdict)) write[field] = next ?? null;
   };
   consider('image_url', row.old_image, row.new_image, row.old_image != null);
   // A credit is its photograph's: where the part keeps its kind's picture, the

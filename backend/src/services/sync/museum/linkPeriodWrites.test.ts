@@ -21,12 +21,12 @@ describe('linkAction', () => {
   });
 
   it('asks the curator before a work a reader sees leaves the list', () => {
-    expect(linkAction(undefined, CONCERT_LEFT, gate(), TODAY)).toBe('hold');
-    expect(linkAction(undefined, CONCERT_LEFT, gate({ gated: false }), TODAY)).toBe('hold');
+    expect(linkAction(undefined, CONCERT_LEFT, gate(), TODAY)).toBe('held');
+    expect(linkAction(undefined, CONCERT_LEFT, gate({ gated: false }), TODAY)).toBe('held');
   });
 
   it('writes the end on a link no reader saw: the Concert arrives with its end', () => {
-    expect(linkAction(undefined, CONCERT_LEFT, gate({ seen: false }), TODAY)).toBe('write');
+    expect(linkAction(undefined, CONCERT_LEFT, gate({ seen: false }), TODAY)).toBe('written');
   });
 
   it('does not ask again what a curator kept the work here against', () => {
@@ -34,30 +34,30 @@ describe('linkAction', () => {
   });
 
   it('lets a first date through: the Mona Lisa, undated, read as here since 1797', () => {
-    expect(linkAction(held([here()]), [here(1797)], gate(), TODAY)).toBe('fill');
-    expect(linkAction(undefined, [here(1797)], gate(), TODAY)).toBe('fill');
+    expect(linkAction(held([here()]), [here(1797)], gate(), TODAY)).toBe('passed');
+    expect(linkAction(undefined, [here(1797)], gate(), TODAY)).toBe('passed');
   });
 
   it('lets a difference before 1900 through, the work gone today alike', () => {
     const before = [left(1850, date(1897))];
     const after = [left(1850, date(1897, 6, 3))];
-    expect(linkAction(held(before), after, gate(), TODAY)).toBe('fill');
+    expect(linkAction(held(before), after, gate(), TODAY)).toBe('passed');
   });
 
   it('asks a change after 1900 under a gated source, and writes it under an ungated one', () => {
     const before = [left(1892, date(1990))];
-    expect(linkAction(held(before), CONCERT_LEFT, gate(), TODAY)).toBe('hold');
-    expect(linkAction(held(before), CONCERT_LEFT, gate({ gated: false }), TODAY)).toBe('write');
+    expect(linkAction(held(before), CONCERT_LEFT, gate(), TODAY)).toBe('held');
+    expect(linkAction(held(before), CONCERT_LEFT, gate({ gated: false }), TODAY)).toBe('written');
   });
 
   it('leaves what a curator decided, and what another source set, but for an end a reader would see', () => {
     // A curator's "here since 1892": a later start is kept, the theft asked, and a no to it stands.
     expect(linkAction(held([here(1892)], MUSEUMS, true), [here(1893)], gate(), TODAY)).toBe('keep');
-    expect(linkAction(held([here(1892)], MUSEUMS, true), CONCERT_LEFT, gate(), TODAY)).toBe('hold');
+    expect(linkAction(held([here(1892)], MUSEUMS, true), CONCERT_LEFT, gate(), TODAY)).toBe('held');
     expect(linkAction(held([here(1892)], MUSEUMS, true), CONCERT_LEFT, gate({ refused: true }), TODAY)).toBe('keep');
     expect(linkAction(held([here(1892)], MUSEUMS, true), CONCERT_LEFT, gate({ seen: false }), TODAY)).toBe('keep');
     expect(linkAction(held([here(1890)], 5), [here(1892)], gate(), TODAY)).toBe('keep');
-    expect(linkAction(held([here(1890)], 5), CONCERT_LEFT, gate(), TODAY)).toBe('hold');
+    expect(linkAction(held([here(1890)], 5), CONCERT_LEFT, gate(), TODAY)).toBe('held');
   });
 });
 

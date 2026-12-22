@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { withFiled } from './gate.js';
 import type { Maker } from '@tyr/shared/makers';
-import { decideMakers, sameMakers, withMakerChanges } from './makerWrites.js';
+import { decideMakers, sameMakers } from './makerWrites.js';
 import type { ChangeSetResult } from './changeSet.js';
 
 /**
@@ -128,15 +129,15 @@ describe('decideMakers', () => {
   });
 });
 
-describe('withMakerChanges', () => {
+describe('withFiled', () => {
   const unchanged: ChangeSetResult = {
     changeType: 'unchanged', changedFields: [], heldFields: [], curatedConflicts: [], significance: null,
   };
 
   it('makes an unchanged row updated only where it wrote', () => {
-    expect(withMakerChanges(unchanged, decideMakers([], [FRENCH], open)).changeType).toBe('updated');
-    expect(withMakerChanges(unchanged, decideMakers([], [FRENCH], { ...open, held: true })).changeType).toBe('updated');
-    expect(withMakerChanges(unchanged, decideMakers([BACON], [FRENCH], { ...open, held: true })).changeType).toBe('unchanged');
-    expect(withMakerChanges(unchanged, undefined)).toBe(unchanged);
+    expect(withFiled(unchanged, decideMakers([], [FRENCH], open)).changeType).toBe('updated');
+    expect(withFiled(unchanged, decideMakers([], [FRENCH], { ...open, held: true })).changeType).toBe('updated');
+    expect(withFiled(unchanged, decideMakers([BACON], [FRENCH], { ...open, held: true })).changeType).toBe('unchanged');
+    expect(withFiled(unchanged, undefined)).toBe(unchanged);
   });
 });

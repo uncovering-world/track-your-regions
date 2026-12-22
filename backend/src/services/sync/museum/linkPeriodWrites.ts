@@ -38,7 +38,7 @@ import {
 } from '../../../db/linkPeriodsWriter.js';
 import { fills } from '../lifetimeWrites.js';
 import { sameList } from '../standingByRole.js';
-import type { FieldChange } from '../changeSet.js';
+import { filedAs, openVerdict, writes, type ListAction } from '../gate.js';
 import type { FieldEvidence } from '../fieldEvidence.js';
 import type { ContentItemChange } from '../types.js';
 
@@ -52,8 +52,6 @@ export interface LinkGate {
   /** A curator kept the work here against this very view. */
   refused: boolean;
 }
-
-type LinkAction = 'keep' | 'fill' | 'write' | 'hold';
 
 /** The first day of `FIRST_VISIT_YEAR`, before which a difference is never asked. */
 const FIRST_VISIT_DAY = periodOf({ year: FIRST_VISIT_YEAR, month: 1, day: 1, span: null, circa: false }).first;
@@ -77,17 +75,20 @@ const decidedByCurator = (held: HeldLinkPeriods | undefined): boolean =>
 export function linkAction(
   held: HeldLinkPeriods | undefined, next: readonly LinkPeriod[], gate: LinkGate,
   today: CalendarDay = latestDayOnEarth(new Date()),
-): LinkAction {
+): ListAction {
   const stored = held?.periods ?? [];
   if (sameList(stored, next)) return 'keep';
   const endsToday = hereBy(stored) && !hereBy(next);
   // What a seen link's change comes to: asked, or kept where a curator's no stands.
-  const asked: LinkAction = gate.refused ? 'keep' : 'hold';
+  const asked: ListAction = gate.refused ? 'keep' : 'held';
   // A curator's list, or another source's, is kept: only an end that takes a seen work off today's list is asked.
   if (decidedByCurator(held) || (held && held.sourceId !== gate.sourceId)) return endsToday && gate.seen ? asked : 'keep';
-  if (fills(true, stored, next, today) || differsOnlyBeforeVisits(stored, next)) return 'fill';
+  const fill = fills(true, stored, next, today) || differsOnlyBeforeVisits(stored, next);
   // An end that takes the work off today's list is asked whatever the source; any other change under a gated one.
-  return gate.seen && (endsToday || gate.gated) ? asked : 'write';
+  const verdict = openVerdict({
+    held: gate.gated && gate.seen, pass: fill ? 'first-date' : null, asksAlways: endsToday && gate.seen,
+  });
+  return verdict === 'held' ? asked : verdict;
 }
 
 /** One link a run wrote a view of, with what the gate reads of it. */
@@ -153,12 +154,10 @@ export async function writeLinkTimes(
     const gate = { sourceId: run.sourceId, gated: Boolean(source?.requires_curation), seen: view.seen, refused: refused.has(view.treasureId) };
     const action = linkAction(stored, view.periods, gate);
     if (action === 'keep') continue;
-    if (action !== 'hold') await writeLinkPeriods(client, lock, view.linkId, view.periods, { sourceId: run.sourceId, decidedBy: null });
-    const change: FieldChange = {
-      field: LINK_PERIODS_FIELD, old: filed(stored?.periods ?? []), new: filed(view.periods),
-      significance: 'minor', curatedConflict: false, held: action === 'hold',
-      ...(action === 'fill' ? { passedTheGate: 'first-date' as const } : {}),
-    };
+    if (writes(action)) await writeLinkPeriods(client, lock, view.linkId, view.periods, { sourceId: run.sourceId, decidedBy: null });
+    const change = filedAs(
+      action, { field: LINK_PERIODS_FIELD, old: filed(stored?.periods ?? []), new: filed(view.periods), significance: 'minor' }, 'first-date',
+    );
     const evidence = linkEvidence(view, run.readAt);
     if (evidence) change.evidence = evidence;
     entries.push({ item: { name: view.name, ref: view.ref }, fields: [change] });
