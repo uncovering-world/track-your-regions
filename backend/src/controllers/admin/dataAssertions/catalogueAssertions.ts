@@ -77,6 +77,7 @@ import { workAssertions } from './workAssertions.js';
 import { regionGeometryAssertions } from './regionGeometryAssertions.js';
 import { unplacedAssertions } from './unplacedAssertions.js';
 import { outlineAssertions } from './outlineAssertions.js';
+import { heritageAreaAssertions } from './heritageAreaAssertions.js';
 import { closureAssertions } from './closureAssertions.js';
 import { heldFieldAssertions } from './heldFieldAssertions.js';
 
@@ -521,6 +522,7 @@ export const catalogueAssertions: CatalogueAssertion[] = [
   visitsOnPlacesNoReaderIsShown,
   ...unplacedAssertions,
   ...outlineAssertions,
+  ...heritageAreaAssertions,
   ...regionGeometryAssertions,
   ...divisionTreeAssertions,
   ...objectAssertions,

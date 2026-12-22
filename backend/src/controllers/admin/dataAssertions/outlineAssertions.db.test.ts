@@ -110,6 +110,27 @@ describe('an outline over the inscribed area', () => {
   });
 });
 
+describe('a site whose areas do not add up (#2811)', () => {
+  it('is measured by them in neither check, and is once the slip is corrected', async () => {
+    await pool.query(`INSERT INTO experiences (id, name, location)
+      SELECT id, 'Cave ' || id, ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326) FROM unnest($1::int[]) AS id`, [[PART, BRIDGE]]);
+    await pool.query(`WITH line AS (
+        INSERT INTO source_records (experience_id, whole_id, source_id, external_id)
+        SELECT id, $2, 10, '1393-' || id FROM unnest($1::int[]) AS id RETURNING id, experience_id)
+      INSERT INTO record_heritage_inscriptions (record_id, area_ha) SELECT id, CASE WHEN experience_id = $3 THEN 5400 ELSE 4 END FROM line`,
+    [[PART, BRIDGE], SITE, PART]);
+    await outline(dig, PARK);
+    await outline(site, ONE_CAVE);
+    expect(await rows('outline-over-the-inscribed-area')).toEqual([]);
+    expect(await rows('outline-under-the-inscribed-area')).toEqual([]);
+
+    await pool.query(`UPDATE record_heritage_inscriptions SET area_ha = 50
+      WHERE record_id = (SELECT id FROM source_records WHERE experience_id = $1 AND whole_id = $2)`, [PART, SITE]);
+    expect(await rows('outline-over-the-inscribed-area')).toHaveLength(1);
+    expect(await rows('outline-under-the-inscribed-area')).toHaveLength(1);
+  });
+});
+
 describe('an outline under the inscribed area', () => {
   it("names the site outlined by one object of its property, and not one outlined by the property's own area", async () => {
     await outline(site, ONE_CAVE);

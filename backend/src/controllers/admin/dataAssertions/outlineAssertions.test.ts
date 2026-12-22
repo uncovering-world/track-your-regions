@@ -72,7 +72,7 @@ describe('an outline over the inscribed area', () => {
     expect(assertion.describe({
       experience_id: 177, experience_name: 'Sites of Human Evolution at Mount Carmel', source_name: 'Archaeology',
       outline_ha: '1978.04', inscribed_ha: '54.0000',
-    })).toBe('Sites of Human Evolution at Mount Carmel: the outline Archaeology gives it covers 1978 ha, '
+    })).toBe('Sites of Human Evolution at Mount Carmel: the outline Archaeology gives it covers 1,978 ha, '
       + 'the property was inscribed with 54 ha (experience 177)');
   });
 });
@@ -89,8 +89,8 @@ describe('an outline under the inscribed area', () => {
     expect(assertion.describe({
       experience_id: 934, experience_name: 'Saint Catherine Area', source_name: 'UNESCO World Heritage Sites',
       outline_ha: '0.2562', inscribed_ha: '60100.0000', objects: 'way/115392340, way/115392350',
-    })).toBe('Saint Catherine Area: the outline UNESCO World Heritage Sites gives it, way/115392340, way/115392350, covers 2562 m², '
-      + 'the property was inscribed with 60100 ha (experience 934)');
+    })).toBe('Saint Catherine Area: the outline UNESCO World Heritage Sites gives it, way/115392340, way/115392350, covers 2,562 m², '
+      + 'the property was inscribed with 60,100 ha (experience 934)');
   });
 });
 
