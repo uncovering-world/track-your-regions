@@ -549,7 +549,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - The date comes from a page, at its precision. Where no page dates the completion, the end of the
     earliest construction period the file states is used. If that period has no known end, the start is
     written at the precision the period's start allows. Where no page dates the start at all,
-    `stood: true` says that the place stands.
+    `stood: true` says that the place stands, and that is no gap: `first-date` is for a subject that
+    states no `stood`, as a dish or a festival.
   - It ends with a reason from the model's list (`destroyed`, `demolished`, `removed`, `collapsed`,
     `closed`), dated where a page dates it. A place that stands today has an open end.
   - A ruin still stands, and its `ruined` says how.
@@ -619,6 +620,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A dish many countries share lists each country a page gives a home or a way of making. Where the survey names
     one country's own form of a wider family, as Egypt's ta'amiya beside falafel, the file is of that form: it is
     placed only where a page gives the thing that name, and it takes no item of the family.
+    A page that says only where a word is used places no dish: the article on the poulet bicyclette, a breed of
+    chicken, gives the name to four countries, and Bobo-Dioulasso's grilled chicken is placed in Burkina Faso alone.
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
