@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kater-blau
+ids: {wikidata: Q2658747}
+statements:
+  name: Kater Blau
+  alias: [Kater, Kater Club]
+  shape: point
+  location: {value: {lat: 52.51193, lon: 13.42531}, source: "https://www.openstreetmap.org/way/293386107", note: "inside OpenStreetMap's outline; the item's point lies some 110 m outside it"}
+  placed_in: Germany > Berlin
+  within:
+    - {value: holzmarkt, source: "https://de.wikipedia.org/wiki/Kater_Blau"}
+    - {value: friedrichshain, source: "https://www.visitberlin.de/en/holzmarkt"}
+  stood: true
+  use: {value: techno club, from: "2014-08", source: "https://de.wikipedia.org/wiki/Kater_Blau"}
+  access: {value: open, source: "https://www.katerclub.de/", note: "on the nights of its programme. Read in December 2026"}
+  visible: something
+  address: "Holzmarktstraße 25, 10243 Berlin"
+  website: https://www.katerclub.de/
+  wikipedia_url: https://de.wikipedia.org/wiki/Kater_Blau
+  picture: "Kater Blau Berlin.JPG"
+  outline: {osm: way/293386107}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Kater_Blau"
+  - "https://de.wikipedia.org/wiki/Bar_25"
+  - "https://www.katerclub.de/"
+  - "https://www.berlin.de/clubs-und-party/clubguide/8871624-2857960-kater.html"
+  - "https://www.visitberlin.de/en/holzmarkt"
+  - "https://www.openstreetmap.org/way/293386107"
+unmodelled:
+  - fact: "Kater Blau follows two clubs of the same people: Bar 25, a few metres away, from 2003 to September 2010, and Kater Holzig, for three years, in an old soap factory across the Spree"
+    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+notes: |
+  The club of the Holzmarkt quarter, by the Spree: house and techno, confetti, and parties that may last for days. It has been called just Kater since August 2025, and guides and the survey still have
+  the older name.
+  The New Year's party of 2026 is to run from the evening of 31 December to the morning of 3 January.

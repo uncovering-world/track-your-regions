@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brunch
+statements:
+  name: Weekend brunch
+  alias: [Brunch]
+  shape: none
+  is_class: true
+  placed_in: {value: Germany > Berlin, source: "https://en.wikivoyage.org/wiki/Berlin", note: "as a habit of the city; the meal is no invention of Berlin's"}
+  season_rule: {value: "Saturday and Sunday from about 10:00 into the afternoon", source: "https://en.wikivoyage.org/wiki/Berlin"}
+  wikipedia_url: https://de.wikipedia.org/wiki/Brunch
+  picture: {rule: "A weekend brunch in a Berlin café: a full table or a buffet with guests", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Berlin"
+  - "https://en.wikivoyage.org/wiki/Berlin/East_Central"
+  - "https://www.visitberlin.de/en/brunch-arminius-market-hall"
+  - "https://de.wikipedia.org/wiki/Brunch"
+unmodelled:
+  - fact: "Weekend brunch is served in cafés all over Berlin, around Boxhagener Platz above all"
+    missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+  - fact: "The word brunch was made by the British writer Guy Beringer, who proposed the meal in 1895"
+    missing: "a custom that has come from another region: placed_in says where it is kept, and no field says where it came from"
+notes: |
+  Berliners go out for breakfast late and stay long: a buffet or a plate that runs from bread and cheese to warm dishes, from about ten until four. Friedrichshain, round Boxhagener Platz, is known for cheap ones.
+  In the Arminius market hall it comes with honey from hives on the roof.

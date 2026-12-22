@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: club-der-visionaere
+ids: {wikidata: Q5136437}
+statements:
+  name: Club der Visionäre
+  alias: [Club der Visionaere, CDV]
+  shape: point
+  location: {lat: 52.49676, lon: 13.45045}
+  placed_in: Germany > Berlin
+  stood: true
+  use:
+    - {value: club and bar, from: "2000~", source: "https://de.wikipedia.org/wiki/Club_der_Visionaere", note: "the article says that the day is unknown and goes back at least to the turn of the millennium"}
+    - {value: boathouse, until: "", source: "https://en.wikipedia.org/wiki/Club_der_Visionaere"}
+  season_rule: {value: "Mon-Fri from 14:00, Sat-Sun from 12:00, open end", source: "https://clubdervisionaere.com/kontakt/", note: "the hours of the deck in summer, it seems; in winter there are single nights by the programme"}
+  access: {value: open, source: "https://clubdervisionaere.com/", note: "for its nights, whose programme runs into January 2027. Read in December 2026"}
+  visible: something
+  address: "Am Flutgraben 1, 12435 Berlin"
+  website: https://clubdervisionaere.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Club_der_Visionaere
+  picture: "Alt-Treptow Flutgraben-001.JPG"
+  outline: {osm: way/432763459}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Club_der_Visionaere"
+  - "https://en.wikipedia.org/wiki/Club_der_Visionaere"
+  - "https://clubdervisionaere.com/"
+  - "https://clubdervisionaere.com/kontakt/"
+  - "https://clubdervisionaere.com/locations/"
+  - "https://www.visitberlin.de/en/club-der-visionare"
+unmodelled:
+  - fact: "In winter the Club der Visionäre plays on the ship Hoppetosse, which it calls its winter location"
+    missing: "a venue that changes with the season; held_at is timed by dates, not by the months of each year"
+  - fact: "A wooden annex of the Club der Visionäre burnt on 15 June 2019; the owners said that only a small part of the open deck was hit"
+    missing: "the loss or the moving of a part, and when: ruined and stood speak of the whole place"
+notes: |
+  A former boathouse and its floating planks on the Flutgraben, the ditch between Treptow and Kreuzberg, where people sit over the water in the afternoon and dance to minimal techno into the morning. It is above all
+  a place for summer days and for the hours after the other clubs.
+  The German article has it shut all winter; its own programme has nights in December 2026 and January 2027.

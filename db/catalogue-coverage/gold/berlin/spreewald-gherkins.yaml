@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spreewald-gherkins
+ids: {wikidata: Q452107}
+statements:
+  name: Spreewald gherkins
+  alias: [Spreewälder Gurken, Spreewaldgurken]
+  shape: none
+  placed_in:
+    - {value: "Germany > Brandenburg > Dahme-Spreewald", source: "https://de.wikipedia.org/wiki/Spreewälder_Gurken", note: "pickled at Golßen; Schlepzig's farm museum tells of them"}
+    - {value: "Germany > Brandenburg > Oberspreewald-Lausitz", source: "https://de.wikipedia.org/wiki/Spreewälder_Gurken", note: "at Lübbenau, Lehde and Boblitz"}
+  within: {value: spreewald, source: "https://de.wikipedia.org/wiki/Spreewälder_Gurken"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Spreewald_gherkins
+  picture: "Spreewaldgurke2.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spreewald_gherkins"
+  - "https://de.wikipedia.org/wiki/Spreewälder_Gurken"
+  - "https://de.wikipedia.org/wiki/Spreewald"
+  - "https://www.pratergarten.de/gaststaette"
+unmodelled:
+  - fact: "Spreewälder Gurken have been a protected geographical indication of the European Union since March 1999"
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  Cucumbers pickled with basil, lemon balm and the leaves of vine, cherry or walnut, salted, spiced or in mustard.
+  They must be pickled in the Spreewald, and seventy per cent of the cucumbers must have grown there. Dutch settlers
+  of the sixteenth century grew them on a larger scale, and by the end of the seventeenth they were the region's chief
+  crop. The museum of the gherkin is at Lehde, and a cycle route is named after it. In Berlin they stand on the menu
+  of the Prater's inn in December 2026.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: prater-garten
+ids: {wikidata: Q873829}
+statements:
+  name: Prater Garten
+  alias: [Prater, Berliner Prater]
+  shape: point
+  location: {lat: 52.5403, lon: 13.4094}
+  placed_in: Germany > Berlin
+  within: {value: prenzlauer-berg, source: "https://de.wikipedia.org/wiki/Prater_(Berlin)"}
+  stood: {from: "1837", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "a wooden booth that sold beer; the houses round the garden came later"}
+  construction:
+    - {from: "2019", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "the theatre house renewed; no page read says that it is done"}
+    - {from: "1992", until: "1996", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "put in order after the end of the GDR"}
+    - {until: "1906", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "a new theatre built in; no page read says when the work began"}
+  use:
+    - {value: beer garden and restaurant, from: "1837", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)"}
+    - {value: gallery, from: "2005-04", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "the district's, in the former café"}
+    - {value: theatre, from: "2015", until: "2016", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "the main stage of the Theater an der Parkaue for one season"}
+    - {value: theatre, from: "1869", until: "2010", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "plays, variety and films; the Volksbühne's second stage at the end, which is to come back"}
+    - {value: cinema, from: "1949", until: "", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)", note: "the DEFA-Filmtheater Kastanienallee, in the theatre house until the garden was rebuilt"}
+  closure:
+    - {from: "1991", until: "1996", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)"}
+    - {from: "1944-09", until: "1945", source: "https://de.wikipedia.org/wiki/Prater_(Berlin)"}
+  season_rule: {value: "The restaurant Mon-Sat from 17:00, Sun from 12:00; the beer garden is shut in winter", source: "https://www.pratergarten.de/"}
+  access: {value: open, source: "https://www.pratergarten.de/", note: "read in December 2026, when the garden had its winter break and the restaurant was open"}
+  visible: something
+  address: "Kastanienallee 7-9, 10435 Berlin"
+  website: https://www.pratergarten.de/
+  wikipedia_url: https://de.wikipedia.org/wiki/Prater_(Berlin)
+  picture: "PRATERGARTEN BIER GARTEN NEAR TO ELBERWALDER STRASSE U BAHN STATION BERLIN GERMANY JUNE 2013 (9061004120).jpg"
+  outline: {osm: way/56919250}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Prater_(Berlin)"
+  - "https://www.pratergarten.de/"
+unmodelled:
+  - fact: "The garden of the Prater is shut in winter, while its restaurant stays open"
+    missing: "a closure of a part of a place: closure and access speak of the whole, and one part of this one is shut while the rest is open"
+  - fact: "The restaurant of the Prater is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Berlin's oldest beer garden, on Kastanienallee, with 600 to 800 seats in the garden. The Kalbo family, who had it from 1852, made it a place of plays and variety for the workers of the new quarter; its name is
+  thought to come from the Prater of Vienna. In the GDR it was the district's house of culture.
+  Come between spring and autumn for the garden itself; in winter only the restaurant is open.

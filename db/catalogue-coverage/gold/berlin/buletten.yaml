@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buletten
+ids: {wikidata: Q251265}
+statements:
+  name: Buletten
+  alias: [Bulette, Boulette, Frikadelle, Bratklops, meatballs]
+  shape: none
+  placed_in: {value: Germany, source: "https://de.wikipedia.org/wiki/Frikadelle", note: "under many names; Bulette is the word of Berlin and the north-east"}
+  wikipedia_url: https://de.wikipedia.org/wiki/Frikadelle
+  picture: "Buletten.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Frikadelle"
+  - "https://de.wikipedia.org/wiki/Berliner_Küche"
+  - "https://www.pratergarten.de/gaststaette"
+unmodelled:
+  - fact: "The fried meatball called Bulette in Berlin is eaten all over Germany under other names"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+notes: |
+  A flat ball of minced meat, soaked roll, egg and onion, fried brown, eaten with potato salad, or at the bar of a pub
+  until the early morning. The word is French, boulette, a small ball: the Huguenots brought it into Berlin's speech,
+  and it spread from there over the north-east.
+  The item is that of the Frikadelle, whose English article names the Bulette among its German names.

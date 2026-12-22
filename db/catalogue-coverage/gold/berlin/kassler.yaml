@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kassler
+ids: {wikidata: Q650685}
+statements:
+  name: Kassler
+  alias: [Kasseler, Kasseler Rippenspeer, Selchkarree]
+  shape: none
+  placed_in:
+    - {value: Germany, source: "https://en.wikipedia.org/wiki/Kassler"}
+    - {value: Austria, source: "https://de.wikipedia.org/wiki/Kasseler", note: "as Selchkarree or Geselchtes"}
+    - {value: Switzerland, source: "https://de.wikipedia.org/wiki/Kasseler", note: "as smoked Rippli"}
+    - {value: Sweden, source: "https://en.wikipedia.org/wiki/Kassler", note: "hot-smoked loin, sold as kassler"}
+    - {value: Netherlands, source: "https://en.wikipedia.org/wiki/Kassler", note: "sliced cold for bread, as casselerrib"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kassler
+  picture: "Kasseler und Sauerkraut 01.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kassler"
+  - "https://de.wikipedia.org/wiki/Kasseler"
+  - "https://de.wikipedia.org/wiki/Berliner_Küche"
+unmodelled:
+  - fact: "Kassler is eaten all over Germany and in the countries around it, and Berlin counts it among its own dishes"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+  - fact: "Kassler is said to be the invention of a Berlin butcher named Cassel in the 19th century, while the city's registers show no butcher of that name"
+    missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+notes: |
+  Pork, mostly loin or neck, cured in brine and lightly smoked, then roasted or boiled and served with sauerkraut or kale and potatoes.
+  The article on Berlin's cooking says outright that the dish was born in Berlin. The two articles on the meat itself give the tale of the butcher and find no proof of it, nor of a tie to the town of
+  Kassel. They are followed, so the dish is placed in Germany.

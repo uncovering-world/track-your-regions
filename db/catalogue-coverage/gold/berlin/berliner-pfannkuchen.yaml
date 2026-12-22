@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berliner-pfannkuchen
+ids: {wikidata: Q152526}
+statements:
+  name: Berliner Pfannkuchen
+  alias: [Pfannkuchen, Berliner, Krapfen, jelly doughnut]
+  shape: none
+  placed_in:
+    - {value: Germany, source: "https://de.wikipedia.org/wiki/Berliner_Pfannkuchen", note: "under many names; in Berlin and the east it is a Pfannkuchen, in the north and west a Berliner, in the south a Krapfen"}
+    - {value: Austria, source: "https://en.wikipedia.org/wiki/Berliner_(doughnut)", note: "as Krapfen"}
+    - {value: Switzerland, source: "https://en.wikipedia.org/wiki/Berliner_(doughnut)", note: "as Berliner"}
+  season_rule: {value: "Sold all year, and eaten above all on New Year's Eve and at carnival", source: "https://de.wikipedia.org/wiki/Berliner_Pfannkuchen"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Berliner_(doughnut)"
+  picture: "Berliner-Pfannkuchen.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Berliner_Pfannkuchen"
+  - "https://en.wikipedia.org/wiki/Berliner_(doughnut)"
+  - "https://de.wikipedia.org/wiki/Berliner_Küche"
+unmodelled:
+  - fact: "Heinrich Heine names Berliner Pfannkuchen in 1826, and a recipe under the name stands in Henriette Davidis's cookery book of 1847"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Berliner Pfannkuchen are eaten all over Germany, and Berlin's visitor looks for them under the city's name"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
+notes: |
+  A round bun of sweet yeast dough fried in fat, filled with jam and dusted with sugar or glazed. In Berlin one asks for a Pfannkuchen: a pancake there is an Eierkuchen. For a joke one bun on the plate may be filled with mustard.
+  The tale of a Berlin baker who made the first ones in 1756 as a gunner turned field baker is told in many papers and proved by none.

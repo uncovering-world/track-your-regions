@@ -80,3 +80,8 @@
     own, lasting or in some months of each year, while the rest of the place is open or stands. A part lost and
     built again is a phase of the construction, and a part in ruins is said in the note of the place's `ruined`:
     neither is a gap.
+- class: institution-away
+  definition: >-
+    Where an institution works while its own house is shut: an opera that plays in another theatre until its
+    stage is rebuilt. The file is of the house, whose closure is stated, and use, held_at and replaced_by say
+    nothing of where the company is to be found meanwhile.

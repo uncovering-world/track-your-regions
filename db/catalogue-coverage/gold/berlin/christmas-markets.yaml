@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: christmas-markets
+statements:
+  name: Christmas markets
+  alias: [Weihnachtsmärkte, Weihnachtsmärkte in Berlin]
+  shape: none
+  is_class: true
+  placed_in: {value: Germany > Berlin, source: "https://www.berlin.de/en/christmas-markets/"}
+  season: {value: "held:11/01", source: "https://www.visitberlin.de/en/christmas-markets-berlin", note: "in 2026 many began on 23 November and ended before or just after Christmas"}
+  occurrence: {from: "2026-11-06", until: "2027-01-03", source: judgement, note: "from the first day of the market at the Holzmarkt to the last of that at the Rotes Rathaus, the earliest and the latest read; most of the others are held for some weeks within"}
+  access: {value: open, source: "https://www.berlin.de/en/christmas-markets/", note: "read in December 2026"}
+  website: https://www.berlin.de/en/christmas-markets/
+  picture: "Weihnachtszauber-Gendarmenmarkt-Berlin2016-Weihnachtsmarkt.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.berlin.de/en/christmas-markets/"
+  - "https://www.berlin.de/en/christmas-markets/5703554-3230598-heissa-holzmarkt.en.html"
+  - "https://www.visitberlin.de/en/christmas-markets-berlin"
+  - "https://de.wikipedia.org/wiki/Weihnachtsmarkt"
+  - "https://de.wikipedia.org/wiki/Weihnachtsmärkte_in_Berlin"
+unmodelled:
+  - fact: "More than a hundred Christmas markets are held in Berlin, on Gendarmenmarkt, before the Rotes Rathaus, in Spandau's old town and in many other places"
+    missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
+  - fact: "Christmas markets in Berlin are traced back to about 1530"
+    missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+notes: |
+  Berlin has more than a hundred of them, from the fair with a skating rink before the Rotes Rathaus to the few evenings of Alt-Rixdorf in Neukölln on one weekend of Advent; the one at Gendarmenmarkt runs to 31 December.
+  The market at Charlottenburg Palace has a file of its own. The city's page has a search by day and by borough.
+  On 19 December 2016 a terrorist drove a lorry into the market on Breitscheidplatz and killed twelve people; that market is still held.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berliner-weisse
+ids: {wikidata: Q584161}
+statements:
+  name: Berliner Weisse
+  alias: [Berliner Weiße, Berliner Weißbier]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Berliner_Weisse", note: "a name of origin that Berlin's breweries alone may use"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Berliner_Weisse
+  picture: "Berliner Weisse mit Strohhalm.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berliner_Weisse"
+  - "https://de.wikipedia.org/wiki/Berliner_Weisse"
+unmodelled:
+  - fact: "The name Berliner Weisse has been a registered trademark of the brewers' association of Berlin and Brandenburg since 1987"
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "Slow Food took the hand-made, bottle-ripened Berliner Weisse into its Ark of Taste in November 2014"
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "The earliest record of Berliner Weisse brewed in Berlin is given as 1572 by some writers, and as the 1640s, by the doctor J. S. Elsholz, by others"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Where Berliner Weisse comes from is disputed: most trace it to a beer of Hamburg copied by Cord Broihan, others to Huguenots on their way through Flanders"
+    missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+notes: |
+  A cloudy, sour wheat beer of about three per cent, served in a wide bowl of a glass, mostly with a shot of raspberry syrup that turns it red or of woodruff that turns it green. By the end of
+  the twentieth century only two breweries in the city still made it.

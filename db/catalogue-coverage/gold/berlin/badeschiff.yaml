@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: badeschiff
+ids: {wikidata: Q798967}
+statements:
+  name: Badeschiff
+  alias: [Badeschiff Berlin, Arena Badeschiff]
+  shape: point
+  location: {lat: 52.4978, lon: 13.4536}
+  placed_in: Germany > Berlin
+  stood: {from: "2004-05", source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)", note: "opened then; the English article says the summer"}
+  construction: {until: "2004-05", source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)", note: "a barge made into a pool, from a competition of 2002"}
+  maker:
+    - {value: AMP arquitectos, role: architect, source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)", note: "of Tenerife; Fernando Menis led the design, by the English article"}
+    - {value: Susanne Lorenz, role: artist, source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)"}
+    - {value: Gil Wilk, role: architect, source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)", note: "and, with Thomas Freiwald, the roof for the winter"}
+    - {value: Thomas Freiwald, role: architect, source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)", note: "the roof for the winter, first put up in 2005 and no longer used"}
+  use:
+    - {value: swimming pool and beach bar, from: "2004-05", source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)"}
+    - {value: winter sauna, from: "2005", until: "", source: "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)", note: "under a roof put up for the cold months, which is no longer used"}
+  season_rule: {value: "In summer", source: "https://www.arena.berlin/veranstaltungsort/badeschiff/"}
+  access: {value: open, source: "https://www.arena.berlin/veranstaltungsort/badeschiff/", note: "in its season, by a ticket for a set time; when read in December 2026 it had its winter break, and it is to come back next season"}
+  visible: something
+  address: "Eichenstraße 4, 12435 Berlin"
+  website: https://www.arena.berlin/veranstaltungsort/badeschiff/
+  wikipedia_url: https://en.wikipedia.org/wiki/Badeschiff
+  picture: "Badeschiff.jpg"
+  outline: {osm: way/807909785}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Badeschiff_(Berlin)"
+  - "https://en.wikipedia.org/wiki/Badeschiff"
+  - "https://de.wikipedia.org/wiki/Arena_Berlin"
+  - "https://www.arena.berlin/veranstaltungsort/badeschiff/"
+  - "https://www.visitberlin.de/en/badeschiff-der-arena"
+unmodelled:
+  - fact: "The pool of the Badeschiff is the middle part of a river barge that pushed convoys once used"
+    missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+notes: |
+  A blue pool afloat in the Spree, because the river itself was too dirty to swim in: 32.5 m long and 8.2 m wide, filled with fresh water, with a wooden jetty to a beach of sand and a bar. One swims with the Oberbaumbrücke and the
+  Television Tower in view. It began as an art project, after the river baths of a century before.
+  It lies off the Arena, a former bus depot in Alt-Treptow.

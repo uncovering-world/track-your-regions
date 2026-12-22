@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: doener-kebab
+ids: {wikidata: Q20734}
+statements:
+  name: Döner kebab
+  alias: [Döner, Döner Kebap, Doner kebab]
+  shape: none
+  placed_in:
+    - {value: Germany > Berlin, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "the sandwich in flatbread with salad and sauces, made popular in West Berlin in the 1970s by Turkish immigrants"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Doner_kebab", note: "the meat turned on an upright spit, a dish of the 19th century"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Doner_kebab
+  picture: "Döner Kebab, Berlin, 2010 (01).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Doner_kebab"
+  - "https://de.wikipedia.org/wiki/Döner_Kebab"
+unmodelled:
+  - fact: "Kadir Nurman is held to have sold döner in bread at West Berlin's Zoo station in 1972"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Who first put döner into bread is disputed: Kadir Nurman in Berlin in 1972, Nevzat Salim in Reutlingen in 1969, and stalls in Istanbul from the middle of the 1960s are all named"
+    missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+notes: |
+  Meat shaved from a turning spit into flatbread, with plenty of salad and a choice of sauces. In a survey of 2007 many held it to be the most characteristic food of Berlin.
+  The spit and the name are Turkish; the big sandwich with salad and sauces grew up in Berlin, and Turkish producers in Europe recognised it as Berlin's in 2011.
+  The Wikidata item is the dish everywhere, on the plate as in the bread; no item of the Berlin sandwich was found.

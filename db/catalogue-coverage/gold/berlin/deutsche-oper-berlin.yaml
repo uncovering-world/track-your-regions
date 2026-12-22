@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: deutsche-oper-berlin
+ids: {wikidata: Q637834}
+statements:
+  name: Deutsche Oper Berlin
+  alias: [Städtische Oper, Deutsches Opernhaus]
+  shape: area
+  location: {lat: 52.51278, lon: 13.30833}
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
+  stood: {from: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "today's house; the stage behind it is what the war left of the older one"}
+  construction:
+    - {from: "2012", until: "2012", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "the joiners' workshop made into a second stage, the Tischlerei"}
+    - {from: "1957", until: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
+  maker: {value: Fritz Bornemann, role: architect, source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin", note: "won the competition of 1953"}
+  use: {value: opera house, from: "1961-09-24", source: "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"}
+  access: {value: open, source: "https://deutscheoperberlin.de/en_EN/home", note: "for performances by ticket. Read in December 2026"}
+  visible: something
+  address: "Bismarckstraße 35, 10627 Berlin"
+  website: https://deutscheoperberlin.de/en_EN/home
+  wikipedia_url: https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin
+  picture: "Deutsche Oper Berlin. Ansicht von Südosten.jpg"
+  outline: {osm: relation/13408555}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Deutsche_Oper_Berlin"
+  - "https://deutscheoperberlin.de/en_EN/home"
+  - "https://deutscheoperberlin.de/en_EN/service"
+unmodelled:
+  - fact: "The Deutsches Opernhaus, which the town of Charlottenburg had Heinrich Seeling build in 1911 and 1912, stood on the ground of the Deutsche Oper; it opened on 7 November 1912, was altered by Paul Baumgarten in 1935, burnt out on 23 November 1943 and was pulled down after the war"
+    missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+  - fact: "The stage of the Deutsche Oper and its side buildings with workshops and stores were only partly destroyed in the war, and Bornemann had to build his house on to them"
+    missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+  - fact: "The Deutsche Oper is a protected monument on Berlin's list, number 09096099"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The largest of Berlin's three opera houses, with 1,859 seats. The front on Bismarckstraße is one closed wall of concrete
+  and pebbles against the noise of the street; its sides are of glass.
+  From 1945 to 1961 the company played at the Theater des Westens. On 24 December 2017 the sprinklers flooded the stage; the shows of the next three days fell out, and the full stage works
+  came back with the season of 2018.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kaefer-roof-garden-restaurant
+statements:
+  name: Käfer roof garden restaurant on the Reichstag
+  alias: [Dachgartenrestaurant Käfer, Käfer Dachgarten-Restaurant]
+  shape: point
+  location: {value: {lat: 52.51861, lon: 13.37611}, source: judgement, note: "the building's"}
+  placed_in: Germany > Berlin
+  within: {value: reichstag-building, source: "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant"}
+  stood: true
+  use: {value: restaurant, source: "https://dachgarten-restaurant.feinkost-kaefer.de/", note: "no page read says since when"}
+  season_rule: {value: "Daily 9:00-23:00, in sittings for breakfast, lunch, the afternoon and dinner", source: "https://dachgarten-restaurant.feinkost-kaefer.de/"}
+  access: {value: open, source: "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant", note: "by a table booked before. Read in December 2026"}
+  visible: something
+  address: "Platz der Republik, 11011 Berlin"
+  website: https://dachgarten-restaurant.feinkost-kaefer.de/
+  picture: {rule: "The tables on the roof of the Reichstag, beside the glass dome", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://dachgarten-restaurant.feinkost-kaefer.de/"
+  - "https://dachgarten-restaurant.feinkost-kaefer.de/restaurant"
+  - "https://www.bundestag.de/besuche/kuppel-dachterrasseunddachgartenrestaurant"
+notes: |
+  A restaurant on the roof of Germany's parliament, beside Norman Foster's glass dome. A table comes with the lift up
+  and with the terrace and the dome, so that a breakfast here is also a way in. The wine list has some 120 wines, all
+  of them German save the champagne.

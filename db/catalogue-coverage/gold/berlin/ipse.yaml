@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ipse
+statements:
+  name: IPSE
+  alias: [Ipse Ufer]
+  shape: point
+  location: {value: {lat: 52.497701, lon: 13.451575}, source: "https://en.wikivoyage.org/wiki/Berlin/East_Central"}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://www.berlin.de/en/christmas-markets/10734992-3230598-christmas-market-on-lohmuehlen-island.en.html"}
+  stood: true
+  use: {value: techno club, source: "https://en.wikivoyage.org/wiki/Berlin/East_Central", note: "open-air at first, with two dance floors indoors too; no page of 2026 tells of its nights"}
+  access: {value: open, source: "https://www.berlin.de/en/christmas-markets/10734992-3230598-christmas-market-on-lohmuehlen-island.en.html", note: "for a winter market on weekends, free, from 27 November to 20 December 2026"}
+  visible: something
+  address: "Vor dem Schlesischen Tor 2, 10997 Berlin"
+  picture: {rule: "The decks and trees of the club on the bank of the Flutgraben", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.berlin.de/en/christmas-markets/10734992-3230598-christmas-market-on-lohmuehlen-island.en.html"
+  - "https://www.freischwimmer-berlin.com/vermietung-events/wintermarkt/"
+  - "https://en.wikivoyage.org/wiki/Berlin/East_Central"
+notes: |
+  An open-air place on the bank of the Flutgraben, beside the Freischwimmer. In 2026 it goes by the name Ipse Ufer, and the two held a winter market together for the first time: stalls by the water, DJs, fire shows and live painting.
+  Its own site could not be reached, and the city's list of clubs of December 2026 does not have it, so the gold cannot say whether dance nights are still held here.

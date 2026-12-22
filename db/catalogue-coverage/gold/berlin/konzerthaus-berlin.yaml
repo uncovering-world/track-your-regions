@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: konzerthaus-berlin
+ids: {wikidata: Q702548}
+statements:
+  name: Konzerthaus Berlin
+  alias: [Schauspielhaus, Schauspielhaus am Gendarmenmarkt, Königliches Schauspielhaus]
+  shape: point
+  location: {lat: 52.51361, lon: 13.39222}
+  placed_in: Germany > Berlin
+  within:
+    - {value: gendarmenmarkt, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)"}
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)"}
+  stood: {from: "1821-05-26", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "its walls; burnt out in 1945 and built anew inside by 1984"}
+  construction:
+    - {from: "1976", until: "1984-10-01", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "built up after the war as a concert hall, on a frame of steel within the old walls; the English article begins in 1977"}
+    - {from: "1935-05", until: "1935-11-07", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "a revolving stage, with a bridge to the houses on Charlottenstraße that was taken down after the war"}
+    - {from: "1904", until: "1905", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "rebuilt inside against fire"}
+    - {from: "1888", until: "1889", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "new stage works, steel for wood, electric light"}
+    - {from: "1883", until: "1884", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the plaster front faced with stone"}
+    - {from: "1865", until: "1865", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the concert room made into a small theatre"}
+    - {from: "1818-07-04", until: "1821-05-26", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "from the first stone to the opening"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)"}
+    - {value: Christian Friedrich Tieck, role: artist, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the pediments and statues, over thirty years"}
+    - {value: Johann Balthasar Jacob Rathgeber, role: artist, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "cut some of Tieck's models in sandstone"}
+    - {value: Friedrich August Stüler, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the small theatre of 1865"}
+    - {value: Reinhold Persius, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the works of 1888 and 1889"}
+    - {value: Felix Genzmer, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the inside of 1905"}
+    - {value: Hans Grube, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the rebuilding of 1935"}
+    - {value: Erhardt Gißke, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "led the rebuilding of 1976 to 1984"}
+    - {value: Manfred Prasser, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the rebuilding of 1976 to 1984"}
+    - {value: Klaus Just, role: architect, source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "the rebuilding of 1976 to 1984"}
+  use:
+    - {value: concert hall, from: "1984-10-01", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "under the name Konzerthaus since 1994"}
+    - {value: theatre, from: "1821-05-26", until: "1944", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "for plays above all, with some operas and concerts"}
+  closure:
+    - {from: "1944-09", until: "1984-10-01", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "shut with Germany's other theatres in the war's last year, then burnt out"}
+    - {from: "1935-05", until: "1935-11-07", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "for the rebuilding of the stage"}
+  ruined: {from: "1945", until: "1984", source: "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)", note: "burnt out in the last days of the battle for Berlin; the south wing with the concert room had burnt on 23 November 1943"}
+  access: {value: open, source: "https://www.konzerthaus.de/en/konzerthaus", note: "for concerts by ticket, and on walks round the house, which its calendar has on most days of December 2026"}
+  visible: something
+  address: "Gendarmenmarkt 2, 10117 Berlin"
+  website: https://www.konzerthaus.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Konzerthaus_Berlin
+  picture: "150418 Konzerthaus Berlin.jpg"
+  outline: {osm: way/217512230}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Schauspielhaus_(Berlin)"
+  - "https://en.wikipedia.org/wiki/Konzerthaus_Berlin"
+  - "https://www.konzerthaus.de/en/konzerthaus"
+  - "https://www.konzerthaus.de/en/impressum"
+unmodelled:
+  - fact: "Two theatres stood on the ground of the Konzerthaus before it: Johann Boumann's French playhouse of 1776, and Carl Gotthard Langhans's National Theatre, opened in 1802 and burnt down on 29 July 1817"
+    missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
+  - fact: "Schinkel had to build the foundations, part of the walls and the portico's columns of the burnt National Theatre into the Konzerthaus"
+    missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+  - fact: "The Konzerthaus is a protected monument on Berlin's list, number 09065015"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Schinkel's theatre between the two domes of the Gendarmenmarkt, built under Heinrich Bürde and Wilhelm Berger.
+  Weber's opera Der Freischütz was first given here on 18 June 1821, and the Prussian National Assembly met in it in
+  September 1848. Within the old walls the hall is of 1984: the GDR built a concert hall in Schinkel's manner where a
+  theatre had been. The house orchestra was founded in 1952 and has played here since 1984.

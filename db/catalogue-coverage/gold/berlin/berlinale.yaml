@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berlinale
+ids: {wikidata: Q130871}
+statements:
+  name: Berlinale
+  alias: [Berlin International Film Festival, Internationale Filmfestspiele Berlin]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Internationale_Filmfestspiele_Berlin"}
+  held_at: {value: potsdamer-platz, from: "2000", source: "https://de.wikipedia.org/wiki/Internationale_Filmfestspiele_Berlin", note: "the theatre there is called the Berlinale Palast for these days: the competition's premieres, the opening and the prizes"}
+  season: {value: "held:02/02", source: "https://de.wikipedia.org/wiki/Internationale_Filmfestspiele_Berlin", note: "in summer in its first decades"}
+  occurrence: {from: "2027-02-10", until: "2027-02-21", source: "https://de.wikipedia.org/wiki/Internationale_Filmfestspiele_Berlin", note: "the 77th; its own site has the opening at the Berlinale Palast on 10 February. The 76th was held in 2026"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Berlin_International_Film_Festival", note: "the films are for all who get a ticket"}
+  website: https://www.berlinale.de/en/home.html
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_International_Film_Festival
+  picture: "BerlinalePalast.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Internationale_Filmfestspiele_Berlin"
+  - "https://en.wikipedia.org/wiki/Berlin_International_Film_Festival"
+  - "https://www.berlinale.de/en/home.html"
+unmodelled:
+  - fact: "The Berlinale was first held in June 1951, from the 6th, when Hitchcock's Rebecca opened it at the Titania-Palast"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Berlinale shows its films at cinemas and halls all over the city beside Potsdamer Platz, among them the CinemaxX, the Kino International, the Haus der Berliner Festspiele and the Cubix"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  One of the great film festivals of the world, and one a visitor can go to: some 200 films by its own page, about
+  twenty of them in the competition for the Golden Bear. An American film officer, Oscar Martay, began it in West
+  Berlin as a shop window of the free world.
+  In the pandemic the 71st was cut down and held online in March 2021, and that of 2023 was the first again wholly on
+  the spot. Tricia Tuttle leads it. In 2027 Willem Dafoe heads the jury.

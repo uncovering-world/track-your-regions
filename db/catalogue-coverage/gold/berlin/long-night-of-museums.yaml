@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: long-night-of-museums
+ids: {wikidata: Q52159658}
+statements:
+  name: Long Night of Museums
+  alias: [Lange Nacht der Museen, Lange Nacht der Museen Berlin]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Lange_Nacht_der_Museen_in_Berlin"}
+  season: {value: "held:08/08", source: "https://langenachtdermuseen.berlin/", note: "a Saturday at the end of August; twice a year until 2012"}
+  occurrence: {from: "2027-08-28", until: "2027-08-29", source: "https://www.berlin.de/en/events/2091757-2842498-long-night-of-museums.en.html", note: "from 18:00 to 2:00. The last was held on 29 August 2026"}
+  access: {value: open, source: "https://langenachtdermuseen.berlin/", note: "one ticket for all the museums and the buses between them"}
+  website: https://langenachtdermuseen.berlin/
+  wikipedia_url: https://de.wikipedia.org/wiki/Lange_Nacht_der_Museen_in_Berlin
+  picture: {rule: "Visitors at night before or in a museum of the Long Night in Berlin", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Lange_Nacht_der_Museen_in_Berlin"
+  - "https://langenachtdermuseen.berlin/"
+  - "https://langenachtdermuseen.berlin/ueber-uns/"
+  - "https://www.berlin.de/en/events/2091757-2842498-long-night-of-museums.en.html"
+unmodelled:
+  - fact: "The first Long Night of Museums was held in Berlin in February 1997, with 18 museums"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Long Night of 2026 was held in 75 museums of the city, and the list of them changes each year"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  One night at the end of August when museums stay open until two in the morning, with shows and tours made for it and buses between them. Berlin invented it in 1997, and some 120 cities have taken it up.
+  More than 50,000 people came to 75 museums on 29 August 2026.

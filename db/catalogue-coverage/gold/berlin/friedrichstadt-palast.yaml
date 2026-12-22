@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: friedrichstadt-palast
+ids: {wikidata: Q565670}
+statements:
+  name: Friedrichstadt-Palast
+  alias: [Palast Berlin, Friedrichstadtpalast]
+  shape: point
+  location: {lat: 52.52393, lon: 13.3881}
+  placed_in: Germany > Berlin
+  within:
+    - {value: mitte, source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast"}
+    - {value: friedrichstrasse, source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast"}
+  stood: {from: "1984-04-27", source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast"}
+  construction:
+    - {from: "2011", until: "2011", source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast", note: "the forecourt, its steps and the foyer made anew"}
+    - {from: "1981-06-26", until: "1984-04-27", source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast"}
+  maker:
+    - {value: Manfred Prasser, role: architect, source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast", note: "the design"}
+    - {value: Dieter Bankert, role: architect, source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast", note: "the working plans"}
+    - {value: Emilia N. Bayer, role: artist, source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast", note: "the reliefs of the south and north sides"}
+  use:
+    - {value: revue theatre, from: "1984-04-27", source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast"}
+    - {value: comedy club, from: "2002", source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast", note: "the Quatsch Comedy Club, in the basement"}
+  closure: {from: "2020-03-11", until: "", source: "https://de.wikipedia.org/wiki/Friedrichstadt-Palast", note: "in the pandemic; no page read says when the shows began again"}
+  access: {value: open, source: "https://www.palast.berlin/en/", note: "for the shows, by ticket. Read in December 2026"}
+  visible: something
+  address: "Friedrichstraße 107, 10117 Berlin"
+  website: https://www.palast.berlin/en/
+  wikipedia_url: https://de.wikipedia.org/wiki/Friedrichstadt-Palast
+  picture: "Friedrichstadtpalast-Berlin-2026-09-msu--7990.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Friedrichstadt-Palast"
+  - "https://www.palast.berlin/en/"
+  - "https://www.palast.berlin/en/backstage/history/"
+unmodelled:
+  - fact: "The first Friedrichstadt-Palast stood about 200 metres south-west of today's: a market hall of 1867, a circus from 1873 and, rebuilt by Hans Poelzig, Max Reinhardt's Großes Schauspielhaus from 29 November 1919; it had the name of today from 1947, was shut on 29 February 1980 and pulled down from 1985"
+    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+  - fact: "A piece of the old market hall's front, found in a Kreuzberg courtyard in 2016, is shown by the Friedrichstadt-Palast"
+    missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+  - fact: "The Friedrichstadt-Palast has been a protected monument since 2020"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Berlin's revue: a great show on what the house calls the world's largest theatre stage, and a line of 32 dancers' legs that is its trade mark. The house of 1984 was the last great building the GDR put up in
+  the capital, and with 1,895 seats it is the largest theatre in the city. It is of concrete, with 22,500 glass bricks and a front of round arches.
+  It took its name from an older palace near the river. A memorial in front of it is given to that theatre's makers, Max Reinhardt, Hans Poelzig and Erik Charell.

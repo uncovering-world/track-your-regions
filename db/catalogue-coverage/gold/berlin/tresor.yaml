@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tresor
+ids: {wikidata: Q678186}
+statements:
+  name: Tresor
+  alias: [Tresor Berlin]
+  shape: point
+  location: {value: {lat: 52.5108, lon: 13.41976}, source: "https://de.wikipedia.org/wiki/Kraftwerk_Berlin", note: "the old power station; the point of the article on the club, and Wikidata's, is of the vault on Leipziger Straße, which is gone"}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Kraftwerk_Berlin"}
+  stood: {from: "1964", source: "https://de.wikipedia.org/wiki/Heizkraftwerk_Berlin-Mitte", note: "the power station the club is in"}
+  construction: {from: "1960", until: "1964", source: "https://de.wikipedia.org/wiki/Heizkraftwerk_Berlin-Mitte", note: "the first year is that of the plans"}
+  maker: {value: Dietrich Zimbal, role: architect, source: "https://de.wikipedia.org/wiki/Heizkraftwerk_Berlin-Mitte", note: "the power station"}
+  use:
+    - {value: techno club, from: "2007-05-25", source: "https://de.wikipedia.org/wiki/Tresor_(Club)", note: "in the southern part of the plant; the English article gives 24 May"}
+    - {value: power station, from: "1964", until: "1997", source: "https://de.wikipedia.org/wiki/Kraftwerk_Berlin", note: "the article on the plant has it shut in 1992"}
+  access: {value: open, source: "https://tresorberlin.com/club/events/", note: "on the nights of its programme, which runs into January 2027. Read in December 2026"}
+  visible: something
+  address: "Köpenicker Straße 70, 10179 Berlin"
+  website: https://tresorberlin.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tresor_(club)"
+  picture: "Tresor Berlin 2008.jpg"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Tresor_(Club)"
+  - "https://en.wikipedia.org/wiki/Tresor_(club)"
+  - "https://de.wikipedia.org/wiki/Kraftwerk_Berlin"
+  - "https://de.wikipedia.org/wiki/Heizkraftwerk_Berlin-Mitte"
+  - "https://tresorberlin.com/club/events/"
+  - "https://tresorberlin.com/info/location/"
+  - "https://www.visitberlin.de/en/tresor"
+unmodelled:
+  - fact: "Tresor opened on 13 March 1991 in the vault, built in 1926, of the former Wertheim department store at Leipziger Straße 126; its last night there was on 16 April 2005, and the house was pulled down at the end of May 2005"
+    missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
+  - fact: "Part of the old Wertheim vault's safe-deposit boxes was moved into the rooms of Tresor in the power station"
+    missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
+notes: |
+  Berlin's first techno club, much of it to the sound of Detroit: it opened three months after its founders had found the vault of a dead department store, left empty since the GDR's time. The name means safe.
+  It is now a dark concrete maze in a power station no longer in use. Some of the steel boxes of the first vault came with it; the old door is shown in the Humboldt Forum. The tourist office calls its policy at the door fair.
+  The rest of the plant is a hall for art and concerts, Kraftwerk Berlin.

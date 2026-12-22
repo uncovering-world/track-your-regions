@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: underground-bunker-tours
+statements:
+  name: Underground bunker tours
+  alias: [Berliner Unterwelten, Berlin Underworlds]
+  shape: none
+  placed_in: {value: Germany > Berlin, source: "https://de.wikipedia.org/wiki/Berliner_Unterwelten"}
+  closure:
+    - {from: "2020-11-02", until: "2021-06-17", source: "https://www.berliner-unterwelten.de/en/the-association/general-information.html", note: "in the pandemic; the German article has 12 June"}
+    - {from: "2020-03", until: "2020-05", source: "https://www.berliner-unterwelten.de/en/the-association/general-information.html", note: "in the pandemic"}
+  season_rule: {value: "All year by the calendar of the association; no tours from 22 to 26 December 2026 and on 1 January 2027; the flak tower of Humboldthain is left out from October to April", source: "https://www.berliner-unterwelten.de/en/news/closing-time-and-special-opening-hours.html"}
+  access: {value: open, source: "https://www.berliner-unterwelten.de/en/guided-tours/public-tours.html", note: "with a guide only, by a ticket bought online; not for children under 7, and some tours from a higher age"}
+  address: "Brunnenstraße 105, 13355 Berlin"
+  website: https://www.berliner-unterwelten.de/en/index.html
+  wikipedia_url: https://de.wikipedia.org/wiki/Berliner_Unterwelten
+  picture: "Ticketshop Berliner Unterwelten.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Berliner_Unterwelten"
+  - "https://www.berliner-unterwelten.de/en/guided-tours/public-tours.html"
+  - "https://www.berliner-unterwelten.de/en/guided-tours/public-tours/dark-worlds.html"
+  - "https://www.berliner-unterwelten.de/en/guided-tours/important-notes/important-notes-about-all-tours.html"
+  - "https://www.berliner-unterwelten.de/en/news/closing-time-and-special-opening-hours.html"
+  - "https://www.berliner-unterwelten.de/en/the-association/general-information.html"
+unmodelled:
+  - fact: "The association Berliner Unterwelten was founded in 1997 and led its first public tour in 1999, through the bunker in the underground station Gesundbrunnen"
+    missing: "a start of an activity, which states no stood"
+  - fact: "The seven public tours of Berliner Unterwelten go into bunkers and tunnels in several parts of the city, among them Gesundbrunnen, Humboldthain, Pankstraße, Dresdener Straße and Fichtestraße"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  An association opens what lies under Berlin, with guides: air-raid shelters behind a green door of the station Gesundbrunnen, the flak tower of Humboldthain, a nuclear shelter of the Cold War at Pankstraße, a tunnel at Dresdener Straße,
+  the Fichtebunker in Kreuzberg, and the tunnels dug beneath the Wall.
+  The first of them, Dark Worlds, takes 90 minutes and costs 18 euros. It meets at the association's shop by the station Gesundbrunnen.
