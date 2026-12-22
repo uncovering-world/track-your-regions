@@ -20,6 +20,7 @@
  */
 
 import type { PoolClient } from 'pg';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { z } from 'zod/v4';
 import type { KindAddedToPlace } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -28,6 +29,7 @@ import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE, loggedRegion } from '../../middleware/auth.js';
 import { badRequest, createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { addToKindBodySchema, idParamSchema } from '../../types/index.js';
+import { openTheSpot } from '../../services/sync/spotStanding.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import { insertCuratorKindMembership } from './membershipWriter.js';
@@ -114,7 +116,8 @@ export async function addUnderLock(
 /**
  * The add itself, inside a transaction that holds the place's lock: the kind
  * re-read under the lock, refused where it is no kind or the place is in it
- * already, then the membership written (`insertCuratorKindMembership`). The
+ * already, then the membership written (`insertCuratorKindMembership`), and,
+ * for a famous person's place, the spot open again (`openTheSpot`). The
  * caller rolls back on a refusal — a unique violation leaves the transaction
  * aborted. Shared with the arrival answered by another kind (#2213), which
  * writes this beside its own refusal of the arrival in one transaction.
@@ -142,7 +145,9 @@ export async function addKindWithin(
   // Another place holding the item in this source is the one conflict the
   // read above cannot see; the caller's rollback ends the aborted transaction.
   try {
-    return { membershipId: await insertCuratorKindMembership(client, lock, sourceId, type, curatorId), kind: kind.kind };
+    const membershipId = await insertCuratorKindMembership(client, lock, sourceId, type, curatorId);
+    if (kindId === FAMOUS_PEOPLES_PLACES_KIND_ID) await openTheSpot(client, lock);
+    return { membershipId, kind: kind.kind };
   } catch (error) {
     if ((error as { code?: string }).code !== '23505') throw error;
     return { refusal: { status: 409, error: `Another place holds this place's Wikidata item in ${kind.kind}` } };

@@ -101,7 +101,7 @@ import {
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
 import { filedAs, nothingFiled, openVerdict, withFiled, writes, type GateQuestion, type ListAction } from './gate.js';
 import {
-  decidedByCurator, fromTheBuilding, ofTheBuilding, sameList, settleMemberships, unionOfStandings, type GatedPeriod, type MembershipStanding,
+  decidedByCurator, fromTheBuilding, offerTheSpot, ofTheBuilding, sameList, settleMemberships, theSpotOf, unionOfStandings, type GatedPeriod, type MembershipStanding,
 } from './standingByRole.js';
 
 /** A run's reading of one place's time (`places/lifetime.ts`). */
@@ -177,6 +177,8 @@ export const MEMBERSHIP_STOOD_FIELD = 'stood-in-kind';
  */
 export interface OtherRoles {
   others: readonly (readonly SourcedPeriod[])[];
+  /** One of the others offers the spot, which the building's end does not end (`offerTheSpot`, ADR-0293 decision 8). */
+  spot?: boolean;
   /** The lists a curator decided on the place's memberships, the run's own included: a long gap one holds was answered. */
   answered?: readonly (readonly SourcedPeriod[])[];
 }
@@ -310,8 +312,9 @@ function placeListAction(
  * of it, beside a museum that closed, leaves its building's 1998 as it is. A
  * view emptied of its dates still proposes none where the place's list is its
  * own source's and the run's own standing is not a closing that took no part.
+ * Where another kind offers the spot, the list this gives never ends (`placeStanding`).
  */
-function placeStanding(
+function buildingStanding(
   view: LifetimeView, storedMembership: HeldPeriods | undefined, roles: OtherRoles, today: CalendarDay,
   placeHolds: HeldPeriods | undefined, sourceId: number,
 ): readonly SourcedPeriod[] {
@@ -324,6 +327,16 @@ function placeStanding(
   if (union.length > 0 || !placeHolds) return union;
   // No kind takes part: the place keeps its list, unless the run's own source emptied its view of the dates it wrote.
   return own.length === 0 && placeHolds.sourceId === sourceId ? union : placeHolds.periods;
+}
+
+/**
+ * The standing the run proposes for the place: the building's (`buildingStanding`),
+ * open again where another kind offers the spot (`theSpotOf`), so the end is
+ * the run's own membership's.
+ */
+function placeStanding(...weighed: Parameters<typeof buildingStanding>): readonly SourcedPeriod[] {
+  const stood = buildingStanding(...weighed);
+  return weighed[2].spot ? theSpotOf(stood) : stood;
 }
 
 /**
@@ -726,11 +739,13 @@ export async function placeStandingsOf(
   const memberships = await membershipStandingsOf(client, placeId);
   const placeStood = stored[PLACE_STOOD]?.periods ?? [];
   const others = memberships.filter((one) => one.kindId !== kindId);
+  const today = latestDayOnEarth(new Date());
   return {
     stored,
     storedMembership: memberships.find((one) => one.kindId === kindId)?.held,
     roles: {
-      others: others.map((one) => standsAs(one, placeStood, latestDayOnEarth(new Date()))),
+      others: others.map((one) => standsAs(one, placeStood, today)),
+      spot: offerTheSpot(others, today),
       answered: others.filter((one) => decidedByCurator(one.held)).map((one) => one.held!.periods),
     },
     memberships,
@@ -777,7 +792,8 @@ export type KindStandingFault = { day: true } | { stranded: StrandedPeriod } | {
  * none (`placeBy`): the Serapeum's Archaeology, which follows the place, still
  * has its own end asked or written by its run. A place's list a curator
  * decided stays a curator's, as the curator who answered (`by`), since no run
- * moves it either way. Every other membership keeps what it stood as
+ * moves it either way. Where another kind offers the spot, the union does not
+ * end with the building (`theSpotOf`). Every other membership keeps what it stood as
  * (`settleRoles`). Under the place's lock.
  */
 export async function writeStandingInKind(
@@ -795,7 +811,8 @@ export async function writeStandingInKind(
   }
   const union = alone ? standing : unionOfStandings([fromTheBuilding(ofTheBuilding(standing), placeBefore, today), ...roles.others], today);
   // A kind closed, and every other reads nothing of the building: the place keeps its list.
-  const place = union?.length === 0 && standing.length > 0 ? placeBefore : union;
+  const building = union?.length === 0 && standing.length > 0 ? placeBefore : union;
+  const place = building && roles.spot ? theSpotOf(building) : building;
   if (!place || periodsFault(PLACE_STOOD, place, today)) return { day: true };
   const stranded = strandedPeriod(stored, place, today);
   if (stranded) return { stranded };

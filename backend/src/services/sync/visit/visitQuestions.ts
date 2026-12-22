@@ -102,9 +102,10 @@ export function readAsGroupSql(e = 'e'): string {
 }
 
 /**
- * The sources whose runs ask: every kind's but World Heritage, and never
- * Famous people's markers (14): a plaque is admitted for whose life it marks,
- * though no guide or photograph vouches for it (ADR-0277).
+ * The sources whose runs ask: every kind's but World Heritage, and never those
+ * of Famous people's places, markers (14) and houses (15): a place is there for
+ * whose life passed on the spot, though nothing may be left to see (ADR-0277,
+ * ADR-0293 decision 8).
  */
 export const ASKING_SOURCES: ReadonlySet<number> = new Set([2, 3, 4, 5, 6, 7, 8, 9, 13]);
 
