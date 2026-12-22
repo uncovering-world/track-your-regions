@@ -13,6 +13,7 @@
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { ClosuresChanged, PlaceClosuresAndSeasons } from '../../api/responses/periods.js';
+import { actorNameSql } from '../../db/actorName.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
@@ -46,7 +47,8 @@ export async function getPlaceClosures(
   { params: { id: experienceId }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<PlaceClosuresAndSeasons> {
   await placeScope(experienceId, caller);
-  const read = `p.osm_ref, p.opening_hours, p.layer_as_of, u.display_name AS decided_by_name, x.decided_by, x.decided_at`;
+  const read = `p.osm_ref, p.opening_hours, p.layer_as_of, ${actorNameSql('x.decided_at IS NOT NULL')} AS decided_by_name,
+    x.decided_by, x.decided_at`;
   const [closures, seasons] = await Promise.all([
     pool.query<{
       id: number; from_year: number | null; from_month: number | null; from_day: number | null;

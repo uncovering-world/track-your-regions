@@ -122,7 +122,7 @@ describe('the accepted numbers', () => {
     mockedQuery.mockResolvedValueOnce({
       rows: [{
         assertion_id: 'held-by-no-region', accepted_count: 28,
-        accepted_at: new Date('2026-08-24T10:00:00Z'), display_name: 'Nikolay',
+        accepted_at: new Date('2026-08-24T10:00:00Z'), accepted_by_name: 'Nikolay',
       }],
     });
     const { numbers } = await readAcceptedNumbers();
@@ -142,12 +142,13 @@ describe('the accepted numbers', () => {
     mockedQuery.mockResolvedValueOnce({
       rows: [{
         assertion_id: 'rule', accepted_count: 4,
-        accepted_at: new Date('2026-08-24T10:00:00Z'), display_name: null,
+        accepted_at: new Date('2026-08-24T10:00:00Z'), accepted_by_name: 'a deleted account',
       }],
     });
     const { numbers } = await readAcceptedNumbers();
     expect(numbers.rule.count).toBe(4);
-    expect(numbers.rule.acceptedBy).toBeNull();
+    expect(numbers.rule.acceptedBy).toBe('a deleted account');
+    expect(mockedQuery.mock.calls[0][0]).toMatch(/LEFT JOIN users/);
   });
 
   it('carries an unreadable ledger rather than throwing, since it arrives by migration', async () => {

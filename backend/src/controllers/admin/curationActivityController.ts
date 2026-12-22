@@ -6,6 +6,7 @@
 
 import type { z } from 'zod/v4';
 import type { CurationActivity, CuratorActivity, CuratorActivityEntry } from '../../api/responses/admin.js';
+import { actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import type {
   ExperienceCurationLogRow, ExperiencesRow, RegionsRow, UsersRow,
@@ -127,7 +128,7 @@ async function readCurationActivity(
   const fold = batchId === undefined;
   const ctes = `WITH RECURSIVE ${regionCte}
     acts AS (
-      SELECT cl.id, cl.action, cl.created_at, cl.details, cl.curator_id, cl.region_id, cl.experience_id, cl.kind_id,
+      SELECT cl.id, cl.action, cl.created_at, cl.details, cl.curator_id, cl.actor, cl.region_id, cl.experience_id, cl.kind_id,
              cl.batch_id, e.name AS experience_name
         FROM experience_curation_log cl
         JOIN experiences e ON cl.experience_id = e.id
@@ -143,7 +144,7 @@ async function readCurationActivity(
         FROM acts a
     ),
     batched AS (
-      SELECT a.id, a.action, a.created_at, a.details, a.curator_id, a.region_id, a.experience_id, a.batch_id,
+      SELECT a.id, a.action, a.created_at, a.details, a.curator_id, a.actor, a.region_id, a.experience_id, a.batch_id,
              CASE WHEN a.batch_id IS NULL OR NOT ${fold} OR max(a.place_no) OVER together = 1 THEN a.kind_id
                   WHEN count(a.kind_id) OVER together = count(*) OVER together
                    AND min(a.kind_id) OVER together = max(a.kind_id) OVER together
@@ -172,7 +173,7 @@ async function readCurationActivity(
     page AS (
     SELECT
       en.id, en.action, en.created_at, en.details, en.curator_id,
-      u.display_name AS curator_name,
+      ${actorNameSql("en.actor = 'curator'")} AS curator_name,
       e.id AS experience_id,
       e.name AS experience_name,
       e.image_url AS experience_image_url,

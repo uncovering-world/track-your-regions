@@ -117,7 +117,7 @@ const ReadFrom = z.strictObject({
 }).nullable().describe('Null on one a curator entered without a proposal.');
 
 const Decided = {
-  decidedBy: z.string().nullable().describe('The curator who confirmed or last corrected it, by name; null where unknown.'),
+  decidedBy: z.string().nullable().describe('The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.'),
   decidedByYou: z.boolean(),
   decidedAt: z.iso.datetime({ offset: true }).nullable(),
 };

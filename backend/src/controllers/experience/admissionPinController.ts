@@ -20,6 +20,7 @@
 
 import type { z } from 'zod/v4';
 import type { AdmissionPinHandedBack, AdmissionPins } from '../../api/responses/curation.js';
+import { actorNameSql } from '../../db/actorName.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, admissionPinnedSql, admissionWhySql } from '../../db/membership.js';
@@ -58,7 +59,7 @@ export async function listAdmissionPins(
     SELECT e.id AS experience_id, e.name, m.id AS membership_id, kd.name AS kind_name,
            m.admission AS answer, ${admissionWhySql('m', 'admission_pin')} AS answered_why,
            pinned_by.at AS answered_at, pinned_by.note AS note, pinned_by.system_note AS system_note,
-           CASE WHEN ${nameVisible} THEN u.display_name END AS curator_name,
+           CASE WHEN ${nameVisible} THEN ${actorNameSql("pinned_by.actor = 'curator'")} END AS curator_name,
            pinned_by.action IS NOT DISTINCT FROM 'kind_added' AS added,
            m.admission_questioned_at IS NOT NULL AS questioned,
            NOT (m.admission = 'refused' AND m.admission_pin_verdict IS NOT DISTINCT FROM 'admitted') AS can_hand_back

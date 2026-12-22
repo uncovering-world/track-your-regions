@@ -291,7 +291,7 @@ export const SyncLog = z.strictObject({
     .describe('Why the run withdrew none of the works where it no longer places them, or none in part of what it writes: the works coverage floor refused it (ADR-0044), or the floor over the venues this source holds a record of and does not write, where the museums the run writes still withdrew (#3236); both joined where both failed.'),
   admission_sweep_skipped_reason: z.string().nullable()
     .describe("Why the run's admission sweep delisted nothing its own rule would have: cancelled, errors, nothing admitted, or an admitted set below half the previous one (ADR-0024)."),
-  triggered_by: z.number().int().nullable(),
+  triggered_by: z.number().int().nullable().describe('The admin who started the run; null once their account is deleted.'),
   triggered_by_name: z.string().nullable(),
   has_changeset: z.boolean().describe('False on runs that predate change provenance, whose counters mean something else.'),
   changeset_lost: z.boolean().describe('The changeset insert threw, so the per-object record is missing or short.'),
@@ -489,8 +489,9 @@ export const CuratorActivityEntry = z.strictObject({
   region_id: z.number().int().nullable(),
   region_name: z.string().nullable(),
   curator_id: z.number().int().nullable()
-    .describe('Who acted; null for an act a sync run took itself (a `merged`).'),
-  curator_name: z.string().nullable(),
+    .describe('Who acted; null for an act a sync run took itself (a `merged`), and once the curator\'s account is deleted.'),
+  curator_name: z.string().nullable()
+    .describe('The curator by name, or that their account is deleted; null where they gave none, and where no curator acted.'),
 }).describe('One act of the curation log, on one experience.');
 export type CuratorActivityEntry = z.infer<typeof CuratorActivityEntry>;
 

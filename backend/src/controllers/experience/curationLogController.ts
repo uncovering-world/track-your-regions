@@ -8,6 +8,7 @@ import type { z } from 'zod/v4';
 import type { CurationLog, CurationLogEntry } from '../../api/responses/curation.js';
 import { actKindNameSql } from '../../db/actKind.js';
 import { keepOutStandsSql } from '../../db/membership.js';
+import { actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import type { ExperienceCurationLogRow, ExperiencesRow, RegionsRow, UsersRow } from '../../db/schema.generated.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
@@ -116,7 +117,7 @@ export async function getCurationLog(
       r.name as region_name,
       cl.details,
       cl.created_at,
-      u.display_name as curator_name,
+      ${actorNameSql("cl.actor = 'curator'")} AS curator_name,
       p.folded_id,
       f.name as folded_name,
       cl.kind_id,
@@ -136,8 +137,8 @@ export async function getCurationLog(
     FROM log_places p
     JOIN experience_curation_log cl ON cl.experience_id = p.id
     LEFT JOIN experiences f ON f.id = p.folded_id
-    -- LEFT: the catalogue's own merge and its own acceptance of an exact
-    -- component candidate name no curator (ADR-0086, ADR-0141).
+    -- LEFT: the catalogue's own acts name no curator (ADR-0086, ADR-0141), nor
+    -- does an act whose curator's account is deleted.
     LEFT JOIN users u ON cl.curator_id = u.id
     LEFT JOIN regions r ON cl.region_id = r.id
     WHERE ($3::boolean OR cl.region_id IS NULL OR cl.region_id IN (SELECT id FROM curator_scoped_regions))

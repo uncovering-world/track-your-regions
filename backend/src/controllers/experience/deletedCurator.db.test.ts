@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { DELETED_ACCOUNT } from '@tyr/shared/curationLog';
 import { PLACE_STOOD } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
@@ -10,24 +11,36 @@ import { heldPeriodsOf, writePlacePeriods, type SourcedDate, type SourcedPeriod 
 import { answerSeriesQuestionFromTheList } from '../../db/seriesQuestionWriter.js';
 import { writeComponentLines, type ComponentLine } from '../../services/sync/componentLineWriter.js';
 import { writeLifetime } from '../../services/sync/lifetimeWrites.js';
-import { editExperienceBodySchema } from '../../types/index.js';
+import { insertChange } from '../../testSupport/changes.js';
+import { editExperienceBodySchema, reviewQueueQuerySchema } from '../../types/index.js';
+import { getCurationActivity } from '../admin/curationActivityController.js';
+import { readAcceptedNumbers } from '../admin/dataAssertions/runCatalogueAssertions.js';
+import { getSyncLogs } from '../admin/syncController.js';
+import { listAdmissionPins } from './admissionPinController.js';
+import { getPlaceClosures } from './closuresController.js';
 import { editExperience } from './curationEditController.js';
+import { getCurationLog } from './curationLogController.js';
 import { getExperience } from './experienceQueryController.js';
+import { listPlaceKinds } from './keepOutController.js';
 import { refuseLiesWithinAnswer } from './liesWithinController.js';
 import { takeBackMergeProposalAnswer } from './mergeProposalTakeBackController.js';
 import { correctPartListing } from './partListingController.js';
 import { listPlaceParts } from './partRecordRead.js';
+import { getReviewQueue } from './reviewQueueController.js';
 
 /**
  * What a curator decided, once their account is deleted (#1176, ADR-0225),
  * against PostgreSQL: Ana's account goes with a plain DELETE, and then the
  * runs and Ben, who curates after her, read and write over her rows. No run
- * writes over her word, and Ben's writes leave it dated as she decided it.
+ * writes over her word, Ben's writes leave it dated as she decided it,
+ * and every screen that names who acted says the account is deleted.
  */
 
 const SITE = 912720;
 const SQUARE = 912721;
 const CHURCH = 912722;
+const CHECK = 'fixture-912720';
+const WORK = 'Q912720001';
 const UUID = '00000000-0000-4000-8000-00000091272';
 const LINES: ComponentLine[] = [
   { name: 'Christiansfeld', ref: '912720-001', lon: 9.484, lat: 55.356, listedSince: 'with-site' },
@@ -46,6 +59,7 @@ const under = <T>(place: number, write: (client: Client, lock: Lock) => Promise<
 
 let ana: Express.User;
 let ben: Express.User;
+const runs: number[] = [];
 
 const deleteAna = () => pool.query('DELETE FROM users WHERE id = $1', [ana.id]);
 const act = (place: number, action: string, details: object | null = null, at = '2026-01-01') => pool.query(
@@ -58,6 +72,9 @@ const recordOf = async (place: number, whole: number | null = null) => (await po
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[]) OR id IN (SELECT part_id FROM experience_parts WHERE whole_id = $2)', [[SITE, SQUARE, CHURCH], SITE]);
+  await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1::int[])', [runs.splice(0)]);
+  await pool.query('DELETE FROM treasures WHERE external_id = $1', [WORK]);
+  await pool.query('DELETE FROM data_assertion_acceptances WHERE assertion_id = $1', [CHECK]);
   await pool.query('DELETE FROM users WHERE uuid LIKE $1', [`${UUID}%`]);
 }
 
@@ -222,5 +239,73 @@ describe("a deleted curator's stay on the Danger List", () => {
       { from: { year: 1990 }, decidedBy: ben.id }, { from: { year: 2004 }, decidedBy: null, decidedAt: held.decidedAt },
     ]);
     await expect(under(SITE, (client, lock) => writeDangerStays(client, lock, id, [stay(2010, null)]))).rejects.toThrow(/names the curator/);
+  });
+});
+
+describe('a deleted curator, on every screen that names who acted', () => {
+  it('reads as a deleted account in the history and the feed, and the catalogue as nobody', async () => {
+    await act(CHURCH, 'merged');
+    await deleteAna();
+    await pool.query(`INSERT INTO experience_curation_log (experience_id, actor, action) VALUES ($1, 'catalogue', 'merged')`, [CHURCH]);
+    const names = (entries: { curator_name: string | null }[]) => entries.map((entry) => entry.curator_name);
+    expect(names(await getCurationLog({ params: { id: CHURCH }, caller: ben }))).toEqual([null, DELETED_ACCOUNT]);
+    const { activity } = await getCurationActivity({ query: { limit: 50, offset: 0, q: 'St. Nicholas Church (deleted' } });
+    expect(names(activity)).toEqual([null, DELETED_ACCOUNT]);
+  });
+
+  it('reads so on the run they started and the closure they confirmed', async () => {
+    const { rows: [run] } = await pool.query<{ id: number }>(
+      `INSERT INTO experience_sync_logs (source_id, status, completed_at, triggered_by) VALUES (1, 'success', NOW(), $1) RETURNING id`, [ana.id]);
+    runs.push(run.id);
+    await under(CHURCH, (client, lock) => writePlacePeriods(client, lock, 'closed', [open(2024)], { sourceId: CURATOR_SOURCE_ID, decidedBy: ana.id }));
+    await deleteAna();
+    const { logs } = await getSyncLogs({ query: { limit: 10, offset: 0 } as never });
+    expect(logs.find((log) => log.id === run.id)!.triggered_by_name).toBe(DELETED_ACCOUNT);
+    expect((await getPlaceClosures({ params: { id: CHURCH }, caller: ben })).closures).toMatchObject([{ decidedBy: DELETED_ACCOUNT, decidedByYou: false }]);
+  });
+
+  it('reads so on the pins, the kinds of the place and the numbers they accepted', async () => {
+    const { id } = await recordOf(CHURCH);
+    await pool.query(
+      `UPDATE source_records SET admission = 'refused', curated_fields = '{admission}', admission_pin_verdict = 'admitted' WHERE id = $1`, [id]);
+    await pool.query(
+      `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id)
+       SELECT experience_id, $2, 'kept_out', id, kind_id FROM source_records WHERE id = $1`, [id, ana.id]);
+    await pool.query('INSERT INTO data_assertion_acceptances (assertion_id, accepted_count, accepted_by) VALUES ($1, 3, $2)', [CHECK, ana.id]);
+    await deleteAna();
+    expect((await listAdmissionPins({ query: { experienceId: CHURCH }, caller: ben })).pins).toMatchObject([{ curatorName: DELETED_ACCOUNT }]);
+    expect((await listPlaceKinds({ params: { id: CHURCH }, caller: ben })).kinds).toMatchObject([{ curatorName: DELETED_ACCOUNT }]);
+    expect((await readAcceptedNumbers()).numbers[CHECK]).toMatchObject({ count: 3, acceptedBy: DELETED_ACCOUNT });
+  });
+
+  it('reads so on the review page, whose cards still show what they claimed, answered and turned down', async () => {
+    await writeComponentLines(SITE, LINES, { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, {});
+    const lines = await pool.query<{ id: number }>('SELECT id FROM source_records WHERE whole_id = $1 ORDER BY external_id', [SITE]);
+    const [left, refused] = lines.rows.map((row) => row.id);
+    await under(SITE, (client, lock) => closeListing(client, lock, left, null, ana.id));
+    await act(SITE, 'location_marked_former', { recordId: left });
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE id = $1`, [refused]);
+    await act(SITE, 'contents_refused', { refusedRecordIds: [refused] });
+    // A work's refusal is found by its day, which its log row shares.
+    await pool.query(
+      `WITH work AS (INSERT INTO treasures (external_id, name, treasure_type) VALUES ($2, 'The altar', 'sculpture') RETURNING id)
+       INSERT INTO experience_treasures (experience_id, treasure_id, refused_at) SELECT $1, id, '2026-01-03' FROM work`, [CHURCH, WORK]);
+    await act(CHURCH, 'contents_refused', null, '2026-01-03');
+    const { rows: [run] } = await pool.query<{ id: number }>(
+      `INSERT INTO experience_sync_logs (source_id, status, completed_at) SELECT source_id, 'success', NOW() FROM source_records WHERE experience_id = $1 RETURNING id`, [CHURCH]);
+    runs.push(run.id);
+    await pool.query(`UPDATE experiences SET curated_fields = '{name}' WHERE id = $1`, [CHURCH]);
+    await insertChange(pool, {
+      syncLogId: run.id, experienceId: CHURCH, externalId: `Q${CHURCH}001`, changeType: 'conflict',
+      fields: [{ field: 'name', old: 'St. Nicholas', new: 'Nikolaikirche', significance: 'major', curatedConflict: true }],
+    });
+    await act(CHURCH, 'accepted_source', { fields: [{ field: 'name', applied: 'Nicholas' }] });
+    await act(CHURCH, 'edited', { name: { old: 'Nicholas', new: 'St. Nicholas' } }, '2026-01-02');
+    await deleteAna();
+
+    const queue = await getReviewQueue({ query: reviewQueueQuerySchema.parse({ q: '(deleted curator)' }), caller: ben });
+    expect(queue.conflicts[0].proposed).toMatchObject([{ claim: { by: DELETED_ACCOUNT }, decidedBefore: [{ by: DELETED_ACCOUNT }] }]);
+    expect(JSON.stringify(queue.answeredWithdrawals)).toContain(`"decidedBy":"${DELETED_ACCOUNT}"`);
+    expect(JSON.stringify(queue.refusedParts).match(/"refusedBy":[^,}]*/g)).toEqual([`"refusedBy":"${DELETED_ACCOUNT}"`, `"refusedBy":"${DELETED_ACCOUNT}"`]);
   });
 });

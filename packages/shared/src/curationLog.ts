@@ -497,3 +497,6 @@ export const HERITAGE_CORRECTION_REASON_CODES = [
   'source-text',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
+
+/** What stands for the name of whoever took an act once their account is deleted (#1176); a sentence begins it with a capital. */
+export const DELETED_ACCOUNT = 'a deleted account';

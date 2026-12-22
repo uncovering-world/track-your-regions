@@ -5796,7 +5796,7 @@ export interface CurationLogEntry {
   details: CurationLogEntryDetails;
   created_at: string | null;
   /**
-     * The curator as they chose to be named, null where they chose nothing — or where no curator acted: the catalogue's own merge of two places sharing a Wikidata item (ADR-0086).
+     * The curator as they chose to be named, or that their account is deleted; null where they chose nothing — or where no curator acted: the catalogue's own merge of two places sharing a Wikidata item (ADR-0086).
      * @nullable
      */
   curator_name: string | null;
@@ -6384,7 +6384,7 @@ export interface PlaceNear {
  * Who claimed a field, and when.
  */
 export interface FieldClaim {
-  /** The curator, or "a curator" where they set no display name. */
+  /** The curator, or "a curator" where they set no display name; that their account is deleted, where it is. */
   by: string;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   at: string;
@@ -13985,7 +13985,7 @@ export interface PlaceClosure {
   /** Null on one a curator entered without a proposal. */
   readFrom: PlaceClosureReadFrom;
   /**
-     * The curator who confirmed or last corrected it, by name; null where unknown.
+     * The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.
      * @nullable
      */
   decidedBy: string | null;
@@ -14028,7 +14028,7 @@ export interface PlaceSeason {
   /** Null on one a curator entered without a proposal. */
   readFrom: PlaceSeasonReadFrom;
   /**
-     * The curator who confirmed or last corrected it, by name; null where unknown.
+     * The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.
      * @nullable
      */
   decidedBy: string | null;
