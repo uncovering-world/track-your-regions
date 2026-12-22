@@ -47,3 +47,4 @@ and says so in its first lines.
 | [2026-12-18 — The surroundings floor in thin groups](2026-12-18-the-surroundings-floor-in-thin-groups.md) | #3094, ADR-0266 |
 | [2026-12-22 — Whose life places a traveller would look for](2026-12-22-whose-life-places-a-traveller-would-look-for.md) | #1884, ADR-0277 |
 | [2026-12-22 — The catalogue's model against its target: what the product still needs of it](2026-12-22-the-catalogues-model-against-its-target/README.md) | #2458, ADR-0283 |
+| [2026-12-22 — What the gold standard cannot say](2026-12-22-what-the-gold-cannot-say.md) | #3373, ADR-0270 |
