@@ -3,7 +3,8 @@ import type { JevChoiceQuestion } from '../../jev/jevClient.js';
 import { askJevChoice, JEV_MODEL, JevAnswerRefused, jevConfigured } from '../../jev/jevClient.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 import { lifeQuestion, LIFE_QUESTION_VERSION, sentInscription } from '../../jev/lifeQuestion.js';
-import { admits, pairKey, readPairs, type Pair } from './reading.js';
+import { pairKey, type Pair } from './askPairs.js';
+import { admits, readPairs } from './reading.js';
 import type { AskedReading, KeptReading, ReadingStore } from './readingStore.js';
 
 vi.mock('../../jev/jevClient.js', async importOriginal => ({
@@ -110,10 +111,10 @@ describe('what an inscription is read as (ADR-0277)', () => {
   });
 
   it('keeps an answer outside its options for what it cost, and reads nothing from it', async () => {
-    vi.mocked(askJevChoice).mockRejectedValue(new JevAnswerRefused(JEV_MODEL, 512));
+    vi.mocked(askJevChoice).mockRejectedValue(new JevAnswerRefused('jev-other', 512));
     const store = storeOf();
     expect(await readPairs([pair(1)], { store })).toEqual({ byPair: new Map(), why: 'failed' });
-    expect(store.asked).toMatchObject([{ person: 'Q1', reading: null, inputTokens: 512 }]);
+    expect(store.asked).toMatchObject([{ person: 'Q1', reading: null, model: 'jev-other', inputTokens: 512 }]);
   });
 
   it('asks nothing more after a Cancel', async () => {

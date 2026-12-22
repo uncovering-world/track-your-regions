@@ -32,6 +32,10 @@
  *   A proposal of it an earlier pass held and nobody has answered is filed
  *   again under this run, so the curator's question stays asked where the
  *   pointer moves.
+ * - **What a famous person did at their marker is no question of its own**
+ *   (`acts` and `near`, ADR-0279): two values that differ there alone name the
+ *   same subjects, so the run refreshes them as it does a label. Where the run
+ *   read no acts of a person, it writes those the line holds (`withHeldActs`).
  * - **A line is kept while a reader stands behind it** (ADR-0190): a run of a
  *   source that reads no line sends none and leaves the place's lines alone
  *   while a Public art or Monuments & memorials membership stands on the place
@@ -43,7 +47,7 @@
 
 import type { PoolClient } from 'pg';
 import {
-  commemoratesOf, depictsOf, sameSubjects, subjectLineOf, SUBJECT_LINE_FIELDS, SUBJECT_LINE_SOURCE_IDS, SUBJECT_LINES,
+  commemoratesOf, depictsOf, MAP_SUBJECT, sameSubjects, subjectLineOf, SUBJECT_LINE_FIELDS, SUBJECT_LINE_SOURCE_IDS, SUBJECT_LINES,
   type Commemorates, type Depicts, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import { jsonEquals } from '@tyr/shared/equality';
@@ -106,6 +110,23 @@ function readingOf(stored: HeldLines, reading: SubjectReading, gate: SubjectGate
   return subjects.length > 0 ? { ...read, subjects } : null;
 }
 
+/**
+ * A reading with the acts the line holds of each person the run read none of
+ * (ADR-0277): an answer that did not come is not a no, and takes nothing off
+ * the card. A person whose acts nobody has read keeps none.
+ */
+export function withHeldActs(old: Commemorates | null, next: Commemorates | null): Commemorates | null {
+  if (next?.via !== MAP_SUBJECT) return next;
+  const held = new Map(old?.subjects.map((subject) => [subject.item, subject]));
+  return {
+    ...next,
+    subjects: next.subjects.map((subject) => {
+      const { acts, near } = held.get(subject.item) ?? {};
+      return subject.acts || !acts ? subject : { ...subject, acts, near };
+    }),
+  };
+}
+
 const entry = (line: SubjectLine, old: Commemorates | null, next: Commemorates | null, buckets: Pick<FieldChange, 'curatedConflict' | 'held'>): FieldChange =>
   ({ field: SUBJECT_LINE_FIELDS[line], old, new: next, significance: 'minor', ...buckets });
 
@@ -154,7 +175,8 @@ export function decideSubjects(stored: HeldLines, reading: SubjectReading, gate:
       standUnread(decision, line, stored[line]?.value ?? null, open[line], gate, claimedLine(stored, gate, line));
       continue;
     }
-    decideLine(decision, line, stored[line]?.value ?? null, readingOf(stored, reading, gate, line), gate, claimedLine(stored, gate, line));
+    const old = stored[line]?.value ?? null;
+    decideLine(decision, line, old, withHeldActs(old, readingOf(stored, reading, gate, line)), gate, claimedLine(stored, gate, line));
   }
   return decision;
 }

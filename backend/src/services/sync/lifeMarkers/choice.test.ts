@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { LifeMarker } from './candidates.js';
 import { chooseMarkers, compareRefs, type Held } from './choice.js';
-import { pairKey, type PairReading } from './reading.js';
+import { pairKey } from './askPairs.js';
+import type { PairReading } from './reading.js';
 
 /**
  * Which markers become places. Kafka's fixture stands in Prague: about 71 m

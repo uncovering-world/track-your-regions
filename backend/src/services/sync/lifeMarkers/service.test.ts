@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { ImageCredit, StoredCredit } from '../imageCredit.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ChosenMarker } from './choice.js';
-import { admittedFor, creditedPicture } from './service.js';
+import { pairKey } from './askPairs.js';
+import { admittedFor, creditedPicture, subjectsOf } from './service.js';
 
 const LEIBNIZ: ListedPerson = { wikidata: 'Q9047', name: 'Gottfried Wilhelm Leibniz', list: 'world' };
 const SUTTNER: ListedPerson = { wikidata: 'Q18456', name: 'Bertha von Suttner', list: 'local' };
@@ -18,6 +19,15 @@ describe('what a run writes of a marker of a famous life (ADR-0277)', () => {
   it('is in for the people whose life it marks, on the world list where any of them is on it', () => {
     expect(admittedFor(chosen())).toEqual({ code: 'famous-life', evidence: { list: 'world', people: ['Q18456', 'Q9047'] } });
     expect(admittedFor(chosen({ lives: [{ person: SUTTNER, confidence: 0.7 }] })).evidence.list).toBe('local');
+  });
+
+  it('says of each person what the inscription says they did, near it or there, and nothing where that is unread', () => {
+    const read = (acts: ('lived' | 'studied')[], near: boolean) => new Map([[pairKey('Q9047', 'Leibniz\n1663'), { acts, near }]]);
+    const [suttner, leibniz] = subjectsOf(chosen(), read(['studied'], true));
+    expect(leibniz).toEqual({ item: 'Q9047', label: 'Gottfried Wilhelm Leibniz', articleUrl: null, readFrom: 'map-tag', acts: ['studied'], near: true });
+    expect(suttner).not.toHaveProperty('acts');
+    // Near nothing: Karl Marx in Hamburg, whose inscription names no act of the five.
+    expect(subjectsOf(chosen(), read([], true))[1]).toMatchObject({ acts: [], near: false });
   });
 
   it('shows a picture with its credit, and none without', () => {
