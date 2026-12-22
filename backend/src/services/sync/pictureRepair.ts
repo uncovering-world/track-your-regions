@@ -11,7 +11,7 @@ import { pool } from '../../db/index.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
 import { claimedSql } from '../../db/claims.js';
-import { MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
+import { MEMBERSHIPS, kindRecordSql, partRecordSql } from '../../db/membership.js';
 
 /**
  * What became of one picture a repair tried to put on a row.
@@ -56,7 +56,8 @@ export type PictureWrite = 'written' | 'kept' | 'refused';
  *
  * The same statement writes it as the accepted picture of the item it was read
  * from (ADR-0287), `external_id` being the id the repaired source knows the
- * place by: an admin's repair is an acceptance. What the source reports stays
+ * place by, on a part's component record of that item too: an admin's repair is an
+ * acceptance. What the source reports stays
  * the next run's to write.
  */
 export async function writeFoundPicture(
@@ -78,7 +79,8 @@ export async function writeFoundPicture(
        UPDATE ${MEMBERSHIPS} rec
           SET accepted_image_url = $1, accepted_image_credit = $2::jsonb -> 'imageCredit', updated_at = NOW()
          FROM placed
-        WHERE rec.experience_id = placed.id AND ${kindRecordSql('rec')} AND rec.external_id = $4
+        WHERE rec.experience_id = placed.id
+          AND ((${kindRecordSql('rec')} AND rec.external_id = $4) OR (${partRecordSql('rec')} AND $4 = ANY(rec.wikidata_items)))
      )
      SELECT id FROM placed`,
     [imageUrl, JSON.stringify(credit ? { imageCredit: credit } : {}), place.id, place.external_id],
@@ -117,7 +119,7 @@ export async function clearUnshowablePicture(experienceId: number): Promise<bool
        UPDATE ${MEMBERSHIPS} rec
           SET accepted_image_url = NULL, accepted_image_credit = NULL, updated_at = NOW()
          FROM cleared
-        WHERE rec.experience_id = cleared.id AND ${kindRecordSql('rec')} AND rec.accepted_image_url = cleared.image_url
+        WHERE rec.experience_id = cleared.id AND rec.accepted_image_url = cleared.image_url
      )
      SELECT id FROM cleared`,
     [experienceId],

@@ -20,6 +20,7 @@
  */
 
 import type { PoolClient } from 'pg';
+import { kindReadingOfItemSql } from './acceptedReadings.js';
 import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
 import type { LockedExperience } from './experienceWriter.js';
 import {
@@ -147,6 +148,62 @@ export async function writePartPlaceFields(
   return written;
 }
 
+/** What a component's Wikidata item gives its part, by the part's fields; null where the item gives none. */
+export type ItemReading = Partial<Record<PartField, unknown>>;
+
+/** One component record's reading of its item: what the item gives now, and what of that is accepted (ADR-0287). A field left out stays as it is. */
+export interface ItemReadingWrite {
+  recordId: number;
+  reported: ItemReading;
+  accepted: ItemReading;
+}
+
+/** The record's column of each part field, after `reported_` and `accepted_`. */
+const READING_COLUMN: Record<PartField, string> = {
+  image_url: 'image_url', 'metadata.imageCredit': 'image_credit', subtitle: 'subtitle', 'metadata.wikipediaUrl': 'wikipedia_url',
+};
+
+/**
+ * What sets the eight reading columns of `rec` from the row `w` of the write.
+ * Where a published record in a kind, `kind`, reads the item, what is accepted
+ * there is what is accepted here (`kindReadingOfItemSql`).
+ */
+const READING_SET = (['reported', 'accepted'] as const).flatMap(reading => (Object.keys(READING_COLUMN) as PartField[]).map(field => {
+  const column = `${reading}_${READING_COLUMN[field]}`;
+  const value = field === 'metadata.imageCredit' ? `NULLIF(w.${reading} -> '${field}', 'null'::jsonb)` : `w.${reading} ->> '${field}'`;
+  const decided = reading === 'accepted' ? `WHEN kind.id IS NOT NULL THEN kind.${column} ` : '';
+  return `${column} = CASE ${decided}WHEN w.${reading} ? '${field}' THEN ${value} ELSE rec.${column} END`;
+})).join(',\n            ');
+
+/**
+ * Write what the items of the component records named give their parts, on the
+ * records (#3350): the part's own columns say what is shown, and these say
+ * which source said it. A record of the part in another site takes the same
+ * reading where it holds the same item, since the two read one thing
+ * (ADR-0085). What is accepted is the kind's to say where a published record in
+ * one reads the item. Under the lock of the site or of the part itself.
+ */
+export async function writeItemReadings(
+  client: PoolClient, lock: LockedExperience, writes: readonly ItemReadingWrite[],
+): Promise<void> {
+  const rows = writes.filter(write => Object.keys(write.reported).length > 0 || Object.keys(write.accepted).length > 0);
+  if (rows.length === 0) return;
+  await client.query(
+    `WITH w AS (
+       SELECT * FROM jsonb_to_recordset($2::jsonb) AS w("recordId" int, reported jsonb, accepted jsonb)
+     )
+     UPDATE ${MEMBERSHIPS} rec
+        SET ${READING_SET},
+            updated_at = NOW()
+       FROM w JOIN ${MEMBERSHIPS} own ON own.id = w."recordId"
+            LEFT JOIN LATERAL ${kindReadingOfItemSql('own', 'kind')} ON true
+      WHERE ${partRecordSql('own')} AND $1::int IN (own.whole_id, own.experience_id)
+        AND ${partRecordSql('rec')} AND rec.experience_id = own.experience_id
+        AND (rec.id = own.id OR rec.wikidata_items = own.wikidata_items)`,
+    [lock.id, JSON.stringify(rows)],
+  );
+}
+
 /**
  * The components whose record in a whole the filter `recordFilter` keeps, over
  * `rec`, as rows `(part_id, name, location)` of what each part is to hold
@@ -258,9 +315,10 @@ export function isHeldLineField(field: string): field is HeldLineField {
 /**
  * Write the held fields of one list line a gated run recorded rather than
  * wrote (ADR-0037), as `publishHeldParts.ts` planned them: the name and the
- * coordinate on the line's view, accepted with it (ADR-0287), the part's record in the site the lock holds,
+ * coordinate on the line's view, the part's record in the site the lock holds,
  * after which the part follows it (`followTheirRecords`); the rest on the part
- * itself. A coordinate is `{ lon, lat }`, as the changeset records it. The
+ * itself, and on that record as its reading of the item. Each is accepted there
+ * (ADR-0287). A coordinate is `{ lon, lat }`, as the changeset records it. The
  * values arrive as data; anything outside the closed list is refused rather
  * than put into a statement.
  */
@@ -299,9 +357,15 @@ export async function writeHeldLineFields(
   const placed = Object.keys(ofPart).length > 0
     ? await writePartPlaceFields(client, lock, [{ partId, fields: ofPart }], { unlessChosen: true })
     : [];
-  if (!placed.includes(partId)) await followTheirRecords(client, lock, [partId]);
+  const reading = withItsCredit(ofPart);
+  if (placed.includes(partId)) await writeItemReadings(client, lock, [{ recordId, reported: reading, accepted: reading }]);
+  else await followTheirRecords(client, lock, [partId]);
   return { keptOut: placed.includes(partId) ? [] : Object.keys(ofPart) as HeldLineField[] };
 }
+
+/** A picture accepted without a credit is accepted with none, as the part writes it: a credit is one photograph's. */
+const withItsCredit = (fields: ItemReading): ItemReading =>
+  ('image_url' in fields ? { 'metadata.imageCredit': null, ...fields } : fields);
 
 function isCoordinate(value: unknown): value is { lon: number; lat: number } {
   return typeof value === 'object' && value !== null

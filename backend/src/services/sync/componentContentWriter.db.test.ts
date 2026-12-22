@@ -65,6 +65,13 @@ const stored = async () => (await pool.query<{
     WHERE p.whole_id = $1 ORDER BY pr.external_id`, [PILES],
 )).rows;
 
+/** What the component's record holds of its item: reported, and of that accepted. */
+const readings = async (ref: string) => (await pool.query<{ reported: unknown[]; accepted: unknown[]; written: string }>(
+  `SELECT jsonb_build_array(reported_subtitle, reported_image_url, reported_image_credit, reported_wikipedia_url) AS reported,
+          jsonb_build_array(accepted_subtitle, accepted_image_url, accepted_image_credit, accepted_wikipedia_url) AS accepted, xmin::text AS written
+     FROM source_records WHERE whole_id = $1 AND source_id = 10 AND external_id = $2`, [PILES, ref],
+)).rows[0];
+
 const articles = async () => (await pool.query<{ external_ref: string; article: string | null }>(
   `SELECT pr.external_id AS external_ref, e.metadata ->> 'wikipediaUrl' AS article
      FROM experience_parts p JOIN source_records pr ON pr.experience_id = p.part_id AND pr.whole_id = p.whole_id AND pr.source_id = 10 JOIN experiences e ON e.id = p.part_id
@@ -215,6 +222,48 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
 
     expect((await stored())[0]).toEqual({ external_ref: '9987-002', image_url: BOURG_OLD, credit: null, subtitle: 'pile dwelling at Riesi' });
     expect(changed[0].fields.map(field => field.field)).toEqual(['subtitle']);
+    // The kind's picture is the one shown, and nobody read the item's.
+    expect(await readings('9987-002')).toMatchObject({
+      reported: ['pile dwelling at Riesi', RIESI, CREDIT, null], accepted: ['pile dwelling at Riesi', null, null, null],
+    });
+  });
+
+  it('keeps what the item gives as the reading of its record, and a second run writes nothing (#3350)', async () => {
+    const run = { syncLogId: null, sourceId };
+    const article = 'https://en.wikipedia.org/wiki/Riesi';
+    const riesi = [{ ref: '9987-002', imageUrl: RIESI, imageCredit: CREDIT, subtitle: 'pile dwelling at Riesi', articleUrl: article }];
+    await writeComponentContents(PILES, riesi, run);
+    const first = await readings('9987-002');
+    const given = ['pile dwelling at Riesi', RIESI, CREDIT, article];
+    expect(first).toMatchObject({ reported: given, accepted: given });
+
+    expect(await writeComponentContents(PILES, riesi, run)).toEqual([]);
+    expect(await readings('9987-002')).toEqual(first);
+  });
+
+  it('accepts neither what the gate holds nor what a claim refuses, and reports both (#3350)', async () => {
+    const run = { syncLogId: null, sourceId };
+    // What Bourg shows is what its item gave before.
+    await writeComponentContents(PILES, [
+      { ref: '9987-016', imageUrl: BOURG_OLD, imageCredit: OLD_CREDIT, subtitle: 'pile dwelling', articleUrl: null },
+    ], run);
+    await writeComponentContents(PILES, [
+      { ref: '9987-015', imageUrl: null, imageCredit: null, subtitle: 'pile dwelling at Port', articleUrl: null },
+      { ref: '9987-016', imageUrl: BOURG_NEW, imageCredit: CREDIT, subtitle: 'pile dwelling at Bourg', articleUrl: null },
+    ], run);
+    expect(await readings('9987-016')).toMatchObject({
+      reported: ['pile dwelling at Bourg', BOURG_NEW, CREDIT, null], accepted: ['pile dwelling', BOURG_OLD, OLD_CREDIT, null],
+    });
+    expect(await readings('9987-015')).toMatchObject({ reported: ['pile dwelling at Port', null, null, null], accepted: [null, null, null, null] });
+  });
+
+  it('accepts a picture only with its credit (#3350)', async () => {
+    const run = { syncLogId: null, sourceId };
+    await writeComponentContents(PILES, [{ ref: '9987-016', imageUrl: BOURG_OLD, imageCredit: CREDIT, subtitle: null, articleUrl: null }], run);
+    expect(await readings('9987-016')).toMatchObject({ reported: [null, BOURG_OLD, CREDIT, null], accepted: [null, null, null, null] });
+    // Another picture by the photographer of the one shown waits, and its credit with it.
+    await writeComponentContents(PILES, [{ ref: '9987-016', imageUrl: BOURG_NEW, imageCredit: OLD_CREDIT, subtitle: null, articleUrl: null }], run);
+    expect(await readings('9987-016')).toMatchObject({ reported: [null, BOURG_NEW, OLD_CREDIT, null], accepted: [null, null, null, null] });
   });
 
   it('writes no picture that is not a Commons file, and no credit beside it', async () => {

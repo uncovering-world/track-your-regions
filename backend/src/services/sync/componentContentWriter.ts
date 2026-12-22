@@ -27,15 +27,24 @@
  * (`factsForSite`). A hosted picture carries a credit (ADR-0043): the credit
  * the run fetched for the picture, or one a place already holds for that same
  * file, and none for a file it has no credit for.
+ *
+ * Whatever becomes of a value on the part, the component's record keeps it as
+ * its reading of the item (`reported_*`, #3350), and as its accepted one
+ * (`accepted_*`, ADR-0287) unless the gate or a claim holds it, or a kind's
+ * record of the same item decides (`readingOf`).
  */
 
+import type { PoolClient } from 'pg';
 import { jsonEquals } from '@tyr/shared/equality';
 import { pool, rollbackQuietly } from '../../db/index.js';
+import { kindReadingOfItemSql } from '../../db/acceptedReadings.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipVisibleSql, partChoiceSql, partRecordSql, placeHoldsKindSql,
 } from '../../db/membership.js';
-import { writePartPlaceFields, type PartField, type PartPlaceWrite } from '../../db/partFieldsWriter.js';
+import {
+  lockPartRows, writeItemReadings, writePartPlaceFields, type ItemReading, type ItemReadingWrite, type PartField, type PartPlaceWrite,
+} from '../../db/partFieldsWriter.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 import type { FieldChange } from './changeSet.js';
 import { filedAs, gateVerdict, writes } from './gate.js';
@@ -58,6 +67,12 @@ export interface ComponentContent {
 /** One part the statement compared, with both sides of what it compared. */
 interface ContentRow {
   part_id: number;
+  record_id: number;
+  /** The record's reading of its item so far, and what of it is accepted. */
+  reported: ItemReading;
+  accepted: ItemReading;
+  /** What is accepted of the item on the part's published record in a kind; null where no kind reads it. */
+  kind_accepted: ItemReading | null;
   name: string | null;
   external_ref: string | null;
   claims: string[] | null;
@@ -117,6 +132,61 @@ function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrit
 }
 
 /**
+ * What the run writes of the record's own reading of its item: every value the
+ * item gives, and of those the accepted ones. A value is accepted where the
+ * part takes it or shows it already. One the gate or a claim holds leaves the
+ * accepted reading as it was, and so does another value than a part's own kind
+ * brought where the gate would hold it, which nobody is asked about. A picture
+ * is accepted with its credit. Where a published record of the part in a kind
+ * reads the same item, none of that is decided here: that kind's gate asks
+ * about the item, and what is accepted there is taken. Only what differs from
+ * the record is named.
+ */
+function readingOf(row: ContentRow, changes: readonly FieldChange[]): ItemReadingWrite {
+  const claims = new Set(row.claims ?? []);
+  const next: Record<PartField, unknown> = {
+    image_url: row.new_image, 'metadata.imageCredit': row.new_credit, subtitle: row.new_subtitle, 'metadata.wikipediaUrl': row.new_article,
+  };
+  const shown: Record<PartField, unknown> = {
+    image_url: row.old_image, 'metadata.imageCredit': row.old_credit, subtitle: row.old_subtitle, 'metadata.wikipediaUrl': row.old_article,
+  };
+  const taken = (field: PartField): boolean => {
+    if (jsonEquals(shown[field] ?? null, next[field] ?? null)) return true;
+    const filed = changes.find(change => change.field === field);
+    if (filed) return !filed.held && !filed.curatedConflict;
+    return !row.gated_visible && !claims.has(CLAIM[field]);
+  };
+  const pictured = taken('image_url') && taken('metadata.imageCredit');
+  const accepts = (field: PartField) => (CLAIM[field] === 'image_url' ? pictured : taken(field));
+  const differing = (stored: ItemReading, from: ItemReading, takes: (field: PartField) => boolean): ItemReading => Object.fromEntries(
+    (Object.keys(next) as PartField[])
+      .filter(field => takes(field) && !jsonEquals(stored[field] ?? null, from[field] ?? null))
+      .map(field => [field, from[field] ?? null]),
+  );
+  return {
+    recordId: row.record_id,
+    reported: differing(row.reported, next, () => true),
+    accepted: row.kind_accepted ? differing(row.accepted, row.kind_accepted, () => true) : differing(row.accepted, next, accepts),
+  };
+}
+
+/** The parts among `partIds` whose item a curator chose, read once their rows are locked: the run leaves those records too. */
+async function chosenSince(client: PoolClient, partIds: readonly number[]): Promise<Set<number>> {
+  if (partIds.length === 0) return new Set();
+  const { rows } = await client.query<{ part_id: number }>(
+    `SELECT DISTINCT chosen.experience_id AS part_id FROM ${MEMBERSHIPS} chosen
+      WHERE chosen.experience_id = ANY($1::int[]) AND ${partChoiceSql('chosen')}`,
+    [partIds],
+  );
+  return new Set(rows.map(row => row.part_id));
+}
+
+/** The reading of its item the record `alias` holds, `reported` or `accepted`, as the statement below reads it. */
+const readingSql = (reading: 'reported' | 'accepted', alias = 'rec') => `jsonb_build_object(
+                'image_url', ${alias}.${reading}_image_url, 'metadata.imageCredit', ${alias}.${reading}_image_credit,
+                'subtitle', ${alias}.${reading}_subtitle, 'metadata.wikipediaUrl', ${alias}.${reading}_wikipedia_url)`;
+
+/**
  * Write each component's picture, credit, subtitle and article on the site's
  * parts, each found by its record in the site under the component's reference
  * (case folded). Answers what it changed or held, in the run's contents
@@ -160,7 +230,9 @@ export async function writeComponentContents(
             AND jsonb_typeof(holder.metadata -> 'imageCredit') = 'object'
           ORDER BY holder.image_url, holder.id
        )
-       SELECT DISTINCT ON (part.id) part.id AS part_id, rec.reported_name AS name, rec.external_id AS external_ref,
+       SELECT DISTINCT ON (part.id) part.id AS part_id, rec.id AS record_id, rec.reported_name AS name, rec.external_id AS external_ref,
+              ${readingSql('reported')} AS reported, ${readingSql('accepted')} AS accepted,
+              CASE WHEN kind.id IS NOT NULL THEN ${readingSql('accepted', 'kind')} END AS kind_accepted,
               part.curated_fields AS claims,
               ${placeHoldsKindSql('part.id')} AS kinded,
               ((SELECT requires_curation FROM experience_sources WHERE id = $6)
@@ -180,6 +252,7 @@ export async function writeComponentContents(
          FROM ${MEMBERSHIPS} rec
          JOIN incoming i ON lower(rec.external_id) = lower(i.ref)
          JOIN experiences part ON part.id = rec.experience_id
+         LEFT JOIN LATERAL ${kindReadingOfItemSql('rec', 'kind')} ON true
         WHERE rec.whole_id = $1 AND rec.source_id = ${COMPONENT_SOURCE_ID} AND ${partRecordSql('rec')}
           AND rec.missing_since IS NULL
           AND EXISTS (SELECT 1 FROM experience_parts poc
@@ -202,11 +275,19 @@ export async function writeComponentContents(
         offered.map(one => one.articleUrl),
       ],
     );
-    const decided = compared.rows.map(row => ({ row, ...decide(row) }));
+    const decided = compared.rows.map(row => {
+      const { changes, write } = decide(row);
+      return { row, changes, write, reading: readingOf(row, changes) };
+    });
+    const read = decided.filter(({ reading }) => Object.keys(reading.reported).length > 0 || Object.keys(reading.accepted).length > 0);
+    // Every part written below, locked once and in id order, so the choices of an item read next are the committed ones.
+    await lockPartRows(client, [...new Set([...read, ...decided.filter(({ write }) => Object.keys(write).length > 0)].map(({ row }) => row.part_id))]);
+    const chosen = await chosenSince(client, read.map(({ row }) => row.part_id));
     // A choice another site's curator made since the read keeps the part as they left it, and its change unrecorded.
     const written = await writePartPlaceFields(
       client, locked.lock, decided.map(({ row, write }) => ({ partId: row.part_id, fields: write })), { unlessChosen: true },
     );
+    await writeItemReadings(client, locked.lock, read.filter(({ row }) => !chosen.has(row.part_id)).map(({ reading }) => reading));
     const changed = decided
       .filter(({ row, write }) => Object.keys(write).length === 0 || written.includes(row.part_id))
       .map(({ row, changes }) => ({ item: { name: row.name, ref: row.external_ref }, fields: changes }))

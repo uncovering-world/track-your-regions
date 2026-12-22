@@ -97,6 +97,14 @@ describe("the pictures a place's review card shows (#2192)", () => {
     expect(pictures.filter(picture => picture.url === commons('Museum.jpg'))).toEqual([{ url: commons('Museum.jpg'), subject: { kind: 'place' } }]);
   });
 
+  it("reads no picture a World Heritage component's item gives: no card asks about it", async () => {
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at, reported_image_url)
+       VALUES ($1, $1, 10, '9466-001', 'verified', NOW(), $2)`, [PLACE, commons('Component.jpg')],
+    );
+    expect((await picturesOfPlace(PLACE)).map(picture => picture.url)).not.toContain(commons('Component.jpg'));
+  });
+
   it("reads the place's and its works' pictures alone where nothing is proposed", async () => {
     const pictures = await picturesOfPlace(PLACE);
     expect(pictures[0]).toEqual({ url: commons('Museum.jpg'), subject: { kind: 'place' } });

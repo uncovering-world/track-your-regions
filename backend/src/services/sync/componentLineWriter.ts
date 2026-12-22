@@ -499,7 +499,9 @@ async function writePlan(
   await writeStarts(client, site, plan.redated);
 
   // The lines the list gives no more: their records keep their parts, with
-  // no view and no position (the module note says why).
+  // no view and no position (the module note says why). What the part's item
+  // gives it is not the list's, so it stays on the record: a part whose item a
+  // curator chose has no run to write it again when the line returns.
   if (plan.leaving.length > 0) {
     await client.query(
       `UPDATE ${MEMBERSHIPS}

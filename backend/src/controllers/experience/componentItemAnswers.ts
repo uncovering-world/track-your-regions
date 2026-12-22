@@ -26,7 +26,9 @@ import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { MEMBERSHIPS, componentRecordSql, partChoiceSql, placeHoldsKindSql, recordAnswererSql } from '../../db/membership.js';
-import { lockPartRows, writePartPlaceFields, writeRecordItems, type PartPlaceWrite } from '../../db/partFieldsWriter.js';
+import {
+  lockPartRows, writeItemReadings, writePartPlaceFields, writeRecordItems, type ItemReading, type PartField, type PartPlaceWrite,
+} from '../../db/partFieldsWriter.js';
 import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 
@@ -187,6 +189,28 @@ async function recordHeld(client: PoolClient, lock: LockedExperience, recordId: 
 }
 
 /**
+ * What a curator's chosen item gives the part, as the record's reading of it:
+ * reported and, the choice being the curator's, accepted (ADR-0287). Null for
+ * what the item does not give; a picture nobody could credit is none.
+ */
+function readingOfItem(content: ClaimedItemContent): Record<PartField, unknown> {
+  const picture = content.imageUrl !== null && content.credit !== null && isCommonsPictureUrl(content.imageUrl);
+  return {
+    image_url: picture ? content.imageUrl : null,
+    'metadata.imageCredit': picture ? content.credit : null,
+    subtitle: content.description,
+    'metadata.wikipediaUrl': content.articleUrl !== null && isStorableHttpUrl(content.articleUrl) ? content.articleUrl : null,
+  };
+}
+
+/** Write `reading` on the record as what its item gives and as what is accepted of it. */
+const acceptReading = (client: PoolClient, lock: LockedExperience, recordId: number, reading: ItemReading): Promise<void> =>
+  writeItemReadings(client, lock, [{ recordId, reported: reading, accepted: reading }]);
+
+/** The reading of a record that holds no item. */
+const NO_READING: ItemReading = { image_url: null, 'metadata.imageCredit': null, subtitle: null, 'metadata.wikipediaUrl': null };
+
+/**
  * The fields a confirmed item writes on its part (ADR-0156 decision 3): each
  * where the part holds no claim on it, and, on a part that holds a kind of its
  * own, only where the kind brought nothing, as the run fills it.
@@ -259,6 +283,10 @@ export async function claimRecordItem(
   if (!row.of_part) return { recorded: true, pictured: false };
   const fields = partFieldsOfItem(row, content);
   await writePartPlaceFields(client, lock, [{ partId: row.part_id, fields }]);
+  // What the item does not give is left as it was on the part, and so is what is accepted of it.
+  const reported = readingOfItem(content);
+  const accepted = Object.fromEntries(Object.entries(reported).filter(([, value]) => value !== null));
+  await writeItemReadings(client, lock, [{ recordId, reported, accepted }]);
   return { recorded: true, pictured: fields.image_url !== undefined };
 }
 
@@ -297,6 +325,7 @@ export async function setPartRecordItem(
   // part taken out of it keeps the old picture: not written, and the caller
   // rolls the item back with it.
   if (Object.keys(fields).length > 0 && !placed.includes(row.part_id)) return { recorded: false, fields: {} };
+  await acceptReading(client, lock, recordId, readingOfItem(content));
   return { recorded: true, fields };
 }
 
@@ -343,6 +372,8 @@ export async function releaseRecordItem(
   const row = await recordHeld(client, lock, recordId);
   if (!row) return [];
   await writeRecordItems(client, lock, [{ recordId, item: null, claim: 'drop' }]);
+  // After the item went, so a record of the same item in another site keeps its reading.
+  if (row.of_part) await acceptReading(client, lock, recordId, NO_READING);
   if (!row.of_part || row.kinded) return [];
   if (row.other_chosen) return remaining ? followRemaining(client, lock, row, remaining) : [];
   const claims = new Set(row.part_claims ?? []);

@@ -17,7 +17,7 @@
 
 import type { PoolClient } from 'pg';
 import { capitalizedName, tidyLabel } from '@tyr/shared/labels';
-import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
+import { MEMBERSHIPS, kindRecordSql, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 
 /**
@@ -71,7 +71,7 @@ export function twinLabels(label: string): string[] {
  * Whether another place of the catalogue carries the record's label: one with
  * a membership standing in the catalogue, whether a curator has passed it yet
  * or not, so an arrival is told apart from its twin before it is published.
- * With it, the descriptions the place's other standing sources last reported.
+ * With it, the descriptions the place's other standing sources last reported in a kind.
  * `placeId` is the place the record lands on, which is no twin of itself, or
  * null for a place the run has not created yet.
  */
@@ -87,7 +87,7 @@ async function twinAndDescriptions(
      COALESCE((
        SELECT json_agg(json_build_object('sourceId', o.source_id, 'description', o.reported_subtitle))
          FROM ${MEMBERSHIPS} o
-        WHERE o.experience_id = $2::int AND o.source_id <> $3 AND ${standing('o')}
+        WHERE o.experience_id = $2::int AND o.source_id <> $3 AND ${kindRecordSql('o')} AND ${standing('o')}
      ), '[]'::json) AS others`,
     [twinLabels(record.label), placeId, record.sourceId],
   );
