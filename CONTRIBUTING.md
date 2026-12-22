@@ -71,6 +71,10 @@ existing `cv-python/.venv` keeps working — the pin binds *building* a new one,
 you already have — and if you have no venv either, each `*:py` gate prints a container
 command that runs it against 3.12 instead.
 
+The setup installs from two lockfiles. To add a Python library or change a version, edit
+`cv-python/requirements.in` (or `requirements-dev.in` for a tool) and run `npm run py:lock`,
+which writes both (ADR-0297).
+
 ### Coding Style
 
 - TypeScript (frontend + backend): ESLint with the project config, which

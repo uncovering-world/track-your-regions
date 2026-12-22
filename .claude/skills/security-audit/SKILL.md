@@ -111,7 +111,7 @@ The Python toolchain must be wired up in CI on par with the Node side:
 - **Type check** — mypy (permissive defaults, tighten over time)
 - **Tests** — pytest with coverage
 - **SAST** — Bandit (idiom-aware) + Semgrep `p/default` + `p/python` + `p/owasp-top-ten` + `p/secrets`
-- **Dependency vulns** — pip-audit on `cv-python/requirements.txt`
+- **Dependency vulns** — `npm run security:py:deps`: pip-audit on cv-python's two lockfiles and `db/requirements.txt`
 - **Container CVEs** — Trivy scanning every image the stack builds (`npm run security:image`, `scripts/scan-image.sh`; row D09 of `docs/security/container-checklist.yaml`), the Node images and the GADM loader for system packages alone (a HIGH/CRITICAL one with a released fix fails; one without is left out of the scan, `--ignore-unfixed`, as in CI)
 - **CodeQL** — JS+Python via GitHub default-setup code scanning
 

@@ -29,7 +29,7 @@ USER node
 # which hadolint reads only as a missing FROM alias.
 # hadolint ignore=DL3022
 COPY --from=shared --chown=node:node . /packages/shared
-COPY --chown=node:node package*.json ./
+COPY --chown=node:node package*.json .npmrc ./
 RUN npm install
 
 # Source

@@ -115,7 +115,9 @@ Audit reports are saved to `docs/security/audit-YYYY-MM-DD.md`, or `audit-YYYY-M
 
 Local security scanning:
 - `npm run security:scan` — Semgrep SAST (OWASP Top 10, Node.js, React, secrets detection)
-- `npm run security:deps` — npm audit for backend + frontend dependencies
+- `npm run security:deps` — the npm trees: known vulnerabilities, signatures, install scripts and licences
+- `npm run security:py:deps` — cv-python's lockfiles and known vulnerabilities in what they name
+- `npm run deps:age` — what is behind its latest version, and until when each runtime is supported
 - `npm run security:all` — the fast gates plus the slow scans, each one run only
   if the change touched what it reads (`docs/tech/gates.md`)
 

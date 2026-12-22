@@ -34,9 +34,9 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
  * for the `runners` pattern.
  */
 const TOOL_SCRIPTS = [
-  'adr-issues.sh', 'affected-specs.mjs', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
-  'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'help.txt', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
-  'kind-issues.mjs', 'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'pr-description.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
+  'adr-issues.sh', 'affected-specs.mjs', 'audit-npm.mjs', 'audit-python.sh', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
+  'db-types.sh', 'deps-age.mjs', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'help.txt', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs', 'lock-python.sh', 'kind-issues.mjs',
+  'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'pr-description.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
   // The commit-msg hook git runs and the script that installs it, never a lane (#3190).
@@ -234,10 +234,13 @@ export const INPUTS = [
       'frontend/package-lock.json',
       'packages/shared/package.json',
       'packages/shared/package-lock.json',
+      /^((backend|frontend|packages\/shared)\/)?\.npmrc$/,
     ],
     note:
-      'npm audit reads the three manifests and their lockfiles and nothing else,'
-      + ' so a change of source code cannot alter its answer.',
+      "The dependency gate reads the manifests, their lockfiles and npm's settings"
+      + ' (ADR-0297) and nothing else, so a change of source code cannot alter its'
+      + ' answer. The root manifest and lockfile hold tools alone and are named by'
+      + ' the gates that run one.',
   },
   {
     id: 'research',
@@ -424,7 +427,7 @@ export const GATES = [
   // development database after the merge. `node` because the fixture runs on
   // tsx from backend/node_modules; the database is Docker.
   { id: 'db:migrate-on-rows', tier: 'check', inputs: ['migrations'], command: ['npm', 'run', 'db:migrate-on-rows'], job: 'check', setup: 'node', uncached: BASE_TREE, config: ['scripts/migrate-on-rows.mjs'] },
-  { id: 'security:deps', tier: 'check', inputs: ['node-deps'], command: ['npm', 'run', 'security:deps'], job: 'check', setup: 'node', uncached: ADVISORIES },
+  { id: 'security:deps', tier: 'check', inputs: ['node-deps'], command: ['npm', 'run', 'security:deps'], job: 'check', setup: 'node', uncached: ADVISORIES, config: ['package-lock.json', 'scripts/audit-npm.mjs'] },
   // gitleaks over every file git tracks (ADR-0108, #1504): a generic
   // credential in any file type, which Semgrep's p/secrets and GitHub's own
   // scanning do not read. Every class, since a secret can be pasted anywhere.
@@ -481,7 +484,7 @@ export const GATES = [
   { id: 'lint:shrunk', tier: 'check', inputs: INPUTS.map((input) => input.id), command: ['node', 'scripts/check-shrunk-files.mjs'], job: 'check', setup: 'docs', uncached: BASE_SIZES },
   { id: 'check:py', tier: 'check', inputs: ['python', 'db-python'], command: ['npm', 'run', 'check:py'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   { id: 'security:py:bandit', tier: 'check', inputs: ['python', 'db-python'], command: ['npm', 'run', 'security:py:bandit'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
-  { id: 'security:py:deps', tier: 'check', inputs: ['python', 'db-python', 'db-image'], command: ['npm', 'run', 'security:py:deps'], job: 'check', setup: 'python', uncached: ADVISORIES, config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
+  { id: 'security:py:deps', tier: 'check', inputs: ['python', 'db-python', 'db-image'], command: ['npm', 'run', 'security:py:deps'], job: 'check', setup: 'python', uncached: ADVISORIES, config: ['scripts/audit-python.sh', 'scripts/lock-python.sh', 'scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   { id: 'test:backend', tier: 'test', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'scripts', 'compose', 'coverage', 'gold'], command: ['node', 'scripts/test-report.mjs', 'backend-unit'], job: 'test', setup: 'node', config: ['.github/workflows/ci.yml', 'docs/tech/gates.md', 'package.json'] },
   { id: 'test:frontend', tier: 'test', inputs: ['web', 'shared', 'runners', 'compose'], command: ['node', 'scripts/test-report.mjs', 'frontend-unit'], job: 'test', setup: 'node' },
   { id: 'test:py', tier: 'test', inputs: ['python', 'db-python'], command: ['npm', 'run', 'test:py'], job: 'python-tests', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },

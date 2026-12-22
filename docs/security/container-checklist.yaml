@@ -307,7 +307,7 @@ items:
     I2_cv_python:
       status: partial
       issue: "#1324"
-      notes: "As I1 (python:3.12-slim). The build upgrades Debian's packages on purpose (#393), and requirements.txt pins the Python ones."
+      notes: "As I1 (python:3.12-slim). The build upgrades Debian's packages on purpose (#393), and requirements.txt names every Python one by version and hash."
     I3_db_loader:
       status: partial
       issue: "#1324"

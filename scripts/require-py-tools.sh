@@ -28,10 +28,12 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV="$(dirname "$SCRIPT_DIR")/cv-python/.venv"
+# Where the tools are: the venv, or the container's own Python in the advice below.
+BIN="${PY_TOOLS_BIN:-$VENV/bin}"
 
 missing=()
 for tool in "$@"; do
-  [[ -x "$VENV/bin/$tool" ]] || missing+=("$tool")
+  [[ -x "$BIN/$tool" ]] || missing+=("$tool")
 done
 
 # A venv whose base interpreter is gone passes the loop above: every shim is
@@ -43,7 +45,7 @@ done
 #
 # Likely on exactly the hosts this is aimed at — a distro upgrade that drops
 # python3.12, a removed pyenv version, `brew unlink`.
-if (( ${#missing[@]} == 0 )) && [[ ! -x "$VENV/bin/python" ]]; then
+if (( ${#missing[@]} == 0 )) && [[ ! -x "$BIN/python" ]]; then
   missing=("$@")
 fi
 
@@ -60,7 +62,10 @@ for tool in "${missing[@]}"; do
     ruff)      commands+=("ruff check --no-cache . ../db" "ruff format --no-cache --check . ../db") ;;
     mypy)      commands+=("mypy app" "(cd ../db && mypy)") ;;
     bandit)    commands+=("bandit -r app -c pyproject.toml" "(cd ../db && bandit -r . -c pyproject.toml)") ;;
-    pip-audit) commands+=("pip-audit -r requirements.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9" "pip-audit --no-deps --disable-pip -r ../db/requirements.txt") ;;
+    # One gate needs both, so it is printed once, whole, whichever is missing.
+    pip-audit|uv)
+      audit="PY_TOOLS_BIN=/usr/local/bin ../scripts/audit-python.sh"
+      [[ " ${commands[*]} " == *" $audit "* ]] || commands+=("$audit") ;;
     # Two lanes: cv-python's own tests, and db/, which tests the part of the
     # GADM loader that needs neither a database nor GDAL (#665). Naming only the
     # first would print a command that leaves a gate un-run, which is the
@@ -114,7 +119,7 @@ done
     echo "    -e PYTHONDONTWRITEBYTECODE=1 \\"
     echo "    -e COVERAGE_FILE=/tmp/.coverage \\"
     echo "    -v \"$(dirname "$SCRIPT_DIR"):/w:z\" -w /w/cv-python python:3.12-slim \\"
-    printf "    sh -c 'pip install -q -r requirements.txt -r requirements-dev.txt -c constraints-cpu.txt"
+    printf "    sh -c 'pip install -q --require-hashes --only-binary :all: -r requirements.txt -r requirements-dev.txt"
     for cmd in "${commands[@]}"; do
       printf " \\\\\n         && %s" "$cmd"
     done

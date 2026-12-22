@@ -16,7 +16,7 @@ meta:
   edition: "CICD-SEC-1 to CICD-SEC-10, as of 2025-11-03"
   url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/"
   last_audit: "2026-12-22"
-  result: "28 rows: 11 pass, 13 partial, 3 fail, 1 n/a. Every partial and fail names its issue: #2898, #2901, #3391 or #3385, which this audit filed."
+  result: "28 rows: 13 pass, 11 partial, 3 fail, 1 n/a. Every partial and fail names its issue: #2898, #2901 or #3385, which this audit filed."
 
 items:
 
@@ -54,16 +54,14 @@ items:
       status: pass
       notes: "Every job installs with npm ci from a tracked lockfile, whose entries carry integrity hashes. npm audit is a gate."
     python:
-      status: partial
-      issue: "#3391"
-      notes: "Direct versions are pinned with ==. What they pull in is not, and no hash is checked: SECURITY.md, Gate tooling provenance."
+      status: pass
+      notes: "Two lockfiles name every library with its hashes, and every install refuses one they do not name (ADR-0297). pip-audit is a gate."
     updates:
       status: pass
       notes: "Dependabot's alerts and security updates are on (R: security_and_analysis, R/automated-security-fixes), so a hole in an npm or pip package opens a pull request by itself. Its version updates cover one action alone, anthropics/claude-code-action (.github/dependabot.yml); what it leaves out is under actions below."
     install_scripts:
-      status: partial
-      issue: "#3391"
-      notes: "npm ci runs the packages' install scripts. The jobs that run it before the Docker lanes hold no secret in their environment but the Docker Hub token, which reads alone (SEC05)."
+      status: pass
+      notes: "Off in the three npm trees that hold a package with one (.npmrc), and `security:deps` stops a package that gains one (ADR-0297). pip installs wheels alone, which run nothing."
     actions:
       status: partial
       issue: "#3385"
