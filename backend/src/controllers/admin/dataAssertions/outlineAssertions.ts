@@ -8,7 +8,7 @@
 
 import { areasAreYardstickSql } from '../../../db/inscription.js';
 import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
-import { PART_OUTLINES_HELD_SQL, PART_POINTS_HELD_SQL } from '../../../services/sync/osm/partOutlines.js';
+import { PART_OUTLINES_HELD_SQL, PART_OVER_ITS_OWN_AREA, PART_POINTS_HELD_SQL } from '../../../services/sync/osm/partOutlines.js';
 import { isAreaSql } from '../../../services/sync/osm/siteOutlines.js';
 import { count, hectares, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
@@ -323,17 +323,23 @@ function whyHeld(row: AssertionRow): string {
     return `is its own outline and lies ${distance(count(row, 'metres'))} from its pin at ${text(row, 'here')}, `
       + `which stays there. A point on the outline is ${text(row, 'on_outline')}`;
   }
-  return text(row, 'why') === 'several' ? 'holds another part of the site too' : 'carries one of its ids and lies over 1 km away';
+  switch (text(row, 'why')) {
+    case 'several': return 'holds another part of the site too';
+    case 'wide': return `covers over ${PART_OVER_ITS_OWN_AREA} times the area this part was inscribed with`;
+    default: return 'carries one of its ids and lies over 1 km away';
+  }
 }
 
 /**
  * A part of a serial World Heritage site whose outline the layer holds for a
  * person (ADR-0242, `PART_OUTLINES_HELD_SQL`): an area that holds this part's
  * pin and another part's, or that carries only one of the part's two ids and
- * lies more than a kilometre from it. No rule can tell the two apart: Pompeii's
- * area holds the Villa dei Misteri, a part of its own, and the area carrying
- * one of Cité de Rimbert's ids (way 169651622) lies over a kilometre from it. The part stays a
- * pin until OpenStreetMap is mended or the part's own area arrives. With them,
+ * lies more than a kilometre from it, or that covers over fifteen times the
+ * area the part was inscribed with (ADR-0288: the lake around the Keutschacher
+ * See's pile dwelling). Pompeii's area holds the Villa dei Misteri, a part of
+ * its own, and the area carrying one of Cité de Rimbert's ids (way 169651622)
+ * lies over a kilometre from it. The part stays a pin until the layer holds an
+ * area of its own for it, or the wrong tag is mended in OpenStreetMap. With them,
  * a part whose own outline, named by one of its ids, lies over 500 m from its
  * point, too far to stand it there unasked (`PART_POINTS_HELD_SQL`, #2816),
  * with both points: Susan-ri Tomb, 981 m from the list's point. A number
@@ -345,9 +351,9 @@ const partOutlineHeld: CatalogueAssertion = {
   title: 'A part of a serial World Heritage site whose outline is held',
   kind: 'watch',
   meaning:
-    'An OpenStreetMap area could be this part\'s outline, but no rule gives it to the part unasked. It holds '
-    + 'another part\'s pin too, or carries one of the part\'s ids over 1 km away, or lies over 500 m from its pin. '
-    + 'The part stays a pin where it is until OpenStreetMap draws it apart or someone decides.',
+    'An OpenStreetMap area could be this part\'s outline, but no rule gives it to the part unasked: each row says why. '
+    + `It holds another part, lies too far from this one, or covers over ${PART_OVER_ITS_OWN_AREA} times its inscribed area. `
+    + 'The part stays a pin until OpenStreetMap draws it apart or someone decides.',
   sql: `SELECT held.part_id AS experience_id,
                part.name AS experience_name,
                site.name AS site_name,

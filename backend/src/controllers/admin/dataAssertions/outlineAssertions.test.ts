@@ -139,6 +139,8 @@ describe('a part whose outline is held', () => {
       .toBe('Pompeii (Archaeological Areas of Pompei, Herculaneum and Torre Annunziata): way/26707240 holds another part of the site too (experience 37816)');
     expect(assertion.describe({ experience_id: 35149, experience_name: 'Cité de Rimbert', site_name: 'Nord-Pas de Calais Mining Basin', object: 'way/169651622', why: 'far' }))
       .toBe('Cité de Rimbert (Nord-Pas de Calais Mining Basin): way/169651622 carries one of its ids and lies over 1 km away (experience 35149)');
+    expect(assertion.describe({ experience_id: 2552, experience_name: 'Keutschacher See', site_name: 'Prehistoric Pile Dwellings around the Alps', object: 'way/817340119', why: 'wide' }))
+      .toBe('Keutschacher See (Prehistoric Pile Dwellings around the Alps): way/817340119 covers over 15 times the area this part was inscribed with (experience 2552)');
   });
 
   it('says how far a part\'s own outline lies from its pin, with both points, where it is too far to stand on (#2816)', () => {
