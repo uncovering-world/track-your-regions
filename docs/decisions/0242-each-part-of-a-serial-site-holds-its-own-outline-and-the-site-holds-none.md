@@ -1,7 +1,7 @@
 # ADR-0242: Each part of a serial site holds its own outline, and the site holds none
 
 **Date:** 2026-12-06
-**Status:** Accepted — decision 2 narrowed by [ADR-0243](0243-a-part-takes-the-ring-of-its-sites-relation-that-holds-its-pin-alone.md): a fifth tier, the ring of the site's relation that holds the part's pin alone; decisions 2 and 3 narrowed by [ADR-0244](0244-a-small-part-stands-on-its-own-outline-within-500-m-of-its-point.md): a part stands on its own outline of any tier within 500 m of its point, and tier 2 takes no area its reference was copied to where the part's item draws one nearer
+**Status:** Accepted — decision 2 narrowed by [ADR-0243](0243-a-part-takes-the-ring-of-its-sites-relation-that-holds-its-pin-alone.md): a fifth tier, the ring of the site's relation that holds the part's pin alone; decisions 2 and 3 narrowed by [ADR-0244](0244-a-small-part-stands-on-its-own-outline-within-500-m-of-its-point.md): a part stands on its own outline of any tier within 500 m of its point, and tier 2 takes no area its reference was copied to where the part's item draws one nearer; decision 2 narrowed by [ADR-0286](0286-an-area-with-the-sites-number-and-the-parts-own-item-is-the-parts-at-any-distance.md): tier 1 takes an area carrying the site's number and the part's own item too
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
 **Narrows:** [ADR-0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md) decision 3 (a
 serial object's outline drawn under its parts' pins), [ADR-0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md)

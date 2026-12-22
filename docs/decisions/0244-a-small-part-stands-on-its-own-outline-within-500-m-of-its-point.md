@@ -1,7 +1,7 @@
 # ADR-0244: A small part stands on its own outline within 500 m of its point
 
 **Date:** 2026-12-06
-**Status:** Accepted
+**Status:** Accepted — decisions 1 and 3 narrowed by [ADR-0286](0286-an-area-with-the-sites-number-and-the-parts-own-item-is-the-parts-at-any-distance.md): an area carrying the site's number and the part's own item is tier 1's, so the part stands on it at any distance, Binarowa's church with it
 **Narrows:** [ADR-0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md)
 decision 2 (tier 2, an area tagged with the component's reference) and decision 3 (which parts stand
 on their object)
