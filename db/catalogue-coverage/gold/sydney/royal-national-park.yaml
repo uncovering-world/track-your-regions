@@ -10,6 +10,7 @@ statements:
   placed_in:
     - {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Royal_National_Park", note: "the larger part, in Sutherland Shire"}
     - {value: Australia > New South Wales > Wollongong, source: "https://en.wikipedia.org/wiki/Royal_National_Park", note: "the south of it"}
+  part_of: {value: grand-pacific-drive-and-sea-cliff-bridge, role: member, ordinal: 1, source: "https://en.wikipedia.org/wiki/Grand_Pacific_Drive", note: "the drive starts in it"}
   access: {value: open, source: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park", note: "7:00-20:30; $12 a vehicle a day, free on foot (page of 2026)"}
   visible: something
   website: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park"
@@ -25,6 +26,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/conservation-programs/conservation-and-coastal-engravings-in-royal-national-park"
   - "https://www.wikidata.org/wiki/Q113523"
   - "https://www.nationalparks.nsw.gov.au/things-to-do/beach/north-era-beach"
+  - "https://en.wikipedia.org/wiki/Grand_Pacific_Drive"
 unmodelled:
   - fact: "Royal National Park was proclaimed on 26 April 1879 as the National Park and was put on the Australian National Heritage List in December 2006"
     missing: "the declaration of a national park and a nation's listing of it, with their years"

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rosehill-gardens-racecourse
+ids: {wikidata: Q7368203}
+statements:
+  name: Rosehill Gardens Racecourse
+  alias: [Rosehill Gardens, Rosehill Racecourse]
+  shape: area
+  location: {lat: -33.824167, lon: 151.026667}
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "1883", until: "1885-04", source: "https://en.wikipedia.org/wiki/Rosehill_Gardens_Racecourse"}
+  use: {value: racecourse, from: "1885-04", source: "https://en.wikipedia.org/wiki/Rosehill_Gardens_Racecourse"}
+  stood: {from: "1885-04", source: "https://en.wikipedia.org/wiki/Rosehill_Gardens_Racecourse"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/rosehill-gardens-racecourse", note: "by ticket on race days, 25 a year"}
+  visible: something
+  address: "James Ruse Drive, Rosehill NSW 2142"
+  website: {value: "https://www.australianturfclub.com.au/racecourses/rosehill-gardens/", source: "https://en.wikipedia.org/wiki/Rosehill_Gardens_Racecourse"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rosehill_Gardens_Racecourse"
+  picture: "Rosehill RC.jpg"
+  outline: {osm: way/398996864}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rosehill_Gardens_Racecourse"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/rosehill-gardens-racecourse"
+notes: |
+  One of the city's two leading racecourses, near Parramatta, with a grass track of 2,048 metres. The Golden Slipper for two-year-old horses is run here in autumn and the Golden Eagle in spring.
+  A plan to close it and build some 25,000 homes on the ground was put forward in December 2023; the club's members voted it down in May 2025, 56 to 44 per cent.

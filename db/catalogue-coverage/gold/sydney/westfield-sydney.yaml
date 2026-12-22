@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: westfield-sydney
+ids: {wikidata: Q14935037}
+statements:
+  name: Westfield Sydney
+  alias: [Westfield Centrepoint, Centrepoint]
+  shape: area
+  location: {lat: -33.870547, lon: 151.208711}
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "2009-07-04", until: "2012", source: "https://en.wikipedia.org/wiki/Westfield_Sydney", note: "the centres that stood there made one, one of them pulled down for it"}
+  use: {value: shopping centre, from: "2010-10-28", source: "https://en.wikipedia.org/wiki/Westfield_Sydney"}
+  stood: {from: "2010-10-28", source: "https://en.wikipedia.org/wiki/Westfield_Sydney", note: "the first part"}
+  access: {value: open, source: judgement, note: "in shop hours"}
+  visible: something
+  address: "Corner of Pitt Street Mall and Market Street, Sydney NSW 2000"
+  website: {value: "https://www.westfield.com.au/sydney", source: "https://en.wikipedia.org/wiki/Westfield_Sydney"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Westfield_Sydney"
+  picture: "Westfield Sydney.jpg"
+  outline: {osm: way/214485654}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Westfield_Sydney"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/westfield-sydney"
+unmodelled:
+  - fact: "The Imperial Arcade of 1891 and its successor of 1965, the Centrepoint centre of 1972 and the Skygarden of 1988 were on the ground of Westfield Sydney: the arcade was demolished for it and the other two were refurbished into it"
+    missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+  - fact: "Westfield Sydney reaches across Pitt Street Mall into the old store of Farmer & Company, built in 1874"
+    missing: "an older part taken into a new building, which keeps no date of its own"
+notes: |
+  The large shopping centre at the foot of the Sydney Tower, with over 280 shops, from Australian chains to the luxury houses of Castlereagh Street, and floors of places to eat. A bridge over the street joins it to the old David Jones house on Market Street.

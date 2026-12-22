@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gleebooks
+statements:
+  name: Gleebooks
+  shape: point
+  location: {value: {lat: -33.883138, lon: 151.191624}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/attractions/gleebooks", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: glebe, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/attractions/gleebooks"}
+  use: {value: bookshop, from: "1990", source: "https://en.wikipedia.org/wiki/Glebe_Point_Road", note: "in this house; in 2023 and until February 2024 at number 181a while it was rebuilt"}
+  stood: true
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/attractions/gleebooks", note: "a shop, in shop hours"}
+  visible: something
+  address: "49 Glebe Point Road, Glebe NSW 2037"
+  website: {value: "https://gleebooks.com.au/", source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/attractions/gleebooks"}
+  picture: "Gleebooks on Glebe Point Road August 2024.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/attractions/gleebooks"
+  - "https://en.wikipedia.org/wiki/Glebe_Point_Road"
+unmodelled:
+  - fact: "Gleebooks, a bookshop of Sydney, opened on 26 January 1975 at 191 Glebe Point Road and moved to number 49 in 1990"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  An independent bookshop near the university, with talks by writers in the room upstairs. It began with second-hand books and took in new ones later.
+  Before the shop came, the house was a boxing gymnasium.

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: northern-beaches-day-trip
+statements:
+  name: Day trip to the Northern Beaches
+  alias: [Northern Beaches]
+  shape: line
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"}
+  access: {value: open, source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches", note: "best with a car, about an hour to Palm Beach; by bus the B1 from Wynyard to Dee Why, then the 199 to Palm Beach (page of August 2026)"}
+  visible: something
+  website: {value: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches", source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"}
+  picture: "Sydney (AU), Barrenjoey Head -- 2019 -- 2731.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"
+notes: |
+  A day along the coast north of Manly: a swim or surf at Narrabeen, Palm Beach, where Home and Away is filmed, the climb to Barrenjoey Lighthouse, a paddle on Pittwater, the shops of Avalon and a drink by the water at Newport.
+  The stops are places of their own. The ground of the trip, the district of the Northern Beaches, is another thing.

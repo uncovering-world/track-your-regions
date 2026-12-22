@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rozelle-collectors-market
+statements:
+  name: Rozelle Collectors Market
+  alias: [Rozelle Markets, Rozelle Collectors Markets]
+  shape: area
+  location: {value: {lat: -33.862776, lon: 151.169497}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/events/rozelle-collectors-markets", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  season_rule: {value: "On Saturdays", source: "https://www.rozellecollectorsmarket.com.au/visit"}
+  use: {value: market, from: "1991", source: "https://www.rozellecollectorsmarket.com.au/about"}
+  stood: true
+  access: {value: open, source: "https://www.rozellecollectorsmarket.com.au/visit", note: "free, Saturdays 9:00 to 15:00, rain or shine; read in December 2026"}
+  visible: something
+  address: "Rozelle Public School, 663 Darling Street, Rozelle NSW 2039"
+  website: https://www.rozellecollectorsmarket.com.au/
+  picture: "Rozelle Collectors Markets May 2026.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/events/rozelle-collectors-markets"
+  - "https://www.rozellecollectorsmarket.com.au/visit"
+  - "https://www.rozellecollectorsmarket.com.au/about"
+  - "https://www.rozellecollectorsmarket.com.au/whats-on"
+  - "https://rozellecollectorsmarket.com.au/"
+notes: |
+  A Saturday flea market in the yard of a sandstone school of 1877: antiques, records, old furniture, books and clothes, sold by collectors and by people clearing out their sheds. A Christmas market was held on 19 December 2026. It is shut on 26 December and back on 2 January 2027.

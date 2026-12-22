@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoo-emporium
+statements:
+  name: Zoo Emporium
+  alias: [Zoo Vintage Emporium]
+  shape: point
+  location: {value: {lat: -33.880777, lon: 151.214586}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/attractions/zoo-vintage-emporium", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://concreteplayground.com/sydney/design-style/the-best-vintage-stores-in-sydney"}
+  use: {value: shop of old clothes, source: "https://concreteplayground.com/sydney/design-style/the-best-vintage-stores-in-sydney"}
+  stood: true
+  access: {value: open, source: "https://concreteplayground.com/sydney/design-style/the-best-vintage-stores-in-sydney", note: "a shop, in shop hours"}
+  visible: something
+  address: "180 Campbell Street, Surry Hills NSW 2010"
+  picture: {rule: "The racks of old clothes in Zoo Emporium on Campbell Street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/attractions/zoo-vintage-emporium"
+  - "https://concreteplayground.com/sydney/design-style/the-best-vintage-stores-in-sydney"
+  - "https://www.sydney.com/articles/sydneys-op-shops-and-thrift-stores"
+  - "https://eatdrinkplay.com/sydney/the-best-thrift-stores-in-sydney-guide/"
+notes: |
+  Clothes, shoes and hats of the 1960s, 1970s and 1980s, much of it for parties, with sequins and ruffles. The shop has been going for over 35 years.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-rocks-market
+statements:
+  name: The Rocks Markets
+  alias: [The Rocks Market, Rocks Market, The Rocks Weekend Market]
+  shape: line
+  location: {value: {lat: -33.857751, lon: 151.208894}, source: "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/events/the-rocks-markets", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://www.therocks.com/whats-on/market-overview"}
+  season_rule: {value: "On Fridays, Saturdays and Sundays; every day from 21 to 24 December 2026", source: "https://www.therocks.com/whats-on/market-overview"}
+  use: {value: market, source: "https://www.therocks.com/whats-on/market-overview"}
+  stood: true
+  access: {value: open, source: "https://www.therocks.com/whats-on/market-overview", note: "free, on open streets: Fridays 10:00 to 15:00 on Jack Mundey Place and Playfair Street, Saturdays and Sundays 10:00 to 17:00 on George Street too; until 19:00 before Christmas, shut on 25 December, 10:00 to 17:00 on 26 and 27 December (page of December 2026)"}
+  visible: something
+  address: "Jack Mundey Place, Playfair Street and George Street, The Rocks NSW 2000"
+  website: {value: "https://www.therocks.com/whats-on/market-overview", source: "https://www.therocks.com/whats-on/market-overview"}
+  picture: "Sydney Rocks market.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/events/the-rocks-markets"
+  - "https://www.therocks.com/whats-on/market-overview"
+  - "https://www.therocks.com/whats-on/events/fridays-at-the-rocks-markets"
+  - "https://concreteplayground.com/sydney/event/the-rocks-markets"
+  - "https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/rocks-markets"
+notes: |
+  A market of crafts, art and street food in the lanes of the historic quarter by the harbour. It was made over in April 2023.

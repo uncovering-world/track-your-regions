@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: international-convention-centre-sydney
+ids: {wikidata: Q22271891}
+statements:
+  name: International Convention Centre Sydney
+  alias: ICC Sydney
+  shape: area
+  location: {lat: -33.8734, lon: 151.199}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"}
+  construction: {from: "2014", until: "2016-12-12", source: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney", note: "the infobox has the ground broken on 10 January 2014"}
+  maker:
+    - {value: Hassell, role: architect, source: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"}
+    - {value: Populous, role: architect, source: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"}
+    - {value: Lendlease, role: builder, source: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"}
+  use: {value: convention centre and concert hall, from: "2016-12-12", source: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"}
+  stood: {from: "2016-12-12", source: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"}
+  access: {value: open, source: "https://iccsydney.com.au/visitors/", note: "by ticket, for concerts and shows; the halls for congresses and fairs are open to those who take part (page of July 2026)"}
+  visible: something
+  address: "14 Darling Drive, Sydney NSW 2000"
+  website: https://iccsydney.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"
+  picture: "ICC Sydney Convention Block, March 2017.jpg"
+  outline: {osm: way/501890909}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/International_Convention_Centre_Sydney"
+  - "https://iccsydney.com.au/visitors/"
+  - "https://www.infrastructure.nsw.gov.au/projects-nsw/completed/darling-harbour-live-and-icc-sydney/"
+  - "https://iccsydney.com.au/about/"
+unmodelled:
+  - fact: "The Sydney Convention and Exhibition Centre of 1988 stood on the ground of the International Convention Centre Sydney until it was demolished from December 2013"
+    missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+notes: |
+  Three joined buildings on the west side of Darling Harbour for congresses, fairs and concerts. The large theatre seats 9,000 and is the city's main concert hall for touring stars; it has changed its name with its sponsors and has been the TikTok Entertainment Centre since November 2025. The Darling Harbour Theatre seats 2,500.
+  The halls it replaced had won Philip Cox a Sulman Medal in 1989, and he and John Andrews spoke out against pulling them down.

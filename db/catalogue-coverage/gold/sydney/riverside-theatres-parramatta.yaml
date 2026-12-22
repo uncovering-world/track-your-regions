@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: riverside-theatres-parramatta
+ids: {wikidata: Q7338627}
+statements:
+  name: Riverside Theatres
+  alias: [Riverside Theatre, Riverside Theatres Parramatta]
+  shape: point
+  location: {lat: -33.81014, lon: 151.00418}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: parramatta, source: "https://en.wikipedia.org/wiki/Riverside_Theatres_Parramatta"}
+  construction: {from: "1986", until: "1988-02-27", source: "https://en.wikipedia.org/wiki/Riverside_Theatres_Parramatta", note: "for Australia's bicentenary"}
+  maker:
+    - {value: Bryon Harford, role: architect, source: "https://en.wikipedia.org/wiki/Riverside_Theatres_Parramatta", note: "of the government architect's office"}
+  use: {value: theatre, from: "1988-02-27", source: "https://en.wikipedia.org/wiki/Riverside_Theatres_Parramatta"}
+  stood: {from: "1988-02-27", source: "https://en.wikipedia.org/wiki/Riverside_Theatres_Parramatta"}
+  access: {value: open, source: "https://riversideparramatta.com.au/about/", note: "by ticket, on show days. the shows of 2027 are announced at PHIVE, 5 Parramatta Square, only; early works for a new building begin early in 2027 (pages of December 2026)"}
+  visible: something
+  address: "Corner of Church and Market Streets, Parramatta NSW 2150"
+  website: https://riversideparramatta.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Riverside_Theatres_Parramatta"
+  picture: {rule: "The front of the Riverside Theatres by the Parramatta River", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/562167350}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Riverside_Theatres_Parramatta"
+  - "https://riversideparramatta.com.au/about/"
+  - "https://riversideparramatta.com.au/"
+  - "https://riversideparramatta.com.au/redevelopment/"
+  - "https://riversideparramatta.com.au/venue-hire/riverside-theatre/"
+  - "https://riversideparramatta.com.au/barbra-opens-riverside-live-at-phive-with-a-show-stopping-celebration/"
+  - "https://riversideparramatta.com.au/riverside-theatres-next-steps-approved/"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/riverside-theatre-parramatta"
+unmodelled:
+  - fact: "The Riverside Theatres of Parramatta stand where a public bath house stood"
+    missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+notes: |
+  Western Sydney's theatre centre on the river, with halls of 761, 213 and 88 seats, the largest of them after the
+  opera houses of Europe. The National Theatre of Parramatta is at home in it. Its days are counted: in November 2026
+  the council passed the plan of a new building in its place, with halls of 1,466 and 569 seats, to open early in
+  2030. A room of 180 seats in the PHIVE library, opened in February 2026, carries the shows meanwhile and is to be
+  kept.

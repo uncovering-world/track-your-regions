@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: young-henrys
+ids: {wikidata: Q85816873}
+statements:
+  name: Young Henrys
+  alias: [Young Henrys Brewery, Young Henrys Brewery and Distillery]
+  shape: point
+  location: {value: {lat: -33.898079, lon: 151.174368}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/young-henrys-brewery-and-distillery", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://en.wikipedia.org/wiki/Young_Henrys"}
+  use: {value: brewery with a bar, from: "2012", source: "https://en.wikipedia.org/wiki/Young_Henrys"}
+  stood: true
+  access: {value: open, source: "https://younghenrys.com/contact", note: "the bar at the brewery daily from 17:00 to 21:00; tours of an hour on Saturdays and Sundays from 12:00, 50 dollars with a beer in hand, at most 15 people (pages of December 2026)"}
+  visible: something
+  address: "76 Wilford Street, Newtown NSW 2042"
+  website: https://younghenrys.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Young_Henrys"
+  picture: {rule: "the bar of the brewery behind its roller door on Wilford Street, Newtown", note: "no picture of the place itself was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Young_Henrys"
+  - "https://younghenrys.com/contact"
+  - "https://younghenrys.com/tours"
+  - "https://younghenrys.com/about"
+  - "https://younghenrys.com/news/newtown-we-ve-got-a-new-local"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/young-henrys-brewery-and-distillery"
+notes: |
+  A brewery in a back lane of Newtown, behind a roller door, begun in 2012 by Oscar McMahon and Richard Adamson out of
+  a monthly beer club. Its pale ale, Newtowner, came fourth in a national vote on craft beers, and others were made
+  with You Am I and Foo Fighters. It makes gin as well. In December 2026 it opened a second bar at 435 King Street,
+  with a kitchen.

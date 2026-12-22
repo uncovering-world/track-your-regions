@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: -34.42724, lon: 150.89392}
   placed_in: Australia > New South Wales > Wollongong
+  part_of: {value: grand-pacific-drive-and-sea-cliff-bridge, role: member, ordinal: 4, source: "https://en.wikipedia.org/wiki/Grand_Pacific_Drive"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Wollongong"
@@ -18,6 +19,7 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Wollongong"
   - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/wollongong"
+  - "https://en.wikipedia.org/wiki/Grand_Pacific_Drive"
 unmodelled:
   - fact: "Wollongong was first gazetted as a town on 26 November 1834 and proclaimed a city in 1942"
     missing: "the founding of a town and its rank as a city: a town states no stood"

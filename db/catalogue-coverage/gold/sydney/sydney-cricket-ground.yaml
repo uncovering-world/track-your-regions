@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-cricket-ground
+ids: {wikidata: Q856393}
+statements:
+  name: Sydney Cricket Ground
+  alias: [SCG, Association Ground, Garrison Ground, Civil and Military Ground]
+  shape: area
+  location: {lat: -33.891667, lon: 151.224722}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2014-03", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the stand of three names, Noble, Bradman and Messenger, in place of older ones"}
+    - {from: "2007", until: "2008", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the Victor Trumper Stand, where the grass mound called the Hill was"}
+    - {until: "1986", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the Churchill Stand"}
+    - {until: "1984", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the stand now named after Bill O'Reilly"}
+    - {until: "1980", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the new Brewongle Stand"}
+    - {until: "1896", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the Ladies' Pavilion"}
+    - {from: "1886", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the Members' Pavilion, built again on the place of the one of 1878"}
+    - {from: "1851", until: "1854-02", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "the ground levelled by soldiers of Victoria Barracks"}
+  within: {value: moore-park, source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground"}
+  use: {value: "cricket ground, and football ground in winter", from: "1854-02", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground"}
+  stood: {from: "1854-02", source: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground", note: "as the Garrison Ground; it has had its present name since 1894"}
+  access: {value: open, source: "https://www.sydneycricketground.com.au/events", note: "by ticket on days of play, the next on 26 December 2026, the New Year's Test against New Zealand in January; tours of 90 minutes with the museum on other days (pages of December 2026)"}
+  visible: something
+  address: "Driver Avenue, Moore Park NSW 2021"
+  website: https://www.sydneycricketground.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground"
+  picture: "Sydney Cricket Ground (24509044622).jpg"
+  outline: {osm: way/387975057}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground"
+  - "https://www.sydneycricketground.com.au/events"
+  - "https://www.sydneycricketground.com.au/events/n2026_27_new_year_s_test__australia_v_new_zealand_"
+  - "https://www.sydney.com/things-to-do/tours/sydney-cricket-ground-scg-tours"
+unmodelled:
+  - fact: "The Members' and Ladies' Pavilions of the Sydney Cricket Ground are listed as heritage"
+    missing: "a council's, a trust's or an institute's listing of a building, and its year"
+notes: |
+  The ground of Don Bradman and of the New Year's Test, whose first test was played in February 1882. Two pavilions of the 19th century stand among the large new stands, and the whole holds 48,000 people. In winter it is the home of the Sydney Swans, who play Australian football.
+  It was the city's main ground for rugby as well through the 20th century. The tours pass the bronze figures of its champions.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oxford-street
+ids: {wikidata: Q7115463}
+statements:
+  name: Oxford Street
+  shape: line
+  location: {value: {lat: -33.879, lon: 151.215}, source: "https://www.wikidata.org/wiki/Q7115463"}
+  placed_in: Australia > New South Wales > Sydney
+  length_km: {value: 4.5, source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney"}
+  construction:
+    - {until: "2025", source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney", note: "a cycleway along the north edge between Hyde Park and Taylor Square"}
+    - {from: "1979", source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney", note: "the part between Bronte Road and Newland Street in Bondi Junction closed to cars"}
+    - {from: "1910", until: "1914", source: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney", note: "widened from 20 to 30 metres at the city end, with a new north side"}
+  stood: {from: "1803~", source: "https://en.wikipedia.org/wiki/Five_Ways,_Paddington", note: "a road to South Head on a path of the Aboriginal people, made fit for wheels in 1811"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney"
+  picture: "Oxford Street Sydney.JPG"
+  line: [{osm: way/3997038}, {osm: way/6268105}, {osm: way/45397041}, {osm: way/45397043}, {osm: way/77479329}, {osm: way/77522077}, {osm: way/83598737}, {osm: way/170177407}, {osm: way/172427430}, {osm: way/174740179}, {osm: way/183419828}, {osm: way/183419829}, {osm: way/183419830}, {osm: way/183759894}, {osm: way/202503241}, {osm: way/222260760}, {osm: way/222260761}, {osm: way/242197157}, {osm: way/244018867}, {osm: way/251111368}, {osm: way/252108568}, {osm: way/252108569}, {osm: way/252127764}, {osm: way/252127765}, {osm: way/252127766}, {osm: way/252129996}, {osm: way/252140250}, {osm: way/252140253}, {osm: way/309183376}, {osm: way/384808428}, {osm: way/407614892}, {osm: way/410678846}, {osm: way/521118532}, {osm: way/551547078}, {osm: way/569713969}, {osm: way/575654571}, {osm: way/575654572}, {osm: way/575654573}, {osm: way/575654574}, {osm: way/575673662}, {osm: way/575673663}, {osm: way/575673664}, {osm: way/575673665}, {osm: way/673069489}, {osm: way/712899871}, {osm: way/738053299}, {osm: way/744907820}, {osm: way/750097909}, {osm: way/750097910}, {osm: way/750097911}, {osm: way/750097912}, {osm: way/757368330}, {osm: way/783829639}, {osm: way/783829640}, {osm: way/783829641}, {osm: way/784006828}, {osm: way/784307624}, {osm: way/787205547}, {osm: way/787207235}, {osm: way/787208155}, {osm: way/829540134}, {osm: way/829553406}, {osm: way/829553407}, {osm: way/835637785}, {osm: way/835637786}, {osm: way/835637787}, {osm: way/866926008}, {osm: way/905654718}, {osm: way/905654719}, {osm: way/905654720}, {osm: way/928717973}, {osm: way/928717974}, {osm: way/928717985}, {osm: way/928717986}, {osm: way/936447063}, {osm: way/936447064}, {osm: way/942543384}, {osm: way/1006930214}, {osm: way/1006930215}, {osm: way/1126559830}, {osm: way/1346339154}, {osm: way/1346339155}, {osm: way/1588574721}, {osm: way/1588574722}, {osm: way/1588574723}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Oxford_Street,_Sydney"
+  - "https://en.wikipedia.org/wiki/Five_Ways,_Paddington"
+  - "https://www.sydney.com/articles/best-shopping-streets-in-sydney"
+unmodelled:
+  - fact: "Eight buildings and groups on Sydney's Oxford Street, among them Victoria Barracks and Paddington Town Hall, are on the Register of the National Estate"
+    missing: "a state's listing of a building and its year"
+notes: |
+  The street from the corner of Hyde Park through Darlinghurst and Paddington to Bondi Junction. Its city end, called
+  the Golden Mile, has been the heart of gay Sydney since the early 1980s, and it is closed to cars in early March for
+  the Mardi Gras parade. The Paddington end is known for Australian fashion. Victoria Barracks, the sunken garden of
+  the Paddington Reservoir and the Saturday market in a churchyard are on it too. Many clubs shut under the closing
+  rules of 2014 to 2020, and many have opened again since 2021 round Taylor Square. Trams ran along it until 1960.

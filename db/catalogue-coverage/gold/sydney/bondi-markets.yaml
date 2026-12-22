@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bondi-markets
+statements:
+  name: Bondi Markets
+  alias: [Bondi Beach Markets]
+  shape: area
+  location: {value: {lat: -33.88973, lon: 151.279759}, source: "https://www.sydney.com/destinations/sydney/sydney-east/bondi/events/bondi-markets", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  season_rule: {value: "On Sundays", source: "https://bondimarkets.com.au/bondi-markets"}
+  use: {value: market, from: "1993", source: "https://www.sydney.com/destinations/sydney/sydney-east/bondi/events/bondi-markets"}
+  stood: true
+  access: {value: open, source: "https://bondimarkets.com.au/bondi-markets", note: "Sundays 10:00 to 16:00; the farmers' market in the same yard on Saturdays 9:00 to 13:00 (pages of December 2026)"}
+  visible: something
+  address: "Bondi Beach Public School, Campbell Parade, Bondi Beach NSW 2026"
+  website: https://bondimarkets.com.au/
+  picture: "(1)Sunday Markets Bondi Beach Primary School.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi/events/bondi-markets"
+  - "https://bondimarkets.com.au/bondi-markets"
+  - "https://bondimarkets.com.au/bondi-farmers-markets"
+  - "https://bondimarkets.com.au/bondibeachchristmas"
+notes: |
+  A Sunday market of clothes, jewellery, second-hand finds and food in the schoolyard across the road from Bondi Beach. A farmers' market takes the same yard on Saturday mornings.
+  On the two weekends before Christmas of 2026 a separate Christmas market was held in Bondi Park, by the Pavilion.

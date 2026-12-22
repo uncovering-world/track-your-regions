@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids:
+  wikidata: Q7439863
+statements:
+  name: Sea Cliff Bridge
+  shape: point
+  location: {value: {lat: -34.25342, lon: 150.97419}, source: "https://www.openstreetmap.org/way/289365541", note: "on OpenStreetMap's outline of the bridge; the article's point lies 9 m outside it"}
+  address: "Lawrence Hargrave Drive, Clifton NSW 2515"
+  placed_in: Australia > New South Wales > Wollongong
+  within: {value: wollongong, source: "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge", note: "in its northern suburbs, between Coalcliff and Clifton"}
+  part_of: {value: grand-pacific-drive-and-sea-cliff-bridge, role: member, ordinal: 3, source: "https://en.wikipedia.org/wiki/Grand_Pacific_Drive", note: "the drive crosses it"}
+  construction: {until: "2005-12-11", source: "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge", note: "in place of the road under the cliff, shut in August 2003 because of falling rocks"}
+  maker:
+    - {value: Maunsell Australia, role: designer, source: "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge"}
+    - {value: Barclay Mowlem, role: builder, source: "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge"}
+  use: {value: road bridge with a walkway, from: "2005-12-11", source: "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge"}
+  stood: {from: "2005-12-11", source: "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge"}
+  access: {value: open, source: "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park/attractions/sea-cliff-bridge", note: "a public road, at any time; one can walk over it, about 15 minutes from Coalcliff station"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge"
+  picture: "Sea Cliff Bridge from air.jpg"
+  outline: {osm: way/289365541}
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Sea_Cliff_Bridge"
+  - "https://en.wikipedia.org/wiki/Grand_Pacific_Drive"
+  - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park/attractions/sea-cliff-bridge"
+  - "https://www.openstreetmap.org/way/289365541"
+notes: |
+  The road here swings out over the sea on pillars 41 metres high instead of clinging to the cliff. One stops at an end
+  and walks across, and may see whales on their way. It is the best known part of the Grand Pacific Drive. The bridge
+  is 450 metres long, 665 with the Lawrence Hargrave Drive Bridge that adjoins it.

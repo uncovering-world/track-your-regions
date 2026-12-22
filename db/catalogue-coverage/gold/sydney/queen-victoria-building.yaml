@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queen-victoria-building
+ids: {wikidata: Q54518}
+statements:
+  name: Queen Victoria Building
+  alias: [QVB, Queen Victoria Market Buildings, Queen Victoria Buildings]
+  shape: point
+  location: {lat: -33.871758, lon: 151.206666}
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2006", until: "2009", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "renewed for 48 million dollars, with new colours and escalators"}
+    - {from: "1982", until: "1986-11-18", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "restored; almost nothing of the old inside was left, and most of what one sees there was made anew"}
+    - {from: "1934", until: "1935", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "made into offices, the inner glass dome and the great stairs taken out"}
+    - {from: "1917-06", until: "1918~", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the arcade on the ground floor filled in with shops"}
+    - {from: "1893-12", until: "1898-07-21", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building"}
+  maker:
+    - {value: George McRae, role: architect, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building"}
+    - {value: Edwin and Henry Phippard, role: builder, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building"}
+    - {value: William Priestly MacIntosh, role: designer, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the marble figures over the entrances"}
+    - {value: McLeod Brothers, role: builder, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the alterations of 1917"}
+    - {value: "Stephenson & Turner", role: architect, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the restoration ended in 1986"}
+    - {value: Rice Daubney, role: architect, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the restoration ended in 1986"}
+    - {value: Ancher Mortlock and Woolley, role: architect, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the works ended in 2009"}
+    - {value: Freeman Rembel, role: designer, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the inside, the works ended in 2009"}
+    - {value: Ritchie Brothers, role: builder, source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the domes"}
+  use:
+    - {value: shopping arcade, from: "1986-11-18", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building"}
+    - {value: offices and public library, until: "", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "with shops on the street"}
+    - {value: market with shops and a concert hall, from: "1898-07-21", until: "1910", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building", note: "the end is that of the market, which went to Haymarket"}
+  stood: {from: "1898-07-21", source: "https://en.wikipedia.org/wiki/Queen_Victoria_Building"}
+  access: {value: open, source: "https://www.qvb.com.au/opening-hours", note: "Mondays to Saturdays 9:00 to 18:00, Thursdays to 21:00, Sundays 11:00 to 17:00; until 21:00 on 21 to 23 December, shut on Christmas Day. A tour from Wednesday to Saturday at 11:00 costs 25 dollars (pages of December 2026)"}
+  visible: something
+  address: "455 George Street, Sydney NSW 2000"
+  website: https://www.qvb.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Queen_Victoria_Building"
+  picture: "Southern end of the Queen Victoria Building, Sydney, July 2005.jpg"
+  outline: {osm: way/40717424}
+kinds:
+  markets: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Queen_Victoria_Building"
+  - "https://www.qvb.com.au/opening-hours"
+  - "https://www.qvb.com.au/qvb-history-tour"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/queen-victoria-building"
+unmodelled:
+  - fact: "The Queen Victoria Building in Sydney was classified by the National Trust in 1974 and put on the New South Wales State Heritage Register on 5 March 2010, number 1814"
+    missing: "a state's listing of a building and its year"
+  - fact: "A produce market and the Central Police Court stood on the ground of the Queen Victoria Building in Sydney until 1891"
+    missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
+notes: |
+  A market hall in the Romanesque style on the scale of a cathedral, filling a whole block under a copper dome 60 metres high. Inside are over 140 shops on several floors, stained glass and tiled floors. In 1959 the mayor wanted to pull it down for a square over a car park.
+  On the top floor lies a letter that Queen Elizabeth II wrote in 1986, to be opened in 2085, whose text nobody else knows.

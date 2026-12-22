@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capitol-theatre
+ids: {wikidata: Q5035941}
+statements:
+  name: Capitol Theatre
+  alias: [Belmore Markets, New Belmore Markets, Hippodrome, Wirth Brothers Hippodrome]
+  shape: point
+  location: {value: {lat: -33.87961, lon: 151.20639}, source: "https://www.openstreetmap.org/way/253551270", note: "inside OpenStreetMap's outline of the theatre; Wikidata's point lies 15 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: haymarket, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney"}
+  construction:
+    - {until: "199X", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "restored and rebuilt inside to its state of 1928; the article puts the works in the 1990s and, in another passage, a two-year reconstruction in 1995"}
+    - {from: "1927", until: "1928-04-07", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "made a picture palace: the roof raised, and the hall turned into an Italian garden under a night sky"}
+    - {from: "1913-12", until: "1916-04", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the market's front taken down and put up again over a new ground floor, for a circus"}
+    - {from: "1891-11", until: "1893-07", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the market, from the builder's tender to the opening"}
+  maker:
+    - {value: George McRae, role: architect, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the market"}
+    - {value: Norman Selfe, role: designer, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the market's structure"}
+    - {value: Alexander Allen, role: builder, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the market"}
+    - {value: Robert Hargreave Broderick, role: architect, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the Hippodrome"}
+    - {value: William Maston and Thomas Yates, role: builder, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the Hippodrome"}
+    - {value: Henry Eli White, role: architect, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the picture palace of 1928"}
+    - {value: John Eberson, role: architect, source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the design of its hall, after his Riviera in Omaha"}
+  use:
+    - {value: theatre, from: "1972", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "from the lease for Jesus Christ Superstar"}
+    - {value: cinema, from: "1928-04-07", until: "1972", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney"}
+    - {value: circus and theatre, from: "1916-04", until: "1926~", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "the Wirth Brothers' Hippodrome; by 1926 they had decided to make it a cinema"}
+    - {value: market, from: "1893-07", until: "1912", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "fruit and vegetables"}
+  closure: {from: "1932-11", until: "1933-04", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney"}
+  stood: {from: "1893-07", source: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney", note: "as the market; its front was taken down and put up again over a new ground floor from 1913 to 1916, on the old footings"}
+  access: {value: open, source: "https://www.capitoltheatre.com.au/", note: "by ticket, on show days (page of December 2026)"}
+  visible: something
+  address: "13 Campbell Street, Haymarket NSW 2000"
+  website: https://www.capitoltheatre.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney"
+  picture: "CapitolViewfromPaddy's.jpg"
+  outline: {osm: way/253551270}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Capitol_Theatre,_Sydney"
+  - "https://www.capitoltheatre.com.au/"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/capitol-theatre"
+  - "https://www.capitoltheatre.com.au/about"
+  - "https://www.openstreetmap.org/way/253551270"
+unmodelled:
+  - fact: "The Capitol Theatre in Sydney was put on the New South Wales State Heritage Register on 2 April 1999, number 391, and is on the Register of the National Estate"
+    missing: "a state's listing of a building and its year"
+notes: |
+  The house for the big musicals in Haymarket, first a vegetable market, then a circus with elephants and seals, then the only atmospheric picture palace to survive largely whole in Australia: one sits as in an Italian garden. It has 2,094 seats.
+  Its own page has it going since 1927; the article gives the opening on 7 April 1928. The other half of the old market is the Manning Building on Pitt Street.

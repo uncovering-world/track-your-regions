@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cockle-bay
+ids: {wikidata: Q5139623}
+statements:
+  name: Cockle Bay
+  alias: [Cockle Bay Wharf, Long Cove]
+  shape: area
+  location: {lat: -33.8718, lon: 151.2007}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://en.wikipedia.org/wiki/Cockle_Bay_(Sydney)"}
+  access: {value: open, source: judgement, note: "the waterside at any time; the restaurants and bars in their hours"}
+  visible: something
+  address: "Cockle Bay Wharf, 201 Sussex Street, Sydney NSW 2000"
+  website: {value: "https://www.darlingharbour.com/", source: "https://www.darlingharbour.com/precincts/cockle-bay-wharf"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cockle_Bay_(Sydney)"
+  picture: "Cockle bay wharf twighlight.jpg"
+kinds:
+  squares-and-streets: {type: promenade}
+sources:
+  - "https://en.wikipedia.org/wiki/Cockle_Bay_(Sydney)"
+  - "https://www.darlingharbour.com/precincts/cockle-bay-wharf"
+  - "https://www.darlingharbour.com/editorials/history-and-heritage"
+notes: |
+  One of the bays of Darling Harbour, known for Cockle Bay Wharf, a waterside row of restaurants, bars and clubs designed by Eric Kuhne. The Aboriginal people ate shellfish here for thousands of years, the heaps of shells gave the bay its name, and the first builders of the town burnt them for lime.
+  All of Darling Harbour was called Cockle Bay until Governor Darling gave it his own name in 1826.

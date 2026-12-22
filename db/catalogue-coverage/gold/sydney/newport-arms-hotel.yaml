@@ -9,6 +9,7 @@ statements:
   location: {lat: -33.6604, lon: 151.309}
   address: "2 Kalinya Street, Newport NSW 2106"
   placed_in: Australia > New South Wales > Sydney
+  part_of: {value: northern-beaches-day-trip, role: member, ordinal: 6, source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"}
   construction:
     - {until: "2016-03", source: "https://en.wikipedia.org/wiki/Newport_Arms_Hotel", note: "the first phase of a rebuilding by Merivale"}
     - {until: "1880", source: "https://en.wikipedia.org/wiki/Newport_Arms_Hotel"}
@@ -34,6 +35,7 @@ sources:
   - "https://concreteplayground.com/sydney/bars/the-newport"
   - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/food-and-drink/the-newport"
   - "https://www.wikidata.org/wiki/Q7018777"
+  - "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"
 notes: |
   A pub on Pittwater with a wide garden down to the water, for an afternoon with fish and chips. Charles Jeannerett
   founded it with the wharf beside it, and in 1881 took the princes Albert and George round Pittwater from here. In the

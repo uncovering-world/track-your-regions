@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sappho-books-cafe-and-wine-bar
+statements:
+  name: Sappho Books, Cafe and Wine Bar
+  alias: [Sappho Books, "Sappho Books, Cafe and Bar"]
+  shape: point
+  location: {value: {lat: -33.883094, lon: 151.191568}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/sappho-books-cafe-and-bar", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: glebe, source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/sappho-books-cafe-and-bar"}
+  use: {value: "second-hand bookshop, cafe and wine bar", source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/sappho-books-cafe-and-bar"}
+  construction: {until: "188X", source: "https://www.sydney.com/articles/best-bookstores-in-sydney"}
+  stood: {from: "188X", source: "https://www.sydney.com/articles/best-bookstores-in-sydney"}
+  access: {value: open, source: "https://www.agfg.com.au/restaurant/sappho-books-cafe-wine-bar-19380", note: "daily from 10:00, Saturday from 9:00; until 22:00 from Wednesday to Saturday, until 17:00 on Monday, 18:00 on Tuesday and 15:00 on Sunday (read in December 2026)"}
+  visible: something
+  address: "51 Glebe Point Road, Glebe NSW 2037"
+  website: {value: "https://www.sapphobooks.com.au/", source: "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/sappho-books-cafe-and-bar"}
+  picture: {rule: "The courtyard cafe of Sappho Books on Glebe Point Road", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/sappho-books-cafe-and-bar"
+  - "https://www.agfg.com.au/restaurant/sappho-books-cafe-wine-bar-19380"
+  - "https://www.sydney.com.au/sappho-books.htm"
+  - "https://www.sydney.com/articles/best-bookstores-in-sydney"
+notes: |
+  More than 30,000 second-hand books and sheet music on two floors of an old house, next door to Gleebooks. Behind the shelves is a cafe in the garden, which turns into a wine bar in the evening, with live music and poetry.

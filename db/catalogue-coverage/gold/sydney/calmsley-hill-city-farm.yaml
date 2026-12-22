@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calmsley-hill-city-farm
+ids: {wikidata: Q141304958}
+statements:
+  name: Calmsley Hill City Farm
+  alias: [Fairfield City Farm, Coulmesly Hill]
+  shape: area
+  location: {lat: -33.86872, lon: 150.85973}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: western-sydney-parklands, source: "https://en.wikipedia.org/wiki/Calmsley_Hill_City_Farm"}
+  use: {value: city farm for visitors, from: "1984", source: "https://en.wikipedia.org/wiki/Calmsley_Hill_City_Farm"}
+  stood: {from: "1984", source: "https://en.wikipedia.org/wiki/Calmsley_Hill_City_Farm", note: "as the city farm"}
+  access: {value: open, source: "https://www.calmsleyhill.com.au/opening-hours/", note: "by ticket, in term from Monday to Friday 9:00 to 15:00 and at weekends to 16:00, in school holidays daily to 16:00, the last entry an hour before; shut on Christmas Day, Boxing Day, New Year's Day and Good Friday. Read in December 2026"}
+  visible: something
+  address: "31 Darling Street, Abbotsbury NSW 2176"
+  website: https://www.calmsleyhill.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Calmsley_Hill_City_Farm"
+  picture: "Calmsley Hill City Farm.jpg"
+kinds:
+  farms-and-workshops: {}
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Calmsley_Hill_City_Farm"
+  - "https://www.calmsleyhill.com.au/opening-hours/"
+  - "https://www.calmsleyhill.com.au/visitor-information/farm-history/"
+  - "https://www.calmsleyhill.com.au/visitor-information/daily-show/"
+  - "https://www.calmsleyhill.com.au/visitor-information/faq-frequently-asked-questions/"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/attractions/calmsley-hill-city-farm"
+unmodelled:
+  - fact: "The ground of Calmsley Hill City Farm in Sydney was a farm for cattle and sheep from 1806 and a training farm for young British migrants from 1947 to 1972"
+    missing: "what the ground was before the place, a use older than the place's own start"
+notes: |
+  A working farm on the western edge of the city where children feed the animals and see cows milked, sheep shorn and dogs at work. There are koalas too, and tractor rides. The first grant of the land was made in 1806.
+  The mountain bike races of the Olympic Games of 2000 were held on it.

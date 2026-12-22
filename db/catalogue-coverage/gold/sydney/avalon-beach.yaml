@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {value: {lat: -33.63535, lon: 151.33268}, source: "https://www.openstreetmap.org/relation/5622266", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 41 m outside it"}
   placed_in: Australia > New South Wales > Sydney
+  part_of: {value: northern-beaches-day-trip, role: member, ordinal: 5, source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"}
   access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/avalon-beach", note: "page of 2026; its surf club patrols it, by the article"}
   visible: something
   picture: "Avalon Beach (5305708107).jpg"
@@ -19,6 +20,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/pittwater/avalon-beach/avalon-2"
   - "https://www.wikidata.org/wiki/Q21957227"
   - "https://www.openstreetmap.org/relation/5622266"
+  - "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"
 notes: |
   A surf beach known for its orange sand, coloured by iron oxide, unlike the yellow sand of Sydney's southern beaches. North
   Avalon breaks along the northern headland, and Little Avalon, for fast rides, on a shallow rock shelf under the southern cliff. A

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinatown-food-courts
+statements:
+  name: Food courts of Chinatown
+  alias: Chinatown food courts
+  shape: area
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: chinatown, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket"}
+  use: {value: food courts, source: "https://www.sydneytourism.org/sydney-chinatown-food-guide/"}
+  stood: true
+  access: {value: open, source: "https://www.sydneytourism.org/sydney-chinatown-food-guide/", note: "at lunch and in the evening, each stall in its own hours; most dishes 12 to 18 dollars (page of November 2026)"}
+  visible: something
+  address: "Dixon Street and Sussex Street, Haymarket NSW 2000"
+  picture: "Dixon House, Chinatown Sydney.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket"
+  - "https://www.sydneytourism.org/sydney-chinatown-food-guide/"
+  - "https://www.marketcity.com.au/food-court/"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/gumshara-ramen"
+unmodelled:
+  - fact: "The food courts of Sydney's Chinatown are several halls in different buildings, not one place"
+    missing: "a subject that is several places of one sort in one quarter; the gold can name it only as an area"
+notes: |
+  Halls of small kitchens round shared tables in the buildings of Chinatown, where one eats noodles, roast meats, curry or ramen for little money. The tourist office names three: Eating World, the Sussex Centre and Dixon House.
+  Not all are left. The food court on Dixon Street where Gumshara began has shut, and a guide of November 2026 sends its readers to the Sussex Centre on Sussex Street and to the large food court over Paddy's Markets in Market City.
+  The picture shows the stairs to the food court of Dixon House.

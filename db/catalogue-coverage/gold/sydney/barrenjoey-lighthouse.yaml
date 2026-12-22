@@ -9,6 +9,7 @@ statements:
   location: {value: {lat: -33.58019, lon: 151.32982}, source: "https://www.openstreetmap.org/way/1244693280", note: "inside OpenStreetMap's outline of the lighthouse; Wikidata's point lies 3 m outside it"}
   placed_in: Australia > New South Wales > Sydney
   within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/barrenjoey-lighthouse", note: "on Barrenjoey Head, a part of the park; the article says the same"}
+  part_of: {value: northern-beaches-day-trip, role: member, ordinal: 3, source: "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"}
   construction:
     - {from: "1880-04", until: "1881-08-01", source: "https://en.wikipedia.org/wiki/Barrenjoey_Head_Lighthouse", note: "from the foundation stone to the day the light was first shown"}
   maker:
@@ -30,6 +31,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/barrenjoey-lighthouse-tour"
   - "https://www.wikidata.org/wiki/Q15196838"
   - "https://www.openstreetmap.org/way/1244693280"
+  - "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"
 unmodelled:
   - fact: "The Barrenjoey Head lightstation was put on the New South Wales State Heritage Register on 2 April 1999"
     missing: "a state's listing of a lighthouse and its year"

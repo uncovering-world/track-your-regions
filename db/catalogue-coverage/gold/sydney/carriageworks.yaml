@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carriageworks
+ids: {wikidata: Q16247182}
+statements:
+  name: Carriageworks
+  alias: [Eveleigh Carriage Workshops]
+  shape: area
+  location: {lat: -33.8942, lon: 151.1916}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: redfern, source: "https://en.wikipedia.org/wiki/Carriageworks"}
+  construction:
+    - {until: "2013-08", source: "https://en.wikipedia.org/wiki/Carriageworks", note: "5,000 square metres more of the old workshops taken in"}
+    - {from: "2003", until: "2007", source: "https://en.wikipedia.org/wiki/Carriageworks", note: "the workshops made ready for the arts, step by step"}
+    - {from: "1880", until: "1889", source: "https://en.wikipedia.org/wiki/Carriageworks", note: "the railway workshops; their own article has the works begun in 1882 and these sheds built from 1884"}
+  maker:
+    - {value: John Whitton, role: architect, source: "https://en.wikipedia.org/wiki/Eveleigh_Railway_Workshops", note: "the workshops"}
+    - {value: George Cowdery, role: designer, source: "https://en.wikipedia.org/wiki/Eveleigh_Railway_Workshops", note: "the workshops"}
+    - {value: George Fishburn, role: builder, source: "https://en.wikipedia.org/wiki/Eveleigh_Railway_Workshops", note: "the workshops"}
+    - {value: Tonkin Zulaikha Greer, role: architect, source: "https://en.wikipedia.org/wiki/Carriageworks", note: "the arts centre"}
+  use:
+    - {value: arts centre, from: "2007", source: "https://en.wikipedia.org/wiki/Carriageworks", note: "the official opening; artists worked in it from 2003"}
+    - {value: railway carriage workshops, from: "1889", until: "1988", source: "https://en.wikipedia.org/wiki/Carriageworks"}
+  closure: {from: "2020-05-04", until: "2020-08", source: "https://en.wikipedia.org/wiki/Carriageworks", note: "the company that runs it went into administration when events were banned"}
+  stood: {from: "1889", source: "https://en.wikipedia.org/wiki/Carriageworks"}
+  access: {value: open, source: "https://carriageworks.com.au/visit/", note: "Mondays and Tuesdays 9:30 to 16:00, Wednesdays and Thursdays to 17:30, Fridays and Saturdays to 21:30, Sundays to 17:00; the farmers' market on Saturdays 8:00 to 13:00, the last of 2026 on 19 December and the next on 16 January 2027 (pages of December 2026)"}
+  visible: something
+  address: "245 Wilson Street, Eveleigh NSW 2015"
+  website: https://carriageworks.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Carriageworks"
+  picture: "Toby Burrows.jpg"
+  outline: {osm: way/24415904}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Carriageworks"
+  - "https://en.wikipedia.org/wiki/Eveleigh_Railway_Workshops"
+  - "https://carriageworks.com.au/visit/"
+  - "https://carriageworks.com.au/about/"
+  - "https://carriageworks.com.au/events/carriageworks-farmers-market/"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/redfern-and-waterloo/attractions/carriageworks"
+unmodelled:
+  - fact: "The Eveleigh Railway Workshops in Sydney, of which Carriageworks is a part, were put on the Register of the National Estate on 26 April 1988 and on the New South Wales State Heritage Register on 2 April 1999, number 1140"
+    missing: "a state's listing of a building and its year"
+notes: |
+  The sheds where the state's railway carriages were built and mended for a century, now Australia's largest centre for contemporary art and performance: theatre, dance, exhibitions, fashion shows and fairs. The Great Strike of 1917 started within these walls.
+  On Saturday mornings there is a farmers' market. It is about eight minutes on foot from Redfern station. The article puts it in Redfern and the house itself in Eveleigh.

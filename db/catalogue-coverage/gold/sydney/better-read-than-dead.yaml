@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: better-read-than-dead
+statements:
+  name: Better Read Than Dead
+  shape: point
+  location: {value: {lat: -33.89615, lon: 151.180366}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/better-read-dead", note: "the tourist office's point"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/better-read-dead"}
+  use: {value: bookshop, source: "https://www.betterread.com.au/discount-books/contact-us.do"}
+  stood: true
+  access: {value: open, source: "https://www.betterread.com.au/discount-books/contact-us.do", note: "Monday to Saturday 9:30 to 21:00, Sunday 10:00 to 18:00, shut on Good Friday and Christmas Day; read in December 2026"}
+  visible: something
+  address: "265 King Street, Newtown NSW 2042"
+  website: https://www.betterread.com.au/
+  picture: "Interior of Better Read Than Dead bookshop December 2022.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/better-read-dead"
+  - "https://www.betterread.com.au/discount-books/contact-us.do"
+  - "https://www.sydney.com/articles/best-bookstores-in-sydney"
+  - "https://www.betterread.com.au/"
+notes: |
+  A bookshop of new books on King Street, open until nine in the evening, with talks by authors on the floor above and book clubs. The tourist office says that it has been there for over two decades.
