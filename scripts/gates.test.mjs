@@ -266,8 +266,19 @@ describe('what a change asks for', () => {
     const image = applying(['db/Dockerfile']);
     expect(image).toContain('security:py:deps');
     expect(image).toContain('lint:docker');
+    expect(image).toContain('security:image');
     for (const gate of ['check:py', 'security:py:bandit', 'test:py']) expect(image).not.toContain(gate);
     expect(applying(['db/requirements.txt'])).toContain('security:py:deps');
+  });
+
+  it('asks the image scan for a change to any image the stack builds, and not for a Node dependency (#3013)', () => {
+    // The scan reads a Node image's system packages; its libraries are npm audit's.
+    for (const path of ['backend/Dockerfile', 'frontend/Dockerfile', 'cv-python/Dockerfile']) {
+      expect(applying([path]), path).toContain('security:image');
+      expect(outputs([path]).job_trivy, path).toBe('true');
+    }
+    expect(applying(['backend/package-lock.json'])).toContain('security:deps');
+    expect(applying(['backend/package-lock.json'])).not.toContain('security:image');
   });
 
   it('asks the gold standard\'s gate, the backend unit lane and gitleaks for a gold file, and no Semgrep scan', () => {

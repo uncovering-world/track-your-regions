@@ -433,9 +433,11 @@ jobs:
         run: npm run security:py:semgrep
 
   trivy-image:
+    # Every image, though the name says one: a required check of main's ruleset
+    # is found by its name (docs/tech/gates.md § How CI applies the map).
     name: Trivy Image Scan (cv-python)
     runs-on: ubuntu-latest
-    # Not behind `build`: this job builds the image it scans, and the Node
+    # Not behind `build`: this job builds the images it scans, and the Node
     # build is not one of its inputs. A change to cv-python alone must be
     # scanned, and that change does not ask for a build at all — behind
     # `build`, the scan would never run for it.
@@ -458,18 +460,10 @@ jobs:
       - name: Pull Docker Hub images through mirror.gcr.io
         run: scripts/ci-docker-mirror.sh
 
-      - name: Build cv-python image
-        run: docker build -t track-your-regions/cv-python:scan ./cv-python
-
-      - name: Trivy scan (HIGH, CRITICAL)
-        # Pinned to v0.36.0 commit SHA per GitHub Actions secure-use guidance
-        # (avoid mutable @master / @v0.36.0 tag refs that can be repointed).
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: track-your-regions/cv-python:scan
-          severity: HIGH,CRITICAL
-          exit-code: '1'
-          ignore-unfixed: true
+      # The script a machine runs by hand, so the two cannot drift: it builds
+      # each image and scans it (scripts/scan-image.sh, #3013).
+      - name: Build and scan every image (HIGH, CRITICAL)
+        run: npm run security:image
 
   e2e-smoke:
     # A required check (docs/tech/gates.md § How CI applies the map). It starts

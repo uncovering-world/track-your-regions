@@ -1,5 +1,11 @@
 FROM node:22-alpine
 
+# Alpine's security patches at build time, rather than the package set Docker
+# Hub last baked into the base (#3013). A cached layer keeps the patches of the
+# day it was built, so scripts/scan-image.sh sets PATCHES_AS_OF to rerun it.
+ARG PATCHES_AS_OF=
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 # Install as the `node` user, not root: Vite writes its dependency-optimizer

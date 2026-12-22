@@ -6,7 +6,13 @@
 # backend, whose database lane runs the layer's spec on a cut of the planet.
 ARG BASE=node-alpine
 
+# Each base takes the distribution's security patches at build time rather than
+# the package set Docker Hub last baked into it (#3013). A cached layer keeps
+# the patches of the day it was built, so scripts/scan-image.sh sets
+# PATCHES_AS_OF to rerun the step.
 FROM node:22-alpine AS node-alpine
+ARG PATCHES_AS_OF=
+RUN apk upgrade --no-cache
 
 FROM node:22-trixie-slim AS node-osm
 # osmium cuts the layer from the planet and applies the daily diffs; osm2pgsql
@@ -15,8 +21,10 @@ FROM node:22-trixie-slim AS node-osm
 # has from busybox and the slim Debian image does not ship. Their versions
 # follow the Debian release of the base image, as the GADM loader's do, so they
 # are not pinned one by one.
+ARG PATCHES_AS_OF=
 # hadolint ignore=DL3008
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
         bzip2 \
         osmium-tool \
