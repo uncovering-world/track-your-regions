@@ -2493,9 +2493,11 @@ the live pool collects it and the pipeline counts it as held nowhere.
 An id is never a name (#3164). Where an item has no label in `LABEL_LANGS`, its
 name is the title of one of its Wikipedia articles, with the edition's
 disambiguation in brackets left out: the English article, else the article in
-its country's language (`ownArticleOf`), else the first edition by name
-(`namedTermsOf` in `sync/subset/names.ts`). That names, for instance, the memorial
-to the children of Krasny Bereg (Q96781729), which has only Belarusian and
+the language of the country it stands in (`placedCountriesOf`, `ownArticleOf`:
+its placement's, or, until it is placed, the one its own coordinate lies in),
+else the first edition by name (`namedTermsOf` in `sync/subset/names.ts`). That
+names, for instance, the memorial to the children of Krasny Bereg (Q96781729),
+which has only Belarusian and
 Russian articles. An item with neither a label nor an article is in no pool row
 of either source and is no venue: an unnamed place is offered to no reader. A
 container is the exception, since only a refusal's reason names it to a
@@ -8713,10 +8715,13 @@ country's language read the same way. A place whose English lead a failed fetch 
 model's unreadable answer (a refusal, one cut at the limit, one outside the asked shape: `linkOf`'s
 `read`), left unread is not, on that pass, so its English lead is asked again first (`LeadsRead.failed` from
 `fetchLeads` names a fetch whose retries were spent; a host's refusal, robots or `ai-input=no`,
-counts as no English lead). The language is Wikidata's
+counts as no English lead). The language is that of the country the place stands in, by its
+placement under the neutral point of view (`placedCountriesOf` in `places/placedCountries.ts`,
+`place_countries()`, #2977), never a country its item names (`P17`, ADR-0252 decision 3): Arabat
+Fortress, whose item names Russia and Ukraine, is read in Ukrainian, Visoki Dečani in Kosovo's
+languages and Mediolanum, whose item names a state long gone, in Italian. Wikidata says the rest
 (`fetchOwnLanguageArticles`, from the local subset in `subset/ownLanguage.ts` where the run reads
-it, live otherwise): the place's standing countries (`P17` at its best rank, no end time), each
-country's official languages (`P37`, the same, leaving out one whose *applies to part* `P518` or
+it, live otherwise): each country's official languages (`P37`, the same, leaving out one whose *applies to part* `P518` or
 *valid in place* `P3005` confines it to a part, `REGIONAL_QUALIFIERS`), each language's Wikimedia
 language code (`P424`) and the edition that code names (`wikiOfLanguage` in
 `services/wikipediaEditionNames.ts`). A language with no code of its own at its best rank takes
@@ -8731,19 +8736,23 @@ over, and the ISO codes (`P218`, `P305`) are never read (Moldovan's `mo` names a
 code gives its country's places the English reading. The first of them, country by country and language by
 language, whose edition holds an article about the place is read (`ownArticleOf`); English is
 passed over, so a place in a country of English alone keeps its English reading, one in India is
-read in Hindi and one in Canada in French. The order is the statements' own in the subset, and
-item order live, which keeps none. One own-language lead is read per place.
+read in Hindi and one in Canada in French. Countries are taken in item order; languages in their
+statements' order in the subset, and item order live, which keeps none. A place whose countries give
+no language, since neither its placement nor, for an arrival not placed yet, its own coordinate
+(`point_regions()`) finds it in one, or the one it is in is one whose item states no nationwide
+official language (the United States; Martinique, where Fort-de-France Cathedral stands), is read in
+the reading languages after English (`FALLBACK_LANGUAGES`: German, French, Spanish, Italian, Dutch),
+as the target model looks for a name in the country's languages and then in any. One own-language
+lead is read per place.
 
 The country rule is **temporary**
 ([ADR-0208](../decisions/0208-a-monuments-dedication-is-also-read-from-its-lead-in-its-countrys-language.md)):
 once regions store the languages spoken and read in them (#1905), the step reads the list of the
 region a place stands in, and `places/ownLanguage.ts`, `subset/ownLanguage.ts` and
-`places/languageCodes.ts` are deleted. Until then it reads two cases coarsely. A regional language
-its country does not hold officially is not read: a monument in Barcelona is read in Spanish, since
-Catalan is Catalonia's official language and not Spain's, and one in Kazan in Russian, not Tatar.
-A place whose `P17` names more than one country, as Crimea's name Ukraine and Russia, is read in
-the first country's language by statement order, which is an order and no judgement about the
-territory; #1905's regional lists, which are not keyed to a country, resolve it. The lead is fetched
+`places/languageCodes.ts` are deleted. Until then a regional language its country does not hold
+officially is not read: a monument in Barcelona is read in Spanish, since Catalan is Catalonia's
+official language and not Spain's, and one in Kazan in Russian, not Tatar; #1905's regional
+lists, which are not keyed to a country, resolve it. The lead is fetched
 from that edition's API on the run's transport, User-Agent, pace and wait budget, flagged as a
 model's input (`leads` with a host, `leadOptions` in `commemorates.ts`), and marked as the English
 one is; a file link in the edition's own words (`Datei:`, `Файл:`) is dropped by its media

@@ -1,7 +1,7 @@
 # ADR-0208: A monument's dedication is also read from its lead in its country's language
 
 **Date:** 2026-11-15
-**Status:** Accepted
+**Status:** Accepted — decision 2 narrowed by [ADR-0252](0252-a-record-with-ground-is-placed-by-its-ground-alone.md): the country is the one the place's placement stands in (`place_countries()`), never its item's `P17` (#2977)
 **Issue:** [#2491](https://github.com/uncovering-world/track-your-regions/issues/2491), slice 2 of [#2472](https://github.com/uncovering-world/track-your-regions/issues/2472)
 
 ---

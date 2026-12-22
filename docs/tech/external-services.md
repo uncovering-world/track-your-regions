@@ -161,7 +161,8 @@ and is switched off in June 2027, and its hostname does not move over.
   1,500 characters) are sent to Jev for a visit reading (#1996) and for a kind reading (#2342), and
   the wikitext of a monument's lead (`fetchLeads`, section 0, one page an ask) to Claude and an
   OpenAI model for its dedication (#2472, ADR-0201): its English lead, and, where that names none
-  or there is none, its lead on the edition of its country's language, read from that
+  or there is none, its lead on the edition of its country's language (of a reading language where
+  its country gives none, `ownArticleOf`), read from that
   `<lang>.wikipedia.org` with the item of the link both models agree on resolved there
   (`pageprops`, `resolveWikipediaArticles`; #2491, ADR-0208). Both go through the same transport,
   turn, User-Agent (`userAgent({ bot: true })`) and pause as the English read, at most one more
