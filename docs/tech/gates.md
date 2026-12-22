@@ -740,7 +740,9 @@ does not pay for it, while the Node scan is pointed at the whole checkout with
 rule packs that carry Python rules, so `cv-python/` is one of its inputs and a
 cv-python change pays for both. `trivy-image` does not wait for `build`: it
 builds the images it scans, every one the stack builds (`scripts/scan-image.sh`), and a
-cv-python-only change asks for no build at all.
+cv-python-only change asks for no build at all. It also writes what each image holds, as
+CycloneDX, and keeps the files as the run's `sbom` artifact (`npm run security:sbom` by hand,
+#3014).
 
 The `e2e-smoke` job runs two lanes on one stack. The smoke step keeps the
 stack up when it is done (`TEST_REPORT_KEEP_ENV=1`), and the step after it

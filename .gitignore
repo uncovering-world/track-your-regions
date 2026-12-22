@@ -40,6 +40,8 @@ frontend/test-results/
 # Lighthouse: the performance lane's reports, bind-mounted out of the e2e
 # container.
 frontend/lighthouse-report/
+# What each image holds, written by npm run security:sbom.
+/sbom/
 
 # TypeScript
 *.tsbuildinfo
