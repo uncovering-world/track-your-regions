@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: darling-quarter
+statements:
+  name: Darling Quarter
+  shape: area
+  location: {value: {lat: -33.87504, lon: 151.20259}, source: "https://www.openstreetmap.org/way/931314460", note: "inside OpenStreetMap's outline of the block; no page read gives its coordinates"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://www.aspect-studios.com/projects/darling-quarter"}
+  construction:
+    - {until: "2024", source: "https://www.nsw.gov.au/media-releases/unveiling-new-darling-harbour-a-sound-shell-upsized-playground-and-expanded-chinese-garden", note: "a second playground of 2,000 square metres by The Ribbon, opened in May of that year"}
+    - {from: "2007", until: "2011", source: "https://www.aspect-studios.com/projects/darling-quarter", note: "the playground, the green and the buildings round them"}
+  maker:
+    - {value: ASPECT Studios, role: designer, source: "https://www.aspect-studios.com/projects/darling-quarter", note: "landscape; both playgrounds"}
+    - {value: FJMT, role: architect, source: "https://www.archdaily.com/178095/darling-quarter-aspect-studios-with-fjmt-architects"}
+  stood: {from: "2011", source: "https://www.archdaily.com/178095/darling-quarter-aspect-studios-with-fjmt-architects"}
+  access: {value: open, source: "https://www.aspect-studios.com/projects/darling-quarter", note: "a public space, the playground free; no page read gives hours"}
+  visible: something
+  website: "https://www.aspect-studios.com/projects/darling-quarter"
+  picture: "9701 Darling Quarter.jpg"
+  outline: {osm: way/931314460}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.aspect-studios.com/projects/darling-quarter"
+  - "https://www.nsw.gov.au/media-releases/unveiling-new-darling-harbour-a-sound-shell-upsized-playground-and-expanded-chinese-garden"
+  - "https://www.archdaily.com/178095/darling-quarter-aspect-studios-with-fjmt-architects"
+  - "https://www.aspect-studios.com/projects/the-ribbon-playground"
+  - "https://www.openstreetmap.org/way/931314460"
+notes: |
+  A block of 1.5 hectares between the city and Tumbalong Park, with offices and restaurants along a terraced lawn, an
+  old grove of melaleucas and, at its heart, the largest playground of the city centre, known for its play with water.
+  The playground of 2024 near the waterfront was made for older children and doubled the place to play. The land is
+  that of the Gadigal.

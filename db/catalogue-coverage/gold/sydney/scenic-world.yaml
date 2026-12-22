@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: scenic-world
+ids: {wikidata: Q3068362}
+statements:
+  name: Scenic World
+  alias: [Scenic World Blue Mountains]
+  shape: area
+  location: {value: {lat: -33.72896, lon: 150.30121}, source: "https://www.openstreetmap.org/way/160410829", note: "inside OpenStreetMap's outline of the main building; Wikidata's point lies 11 m outside it"}
+  address: "1 Violet Street, Katoomba NSW 2780"
+  placed_in: Australia > New South Wales > Blue Mountains
+  construction:
+    - {from: "2013-01", until: "2013-04", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "new tracks and carriages for the Scenic Railway"}
+    - {from: "2004", until: "2005-11", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "a new Scenic Skyway, and its second station on the far cliff"}
+    - {until: "2000", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "the Scenic Cableway, first called the Sceniscender"}
+    - {until: "1958", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "the first Scenic Skyway"}
+    - {from: "188X", until: "", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "the railway, built to haul coal and oil shale out of the valley"}
+  maker:
+    - {value: Doppelmayr, role: builder, source: "https://en.wikipedia.org/wiki/Scenic_World", note: "the Scenic Cableway and the new Scenic Skyway"}
+    - {value: CWA Constructions, role: builder, source: "https://en.wikipedia.org/wiki/Scenic_World", note: "the new Scenic Skyway, with Doppelmayr"}
+  stood: {from: "188X", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "the railway; as an attraction since 1945, when the mine was closed"}
+  use:
+    - {value: "scenic railway, cableways and forest walk", from: "1945", source: "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/scenic-world-blue-mountains"}
+    - {value: "railway of a coal and oil shale mine", from: "188X", until: "1945", source: "https://en.wikipedia.org/wiki/Scenic_World", note: "from 1928 it carried passengers at weekends"}
+  access: {value: open, source: "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/scenic-world-blue-mountains", note: "a ticket; the last train up from the valley is at 16:50, by the page on the Giant Stairway"}
+  visible: something
+  website: "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/scenic-world-blue-mountains"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Scenic_World"
+  picture: "Sky walk v Blue Mountains - panoramio.jpg"
+  outline: {osm: way/160410829}
+kinds:
+  theme-parks: {}
+  iconic-transport: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3068362"
+  - "https://en.wikipedia.org/wiki/Scenic_World"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/scenic-world-blue-mountains"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/giant-stairway"
+  - "https://www.openstreetmap.org/way/160410829"
+notes: |
+  Three rides and a forest walk at the edge of the Jamison Valley. The Scenic Railway runs 310 metres down the cliff,
+  at 52 degrees where it is steepest, and is called the world's steepest passenger railway; the Scenic Cableway goes
+  down beside it, and the Scenic Skyway crosses the gorge 270 metres above the ground, with a pane in its floor. At
+  the bottom a boardwalk of 2.4 km leads through the rainforest. One can ride down and walk back, or come up by the
+  railway after the Giant Stairway, which has a file of its own. A roller coaster, the Orphan Rocker, was begun in
+  1984 and never opened. The first Skyway cabin was withdrawn on 4 April 2004 and stands in the picnic area.

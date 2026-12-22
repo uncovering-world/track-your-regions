@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sea-life-sydney-aquarium
+ids: {wikidata: Q2591764}
+statements:
+  name: Sea Life Sydney Aquarium
+  alias: [Sydney Aquarium]
+  shape: point
+  location: {lat: -33.8694, lon: 151.2019}
+  address: "1-5 Wheat Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium"}
+  construction:
+    - {from: "2012", until: "2012-09", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium", note: "refurbished and opened again under its new name on 24 September"}
+    - {from: "2008", until: "2008-12", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium", note: "the Seal Sanctuary made over as Dugong Island"}
+    - {until: "2003-09", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium", note: "a new oceanarium for the seals"}
+    - {from: "1998", until: "1998-10", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium", note: "the Great Barrier Reef complex added"}
+    - {until: "1991-12", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium", note: "the first Seal Sanctuary"}
+    - {until: "1988", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium", note: "nearly two years of building; the roof is drawn as a great wave"}
+  stood: {from: "1988", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium"}
+  use: {value: aquarium, from: "1988", source: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium"}
+  access: {value: open, source: "https://www.visitsealife.com/sydney/plan-your-day/before-you-visit/opening-hours/", note: "a ticket; every day, 8:30-19:00 in the last week of 2026, with other hours by the calendar (page of December 2026)"}
+  visible: something
+  website: "https://www.visitsealife.com/sydney/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium"
+  picture: "Sydney Aquarium Sea Life.jpg"
+  outline: {osm: relation/18224617}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium"
+  - "https://www.visitsealife.com/sydney/plan-your-day/before-you-visit/opening-hours/"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/sea-life-sydney-aquarium"
+  - "https://www.visitsealife.com/sydney/"
+notes: |
+  The aquarium on the eastern shore of Darling Harbour, with tunnels under water among the sharks, a dugong named Pig,
+  a boat ride past penguins and a long tank of the Great Barrier Reef. Merlin Entertainments runs it, and Wild Life
+  Sydney next door, which has a file of its own.

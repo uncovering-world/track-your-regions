@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-park
+ids: {wikidata: Q7660094}
+statements:
+  name: Sydney Park
+  shape: area
+  location: {lat: -33.9105284, lon: 151.1846209}
+  address: "Sydney Park Road, St Peters NSW 2044"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "197X", until: "", source: "https://en.wikipedia.org/wiki/Sydney_Park", note: "made by laying soil and rubble over the closed rubbish tip; the tip had ceased by 1976, and the first plan is of 1982"}
+  use:
+    - {value: public park, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/sydney-park"}
+    - {value: municipal waste tip, from: "1948", until: "1976~", source: "https://en.wikipedia.org/wiki/Sydney_Park", note: "in the clay pits"}
+    - {value: brickworks, from: "1893", until: "1970", source: "https://en.wikipedia.org/wiki/Sydney_Park", note: "the Bedford Brickworks, opened by Josiah Gentle; another part of the article has them from 1887, and bricks made there by machine from the 1870s"}
+  stood: {from: "1991-02-11", source: "https://en.wikipedia.org/wiki/Sydney_Park", note: "as a park, by the infobox"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/sydney-park", note: "a public park; 24 hours a day, by the article"}
+  visible: something
+  website: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/sydney-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Park"
+  picture: "Sydney park....jpg"
+  outline: {osm: way/174137106}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Park"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/attractions/sydney-park"
+unmodelled:
+  - fact: "The brickworks area of Sydney Park was put on the City of Sydney's heritage list on 14 December 2012"
+    missing: "a council's listing of a part of a park and its year"
+  - fact: "The brick kilns and chimneys of the Bedford Brickworks stand in Sydney Park as heritage items"
+    missing: "a part older than the park it stands in, whose own time has no field"
+notes: |
+  A park of 41.6 hectares by St Peters station, all hills and wetlands made by hand: clay was dug there for bricks for
+  a century, the pits were filled with the city's rubbish, and the park was laid on top. The chimneys and kilns at the
+  corner of King Street are what is left of the brickworks. The ponds in the east clean storm water and have drawn
+  water birds, and black swans breed there. There is a large playground, a cycling track for children and an oval. The
+  council of South Sydney took the land over in 1990. The ground is declared contaminated and gives off methane, which
+  is watched.

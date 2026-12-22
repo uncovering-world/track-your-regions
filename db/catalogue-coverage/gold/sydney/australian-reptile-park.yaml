@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: australian-reptile-park
+ids: {wikidata: Q4273332}
+statements:
+  name: Australian Reptile Park
+  alias: ["Eric Worrell's Australian Reptile Park"]
+  shape: area
+  location: {value: {lat: -33.4182, lon: 151.277}, source: "https://www.wikidata.org/wiki/Q4273332"}
+  address: "Pacific Highway, Somersby NSW 2250"
+  placed_in: Australia > New South Wales > Central Coast
+  construction:
+    - {from: "2000", until: "2002-04", source: "https://www.reptilepark.com.au/about/about-the-park/our-history", note: "rebuilt after the fire of July 2000; the park was open again after seven weeks, and the rebuilding was closed by a grand reopening on 8 April 2002"}
+    - {from: "1995", until: "1996", source: "https://www.reptilepark.com.au/about/about-the-park/our-history", note: "the park at Somersby"}
+  maker: {value: Raybal, role: builder, source: "https://www.reptilepark.com.au/about/about-the-park/our-history", note: "the park at Somersby, and its rebuilding after the fire"}
+  stood: {from: "1996-09-07", source: "https://en.wikipedia.org/wiki/Australian_Reptile_Park", note: "at this site"}
+  closure: {from: "2000-07-17", until: "2000-09-09", source: "https://en.wikipedia.org/wiki/Australian_Reptile_Park", note: "after the fire"}
+  access: {value: open, source: "https://www.reptilepark.com.au/plan-your-visit", note: "a ticket; every day 9:00-17:00, shut on Christmas Day; some indoor parts close from 16:30 (page of 2026)"}
+  visible: something
+  website: "https://www.reptilepark.com.au/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Australian_Reptile_Park"
+  picture: "Entry to the Australian Reptile Park (78874325).jpg"
+  outline: {osm: way/91675833}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4273332"
+  - "https://en.wikipedia.org/wiki/Australian_Reptile_Park"
+  - "https://www.reptilepark.com.au/plan-your-visit"
+  - "https://www.reptilepark.com.au/about/about-the-park/our-history"
+  - "https://www.reptilepark.com.au/plan-your-visit/frequently-asked-questions"
+  - "https://www.visitnsw.com/destinations/central-coast/gosford-area/gosford/attractions/australian-reptile-park"
+  - "https://www.reptilepark.com.au/"
+unmodelled:
+  - fact: "The Australian Reptile Park began as the Ocean Beach Aquarium of Eric Worrell at Umina Beach, moved to Wyoming near Gosford in 1958, opened there on 3 October 1959, and moved to Somersby in 1996"
+    missing: "a zoo's founding at other sites before it came to this one"
+notes: |
+  A zoo of snakes, spiders, crocodiles and other Australian animals on the Central Coast, an hour's drive north of
+  Sydney, off the motorway. It milks snakes and funnel-web spiders and is the only supplier of their venom for
+  Australia's antivenoms. Its founder, the naturalist Eric Worrell, first sold venom from an aquarium by the sea, opened
+  in 1948 by the park's page and in 1950 by the article. Ploddy, a dinosaur 26 metres long put up in 1963, moved with
+  the park. In the fire of July 2000 most of the reptiles died.

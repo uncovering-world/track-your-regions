@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-botanic-garden-sydney
+ids: {wikidata: Q54489}
+statements:
+  name: Royal Botanic Garden Sydney
+  alias: [Royal Botanic Gardens, Sydney Botanic Gardens]
+  shape: area
+  location: {lat: -33.863889, lon: 151.216944}
+  address: "Mrs Macquaries Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2015", until: "2016", source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "the Calyx, in place of the Pyramid glasshouse of 1970-71"}
+    - {from: "1993", until: "1993", source: "https://www.botanicgardens.org.au/royal-botanic-garden-sydney/garden-highlights/sydney-fernery", note: "the Sydney Fernery"}
+    - {from: "1970", until: "1971", source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "the Pyramid glasshouse, pulled down in 2015"}
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "the superstructure of the Palm House"}
+    - {from: "1848", until: "1896", source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "Charles Moore's years as director: the sea wall and the ground won from Farm Cove, 1848-1879, and the Palm Grove, 1862"}
+    - {from: "1816", until: "", source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "first laid out under Governor Macquarie"}
+  maker:
+    - {value: John Barbacetto, role: architect, source: "https://www.botanicgardens.org.au/royal-botanic-garden-sydney/garden-highlights/sydney-fernery", note: "the Sydney Fernery, first a student project; the article spells him Barbeceto"}
+    - {value: Charles Moore, role: designer, source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "director 1848-1896; the overall structure and key elements"}
+    - {value: Joseph Maiden, role: designer, source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "director from 1896; named with Moore for the overall structure and key elements"}
+    - {value: George McRae, role: architect, source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "Government Architect; the superstructure of the Palm House"}
+    - {value: "Ancher, Mortlock & Murray", role: architect, source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "the Pyramid glasshouse"}
+  stood: {from: "1816", source: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", note: "founded by Governor Macquarie; by tradition on 13 June, when the road to Mrs Macquarie's Point was finished"}
+  access: {value: open, source: "https://www.botanicgardens.org.au/royal-botanic-garden-sydney/plan-your-visit", note: "free; every day of the year from 7:00, to 20:00 from November to February, 19:30 in October, 18:30 in March, 18:00 in April and September, 17:30 in May and August, 17:00 in June and July (page of 2026)"}
+  visible: something
+  website: "https://www.botanicgardens.org.au/royal-botanic-garden-sydney"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney"
+  picture: "2015-09-13 Royal Botanic Gardens, Sydney - Palm Groove.jpg"
+  outline: {osm: relation/3744999}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney"
+  - "https://www.botanicgardens.org.au/royal-botanic-garden-sydney/garden-highlights/sydney-fernery"
+  - "https://www.botanicgardens.org.au/royal-botanic-garden-sydney/plan-your-visit"
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-1800s"
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-1900s"
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-2000s"
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/you-are-cadi-traditional-lands-gadigal"
+  - "https://www.botanicgardens.org.au/royal-botanic-garden-sydney"
+unmodelled:
+  - fact: "The ground of the Royal Botanic Garden Sydney was from 1788 the first European farm in Australia, cleared under Governor Phillip on the land of the Cadigal"
+    missing: "what the ground was before the garden, a use older than the place's own start"
+  - fact: "The Garden Palace, built in 1879 for the Sydney International Exhibition on ground that is now part of the Royal Botanic Garden Sydney, burned down on 22 September 1882"
+    missing: "a building that stood in a garden and was lost, while the garden went on"
+  - fact: "The Royal Botanic Garden Sydney was put on the New South Wales State Heritage Register on 2 April 1999, together with the Domain"
+    missing: "a state's listing of a garden and its year"
+notes: |
+  The garden round Farm Cove, 30 hectares between the Opera House and the Domain, on the land of the Gadigal, which
+  their own language called Cadi. The oldest botanic garden in Australia, by its own page, it began as a part of the
+  Governor's Domain. The name became Royal in 1959, and in 1958-59 the Cahill Expressway cut it off from the Domain.
+  Sydney's first zoo was kept in the garden from 1862 and went to Moore Park in 1883. The Palm House was given its
+  superstructure in 1912 by the Government Architect, George McRae, and the garden's own page dates the Palm Grove of
+  today to 1879. Government House stands in the grounds and has a file of its own, and so has Mrs Macquarie's Chair in
+  the Domain.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lady-carrington-drive
+ids: {wikidata: Q24185554}
+statements:
+  name: Lady Carrington Drive
+  alias: [Lady Carrington Road]
+  shape: line
+  length_km: {value: 10, source: "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/lady-carrington-drive", note: "one way; the article and Wildwalks measure 9.7 km"}
+  location: {lat: -34.11431, lon: 151.04664}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/lady-carrington-drive"}
+  construction: {from: "1880", until: "1883", source: "https://en.wikipedia.org/wiki/Lady_Carrington_Drive", note: "built as a carriage road"}
+  stood: {from: "1883", source: "https://en.wikipedia.org/wiki/Lady_Carrington_Drive", note: "finished; opened to traffic in 1886 by Lady Carrington, wife of the Governor of New South Wales"}
+  use:
+    - {value: walking and cycling track, source: "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/lady-carrington-drive"}
+    - {value: carriage road, from: "1886", until: "", source: "https://en.wikipedia.org/wiki/Lady_Carrington_Drive", note: "closed to traffic when visitors had turned to the coast of the park; no page read gives the year"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/lady-carrington-drive", note: "on foot, about 3 hours one way, or by bicycle, 1 to 2; $12 a vehicle a day to enter the park, open 7:00-20:30 (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/lady-carrington-drive"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lady_Carrington_Drive"
+  picture: "Lady Carrington Drive.jpg"
+  line: {osm: relation/3489689}
+kinds:
+  hiking-trails-and-walks: {}
+  cycling-routes: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/cycling-trails/lady-carrington-drive"
+  - "https://en.wikipedia.org/wiki/Lady_Carrington_Drive"
+  - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/royal-national-park/lady-carrington-drive"
+notes: |
+  An old carriage road along the Hacking River, from Audley south to Sir Bertram Stevens Drive, now for walkers and
+  cyclists only. It crosses 15 creeks, each with an Aboriginal name; by the article they are names of birds. On the way
+  are Gibraltar Rock, which hangs over an old cobbled stretch, and the Jersey Spring with two sandstone troughs made for
+  the horses in 1892. A side path of a kilometre goes to the Palona Cave. It was the first scenic road finished in the
+  park.

@@ -5507,3 +5507,171 @@
   subject: sydney/shark-island
   class: field-scope
   missing: "the building of a part of a natural island, which states no construction of its own"
+- fact: "The Honeymoon Bridge, by which the Giant Stairway reaches the first of the Three Sisters, is closed for good for the risk of a rockfall, by the park's alert of 28 October 2026"
+  subject: sydney/giant-stairway
+  class: part-state
+  missing: "the closing of one part of a stairway while the rest stays open"
+- fact: "The Bondi to Manly Walk was announced on 25 November 2018 and officially opened on 8 December 2019"
+  subject: sydney/bondi-to-manly-walk
+  class: first-date
+  missing: "the day a walking route was opened that was made by joining older paths"
+- fact: "The National Pass is closed west of the middle crossing of Wentworth Falls for a major landslide, and the Valley of the Waters below Sylvia Falls for rockfall, by the park's alert of 20 October 2026, while its eastern end stays open"
+  subject: sydney/national-pass-wentworth-falls
+  class: part-state
+  missing: "the closing of one part of a walking track while another stays open"
+- fact: "The last part of the Six Foot Track, from the Binda Bush cabins to the Jenolan Caves, is closed while the Jenolan reserve is shut, until March 2027 by the park's alert"
+  subject: sydney/six-foot-track
+  class: part-state
+  missing: "the closing of one part of a walking track while the rest stays open"
+- fact: "Bowtells Swing Bridge, which carries the Six Foot Track over the Coxs River, was built by the Royal Australian Engineers in 1991 and opened in 1992; it was closed for safety in March 2023 and a contract to rebuild it was given in 2024"
+  subject: sydney/six-foot-track
+  class: field-scope
+  missing: "the building and closing of a bridge on a walking track"
+- fact: "The ground of the Royal Botanic Garden Sydney was from 1788 the first European farm in Australia, cleared under Governor Phillip on the land of the Cadigal"
+  subject: sydney/royal-botanic-garden-sydney
+  class: founding
+  missing: "what the ground was before the garden, a use older than the place's own start"
+- fact: "The Garden Palace, built in 1879 for the Sydney International Exhibition on ground that is now part of the Royal Botanic Garden Sydney, burned down on 22 September 1882"
+  subject: sydney/royal-botanic-garden-sydney
+  class: part-state
+  missing: "a building that stood in a garden and was lost, while the garden went on"
+- fact: "The Royal Botanic Garden Sydney was put on the New South Wales State Heritage Register on 2 April 1999, together with the Domain"
+  subject: sydney/royal-botanic-garden-sydney
+  class: designation
+  missing: "a state's listing of a garden and its year"
+- fact: "The Domain in Sydney was put on the New South Wales State Heritage Register on 2 April 1999, together with the Royal Botanic Garden"
+  subject: sydney/the-domain
+  class: designation
+  missing: "a state's listing of a park and its year"
+- fact: "Before it was Hyde Park, the ground in Sydney was known as the Common, the Exercising Ground, the Cricket Ground or the Racecourse"
+  subject: sydney/hyde-park
+  class: founding
+  missing: "what the ground was before the park, a use older than the place's own start"
+- fact: "Hyde Park in Sydney was put on the New South Wales State Heritage Register on 13 December 2011"
+  subject: sydney/hyde-park
+  class: designation
+  missing: "a state's listing of a park and its year"
+- fact: "Centennial Park in Sydney was put on the Australian National Heritage List on 3 October 2018"
+  subject: sydney/centennial-park
+  class: designation
+  missing: "a nation's listing of a park and its year"
+- fact: "Parramatta Park was gazetted as a National Park in 1917"
+  subject: sydney/parramatta-park
+  class: designation
+  missing: "a designation of a park by the state and its year"
+- fact: "The ground of Victoria Park in Sydney was a part of Grose Farm, which was set aside for the University of Sydney in 1853"
+  subject: sydney/victoria-park
+  class: founding
+  missing: "what the ground was before the park, a use older than the place's own start"
+- fact: "Victoria Park in Sydney was put on the New South Wales State Heritage Register on 31 August 2018, together with the University of Sydney, and on the City of Sydney's heritage list on 14 December 2012"
+  subject: sydney/victoria-park
+  class: designation
+  missing: "a state's and a council's listings of a park and their years"
+- fact: "The brick kilns and chimneys of the Bedford Brickworks stand in Sydney Park as heritage items"
+  subject: sydney/sydney-park
+  class: reused-part
+  missing: "a part older than the park it stands in, whose own time has no field"
+- fact: "The headland where Barangaroo Reserve lies was cut away after 1836 for wharves and later became a container terminal, before it was built up again as a park"
+  subject: sydney/barangaroo-reserve
+  class: founding
+  missing: "what the ground was before the park, a use older than the place's own start"
+- fact: "The ground of Cook and Phillip Park in Sydney was a convict garden in 1819, and Boomerang Street was laid across it in 1855 along an Aboriginal walking track"
+  subject: sydney/cook-and-phillip-park
+  class: founding
+  missing: "what the ground was before the park, a use older than the place's own start"
+- fact: "The Iron Wharf of 1874, called the first full iron wharf in the world, stood where Tumbalong Park now lies"
+  subject: sydney/tumbalong-park
+  class: founding
+  missing: "what the ground was before the park, a use older than the place's own start"
+- fact: "The Paddington Reservoir was put on the New South Wales State Heritage Register on 2 April 1999, after the National Trust had classified it in 1985"
+  subject: sydney/paddington-reservoir-gardens
+  class: designation
+  missing: "a state's and a trust's listings of a building and their years"
+- fact: "The Chinese Garden of Friendship in Sydney was put on the New South Wales State Heritage Register on 5 October 2018"
+  subject: sydney/chinese-garden-of-friendship
+  class: designation
+  missing: "a state's listing of a garden and its year"
+- fact: "The land of Wendy's Secret Garden belongs to the state of New South Wales, which let it to North Sydney Council on 9 October 2015 for 30 years with an option for 30 more"
+  subject: sydney/wendy-s-secret-garden
+  class: owner
+  missing: "who owns the ground of a garden and who holds it on a lease"
+- fact: "The ground of the Auburn Botanic Gardens was dug for clay early in the 1900s and then used as a rubbish dump, before the gardens were begun in 1969"
+  subject: sydney/auburn-botanic-gardens
+  class: founding
+  missing: "what the ground was before the garden, a use older than the place's own start"
+- fact: "Nielsen Park was put on the New South Wales State Heritage Register on 28 August 2017"
+  subject: sydney/nielsen-park
+  class: designation
+  missing: "a state's listing of a park and its year"
+- fact: "The zoo of Sydney was opened in 1884 at Billy Goat Swamp in Moore Park, before its animals were moved to Taronga in 1916"
+  subject: sydney/taronga-zoo
+  class: founding
+  missing: "a zoo's founding at another site before it came to this one"
+- fact: "The Australian Reptile Park began as the Ocean Beach Aquarium of Eric Worrell at Umina Beach, moved to Wyoming near Gosford in 1958, opened there on 3 October 1959, and moved to Somersby in 1996"
+  subject: sydney/australian-reptile-park
+  class: founding
+  missing: "a zoo's founding at other sites before it came to this one"
+- fact: "The ground of Luna Park Sydney was from 1924 the works where Dorman Long made the steel parts of the Sydney Harbour Bridge"
+  subject: sydney/luna-park-sydney
+  class: founding
+  missing: "what the ground was before the park, a use older than the place's own start"
+- fact: "Luna Park Sydney was put on the New South Wales State Heritage Register in February 2010"
+  subject: sydney/luna-park-sydney
+  class: designation
+  missing: "a state's listing of an amusement park and its year"
+- fact: "iFLY Downunder in Penrith is a hall for indoor skydiving, where visitors float on the air of a wind tunnel"
+  subject: sydney/ifly-downunder
+  class: no-kind
+  missing: "a kind for a hall of one thrill or sport that is no theme park"
+- fact: "The Blue Mountains Heritage Centre at Blackheath is the visitor centre of the national park, with a permanent exhibition"
+  subject: sydney/blue-mountains-heritage-centre
+  class: no-kind
+  missing: "a kind for a park's visitor centre, which is no museum"
+- fact: "Audley in the Royal National Park is a riverside picnic ground with a boatshed, a dance hall and a visitor centre"
+  subject: sydney/audley
+  class: no-kind
+  missing: "a kind for a picnic ground or a day-trip spot inside a national park"
+- fact: "The floodgates of the weir at Audley were built in 1900, its boatshed has worked since 1893, and its dance hall was built in 1949 and refurbished in 2010"
+  subject: sydney/audley
+  class: field-scope
+  missing: "the building of parts of a locality, which states no construction of its own"
+- fact: "The house at Everglades in Leura is attributed to Paul Sorensen, and Henri Van de Velde may have had a hand in the garden"
+  subject: sydney/everglades-gardens
+  class: uncertain
+  missing: "a maker held as attributed, apart from one known for certain"
+- fact: "A large house of Mrs Stonier, built in 1915-16, stood at Everglades in Leura where the Van de Veldes put theirs twenty years later"
+  subject: sydney/everglades-gardens
+  class: founding
+  missing: "what stood on the ground before the present house"
+- fact: "Everglades in Leura was put on the New South Wales State Heritage Register on 1 March 2002"
+  subject: sydney/everglades-gardens
+  class: designation
+  missing: "a state's listing of a garden and its year"
+- fact: "Greycliffe House, a villa designed by John Hilly and finished in 1851, stands in Nielsen Park and is older than the park"
+  subject: sydney/nielsen-park
+  class: reused-part
+  missing: "a part older than the park it stands in, whose own time has no field"
+- fact: "The backdrop of the garden theatre at Everglades in Leura is the sandstone porch of the London Chartered Bank of Australia, built in George Street, Sydney, in 1866"
+  subject: sydney/everglades-gardens
+  class: reused-part
+  missing: "a part older than the place it stands in, brought from another building"
+- fact: "The Sky Safari cable car of Taronga Zoo, opened in 1987, was taken out of use on 31 January 2023, and a new one is planned to open late in 2027"
+  subject: sydney/taronga-zoo
+  class: part-state
+  missing: "the closing of one part of a zoo while the rest stays open"
+- fact: "The brickworks area of Sydney Park was put on the City of Sydney's heritage list on 14 December 2012"
+  subject: sydney/sydney-park
+  class: designation
+  missing: "a council's listing of a part of a park and its year"
+- fact: "The Blue Mountains Botanic Garden at Mount Tomah is on the New South Wales heritage register, by the article, which gives no year"
+  subject: sydney/blue-mountains-botanic-garden-mount-tomah
+  class: designation
+  missing: "a state's listing of a garden"
+- fact: "The ground of Wendy's Secret Garden was filled railway land behind a siding, where rubbish was dumped for a hundred years before 1992"
+  subject: sydney/wendy-s-secret-garden
+  class: founding
+  missing: "what the ground was before the place, a use older than the place's own start"
+- fact: "The ground of Bicentennial Park in Sydney was in part a rubbish dump until the park was made in the 1980s"
+  subject: sydney/bicentennial-park-sydney-olympic-park
+  class: founding
+  missing: "what the ground was before the place, a use older than the place's own start"

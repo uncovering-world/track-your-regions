@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garigal-aboriginal-heritage-walk-west-head
+statements:
+  name: Aboriginal Heritage Walk
+  alias: [Aboriginal Heritage Track]
+  shape: line
+  length_km: {value: 4.4, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk", note: "a loop, 2.5 to 3.5 hours; an easy 1 km there and back leads to the Red Hands Cave and the engravings alone"}
+  location: {value: {lat: -33.58547, lon: 151.3046}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk", note: "on the loop, near the Resolute picnic area"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk", note: "at West Head"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk", note: "$12 a vehicle a day to enter the park; the gates to West Head are open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year; visitors are asked not to touch the art (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk"
+  picture: {rule: "the bush track at West Head on the way to the Red Hands Cave, without the engravings close up", note: "no picture of the walk was found on Commons in December 2026"}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk"
+  - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/ku-ring-gai-chase-national-park/aboriginal-heritage-track"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/hornsby-and-ku-ring-gai-national-park/attractions/aboriginal-heritage-walk"
+notes: |
+  A loop from the Resolute picnic area on West Head to rock art and engravings of the Aboriginal people of West Head,
+  graded 4. The Red Hands Cave, which has a file of its own, is within ten minutes of the start; then come engravings,
+  an occupation shelter where families lit fires in the cold months, and the view from West Head lookout. The park's
+  page says that it is not known how old some of the art is; Wildwalks gives the hands about 2,000 years. The page
+  tells of the smallpox that struck the people of West Head within a year of the First Fleet, and asks visitors to pay
+  their respects. The survey's name adds the word Garigal, which none of the pages read uses for this walk.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: everglades-gardens
+ids: {wikidata: Q5417133}
+statements:
+  name: Everglades House & Gardens
+  alias: [Everglades, Everglades Gardens]
+  shape: area
+  location: {value: {lat: -33.72168, lon: 150.33719}, source: "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/leura/attractions/everglades-house-gardens-national-trust-nsw"}
+  address: "37 Everglades Avenue, Leura NSW 2780"
+  placed_in: Australia > New South Wales > Blue Mountains
+  construction: {from: "1933", until: "1938", source: "https://en.wikipedia.org/wiki/Everglades,_Leura", note: "garden and house; the National Trust's page has the garden begun in 1934"}
+  maker:
+    - {value: Paul Sorensen, role: designer, source: "https://www.nationaltrust.org.au/places/everglades/", note: "the garden; the house is attributed to him by the article"}
+    - {value: Ted Cohen, role: builder, source: "https://en.wikipedia.org/wiki/Everglades,_Leura"}
+  stood: {from: "1938", source: "https://en.wikipedia.org/wiki/Everglades,_Leura"}
+  use:
+    - {value: "house and garden shown by the National Trust", from: "1962", source: "https://en.wikipedia.org/wiki/Everglades,_Leura", note: "bought by the trust in that year"}
+    - {value: creative arts centre, from: "1982", until: "1987", source: "https://en.wikipedia.org/wiki/Everglades,_Leura", note: "of the City of Blue Mountains, which leased the place from 1981"}
+    - {value: country house, from: "193X", until: "1947", source: "https://en.wikipedia.org/wiki/Everglades,_Leura", note: "of Henri Van de Velde, until his death"}
+  access: {value: open, source: "https://www.nationaltrust.org.au/places/everglades/", note: "a ticket, $17; Wednesday to Monday 10:00-16:00, shut from 24 to 26 December and on 1 January (page of 2026)"}
+  visible: something
+  website: "https://www.nationaltrust.org.au/places/everglades/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Everglades,_Leura"
+  picture: "Everglades garden.JPG"
+  outline: {osm: way/844714041}
+kinds:
+  parks-and-gardens: {type: garden}
+  historic-houses: {}
+sources:
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/leura/attractions/everglades-house-gardens-national-trust-nsw"
+  - "https://en.wikipedia.org/wiki/Everglades,_Leura"
+  - "https://www.nationaltrust.org.au/places/everglades/"
+  - "https://www.nationaltrust.org.au/places/everglades-house-gardens/history/"
+unmodelled:
+  - fact: "The backdrop of the garden theatre at Everglades in Leura is the sandstone porch of the London Chartered Bank of Australia, built in George Street, Sydney, in 1866"
+    missing: "a part older than the place it stands in, brought from another building"
+  - fact: "The house at Everglades in Leura is attributed to Paul Sorensen, and Henri Van de Velde may have had a hand in the garden"
+    missing: "a maker held as attributed, apart from one known for certain"
+  - fact: "A large house of Mrs Stonier, built in 1915-16, stood at Everglades in Leura where the Van de Veldes put theirs twenty years later"
+    missing: "what stood on the ground before the present house"
+  - fact: "Everglades in Leura was put on the New South Wales State Heritage Register on 1 March 2002"
+    missing: "a state's listing of a garden and its year"
+notes: |
+  A garden of the 1930s on a steep slope above the Jamison Valley: terraces with dry-stone walls, a grotto pool, a
+  garden theatre and views to Mount Solitary, round a house of the Art Deco. A Mrs Stonier had named the place
+  Everglades and lived there from 1915-16, in a large home by the article and a small weatherboard cottage by the
+  National Trust. The garden of today was made for Henri Van de Velde, a businessman born in Belgium, by the gardener
+  Paul Sorensen, born and trained in Denmark. The cherries and tulips flower in spring and the trees colour in autumn.
+  The old squash courts are a gallery. A Shakespeare festival has been played in the garden in January. The back of
+  the garden theatre is the sandstone porch of a bank of 1866, brought from George Street in Sydney. The land is
+  Dharug and Gundungurra country.

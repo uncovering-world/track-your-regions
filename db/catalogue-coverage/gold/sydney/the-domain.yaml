@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-domain
+ids: {wikidata: Q844407}
+statements:
+  name: The Domain
+  alias: ["The Domain, Sydney", Sydney Domain]
+  shape: area
+  location: {lat: -33.86833, lon: 151.21472}
+  address: "Art Gallery Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1810", until: "1817", source: "https://en.wikipedia.org/wiki/The_Domain,_Sydney", note: "walled and given its roads under Governor Macquarie"}
+  stood: {from: "1831", source: "https://en.wikipedia.org/wiki/The_Domain,_Sydney", note: "as a public park: the public was formally invited by Governor Darling; as the Governor's own ground it is older"}
+  use:
+    - {value: public park, from: "1831", source: "https://en.wikipedia.org/wiki/The_Domain,_Sydney"}
+    - {value: "Governor's private ground", from: "1788", until: "1831", source: "https://en.wikipedia.org/wiki/The_Domain,_Sydney", note: "set aside by Governor Phillip; named the Governor's Domain by Bligh in 1807"}
+  access: {value: open, source: "https://www.botanicgardens.org.au/domain-sydney", note: "every day; parts are fenced off for concerts and other events (page of 2026)"}
+  visible: something
+  website: "https://www.botanicgardens.org.au/domain-sydney"
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Domain,_Sydney"
+  picture: "Domain1.JPG"
+  outline: [{osm: way/1224921215}, {osm: way/282035313}, {osm: relation/3744998}]
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Domain,_Sydney"
+  - "https://www.botanicgardens.org.au/domain-sydney"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/attractions/the-domain"
+  - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-1900s"
+unmodelled:
+  - fact: "The Domain in Sydney was put on the New South Wales State Heritage Register on 2 April 1999, together with the Royal Botanic Garden"
+    missing: "a state's listing of a park and its year"
+notes: |
+  Open lawns of 34 hectares behind the Art Gallery and Parliament House, on Gadigal country, for sport, concerts,
+  rallies and speeches. Governor Phillip set the land aside for the Crown, and in the nineteenth century its western
+  edge was given over to public buildings, the Hospital, the Mint and Parliament House among them. Cricket was played
+  there from the 1850s to the early 1870s, before other grounds took it.
+  The Cahill Expressway parted it from the Botanic Garden in the 1950s, and a land bridge of 2005 joins it again to the
+  Art Gallery and Mrs Macquarie's Road. The gallery, Mrs Macquarie's Chair and the Andrew (Boy) Charlton Pool have files
+  of their own.

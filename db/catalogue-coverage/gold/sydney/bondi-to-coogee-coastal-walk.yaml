@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bondi-to-coogee-coastal-walk
+ids: {wikidata: Q14210728}
+statements:
+  name: Bondi to Coogee coastal walk
+  shape: line
+  length_km: {value: 6, source: "https://www.sydney.com/things-to-do/nature-and-parks/walks/bondi-to-coogee-coastal-walk", note: "one way, 2 to 3 hours"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.waverley.nsw.gov.au/scenic-walks/bondi-coogee-coastal-walk", note: "a public path along the coast, with several sections of stairs; the full route is not for prams (page of 2026)"}
+  visible: something
+  website: "https://www.waverley.nsw.gov.au/scenic-walks/bondi-coogee-coastal-walk"
+  picture: "Mackenzies Bay Tamarama-5.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.sydney.com/things-to-do/nature-and-parks/walks/bondi-to-coogee-coastal-walk"
+  - "https://www.waverley.nsw.gov.au/scenic-walks/bondi-coogee-coastal-walk"
+  - "https://www.bonditomanly.com/7-days"
+notes: |
+  A signposted walk one way along the beaches, parks and cliff tops of the eastern suburbs, from Bondi Pavilion on
+  Bondi Beach south to Coogee Beach, or the other way. It passes Tamarama, Bronte, Waverley Cemetery, Clovelly and
+  Gordons Bay, which have files of their own, and one can swim at the beaches on the way. At Mackenzies Point there
+  are Aboriginal engravings of fish, a whale, a shark and human figures. Dogs are allowed on leads. It is not stated
+  as a part of the Bondi to Manly Walk: that one starts at Bondi Beach too, but goes up the coast to Watsons Bay on
+  its first day. No page read tells who made the path or when.

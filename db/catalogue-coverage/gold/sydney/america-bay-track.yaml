@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: america-bay-track
+statements:
+  name: America Bay Track
+  alias: [America Bay walking track]
+  shape: line
+  length_km: {value: 1.8, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track", note: "there and back, 1 to 2 hours"}
+  location: {value: {lat: -33.60098, lon: 151.27229}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track", note: "on the track, near West Head Road"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: ku-ring-gai-chase-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track", note: "$12 a vehicle a day to enter the park; the gates to West Head are open 6:00-20:30 in summer time and 6:00-18:00 in the rest of the year (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track"
+  picture: "America Bay Track Ku-Ring-Gai MRD 01.jpg"
+  line: {osm: way/22893127}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/america-bay-walking-track"
+  - "https://wildwalks.com.au/bushwalking-and-hiking-in-nsw/ku-ring-gai-chase-national-park/america-bay-waterfall"
+notes: |
+  A short bush walk, graded 3, from West Head Road along a sandstone ridge down to a rock platform above America Bay,
+  where a small waterfall runs over the edge and the view opens over Cowan Water. Not far from the start a short detour
+  leads to Aboriginal engravings on a shelf of sandstone. One returns the same way.

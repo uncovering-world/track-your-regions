@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bicentennial-park-sydney-olympic-park
+ids: {wikidata: Q4903562}
+statements:
+  name: Bicentennial Park
+  shape: area
+  location: {lat: -33.849328, lon: 151.078117}
+  placed_in: Australia > New South Wales > Sydney
+  construction: {from: "198X", until: "1988", source: "https://en.wikipedia.org/wiki/Bicentennial_Park,_Sydney_Olympic_Park", note: "47.4 hectares of rubbish dump made a park, and 53 of wetland kept"}
+  stood: {from: "1988-01-01", source: "https://en.wikipedia.org/wiki/Bicentennial_Park,_Sydney_Olympic_Park", note: "officially opened"}
+  access: {value: open, source: "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/bicentennial-park", note: "free, daily from sunrise to sunset; two hours of parking free with a registered car, then $3 an hour on weekdays and $5 at weekends (page of 2026)"}
+  visible: something
+  website: "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/bicentennial-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bicentennial_Park,_Sydney_Olympic_Park"
+  picture: "Bicentennial Park 3.JPG"
+  outline: {osm: relation/11914389}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Bicentennial_Park,_Sydney_Olympic_Park"
+  - "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/bicentennial-park"
+  - "https://www.sopa.nsw.gov.au/sites/default/files/2023-11/fact_sheet_parklands.pdf"
+unmodelled:
+  - fact: "The ground of Bicentennial Park in Sydney was in part a rubbish dump until the park was made in the 1980s"
+    missing: "what the ground was before the place, a use older than the place's own start"
+notes: |
+  Lawns, a lake and wetlands at Sydney Olympic Park, with a view of Homebush Bay, made for the two hundredth year of
+  the colony. The Treillage Tower gives a view of the wetlands and the city, a boardwalk leads through the Badu
+  Mangroves, and there are a bird hide, the Peace Monument, playgrounds and barbecues. The Badu Mangroves, 65
+  hectares, lie within the park; the survey has them as another name of it, but they are a part.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coast-track-royal-national-park
+statements:
+  name: Coast Track
+  shape: line
+  length_km: {value: 27, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track", note: "one way; sydney.com gives 26 km"}
+  location: {value: {lat: -34.09182, lon: 151.15727}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track", note: "the northern end, at Bundeena"}
+  placed_in:
+    - {value: Australia > New South Wales > Sydney, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track", note: "from Bundeena south"}
+    - {value: Australia > New South Wales > Wollongong, source: "https://en.wikipedia.org/wiki/Royal_National_Park", note: "the southern end, at Otford"}
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track", note: "$12 a vehicle a day to enter the park, open 7:00-20:30; the night at Garie Beach campground is booked ahead (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track"
+  picture: "Bushland, Royal National Park, The Coast Walk-Australia.jpg"
+  line: {osm: relation/4609482}
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track"
+  - "https://en.wikipedia.org/wiki/Royal_National_Park"
+  - "https://www.sydney.com/things-to-do/nature-and-parks/walks/the-coast-track"
+notes: |
+  A walk of two days along the edge of the Royal National Park, one way from Beachcomber Avenue in Bundeena to Otford:
+  17 km to Garie Beach on the first day, for which the park's page allows at least 7 hours, and 10 km of about 3 hours
+  on the second. It is graded 4. It passes Little Marley Beach, Wattamolla, Eagle Rock at Curracurrang, Garie Beach,
+  North Era and Burning Palms, which have files of their own. Shorter walks start at Bundeena, Wattamolla, Garie Beach,
+  Garawarra Farm or Otford and come back the same way. Humpback whales pass from May to October. No page read says when
+  the track was laid out.

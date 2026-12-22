@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: featherdale-wildlife-park
+ids: {wikidata: Q5439615}
+statements:
+  name: Featherdale Wildlife Park
+  alias: [Featherdale Sydney Wildlife Park]
+  shape: area
+  location: {value: {lat: -33.76581, lon: 150.88425}, source: "https://www.sydney.com/destinations/sydney/sydney-west/blacktown/attractions/featherdale-sydney-wildlife-park"}
+  address: "217 Kildare Road, Doonside NSW 2767"
+  placed_in: Australia > New South Wales > Sydney
+  stood: {from: "1972", source: "https://www.featherdale.com.au/about-us/", note: "opened by Bruce and Margaret Kubbere"}
+  use:
+    - {value: wildlife park, from: "1972", source: "https://www.featherdale.com.au/about-us/"}
+    - {value: poultry farm, until: "1972", source: "https://www.featherdale.com.au/about-us/"}
+  access: {value: open, source: "https://www.featherdale.com.au/about-us/", note: "a ticket; every day 8:00-17:00, on Christmas Day to 14:00 (page of 2026)"}
+  visible: something
+  website: "https://www.featherdale.com.au/visit/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Featherdale_Wildlife_Park"
+  picture: "Featherdale entrance.jpg"
+  outline: {osm: relation/7714157}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-west/blacktown/attractions/featherdale-sydney-wildlife-park"
+  - "https://www.featherdale.com.au/about-us/"
+  - "https://www.featherdale.com.au/visit/"
+  - "https://en.wikipedia.org/wiki/Featherdale_Wildlife_Park"
+notes: |
+  A park of Australian animals in the western suburbs, 3.29 hectares, where one feeds wallabies and kangaroos by hand
+  and stands beside koalas. The article counts some 2,000 animals of 260 species. Plans for public housing threatened it
+  in 1975, and the Premier turned them down. It has changed owners several times since 1996.

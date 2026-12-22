@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tumbalong-park
+ids: {wikidata: Q7852524}
+statements:
+  name: Tumbalong Park
+  shape: area
+  location: {lat: -33.8757, lon: 151.2016}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darling-harbour, source: "https://en.wikipedia.org/wiki/Tumbalong_Park"}
+  construction: {until: "2024", source: "https://www.nsw.gov.au/media-releases/unveiling-new-darling-harbour-a-sound-shell-upsized-playground-and-expanded-chinese-garden", note: "a new stage, the sound shell, opened in May of that year"}
+  stood: true
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Tumbalong_Park", note: "a public space; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tumbalong_Park"
+  picture: "Tumbalong Park and Sydney CBD on background - panoramio.jpg"
+  outline: {osm: way/183246960}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Tumbalong_Park"
+  - "https://www.nsw.gov.au/media-releases/unveiling-new-darling-harbour-a-sound-shell-upsized-playground-and-expanded-chinese-garden"
+  - "https://www.darlingharbour.com/editorials/history-and-heritage"
+unmodelled:
+  - fact: "The Iron Wharf of 1874, called the first full iron wharf in the world, stood where Tumbalong Park now lies"
+    missing: "what the ground was before the park, a use older than the place's own start"
+notes: |
+  A park of 5 hectares in Darling Harbour, planted with Australian plants, with fountains made like a stream in a town
+  and a playground with 26 water jets. Concerts and the feasts of New Year's Eve and Australia Day are held on it. The
+  stage of 2024 has a roof shaped like a cockle shell, for the name of the place: Tumbalong is given as the place
+  where shellfish, or seafood, is found. Sega World Sydney stood there from 1997 to November 2000. The Chinese Garden
+  of Friendship lies beside it and has a file of its own. No page read tells when the park was laid out or by whom.

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: luna-park-sydney
+ids: {wikidata: Q1165470}
+statements:
+  name: Luna Park Sydney
+  alias: [Luna Park, Harbourside Amusement Park]
+  shape: area
+  location: {lat: -33.847557, lon: 151.210066}
+  address: "1 Olympic Drive, Milsons Point NSW 2061"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2021", until: "2021-12-26", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "nine new rides, the last of them the Big Dipper"}
+    - {from: "2003", until: "2004", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "restored and rebuilt, with a concert hall in place of the Big Dipper"}
+    - {from: "1993-01", until: "1995-01", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "restored; new face, and the towers of the entrance built again"}
+    - {from: "1981", until: "1982", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "most of the old park taken down and new rides put up"}
+    - {from: "1960", until: "1960", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "the entrance face made anew"}
+    - {from: "1935", until: "1935", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "with the rides of Luna Park Glenelg in Adelaide, shipped to Sydney"}
+  maker:
+    - {value: Natureworks, role: builder, source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "the face of 1993"}
+    - {value: Arthur Barton, role: artist, source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "the face of 1960"}
+    - {value: Rupert Browne, role: artist, source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "the first face, 1935"}
+    - {value: Stuart Brothers, role: builder, source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "brought the rides over and set up the park in 1935"}
+  stood: {from: "1935-10-04", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "opened"}
+  use: {value: amusement park, from: "1935-10-04", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney"}
+  closure:
+    - {from: "2021-01", until: "2021-10-22", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "for new rides, and then for the pandemic"}
+    - {from: "2020-03-19", until: "2020-07-03", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "for the pandemic"}
+    - {from: "1996-02-14", until: "2004-04-04", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "after complaints of noise; it ran on a few weekends and holidays in 2000 and 2001"}
+    - {from: "1988", until: "1995-01", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "for the safety of the rides"}
+    - {from: "1979-06", until: "1982-04-29", source: "https://en.wikipedia.org/wiki/Luna_Park_Sydney", note: "after the fire"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney-and-chatswood/attractions/luna-park-sydney", note: "tickets for the rides; open daily, with no hours on any page read"}
+  visible: something
+  website: "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney-and-chatswood/attractions/luna-park-sydney"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Luna_Park_Sydney"
+  picture: "03.01.2009-luna entrance2.jpg"
+  outline: {osm: relation/2916623}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Luna_Park_Sydney"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney-and-chatswood/attractions/luna-park-sydney"
+unmodelled:
+  - fact: "The ground of Luna Park Sydney was from 1924 the works where Dorman Long made the steel parts of the Sydney Harbour Bridge"
+    missing: "what the ground was before the park, a use older than the place's own start"
+  - fact: "Luna Park Sydney was put on the New South Wales State Heritage Register in February 2010"
+    missing: "a state's listing of an amusement park and its year"
+notes: |
+  An amusement park of the 1930s on the water at the northern foot of the Harbour Bridge, entered through a laughing
+  face between two towers in the manner of the Chrysler Building. Coney Island, a hall with giant slides, a joy wheel
+  and revolving barrels, was one of the few parts kept when the first park was bulldozed. A state law of 1990 keeps
+  the site for an amusement park. On 9 June 1979 a fire in the Ghost Train killed six children and one adult. The face
+  has been made anew several times: Arthur Barton gave it its cheerful look in 1960, Martin Sharp painted it over in
+  1973, and the present one is of 1993. The Oscars Group has run the park since 2024.

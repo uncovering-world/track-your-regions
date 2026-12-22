@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-mountains-heritage-centre
+statements:
+  name: Blue Mountains Heritage Centre
+  shape: point
+  location: {value: {lat: -33.63063, lon: 150.30667}, source: "https://www.openstreetmap.org/way/355963432", note: "inside OpenStreetMap's outline of the centre; the park service's point lies 3 m outside it"}
+  stood: true
+  address: "270 Govetts Leap Road, Blackheath NSW 2785"
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/blue-mountains-heritage-centre", note: "in its Blackheath area"}
+  use: {value: visitor centre of the national park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/blue-mountains-heritage-centre"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/blue-mountains-heritage-centre", note: "daily 9:00-16:00, shut on Christmas Day (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/blue-mountains-heritage-centre"
+  picture: {rule: "the centre from its forecourt, or its exhibition", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/355963432}
+kinds: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/blue-mountains-heritage-centre"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/blackheath/visitor-information-centres/blue-mountains-heritage-centre"
+  - "https://www.openstreetmap.org/way/355963432"
+unmodelled:
+  - fact: "The Blue Mountains Heritage Centre at Blackheath is the visitor centre of the national park, with a permanent exhibition"
+    missing: "a kind for a park's visitor centre, which is no museum"
+notes: |
+  The national park's house at Blackheath for advice on walks, maps and safety beacons, with the permanent exhibition
+  Outside In, changing shows of local artists and a film in goggles of the hidden valley of the Wollemi pines. The
+  Fairfax Heritage walking track, fit for wheelchairs, starts at the door and leads to the lookout of Govetts Leap,
+  which has a file of its own. No page read says when it was built.

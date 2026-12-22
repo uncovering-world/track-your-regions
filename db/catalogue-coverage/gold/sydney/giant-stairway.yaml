@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: giant-stairway
+ids: {wikidata: Q16639076}
+statements:
+  name: Giant Stairway
+  shape: line
+  location: {value: {lat: -33.73454, lon: 150.31484}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway"}
+  placed_in: Australia > New South Wales > Blue Mountains
+  within: {value: blue-mountains-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway", note: "in its Katoomba area"}
+  construction:
+    - {from: "1932", until: "1932-10", source: "https://infobluemountains.net.au/history/giant.htm", note: "the work taken up again and finished"}
+    - {from: "1916", until: "", source: "https://infobluemountains.net.au/history/giant.htm", note: "begun, and stopped for its cost after a quarter of the way"}
+  maker: {value: Jim McKay, role: designer, source: "https://infobluemountains.net.au/history/giant.htm", note: "the council's chief ranger, who had the idea in 1914 and directed the work"}
+  stood: {from: "1932-10", source: "https://infobluemountains.net.au/history/giant.htm", note: "opened by the Premier, B. S. B. Stevens, on the Saturday of the October (Eight Hour) weekend; the park's page has the steps 'originally constructed in 1909'"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway", note: "free at any time, from Echo Point down to the valley; steep (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Giant_Stairway"
+  picture: "Giant stairway.JPG"
+  line: [{osm: way/26724663}, {osm: way/380757597}]
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway"
+  - "https://infobluemountains.net.au/history/giant.htm"
+  - "https://fr.wikipedia.org/wiki/Giant_Stairway"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/echo-point-to-scenic-world-via-giant-stairway"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba/attractions/giant-stairway"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+unmodelled:
+  - fact: "The Honeymoon Bridge, by which the Giant Stairway reaches the first of the Three Sisters, is closed for good for the risk of a rockfall, by the park's alert of 28 October 2026"
+    missing: "the closing of one part of a stairway while the rest stays open"
+notes: |
+  A stairway of stone and steel beside the Three Sisters, from Echo Point some 300 metres down into the Jamison
+  Valley. Its count differs: the park gives 998 stairs from Echo Point to the Honeymoon Bridge on one page and more
+  than 800 steps on another, and the French article 998. At the bottom one can go on along the Federal Pass to Scenic
+  World, a walk of 4.7 km in all from Echo Point, and ride the Scenic Railway up again. The Three Sisters and Echo
+  Point have files of their own.

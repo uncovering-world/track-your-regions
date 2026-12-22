@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-zoo
+ids: {wikidata: Q55634508}
+statements:
+  name: Sydney Zoo
+  shape: area
+  location: {value: {lat: -33.78904, lon: 150.86589}, source: "https://www.openstreetmap.org/way/698194006", note: "inside OpenStreetMap's outline of the zoo; the tourist board's point lies 127 m outside it"}
+  address: "700 Great Western Highway, Bungarribee NSW 2767"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: western-sydney-parklands, source: "https://www.greatersydneyparklands.nsw.gov.au/visit/western-sydney-parklands", note: "named among the attractions of the parklands"}
+  construction: {until: "2019", source: "https://en.wikipedia.org/wiki/Sydney_Zoo"}
+  stood: {from: "2019-12-07", source: "https://en.wikipedia.org/wiki/Sydney_Zoo", note: "opened; the company was founded in 2015"}
+  access: {value: open, source: "https://sydneyzoo.com/visit/faqs", note: "a ticket; every day 9:00-17:00 (page of 2026)"}
+  visible: something
+  website: "https://sydneyzoo.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Zoo"
+  picture: "Internal view of Sydney Zoo, 2020.jpg"
+  outline: {osm: way/698194006}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-west/blacktown/attractions/sydney-zoo"
+  - "https://www.greatersydneyparklands.nsw.gov.au/visit/western-sydney-parklands"
+  - "https://en.wikipedia.org/wiki/Sydney_Zoo"
+  - "https://sydneyzoo.com/visit/faqs"
+  - "https://sydneyzoo.com/"
+  - "https://sydneyzoo.com/zoo-news/celebrating-5-million-visitors"
+  - "https://www.openstreetmap.org/way/698194006"
+notes: |
+  A zoo of 16.5 hectares in the western suburbs, forty minutes from the centre on the way to the Blue Mountains. One
+  walks above lions, giraffes and hyenas on a raised path, and there are elephants, monkeys, an aquarium and a house
+  of reptiles and night animals. The five millionth visitor came on 22 October 2026.

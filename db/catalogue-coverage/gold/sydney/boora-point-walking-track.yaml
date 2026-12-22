@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boora-point-walking-track
+statements:
+  name: Boora Point Walking Track
+  shape: line
+  length_km: {value: 5.6, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boora-point-walking-track", note: "there and back, 1 to 1.5 hours"}
+  location: {value: {lat: -33.9606, lon: 151.2619}, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boora-point-walking-track", note: "on the track"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: malabar-headland-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boora-point-walking-track", note: "in its eastern part"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boora-point-walking-track", note: "free, but closed every Saturday, every first and third Sunday of the month and whenever the ANZAC Rifle Range beside it is in use, often at short notice (page of 2026)"}
+  visible: something
+  website: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boora-point-walking-track"
+  picture: "Boora Point, Malabar Headland.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/boora-point-walking-track"
+  - "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/malabar-headland-national-park"
+notes: |
+  A track along the sandstone cliffs of Malabar Headland between Maroubra and Malabar, graded 4, with views up and down
+  the coast and whales in season. Maroubra Beach and Malabar Beach lie at its ends, and Arthur Byrne Reserve at the
+  northern one has picnic tables and barbecues. Of the Sundays the page says two things, every third one in one line and
+  the first and third in another. When it is shut, the park sends walkers to the Western Escarpment track.

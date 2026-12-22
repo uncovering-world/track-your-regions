@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hyde-park
+ids: {wikidata: Q1144894}
+statements:
+  name: Hyde Park
+  shape: area
+  location: {lat: -33.873333, lon: 151.211389}
+  address: "Elizabeth Street, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "1983", until: "1983", source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "the Nagoya Gardens, in the northern half"}
+    - {from: "1951", until: "1954", source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "the Sandringham Gardens, made in 1951 and dedicated in 1954"}
+    - {from: "1927", until: "193X", source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "laid out anew to the design of a competition of 1927, after the building of the city railway"}
+    - {from: "1810", until: "", source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "bounded and set aside by Governor Macquarie"}
+  maker:
+    - {value: Norman Weekes, role: designer, source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "winner of the competition of 1927"}
+    - {value: John Sulman, role: designer, source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "of the assessors who changed Weekes's design"}
+    - {value: Alfred Hook, role: designer, source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "of the assessors who changed Weekes's design"}
+    - {value: W. G. Layton, role: designer, source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "town clerk, of the assessors who changed Weekes's design"}
+    - {value: Ilmars Berzins, role: designer, source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "the council's landscape architect; the Sandringham Gardens"}
+  stood: {from: "1810", source: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney", note: "proclaimed for the recreation and amusement of the inhabitants on 5 October"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/hyde-park", note: "a public park in the middle of the city; 24 hours a day, by the article"}
+  visible: something
+  website: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/hyde-park"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney"
+  picture: "Hyde Park (16635815165).jpg"
+  outline: {osm: relation/2030042}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/hyde-park"
+unmodelled:
+  - fact: "Before it was Hyde Park, the ground in Sydney was known as the Common, the Exercising Ground, the Cricket Ground or the Racecourse"
+    missing: "what the ground was before the park, a use older than the place's own start"
+  - fact: "Hyde Park in Sydney was put on the New South Wales State Heritage Register on 13 December 2011"
+    missing: "a state's listing of a park and its year"
+notes: |
+  A park of 16.2 hectares at the eastern edge of the city centre, cut in two by Park Street, and the first public park
+  set aside in Australia. Governor Macquarie named it after the one in London. Horse races were run there from October
+  1810 to 1821, and cricket was played from 1827 to 1856.
+  From the 1920s the underground railway tore it up: the line was opened in December 1926, and the southern half came
+  back to the city only in 1932. The long avenue of figs between the Archibald Fountain and the Anzac Memorial is of the
+  design of 1927. The fountain and the memorial have files of their own.
