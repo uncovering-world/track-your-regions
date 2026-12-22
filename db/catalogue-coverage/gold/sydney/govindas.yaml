@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: govindas
+statements:
+  name: Govindas
+  alias: ["Govinda's", Govindas Cinema and Restaurant]
+  shape: point
+  location: {value: {lat: -33.876695, lon: 151.221485}, source: "https://www.govindas.com.au/", note: "the map on its own page"}
+  address: "112 Darlinghurst Road, Darlinghurst NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darlinghurst, source: "https://www.govindas.com.au/"}
+  use: {value: vegetarian restaurant and cinema, from: "1979~", source: "https://www.govindas.com.au/restaurant.html", note: "reckoned: its page speaks of more than 47 years"}
+  stood: true
+  access: {value: open, source: "https://www.govindas.com.au/restaurant.html", note: "Thursday to Sunday 17:15-21:30, shut from 16 December 2026 until it opens again on 2 January; buffet $32, children of 3 to 12 $16.90; a film $24 (page of December 2026)"}
+  visible: something
+  website: https://www.govindas.com.au/
+  picture: {rule: "the front of 112 Darlinghurst Road, or the cinema with its cushions", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.govindas.com.au/"
+  - "https://www.govindas.com.au/restaurant.html"
+  - "https://www.govindas.com.au/cinema.html"
+notes: |
+  A vegetarian buffet and a film to watch lying on cushions, shoes off. It is run not for profit and calls itself one of
+  the city's first plant-based restaurants. Evenings of kirtan, the singing of mantras, go with it.

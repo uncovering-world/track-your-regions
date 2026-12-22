@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dear-sainte-eloise
+statements:
+  name: Dear Sainte Éloise
+  shape: point
+  location: {value: {lat: -33.8723272, lon: 151.224382}, source: "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/dear-sainte-eloise", note: "sydney.com's point"}
+  address: "5/29 Orwell Street, Potts Point NSW 2011"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: potts-point, source: "https://concreteplayground.com/sydney/food-drink/food-2/a-look-inside-potts-points-new-specialty-wine-bar-dear-sainte-eloise"}
+  use:
+    - {value: wine bar and restaurant, from: "2017-05", source: "https://concreteplayground.com/sydney/food-drink/food-2/a-look-inside-potts-points-new-specialty-wine-bar-dear-sainte-eloise", note: "now open, in the report of 25 May 2017"}
+    - {value: "restaurant, as Waterman's Lobster Co.", until: "2017", source: "https://concreteplayground.com/sydney/food-drink/food-2/a-look-inside-potts-points-new-specialty-wine-bar-dear-sainte-eloise"}
+  stood: true
+  access: {value: open, source: "https://www.lovetillygroup.com/dear-sainte-eloise", note: "Monday to Thursday 17:00-24:00, Friday and Saturday 12:00-24:00, Sunday 12:00-22:00 (page of December 2026)"}
+  visible: something
+  website: https://www.lovetillygroup.com/dear-sainte-eloise
+  picture: {rule: "the front of 29 Orwell Street, Potts Point, or the room, with the name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/dear-sainte-eloise"
+  - "https://concreteplayground.com/sydney/food-drink/food-2/a-look-inside-potts-points-new-specialty-wine-bar-dear-sainte-eloise"
+  - "https://www.lovetillygroup.com/dear-sainte-eloise"
+  - "https://concreteplayground.com/sydney/bars/dear-sainte-eloise"
+notes: |
+  A small wine bar by the makers of Love, Tilly Devine, with more than 350 wines and a kitchen to match. Its name
+  comes from George Orwell's Down and Out in Paris and London.

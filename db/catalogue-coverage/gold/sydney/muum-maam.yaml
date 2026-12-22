@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: muum-maam
+statements:
+  name: Muum Maam
+  shape: point
+  location: {value: {lat: -33.8645, lon: 151.2013}, source: "https://en.wikivoyage.org/wiki/Darling_Harbour", note: "the guide's point"}
+  address: "6/23 Barangaroo Avenue, Barangaroo NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  use: {value: Thai restaurant, from: "2016", source: "https://muummaam.com.au/"}
+  stood: true
+  access: {value: open, source: "https://www.barangaroo.com/eat-drink/muum-maam", note: "lunch 11:30-15:00, at weekends 12:00-15:30; dinner 17:30-22:00, on Sunday to 21:00 (page of 2026)"}
+  visible: something
+  website: https://muummaam.com.au/
+  picture: {rule: "the restaurant on Barangaroo Avenue or Wulugul Walk, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Darling_Harbour"
+  - "https://muummaam.com.au/"
+  - "https://www.barangaroo.com/eat-drink/muum-maam"
+unmodelled:
+  - fact: "Muum Maam, a Thai restaurant of Sydney, first opened in Surry Hills in 2010 before it came to Barangaroo in 2016"
+    missing: "a place's founding at another site before it came to this one"
+notes: |
+  Thai street food by day and a slower dinner at night, on the walk along the water at Barangaroo. The name is slang for
+  a little glutton.

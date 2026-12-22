@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-oaks-hotel-neutral-bay
+statements:
+  name: The Oaks Hotel
+  alias: [Oaks Hotel, The Oaks]
+  shape: point
+  location: {value: {lat: -33.8301732, lon: 151.2192146}, source: "https://www.sydney.com/destinations/sydney/sydney-north/mosman/food-and-drink/the-oaks", note: "sydney.com's point"}
+  address: "118 Military Road, Neutral Bay NSW 2089"
+  placed_in: Australia > New South Wales > Sydney
+  use: {value: pub, from: "1885", source: "https://oakshotel.com.au/venue-info/"}
+  stood: true
+  access: {value: open, source: "https://oakshotel.com.au/venue-info/", note: "every day, the garden and the grill from 11:30 till late, the sports bar from 10:00 (page of 2026)"}
+  visible: something
+  website: https://oakshotel.com.au/
+  picture: "The Oaks Hotel, Neutral Bay, NSW, 2026, 02.jpg"
+  outline: {osm: way/181227564}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/food-and-drink/the-oaks"
+  - "https://oakshotel.com.au/venue-info/"
+  - "https://oakshotel.com.au/"
+notes: |
+  A pub to sit in under a tree: the oak over the beer garden was a sapling given to Kathleen Furlong, the owners'
+  daughter, in 1938. The family of Alala Thomas ran the pub for three generations, and in 2026 it joined Gallagher
+  Hotels. No page read says when the house of today was built.

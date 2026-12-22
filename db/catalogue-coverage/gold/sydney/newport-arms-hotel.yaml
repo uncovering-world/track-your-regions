@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: newport-arms-hotel
+ids: {wikidata: Q7018777}
+statements:
+  name: The Newport
+  alias: [Newport Arms Hotel, Newport Arms]
+  shape: point
+  location: {lat: -33.6604, lon: 151.309}
+  address: "2 Kalinya Street, Newport NSW 2106"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2016-03", source: "https://en.wikipedia.org/wiki/Newport_Arms_Hotel", note: "the first phase of a rebuilding by Merivale"}
+    - {until: "1880", source: "https://en.wikipedia.org/wiki/Newport_Arms_Hotel"}
+  maker:
+    - {value: Kelvin Ho, role: designer, source: "https://concreteplayground.com/sydney/bars/the-newport", note: "2016, of Akin Creative"}
+    - {value: Emilie Delalande, role: designer, source: "https://concreteplayground.com/sydney/bars/the-newport", note: "2016, of Akin Creative"}
+    - {value: Amanda Talbot, role: designer, source: "https://concreteplayground.com/sydney/bars/the-newport", note: "2016, stylist"}
+    - {value: Daniel Baffsky, role: designer, source: "https://concreteplayground.com/sydney/bars/the-newport", note: "2016, the garden"}
+    - {value: Justin Hemmes, role: designer, source: "https://concreteplayground.com/sydney/bars/the-newport", note: "2016, with Akin Creative"}
+    - {value: Bettina Hemmes, role: designer, source: "https://concreteplayground.com/sydney/bars/the-newport", note: "2016, with Akin Creative"}
+  use: {value: hotel and pub, from: "1880", source: "https://en.wikipedia.org/wiki/Newport_Arms_Hotel", note: "as the Newport Arms, and as The Newport since Merivale bought it in 2015"}
+  stood: {from: "1880", source: "https://en.wikipedia.org/wiki/Newport_Arms_Hotel"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/food-and-drink/the-newport", note: "sydney.com's page of March 2026"}
+  visible: something
+  website: https://merivale.com/venues/thenewport/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Newport_Arms_Hotel"
+  picture: {rule: "the garden of The Newport above Pittwater, or the front on Kalinya Street", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/911683999}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Newport_Arms_Hotel"
+  - "https://concreteplayground.com/sydney/bars/the-newport"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/food-and-drink/the-newport"
+  - "https://www.wikidata.org/wiki/Q7018777"
+notes: |
+  A pub on Pittwater with a wide garden down to the water, for an afternoon with fish and chips. Charles Jeannerett
+  founded it with the wharf beside it, and in 1881 took the princes Albert and George round Pittwater from here. In the
+  early 1890s day trippers drank bootleg liquor from McCarrs Creek. No page read says how much of the house of 1880 is
+  left.

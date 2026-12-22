@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paramount-coffee-project
+statements:
+  name: Paramount Coffee Project
+  alias: [PCP]
+  shape: point
+  location: {value: {lat: -33.8794179, lon: 151.2109298}, source: "https://concreteplayground.com/sydney/cafes/paramount-coffee-project", note: "Concrete Playground's point"}
+  address: "80 Commonwealth Street, Surry Hills NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://www.paramountcoffeeproject.com.au/about"}
+  use:
+    - {value: cafe, from: "2013", source: "https://www.paramountcoffeeproject.com.au/about"}
+    - {value: headquarters of Paramount Picture Studios, until: "", source: "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/accommodation/paramount-house-hotel"}
+  stood: true
+  access: {value: open, source: "https://www.paramountcoffeeproject.com.au/about", note: "every day 07:00-16:00, the kitchen to 15:00 on weekdays (page of December 2026)"}
+  visible: something
+  website: https://www.paramountcoffeeproject.com.au/
+  picture: {rule: "the foyer of Paramount House on Commonwealth Street, with the cafe", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/cafes/paramount-coffee-project"
+  - "https://www.paramountcoffeeproject.com.au/about"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/accommodation/paramount-house-hotel"
+notes: |
+  Coffee from changing roasters in the bright foyer of a film company's old house, now the Paramount House Hotel. Mark
+  Dundon of Seven Seeds and Russell Beard of Reuben Hills began it.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kingsleys
+statements:
+  name: Kingsleys
+  alias: [Kingsleys Woolloomooloo]
+  shape: point
+  location: {value: {lat: -33.868363, lon: 151.2202574}, source: "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/kingsleys-woolloomooloo", note: "sydney.com's point"}
+  address: "10/6 Cowper Wharf Road, Woolloomooloo NSW 2011"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: woolloomooloo, source: "https://kingsleyssydney.com.au/our-history/", note: "on the Finger Wharf"}
+  construction:
+    - {from: "199X", until: "199X", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "made a hotel and flats, with restaurants"}
+    - {from: "1916", until: "1916", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "thirty metres added at the northern end; the article's list of works has 1924"}
+    - {from: "1910", until: "1915", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the wharf and its sheds"}
+  maker:
+    - {value: Henry Walsh, role: architect, source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the wharf; engineer of the Harbour Trust"}
+    - {value: Walker Corporation, role: builder, source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the rebuilding of the 1990s"}
+    - {value: Multiplex, role: builder, source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "the rebuilding of the 1990s"}
+  use:
+    - {value: steak and seafood restaurant, source: "https://kingsleyssydney.com.au/our-history/"}
+    - {value: wool wharf and passenger terminal, from: "1915", until: "198X", source: "https://en.wikipedia.org/wiki/Finger_Wharf", note: "derelict by the 1980s"}
+  stood: {from: "1915", source: "https://en.wikipedia.org/wiki/Finger_Wharf"}
+  access: {value: open, source: "https://kingsleyssydney.com.au/our-history/", note: "lunch 12:00-15:00, dinner 17:00-21:00; the bar to 21:00 on Monday and Tuesday and to 22:00 on the other days (page of October 2026). On 25 December 2026 11:00-17:00"}
+  visible: something
+  website: https://kingsleyssydney.com.au/
+  picture: "(1)Finger Wharf-6.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/kingsleys-woolloomooloo"
+  - "https://kingsleyssydney.com.au/our-history/"
+  - "https://en.wikipedia.org/wiki/Finger_Wharf"
+unmodelled:
+  - fact: "Woolloomooloo's Finger Wharf, where Kingsleys is, was put on the New South Wales State Heritage Register in April 2000"
+    missing: "a state's listing of a building and its year"
+notes: |
+  Steak on the old wool wharf, with the harbour and the city from the table. The picture is of the wharf. No page read
+  gives the year it opened. The wharf is 400 metres long and stands on wooden piles; migrants landed on it and
+  soldiers sailed from it.

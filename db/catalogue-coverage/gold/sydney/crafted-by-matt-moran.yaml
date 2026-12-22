@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: crafted-by-matt-moran
+statements:
+  name: Crafted by Matt Moran
+  alias: [The Art Gallery Restaurant]
+  shape: point
+  location: {value: {lat: -33.8688111, lon: 151.2162103}, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/crafted-matt-moran", note: "sydney.com's point"}
+  address: "Art Gallery of New South Wales, Art Gallery Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: art-gallery-of-new-south-wales, source: "https://www.artgallery.nsw.gov.au/visit/eat-drink", note: "in the old building, Naala Nura, on the ground level"}
+  use:
+    - {value: "restaurant, as Crafted by Matt Moran", from: "2021-03-26", source: "https://www.hospitalitymagazine.com.au/?p=38241"}
+    - {value: "restaurant, as Chiswick at the Gallery", from: "2013~", until: "2021-01", source: "https://www.hospitalitymagazine.com.au/?p=36640", note: "reckoned: it was to shut after seven years"}
+  stood: true
+  access: {value: open, source: "https://www.artgallery.nsw.gov.au/visit/eat-drink", note: "Tuesday to Sunday 11:30-16:00, Wednesday also 17:00-22:00; no evening on 23 December 2026"}
+  visible: something
+  website: https://www.artgallery.nsw.gov.au/visit/eat-and-drink/
+  picture: "Crafted by Matt Moran Restaurant, Sydney, 2022, 01.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/crafted-matt-moran"
+  - "https://www.artgallery.nsw.gov.au/visit/eat-drink"
+  - "https://www.hospitalitymagazine.com.au/?p=38241"
+  - "https://www.hospitalitymagazine.com.au/?p=36640"
+  - "https://www.artgallery.nsw.gov.au/visit/venue-hire/spaces/restaurant/"
+notes: |
+  The restaurant of the Art Gallery, for lunch between the rooms, with produce from the state and Mediterranean dishes.
+  Matt Moran runs it with The Fresh Collective; he had a hand in Chiswick, the restaurant before it, too.

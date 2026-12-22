@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: badde-manors
+statements:
+  name: Goode Manors
+  alias: [Badde Manors]
+  shape: point
+  location: {value: {lat: -33.88361, lon: 151.19203}, source: "https://www.openstreetmap.org/node/2968346237", note: "OpenStreetMap's point, under the old name; no page read gives its coordinates"}
+  address: "37 Glebe Point Road, Glebe NSW 2037"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: glebe, source: "https://www.sydneytourism.org/glebe-sydney-guide/"}
+  use:
+    - {value: "cafe, as Goode Manors", from: "2026-04", source: "https://www.sydneytourism.org/glebe-sydney-guide/", note: "under new owners"}
+    - {value: "cafe, as Badde Manors", from: "1982", until: "2025", source: "https://www.sydneytourism.org/glebe-sydney-guide/"}
+  stood: true
+  closure: {from: "2025", until: "2026-04", source: "https://www.sydneytourism.org/glebe-sydney-guide/"}
+  access: {value: open, source: "https://www.sydneytourism.org/glebe-sydney-guide/", note: "no page read gives the hours of the new owners"}
+  visible: something
+  picture: {rule: "the front of 37 Glebe Point Road, Glebe, with the name Badde Manors or Goode Manors", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydneytourism.org/glebe-sydney-guide/"
+  - "https://www.agfg.com.au/restaurant/goode-manors-148702"
+  - "https://www.openstreetmap.org/node/2968346237"
+notes: |
+  Glebe's corner cafe since 1982. It shut in 2025, and new owners opened it again in April 2026 with the name turned
+  round, Goode Manors.

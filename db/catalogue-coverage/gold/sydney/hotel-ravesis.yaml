@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-ravesis
+statements:
+  name: Hotel Ravesis
+  alias: [Ravesi's, Ravesis Corner]
+  shape: point
+  location: {value: {lat: -33.8911931, lon: 151.2735717}, source: "https://concreteplayground.com/sydney/bars/hotel-ravesis", note: "Concrete Playground's point"}
+  address: "118 Campbell Parade, Bondi Beach NSW 2026"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "1914", source: "https://hotelravesis.com/about/"}
+  use:
+    - {value: "hotel, restaurant and bars", from: "1989", source: "https://hotelravesis.com/about/", note: "the public bar on the ground floor came later"}
+    - {value: grocery market with apartments above, from: "1914", until: "", source: "https://hotelravesis.com/about/", note: "opened by the Ravesi brothers"}
+  stood: {from: "1914", source: "https://hotelravesis.com/about/"}
+  access: {value: open, source: "https://hotelravesis.com/about/", note: "from 12:00, Friday and Saturday to 01:00, Sunday to 24:00; the hotel day and night (page of 2026)"}
+  visible: something
+  website: https://hotelravesis.com/
+  picture: "(1)Ravesis Corner Bondi Beach-1.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/bars/hotel-ravesis"
+  - "https://hotelravesis.com/about/"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi/accommodation/hotel-ravesis"
+  - "https://hotelravesis.com/"
+  - "https://www.visitbondibeach.com/bondi-eat-and-drink/venues/seans"
+notes: |
+  The corner house with arched doors and windows above Bondi's main street: a bar at street level, a dining room with
+  terraces over the beach, and hotel rooms on the floors above. The bars, the dining room and then the rooms were done
+  over in 2017. The Visit Bondi Beach guide says that the dining room now houses Alzado, a coastal Spanish seafood
+  diner.

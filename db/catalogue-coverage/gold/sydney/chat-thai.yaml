@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chat-thai
+statements:
+  name: Chat Thai
+  alias: [Chat Thai Thaitown]
+  shape: point
+  location: {value: {lat: -33.8791683, lon: 151.206475}, source: "https://concreteplayground.com/sydney/restaurants/chat-thai", note: "Concrete Playground's point"}
+  address: "20 Campbell Street, Haymarket NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: haymarket, source: "https://concreteplayground.com/sydney/restaurants/chat-thai"}
+  use: {value: Thai restaurant, source: "https://concreteplayground.com/sydney/restaurants/chat-thai"}
+  stood: true
+  access: {value: open, source: "https://chatthai.com.au/", note: "the page of 2026 takes bookings for it, without hours"}
+  visible: something
+  website: https://chatthai.com.au/
+  picture: {rule: "the front of the Thaitown house with its name", note: "no picture of the place itself was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/restaurants/chat-thai"
+  - "https://chatthai.com.au/"
+  - "https://www.chatthai.com.au/contact/"
+notes: |
+  The Thaitown house of a family of restaurants, which its own page calls the OG, for Thai street food cooked for Thais.
+  The branches of 2026 are at Manly Wharf and in Randwick. No page read gives the year it opened.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wildlife-retreat-at-taronga
+ids: {wikidata: Q111407748}
+statements:
+  name: Wildlife Retreat at Taronga
+  shape: point
+  location: {lat: -33.8416, lon: 151.24368}
+  address: "2A Bradleys Head Road, Mosman NSW 2088"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: taronga-zoo, source: "https://www.taronga.org.au/about/newsroom/media-releases/wildlife-retreat-2019/"}
+  construction: {until: "2019", source: "https://www.taronga.org.au/about/newsroom/media-releases/wildlife-retreat-2019/", note: "five lodges in the bush of the zoo"}
+  maker: {value: Cox Architecture, role: architect, source: "https://www.taronga.org.au/about/newsroom/media-releases/wildlife-retreat-2019/"}
+  use: {value: hotel, from: "2019-10-10", source: "https://www.taronga.org.au/about/newsroom/media-releases/wildlife-retreat-2019/"}
+  stood: {from: "2019", source: "https://www.taronga.org.au/about/newsroom/media-releases/wildlife-retreat-2019/"}
+  access: {value: open, source: "https://www.taronga.org.au/sydney-zoo/accommodation/wildlife-retreat/dining", note: "by booking, with rooms from $790 a night for two when it opened; its restaurant serves breakfast 07:00-10:00"}
+  visible: something
+  website: https://www.taronga.org.au/wildlife-retreat
+  picture: {rule: "the lodges of the retreat among the trees of the zoo", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.taronga.org.au/about/newsroom/media-releases/wildlife-retreat-2019/"
+  - "https://www.taronga.org.au/sydney-zoo/accommodation/wildlife-retreat/dining"
+  - "https://www.taronga.org.au/wildlife-retreat"
+  - "https://www.e-architect.com/sydney/taronga-zoo-wildlife-retreat-mosman-nsw"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/accommodation/wildlife-retreat-taronga"
+  - "https://www.wikidata.org/wiki/Q111407748"
+notes: |
+  A hotel inside the zoo, with 62 rooms in five lodges round a sanctuary of koalas, echidnas and platypus, some with a
+  view of the harbour. The night includes the zoo. Its restaurant is Me-Gal, now by the cook Matt Stone in a room made
+  new.

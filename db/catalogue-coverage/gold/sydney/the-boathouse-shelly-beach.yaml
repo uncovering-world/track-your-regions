@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-boathouse-shelly-beach
+statements:
+  name: The Boathouse Shelly Beach
+  shape: point
+  location: {value: {lat: -33.8011014, lon: 151.2982855}, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/food-and-drink/the-boathouse-shelly-beach", note: "sydney.com's point"}
+  address: "1 Marine Parade, Manly NSW 2095"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: shelly-beach-manly, source: "https://www.theboathousegroup.com.au/venues/shelly-beach"}
+  use: {value: "cafe, bar and events venue", from: "2015", source: "https://concreteplayground.com/sydney/cafes/the-boathouse-shelly-beach", note: "the review is of December 2015"}
+  stood: true
+  access: {value: open, source: "https://www.theboathousegroup.com.au/venues/shelly-beach", note: "every day 07:00-17:00, and in some months in the evening (page of December 2026)"}
+  visible: something
+  website: https://www.theboathousegroup.com.au/venues/shelly-beach
+  picture: {rule: "the restaurant behind the sand of Shelly Beach, Manly, with the name The Boathouse", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/food-and-drink/the-boathouse-shelly-beach"
+  - "https://www.theboathousegroup.com.au/venues/shelly-beach"
+  - "https://concreteplayground.com/sydney/cafes/the-boathouse-shelly-beach"
+  - "https://hellomanly.com.au/?p=1056"
+notes: |
+  Breakfast or lunch at the edge of Shelly Beach, the end of the walk from Manly along the water. The beach faces west,
+  a rare thing on this coast. There is a kiosk for those with sand on their feet, and weddings upstairs.

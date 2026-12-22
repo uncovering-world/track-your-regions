@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-renaissance-patisserie
+statements:
+  name: La Renaissance Patisserie
+  alias: [La Renaissance Patisserie Francaise]
+  shape: point
+  location: {value: {lat: -33.8594, lon: 151.2082}, source: "https://en.wikipedia.org/wiki/Gannon_House", note: "the point of the house"}
+  address: "47 Argyle Street, The Rocks, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://larenaissance.com.au/pages/contact"}
+  construction:
+    - {until: "18XX", source: "https://en.wikipedia.org/wiki/Gannon_House", note: "the rear wing of No. 47 rebuilt, late in the century"}
+    - {until: "1865", source: "https://en.wikipedia.org/wiki/Gannon_House", note: "a rear wing and an outbuilding added, the shingles covered with iron"}
+    - {from: "1839", until: "1840", source: "https://en.wikipedia.org/wiki/Gannon_House", note: "Gannon House, two dwellings with a shop"}
+  maker: {value: Michael Gannon, role: builder, source: "https://en.wikipedia.org/wiki/Gannon_House", note: "designed and built it, 1839-1840"}
+  use:
+    - {value: patisserie and cafe, source: "https://en.wikipedia.org/wiki/Gannon_House", note: "the business dates from 1974; no page read says when it came to this house"}
+    - {value: "bootmaker's shop", from: "1858", until: "", source: "https://en.wikipedia.org/wiki/Gannon_House", note: "No. 47 in the survey of that year"}
+    - {value: dwelling, from: "1840", until: "", source: "https://en.wikipedia.org/wiki/Gannon_House"}
+  stood: {from: "1840", source: "https://en.wikipedia.org/wiki/Gannon_House"}
+  access: {value: open, source: "https://larenaissance.com.au/pages/contact", note: "every day 07:00-18:00, on 24 December 08:00-16:00; shut on 25 December only (page of December 2026)"}
+  visible: something
+  website: https://larenaissance.com.au/
+  picture: "Gannon House, 45-47 Argyle Street, The Rocks.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gannon_House"
+  - "https://larenaissance.com.au/pages/contact"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/la-renaissance"
+  - "https://larenaissance.com.au/"
+unmodelled:
+  - fact: "La Renaissance Patisserie in Sydney was founded in 1974, and no page read says where it was before Gannon House"
+    missing: "a place's founding before it came to its present house"
+  - fact: "Gannon House, where La Renaissance Patisserie of The Rocks is, was put on the New South Wales State Heritage Register on 10 May 2002"
+    missing: "a state's listing of a house and its year"
+notes: |
+  A French cake shop with a leafy courtyard behind one of the last houses of about 1840 on this stretch of Argyle
+  Street. Macarons, eclairs and tarts, with savouries for lunch. The house is one floor of stone and one of brick; its
+  builder went bankrupt and lost it in 1845. A second cafe is in Waterloo.

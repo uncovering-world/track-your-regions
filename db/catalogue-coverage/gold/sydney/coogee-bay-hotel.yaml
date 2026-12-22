@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coogee-bay-hotel
+statements:
+  name: Coogee Bay Hotel
+  shape: point
+  location: {value: {lat: -33.9211, lon: 151.2563}, source: "https://en.wikivoyage.org/wiki/Sydney's_Eastern_Suburbs", note: "the guide's point; the hotel has no item"}
+  address: "253 Coogee Bay Road, Coogee NSW 2034"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "", source: "https://ourstory.randwick.nsw.gov.au/nodes/view/10531", note: "a northern wing of several storeys along Coogee Bay Road, later than the rest; the page gives no year"}
+    - {until: "1873", source: "https://ourstory.randwick.nsw.gov.au/nodes/view/10531", note: "a second storey, by the time it became a hotel"}
+    - {until: "1863", source: "https://ourstory.randwick.nsw.gov.au/nodes/view/10531", note: "the school, of one storey, parallel to Arden Street"}
+  use:
+    - {value: "hotel, pub and live music", from: "1873", source: "https://ourstory.randwick.nsw.gov.au/nodes/view/10531"}
+    - {value: school, from: "1863", until: "1873", source: "https://ourstory.randwick.nsw.gov.au/nodes/view/10531", note: "until by 1873 it had been converted; the hotel's own page says a school in the 1860s"}
+  stood: {from: "1863", source: "https://ourstory.randwick.nsw.gov.au/nodes/view/10531"}
+  access: {value: open, source: "https://coogeebayhotel.com.au/holiday-hours", note: "bars and restaurant every day but 25 December; from 28 December 2026 to 2 January 2027 the Beach Bar 07:00-03:00 and the Garden 11:00-03:00, the Garden to 22:00 on 27 December, 3 and 10 January; rooms to stay in"}
+  visible: something
+  website: https://coogeebayhotel.com.au/
+  picture: "(1)Coogee Bay Hotel.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Sydney's_Eastern_Suburbs"
+  - "https://ourstory.randwick.nsw.gov.au/nodes/view/10531"
+  - "https://coogeebayhotel.com.au/holiday-hours"
+  - "https://coogeebayhotel.com.au/about-us"
+  - "https://en.wikipedia.org/wiki/Coogee,_New_South_Wales"
+notes: |
+  The big pub on the corner across from Coogee Beach, once the village's first school. Its bars, restaurant, hotel rooms
+  and bottle shops stand round a garden in the middle. Selina's, its room for live entertainment, takes shows and
+  screenings by the programme: the Super Bowl is on there on 15 February 2027. In the 1920s the house was a beach
+  retreat; a family company, C!NC, owns it now.

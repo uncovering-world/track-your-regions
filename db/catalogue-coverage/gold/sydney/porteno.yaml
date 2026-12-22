@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: porteno
+statements:
+  name: Porteño
+  shape: point
+  location: {value: {lat: -33.8863254, lon: 151.2094246}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/food-and-drink/porteno", note: "sydney.com's point"}
+  address: "50 Holt Street, Surry Hills NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: surry-hills, source: "https://www.porteno.com.au/"}
+  use:
+    - {value: Argentine restaurant, from: "2017~", source: "https://concreteplayground.com/sydney/restaurants/porteno", note: "reckoned: opened in 2011 and six years on Cleveland Street"}
+    - {value: "restaurant, as MoVida", until: "2017~", source: "https://concreteplayground.com/sydney/restaurants/porteno", note: "reckoned from the same"}
+  stood: true
+  access: {value: open, source: "https://www.porteno.com.au/", note: "every day, without hours (page of December 2026)"}
+  visible: something
+  website: https://www.porteno.com.au/
+  picture: {rule: "the front of 50 Holt Street, Surry Hills, or its grill, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/food-and-drink/porteno"
+  - "https://www.porteno.com.au/"
+  - "https://concreteplayground.com/sydney/restaurants/porteno"
+unmodelled:
+  - fact: "Porteño, an Argentine restaurant of Sydney, opened in 2011 on Cleveland Street and moved to Holt Street in Surry Hills"
+    missing: "a place's founding at another site before it came to this one"
+notes: |
+  Meat over an open fire, as in Argentina. Ben Milgate, Elvis Abrahanowicz and Joe Valore began it on Cleveland Street
+  in 2011. The bar Bastardo and the Humble Bakery, by the same people, are at the same address.

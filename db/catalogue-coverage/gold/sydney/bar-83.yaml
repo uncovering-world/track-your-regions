@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bar-83
+statements:
+  name: Bar 83
+  shape: point
+  location: {value: {lat: -33.87049, lon: 151.20895}, source: "https://www.openstreetmap.org/way/1305666252", note: "inside OpenStreetMap's outline of the bar; the tourist board's point lies 4 m outside it"}
+  address: "Level 83, Sydney Tower, 100 Market Street, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-tower, source: "https://www.westfield.com.au/sydney/store/LEF9n2rc2pwzNnfElgeVV/bar-83-sydney-tower", note: "on level 83; one goes up from the desk on level 4 of the shopping centre"}
+  construction: {until: "2020", source: "https://concreteplayground.com/sydney/bars/bar-83-at-sydney-tower", note: "the room, part of a $12 million renovation of the tower's restaurants"}
+  maker: {value: Loopcreative, role: designer, source: "https://concreteplayground.com/sydney/bars/bar-83-at-sydney-tower", note: "the room, 2020; its director is Rod Faucheux"}
+  use: {value: bar, from: "2020-09-25", source: "https://concreteplayground.com/sydney/bars/bar-83-at-sydney-tower", note: "with the tower's restaurants; the trade press names the day for the restaurant Infinity alone"}
+  stood: true
+  access: {value: open, source: "https://www.westfield.com.au/sydney/store/LEF9n2rc2pwzNnfElgeVV/bar-83-sydney-tower", note: "every day 12:00-22:00, on 25 and 26 December 2026 to 23:00 (page of December 2026)"}
+  visible: something
+  website: https://www.westfield.com.au/sydney/store/LEF9n2rc2pwzNnfElgeVV/bar-83-sydney-tower
+  picture: {rule: "the bar inside Sydney Tower, with the view from its windows", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/1305666252}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/bar-83-sydney-tower"
+  - "https://www.westfield.com.au/sydney/store/LEF9n2rc2pwzNnfElgeVV/bar-83-sydney-tower"
+  - "https://concreteplayground.com/sydney/bars/bar-83-at-sydney-tower"
+  - "https://www.hospitalitymagazine.com.au/?p=35335"
+  - "https://www.openstreetmap.org/way/1305666252"
+notes: |
+  A cocktail in the sky, 83 levels up, with the city through floor-to-ceiling windows. The room is a play on the bars of
+  the 1970s and 1980s, with round red and white lounges, gold lights and mirrors. Tower restaurants first opened to
+  Sydney on 25 September 1981.

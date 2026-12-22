@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mamak
+statements:
+  name: Mamak
+  alias: [Mamak Haymarket]
+  shape: point
+  location: {value: {lat: -33.8777789, lon: 151.2041972}, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/mamak-haymarket", note: "sydney.com's point"}
+  address: "15 Goulburn Street, Haymarket NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: haymarket, source: "https://mamak.com.au/contact"}
+  use: {value: Malaysian restaurant, from: "2007", source: "https://mamak.com.au/about", note: "with the shop next door since 2009"}
+  stood: true
+  access: {value: open, source: "https://mamak.com.au/contact", note: "lunch 11:30-14:30, at weekends to 17:30; dinner 17:30-22:00, Friday and Saturday to 24:00; no bookings; 10% more on Sundays; open through Christmas and New Year (page of December 2026)"}
+  visible: something
+  website: https://mamak.com.au/
+  picture: {rule: "the front on Goulburn Street, or the roti flipped in its window", note: "no picture of the place itself was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/mamak-haymarket"
+  - "https://mamak.com.au/contact"
+  - "https://mamak.com.au/about"
+  - "https://www.mamak.com.au/"
+unmodelled:
+  - fact: "Mamak, a Malaysian restaurant of Sydney, began as a stall at Chinatown's Friday night market before it opened on Goulburn Street in 2007"
+    missing: "a place's founding at another site before it came to this one"
+notes: |
+  Roti canai flipped by hand, satay and pulled tea, as at the roadside stalls of Kuala Lumpur, and a queue at the door.
+  Three friends, Alan, Clement and Julian, began it. There are branches in Chatswood, Parramatta, Melbourne and
+  Brisbane; this is the first.

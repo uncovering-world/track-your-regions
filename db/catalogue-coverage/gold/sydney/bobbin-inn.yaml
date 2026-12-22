@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bobbin-inn
+statements:
+  name: Bobbin Inn
+  alias: [Bobbin Inn Cafe, Bobbin Head Inn]
+  shape: point
+  location: {value: {lat: -33.659505, lon: 151.1588}, source: "https://en.wikivoyage.org/wiki/Ku-ring-gai_Chase_National_Park", note: "the guide's point"}
+  address: "Ku-ring-gai Chase Road, Mount Colah NSW 2079"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: bobbin-head, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/bobbin-head-visitor-centre"}
+  construction: {from: "1936", until: "", source: "https://en.wikipedia.org/wiki/Bobbin_Head,_New_South_Wales", note: "built by the Ku-ring-gai Chase Trust"}
+  use:
+    - {value: visitor centre and cafe, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/bobbin-head-visitor-centre", note: "no page read gives the year"}
+    - {value: inn, from: "1937-03-05", until: "", source: "https://en.wikipedia.org/wiki/Bobbin_Head,_New_South_Wales"}
+  stood: {from: "1936", source: "https://en.wikipedia.org/wiki/Bobbin_Head,_New_South_Wales"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/bobbin-head-visitor-centre", note: "the park's page names the cafe for a coffee, without its hours; the park asks $12 a vehicle, and the visitor centre in the same house is open 10:00-16:00, from 9:00 in the summer school holidays, with a break at noon, and shut on 25 December"}
+  visible: something
+  picture: "Bobbin head inn-1w.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ku-ring-gai_Chase_National_Park"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/bobbin-head-visitor-centre"
+  - "https://en.wikipedia.org/wiki/Bobbin_Head,_New_South_Wales"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/bobbin-head"
+notes: |
+  The inn of the 1930s by Cowan Creek, now the park's visitor centre and a cafe: a coffee before or after the mangrove
+  boardwalk. The premier, Bertram Stevens, opened it on 5 March 1937. The visitor centre's page calls it historic.

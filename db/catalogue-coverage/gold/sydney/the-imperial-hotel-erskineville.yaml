@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-imperial-hotel-erskineville
+statements:
+  name: The Imperial Hotel
+  alias: [The Imperial Erskineville, The Imperial, Imperial Hotel]
+  shape: point
+  location: {value: {lat: -33.8992801, lon: 151.1825392}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/food-and-drink/the-imperial-erskineville", note: "sydney.com's point"}
+  address: "35 Erskineville Road, Erskineville NSW 2043"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {until: "2018-03", source: "https://imperialerskineville.com.au/", note: "the inside made anew"}
+    - {until: "1940~", source: "https://en.wikipedia.org/wiki/Erskineville"}
+  maker:
+    - {value: Virgil Dante Cizzio, role: architect, source: "https://en.wikipedia.org/wiki/Erskineville", note: "the house, about 1940"}
+    - {value: Alexander & Co, role: designer, source: "https://trendsideas.com/stories/heritage-hotel-celebrates-its-cultural-status", note: "2018"}
+  use:
+    - {value: "LGBTQIA+ pub with drag shows and dancing", from: "1983", source: "https://www.environment.nsw.gov.au/news/pride-and-preservation-imperial-hotel-listed-nsw-state-heritage-register"}
+    - {value: "working man's pub", until: "1983", source: "https://www.environment.nsw.gov.au/news/pride-and-preservation-imperial-hotel-listed-nsw-state-heritage-register"}
+  stood: {from: "1940~", source: "https://en.wikipedia.org/wiki/Erskineville"}
+  access: {value: open, source: "https://imperialerskineville.com.au/contact/", note: "the main bar Wednesday and Thursday 16:00-24:00, Friday to 03:00, Saturday to 04:00; the rooftop every day from 16:00, at weekends from 12:00, to 22:00 (page of December 2026)"}
+  visible: something
+  website: https://imperialerskineville.com.au/
+  picture: "Imperial Hotel December 2021.jpg"
+  outline: {osm: way/586000921}
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/food-and-drink/the-imperial-erskineville"
+  - "https://imperialerskineville.com.au/"
+  - "https://en.wikipedia.org/wiki/Erskineville"
+  - "https://trendsideas.com/stories/heritage-hotel-celebrates-its-cultural-status"
+  - "https://www.environment.nsw.gov.au/news/pride-and-preservation-imperial-hotel-listed-nsw-state-heritage-register"
+  - "https://imperialerskineville.com.au/contact/"
+unmodelled:
+  - fact: "The Imperial Hotel in Erskineville, Sydney, was put on the New South Wales State Heritage Register, as announced on 5 April 2025"
+    missing: "a state's listing of a building and its year"
+notes: |
+  The drag pub of The Adventures of Priscilla, Queen of the Desert, which was partly filmed here; a show made from the
+  film is on every Saturday night. Dawn O'Donnell bought a workers' pub in 1983 and made it a home for the city's
+  LGBTQIA+ people. There are drag shows from Wednesday to Saturday, a disco late in the week and pizza on the roof.

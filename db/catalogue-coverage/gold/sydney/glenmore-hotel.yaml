@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: glenmore-hotel
+ids: {wikidata: Q58205252}
+statements:
+  name: Glenmore Hotel
+  alias: [The Glenmore]
+  shape: point
+  location: {lat: -33.8587, lon: 151.2074}
+  address: "96 Cumberland Street, The Rocks NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://www.theglenmore.com.au/about"}
+  construction:
+    - {from: "1973", until: "1975", source: "https://en.wikipedia.org/wiki/Glenmore_Hotel", note: "the bar shortened; the parapets, the balconies, the kitchen stairs and the laundry on the roof taken away and a beam of concrete put round the top"}
+    - {from: "195X", until: "195X", source: "https://en.wikipedia.org/wiki/Glenmore_Hotel", note: "the inside altered"}
+    - {from: "1920~", until: "1921-07", source: "https://en.wikipedia.org/wiki/Glenmore_Hotel"}
+  maker:
+    - {value: Tooth and Co., role: architect, source: "https://en.wikipedia.org/wiki/Glenmore_Hotel", note: "the brewery's resident architects, and its first owner"}
+    - {value: D. M. Mitchell, role: builder, source: "https://en.wikipedia.org/wiki/Glenmore_Hotel"}
+  use: {value: pub, from: "1921-07", source: "https://en.wikipedia.org/wiki/Glenmore_Hotel"}
+  stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Glenmore_Hotel"}
+  access: {value: open, source: "https://www.theglenmore.com.au/", note: "Sunday to Thursday 11:00-24:00, Friday and Saturday 11:00-01:00 (page of December 2026); children until 22:00"}
+  visible: something
+  website: https://www.theglenmore.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Glenmore_Hotel"
+  picture: "Glenmore Hotel - The Rocks NSW (12866054844).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.theglenmore.com.au/about"
+  - "https://en.wikipedia.org/wiki/Glenmore_Hotel"
+  - "https://www.theglenmore.com.au/"
+  - "https://www.theglenmore.com.au/faq"
+  - "https://www.wikidata.org/wiki/Q58205252"
+unmodelled:
+  - fact: "The Glenmore Hotel in The Rocks was put on the New South Wales State Heritage Register on 10 May 2002"
+    missing: "a state's listing of a building and its year"
+  - fact: "An older Glenmore Hotel stood to the north on Cumberland Street in The Rocks and was given up in July 1921 for the approaches of the Harbour Bridge"
+    missing: "a place's founding at another site before it came to this one"
+notes: |
+  A pub of 1921 above the Argyle Cut, climbed for its rooftop: the harbour lies in front, and a roof slides over most of
+  it when it rains. Below are a public bar with tiled walls and a middle floor for cocktails.

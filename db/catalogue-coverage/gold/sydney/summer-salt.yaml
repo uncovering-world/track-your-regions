@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: summer-salt
+statements:
+  name: Summer Salt
+  shape: point
+  location: {value: {lat: -34.0461693, lon: 151.158844}, source: "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/events/new-years-day-white-party-summer-salt", note: "sydney.com's point"}
+  address: "66 Mitchell Road, Cronulla NSW 2230"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: cronulla, source: "https://srghospitality.com.au/?p=291", note: "on Elouera Beach"}
+  use: {value: restaurant, from: "2005~", source: "https://shirescout.squarespace.com/shirescoutarticles/summer-salt-reopening", note: "reckoned: over 19 years, in a report of September 2024"}
+  stood: true
+  closure: {until: "2024-09-06", source: "https://shirescout.squarespace.com/shirescoutarticles/summer-salt-reopening", note: "for the new room; no page read says from when"}
+  access: {value: open, source: "https://srghospitality.com.au/?p=291", note: "every day 12:00-15:00 and from 17:30, Monday to Thursday to 20:00, Friday and Saturday to 21:00, Sunday to 19:30; 10% more at weekends (page of November 2026)"}
+  visible: something
+  website: https://srghospitality.com.au/?p=291
+  picture: "Elouera Beach Restaurant 2.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla/events/new-years-day-white-party-summer-salt"
+  - "https://srghospitality.com.au/?p=291"
+  - "https://shirescout.squarespace.com/shirescoutarticles/summer-salt-reopening"
+notes: |
+  Seafood and a sunset drink above the sand of Elouera Beach. The Sydney Restaurant Group opened it again on 6
+  September 2024, with the room made new. A party in white is announced for the New Year.

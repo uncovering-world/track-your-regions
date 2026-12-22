@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: opera-bar
+ids: {wikidata: Q118108696}
+statements:
+  name: Opera Bar
+  shape: point
+  location: {lat: -33.858225, lon: 151.214062}
+  address: "Lower Concourse Level, Sydney Opera House, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-opera-house, source: "https://operabar.com.au/", note: "on its lower concourse, by the water"}
+  use: {value: bar and restaurant, from: "2001~", source: "https://concreteplayground.com/sydney/bars/opera-bar", note: "reckoned: the first company had run it for 24 years when it handed it over in September 2025"}
+  stood: true
+  access: {value: open, source: "https://operabar.com.au/", note: "from 11:00 till late, on Friday and Saturday to 00:30; shut on 25 and 31 December (page of December 2026; its page of questions says to 24:00 every day). Outside without a booking"}
+  visible: something
+  website: https://operabar.com.au/
+  picture: "Opera Bar 02.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://operabar.com.au/"
+  - "https://concreteplayground.com/sydney/bars/opera-bar"
+  - "https://operabar.com.au/frequently-asked-questions/"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/opera-bar"
+  - "https://www.wikidata.org/wiki/Q118108696"
+notes: |
+  A drink at the foot of the Opera House, with the bridge in front, and live music every night. Solotel ran it until
+  September 2025; Applejack runs it now, and its page of December 2026 calls the bar reimagined. The tables outside are
+  for those who walk in; dinner inside is booked, from 19:30.

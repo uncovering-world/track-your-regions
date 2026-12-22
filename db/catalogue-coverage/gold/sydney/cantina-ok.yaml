@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cantina-ok
+statements:
+  name: "Cantina OK!"
+  shape: point
+  location: {value: {lat: -33.8702445, lon: 151.205133}, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/cantina-ok", note: "sydney.com's point, and Concrete Playground's"}
+  address: "Council Place, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  use:
+    - {value: mezcal bar, from: "2019", source: "https://concreteplayground.com/sydney/bars/cantina-ok"}
+    - {value: garage, until: "2019", source: "https://concreteplayground.com/sydney/bars/cantina-ok"}
+  stood: true
+  access: {value: open, source: "https://concreteplayground.com/sydney/bars/cantina-ok", note: "every day 16:00-02:00, by a page of January 2026"}
+  visible: something
+  website: https://www.muchogroup.com.au/
+  picture: {rule: "the green garage doors of the bar in Council Place, open, with the bar behind them", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/cantina-ok"
+  - "https://concreteplayground.com/sydney/bars/cantina-ok"
+notes: |
+  A mezcal and tequila bar in an old garage with green doors, in a lane of the city centre, with room for twenty people
+  standing. The ice of its margaritas is shaved by hand and the limes are pressed fresh. sydney.com says that it was on
+  the list of The World's 50 Best Bars.

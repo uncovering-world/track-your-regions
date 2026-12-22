@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-hydro-majestic
+ids: {wikidata: Q5954603}
+statements:
+  name: The Hydro Majestic
+  alias: [Hydro Majestic Hotel]
+  shape: point
+  location: {lat: -33.675792, lon: 150.280856}
+  address: "52-88 Great Western Highway, Medlow Bath NSW 2780"
+  placed_in: Australia > New South Wales > Blue Mountains
+  construction:
+    - {from: "2012", until: "2014-10", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel", note: "the old parts from the Casino to the southern end renewed, and new ones built"}
+    - {from: "1922", until: "1936", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel", note: "the new Belgravia wing, after the fire"}
+    - {until: "1904", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel", note: "the Casino, shipped from Chicago and put together by 1903, and the rest of Mark Foy's hotel round three older houses"}
+  use:
+    - {value: hotel, from: "1904", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel", note: "a water cure at first, and a luxury hotel by the name of today since 1906"}
+    - {value: hospital of the United States army, until: "1945~", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel", note: "a building in the grounds, for the 118 General Hospital, in the Second World War"}
+    - {value: "hotel, as the Belgravia", from: "1891", until: "1903", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel", note: "until Mark Foy bought it"}
+  stood: {from: "1904", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel"}
+  closure: {from: "2008", until: "2014-10", source: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel", note: "for the rebuilding"}
+  access: {value: open, source: "https://www.worldsapart.club/independents/hydromajestic/experiences/the-hydro-majestic-history-tour", note: "restaurants and high tea for anyone; a history tour every day at 13:00, about an hour, $15, or $27 with a glass of wine, booked ahead; parking free (page of December 2026); the Pavilion, for coffee and a sandwich, every day 8:00-17:00"}
+  visible: something
+  website: https://www.worldsapart.club/independents/hydromajestic
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel"
+  picture: "Hydro Majestic.jpg"
+  outline: {osm: way/483788868}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel"
+  - "https://www.worldsapart.club/independents/hydromajestic/experiences/the-hydro-majestic-history-tour"
+  - "https://www.worldsapart.club/independents/hydromajestic/dining"
+  - "https://www.worldsapart.club/independents/hydromajestic"
+  - "https://www.wikidata.org/wiki/Q5954603"
+unmodelled:
+  - fact: "The Hydro Majestic at Medlow Bath in the Blue Mountains received a heritage listing in 1984"
+    missing: "a listing of a building and its year"
+  - fact: "The Hydro Majestic at Medlow Bath lost its gallery building to fire in 1905, its laundry in 1912 and its first Belgravia wing in 1922"
+    missing: "the loss of parts of a place, and when"
+notes: |
+  A long hotel on the edge of the cliff over the Megalong Valley, with a domed hall brought from Chicago. The draw is
+  high tea at the windows of the Wintergarden. Mark Foy, a Sydney shopkeeper, thought there were mineral springs here;
+  by the time he opened they had dried up, and he had the water brought from Germany. Nellie Melba sang under the dome
+  in 1928, and Edmund Barton, the first prime minister of Australia, died in the hotel in 1920.

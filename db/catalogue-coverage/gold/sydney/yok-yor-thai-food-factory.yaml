@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yok-yor-thai-food-factory
+statements:
+  name: Yok Yor Thai Food Factory
+  alias: [Yok Yor]
+  shape: point
+  location: {value: {lat: -33.8795863, lon: 151.2078508}, source: "https://concreteplayground.com/sydney/restaurants/yok-yor-thai-food-factory", note: "Concrete Playground's point"}
+  address: "Shop G06, 323 Castlereagh Street, Haymarket NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: haymarket, source: "https://www.yokyor.com.au/"}
+  use: {value: Thai restaurant, source: "https://www.yokyor.com.au/"}
+  stood: true
+  access: {value: open, source: "https://www.yokyor.com.au/", note: "Sunday to Thursday 11:30-23:00, Friday and Saturday to 24:00 (page of December 2026)"}
+  visible: something
+  website: https://www.yokyor.com.au/
+  picture: {rule: "the front of the restaurant at 323 Castlereagh Street, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/restaurants/yok-yor-thai-food-factory"
+  - "https://www.yokyor.com.au/"
+  - "https://www.notquitenigella.com/2023/03/09/yok-yor-thaitown/"
+notes: |
+  A noisy Thai hall in Thaitown, with more than a hundred dishes, from boat noodles and green papaya salad to a whole
+  fried fish, and open later than most. No page read gives the year it opened.

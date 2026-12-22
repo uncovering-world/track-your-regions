@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: albion-hotel-parramatta
+statements:
+  name: Albion Hotel
+  alias: ["Albie's"]
+  shape: point
+  location: {value: {lat: -33.81596, lon: 151.01183}, source: "https://www.openstreetmap.org/way/561959838", note: "inside OpenStreetMap's outline of the pub; the tourist board's point lies 1 m outside it"}
+  address: "135 George Street, Parramatta NSW 2150"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: parramatta, source: "https://albionhotel.com.au/", note: "on the edge of its centre"}
+  construction: {from: "1924", until: "", source: "https://albionhotel.com.au/about-us", note: "a new hotel in the place of the first"}
+  use: {value: "pub, beer garden and nightclub", from: "1924", source: "https://albionhotel.com.au/about-us"}
+  stood: {from: "1924", source: "https://albionhotel.com.au/about-us"}
+  access: {value: open, source: "https://albionhotel.com.au/", note: "the nightclub on Friday and Saturday, free before 21:00 and then $20 and $25; shut on 25 December, by its page of questions; no page read gives the other hours"}
+  visible: something
+  website: https://albionhotel.com.au/
+  picture: {rule: "the front of the pub on George Street, Parramatta, or its beer garden", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/561959838}
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/food-and-drink/the-albion-hotel-parramatta"
+  - "https://albionhotel.com.au/"
+  - "https://albionhotel.com.au/about-us"
+  - "https://albionhotel.com.au/albion-FAQs"
+  - "https://www.openstreetmap.org/way/561959838"
+unmodelled:
+  - fact: "The Albion Hotel of Parramatta was built on the corner of George and Harris Streets in 1882 and pulled down in 1924 for the present hotel"
+    missing: "a place's founding before what stands today"
+notes: |
+  Parramatta's old corner pub, with a sunny beer garden by day and a nightclub at the end of the week. It takes dogs,
+  and has trivia on Tuesdays. The Solomon family bought it in 1986; it is one of the Solotel pubs.

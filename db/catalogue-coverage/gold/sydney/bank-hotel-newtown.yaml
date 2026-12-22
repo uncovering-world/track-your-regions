@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bank-hotel-newtown
+statements:
+  name: Bank Hotel
+  alias: [The Bank, "Metcalf's Bank Hotel"]
+  shape: point
+  location: {value: {lat: -33.8975193, lon: 151.1793705}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/bank-hotel-newtown", note: "sydney.com's point"}
+  address: "324 King Street, Newtown NSW 2042"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: newtown, source: "https://bankhotel.com.au/history/"}
+  construction:
+    - {from: "1930", until: "", source: "https://bankhotel.com.au/history/", note: "the Art Deco front"}
+    - {from: "1906", until: "", source: "https://bankhotel.com.au/history/", note: "the back extended"}
+    - {from: "1879", until: "1880", source: "https://bankhotel.com.au/history/"}
+  maker: {value: James Nangle, role: architect, source: "https://bankhotel.com.au/history/", note: "1879, by the hotel's own page"}
+  use: {value: "pub, with a live music room upstairs since 2015", from: "1880", source: "https://bankhotel.com.au/history/"}
+  stood: {from: "1880", source: "https://bankhotel.com.au/history/"}
+  access: {value: open, source: "https://bankhotel.com.au/", note: "Monday to Saturday 10:00-04:00, Sunday 12:00-24:00 (page of December 2026)"}
+  visible: something
+  website: https://bankhotel.com.au/
+  picture: "Bank Hotel, Newtown.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  live-music-venues: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/bank-hotel-newtown"
+  - "https://bankhotel.com.au/history/"
+  - "https://bankhotel.com.au/"
+unmodelled:
+  - fact: "A pub stood on the ground of Newtown's Bank Hotel by 1858, twenty years before the present house"
+    missing: "a place's founding before what stands today"
+notes: |
+  The big pub across from Newtown station, open until four in the morning, with leafy beer gardens. Its name comes
+  from the banks that opened nearby. Upstairs is Waywards Ballroom, refurbished in 2019 and 2025, for punk, indie and
+  hip-hop bands, drag shows and dance parties, and for Birdcage, a weekly lesbian party.

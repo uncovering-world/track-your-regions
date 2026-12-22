@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maybe-sammy
+statements:
+  name: Maybe Sammy
+  shape: point
+  location: {value: {lat: -33.8618861, lon: 151.2069087}, source: "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/maybe-sammy", note: "sydney.com's point"}
+  address: "115 Harrington Street, The Rocks NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-rocks, source: "https://www.maybesammy.com/"}
+  construction: {until: "2019", source: "https://concreteplayground.com/sydney/bars/maybe-sammy", note: "the bar fitted out"}
+  maker: {value: LD Studio, role: designer, source: "https://concreteplayground.com/sydney/bars/maybe-sammy"}
+  use: {value: cocktail bar, from: "2019", source: "https://concreteplayground.com/sydney/bars/maybe-sammy", note: "the review is of February 2019"}
+  stood: true
+  access: {value: open, source: "https://www.maybesammy.com/", note: "Tuesday to Thursday 17:00-24:00, Friday and Saturday 17:00-01:00 (page of December 2026)"}
+  visible: something
+  website: https://www.maybesammy.com/
+  picture: {rule: "the bar at 115 Harrington Street, The Rocks, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/maybe-sammy"
+  - "https://www.maybesammy.com/"
+  - "https://concreteplayground.com/sydney/bars/maybe-sammy"
+notes: |
+  A cocktail bar in the spirit of Las Vegas in the 1960s, where the serving is part of the show and each drink of the
+  menu is drawn from a film. The World's 50 Best Bars has had it on its list every year from 2019 to 2026, by
+  sydney.com, and named it the best bar of Australasia in the first four of them, by Concrete Playground.

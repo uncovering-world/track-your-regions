@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bennelong
+statements:
+  name: Bennelong
+  alias: [Bennelong Restaurant, Guillaume at Bennelong]
+  shape: point
+  location: {value: {lat: -33.857517, lon: 151.214664}, source: "https://concreteplayground.com/sydney/restaurants/bennelong", note: "Concrete Playground's point; sydney.com's lies a hundred metres north of it"}
+  address: "Sydney Opera House, Bennelong Point, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-opera-house, source: "https://www.bennelong.com.au/about", note: "under its sails"}
+  use:
+    - {value: "restaurant and bar, as Bennelong", from: "2015", source: "https://concreteplayground.com/sydney/restaurants/bennelong", note: "the review of the new room is of July 2015"}
+    - {value: "restaurant, as Guillaume at Bennelong", from: "2001", until: "2013", source: "https://en.wikipedia.org/wiki/Guillaume_Brahimi"}
+  closure: {from: "2013", until: "2015", source: "https://en.wikipedia.org/wiki/Guillaume_Brahimi", note: "between two tenants; the room was fitted out anew over eighteen months"}
+  stood: true
+  access: {value: open, source: "https://www.bennelong.com.au/experiences/festive-season-trading-hours", note: "lunch Friday to Sunday, bookings from 12:00 to 14:00; dinner every day from 17:30; the bar from 17:00 Monday to Thursday and from 12:00 Friday to Sunday. On 24 December dinner only, on 25 December lunch only, on 29 December 2026 shut for a private event, on 31 December dinner from 19:00 (page of December 2026)"}
+  visible: something
+  website: https://www.bennelong.com.au/
+  picture: "The Bennelong Restaurant - Sydney Opera House (16610143376).jpg"
+  outline: {osm: way/48629177}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://concreteplayground.com/sydney/restaurants/bennelong"
+  - "https://www.bennelong.com.au/about"
+  - "https://en.wikipedia.org/wiki/Guillaume_Brahimi"
+  - "https://www.bennelong.com.au/experiences/festive-season-trading-hours"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/bennelong"
+  - "https://www.bennelong.com.au/"
+unmodelled:
+  - fact: "A restaurant called Bennelong was in the Sydney Opera House before 2001, when Guillaume Brahimi won the contract to run it and renamed it"
+    missing: "a place's first use under the same name before the years a page gives"
+notes: |
+  Dinner in one of the sails of the Opera House, with the harbour outside the glass. Guillaume Brahimi's restaurant in
+  the same room held two hats of the Good Food Guide of the Sydney Morning Herald in its 2004 and 2005 editions and
+  three in 2006 and 2007. Peter Gilmore took it over in 2015; the room he opened has copper fixtures, orange carpet and
+  lamps by Tom Dixon like melting orbs. The restaurant's own page names Rob Cockerill as executive head chef in December
+  2026, while sydney.com's still names Gilmore.

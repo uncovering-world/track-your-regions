@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: love-tilly-devine
+statements:
+  name: "Love, Tilly Devine"
+  shape: point
+  location: {value: {lat: -33.8747773, lon: 151.2157314}, source: "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst/food-and-drink/love-tilly-devine", note: "sydney.com's point"}
+  address: "91 Crown Lane, Darlinghurst NSW 2010"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: darlinghurst, source: "https://www.lovetillygroup.com/love-tilly-devine"}
+  use: {value: wine bar, from: "2010", source: "https://www.lovetillygroup.com/love-tilly-devine", note: "the article on Tilly Devine says 2011"}
+  stood: true
+  access: {value: open, source: "https://www.lovetillygroup.com/love-tilly-devine", note: "Tuesday to Saturday 17:00-24:00 (page of December 2026)"}
+  visible: something
+  website: https://www.lovetillygroup.com/love-tilly-devine
+  picture: {rule: "the front of the bar in Crown Lane, Darlinghurst, with the name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst/food-and-drink/love-tilly-devine"
+  - "https://www.lovetillygroup.com/love-tilly-devine"
+  - "https://en.wikipedia.org/wiki/Tilly_Devine"
+  - "https://concreteplayground.com/sydney/bars/love-tilly-devine"
+notes: |
+  A small wine bar in a lane, and one of Sydney's first of its sort, where Australia's natural wines found their public.
+  It is named for Tilly Devine, a woman of the razor gangs of the 1930s. Dear Sainte Éloise is by the same people.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gumshara
+statements:
+  name: Gumshara
+  alias: [Gumshara Ramen]
+  shape: point
+  location: {value: {lat: -33.8788275, lon: 151.2036963}, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/gumshara-ramen", note: "sydney.com's point"}
+  address: "9 Kimber Lane, Haymarket NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: chinatown, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/gumshara-ramen"}
+  use: {value: ramen shop, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/gumshara-ramen", note: "no page read gives the year it moved to this lane"}
+  stood: true
+  access: {value: open, source: "https://gumshara.com/", note: "Tuesday and Wednesday 17:00-22:30; Thursday to Sunday lunch to 15:00 and dinner; shut on Monday (read in December 2026)"}
+  visible: something
+  website: https://gumshara.com/
+  picture: {rule: "the shop in Kimber Lane with its name", note: "no picture of the place itself was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/gumshara-ramen"
+  - "https://gumshara.com/"
+  - "https://www.agfg.com.au/restaurant/gumshara-96766"
+  - "https://concreteplayground.com/sydney/restaurants/gumshara"
+unmodelled:
+  - fact: "Gumshara, a ramen shop of Sydney's Chinatown, opened in 2009 in a food court on Dixon Street, which shut before it came to Kimber Lane"
+    missing: "a place's founding before it came to its present house"
+notes: |
+  Ramen in a pork broth boiled for fourteen hours, thick and loved for it. Mori Higashida opened the stall in 2009; when
+  the food court shut it moved round the corner. One fetches one's own cutlery.
