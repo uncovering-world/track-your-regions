@@ -90,7 +90,9 @@ mast from a tower people go up (#2275, § The tagging docs of masts and towers):
 and where no layer is in place it files no tower as a mast by the map. Squares & streets
 (`experience_sources` id 9) counts the layer's food-and-drink venues around a street for its
 surroundings tier's venue test (ADR-0192, § The tagging docs of food-and-drink venues), and reads none
-from a layer whose build did not keep them.
+from a layer whose build did not keep them. Famous people's markers (`experience_sources` id 14) reads
+the plaques and stones that name a listed person, and nothing else
+([`openstreetmap-famous-people-markers.md`](openstreetmap-famous-people-markers.md)).
 
 **Scorecard notes.**
 - **Completeness: 2.** Every object mapped as of the layer's replication timestamp.

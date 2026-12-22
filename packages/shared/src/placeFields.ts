@@ -79,6 +79,12 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // What OpenStreetMap said about the outline (ADR-0059 decision 2), which goes
   // with the outline it describes (ADR-0146).
   'metadata.osm': place('unseen'),
+  // What a marker of a famous person's life says, as the map writes it
+  // (ADR-0277). No surface draws it.
+  'metadata.inscription': place('unseen'),
+  // The OpenStreetMap object that marker was read from, its tag and the day
+  // (ADR-0059 decision 2).
+  'metadata.markerObject': place('unseen'),
   // The run's mark of what it took from UNESCO's dataset (ADR-0149); a reader
   // sees the credit it answers for, never the mark.
   'metadata.unesco': place('unseen'),

@@ -102,6 +102,7 @@ describe('the layer selection', () => {
     const [sql] = query.mock.calls[0] as [string];
     expect(sql).toMatch(/metadata->'osm'->>'object'/);
     expect(sql).toMatch(/metadata->'osm'->>'extentFrom'/);
+    expect(sql).toMatch(/metadata->'markerObject'->>'object'/);
   });
 
   it('draws whole the objects of each item a world-view import names, by its QID only (ADR-0157)', async () => {

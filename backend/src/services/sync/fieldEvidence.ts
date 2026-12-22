@@ -13,7 +13,9 @@
  * already knows which source said what: the World Heritage run's dataset mark
  * (`metadata.unesco`, ADR-0149) names the fields it took from UNESCO's
  * `whc001`; an outline names the OpenStreetMap object it was drawn from
- * (`metadata.osm`, ADR-0059 decision 2); every other field of a place a
+ * (`metadata.osm`, ADR-0059 decision 2); every field of a place known by its
+ * OpenStreetMap object, a marker of a famous person's life (ADR-0277), is that
+ * object's tag or its point; every other field of a place a
  * Wikidata run reads is the item's statement for it. A run whose record does
  * not say which item a field was read off names it itself (`readFrom`): the
  * World Heritage run reads a site's picture and article off the item that
@@ -24,6 +26,7 @@
  * statement carries none, and the card shows a dash.
  */
 
+import { isOsmObject } from '@tyr/shared/identifiers';
 import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 
 /** The doors a field is read through. */
@@ -79,6 +82,18 @@ const WHC001_FIELDS: Readonly<Record<string, string>> = {
   'metadata.unescoUrl': 'id_no',
 };
 
+/** The tag of a marker's OpenStreetMap object each field Famous people's markers write is read from. */
+const MARKER_TAGS: Readonly<Record<string, string>> = {
+  name: 'subject:wikidata',
+  type: 'memorial',
+  // Whichever of the two names a file on Commons (`lifeMarkers/picture.ts`).
+  imageUrl: 'wikimedia_commons or image',
+  location: 'geometry',
+  'metadata.imageCredit': 'wikimedia_commons or image',
+  'metadata.inscription': 'inscription',
+  'subjects.commemorates': 'subject:wikidata',
+};
+
 const WIKIDATA_ITEM = /^Q[1-9]\d*$/;
 
 /**
@@ -124,6 +139,12 @@ function unescoEvidence(field: string, mark: UnescoMark | undefined): FieldEvide
   return { door: 'unesco', of: mark.id, statement, readAt: mark.readAt.slice(0, 10) };
 }
 
+/** A field of a place known by its OpenStreetMap object: the object's tag, as of the day the layer read is current to. */
+function markerEvidence(field: string, of: string, mark: OsmMark | undefined): FieldEvidence | null {
+  if (!Object.hasOwn(MARKER_TAGS, field) || typeof mark?.readAt !== 'string') return null;
+  return { door: 'openstreetmap', of, statement: MARKER_TAGS[field], readAt: mark.readAt.slice(0, 10) };
+}
+
 /**
  * Where the run read `field` of the place it recorded, or null where nothing
  * says. `wikidataReadAt` is the day the run read its Wikidata answers.
@@ -139,6 +160,7 @@ export function fieldEvidence(field: string, record: EvidenceRecord, wikidataRea
     const fromUnesco = unescoEvidence(field, metadata.unesco as UnescoMark | undefined);
     if (fromUnesco) return fromUnesco;
   }
+  if (isOsmObject(record.externalId)) return markerEvidence(field, record.externalId, metadata.markerObject as OsmMark | undefined);
   const item = WIKIDATA_ITEM.test(record.externalId) ? record.externalId : metadata.wikidataQid;
   const statement = statementOf(WIKIDATA_STATEMENTS, field);
   if (typeof item !== 'string' || !WIKIDATA_ITEM.test(item) || !statement) return null;

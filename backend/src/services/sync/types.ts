@@ -91,6 +91,8 @@ export interface SyncProgress {
    * object of the layer carries any.
    */
   timeProposals?: TimeProposalTally;
+  /** What Famous people's markers could not read of the layer's markers (ADR-0277), once it has asked. */
+  lifeMarkers?: LifeMarkersTally;
   /**
    * The step the run is on, of how many, and how far through it (#1356), for
    * a run that reports through the shared shape: the component item finder
@@ -158,6 +160,18 @@ export interface TimeProposalTally {
   withdrawn: number;
   /** The step failed: nothing was proposed, and the next run proposes. */
   failed?: boolean;
+}
+
+/** The markers of famous people a run knows nothing of (ADR-0277): none of them is read as a no. */
+export interface LifeMarkersTally {
+  /** Markers the map gives no inscription of, which are not read. */
+  silent: number;
+  /** Held markers left as they are, unread. */
+  standing: number;
+  /** New markers left for the next run, unread. */
+  waiting: number;
+  /** Why any was left unread; null where every inscription was read. */
+  why: 'not-configured' | 'spending-limit' | 'failed' | null;
 }
 
 /** When each of the place pass's shared steps a dry run read back was kept, and the builds its key names. */

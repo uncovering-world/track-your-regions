@@ -1,0 +1,145 @@
+/**
+ * Which of the markers read become places (ADR-0277): one per person within
+ * 150 m, and none of a marker nothing is known about.
+ *
+ * - **A marker enters for each person its inscription reads "life" of**, and a
+ *   marker of several people is one place with several subjects.
+ * - **A held marker one of whose people is unread stands as it is.** Nothing
+ *   is known of it this run, so the run neither writes nor removes it; a new
+ *   one waits for the next run.
+ * - **One marker per person within 150 m.** A town often marks one stay with a
+ *   plaque on the house and a stone before it. The one the source already
+ *   offers stays, so a place keeps its visits from one run to the next; then
+ *   one a curator refused, so a refusal is not answered with its neighbour;
+ *   then one with a picture, the surer reading, the lower object id. A held
+ *   marker that stands unread keeps its neighbours out too.
+ */
+
+import { distanceMeters } from '@tyr/shared/moves';
+import type { ListedPerson } from '../../famousPeople/people.js';
+import type { LifeMarker } from './candidates.js';
+import { pictureOf } from './picture.js';
+import { admits, pairKey, type PairReading } from './reading.js';
+
+/** Within this of one another, one person's markers are one place. */
+export const ONE_PLACE_METERS = 150;
+
+/** How the source holds a marker: offered now, or refused by a curator. */
+export type Held = 'admitted' | 'refused-by-curator';
+
+/** A person whose life a marker marks, and how sure the reading was. */
+export interface MarkedLife {
+  person: ListedPerson;
+  confidence: number;
+}
+
+/** A marker that becomes a place. */
+export interface ChosenMarker {
+  marker: LifeMarker;
+  lives: MarkedLife[];
+  imageUrl: string | null;
+}
+
+export interface Choice {
+  chosen: ChosenMarker[];
+  /** Held markers that could not be read: they stand. */
+  standing: LifeMarker[];
+  /** New markers that could not be read: they wait for the next run. */
+  waiting: number;
+  /** Markers with no inscription, which are not read. */
+  silent: number;
+}
+
+/** What a chosen marker, or one that stands, keeps its neighbours out by: where it is, and whose. */
+interface Placed { lon: number; lat: number }
+
+const TYPE_ORDER = ['node', 'way', 'relation'];
+
+/** The order of two object ids: nodes, ways, relations, each by number. */
+export function compareRefs(a: string, b: string): number {
+  const [[typeA, idA], [typeB, idB]] = [a.split('/'), b.split('/')];
+  return TYPE_ORDER.indexOf(typeA) - TYPE_ORDER.indexOf(typeB) || Number(idA) - Number(idB);
+}
+
+const surest = (chosen: ChosenMarker): number => Math.max(...chosen.lives.map(life => life.confidence));
+
+/** Which of two markers is kept first. */
+function byPreference(held: ReadonlyMap<string, Held>): (a: ChosenMarker, b: ChosenMarker) => number {
+  const rank = ({ marker }: ChosenMarker) => {
+    const how = held.get(marker.ref);
+    if (how === 'admitted') return 0;
+    return how === 'refused-by-curator' ? 1 : 2;
+  };
+  return (a, b) => rank(a) - rank(b)
+    || Number(b.imageUrl !== null) - Number(a.imageUrl !== null)
+    || surest(b) - surest(a)
+    || compareRefs(a.marker.ref, b.marker.ref);
+}
+
+/** Where each person already has a place, for asking whether another marker of theirs is the same one. */
+class PlacesByPerson {
+  private readonly places = new Map<string, Placed[]>();
+
+  add(person: string, at: Placed): void {
+    this.places.set(person, [...(this.places.get(person) ?? []), at]);
+  }
+
+  near(person: string, at: Placed): boolean {
+    return (this.places.get(person) ?? [])
+      .some(place => distanceMeters(place.lon, place.lat, at.lon, at.lat) <= ONE_PLACE_METERS);
+  }
+}
+
+/** One marker's people by what was read of them, or null where any of them is unread. */
+function livesOf(marker: LifeMarker, inscription: string, readings: ReadonlyMap<string, PairReading>): MarkedLife[] | null {
+  const lives: MarkedLife[] = [];
+  for (const person of marker.people) {
+    const reading = readings.get(pairKey(person.wikidata, inscription));
+    if (!reading) return null;
+    if (admits(reading)) lives.push({ person, confidence: reading.confidence });
+  }
+  return lives;
+}
+
+/** The markers by what is known of each, before any is weighed against its neighbours. */
+type Sorted = Omit<Choice, 'chosen'> & { candidates: ChosenMarker[] };
+
+function sortByReading(
+  markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>,
+): Sorted {
+  const sorted: Sorted = { candidates: [], standing: [], waiting: 0, silent: 0 };
+  for (const marker of markers) {
+    if (marker.inscription === null) {
+      sorted.silent += 1;
+      continue;
+    }
+    const lives = livesOf(marker, marker.inscription, readings);
+    if (lives === null && held.has(marker.ref)) sorted.standing.push(marker);
+    else if (lives === null) sorted.waiting += 1;
+    else if (lives.length > 0) sorted.candidates.push({ marker, lives, imageUrl: pictureOf(marker) });
+  }
+  return sorted;
+}
+
+/**
+ * The markers that become places, given what was read (`readings`, by
+ * `pairKey`) and how the source holds each marker it knows (`held`, by ref).
+ */
+export function chooseMarkers(
+  markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>,
+): Choice {
+  const { candidates, ...known } = sortByReading(markers, readings, held);
+  const placed = new PlacesByPerson();
+  for (const marker of known.standing) {
+    for (const person of marker.people) placed.add(person.wikidata, marker);
+  }
+  const chosen: ChosenMarker[] = [];
+  for (const candidate of candidates.sort(byPreference(held))) {
+    const { marker, lives } = candidate;
+    // Kept where it is the first of any one of its people here: the others' names stay on it.
+    if (lives.every(({ person }) => placed.near(person.wikidata, marker))) continue;
+    for (const { person } of lives) placed.add(person.wikidata, marker);
+    chosen.push(candidate);
+  }
+  return { ...known, chosen };
+}

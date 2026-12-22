@@ -101,7 +101,11 @@ export function readAsGroupSql(e = 'e'): string {
                ELSE false END`;
 }
 
-/** The sources whose runs ask: every kind but World Heritage. */
+/**
+ * The sources whose runs ask: every kind's but World Heritage, and never
+ * Famous people's markers (14): a plaque is admitted for whose life it marks,
+ * though no guide or photograph vouches for it (ADR-0277).
+ */
 export const ASKING_SOURCES: ReadonlySet<number> = new Set([2, 3, 4, 5, 6, 7, 8, 9, 13]);
 
 /** The map is read for its tags alone. */

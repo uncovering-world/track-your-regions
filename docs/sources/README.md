@@ -32,6 +32,7 @@ docs/sources/
 │   ├── de-bildhauerei-in-berlin.md
 │   └── …
 └── global/                  ← sources native to no unit: read per unit, or read for the world
+    ├── openstreetmap-famous-people-markers.md
     ├── openstreetmap-planet.md
     ├── openstreetmap-qlever.md
     ├── wikidata-qlever.md

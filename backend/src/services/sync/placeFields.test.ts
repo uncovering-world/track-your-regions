@@ -31,7 +31,7 @@ const OTHER_VALUES: ExperienceSnapshot = {
  * article and the picture's credit.
  */
 const METADATA_KEYS = [...new Set([
-  ...FAMILY_FIELDS.unesco.metadata, ...FAMILY_FIELDS.wikidata.metadata,
+  ...FAMILY_FIELDS.unesco.metadata, ...FAMILY_FIELDS.wikidata.metadata, ...FAMILY_FIELDS.markers.metadata,
   ...SYNC_OWNED_METADATA_KEYS, 'wikipediaUrl', 'imageCredit',
 ])];
 
@@ -72,7 +72,7 @@ describe('whose each field is', () => {
     // A kind's field on the place is written over by every other kind's run
     // of it (ADR-0153): Charminar kept Monuments & memorials' year under
     // Places of worship, and UNESCO's inscription is its membership's (#2068).
-    for (const family of [FAMILY_FIELDS.wikidata, FAMILY_FIELDS.unesco]) {
+    for (const family of Object.values(FAMILY_FIELDS)) {
       for (const key of family.metadata) expect([key, PLACE_FIELDS[`metadata.${key}`]?.owner]).toEqual([key, 'place']);
     }
   });

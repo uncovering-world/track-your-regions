@@ -22,14 +22,14 @@ import type { PoolClient } from 'pg';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 
-export type SourceFamily = 'unesco' | 'wikidata';
+export type SourceFamily = 'unesco' | 'wikidata' | 'markers';
 
 /**
  * Each source's family: the World Heritage list, and the kinds read from
  * Wikidata, which read one item each whichever of them reads it (ADR-0085).
  * A source in no family owns nothing and keeps nothing from another.
  */
-const SOURCE_FAMILY: Readonly<Record<number, SourceFamily>> = { 1: 'unesco', 2: 'wikidata', 3: 'wikidata', 4: 'wikidata', 5: 'wikidata', 6: 'wikidata', 7: 'wikidata', 8: 'wikidata', 9: 'wikidata', 13: 'wikidata' };
+const SOURCE_FAMILY: Readonly<Record<number, SourceFamily>> = { 1: 'unesco', 2: 'wikidata', 3: 'wikidata', 4: 'wikidata', 5: 'wikidata', 6: 'wikidata', 7: 'wikidata', 8: 'wikidata', 9: 'wikidata', 13: 'wikidata', 14: 'markers' };
 
 /** The place's columns a family can own, as the run's record names them. */
 export type FamilyColumn = 'nameLocal' | 'description';
@@ -45,9 +45,11 @@ export interface FamilyFields {
  * languages and its own text. Wikidata's item, the place's own website, its fame and what
  * OpenStreetMap said about its outline. UNESCO's page about a site is its own key
  * (`unescoUrl`, #1538), and so is the run's mark of what it took from UNESCO's
- * dataset (`unesco`, ADR-0149). The Wikipedia
- * article is no family's: each source's view of the place holds its own
- * (`VIEW_FIELDS`, #1975).
+ * dataset (`unesco`, ADR-0149). Famous people's markers bring what a
+ * marker says (`inscription`, ADR-0277) and the object it was read from
+ * (`markerObject`), which stands beside what the map said of the outline of a
+ * place Wikidata names too. The Wikipedia article is no family's:
+ * each source's view of the place holds its own (`VIEW_FIELDS`, #1975).
  */
 export const FAMILY_FIELDS: Readonly<Record<SourceFamily, FamilyFields>> = {
   unesco: {
@@ -57,6 +59,10 @@ export const FAMILY_FIELDS: Readonly<Record<SourceFamily, FamilyFields>> = {
   wikidata: {
     columns: [],
     metadata: ['website', 'wikidataQid', 'sitelinksCount', 'osm'],
+  },
+  markers: {
+    columns: [],
+    metadata: ['inscription', 'markerObject'],
   },
 };
 
@@ -73,6 +79,7 @@ const familyOf = (sourceId: number): SourceFamily | null => SOURCE_FAMILY[source
 const KEPT_BY_EVERY_OTHER_FAMILY: Readonly<Record<SourceFamily, readonly string[]>> = {
   unesco: ['unescoUrl'],
   wikidata: [],
+  markers: [],
 };
 
 /**

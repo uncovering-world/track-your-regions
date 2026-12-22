@@ -11,4 +11,5 @@ export * from './landmarkSyncService.js';
 export * from './worshipSyncService.js';
 export * from './places/placePass.js';
 export * from './archaeologySyncService.js';
+export { syncLifeMarkers } from './lifeMarkers/service.js';
 export * from './regionAssignmentService.js';
