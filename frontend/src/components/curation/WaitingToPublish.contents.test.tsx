@@ -45,6 +45,11 @@ vi.mock('../shared/WorkPreviewDialog', () => ({
 vi.mock('./ReviewPlaceLink', () => ({
   ReviewPlaceLink: ({ place }: { place: { id: number; name: string } }) => <a href={`#place-${place.id}`}>{place.name}</a>,
 }));
+// The label a stacked row names its value by, marked so a case can tell it from the header's words.
+vi.mock('./stackedRows', async original => ({
+  ...await original<typeof import('./stackedRows')>(),
+  StackLabel: ({ children }: { children: string }) => <span data-testid="stack-label">{children}</span>,
+}));
 vi.mock('../../api/curation', async (original) => ({
   ...await original<typeof import('../../api/curation')>(),
   publishExperience: vi.fn(),
@@ -294,6 +299,24 @@ describe('the new points that arrived', () => {
 
     expect(screen.getByText('Unplaced component')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Unplaced component' })).toBeNull();
+  });
+});
+
+describe('a row on a narrow card, where it stacks (#2819)', () => {
+  it.each([
+    ['a work', contents(WINE_GLASS), 'The Wine Glass', 'new work'],
+    ['a point', points(
+      { id: 6004, placeId: 6004, name: 'Avenue de Champagne', externalRef: '1465-002', latitude: 49.0427, longitude: 3.9590 },
+    ), 'Avenue de Champagne', 'new point'],
+  ])('holds what %s is, what the run brought under its column\u2019s name, then its answers', (_, item, name, what) => {
+    renderCard(item);
+
+    const row = within(rowOf(name));
+    expect(row.getByRole('rowheader')).toHaveTextContent(what);
+    const [brought, answers] = row.getAllByRole('cell');
+    expect(within(brought).getByTestId('stack-label')).toHaveTextContent('The run brought');
+    expect(within(brought).getByRole('button', { name })).toBeInTheDocument();
+    expect(within(answers).getAllByRole('button').map(button => button.textContent)).toEqual(['publish this', 'not this']);
   });
 });
 

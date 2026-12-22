@@ -10,6 +10,14 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+// The label a stacked row names its values by, marked so a case can tell it from any other text.
+vi.mock('./stackedRows', async original => ({
+  ...await original<typeof import('./stackedRows')>(),
+  StackLabel: ({ children }: { children: string }) => <span data-testid="stack-label">{children}</span>,
+}));
+
 import { FactTable, ProposalSummary } from './FactTable';
 import { partGroups, rowsFor, type FactGroup } from './factRows';
 import type { HeldPart } from '../../api/reviewQueue';
@@ -45,7 +53,7 @@ describe('FactTable', () => {
     expect(screen.getByRole('columnheader', { name: 'the run proposes' })).toBeInTheDocument();
     const rows = screen.getAllByRole('row').slice(1);
     expect(rows).toHaveLength(4);
-    expect(rows.map(r => within(r).getAllByRole('cell')[0].textContent)).toEqual([
+    expect(rows.map(r => within(r).getByRole('rowheader').textContent)).toEqual([
       'Danger List staysnew', 'inscription criterianew', 'picture creditnew', 'Wikipediachanged',
     ]);
   });
@@ -82,10 +90,10 @@ describe('FactTable', () => {
     render(<FactTable groups={objectGroup(proposed, { proposed })} labels={HELD_LABELS} />);
     const [row] = screen.getAllByRole('row').slice(1);
     const cells = within(row).getAllByRole('cell');
-    expect(cells[1]).toHaveTextContent('The ruins of Aksum');
-    expect(cells[2]).toHaveTextContent('The ruins of Axum');
-    expect(within(cells[1]).getByText('Aksum').tagName).toBe('DEL');
-    expect(within(cells[2]).getByText('Axum').tagName).toBe('INS');
+    expect(cells[0]).toHaveTextContent('The ruins of Aksum');
+    expect(cells[1]).toHaveTextContent('The ruins of Axum');
+    expect(within(cells[0]).getByText('Aksum').tagName).toBe('DEL');
+    expect(within(cells[1]).getByText('Axum').tagName).toBe('INS');
   });
 
   it('answers each field once, in its own column', () => {
@@ -119,7 +127,7 @@ describe('FactTable', () => {
     );
     // Named from the vocabulary, not from the field: a row reading "name local
     // en" would be the language arm of `meaningOf` missing.
-    expect(screen.getAllByRole('row').slice(1).map(r => within(r).getAllByRole('cell')[0].textContent))
+    expect(screen.getAllByRole('row').slice(1).map(r => within(r).getByRole('rowheader').textContent))
       .toEqual(['name in Englishchanged', 'name in Koreanchanged']);
     expect(screen.getAllByRole('button', { name: /^answer/ }).map(b => b.textContent)).toEqual([
       'answer nameLocal.en', 'answer nameLocal.ko',
@@ -143,7 +151,7 @@ describe('FactTable', () => {
     render(<FactTable groups={objectGroup(proposed, { proposed, imageCredit: null })} labels={HELD_LABELS} />);
 
     const [picture] = screen.getAllByRole('row').slice(1);
-    const [, before, after] = within(picture).getAllByRole('cell');
+    const [before, after] = within(picture).getAllByRole('cell');
     expect(within(before).getByRole('img', { name: 'Current picture' }))
       .toHaveAttribute('src', expect.stringContaining('Joan%20Miro'));
     expect(within(after).getByRole('img', { name: 'Proposed picture' }))
@@ -172,6 +180,53 @@ describe('FactTable', () => {
     expect(onOpen).toHaveBeenCalled();
     // The object's own group has no heading: the card is its heading.
     expect(screen.queryByText('Royal Capetian Fortresses of Languedoc')).not.toBeInTheDocument();
+  });
+});
+
+describe('a row on a narrow card, where it stacks (#2819)', () => {
+  // Rock Art of Alta's card: Hjemmeluft's point moved about 300 m, asked in the parts' table.
+  const HJEMMELUFT: HeldPart = {
+    kind: 'locations', item: { name: 'Hjemmeluft', ref: '352bis-001' }, ordinal: 2,
+    fields: [{ field: 'location', old: { lat: 69.9475, lon: 23.1869 }, new: { lat: 69.9469, lon: 23.1791 }, held: true }],
+  };
+  const LABELS = { before: 'Current', after: 'Proposed' };
+  const answer = (field: string) => (
+    <>
+      <button type="button">keep {field}</button>
+      <button type="button">use {field}</button>
+    </>
+  );
+
+  it('holds what it is, each value under its column\u2019s name, then its answers', () => {
+    // A moved point's row carries the map's dialog, which reads the place's outline.
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <FactTable groups={partGroups([HJEMMELUFT], { proposed: [] }, { offeredLocations: 5 }, vi.fn())} labels={LABELS} answer={answer} />
+      </QueryClientProvider>,
+    );
+    const row = screen.getByRole('rowheader').closest('tr')!;
+    // The row's cells in the order a stacked block reads them.
+    expect(within(row).getByRole('rowheader')).toHaveTextContent('coordinates');
+    const [current, proposed, answers] = within(row).getAllByRole('cell');
+    expect(within(current).getByTestId('stack-label')).toHaveTextContent('Current');
+    expect(current).toHaveTextContent('69.9475');
+    expect(within(proposed).getByTestId('stack-label')).toHaveTextContent('Proposed');
+    expect(proposed).toHaveTextContent('69.9469');
+    expect(within(answers).getAllByRole('button').map(b => b.textContent)).toEqual(['keep location', 'use location']);
+  });
+
+  it('keeps the rows one answer covers in one body, so the answer can follow them all', () => {
+    // A key whose value the vocabulary cannot draw: a row per part, one answer.
+    const proposed = [
+      { field: 'metadata.dimensions', old: null, new: { height: '156.5 cm', width: '113.3 cm' } },
+      { field: 'description', old: null, new: 'Cupid as victor' },
+    ];
+    render(<FactTable groups={objectGroup(proposed, { proposed })} labels={LABELS} answer={answer} />);
+    const spanning = screen.getByRole('button', { name: 'keep metadata.dimensions' }).closest('td')!;
+    expect(spanning).toHaveAttribute('rowspan', '2');
+    expect(spanning).toHaveTextContent('Answers all 2.');
+    expect(within(spanning.closest('tbody')!).getAllByRole('rowheader')).toHaveLength(2);
+    expect(within(spanning.closest('tbody')!).queryByRole('button', { name: 'keep description' })).toBeNull();
   });
 });
 

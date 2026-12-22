@@ -19,6 +19,9 @@
  * opens it in. Its Wikipedia article comes first; the Wikidata item is the
  * small id beside it, which copies (`SourceId`).
  *
+ * On a narrow card each row stacks into a block (`stackedRows.tsx`): what it is,
+ * what the run brought, then its answers.
+ *
  * **Keyed on the object by its caller**, which is what keeps an open dialog from
  * outliving the card it was opened from: a card re-rendered with another row
  * can reconcile into the same instance, and a work held open here would then be paired with
@@ -46,6 +49,7 @@ import { WorkPreviewDialog } from '../shared/WorkPreviewDialog';
 import type { WorkToCorrect } from '../shared/workToCorrect';
 import { SourceId } from './SourceId';
 import { ReviewPlaceLink } from './ReviewPlaceLink';
+import { STACKED, STACKED_ANSWERS, STACKED_CELL, STACKED_ROW, STACKED_VALUE, StackLabel } from './stackedRows';
 
 type PendingPoint = NonNullable<ReviewQueueItem['pending_points']>[number];
 type PendingWork = NonNullable<ReviewQueueItem['pending_works']>[number];
@@ -79,6 +83,17 @@ export function arrivedHeading(works: number, points: number): string {
   return parts.filter(Boolean).join(', ');
 }
 
+/** The one value column, named in the header and before each value where its row stacks. */
+const BROUGHT = 'The run brought';
+
+/** The cell that says what a row is: striped in a column, and a mark to a line where the row stacks. */
+function whatCell(tone: keyof typeof STRIPE) {
+  return {
+    borderLeft: '3px solid', borderLeftColor: STRIPE[tone], width: 190,
+    [STACKED]: { ...STACKED_CELL, flexDirection: 'column', alignItems: 'flex-start' },
+  };
+}
+
 function Mark({ tone, children }: { tone: keyof typeof STRIPE; children: React.ReactNode }) {
   return (
     <Typography component="span" sx={{ fontSize: 13, color: 'text.secondary' }}>
@@ -92,7 +107,7 @@ function RowAnswer({ busy, onPublish, onRefuse }: {
   busy: boolean; onPublish: () => void; onRefuse: () => void;
 }) {
   return (
-    <Stack spacing={0.5}>
+    <Stack spacing={0.5} useFlexGap sx={STACKED_ANSWERS}>
       <AnswerButton size="small" variant="outlined" busy={busy} onClick={onPublish}>
         publish this
       </AnswerButton>
@@ -164,11 +179,11 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
         )}
       </Stack>
       <TableContainer sx={{ overflowX: 'auto' }}>
-        <Table size="small" sx={{ '& td, & th': { px: 1.5 }, minWidth: 640, maxWidth: 1180 }}>
-          <TableHead>
-            <TableRow>{head('What')}{head('The run brought')}{head('Your answer')}</TableRow>
+        <Table size="small" sx={{ '& td, & th': { px: 1.5 }, minWidth: 640, maxWidth: 1180, [STACKED]: { display: 'block', minWidth: 0 } }}>
+          <TableHead sx={{ [STACKED]: { display: 'none' } }}>
+            <TableRow>{head('What')}{head(BROUGHT)}{head('Your answer')}</TableRow>
           </TableHead>
-          <TableBody>
+          <TableBody sx={{ [STACKED]: { display: 'block' } }}>
             {workRows.map(work => {
               const elsewhere = shownElsewhere(work, group.id);
               // The article the run chose, in its own language; none where it has none (#2717).
@@ -176,8 +191,8 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
               const articleWords = wikipediaWords(null, article);
               const name = work.name ?? 'Untitled';
               return (
-                <TableRow key={`w${work.id}`} sx={{ verticalAlign: 'top' }}>
-                  <TableCell sx={{ borderLeft: '3px solid', borderLeftColor: STRIPE[elsewhere ? 'elsewhere' : 'new'], width: 190 }}>
+                <TableRow key={`w${work.id}`} sx={{ verticalAlign: 'top', [STACKED]: STACKED_ROW }}>
+                  <TableCell component="th" scope="row" sx={whatCell(elsewhere ? 'elsewhere' : 'new')}>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>{elsewhere ? 'work' : 'new work'}</Typography>
                     {/* Which museum, not "elsewhere" (#2207): the Pergamon Altar arriving at the Altes
                         Museum reads as a duplicate until the row says it hangs in the Pergamon Museum. */}
@@ -187,8 +202,10 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                     {/* Wikidata names no holder: English Wikipedia's shelf put it here (ADR-0166). */}
                     {work.placedBy === 'wikipedia' && <Mark tone="shelf">placed by Wikipedia's list</Mark>}
                   </TableCell>
-                  <TableCell>
-                    <Stack direction="row" spacing={1.25} alignItems="flex-start">
+                  {/* A picture and its facts want more room than a phone leaves beside the label: they go under it there. */}
+                  <TableCell sx={{ [STACKED]: { ...STACKED_VALUE, flexWrap: 'wrap', rowGap: 0.5 } }}>
+                    <StackLabel>{BROUGHT}</StackLabel>
+                    <Stack direction="row" spacing={1.25} alignItems="flex-start" sx={{ minWidth: 0, flex: '1 1 240px' }}>
                       <Thumb work={work} experienceId={group.id} />
                       <Box sx={{ minWidth: 0 }}>
                         {/* The one door to a work on this card: its name opens the dialog. */}
@@ -230,7 +247,7 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                       </Box>
                     </Stack>
                   </TableCell>
-                  <TableCell sx={{ width: 150 }}>
+                  <TableCell sx={{ width: 150, [STACKED]: STACKED_CELL }}>
                     <RowAnswer busy={busy} onPublish={() => onPublish({ treasureIds: [work.id] })}
                       onRefuse={() => onRefuse({ treasureIds: [work.id] })} />
                   </TableCell>
@@ -241,26 +258,29 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
               const name = point.name ?? point.externalRef ?? 'Unnamed point';
               const located = point.latitude != null && point.longitude != null;
               return (
-                <TableRow key={`p${point.id}`} sx={{ verticalAlign: 'top' }}>
-                  <TableCell sx={{ borderLeft: '3px solid', borderLeftColor: STRIPE.new, width: 190 }}>
+                <TableRow key={`p${point.id}`} sx={{ verticalAlign: 'top', [STACKED]: STACKED_ROW }}>
+                  <TableCell component="th" scope="row" sx={whatCell('new')}>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>new point</Typography>
                     <Mark tone="new">new to this object</Mark>
                   </TableCell>
-                  <TableCell>
-                    {located
-                      ? (
-                        <Link component="button" type="button" variant="body2" color="inherit" underline="hover"
-                          sx={{ fontWeight: 600 }} onClick={() => setOpenPoint(point)}>
-                          {name}
-                        </Link>
-                      )
-                      : <Typography variant="body2" sx={{ fontWeight: 600 }}>{name}</Typography>}
-                    <Typography variant="caption" color="text.secondary" display="block">
-                      {[located ? `${point.latitude!.toFixed(4)}, ${point.longitude!.toFixed(4)}` : null,
-                        claimLabel(point.curatedFields)].filter(Boolean).join(' · ')}
-                    </Typography>
+                  <TableCell sx={{ [STACKED]: STACKED_VALUE }}>
+                    <StackLabel>{BROUGHT}</StackLabel>
+                    <Box sx={{ minWidth: 0, flex: 1 }}>
+                      {located
+                        ? (
+                          <Link component="button" type="button" variant="body2" color="inherit" underline="hover"
+                            sx={{ fontWeight: 600 }} onClick={() => setOpenPoint(point)}>
+                            {name}
+                          </Link>
+                        )
+                        : <Typography variant="body2" sx={{ fontWeight: 600 }}>{name}</Typography>}
+                      <Typography variant="caption" color="text.secondary" display="block">
+                        {[located ? `${point.latitude!.toFixed(4)}, ${point.longitude!.toFixed(4)}` : null,
+                          claimLabel(point.curatedFields)].filter(Boolean).join(' · ')}
+                      </Typography>
+                    </Box>
                   </TableCell>
-                  <TableCell sx={{ width: 150 }}>
+                  <TableCell sx={{ width: 150, [STACKED]: STACKED_CELL }}>
                     <RowAnswer busy={busy} onPublish={() => onPublish({ recordIds: [point.id] })}
                       onRefuse={() => onRefuse({ recordIds: [point.id] })} />
                   </TableCell>

@@ -32,6 +32,7 @@ import { AnswerButton } from '../shared/AnswerButton';
 import type { HeldSelectionPart } from '../../api/curation';
 import type { FactSubject } from './factRows';
 import { CHANGE_ANSWERS } from './selection/answerWords';
+import { STACKED_ANSWERS } from './stackedRows';
 
 /** What a curator answered: rows of the object's own, rows of its parts, or both. */
 export interface HeldSelection {
@@ -92,7 +93,7 @@ export function HeldAnswer({ subject, field, busy, onPublish, onRefuse }: {
 }) {
   const selection = heldSelectionFor(subject, field);
   return (
-    <Stack direction="column" spacing={0.5}>
+    <Stack direction="column" spacing={0.5} useFlexGap sx={STACKED_ANSWERS}>
       {/* Current first, as on every change card (#2650). "Current", not
           "mine": nobody wrote the value readers are looking at — it is what
           the source said last time — so a word implying the curator's
