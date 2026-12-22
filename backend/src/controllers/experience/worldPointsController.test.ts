@@ -176,7 +176,7 @@ describe('getWorldPoints', () => {
     };
 
     it("is that kind's name for the place on its own map", async () => {
-      expect((await answer([manor], { detail: 'markers', kindId: 11 })).experienceName).toEqual(['Birthplace of Isaac Newton (Woolsthorpe Manor)']);
+      expect((await answer([manor], { detail: 'markers', kindId: 11 })).experienceName).toEqual(['Isaac Newton: born here (Woolsthorpe Manor)']);
       expect((await ask({ detail: 'markers', kindId: 11 })).sql).toContain(`${namingLivesSql('e')} AS naming_lives`);
     });
 

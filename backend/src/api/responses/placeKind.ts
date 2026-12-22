@@ -28,7 +28,7 @@ export const PlaceKind = z.strictObject({
   ),
   place_name: z.string().optional().describe(
     'What the place is called in this kind, only where that is not its own name: in Famous people\'s places a house'
-    + ' museum is "Birthplace of Isaac Newton (Woolsthorpe Manor)" (ADR-0281).',
+    + ' museum is "Isaac Newton: born here (Woolsthorpe Manor)" (ADR-0281).',
   ),
 }).describe('One kind a place is offered in. A place belongs to no kind, and none of its kinds is the primary one (ADR-0084).');
 export type PlaceKind = z.infer<typeof PlaceKind>;

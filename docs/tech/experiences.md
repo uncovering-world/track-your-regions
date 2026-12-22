@@ -6408,7 +6408,7 @@ Version 2 read the acts of 9 of 613 differently, all near the line (ADR-0280).
 
 The acts admit nothing. They make the place's name, its types and the card's line. A call that failed, or gave an answer outside its
 options, leaves the acts the place holds (`withHeldActs` in `subjectWrites.ts`), and a new place is
-"A place in the life of …", with no type, until a later run reads them. The closing line says how many were left unread and why.
+"…: spent time here", with no type, until a later run reads them. The closing line says how many were left unread and why.
 
 **What is written** (`service.ts`). The place is known by its object, `node/12853567920`. *Commemorates* names the people whose life the marker marks, `via`
 `map-subject`, each with their acts and years (`acts`, `near`, `from_year`, `until_year` in § Whom or what a place commemorates). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
@@ -6423,9 +6423,11 @@ reading was stays in `workbench.life_marker_readings`. The place's card and Disc
 ADR-0059 decision 3).
 
 **The name and the types** are made from the people and their acts, by one rule the run, a curator's edit and
-the filters share. `lifePlaceName` (`@tyr/shared/commemorates`) gives the name: "Birthplace of Christian
-Doppler", "Where Elin Pelin lived, worked and died", "Near where Ada Lovelace lived", "Where Paul Cézanne
-and Paul Signac lived and worked", and "A place in the life of Karl Marx" where no act was read. It never
+the filters share. `lifePlaceName` (`@tyr/shared/commemorates`) gives the name, the person first
+([ADR-0289](../decisions/0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md)): "Christian
+Doppler: born here", "Elin Pelin: lived, worked and died here", "Ada Lovelace: lived near here", "Paul Cézanne
+and Paul Signac: lived and worked here", "A: born here; B: lived here" of two people who did different
+things, and "Karl Marx: spent time here" where no act was read. It never
 says plaque, stone or house. `typesOfActs` (`@tyr/shared/placeTypes`) gives a type for each act, in the
 order of a life. The membership's `type` holds the first, NULL with no act. The filters read them all off
 `marked_lives` (`typesOf` in `utils/typeChoices.ts`), so Elin Pelin's house in Sofia is found under
@@ -6436,13 +6438,18 @@ The run keeps what a curator holds (`lifePlace.ts`). It makes the name and the t
 of people where that is claimed, and writes no name over one a curator claimed, so it files no question
 about them. The type follows the acts alone: one written by hand gives way to them, since the reader's
 filters ask the acts. A place a curator added by hand, or one another kind admits too, keeps its own name.
-Two places may share a name: four in Vienna are "Where Kurt Gödel lived".
+Two places may share a name: four in Vienna are "Kurt Gödel: lived here".
+
+A place keeps the name stored for it until the source's next run, which writes the name anew over any but
+one it keeps. Source 14 has no curation gate, so no review card opens. An address holds the place's id, so a
+link with the old words in it opens the same place and takes the new ones.
 
 **A place with a name of its own** is called in this kind by what happened there, with its own name in
-brackets: "Birthplace of Isaac Newton (Woolsthorpe Manor)" (ADR-0281 decision 7). In every other kind it
+brackets: "Isaac Newton: born here (Woolsthorpe Manor)" (ADR-0281 decision 7). In every other kind it
 is Woolsthorpe Manor. The name is made whenever it is answered and is stored nowhere. `nameInLives`
-(`@tyr/shared/commemorates`) words it with `lifePlaceName`, and leaves a name already made of lives as it is
-(`isMadeOfLives`, over `LIVES_NAME_PATTERN`). `namingLivesSql` (`backend/src/db/lifePlaceNames.ts`) reads the lives: the
+(`@tyr/shared/commemorates`) words it with `lifePlaceName`, and leaves out an own name that is
+itself made of lives (`isMadeOfLives`, over `LIVES_NAME_PATTERN`, which finds the form before ADR-0289 too, "Where Elin
+Pelin lived"): this kind shows such a place by its new title before a run has written it. `namingLivesSql` (`backend/src/db/lifePlaceNames.ts`) reads the lives: the
 people of the line `commemorates` whose acts were read. It answers none where a curator named a marker, a
 place only Famous people's markers' own record holds, so the curator's words stand there without brackets.
 
@@ -6468,8 +6475,8 @@ absent everywhere else. A marker a curator let back in holds no evidence, so it 
 run admits it again.
 
 **What a list says** (ADR-0280, narrowed by ADR-0281). The name says whose place it is and what happened, so
-the line under it says when: "1924–1927" under one "Where Kurt Gödel lived" and "1939–1940" under another,
-"1828" under "Where Franz Schubert died", "From 1945", "Until 1903". A year of one of several acts says
+the line under it says when: "1924–1927" under one "Kurt Gödel: lived here" and "1939–1940" under another,
+"1828" under "Franz Schubert: died here", "From 1945", "Until 1903". A year of one of several acts says
 which: "Died in 1929". A place with no year read has no line. It
 stands where a place's subtitle does, on the list's row, Discover's card and both hover cards (`subtitleOf`
 in `lifeWords.ts`), and gives way to a subtitle a curator writes. The row carries the people, their acts and
@@ -12785,8 +12792,8 @@ names, a cast is still asked about against a near place that carries the work's 
 a near cast of another group of the same work. The card still prints the cast's own name; the
 words it says matched are the work's.
 A name made of the lives a place in Famous people's places was part of takes no part in this rule or the
-next (`madeOfLivesSql`, `db/lifePlaceNames.ts`, #3349): it says who lived there, never what the place is called. So "Where
-John Wesley lived" is not asked about against Wesley's Chapel 12 m away on the one word *wesley*. A name
+next (`madeOfLivesSql`, `db/lifePlaceNames.ts`, #3349): it says who lived there, never what the place is called. So "John
+Wesley: lived here" is not asked about against Wesley's Chapel 12 m away on the one word *wesley*. A name
 of the place's own is compared as any other, whichever of its names it is, and a place outside the
 kind may be called "Birthplace of Charles de Gaulle" and is compared by it.
 A second rule finds a pair whose names fail that line when every significant word of one name stands

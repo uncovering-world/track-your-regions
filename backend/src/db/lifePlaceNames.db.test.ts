@@ -55,6 +55,7 @@ beforeAll(async () => {
   )).rows[0].id;
   // A curator corrected the house's name, which is still its own.
   await place(P.manor, 'Woolsthorpe Manor', { records: [[6, 'Q9760'], [14, 'node/9760']], claimed: true, lives: [['Isaac Newton', ['born', 'lived']]] });
+  // Stored in the form before ADR-0289: the kind shows the new one at once.
   await place(P.marker, 'Where Franz Kafka lived', { records: [[14, 'node/9761']], lives: [['Franz Kafka', ['lived']]] });
   await place(P.renamed, 'The house at the Minute', { records: [[14, 'node/9762']], claimed: true, lives: [['Franz Kafka', ['lived']]] });
   await place(P.added, 'Mozart Residence', {
@@ -70,10 +71,10 @@ afterAll(async () => {
 
 /** What Famous people's places calls each fixture place. */
 const EXPECTED = {
-  [P.manor]: 'Where Isaac Newton was born and lived (Woolsthorpe Manor)',
-  [P.marker]: 'Where Franz Kafka lived',
+  [P.manor]: 'Isaac Newton: born and lived here (Woolsthorpe Manor)',
+  [P.marker]: 'Franz Kafka: lived here',
   [P.renamed]: 'The house at the Minute',
-  [P.added]: 'Where Wolfgang Amadeus Mozart lived and where Leopold Mozart died (Mozart Residence)',
+  [P.added]: 'Wolfgang Amadeus Mozart: lived here; Leopold Mozart: died here (Mozart Residence)',
   [P.monument]: 'Kafka Memorial',
 };
 
@@ -101,6 +102,6 @@ describe("the name of a place in Famous people's places", () => {
       return Object.fromEntries(experienceId.map((id, index) => [id, experienceName[index]]));
     };
     expect(await pins({ kindId: '11' })).toEqual(EXPECTED);
-    expect(await pins({})).toMatchObject({ [P.manor]: 'Woolsthorpe Manor', [P.added]: 'Mozart Residence' });
+    expect(await pins({})).toMatchObject({ [P.manor]: 'Woolsthorpe Manor', [P.marker]: 'Where Franz Kafka lived', [P.added]: 'Mozart Residence' });
   });
 });

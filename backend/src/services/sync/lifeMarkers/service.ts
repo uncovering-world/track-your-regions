@@ -4,7 +4,7 @@
  * itself and usually has no Wikidata item, so a rule that asks how famous a
  * place is never meets it. This source admits it on the person's fame, where
  * its inscription says the place was part of their life, and names it by what
- * happened there (`lifePlace.ts`): "Birthplace of Franz Kafka".
+ * happened there (`lifePlace.ts`): "Franz Kafka: born here".
  *
  * A run computes the whole membership again: the listed people
  * (`famousPeople/people.ts`), the markers of the OpenStreetMap layer that name

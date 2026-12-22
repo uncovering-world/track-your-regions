@@ -260,16 +260,16 @@ describe("what each kind calls a place (ADR-0281)", () => {
   const named = (row: ExperienceDetailRow) => experienceDetailOf(row, []).kinds.map(entry => entry.place_name);
 
   it("is said of Famous people's places alone, and the place keeps its own name", () => {
-    expect(named(MANOR)).toEqual([undefined, 'Birthplace of Isaac Newton (Woolsthorpe Manor)']);
+    expect(named(MANOR)).toEqual([undefined, 'Isaac Newton: born here (Woolsthorpe Manor)']);
     const detail = experienceDetailOf(MANOR, []);
     expect(detail.name).toBe('Woolsthorpe Manor');
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(detail))).success).toBe(true);
     const listed = experienceOf(MANOR as unknown as ExperienceListRow);
-    expect(listed.kinds.map(entry => entry.place_name)).toEqual([undefined, 'Birthplace of Isaac Newton (Woolsthorpe Manor)']);
+    expect(listed.kinds.map(entry => entry.place_name)).toEqual([undefined, 'Isaac Newton: born here (Woolsthorpe Manor)']);
   });
 
   it('is left out where it is the own name: a marker, and a place nobody is named at', () => {
-    expect(named({ ...MANOR, name: 'Birthplace of Isaac Newton' })).toEqual([undefined, undefined]);
+    expect(named({ ...MANOR, name: 'Isaac Newton: born here' })).toEqual([undefined, undefined]);
     expect(named({ ...MANOR, naming_lives: null })).toEqual([undefined, undefined]);
   });
 });

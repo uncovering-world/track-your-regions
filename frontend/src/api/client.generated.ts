@@ -2554,7 +2554,7 @@ export interface ListedKind {
      * @nullable
      */
   fame?: number | null;
-  /** What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is "Birthplace of Isaac Newton (Woolsthorpe Manor)" (ADR-0281). */
+  /** What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is "Isaac Newton: born here (Woolsthorpe Manor)" (ADR-0281). */
   place_name?: string;
 }
 
@@ -3572,7 +3572,7 @@ export interface PlaceKind {
      * @nullable
      */
   fame?: number | null;
-  /** What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is "Birthplace of Isaac Newton (Woolsthorpe Manor)" (ADR-0281). */
+  /** What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is "Isaac Newton: born here (Woolsthorpe Manor)" (ADR-0281). */
   place_name?: string;
 }
 

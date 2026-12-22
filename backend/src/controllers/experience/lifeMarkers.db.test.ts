@@ -192,7 +192,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
       [LIFE_MARKERS, refOf(KAFKA_HOME)],
     );
     expect(rows).toEqual([{
-      name: 'Where Franz Kafka lived', type: 'residence', kind: "Famous people's places", curation_state: 'auto',
+      name: 'Franz Kafka: lived here', type: 'residence', kind: "Famous people's places", curation_state: 'auto',
       image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Kafka.jpg', author: 'A photographer',
       inscription: 'Franz Kafka\nlived here', admission_code: 'famous-life', admission_evidence: { list: 'world', people: ['Q905'] },
       object: refOf(KAFKA_HOME), via: 'map-subject', item: 'Q905', read_from: 'map-tag',
@@ -206,6 +206,22 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     // The client's own model name is what the kept answers are found by.
     expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
     expect(vi.mocked(askJevChoice).mock.calls).toHaveLength(asked);
+  });
+
+  it('writes a title over a name stored in the form before it, and asks a curator nothing (ADR-0289)', async () => {
+    await run();
+    await pool.query(
+      `UPDATE experiences SET name = 'Where Franz Kafka lived', name_local = '{"en": "Where Franz Kafka lived"}'
+        WHERE id = (SELECT experience_id FROM source_records WHERE source_id = $1 AND external_id = $2)`, [LIFE_MARKERS, refOf(KAFKA_HOME)],
+    );
+    expect((await run()).line).toMatch(/0 created, 1 updated, 1 unchanged/);
+    const { id, ...now } = await called(KAFKA_HOME);
+    expect(now).toEqual({ name: 'Franz Kafka: lived here', en: 'Franz Kafka: lived here', type: 'residence', claims: [] });
+    const { rows } = await pool.query(
+      `SELECT ch.change_type, m.curation_state FROM experience_sync_changes ch JOIN source_records m ON m.experience_id = ch.experience_id
+        WHERE ch.experience_id = $1 AND ch.sync_log_id = $2`, [id, runs.at(-1)],
+    );
+    expect(rows).toEqual([{ change_type: 'updated', curation_state: 'auto' }]);
   });
 
   it('writes what each person did there, asking only of the markers it chose, and once', async () => {
@@ -250,9 +266,9 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
 
     vi.mocked(askJevChoices).mockImplementation(actsByWord);
     // The acts are filled in as a label is; the name and the type they make are the change (ADR-0281).
-    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'A place in the life of Franz Kafka', type: null });
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Franz Kafka: spent time here', type: null });
     expect((await run()).line).toMatch(/0 created, 2 updated, 0 unchanged/);
-    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Where Franz Kafka lived', type: 'residence' });
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Franz Kafka: lived here', type: 'residence' });
     expect((await acts())[refOf(KAFKA_HOME)]).toEqual([['lived'], false]);
 
     await pool.query('TRUNCATE workbench.life_act_readings');
@@ -342,11 +358,11 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await run();
     const { id } = await called(KAFKA_HOME);
     await edit(id, kafkaDid('worked', 'died'));
-    const corrected = { id, name: 'Where Franz Kafka worked and died', en: 'Where Franz Kafka worked and died', type: 'workplace', claims: ['subjects.commemorates'] };
+    const corrected = { id, name: 'Franz Kafka: worked and died here', en: 'Franz Kafka: worked and died here', type: 'workplace', claims: ['subjects.commemorates'] };
     expect(await called(KAFKA_HOME)).toEqual(corrected);
     const { rows: [act] } = await pool.query("SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'edited'", [id]);
     expect(act.details).toMatchObject({
-      name: { old: 'Where Franz Kafka lived', new: 'Where Franz Kafka worked and died' }, type: { old: 'residence', new: 'workplace' },
+      name: { old: 'Franz Kafka: lived here', new: 'Franz Kafka: worked and died here' }, type: { old: 'residence', new: 'workplace' },
     });
     expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
     expect(await called(KAFKA_HOME)).toEqual(corrected);
@@ -364,12 +380,12 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     // The marker comes to name a second person, which the curator is asked about; the name waits for the answer.
     await layerOf([[KAFKA_HOME, plaque('Q905;Q18456', { inscription: 'Franz Kafka and Bertha von Suttner lived here' }), 14.42, 50.087], ...LAYER.slice(1)]);
     await run();
-    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Where Franz Kafka died', type: 'place-of-death' });
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Franz Kafka: died here', type: 'place-of-death' });
     const { rows: [log] } = await pool.query('SELECT max(id) AS id FROM experience_sync_logs WHERE source_id = $1', [LIFE_MARKERS]);
     expect((await acceptSourceUnderLock(id, adminId, null, 'all', log.id)).refusal).toBeUndefined();
-    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Where Franz Kafka and Bertha von Suttner lived', type: 'residence', claims: [] });
+    expect(await called(KAFKA_HOME)).toMatchObject({ name: 'Franz Kafka and Bertha von Suttner: lived here', type: 'residence', claims: [] });
     const { rows: [act] } = await pool.query("SELECT details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id DESC LIMIT 1", [id]);
-    expect(JSON.stringify(act.details)).toContain('Where Franz Kafka and Bertha von Suttner lived');
+    expect(JSON.stringify(act.details)).toContain('Franz Kafka and Bertha von Suttner: lived here');
   });
 
   it('leaves a name a curator wrote, before the correction or with it, types the place by the acts alone, and asks nothing of either', async () => {

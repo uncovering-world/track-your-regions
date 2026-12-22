@@ -59,7 +59,7 @@
  * worship row of the same name; the merge moves the part's relations onto the
  * place that stays. A cast is such a part too, compared by its work's names,
  * since its own name says where it stands (`foldedNamesSql`, #2940). A name
- * made of a person's life, "Where John Wesley lived", is compared with nothing,
+ * made of a person's life, "John Wesley: lived here", is compared with nothing,
  * since it says who lived there and not what the place is called (#3349). Left
  * out, on purpose: a serial object (`place_is_whole()`) — a serial site is
  * never merged as a whole with one of its parts' twins (ADR-0100 decision 6),
@@ -221,8 +221,8 @@ function namedPlacesSql(e: string): string {
  * source's view of it (`reported_name`, a part's in its site among them) and its names in other languages
  * (`name_local`), unaccented and in lower case, as an array of distinct
  * strings. A cast is known by its work's (`namedPlacesSql`). A name made of
- * the lives a place was part of is none of them (`madeOfLivesSql`): "Where John
- * Wesley lived" says who, not what the place is called, and Wesley's Chapel
+ * the lives a place was part of is none of them (`madeOfLivesSql`): "John
+ * Wesley: lived here" says who, not what the place is called, and Wesley's Chapel
  * 12 m away is no other name of it. A place with no other name has an empty
  * list, which no name is like.
  */

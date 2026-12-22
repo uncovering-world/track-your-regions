@@ -1,7 +1,7 @@
 /**
  * The name and the type of a place in Famous people's places, made of whose
- * life it was part of and what they did there (ADR-0281): "Where Elin Pelin
- * lived, worked and died", a residence. The run makes them for the marker it
+ * life it was part of and what they did there (ADR-0281, ADR-0289): "Elin
+ * Pelin: lived, worked and died here", a residence. The run makes them for the marker it
  * writes, and a curator's correction of the acts makes them again at once
  * (`controllers/experience/lifeFollow.ts`), both by `madeOf`, so the run after
  * a correction finds nothing to change.
