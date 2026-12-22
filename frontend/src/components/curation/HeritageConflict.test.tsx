@@ -48,6 +48,9 @@ describe('the question a World Heritage conflict asks', () => {
     const { question, line } = heritageConflictQuestion('Cologne Cathedral', [danger], 'Ana');
     expect(question).toBe('Keep the curator’s Danger List stays for Cologne Cathedral?');
     expect(line).toMatch(/^Ben corrected the Danger List stays on .*Nov.*\. Readers see that value until you answer\.$/);
+    // The same correction once Ben's account is deleted (#1176).
+    const gone = { ...danger, claim: { ...danger.claim, by: 'a deleted account' } };
+    expect(heritageConflictQuestion('Cologne Cathedral', [gone], 'Ana').line).toMatch(/^A deleted account corrected the Danger List stays on /);
   });
 
   it('says so where the curator\'s value now matches UNESCO\'s, rather than naming nothing', () => {

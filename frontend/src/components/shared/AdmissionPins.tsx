@@ -22,12 +22,12 @@ import { queryKeys } from '../../api/queryKeys';
 import { AnsweredSection } from '../curation/AnsweredSection';
 import { RefusalLine } from '../curation/RefusalLine';
 import { formatDateTime } from '../../utils/dateFormat';
-import { displayNameOf } from '../../utils/displayName';
+import { leadingNameOf } from '../../utils/displayName';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 
 /** What the answer did, and who gave it. */
 function answeredLine(pin: AdmissionPin): string {
-  const who = displayNameOf(pin.curatorName) ?? 'A curator';
+  const who = leadingNameOf(pin.curatorName) ?? 'A curator';
   const putBack = pin.added ? `added it to ${pin.kindName}` : `put it back in ${pin.kindName}`;
   const what = pin.answer === 'admitted' ? putBack : `kept it out of ${pin.kindName}`;
   const when = pin.answeredAt ? ` on ${formatDateTime(pin.answeredAt)}` : '';

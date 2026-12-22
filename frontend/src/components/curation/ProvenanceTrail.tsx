@@ -15,6 +15,7 @@
 
 import { Stack, Typography } from '@mui/material';
 import { formatDateTime } from '../../utils/dateFormat';
+import { leadingNameOf } from '../../utils/displayName';
 import type { ProposedField } from '../../api/reviewQueue';
 
 /** Who claimed a proposed field and every earlier answer on it, as the queue sends them. */
@@ -63,7 +64,7 @@ export function ProvenanceTrail({ field }: { field: FieldProvenance }) {
               source's value" would tell a curator the field went the other way every
               time. Rows written before refusing existed carry no action and are
               acceptances by construction — nothing else could have been recorded. */}
-          {decision.by}
+          {leadingNameOf(decision.by)}
           {decision.action === 'declined_source'
             ? ' refused the source’s value on '
             : ' took the source’s value on '}
