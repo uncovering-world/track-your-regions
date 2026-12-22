@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import { PAIRING_LOCK } from '../db/locks.js';
 import { TEST_DB_NAME_PATTERN } from '../db/testDbName.js';
 
 /**
@@ -27,6 +28,13 @@ import { TEST_DB_NAME_PATTERN } from '../db/testDbName.js';
  * an unchanged spec red whenever an earlier one makes one row more, or the
  * files run in another order. Every sequence is lifted, not only the places': a pinned id is a
  * pinned id in any table, and a floor no spec reaches costs nothing.
+ *
+ * Last it waits for the pairing drain the stack's backend began at boot
+ * (#2780): a drain that fell inside a spec would pair the fixture's places
+ * itself and delete the pairs the spec wrote by hand. No later drain runs
+ * beside the specs, since that backend starts no timers (`BOOT_TIMERS` in
+ * `docker-compose.test.yml`), so a spec that wants its places paired calls
+ * `drainPairing()`.
  */
 
 /** Above every id a spec pins, and within an `integer` column. */
@@ -73,6 +81,7 @@ export default async function requireTestDatabase(): Promise<void> {
 
   try {
     await liftSequences(pool);
+    await waitForBootDrain(pool);
   } finally {
     await pool.end();
   }
@@ -94,4 +103,10 @@ async function liftSequences(pool: Pool): Promise<void> {
     if (stood !== null && Number(stood) >= SEQUENCE_FLOOR) continue;
     await pool.query('SELECT setval($1::regclass, $2)', [name, SEQUENCE_FLOOR]);
   }
+}
+
+/** Returns once no pairing drain is running: a drain holds this session key from its start to its end. */
+async function waitForBootDrain(pool: Pool): Promise<void> {
+  await pool.query('SELECT pg_advisory_lock($1, 1)', [PAIRING_LOCK]);
+  await pool.query('SELECT pg_advisory_unlock($1, 1)', [PAIRING_LOCK]);
 }

@@ -1,10 +1,9 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import type { MergeGroup } from '../../api/responses/mergeGroup.js';
 import { answerMergeProposalsOneByOne, mergeProposalsScope, openPairs, type AdmittedPairs } from './mergeProposalController.js';
 import { queryQueueKeys } from './reviewQueueKeys.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
-import { holdPairingDrain, type PairingDrainHold } from '../../testSupport/pairingDrain.js';
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
 import { sitePointsSql } from '../../db/placePins.js';
 import { mergeGroupCardsSql } from './reviewQueuePredicates.js';
@@ -135,12 +134,6 @@ async function propose(a: number, b: number, distance: number): Promise<number> 
   return result.rows[0].id;
 }
 
-/** The stack's pairing drain, held off the fixture's places for the file; the specs' own drains let it in (#2992). */
-let drainHold: PairingDrainHold;
-
-beforeAll(async () => {
-  drainHold = await holdPairingDrain();
-});
 
 beforeEach(async () => {
   await clear();
@@ -171,11 +164,7 @@ beforeEach(async () => {
 
 afterAll(async () => {
   await clear();
-  try {
-    await drainHold.release();
-  } finally {
-    await pool.end();
-  }
+  await pool.end();
 });
 
 const proposal = async (id: number) => (await pool.query<{ answer: string | null; merge_id: number | null }>(
@@ -362,19 +351,19 @@ describe('near places asked about as a group (#2829)', () => {
 
   it('keeps a pair an answer holds from the near-places drain, and lets the drain take it once let go', async () => {
     // The centre folded into the church: the square's pair with the centre is one the pass no longer finds. The pair is
-    // held before the fold, so no drain of the stack's own can take it in between.
+    // held before the fold, as an answer holds it.
     const holder = await pool.connect();
     try {
       await holder.query('SELECT pg_advisory_lock(hashtext($1))', [`merge_proposal:${PAIRS.rigaSquare}`]);
       await answerMergeProposalsOneByOne(PETER, { id: curatorId, role: 'curator' }, [{ proposalId: PAIRS.peter, answer: 'one' }], ANY_PAIR);
-      await drainHold.ownDrain(() => drainPairing());
+      await drainPairing();
       expect(await proposal(PAIRS.rigaSquare)).toEqual({ answer: null, merge_id: null });
     } finally {
       await holder.query('SELECT pg_advisory_unlock_all()');
       holder.release();
     }
     await pool.query('INSERT INTO experience_pairing_due (experience_id) VALUES ($1) ON CONFLICT DO NOTHING', [RIGA_SQUARE]);
-    await drainHold.ownDrain(() => drainPairing());
+    await drainPairing();
     expect(await proposal(PAIRS.rigaSquare)).toBeUndefined();
   });
 

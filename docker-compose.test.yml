@@ -18,6 +18,9 @@ services:
     environment:
       RATE_LIMIT_PUBLIC_READ_MAX: "10000"
       RATE_LIMIT_SEARCH_MAX: "10000"
+      # The database specs share this backend's database, and its timers would
+      # write to a spec's rows mid-run (#2780, backend/src/bootWriters.ts).
+      BOOT_TIMERS: "off"
 
   e2e:
     build:

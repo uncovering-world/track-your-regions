@@ -3,7 +3,6 @@ import { pool } from '../../db/index.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { takeBackMergeProposalAnswer } from './mergeProposalTakeBackController.js';
 import { refuseLiesWithinAnswer } from './liesWithinController.js';
-import { holdPairingDrain, type PairingDrainHold } from '../../testSupport/pairingDrain.js';
 
 /**
  * The World Heritage list answering *two places* to two of a site's
@@ -34,7 +33,6 @@ const ITEM = {
 const BUILD_DUMP = 'wikidata-fixture-931620';
 const ADMIN = '00000000-0000-4000-8000-000000931620';
 let adminId = 0;
-let drainHold: PairingDrainHold;
 
 /** Metres east of the point as degrees of longitude, near the equator. */
 const east = (metres: number) => POINT.lon + metres / 111_320;
@@ -112,7 +110,7 @@ async function swapInBuild(): Promise<void> {
 /** Pair the fixture's places again, as any write to one of them would ask. */
 async function drainAgain(): Promise<void> {
   await pool.query('INSERT INTO experience_pairing_due (experience_id) SELECT unnest($1::int[]) ON CONFLICT DO NOTHING', [ALL]);
-  expect(await drainHold.ownDrain(() => drainPairing())).not.toBeNull();
+  expect(await drainPairing()).not.toBeNull();
 }
 
 const SHELTERS = [[P.abricI, P.abricII], [P.abricI, P.abricIII], [P.abricII, P.abricIII]] as const;
@@ -121,7 +119,6 @@ const LEFT_TO_A_CURATOR = [
 ] as const;
 
 beforeAll(async () => {
-  drainHold = await holdPairingDrain();
   await clear();
   adminId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id`, [ADMIN],
@@ -156,7 +153,6 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await clear();
-  await drainHold.release();
   await pool.end();
 });
 
@@ -187,7 +183,7 @@ describe('two components of one site a near pair joins (ADR-0272)', () => {
     );
     // An earlier drain cleared every mark of the fixture's places; the build alone asks them again.
     expect((await pool.query('SELECT 1 FROM experience_pairing_due WHERE experience_id = ANY($1)', [ALL])).rowCount).toBe(0);
-    expect(await drainHold.ownDrain(() => drainPairing())).not.toBeNull();
+    expect(await drainPairing()).not.toBeNull();
 
     for (const [a, b] of SHELTERS) {
       expect(await pairOf(a, b)).toMatchObject({
@@ -300,7 +296,7 @@ describe('two components of one site a near pair joins (ADR-0272)', () => {
       'SELECT experience_id FROM experience_pairing_due WHERE experience_id = ANY($1) ORDER BY 1', [ALL],
     );
     expect(marked.rows.map(row => row.experience_id)).toEqual([P.arc, P.covaArc]);
-    expect(await drainHold.ownDrain(() => drainPairing())).not.toBeNull();
+    expect(await drainPairing()).not.toBeNull();
 
     expect(await pairOf(P.arc, P.covaArc)).toMatchObject({
       answer: 'two', answered_by: null, answered_by_catalogue: true, taken_back_at: null,
