@@ -1,10 +1,12 @@
 -- Famous people's places (#3333, ADR-0281, ADR-0227): the kind of the places where a famous person
--- was born, lived, studied, worked or died, and the source that fills it (#1884, ADR-0277) with the
--- places a plaque, a stone, a stele or a tablet marks, because the person it names is famous and the
+-- was born, lived, studied, worked or died, and the two sources that fill it. Famous people's
+-- markers (#1884, ADR-0277) fills it with the places a plaque, a stone, a stele or a tablet marks, because the person it names is famous and the
 -- marked place was part of their life. The plaque at Fordhook in London, where Ada Lovelace lived,
 -- has no Wikidata item and is little known itself, so a rule that asks how famous a place is never
 -- meets it. Who counts is committed data (db/famous-people/people.jsonl); the markers are read from the
--- OpenStreetMap layer.
+-- OpenStreetMap layer. Famous people's houses (#3349, ADR-0293) fills it with the houses themselves:
+-- those a listed person's data names, and those whose own Wikipedia article says whose life they
+-- were part of, such as the Casa Azul in Mexico City.
 
 -- A source may know its places by their OpenStreetMap object (node/12853567920), the shape
 -- source_id_fits_scheme() already holds an id to: the markers' source is the first.
@@ -20,7 +22,7 @@ SELECT 11, 'Famous people''s places', 11
  WHERE NOT EXISTS (SELECT 1 FROM experience_kinds k WHERE k.id = 11);
 SELECT setval('experience_kinds_id_seq', GREATEST((SELECT MAX(id) FROM experience_kinds), 1));
 
--- The kind's one source. Not gated: a reading that errs once in 45 asks no
+-- The markers' source. Not gated: a reading that errs once in 45 asks no
 -- curator about every marker (ADR-0277 decision 5), and a curator can still refuse any. An admin's
 -- change of the row stands, since the seed is re-applied by every db:migrate and inserts only where
 -- the source is new.
@@ -92,3 +94,108 @@ ALTER TABLE workbench.life_act_readings DROP CONSTRAINT IF EXISTS life_act_readi
 ALTER TABLE workbench.life_act_readings ADD CONSTRAINT life_act_readings_years_check
     CHECK (from_year <= until_year AND (acts IS NOT NULL OR (from_year IS NULL AND until_year IS NULL)));
 CREATE INDEX IF NOT EXISTS life_act_readings_person ON workbench.life_act_readings (person, asked_at DESC);
+
+-- The houses' source, keyed by the house's Wikidata item (ADR-0293 decision 1), so a house another
+-- kind already holds is the same place with one more record: Sir John Soane's Museum in London is in
+-- Archaeology too. Not gated, as the markers' source is not. Its places' facts are read from the
+-- local Wikidata subset.
+INSERT INTO experience_sources (id, name, description, api_endpoint, api_config, display_priority, requires_curation, kind_id, id_scheme, wikidata_reader)
+SELECT 15, 'Famous people''s houses',
+       'Houses and museums that were part of a famous person''s life worldwide, sourced from Wikidata and the places'' Wikipedia articles',
+       'https://www.wikidata.org', '{}'::jsonb, 15, false, 11, 'wikidata', 'subset'
+ WHERE NOT EXISTS (SELECT 1 FROM experience_sources s WHERE s.id = 15);
+SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experience_sources), 1));
+
+-- The Wikipedia article of one place that may be somebody's home, as the run of source 15 last read
+-- it (ADR-0293 decision 4): no dump held here carries an article's text, so it is read live and kept
+-- by revision, and a later run reads again only an article edited since. Writer and reader:
+-- services/sync/lifeHomes/articleStore.ts.
+CREATE TABLE IF NOT EXISTS workbench.life_home_articles (
+    -- the place's item: the Casa Azul's
+    item       varchar(16) NOT NULL CONSTRAINT life_home_articles_pkey PRIMARY KEY
+        CONSTRAINT life_home_articles_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
+    -- the edition read and the article's title there: enwiki, 'Frida Kahlo Museum'. English where the
+    -- place has an English article, else the first of the editions articleOf() lists
+    wiki       varchar(40) NOT NULL CONSTRAINT life_home_articles_wiki_check CHECK (wiki <> ''),
+    title      text NOT NULL CONSTRAINT life_home_articles_title_check CHECK (title <> ''),
+    -- the revision the texts are of, NULL where the edition holds no such page
+    revision   bigint,
+    -- the article's opening on one line, as much of it as Jev is sent; empty where it has none
+    opening    text NOT NULL,
+    -- the first of the whole article on one line, read only where the opening admitted nobody
+    further    text,
+    -- the titles the article links, asked only of a place with articles in three or more Wikipedias
+    links      text[],
+    read_at    timestamptz NOT NULL DEFAULT now(),
+    -- when the run last asked whether the article was edited since
+    checked_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT life_home_articles_missing_page CHECK (revision IS NOT NULL OR (opening = '' AND further IS NULL))
+);
+
+-- Whom a title an article links and names is about (ADR-0293 decision 3): the person's item and name,
+-- both NULL for a title that is no person. enwiki 'Diego Rivera' is Q171128. Kept so that a person
+-- many houses link is looked up once. Writer and reader: services/sync/lifeHomes/articleStore.ts.
+CREATE TABLE IF NOT EXISTS workbench.life_home_links (
+    wiki        varchar(40) NOT NULL,
+    title       text NOT NULL,
+    person      varchar(16) CONSTRAINT life_home_links_person_check CHECK (person ~ '^Q[1-9][0-9]*$'),
+    -- the person's English name, or the one Wikidata gives for every language
+    name        text,
+    resolved_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT life_home_links_pkey PRIMARY KEY (wiki, title),
+    CONSTRAINT life_home_links_named CHECK ((person IS NULL) = (name IS NULL))
+);
+
+-- What Jev read in one place's article about one person: the place was part of their life (life), was
+-- only made or owned by them (made), is about them or named after them (about), or none of these
+-- (none). One row per call, found and asked again by the rule of life_marker_readings, by the text the
+-- answer was read in. Writer and reader: services/sync/lifeHomes/readingStore.ts, for the run of
+-- source 15; services/jev/jevSpend.ts sums what the calls cost.
+CREATE TABLE IF NOT EXISTS workbench.life_home_readings (
+    id            integer GENERATED ALWAYS AS IDENTITY CONSTRAINT life_home_readings_pkey PRIMARY KEY,
+    -- the person the question names: Frida Kahlo's item
+    person        varchar(16) NOT NULL CONSTRAINT life_home_readings_person_check CHECK (person ~ '^Q[1-9][0-9]*$'),
+    -- the article's title, which the question names the place by
+    place         text NOT NULL CONSTRAINT life_home_readings_place_check CHECK (place <> ''),
+    -- SHA-256 of the title and the text as Jev was sent them (articleKey in services/jev/homeQuestion.ts);
+    -- the text itself is in life_home_articles until the article is edited
+    text_sha256   char(64) NOT NULL CONSTRAINT life_home_readings_text_sha256_check CHECK (text_sha256 ~ '^[0-9a-f]{64}$'),
+    -- the version of the question asked (HOME_QUESTION_VERSION in services/jev/homeQuestion.ts)
+    question      smallint NOT NULL CONSTRAINT life_home_readings_question_check CHECK (question > 0),
+    model         varchar(40) NOT NULL,
+    -- NULL for an answer the client refused, which was paid for and says nothing: asked again
+    reading       varchar(8) CONSTRAINT life_home_readings_reading_check CHECK (reading IN ('life', 'made', 'about', 'none')),
+    confidence    numeric(4, 3) NOT NULL
+        CONSTRAINT life_home_readings_confidence_check CHECK (confidence >= 0 AND confidence <= 1),
+    probabilities jsonb NOT NULL,
+    input_tokens  integer NOT NULL CONSTRAINT life_home_readings_input_tokens_check CHECK (input_tokens >= 0),
+    asked_at      timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS life_home_readings_person ON workbench.life_home_readings (person, asked_at DESC);
+
+-- What Jev read a person did at the house, for a pair life_home_readings holds as life: which of the
+-- five acts the article says of them there, and in which years. One row per call, as life_act_readings
+-- holds a marker's; an article speaks of the house itself, so nothing here is near it. Writer and
+-- reader: services/sync/lifeHomes/readingStore.ts; services/jev/jevSpend.ts sums what the calls cost.
+CREATE TABLE IF NOT EXISTS workbench.life_home_act_readings (
+    id            integer GENERATED ALWAYS AS IDENTITY CONSTRAINT life_home_act_readings_pkey PRIMARY KEY,
+    person        varchar(16) NOT NULL CONSTRAINT life_home_act_readings_person_check CHECK (person ~ '^Q[1-9][0-9]*$'),
+    place         text NOT NULL CONSTRAINT life_home_act_readings_place_check CHECK (place <> ''),
+    text_sha256   char(64) NOT NULL CONSTRAINT life_home_act_readings_text_sha256_check CHECK (text_sha256 ~ '^[0-9a-f]{64}$'),
+    -- the version of the questions asked (HOME_ACTS_QUESTION_VERSION in services/jev/homeActsQuestion.ts)
+    question      smallint NOT NULL CONSTRAINT life_home_act_readings_question_check CHECK (question > 0),
+    model         varchar(40) NOT NULL,
+    -- the acts answered yes surely enough, in the order of a life, and empty where none was; NULL for
+    -- an ask with an answer the client refused
+    acts          varchar(8)[]
+        CONSTRAINT life_home_act_readings_acts_check CHECK (acts <@ ARRAY['born', 'lived', 'studied', 'worked', 'died']::varchar[]),
+    -- the years they were first and last there, each NULL where none was picked surely enough
+    from_year     smallint,
+    until_year    smallint,
+    answers       jsonb NOT NULL,
+    input_tokens  integer NOT NULL CONSTRAINT life_home_act_readings_input_tokens_check CHECK (input_tokens >= 0),
+    asked_at      timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT life_home_act_readings_years_check
+        CHECK (from_year <= until_year AND (acts IS NOT NULL OR (from_year IS NULL AND until_year IS NULL)))
+);
+CREATE INDEX IF NOT EXISTS life_home_act_readings_person ON workbench.life_home_act_readings (person, asked_at DESC);

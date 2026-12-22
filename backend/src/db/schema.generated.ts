@@ -1130,6 +1130,59 @@ export interface LifeActReadingsRow {
   until_year: number | null;
 }
 
+/** The table `life_home_act_readings`. */
+export interface LifeHomeActReadingsRow {
+  id: number;
+  person: string;
+  place: string;
+  text_sha256: string;
+  question: number;
+  model: string;
+  acts: string[] | null;
+  from_year: number | null;
+  until_year: number | null;
+  answers: unknown;
+  input_tokens: number;
+  asked_at: Date;
+}
+
+/** The table `life_home_articles`. */
+export interface LifeHomeArticlesRow {
+  item: string;
+  wiki: string;
+  title: string;
+  revision: string | null;
+  opening: string;
+  further: string | null;
+  links: string[] | null;
+  read_at: Date;
+  checked_at: Date;
+}
+
+/** The table `life_home_links`. */
+export interface LifeHomeLinksRow {
+  wiki: string;
+  title: string;
+  person: string | null;
+  name: string | null;
+  resolved_at: Date;
+}
+
+/** The table `life_home_readings`. */
+export interface LifeHomeReadingsRow {
+  id: number;
+  person: string;
+  place: string;
+  text_sha256: string;
+  question: number;
+  model: string;
+  reading: string | null;
+  confidence: string;
+  probabilities: unknown;
+  input_tokens: number;
+  asked_at: Date;
+}
+
 /** The table `life_marker_readings`. */
 export interface LifeMarkerReadingsRow {
   id: number;
@@ -2134,6 +2187,10 @@ export const RELATION_SCHEMAS = {
   import_runs: "public",
   lead_dedication_readings: "workbench",
   life_act_readings: "workbench",
+  life_home_act_readings: "workbench",
+  life_home_articles: "workbench",
+  life_home_links: "workbench",
+  life_home_readings: "workbench",
   life_marker_readings: "workbench",
   membership_crowding: "public",
   membership_fame: "public",
@@ -2515,6 +2572,26 @@ export const COLUMN_WIDTHS = {
     model: 40,
     acts: 8,
   },
+  life_home_act_readings: {
+    person: 16,
+    text_sha256: 64,
+    model: 40,
+    acts: 8,
+  },
+  life_home_articles: {
+    item: 16,
+    wiki: 40,
+  },
+  life_home_links: {
+    wiki: 40,
+    person: 16,
+  },
+  life_home_readings: {
+    person: 16,
+    text_sha256: 64,
+    model: 40,
+    reading: 8,
+  },
   life_marker_readings: {
     person: 16,
     model: 40,
@@ -2787,11 +2864,11 @@ export const CHECK_VALUES = {
   },
   experience_subject_lines: {
     line: ["commemorates", "depicts"],
-    via: ["commemorates", "memorials-category", "main-subject", "named-after", "statues-category", "depicts", "lead", "war-narrowed-by-event", "war-narrowed-by-lead", "war-narrowed-to-person", "map-subject", "curator"],
+    via: ["commemorates", "memorials-category", "main-subject", "named-after", "statues-category", "depicts", "lead", "war-narrowed-by-event", "war-narrowed-by-lead", "war-narrowed-to-person", "map-subject", "life-house", "curator"],
   },
   experience_subjects: {
     acts: ["born", "lived", "studied", "worked", "died"],
-    read_from: ["statement", "category", "lead-reading", "map-tag", "curator"],
+    read_from: ["statement", "category", "lead-reading", "map-tag", "article", "curator"],
   },
   experience_sync_bars: {
     signal: ["editions", "readers", "guided_readers"],
@@ -2866,6 +2943,12 @@ export const CHECK_VALUES = {
   },
   life_act_readings: {
     acts: ["born", "lived", "studied", "worked", "died"],
+  },
+  life_home_act_readings: {
+    acts: ["born", "lived", "studied", "worked", "died"],
+  },
+  life_home_readings: {
+    reading: ["life", "made", "about", "none"],
   },
   life_marker_readings: {
     reading: ["life", "passed", "honour"],

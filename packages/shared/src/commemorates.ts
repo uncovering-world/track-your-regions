@@ -55,17 +55,23 @@
 /**
  * The sources whose runs read whom a place commemorates and what it depicts:
  * Public art (3) and Monuments & memorials (6), read in one pass, and Famous
- * people's markers (14), which names whose life a marker marks and depicts
- * nobody. A place any of them holds may carry both lines, so its curation
+ * people's markers (14) and houses (15), which name whose life a place was part
+ * of and depict nobody. A place any of them holds may carry both lines, so its curation
  * dialog corrects them.
  * Every other run keeps what the place holds while one of these stands on it
  * and admits it, and proposes taking the runs' lines off once none does
  * (#2144, #2404, #2421, ADR-0190).
  */
-export const SUBJECT_LINE_SOURCE_IDS: readonly number[] = [3, 6, 14];
+export const SUBJECT_LINE_SOURCE_IDS: readonly number[] = [3, 6, 14, 15];
 
 /** Famous people's markers, whose subjects say what each person did at the place (ADR-0279). */
 export const LIFE_MARKERS_SOURCE_ID = 14;
+
+/** Famous people's houses, whose subjects say it too (ADR-0293). */
+export const LIFE_HOMES_SOURCE_ID = 15;
+
+/** The two sources of Famous people's places. */
+export const LIFE_SOURCE_IDS: readonly number[] = [LIFE_MARKERS_SOURCE_ID, LIFE_HOMES_SOURCE_ID];
 
 /** The steps of the reading, in the order they are tried; the first that names anyone answers. */
 export const COMMEMORATION_STEPS = [
@@ -120,8 +126,22 @@ export const WARS_NARROWED_TO_PERSON = 'war-narrowed-to-person';
 export const MAP_SUBJECT = 'map-subject';
 
 /**
- * What a life marker's inscription may say its person did at the place
- * (ADR-0277), in the order a sentence tells a life. The stele on Elin Pelin's
+ * The `via` of a house that was part of a famous person's life (ADR-0293): the
+ * people whose own data names it, and those its Wikipedia article says lived,
+ * worked, were born or died there. The Casa Azul in Mexico City names Frida
+ * Kahlo.
+ */
+export const LIFE_HOUSE = 'life-house';
+
+/** The steps that name whose life a place was part of, whose subjects say what each did there. */
+export const LIFE_VIAS = [MAP_SUBJECT, LIFE_HOUSE] as const;
+
+/** Whether a line was read as whose life the place was part of. */
+export const namesALife = (via: CommemorationVia | undefined): boolean => LIFE_VIAS.some(life => life === via);
+
+/**
+ * What a life marker's inscription, or a house's article, may say its person did
+ * at the place (ADR-0277, ADR-0293), in the order a sentence tells a life. The stele on Elin Pelin's
  * house in Sofia says he lived, worked and died there.
  */
 export const LIFE_ACTS = ['born', 'lived', 'studied', 'worked', 'died'] as const;
@@ -290,8 +310,8 @@ export const MAX_COMMEMORATED_SUBJECTS = 50;
 /** The ways a war a reading names is narrowed to what the place is for. */
 export type WarNarrowing = typeof WARS_NARROWED_BY_EVENT | typeof WARS_NARROWED_BY_LEAD | typeof WARS_NARROWED_TO_PERSON;
 
-/** Who named a stored value's subjects: a step of the reading, a narrowing of its war, a marker's map object, or a curator. */
-export type CommemorationVia = CommemorationStep | WarNarrowing | typeof MAP_SUBJECT | typeof CURATOR_COMMEMORATION;
+/** Who named a stored value's subjects: a step of the reading, a narrowing of its war, a reading of whose life the place was part of, or a curator. */
+export type CommemorationVia = CommemorationStep | WarNarrowing | (typeof LIFE_VIAS)[number] | typeof CURATOR_COMMEMORATION;
 
 /** The longest role a subject carries: a short phrase, "women" or "equestrian", never a sentence. */
 export const MAX_SUBJECT_ROLE_LENGTH = 60;
@@ -320,10 +340,11 @@ export function subjectLineOf(field: string): SubjectLine | null {
 /**
  * Where a subject was read (`experience_subjects.read_from`): a statement of the
  * place's item, a category of its English Wikipedia article, the lead of that
- * article, the `subject:wikidata` tag of its OpenStreetMap object, or a
- * curator's list.
+ * article, the `subject:wikidata` tag of its OpenStreetMap object, the article
+ * of a house in any edition, or a curator's list. A statement that names a house
+ * is the person's own.
  */
-export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'map-tag', 'curator'] as const;
+export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'map-tag', 'article', 'curator'] as const;
 
 export type SubjectReadFrom = (typeof SUBJECT_READ_FROM)[number];
 
@@ -345,15 +366,16 @@ export interface CommemoratedSubject {
   /** The id of the statement it was read from (`Q…$…`), where `readFrom` is `statement`. */
   statement?: string;
   /**
-   * What they did there, on a famous person's marker, in the order of
-   * `LIFE_ACTS`: as a run read it off the inscription (`readFrom: 'map-tag'`) or
-   * as a curator says. Empty where none of them is known, absent where no run
-   * has read it and on every subject that is no marker's.
+   * What they did there, on a place of a famous person's life, in the order of
+   * `LIFE_ACTS`: as a run read it off the inscription (`readFrom: 'map-tag'`),
+   * the house's article or the person's statement, or as a curator says. Empty
+   * where none of them is known, absent where no run has read it and on every
+   * subject whose life the place was no part of.
    */
   acts?: LifeAct[];
   /** With `acts`: whether they did it near the marker rather than at it. */
   near?: boolean;
-  /** With `acts`: the year the inscription, or a curator, says they were first there; absent where none is said. */
+  /** With `acts`: the year the inscription, the article or a curator says they were first there; absent where none is said. */
   fromYear?: number;
   /** With `acts`: the year they were last there. One year alone is both. */
   untilYear?: number;
@@ -378,7 +400,7 @@ export interface Depicts {
 }
 
 const VIAS: ReadonlySet<string> = new Set<string>([
-  ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, MAP_SUBJECT,
+  ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, ...LIFE_VIAS,
   CURATOR_COMMEMORATION,
 ]);
 
@@ -427,14 +449,19 @@ export function lifeOf(held: { acts: readonly unknown[]; near?: unknown; fromYea
   return backwards ? life : { ...life, ...from, ...until };
 }
 
+/** Where a run reads what someone did at a place; a curator's own list names none. */
+const ACTS_READ_FROM: ReadonlySet<unknown> = new Set([undefined, 'map-tag', 'article', 'statement']);
+
+/** Whether a run that read a subject from there may say what they did (`experience_subjects_acts_read`). */
+export const readsActs = (readFrom: CommemoratedSubject['readFrom']): boolean => ACTS_READ_FROM.has(readFrom);
+
 /**
- * What a subject value says the person did at their marker and when, key by key, or
- * nothing where it holds no acts: only a marker's map object and a curator
- * bring any. An empty list is near nothing.
+ * What a subject value says the person did at the place and when, key by key, or
+ * nothing where it holds no acts. An empty list is near nothing.
  */
 function lifeAt(value: Record<string, unknown>): Partial<MarkedLife> {
   const { acts, near, fromYear, untilYear } = value;
-  if ((value.readFrom !== undefined && value.readFrom !== 'map-tag') || !Array.isArray(acts)) return {};
+  if (!ACTS_READ_FROM.has(value.readFrom) || !Array.isArray(acts)) return {};
   return lifeOf({ acts, near, fromYear, untilYear });
 }
 
