@@ -9,15 +9,17 @@
  * screen, never as the curator types: the policy forbids auto-complete.
  */
 
+import { z } from 'zod/v4';
+import { readActionApiAnswer, wikiMap } from '../services/actionApiAnswer.js';
+import { ANSWER_MEGABYTES, readJsonAnswer } from '../services/outsideAnswer.js';
 import { actionApiFetch } from '../services/wikimediaApi.js';
-import type { z } from 'zod/v4';
 import type { ImageSuggestion, PlaceSearch } from '../api/responses/geocode.js';
 import { badRequest, failure, notFound } from '../middleware/errorHandler.js';
 import type { geocodeSearchQuerySchema, suggestImageQuerySchema } from '../types/index.js';
 import { userAgent } from '../config/userAgent.js';
 import { NominatimError, searchNominatim } from '../services/nominatim.js';
 import { passedStatus, unreachedStatus } from '../services/outsideStatus.js';
-import { WIKIDATA_ENDPOINT } from '../services/sync/wikidataUtils.js';
+import { sparqlAnswerSchema, WIKIDATA_ENDPOINT, type SparqlBinding } from '../services/sync/wikidataUtils.js';
 
 // No bot marker: both lookups here run while a curator waits on the dialog.
 const USER_AGENT = userAgent();
@@ -67,8 +69,6 @@ export async function searchPlaces(
 // Image suggestion — layered Wikidata lookup
 // ---------------------------------------------------------------------------
 
-type SparqlBinding = Record<string, { value: string } | undefined>;
-
 /** The query service throttled this client: the layer that asked it finds nothing. */
 class WikidataThrottled extends Error {}
 
@@ -115,9 +115,9 @@ async function sparqlQuery(query: string, signal: AbortSignal, retries = 2): Pro
       throw new Error(`Wikidata SPARQL error ${response.status}`);
     }
 
-    const data = await response.json() as {
-      results: { bindings: SparqlBinding[] };
-    };
+    const data = await readJsonAnswer(response, {
+      service: 'Wikidata', schema: sparqlAnswerSchema, megabytes: ANSWER_MEGABYTES.curatorQuestion,
+    });
     return data.results.bindings;
   }
   throw new Error('SPARQL query failed after all retries');
@@ -128,7 +128,27 @@ function filePathUrl(filename: string): string {
   return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}`;
 }
 
-type Statement = { rank?: string; mainsnak: { datavalue?: { value: unknown } } };
+/** One statement of an item; what its value holds depends on the property and is tested where it is read. */
+const statementSchema = z.object({
+  rank: z.string().optional(),
+  mainsnak: z.object({ datavalue: z.object({ value: z.unknown().optional() }).optional() }),
+});
+type Statement = z.output<typeof statementSchema>;
+
+/** An item's own page of data, as far as a suggestion reads it. */
+const itemAnswerSchema = z.object({
+  entities: z.record(z.string(), z.object({
+    labels: wikiMap(z.object({ en: z.object({ value: z.string() }).optional() }).optional()),
+    descriptions: wikiMap(z.object({ en: z.object({ value: z.string() }).optional() }).optional()),
+    claims: wikiMap(z.object({
+      P18: z.array(statementSchema).optional(), P625: z.array(statementSchema).optional(),
+    }).optional()),
+    sitelinks: wikiMap(z.object({ enwiki: z.object({ title: z.string().optional(), url: z.string().optional() }).optional() }).optional()),
+  })),
+});
+
+/** The items a name finds. */
+const nameSearchAnswerSchema = z.object({ search: z.array(z.object({ id: z.string() })) });
 
 /** Wikidata's item for the Earth: the globe of a coordinate on it. */
 const EARTH = 'http://www.wikidata.org/entity/Q2';
@@ -170,14 +190,9 @@ async function lookupByQid(qid: string, signal: AbortSignal): Promise<ItemFacts 
   });
   if (!response.ok) return null;
 
-  const data = await response.json() as {
-    entities: Record<string, {
-      labels?: Record<string, { value: string }>;
-      descriptions?: Record<string, { value: string }>;
-      claims?: Record<string, Statement[]>;
-      sitelinks?: Record<string, { title: string; url?: string }>;
-    }>;
-  };
+  const data = await readJsonAnswer(response, {
+    service: 'Wikidata', schema: itemAnswerSchema, megabytes: ANSWER_MEGABYTES.oneItem,
+  });
 
   const entity = data.entities[qid];
   if (!entity) return null;
@@ -250,9 +265,9 @@ async function lookupByName(name: string, signal: AbortSignal): Promise<ItemFact
   }, {});
   if (!response.ok) return null;
 
-  const data = await response.json() as {
-    search: Array<{ id: string; label: string }>;
-  };
+  const data = await readActionApiAnswer(response, {
+    service: 'Wikidata', schema: nameSearchAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+  });
 
   for (const entity of data.search) {
     const result = await lookupByQid(entity.id, signal);

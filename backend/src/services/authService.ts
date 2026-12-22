@@ -5,6 +5,7 @@ import type { PublicUser } from '../api/responses/auth.js';
 import type { User, JWTPayload, AuthTokens, UserRole, AuthProvider } from '../types/auth.js';
 import { maybePromoteToAdmin } from './adminBootstrap.js';
 import { userAgent } from '../config/userAgent.js';
+import { ANSWER_MEGABYTES, readTextAnswer } from './outsideAnswer.js';
 import { isReadOnlyPreview } from '../config/previewMode.js';
 
 // =============================================================================
@@ -422,7 +423,7 @@ export async function checkBreachedPassword(password: string): Promise<number> {
 
     if (!response.ok) return 0; // Fail open — don't block registration if HIBP is down
 
-    const text = await response.text();
+    const text = await readTextAnswer(response, { service: 'Have I Been Pwned', megabytes: ANSWER_MEGABYTES.breachedPasswords });
     for (const line of text.split('\n')) {
       const [hashSuffix, count] = line.trim().split(':');
       if (hashSuffix === suffix) {

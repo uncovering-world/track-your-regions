@@ -47,6 +47,16 @@ describe('the search for whom a place commemorates', () => {
     expect(search.limiter).toBeDefined();
   });
 
+  it('answers 502 when Wikidata answers in another shape', async () => {
+    reply({ search: { Q91: 'Abraham Lincoln' } });
+    expect((await ask('Lincoln')).status).toBe(502);
+  });
+
+  it('answers 502 when Wikidata refuses with HTTP 200, never a list with nobody on it', async () => {
+    reply({ error: { code: 'ratelimited', info: 'You have exceeded your rate limit.' } });
+    expect((await ask('Lincoln')).status).toBe(502);
+  });
+
   it('answers each item with its English label and description, and its English article', async () => {
     // "Lincoln", as a curator correcting the Lincoln Memorial (Q213559) types it:
     // the president and the memorial itself, told apart by their descriptions.

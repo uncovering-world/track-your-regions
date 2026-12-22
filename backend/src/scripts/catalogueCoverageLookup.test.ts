@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { factsOf, kmBetween, readArticle, refusalOf } from './catalogueCoverageLookup.js';
+import { factsOf, kmBetween, readArticle } from './catalogueCoverageLookup.js';
 
 const ARTICLE = `Yerevan is the capital of Armenia.
 
@@ -66,19 +66,6 @@ describe('reading a Wikivoyage article', () => {
 
   it('keeps a section whose recommendations are prose: the caller reads the saved text', () => {
     expect(section('Eat')).toMatchObject({ listings: [], withWikidata: 0 });
-  });
-});
-
-describe('an answer the API refuses', () => {
-  it('is told from a missing page, which is an answer', () => {
-    expect(refusalOf({ parse: { title: 'Yerevan' } })).toBeNull();
-    expect(refusalOf({ error: { code: 'missingtitle', info: "The page you specified doesn't exist." } })).toBeNull();
-  });
-
-  it('is asked again when it passes on its own, and is final otherwise', () => {
-    expect(refusalOf({ error: { code: 'ratelimited' } })).toEqual({ code: 'ratelimited', transient: true });
-    expect(refusalOf({ error: { code: 'maxlag' } })).toEqual({ code: 'maxlag', transient: true });
-    expect(refusalOf({ error: { code: 'invalidtitle' } })).toEqual({ code: 'invalidtitle', transient: false });
   });
 });
 

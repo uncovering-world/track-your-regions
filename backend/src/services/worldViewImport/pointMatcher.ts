@@ -8,6 +8,9 @@
  * Less precise than geoshape matching (score base = 500 vs 1000).
  */
 
+import { z } from 'zod/v4';
+import { readActionApiAnswer, wikiMap, wikitextAnswerSchema } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { actionApiFetch } from '../wikimediaApi.js';
 import { pool } from '../../db/index.js';
 import { parseMarkers, parseGeoTag } from '../wikivoyageExtract/markerParser.js';
@@ -27,21 +30,21 @@ export interface ResolvedPoint {
   wikidataId: string | null;
 }
 
-interface WikidataEntities {
-  entities?: Record<string, {
-    claims?: {
-      P625?: Array<{
-        mainsnak?: {
-          datavalue?: {
-            value?: { latitude: number; longitude: number };
-          };
-        };
-      }>;
-    };
-  }>;
-}
+/** The coordinates items state; that a value is one is tested where it is read. */
+const coordinatesAnswerSchema = z.object({
+  entities: z.record(z.string(), z.object({
+    claims: wikiMap(z.object({
+      P625: z.array(z.object({
+        mainsnak: z.object({
+          datavalue: z.object({ value: z.unknown().optional() }).optional(),
+        }).optional(),
+      })).optional(),
+    }).optional()),
+  })).optional(),
+});
+type WikidataEntities = z.output<typeof coordinatesAnswerSchema>;
 
-async function fetchWikidataP625Batch(qids: string[]): Promise<WikidataEntities | null> {
+async function fetchWikidataP625Batch(qids: string[]): Promise<WikidataEntities> {
   const url = new URL(WIKIDATA_API);
   url.searchParams.set('action', 'wbgetentities');
   url.searchParams.set('ids', qids.join('|'));
@@ -51,12 +54,11 @@ async function fetchWikidataP625Batch(qids: string[]): Promise<WikidataEntities 
   await assertRobotsAllow(url.toString());
   const resp = await actionApiFetch(url.toString(), {
     headers: { 'User-Agent': USER_AGENT },
-  }, { retryHeld: true, timeoutMs: 30000 });
-  if (!resp.ok) {
-    console.warn(`[PointMatcher] Wikidata API HTTP ${resp.status}`);
-    return null;
-  }
-  return await resp.json() as WikidataEntities;
+  }, { retryHeld: true, timeoutMs: 30000, megabytes: ANSWER_MEGABYTES.wholeItems });
+  if (!resp.ok) throw new Error(`Wikidata answered ${resp.status}`);
+  return readActionApiAnswer(resp, {
+    service: 'Wikidata', schema: coordinatesAnswerSchema, megabytes: ANSWER_MEGABYTES.wholeItems,
+  });
 }
 
 function extractCoordsFromBatch(
@@ -67,7 +69,7 @@ function extractCoordsFromBatch(
   if (!data.entities) return;
   for (const m of batch) {
     const entity = data.entities[m.wikidataId!];
-    const coord = entity?.claims?.P625?.[0]?.mainsnak?.datavalue?.value;
+    const coord = entity?.claims?.P625?.[0]?.mainsnak?.datavalue?.value as { latitude?: unknown; longitude?: unknown } | undefined;
     if (coord && typeof coord.latitude === 'number' && typeof coord.longitude === 'number') {
       resolved.push({
         name: m.name,
@@ -82,16 +84,22 @@ function extractCoordsFromBatch(
 /**
  * Resolve coordinates for parsed markers.
  * Markers with explicit lat/lon are used directly.
- * Markers with only a Wikidata ID get their P625 coordinate claim fetched.
+ * Markers with only a Wikidata ID get their P625 coordinate claim fetched. An
+ * id that is not one names no item, and would have the whole batch refused.
+ *
+ * `unread` counts the markers Wikidata gave no answer about. They are not
+ * markers without a coordinate, so a caller that writes what it found from the
+ * points has to stop where there are any.
  */
-export async function resolveMarkerCoordinates(markers: ParsedMarker[]): Promise<ResolvedPoint[]> {
+export async function resolveMarkerCoordinates(markers: ParsedMarker[]): Promise<{ points: ResolvedPoint[]; unread: number }> {
   const resolved: ResolvedPoint[] = [];
   const needsWikidata: ParsedMarker[] = [];
+  let unread = 0;
 
   for (const m of markers) {
     if (m.lat != null && m.lon != null) {
       resolved.push({ name: m.name, lat: m.lat, lon: m.lon, wikidataId: m.wikidataId });
-    } else if (m.wikidataId) {
+    } else if (m.wikidataId && /^Q\d+$/.test(m.wikidataId)) {
       needsWikidata.push(m);
     }
   }
@@ -99,14 +107,14 @@ export async function resolveMarkerCoordinates(markers: ParsedMarker[]): Promise
   for (let i = 0; i < needsWikidata.length; i += 50) {
     const batch = needsWikidata.slice(i, i + 50);
     try {
-      const data = await fetchWikidataP625Batch(batch.map(m => m.wikidataId!));
-      if (data) extractCoordsFromBatch(batch, data, resolved);
+      extractCoordsFromBatch(batch, await fetchWikidataP625Batch(batch.map(m => m.wikidataId!)), resolved);
     } catch (err) {
+      unread += batch.length;
       console.warn(`[PointMatcher] Failed to fetch Wikidata P625 batch:`, err instanceof Error ? err.message : err);
     }
   }
 
-  return resolved;
+  return { points: resolved, unread };
 }
 
 interface RegionImportInfo {
@@ -147,32 +155,27 @@ async function loadRegionImportInfo(
   };
 }
 
+/**
+ * The article's wikitext, or '' where Wikivoyage has no such page. A read that
+ * failed throws: an article nobody read is not one without markers.
+ */
 async function fetchWikitextForPage(pageTitle: string): Promise<string> {
-  try {
-    const url = new URL(WIKIVOYAGE_API);
-    url.searchParams.set('action', 'parse');
-    url.searchParams.set('page', pageTitle);
-    url.searchParams.set('prop', 'wikitext');
-    url.searchParams.set('format', 'json');
+  const url = new URL(WIKIVOYAGE_API);
+  url.searchParams.set('action', 'parse');
+  url.searchParams.set('page', pageTitle);
+  url.searchParams.set('prop', 'wikitext');
+  url.searchParams.set('format', 'json');
 
-    await assertRobotsAllow(url.toString());
-    const resp = await actionApiFetch(url.toString(), {
-      headers: { 'User-Agent': USER_AGENT },
-    }, { retryHeld: true, timeoutMs: 30000 });
-    if (!resp.ok) {
-      console.warn(`[PointMatcher] Wikivoyage API HTTP ${resp.status} for "${pageTitle}"`);
-      return '';
-    }
-    const data = await resp.json() as { parse?: { wikitext?: { '*': string } } };
-    return data.parse?.wikitext?.['*'] ?? '';
-  } catch (err) {
-    console.warn(
-      '[PointMatcher] Failed to fetch wikitext for "%s":',
-      pageTitle,
-      err instanceof Error ? err.message : err,
-    );
-    return '';
-  }
+  await assertRobotsAllow(url.toString());
+  const resp = await actionApiFetch(url.toString(), {
+    headers: { 'User-Agent': USER_AGENT },
+  }, { retryHeld: true, timeoutMs: 30000 });
+  if (!resp.ok) throw new Error(`Wikivoyage answered ${resp.status} for "${pageTitle}"`);
+  const data = await readActionApiAnswer(resp, {
+    service: 'Wikivoyage', schema: wikitextAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+    answered: ['missingtitle'],
+  });
+  return data.parse?.wikitext?.['*'] ?? '';
 }
 
 async function fetchSiblingDivisionIds(
@@ -483,7 +486,13 @@ async function findRegionPoints(sourceUrl: string, regionId: number): Promise<{ 
     return { pageTitle, points: [] };
   }
 
-  let points = await resolveMarkerCoordinates(parseMarkers(wikitext));
+  const markers = await resolveMarkerCoordinates(parseMarkers(wikitext));
+  // Matched by some of its points, a region would be offered divisions its other
+  // points rule out, and the points kept with it would be read as all it has.
+  if (markers.unread > 0) {
+    throw new Error(`Wikidata did not answer for ${markers.unread} of the markers of "${pageTitle}", so region ${regionId} is not matched by its points`);
+  }
+  let { points } = markers;
   if (points.length === 0) {
     const geo = parseGeoTag(wikitext);
     if (geo) points = [{ name: pageTitle, lat: geo.lat, lon: geo.lon, wikidataId: null }];

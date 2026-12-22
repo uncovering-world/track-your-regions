@@ -17,9 +17,11 @@ import {
   WaitBudget,
   type SourceWait,
 } from './sourceRetry.js';
+import { z } from 'zod/v4';
 import { distanceMeters, SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { userAgent } from '../../config/userAgent.js';
 import type { Operation } from '../operationProgress.js';
+import { ANSWER_MEGABYTES, fitAnswer, OutsideAnswerError, readRefusalText, readTextAnswer } from '../outsideAnswer.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
 
 export { WaitBudget } from './sourceRetry.js';
@@ -102,6 +104,17 @@ export const SPARQL_BACKOFF_CEILING_MS = 180000;
 export const SPARQL_WAIT_BUDGET_MS = 900000;
 
 export type SparqlBinding = Record<string, { value: string } | undefined>;
+
+/**
+ * One row of a SPARQL answer, whichever service gave it: each bound variable's
+ * value, and nothing of its type or language, which no reader asks. Every row
+ * is held to it: on 50,000 rows of six variables that costs less than parsing
+ * their JSON does (#3389).
+ */
+export const sparqlBindingSchema = z.record(z.string(), z.object({ value: z.string() }));
+
+/** The query service's answer. */
+export const sparqlAnswerSchema = z.object({ results: z.object({ bindings: z.array(sparqlBindingSchema) }) });
 
 // =============================================================================
 // Helpers
@@ -323,11 +336,11 @@ export class SparqlUnanswered extends Error {}
 const MALFORMED_BODY_CONTEXT = 200;
 
 async function readSparqlBindings(response: Response): Promise<SparqlBinding[]> {
-  // Read as text and parse here, rather than `response.json()`, so a bad body
-  // can be quoted. Without the snippet the failure names a position in
+  // Read as text and parsed here, rather than by `readJsonAnswer`, so a bad
+  // body can be quoted. Without the snippet the failure names a position in
   // something nobody kept.
-  const body = await response.text();
-  let data: { results: { bindings: Record<string, { type: string; value: string }>[] } };
+  const body = await readTextAnswer(response, { service: 'Wikidata', megabytes: ANSWER_MEGABYTES.runQuestion });
+  let data: unknown;
   try {
     data = JSON.parse(body);
   } catch (error) {
@@ -338,7 +351,7 @@ async function readSparqlBindings(response: Response): Promise<SparqlBinding[]> 
       + `${Buffer.byteLength(body, 'utf8')} bytes, near: ${JSON.stringify(body.slice(from, from + MALFORMED_BODY_CONTEXT))}`,
     );
   }
-  return data.results.bindings;
+  return fitAnswer(data, { service: 'Wikidata', schema: sparqlAnswerSchema }).results.bindings;
 }
 
 /**
@@ -358,7 +371,7 @@ async function handleSparqlHttpError(
   attempt: number,
   retries: number,
 ): Promise<never> {
-  const text = await response.text();
+  const text = await readRefusalText(response);
   const retriable = response.status >= 500 || response.status === 429;
   if (attempt < retries && retriable) {
     const retryAfter = Number(response.headers.get('retry-after'));
@@ -375,6 +388,9 @@ function classifySparqlException(
   retries: number,
 ): RetrySignal | Error {
   if (error instanceof RetrySignal || error instanceof SparqlUnanswered) return error;
+  // An answer of another shape, or past the size, would come back the same: it
+  // ends the question at once, under the name of the service.
+  if (error instanceof OutsideAnswerError) return error;
   const isAbort = error instanceof Error && error.name === 'AbortError';
   // A body that will not parse is retried like a 502, and for the same reason:
   // the endpoint answered, so the query is acceptable to it, and what arrived

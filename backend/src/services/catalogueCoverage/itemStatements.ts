@@ -5,6 +5,9 @@
  * whole: an annotator sees at once which statement rests on nothing but Wikidata itself.
  */
 
+import { z } from 'zod/v4';
+import { wikiMap } from '../actionApiAnswer.js';
+
 /** The properties a gold file states, in the order an annotator reads them. */
 export const GOLD_PROPERTIES: readonly (readonly [string, string])[] = [
   ['P31', 'instance of'],
@@ -35,20 +38,31 @@ export const GOLD_PROPERTIES: readonly (readonly [string, string])[] = [
 ];
 
 /** A Wikidata snak's value as the API sends it. */
-interface Snak { property?: string; snaktype?: string; datavalue?: { type: string; value: unknown } }
+const snakSchema = z.object({
+  property: z.string().optional(),
+  snaktype: z.string().optional(),
+  datavalue: z.object({ type: z.string().optional(), value: z.unknown().optional() }).optional(),
+});
+type Snak = z.output<typeof snakSchema>;
 
-export interface Claim {
-  mainsnak: Snak;
-  rank?: string;
-  qualifiers?: Record<string, Snak[]>;
-  references?: { snaks: Record<string, Snak[]> }[];
-}
+const snaksByProperty = wikiMap(z.record(z.string(), z.array(snakSchema)));
 
-export interface StatementEntity {
-  labels?: Record<string, { value: string }>;
-  sitelinks?: Record<string, { title?: string }>;
-  claims?: Record<string, Claim[]>;
-}
+const claimSchema = z.object({
+  mainsnak: snakSchema,
+  rank: z.string().optional(),
+  qualifiers: snaksByProperty.optional(),
+  references: z.array(z.object({ snaks: snaksByProperty })).optional(),
+});
+export type Claim = z.output<typeof claimSchema>;
+
+/** An item as `wbgetentities` answers it, with its statements whole. */
+export const statementEntitySchema = z.object({
+  labels: wikiMap(z.record(z.string(), z.object({ value: z.string() })).optional()),
+  descriptions: wikiMap(z.record(z.string(), z.object({ value: z.string() })).optional()),
+  sitelinks: wikiMap(z.record(z.string(), z.object({ title: z.string().optional() })).optional()),
+  claims: wikiMap(z.record(z.string(), z.array(claimSchema)).optional()),
+});
+export type StatementEntity = z.output<typeof statementEntitySchema>;
 
 /** Wikidata's time precisions, from a millennium (6) to a day (11). */
 const DAY = 11;

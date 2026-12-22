@@ -85,6 +85,12 @@ describe("what a card's pictures are, asked of Commons", () => {
     await classify(banqiao);
     expect(failing).toHaveBeenCalledTimes(2);
 
+    const refusing = vi.fn(async () => new Response(JSON.stringify({ error: { code: 'maxlag', info: 'Waiting' } }))) as unknown as typeof fetch;
+    const refused = createPictureClassifier({ fetch: refusing, robots: async () => {}, now: () => 1_000 });
+    expect((await refused(banqiao))[0]).toMatchObject({ class: null, basis: null });
+    await refused(banqiao);
+    expect(refusing).toHaveBeenCalledTimes(2);
+
     const missing = createPictureClassifier({ fetch: commons([{ title: 'File:Banqiaomap.png', missing: true }]), robots: async () => {}, now: () => 1_000 });
     expect((await missing(banqiao))[0]).toMatchObject({ class: null, basis: null });
   });

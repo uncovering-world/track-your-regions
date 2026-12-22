@@ -10,6 +10,9 @@
  * person.
  */
 
+import { z } from 'zod/v4';
+import { wikiEnvelopeSchema, wikiMap } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { otherLanguageArticles } from './articleChoice.js';
 import { articleUrl } from './subset/values.js';
 import { askWikipediaOnce } from './wikipediaCategories.js';
@@ -33,9 +36,12 @@ export interface QueryHooks {
   onWait?: (wait: SourceWait) => void;
 }
 
-interface EntityLabels {
-  entities?: Record<string, { labels?: Record<string, { value: string }> }>;
-}
+/** Wikidata's texts of an item by language: its labels, its descriptions. */
+const textsByLanguage = wikiMap(z.record(z.string(), z.object({ value: z.string() })).optional());
+
+const labelsAnswerSchema = wikiEnvelopeSchema.extend({
+  entities: z.record(z.string(), z.object({ labels: textsByLanguage })).optional(),
+});
 
 /** An item's labels: every one, for matching, and the English one a curator reads the item by. */
 export interface ItemLabels {
@@ -70,7 +76,8 @@ export async function labelsOf(items: readonly string[], hooks: QueryHooks): Pro
       },
       hooks.budget,
       `the labels of ${ids.length} candidate items`,
-    ) as unknown as EntityLabels;
+      labelsAnswerSchema,
+    );
     hooks.onQuery?.();
     for (const [item, entity] of Object.entries(answer.entities ?? {})) {
       labels.set(item, {
@@ -99,18 +106,25 @@ export interface ItemContent {
   point: { lon: number; lat: number } | null;
 }
 
-type Entity = NonNullable<EntityContents['entities']>[string];
+/** An item's statements of one property; what a value holds depends on the property and is tested where it is read. */
+const statementsSchema = z.array(z.object({
+  rank: z.string().optional(),
+  mainsnak: z.object({ datavalue: z.object({ value: z.unknown().optional() }).optional() }).optional(),
+})).optional();
 
-interface EntityContents {
-  entities?: Record<string, {
-    labels?: Record<string, { value: string }>;
-    descriptions?: Record<string, { value: string }>;
-    sitelinks?: Record<string, { title?: string }>;
-    claims?: Record<string, Array<{ rank?: string; mainsnak?: { datavalue?: { value?: unknown } } }>>;
-    /** Set on an id Wikidata does not have, which it answers as an empty entry rather than none. */
-    missing?: unknown;
-  }>;
-}
+const entityContentsSchema = z.object({
+  labels: textsByLanguage,
+  descriptions: textsByLanguage,
+  sitelinks: wikiMap(z.object({ enwiki: z.object({ title: z.string().optional() }).optional() }).optional()),
+  claims: wikiMap(z.object({ P18: statementsSchema, P625: statementsSchema }).optional()),
+  /** Set on an id Wikidata does not have, which it answers as an empty entry rather than none. */
+  missing: z.unknown().optional(),
+});
+type Entity = z.output<typeof entityContentsSchema>;
+
+const contentsAnswerSchema = wikiEnvelopeSchema.extend({
+  entities: z.record(z.string(), entityContentsSchema).optional(),
+});
 
 /**
  * A Commons file name as the catalogue stores a picture: the `Special:FilePath`
@@ -140,7 +154,7 @@ function contentOf(entity: Entity): ItemContent {
   return {
     image: pictures[0] ?? null,
     description: entity.descriptions?.en?.value ?? null,
-    article: typeof title === 'string' && title !== '' ? articleUrl(title) : null,
+    article: title ? articleUrl(title) : null,
     label: entity.labels?.en?.value ?? entity.labels?.mul?.value ?? null,
     point: at ? { lon: at.longitude as number, lat: at.latitude as number } : null,
   };
@@ -171,11 +185,12 @@ export async function contentsOf(items: readonly string[], hooks: QueryHooks): P
       },
       {
         userAgent: WIKIDATA_USER_AGENT, endpoint: WIKIDATA_API,
-        isCancelled: hooks.isCancelled, onWait: hooks.onWait, budget: hooks.budget,
+        isCancelled: hooks.isCancelled, onWait: hooks.onWait, budget: hooks.budget, megabytes: ANSWER_MEGABYTES.wholeItems,
       },
       hooks.budget,
       `the pictures and descriptions of ${ids.length} confirmed items`,
-    ) as unknown as EntityContents;
+      contentsAnswerSchema,
+    );
     hooks.onQuery?.();
     for (const [item, entity] of Object.entries(answer.entities ?? {})) {
       // An id Wikidata does not have comes back marked missing, not left out.

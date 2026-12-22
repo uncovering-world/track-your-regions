@@ -12,12 +12,15 @@
  */
 
 import { userAgent } from '../../../config/userAgent.js';
+import { ANSWER_MEGABYTES, OutsideAnswerError, readTextAnswer } from '../../outsideAnswer.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
 import { decodeHtmlEntities } from '../../wikivoyageExtract/htmlEntities.js';
 import type { TableRow } from './matchRows.js';
 
 /** The page that holds the table. */
 export const LIMES_ROMANIA_URL = 'https://www.limesromania.ro/ro/articole/situri-arheologice/';
+
+const SERVICE = 'Limes Romania';
 
 /** A RAN record's own page, built from its code. */
 const RAN_RECORD = 'https://ran.cimec.ro/sel.asp?codran=';
@@ -71,7 +74,10 @@ export function parseLimesRomania(page: string): TableRow[] {
   return rows;
 }
 
-/** The table as the page stands now. */
+/**
+ * The table as the page stands now. A page no row is read from has changed its
+ * form: that is a failed read, not a table that lists nothing.
+ */
 export async function readLimesRomania(): Promise<TableRow[]> {
   // A matched row's name and point go into Jev's question about the hint.
   await assertRobotsAllow(LIMES_ROMANIA_URL, { modelInput: true });
@@ -80,5 +86,7 @@ export async function readLimesRomania(): Promise<TableRow[]> {
     signal: AbortSignal.timeout(READ_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`${LIMES_ROMANIA_URL} answered ${response.status}`);
-  return parseLimesRomania(await response.text());
+  const rows = parseLimesRomania(await readTextAnswer(response, { service: SERVICE, megabytes: ANSWER_MEGABYTES.limesRomania }));
+  if (rows.length === 0) throw new OutsideAnswerError(SERVICE, 'shape', 'a page without the table its reader knows');
+  return rows;
 }

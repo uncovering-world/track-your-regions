@@ -40,14 +40,14 @@ import { calculateCost } from '../../services/ai/pricingService.js';
 import { chatCompletion } from '../../services/ai/chatCompletion.js';
 import { logAIUsage } from '../../services/ai/aiUsageLogger.js';
 import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
+import { wikitextAnswerSchema } from '../../services/actionApiAnswer.js';
 import { WikivoyageFetcher } from '../../services/wikivoyageExtract/fetcher.js';
 import { findRegionsSection } from '../../services/wikivoyageExtract/parser.js';
-import type { WikiSection } from '../../services/wikivoyageExtract/types.js';
 import { geoshapeMatchRegion } from '../../services/worldViewImport/geoshapeCoverage.js';
 import { pointMatchRegion } from '../../services/worldViewImport/pointMatcher.js';
 import { computeGeoSimilarityIfNeeded } from '../../services/worldViewImport/geoshapeCache.js';
 import { operationAnswer } from '../../services/operationProgress.js';
-import type { z } from 'zod/v4';
+import { z } from 'zod/v4';
 import { badRequest, createError, failure, notFound } from '../../middleware/errorHandler.js';
 import type {
   worldViewIdParamSchema, wvImportAiSuggestClustersSchema, wvImportGeoshapeMatchSchema, wvImportRegionIdSchema,
@@ -434,6 +434,11 @@ async function fetchRegionContext(worldViewId: number, regionId: number): Promis
   return { regionName: regionName as string, pageTitle, existingChildren };
 }
 
+/** An article's sections, as `action=parse` lists them. */
+const sectionsAnswerSchema = z.object({
+  parse: z.object({ sections: z.array(z.object({ index: z.string(), line: z.string() })).optional() }).optional(),
+});
+
 /**
  * Fetch the raw "Regions" section wikitext for a Wikivoyage page.
  * Returns null when the section is missing or empty.
@@ -444,8 +449,8 @@ async function fetchRegionsSectionWikitext(
 ): Promise<string | null> {
   const sectionsData = await fetcher.apiGet({
     action: 'parse', page: pageTitle, prop: 'sections', format: 'json',
-  });
-  const sections = (sectionsData.parse as { sections: WikiSection[] })?.sections ?? [];
+  }, sectionsAnswerSchema);
+  const sections = sectionsData.parse?.sections ?? [];
 
   const regionsSectionIdx = findRegionsSection(sections);
   if (!regionsSectionIdx) {
@@ -455,8 +460,8 @@ async function fetchRegionsSectionWikitext(
   const wikitextData = await fetcher.apiGet({
     action: 'parse', page: pageTitle, prop: 'wikitext',
     section: regionsSectionIdx, format: 'json',
-  });
-  const wikitext = ((wikitextData.parse as { wikitext: Record<string, string> })?.wikitext?.['*']) ?? '';
+  }, wikitextAnswerSchema);
+  const wikitext = wikitextData.parse?.wikitext?.['*'] ?? '';
 
   return wikitext.length === 0 ? null : wikitext;
 }
@@ -497,7 +502,18 @@ function parseEnrichmentResponse(raw: string): Enrichment[] {
   }
 }
 
-/** Verify one batch of up to 50 Wikivoyage page titles; swallows network errors. */
+/** Which articles exist, and the item each is about; `missing` stands on the ones that do not. */
+const articlesAnswerSchema = z.object({
+  query: z.object({
+    pages: z.record(z.string(), z.object({
+      title: z.string(),
+      missing: z.unknown().optional(),
+      pageprops: z.object({ wikibase_item: z.string().optional() }).optional(),
+    })).optional(),
+  }).optional(),
+});
+
+/** Verify one batch of up to 50 Wikivoyage page titles; a batch that could not be read leaves its titles unverified. */
 async function verifyBatch(
   batch: string[],
   fetcher: WikivoyageFetcher,
@@ -510,9 +526,9 @@ async function verifyBatch(
       prop: 'pageprops',
       ppprop: 'wikibase_item',
       format: 'json',
-    });
+    }, articlesAnswerSchema);
 
-    const pages = (verifyData.query as { pages?: Record<string, { title: string; missing?: string; pageprops?: { wikibase_item?: string } }> })?.pages ?? {};
+    const pages = verifyData.query?.pages ?? {};
     for (const page of Object.values(pages)) {
       const exists = !('missing' in page);
       const qid = page.pageprops?.wikibase_item ?? null;
@@ -574,7 +590,10 @@ async function reviewRegionChildren(worldViewId: number, regionId: number): Prom
 
   const fetcher = new WikivoyageFetcher();
 
-  const wikitext = await fetchRegionsSectionWikitext(fetcher, pageTitle);
+  const wikitext = await fetchRegionsSectionWikitext(fetcher, pageTitle).catch((err: unknown) => {
+    console.error('[AI Review Children] Wikivoyage could not be read:', err);
+    throw failure('Wikivoyage did not answer, so the list of regions could not be read. Try again later.', 502);
+  });
   if (wikitext == null) {
     return { actions: [], analysis: 'No "Regions" section found on the Wikivoyage page.', stats: null };
   }

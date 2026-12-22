@@ -52,11 +52,13 @@
  */
 
 import { createHash } from 'node:crypto';
+import { z } from 'zod/v4';
 
 import {
-  askWikipediaOnce, askedTitles, enwikiTitleOf, pagesOf, type CategoryOptions, type CategoryPage,
+  askWikipediaOnce, askedTitles, enwikiTitleOf, pagesOf, type CategoryOptions,
 } from '../wikipediaCategories.js';
 import { WaitBudget } from '../sourceRetry.js';
+import { pagesAnswerSchema } from '../../actionApiAnswer.js';
 import { userAgent } from '../../../config/userAgent.js';
 import type { JevChoiceQuestion } from '../../jev/jevClient.js';
 
@@ -140,7 +142,8 @@ export function visitQuestion(place: VisitAsked, lead: string | null): JevChoice
  */
 const LEAD_WAIT_MS = 5_000;
 
-type ExtractPage = CategoryPage & { extract?: string };
+/** The articles' leads as plain text. */
+const extractsAnswerSchema = pagesAnswerSchema({ extract: z.string().optional() });
 
 /**
  * The lead of a place's English Wikipedia article, cut to `LEAD_CHARS`, or
@@ -156,8 +159,8 @@ export async function articleLead(articleUrl: string | null, fetchImpl?: typeof 
   const answer = await askWikipediaOnce({
     action: 'query', prop: 'extracts', exintro: '1', explaintext: '1', redirects: '1', titles: title,
     format: 'json', formatversion: '2',
-  }, { userAgent: userAgent(), fetchImpl, timeoutMs: LEAD_WAIT_MS, modelInput: true }, new WaitBudget(0), `the lead of ${title}`);
-  const page = (pagesOf(answer) as ExtractPage[]).find((one) => !one.missing);
+  }, { userAgent: userAgent(), fetchImpl, timeoutMs: LEAD_WAIT_MS, modelInput: true }, new WaitBudget(0), `the lead of ${title}`, extractsAnswerSchema);
+  const page = pagesOf(answer).find((one) => !one.missing);
   const lead = page?.extract?.trim();
   return lead ? lead.slice(0, LEAD_CHARS) : null;
 }
@@ -204,7 +207,7 @@ async function askLeads(batch: string[], options: CategoryOptions, budget: WaitB
     return await askWikipediaOnce({
       action: 'query', prop: 'extracts', exintro: '1', explaintext: '1', exlimit: 'max', redirects: '1',
       titles: batch.join('|'), format: 'json', formatversion: '2',
-    }, { ...options, modelInput: true }, budget, `the leads of ${batch.length} articles`);
+    }, { ...options, modelInput: true }, budget, `the leads of ${batch.length} articles`, extractsAnswerSchema);
   } catch (error) {
     if (options.isCancelled?.()) throw error;
     console.error('[jev] %s', error instanceof Error ? error.message : String(error));
@@ -218,11 +221,11 @@ async function askLeads(batch: string[], options: CategoryOptions, budget: WaitB
  * the answer holds no page for stays out, unread.
  */
 function fileLeads(
-  batch: string[], answer: Awaited<ReturnType<typeof askWikipediaOnce>>,
+  batch: string[], answer: z.output<typeof extractsAnswerSchema>,
   titled: ReadonlyMap<string, string[]>, out: Map<string | null, string | null>,
 ): void {
   const asked = askedTitles(batch, answer);
-  for (const page of pagesOf(answer) as ExtractPage[]) {
+  for (const page of pagesOf(answer)) {
     if (!page.title) continue;
     const lead = page.missing ? '' : page.extract?.trim() ?? '';
     for (const title of asked.get(page.title) ?? []) {

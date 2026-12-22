@@ -6,6 +6,9 @@
  * color-coded region assignments.
  */
 
+import { z } from 'zod/v4';
+import { readActionApiAnswer } from '../../services/actionApiAnswer.js';
+import { ANSWER_MEGABYTES, OutsideAnswerError } from '../../services/outsideAnswer.js';
 import { actionApiFetch } from '../../services/wikimediaApi.js';
 import { pool } from '../../db/index.js';
 import { parseMapshapes } from '../../services/wikivoyageExtract/parser.js';
@@ -22,7 +25,6 @@ import {
   type MapshapesFound,
   type WikivoyageShapeFeature,
 } from '../../api/responses/wvImportCvMatch.js';
-import type { z } from 'zod/v4';
 import { notFound } from '../../middleware/errorHandler.js';
 import type { worldViewIdParamSchema, wvImportRegionIdSchema } from '../../types/index.js';
 
@@ -31,6 +33,18 @@ const WV_API_URL = 'https://en.wikivoyage.org/w/api.php';
 // services it goes on to call (`geoshapeCache`) do carry one, so a single admin
 // click emits both: the marker describes the traffic, not the click.
 const USER_AGENT = userAgent();
+
+/** A page's wikitext as `prop=revisions` answers it in the API's first format: the pages by their id. */
+const revisionAnswerSchema = z.object({
+  query: z.object({
+    pages: z.record(z.string(), z.object({
+      missing: z.unknown().optional(),
+      revisions: z.array(z.object({
+        slots: z.object({ main: z.object({ '*': z.string().optional() }).optional() }).optional(),
+      })).optional(),
+    })).optional(),
+  }).optional(),
+});
 
 /**
  * Fetch raw wikitext for a Wikivoyage page.
@@ -49,16 +63,18 @@ async function fetchWikitext(pageTitle: string): Promise<string | null> {
   }, { retryHeld: true, timeoutMs: 15000 });
   if (!resp.ok) return null;
 
-  const data = await resp.json() as Record<string, unknown>;
-  const pages = (data['query'] as Record<string, unknown>)?.['pages'] as Record<string, Record<string, unknown>> | undefined;
-  if (!pages) return null;
-
-  const page = Object.values(pages)[0];
-  if (page['missing'] !== undefined) return null;
-
-  const revisions = page['revisions'] as Array<Record<string, unknown>> | undefined;
-  const slots = revisions?.[0]?.['slots'] as Record<string, Record<string, unknown>> | undefined;
-  return (slots?.['main']?.['*'] as string) ?? null;
+  const data = await readActionApiAnswer(resp, {
+    service: 'Wikivoyage', schema: revisionAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+  }).catch((err: unknown) => {
+    // The caller says the page could not be fetched, which is what this is too.
+    if (!(err instanceof OutsideAnswerError)) throw err;
+    console.warn('[Mapshape] %s', err.message);
+    return null;
+  });
+  if (!data) return null;
+  const page = Object.values(data.query?.pages ?? {}).at(0);
+  if (!page || page.missing !== undefined) return null;
+  return page.revisions?.[0]?.slots?.main?.['*'] ?? null;
 }
 
 // =============================================================================

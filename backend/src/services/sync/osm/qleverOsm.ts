@@ -22,13 +22,15 @@
  * the whole map through again when this one fails (`oneDoorPerRun.ts`).
  */
 
+import { z } from 'zod/v4';
 import { withRetries, abortOn, WaitBudget, type SourceWait } from '../sourceRetry.js';
-import { isQid, waitMessage, type SparqlBinding } from '../wikidataUtils.js';
+import { isQid, sparqlBindingSchema, waitMessage, type SparqlBinding } from '../wikidataUtils.js';
 import { userAgent } from '../../../config/userAgent.js';
 import type { LiveShape, OsmObjectKey } from '../../../db/liveShapes.js';
 import type { OsmDoor } from './readOsmObjects.js';
 import { classifyOsmError, OSM_MAX_RETRIES, refuseOrRetry } from './retry.js';
 import { assertTagValues, OSM_TAG_KEYS, type DigTags, type KeepWkt } from './types.js';
+import { ANSWER_MEGABYTES, readJsonAnswer } from '../../outsideAnswer.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
 
 export const OSM_ENDPOINT = 'https://qlever.dev/api/osm-planet';
@@ -185,6 +187,11 @@ export function osmShapesOf(rows: readonly SparqlBinding[]): LiveShape[] {
   return [...shapes.values()];
 }
 
+/** The mirror's answer; one without results is named as that by `askQlever`. */
+const qleverAnswerSchema = z.object({
+  results: z.object({ bindings: z.array(sparqlBindingSchema).optional() }).optional(),
+});
+
 async function askQlever(
   query: string,
   options: { userAgent: string; isCancelled?: () => boolean; fetchImpl?: typeof fetch },
@@ -204,15 +211,11 @@ async function askQlever(
       signal,
     });
     if (!response.ok) await refuseOrRetry(response, attempt, { label: RETRY_LABEL });
-    let body: { results?: { bindings?: SparqlBinding[] } };
-    try {
-      body = await response.json() as { results?: { bindings?: SparqlBinding[] } };
-    } catch (error) {
-      // A body cut mid-stream by the door's own deadline is a timeout, and is
-      // retried as one; only a whole answer that is not JSON is that.
-      if (signal.aborted || (error instanceof Error && error.name === 'AbortError')) throw error;
-      throw new Error('OpenStreetMap answered with something that is not JSON');
-    }
+    // A body cut mid-stream by the door's own deadline, or by the network, leaves
+    // here as that and is retried; only a whole answer is refused as not JSON.
+    const body = await readJsonAnswer(response, {
+      service: 'OpenStreetMap', schema: qleverAnswerSchema, megabytes: ANSWER_MEGABYTES.runQuestion,
+    });
     const bindings = body.results?.bindings;
     if (!bindings) throw new Error('OpenStreetMap answered without any results');
     return bindings;

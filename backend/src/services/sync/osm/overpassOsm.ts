@@ -27,18 +27,20 @@
  * outline never crosses the wire.
  */
 
+import { z } from 'zod/v4';
 import {
   withRetries, abortOn, exponentialBackoff, interruptibleDelay, RetrySignal, WaitBudget,
   type SourceWait,
 } from '../sourceRetry.js';
 import { isQid, waitMessage, type SparqlBinding } from '../wikidataUtils.js';
 import { userAgent } from '../../../config/userAgent.js';
-import { geometryOf, type OverpassElement } from './overpassGeometry.js';
+import { geometryOf, overpassElementSchema, type OverpassElement } from './overpassGeometry.js';
 import type { OsmDoor } from './readOsmObjects.js';
 import {
   classifyOsmError, OSM_BACKOFF_CEILING_MS, OSM_MAX_RETRIES, OsmQuestionRefusedError, refuseOrRetry,
 } from './retry.js';
 import { assertTagValues, OSM_TAG_KEYS, type DigTags, type KeepWkt } from './types.js';
+import { ANSWER_MEGABYTES, readJsonAnswer } from '../../outsideAnswer.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
 
 /**
@@ -266,6 +268,12 @@ function overpassBackoff(status: number, retryAfterSeconds: number, attempt: num
   return exponentialBackoff(attempt, OSM_BACKOFF_CEILING_MS);
 }
 
+/** An instance's answer; its `remark` and a missing list of elements are read by `askOverpass`. */
+const overpassAnswerSchema = z.object({
+  elements: z.array(overpassElementSchema).optional(),
+  remark: z.string().optional(),
+});
+
 async function askOverpass(
   endpoint: string,
   query: string,
@@ -288,15 +296,11 @@ async function askOverpass(
     if (!response.ok) {
       await refuseOrRetry(response, attempt, { label: RETRY_LABEL, backoffMs: overpassBackoff });
     }
-    let body: { elements?: OverpassElement[]; remark?: string };
-    try {
-      body = await response.json() as { elements?: OverpassElement[]; remark?: string };
-    } catch (error) {
-      // A body cut mid-stream by the door's own deadline is a timeout, and is
-      // retried as one; only a whole answer that is not JSON is that.
-      if (signal.aborted) throw error;
-      throw new Error('OpenStreetMap answered with something that is not JSON');
-    }
+    // A body cut mid-stream by the door's own deadline, or by the network, leaves
+    // here as that and is retried; only a whole answer is refused as not JSON.
+    const body = await readJsonAnswer(response, {
+      service: 'OpenStreetMap', schema: overpassAnswerSchema, megabytes: ANSWER_MEGABYTES.runQuestion,
+    });
     if (body.remark && RUNTIME_ERROR.test(body.remark)) {
       if (attempt < OSM_MAX_RETRIES) {
         throw new RetrySignal(

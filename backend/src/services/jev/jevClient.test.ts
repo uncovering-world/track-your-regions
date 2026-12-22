@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../ai/spendingLimit.js', () => ({ assertWithinSpendingLimit: vi.fn(async () => undefined) }));
 
 import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
-import { askJevChoice, jevConfigured, JevAnswerRefused } from './jevClient.js';
+import { askJevChoice, askJevChoices, jevConfigured, JevAnswerRefused } from './jevClient.js';
 import { userAgent } from '../../config/userAgent.js';
 
 const QUESTION = {
@@ -32,6 +32,19 @@ describe('the Jev client', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
+  });
+
+  it('refuses the one answer of another shape and keeps the others, which were paid for in the same call', async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({
+      model: 'jev-1.13.0', usage: { input_tokens: 428 },
+      answers: { first: { choice: 'same', confidence: 'high' }, second: { choice: 'same', confidence: 0.9 } },
+    })));
+    const asked = { instructions: 'Is it the same place?', criteria: { same: 'the same' } };
+
+    const { answers, inputTokens } = await askJevChoices({}, { first: asked, second: asked });
+
+    expect(answers).toEqual({ first: { refused: true }, second: { choice: 'same', probabilities: {}, confidence: 0.9 } });
+    expect(inputTokens).toBe(428);
   });
 
   it('is off without a key, and asks nothing', async () => {

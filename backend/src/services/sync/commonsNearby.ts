@@ -15,7 +15,10 @@
  * from the point in the same answer, under the project's User-Agent.
  */
 
+import { z } from 'zod/v4';
 import { actionApiFetch } from '../wikimediaApi.js';
+import { extmetadataSchema, readActionApiAnswer } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { namesAPictureFile } from '@tyr/shared/pictures';
 import { abortOn } from './sourceRetry.js';
 import { commonsFilePath } from './componentItemQueries.js';
@@ -43,11 +46,16 @@ export interface NearbyPicture {
   credit: ImageCredit;
 }
 
-interface GeoPage {
-  title?: string;
-  coordinates?: Array<{ dist?: number }>;
-  imageinfo?: Array<{ extmetadata?: Record<string, { value?: string } | undefined> }>;
-}
+const geoPageSchema = z.object({
+  title: z.string().optional(),
+  coordinates: z.array(z.object({ dist: z.number().optional() })).optional(),
+  imageinfo: z.array(z.object({ extmetadata: extmetadataSchema })).optional(),
+});
+type GeoPage = z.output<typeof geoPageSchema>;
+
+const nearbyAnswerSchema = z.object({
+  query: z.object({ pages: z.array(geoPageSchema).optional() }).optional(),
+});
 
 /** The answer read into the offer: picture files only, nearest first, at most `NEARBY_SHOWN`. */
 export function readNearby(pages: readonly GeoPage[]): NearbyPicture[] {
@@ -96,9 +104,9 @@ export async function commonsPicturesNear(
       signal,
     }, { timeoutMs: NEARBY_TIMEOUT_MS });
     if (!response.ok) throw new Error(`Commons answered ${response.status}`);
-    const data = await response.json() as { query?: { pages?: GeoPage[] }; error?: { code?: string; info?: string } };
-    // MediaWiki answers a refused request with 200 and an `error`: that is no answer, not "nothing nearby".
-    if (data.error) throw new Error(`Commons refused the request: ${data.error.code ?? 'unknown'}`);
+    const data = await readActionApiAnswer(response, {
+      service: 'Wikimedia Commons', schema: nearbyAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+    });
     return readNearby(data.query?.pages ?? []);
   } finally {
     release();

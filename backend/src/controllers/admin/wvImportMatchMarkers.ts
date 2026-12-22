@@ -4,6 +4,8 @@
  * numbered map (`wvImportMatchGeometryController.ts`).
  */
 
+import { readActionApiAnswer, wikitextAnswerSchema } from '../../services/actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from '../../services/outsideAnswer.js';
 import { actionApiFetch } from '../../services/wikimediaApi.js';
 import { pool } from '../../db/index.js';
 import { parseMarkers, parseGeoTag } from '../../services/wikivoyageExtract/markerParser.js';
@@ -50,12 +52,16 @@ export async function fetchMarkersForDivisions(
 
     if (!resp.ok) return { points, divisionsWithPoints };
 
-    const data = await resp.json() as { parse?: { wikitext?: { '*': string } } };
+    const data = await readActionApiAnswer(resp, {
+      service: 'Wikivoyage', schema: wikitextAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+      answered: ['missingtitle'],
+    });
     const wikitext = data.parse?.wikitext?.['*'] ?? '';
     if (!wikitext) return { points, divisionsWithPoints };
 
     const markers = parseMarkers(wikitext);
-    let resolved = await resolveMarkerCoordinates(markers);
+    // The points are only shown here, so the ones Wikidata did not answer for are left out.
+    let resolved = (await resolveMarkerCoordinates(markers)).points;
 
     if (resolved.length === 0) {
       const geo = parseGeoTag(wikitext);

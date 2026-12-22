@@ -45,10 +45,12 @@
  * names still narrow it.
  */
 
+import { z } from 'zod/v4';
 import type { CommemoratedSubject, Commemorates, CommemorationVia, WarNarrowing } from '@tyr/shared/commemorates';
 import { WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON } from '@tyr/shared/commemorates';
 import { askWikipediaOnce, enwikiTitleOf, LOG_PREFIX, pagesOf, type CategoryOptions } from '../wikipediaCategories.js';
 import { WaitBudget } from '../wikidataUtils.js';
+import { pagesAnswerSchema } from '../../actionApiAnswer.js';
 import { RobotsRefusal } from '../../robots/robotsSignals.js';
 import { articleUrl } from '../subset/values.js';
 import type { CommemorationPlace, CommemorationWiki, PlaceReading, SubjectClaims, SubjectKind } from './commemorates.js';
@@ -452,9 +454,12 @@ async function biographiesNamed(
 }
 
 /** One page's lead as `prop=revisions` answers it under `formatversion=2`. */
-interface RevisionPage {
-  revisions?: { revid?: number; slots?: { main?: { content?: string } } }[];
-}
+const leadAnswerSchema = pagesAnswerSchema({
+  revisions: z.array(z.object({
+    revid: z.number().optional(),
+    slots: z.object({ main: z.object({ content: z.string().optional() }).optional() }).optional(),
+  })).optional(),
+});
 
 /** An article's lead: its wikitext, and the revision it was read from, which says whether it changed since (#2472). */
 export interface Lead {
@@ -496,8 +501,8 @@ export async function fetchLeads(titles: readonly string[], options: CategoryOpt
       const answer = await askWikipediaOnce({
         action: 'query', prop: 'revisions', rvprop: 'content|ids', rvslots: 'main', rvsection: '0',
         redirects: '1', format: 'json', formatversion: '2', titles: title,
-      }, options, budget, `the lead of ${title}`);
-      const revision = (pagesOf(answer)[0] as unknown as RevisionPage | undefined)?.revisions?.[0];
+      }, options, budget, `the lead of ${title}`, leadAnswerSchema);
+      const revision = pagesOf(answer)[0]?.revisions?.[0];
       const content = revision?.slots?.main?.content;
       if (content && revision?.revid) out.set(title, { wikitext: content, revid: revision.revid });
     } catch (error) {

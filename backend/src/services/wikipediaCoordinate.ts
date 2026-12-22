@@ -17,8 +17,11 @@
  * `Retry-After`; an answer is kept for a day, by article.
  */
 
+import { z } from 'zod/v4';
 import { articleEdition } from '@tyr/shared/wikipedia';
 import { actionApiFetch } from './wikimediaApi.js';
+import { readActionApiAnswer } from './actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from './outsideAnswer.js';
 import { userAgent } from '../config/userAgent.js';
 
 // No bot marker: a curator opened the dialog and waits on it.
@@ -26,6 +29,17 @@ const USER_AGENT = userAgent();
 const REQUEST_TIMEOUT_MS = 8000;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CACHE_MAX = 2000;
+
+/** The article's page; what its coordinate holds is tested where it is read. */
+const coordinateAnswerSchema = z.object({
+  query: z.object({
+    pages: z.array(z.object({
+      coordinates: z.array(z.object({
+        lat: z.unknown().optional(), lon: z.unknown().optional(), globe: z.unknown().optional(),
+      })).optional(),
+    })).optional(),
+  }).optional(),
+});
 
 export interface ArticleCoordinate {
   latitude: number;
@@ -55,11 +69,11 @@ export async function articleCoordinate(url: string): Promise<ArticleCoordinate 
     const response = await actionApiFetch(endpoint.toString(), {
       headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json' },
     }, { timeoutMs: REQUEST_TIMEOUT_MS });
-    // A refusal or an outage is no coordinate this time, and not remembered.
+    // A refusal, an outage or an answer that does not fit is no coordinate this time, and not remembered.
     if (!response.ok) return null;
-    const body = await response.json() as {
-      query?: { pages?: Array<{ coordinates?: Array<{ lat?: unknown; lon?: unknown; globe?: unknown }> }> };
-    };
+    const body = await readActionApiAnswer(response, {
+      service: 'Wikipedia', schema: coordinateAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+    });
     const point = body.query?.pages?.[0]?.coordinates?.[0];
     if (point && typeof point.lat === 'number' && typeof point.lon === 'number'
       && (point.globe === undefined || point.globe === 'earth')

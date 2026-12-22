@@ -31,6 +31,7 @@ import type {
 import { ResponseShapeError } from '../../api/respond.js';
 import type { ColorMatchEvent } from '../../api/responses/wvImportCvMatch.js';
 import { fetchPicture } from '../../services/pictureFetch.js';
+import { ANSWER_MEGABYTES, readBytesAnswer } from '../../services/outsideAnswer.js';
 
 // =============================================================================
 // colorMatchDivisionsSSE helpers — the stream, the dimensions, the dispatch
@@ -135,7 +136,7 @@ async function runSourceMapPipeline(p: SourceMapPipelineParams, res: Response): 
     return;
   }
 
-  const rawMapBuffer = Buffer.from(await mapResponse.arrayBuffer());
+  const rawMapBuffer = await readBytesAnswer(mapResponse, { service: 'Wikimedia Commons', megabytes: ANSWER_MEGABYTES.picture });
   const origMeta = await sharp(rawMapBuffer).metadata();
   const origW = origMeta.width!;
   const origH = origMeta.height!;

@@ -90,6 +90,39 @@ describe('getOrFetchCommonsMapGeoshape keeps the file\'s licence (#2085)', () =>
     expect(writes()).toHaveLength(0);
   });
 
+  it.each([
+    ['an answer of another shape', () => new Response(JSON.stringify({ query: { pages: { 12: { title: FILE } } } }))],
+    ['an answer that is not JSON', () => new Response('<html>Our servers are down</html>')],
+    ['a dropped connection', () => { throw new TypeError('fetch failed'); }],
+    ['a read past its deadline', () => { throw new DOMException('The operation timed out', 'TimeoutError'); }],
+  ])('stores nothing on %s, which says nothing of the file', async (_what, answer) => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    fetchSpy.mockImplementation(async (input: unknown) => (
+      String(input).endsWith('/robots.txt') ? new Response('', { status: 404 }) : answer()
+    ));
+
+    expect(await getOrFetchCommonsMapGeoshape(FILE)).toEqual({ available: false });
+    expect(writes()).toHaveLength(0);
+  });
+
+  it.each(['not JSON', JSON.stringify({ license: 'CC0-1.0', data: [1, 2] })])('keeps a file that holds %s as no shape, since that is the file and not the service', async (content) => {
+    fetchSpy.mockResolvedValue(new Response(JSON.stringify({
+      query: { pages: [{ title: `Data:${FILE}`, revisions: [{ slots: { main: { content } } }] }] },
+    })));
+
+    expect(await getOrFetchCommonsMapGeoshape(FILE)).toEqual({ available: false });
+    expect(writes()).toHaveLength(1);
+  });
+
+  it('stores a map whose title is given by language, without a title', async () => {
+    fetchSpy.mockResolvedValue(actionAnswer({
+      license: 'CC0-1.0',
+      data: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: SQUARE, properties: { title: { en: 'North Sea Coast' } } }] },
+    }));
+
+    expect(await getOrFetchCommonsMapGeoshape(FILE)).toEqual({ available: true, title: '', color: '' });
+  });
+
   it('answers a stored file from the store without asking Commons', async () => {
     poolQuery.mockResolvedValueOnce({ rows: [{ not_available: false }] });
 

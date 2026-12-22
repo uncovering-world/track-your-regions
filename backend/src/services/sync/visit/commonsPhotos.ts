@@ -19,8 +19,10 @@
  * place's photographs say changes as fast as people upload, which is weeks.
  */
 
+import { z } from 'zod/v4';
+import { pagesAnswerSchema, type PageOf } from '../../actionApiAnswer.js';
 import {
-  askWikipediaOnce, nextContinuation, pagesOf, CATEGORY_WAIT_BUDGET_MS, type CategoryOptions, type CategoryPage,
+  askWikipediaOnce, nextContinuation, pagesOf, CATEGORY_WAIT_BUDGET_MS, type CategoryOptions,
 } from '../wikipediaCategories.js';
 import { WaitBudget } from '../sourceRetry.js';
 import type { CacheDescriptor } from '../wikidataCache.js';
@@ -64,7 +66,11 @@ export function metresBetween(a: { lat: number; lon: number }, b: { lat: number;
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
 }
 
-type FilePage = CategoryPage & { coordinates?: { lat?: number; lon?: number }[] };
+/** The files of a category, each with the points it is geotagged with, tested where they are read. */
+const filesAnswerSchema = pagesAnswerSchema({
+  coordinates: z.array(z.object({ lat: z.unknown().optional(), lon: z.unknown().optional() })).optional(),
+});
+type FilePage = PageOf<z.output<typeof filesAnswerSchema>>;
 type Files = Map<string, { lat: number; lon: number } | null>;
 
 /** Add one answer's files to `files`, each with where its camera stood, or none. */
@@ -72,7 +78,7 @@ function addFiles(files: Files, pages: readonly FilePage[]): void {
   for (const page of pages) {
     if (!page.title) continue;
     const at = page.coordinates?.find((c) => typeof c.lat === 'number' && typeof c.lon === 'number');
-    if (at) files.set(page.title, { lat: at.lat!, lon: at.lon! });
+    if (at) files.set(page.title, { lat: at.lat as number, lon: at.lon as number });
     else if (!files.has(page.title)) files.set(page.title, null);
   }
 }
@@ -97,9 +103,9 @@ export function commonsPhotoDoor(options: CategoryOptions): PhotoSend {
         gcmlimit: 'max', prop: 'coordinates', colimit: 'max', format: 'json', formatversion: '2', ...cont,
       };
       await options.pause?.();
-      const answer = await askWikipediaOnce(params, { ...options, endpoint: COMMONS_API }, budget, what);
+      const answer = await askWikipediaOnce(params, { ...options, endpoint: COMMONS_API }, budget, what, filesAnswerSchema);
       asks += 1;
-      addFiles(files, pagesOf(answer) as FilePage[]);
+      addFiles(files, pagesOf(answer));
       cont = nextContinuation(answer, asks, what, MAX_ASKS);
     } while (cont && nearOf() < PHOTOS_NEEDED && files.size < MAX_FILES);
     return [{ near: { value: String(nearOf()) }, files: { value: String(files.size) } }];

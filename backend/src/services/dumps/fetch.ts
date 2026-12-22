@@ -24,6 +24,7 @@ import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import { userAgent } from '../../config/userAgent.js';
 import { NotOnHost } from './catalog.js';
 import { downloadRanges, RangeEndedEarly } from './rangedDownload.js';
+import { ANSWER_MEGABYTES, readTextAnswer } from '../outsideAnswer.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
 
 /**
@@ -191,7 +192,8 @@ export async function fetchText(url: string, signal?: AbortSignal, timeoutMs?: n
   try {
     if (response.status === 404) throw new NotOnHost(`${url} answered 404`);
     if (!response.ok) throw new HostAnswered(url, response.status);
-    return await response.text().catch((error: unknown) => { throw bodyFailure(url, error, signal); });
+    return await readTextAnswer(response, { service: new URL(url).host, megabytes: ANSWER_MEGABYTES.dumpText })
+      .catch((error: unknown) => { throw bodyFailure(url, error, signal); });
   } finally {
     release();
   }

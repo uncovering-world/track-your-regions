@@ -8,17 +8,21 @@
  * locks but needs call ordering for rate limiting).
  */
 
+import type { z } from 'zod/v4';
+import { readActionApiAnswer } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES, OutsideAnswerError } from '../outsideAnswer.js';
 import { actionApiFetch } from '../wikimediaApi.js';
 import { userAgent } from '../../config/userAgent.js';
 import { assertRobotsAllow, RobotsRefusal } from '../robots/robotsSignals.js';
+import { RetrySignal } from '../sync/sourceRetry.js';
 
 const API_URL = 'https://en.wikivoyage.org/w/api.php';
 const USER_AGENT = userAgent({ bot: true, purpose: 'region hierarchy extraction' });
 const MIN_REQUEST_INTERVAL_MS = 350;
 const MAX_RETRIES = 5;
 
-type FetchOutcome =
-  | { kind: 'success'; data: Record<string, unknown> }
+type FetchOutcome<A> =
+  | { kind: 'success'; data: A }
   | { kind: 'retry' };
 
 export class WikivoyageFetcher {
@@ -27,14 +31,17 @@ export class WikivoyageFetcher {
 
   /**
    * Make a rate-limited, retrying API call.
-   * Serializes requests to honor rate limiting.
+   * Serializes requests to honor rate limiting. The answer is held to `schema`;
+   * one that does not fit it throws, since asked again it would be the same.
+   * So does a refusal that lasts and a wiki that never answers: neither is a
+   * page without what was asked. A page that is not there is an answer.
    */
-  async apiGet(params: Record<string, string | number>): Promise<Record<string, unknown>> {
+  async apiGet<S extends z.ZodType>(params: Record<string, string | number>, schema: S): Promise<z.output<S>> {
     // Serialize requests to enforce rate limiting
-    const result = new Promise<Record<string, unknown>>((resolve, reject) => {
+    const result = new Promise<z.output<S>>((resolve, reject) => {
       this.pendingRequest = this.pendingRequest.then(async () => {
         try {
-          const data = await this.fetchWithRetry(params);
+          const data = await this.fetchWithRetry(params, schema);
           resolve(data);
         } catch (err) {
           reject(err);
@@ -45,14 +52,14 @@ export class WikivoyageFetcher {
     return result;
   }
 
-  private async fetchWithRetry(params: Record<string, string | number>): Promise<Record<string, unknown>> {
+  private async fetchWithRetry<S extends z.ZodType>(params: Record<string, string | number>, schema: S): Promise<z.output<S>> {
     for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
       await this.waitForRateLimit();
-      const outcome = await this.attemptFetch(params, attempt);
+      const outcome = await this.attemptFetch(params, attempt, schema);
       if (outcome.kind === 'success') return outcome.data;
     }
 
-    return { error: { code: 'fetch_failed' } };
+    throw new Error(`Wikivoyage did not answer in ${MAX_RETRIES} attempts`);
   }
 
   /** Enforce the minimum interval between outbound requests. */
@@ -66,16 +73,19 @@ export class WikivoyageFetcher {
   }
 
   /** Single fetch attempt; on failure reports a retry outcome. */
-  private async attemptFetch(
+  private async attemptFetch<S extends z.ZodType>(
     params: Record<string, string | number>,
     attempt: number,
-  ): Promise<FetchOutcome> {
+    schema: S,
+  ): Promise<FetchOutcome<z.output<S>>> {
     try {
       const resp = await this.dispatchRequest(params);
-      return await this.handleResponse(resp, attempt);
+      return await this.handleResponse(resp, attempt, schema);
     } catch (err) {
       // A host's refusal is final, and the caller keeps its reason.
       if (err instanceof RobotsRefusal) throw err;
+      // So is an answer of another shape, past the size or refused for good; one that is not JSON may be a passing error page.
+      if (err instanceof OutsideAnswerError && err.kind !== 'not-json') throw err;
       logFetchError(err, attempt);
       await sleep(3000 * (attempt + 1));
       return { kind: 'retry' };
@@ -97,10 +107,11 @@ export class WikivoyageFetcher {
   }
 
   /** Interpret response status and convert it into a success or retry outcome. */
-  private async handleResponse(
+  private async handleResponse<S extends z.ZodType>(
     resp: Response,
     attempt: number,
-  ): Promise<FetchOutcome> {
+    schema: S,
+  ): Promise<FetchOutcome<z.output<S>>> {
     if (resp.status === 429) {
       // RFC 7231: Retry-After can be either delta-seconds or an HTTP-date.
       // Default to 60s on parse failure rather than 5s — a server saying
@@ -133,7 +144,10 @@ export class WikivoyageFetcher {
       throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
     }
 
-    const data = (await resp.json()) as Record<string, unknown>;
+    const data = await readActionApiAnswer(resp, {
+      service: 'Wikivoyage', schema, megabytes: ANSWER_MEGABYTES.actionApi,
+      attempt, retries: MAX_RETRIES - 1, answered: ['missingtitle'],
+    });
     return { kind: 'success', data };
   }
 }
@@ -146,6 +160,8 @@ function sleep(ms: number): Promise<void> {
 function logFetchError(err: unknown, attempt: number): void {
   if (err instanceof Error && err.name === 'AbortError') {
     console.log(`[WV Fetch] Timeout — retrying (${attempt + 1}/${MAX_RETRIES})...`);
+  } else if (err instanceof RetrySignal) {
+    console.log(`[WV Fetch] ${err.label} — retrying (${attempt + 1}/${MAX_RETRIES})...`);
   } else if (attempt < MAX_RETRIES - 1) {
     console.log(`[WV Fetch] Request error (${attempt + 1}/${MAX_RETRIES}): ${err}`);
   }

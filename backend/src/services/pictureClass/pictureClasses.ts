@@ -12,7 +12,10 @@
  * not classed and uncached, so the next card asks again.
  */
 
+import { z } from 'zod/v4';
 import { actionApiFetch } from '../wikimediaApi.js';
+import { extmetadataSchema, readActionApiAnswer, type PageOf } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { userAgent } from '../../config/userAgent.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
 import { batchTitles, commonsFileName } from '../sync/imageCredit.js';
@@ -39,11 +42,16 @@ export const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CACHE_LIMIT = 20000;
 const LOG_PREFIX = '[Picture class]';
 
-interface CommonsPage {
-  title?: string;
-  missing?: boolean;
-  imageinfo?: Array<{ mime?: string; extmetadata?: Record<string, { value?: string }> }>;
-}
+const filesAnswerSchema = z.object({
+  query: z.object({
+    pages: z.array(z.object({
+      title: z.string().optional(),
+      missing: z.unknown().optional(),
+      imageinfo: z.array(z.object({ mime: z.string().optional(), extmetadata: extmetadataSchema })).optional(),
+    })).optional(),
+  }).optional(),
+});
+type CommonsPage = PageOf<z.output<typeof filesAnswerSchema>>;
 
 export interface ClassifierDeps {
   fetch?: typeof fetch;
@@ -80,7 +88,9 @@ async function askCommons(names: string[], deps: Required<Pick<ClassifierDeps, '
     headers: { Accept: 'application/json', 'User-Agent': userAgent() },
   }, { fetchImpl: deps.fetch, timeoutMs: TIMEOUT_MS });
   if (!response.ok) throw new Error(`Commons API error ${response.status}`);
-  const data = await response.json() as { query?: { pages?: CommonsPage[] } };
+  const data = await readActionApiAnswer(response, {
+    service: 'Wikimedia Commons', schema: filesAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+  });
   return data.query?.pages ?? [];
 }
 

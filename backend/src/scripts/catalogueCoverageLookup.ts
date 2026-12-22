@@ -19,6 +19,9 @@
  * also read from standard input, one per line, when none is given.
  */
 
+import { z } from 'zod/v4';
+import { readActionApiAnswer, wikiAt, wikitextAnswerSchema } from '../services/actionApiAnswer.js';
+import { ANSWER_MEGABYTES, OutsideAnswerError } from '../services/outsideAnswer.js';
 import { actionApiFetch } from '../services/wikimediaApi.js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve as resolvePath } from 'node:path';
@@ -27,7 +30,7 @@ import { userAgent } from '../config/userAgent.js';
 import { pool } from '../db/index.js';
 import { worldHeritageReading } from '../services/catalogueCoverage/worldHeritageReading.js';
 import { assertRobotsAllow, RobotsRefusal } from '../services/robots/robotsSignals.js';
-import { namedIds, statementLines, type StatementEntity } from '../services/catalogueCoverage/itemStatements.js';
+import { namedIds, statementEntitySchema, statementLines, type StatementEntity } from '../services/catalogueCoverage/itemStatements.js';
 
 const WIKIVOYAGE_API = 'https://en.wikivoyage.org/w/api.php';
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
@@ -43,55 +46,47 @@ const ENTITY_BATCH = 50;
 const NAVIGATION = ['Districts', 'Regions', 'Cities', 'Other destinations', 'Go next'];
 const LISTINGS = ['See', 'Do', 'Buy', 'Eat', 'Drink', 'Sleep'];
 
+/** How long to wait after an attempt that got no answer, longer each time. */
+const patience = (attempt: number) => 2000 * (attempt + 1);
+
 const sleep = (ms: number) => new Promise<void>((resolve) => { setTimeout(resolve, ms); });
 
-/** The API's errors that pass on their own: asked again, they answer. */
-const TRANSIENT = /^(ratelimited|maxlag|readonly|internal_api_error)/;
-
-/**
- * What a MediaWiki answer refuses, if anything. The API reports an error with
- * HTTP 200 and an `error` object, so a status check alone reads a refusal as an
- * answer with nothing in it. A missing page is an answer, not a refusal.
- */
-export function refusalOf(answer: Record<string, unknown>): { code: string; transient: boolean } | null {
-  const code = (answer.error as { code?: unknown } | undefined)?.code;
-  if (typeof code !== 'string' || code === 'missingtitle') return null;
-  return { code, transient: TRANSIENT.test(code) };
-}
-
-/** The API answered, and the answer is no: asking again would not change it. */
-class ApiRefusal extends Error {}
+/** The most an answer may hold: fifty items with their statements, the largest question here. */
+const megabytes = ANSWER_MEGABYTES.wholeItems;
 
 /** One call: the answer, or why there is none yet and how long to wait before asking again. */
-async function ask(api: string, url: string, attempt: number): Promise<{ answer: Record<string, unknown> } | { failure: string; wait: number }> {
-  const patience = 2000 * (attempt + 1);
+async function ask<S extends z.ZodType>(
+  api: string, url: string, attempt: number, schema: S,
+): Promise<{ answer: z.output<S> } | { failure: string; wait: number }> {
   await assertRobotsAllow(url);
   // The script's own process keeps the Action API's turn for itself (#2352).
-  const response = await actionApiFetch(url, { headers: { 'User-Agent': USER_AGENT } }, { unattended: true });
+  const response = await actionApiFetch(url, { headers: { 'User-Agent': USER_AGENT } }, { unattended: true, megabytes });
   if (!response.ok) {
     // A 429 says when to come back; anything else is waited out a little longer each time.
-    return { failure: `HTTP ${response.status}`, wait: Number(response.headers.get('retry-after')) * 1000 || patience };
+    return { failure: `HTTP ${response.status}`, wait: Number(response.headers.get('retry-after')) * 1000 || patience(attempt) };
   }
-  const answer = await response.json() as Record<string, unknown>;
-  const refusal = refusalOf(answer);
-  if (!refusal) return { answer };
-  if (!refusal.transient) throw new ApiRefusal(`${api} refused ${url}: ${refusal.code}`);
-  return { failure: `the API's error "${refusal.code}"`, wait: patience };
+  return { answer: await readActionApiAnswer(response, {
+    service: wikiAt(api), schema, megabytes, attempt, retries: RETRIES - 1,
+    // A page that is not there is an answer the survey notes, not a refusal.
+    answered: ['missingtitle'],
+  }) };
 }
 
-async function apiGet(api: string, params: Record<string, string>): Promise<Record<string, unknown>> {
+async function apiGet<S extends z.ZodType>(api: string, params: Record<string, string>, schema: S): Promise<z.output<S>> {
   const url = `${api}?${new URLSearchParams({ ...params, format: 'json' }).toString()}`;
   let lastFailure = 'no attempt was made';
   for (let attempt = 0; attempt < RETRIES; attempt++) {
     await sleep(PAUSE_MS);
-    let wait = 2000 * (attempt + 1);
+    let wait = patience(attempt);
     try {
-      const result = await ask(api, url, attempt);
+      const result = await ask(api, url, attempt, schema);
       if ('answer' in result) return result.answer;
       ({ failure: lastFailure, wait } = result);
     } catch (error) {
-      // A refusal is final. A request that never got an answer, a dropped connection, is asked again.
-      if (error instanceof ApiRefusal || error instanceof RobotsRefusal) throw error;
+      if (error instanceof RobotsRefusal) throw error;
+      // An answer that does not fit, or a refusal that will not pass, is final. One that is not JSON
+      // may be a passing error page, and is asked again as a dropped connection is.
+      if (error instanceof OutsideAnswerError && error.kind !== 'not-json') throw error;
       lastFailure = error instanceof Error ? error.message : String(error);
     }
     await sleep(wait);
@@ -175,16 +170,16 @@ async function wikivoyage(titles: string[], saveDir: string | undefined): Promis
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- the directory the operator named with --save
   if (saveDir) mkdirSync(saveDir, { recursive: true });
   for (const asked of titles) {
-    const answer = await apiGet(WIKIVOYAGE_API, { action: 'parse', page: asked, prop: 'wikitext', redirects: '1' });
-    const parsed = answer.parse as { title: string; wikitext: { '*': string } } | undefined;
-    if (!parsed) {
+    const answer = await apiGet(WIKIVOYAGE_API, { action: 'parse', page: asked, prop: 'wikitext', redirects: '1' }, wikitextAnswerSchema);
+    const wikitext = answer.parse?.wikitext?.['*'];
+    if (wikitext === undefined) {
       console.log(`== ${asked}: no such article`);
       continue;
     }
-    const wikitext = parsed.wikitext['*'];
+    const title = answer.parse?.title ?? asked;
     // eslint-disable-next-line security/detect-non-literal-fs-filename -- under the operator's --save directory, the article title with its slashes replaced
-    if (saveDir) writeFileSync(join(saveDir, `${parsed.title.replace(/\//g, '_')}.wiki`), wikitext);
-    console.log(`== ${parsed.title} (${wikitext.length} characters)`);
+    if (saveDir) writeFileSync(join(saveDir, `${title.replace(/\//g, '_')}.wiki`), wikitext);
+    console.log(`== ${title} (${wikitext.length} characters)`);
     for (const section of readArticle(wikitext)) {
       console.log(`   ${section.heading}: ${section.listings.length} listings, ${section.withWikidata} with a Wikidata id`);
       if (section.listings.length > 0) console.log(`      ${section.listings.join('; ')}`);
@@ -197,15 +192,23 @@ async function wikivoyage(titles: string[], saveDir: string | undefined): Promis
 
 interface Candidate { id: string; label: string; description: string }
 
+const nameSearchSchema = z.object({
+  search: z.array(z.object({ id: z.string(), label: z.string().optional(), description: z.string().optional() })).optional(),
+});
+const textSearchSchema = z.object({
+  query: z.object({ search: z.array(z.object({ title: z.string() })).optional() }).optional(),
+});
+const entitiesSchema = z.object({ entities: z.record(z.string(), statementEntitySchema).optional() });
+
 async function candidates(phrase: string): Promise<{ how: string; found: Candidate[] }> {
-  const byName = await apiGet(WIKIDATA_API, { action: 'wbsearchentities', search: phrase, language: 'en', uselang: 'en', limit: '4' });
-  const named = (byName.search as { id: string; label?: string; description?: string }[] | undefined) ?? [];
+  const byName = await apiGet(WIKIDATA_API, { action: 'wbsearchentities', search: phrase, language: 'en', uselang: 'en', limit: '4' }, nameSearchSchema);
+  const named = byName.search ?? [];
   if (named.length > 0) {
     return { how: 'by name', found: named.map(hit => ({ id: hit.id, label: hit.label ?? '', description: hit.description ?? '' })) };
   }
   // The name search matches labels and aliases only; the full-text search also finds "Mercado Central de San Pedro Cusco".
-  const byText = await apiGet(WIKIDATA_API, { action: 'query', list: 'search', srsearch: phrase, srlimit: '4' });
-  const ids = ((byText.query as { search?: { title: string }[] } | undefined)?.search ?? []).map(hit => hit.title);
+  const byText = await apiGet(WIKIDATA_API, { action: 'query', list: 'search', srsearch: phrase, srlimit: '4' }, textSearchSchema);
+  const ids = (byText.query?.search ?? []).map(hit => hit.title);
   if (ids.length === 0) return { how: 'nothing found', found: [] };
   const entities = await entitiesOf(ids, 'labels|descriptions');
   const words = (terms: Record<string, { value: string }> | undefined) =>
@@ -216,18 +219,11 @@ async function candidates(phrase: string): Promise<{ how: string; found: Candida
   };
 }
 
-interface Entity {
-  labels?: Record<string, { value: string }>;
-  descriptions?: Record<string, { value: string }>;
-  sitelinks?: Record<string, unknown>;
-  claims?: Record<string, { mainsnak: { datavalue?: { value: unknown } } }[]>;
-}
-
-async function entitiesOf(ids: string[], props: string): Promise<Record<string, Entity>> {
-  const entities: Record<string, Entity> = {};
+async function entitiesOf(ids: string[], props: string): Promise<Record<string, StatementEntity>> {
+  const entities: Record<string, StatementEntity> = {};
   for (let start = 0; start < ids.length; start += ENTITY_BATCH) {
-    const answer = await apiGet(WIKIDATA_API, { action: 'wbgetentities', ids: ids.slice(start, start + ENTITY_BATCH).join('|'), props });
-    Object.assign(entities, answer.entities as Record<string, Entity>);
+    const answer = await apiGet(WIKIDATA_API, { action: 'wbgetentities', ids: ids.slice(start, start + ENTITY_BATCH).join('|'), props }, entitiesSchema);
+    Object.assign(entities, answer.entities);
   }
   return entities;
 }
@@ -255,7 +251,7 @@ export interface ItemFacts {
 }
 
 /** What a survey list keeps of a Wikidata item. */
-export function factsOf(id: string, entity: Entity | undefined): ItemFacts {
+export function factsOf(id: string, entity: StatementEntity | undefined): ItemFacts {
   const values = (property: string) => (entity?.claims?.[property] ?? [])
     .map(claim => claim.mainsnak.datavalue?.value).filter(value => value !== undefined);
   const point = values('P625')[0] as { latitude: number; longitude: number } | undefined;
@@ -293,7 +289,7 @@ async function facts(lat: number, lon: number, ids: string[]): Promise<void> {
 }
 
 async function statements(ids: string[]): Promise<void> {
-  const entities = await entitiesOf(ids, 'labels|claims|sitelinks') as Record<string, StatementEntity>;
+  const entities = await entitiesOf(ids, 'labels|claims|sitelinks');
   const named = [...new Set(ids.flatMap((id) => namedIds(entities[id])))];
   const words = await entitiesOf(named, 'labels');
   const labels = new Map(named.map((id) => [id, words[id]?.labels?.en?.value ?? Object.values(words[id]?.labels ?? {})[0]?.value ?? '?']));

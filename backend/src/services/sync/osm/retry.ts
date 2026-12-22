@@ -9,6 +9,7 @@
  * door's to hand in, and the rest is written once.
  */
 
+import { readRefusalText } from '../../outsideAnswer.js';
 import { backoffFromRetryAfter, exponentialBackoff, RetrySignal } from '../sourceRetry.js';
 
 /** Attempts after the first; the run's wait budget is what usually stops the loop. */
@@ -59,7 +60,7 @@ export async function refuseOrRetry(
   attempt: number,
   policy: OsmRetryPolicy,
 ): Promise<never> {
-  const text = await response.text();
+  const text = await readRefusalText(response);
   if (attempt < OSM_MAX_RETRIES && (response.status >= 500 || response.status === 429)) {
     const retryAfter = Number(response.headers.get('retry-after'));
     throw new RetrySignal(
@@ -74,7 +75,7 @@ export async function refuseOrRetry(
 /**
  * What is worth another attempt: a timeout and a dropped connection, plus the
  * statuses above (already a `RetrySignal` by the time they get here). A body
- * that will not parse is not — an endpoint answering HTML answers HTML again a
+ * that will not parse, or is of another shape, is not — an endpoint answering HTML answers HTML again a
  * minute later.
  */
 export function classifyOsmError(

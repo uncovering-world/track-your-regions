@@ -33,6 +33,7 @@
  */
 
 import { BOT_PRODUCT_TOKEN, userAgent } from '../../config/userAgent.js';
+import { ANSWER_MEGABYTES, readTextAnswer } from '../outsideAnswer.js';
 
 const CACHE_MS = 60 * 60 * 1000;
 const UNREAD_CACHE_MS = 5 * 60 * 1000;
@@ -238,7 +239,7 @@ async function fetchRobots(origin: string, fetchImpl: typeof fetch): Promise<Rob
     // A 4xx is no file (RFC 9309 § 2.3.1.3): nothing addresses the catalogue.
     if (response.status >= 400 && response.status < 500) return { ownRules: null, signals: [] };
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const file = parseRobots(await response.text());
+    const file = parseRobots(await readTextAnswer(response, { service: origin, megabytes: ANSWER_MEGABYTES.robots }));
     if (file.signals.length > 0) console.log(`${LOG_PREFIX} ${origin} signals: ${file.signals.map(signal => signal.line).join(' | ')}`);
     return file;
   } catch (error) {

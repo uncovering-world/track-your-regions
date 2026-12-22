@@ -22,7 +22,9 @@
  * keeps asking is a ban.
  */
 
+import { z } from 'zod/v4';
 import { BOT_PRODUCT_TOKEN } from '../config/userAgent.js';
+import { ANSWER_MEGABYTES, readJsonAnswer } from './outsideAnswer.js';
 import { assertRobotsAllow } from './robots/robotsSignals.js';
 
 const NOMINATIM_SEARCH = 'https://nominatim.openstreetmap.org/search';
@@ -38,13 +40,15 @@ const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 15000;
 const CACHE_MAX = 2000;
 
-export interface NominatimPlace {
-  display_name: string;
-  lat: string;
-  lon: string;
-  type?: string;
-  extratags?: Record<string, string>;
-}
+/** One place of a search; an object without tags says `null` for them. */
+const nominatimPlaceSchema = z.object({
+  display_name: z.string(),
+  lat: z.string(),
+  lon: z.string(),
+  type: z.string().nullish(),
+  extratags: z.object({ wikidata: z.string().optional() }).nullish(),
+});
+export type NominatimPlace = z.output<typeof nominatimPlaceSchema>;
 
 export interface NominatimSearch {
   limit: number;
@@ -55,15 +59,19 @@ export interface NominatimSearch {
 }
 
 /** What Nominatim holds at a point: the object nearest it, as `/reverse` answers. */
-export interface NominatimAtPoint {
+const nominatimAtPointSchema = z.object({
   /** The object's own name; absent for an unnamed building or a bare address. */
-  name?: string;
-  category?: string;
-  type?: string;
-  osm_type?: string;
-  osm_id?: number;
-  address?: Record<string, string>;
-}
+  name: z.string().nullish(),
+  category: z.string().nullish(),
+  type: z.string().nullish(),
+  osm_type: z.string().nullish(),
+  osm_id: z.number().nullish(),
+  address: z.record(z.string(), z.string()).nullish(),
+});
+export type NominatimAtPoint = z.output<typeof nominatimAtPointSchema>;
+
+/** What `/reverse` answers, a point with nothing at it included: an `error` and no more. */
+const nominatimReverseSchema = nominatimAtPointSchema.extend({ error: z.unknown().optional() });
 
 export interface NominatimReverse {
   userAgent: string;
@@ -177,14 +185,16 @@ export async function searchNominatim(q: string, options: NominatimSearch): Prom
     }
     // The world-view import's search is a program's call; a curator's search is a person's.
     if (options.userAgent.startsWith(BOT_PRODUCT_TOKEN)) await assertRobotsAllow(url.toString());
-    return await sent<NominatimPlace[]>(url, options);
+    return await sent(url, options, z.array(nominatimPlaceSchema));
   });
   remember(key, places);
   return places;
 }
 
-/** One request to Nominatim under the caller's agent and deadline, its body read as JSON. */
-async function sent<T>(url: URL, options: { userAgent: string; signal?: AbortSignal }): Promise<T> {
+/** One request to Nominatim under the caller's agent and deadline, its answer held to `schema`. */
+async function sent<S extends z.ZodType>(
+  url: URL, options: { userAgent: string; signal?: AbortSignal }, schema: S,
+): Promise<z.output<S>> {
   const { signal, release } = boundedBy(options.signal);
   try {
     const response = await fetch(url.toString(), {
@@ -192,7 +202,7 @@ async function sent<T>(url: URL, options: { userAgent: string; signal?: AbortSig
       signal,
     });
     if (!response.ok) throw new NominatimError(response.status);
-    return await response.json() as T;
+    return await readJsonAnswer(response, { service: 'Nominatim', schema, megabytes: ANSWER_MEGABYTES.nominatim });
   } finally {
     release();
   }
@@ -217,8 +227,8 @@ export async function reverseNominatim(lat: number, lon: number, options: Nomina
     url.searchParams.set('format', 'jsonv2');
     url.searchParams.set('zoom', '18');
     url.searchParams.set('addressdetails', '1');
-    const body = await sent<NominatimAtPoint & { error?: string }>(url, options);
-    return body.error ? {} : body;
+    const { error, ...body } = await sent(url, options, nominatimReverseSchema);
+    return error ? {} : body;
   });
   remember(key, found);
   return found;

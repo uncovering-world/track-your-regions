@@ -29,6 +29,8 @@
  * the AI spending limit (#2955).
  */
 
+import { z } from 'zod/v4';
+import { ANSWER_MEGABYTES, readJsonAnswer } from '../outsideAnswer.js';
 import { userAgent } from '../../config/userAgent.js';
 import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
 
@@ -104,11 +106,17 @@ export class JevAnswerRefused extends Error {
   }
 }
 
-interface SystemOneResponse {
-  model?: string;
-  answers?: Record<string, { choice?: string; probabilities?: Record<string, number>; confidence?: number }>;
-  usage?: { input_tokens?: number };
-}
+/** A call's answer. Each question's own answer is held to its shape in `outcomeOf`, so an odd one refuses itself alone. */
+const systemOneAnswerSchema = z.object({
+  model: z.unknown().optional(),
+  answers: z.record(z.string(), z.unknown()).optional(),
+  usage: z.object({ input_tokens: z.number().optional() }).optional(),
+});
+const choiceAnswerSchema = z.object({
+  choice: z.string(),
+  probabilities: z.record(z.string(), z.number()).nullish(),
+  confidence: z.number(),
+});
 
 /** One of several `choice` questions in a call: what to decide, and the options with what each means. */
 export interface JevChoiceAsked {
@@ -157,18 +165,15 @@ async function send(key: string, body: string): Promise<Response> {
 }
 
 /** One answer as the service sent it, held to the options it was given, or refused. */
-function outcomeOf(
-  asked: JevChoiceAsked, answer: SystemOneResponse['answers'] extends Record<string, infer A> | undefined ? A | undefined : never,
-): JevChoiceOutcome {
+function outcomeOf(asked: JevChoiceAsked, answer: unknown): JevChoiceOutcome {
   // The answer is untrusted: an option it was not given, or a confidence that
   // is not a probability, is no answer — refused here rather than by the
   // table's CHECK.
-  const { confidence } = answer ?? {};
-  if (!answer?.choice || !Object.hasOwn(asked.criteria, answer.choice)
-    || typeof confidence !== 'number' || !Number.isFinite(confidence) || confidence < 0 || confidence > 1) {
-    return { refused: true };
-  }
-  return { choice: answer.choice, probabilities: answer.probabilities ?? {}, confidence };
+  const fitted = choiceAnswerSchema.safeParse(answer);
+  if (!fitted.success) return { refused: true };
+  const { choice, probabilities, confidence } = fitted.data;
+  if (!Object.hasOwn(asked.criteria, choice) || confidence < 0 || confidence > 1) return { refused: true };
+  return { choice, probabilities: probabilities ?? {}, confidence };
 }
 
 /** A rough count of the tokens `value` takes, from the bytes of its JSON (`BYTES_PER_TOKEN`). */
@@ -216,7 +221,7 @@ async function askOneCall(
     ])),
   }));
   if (!response.ok) throw new Error(`Jev answered ${response.status}`);
-  const body = await response.json() as SystemOneResponse;
+  const body = await readJsonAnswer(response, { service: 'Jev', schema: systemOneAnswerSchema, megabytes: ANSWER_MEGABYTES.jev });
   // The model's name is Jev's word, held to what the table keeps.
   const model = (typeof body.model === 'string' ? body.model : JEV_MODEL).slice(0, 40);
   const inputTokens = body.usage?.input_tokens ?? 0;

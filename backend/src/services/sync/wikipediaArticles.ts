@@ -17,6 +17,8 @@
  * alone would read a seventh of them, the largest language a quarter.
  */
 
+import { z } from 'zod/v4';
+import { wikiEnvelopeSchema } from '../actionApiAnswer.js';
 import {
   askedTitles, askWikipediaOnce, nextContinuation, pagesOf, CATEGORY_WAIT_BUDGET_MS, LOG_PREFIX,
   type CategoryAnswer, type CategoryOptions,
@@ -79,7 +81,7 @@ async function resolveBatch(
     // A batch answered with no `query` at all is every one of its tags read
     // as "no article resolves" — and the rows they named refused on the next
     // run as rows the map does not carry. The category reader fails on it
-    // for the same reason, and `failOnApiError` covers `error` alone.
+    // for the same reason, and `readActionApiAnswer` judges `error` alone.
     if (!answer.query) {
       throw new Error(`${LOG_PREFIX} ${what}: Wikipedia answered without a query, so without pages`);
     }
@@ -109,10 +111,14 @@ function fileAnswer(
   }
 }
 
-/** The site matrix's shape, as far as the editions are read off it. */
-interface SiteMatrixAnswer extends CategoryAnswer {
-  sitematrix?: Record<string, { code?: string; site?: { code?: string }[] } | number>;
-}
+/** The site matrix, as far as the editions are read off it: the languages, beside a count and a list of special wikis. */
+const siteMatrixAnswerSchema = wikiEnvelopeSchema.extend({
+  sitematrix: z.record(z.string(), z.union([
+    z.object({ code: z.string().optional(), site: z.array(z.object({ code: z.string().optional() })).optional() }),
+    z.number(),
+    z.array(z.unknown()),
+  ])).optional(),
+});
 
 /**
  * Which language codes have a Wikipedia at all, from the site matrix — one
@@ -131,11 +137,11 @@ async function wikipediaEditions(options: CategoryOptions, budget: WaitBudget): 
       // Named, as on every question here: the API's default format is an HTML page.
       format: 'json', formatversion: '2',
     },
-    options, budget, 'the list of Wikipedias',
-  ) as SiteMatrixAnswer;
+    options, budget, 'the list of Wikipedias', siteMatrixAnswerSchema,
+  );
   const editions = new Set<string>();
   for (const entry of Object.values(answer.sitematrix ?? {})) {
-    if (typeof entry !== 'object' || !entry.code) continue;
+    if (typeof entry !== 'object' || Array.isArray(entry) || !entry.code) continue;
     if ((entry.site ?? []).some((site) => site.code === 'wiki')) editions.add(entry.code);
   }
   if (editions.size === 0) throw new Error(`${LOG_PREFIX} the site matrix named no Wikipedia at all`);
