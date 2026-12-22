@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cairo-tower
+ids: {wikidata: Q614684}
+statements:
+  name: Cairo Tower
+  alias: [Borg El-Qāhira, برج القاهرة, برج الجزيرة]
+  shape: point
+  location: {lat: 30.04583, lon: 31.22444}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://ar.wikipedia.org/wiki/برج_القاهرة", note: "on the island of Zamalek"}
+  construction:
+    - {from: "1956", until: "1961", source: "https://en.wikipedia.org/wiki/Cairo_Tower"}
+    - {from: "2006", until: "2009", source: "https://en.wikipedia.org/wiki/Cairo_Tower", note: "restored, with three floors added at the foot, one above the entrance and an emergency stair; the Arabic article says 2006-2008"}
+  maker:
+    - {value: Naoum Shebib, role: architect, source: "https://en.wikipedia.org/wiki/Cairo_Tower"}
+    - {value: Arab Contractors, role: builder, source: "https://en.wikipedia.org/wiki/Cairo_Tower", note: "the restoration"}
+  access: {value: open, source: "https://www.egyptindependent.com/cairo-tower-ticket-prices-after-increase/", note: "by ticket, EGP 350 for foreigners from January 2025; no later page read tells of a closing"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cairo_Tower"
+  stood: {from: "1961", source: "https://en.wikipedia.org/wiki/Cairo_Tower"}
+  picture: "The Cairo Tower.jpg"
+kinds:
+  towers: {type: observation-tower}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cairo_Tower"
+  - "https://ar.wikipedia.org/wiki/برج_القاهرة"
+  - "https://en.wikipedia.org/wiki/Zamalek"
+  - "https://www.egyptindependent.com/cairo-tower-ticket-prices-after-increase/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+notes: |
+  A concrete lattice tower of 187 m in the shape of a lotus stalk, on a base of Aswan granite, the tallest structure
+  in Egypt until 1998. A platform at the top looks over the city to the Pyramids, and a restaurant below it turns.
+  President Nasser paid for it with American money given to sway him, by both articles. The English article on Zamalek
+  dates it to 1960, against the tower's own two articles. The Arabic infobox names a contractor of its building,
+  "Al-Shimal for general contracting", which no text confirms, so it is not written as a maker. The website of the
+  infobox is an archived copy: the address is no longer the tower's, and none is written.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wadi-degla-protectorate
+ids: {wikidata: Q12241414}
+statements:
+  name: Wadi Degla Protectorate
+  alias: [Wadi Degla, Wadi Digla, El Maadi Wadi, Desert Park, محمية وادي دجلة]
+  shape: area
+  location: {lat: 29.94972, lon: 31.37972}
+  placed_in: Egypt > Cairo Governorate
+  access: {value: open, source: "https://www.elwatannews.com/news/details/8273724", note: "the environment ministry's words of 27 April 2026: the reserve receives visitors; a fee is paid at the gate, EGP 3 for Egyptians and 5 for foreigners by the Arabic article, which gives no year"}
+  visible: something
+  wikipedia_url: "https://ar.wikipedia.org/wiki/محمية_وادي_دجلة"
+  picture: "Degla Valley Protectorate 1.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/محمية_وادي_دجلة"
+  - "https://en.wikipedia.org/wiki/Maadi"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://en.wikivoyage.org/wiki/Cairo/East"
+  - "https://www.elwatannews.com/news/details/8273724"
+unmodelled:
+  - fact: "Wadi Degla was made a nature reserve by the prime minister's decrees 47 and 3057 of 1999"
+    missing: "the year a protected area was designated over a place: the kind says that it is a reserve and not since when"
+notes: |
+  A dry limestone valley in the desert east of Maadi, about 30 km long, with walls some 50 m high rich in marine
+  fossils; the reserve covers about 60 km². Cairenes walk, run, climb and cycle in it. Sixty-four kinds of plants and
+  about twenty of reptiles are recorded. The English article lists it under Maadi, while the Arabic one places it east
+  of the district, and most of it lies in open desert, so no `within` is stated: a judgement. The point is Wikidata's,
+  inside the valley. Wikivoyage's, 29.9519, 31.3528, is 2.6 km nearer the city. English Wikipedia's page "Wadi Degla"
+  leads to a football club.

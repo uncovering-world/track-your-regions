@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abdeen-palace
+ids: {wikidata: Q307747}
+statements:
+  name: Abdeen Palace
+  alias: [Abdin Palace, قصر عابدين]
+  shape: point
+  location: {lat: 30.04167, lon: 31.24833}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "part of the Khedival Cairo Area of Value"}
+  construction:
+    - {from: "1863", until: "1874", source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "ten years of building by the article, and the inauguration in 1874"}
+    - {from: "1891", until: "1891", source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "a new wing"}
+    - {from: "1921", until: "1921", source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "the garden, 20 feddans, for Fuad I"}
+  maker:
+    - {value: Léon Rousseau, role: architect, source: "https://en.wikipedia.org/wiki/Abdeen_Palace"}
+    - {value: Joseph Urban, role: architect, source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "the wing added in 1891"}
+  use:
+    - {value: royal residence, from: "1874", until: "1952", source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "the Arabic article counts it the seat of rule from 1872"}
+    - {value: presidential palace, from: "1952", source: "https://en.wikipedia.org/wiki/Abdeen_Palace"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Abdeen_Palace", note: "several museums on the lower floors"}
+  access: {value: open, source: "https://www.elwatannews.com/news/details/8260093", note: "the museums: 09:00-15:00 every day but Friday, EGP 20 for adults, by the page of 6 April 2026, which may be the price for Egyptians: EGP 100 for foreigners by a page of July 2024"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abdeen_Palace"
+  stood: {from: "1874", source: "https://en.wikipedia.org/wiki/Abdeen_Palace"}
+  picture: "GD-EG-Caire-Abedin001.JPG"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Abdeen_Palace"
+  - "https://ar.wikipedia.org/wiki/قصر_عابدين"
+  - "https://www.elwatannews.com/news/details/8260093"
+  - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+  - "https://www.elwatannews.com/news/details/7448103"
+unmodelled:
+  - fact: "The upper floors of Abdeen Palace are reserved for visiting foreign dignitaries, while the museums on its lower floors are open"
+    missing: "the access of one part of a building that has no file of its own: access speaks of the whole"
+notes: |
+  The palace Khedive Ismail built to move the government down from the Citadel, on the site of a small mansion of
+  Abdeen Bey, whose widow sold it to him. It has 500 rooms. Its museums hold silver, arms, the royal family's things,
+  the presidents' gifts, historical documents (opened in January 2005) and hunting trophies (opened in 1963, by the
+  Arabic article). The infobox gives the grounds 44 feddans; the text gives 24 for the palace and 20 for the garden.
+  Wikidata names other architects, who are in neither article and are not written. The survey's alias "Abdeen Palace
+  Museum" names the museums in it and is not copied.

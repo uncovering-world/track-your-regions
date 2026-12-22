@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baron-empain-palace
+ids: {wikidata: Q808618}
+statements:
+  name: Baron Empain Palace
+  alias: [Le Palais Hindou, The Hindu Palace, Qasr el Baron, قصر البارون إمبان]
+  shape: point
+  location: {lat: 30.08667, lon: 31.33028}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: heliopolis, source: "https://en.wikipedia.org/wiki/Baron_Empain_Palace"}
+  construction:
+    - {from: "1907", until: "1911", source: "https://en.wikipedia.org/wiki/Baron_Empain_Palace", note: "the Arabic article begins it in 1906"}
+    - {from: "2017", until: "2020-06-29", source: "https://ar.wikipedia.org/wiki/قصر_البارون_إمبان", note: "the restoration, to the opening by the president"}
+  maker:
+    - {value: Alexandre Marcel, role: architect, source: "https://en.wikipedia.org/wiki/Baron_Empain_Palace"}
+    - {value: Georges-Louis Claude, role: artist, source: "https://en.wikipedia.org/wiki/Baron_Empain_Palace", note: "the interior"}
+    - {value: Arab Contractors, role: builder, source: "https://ar.wikipedia.org/wiki/قصر_البارون_إمبان", note: "the restoration"}
+  use:
+    - {value: museum, from: "2020-06-29", source: "https://www.cairo360.com/article/sights-travel/baron-palace-announces-ticket-prices-as-renovation-completes/", note: "an exhibition on the history of Heliopolis, by the page of February 2020; the day is that of the opening"}
+    - {value: private residence, from: "1911", until: "1954", source: "https://ar.wikipedia.org/wiki/قصر_البارون_إمبان", note: "of the Empain family, until it was sold; neglected since the son's death in 1946"}
+  access: {value: open, source: "https://www.elwatannews.com/news/details/8262649", note: "every day from 09:00, last entry 17:00, EGP 220 for foreigners, by the page of April 2026; the visitors' door is in Ibn Battuta Street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baron_Empain_Palace"
+  stood: {from: "1911", source: "https://en.wikipedia.org/wiki/Baron_Empain_Palace"}
+  picture: "The exterior of the Baron Empain palace.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Baron_Empain_Palace"
+  - "https://ar.wikipedia.org/wiki/قصر_البارون_إمبان"
+  - "https://www.elwatannews.com/news/details/8262649"
+  - "https://www.cairo360.com/article/sights-travel/baron-palace-announces-ticket-prices-as-renovation-completes/"
+unmodelled:
+  - fact: "The Baron Empain Palace is a registered monument of Egypt, by 1993 or March 2007"
+    missing: "a state's registration of a place as a monument, which is neither a kind nor a World Heritage listing"
+notes: |
+  The villa of Édouard Empain, the founder of Heliopolis, of reinforced concrete shaped after Angkor Wat and the
+  temples of Orissa, with elephants, snakes and Hindu gods on its walls and a European interior. The English lead says
+  "built in 1905", against its own architecture section and infobox. After the Baron died in 1929 and his son in 1946
+  the heirs let it go; it stood empty for decades, with tales of ghosts and, in the 1990s, of a satanist party. The
+  state got it in 2005 in exchange for land. Its years as a ruin are not a closure, for it had never been open to
+  visitors. The Arabic article dates the registration to 1993, the English one to March 2007.

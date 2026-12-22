@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aisha-fahmy-palace
+ids: {wikidata: Q68167665}
+statements:
+  name: Aisha Fahmy Palace
+  alias: [Zamalek Arts Center, Arts Complex, قصر عائشة فهمي, مجمع الفنون]
+  shape: point
+  location: {lat: 30.05902, lon: 31.22499}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/Zamalek"}
+  construction: {from: "1907", until: "1907", source: "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)"}
+  maker: {value: Antonio Lasciac, role: architect, source: "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)"}
+  use:
+    - {value: residence, from: "1907", until: "1962~", source: "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)", note: "of the Fahmy family; Aisha Fahmy bought out the other heirs in 1924 and died in 1962; Masrawy has the ministry take it in 1958"}
+    - {value: arts centre, from: "1976", source: "https://www.masrawy.com/news/news_egypt/details/2017/5/17/1089382/وزير-الثقافة-يفتتح-قصر-عائشة-فهمي-بالزمالك", note: "given to the state's fine arts body in 1975; meant for a jewellery museum from 1978 to 1986, by the Arabic article"}
+  access: {value: open, source: "https://www.youm7.com/story/2026/8/3/معرض-صورة-مصر-مستمر-حتى-6-أكتوبر-المقبل-بمجمع-الفنون/7501436", note: "for its exhibitions, free: that of 2026 ran to 6 October, 09:00-18:00 but Friday and Sunday"}
+  closure: {until: "2017-05-17", source: "https://www.masrawy.com/news/news_egypt/details/2017/5/17/1089382/وزير-الثقافة-يفتتح-قصر-عائشة-فهمي-بالزمالك", note: "the minister of culture opened it again that Wednesday; it had been shut for \"long years\" by Youm7, and no page read gives the start"}
+  visible: something
+  wikipedia_url: "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)"
+  stood: {from: "1907", source: "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)"}
+  picture: "قصر عائشة فهمي (مجمع الفنون)-الخارج.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/قصر_عائشة_فهمي_(القاهرة)"
+  - "https://en.wikipedia.org/wiki/Zamalek"
+  - "https://www.youm7.com/story/2026/8/3/معرض-صورة-مصر-مستمر-حتى-6-أكتوبر-المقبل-بمجمع-الفنون/7501436"
+  - "https://www.masrawy.com/news/news_egypt/details/2017/5/17/1089382/وزير-الثقافة-يفتتح-قصر-عائشة-فهمي-بالزمالك"
+  - "https://www.youm7.com/story/2017/5/18/أسبوع-وزارة-الثقافة-افتتاح-3-مشروعات-ثقافية-مجمع-الفنون-يعود/3240771"
+notes: |
+  A classical villa-palace of two floors on the Nile side of Zamalek, built for Ali Fahmy Pasha, with silk and linen
+  wall panels, parquet, carved fireplaces and a Japanese room with two gilded statues. Its three rooms on the right
+  looked to the Nile and were for the summer, the three on the left for the winter. Aisha Fahmy lived here with the
+  actor Youssef Wahbi for six years. The ministry of culture shows modern Egyptian art in it. Its exhibition of 2026
+  was announced to 6 October; no page read tells what followed. The Arabic article calls Ali Fahmy, the builder, now
+  Aisha's father and now her brother.

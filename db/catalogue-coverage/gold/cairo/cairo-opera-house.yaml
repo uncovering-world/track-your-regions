@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cairo-opera-house
+ids: {wikidata: Q597617}
+statements:
+  name: Cairo Opera House
+  alias: [Egyptian Opera House, National Cultural Centre, دار الأوبرا المصرية, المركز الثقافي القومي]
+  shape: point
+  location: {lat: 30.04245, lon: 31.22353}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية", note: "in the southern part of the island of Zamalek"}
+  construction: {from: "1985-05", until: "1988-03-31", source: "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية", note: "a gift of the Japanese government; the foundation stone is of 31 March 1985"}
+  maker:
+    - {value: Koichiro Shikida, role: architect, source: "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية"}
+    - {value: Nikken Sekkei, role: architect, source: "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية", note: "the firm Japan asked for the design and the supervision"}
+    - {value: Kajima, role: builder, source: "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية"}
+  use: {value: opera house, from: "1988-10-10", source: "https://en.wikipedia.org/wiki/Cairo_Opera_House"}
+  access: {value: open, source: "https://www.cairoopera.org/", note: "for performances: its site showed a programme from 22 December 2026"}
+  visible: something
+  website: "https://www.cairoopera.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cairo_Opera_House"
+  stood: {from: "1988", source: "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية"}
+  picture: "Cairo opera house.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cairo_Opera_House"
+  - "https://ar.wikipedia.org/wiki/دار_الأوبرا_المصرية"
+  - "https://en.wikipedia.org/wiki/Khedivial_Opera_House"
+  - "https://www.cairoopera.org/"
+unmodelled:
+  - fact: "Cairo's first opera house, the Khedivial Opera House in Azbakeya, opened on 1 November 1869 and burned down on 28 October 1971, and the present house replaced it at another site"
+    missing: "an institution's founding and its earlier house at another address, apart from the construction of what stands"
+notes: |
+  Egypt's main theatre for opera, ballet and classical music, in gardens at the south end of Gezira by Qasr el-Nil
+  Bridge. The main hall seats 1,200, the small one 500, and an open-air stage 600. The infobox of the English article
+  gives "1 November 1869" as its opening, which is the old house's; the new one, in a modern Islamic style, was
+  inaugurated on 10 October 1988. Japan's aid agency gives nothing to entertainment, so by the Arabic article it
+  opened as a "cultural and educational centre"; it has been the National Cultural Centre since 1989. The old house,
+  by Pietro Avoscani, stood where a multi-storey car park is now. Aida had its first night there on 24 December 1871.
+  The grounds of the new one hold the Museum of Modern Egyptian Art, a file of its own.

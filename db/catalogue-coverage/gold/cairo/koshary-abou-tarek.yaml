@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koshary-abou-tarek
+statements:
+  name: Koshary Abou Tarek
+  alias: [Abou Tarek, أبو طارق]
+  shape: point
+  location: {lat: 30.05019, lon: 31.23784}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/"}
+  construction: {until: "2007", source: "https://dailynewsegypt.com/2007/01/10/the-empire-of-rice-and-lentils/", note: "a third floor added to the two-storey shop; a page of 2022 counts four"}
+  use: {value: restaurant, source: "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/", note: "of koshari only; no page read says when the shop was rented"}
+  access: {value: open, source: "https://www.localguidetoegypt.com/post/10-best-restaurants-in-downtown-cairo-egypt", note: "by that page of January 2026"}
+  visible: something
+  address: {value: "Champollion Street", source: "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/"}
+  stood: true
+  picture: "Flickr - Gaspa - Cairo, Abou Tarek restourant.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/"
+  - "https://dailynewsegypt.com/2007/01/10/the-empire-of-rice-and-lentils/"
+  - "https://www.cairo360.com/article/restaurants/rags-to-riches-8-egyptian-restaurants-that-started-life-as-street-carts/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+  - "https://www.localguidetoegypt.com/post/10-best-restaurants-in-downtown-cairo-egypt"
+unmodelled:
+  - fact: "Abou Tarek began in 1963 as a koshari cart in Champollion Street, before the shop"
+    missing: "a business's founding before it had a building, apart from the use of the building it is in"
+notes: |
+  The most famous koshari house of Cairo: several floors, one dish, of rice, lentils, chickpeas and pasta with tomato
+  and fried onion. Youssef Zaky, "Tarek's father", sold it from a cart that still stands before the door; Daily News
+  Egypt calls him Hassan Yousif. Egyptian Streets counts from 1963, Cairo 360 has the cart in the 1950s, and Daily
+  News Egypt a stall in the 1980s. There are branches in the Emirates and Saudi Arabia. No Wikidata item was found.
+  The point is Wikivoyage's.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abou-el-sid
+statements:
+  name: Abou El Sid
+  alias: [Abou al-Sid]
+  shape: point
+  location: {lat: 30.0594437, lon: 31.2242493}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://nawart-eg.com/blog/best-restaurants-in-zamalek"}
+  use: {value: restaurant, from: "2000", source: "https://www.cairo360.com/article/restaurants/5-places-to-devour-delicious-fattah-in-cairo-during-eid-al-adha-2021/", note: "the year of the business, whose oldest branch this is"}
+  access: {value: open, source: "https://nawart-eg.com/blog/best-restaurants-in-zamalek", note: "by the page of June 2026"}
+  visible: something
+  stood: true
+  picture: {rule: "The dim dining room with its brass lamps and low round tables, or its iron door", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://nawart-eg.com/blog/best-restaurants-in-zamalek"
+  - "https://cairo360.com/article/restaurants/abou-el-sid-zamalek-travel-back-in-time-with-egypts-cuisine/"
+  - "https://www.cairo360.com/article/restaurants/abou-el-sid-traditional-egyptian-fetar-in-zamalek/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+  - "https://www.cairo360.com/article/restaurants/5-places-to-devour-delicious-fattah-in-cairo-during-eid-al-adha-2021/"
+notes: |
+  Egyptian home cooking, molokheya above all, in a room dressed as the Cairo of the 1940s behind an unmarked iron
+  door. Its age is decor: no page read tells of a history, so whether the kind of historic hotels and restaurants fits
+  rests on the survey, not on a page. The Zamalek branch is the oldest of several. No Wikidata item was found. The
+  point is Wikivoyage's.

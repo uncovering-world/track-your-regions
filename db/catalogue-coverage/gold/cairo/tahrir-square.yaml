@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tahrir-square
+ids: {wikidata: Q12061}
+statements:
+  name: Tahrir Square
+  alias: [Midan Tahrir, Liberation Square, Martyr Square, Ismailia Square, ميدان التحرير]
+  shape: area
+  location: {lat: 30.04444, lon: 31.23583}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://en.wikipedia.org/wiki/Tahrir_Square"}
+  construction:
+    - {until: "2015-07", source: "https://ar.wikipedia.org/wiki/ميدان_التحرير", note: "replanted and repaved; a tall flagpole was put up at its centre in 2015 too, by the English article"}
+    - {from: "2020", until: "2020", source: "https://en.wikipedia.org/wiki/Tahrir_Square", note: "the present monument at the centre: the obelisk and four ram-headed sphinxes"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Tahrir_Square", note: "a public square around a busy traffic circle; the underpasses of Sadat metro station are the safest way across"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tahrir_Square"
+  stood: true
+  picture: "Babelisk Tahrir Square Cairo.jpg"
+kinds:
+  squares-and-streets: {type: square}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tahrir_Square"
+  - "https://ar.wikipedia.org/wiki/ميدان_التحرير"
+  - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+unmodelled:
+  - fact: "The obelisk at the centre of Tahrir Square is of the reign of Ramses II, was unearthed at Tanis in 2019 and set up here in 2020, and the four ram-headed sphinxes around it came from Karnak"
+    missing: "a part made long before the place and elsewhere, and set into it: its time and origin have no field apart from the place's construction"
+  - fact: "Tahrir Square was the focal point of the Egyptian revolution from 25 January to 11 February 2011"
+    missing: "an event at a place that neither built nor closed it, with its dates: a place holds its works, its uses and its closures"
+notes: |
+  Cairo's central square, first Ismailia Square after Khedive Ismail, who commissioned the new downtown. It became
+  widely known as Tahrir, Liberation, after the revolution of 1919; King Fuad I named it Khedive Ismail Square in
+  1933, the republic Tahrir Square in 1953, and in 1981 it was officially named for Anwar El Sadat, a name that never
+  took. No page read dates its laying out, so it stands as `true`. The Arabic article says that its plan imitates the
+  Place Charles de Gaulle in Paris. The infobox's "designer", Khedive Ismail, is the patron and is not written as a
+  maker. A garden roundabout was made before 1936; King Farouk's pedestal for a statue of Ismail stayed empty and was
+  removed in 1987 for the metro. A memorial to the dead of 2011 and 2013 was destroyed in November 2013, less than a
+  day after its inauguration. The Egyptian Museum stands on its north side. The parade of twenty-two royal mummies
+  left from here on 3 April 2021.

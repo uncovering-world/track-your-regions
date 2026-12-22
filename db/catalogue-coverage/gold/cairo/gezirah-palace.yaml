@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gezirah-palace
+ids: {wikidata: Q145361}
+statements:
+  name: Gezirah Palace
+  alias: [Gezira Palace, Palace Al Gezirah, Cairo Marriott, Cairo Marriott Hotel, Omar Khayyam Hotel, قصر الجزيرة]
+  shape: point
+  location: {lat: 30.05722, lon: 31.225}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/Gezirah_Palace"}
+  construction:
+    - {from: "1864", until: "1869", source: "https://ar.wikipedia.org/wiki/قصر_الجزيرة", note: "for the guests of the Suez Canal's opening; the English article dates the design to about 1868"}
+    - {from: "197X", until: "1982", source: "https://en.wikipedia.org/wiki/Cairo_Marriott_Hotel", note: "the hotel's two towers beside the palace, from the late 1970s, and the rebuilding of the whole"}
+  maker:
+    - {value: Julius Franz, role: architect, source: "https://en.wikipedia.org/wiki/Gezirah_Palace"}
+    - {value: Carl von Diebitsch, role: architect, source: "https://en.wikipedia.org/wiki/Gezirah_Palace", note: "the portico and the garden pavilion"}
+    - {value: Owen Jones, role: designer, source: "https://en.wikipedia.org/wiki/Gezirah_Palace", note: "the interiors"}
+    - {value: Jean-Pierre Barillet-Deschamps, role: designer, source: "https://ar.wikipedia.org/wiki/قصر_الجزيرة", note: "the gardens; the article writes only his first surname, باربل"}
+  use:
+    - {value: guest palace, from: "1869", until: "1880", source: "https://en.wikipedia.org/wiki/Cairo_Marriott_Hotel", note: "until Ismail's creditors seized it; the Arabic article says 1876"}
+    - {value: hotel, from: "1894-10", until: "1919", source: "https://en.wikipedia.org/wiki/Cairo_Marriott_Hotel", note: "the Ghezireh Palace Hotel"}
+    - {value: military hospital, from: "1914~", until: "1918~", source: "https://en.wikipedia.org/wiki/Cairo_Marriott_Hotel", note: "the No. 2 Australian General Hospital in the First World War; the article gives no years"}
+    - {value: private residence, from: "1919", until: "1952", source: "https://en.wikipedia.org/wiki/Cairo_Marriott_Hotel", note: "of the Lotfallah family; the Arabic article has the state take it in 1961"}
+    - {value: hotel, from: "1962", source: "https://en.wikipedia.org/wiki/Cairo_Marriott_Hotel", note: "the Omar Khayyam, opened in December 1963 by the Arabic article; the Cairo Marriott since 1982"}
+  access: {value: open, source: "https://nawart-eg.com/blog/best-restaurants-in-zamalek", note: "as a hotel; the page of June 2026 lists its restaurants"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gezirah_Palace"
+  stood: {from: "1869", source: "https://ar.wikipedia.org/wiki/قصر_الجزيرة"}
+  picture: "La grande entrée de l'ancien palais Al Gezirah (Hôtel Marriott, Le Caire, Égypte) (43792125452).jpg"
+kinds:
+  palaces-and-residences: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gezirah_Palace"
+  - "https://ar.wikipedia.org/wiki/قصر_الجزيرة"
+  - "https://en.wikipedia.org/wiki/Cairo_Marriott_Hotel"
+  - "https://en.wikipedia.org/wiki/Zamalek"
+  - "https://en.wikipedia.org/wiki/Khedivial_Opera_House"
+  - "https://nawart-eg.com/blog/best-restaurants-in-zamalek"
+unmodelled:
+  - fact: "An earlier palace on the site of the Gezirah Palace was built by Abd al-Rahman Katkhuda before 1759 and rebuilt by Ibrahim Pasha"
+    missing: "a place's earlier buildings on its site, before what stands: a founding apart from the construction"
+  - fact: "The Arabic article names Del Rosso or Schmidt as the Gezirah Palace's architect by another account, beside Julius Franz"
+    missing: "a maker held by one account only, apart from one all accounts name"
+notes: |
+  Khedive Ismail's palace for his guests at the opening of the Suez Canal, Empress Eugénie among them, today the
+  middle of the Cairo Marriott between its two towers: reception, halls and the terrace. The style is neoclassical,
+  with Alhambra-like ironwork and rooms. The Zamalek article agrees on Franz and Diebitsch, while the hotel's names
+  Diebitsch alone, and the Arabic one makes Franz an Austrian and gives Diebitsch the ironwork and the inside. Hassan
+  Bey Nur al-Din oversaw the building, by the Arabic article, and is no maker. The grounds were 60 feddans; their
+  grotto is the Fish Garden, a file of its own. The accounts of its owners differ: taken from Ismail in 1876 (Arabic)
+  or 1880 (the hotel's article) or sold ten years after it was built (the palace's), a hotel from 1879 (Arabic) or
+  October 1894 (English). The hotel's article is followed, which tells the whole course. The English article's story
+  that Aida was first performed here in 1869 is contradicted by the opera's own history, which has it in Cairo's opera
+  house in 1871. The palace and the hotel are one entry in the survey, and the hotel's item is Q5017782.

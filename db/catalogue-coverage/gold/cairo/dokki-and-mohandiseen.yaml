@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dokki-and-mohandiseen
+ids: {wikidata: Q4166076}
+statements:
+  name: Dokki and Mohandiseen
+  alias: [Dokki, Doqqi, Mohandessin, Mohandiseen, Madinat al-Awqaf, الدقي, المهندسين]
+  shape: area
+  location: {lat: 30.03806, lon: 31.21111}
+  placed_in: Egypt > Giza Governorate
+  maker: {value: Mahmoud Riad, role: designer, source: "https://en.wikipedia.org/wiki/Mohandiseen", note: "the plan of 1948 for Madinat al-Awqaf, today's Mohandiseen"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dokki"
+  picture: "Dokki, Giza.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dokki"
+  - "https://ar.wikipedia.org/wiki/الدقي_(حي)"
+  - "https://en.wikipedia.org/wiki/Mohandiseen"
+unmodelled:
+  - fact: "Mohandiseen was planned in 1948 by the Ministry of Awqaf on farm estates as Madinat al-Awqaf"
+    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+notes: |
+  Two neighbouring quarters on the Nile's west bank in Giza, across from Downtown and Zamalek, one entry in the survey
+  as one chapter in the guides. The identifier and the point are Dokki's; Mohandiseen has an item of its own,
+  Q3498856, and its article's point stands about 1.9 km north. Dokki was a village among estates until villa quarters
+  were laid out in the early 20th century; the Arabic article counts it as urban from 1964. The two were split from
+  the middle district of Giza in 1997, when Mohandiseen fell for the most part to Agouza and for the rest to Dokki.
+  Its name, "the engineers", is that of the plots sold to the engineers' cooperative. Dokki holds some 56 embassies;
+  Mohandiseen is known for shops and restaurants along Arab League Street.

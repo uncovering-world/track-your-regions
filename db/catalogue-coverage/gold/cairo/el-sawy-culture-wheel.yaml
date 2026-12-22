@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-sawy-culture-wheel
+ids: {wikidata: Q4165845}
+statements:
+  name: El Sawy Culture Wheel
+  alias: [The Culture Wheel, El Sakia, Al-Saqia, Sakkiat Al-Sawy, El Sawy Cultural Centre, ساقية الصاوي]
+  shape: point
+  location: {lat: 30.06228, lon: 31.21642}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/El_Sawy_Culture_Wheel"}
+  construction: {until: "2003", source: "https://en.wikipedia.org/wiki/El_Sawy_Culture_Wheel"}
+  maker: {value: Mohamed El-Sawy, role: designer, source: "https://ar.wikipedia.org/wiki/ساقية_الصاوي", note: "its founder, who designed the project and set about building it"}
+  use: {value: cultural centre, from: "2003", source: "https://en.wikipedia.org/wiki/El_Sawy_Culture_Wheel"}
+  access: {value: open, source: "https://www.culturewheel.com/", note: "for its events; its site showed a programme in December 2026"}
+  visible: something
+  website: "https://www.culturewheel.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/El_Sawy_Culture_Wheel"
+  stood: {from: "2003", source: "https://en.wikipedia.org/wiki/El_Sawy_Culture_Wheel"}
+  picture: "ZamalekSawyCultureWheel.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/El_Sawy_Culture_Wheel"
+  - "https://ar.wikipedia.org/wiki/ساقية_الصاوي"
+  - "https://www.culturewheel.com/"
+notes: |
+  A private arts centre in the space under the 15 May Bridge at the end of 26 July Street, on the Nile: concerts,
+  plays, films, talks, exhibitions and libraries, more than 20,000 visitors a month by both articles. The ground had
+  been a shelter of the homeless. It is named for "The Wheel", the five novels of the founder's father, Abdel Moneim
+  El-Sawy. The English lead calls the father its founder; its history and the Arabic article say the son, and they are
+  followed.

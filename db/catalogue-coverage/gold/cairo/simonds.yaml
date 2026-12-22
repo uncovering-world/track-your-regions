@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: simonds
+ids: {wikidata: Q138647212}
+statements:
+  name: Simonds
+  alias: [Simonds Bakery & Café]
+  shape: point
+  location: {lat: 30.05977, lon: 31.22235}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://www.cairo360.com/article/cafes/simonds-classic-cairo-cafe-losing-its-touch-in-zamalek/"}
+  use: {value: café and bakery, source: "https://www.cairo360.com/article/cafes/simonds-classic-cairo-cafe-losing-its-touch-in-zamalek/", note: "no page read says since when at this address"}
+  access: {value: open, source: "https://www.localguidetoegypt.com/post/13-egyptian-dessert-shops-patisseries-more-than-50-years-old", note: "\"still active\" in Zamalek, Downtown and Dokki by the page of February 2026"}
+  visible: something
+  address: {value: "112 26 July Street", source: "https://en.wikivoyage.org/wiki/Cairo/Gezira"}
+  stood: true
+  picture: {rule: "The front in 26 July Street or the stand-up bar with its pastry counter", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.localguidetoegypt.com/post/13-egyptian-dessert-shops-patisseries-more-than-50-years-old"
+  - "https://egyptianstreets.com/2019/06/12/these-five-egyptian-dessert-and-pastry-shops-are-more-than-50-years-old/"
+  - "https://www.cairo360.com/article/cafes/simonds-classic-cairo-cafe-losing-its-touch-in-zamalek/"
+  - "https://www.cairo360.com/article/cafes/simonds-serving-downtown-cairo-coffee-since-1898/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+unmodelled:
+  - fact: "The house of Simonds was founded in Cairo in 1898, and no page says at which of its addresses"
+    missing: "a business's founding, apart from its use of the building it is met in today"
+notes: |
+  An old café and bakery with a small stand-up bar in Zamalek's main street, loved for cappuccino and pastry. The
+  branch written is Zamalek's, the one Wikivoyage describes and the item points at; a lesser-known one is Downtown and
+  a third in Dokki. No page dates the building, so it stands as `true`.

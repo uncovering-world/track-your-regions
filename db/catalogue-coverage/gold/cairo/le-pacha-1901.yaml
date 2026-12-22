@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: le-pacha-1901
+statements:
+  name: Le Pacha 1901
+  alias: [Le Pacha]
+  shape: point
+  location: {lat: 30.051992, lon: 31.227788}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://nawart-eg.com/blog/best-restaurants-in-zamalek"}
+  use: {value: restaurants, source: "https://cairo360.com/article/restaurants/le-tarbouche-oriental-moods-succulent-flavours-at-le-pacha-1901-in-zamalek/", note: "no page read gives the year they opened"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Gezira", note: "daily 13:00-02:00, an entry edited in April 2026; the page of Nawart of June 2026 agrees"}
+  visible: something
+  website: "http://www.lepacha.com/"
+  address: {value: "Saray El Gezirah Street", source: "https://en.wikivoyage.org/wiki/Cairo/Gezira"}
+  stood: true
+  picture: {rule: "The moored boat from the river or the bank", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://nawart-eg.com/blog/best-restaurants-in-zamalek"
+  - "https://cairo360.com/article/restaurants/le-tarbouche-oriental-moods-succulent-flavours-at-le-pacha-1901-in-zamalek/"
+  - "https://evendo.com/locations/egypt/cairo/zamalek/best-restaurants"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+  - "http://www.lepacha.com/"
+unmodelled:
+  - fact: "Le Pacha is said to be the unfinished floating palace of a pasha who died in 1901, bought from his heirs about a century later"
+    missing: "a period held as a legend or probable, apart from one known for certain"
+notes: |
+  A boat moored on the island's east bank with several restaurants aboard, Egyptian and Lebanese, French and Italian
+  among them. The year in its name is that of its own story, told by its site and by Cairo 360, and no page checks it,
+  so no construction is written. No Wikidata item was found. The point is Wikivoyage's.

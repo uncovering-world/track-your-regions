@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zamalek
+ids: {wikidata: Q145356}
+statements:
+  name: Zamalek
+  alias: [Al-Zamalek, Gezira Island, الزمالك]
+  shape: area
+  location: {lat: 30.06194, lon: 31.22056}
+  placed_in: Egypt > Cairo Governorate
+  maker: {value: De la Chevalerie, role: designer, source: "https://en.wikipedia.org/wiki/Zamalek", note: "the island's landscape plan, gardens and nurseries under Khedive Ismail"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zamalek"
+  picture: "Zamalek Island-Cairo.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zamalek"
+  - "https://ar.wikipedia.org/wiki/الزمالك"
+  - "https://en.wikipedia.org/wiki/Gezira_(Cairo)"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+notes: |
+  The affluent district on the Nile island west of Downtown. In common speech Zamalek is the built-up northern third,
+  and Gezira, "island", the green south with the sporting club, the Cairo Tower and the Opera; since 1983 Zamalek is
+  the name of the ward that covers the whole island (https://en.wikipedia.org/wiki/Zamalek), so what stands in either
+  part states `within` this file, and "Gezira Island" is an alias. The article Gezira (Cairo) writes of the island as
+  a subject apart, with Zamalek its northern third. Under Khedive Ismail the island was the "Jardin des Plantes". Its
+  name is a Turkish word for huts, by the Arabic article, which tells of three islands that grew together. The channel
+  on its west side was cut in the second half of the 19th century, so by the English article the island is man-made.
+  At least 52 embassies and consulates are here. The point is Wikidata's; the English article's stands about 600 m
+  north-west of it.

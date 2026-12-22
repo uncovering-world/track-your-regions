@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qasr-el-nil-bridge
+ids: {wikidata: Q1973889}
+statements:
+  name: Qasr el-Nil Bridge
+  alias: [Khedive Ismail Bridge, كوبري قصر النيل]
+  shape: point
+  location: {lat: 30.043747, lon: 31.229464}
+  placed_in: Egypt > Cairo Governorate
+  construction: {from: "1931-02-04", until: "1933-06-06", source: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge", note: "from the foundation stone to the opening, both by King Fuad I"}
+  maker:
+    - {value: Ralph Freeman, role: designer, source: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge", note: "by the infobox, after Structurae"}
+    - {value: Dorman Long, role: builder, source: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge"}
+    - {value: Henri Alfred Jacquemart, role: artist, source: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge", note: "the four bronze lions"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge", note: "a street bridge, popular for strolling in the evenings"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge"
+  stood: {from: "1933-06-06", source: "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge"}
+  picture: "Kasr Al Nile Bridge.JPG"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Qasr_El_Nil_Bridge"
+  - "https://ar.wikipedia.org/wiki/كوبري_قصر_النيل"
+unmodelled:
+  - fact: "The first bridge here, the El Gezira Bridge, was built from 1869 to 1871 by Linant de Bellefonds with the Fives-Lille company, and was replaced by the present one"
+    missing: "a place's earlier building on its site, before what stands: a founding apart from the construction"
+  - fact: "The four bronze lions of Qasr el-Nil Bridge are of the late 19th century, older than the bridge they guard"
+    missing: "a part made long before the place and set into it: its time has no field apart from the place's construction"
+notes: |
+  The steel swing bridge from Tahrir Square to the south end of Gezira, and an evening promenade of the city. It was
+  named for Khedive Ismail and took the name of the lost palace, Qasr al-Nil, after 1952. On 28 January 2011 the
+  crowds and the riot police fought on it on the way to Tahrir. The infobox's length, "1 932 m", is a mistake: the
+  Arabic article gives 382 m by 20 m. That article lays the stone in February 1932. The Arabic article names the
+  makers of neither bridge beyond "a French company". It joins Downtown to Zamalek and lies in neither, so no `within`
+  is stated.

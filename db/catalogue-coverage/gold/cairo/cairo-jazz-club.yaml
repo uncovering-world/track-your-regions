@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cairo-jazz-club
+ids: {wikidata: Q104786130}
+statements:
+  name: Cairo Jazz Club
+  shape: point
+  location: {lat: 30.06219, lon: 31.21193}
+  placed_in: Egypt > Giza Governorate
+  within: {value: dokki-and-mohandiseen, source: "https://www.egypttoday.com/Article/4/2841/The-Secrets-of-Cairo-Jazz-Club-s-Success", note: "in Mohandiseen by that page; the address is in Agouza, the district that holds most of it"}
+  use: {value: live music club, from: "2001", source: "https://www.egypttoday.com/Article/4/2841/The-Secrets-of-Cairo-Jazz-Club-s-Success", note: "the year its three partners \"took over the ownership\" and opened; no page tells of an older club of the name"}
+  access: {value: open, source: "https://scenenow.com/Events/Detail/52997-Nos-Darba-Simorai", note: "for its nights: the page announces one of 6 June 2026"}
+  visible: something
+  website: "https://cairojazzclub.com/"
+  address: {value: "197 26 July Street, Agouza", source: "https://scenenow.com/Events/Detail/52997-Nos-Darba-Simorai"}
+  stood: true
+  picture: {rule: "The small stage with a band and the crowd before it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://cairojazzclub.com/"
+  - "https://scenenow.com/Events/Detail/52997-Nos-Darba-Simorai"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+  - "https://www.egypttoday.com/Article/4/2841/The-Secrets-of-Cairo-Jazz-Club-s-Success"
+notes: |
+  A club with live music by local and foreign bands seven nights a week, by Wikivoyage, on the Giza bank across the
+  bridge from Zamalek, just before Sphinx Square. No page read dates its building.

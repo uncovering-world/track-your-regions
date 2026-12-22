@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-riche
+ids: {wikidata: Q6866455}
+statements:
+  name: Café Riche
+  alias: [Cafe Riche, مقهى ريش]
+  shape: point
+  location: {lat: 30.047002, lon: 31.238271}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://en.wikipedia.org/wiki/Downtown_Cairo"}
+  use: {value: café, from: "1908", source: "https://en.wikipedia.org/wiki/Café_Riche", note: "named Riche from 1914; a restaurant was added after 1942"}
+  access: {value: open, source: "https://www.localguidetoegypt.com/post/best-bars-nightlife-in-downtown-cairo-baladi-bars-historic-bars-rooftop-bars", note: "among the bars of that page of March 2026; its owner said in September 2025 that it would stay open while the building becomes a hotel"}
+  closure:
+    - {from: "199X", until: "", source: "https://en.wikipedia.org/wiki/Café_Riche", note: "for almost a decade in the 1990s, over a court case and the damage of the earthquake of October 1992"}
+    - {from: "2022-05", until: "2022", source: "https://en.majalla.com/node/248286/culturecairo’s-social-landmark-where-time-has-stood-still", note: "after the owner's death in May; \"recently reopened\" by the page of 19 August"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Café_Riche"
+  address: {value: "17 Talaat Harb Street", source: "https://en.wikipedia.org/wiki/Café_Riche", note: "the article on Downtown writes 29"}
+  stood: true
+  picture: "Cafe Riche.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Café_Riche"
+  - "https://ar.wikipedia.org/wiki/مقهى_ريش"
+  - "https://en.wikipedia.org/wiki/Downtown_Cairo"
+  - "https://en.wikipedia.org/wiki/Talaat_Harb_Street"
+  - "https://en.majalla.com/node/248286/culturecairo’s-social-landmark-where-time-has-stood-still"
+  - "https://scenenow.com/News/Caf-Riche-s-Downtown-Building-Will-be-Turned-Into-a-Boutique-Hotel"
+  - "https://www.localguidetoegypt.com/post/best-bars-nightlife-in-downtown-cairo-baladi-bars-historic-bars-rooftop-bars"
+notes: |
+  The literary café of Cairo, where Naguib Mahfouz held his Friday meetings, the revolutionaries of 1919 printed
+  leaflets in the basement and Umm Kulthum sang in 1923. A German opened it, by the Arabic article; the Frenchman
+  Henry Recine bought and named it in 1914, Greeks followed, and since 1962 its owners have been Egyptian. The article
+  on Talaat Harb Street gives 1921 as its founding and has it moved from the square; the café's own two articles and
+  the press say 1908. By the Arabic article and Majalla it was also shut under President Sadat, with no dates. It is a
+  business in a building no page dates, so the building stands as `true` and the café is a use. The building is to
+  become a boutique hotel.

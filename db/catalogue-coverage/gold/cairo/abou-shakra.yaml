@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abou-shakra
+statements:
+  name: Abou Shakra
+  alias: [أبو شقرة]
+  shape: point
+  placed_in: Egypt > Cairo Governorate
+  within: {value: garden-city, source: "https://www.cairo360.com/venue/restaurants/abou-shakra/"}
+  use: {value: restaurant, source: "https://www.cairo360.com/venue/restaurants/abou-shakra/", note: "no page read says since when at this address"}
+  access: {value: open, source: "https://www.cairo360.com/venue/restaurants/abou-shakra/", note: "by that page of February 2010; one of May 2025 has the chain at work, and no page read tells of this branch's closing"}
+  visible: something
+  address: {value: "69 Qasr al-Ayni Street", source: "https://www.cairo360.com/venue/restaurants/abou-shakra/"}
+  stood: true
+  picture: {rule: "The front of the restaurant in Qasr al-Ayni Street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.cairo360.com/venue/restaurants/abou-shakra/"
+  - "https://www.cairo360.com/article/restaurants/abou-shakra-hearty-food-fare/"
+  - "https://sceneeats.com/Fresh/Egypt-s-Grill-Giant-Aboushakra-Is-Going-Through-a-Spli"
+  - "https://www.localguidetoegypt.com/post/vintage-cairo-15-of-the-oldest-restaurants-bars-and-cafes-in-the-city"
+  - "https://en.wikivoyage.org/wiki/Cairo/Garden_City"
+unmodelled:
+  - fact: "Abou Shakra was founded in 1947 on the banks of the Nile in Downtown Cairo, and is a chain today"
+    missing: "a business's founding at another address before it came to its present one, apart from its use of this building"
+notes: |
+  The grill house of kebab and kofta that grew from one place of 1947 into a chain; the second branch opened in 1989.
+  The branch written is the one Wikivoyage names, in Qasr al-Ayni Street. Whether it is the first one the Local Guide
+  puts "on the banks of the Nile" no page says. In 2025 part of the family split off as Al Abou Shakra, with branches
+  of its own in Heliopolis, Giza and Mohandiseen. No Wikidata item was found and no page read gives its coordinates,
+  so no location is written.
