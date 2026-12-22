@@ -622,6 +622,25 @@ const ERROR_TEXT_RULES = ANSWER_CONTEXTS.flatMap(context => [
   { selector: `${context} CallExpression[callee.property.name='toString'][callee.object.name=/^(e|err|error|\\w+(Err|Error))$/]`, message: ERROR_TEXT },
 ]);
 
+/** What the outside-answer rule says. */
+const OUTSIDE_ANSWER = [
+  'An outside service\'s answer is read by src/services/outsideAnswer.ts (#3389): readJsonAnswer with a schema of the fields',
+  'the client reads, readTextAnswer or readBytesAnswer, each with the service\'s name and the most it may send. A body read',
+  'here is taken in whole, whatever its size, and a cast of it checks nothing. A refusal\'s text is readRefusalText.',
+].join(' ');
+
+/**
+ * A response's body read whole: `response.json()` and its siblings, which take
+ * no argument, while Express's `res.json(body)` takes one. Read by the method's
+ * name, so any receiver counts; `express.json()`, which parses a request, is
+ * the one zero-argument call of the name that is not a body read.
+ */
+const OUTSIDE_ANSWER_RULES = [{
+  selector: 'CallExpression[arguments.length=0]:not([callee.object.name=\'express\'])'
+    + '[callee.property.name=/^(json|text|arrayBuffer|blob|bytes|formData)$/]',
+  message: OUTSIDE_ANSWER,
+}];
+
 /**
  * Every family of `no-restricted-syntax` entries a source file answers to, in
  * one list. ESLint's flat config replaces a rule's options block by block and
@@ -640,7 +659,7 @@ const SOURCE_RULE_FAMILIES = [
   MERGE_SUGGESTION_WRITE_RULES,
   VISIT_SUGGESTION_WRITE_RULES, VISIT_QUESTION_WRITE_RULES, FIND_SITE_LINK_WRITE_RULES,
   KIND_SUGGESTION_WRITE_RULES, PLANNED_KIND_ANSWER_WRITE_RULES, CURATION_LOG_WRITE_RULES, VISIT_WRITE_RULES,
-  ROUTE_REGISTRY_RULES,
+  ROUTE_REGISTRY_RULES, OUTSIDE_ANSWER_RULES,
 ];
 
 /** Every family that closes a table's list of writers, for the seed, which writes them all. */
@@ -789,6 +808,15 @@ export default [
     ignores: ['src/**/*.test.ts', 'src/api/respond.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(),
+    },
+  },
+  // The two readers of answers that are not an outside service's (#3389):
+  // cv-python is this product's own container, and the gold standard's check
+  // reads this product's own API.
+  {
+    files: ['src/services/cv/pythonCvClient.ts', 'src/services/goldStandard/publicReads.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(OUTSIDE_ANSWER_RULES),
     },
   },
   // The two modules the reader predicates are spelled in (#791): every entry
