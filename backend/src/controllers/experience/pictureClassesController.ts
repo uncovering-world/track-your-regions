@@ -19,7 +19,7 @@ import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import type { z } from 'zod/v4';
 import type { PictureClasses } from '../../api/responses/curation.js';
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
+import { MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
 import { offeredLinkSql } from '../../db/readerPredicates.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import { classifyPictures, type PictureToClass } from '../../services/pictureClass/pictureClasses.js';
@@ -56,7 +56,7 @@ export const PICTURES_SQL = `
   ), urls AS (
     SELECT 0 AS rank, e.image_url AS url, NULL::text AS work_type FROM experiences e WHERE e.id = $1
     UNION ALL
-    SELECT 1, m.reported_image_url, NULL FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1
+    SELECT 1, m.reported_image_url, NULL FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1 AND ${kindRecordSql('m')}
     UNION ALL
     SELECT 2, cf.new #>> '{}', NULL FROM held JOIN ${CHANGE_FIELDS} cf ON cf.change_id = held.id
      WHERE cf.field = 'imageUrl' AND jsonb_typeof(cf.new) = 'string'

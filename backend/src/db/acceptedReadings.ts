@@ -14,12 +14,19 @@
  * record in a whole accepts by its own hold, in the statement that writes its
  * view (`componentLineWriter.ts`, `partFieldsWriter.ts`, `castWriter.ts`).
  *
+ * What a part's item gives it is the exception (`ITEM_COLUMNS`): where a
+ * published record in a kind reads the same item, that record's gate is the one
+ * a curator answers, and the component's record holds what is accepted there.
+ * Karnak is a part of Ancient Thebes and a place in Archaeology by one item: an
+ * article Archaeology holds is not accepted by the World Heritage run. An
+ * acceptance here is written on the component's record in the same statement.
+ *
  * The place's shown value is not derived from these columns: no reader names them.
  */
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from './experienceWriter.js';
-import { MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipVisibleSql } from './membership.js';
+import { MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, partRecordSql } from './membership.js';
 import { VIEW_FIELDS, type ViewField } from './sourceViews.js';
 
 /** A field with an accepted reading: a view's, or the credit of its picture alone, read again for the same file. */
@@ -40,6 +47,28 @@ const ACCEPTED_COLUMNS = [
   'accepted_name', 'accepted_subtitle', 'accepted_image_url', 'accepted_image_credit', 'accepted_location', 'accepted_wikipedia_url',
 ] as const;
 
+/** The accepted columns a part's Wikidata item gives, which a component's record holds beside the list's name and coordinate. */
+const ITEM_COLUMNS = ['accepted_subtitle', 'accepted_image_url', 'accepted_image_credit', 'accepted_wikipedia_url'] as const;
+
+const itemColumnsOf = (alias: string): string => ITEM_COLUMNS.map(column => `${alias}.${column}`).join(', ');
+
+/** The record `alias` in a kind is published, admitted, and holds a run's reading. */
+const readAndPublished = (alias: string): string =>
+  `${kindRecordSql(alias)} AND ${membershipVisibleSql(alias)} AND ${membershipAdmittedSql(alias)} AND ${alias}.reported_name IS NOT NULL`;
+
+/**
+ * The published record in a kind that reads the item of the component's record
+ * `component`, as a lateral join's row under `alias`: its id and what is
+ * accepted there of what the item gives. No row where the part has none, and
+ * the component's record accepts by its own site's hold.
+ */
+export function kindReadingOfItemSql(component: string, alias: string): string {
+  return `(SELECT same.id, ${itemColumnsOf('same')} FROM ${MEMBERSHIPS} same
+            WHERE same.experience_id = ${component}.experience_id AND ${readAndPublished('same')}
+              AND same.external_id = ANY(${component}.wikidata_items)
+            ORDER BY same.id LIMIT 1) ${alias}`;
+}
+
 /** The accepted readings of `alias`, in the order `ACCEPTED_COLUMNS` names them. */
 const acceptedOf = (alias: string): string => ACCEPTED_COLUMNS.map(column => `${alias}.${column}`).join(', ');
 
@@ -52,7 +81,8 @@ const sameReading = (rec: string, own: string): string =>
  * on it and on every record reading the same item. A picture is accepted with
  * its credit, and a credit alone only beside the picture already accepted.
  * `fallback` is the credit the caller read from Commons for the picture its
- * `url` names, taken where the view recorded none. Nothing is written where nothing differs, the common
+ * `url` names, taken where the view recorded none. A part's component records
+ * of the same item follow. Nothing is written where nothing differs, the common
  * pass of a run.
  */
 export async function acceptReadings(
@@ -66,7 +96,7 @@ export async function acceptReadings(
   const takes = (field: AcceptedField) => `'${field}' = ANY($3::text[])`;
   await client.query(
     `WITH reading AS (
-       SELECT rec.id,
+       SELECT rec.id, rec.external_id, ${readAndPublished('rec')} AS published,
               CASE WHEN ${takes('name')} THEN own.reported_name ELSE rec.accepted_name END AS accepted_name,
               CASE WHEN ${takes('subtitle')} THEN own.reported_subtitle ELSE rec.accepted_subtitle END AS accepted_subtitle,
               CASE WHEN ${takes('imageUrl')} THEN own.reported_image_url ELSE rec.accepted_image_url END AS accepted_image_url,
@@ -80,6 +110,12 @@ export async function acceptReadings(
          FROM ${MEMBERSHIPS} own
          JOIN ${MEMBERSHIPS} rec ON ${sameReading('rec', 'own')}
         WHERE own.id = $2 AND own.experience_id = $1 AND ${kindRecordSql('own')}
+     ), component AS (
+       UPDATE ${MEMBERSHIPS} part
+          SET (${ITEM_COLUMNS.join(', ')}) = (${itemColumnsOf('answered')}), updated_at = NOW()
+         FROM (SELECT * FROM reading WHERE published ORDER BY id LIMIT 1) answered
+        WHERE part.experience_id = $1 AND ${partRecordSql('part')} AND answered.external_id = ANY(part.wikidata_items)
+          AND (${itemColumnsOf('part')}) IS DISTINCT FROM (${itemColumnsOf('answered')})
      )
      UPDATE ${MEMBERSHIPS} rec
         SET (${ACCEPTED_COLUMNS.join(', ')}) = (${acceptedOf('reading')}), updated_at = NOW()
@@ -121,9 +157,7 @@ export async function acceptPublishedRecord(
        SELECT own.id, ${acceptedOf('twin')}
          FROM ${MEMBERSHIPS} own
          JOIN ${MEMBERSHIPS} twin ON ${sameReading('twin', 'own')} AND twin.id <> own.id
-                                 AND ${membershipVisibleSql('twin')} AND ${membershipAdmittedSql('twin')}
-                                 -- One no run has written yet holds no reading of the item.
-                                 AND twin.reported_name IS NOT NULL
+                                 AND ${readAndPublished('twin')}
         WHERE own.id = $2 AND own.experience_id = $1 AND ${kindRecordSql('own')}
         ORDER BY twin.id
         LIMIT 1

@@ -5,6 +5,7 @@ import { lockExperience } from './experienceWriter.js';
 import { writeHeldLineFields } from './partFieldsWriter.js';
 import { insertChange } from '../testSupport/changes.js';
 import { writeComponentLines, type ComponentLine } from '../services/sync/componentLineWriter.js';
+import { writeComponentContents } from '../services/sync/componentContentWriter.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../services/sync/experienceUpsert.js';
 import { clearUnshowablePicture, writeFoundPicture } from '../services/sync/pictureRepair.js';
 import { acceptSourceUnderLock } from '../controllers/experience/acceptSourceController.js';
@@ -171,6 +172,7 @@ const WORSHIP = 'Places of worship';
 const MONUMENTS = 'Monuments & memorials';
 const HERITAGE = 'UNESCO World Heritage Sites';
 const TOWERS = 'Towers';
+const ARCHAEOLOGY = 'Archaeology';
 const RENAMED = { name: 'Marble Arch (London)' };
 
 describe("a source's reading is accepted (ADR-0287)", () => {
@@ -473,9 +475,104 @@ describe("a source's reading is accepted (ADR-0287)", () => {
       expect(await karnak()).toMatchObject({ name: 'Temple of Karnak', lon: KARNAK.lon, agrees: true });
       await write([MOVED, LUXOR]);
       expect(await karnak()).toMatchObject({ name: 'Precinct of Amun-Re', lon: MOVED.lon, agrees: true });
-      // The line leaves the list: its record holds no view, and nothing accepted.
+      // The line leaves the list: its record holds no view, nor an accepted one; what its item gave is not the list's, and stays.
+      await pool.query(
+        `UPDATE source_records SET reported_subtitle = 'temple complex in Egypt', accepted_subtitle = 'temple complex in Egypt'
+          WHERE whole_id = $1 AND external_id = $2`, [THEBES, KARNAK.ref],
+      );
       await write([LUXOR, { ...LUXOR, ref: '93450-003', name: 'Valley of the Kings', lon: 32.6014, lat: 25.7402 }]);
       expect(await karnak()).toMatchObject({ name: null, lon: null });
+      expect((await pool.query(
+        'SELECT reported_subtitle, accepted_subtitle FROM source_records WHERE whole_id = $1 AND external_id = $2', [THEBES, KARNAK.ref],
+      )).rows[0]).toEqual({ reported_subtitle: 'temple complex in Egypt', accepted_subtitle: 'temple complex in Egypt' });
+    });
+
+    describe('that Archaeology holds too, by the same item', () => {
+      const ITEM_OF_KARNAK = 'Q93450001';
+      const FIRST = 'https://en.wikipedia.org/wiki/Karnak';
+      const SECOND = 'https://en.wikipedia.org/wiki/Precinct_of_Amun-Re';
+      const PICTURE_CREDIT = creditOf('First photographer');
+
+      /** The World Heritage run's pass over Karnak's item. */
+      const itemGives = (articleUrl: string, subtitle = 'temple complex in Egypt') => writeComponentContents(
+        THEBES, [{ ref: KARNAK.ref, imageUrl: file('karnak'), imageCredit: { ...PICTURE_CREDIT, licenseUrl: null, detailsUrl: null }, subtitle, articleUrl }],
+        { sourceId: sources[HERITAGE], syncLogId: null },
+      );
+      /** Archaeology's run over the same item. */
+      const archaeologyReads = (placeId: number, wikipediaUrl: string) => run(ARCHAEOLOGY, placeId, {
+        name: 'Karnak', subtitle: 'temple complex in Egypt', lon: KARNAK.lon, lat: KARNAK.lat, imageUrl: file('karnak'),
+        metadata: { imageCredit: { ...PICTURE_CREDIT, licenseUrl: null, detailsUrl: null }, wikipediaUrl },
+      }, ITEM_OF_KARNAK);
+      const componentArticle = async () => (await pool.query<{ reported: string; accepted: string | null; subtitle: string | null; written: string }>(
+        `SELECT reported_wikipedia_url AS reported, accepted_wikipedia_url AS accepted, accepted_subtitle AS subtitle, xmin::text AS written
+           FROM source_records WHERE whole_id = $1 AND external_id = $2`, [THEBES, KARNAK.ref],
+      )).rows[0];
+
+      /** Karnak as both know it, with its first article, still waiting in Archaeology. Answers the part's id. */
+      async function arriving(): Promise<number> {
+        await write([KARNAK, LUXOR]);
+        const { rows: [{ part }] } = await pool.query<{ part: number }>(
+          `UPDATE source_records SET wikidata_items = ARRAY[$3] WHERE whole_id = $1 AND external_id = $2 RETURNING experience_id AS part`,
+          [THEBES, KARNAK.ref, ITEM_OF_KARNAK],
+        );
+        await itemGives(FIRST);
+        await pool.query(
+          `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state)
+           SELECT $1, s.kind_id, s.id, $3, 'pending' FROM experience_sources s WHERE s.id = $2`, [part, sources[ARCHAEOLOGY], ITEM_OF_KARNAK],
+        );
+        await archaeologyReads(part, FIRST);
+        return part;
+      }
+
+      /** Karnak published in Archaeology. */
+      async function twice(): Promise<number> {
+        const part = await arriving();
+        expect((await publishUnderLock(part, curatorId, null, {})).refusal).toBeUndefined();
+        return part;
+      }
+
+      it('not past its gate: an article Archaeology holds, until a curator publishes it there', async () => {
+        const part = await twice();
+        const { held, log } = await archaeologyReads(part, SECOND);
+        expect(held).toEqual(['metadata.wikipediaUrl']);
+        await itemGives(SECOND);
+        const waiting = await componentArticle();
+        expect(waiting).toMatchObject({ reported: SECOND, accepted: FIRST, subtitle: 'temple complex in Egypt' });
+        // The same run again writes nothing.
+        await itemGives(SECOND);
+        expect(await componentArticle()).toEqual(waiting);
+
+        const { refusal } = await publishUnderLock(part, curatorId, null, { expectedSyncLogId: log });
+        expect(refusal).toBeUndefined();
+        expect(await componentArticle()).toMatchObject({ reported: SECOND, accepted: SECOND });
+      });
+
+      it('nor one a curator refused there', async () => {
+        const part = await twice();
+        await pool.query(
+          `INSERT INTO experience_held_decisions (experience_id, field, answer, value) VALUES ($1, 'metadata.wikipediaUrl', 'refused', $2::jsonb)`,
+          [part, JSON.stringify(SECOND)],
+        );
+        await archaeologyReads(part, SECOND);
+        await itemGives(SECOND);
+        expect(await componentArticle()).toMatchObject({ reported: SECOND, accepted: FIRST });
+      });
+
+      it('and by its own hold while Archaeology has not published it', async () => {
+        await arriving();
+        await itemGives(SECOND);
+        expect(await componentArticle()).toMatchObject({ reported: SECOND, accepted: SECOND });
+      });
+
+      it("a picture repair's for the item, on both records", async () => {
+        const part = await twice();
+        expect(await writeFoundPicture({ id: part, external_id: ITEM_OF_KARNAK }, file('repair'), {
+          author: 'Repairer', license: 'CC0', licenseUrl: null, detailsUrl: null, attributionRequired: false,
+        })).toBe('written');
+        expect((await pool.query(
+          `SELECT accepted_image_url AS image, accepted_image_credit ->> 'author' AS author FROM source_records WHERE experience_id = $1 ORDER BY id`, [part],
+        )).rows).toEqual([{ image: file('repair'), author: 'Repairer' }, { image: file('repair'), author: 'Repairer' }]);
+      });
     });
 
     it('not while its line is held, and then the field a curator publishes', async () => {

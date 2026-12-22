@@ -75,6 +75,16 @@ const stored = async () => (await pool.query<{
      FROM source_records rec JOIN experiences part ON part.id = rec.experience_id WHERE rec.id = $1`, [record],
 )).rows[0];
 
+/** What the record holds of its item, reported and accepted: subtitle, picture, credit, article. */
+const readingOf = async (id: number) => (await pool.query<{ reported: unknown[]; accepted: unknown[] }>(
+  `SELECT jsonb_build_array(reported_subtitle, reported_image_url, reported_image_credit, reported_wikipedia_url) AS reported,
+          jsonb_build_array(accepted_subtitle, accepted_image_url, accepted_image_credit, accepted_wikipedia_url) AS accepted
+     FROM source_records WHERE id = $1`, [id],
+)).rows[0];
+const NOTHING = [null, null, null, null];
+const OWN_READING = [null, OWN_PICTURE, CREDIT, null];
+const WIDER_READING = ['Roman colony', WIDER_PICTURE, CREDIT, 'https://en.wikipedia.org/wiki/A_colony'];
+
 /** The run's pass over the part: its reference resolved to the wider item, and that item's contents. */
 async function runPass(): Promise<void> {
   await writeLineItems(SITE, [{ ref: '9944-001', item: WIDER }]);
@@ -141,6 +151,51 @@ describe("a part's item named on its own card (#1944)", () => {
         part: { recordId: record, site: 'Limes fixture', ref: '9944-001', replaced: WIDER, fields: ['image_url', 'subtitle', 'metadata.wikipediaUrl'] },
       },
     }]);
+  });
+
+  it("keeps what the named item gives as the record's accepted reading, and empties it as the item is handed back (#3350)", async () => {
+    expect(await readingOf(record)).toEqual({ reported: WIDER_READING, accepted: WIDER_READING });
+    await setPartItemUnderLock({ partId: part, recordId: record, answerer: SITE }, curatorId, null, { item: OWN, shown: WIDER }, OWN_CONTENT);
+    expect(await readingOf(record)).toEqual({ reported: OWN_READING, accepted: OWN_READING });
+    await runPass();
+    expect(await readingOf(record)).toEqual({ reported: OWN_READING, accepted: OWN_READING });
+
+    await releasePartItem({ params: { id: part, recordId: record }, body: { shown: OWN }, caller: caller() });
+    expect(await readingOf(record)).toEqual({ reported: NOTHING, accepted: NOTHING });
+    await runPass();
+    expect(await readingOf(record)).toEqual({ reported: WIDER_READING, accepted: WIDER_READING });
+  });
+
+  it('keeps what the named item gives while the line is off the list, and after it returns (#3350)', async () => {
+    await setPartItemUnderLock({ partId: part, recordId: record, answerer: SITE }, curatorId, null, { item: OWN, shown: WIDER }, OWN_CONTENT);
+    const praetorium = { name: 'Praetorium', ref: '9944-001', lon: 6.9589, lat: 50.9381 };
+    const others = [{ name: 'Harbour', ref: '9944-002', lon: 6.9612, lat: 50.9370 }, { name: 'Wall', ref: '9944-003', lon: 6.9571, lat: 50.9412 }];
+    await writeComponentLines(SITE, others, RUN);
+    expect(await readingOf(record)).toEqual({ reported: OWN_READING, accepted: OWN_READING });
+    await writeComponentLines(SITE, [praetorium, ...others], RUN);
+    await runPass();
+    expect(await readingOf(record)).toEqual({ reported: OWN_READING, accepted: OWN_READING });
+  });
+
+  it("gives the other site's record of the same item the same reading, and leaves it there when this one is handed back (#3350)", async () => {
+    const other = await secondSiteLine();
+    await pool.query(`UPDATE source_records SET wikidata_items = ARRAY[$2]::text[] WHERE id = $1`, [other, OWN]);
+    await setPartItemUnderLock({ partId: part, recordId: record, answerer: SITE }, curatorId, null, { item: OWN, shown: WIDER }, OWN_CONTENT);
+    expect(await readingOf(other)).toEqual({ reported: OWN_READING, accepted: OWN_READING });
+
+    await releasePartItem({ params: { id: part, recordId: record }, body: { shown: OWN }, caller: caller() });
+    expect(await readingOf(record)).toEqual({ reported: NOTHING, accepted: NOTHING });
+    expect(await readingOf(other)).toEqual({ reported: OWN_READING, accepted: OWN_READING });
+  });
+
+  it('accepts a held value of the item once it is published, a picture with its credit (#3350)', async () => {
+    const written = await inTransaction(async client => {
+      const site = await lockExperience(client, SITE);
+      return writeHeldLineFields(client, site!.lock, record, [{ field: 'image_url', value: OWN_PICTURE }]);
+    });
+    expect(written).toEqual({ keptOut: [] });
+    const published = ['Roman colony', OWN_PICTURE, null, 'https://en.wikipedia.org/wiki/A_colony'];
+    expect(await readingOf(record)).toEqual({ reported: published, accepted: published });
   });
 
   it('takes the item off: the part holds nothing, and the run does not put the item back', async () => {
@@ -390,6 +445,7 @@ describe("a part's item named on its own card (#1944)", () => {
     });
     expect(written).toEqual({ keptOut: ['subtitle'] });
     expect(await stored()).toEqual({ item: OWN, chosen: true, image_url: OWN_PICTURE, subtitle: null, article: null });
+    expect(await readingOf(record)).toEqual({ reported: OWN_READING, accepted: OWN_READING });
   });
 
   it("refuses a release that starts while another site's curator is saving a choice on the part, writing nothing", async () => {
@@ -467,6 +523,27 @@ describe("a part's item named on its own card (#1944)", () => {
       run.release();
     }
     expect(await stored()).toMatchObject({ item: null, chosen: true, subtitle: null });
+  });
+
+  it("leaves the reading of a record whose part took a curator's choice while the run was reading it (#3350)", async () => {
+    const other = await secondSiteLine();
+    const curator = await pool.connect();
+    try {
+      await curator.query('BEGIN');
+      const site = await lockExperience(curator, SITE);
+      await setPartRecordItem(curator, site!.lock, record, OWN, OWN_CONTENT);
+      // The other site's run compares the part before the choice commits, so it waits on the part's row.
+      const running = writeComponentContents(OTHER_SITE, [{
+        ref: '9945-001', imageUrl: WIDER_PICTURE, imageCredit: CREDIT, subtitle: 'Roman colony', articleUrl: null,
+      }], RUN);
+      await new Promise(resolve => setTimeout(resolve, 200));
+      await curator.query('COMMIT');
+      expect(await running).toEqual([]);
+    } finally {
+      curator.release();
+    }
+    expect(await readingOf(other)).toEqual({ reported: NOTHING, accepted: NOTHING });
+    expect(await stored()).toMatchObject({ item: OWN, chosen: true, image_url: OWN_PICTURE });
   });
 
   it("reads the part after a run's write that held its row, so the item named clears what that run wrote", async () => {

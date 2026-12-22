@@ -121,6 +121,20 @@ describe('a twin is named apart across the catalogue (#1967)', () => {
     expect(renames(publicArtRun)).toBe(false);
   });
 
+  it("takes no hint from a World Heritage component's item, which is no source of the place's name", async () => {
+    // Monuments & memorials says nothing that names the memorial apart, so its label stays bare.
+    await seed(TREPTOWER, TREPTOWER_ID, [monuments], LABEL, 'pending');
+    await seed(TIERGARTEN, TIERGARTEN_ID, [monuments], LABEL);
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at, reported_subtitle)
+       VALUES ($1, $1, 10, '9481-001', 'verified', NOW(), 'memorial in Berlin''s Treptower Park')`, [TREPTOWER],
+    );
+
+    await upsertExperienceRecord(record(monuments, { subtitle: null }));
+
+    expect(await name(TREPTOWER)).toBe(LABEL);
+  });
+
   it('keeps the label bare once its twin leaves the catalogue', async () => {
     await seed(TREPTOWER, TREPTOWER_ID, [publicArt, monuments], NAMED_APART, 'pending');
     await seed(TIERGARTEN, TIERGARTEN_ID, [monuments], LABEL);

@@ -209,6 +209,13 @@ describe("a site's candidate component items (#1272)", () => {
       wikidata_item: BOLOGA_FORT, claimed: true, image_url: PICTURE, credit: CREDIT,
       description: 'Roman fort in Cluj County, Romania',
     });
+    // The item gives no article; what it gives is the record's reading, accepted (#3350).
+    expect((await pool.query(
+      `SELECT accepted_subtitle AS subtitle, accepted_image_url AS image, accepted_image_credit AS credit,
+              (reported_subtitle, reported_image_url, reported_image_credit) IS NOT DISTINCT FROM
+              (accepted_subtitle, accepted_image_url, accepted_image_credit) AS agrees
+         FROM source_records WHERE id = $1`, [records.bologa],
+    )).rows[0]).toEqual({ subtitle: 'Roman fort in Cluj County, Romania', image: PICTURE, credit: CREDIT, agrees: true });
     // The fort is the component's item now, so its other candidate is moot and goes;
     // the refusal stays, which is what keeps the candidate from coming back.
     expect(await answersOf()).toEqual([
