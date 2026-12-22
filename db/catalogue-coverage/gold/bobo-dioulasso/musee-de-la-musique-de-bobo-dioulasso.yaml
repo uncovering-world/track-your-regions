@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-de-la-musique-de-bobo-dioulasso
+statements:
+  name: "Musée de la Musique d'hier et d'aujourd'hui"
+  alias: [Musée de la Musique de Bobo-Dioulasso]
+  shape: point
+  location: {value: {lat: 11.18977, lon: -4.32252}, source: "https://www.openstreetmap.org/node/2655728466", note: "OpenStreetMap's node of the museum, on the Boulevard de la Révolution; no page read gives its coordinates"}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  use: {value: museum, from: "2002-03", until: "", source: "https://discover-burkinafaso.com/bobo-dioulasso-attractions/", note: "opened by the association ASPAC"}
+  closure: {source: "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/", note: "\"now permanently closed\", read in a guide of 27 May 2026, which gives no date"}
+  access: {value: none, source: "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"}
+  stood: true
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+  - "https://www.openstreetmap.org/node/2655728466"
+notes: |
+  Drums, balafons, flutes and harp-lutes of the peoples of Burkina Faso, collected from 1993 and shown by the
+  association for the safeguard of the cultural heritage. One traveller who was in the city early in 2026 found it
+  shut for good; the Routard still describes it. No page read gives its address; the map puts it on
+  the Boulevard de la Révolution, by the seat of the culture week.

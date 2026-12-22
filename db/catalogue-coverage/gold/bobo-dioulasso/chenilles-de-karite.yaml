@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chenilles-de-karite
+statements:
+  name: Chenilles de karité
+  alias: [Chitoumou, Shea caterpillars]
+  shape: none
+  placed_in: {value: Burkina Faso, source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso", note: "fried and sold on the streets of Bobo-Dioulasso; the English article gives West Africa as a whole"}
+  season: {value: "held:06/07~", source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso", note: "June and July by the guide; its months are written as about, since the picture is of 3 September"}
+  season_rule: {value: "Sold fried on the streets in June and July", source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cirina_butyrospermi"
+  picture: "2015.09-433-015ap(camjpg) Cirina butyrospermi(Saturniidae,Lepidoptera),larva(caterpillar),'chitoumou'='chenille de karité',sheabutter,bread Boromo,BF thu03sep2015-1359h.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://en.wikipedia.org/wiki/Cirina_butyrospermi"
+unmodelled:
+  - fact: "Shea caterpillars are eaten in all of Burkina Faso, and a traveller in Bobo-Dioulasso expects them on its streets in season"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+notes: |
+  The caterpillars of the moth Cirina butyrospermi, which live on the shea tree alone: fried till they crunch, and
+  eaten like chips or in a piece of bread. The picture was taken in the first days of September, so the guide's
+  months are written as about. The species has an item, Q13468340, which is not the dish's.

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: riz-sauce
+statements:
+  name: Riz sauce
+  alias: [Rice and sauce]
+  shape: none
+  placed_in: {value: Burkina Faso, source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso", note: "sold on almost every corner of Bobo-Dioulasso"}
+  picture: "Riz sauce épinard.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
+unmodelled:
+  - fact: "Riz sauce is a dish of all Burkina Faso that a traveller in Bobo-Dioulasso expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+notes: |
+  Boiled white rice under a ladle of sauce: tomato or leaves. The plainest street meal. No article or item is of it.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sortie-des-masques
+statements:
+  name: Sortie des masques
+  alias: [Masques de Dioulassoba, Fête des masques, Sangâbâ, Grandes funérailles bobo]
+  shape: none
+  placed_in: {value: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso, source: "https://www.ouestinfo.bf/sangaba-a-bobo-dioulasso-dans-larene-des-masques/", note: "the masks of the Bobo of Dioulassoba and of the villages the city has grown round"}
+  season_rule: {value: "On no fixed day: when a community holds its great funerals; the Sangâbâ of Dioulassoba began on 14 April in 2024", source: "https://www.ouestinfo.bf/sangaba-a-bobo-dioulasso-dans-larene-des-masques/"}
+  access: {value: open, source: "https://lefaso.net/Derive-des-masques-a-Bobo-Dioulasso-Les-sages-s-inquietent", note: "strangers may watch and owe nobody money for it, say the elders; the masks whip those who provoke them"}
+  picture: "Sortie des masques à Bobo Dioulasso.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.ouestinfo.bf/sangaba-a-bobo-dioulasso-dans-larene-des-masques/"
+  - "https://lefaso.net/Derive-des-masques-a-Bobo-Dioulasso-Les-sages-s-inquietent"
+  - "https://visiteburkina.com/culture/ethnies/ethnies-bobo"
+unmodelled:
+  - fact: "The masks come out in Dioulassoba, in Tounouma and in the villages round the city, each for its own funerals"
+    missing: "the places of a rite, which held_at would have to name whole; only Dioulassoba has a file"
+notes: |
+  Dancers hidden under fibre, leaves or carved wood, who are the spirits of the bush and not men, whirl to drums and
+  flutes at the great funerals, held long after the burial for several dead at once. They stand for the buffalo, the
+  panther or the eagle, and lash the young men who have not been initiated. Only those who are may say who is under
+  a mask. The picture is of masks in the street on 14 April 2024.

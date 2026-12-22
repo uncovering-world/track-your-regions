@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedrale-notre-dame-de-lourdes
+ids: {wikidata: Q21008042}
+statements:
+  name: Cathédrale Notre-Dame-de-Lourdes de Bobo-Dioulasso
+  alias: [Cathedral of Our Lady of Lourdes, Bobo-Dioulasso Cathedral]
+  shape: point
+  location: {lat: 11.17821, lon: -4.30307}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  dedicated_to: [Q21532387]
+  construction: {from: "1957", until: "1961", source: "https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-de-Lourdes_de_Bobo-Dioulasso"}
+  use: {value: cathedral, from: "1961", source: "https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-de-Lourdes_de_Bobo-Dioulasso"}
+  closure: {from: "2020-07", until: "2021-05-16", source: "https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-de-Lourdes_de_Bobo-Dioulasso", note: "for its restoration"}
+  access: {value: open, source: "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-de-Lourdes_de_Bobo-Dioulasso"
+  stood: {from: "1961", source: "https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-de-Lourdes_de_Bobo-Dioulasso"}
+  picture: "Kathedrale von Bobo-Dioulasso 01.jpg"
+  outline: {osm: way/285874612}
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-de-Lourdes_de_Bobo-Dioulasso"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
+notes: |
+  The red-brick cathedral of the archdiocese, between the station and the market. Daniel Ouezzin Coulibaly laid its
+  first stone in 1957. Its pews are carved with scenes of the Old and the New Testament.

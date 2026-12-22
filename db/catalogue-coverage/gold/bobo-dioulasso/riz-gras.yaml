@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: riz-gras
+ids: {wikidata: Q27825880}
+statements:
+  name: Riz gras
+  alias: [Riz au gras]
+  shape: none
+  placed_in:
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Riz_gras", note: "the dish of parties in the towns"}
+    - {value: Benin, source: "https://en.wikipedia.org/wiki/Riz_gras"}
+    - {value: Guinea, source: "https://en.wikipedia.org/wiki/Riz_gras"}
+    - {value: Côte d'Ivoire, source: "https://en.wikipedia.org/wiki/Riz_gras"}
+    - {value: Togo, source: "https://en.wikipedia.org/wiki/Riz_gras"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Riz_gras", note: "as tiebou djen, with much fish"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Riz_gras"
+  picture: "Riz gras à la viande de boeuf.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Riz_gras"
+  - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
+unmodelled:
+  - fact: "Riz gras is a dish of all Burkina Faso and its neighbours that a traveller in Bobo-Dioulasso expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+notes: |
+  Rice cooked in the fat and tomato of its own stew, with meat, cabbage, aubergine and carrots laid on top. It is
+  the French-speaking lands' jollof.

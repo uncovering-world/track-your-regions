@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: poulet-braise
+ids: {wikidata: Q86681753}
+statements:
+  name: Poulet braisé
+  alias: [Poulet bicyclette, Poulet télévisé, Poulet flambé]
+  shape: none
+  placed_in:
+    - {value: Burkina Faso, source: "https://fr.wikipedia.org/wiki/Cuisine_burkinabè", note: "\"the legendary poulet-bicyclette\""}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Poulet-bicyclette"
+  picture: "Poulet braisé au Burkina Faso.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Poulet-bicyclette"
+  - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
+unmodelled:
+  - fact: "The poulet bicyclette of Burkina Faso has a protected label for its free-range raising"
+    missing: "a protected designation of a food and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "Grilled free-range chicken is a dish of all Burkina Faso that a traveller in Bobo-Dioulasso expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+notes: |
+  A lean village chicken split, marinated and grilled over charcoal. The item is the bird as food, under the name
+  the dish goes by; the article is of the breed, whose name is used in Côte d'Ivoire, Senegal and Benin too.

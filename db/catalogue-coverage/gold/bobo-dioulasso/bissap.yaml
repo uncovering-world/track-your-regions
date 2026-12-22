@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bissap
+ids: {wikidata: Q20855190}
+statements:
+  name: Bissap
+  alias: [Jus de bissap, Hibiscus juice, Roselle juice]
+  shape: none
+  placed_in:
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Benin, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "in its north"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  picture: "Bissap.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  - "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+unmodelled:
+  - fact: "Bissap is drunk in all of West Africa, and a traveller in Bobo-Dioulasso is offered it as a guest"
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  The red calyces of the roselle steeped, sweetened and drunk cold, with mint or ginger. The file is of the West
+  African drink under its name there; Egypt's karkadeh is the same infusion with a file of its own in Cairo's gold.

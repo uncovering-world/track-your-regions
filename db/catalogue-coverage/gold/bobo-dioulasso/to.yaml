@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: to
+ids: {wikidata: Q3547016}
+statements:
+  name: Tô
+  alias: [Saghbo]
+  shape: none
+  placed_in:
+    - {value: Burkina Faso, source: "https://fr.wikipedia.org/wiki/Tô_(mets)", note: "the national dish"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Tô_(mets)"}
+    - {value: Côte d'Ivoire, source: "https://fr.wikipedia.org/wiki/Tô_(mets)"}
+    - {value: Niger, source: "https://fr.wikipedia.org/wiki/Tô_(mets)"}
+    - {value: Benin, source: "https://fr.wikipedia.org/wiki/Tô_(mets)"}
+    - {value: Togo, source: "https://fr.wikipedia.org/wiki/Tô_(mets)"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Tô_(mets)"
+  picture: "Assiette de to de sorgho rouge à la sauce baobab.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Tô_(mets)"
+  - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
+  - "https://en.wikipedia.org/wiki/Burkinabe_cuisine"
+unmodelled:
+  - fact: "Tô is the national dish of Burkina Faso, which a traveller in Bobo-Dioulasso expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
+notes: |
+  A stiff paste of millet, maize or sorghum flour, soured with tamarind or lemon, eaten by hand with a sauce of
+  okra, sorrel or baobab leaves, with meat when there is some.

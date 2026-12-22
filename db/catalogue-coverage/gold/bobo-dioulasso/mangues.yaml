@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mangues
+statements:
+  name: Mangoes of Bobo-Dioulasso
+  alias: [Mangues, Mangues de Bobo-Dioulasso]
+  shape: none
+  placed_in: {value: Burkina Faso > Guiriko > Houet, source: "https://www.lexpressdufaso-bf.com/saison-des-mangues-a-bobo-dioulasso-un-fruit-prise-mais-rare-dans-les-marches/", note: "the mangoes sold in Bobo-Dioulasso; the fruit itself is of the whole tropics"}
+  season: {value: "open:04/11", source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"}
+  season_rule: {value: "From April to November", source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"}
+  picture: "Colonne de mangue.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://www.lexpressdufaso-bf.com/saison-des-mangues-a-bobo-dioulasso-un-fruit-prise-mais-rare-dans-les-marches/"
+  - "https://www.lexpressdufaso-bf.com/economie-de-la-ville-de-bobo-dioulasso-une-matinee-au-marche-de-fruits-et-legumes/"
+notes: |
+  The mangoes fill the fruit market of Bobo-Dioulasso in heaps, and lorries load them for export. In April 2026
+  there were few and they were dear. Q169 is the fruit in general, and is not written.

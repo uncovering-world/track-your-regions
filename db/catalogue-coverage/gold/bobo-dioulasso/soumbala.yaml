@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soumbala
+ids: {wikidata: Q2006912}
+statements:
+  name: Soumbala
+  alias: [Sumbala, Dawadawa, Iru, Netetou]
+  shape: none
+  placed_in:
+    - {value: Burkina Faso, source: "https://fr.wikipedia.org/wiki/Cuisine_burkinabè", note: "in riz gras au soumbala"}
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Iru_(condiment)", note: "by its Yoruba and Hausa names, iru and dawadawa"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Soumbala"
+  picture: "Sumbala balls and the African locust bean seeds they are prepared from (Kera (Dédougou District), Burkina Faso, June 2014).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Soumbala"
+  - "https://en.wikipedia.org/wiki/Iru_(condiment)"
+  - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
+unmodelled:
+  - fact: "Soumbala seasons the cooking of all West Africa, and a traveller in Bobo-Dioulasso expects it there"
+    missing: "a food of many countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  Seeds of the néré tree boiled, fermented for three or four days and rolled into strong-smelling balls that season
+  sauces and rice. The pages name the peoples that make it, from the Wolof to the Yoruba, and few countries, so only
+  the two they tie it to are written.

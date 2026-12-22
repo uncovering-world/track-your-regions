@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pics-de-sindou
+ids: {wikidata: Q1269736}
+statements:
+  name: Pics de Sindou
+  alias: [Aiguilles de Sindou, Sindou Peaks]
+  shape: area
+  location: {lat: 10.65732, lon: -5.15235}
+  placed_in: Burkina Faso > Tannounyan > Léraba > Sindou
+  access: {value: open, source: "https://fr.wikipedia.org/wiki/Pics_de_Sindou", note: "by footpaths from the car park on the south side"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Pics_de_Sindou"
+  picture: "Pics de Sindou WP32 SDr9756.JPG"
+  outline: {osm: way/286444253}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Pics_de_Sindou"
+  - "https://www.burkinatourism.com/Les-Pics-de-Sindou-Un-Patrimoine-Impressionnant-au-Burkina-Faso.html"
+unmodelled:
+  - fact: "The Pics de Sindou are protected by a nature reserve of the same name"
+    missing: "a protected area over a place: the kind says that it is a landmark, and no field holds the reserve"
+notes: |
+  A chain of sandstone needles beside the town of Sindou, 45 km west of Banfora, worn by wind and rain, which the
+  Senufo hold to be a mystic place that protects from danger. It lies in Banfora's country, and Bobo-Dioulasso's
+  guides name it as an excursion.

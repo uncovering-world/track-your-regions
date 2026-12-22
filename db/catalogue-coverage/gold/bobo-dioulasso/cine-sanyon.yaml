@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cine-sanyon
+ids: {wikidata: Q60334132}
+statements:
+  name: Ciné Sanyon
+  alias: [Ciné Sagnon]
+  shape: point
+  location: {lat: 11.18057, lon: -4.29795}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  use: {value: cinema, from: "2007-10", until: "", source: "https://libreinfo.net/bobo-dioulasso-les-infrastructures-culturelles-se-meurent-les-acteurs-sindignent/", note: "opened in October 2007 by the newspaper; a photograph of January 2006 shows it finished, with a poster up"}
+  closure: {from: "2020-06-02", source: "https://www.sidwaya.info/leopold-toe-directeur-regional-de-la-cnss-bobo/", note: "its operator's lease ended; still shut in April 2023, but for its restaurant"}
+  access: {value: none, source: "https://libreinfo.net/bobo-dioulasso-les-infrastructures-culturelles-se-meurent-les-acteurs-sindignent/", note: "hired out by the day now and then: the FESPACO film festival listed screenings in it from 20 to 23 March 2025"}
+  visible: something
+  address: {value: "Off the Avenue de la République", source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"}
+  stood: true
+  picture: "BoboDioulasso-CineSanyonE.JPG"
+  outline: {osm: way/338651524}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://libreinfo.net/bobo-dioulasso-les-infrastructures-culturelles-se-meurent-les-acteurs-sindignent/"
+  - "https://www.sidwaya.info/leopold-toe-directeur-regional-de-la-cnss-bobo/"
+  - "https://fespaco.bf/wp-content/uploads/2025/03/FESPACO_BOBO_2025_PROGRAMME_GENERAL_OK1.pdf"
+  - "https://fr.wikipedia.org/wiki/Bobo-Dioulasso"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+notes: |
+  The largest cinema of the region of Bobo-Dioulasso, owned since 2006 by the national social security fund. A
+  film-maker of the city, Drissa Touré, ran it for a few months and gave up for want of a contract. The French
+  article says that none of the city's four cinemas has worked for more than ten years. It bears the name of the
+  Houët's tributary.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balafon
+statements:
+  name: Balafon
+  alias: [Bala, Balani, Djéguélé, Practices linked to the balafon of the Senufo communities]
+  shape: none
+  placed_in:
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Balafon"}
+    - {value: Mali, source: "https://en.wikipedia.org/wiki/Balafon"}
+    - {value: Guinea, source: "https://en.wikipedia.org/wiki/Balafon"}
+    - {value: Côte d'Ivoire, source: "https://fr.wikipedia.org/wiki/Balafon", note: "with Mali and Burkina Faso, the home of the Senufo balafon"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Balafon"
+  picture: "2015.07-431-052ap2 music(bara with sékèsékè,balafon) Bobo-Dioulasso,BF sun05jul2015-1638h.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Balafon"
+  - "https://fr.wikipedia.org/wiki/Balafon"
+  - "https://libreinfo.net/bobo-dioulasso-les-infrastructures-culturelles-se-meurent-les-acteurs-sindignent/"
+unmodelled:
+  - fact: "The balafon of the Senufo has been on UNESCO's list of the intangible heritage since 2012, and by the French article the balafon as such since 6 December 2024"
+    missing: "an inscription on UNESCO's list of the intangible heritage and when it was made: the kind says that it is such heritage and not since when"
+  - fact: "The balafon is played across West Africa, and Bobo-Dioulasso calls itself its capital"
+    missing: "a music of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  A xylophone of hardwood keys over calabashes, and the music made on it at feasts, funerals and in the bars. The
+  big deep-voiced bala is the kind of the country round Bobo-Dioulasso and of Kolokani in Mali. The survey means the
+  practice, and Q789141, the instrument, is not written. The countries are those of its home among the Mandé and the
+  Senufo; Senegal, the Gambia, Ghana, Cameroon and Chad have balafons of their own. The picture was taken in the
+  city in July 2015.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-communal-sogossira-sanon
+ids: {wikidata: Q130395088}
+statements:
+  name: Musée communal Sogossira Sanon
+  alias: [Musée provincial du Houët, Musée Sogossira Sanou, Houet Provincial Museum]
+  shape: point
+  location: {lat: 11.1691, lon: -4.29739}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  use: {value: museum, from: "1990-03-26", source: "https://fr.wikipedia.org/wiki/Musée_communal_Sogossira_Sanon", note: "opened for the fifth Semaine nationale de la culture as the provincial museum of Houet, and renamed on 17 May 2011"}
+  access: {value: open, source: "https://libreinfo.net/visites-touristiques-ontb-burkina/", note: "visited with its guide on 3 May 2024"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Musée_communal_Sogossira_Sanon"
+  address: {value: "Rond-point des sept voies (Place de la Nation)", source: "https://fr.wikipedia.org/wiki/Musée_communal_Sogossira_Sanon"}
+  stood: true
+  picture: "La porte d'entrée du Musée Communal Sogossira SANON à Bobo-Dioulasso.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Musée_communal_Sogossira_Sanon"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://libreinfo.net/visites-touristiques-ontb-burkina/"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://en.wikipedia.org/wiki/Bobo-Dioulasso"
+notes: |
+  A colonial house in the neo-Sudanese style, which no page dates. Masks, statues, clothes, instruments and old
+  photographs of the peoples of the west of Burkina Faso, and in its yard dwellings rebuilt as a Bobo and a Peul
+  family live in them. The Bobo, Peul and Senufo communities brought it about. It bears the name of Sogossira Sanon,
+  a canton chief who defended the local cultures; the French article also calls him, in its first lines, the
+  museum's founder and a sculptor, against its own history, and is not followed there. Its infobox gives 1993 for
+  the opening, against 1990 in its text and the other pages.

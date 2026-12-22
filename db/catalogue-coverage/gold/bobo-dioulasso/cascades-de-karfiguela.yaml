@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cascades-de-karfiguela
+ids: {wikidata: Q954384}
+statements:
+  name: Cascades de Karfiguéla
+  alias: [Cascades de Banfora, Banfora Cascades, Karfiguela Falls, Tagbaladougou Falls]
+  shape: area
+  location: {value: {lat: 10.7223, lon: -4.8222}, source: "https://www.openstreetmap.org/way/1271523499", note: "inside OpenStreetMap's outline of the falls, by the encyclopedias' point, which lies 60 m outside it"}
+  placed_in: Burkina Faso > Tannounyan > Comoé > Banfora
+  access: {value: open, source: "https://fr.wikipedia.org/wiki/Cascades_de_Karfiguéla", note: "1,000 CFA francs for foreigners and 500 for nationals; nobody may stay the night"}
+  season_rule: {value: "Fullest in the rainy season, from June to September", source: "https://en.wikipedia.org/wiki/Cascades_de_Karfiguéla"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cascades_de_Karfiguéla"
+  picture: "Cascades de Karfiguela (12567794645).jpg"
+  outline: {osm: way/1271523499}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cascades_de_Karfiguéla"
+  - "https://fr.wikipedia.org/wiki/Cascades_de_Karfiguéla"
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+  - "https://www.openstreetmap.org/way/1271523499"
+notes: |
+  A run of waterfalls on the river Comoé 12 km north-west of Banfora, some 85 km from Bobo-Dioulasso and its usual
+  day trip. The region, Tannounyan, was formerly called Cascades after them.

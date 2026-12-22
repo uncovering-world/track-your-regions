@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-marche-de-bobo-dioulasso
+statements:
+  name: Grand Marché de Bobo-Dioulasso
+  alias: [Marché central, Marché central de Bobo-Dioulasso, Grande Marché]
+  shape: area
+  location: {lat: 11.17738, lon: -4.3003}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  construction: {from: "1998", until: "2001", source: "https://www.burkinatourism.com/Le-batiment-abritant-le-marche-centre-de-Bobo-Dioulasso.html", note: "the rehabilitation; no page tells when the market of 1951 was begun"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"}
+  season_rule: {value: "Closes in the afternoon; best in the morning, before the heat", source: "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"}
+  visible: something
+  stood: {from: "1951", source: "https://www.burkinatourism.com/Le-batiment-abritant-le-marche-centre-de-Bobo-Dioulasso.html", note: "inaugurated in 1951; the same page also says created in 1952"}
+  picture: "BoboDioulasso-Market.JPG"
+  outline: {osm: way/49526109}
+kinds:
+  markets: {}
+sources:
+  - "https://www.burkinatourism.com/Le-batiment-abritant-le-marche-centre-de-Bobo-Dioulasso.html"
+  - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
+  - "https://www.wakatsera.com/le-grand-marche-de-bobo-dioulasso-touche-par-un-incendie/"
+  - "https://lefaso.net/Installations-anarchiques-au-grand-marche-de-Bobo-Dioulasso-Attention-au"
+  - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
+unmodelled:
+  - fact: "The Grand Marché of Bobo-Dioulasso was inaugurated in 1951 or created in 1952, by one and the same page"
+    missing: "a date the sources give in two ways; stood holds one start and not that it is disputed"
+notes: |
+  The covered central market behind a wall in the neo-Sudanese style, on the axis from the town hall to the railway
+  station: four hectares and 3,284 shops (six and 3,300 by its manager in 2013), known above all for its cloth, with
+  fruit and vegetables at the centre, butchers' stalls, and carvers' and bronze casters' wares. Seven shops on its
+  west side burnt in the night of 16 February 2026.

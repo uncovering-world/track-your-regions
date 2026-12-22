@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bronze-lost-wax-castings
+statements:
+  name: Bronze lost-wax castings
+  alias: [Bronzes de Bobo-Dioulasso, Bronze à la cire perdue]
+  shape: none
+  placed_in: {value: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso, source: "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html", note: "cast in the workshops of Koko and Tounouma"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+unmodelled:
+  - fact: "The bronzes are cast in the artisans' quarters of Koko and Tounouma, which have no file"
+    missing: "a craft tied to the quarter it is made in; placed_in names a region of the region tree, and the quarter is a place"
+notes: |
+  Small figures, masks and bracelets cast from a wax model, by families of Dioula smiths, many of them called
+  Traoré, who hand the craft from father to son. Most workshops have a room where the pieces are sold, and take
+  orders. Commons has no picture of one of the city's bronzes.

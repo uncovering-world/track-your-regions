@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koumi
+ids: {wikidata: Q60853765}
+statements:
+  name: Koumi
+  shape: area
+  location: {lat: 11.13369, lon: -4.42663}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  access: open
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Koumi_(Bobo-Dioulasso)"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Koumi_(Bobo-Dioulasso)"
+notes: |
+  A Bobo village 16 km from the centre on the road to Orodara, whose people are smiths, griots and nobles, the three
+  castes the French article names. It gave its name in 1935 to the great seminary of Saint-Pierre-Claver, which
+  stands today on the ground of the next village, Nasso. No picture of it was found on Commons.

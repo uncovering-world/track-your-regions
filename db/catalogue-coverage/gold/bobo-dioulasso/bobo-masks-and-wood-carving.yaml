@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bobo-masks-and-wood-carving
+statements:
+  name: Bobo masks and wood carving
+  alias: [Masques bobo, Bobo masks]
+  shape: none
+  placed_in: {value: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso, source: "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html", note: "carved in Koko and Tounouma and sold in the market and the shops"}
+  picture: "Masque épervier 1551 bobo dioulasso.jpg"
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://burkinafaso2007.canalblog.com/archives/2007/09/05/6116933.html"
+  - "https://visiteburkina.com/culture/ethnies/ethnies-bobo"
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+unmodelled:
+  - fact: "The masks and statues are carved in the artisans' quarters of Koko and Tounouma, which have no file"
+    missing: "a craft tied to the quarter it is made in; placed_in names a region of the region tree, and the quarter is a place"
+notes: |
+  Animal masks in black, white and red, copies of those that dance at the funerals, with statues, cut by woodcarvers
+  some of whose families came from Guinea. The picture is of a hawk mask from Bobo-Dioulasso, in the museum of
+  Châlons in France.

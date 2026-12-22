@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centre-culturel-senoufo
+statements:
+  name: Centre culturel Sénoufo René Fournier
+  alias: [Musée Sénoufo de Bobo-Dioulasso, Centre culturel René Fournier, Centre culturel Sénoufo René Fourrier]
+  shape: point
+  location: {value: {lat: 11.1853, lon: -4.34721}, source: "https://www.openstreetmap.org/node/4810287760", note: "OpenStreetMap's node of a museum named Senoufo; no page read gives its coordinates"}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  use: {value: cultural centre and museum, from: "2005", source: "https://www.infosculturedufaso.net/le-centre-culturel-rene-fournier-musee-senoufo-de-bobo-dioulasso-un-sanctuaire-dedie-a-la-memoire-et-a-la-culture-dun-peuple/"}
+  access: {value: open, source: "https://www.infosculturedufaso.net/le-centre-culturel-rene-fournier-musee-senoufo-de-bobo-dioulasso-un-sanctuaire-dedie-a-la-memoire-et-a-la-culture-dun-peuple/"}
+  visible: something
+  stood: true
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.infosculturedufaso.net/le-centre-culturel-rene-fournier-musee-senoufo-de-bobo-dioulasso-un-sanctuaire-dedie-a-la-memoire-et-a-la-culture-dun-peuple/"
+  - "https://discover-burkinafaso.com/bobo-dioulasso-attractions/"
+  - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
+  - "https://www.openstreetmap.org/node/4810287760"
+notes: |
+  No page dates the house itself. Masks, ritual and everyday things, instruments, textiles and photographs of the
+  Senufo, in a house painted outside with their weddings, funerals and masks. An Italian missionary, Emilio
+  Escudero, who lived among them for over forty years, founded the mother house at Sikasso in Mali in 2004, and this
+  branch a year later. The survey files it under no kind and doubts that it is a museum. The article of 2025 calls
+  it the Senufo Museum and tells of its collection, so it is one here, of a people. The survey spells the name
+  Fourrier; the pages have Fournier.

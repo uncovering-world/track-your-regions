@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gingembre
+ids: {wikidata: Q3109441}
+statements:
+  name: Gingembre
+  alias: [Gnamakoudji, Gnamankoudji, Yamoku, Jus de gingembre]
+  shape: none
+  placed_in:
+    - {value: Côte d'Ivoire, source: "https://en.wikipedia.org/wiki/Gnamakoudji", note: "its home"}
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Benin, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Mali, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Togo, source: "https://fr.wikipedia.org/wiki/Gnamankoudji"}
+    - {value: Ghana, source: "https://fr.wikipedia.org/wiki/Gnamankoudji"}
+    - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Gnamankoudji"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gnamakoudji"
+  picture: "Jus de gingembre-2025.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gnamakoudji"
+  - "https://fr.wikipedia.org/wiki/Gnamankoudji"
+unmodelled:
+  - fact: "Ginger juice is drunk in all of West Africa, and a traveller in Bobo-Dioulasso expects it on its streets"
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  Ginger pressed through a cloth, with sugar and lemon, pineapple or mint, hot in the throat and served cold.

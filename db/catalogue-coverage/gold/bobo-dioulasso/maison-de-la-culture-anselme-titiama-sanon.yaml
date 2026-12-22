@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maison-de-la-culture-anselme-titiama-sanon
+ids: {wikidata: Q138784124}
+statements:
+  name: Maison de la culture Anselme Titiama Sanon
+  alias: [Maison de la culture de Bobo-Dioulasso, Palais de la culture de Bobo-Dioulasso, Maison de la culture Monseigneur Anselme Titianma Sanou]
+  shape: point
+  location: {value: {lat: 11.16235, lon: -4.27814}, source: "https://www.openstreetmap.org/way/342964647", note: "inside OpenStreetMap's outline of the building; the encyclopedias' point lies just outside it"}
+  placed_in: Burkina Faso > Guiriko > Houet > Bobo-Dioulasso
+  construction: {from: "2008-03-29", until: "2012-03-24", source: "https://fr.wikipedia.org/wiki/Maison_de_la_culture_de_Bobo-Dioulasso"}
+  use: {value: cultural centre, from: "2012-03-24", source: "https://fr.wikipedia.org/wiki/Maison_de_la_culture_de_Bobo-Dioulasso"}
+  access: {value: open, source: "https://fr.wikipedia.org/wiki/Maison_de_la_culture_de_Bobo-Dioulasso"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Maison_de_la_culture_de_Bobo-Dioulasso"
+  address: {value: "Rond-point de Dafra", source: "https://fr.wikipedia.org/wiki/Maison_de_la_culture_de_Bobo-Dioulasso"}
+  stood: {from: "2012-03-24", source: "https://fr.wikipedia.org/wiki/Maison_de_la_culture_de_Bobo-Dioulasso"}
+  picture: "Maison de la culture Anselme Titiama Sanou de Bobo-Dioulasso.jpg"
+  outline: {osm: way/342964647}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Maison_de_la_culture_de_Bobo-Dioulasso"
+  - "https://www.openstreetmap.org/way/342964647"
+notes: |
+  The state's stage and exhibition halls in the city: concerts, theatre, dance, films and art shows. It was named in
+  2015 after the emeritus archbishop, a man of letters of the region.
