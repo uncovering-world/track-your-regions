@@ -81,7 +81,18 @@ function said(statement: GoldStatement | CatalogueStatement, name: (value: unkno
   return `${value}${role}${period}`;
 }
 
-/** The places a gold subject stands within, as the comparison expects them: through within and part_of, save its direct wholes. */
+/** The routes a gold subject is a stop of: a stop is no ground of its route, so nothing in it stands in the route. */
+function routesOf(subject: GoldSubject, subjects: Map<string, GoldSubject>): Set<string> {
+  return new Set(wholesOf(subject, 'member').filter((key) => {
+    const shape = (subjects.get(key)?.data.statements as Record<string, unknown> | undefined)?.shape;
+    return statementsOf(shape).some((statement) => statementValue(statement) === 'line');
+  }));
+}
+
+/**
+ * The places a gold subject stands within, as the comparison expects them: through within and part_of, save its
+ * direct wholes and the routes it, or a place around it, is a stop of.
+ */
 export function expectedWithin(subject: GoldSubject, subjects: Map<string, GoldSubject>): string[] {
   const direct = new Set(wholesOf(subject));
   const reached = new Set<string>();
@@ -92,7 +103,8 @@ export function expectedWithin(subject: GoldSubject, subjects: Map<string, GoldS
       .filter((statement) => !(statement as { withdrawn?: true }).withdrawn).map(statementValue)
       .filter((value): value is string => typeof value === 'string')
       .map((reference) => (reference.includes('/') ? reference : `${held.city}/${reference}`));
-    return [...within, ...wholesOf(held)];
+    const routes = routesOf(held, subjects);
+    return [...within, ...wholesOf(held).filter((whole) => !routes.has(whole))];
   };
   const queue = outward(subject.key);
   while (queue.length > 0) {
