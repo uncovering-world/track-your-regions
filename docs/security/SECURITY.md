@@ -151,6 +151,13 @@ nothing else of the person is in it. A curator's account id stays as a plain num
 the history row of a refusal taken back (`rejectedBy`), the history row of a "not within" that
 replaced a curator's answer on the pair (`replaced.answeredBy`), and the dump schedules (`updated_by`).
 
+What a person is told of all this is the privacy page, `/privacy`, linked at the end of every page and
+from the sign-up dialog (#1177): what is recorded, why, for how long, who sees it, what the browser
+keeps and which other servers it contacts. `docs/tech/privacy-page.md` names the code each statement is
+read from, and a change to this section changes the page. Who runs a deployment comes from its own
+settings through the public `GET /api/site`, which answers those four and no other setting
+(`backend/src/config/site.ts`).
+
 ## Trust Boundaries
 
 - **Browser ↔ Node backend** — public boundary. All standard ASVS hardening applies.
