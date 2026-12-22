@@ -12,6 +12,7 @@ import PlaceIcon from '@mui/icons-material/Place';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { extractImageUrl, toThumbnailUrl } from '../../hooks/useExperienceContext';
 import { experienceColors, shortKindName } from '../../utils/kindColors';
+import { typeWordsOf } from '../../utils/typeChoices';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import type { Experience } from '../../api/experiences';
 import type { SectionMark } from '../shared/sectionMarks';
@@ -120,6 +121,7 @@ export function ExperienceCard({
   // The kind's colour, refined by the type where the types are told apart —
   // one rule for the card's edge, its chip and its pin (#814).
   const colors = experienceColors(experience.kind_id, experience.type);
+  const typeWords = typeWordsOf(experience);
   const catStyle = { bg: colors.bg, text: colors.text, border: colors.primary };
 
   const cardStyle = computeCardSurfaceStyle({
@@ -292,9 +294,9 @@ export function ExperienceCard({
               }}
             />
           )}
-          {experience.type && (
+          {typeWords.length > 0 && (
             <Chip
-              label={experience.type}
+              label={typeWords.join(' · ')}
               size="small"
               sx={{
                 bgcolor: catStyle.bg,
@@ -302,7 +304,6 @@ export function ExperienceCard({
                 fontWeight: 600,
                 fontSize: '0.55rem',
                 height: 16,
-                textTransform: 'capitalize',
                 '& .MuiChip-label': { px: 0.5 },
               }}
             />

@@ -66,6 +66,12 @@ describe('typeVocabularyOf', () => {
     expect(kindWithType(10, 'Skyscrapers', 'observation-deck')).toBe('Skyscrapers · Skyscraper with an observation deck');
   });
 
+  it("explains a residence as what happened there, and counts places of death by their places (ADR-0281)", () => {
+    expect(typeVocabularyOf('residence')?.what).toMatch(/in a famous person’s life/);
+    expect([1, 3].map(count => typeNoun(11, 'place-of-death', count))).toEqual(['place of death', 'places of death']);
+    expect(typeNoun(11, 'place-of-study', 2)).toBe('places of study');
+  });
+
   it('explains a mosque as a place of worship', () => {
     expect(typeVocabularyOf('mosque')?.what).toMatch(/place of worship/i);
   });

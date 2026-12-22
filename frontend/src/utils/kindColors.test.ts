@@ -25,6 +25,7 @@ const TOWERS = 7;
 const BRIDGES = 8;
 const SQUARES = 9;
 const SKYSCRAPERS = 10;
+const FAMOUS_PEOPLES_PLACES = 11;
 
 describe('experienceColors', () => {
   it('refines a World Heritage site by its type, which is what the map tells apart', () => {
@@ -58,6 +59,7 @@ describe('experienceColors', () => {
       experienceColor(ARCHAEOLOGY, null), experienceColor(MONUMENTS, null),
       experienceColor(TOWERS, null), experienceColor(BRIDGES, null),
       experienceColor(SQUARES, null), experienceColor(SKYSCRAPERS, null),
+      experienceColor(FAMOUS_PEOPLES_PLACES, null),
     ];
     expect(new Set(primaries).size).toBe(primaries.length);
     // The tints too, not the line colours alone: `bg` and `text` are what the
@@ -73,6 +75,7 @@ describe('experienceColors', () => {
       experienceColors(ARCHAEOLOGY, null).bg, experienceColors(MONUMENTS, null).bg,
       experienceColors(TOWERS, null).bg, experienceColors(BRIDGES, null).bg,
       experienceColors(SQUARES, null).bg, experienceColors(SKYSCRAPERS, null).bg,
+      experienceColors(FAMOUS_PEOPLES_PLACES, null).bg,
     ];
     expect(new Set(backgrounds).size).toBe(backgrounds.length);
   });

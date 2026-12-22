@@ -8,6 +8,8 @@
  * pins (`buildExperienceMarkers`) read one answer.
  */
 
+import { typesOf, type TypedRow } from '../../utils/typeChoices';
+
 interface Group<T> {
   kindName: string;
   experiences: T[];
@@ -18,12 +20,12 @@ interface Group<T> {
  * stays whatever its type: a type chosen after a card was opened does not close
  * the card under the reader.
  */
-export function narrowGroups<T extends { id: number; type?: string | null }, G extends Group<T>>(
+export function narrowGroups<T extends TypedRow & { id: number }, G extends Group<T>>(
   groups: G[], kindTypes: ReadonlyMap<string, string>, keepId: number | null,
 ): G[] {
   return groups.map((group) => {
     const type = kindTypes.get(group.kindName);
     return type === undefined ? group
-      : { ...group, experiences: group.experiences.filter(row => row.type === type || row.id === keepId) };
+      : { ...group, experiences: group.experiences.filter(row => typesOf(row).includes(type) || row.id === keepId) };
   });
 }

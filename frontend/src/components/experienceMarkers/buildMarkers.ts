@@ -16,6 +16,7 @@ import { experienceColor } from '../../utils/kindColors';
 import { locationLabel, pinLabel } from '../../utils/locationLabel';
 import { ownPoint } from '../../utils/placePosition';
 import { placeKindNames } from '../../utils/placeKinds';
+import { typesOf } from '../../utils/typeChoices';
 
 const NO_KIND_TYPES: ReadonlyMap<string, string> = new Map();
 const NO_GROUNDS: Readonly<Record<number, HeldGround>> = {};
@@ -96,8 +97,10 @@ function shownKinds(
   }];
   if (onlyKindId !== null) return kinds.filter(kind => kind.kind_id === onlyKindId);
   // A kind narrowed to one type in the list (#589) shows the place only as that type.
-  const ofItsType = (kind: { kind_name: string; type: string | null }) =>
-    !kindTypes.has(kind.kind_name) || kindTypes.get(kind.kind_name) === kind.type;
+  const ofItsType = (kind: { kind_id: number; kind_name: string; type: string | null }) => {
+    const type = kindTypes.get(kind.kind_name);
+    return type === undefined || typesOf({ ...kind, marked_lives: exp.marked_lives }).includes(type);
+  };
   return kinds.filter(kind => !foldedKindNames.has(kind.kind_name) && ofItsType(kind));
 }
 

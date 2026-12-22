@@ -3,15 +3,12 @@
  * words (ADR-0279, ADR-0280): "was born here in 1883", "lived, worked and died
  * here", or "lived near here" where the inscription speaks of a house near the
  * marker. On a card it is written round the name, so the name can be a link:
- * `before` it and `after` it. In a list it stands under the marker's name alone.
+ * `before` it and `after` it. In a list the place's name says what happened
+ * (`lifePlaceName`), and the line under it says when (`subtitleOf`).
  */
 
-import { LIFE_ACTS, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
+import { actWords, LIFE_ACTS, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
 import type { Experience } from '../../api/experiences';
-
-const VERBS: Record<LifeAct, string> = {
-  born: 'was born', lived: 'lived', studied: 'studied', worked: 'worked', died: 'died',
-};
 
 /** What a marker says of one person: the acts, whether near it, and the years. */
 export interface LifeSaid {
@@ -28,8 +25,12 @@ function when({ from, until }: LifeSaid): string {
   return until ? ` until ${until}` : '';
 }
 
-const listed = (words: readonly string[]): string =>
-  (words.length <= 1 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`);
+/** The one year of a birth or of a death that is all they did there, null where none is said; null itself for anything else. */
+function momentOf(acts: readonly LifeAct[], { from, until }: LifeSaid): { year: number | null } | null {
+  if (acts.length !== 1) return null;
+  if (acts[0] === 'born') return { year: from ?? until ?? null };
+  return acts[0] === 'died' ? { year: until ?? from ?? null } : null;
+}
 
 /**
  * What they did, where and when, or null where no act was read: "lived here,
@@ -41,12 +42,10 @@ function deeds(said: LifeSaid): string | null {
   const acts = LIFE_ACTS.filter(act => said.acts?.includes(act));
   if (acts.length === 0) return null;
   const here = said.near ? 'near here' : 'here';
-  const did = (some: readonly LifeAct[]) => `${listed(some.map(act => VERBS[act]))} ${here}`;
+  const did = (some: readonly LifeAct[]) => `${actWords(some)} ${here}`;
   const { from, until } = said;
-  if (acts.length === 1 && (acts[0] === 'born' || acts[0] === 'died')) {
-    const year = acts[0] === 'born' ? from ?? until : until ?? from;
-    return did(acts) + (year ? ` in ${year}` : '');
-  }
+  const moment = momentOf(acts, said);
+  if (moment) return did(acts) + (moment.year ? ` in ${moment.year}` : '');
   if (until && !from && acts.includes('died')) return `${did(acts.filter(act => act !== 'died'))} and ${did(['died'])} in ${until}`;
   if (from && !until && acts.includes('born')) return `${did(['born'])} in ${from} and ${did(acts.filter(act => act !== 'born'))}`;
   return did(acts) + when(said);
@@ -64,12 +63,19 @@ export function lifeLine(name: string, said: LifeSaid): string {
   return `${before}${name}${after}`;
 }
 
-/** The line with no name, under a marker that carries it: "Lived here, 1904–1908", "Here, 1832–1833", or null where nothing is said. */
-function unnamedLine(said: LifeSaid): string | null {
-  const did = deeds(said) ?? (when(said) && `here${when(said)}`);
-  if (!did) return null;
-  const words = did.replace(/^was /, '');
-  return words.charAt(0).toUpperCase() + words.slice(1);
+/**
+ * When it was, under a name that already says what happened (ADR-0281): "1904–1908",
+ * "1828", "From 1945", "Until 1903". Where the year is of one of several acts, the
+ * line says which: "Died in 1929". Null where no year is said.
+ */
+function yearsLine(said: LifeSaid): string | null {
+  const { acts = [], from, until } = said;
+  const moment = momentOf(acts, said);
+  if (moment) return moment.year ? String(moment.year) : null;
+  if (from && until) return from === until ? String(from) : `${from}–${until}`;
+  if (from) return acts.includes('born') ? `Born in ${from}` : `From ${from}`;
+  if (until) return acts.includes('died') ? `Died in ${until}` : `Until ${until}`;
+  return null;
 }
 
 /** Whose life a marker marks, as a list's row carries it (ADR-0280). */
@@ -77,16 +83,16 @@ export type MarkedLife = NonNullable<Experience['marked_lives']>[number];
 
 /**
  * The line under a place's name in a list and on a hover card: its subtitle, or
- * on a famous person's marker what they did there and when, which tells apart
- * the six Franz Schubert plaques of Vienna. The marker's name names them, so the
- * line does only where two people are said to have done different things there.
+ * on a famous person's place when they were there, which tells apart two places
+ * where Kurt Gödel lived. The name says whose place it is and what happened
+ * (`lifePlaceName`), so the line names a person only where two people's years differ.
  */
 export function subtitleOf(place: Pick<Experience, 'subtitle' | 'marked_lives'>): string | null {
   if (place.subtitle?.trim()) return place.subtitle;
-  const lives = (place.marked_lives ?? []).map(({ label, acts, near, from_year: from, until_year: until }) => ({ label, said: { acts, near, from, until } }));
-  const lines = new Set(lives.map(({ said }) => unnamedLine(said)));
-  if (lines.size <= 1) return [...lines][0] ?? null;
-  return lives.filter(({ said }) => unnamedLine(said) !== null).map(({ label, said }) => lifeLine(label, said)).join('; ');
+  const lives = (place.marked_lives ?? []).map(({ label, acts, from_year: from, until_year: until }) => ({ label, line: yearsLine({ acts, from, until }) }));
+  if (new Set(lives.map(({ line }) => line)).size <= 1) return lives[0]?.line ?? null;
+  return lives.filter(({ line }) => line !== null)
+    .map(({ label, line }) => `${label}: ${line!.charAt(0).toLowerCase()}${line!.slice(1)}`).join('; ');
 }
 
 /**

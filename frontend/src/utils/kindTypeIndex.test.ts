@@ -20,6 +20,12 @@ const places = [
 ];
 
 describe('kindTypeIndex', () => {
+  it("counts a famous person's place under each thing that happened there, and once in the kind (ADR-0281)", () => {
+    const famous = { kind_id: 11, kind_name: "Famous people's places", type: 'residence', marked_lives: [{ acts: ['lived', 'died'] }] };
+    expect(kindTypeIndex([famous]).get("Famous people's places"))
+      .toEqual({ kindId: 11, size: 1, choices: [{ type: 'place-of-death', count: 1 }, { type: 'residence', count: 1 }] });
+  });
+
   it("counts each place once under each of its kinds, as that kind's type", () => {
     const index = kindTypeIndex(places);
     expect(index.get('World Heritage Sites')).toEqual({

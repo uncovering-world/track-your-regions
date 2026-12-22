@@ -31,6 +31,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { formatDateTime } from '../../utils/dateFormat';
 import { displayNameOf } from '../../utils/displayName';
 import { typeLabelFor } from '../../utils/experienceTypes';
+import { typesOf, type TypedRow } from '../../utils/typeChoices';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { PlaceKindAdd } from './PlaceKindAdd';
 import { ReasonedButton } from './ReasonPick';
@@ -38,9 +39,10 @@ import { ADDITION_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curatio
 import { aroundLabel } from '../curation/crowding/crowdingWords';
 import { crowdedPlaceUrl } from '../../utils/appUrl';
 
-/** The line under a kind's name: its type, then where it stands. */
-function standingLine(kind: PlaceKindStanding): string {
-  const type = kind.type ? `${typeLabelFor(kind.kindId, kind.type).toLowerCase()} · ` : '';
+/** The line under a kind's name: its type, or the several a famous person's place is found under, then where it stands. */
+function standingLine(kind: PlaceKindStanding, markedLives: TypedRow['marked_lives']): string {
+  const types = typesOf({ kind_id: kind.kindId, type: kind.type, marked_lives: markedLives });
+  const type = types.map(each => `${typeLabelFor(kind.kindId, each).toLowerCase()} · `).join('');
   switch (kind.state) {
     case 'offered': return `${type}offered`;
     case 'waiting': return `${type}waiting for a curator, on the review page`;
@@ -83,9 +85,10 @@ function useKindSettled(experienceId: number, regionId: number | null): () => vo
 /** Why the crowded city's link is held while the dialog's form has edits: following it closes the dialog. */
 const LEAVE_HELD = 'Save or discard your edits first: this opens the Crowded cities tab and closes the dialog.';
 
-function KindRow({ experienceId, kind, onlyOffered, regionId, unsavedEdits }: {
+function KindRow({ experienceId, kind, markedLives, onlyOffered, regionId, unsavedEdits }: {
   experienceId: number;
   kind: PlaceKindStanding;
+  markedLives: TypedRow['marked_lives'];
   /** Whether this is the one kind that offers the place: taken out, readers see it nowhere. */
   onlyOffered: boolean;
   regionId: number | null;
@@ -122,7 +125,7 @@ function KindRow({ experienceId, kind, onlyOffered, regionId, unsavedEdits }: {
           <Typography variant="body2" sx={{ fontWeight: 600, color: keptOut ? 'text.secondary' : undefined }}>
             {kind.kindName}
           </Typography>
-          <Typography variant="caption" color="text.secondary" display="block">{standingLine(kind)}</Typography>
+          <Typography variant="caption" color="text.secondary" display="block">{standingLine(kind, markedLives)}</Typography>
           {kind.added && !keptOut && (
             <Chip size="small" color="success" variant="outlined" label={answeredBy(kind, 'added')} sx={{ mt: 0.5 }} />
           )}
@@ -188,8 +191,10 @@ function KindRow({ experienceId, kind, onlyOffered, regionId, unsavedEdits }: {
 }
 
 /** The Kinds section of a place's curation dialog; nothing until its kinds are read. */
-export function PlaceKinds({ experienceId, regionId, unsavedEdits = false }: {
+export function PlaceKinds({ experienceId, markedLives, regionId, unsavedEdits = false }: {
   experienceId: number;
+  /** Whose life it was part of, whose acts are its types in Famous people's places (ADR-0281). */
+  markedLives?: TypedRow['marked_lives'];
   regionId: number | null;
   /** The dialog's form has edits: the crowded city's link, which leaves the dialog, waits until they are saved. */
   unsavedEdits?: boolean;
@@ -219,6 +224,7 @@ export function PlaceKinds({ experienceId, regionId, unsavedEdits = false }: {
             key={kind.membershipId}
             experienceId={experienceId}
             kind={kind}
+            markedLives={markedLives}
             onlyOffered={kind.state === 'offered' && offered === 1}
             regionId={regionId}
             unsavedEdits={unsavedEdits}

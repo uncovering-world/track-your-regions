@@ -80,6 +80,12 @@ const SQUARES: KindColorSet = { primary: '#C026D3', bg: '#FAE8FF', text: '#86198
  * the blue and the teal, lighter than either.
  */
 const SKYSCRAPERS: KindColorSet = { primary: '#0891B2', bg: '#CFFAFE', text: '#0E7490' };
+/**
+ * Famous people's places: a dusty mauve. Every saturated hue is another kind's,
+ * and this one is told from them all by being faded. No darker: the list's pin
+ * has no outline, and a sepia is lost on the dark theme's panel.
+ */
+const FAMOUS_PEOPLES_PLACES: KindColorSet = { primary: '#B880B0', bg: '#F7EEF5', text: '#7A3F70' };
 /** A kind with no palette of its own, and a World Heritage row with no type. */
 const UNKNOWN: KindColorSet = { primary: '#6366F1', bg: '#E0E7FF', text: '#4F46E5' };
 
@@ -98,10 +104,10 @@ export const TYPE_COLORS: Record<string, KindColorSet> = {
 
 /**
  * The kinds with a colour of their own, by the id `experience_kinds` is
- * seeded with in `db/init/01-schema.sql` (1 World Heritage Sites, 2 Art
+ * seeded with in `db/init/` (1 World Heritage Sites, 2 Art
  * Museums, 3 Public art, 4 Places of worship, 5 Archaeology, 6 Monuments &
  * memorials, 7 Towers, 8 Bridges & engineering marvels, 9 Squares & streets,
- * 10 Skyscrapers)
+ * 10 Skyscrapers, 11 Famous people's places)
  * — the id a list row carries as `kind_id`, off its membership (#819). World
  * Heritage's is the purple of its cultural sites, which is what the kind reads
  * as where no type refines it — a count chip, a row whose type is not stored.
@@ -117,6 +123,7 @@ const KIND_COLORS: Record<number, KindColorSet> = {
   8: BRIDGES,
   9: SQUARES,
   10: SKYSCRAPERS,
+  11: FAMOUS_PEOPLES_PLACES,
 };
 
 /**
@@ -229,5 +236,6 @@ export function shortKindName(name: string): string {
     .replace('Monuments & memorials', 'Monuments')
     .replace('Places of worship', 'Worship')
     .replace('Bridges & engineering marvels', 'Bridges')
-    .replace('Squares & streets', 'Squares');
+    .replace('Squares & streets', 'Squares')
+    .replace('Famous people\'s places', 'Famous people');
 }

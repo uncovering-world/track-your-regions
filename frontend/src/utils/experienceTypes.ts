@@ -23,6 +23,7 @@
 import {
   ARCHAEOLOGY_TYPES,
   BRIDGES_TYPES,
+  FAMOUS_PEOPLES_PLACES_TYPES,
   MONUMENTS_TYPES,
   PLACES_OF_WORSHIP_TYPES,
   PUBLIC_ART_TYPES,
@@ -98,13 +99,19 @@ const SQUARES: TypeVocabulary = {
   whenItChanges: 'Retyped on Wikidata. The same place either way; the filter chip it answers to changes.',
 };
 
+const FAMOUS_PEOPLES_PLACES: TypeVocabulary = {
+  options: FAMOUS_PEOPLES_PLACES_TYPES,
+  what: 'What happened there in a famous person’s life: they were born, lived, studied, worked or died there. A place where two of these happened is found under both.',
+  whenItChanges: 'The inscription was read again, or a curator corrected what the person did there. The place is the same, and the filter chips it answers to change.',
+};
+
 /**
  * The kinds' vocabularies, by the kind's row id as `experience_kinds` seeds
- * them in `db/init/01-schema.sql` (1 World Heritage, 2 Art Museums, 3 Public
+ * them in `db/init/` (1 World Heritage, 2 Art Museums, 3 Public
  * art, 4 Places of worship, 5 Archaeology, 6 Monuments & memorials, 7 Towers,
- * 8 Bridges & engineering marvels, 9 Squares & streets, 10 Skyscrapers), the
- * `kind_id` a row carries off its membership (#819) — a name is renamed
- * (#815). A kind absent here has no types; Art Museums is absent on purpose.
+ * 8 Bridges & engineering marvels, 9 Squares & streets, 10 Skyscrapers, 11 Famous
+ * people's places), the `kind_id` a row carries off its membership (#819) — a
+ * name is renamed (#815). A kind absent here has no types; Art Museums is absent on purpose.
  */
 const VOCABULARY_BY_KIND: Record<number, TypeVocabulary> = {
   1: WORLD_HERITAGE,
@@ -116,6 +123,7 @@ const VOCABULARY_BY_KIND: Record<number, TypeVocabulary> = {
   8: BRIDGES,
   9: SQUARES,
   10: SKYSCRAPERS,
+  11: FAMOUS_PEOPLES_PLACES,
 };
 
 /** The types a curator may set on an object of this kind — none for an art museum. */
@@ -217,13 +225,16 @@ export function typeVocabularyOf(value: unknown): TypeVocabulary | null {
 /**
  * A type's plural where an `s` alone would be wrong. "Street art" counts no
  * pieces of itself, "flight of locks" and "skyscraper with an observation
- * deck" pluralise their head, and "installation and land art" names two
+ * deck" and the places of study and death
+ * pluralise their head, and "installation and land art" names two
  * things, each counted on its own.
  */
 const IRREGULAR: Record<string, [string, string]> = {
   'street-art': ['piece of street art', 'pieces of street art'],
   installation: ['installation or work of land art', 'installations and works of land art'],
   'lock-flight': ['flight of locks', 'flights of locks'],
+  'place-of-study': ['place of study', 'places of study'],
+  'place-of-death': ['place of death', 'places of death'],
   'observation-deck': ['skyscraper with an observation deck', 'skyscrapers with an observation deck'],
 };
 
@@ -274,6 +285,7 @@ const KIND_NOUNS: Readonly<Record<number, string>> = {
   8: 'a bridge or engineering marvel',
   9: 'a square or street',
   10: 'a skyscraper',
+  11: 'a place in a famous person’s life',
 };
 
 /** What one place of the kind is called, with its article ("a tower"); null for a kind with no noun. */

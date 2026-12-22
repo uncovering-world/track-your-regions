@@ -9,12 +9,13 @@
  * and no header names any of them, so each of its chips names the kind beside
  * the type — the Serapeum of Alexandria reads "Places of worship · Temple" and
  * "Archaeology · Site" — and a kind with no type shows its name alone. The type
- * is worded as the kind's own chips word it (`typeLabelFor`).
+ * is worded as the kind's own chips word it (`typeLabelFor`), and a place found
+ * under several names each: "Residence · Place of death".
  */
 
 import type { Experience } from '../../api/experiences';
-import { typeWordFor } from '../../utils/experienceTypes';
 import { experienceColors, type KindColorSet } from '../../utils/kindColors';
+import { typeWordsOf } from '../../utils/typeChoices';
 
 export interface TypeChip {
   key: number;
@@ -28,19 +29,20 @@ export interface TypeChip {
  * say — a kind with no type, inside its own group.
  */
 export function typeChipsFor(
-  experience: Pick<Experience, 'kind_id' | 'type' | 'kinds'>, everyKind: boolean,
+  experience: Pick<Experience, 'kind_id' | 'type' | 'kinds' | 'marked_lives'>, everyKind: boolean,
 ): TypeChip[] {
   if (everyKind && experience.kinds?.length) {
     return experience.kinds.map(kind => ({
       key: kind.kind_id,
-      label: kind.type ? `${kind.kind_name} · ${typeWordFor(kind.kind_id, kind.type)}` : kind.kind_name,
+      label: [kind.kind_name, ...typeWordsOf({ ...kind, marked_lives: experience.marked_lives })].join(' · '),
       style: experienceColors(kind.kind_id, kind.type),
     }));
   }
-  if (!experience.type) return [];
+  const words = typeWordsOf(experience);
+  if (words.length === 0) return [];
   return [{
     key: experience.kind_id,
-    label: typeWordFor(experience.kind_id, experience.type),
+    label: words.join(' · '),
     style: experienceColors(experience.kind_id, experience.type),
   }];
 }

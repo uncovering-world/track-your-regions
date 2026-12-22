@@ -5,7 +5,7 @@
  * leaves, so a pan never takes a chip away from under a choice.
  */
 
-import { offeredType, typeChoices, type TypeChoice } from './typeChoices';
+import { offeredType, typeChoices, type TypeChoice, type TypedRow } from './typeChoices';
 
 export interface KindTypeEntry {
   kindId: number;
@@ -13,21 +13,19 @@ export interface KindTypeEntry {
   size: number;
 }
 
-interface PlaceKinds {
-  kind_id: number;
+interface PlaceKinds extends TypedRow {
   kind_name?: string | null;
-  type?: string | null;
   kinds?: ReadonlyArray<{ kind_id: number; kind_name: string; type: string | null }> | null;
 }
 
-/** Per kind name, what its places offer: a place counts once under each of its kinds, as that kind's type. */
+/** Per kind name, what its places offer: a place counts once under each of its kinds, as that kind's types (`typesOf`). */
 export function kindTypeIndex(places: ReadonlyArray<PlaceKinds>): Map<string, KindTypeEntry> {
-  const rows = new Map<string, { kindId: number; types: Array<{ type: string | null }> }>();
+  const rows = new Map<string, { kindId: number; types: TypedRow[] }>();
   for (const place of places) {
     const kinds = place.kinds ?? [{ kind_id: place.kind_id, kind_name: place.kind_name ?? '', type: place.type ?? null }];
     for (const kind of kinds) {
       const entry = rows.get(kind.kind_name) ?? { kindId: kind.kind_id, types: [] };
-      entry.types.push({ type: kind.type });
+      entry.types.push({ kind_id: kind.kind_id, type: kind.type, marked_lives: place.marked_lives });
       rows.set(kind.kind_name, entry);
     }
   }
