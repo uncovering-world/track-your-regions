@@ -21,7 +21,9 @@
  * article Archaeology holds is not accepted by the World Heritage run. An
  * acceptance here is written on the component's record in the same statement.
  *
- * The place's shown value is not derived from these columns: no reader names them.
+ * What a place in a kind shows is derived from these columns by trigger
+ * (`shown_reading()`, `db/init/17-shown-values.sql`), so an acceptance is what
+ * changes the shown value.
  */
 
 import type { PoolClient } from 'pg';
@@ -142,16 +144,12 @@ export async function acceptMadeName(
 }
 
 /**
- * Accept a record a curator publishes: everything its source reports, or, where
- * another published record of the place reads the same item, what is accepted of
- * that item already. A question open about the item is not answered by
- * publishing it in a second kind.
+ * Take what is accepted already of the record's item, where another published
+ * record of the place reads it. Answers whether one does.
  */
-export async function acceptPublishedRecord(
-  client: Pick<PoolClient, 'query'>,
-  lock: LockedExperience,
-  recordId: number,
-): Promise<void> {
+export async function takeAcceptedOfItem(
+  client: Pick<PoolClient, 'query'>, lock: LockedExperience, recordId: number,
+): Promise<boolean> {
   const taken = await client.query(
     `WITH read_before AS (
        SELECT own.id, ${acceptedOf('twin')}
@@ -169,5 +167,17 @@ export async function acceptPublishedRecord(
       RETURNING rec.id`,
     [lock.id, recordId],
   );
-  if ((taken.rowCount ?? 0) === 0) await acceptReadings(client, lock, recordId, VIEW_FIELDS);
+  return (taken.rowCount ?? 0) > 0;
+}
+
+/**
+ * Accept a record a curator publishes: everything its source reports, or, where
+ * another published record of the place reads the same item, what is accepted of
+ * that item already (`takeAcceptedOfItem`). A question open about the item is not
+ * answered by publishing it in a second kind.
+ */
+export async function acceptPublishedRecord(
+  client: Pick<PoolClient, 'query'>, lock: LockedExperience, recordId: number,
+): Promise<void> {
+  if (!await takeAcceptedOfItem(client, lock, recordId)) await acceptReadings(client, lock, recordId, VIEW_FIELDS);
 }

@@ -165,6 +165,11 @@ export async function reopenListing(
   return true;
 }
 
+/** The listing `l` is its record's last, and ended because the source stopped giving the place: the one a run opens again. */
+export function droppedLastSql(l: string): string {
+  return `${l}.ending = 'dropped' AND ${l}.ordinal = (SELECT max(o.ordinal) FROM record_listings o WHERE o.record_id = ${l}.record_id)`;
+}
+
 /**
  * The records' sources list them again (a run's upsert of a membership, a
  * site's list giving a component's line again): each whose last listing was
@@ -186,8 +191,7 @@ export async function reopenDropped(
        FROM source_records r
       WHERE r.id = l.record_id AND r.id = ANY($1::int[])
         AND (r.experience_id = $2 OR r.whole_id = $2)
-        AND l.ending = 'dropped'
-        AND l.ordinal = (SELECT max(o.ordinal) FROM record_listings o WHERE o.record_id = l.record_id)
+        AND ${droppedLastSql('l')}
       RETURNING l.record_id`,
     [recordIds, lock.id],
   );

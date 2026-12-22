@@ -23,7 +23,7 @@
 import type { PoolClient } from 'pg';
 import { OBJECT_LOCK, PAIRING_LOCK, placeLockOrderSql } from './locks.js';
 import { claimedSql, withoutClaimSql } from './claims.js';
-import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
+import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS, componentRecordSql, placeHoldsKindSql } from './membership.js';
 import { shownByPartsSql } from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
 import { madeOfSql, standingMergeOntoSql } from './placeWholes.js';
@@ -138,6 +138,31 @@ export async function lockPartsAndRegionKeys(client: PoolClient, wholes: readonl
      SELECT lock_place_regions(ARRAY(SELECT unnest(places) FROM made UNION SELECT place_ancestors(places) FROM made))`,
     [ids],
   );
+}
+
+/**
+ * The object locks of the places a run's write to many records reaches, before
+ * the write: the places `placesSql` answers as `id`, over `params`, and the
+ * parts of those that are World Heritage sites, whose lines start or stop
+ * counting with the site's record (`shown_follows_records()`). The write's
+ * triggers lock each of them as its record is written, in the order of the
+ * rows; a curator's write holds the place first and waits for its record, so
+ * the two would each hold what the other waits for. Taken here instead, in the
+ * place order (`placeLockOrderSql`). Answers the places locked.
+ */
+export async function lockPlacesOfRecords(
+  client: PoolClient, placesSql: string, params: readonly unknown[],
+): Promise<number[]> {
+  const locked = await client.query<{ id: number }>(
+    `WITH named AS MATERIALIZED (${placesSql})
+     SELECT id FROM experiences
+      WHERE id IN (SELECT named.id FROM named
+                   UNION SELECT rec.experience_id FROM named JOIN ${MEMBERSHIPS} rec ON rec.whole_id = named.id
+                          WHERE ${componentRecordSql('rec')})
+      ORDER BY ${placeLockOrderSql('id')} ${OBJECT_LOCK}`,
+    [...params],
+  );
+  return locked.rows.map(row => row.id);
 }
 
 /**

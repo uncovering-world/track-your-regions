@@ -2,13 +2,12 @@
  * A source's view of a place, and when two views disagree (ADR-0084, #1246).
  *
  * No source owns a place's name, subtitle, picture, coordinate or Wikipedia
- * article (#1975). Each
- * membership records what its source last reported of them (`reported_*`), and
- * where two sources of one place report different values the place keeps the
- * one it holds. The rule for "different" is stated here once, as SQL over two
- * views given as expressions, so the run's upsert asks it of its incoming
- * values against every other view of the place (`services/sync/sourceView.ts`)
- * and a read comparing two stored views asks the same expression.
+ * article (#1975). Each membership records what its source last reported of
+ * them (`reported_*`), and where two sources of one place report different
+ * values a curator is asked, while the place shows the one the sources' order
+ * gives (`shown_reading()`, `db/init/17-shown-values.sql`, ADR-0287). The rule
+ * for "different" is stated here once, as SQL over two views given as
+ * expressions.
  *
  * In `db/` for the reason `membership.ts` gives: a sync service and a
  * controller both compose it.
@@ -57,8 +56,7 @@ export function membershipViewSql(alias = 'm'): ViewSql {
  *
  * The record is in a whole, not a kind, and offers nothing, so the
  * component view reads as the site's source's: `kind_id` and `source_id` are
- * the site membership's, which the sources card names it by and a run of the
- * site's own source is never compared with (`otherViewsSql`). `membership_id`
+ * the site membership's, which the sources card names it by. `membership_id`
  * names the row the view is on, a membership or a record, and a curator's
  * choice, a suggestion and the snapshot of a field's views (`viewsOfFieldSql`)
  * all name a view by it. Only the name and the coordinate of a component are
@@ -70,9 +68,8 @@ export function membershipViewSql(alias = 'm'): ViewSql {
  *
  * A membership its kind refused is no source of the place (#2212): its source
  * may still list the place, but the kind's rule turned it down, so its view
- * neither raises a question on the sources card nor holds the place's value
- * against an admitted source's run. Both read this one set, so a field the
- * card does not ask about is never kept against a source that would answer it.
+ * raises no question on the sources card, and the shown value does not count it
+ * either.
  * The Golden Gate in Vladimir is the case: Public art refused it on 2026-10-22
  * while Monuments & memorials admitted it, and Public art's view asked a
  * question beside Monuments' one about the same Wikidata item.
@@ -111,26 +108,6 @@ export function placeViewSourcesSql(placeExpr: string): string {
 }
 
 /**
- * Every standing view of a place a run's record is compared with, as rows
- * under `alias` with the membership's `reported_*` columns: each view under
- * another id than the run's (ADR-0085), the component view included.
- *
- * Without the component view a kind's run reaching a part through its point's
- * Wikidata item met no other view and wrote its own: Archaeology would have
- * renamed Köln-Praetorium, the Roman governor's palace under Cologne's city
- * hall, after the whole Roman city, whose item carries the component's number.
- * The site's own run is not compared with its own view.
- */
-export function otherViewsSql(
-  placeExpr: string, externalIdExpr: string, sourceIdExpr: string, alias = 'm',
-): string {
-  return `(SELECT v.reported_name, v.reported_subtitle, v.reported_image_url, v.reported_location,
-                  v.reported_wikipedia_url
-             FROM ${placeViewsSql(placeExpr)}
-            WHERE v.external_id <> ${externalIdExpr} AND NOT (v.component AND v.source_id = ${sourceIdExpr})) AS ${alias}`;
-}
-
-/**
  * A view counts while its membership is still listed by its source. A source
  * that stopped listing it has stopped saying anything about it, and a view
  * left from then contradicts nobody. A component's record holds no listing of
@@ -149,10 +126,9 @@ export function viewStandsSql(alias = 'm'): string {
  * of the Gol Stave Church does not contradict the one that has a winter
  * photograph of it. Text is compared as stored, the run having tidied names
  * before either view was written. Two coordinates within `metres` of each
- * other are one place, by `ST_DWithin`: ADR-0027's ten metres where a run
- * decides which coordinate to keep, `SHORT_MOVE_METERS` where a curator is
+ * other are one place, by `ST_DWithin`: `SHORT_MOVE_METERS` where a curator is
  * asked (ADR-0140), since two views a few dozen metres apart stand on the same
- * building and the place keeps the one it holds.
+ * building.
  */
 export function viewDisagreementsSql(a: ViewSql, b: ViewSql, metres: number): string {
   const text = (field: ViewField, left: string, right: string) =>
@@ -165,27 +141,6 @@ export function viewDisagreementsSql(a: ViewSql, b: ViewSql, metres: number): st
       CASE WHEN ${a.location} IS NOT NULL AND ${b.location} IS NOT NULL
                 AND NOT ST_DWithin(${a.location}::geography, ${b.location}::geography, ${metres})
            THEN 'location' END,
-      ${text('wikipediaUrl', a.wikipediaUrl, b.wikipediaUrl)}
-    ]::text[], NULL)`;
-}
-
-/**
- * The fields `a` leaves empty where `b` reports a value, as a `text[]` of
- * `VIEW_FIELDS` words.
- *
- * Not a disagreement — nobody is asked about it — but not a value either: a
- * run of Places of worship that reports no picture of the Gol Stave Church
- * says nothing about Archaeology's winter photograph, and writing its empty
- * value would take the picture away until Archaeology's next run put it back.
- */
-export function viewSilencesSql(a: ViewSql, b: ViewSql): string {
-  const text = (field: ViewField, left: string, right: string) =>
-    `CASE WHEN NULLIF(${left}, '') IS NULL AND NULLIF(${right}, '') IS NOT NULL THEN '${field}' END`;
-  return `array_remove(ARRAY[
-      ${text('name', a.name, b.name)},
-      ${text('subtitle', a.subtitle, b.subtitle)},
-      ${text('imageUrl', a.imageUrl, b.imageUrl)},
-      CASE WHEN ${a.location} IS NULL AND ${b.location} IS NOT NULL THEN 'location' END,
       ${text('wikipediaUrl', a.wikipediaUrl, b.wikipediaUrl)}
     ]::text[], NULL)`;
 }

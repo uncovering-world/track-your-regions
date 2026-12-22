@@ -1,27 +1,20 @@
 /**
- * What a run does about another source's view of the place it is writing
- * (ADR-0084, #1246).
+ * What a run's reading makes of the place it writes (ADR-0287).
  *
- * The upsert records the run's own view on its membership whatever happens to
- * the place, and asks here which of the fields it brings another source of the
- * same place contradicts, and which it reports empty where another source
- * reports a value. Those it writes as the place already holds them: the
- * place keeps its value and the run proposes nothing about the field, so
- * neither source overwrites the other; the two views stand on the memberships
- * until the sources agree. A field no other source contradicts follows the gate
- * and the claims exactly as before.
- *
- * Kept as the place holds it rather than guarded in the statement, so the
- * statement's arms, the diff and the held proposal all see one record: a
- * contested field is no difference at all, and so it is neither written, nor
- * held, nor filed as a refused claim.
+ * A place in a kind shows what the database derives from the accepted readings
+ * of its sources (`shown_reading()`, `db/shownReading.ts`), and no run writes a
+ * name, a subtitle, a picture, a coordinate or an article over it. A run asks
+ * instead what the place would show if what it brings were accepted, and that
+ * record is what the diff, the gate and the claims see: a reading a source
+ * before it in the order outranks is no difference at all, so it is neither
+ * held nor asked about, and one that empties the value shown is asked about
+ * with the value that would take its place. The run's own view stands on its
+ * membership whatever becomes of the place (ADR-0084).
  */
 
-import type { PoolClient } from 'pg';
-import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
-import {
-  membershipViewSql, otherViewsSql, viewDisagreementsSql, viewSilencesSql, VIEW_FIELDS, type ViewField,
-} from '../../db/sourceViews.js';
+import { LOCATION_UNCHANGED_METERS, distanceMeters } from '@tyr/shared/moves';
+import type { Reading, ShownReading } from '../../db/shownReading.js';
+import { VIEW_FIELDS, type ViewField } from '../../db/sourceViews.js';
 
 /**
  * The part of a run's record a view is read from, as `ExperienceUpsertParams`
@@ -29,34 +22,21 @@ import {
  * module).
  */
 export interface ViewRecord {
-  sourceId: number;
-  externalId: string;
   name: string;
   subtitle: string | null;
   imageUrl: string | null;
   /** Both null on a record that reports no coordinate (#3068). */
   lon: number | null;
   lat: number | null;
-  /** `lon`/`lat` is a place of several points' anchor, which no other view contests (ADR-0095). */
-  locationIsAnchor?: boolean;
   metadata: Record<string, unknown>;
   /** Every picture the item carries at its best rank, as `pictureUrl` writes them (#1778). */
   itemPictures?: readonly string[];
 }
 
-/**
- * The stored columns `keptAsStored` puts back, as the upsert's snapshot read them. The
- * coordinate is null on a place that holds none: an area or a line standing on its own
- * outline or line, and a record of shape none (ADR-0218 decision 5).
- */
-export interface StoredView {
-  name: string;
-  subtitle: string | null;
-  image_url: string | null;
-  metadata: Record<string, unknown> | null;
-  lon: number | string | null;
-  lat: number | string | null;
-}
+/** The claim that holds each view field on the place. */
+export const CLAIM_OF: Readonly<Record<ViewField, string>> = {
+  name: 'name', subtitle: 'subtitle', imageUrl: 'image_url', location: 'location', wikipediaUrl: 'metadata.wikipediaUrl',
+};
 
 /** The Wikipedia article the run's record reports, as `reported_wikipedia_url` stores it (#1975). */
 export function reportedArticle(params: Pick<ViewRecord, 'metadata'>): string | null {
@@ -77,122 +57,90 @@ export function reportedCreditOf(params: Pick<ViewRecord, 'imageUrl' | 'metadata
   return JSON.stringify(params.metadata.imageCredit);
 }
 
-/**
- * The fields of the run's record that some other standing view of the place
- * contradicts, or that the run leaves empty where another view reports a value
- * (`viewSilencesSql`): either way the run's value is not the place's to take.
- *
- * Only views under another id ask (ADR-0085). Two sources that know the place by one
- * Wikidata item read one item: every reader keeps one picture of it
- * (`preferredPicture`), and a run writing the place chooses among the item's
- * coordinates by one rule over the same evidence (`withChosenCoordinate`,
- * `itemCoordinate.ts`, ADR-0204), so where their views differ one of them
- * read the item before an edit the other has seen:
- * the newer reading is written, and nobody is asked (#1246). The question is
- * for sources that are different data — a World Heritage id beside a Wikidata
- * item, or a serial site's component beside the item its point is tied to
- * (`otherViewsSql`, #2061).
- * `placeId` is the place the run's lock found; a place the run is creating has
- * no other view and is not asked.
- */
-export async function contestedFields(
-  query: Pick<PoolClient, 'query'>,
-  placeId: number,
-  params: ViewRecord,
-): Promise<ViewField[]> {
-  const incoming = {
-    name: '$3::text',
-    subtitle: '$4::text',
-    imageUrl: '$5::text',
-    location: 'ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326)',
-    wikipediaUrl: '$8::text',
+/** What the run reports of the view fields, as its record takes it. */
+export function reportedReading(params: ViewRecord, curatedFields: unknown): Reading {
+  return {
+    name: params.name, subtitle: params.subtitle, imageUrl: params.imageUrl,
+    imageCredit: reportedCreditOf(params, curatedFields) === null ? null : params.metadata.imageCredit,
+    wikipediaUrl: reportedArticle(params), lon: params.lon, lat: params.lat,
   };
-  const result = await query.query<{ field: ViewField }>(
-    `SELECT DISTINCT unnest(
-              ${viewDisagreementsSql(incoming, membershipViewSql('m'), LOCATION_UNCHANGED_METERS)}
-              || ${viewSilencesSql(incoming, membershipViewSql('m'))}) AS field
-       FROM ${otherViewsSql('$1', '$2', '$9')}`,
-    [placeId, params.externalId, params.name, params.subtitle, params.imageUrl, params.lon, params.lat,
-      reportedArticle(params), params.sourceId],
-  );
-  const contested = new Set(result.rows.map(row => row.field));
-  // An anchor is the run's, not the place's coordinate (ADR-0095): there is no
-  // view of it to contest, and a choice keyed on it would expire at every move.
-  return VIEW_FIELDS.filter(field => contested.has(field) && !(field === 'location' && params.locationIsAnchor));
+}
+
+/** The metadata with one key set, or without it where there is no value. */
+function withKey(metadata: Record<string, unknown>, key: string, value: unknown): Record<string, unknown> {
+  const rest = Object.fromEntries(Object.entries(metadata).filter(([held]) => held !== key));
+  return value === null || value === undefined ? rest : { ...rest, [key]: value };
 }
 
 /**
- * Whether the place keeps the picture it holds rather than take the one the run chose
- * (ADR-0130): yes while the held picture is still one of the item's best-ranked pictures.
+ * The run's record reporting the picture already accepted of its item, with the
+ * credit it was accepted under, while the item still carries it among its
+ * best-ranked pictures (ADR-0130).
  *
  * An item often carries several pictures at one rank, and every reader keeps the first
- * by URL (`preferredPicture`, ADR-0085). A place that took another of them, under an
- * earlier rule or from another source, would otherwise be asked on every run to swap one
- * valid picture of its item for another: the Art Institute of Chicago held one of its
- * item's two pictures, and Art Museums proposed the other from run 158 to 177. A picture
- * that left the item is a real change on Wikidata and is still proposed.
+ * by URL (`preferredPicture`, ADR-0085). A source that took another of them, under an
+ * earlier rule, would otherwise be asked about on every run, one valid picture of the
+ * item for another: the Art Institute of Chicago held one of its item's two pictures,
+ * and Art Museums proposed the other from run 158 to 177. A picture that left the item
+ * is a real change on Wikidata and is still proposed. A claimed picture's credit is the
+ * curator's photograph's, and stays.
  */
-export function keepsItsPicture(params: ViewRecord, stored: StoredView): boolean {
-  return stored.image_url !== null && params.imageUrl !== stored.image_url
-    && (params.itemPictures ?? []).includes(stored.image_url);
-}
-
-/**
- * The fields a run writes as the place stores them: those another source contradicts
- * (`contestedFields`), and the picture while the item still carries it
- * (`keepsItsPicture`). The run and its preview both ask this, so a dry run reports
- * what the run would write.
- */
-export async function fieldsKeptAsStored(
-  query: Pick<PoolClient, 'query'>,
-  placeId: number,
-  params: ViewRecord,
-  stored: StoredView,
-): Promise<ViewField[]> {
-  return [
-    ...await contestedFields(query, placeId, params),
-    ...(keepsItsPicture(params, stored) ? ['imageUrl' as const] : []),
-  ];
-}
-
-/** The run's metadata with one key as the place stores it, or without it where the place holds none. */
-function keepStoredKey(metadata: Record<string, unknown>, stored: StoredView, key: string): void {
-  const storedMetadata = stored.metadata ?? {};
-  if (Object.hasOwn(storedMetadata, key)) metadata[key] = storedMetadata[key];
-  else delete metadata[key];
-}
-
-/**
- * The run's record with each contested field as the place holds it. The
- * picture's credit goes with the picture: the place keeps the credit of the
- * photograph it keeps, or none where it holds none. The article is a key of
- * the metadata, kept the same way.
- *
- * A place that holds no coordinate has none to keep (#2766): the run's is
- * written, and `place_ground()` gives it up again for the place's own outline
- * or line, as it does for any run's coordinate there (`docs/tech/experiences.md`
- * § Location model). The missing coordinate is no number: read as one, it is
- * 0°, 0°, a point in the Gulf of Guinea.
- */
-export function keptAsStored<T extends ViewRecord>(
-  params: T,
-  stored: StoredView,
-  contested: readonly ViewField[],
+export function withItsAcceptedPicture<T extends ViewRecord>(
+  params: T, accepted: Pick<Reading, 'imageUrl' | 'imageCredit'>, curatedFields: readonly string[],
 ): T {
-  if (contested.length === 0) return params;
-  const kept = { ...params, metadata: { ...params.metadata } };
-  for (const field of contested) {
-    if (field === 'name') kept.name = stored.name;
-    if (field === 'subtitle') kept.subtitle = stored.subtitle;
-    if (field === 'location' && stored.lon != null && stored.lat != null) {
-      kept.lon = Number(stored.lon);
-      kept.lat = Number(stored.lat);
-    }
-    if (field === 'imageUrl') {
-      kept.imageUrl = stored.image_url;
-      keepStoredKey(kept.metadata, stored, 'imageCredit');
-    }
-    if (field === 'wikipediaUrl') keepStoredKey(kept.metadata, stored, 'wikipediaUrl');
+  if (accepted.imageUrl === null || accepted.imageUrl === params.imageUrl
+    || !(params.itemPictures ?? []).includes(accepted.imageUrl)) return params;
+  return {
+    ...params, imageUrl: accepted.imageUrl,
+    metadata: curatedFields.includes(CLAIM_OF.imageUrl) ? params.metadata : withKey(params.metadata, 'imageCredit', accepted.imageCredit),
+  };
+}
+
+/** A reading's coordinate. */
+export type Spot = Pick<Reading, 'lon' | 'lat'>;
+
+/** Metres between two readings' coordinates, or null where one holds none. */
+export function metresApart(a: Spot, b: Spot): number | null {
+  if (a.lon === null || a.lat === null || b.lon === null || b.lat === null) return null;
+  return distanceMeters(a.lon, a.lat, b.lon, b.lat);
+}
+
+/** Whether two readings give one value of the field; a coordinate read again within ten metres is one. */
+export function sameValue(field: ViewField, a: Reading, b: Reading): boolean {
+  if (field !== 'location') return (a[field] || null) === (b[field] || null);
+  const apart = metresApart(a, b);
+  return apart !== null && apart < LOCATION_UNCHANGED_METERS;
+}
+
+/** The run's record with one field of the reading `from` in it. A picture comes with its credit; a missing coordinate leaves the record's own. */
+function taking<T extends ViewRecord>(record: T, field: ViewField, from: Reading): T {
+  switch (field) {
+    case 'name': return { ...record, name: from.name ?? record.name };
+    case 'subtitle': return { ...record, subtitle: from.subtitle };
+    case 'location': return from.lon === null ? record : { ...record, lon: from.lon, lat: from.lat };
+    case 'imageUrl':
+      return { ...record, imageUrl: from.imageUrl, metadata: withKey(record.metadata, 'imageCredit', from.imageCredit) };
+    case 'wikipediaUrl': return { ...record, metadata: withKey(record.metadata, 'wikipediaUrl', from.wikipediaUrl) };
   }
-  return kept;
+}
+
+/**
+ * The run's record as the place would show it: each view field as `shown`, the
+ * derivation with the run's reading accepted, has it, and as the place `holds`
+ * it where no source would stand behind the place. A field a curator claimed is
+ * the run's own value where the run's source is the one the order would show,
+ * which files it beside the claim, and else the place's: another source's value
+ * is that source's to report.
+ */
+export function asThePlaceWouldShow<T extends ViewRecord>(
+  params: T, holds: Reading, shown: ShownReading | null, curatedFields: readonly string[],
+): T {
+  const reported = reportedReading(params, []);
+  return VIEW_FIELDS.reduce((record, field) => {
+    const claimed = curatedFields.includes(CLAIM_OF[field]);
+    if (shown !== null && !claimed) return taking(record, field, shown);
+    if (shown === null || !sameValue(field, shown, reported)) return taking(record, field, holds);
+    // A claimed picture stays, and so does the name of whoever took it.
+    return field === 'imageUrl' ? { ...record, metadata: withKey(record.metadata, 'imageCredit', holds.imageCredit) } : record;
+  }, params);
 }

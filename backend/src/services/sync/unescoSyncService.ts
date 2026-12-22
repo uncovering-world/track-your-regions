@@ -264,10 +264,10 @@ export function componentsFromOf(silent: boolean, read: boolean, storedWikidata:
  * reports nothing changed. Both are the ones UNESCO's view last reported, never
  * the place's: on a place whose picture or article a curator or another
  * source's view gave it, the place's would be recorded as UNESCO's and close
- * the question (#1975, #2049). The place's own picture rides along as another
- * picture of the item, as an answered run sends it, so `keepsItsPicture` keeps
- * it on the card; and the view's picture carries the credit the view recorded,
- * so the run neither swaps the place's picture nor wipes the view's credit. A
+ * the question (#1975, #2049). The picture accepted of the view rides along as
+ * another picture of the item, as an answered run sends it, so
+ * `withItsAcceptedPicture` keeps it; and the view's picture carries the credit
+ * the view recorded, so the run neither swaps the picture nor wipes its credit. A
  * picture stored in a form a run may not write is not offered back — the
  * writer would refuse it anyway, and the refusal is the right answer for it
  * (ADR-0043).
@@ -289,7 +289,7 @@ export async function indexOfWhatIsStored(): Promise<{
           AND COALESCE(x.new, 'null'::jsonb) = COALESCE(to_jsonb(${value}), 'null'::jsonb))`;
   const stored = await pool.query<StoredFactsRow>(
     `SELECT sm.external_id, sm.reported_image_url AS image_url, sm.reported_image_credit AS image_credit,
-            e.image_url AS place_image_url, sm.reported_wikipedia_url AS article,
+            sm.accepted_image_url, sm.reported_wikipedia_url AS article,
             ${heldEvidence('imageUrl', 'sm.reported_image_url')} AS image_evidence,
             ${heldEvidence('metadata.imageCredit', 'sm.reported_image_credit')} AS credit_evidence,
             ${heldEvidence('metadata.wikipediaUrl', 'sm.reported_wikipedia_url')} AS article_evidence
@@ -315,7 +315,7 @@ export async function indexOfWhatIsStored(): Promise<{
   const facts = indexWorldHeritageFacts(stored.rows.map((row) => {
     const picture = row.image_url && isCommonsPictureUrl(row.image_url) ? row.image_url : null;
     if (picture && row.image_credit) credits.set(picture, row.image_credit);
-    const pictures = [picture, row.place_image_url].filter((url): url is string => url !== null && isCommonsPictureUrl(url));
+    const pictures = [picture, row.accepted_image_url].filter((url): url is string => typeof url === 'string' && isCommonsPictureUrl(url));
     return {
       whc: { value: row.external_id },
       ...(row.article ? { article: { value: row.article } } : {}),
@@ -329,7 +329,7 @@ interface StoredFactsRow {
   external_id: string;
   image_url: string | null;
   image_credit: ImageCredit | null;
-  place_image_url: string | null;
+  accepted_image_url: string | null;
   article: string | null;
   image_evidence?: FieldEvidence | null;
   credit_evidence?: FieldEvidence | null;

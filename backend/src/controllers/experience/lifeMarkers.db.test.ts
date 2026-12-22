@@ -229,10 +229,16 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
 
   it('writes a title over a name stored in the form before it, and asks a curator nothing (ADR-0289)', async () => {
     await run();
+    // The name shown is the record's, so the older form is what the record holds.
     await pool.query(
-      `UPDATE experiences SET name = 'Where Franz Kafka lived', name_local = '{"en": "Where Franz Kafka lived"}'
+      `UPDATE source_records SET reported_name = 'Where Franz Kafka lived', accepted_name = 'Where Franz Kafka lived'
+        WHERE source_id = $1 AND external_id = $2`, [LIFE_MARKERS, refOf(KAFKA_HOME)],
+    );
+    await pool.query(
+      `UPDATE experiences SET name_local = '{"en": "Where Franz Kafka lived"}'
         WHERE id = (SELECT experience_id FROM source_records WHERE source_id = $1 AND external_id = $2)`, [LIFE_MARKERS, refOf(KAFKA_HOME)],
     );
+    expect((await called(KAFKA_HOME)).name).toBe('Where Franz Kafka lived');
     expect((await run()).line).toMatch(/0 created, 1 updated, 1 unchanged/);
     const { id, ...now } = await called(KAFKA_HOME);
     expect(now).toEqual({ name: 'Franz Kafka: lived here', en: 'Franz Kafka: lived here', type: 'residence', claims: [] });

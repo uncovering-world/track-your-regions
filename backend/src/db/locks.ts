@@ -22,8 +22,10 @@
  * overlapping sets never take two of them the other way round. A part's id is
  * often lower than its site's: a place adopted as a component, or nested by a
  * curator, existed first. `lockTwoExperiences` (a curator's word on a part, a
- * merge, its undo and a merge proposal's answer), `lockPartsAndRegionKeys` and
- * missing detection's marks (`markMemberships`) read it. The wholes above a place are read before the locks are taken, so a
+ * merge, its undo and a merge proposal's answer), `lockPartsAndRegionKeys`,
+ * `lockPlacesOfRecords` (a run's marks of missing, refused and admitted
+ * records) and the writer of what a place shows (`settle_shown_values()`,
+ * `db/init/17-shown-values.sql`) read it. The wholes above a place are read before the locks are taken, so a
  * part relation committed in between can leave two writers ordered by a
  * relation one of them no longer sees; Postgres ends such a cycle by aborting
  * one.

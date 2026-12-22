@@ -175,6 +175,21 @@ describe('a work cast more than once, a whole of its casts (ADR-0232 decision 4)
     expect((await castsOf(MAMAN))[0].name).toBe('Roppongi Hills');
   });
 
+  it('leaves the name and the point of a cast in a kind of its own to its sources', async () => {
+    const london = (await writeCasts(MAMAN, [BILBAO, LONDON], run()))!.standing.find(cast => cast.key === LONDON.key)!.placeId;
+    await pool.query(
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_name, accepted_name,
+                                   reported_location, accepted_location)
+       SELECT $1, s.kind_id, s.id, 'Q9261001', 'auto', NOW(), 'Maman at Tate Modern', 'Maman at Tate Modern', p.at, p.at
+         FROM experience_sources s, ST_SetSRID(ST_MakePoint(-0.0994, 51.5076), 4326) AS p(at) WHERE s.id = $2`, [london, publicArt],
+    );
+
+    await writeCasts(MAMAN, [BILBAO, { ...LONDON, name: 'London, again', lon: -0.1276 }], run());
+
+    expect((await castsOf(MAMAN)).find(cast => cast.key === LONDON.key))
+      .toMatchObject({ place: london, name: 'Maman at Tate Modern', at: 'POINT(-0.0994 51.5076)' });
+  });
+
   it('keeps one place for a cast the source states under two works, a part of both', async () => {
     // The Thinker began as a figure of the Gates of Hell, and a cast of it can be stated part of both.
     const THINKER = 926150;

@@ -18,6 +18,7 @@ vi.mock('../../db/index.js', () => {
 
 import { ADMITTED_CODES, why } from '@tyr/shared/admission';
 import { pool } from '../../db/index.js';
+import { placeLockOrderSql } from '../../db/locks.js';
 import {
   admissionPinnedSql,
   admissionSweepSkipReason,
@@ -149,7 +150,7 @@ describe('markRefused', () => {
   it('logs the run\'s own act on a membership it had admitted, and none on one it refused already (#2650)', async () => {
     // A refusal of a place the run had let in is a new question (ADR-0067): the act
     // `admission_changed` is newer than any answer, so the curator is asked again.
-    mockedQuery.mockResolvedValueOnce({
+    mockedQuery.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({
       rows: [
         { id: 15393, external_id: 'Q1046328', name: 'Aqua Claudia', membership_id: 501, kind_id: 5, changed: true },
         { id: 13191, external_id: 'Q215918', name: 'Dome of the Rock', membership_id: 502, kind_id: 5, changed: false },
@@ -161,7 +162,7 @@ describe('markRefused', () => {
 
     expect(rows.map((row) => row.name)).toEqual(['Aqua Claudia', 'Dome of the Rock']);
     // Whether the run had admitted it is read under the row's lock, not off the statement's snapshot.
-    const refusing = String(mockedQuery.mock.calls[0][0]);
+    const refusing = String(mockedQuery.mock.calls[1][0]);
     expect(refusing).toContain('FOR UPDATE OF m');
     expect(refusing).toContain('old.was_admitted AS changed');
     expect(lastSql()).toContain('INSERT INTO experience_curation_log');
@@ -171,6 +172,17 @@ describe('markRefused', () => {
     expect(params[2]).toEqual(['admission_changed']);
     expect(params[6]).toEqual([501]);
     expect(params[10]).toEqual([1055]);
+  });
+
+  it("locks the places and their parts first, a whole before its parts, as a curator's write does", async () => {
+    await markRefused(2, [{ externalId: 'Q6373', why: why('no-class') }], false, 900);
+    await markNotAdmitted(2, ['Q19675'], why('not-in-run'), false, 900);
+    await restoreAdmission(2, ['Q19675'], false);
+
+    const statements = mockedQuery.mock.calls.map(call => String(call[0]));
+    const locks = statements.flatMap((sql, i) => (sql.includes(`ORDER BY ${placeLockOrderSql('id')} FOR NO KEY UPDATE`) ? [i] : []));
+    expect(locks).toHaveLength(3);
+    for (const lock of locks) expect(statements[lock + 1]).toContain('UPDATE source_records m');
   });
 
   it('writes nothing in a dry run, but reports what it would have written', async () => {
@@ -244,7 +256,7 @@ describe('markNotAdmitted', () => {
   });
 
   it('answers only the rows it refused, not the refusals it gave this run\'s code', async () => {
-    mockedQuery.mockResolvedValueOnce({ rows: [
+    mockedQuery.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [
       { id: 1, external_id: 'Q19675', name: 'Was admitted', membership_id: 11, kind_id: 2, changed: true },
       { id: 2, external_id: 'Q9870105', name: 'Stood refused', membership_id: 12, kind_id: 2, changed: false },
     ] });

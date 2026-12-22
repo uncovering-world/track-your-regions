@@ -57,6 +57,7 @@ import { ADMITTED_CODES, type AdmissionWhy } from '@tyr/shared/admission';
 import type { QueryResult } from 'pg';
 import { inTransaction, pool } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
+import { lockPlacesOfRecords } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS, admissionPinnedSql, kindRecordSql, sourcePlacesSql } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
 
@@ -274,10 +275,15 @@ function lockedBefore(from: string, predicate: string, stood = 'false'): string 
  * a membership in a kind the run had admitted and now refuses is a new
  * question, which the run logs as its own act (`admission_changed`), so a
  * curator's earlier answer no longer answers it (`admissionAnsweredSql`). A
- * refusal that stands logs nothing, and stays answered.
+ * refusal that stands logs nothing, and stays answered. The places the
+ * statement reaches, `placesSql` over the same parameters, are locked first
+ * (`lockPlacesOfRecords`).
  */
-async function refuseAndLog(syncLogId: number | null, sql: string, params: unknown[]): Promise<QueryResult<RefusedRow>> {
+async function refuseAndLog(
+  syncLogId: number | null, placesSql: string, sql: string, params: unknown[],
+): Promise<QueryResult<RefusedRow>> {
   return inTransaction(async (client) => {
+    await lockPlacesOfRecords(client, placesSql, params);
     const result = await client.query<RefusedRow>(sql, params);
     await logCurationActs(client, result.rows
       .filter((row) => row.changed && row.kind_id !== null)
@@ -328,6 +334,7 @@ export async function markRefused(
         [sourceId, externalIds, codes, evidence]
       )
     : await refuseAndLog(syncLogId,
+        `SELECT e.id FROM ${sourceAndNamed} WHERE ${predicate}`,
         `${lockedBefore(sourceAndNamed, predicate, stood)}
          UPDATE ${MEMBERSHIPS} m
             SET admission = 'refused', admission_code = v.code, admission_evidence = v.evidence, updated_at = NOW()
@@ -412,7 +419,8 @@ export async function filePutBackTypes(
  *
  * Runs after `markRefused` so that a row this run both named as filtered and
  * admitted ends the run admitted. It does not need to run before the sweep —
- * their predicates are disjoint — though it still does.
+ * their predicates are disjoint — though it still does. The places are locked
+ * before their memberships (`lockPlacesOfRecords`).
  */
 export async function restoreAdmission(
   sourceId: number,
@@ -431,7 +439,11 @@ export async function restoreAdmission(
         `SELECT ${RETURNING} FROM ${SOURCE_MEMBERSHIPS} WHERE ${predicate}`,
         [sourceId, admittedExternalIds]
       )
-    : await pool.query(
+    : await inTransaction(async (client) => {
+      await lockPlacesOfRecords(
+        client, `SELECT e.id FROM ${SOURCE_MEMBERSHIPS} WHERE ${predicate}`, [sourceId, admittedExternalIds],
+      );
+      return client.query(
         `UPDATE ${MEMBERSHIPS} m
             SET admission = 'admitted',
                 -- Why it is in, where this run's upsert wrote it; a refusal's code goes with the refusal.
@@ -444,6 +456,7 @@ export async function restoreAdmission(
       RETURNING ${RETURNING}`,
         [sourceId, admittedExternalIds, [...ADMITTED_CODES]]
       );
+    });
 
   return rowsFrom(result);
 }
@@ -496,6 +509,7 @@ export async function markNotAdmitted(
     return rowsFrom(preview);
   }
   const result = await refuseAndLog(syncLogId,
+    `SELECT e.id FROM ${SOURCE_MEMBERSHIPS} WHERE ${predicate}`,
     `${lockedBefore(SOURCE_MEMBERSHIPS, predicate)}
      UPDATE ${MEMBERSHIPS} m
         SET admission = 'refused', admission_code = $3::text, admission_evidence = $4::jsonb, updated_at = NOW()

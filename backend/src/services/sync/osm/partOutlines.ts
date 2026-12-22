@@ -65,9 +65,9 @@
  * 500 m of its point on an object only one of its ids names, so a small part
  * under the hectare that makes an area is drawn on the building, not at the
  * list's point. Farther off, the part keeps its point and is held for a person
- * (`PART_POINTS_HELD_SQL`). The site's follower moves a part no kind offers
- * (`followTheirRecords`), and a kind's run the part it offers
- * (`partNamedGround.ts`).
+ * (`PART_POINTS_HELD_SQL`). The site's follower moves a part in no kind
+ * (`followTheirRecords`); a part in one follows by trigger, as its outline is
+ * written (`shown_reading()`).
  *
  * The views are written by `db/recordGeometryWriter.ts`; whether a part then
  * gives up its coordinate for its outline is `place_ground()`'s, and its

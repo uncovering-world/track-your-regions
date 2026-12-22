@@ -21,8 +21,10 @@
  * nothing there to protect — the site's own picture, said to be the site's. A
  * field a curator claimed on the part (`image_url`, `subtitle`,
  * `metadata.wikipediaUrl`) is never written, and the run reports the source's
- * value beside it. A part that holds a kind of its own keeps what its kind
- * brought, and is only filled where it holds nothing. The article is the
+ * value beside it. A part that holds a kind of its own is not written here: it
+ * shows what the database derives from its sources' accepted readings, the
+ * item's among them (`shown_reading()`, ADR-0287), and the run records and
+ * holds what that derivation would change (`would`). The article is the
  * part's own, never the site's: the site keeps its own item's article
  * (`factsForSite`). A hosted picture carries a credit (ADR-0043): the credit
  * the run fetched for the picture, or one a place already holds for that same
@@ -79,7 +81,8 @@ interface ContentRow {
   name: string | null;
   external_ref: string | null;
   claims: string[] | null;
-  kinded: boolean;
+  /** On a part in a kind, what it would show with what the item gives accepted; null on a part in none, which shows the item's own. */
+  would: ItemReading | null;
   gated_visible: boolean;
   old_image: string | null;
   old_credit: ImageCredit | null;
@@ -102,54 +105,53 @@ const CLAIM: Record<PartField, string> = {
 /**
  * What the run does with each field of one part: the changes it records, flagged
  * the way the location writer flags a name — claimed, or held by the gate,
- * never both — and the values it writes. A field a reader sees is held under a
- * gate; the credit goes with the picture where the picture changes, and on its
- * own where only the credit does. A part that holds a kind of its own is only
- * filled.
+ * never both — and the values it writes, none on a part that holds a kind of its
+ * own. A field a reader sees is held under a gate; the credit goes with the
+ * picture where the picture changes, and on its own where only the credit does.
  */
 function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrite['fields'] } {
   const claims = new Set(row.claims ?? []);
   const changes: FieldChange[] = [];
   const write: PartPlaceWrite['fields'] = {};
-  const imageChanges = !jsonEquals(row.old_image ?? null, row.new_image ?? null);
-  const consider = (field: PartField, old: unknown, next: unknown, shown: boolean) => {
-    if (jsonEquals(old ?? null, next ?? null)) return;
-    // A part's kind brought this value; the component only fills a gap.
-    if (row.kinded && old != null) return;
+  const given = givenBy(row);
+  const next = row.would ?? given;
+  const imageChanges = !jsonEquals(row.old_image ?? null, next.image_url ?? null);
+  const consider = (field: PartField, old: unknown, shown: boolean) => {
+    if (jsonEquals(old ?? null, next[field] ?? null)) return;
     const claimed = claims.has(CLAIM[field]);
+    // Beside a claim only the item's own value is this run's to report, not another source's.
+    if (claimed && !jsonEquals(next[field] ?? null, given[field] ?? null)) return;
     const verdict = gateVerdict({ claimed, held: row.gated_visible && shown });
-    changes.push(filedAs(verdict, { field, old: old ?? null, new: next ?? null, significance: 'minor' }));
-    if (writes(verdict)) write[field] = next ?? null;
+    changes.push(filedAs(verdict, { field, old: old ?? null, new: next[field] ?? null, significance: 'minor' }));
+    if (writes(verdict) && row.would === null) write[field] = next[field] ?? null;
   };
-  consider('image_url', row.old_image, row.new_image, row.old_image != null);
-  // A credit is its photograph's: where the part keeps its kind's picture, the
-  // new picture's credit has nowhere to go.
-  const keepsKindsPicture = row.kinded && imageChanges && row.old_image != null;
-  if (!claims.has('image_url') && !keepsKindsPicture) {
-    consider('metadata.imageCredit', row.old_credit, row.new_credit,
-      imageChanges ? row.old_image != null : row.old_credit != null);
+  consider('image_url', row.old_image, row.old_image != null);
+  if (!claims.has('image_url')) {
+    consider('metadata.imageCredit', row.old_credit, imageChanges ? row.old_image != null : row.old_credit != null);
   }
-  consider('subtitle', row.old_subtitle, row.new_subtitle, row.old_subtitle != null);
-  consider('metadata.wikipediaUrl', row.old_article, row.new_article, row.old_article != null);
+  consider('subtitle', row.old_subtitle, row.old_subtitle != null);
+  consider('metadata.wikipediaUrl', row.old_article, row.old_article != null);
   return { changes, write };
 }
+
+/** What the part's item gives it. */
+const givenBy = (row: ContentRow): Record<PartField, unknown> => ({
+  image_url: row.new_image, 'metadata.imageCredit': row.new_credit, subtitle: row.new_subtitle, 'metadata.wikipediaUrl': row.new_article,
+});
 
 /**
  * What the run writes of the record's own reading of its item: every value the
  * item gives, and of those the accepted ones. A value is accepted where the
- * part takes it or shows it already. One the gate or a claim holds leaves the
- * accepted reading as it was, and so does another value than a part's own kind
- * brought where the gate would hold it, which nobody is asked about. A picture
- * is accepted with its credit. Where a published record of the part in a kind
+ * part takes it or shows it already, and where a part's own kind comes before
+ * it, so it changes nothing shown. One the gate or a claim holds leaves the
+ * accepted reading as it was. A picture is accepted with its credit. Where a published record of the part in a kind
  * reads the same item, none of that is decided here: that kind's gate asks
  * about the item, and what is accepted there is taken. Only what differs from
  * the record is named.
  */
 function readingOf(row: ContentRow, changes: readonly FieldChange[]): ItemReadingWrite {
   const claims = new Set(row.claims ?? []);
-  const next: Record<PartField, unknown> = {
-    image_url: row.new_image, 'metadata.imageCredit': row.new_credit, subtitle: row.new_subtitle, 'metadata.wikipediaUrl': row.new_article,
-  };
+  const next = givenBy(row);
   const shown: Record<PartField, unknown> = {
     image_url: row.old_image, 'metadata.imageCredit': row.old_credit, subtitle: row.old_subtitle, 'metadata.wikipediaUrl': row.old_article,
   };
@@ -157,7 +159,7 @@ function readingOf(row: ContentRow, changes: readonly FieldChange[]): ItemReadin
     if (jsonEquals(shown[field] ?? null, next[field] ?? null)) return true;
     const filed = changes.find(change => change.field === field);
     if (filed) return !filed.held && !filed.curatedConflict;
-    return !row.gated_visible && !claims.has(CLAIM[field]);
+    return !claims.has(CLAIM[field]);
   };
   const pictured = taken('image_url') && taken('metadata.imageCredit');
   const accepts = (field: PartField) => (CLAIM[field] === 'image_url' ? pictured : taken(field));
@@ -237,25 +239,37 @@ export async function writeComponentContents(
               ${readingSql('reported')} AS reported, ${readingSql('accepted')} AS accepted,
               CASE WHEN kind.id IS NOT NULL THEN ${readingSql('accepted', 'kind')} END AS kind_accepted,
               part.curated_fields AS claims,
-              ${placeHoldsKindSql('part.id')} AS kinded,
+              -- A part in a kind that no source would stand behind keeps what it shows.
+              CASE WHEN ${placeHoldsKindSql('part.id')} THEN COALESCE(shown.would, jsonb_build_object(
+                'image_url', part.image_url, 'metadata.imageCredit', part.metadata -> 'imageCredit',
+                'subtitle', part.subtitle, 'metadata.wikipediaUrl', part.metadata -> 'wikipediaUrl')) END AS would,
               ((SELECT requires_curation FROM experience_sources WHERE id = $6)
                AND ${membershipVisibleSql('rec')}) AS gated_visible,
               NULLIF(part.image_url, '') AS old_image,
               CASE WHEN jsonb_typeof(part.metadata -> 'imageCredit') = 'object' THEN part.metadata -> 'imageCredit' END AS old_credit,
               NULLIF(part.subtitle, '') AS old_subtitle,
               NULLIF(part.metadata ->> 'wikipediaUrl', '') AS old_article,
-              i.image_url AS new_image,
-              -- The credit fetched for this file, else one a place holds for
-              -- the same file: never a credit of another photograph.
-              CASE WHEN i.image_url IS NULL THEN NULL
-                   WHEN i.credit IS NOT NULL THEN i.credit::jsonb
-                   ELSE (SELECT c.credit FROM credited c WHERE c.image_url = i.image_url)
-              END AS new_credit,
+              i.image_url AS new_image, given.credit AS new_credit,
               i.subtitle AS new_subtitle, i.article AS new_article
          FROM ${MEMBERSHIPS} rec
          JOIN incoming i ON ${lineOfRecordSql('rec', 'i')}
          JOIN experiences part ON part.id = rec.experience_id
          LEFT JOIN LATERAL ${kindReadingOfItemSql('rec', 'kind')} ON true
+         -- The credit fetched for this file, else one a place holds for
+         -- the same file: never a credit of another photograph.
+         CROSS JOIN LATERAL (
+           SELECT CASE WHEN i.image_url IS NULL THEN NULL
+                       WHEN i.credit IS NOT NULL THEN i.credit::jsonb
+                       ELSE (SELECT c.credit FROM credited c WHERE c.image_url = i.image_url) END AS credit) given
+         -- What a part in a kind would show with the item's values accepted, or, where a
+         -- kind's record reads the item, with what is accepted there.
+         LEFT JOIN LATERAL (
+           SELECT jsonb_build_object('image_url', s.image_url, 'metadata.imageCredit', s.image_credit,
+                                     'subtitle', s.subtitle, 'metadata.wikipediaUrl', s.wikipedia_url) AS would
+             FROM shown_reading(part.id, jsonb_populate_record(rec, CASE WHEN kind.id IS NULL THEN jsonb_build_object(
+                    'reported_image_url', i.image_url, 'reported_subtitle', i.subtitle, 'reported_wikipedia_url', i.article,
+                    'accepted_image_url', i.image_url, 'accepted_image_credit', given.credit,
+                    'accepted_subtitle', i.subtitle, 'accepted_wikipedia_url', i.article) ELSE '{}'::jsonb END)) s) shown ON true
         WHERE rec.whole_id = $1 AND rec.source_id = ${COMPONENT_SOURCE_ID} AND ${partRecordSql('rec')}
           AND rec.missing_since IS NULL
           AND EXISTS (SELECT 1 FROM experience_parts poc
@@ -293,7 +307,7 @@ export async function writeComponentContents(
     );
     await writeItemReadings(client, locked.lock, read.filter(({ row }) => !chosen.has(row.part_id)).map(({ reading }) => reading));
     const changed = decided
-      .filter(({ row, write }) => Object.keys(write).length === 0 || written.includes(row.part_id))
+      .filter(({ row, write }) => !chosen.has(row.part_id) && (Object.keys(write).length === 0 || written.includes(row.part_id)))
       .map(({ row, changes }) => ({ item: { name: row.name, ref: row.external_ref }, fields: changes }))
       .filter(entry => entry.fields.length > 0);
     // A held field is a proposal the card finds through the object's pointer

@@ -286,9 +286,9 @@ describe("a place's name, given its first capital (#2137, ADR-0160)", () => {
   it('is written over a stored lowercase name on a verified place without asking a curator', async () => {
     // Wikidata's English label for Place de la Concorde (Q189503), as the run reads it.
     const created = await upsertExperienceRecord(params(artMuseums, NEW_SITE_QID, 'A new site'));
-    await pool.query(`UPDATE experiences SET name = 'place de la Concorde' WHERE id = $1`, [created.experienceId]);
+    // As a run before the rule recorded it: the place shows what is accepted of its record.
     await pool.query(
-      `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
+      `UPDATE source_records SET accepted_name = 'place de la Concorde', curation_state = 'verified', published_at = NOW()
         WHERE experience_id = $1 AND source_id = $2`,
       [created.experienceId, artMuseums],
     );

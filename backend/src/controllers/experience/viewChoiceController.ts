@@ -9,9 +9,8 @@
  * (`openViewFieldsSql`). Choosing a source writes its view of the field to the
  * place — the picture with its credit — and records the choice; choosing none
  * keeps what the place holds. Either way the choice stands until one of the
- * sources sends something different. No claim is written: while the views
- * contradict each other a run keeps the place's value anyway
- * (`contestedFields`), and once they no longer do there is nothing to pin.
+ * sources sends something different. No claim is written: the place shows the
+ * chosen source's value by the choice itself (`shown_reading()`).
  */
 
 import type { PoolClient } from 'pg';

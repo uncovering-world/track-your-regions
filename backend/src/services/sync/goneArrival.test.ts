@@ -112,6 +112,7 @@ describe('the upsert of a gone arrival (#2682)', () => {
         return { rows: [{ id: 501, inserted: true, curated_fields: [], membership_id: 70, membership_kind_id: 8, entered_gone: enteredGone, pending_change_sync_log_id: null }] };
       }
       if (/FOR NO KEY UPDATE/.test(sql)) return { rows: client.query.mock.calls.some((call) => /INSERT INTO experiences/.test(String(call[0]))) ? [{ id: 501 }] : [] };
+      if (/SELECT name, ST_X\(location\)/.test(sql)) return { rows: [{ name: PARAMS.name, lon: PARAMS.lon, lat: PARAMS.lat }] };
       if (/s\.requires_curation AS gated/.test(sql)) return { rows: [{ id: 70, kind_id: 8, gated: true, curated_fields: [] }] };
       return { rows: [] };
     });
@@ -120,14 +121,14 @@ describe('the upsert of a gone arrival (#2682)', () => {
   it('tells the statement the end is dated, and logs the run\'s act where it let the arrival in', async () => {
     arriving(true);
     await upsertExperienceRecord(PARAMS, { syncLogId: 1049, lifetimes: new Map([[PARAMS.externalId, GONE]]) });
-    expect(upsert()?.[1]?.[35]).toBe(true);
+    expect(upsert()?.[1]?.[24]).toBe(true);
     expect(logged()).toHaveLength(1);
   });
 
   it('tells the statement nothing for an end with no date, and logs nothing', async () => {
     arriving(false);
     await upsertExperienceRecord(PARAMS, { syncLogId: 1049, lifetimes: new Map([[PARAMS.externalId, { place: { stood: COLOSSUS } }]]) });
-    expect(upsert()?.[1]?.[35]).toBe(false);
+    expect(upsert()?.[1]?.[24]).toBe(false);
     expect(logged()).toEqual([]);
   });
 });

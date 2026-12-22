@@ -25,7 +25,7 @@ import { pool, rollbackQuietly } from './index.js';
 import { claimedSql } from './claims.js';
 import { holdPairingShared, lockExperience, lockPartsAndRegionKeys } from './experienceWriter.js';
 import { reopenDropped } from './listingWriter.js';
-import { MEMBERSHIPS } from './membership.js';
+import { MEMBERSHIPS, placeHoldsKindSql } from './membership.js';
 
 /** One cast as the run read it: its key, the name of where it stands, and its coordinate. */
 export interface CastWrite {
@@ -193,7 +193,8 @@ async function insertCast(
 
 /**
  * A cast read again: its place takes the name and coordinate the source gives,
- * unless a curator claimed them, and its record the source's view and the run
+ * unless a curator claimed them or it holds a kind of its own, whose sources
+ * name and place it (`shown_reading()`, ADR-0287), and its record the source's view and the run
  * that saw it, listed again where it was missing. The place is written only
  * where something differs; the record every run, which saw it. Answers
  * whether the place's coordinate moved.
@@ -210,7 +211,7 @@ async function rewriteCast(
             location = CASE WHEN ${claimedSql('e', 'location')} THEN e.location ELSE ${at} END,
             updated_at = NOW()
        FROM before
-      WHERE e.id = $1
+      WHERE e.id = $1 AND NOT ${placeHoldsKindSql('e.id')}
         AND ((NOT ${claimedSql('e', 'name')} AND $2::text IS NOT NULL AND e.name IS DISTINCT FROM $2::text)
              OR (${moves}))
       RETURNING before.moved`,

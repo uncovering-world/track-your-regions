@@ -9,8 +9,8 @@
  * neither asks the chooser every place asks (`otherLanguageArticles`,
  * `articleChoice.ts`), out of its articles in the local subset and with what
  * its place holds, so a site or a part known to a Wikidata kind as well is
- * given the article that kind's run gives it, and no view of the place
- * contradicts the other (`contestedFields`). Ephesus's own item links one
+ * given the article that kind's run gives it, and the two views of the place
+ * agree (`viewDisagreementsSql`). Ephesus's own item links one
  * article, in Turkish, and the site takes it; the English "Ephesus" is about
  * the ancient city, one of its parts. Nothing is asked of an outside service.
  */

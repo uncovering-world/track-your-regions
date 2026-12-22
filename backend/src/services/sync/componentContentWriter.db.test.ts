@@ -204,16 +204,19 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
     expect((await articles())[3]).toEqual(['9987-061', null]);
   });
 
-  it('only fills a part that holds a kind of its own, which keeps what its kind brought', async () => {
+  it('writes nothing on a part in a kind, which shows its kind\'s value first and the item\'s where the kind gives none', async () => {
     const run = { syncLogId: null, sourceId };
     const riesi = (await pool.query<{ part_id: number }>(
       `SELECT experience_id AS part_id FROM source_records WHERE whole_id = $1 AND source_id = 10 AND external_id = '9987-002'`, [PILES],
     )).rows[0].part_id;
-    // Riesi as another kind brought it: a picture of its own, and no subtitle.
-    await pool.query(`UPDATE experiences SET image_url = $2 WHERE id = $1`, [riesi, BOURG_OLD]);
+    // The site as the World Heritage list holds it, and Riesi as another kind brought it: a picture of its own, and no subtitle.
     await pool.query(
-      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-       VALUES ($1, 5, 5, 'Q9987002', 'verified', NOW())`, [riesi],
+      `UPDATE source_records SET source_id = (SELECT id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites')
+        WHERE experience_id = $1 AND source_id = $2`, [PILES, sourceId],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_image_url, accepted_image_url)
+       VALUES ($1, 5, 5, 'Q9987002', 'verified', NOW(), $2, $2)`, [riesi, BOURG_OLD],
     );
 
     const changed = await writeComponentContents(PILES, [
@@ -222,10 +225,17 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
 
     expect((await stored())[0]).toEqual({ external_ref: '9987-002', image_url: BOURG_OLD, credit: null, subtitle: 'pile dwelling at Riesi' });
     expect(changed[0].fields.map(field => field.field)).toEqual(['subtitle']);
-    // The kind's picture is the one shown, and nobody read the item's.
+    // The kind's picture is the one shown, so accepting the item's changes nothing.
     expect(await readings('9987-002')).toMatchObject({
-      reported: ['pile dwelling at Riesi', RIESI, CREDIT, null], accepted: ['pile dwelling at Riesi', null, null, null],
+      reported: ['pile dwelling at Riesi', RIESI, CREDIT, null], accepted: ['pile dwelling at Riesi', RIESI, CREDIT, null],
     });
+
+    // The item gives no subtitle any more, nor does the kind: a reader would see none, so it waits for a curator.
+    const emptied = await writeComponentContents(PILES, [
+      { ref: '9987-002', imageUrl: RIESI, imageCredit: CREDIT, subtitle: null, articleUrl: null },
+    ], run);
+    expect(emptied[0].fields).toMatchObject([{ field: 'subtitle', new: null, held: true }]);
+    expect((await stored())[0].subtitle).toBe('pile dwelling at Riesi');
   });
 
   it('keeps what the item gives as the reading of its record, and a second run writes nothing (#3350)', async () => {
