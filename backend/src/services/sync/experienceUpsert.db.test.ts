@@ -481,6 +481,7 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
   it('writes an article where the place shows none, and asks about another one (#1964)', async () => {
     // Waltherplatz in Bolzano has no English article, so its first is the German one.
     const GERMAN = 'https://de.wikipedia.org/wiki/Waltherplatz';
+    const ITALIAN = 'https://it.wikipedia.org/wiki/Piazza_Walther';
     const created = await upsertExperienceRecord(site({}));
     const stored = (await pool.query<{ metadata: Record<string, unknown> }>(
       'SELECT metadata FROM experiences WHERE id = $1', [created.experienceId],
@@ -511,10 +512,25 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       expect(arrived.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([['metadata.wikipediaUrl', 'first-article']]);
       expect(await state()).toEqual({ article: GERMAN, pointer: null, state: 'verified' });
 
-      const replaced = await upsertExperienceRecord(record('https://it.wikipedia.org/wiki/Piazza_Walther'), { syncLogId: log });
+      const replaced = await upsertExperienceRecord(record(ITALIAN), { syncLogId: log });
       expect(replaced.changeSet.heldFields.map(f => f.field)).toEqual(['metadata.wikipediaUrl']);
       expect(await state()).toEqual({ article: GERMAN, pointer: log, state: 'verified' });
+
+      // A curator who said no to the German article is not overruled, and another one is still written.
+      await pool.query(`UPDATE experiences SET metadata = metadata || '{"wikipediaUrl": null}' WHERE id = $1`, [created.experienceId]);
+      await pool.query(
+        `INSERT INTO experience_held_decisions (experience_id, field, answer, value) VALUES ($1, 'metadata.wikipediaUrl', 'refused', to_jsonb($2::text))`,
+        [created.experienceId, GERMAN],
+      );
+      const refused = await upsertExperienceRecord(record(GERMAN), { syncLogId: log });
+      expect(refused.changeSet.heldFields.map(f => [f.field, f.new])).toEqual([['metadata.wikipediaUrl', GERMAN]]);
+      expect((await state()).article).toBeNull();
+      const preview = await upsertExperienceRecord(record(GERMAN), { syncLogId: log, dryRun: true });
+      expect(preview.changeSet.heldFields.map(f => f.field)).toEqual(['metadata.wikipediaUrl']);
+      await upsertExperienceRecord(record(ITALIAN), { syncLogId: log });
+      expect((await state()).article).toBe(ITALIAN);
     } finally {
+      await pool.query('DELETE FROM experience_held_decisions WHERE experience_id = $1', [created.experienceId]);
       await pool.query('UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1', [created.experienceId]);
       await pool.query('UPDATE experiences SET metadata = $2 WHERE id = $1', [created.experienceId, stored]);
       await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);

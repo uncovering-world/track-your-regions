@@ -89,7 +89,7 @@ import { previewMakers, reportedMakers, writeUpsertMakers, type UpsertedPlace } 
 import type { Maker } from '@tyr/shared/makers';
 import {
   claimedMetadataKeys, computeChangeSet, nothingProposed, passesAsUnseen, passingColumns, passingMetadataKeys, SYNC_OWNED_METADATA_KEYS,
-  type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot,
+  type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot, type RefusedValues,
 } from './changeSet.js';
 import { tidiedParams } from './upsertParamsTidy.js';
 import { distanceMeters, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@tyr/shared/moves';
@@ -356,6 +356,15 @@ function proposedBy(stored: Record<string, unknown> | null, changeSet: ChangeSet
 }
 
 /**
+ * The values a curator refused of the place `e`'s own fields, by field
+ * (`ExperienceSnapshot.refused`). A kind's type is left out: its answer is one
+ * source's (`source_id`), and no pass here decides it.
+ */
+const REFUSED_VALUES = `(SELECT jsonb_object_agg(d.field, d.value) FROM experience_held_decisions d
+          WHERE d.experience_id = e.id AND d.record_id IS NULL AND d.treasure_id IS NULL
+            AND d.source_id IS NULL AND d.answer = 'refused')`;
+
+/**
  * The place a run writes, as it stands: `$1` the source, `place` an expression
  * naming the place, `externalId` the parameter of the id the source knows it
  * by. The run's own membership is joined where it has one; a place the run
@@ -369,7 +378,8 @@ function storedPlaceSql(place: string, externalId: string): string {
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
          ST_X(sm.reported_location) AS reported_lon, ST_Y(sm.reported_location) AS reported_lat,
-         ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
+         ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer,
+         ${REFUSED_VALUES} AS refused
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
    WHERE e.id = ${place}`;
@@ -527,6 +537,7 @@ function snapshotFromRow(row: Record<string, unknown>): ExperienceSnapshot {
     ...(row.lon == null ? { noCoordinate: true } : {}),
     imageUrl: (row.image_url as string | null) ?? null,
     metadata: (row.metadata as Record<string, unknown> | null) ?? null,
+    refused: (row.refused as RefusedValues | null | undefined) ?? null,
   };
 }
 
@@ -920,6 +931,7 @@ interface HeldMetadata {
   metadata: Record<string, unknown> | null;
   curated_fields: string[] | null;
   image_url: string | null;
+  refused?: RefusedValues | null;
 }
 
 /**
@@ -929,7 +941,7 @@ interface HeldMetadata {
  */
 function passingMetadataOf(written: ExperienceUpsertParams, held: HeldMetadata | null): string[] {
   if (held === null) return [];
-  return passingMetadataKeys(held.metadata, written.metadata, held.curated_fields ?? [], held.image_url === written.imageUrl);
+  return passingMetadataKeys(held.metadata, written.metadata, held.curated_fields ?? [], held.image_url === written.imageUrl, held.refused);
 }
 
 async function writeUnderLock(
