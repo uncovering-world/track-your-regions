@@ -105,6 +105,7 @@ decided. § Where things live says what goes where.
 | [agentic-checklist.yaml](security/agentic-checklist.yaml) | OWASP Top 10 for Agentic Applications checklist of the agents that work on the repository (machine-readable, ADR-0249) |
 | [llm-threat-model.md](security/llm-threat-model.md) | Every language-model call the product makes: what enters the prompt and who controls it, the tools, where the answer goes and who acts on it |
 | [llm-checklist.yaml](security/llm-checklist.yaml) | OWASP Top 10 for LLM Applications 2026 checklist of those calls (machine-readable, #1059) |
+| [api-checklist.yaml](security/api-checklist.yaml) | OWASP API Security Top 10 2023 checklist of the REST API, the tile server and the CV service, with the list of every door a request can knock on (machine-readable, #3011) |
 | [cicd-checklist.yaml](security/cicd-checklist.yaml) | OWASP Top 10 CI/CD Security Risks checklist of how a change is built, checked and merged, GitHub's settings included (machine-readable, #3012) |
 
 Security audits are run via Claude Code slash commands (`/security-audit`, `/security-check`, `/security-review`).

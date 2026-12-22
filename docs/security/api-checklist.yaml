@@ -1,0 +1,148 @@
+# api-checklist.yaml
+# OWASP API Security Top 10 2023: the REST API, the tile server and the CV service (#3011)
+# Status: pass | partial | fail | n/a | not-checked
+# Updated by: /security-audit (every row), and by the change that adds a route, a tile
+# function, a published port or an outside service (its rows)
+#
+# Most of the list is ASVS's already: a row that ASVS checks names the rows of
+# asvs-checklist.yaml it rests on and does not repeat them. API4, API9 and API10 are thinner
+# there and are audited here against the code. A fail or a partial names the issue that owns it.
+
+meta:
+  standard: "OWASP API Security Top 10"
+  edition: "2023"
+  url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+  last_audit: "2026-12-24"
+  result: "25 rows: 19 pass, 4 partial, 2 fail. Every partial and fail names its issue: #512, #1324 or #3388. The audit of 2026-12-22 also filed #3389 and #3408, which are closed."
+
+# Every door a request can knock on (API9). A new one gets its line here before it lands.
+surfaces:
+  rest:
+    what: "The Express API: /health and everything under /api"
+    who: "Anyone; each route declares its caller (ADR-0071)"
+    listed_in: "packages/shared/src/openapi.generated.json, computed from the declarations"
+  pictures:
+    what: "GET /images/…, the files of the pictures the project hosts itself"
+    who: "Anyone"
+    listed_in: "backend/src/index.ts, the one path served outside the declarations"
+  tiles:
+    what: "Martin: its tile_* functions, /catalog, /health"
+    who: "Anyone who reaches the port"
+    listed_in: "martin/README.md, and SECURITY.md § Known Gaps"
+  cv:
+    what: "cv-python: /health, four POST routes under /pipeline and FastAPI's own /docs and /openapi.json"
+    who: "The backend alone, over the stack's network; no port is published"
+    listed_in: "SECURITY.md § Application Profile"
+
+items:
+
+  API1_object_authorization:
+    desc: "A caller reaches only the objects they may"
+    rest:
+      status: pass
+      notes: "ASVS V8.2.2. A traveller's rows are read by the token's own id, never an id in the address; a curator's by a scope resolved on the server; a hidden world view answers 404 through the route's declared `scope`."
+    tiles:
+      status: fail
+      issue: "#512"
+      notes: "A tile function takes a world view's id and does not ask whether the view is public, so a hidden view's shapes are served to whoever names its number."
+
+  API2_authentication:
+    desc: "Signing in, and the tokens it gives, cannot be guessed, forged or taken over"
+    tokens_and_passwords:
+      status: pass
+      notes: "ASVS V6.2.1, V6.3.1, V7.2.1 and V9.1.1: password rules and the breach check, limits on every sign-in route, tokens verified on the server."
+    registration:
+      status: pass
+      notes: "ASVS V6.3.8: a sign-up answers alike for every address. An account is written only by the link of the letter sent to its address, with the password chosen there (ADR-0310), and a Google or Apple address is taken only where the provider says it is verified."
+
+  API3_property_authorization:
+    desc: "A caller reads and writes only the fields they may"
+    answers:
+      status: pass
+      notes: "Each route declares its answer as a schema (ADR-0066). Outside production, the specs and the API lanes included, `respond()` refuses an answer with a key the schema does not have, so a new column cannot slip out unseen."
+    bodies:
+      status: pass
+      notes: "Each route with a body declares its schema, and the handler gets what the schema parsed, never the raw body. No writer builds its column list from the caller's keys."
+
+  API4_resource_consumption:
+    desc: "What one caller can make the server do is bounded"
+    how_often:
+      status: pass
+      notes: "ASVS V2.4.1. Every public and optional route carries a limiter by address (docs/tech/rate-limiting.md) but six, which read no catalogue: /health, the sign-out, and the four steps of a Google or Apple sign-in, whose end is an exchange that has one. Behind a proxy a visitor's address has to be told from the proxy's: API8, deployment."
+    how_much_is_read:
+      status: fail
+      issue: "#3388"
+      notes: "The JSON parser takes a body of up to 50 MB on every route, before the caller is known and before the route's limiter (backend/src/index.ts). The size is one admin import's. Measured on Node 22 on 2026-12-22: 48 MB of small objects held the one thread for 0.65 s and took 290 MB of memory."
+    how_long_a_query_runs:
+      status: partial
+      issue: "#3388"
+      notes: "Only the geometry computations set a statement timeout. An ordinary read has none, and twenty connections serve every request, so twenty slow reads are enough to stop the rest."
+    how_much_is_answered:
+      status: pass
+      notes: "Each list states its largest page in its query schema (5,000 places of a region is the largest); the pins are capped at 20,000 and say when they were cut; an outline is simplified to 800 vertices."
+    tiles:
+      status: partial
+      issue: "#512"
+      notes: "Martin has no limiter. It is bounded by its pool of 20 connections and by the memory it may take (ADR-0276)."
+    money:
+      status: pass
+      notes: "A route that asks a paid model is a curator's or an admin's and carries `modelCallLimiter`: llm-checklist.yaml, LLM10."
+
+  API5_function_authorization:
+    desc: "A caller reaches only the operations their role allows"
+    rest:
+      status: pass
+      notes: "ASVS V8.2.1 and V8.3.1. A route cannot be mounted without declaring its `access`, and the declaration is what puts the guard in front of it."
+
+  API6_business_flows:
+    desc: "A flow that hurts when it is automated is held back"
+    flows:
+      status: pass
+      notes: "ASVS V2.4.1. The flows are asking for a sign-up letter and for a forgotten password's (five an hour each), a sign-in and a call to a paid model. Nothing is sold, booked or voted on, and what the catalogue shows is meant to be read."
+
+  API7_request_forgery:
+    desc: "The server cannot be sent to an address of the caller's choosing"
+    rest:
+      status: pass
+      notes: "ASVS V1.3.6: a picture's address is held to an allowlist at every redirect, and the website check of a card to public addresses."
+
+  API8_misconfiguration:
+    desc: "Each server is set up on purpose, and says no more than it must"
+    rest:
+      status: pass
+      notes: "ASVS V3.4.2 and V16.5.1: one allowed origin, security headers, and errors that quote no query, path or secret."
+    tiles:
+      status: partial
+      issue: "#512"
+      notes: "Martin listens on every interface of the host, and /catalog names its functions to anyone."
+    deployment:
+      status: partial
+      issue: "#1324"
+      notes: "Nothing is deployed. Express is not told of a proxy (`trust proxy` is unset), so behind one every visitor would share one address and one limit. A production start refuses a default secret and a plain-HTTP origin (validateEnv.ts)."
+
+  API9_inventory:
+    desc: "Every door is known, and none is left from an older version"
+    rest:
+      status: pass
+      notes: "The OpenAPI document is computed from the declarations the server mounts, so a route cannot be served and be missing from it, but for /images (`surfaces` above). It is not served by the API."
+    others:
+      status: pass
+      notes: "`surfaces` above lists every door outside the document. The switches of development (FRONTEND_MODE, the read-only preview, the limiters' ceilings) open none: each narrows or raises what a listed door does."
+    versions:
+      status: pass
+      notes: "One version is served. `api:breaking` fails a change that takes a path or a field away without its reason. How an installed app outlives such a change is #1182's to decide."
+
+  API10_outside_answers:
+    desc: "What an outside service answers is trusted no more than what a user sends"
+    transport:
+      status: pass
+      notes: "Every call goes over HTTPS to a host named in the code, has a deadline and reads the answer's status first; the calls whose address comes from data are API7's."
+    shape:
+      status: pass
+      notes: "One reader (services/outsideAnswer.ts) holds each answer to a schema of the fields its client reads, and an answer that does not fit is refused, never read as an empty one (docs/tech/external-services.md, How an answer is read). The backend's lint fails a client that reads an answer past it (outsideAnswerLint.test.ts)."
+    size:
+      status: pass
+      notes: "The reader counts the bytes as they arrive, after decompression, and stops at the size its client states (`ANSWER_MEGABYTES`). The dumps, which are the large ones, are streamed."
+    text_on_the_page:
+      status: pass
+      notes: "Text from a source is drawn as text, a link goes through `safeHref`, and what reaches a model's prompt is fenced: llm-checklist.yaml, LLM01."

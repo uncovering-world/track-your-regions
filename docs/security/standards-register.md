@@ -30,7 +30,7 @@ The maintainer set this rule on 2026-11-16, on #1058.
 | [AISVS](https://owasp.org/www-project-artificial-intelligence-security-verification-standard-aisvs-docs/) | 1.0 | the maintainer's call, open | the same model calls | L1–L3, to be chosen | #2922 |
 | [Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | 2026 (2025-12-09) | adopted | the review bots in `.github/workflows/claude-*.yml`, the coding sessions and the skills in `.claude/skills/` | none (a risk list) | [`agentic-checklist.yaml`](agentic-checklist.yaml), [ADR-0249](../decisions/0249-the-agents-are-held-to-the-owasp-agentic-top-10-and-the-agent-control-standard-waits.md) (#1060) |
 | [Agent Control Standard](https://github.com/GenAI-Security-Project/agent-control-standard) | 0.1.6 (announced 2026-09-01) | not now | the coding sessions | ACS-Core, when revisited | [ADR-0249](../decisions/0249-the-agents-are-held-to-the-owasp-agentic-top-10-and-the-agent-control-standard-waits.md) decision 4 |
-| [API Security Top 10](https://owasp.org/www-project-api-security/) | 2023 | adopted | the REST API under `/api`, the Martin tile server, and the native apps' client (#1182) | none (a risk list) | #3011 |
+| [API Security Top 10](https://owasp.org/www-project-api-security/) | 2023 | adopted | the REST API under `/api`, `/health` and `/images` beside it, the Martin tile server, the CV service, and the native apps' client (#1182) | none (a risk list) | [`api-checklist.yaml`](api-checklist.yaml) (#3011) |
 | [Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/) | CICD-SEC-1 to 10 | adopted | `.github/workflows/`, the DCO check, CodeQL's default setup, the secrets CI holds, Dependabot, branch protection | none (a risk list) | [`cicd-checklist.yaml`](cicd-checklist.yaml) (#3012) |
 | [Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html), with the NodeJS Docker Cheat Sheet | current | adopted | every image `docker-compose.yml` builds or pulls | none (OWASP has no container verification standard) | #3013 |
 | [SCVS](https://scvs.owasp.org/) | 1.0 (2020-06-25) | adopted | npm and pip dependencies, the lockfiles, the base images, the Actions | Level 2 | #3014 |
@@ -69,8 +69,8 @@ The maintainer set this rule on 2026-11-16, on #1058.
   ASVS is thin on three items, which are real here. API4 is resource consumption on the
   anonymous reads and tiles. API9 is the inventory beyond the OpenAPI document: Martin,
   cv-python, the development switches. API10 is the unsafe consumption of the outside services
-  in [`docs/tech/external-services.md`](../tech/external-services.md). #3011 holds the list,
-  pointing at ASVS where ASVS already checks an item.
+  in [`docs/tech/external-services.md`](../tech/external-services.md). The checklist audits these
+  three against the code and points at ASVS where ASVS already checks an item.
 - **Top 10 CI/CD Security Risks.** The pipeline builds, reviews and merges every change,
   and ASVS checks none of it. The review bots' rows stay in the agentic checklist, and the
   CI/CD list refers to them.
