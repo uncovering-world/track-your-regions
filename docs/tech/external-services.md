@@ -85,9 +85,13 @@ and is switched off in June 2027, and its hostname does not move over.
     January 2027;
   - the User-Agent follows the [Wikimedia APIs access policy](https://www.mediawiki.org/wiki/Wikimedia_APIs/Access_policy).
 - *What the engine reads differently* ([Migrate](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate)):
-  `hint:` lines are ignored, `SERVICE wikibase:label` works and `wikibase:around` does not exist.
+  `hint:` lines are ignored, `SERVICE wikibase:label` works, and `wikibase:around` and
+  `wikibase:isSomeValue` do not exist: a query that names the second is refused whole, with a 400.
+  An unknown value is an IRI under `.well-known/genid/`, which `isIRI` tells from a date.
   A point's neighbours are found by a `geof:distance` filter, in kilometres and with no unit argument
   ([the geospatial rewrite](https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/Rewrite_of_Geospatial_Services_and_Functions)).
+  A `VALUES` beside a union is joined to it after each branch has been read for the whole of Wikidata,
+  so a question of many branches names its items in every one (`STANDING_BRANCHES` in `places/gone.ts`).
   A query that runs out of time comes back as a 504, which the run retries as it does any 5xx.
 - *Code:* `sync/wikidataUtils.ts` `sparqlQuery` → `inTurn`, POST, bot UA, a 55 s server timeout, to
   `WIKIDATA_ENDPOINT`. Every query in the process takes one turn, and the next starts after the last

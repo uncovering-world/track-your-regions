@@ -585,10 +585,20 @@ describe('the live question of an item\'s dated classes and uses (#3133)', () =>
     const queries: string[] = [];
     await fetchStandingFacts((query) => { queries.push(query.replace(/\s+/g, ' ')); return Promise.resolve([]); }, ['Q12506']);
     for (const property of ['P31', 'P366']) {
-      expect(queries[0]).toContain(`UNION { ?e p:${property} ?useStatement . ?useStatement wikibase:rank ?useRank ; ps:${property} ?usedAs .`);
+      expect(queries[0]).toContain(`UNION { VALUES ?e { wd:Q12506 } ?e p:${property} ?useStatement . ?useStatement wikibase:rank ?useRank ; ps:${property} ?usedAs .`);
     }
     expect(queries[0]).toContain('FILTER(?useRank != wikibase:DeprecatedRank');
     expect(queries[0]).not.toMatch(/\?useStatement a wikibase:BestRank/);
+  });
+});
+
+describe('the live question of whether places still stand (#3099)', () => {
+  it('names the items in every branch, since the service reads a branch that names none for the whole of Wikidata', async () => {
+    const queries: string[] = [];
+    await fetchStandingFacts((query) => { queries.push(query.replace(/\s+/g, ' ')); return Promise.resolve([]); }, ['Q12506', 'Q1431229']);
+    const branches = queries[0].slice(queries[0].indexOf('WHERE {') + 'WHERE {'.length).split(' UNION ');
+    expect(branches.length).toBeGreaterThan(10);
+    for (const branch of branches) expect(branch.trim()).toMatch(/^\{ VALUES \?e \{ wd:Q12506 wd:Q1431229 \} /);
   });
 });
 

@@ -25,6 +25,7 @@ import { fetchCategoryMembers } from './wikipediaCategoryMembers.js';
 import { articleLeads } from './visit/visitReading.js';
 import { readUnescoRecords } from './unescoApi.js';
 import { liveSparql } from './landmarkSyncService.js';
+import { fetchStandingFacts } from './places/gone.js';
 import { fetchDeckParts } from './skyscrapers/decks.js';
 import { fetchSiteComponentItems, siteComponentLines } from './unescoWikidataComponents.js';
 import { readOsmObjects } from './osm/readOsmObjects.js';
@@ -92,6 +93,18 @@ describe('Wikidata, for the components of a World Heritage site the List gives n
         expect(lines.length, 'the List counts 139 components').toBeGreaterThan(120);
         const tyneCot = lines.find(line => line.ref === '1567-FL08');
         expect(tyneCot?.items).toEqual(expect.arrayContaining(['Q2369533', 'Q15991782']));
+      });
+  });
+});
+
+describe('Wikidata, for whether a place still stands', () => {
+  it('the Query Service answers the standing facts, and Donetsk International Airport ended in 2014 on an unknown day', async (ctx) => {
+    const AIRPORT = 'Q1431229';
+    await askLive(ctx, { service: 'query-next.wikidata.org', question: 'the dates, classes, uses, state, events and coordinates of an item, an end of unknown value by its point in time (P576 + P585)' },
+      (budget) => fetchStandingFacts(liveSparql(progress(), budget), [AIRPORT]),
+      (facts) => {
+        const ends = facts.get(AIRPORT)?.dated.filter(({ property }) => property === 'P576');
+        expect(ends?.map(({ time }) => time.year)).toEqual([2014]);
       });
   });
 });
