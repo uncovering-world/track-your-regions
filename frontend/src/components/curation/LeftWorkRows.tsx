@@ -14,8 +14,9 @@
 import { Box, Stack, Typography } from '@mui/material';
 import type { HeldPart } from '../../api/reviewQueue';
 import { creatorsBrief } from '../../utils/creatorList';
-import { AnswerCell, cell, FieldTable, PROPOSED_TINT, ReadFromList, SMALL, STACKED, StackLabel } from './FieldRows';
+import { AnswerCell, cell, FieldTable, PROPOSED_TINT, ReadFromList } from './FieldRows';
 import { linkAnswerWords, linkPeriodsOf, linkReadFrom, linkSideWords, type LinkPeriodValue } from './leftWorkWords';
+import { SMALL, STACKED, STACKED_ROW, StackLabel } from './stackedRows';
 
 /** One side's value in its tint, the note under it. */
 function Side({ periods, proposed }: { periods: readonly LinkPeriodValue[]; proposed: boolean }) {
@@ -50,7 +51,7 @@ export function LeftWorkRows({ parts, field, busy, onKeep, onTake }: {
         const makers = creatorsBrief(part.artists, part.artistsCurated ?? false);
         const words = linkAnswerWords(now, proposed);
         return (
-          <Box component="tr" key={`${part.item.ref ?? ''}:${part.item.name ?? ''}`} sx={{ [STACKED]: { borderTop: 1, borderColor: 'divider', py: 1 } }}>
+          <Box component="tr" key={`${part.item.ref ?? ''}:${part.item.name ?? ''}`} sx={{ [STACKED]: STACKED_ROW }}>
             <Box component="th" scope="row" sx={{ ...cell, fontWeight: 600 }}>
               <Stack sx={{ minWidth: 0 }}>
                 <Typography variant="body2" component="span" sx={{ fontWeight: 600, fontStyle: 'italic' }}>{name}</Typography>

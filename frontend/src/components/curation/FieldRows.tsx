@@ -26,6 +26,7 @@ import { FactValue, isTextChange, Term } from './FactTable';
 import type { FactRow } from './factRows';
 import { MoveFact } from './MoveFact';
 import { ProvenanceTrail } from './ProvenanceTrail';
+import { SMALL, STACK_CONTAINER, STACKED, STACKED_CELL, STACKED_ROW, StackLabel } from './stackedRows';
 import { KEEP_SETTLES } from './selection/answerWords';
 import { answerWords, fieldName, moveNote, readFromOf, standsNote, type ReadFrom, type ReadPlace } from './fieldRowWords';
 
@@ -38,23 +39,7 @@ export interface FieldRowsField {
 /** The fields whose note is said elsewhere on the row: the move's own note, or the source's credit in Read from. */
 const NOTE_IN_ITS_CELL: ReadonlySet<string> = new Set(['location', 'description', 'subjects.commemorates', 'subjects.depicts']);
 
-/** The card's narrow shape, where a row stacks: under this width the five columns do not fit. */
-export const STACKED = '@container (max-width: 720px)';
-
-export const SMALL = { fontSize: 13, lineHeight: 1.45 } as const;
 export const PROPOSED_TINT = (theme: Theme) => alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.18 : 0.1);
-
-/**
- * A side's label, drawn only where the row stacks; the header names the columns otherwise.
- * Read aloud too: a stacked table is a table no longer, and its header is gone with it.
- */
-export function StackLabel({ children }: { children: string }) {
-  return (
-    <Box component="span" sx={{ display: 'none', [STACKED]: { display: 'inline-block', width: 72, flex: 'none', color: 'text.secondary', ...SMALL } }}>
-      {children}
-    </Box>
-  );
-}
 
 function Nothing() {
   return <Typography variant="body2" component="span" sx={{ color: 'text.secondary', fontStyle: 'italic' }}>nothing</Typography>;
@@ -170,16 +155,16 @@ export function ReadFromList({ sources }: { sources: readonly ReadFrom[] }) {
 
 export const cell = {
   py: 1.25, pr: 1.5, verticalAlign: 'top', textAlign: 'left', borderBottom: 1, borderColor: 'divider', minWidth: 0,
-  [STACKED]: { display: 'flex', alignItems: 'baseline', py: 0.5, pr: 0, border: 0 },
+  [STACKED]: STACKED_CELL,
 } as const;
 
 /** The table the rows sit in: its five columns headed, stacking into blocks on a narrow card. */
 export function FieldTable({ children }: { children: ReactNode }) {
   return (
-    <Box sx={{ containerType: 'inline-size' }}>
+    <Box sx={STACK_CONTAINER}>
       <Box component="table" sx={{
         width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', borderTop: 1, borderColor: 'divider',
-        [STACKED]: { display: 'block', '& tbody, & tr': { display: 'block' } },
+        [STACKED]: { display: 'block', '& tbody': { display: 'block' } },
       }}
       >
         <Box component="thead" sx={{ [STACKED]: { display: 'none' } }}>
@@ -205,7 +190,7 @@ export function AnswerCell({ words, busy, onKeep, onTake }: {
   onTake: () => void;
 }) {
   return (
-    <Box component="td" sx={{ ...cell, pr: 0, [STACKED]: { ...cell[STACKED], pt: 1 } }}>
+    <Box component="td" sx={{ ...cell, pr: 0, [STACKED]: { ...STACKED_CELL, pt: 1 } }}>
       <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
         <Tooltip title={KEEP_SETTLES} enterDelay={400} describeChild>
           <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onKeep}>{words.keep}</AnswerButton>
@@ -236,7 +221,7 @@ export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
             const words = answerWords(field.field, first.kind);
             const several = rows.length > 1;
             return (
-              <Box component="tr" key={field.field} sx={{ [STACKED]: { borderTop: 1, borderColor: 'divider', py: 1 } }}>
+              <Box component="tr" key={field.field} sx={{ [STACKED]: STACKED_ROW }}>
                 <Box component="th" scope="row" sx={{ ...cell, fontWeight: 600 }}>
                   <Typography variant="body2" component="span" sx={{ fontWeight: 600 }}>
                     {several
