@@ -642,22 +642,20 @@ function addDatedRow(facts: LiveFacts, row: SparqlBinding): void {
  * the service's deadline on eight items where this shape answers in a second,
  * so which events count and which name a part is decided on the rows.
  */
-const EVENT_BRANCHES = EVENT_DATE_QUALIFIERS.map((qualifier) => `
-      UNION { ?e p:P793 ?eventStatement . ?eventStatement a wikibase:BestRank ; ps:P793 ?datedEvent ;
+const EVENT_BRANCHES = EVENT_DATE_QUALIFIERS.map((qualifier) => `?e p:P793 ?eventStatement . ?eventStatement a wikibase:BestRank ; ps:P793 ?datedEvent ;
           pqv:${qualifier} [ wikibase:timeValue ?eventAt ; wikibase:timePrecision ?eventAtPrecision ] . BIND("${qualifier}" AS ?eventQualifier)
         OPTIONAL { ?eventStatement pq:${APPLIES_TO_PART} ?eventPart }
         OPTIONAL { ?datedEvent wdt:P31 ?eventClass }
-        OPTIONAL { ?eventStatement pq:P1480 ?eventCirca . FILTER(?eventCirca = wd:${CIRCA}) } }`).join('');
+        OPTIONAL { ?eventStatement pq:P1480 ?eventCirca . FILTER(?eventCirca = wd:${CIRCA}) }`);
 
 /**
  * One branch per qualifier that dates a class statement (#3135), each by
  * fixed predicates, as the event branches are: Coventry's old cathedral is
  * *ruins* since 1940. Each says whether the statement ended (#3133).
  */
-const CLASS_TIME_BRANCHES = CLASS_TIME_QUALIFIERS.map((qualifier) => `
-      UNION { ?e p:P31 ?classStatement . ?classStatement a wikibase:BestRank ; ps:P31 ?timedClass ;
+const CLASS_TIME_BRANCHES = CLASS_TIME_QUALIFIERS.map((qualifier) => `?e p:P31 ?classStatement . ?classStatement a wikibase:BestRank ; ps:P31 ?timedClass ;
           pqv:${qualifier} [ wikibase:timeValue ?classAt ; wikibase:timePrecision ?classAtPrecision ] . BIND("${qualifier}" AS ?classQualifier)
-        OPTIONAL { ?classStatement pq:P582 ?classEnded } }`).join('');
+        OPTIONAL { ?classStatement pq:P582 ?classEnded }`);
 
 /**
  * One branch per use property (#3133), each by fixed predicates: every class
@@ -665,13 +663,12 @@ const CLASS_TIME_BRANCHES = CLASS_TIME_QUALIFIERS.map((qualifier) => `
  * the times it states. Hagia Sophia's museum from 1935 until 2020 is of
  * normal rank, which `wikibase:BestRank` would not bind.
  */
-const USE_BRANCHES = USE_PROPERTIES.map((property) => `
-      UNION { ?e p:${property} ?useStatement . ?useStatement wikibase:rank ?useRank ; ps:${property} ?usedAs .
+const USE_BRANCHES = USE_PROPERTIES.map((property) => `?e p:${property} ?useStatement . ?useStatement wikibase:rank ?useRank ; ps:${property} ?usedAs .
           FILTER(?useRank != wikibase:DeprecatedRank && (EXISTS { ?useStatement pq:P580 ?useStart } || EXISTS { ?useStatement pq:P582 ?useEnd }))
           BIND("${property}" AS ?useProperty)
         OPTIONAL { ?useStatement pqv:P580 [ wikibase:timeValue ?useFrom ; wikibase:timePrecision ?useFromPrecision ] }
         OPTIONAL { ?useStatement pq:P582 ?useEnded }
-        OPTIONAL { ?useStatement pqv:P582 [ wikibase:timeValue ?useUntil ; wikibase:timePrecision ?useUntilPrecision ] } }`).join('');
+        OPTIONAL { ?useStatement pqv:P582 [ wikibase:timeValue ?useUntil ; wikibase:timePrecision ?useUntilPrecision ] }`);
 
 /** The lifetime properties as the service's statement and value predicates, with each one's name. */
 const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:${property} psv:${property})`).join(' ');
@@ -683,17 +680,57 @@ const MAKER_PATH = MAKER_PROPERTIES.map((property) => `wdt:${property}`).join('|
 const UNKNOWN_END_VALUES = END_DATED_BY_QUALIFIER.map((property) => `("${property}" p:${property} ps:${property})`).join(' ');
 
 /**
- * The live twin of `subsetStandingFacts`: one branch of the union per fact, so
- * a row carries one statement and an item's facts do not multiply, each time
- * read with its precision. One branch asks only that the item exists
- * (`wikibase:sitelinks`, which every item has and a redirect or a deleted
- * item has not), so an item that states none of these facts is answered with
- * none, as the subset answers it, and its lifetime reads as empty rather than
- * unread (#1719). The item's dated events are two more branches of the same
- * query (`EVENT_BRANCHES`, #2578), an end whose value is unknown is dated
- * by its point in time in one more (`END_DATED_BY_QUALIFIER`, #2683), and its
- * dated classes and uses whatever their rank in two more (`USE_BRANCHES`, #3133),
- * and the classes that hold today in one more (`standing`, #3255).
+ * What is asked of an item, a branch of the union per fact, so a row carries
+ * one statement and an item's facts do not multiply, each time read with its
+ * precision. One branch asks only that the item exists (`wikibase:sitelinks`,
+ * which every item has and a redirect or a deleted item has not), so an item
+ * that states none of these facts is answered with none, as the subset answers
+ * it, and its lifetime reads as empty rather than unread (#1719). An end whose
+ * value is unknown is dated by its point in time (`END_DATED_BY_QUALIFIER`,
+ * #2683): the service gives such a value as a node under `.well-known/genid/`,
+ * the one IRI a date's value can be, and has no `wikibase:isSomeValue`. The
+ * classes that hold today are a branch beside the classes (`standing`, #3255).
+ */
+const STANDING_BRANCHES: readonly string[] = [
+  `?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
+    OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] }`,
+  `?e wdt:P31 ?class`,
+  standing('?e', 'P31', '?standingClass'),
+  `?e wdt:P5817 ?use`,
+  `?e wdt:P5816 ?cons`,
+  `?e p:P1435 ?h . ?h a wikibase:BestRank ; ps:P1435 ?herit . FILTER NOT EXISTS { ?h pq:P582 ?hEnded }
+    OPTIONAL { ?h pqv:P580 [ wikibase:timeValue ?heritSince ; wikibase:timePrecision ?heritSincePrecision ] }`,
+  `?e p:P571 ?i . ?i a wikibase:BestRank ; psv:P571 [ wikibase:timeValue ?inception ; wikibase:timePrecision ?inceptionPrecision ]`,
+  `?e p:P625 ?c . ?c a wikibase:BestRank ; pqv:P580 [ wikibase:timeValue ?placedSince ; wikibase:timePrecision ?placedSincePrecision ] .
+    FILTER NOT EXISTS { ?c pq:P582 ?cEnded }`,
+  `?e wdt:P793 ?event`,
+  `?e ${MAKER_PATH} ?maker`,
+  `?e wikibase:sitelinks ?known`,
+  `VALUES (?datedProperty ?datedClaim ?datedValue) { ${LIFETIME_VALUES} }
+    ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ;
+    ?datedValue [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
+    OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) }
+    OPTIONAL { ?datedStatement pqv:P1319 [ wikibase:timeValue ?datedEarliest ; wikibase:timePrecision ?datedEarliestPrecision ] }`,
+  `VALUES (?datedProperty ?datedClaim ?datedMain) { ${UNKNOWN_END_VALUES} }
+    ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ; ?datedMain ?unknownEnd ;
+    pqv:P585 [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
+    FILTER(isIRI(?unknownEnd))
+    OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) }`,
+  ...EVENT_BRANCHES,
+  `?e p:P625 ?coordStatement . ?coordStatement wikibase:rank ?coordRank . FILTER(?coordRank != wikibase:DeprecatedRank)
+    ?coordStatement psv:P625 [ wikibase:geoLatitude ?coordLat ; wikibase:geoLongitude ?coordLon ; wikibase:geoGlobe ?coordGlobe ] .
+    OPTIONAL { ?coordStatement pqv:P580 [ wikibase:timeValue ?coordFrom ; wikibase:timePrecision ?coordFromPrecision ] }
+    OPTIONAL { ?coordStatement pq:P582 ?coordEnded }
+    OPTIONAL { ?coordStatement pqv:P582 [ wikibase:timeValue ?coordUntil ; wikibase:timePrecision ?coordUntilPrecision ] }`,
+  ...CLASS_TIME_BRANCHES,
+  ...USE_BRANCHES,
+];
+
+/**
+ * The live twin of `subsetStandingFacts`: every branch of `STANDING_BRANCHES`,
+ * each naming the items itself. Named once beside the union, they are joined to
+ * it after the service has read each branch for the whole of Wikidata, and one
+ * item runs past the deadline where a hundred answer in seconds (#3099).
  */
 async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<string, StandingFacts>> {
   const rows = await sparql(`
@@ -704,36 +741,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
            ?coordStatement ?coordLat ?coordLon ?coordGlobe ?coordFrom ?coordFromPrecision ?coordEnded
            ?coordUntil ?coordUntilPrecision ?classStatement ?timedClass ?classQualifier ?classAt ?classAtPrecision ?classEnded
            ?useProperty ?useStatement ?usedAs ?useFrom ?useFromPrecision ?useEnded ?useUntil ?useUntilPrecision WHERE {
-      VALUES ?e { ${values(qids)} }
-      { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
-        OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
-      UNION { ?e wdt:P31 ?class }
-      UNION { ${standing('?e', 'P31', '?standingClass')} }
-      UNION { ?e wdt:P5817 ?use }
-      UNION { ?e wdt:P5816 ?cons }
-      UNION { ?e p:P1435 ?h . ?h a wikibase:BestRank ; ps:P1435 ?herit . FILTER NOT EXISTS { ?h pq:P582 ?hEnded }
-        OPTIONAL { ?h pqv:P580 [ wikibase:timeValue ?heritSince ; wikibase:timePrecision ?heritSincePrecision ] } }
-      UNION { ?e p:P571 ?i . ?i a wikibase:BestRank ; psv:P571 [ wikibase:timeValue ?inception ; wikibase:timePrecision ?inceptionPrecision ] }
-      UNION { ?e p:P625 ?c . ?c a wikibase:BestRank ; pqv:P580 [ wikibase:timeValue ?placedSince ; wikibase:timePrecision ?placedSincePrecision ] .
-        FILTER NOT EXISTS { ?c pq:P582 ?cEnded } }
-      UNION { ?e wdt:P793 ?event }
-      UNION { ?e ${MAKER_PATH} ?maker }
-      UNION { ?e wikibase:sitelinks ?known }
-      UNION { VALUES (?datedProperty ?datedClaim ?datedValue) { ${LIFETIME_VALUES} }
-        ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ;
-          ?datedValue [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
-        OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) }
-        OPTIONAL { ?datedStatement pqv:P1319 [ wikibase:timeValue ?datedEarliest ; wikibase:timePrecision ?datedEarliestPrecision ] } }
-      UNION { VALUES (?datedProperty ?datedClaim ?datedMain) { ${UNKNOWN_END_VALUES} }
-        ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ; ?datedMain ?unknownEnd ;
-          pqv:P585 [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
-        FILTER(wikibase:isSomeValue(?unknownEnd))
-        OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) } }${EVENT_BRANCHES}
-      UNION { ?e p:P625 ?coordStatement . ?coordStatement wikibase:rank ?coordRank . FILTER(?coordRank != wikibase:DeprecatedRank)
-        ?coordStatement psv:P625 [ wikibase:geoLatitude ?coordLat ; wikibase:geoLongitude ?coordLon ; wikibase:geoGlobe ?coordGlobe ] .
-        OPTIONAL { ?coordStatement pqv:P580 [ wikibase:timeValue ?coordFrom ; wikibase:timePrecision ?coordFromPrecision ] }
-        OPTIONAL { ?coordStatement pq:P582 ?coordEnded }
-        OPTIONAL { ?coordStatement pqv:P582 [ wikibase:timeValue ?coordUntil ; wikibase:timePrecision ?coordUntilPrecision ] } }${CLASS_TIME_BRANCHES}${USE_BRANCHES}
+      ${STANDING_BRANCHES.map((branch) => `{ VALUES ?e { ${values(qids)} } ${branch} }`).join('\n      UNION ')}
     }`, { kind: 'entities', label: `whether ${qids.length} places still stand` });
   const out = new Map<string, LiveFacts>();
   for (const row of rows) {

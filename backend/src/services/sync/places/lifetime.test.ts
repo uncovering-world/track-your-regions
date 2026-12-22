@@ -781,7 +781,9 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     expect(bridges.get('Q100000003')?.place.stood?.at(-1)).toMatchObject({ ending: 'destroyed' });
     const query = (sparql.mock.calls.find(([, options]) => options?.kind === 'entities') as [string])[0].replace(/\s+/g, ' ');
     expect(query).toContain('OPTIONAL { ?datedEvent wdt:P31 ?eventClass }');
-    expect(query).toContain('FILTER(wikibase:isSomeValue(?unknownEnd))');
+    expect(query).toContain('FILTER(isIRI(?unknownEnd))');
+    // The query service refuses the whole question over this function (#3099).
+    expect(query).not.toContain('isSomeValue');
   });
 
   it('reads the Old Bridge in Mostar from the service\'s rows as the subset reads it from the item (#2578)', async () => {
@@ -813,7 +815,7 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     expect(ofItems).toHaveLength(1);
     const query = ofItems[0][0].replace(/\s+/g, ' ');
     for (const qualifier of ['P585', 'P582']) {
-      expect(query).toContain(`UNION { ?e p:P793 ?eventStatement . ?eventStatement a wikibase:BestRank ; ps:P793 ?datedEvent ; pqv:${qualifier} [`);
+      expect(query).toContain(`UNION { VALUES ?e { wd:Q188528 } ?e p:P793 ?eventStatement . ?eventStatement a wikibase:BestRank ; ps:P793 ?datedEvent ; pqv:${qualifier} [`);
     }
     expect(query).toContain('OPTIONAL { ?eventStatement pq:P518 ?eventPart }');
     expect(query).not.toContain('VALUES ?datedEvent');
