@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Box, CircularProgress, Typography, Alert } from '@mui/material';
-import { exchangeAuthCode } from '../../api/auth';
+import { AuthError, exchangeAuthCode } from '../../api/auth';
 
 /**
  * Handles OAuth callback by exchanging the authorization code for tokens.
@@ -57,6 +57,11 @@ export function AuthCallbackHandler() {
         // Fallback: cookie is set, reload to let AuthProvider pick up session
         window.location.replace('/');
       } catch (err) {
+        // Trying again gives the same answer, so the person reads what it is (#1176).
+        if (err instanceof AuthError && err.code === 'ACCOUNT_DELETION_PENDING') {
+          setError(err.message);
+          return;
+        }
         console.error('Auth callback error:', err);
         setError('Authentication failed. Please try again.');
       }

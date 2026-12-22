@@ -113,6 +113,24 @@ export interface SessionStarted {
   user: PublicUser;
 }
 
+/**
+ * A right sign-in to an account its owner asked to delete: no session, only the choice between keeping the account and erasing it now.
+ */
+export interface DeletionPending {
+  /** Cancels the deletion or erases the account now, once and within ten minutes, and opens nothing else. */
+  deletionToken: string;
+  /**
+     * The moment the account and everything recorded about the person is erased after (#1176).
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  erasedAfter: string;
+}
+
+/**
+ * What a sign-in answers: a session, or that the account waits to be erased.
+ */
+export type SignInAnswer = SessionStarted | DeletionPending;
+
 export interface VerifyEmailBody {
   /** @minLength 1 */
   token: string;
@@ -151,6 +169,38 @@ export interface PasswordChanged {
   message: string;
 }
 
+export interface DeleteAccountBody {
+  /** @minLength 1 */
+  password?: string;
+}
+
+/**
+ * An account asked to be deleted: hidden and signed out everywhere from now on, and erased after the moment named unless its owner signs in and cancels.
+ */
+export interface DeletionRequested {
+  /**
+     * The moment the account and everything recorded about the person is erased after (#1176).
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  erasedAfter: string;
+}
+
+export interface DeletionTokenBody {
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  deletionToken: string;
+}
+
+/**
+ * An account erased, with everything recorded about the person.
+ */
+export const AccountErasedValue = {
+  erased: true,
+} as const;
+export type AccountErased = typeof AccountErasedValue;
+
 export interface ExchangeCodeBody {
   /**
      * @minLength 1
@@ -166,6 +216,11 @@ export interface CodeExchanged {
   /** The short-lived access token, held in memory and sent as a Bearer token. The refresh token is not in the body: it is set as an httpOnly cookie. */
   accessToken: string;
 }
+
+/**
+ * What an OAuth sign-in's one-time code is exchanged for: a session, or that the account waits to be erased.
+ */
+export type CodeExchangeAnswer = CodeExchanged | DeletionPending;
 
 /**
  * The frame a camera fits, [west, south, east, north], measured by `geometry_focus()`. West greater than east means the frame crosses the antimeridian.
@@ -15731,9 +15786,9 @@ export const getPostAuthLoginUrl = () => {
 }
 
 /**
- * @summary Sign in with email and password and set the refresh-token cookie
+ * @summary Sign in with email and password and set the refresh-token cookie, or learn that the account waits to be erased
  */
-export const postAuthLogin = async (loginBody: LoginBody, options?: Parameters<typeof apiFetch>[1]): Promise<SessionStarted> => {
+export const postAuthLogin = async (loginBody: LoginBody, options?: Parameters<typeof apiFetch>[1]): Promise<SignInAnswer> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -15749,7 +15804,7 @@ export const postAuthLogin = async (loginBody: LoginBody, options?: Parameters<t
     }
     return headers;
   };
-return apiFetch<SessionStarted>(getPostAuthLoginUrl(),
+return apiFetch<SignInAnswer>(getPostAuthLoginUrl(),
   {
     ...options,
     method: 'POST',
@@ -15948,18 +16003,19 @@ return apiFetch<PasswordChanged>(getPostAuthChangePasswordUrl(),
 
 
 
-export const getPostAuthExchangeCodeUrl = () => {
+export const getPostAuthDeleteAccountUrl = () => {
 
 
 
 
-  return `/api/auth/exchange-code`
+  return `/api/auth/delete-account`
 }
 
 /**
- * @summary Exchange a one-time sign-in code for an access token and refresh cookie
+ * Requires a signed-in caller.
+ * @summary Ask for the account to be deleted: hide it, end its sessions, and erase it after 14 days
  */
-export const postAuthExchangeCode = async (exchangeCodeBody: ExchangeCodeBody, options?: Parameters<typeof apiFetch>[1]): Promise<CodeExchanged> => {
+export const postAuthDeleteAccount = async (deleteAccountBody: DeleteAccountBody, options?: Parameters<typeof apiFetch>[1]): Promise<DeletionRequested> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -15975,7 +16031,121 @@ export const postAuthExchangeCode = async (exchangeCodeBody: ExchangeCodeBody, o
     }
     return headers;
   };
-return apiFetch<CodeExchanged>(getPostAuthExchangeCodeUrl(),
+return apiFetch<DeletionRequested>(getPostAuthDeleteAccountUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deleteAccountBody)
+  }
+);}
+
+
+
+export const getPostAuthCancelDeletionUrl = () => {
+
+
+
+
+  return `/api/auth/cancel-deletion`
+}
+
+/**
+ * @summary Keep an account that waits to be erased, and sign in to it
+ */
+export const postAuthCancelDeletion = async (deletionTokenBody: DeletionTokenBody, options?: Parameters<typeof apiFetch>[1]): Promise<SessionStarted> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<SessionStarted>(getPostAuthCancelDeletionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deletionTokenBody)
+  }
+);}
+
+
+
+export const getPostAuthEraseAccountUrl = () => {
+
+
+
+
+  return `/api/auth/erase-account`
+}
+
+/**
+ * @summary Erase an account that waits to be erased now
+ */
+export const postAuthEraseAccount = async (deletionTokenBody: DeletionTokenBody, options?: Parameters<typeof apiFetch>[1]): Promise<AccountErased> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<AccountErased>(getPostAuthEraseAccountUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deletionTokenBody)
+  }
+);}
+
+
+
+export const getPostAuthExchangeCodeUrl = () => {
+
+
+
+
+  return `/api/auth/exchange-code`
+}
+
+/**
+ * @summary Exchange a one-time sign-in code for an access token and refresh cookie, or learn that the account waits to be erased
+ */
+export const postAuthExchangeCode = async (exchangeCodeBody: ExchangeCodeBody, options?: Parameters<typeof apiFetch>[1]): Promise<CodeExchangeAnswer> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<CodeExchangeAnswer>(getPostAuthExchangeCodeUrl(),
   {
     ...options,
     method: 'POST',

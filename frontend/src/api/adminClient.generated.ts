@@ -1291,7 +1291,7 @@ export interface SyncLog {
      * @nullable
      */
   admission_sweep_skipped_reason: string | null;
-  /** The admin who started the run; null once their account is deleted. */
+  /** The admin who started the run; null once they asked for their account to be deleted. */
   triggered_by: number | null;
   /** @nullable */
   triggered_by_name: string | null;
@@ -1512,7 +1512,7 @@ export interface SyncLogDetail {
      * @nullable
      */
   admission_sweep_skipped_reason: string | null;
-  /** The admin who started the run; null once their account is deleted. */
+  /** The admin who started the run; null once they asked for their account to be deleted. */
   triggered_by: number | null;
   /** @nullable */
   triggered_by_name: string | null;
@@ -2394,7 +2394,7 @@ export interface CuratorActivityEntry {
   region_id: number | null;
   /** @nullable */
   region_name: string | null;
-  /** Who acted; null for an act a sync run took itself (a `merged`), and once the curator's account is deleted. */
+  /** Who acted; null for an act a sync run took itself (a `merged`), and once the curator asked for their account to be deleted. */
   curator_id: number | null;
   /**
      * The curator by name, or that their account is deleted; null where they gave none, and where no curator acted.
