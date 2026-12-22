@@ -845,13 +845,17 @@ describe("CurationDialog and a famous person's marker (ADR-0279)", () => {
   it('sends what the person did there and the inscription typed whole, on a marker alone', async () => {
     // Giacomo Leopardi's marker in Naples, which the run read as a home; he died there. What each box does: LifeMarkerFields.test.tsx.
     const leopardi = { qid: 'Q172599', label: 'Giacomo Leopardi', article_url: null, acts: ['lived'], near: false };
-    const marker = { ...bamiyan, kinds: [{ ...bamiyan.kinds[0], kind_id: 6, source_id: 14, type: 'memorial' }] } as Experience;
+    const marker = { ...bamiyan, kind_id: 11, type: 'residence', kinds: [{ ...bamiyan.kinds[0], kind_id: 11, source_id: 14, type: 'residence' }] } as Experience;
     mockedDetail.mockReset().mockResolvedValue({ ...marker, ...SHAPE_READ, metadata: { inscription: 'Qui | morì' }, commemorates: [leopardi], depicts: [] });
     mockedEdit.mockReset().mockResolvedValue({ success: true, experienceId: marker.id, curatedFields: ['subjects.commemorates', 'metadata.inscription'] });
     renderDialog(marker);
     fireEvent.click(await screen.findByLabelText('Lived'));
     fireEvent.click(screen.getByLabelText('Died'));
     expect(screen.getByLabelText('Inscription')).toHaveValue('Qui\nmorì');
+    // Its name and its types follow the acts, so no type is offered beside them (ADR-0281).
+    expect(screen.getByText('Follows what the person did here, until you type your own')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Type')).not.toBeInTheDocument();
+    expect(screen.queryByText('Residence')).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Inscription'), { target: { value: 'Qui\nmorì Giacomo Leopardi' } });
     save();
     await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(marker.id, {

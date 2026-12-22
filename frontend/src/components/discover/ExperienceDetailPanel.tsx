@@ -27,7 +27,7 @@ import {
   type Experience,
 } from '../../api/experiences';
 import { cardPlacesQuery, siteFindsQuery } from '../../api/experienceCardQueries';
-import { typeWordFor } from '../../utils/experienceTypes';
+import { typeWordsOf } from '../../utils/typeChoices';
 import { cardAsksFinds } from '../../utils/placeKinds';
 import { SiteFinds } from '../shared/SiteFinds';
 import { useAuth } from '../../hooks/useAuth';
@@ -144,6 +144,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   const setImageFailed = () => setFailedUrl(imageUrl);
   // The kind's colour, refined by the type where the types are told apart (#814).
   const colors = experienceColors(experience.kind_id, experience.type);
+  const typeWords = typeWordsOf(experience);
   const catStyle = { bg: colors.bg, text: colors.text };
 
   // The place's state from the one read every list draws from: a whole is
@@ -255,9 +256,9 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
 
         {/* Kind + country chips */}
         <Box sx={{ display: 'flex', gap: 0.75, mb: 2, flexWrap: 'wrap' }}>
-          {experience.type && (
+          {typeWords.length > 0 && (
             <Chip
-              label={typeWordFor(experience.kind_id, experience.type)}
+              label={typeWords.join(' · ')}
               size="small"
               sx={{ bgcolor: catStyle.bg, color: catStyle.text, fontWeight: 600 }}
             />

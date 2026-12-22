@@ -46,24 +46,34 @@ describe('the years of a life at a marker (ADR-0280)', () => {
 });
 
 describe('subtitleOf', () => {
-  const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number, near = false) => ({ label, acts, near, from_year, until_year });
+  const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number) => ({ label, acts, near: false, from_year, until_year });
 
-  it('says on a marker what happened there and when, without the name its own name gives', () => {
-    expect(subtitleOf({ subtitle: null, marked_lives: [life('Franz Schubert', ['died'], undefined, 1828)] })).toBe('Died here in 1828');
-    expect(subtitleOf({ subtitle: null, marked_lives: [life('Franz Schubert', ['born'], 1797)] })).toBe('Born here in 1797');
-    expect(subtitleOf({ subtitle: null, marked_lives: [life('Ada Lovelace', ['lived'], undefined, undefined, true)] })).toBe('Lived near here');
-    expect(subtitleOf({ subtitle: null, marked_lives: [life('Otto von Bismarck', [], 1832, 1833)] })).toBe('Here, 1832–1833');
+  it.each<[string | null, LifeAct[], number | undefined, number | undefined]>([
+    ['1904–1908', ['lived'], 1904, 1908],
+    ['1903', ['lived'], 1903, 1903],
+    ['From 1945', ['worked'], 1945, undefined],
+    ['Until 1903', ['lived', 'worked'], undefined, 1903],
+    ['1828', ['died'], undefined, 1828],
+    ['1797', ['born'], 1797, undefined],
+    ['1723–1759', ['lived', 'died'], 1723, 1759],
+    ['Died in 1929', ['lived', 'died'], undefined, 1929],
+    ['Born in 1883', ['born', 'lived'], 1883, undefined],
+    ['1832–1833', [], 1832, 1833],
+    [null, ['lived'], undefined, undefined],
+  ])('says "%s" and never what the name says', (line, acts, from, until) => {
+    expect(subtitleOf({ subtitle: null, marked_lives: [life('Franz Schubert', acts, from, until)] })).toBe(line);
   });
 
-  it('says it once of two people who did the same, and by name where they differ', () => {
-    const villa = [life('Paul Cézanne', ['lived', 'worked']), life('Paul Signac', ['lived', 'worked'])];
-    expect(subtitleOf({ subtitle: null, marked_lives: villa })).toBe('Lived and worked here');
-    expect(subtitleOf({ subtitle: null, marked_lives: [villa[0], life('Paul Signac', ['died'], undefined, 1935)] }))
-      .toBe('Paul Cézanne lived and worked here; Paul Signac died here in 1935');
+  it('says it once of two people whose years are the same, and by name where they differ', () => {
+    const villa = [life('Paul Cézanne', ['lived'], 1890, 1895), life('Paul Signac', ['lived'], 1890, 1895)];
+    expect(subtitleOf({ subtitle: null, marked_lives: villa })).toBe('1890–1895');
+    expect(subtitleOf({ subtitle: null, marked_lives: [villa[0], life('Paul Signac', ['lived', 'died'], undefined, 1935)] }))
+      .toBe('Paul Cézanne: 1890–1895; Paul Signac: died in 1935');
+    expect(subtitleOf({ subtitle: null, marked_lives: [life('Paul Cézanne', ['lived']), villa[1]] })).toBe('Paul Signac: 1890–1895');
   });
 
   it('keeps a place’s own subtitle, and says nothing where nothing is known', () => {
-    expect(subtitleOf({ subtitle: 'museum in Vienna', marked_lives: [life('Franz Schubert', ['died'])] })).toBe('museum in Vienna');
+    expect(subtitleOf({ subtitle: 'museum in Vienna', marked_lives: [life('Franz Schubert', ['died'], undefined, 1828)] })).toBe('museum in Vienna');
     expect([subtitleOf({ subtitle: null }), subtitleOf({ subtitle: null, marked_lives: [life('J. R. R. Tolkien', [])] })]).toEqual([null, null]);
   });
 });

@@ -8,7 +8,7 @@ import type { Experience } from '../../api/experiences';
 import { experienceColors } from '../../utils/kindColors';
 import { typeChipsFor } from './typeChips';
 
-type Row = Pick<Experience, 'kind_id' | 'type' | 'kinds'>;
+type Row = Pick<Experience, 'kind_id' | 'type' | 'kinds' | 'marked_lives'>;
 
 const kind = (kind_id: number, kind_name: string, type: string | null) => ({ kind_id, kind_name, kind_priority: kind_id, type });
 
@@ -34,6 +34,14 @@ describe('typeChipsFor', () => {
     } as unknown as Row;
     expect(typeChipsFor(heritageMuseum, true).map(chip => chip.label))
       .toEqual(['World Heritage Sites · Cultural', 'Art Museums']);
+  });
+
+  it("names each thing that happened at a famous person's place (ADR-0281)", () => {
+    const row = {
+      kind_id: 11, type: 'residence', marked_lives: [{ acts: ['lived', 'died'] }], kinds: [kind(11, "Famous people's places", 'residence')],
+    } as unknown as Row;
+    expect([true, false].map(every => typeChipsFor(row, every)[0].label))
+      .toEqual(["Famous people's places · Residence · Place of death", 'Residence · Place of death']);
   });
 
   it('shows the type alone inside a group, and nothing where the row has none', () => {

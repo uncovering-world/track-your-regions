@@ -88,6 +88,7 @@ import { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { typeOptionsFor } from '../../utils/experienceTypes';
 import { tidyLabel } from '@tyr/shared/labels';
 import { SUBJECT_LINE_SOURCE_IDS } from '@tyr/shared/commemorates';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { queryKeys } from '../../api/queryKeys';
 
 /** Why a place is rejected from the region, or removed from it. */
@@ -340,6 +341,10 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
     region.press({ send: () => unrejectExperience(experience.id, regionId), onSaved: onClose });
   };
 
+  const marker = marksALife(experience.kinds, detailQuery.data);
+  // Its name and types are made of the lives it marks. Assumed until they are read, so no type is offered for a moment.
+  const madeOfLives = experience.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID && marker
+    && (!detailQuery.isSuccess || form.values.commemorates.length > 0);
   const imageUrl = form.values.imageUrl;
   const isRejected = experience.is_rejected;
   // Every write from this dialog, including the lifecycle correction: they all
@@ -368,7 +373,10 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
       <DialogContent>
         {/* What the place is offered as, kind by kind, above what it is called (#2022).
             Keyed by the place: the next one opens with no kind half taken out. */}
-        <PlaceKinds key={`kinds-${experience.id}`} experienceId={experience.id} regionId={regionId} unsavedEdits={form.dirty} />
+        <PlaceKinds
+          key={`kinds-${experience.id}`} experienceId={experience.id} regionId={regionId} unsavedEdits={form.dirty}
+          markedLives={detailQuery.data?.commemorates?.filter(subject => subject.acts)}
+        />
         {/* What the List says of a World Heritage Site, and its correction (#2648). */}
         <HeritageFactsSection
           key={`heritage-${experience.id}`} experienceId={experience.id} regionId={regionId} enabled={standsInWorldHeritage(experience)}
@@ -386,7 +394,13 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         </Typography>
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 2 }}>
-          <TextField label="Name" {...form.field('name')} fullWidth size="small" required />
+          <TextField
+            label="Name"
+            {...form.field('name', madeOfLives ? { helperText: 'Follows what the person did here, until you type your own' } : undefined)}
+            fullWidth
+            size="small"
+            required
+          />
           {/* Where it is, beside what it is called: a fact of the object, read as a
               field of this form. For a museum or a monument the one place is the
               object, and this field is the only row that place has anywhere (#583).
@@ -438,8 +452,9 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           />
           {/* The kind's own types and nothing else, as `experienceTypes.ts` lists them
               for each kind — and no control at all for a museum, which is a kind
-              without types (ADR-0045, #814). */}
-          {typeOptions.length > 0 && (
+              without types (ADR-0045, #814). Nor for a place whose types are what
+              the people it marks did there, ticked below (ADR-0281). */}
+          {typeOptions.length > 0 && !madeOfLives && (
             <FormControl fullWidth size="small" error={!!form.errors.type}>
               <InputLabel>Type</InputLabel>
               <Select
@@ -500,7 +515,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             errors={{ commemorates: form.errors.commemorates, depicts: form.errors.depicts }}
             onChange={(line, subjects) => form.set(line, subjects)}
             showsDepicts={showsDepicts}
-            marker={marksALife(experience.kinds, detailQuery.data)
+            marker={marker
               ? { inscription: form.field('inscription'), cut: isCutInscription(metadata?.inscription, detailQuery.data?.inscription_typed) } : undefined}
             // Editable only once the stored lists are read: an unread list is not an empty one.
             disabled={isPending || !detailQuery.isSuccess}

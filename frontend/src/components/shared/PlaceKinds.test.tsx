@@ -36,12 +36,12 @@ const ARCHAEOLOGY: PlaceKindStanding = {
   ...WORSHIP, membershipId: 5039, kindId: 5, kindName: 'Archaeology', type: null,
 };
 
-function show(experienceId = 13761, unsavedEdits = false) {
+function show(experienceId = 13761, unsavedEdits = false, markedLives?: { acts: string[] }[]) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
-        <PlaceKinds experienceId={experienceId} regionId={5} unsavedEdits={unsavedEdits} />
+        <PlaceKinds experienceId={experienceId} regionId={5} unsavedEdits={unsavedEdits} markedLives={markedLives} />
       </QueryClientProvider>
     </MemoryRouter>,
   );
@@ -53,6 +53,13 @@ describe("a place's kinds on its curation dialog", () => {
     mockedKeepOut.mockReset();
     mockedPutBack.mockReset();
     mockedAdd.mockReset();
+  });
+
+  it("says each thing that happened at a famous person's place, not the first alone (ADR-0281)", async () => {
+    // Elin Pelin's house in Sofia.
+    mockedKinds.mockResolvedValue({ kinds: [{ ...WORSHIP, kindId: 11, kindName: "Famous people's places", type: 'residence' }], addable: [] });
+    show(9606, false, [{ acts: ['lived', 'died'] }]);
+    expect(await screen.findByText('residence · place of death · offered')).toBeInTheDocument();
   });
 
   it('links a kind that shows a crowded city’s best known to the Crowded cities tab, open on the place (#2487)', async () => {
