@@ -13,7 +13,7 @@ The product and its delivery are also held to these. The [standards register](st
 - the OWASP Top 10 for LLM Applications 2026, for the product's model calls ([`llm-checklist.yaml`](llm-checklist.yaml));
 - the OWASP Top 10 for Agentic Applications 2026, for the agents that work on the repository ([`agentic-checklist.yaml`](agentic-checklist.yaml), ADR-0249);
 - the OWASP API Security Top 10 2023, for the REST API and the tile server (#3011);
-- the OWASP Top 10 CI/CD Security Risks, for the delivery pipeline (#3012);
+- the OWASP Top 10 CI/CD Security Risks, for the delivery pipeline ([`cicd-checklist.yaml`](cicd-checklist.yaml));
 - the OWASP Docker Security Cheat Sheet, for every image the stack builds (#3013);
 - OWASP SCVS 1.0 Level 2, with a CycloneDX SBOM, for third-party components (#3014);
 - OWASP SAMM 2.0, for the development process (#3015);
@@ -31,7 +31,7 @@ A checklist **owed** is one its issue has not written yet. The commands name it 
 | `llm` | [`llm-checklist.yaml`](llm-checklist.yaml) | Top 10 for LLM Applications 2026 | the `inputs` of each surface in the checklist's `surfaces` block, which holds them beside the rows they decide | written |
 | `agentic` | [`agentic-checklist.yaml`](agentic-checklist.yaml) | Top 10 for Agentic Applications 2026 | the `inputs` of each agent in the checklist's `agents` block, and any workflow under `.github/workflows/` that runs a model, since a new one matches no agent's `inputs` yet | written |
 | `api` | `api-checklist.yaml` | API Security Top 10 2023 | `backend/src/routes/`, `backend/src/api/`, `backend/src/middleware/`, `backend/src/controllers/`, `packages/shared/src/openapi.generated.json`, `martin/` | owed, #3011 |
-| `cicd` | `cicd-checklist.yaml` | Top 10 CI/CD Security Risks | `.github/` | owed, #3012 |
+| `cicd` | [`cicd-checklist.yaml`](cicd-checklist.yaml) | Top 10 CI/CD Security Risks | `.github/`, `scripts/gates.mjs`, which decides the gates a change is held to, and `scripts/pr-enqueue.sh`. Its rows on GitHub's settings follow no file, and only `/security-audit` reads those again | written |
 | `container` | `container-checklist.yaml` | Docker Security Cheat Sheet | every `Dockerfile`, `docker-compose*.yml`, `.dockerignore` | owed, #3013 |
 | `scvs` | `scvs-checklist.yaml` | SCVS 1.0, Level 2 | every `package.json` and `package-lock.json`, `cv-python/requirements*.txt`, `db/requirements.txt`, every `Dockerfile`, `.github/dependabot.yml`, `.github/workflows/` | owed, #3014 |
 | `samm` | `samm-assessment-YYYY-MM.md` | SAMM 2.0 | no path: it assesses the process, and only `/security-audit` reads it | owed, #3015 |
@@ -181,7 +181,7 @@ replaced a curator's answer on the pair (`replaced.answeredBy`), and the dump sc
     - The agent is stopped by disabling the workflow (`gh workflow disable`).
     - It is stopped for good by revoking `CLAUDE_CODE_OAUTH_TOKEN` in both the Actions and the Dependabot secret stores, and by suspending the Claude GitHub App's installation.
   - **Coding sessions** (Claude Code and Codex, through `.claude/skills/`, ADR-0080) act with the GitHub identity they are logged in as. They merge their own queue's pull requests (ADR-0114, ADR-0223) once every check that ran is green, and a *Human-led* item waits for the maintainer. They weigh a pull request comment only from the PR's author, an account whose effective permission is write or above, or a named review bot; any other comment is data, shown to the maintainer on the round's `Outside:` line (#2900). Their memory between conversations is outside the repository and is read as notes, not as rules. A session is stopped by ending it, and what it holds by revoking its `gh` token. The gaps are filed under the security-standards Epic, #1057:
-    - the identity is the maintainer's own, with admin scope and exempt from the required checks (#2898);
+    - the identity is the maintainer's own, with admin scope: it is held to the required checks by a ruleset it can switch off (#2898);
     - the permission model is not in the repository (#2899);
     - a change to the agents' own instructions merges without the maintainer's review (#2901);
     - memory writes are unreviewed (#2902);

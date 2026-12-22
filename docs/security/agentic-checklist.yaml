@@ -81,7 +81,7 @@ items:
       notes: "The job's GITHUB_TOKEN reads (issues: write dropped, pull-requests read); the subprocess scrub set. Only the App token's contents is narrowed to read, confirmed by the next Dependabot run; the issues and pull-requests write it keeps are reached only through its comment tools, since its Bash list has no gh api. The token is in gh's environment; review-pr, the one command it is given, refuses a --jq expression that names it (env, $ENV), a --template and any --body-file, and the raw gh forms are denied; Read, which Grep and Glob follow, is denied /proc and /sys, where the session's own environment holds the token, and the checkout's .git, whose config holds it in origin's URL for the PR reviewer; every git command is denied, since git diff --no-index and git remote -v print past the Read deny (#2917)."
     A3_coding_sessions:
       status: fail
-      notes: "Sessions act under the maintainer's gh login (admin:org among the scopes) as an admin exempt from the required checks (enforce_admins: false)."
+      notes: "Sessions act under the maintainer's gh login (admin:org among the scopes). The merge queue's ruleset holds an admin to the required checks, and the same login can switch that ruleset off (cicd-checklist.yaml, SEC01)."
       issue: "#2898"
 
   ASI04_supply_chain:
