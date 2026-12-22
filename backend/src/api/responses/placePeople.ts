@@ -16,9 +16,9 @@ export const CommemoratedSubject = z.strictObject({
     'The form the work shows it in, without "as" (#2485): the Neptune Fountain shows the Rhine as `women`. Null where none is said.',
   ),
   acts: z.array(z.enum(LIFE_ACTS)).optional().describe(
-    'Only on a marker of a famous person\'s life (ADR-0277): what its inscription says they did there, in the order of a'
-    + ' life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or'
-    + ' where that is not read yet. Absent on every other place, and on a list a curator wrote.',
+    'Only on a marker of a famous person\'s life (ADR-0277): what its inscription, or a curator, says they did there, in'
+    + ' the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of'
+    + ' these, or where that is not read yet. Absent on every other place.',
   ),
   near: z.boolean().optional().describe(
     'Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth.',
@@ -41,3 +41,8 @@ export const PlaceMaker = z.strictObject({
   ),
 }).describe('One person or firm who made a place, in the role they had (#2651).');
 export type PlaceMaker = z.infer<typeof PlaceMaker>;
+
+export const InscriptionTyped = z.boolean().describe(
+  'Only where a curator typed what a famous person\'s marker says (`metadata.inscription`, ADR-0279): their text is shown'
+  + ' as it is, where one read off OpenStreetMap has the mapper\'s marks for a line break and may be cut at 255 characters.',
+);

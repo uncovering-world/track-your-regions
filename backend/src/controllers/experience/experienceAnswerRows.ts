@@ -73,12 +73,12 @@ export function toSixDecimals(degrees: number): number {
  * where the place holds no line, or a curator's line naming nobody. On a famous
  * person's marker (`MAP_SUBJECT`) each carries what they did there, and an empty
  * list where no run has read it: the card says the place is of their life, never
- * that it commemorates them.
+ * that it commemorates them. A curator's list carries them where the curator said them.
  */
 function servedSubjects(line: Commemorates | undefined): CommemoratedSubject[] {
   return (line?.subjects ?? []).map(subject => ({
     qid: subject.item, label: subject.label, article_url: subject.articleUrl, role: subject.role ?? null,
-    ...(line?.via === MAP_SUBJECT ? { acts: subject.acts ?? [], near: subject.near ?? false } : {}),
+    ...(line?.via === MAP_SUBJECT || subject.acts ? { acts: subject.acts ?? [], near: subject.near ?? false } : {}),
   }));
 }
 
@@ -262,6 +262,8 @@ export interface ExperienceDetailRow extends PlacePosition {
   image_url: string | null;
   image_credit: ImageCredit | null;
   metadata: Record<string, unknown> | null;
+  /** A curator typed `metadata.inscription`, as its claim says (ADR-0279). */
+  inscription_typed?: boolean;
   date_inscribed: string | null;
   created_at: Date | null;
   updated_at: Date | null;
@@ -317,6 +319,7 @@ export function experienceDetailOf(
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     metadata: row.metadata,
+    ...(row.inscription_typed ? { inscription_typed: true } : {}),
     date_inscribed: row.date_inscribed,
     // Whom the place commemorates and what it depicts, read from its lines (#2144, #2404, #2650).
     commemorates: servedSubjects(lines.commemorates?.value),

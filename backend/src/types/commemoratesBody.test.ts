@@ -79,6 +79,24 @@ describe('an English Wikipedia article', () => {
   });
 });
 
+describe("a curator's correction of a famous person's marker (ADR-0279)", () => {
+  // Giacomo Leopardi (Q172599) died at the house his marker in Naples stands on.
+  const LEOPARDI = { item: 'Q172599', label: 'Giacomo Leopardi', articleUrl: null };
+
+  it('takes what each person did there from the closed list, and only on Commemorates', () => {
+    expect(parse([{ ...LEOPARDI, acts: ['died'], near: false }]).success).toBe(true);
+    expect(parse([{ ...LEOPARDI, acts: [] }]).success).toBe(true);
+    expect(parse([{ ...LEOPARDI, acts: ['married'] }]).success).toBe(false);
+    expect(editExperienceBodySchema.safeParse({ depicts: [{ ...LEOPARDI, acts: ['died'] }] }).success).toBe(false);
+  });
+
+  it('takes an inscription longer than the map keeps, trimmed, and an emptied one', () => {
+    expect(editExperienceBodySchema.safeParse({ inscription: ` ${'a'.repeat(400)}\n` }).data).toEqual({ inscription: 'a'.repeat(400) });
+    expect(editExperienceBodySchema.safeParse({ inscription: '' }).data).toEqual({ inscription: '' });
+    expect(editExperienceBodySchema.safeParse({ inscription: 'a'.repeat(2001) }).success).toBe(false);
+  });
+});
+
 // Big Vishnu (Q12498977) shows Vishnu (Q11380) riding Garuda (Q188676).
 const VISHNU = { item: 'Q11380', label: 'Vishnu', articleUrl: 'https://en.wikipedia.org/wiki/Vishnu' };
 const GARUDA = { item: 'Q188676', label: 'Garuda', articleUrl: 'https://en.wikipedia.org/wiki/Garuda' };

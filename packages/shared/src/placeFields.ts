@@ -153,6 +153,8 @@ export const CLAIM_FIELDS = {
     'image_url',
     'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
     'metadata.unescoUrl',
+    // What a famous person's marker says, typed whole where the map cut it (ADR-0279).
+    'metadata.inscription',
     // Whom the place commemorates and what it depicts, as its subject lines
     // hold them (#2650's dedication slice).
     'subjects.commemorates', 'subjects.depicts',

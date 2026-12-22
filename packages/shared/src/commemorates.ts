@@ -64,6 +64,9 @@
  */
 export const SUBJECT_LINE_SOURCE_IDS: readonly number[] = [3, 6, 14];
 
+/** Famous people's markers, whose subjects say what each person did at the place (ADR-0279). */
+export const LIFE_MARKERS_SOURCE_ID = 14;
+
 /** The steps of the reading, in the order they are tried; the first that names anyone answers. */
 export const COMMEMORATION_STEPS = [
   'commemorates',
@@ -194,9 +197,10 @@ export interface CommemoratedSubject {
   /** The id of the statement it was read from (`Q…$…`), where `readFrom` is `statement`. */
   statement?: string;
   /**
-   * What the inscription says they did there, on a famous person's marker
-   * (`readFrom: 'map-tag'`), in the order of `LIFE_ACTS`: empty where it says
-   * none of them, absent where no run has read it.
+   * What they did there, on a famous person's marker, in the order of
+   * `LIFE_ACTS`: as a run read it off the inscription (`readFrom: 'map-tag'`) or
+   * as a curator says. Empty where none of them is known, absent where no run
+   * has read it and on every subject that is no marker's.
    */
   acts?: LifeAct[];
   /** With `acts`: whether they did it near the marker rather than at it. */
@@ -247,16 +251,21 @@ function readAt(value: Record<string, unknown>): Pick<CommemoratedSubject, 'read
   return readFrom === 'statement' && typeof value.statement === 'string' ? { readFrom, statement: value.statement } : { readFrom };
 }
 
+/** Acts as they are stored: each once, in the order of a life, and near only where there is one. */
+export function lifeOf(held: readonly unknown[], near: boolean): Required<Pick<CommemoratedSubject, 'acts' | 'near'>> {
+  const acts = LIFE_ACTS.filter(act => held.includes(act));
+  return { acts, near: near && acts.length > 0 };
+}
+
 /**
  * What a subject value says the person did at their marker, key by key, or
- * nothing where it holds no acts: only a marker's map object brings any. An
- * empty list is near nothing.
+ * nothing where it holds no acts: only a marker's map object and a curator
+ * bring any. An empty list is near nothing.
  */
 function actsAt(value: Record<string, unknown>): Pick<CommemoratedSubject, 'acts' | 'near'> {
   const { acts: held } = value;
-  if (value.readFrom !== 'map-tag' || !Array.isArray(held)) return {};
-  const acts = LIFE_ACTS.filter(act => held.includes(act));
-  return { acts, near: acts.length > 0 && value.near === true };
+  if ((value.readFrom !== undefined && value.readFrom !== 'map-tag') || !Array.isArray(held)) return {};
+  return lifeOf(held, value.near === true);
 }
 
 /** One subject value, key by key, or null where it names no item or no label; a role only where one is said. */

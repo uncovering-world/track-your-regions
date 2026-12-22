@@ -1,6 +1,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
 import { keepOutUnderLock } from './keepOutController.js';
+import { editExperience } from './curationEditController.js';
+import { getExperience } from './experienceQueryController.js';
+import { editExperienceBodySchema } from '../../types/index.js';
+import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
@@ -257,6 +261,35 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(refused.refusal).toBeUndefined();
     await run();
     expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'refused', [refOf(SUTTNER_HOME)]: 'admitted' });
+  });
+
+  it('keeps what a curator says the person did there and the inscription they typed whole, and asks nothing of either (ADR-0279)', async () => {
+    await run();
+    const { rows: [home] } = await pool.query<{ experience_id: number; read: string }>(
+      `SELECT m.experience_id, e.metadata->>'inscription' AS read FROM source_records m JOIN experiences e ON e.id = m.experience_id
+        WHERE m.source_id = $1 AND m.external_id = $2`, [LIFE_MARKERS, refOf(KAFKA_HOME)],
+    );
+    const inscription = `${home.read}, and he died elsewhere`;
+    await editExperience({
+      params: { id: home.experience_id }, caller: { id: adminId, role: 'admin' } as Express.User,
+      body: editExperienceBodySchema.parse({
+        commemorates: [{ item: 'Q905', label: 'Franz Kafka', articleUrl: null, acts: ['worked', 'born'], near: true }], inscription,
+      }),
+    });
+    await run();
+    expect((await acts())[refOf(KAFKA_HOME)]).toEqual([['born', 'worked'], true]);
+    const { rows: [after] } = await pool.query('SELECT metadata FROM experiences WHERE id = $1', [home.experience_id]);
+    expect(after.metadata.inscription).toBe(inscription);
+    const served = await getExperience({ params: { id: home.experience_id }, caller: { id: adminId, role: 'admin' } as Express.User });
+    expect(served).toMatchObject({ inscription_typed: true, metadata: { inscription } });
+    // The run still reads the map's text, which the curator turned down by typing theirs.
+    const { rows: asked } = await pool.query(
+      `SELECT cf.field, cf.new = d.declined AS answered
+         FROM experience_sync_changes ch JOIN ${CHANGE_FIELDS} cf ON cf.change_id = ch.id
+         LEFT JOIN experience_conflict_decisions d ON d.experience_id = ch.experience_id AND d.field = cf.field
+        WHERE ch.experience_id = $1 AND cf.curated_conflict`, [home.experience_id],
+    );
+    expect(asked).toEqual([{ field: 'metadata.inscription', answered: true }]);
   });
 
   it('lets a place go whose marker left the map', async () => {

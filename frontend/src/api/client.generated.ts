@@ -3936,6 +3936,11 @@ export type ExperienceDetailHoldsWithinItem = {
   regions: ExperienceRegionRef[];
 };
 
+/**
+ * Only where a curator typed what a famous person's marker says (`metadata.inscription`, ADR-0279): their text is shown as it is, where one read off OpenStreetMap has the mapper's marks for a line break and may be cut at 255 characters.
+ */
+export type InscriptionTyped = boolean;
+
 export type CommemoratedSubjectActsItem = typeof CommemoratedSubjectActsItem[keyof typeof CommemoratedSubjectActsItem];
 
 
@@ -3964,7 +3969,7 @@ export interface CommemoratedSubject {
      * @nullable
      */
   role: string | null;
-  /** Only on a marker of a famous person's life (ADR-0277): what its inscription says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place, and on a list a curator wrote. */
+  /** Only on a marker of a famous person's life (ADR-0277): what its inscription, or a curator, says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place. */
   acts?: CommemoratedSubjectActsItem[];
   /** Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth. */
   near?: boolean;
@@ -4620,6 +4625,7 @@ export interface ExperienceDetail {
   image_credit: ImageCredit | null;
   /** The source's metadata, as an open record until #574 settles its model. */
   metadata: ExperienceDetailMetadata;
+  inscription_typed?: InscriptionTyped;
   /**
      * The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).
      * @nullable
@@ -5342,6 +5348,17 @@ export interface AssignExperienceBody {
   note?: string;
 }
 
+export type EditExperienceBodyCommemoratesItemActsItem = typeof EditExperienceBodyCommemoratesItemActsItem[keyof typeof EditExperienceBodyCommemoratesItemActsItem];
+
+
+export const EditExperienceBodyCommemoratesItemActsItem = {
+  born: 'born',
+  lived: 'lived',
+  studied: 'studied',
+  worked: 'worked',
+  died: 'died',
+} as const;
+
 export type EditExperienceBodyCommemoratesItem = {
   /**
      * @maxLength 16
@@ -5352,6 +5369,9 @@ export type EditExperienceBodyCommemoratesItem = {
   /** @nullable */
   articleUrl: string | null;
   role?: string;
+  /** @maxItems 5 */
+  acts?: EditExperienceBodyCommemoratesItemActsItem[];
+  near?: boolean;
 };
 
 export type EditExperienceBodyDepictsItem = {
@@ -5417,6 +5437,8 @@ export interface EditExperienceBody {
   commemorates?: EditExperienceBodyCommemoratesItem[];
   /** @maxItems 50 */
   depicts?: EditExperienceBodyDepictsItem[];
+  /** @maxLength 2000 */
+  inscription?: string;
   /** @maxItems 50 */
   makers?: EditExperienceBodyMakersItem[];
   shape?: EditExperienceBodyShape;

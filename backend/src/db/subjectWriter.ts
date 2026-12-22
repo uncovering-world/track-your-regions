@@ -51,8 +51,8 @@ function rowOf(line: SubjectLine, subject: CommemoratedSubject, ordinal: number,
     throw new RangeError(`subjectWriter: a run's subject ${subject.item} names where it was read`);
   }
   const readFrom = byCurator ? 'curator' : subject.readFrom;
-  // A curator's list says whom, never what they did there; a marker's acts are null until a run reads them.
-  const acts = readFrom === 'map-tag' ? subject.acts ?? null : null;
+  // What they did there, on a marker alone: null until a run reads it or a curator says it.
+  const acts = byCurator || readFrom === 'map-tag' ? subject.acts ?? null : null;
   return {
     line, ordinal, item: subject.item, label: subject.label, article_url: subject.articleUrl,
     role: subject.role ?? null,

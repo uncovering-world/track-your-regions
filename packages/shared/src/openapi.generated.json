@@ -25089,7 +25089,7 @@
             ]
           },
           "acts": {
-            "description": "Only on a marker of a famous person's life (ADR-0277): what its inscription says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place, and on a list a curator wrote.",
+            "description": "Only on a marker of a famous person's life (ADR-0277): what its inscription, or a curator, says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place.",
             "type": "array",
             "items": {
               "type": "string",
@@ -30570,6 +30570,23 @@
                 },
                 "role": {
                   "type": "string"
+                },
+                "acts": {
+                  "maxItems": 5,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "born",
+                      "lived",
+                      "studied",
+                      "worked",
+                      "died"
+                    ]
+                  }
+                },
+                "near": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -30611,6 +30628,10 @@
               ],
               "additionalProperties": false
             }
+          },
+          "inscription": {
+            "type": "string",
+            "maxLength": 2000
           },
           "makers": {
             "maxItems": 50,
@@ -31230,6 +31251,9 @@
               }
             ],
             "description": "The source's metadata, as an open record until #574 settles its model."
+          },
+          "inscription_typed": {
+            "$ref": "#/components/schemas/InscriptionTyped"
           },
           "date_inscribed": {
             "description": "The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).",
@@ -36508,6 +36532,10 @@
         ],
         "additionalProperties": false,
         "description": "A world view an extraction imported."
+      },
+      "InscriptionTyped": {
+        "type": "boolean",
+        "description": "Only where a curator typed what a famous person's marker says (`metadata.inscription`, ADR-0279): their text is shown as it is, where one read off OpenStreetMap has the mapper's marks for a line break and may be cut at 255 characters."
       },
       "InstancesSynced": {
         "type": "object",

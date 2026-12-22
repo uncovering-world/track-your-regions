@@ -22,7 +22,7 @@ import { instantSchema } from './instants.js';
 import { NULL_ISLAND_REFUSAL, offNullIsland } from './nullIsland.js';
 import { ARTICLE_PATTERN, BBOX_PATTERN, commonsFileUrlSchema, LANGUAGES_PATTERN, TWO_SEARCHED } from './queryPatterns.js';
 import { isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE } from './urlSafety.js';
-import { commemoratesListSchema } from './commemoratesSchemas.js';
+import { commemoratesListSchema, depictsListSchema, inscriptionSchema } from './commemoratesSchemas.js';
 import { makersListSchema } from './makersSchemas.js';
 import { POINTS_DETAILS } from '../controllers/experience/worldPointsVocabulary.js';
 import { QUEUE_KINDS } from '../controllers/experience/reviewQueueVocabulary.js';
@@ -375,7 +375,9 @@ export const editExperienceBodySchema = z.object({
   // stored as theirs and claimed, so the next run keeps it, the empty list too.
   commemorates: commemoratesListSchema.optional(),
   // The figures a work depicts, the curator's list whole, kept the same way (#2421).
-  depicts: commemoratesListSchema.optional(),
+  depicts: depictsListSchema.optional(),
+  // What a famous person's marker says (ADR-0277), typed whole where the map cut it. Claimed, and `''` takes it off.
+  inscription: inscriptionSchema.optional(),
   // Who made the place and in what role, the curator's list whole (#2651), kept the same way.
   makers: makersListSchema.optional(),
   // What the place is on the ground, the curator's word over the kinds' rule (ADR-0218 decision 3):

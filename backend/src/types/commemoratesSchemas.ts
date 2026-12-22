@@ -6,7 +6,7 @@
 
 import { z } from 'zod/v4';
 import { tidyLabel } from '@tyr/shared/labels';
-import { MAX_COMMEMORATED_SUBJECTS, MAX_SUBJECT_ROLE_LENGTH, tidyRole } from '@tyr/shared/commemorates';
+import { LIFE_ACTS, MAX_COMMEMORATED_SUBJECTS, MAX_SUBJECT_ROLE_LENGTH, tidyRole } from '@tyr/shared/commemorates';
 import { COLUMN_WIDTHS } from '../db/schema.generated.js';
 import {
   ENGLISH_WIKIPEDIA_ARTICLE_MESSAGE, isEnglishWikipediaArticleUrl, normalizeStorableUrl,
@@ -38,10 +38,26 @@ const commemoratedSubjectSchema = z.strictObject({
 });
 
 /**
- * The list whole: what the card will name, an empty list included, which says
- * the place commemorates nobody. Each item at most once.
+ * One whom a place commemorates: on a famous person's marker, also what they
+ * did there and whether near it (ADR-0279), as the curator says. Stored in the
+ * order of a life, each act once (`lifeOf`).
  */
-export const commemoratesListSchema = z.array(commemoratedSubjectSchema).max(MAX_COMMEMORATED_SUBJECTS).refine(
-  (subjects) => new Set(subjects.map((subject) => subject.item)).size === subjects.length,
+const lifeSubjectSchema = commemoratedSubjectSchema.extend({
+  acts: z.array(z.enum(LIFE_ACTS)).max(LIFE_ACTS.length).optional(),
+  near: z.boolean().optional(),
+});
+
+/** A list whole, each item at most once. */
+const listOf = <T extends z.ZodType<{ item: string }>>(subject: T) => z.array(subject).max(MAX_COMMEMORATED_SUBJECTS).refine(
+  (subjects) => new Set(subjects.map(({ item }) => item)).size === subjects.length,
   { message: 'The same subject is named twice' },
 );
+
+/** What the card will name, an empty list included, which says the place commemorates nobody. */
+export const commemoratesListSchema = listOf(lifeSubjectSchema);
+
+/** The figures the work shows, an empty list included, which says it shows no named one. */
+export const depictsListSchema = listOf(commemoratedSubjectSchema);
+
+/** What a marker says, in its own language, as a curator read it off the stone: far longer than the map keeps. */
+export const inscriptionSchema = z.string().trim().max(2000);

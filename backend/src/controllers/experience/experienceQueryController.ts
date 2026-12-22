@@ -27,6 +27,7 @@ import {
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
 import { shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
+import { claimedSql } from '../../db/claims.js';
 import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
@@ -130,6 +131,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       e.image_url,
       e.metadata,
       e.metadata->'imageCredit' AS image_credit,
+      ${claimedSql('e', 'metadata.inscription')} AS inscription_typed,
       -- The inscription's year is the World Heritage kind's, shown while its
       -- membership stands (#2068).
       ${inscribedYearSql('e')} AS date_inscribed,

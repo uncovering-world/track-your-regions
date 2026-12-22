@@ -107,8 +107,16 @@ describe('experienceDetailOf', () => {
     expect(read.commemorates).toEqual([{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'], near: true }]);
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(read))).success).toBe(true);
     expect(plaque(ada).commemorates).toMatchObject([{ acts: [], near: false }]);
-    // A curator's own list says whom, not what they did there.
+    // A curator's own list says what they did there where the curator did, and else whom alone.
+    expect(plaque({ ...ada, readFrom: undefined, acts: ['died'], near: false }, 'curator').commemorates[0]).toMatchObject({ acts: ['died'], near: false });
     expect(plaque({ ...ada, readFrom: undefined }, 'curator').commemorates[0]).not.toHaveProperty('acts');
+  });
+
+  it('says a curator typed the inscription only where one did (ADR-0279)', () => {
+    const typed = experienceDetailOf({ ...ACROPOLIS, inscription_typed: true }, []);
+    expect(typed.inscription_typed).toBe(true);
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(typed))).success).toBe(true);
+    expect(experienceDetailOf({ ...ACROPOLIS, inscription_typed: false }, [])).not.toHaveProperty('inscription_typed');
   });
 
   it('serves the form a figure is shown in where the line says one (#2485)', () => {

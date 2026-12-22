@@ -18,7 +18,7 @@ describe('whom a place commemorates, as stored (#2144)', () => {
     expect(commemoratesOf(null)).toBeNull();
   });
 
-  it('reads what a person did at their marker, and only off a marker (ADR-0277)', () => {
+  it('reads what a person did at their marker, off the marker or from a curator (ADR-0279)', () => {
     const elinPelin = { item: 'Q357980', label: 'Elin Pelin', articleUrl: null, readFrom: 'map-tag' };
     const read = (over: object) => commemoratesOf({ via: 'map-subject', subjects: [{ ...elinPelin, ...over }] })?.subjects[0];
     expect(read({ acts: ['died', 'married', 'lived'] })).toEqual({ ...elinPelin, acts: ['lived', 'died'], near: false });
@@ -27,6 +27,8 @@ describe('whom a place commemorates, as stored (#2144)', () => {
     expect(read({ acts: [], near: true })).toMatchObject({ acts: [], near: false });
     expect(read({})).not.toHaveProperty('acts');
     expect(read({ readFrom: 'category', acts: ['lived'] })).not.toHaveProperty('acts');
+    const said = { item: elinPelin.item, label: elinPelin.label, articleUrl: null };
+    expect(commemoratesOf({ via: 'curator', subjects: [{ ...said, acts: ['died'], near: true }] })?.subjects).toEqual([{ ...said, acts: ['died'], near: true }]);
     expect(sameSubjects({ via: 'map-subject', subjects: [{ ...elinPelin, acts: ['lived'] }] }, { via: 'map-subject', subjects: [elinPelin] })).toBe(true);
   });
 

@@ -25,10 +25,11 @@ import { CURATOR_SOURCE_ID, MEMBERSHIPS, shownMembershipSql } from '../../db/mem
 import { setTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js';
 import { refusalFor } from './curatedUrlRefusal.js';
 import { heldSettledDetails, settleHeldByEdit } from './heldSettledByEdit.js';
+import { recordConflictRefusals } from './conflictDecisions.js';
 import { CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
 import {
-  CURATOR_COMMEMORATION, SUBJECT_LINE_FIELDS, SUBJECT_LINES, type CommemoratedSubject, type Commemorates, type SubjectLine,
+  CURATOR_COMMEMORATION, lifeOf, SUBJECT_LINE_FIELDS, SUBJECT_LINES, type CommemoratedSubject, type Commemorates, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import { isSubjectOnBothLines, placeSubjectLines, writeSubjectLines, type HeldLines } from '../../db/subjectWriter.js';
 import { MAKERS_FIELD, type Maker } from '@tyr/shared/makers';
@@ -54,6 +55,8 @@ interface EditPayload {
   descriptionAdapted: boolean | undefined;
   /** The curator's list of whom the place commemorates, whole, undefined where the edit does not touch it (#2144). */
   commemorates: CommemoratedSubject[] | undefined;
+  /** What the marker says, in the curator's words for the stone's, undefined where the edit does not touch it (ADR-0277). */
+  inscription: string | undefined;
   /** The curator's list of the figures the work depicts, whole, undefined where the edit does not touch it (#2421). */
   depicts: CommemoratedSubject[] | undefined;
   /** The curator's list of the place's makers, whole, undefined where the edit does not touch it (#2651). */
@@ -100,6 +103,7 @@ function parseEditPayload(body: Record<string, unknown>): EditPayload {
     descriptionAdapted: body.descriptionAdapted as boolean | undefined,
     commemorates: body.commemorates as CommemoratedSubject[] | undefined,
     depicts: body.depicts as CommemoratedSubject[] | undefined,
+    inscription: body.inscription as string | undefined,
     makers: body.makers as Maker[] | undefined,
     shape: body.shape as PlaceShapeWord | undefined,
   };
@@ -114,7 +118,7 @@ function validateEditPayload(payload: EditPayload): string | null {
   if (refusal) return refusal;
   const hasMetadataUpdate = hasWebsiteUpdate || hasWikipediaUpdate || payload.descriptionAdapted !== undefined
     || payload.commemorates !== undefined || payload.depicts !== undefined || payload.makers !== undefined
-    || payload.shape !== undefined;
+    || payload.shape !== undefined || payload.inscription !== undefined;
   if (updates.length === 0 && !hasMetadataUpdate) {
     return 'No fields to update';
   }
@@ -133,6 +137,7 @@ function metadataPatchOf(payload: EditPayload): Record<string, unknown> | null {
   const patch: Record<string, unknown> = {};
   if (payload.hasWebsiteUpdate) patch.website = payload.websiteUrl || null;
   if (payload.hasWikipediaUpdate) patch.wikipediaUrl = payload.wikipediaUrl || null;
+  if (payload.inscription !== undefined) patch.inscription = payload.inscription || null;
   // Written in the same statement as the image itself, so no moment exists in
   // which the row holds one photograph and another photographer's name.
   if (payload.imageCredit !== undefined) patch.imageCredit = payload.imageCredit;
@@ -146,13 +151,16 @@ function metadataPatchOf(payload: EditPayload): Record<string, unknown> | null {
 /**
  * The value a curator's list of subjects is stored as, or undefined where the
  * edit does not touch it. A role travels with its subject (#2485), and one left
- * empty is stored as none, the shape a subject without a role always had.
+ * empty is stored as none, the shape a subject without a role always had. So does
+ * what a famous person did at their marker, where the list says it (ADR-0279).
  */
 function curatorList(subjects: CommemoratedSubject[] | undefined): Commemorates | undefined {
   if (subjects === undefined) return undefined;
   return {
     via: CURATOR_COMMEMORATION,
-    subjects: subjects.map(({ item, label, articleUrl, role }) => ({ item, label, articleUrl, ...(role ? { role } : {}) })),
+    subjects: subjects.map(({ item, label, articleUrl, role, acts, near }) => ({
+      item, label, articleUrl, ...(role ? { role } : {}), ...(acts ? lifeOf(acts, near === true) : {}),
+    })),
   };
 }
 
@@ -321,6 +329,7 @@ function editedFields(payload: EditPayload): Map<string, unknown> {
   );
   if (payload.hasWebsiteUpdate) edited.set('metadata.website', payload.websiteUrl || null);
   if (payload.hasWikipediaUpdate) edited.set('metadata.wikipediaUrl', payload.wikipediaUrl || null);
+  if (payload.inscription !== undefined) edited.set('metadata.inscription', payload.inscription || null);
   if (payload.imageCredit) edited.set(HELD_CREDIT_FIELD, payload.imageCredit);
   for (const [line, value] of Object.entries(editedLines(payload)) as Array<[SubjectLine, Commemorates]>) {
     edited.set(SUBJECT_LINE_FIELDS[line], value);
@@ -355,6 +364,21 @@ async function writeEditedLines(
  */
 async function writeEditedMakers(client: PoolClient, lock: LockedExperience, makers: Maker[] | undefined): Promise<void> {
   if (makers !== undefined) await writeMakers(client, lock, await withHeldArticles(client, lock.id, makers));
+}
+
+/**
+ * A curator who corrects a marker's inscription has read the map's and turned it
+ * down (ADR-0279), so the next run does not ask them to take the cut text back;
+ * a mapper's later change still does. Nothing where the inscription was already
+ * a curator's, whose standing answer stays.
+ */
+async function refuseReplacedInscription(
+  client: PoolClient, lock: LockedExperience, userId: number, inscription: string | undefined, before: Record<string, unknown>,
+): Promise<void> {
+  const read = (before.metadata as Record<string, unknown> | null)?.inscription;
+  const claimed = (before.curated_fields as string[] | null)?.includes('metadata.inscription');
+  if (inscription === undefined || claimed || typeof read !== 'string') return;
+  await recordConflictRefusals(client, lock, userId, [{ field: 'metadata.inscription', proposed: read }]);
 }
 
 /** A shape a curator may choose: the four words of `experiences.shape`. */
@@ -419,7 +443,7 @@ async function placeAfterShape(experienceId: number, shapeChosen: boolean): Prom
 /**
  * Edit an experience's fields
  * PATCH /api/experiences/:id/edit
- * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, depicts?, makers?, shape? }
+ * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, inscription?, depicts?, makers?, shape? }
  * An empty string clears the field: the column is stored as NULL, and the
  * clearing is claimed like any other edit (`clearedToNull`).
  *
@@ -542,6 +566,7 @@ export async function editExperience(
     const heldSettled = await settleHeldByEdit(
       client, locked.lock, userId, editedFields(payload), typeEdit ? shownSource : undefined,
     );
+    await refuseReplacedInscription(client, locked.lock, userId, payload.inscription, before);
     const details = { ...buildEditAuditDetails(payload, before, linesBefore, makersBefore), ...heldSettledDetails(heldSettled) };
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'edited', regionId: logRegionId, membership: typeMembership, details,

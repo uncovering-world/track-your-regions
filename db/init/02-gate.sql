@@ -89,7 +89,7 @@ ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_curated_fields_che
 ALTER TABLE experiences ADD CONSTRAINT experiences_curated_fields_check CHECK (curated_fields <@ ARRAY[
     'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path', 'image_url',
     'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
-    'metadata.unescoUrl',
+    'metadata.unescoUrl', 'metadata.inscription',
     'subjects.commemorates', 'subjects.depicts', 'makers', 'founded', 'ruined', 'secular']::varchar[]);
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_curated_fields_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_curated_fields_check CHECK (curated_fields <@ ARRAY[
