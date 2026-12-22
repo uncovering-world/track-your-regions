@@ -33,7 +33,7 @@ const REQUESTED: Record<keyof UnescoApiRecord, true> = {
   // picture they describe is the World Heritage Centre's own, which its terms
   // do not let this product show, so the run takes a site's picture from
   // Commons instead and has no use for the portal's (ADR-0043, #557).
-  date_inscribed: true, danger: true, danger_list: true, criteria_txt: true,
+  date_inscribed: true, secondary_dates: true, danger: true, danger_list: true, criteria_txt: true,
   area_hectares: true, components_list: true,
 };
 

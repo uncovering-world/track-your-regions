@@ -6,9 +6,8 @@
  * API docs: https://data.unesco.org/api/explore/v2.1/console
  */
 
-import { writeComponentLines, type ComponentLine } from './componentLineWriter.js';
-import { capitalizedName, untypeset } from '@tyr/shared/labels';
-import { feedText } from './unescoText.js';
+import { writeComponentLines, type ComponentLine, type LineArrival } from './componentLineWriter.js';
+import { componentText } from './componentNames.js';
 import { recordComponentItemsReport, upsertExperienceRecord } from './syncUtils.js';
 import {
   componentPicturesToCredit, finishComponentReport, newComponentReport, recordWikidataComponents, resolveSiteComponents,
@@ -47,6 +46,7 @@ import { changeFieldEntriesSql } from '../../db/changeFields.js';
 import type { UpsertOptions } from './experienceUpsert.js';
 import { delistedSites, type DelistedSite, type HeldDelistedSite } from './delistedSites.js';
 import { writeHeldHistory } from './heldHistory.js';
+import { latestExtension, readSiteExtensions, startOfLine, type Extension, type SiteExtensions } from './siteExtensions.js';
 import { historyOfSite, readHeritageStatements, type HeritageStatements } from './heritageStatements.js';
 import { heritageReadingOf } from './unescoHeritage.js';
 import type {
@@ -93,34 +93,6 @@ function componentName(entry: string): string | null {
   const refFound = ref.exec(entry);
   if (!refFound) return null;
   return componentText(entry.slice(name.index + name[0].length, refFound.index).trim().replace(/,$/, '').trim());
-}
-
-/**
- * A component's name as text: read once, the feed's markup read, the list's
- * typesetting defects mended (`untypeset`, #1965, ADR-0147) and its first
- * letter a capital (`capitalizedName`, ADR-0160): the list names the rock-art
- * shelters of the Mediterranean Basin *mas de Torres* and *marmalo I*. Mended
- * here and not in `feedText`, which a site's own name goes through as well:
- * the source's view of a site (`reported_*`) keeps what the list says.
- */
-function componentText(name: string): string {
-  return capitalizedName(untypeset(feedText(readOnce(name))));
-}
-
-/**
- * A name the portal sends decoded twice, read once (#1405): Birka and
- * Hovgården's component comes as "HovgÃ¥rden", the two UTF-8 bytes of "å"
- * read as two Latin-1 characters. A name with such a pair, every character of
- * it a byte, whose bytes are well-formed UTF-8, is that UTF-8; anything else —
- * a name that merely holds an "Ã", or bytes that do not decode — is kept.
- */
-function readOnce(name: string): string {
-  if (!/[\u00C2-\u00DF][\u0080-\u00BF]/.test(name) || /[^\u0000-\u00FF]/.test(name)) return name;
-  try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(name, 'latin1'));
-  } catch {
-    return name;
-  }
 }
 
 /** A component's latitude or longitude: a number, or NaN where the entry has none (`null` is not 0). */
@@ -588,16 +560,25 @@ export function transformRecord(
  * Whose lines the run writes for a site: the List's, or, where the List is
  * silent, Wikidata's (#3078), which arrive unread whatever the gate;
  * `lines: null` where Wikidata did not answer, and the site's lines are left
- * as they are rather than withdrawn.
+ * as they are rather than withdrawn. A list's lines come with what says when
+ * each joined it (#2662): the committed file's word of the site's parts, and
+ * the site's latest decision.
  */
-export type SiteLines = { from: 'list' } | { from: 'wikidata'; lines: readonly WikidataLine[] | null };
+export type SiteLines =
+  | { from: 'list'; dated?: SiteExtensions; extension?: Extension | null }
+  | { from: 'wikidata'; lines: readonly WikidataLine[] | null };
 
 /** The lines the run writes for a site, or null where it writes none and the site keeps the lines it holds. */
 export function linesToWrite(siteLines: SiteLines, locations: readonly ParsedLocation[]): readonly ComponentLine[] | null {
   return siteLines.from === 'list'
-    ? locations.map(loc => ({ name: loc.name, ref: loc.externalRef, lon: loc.lon, lat: loc.lat }))
+    ? locations.map(({ name, externalRef: ref, lon, lat }) =>
+      ({ name, ref, lon, lat, listedSince: startOfLine(siteLines.dated, { name, ref, lon, lat }) }))
     : siteLines.lines;
 }
+
+/** How the site's new lines arrive: Wikidata's unread whatever the gate, the List's with the site's latest decision. */
+const arrivalOf = (siteLines: SiteLines): LineArrival =>
+  (siteLines.from === 'wikidata' ? { heldWhateverTheGate: true } : { extension: siteLines.extension });
 
 /**
  * Upsert a single experience into the database
@@ -642,7 +623,7 @@ async function upsertExperience(
         experienceId,
         offered,
         { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID },
-        { heldWhateverTheGate: siteLines.from === 'wikidata' },
+        arrivalOf(siteLines),
       )
       : { delta: { added: [], withdrawn: [], returned: [], changed: [] }, placesMoved: [], partsCreated: [] };
     if (groundMoved || written.placesMoved.length > 0 || written.delta.withdrawn.length > 0) {
@@ -740,6 +721,8 @@ export function syncUnescoSites(
   let wikidataLines: Map<string, WikidataLine[]> | null = null;
   // The sites whose stored lines are Wikidata's, said again where this run read none.
   let storedWikidataSites = new Set<string>();
+  // When the parts of the extended sites joined, read before anything is fetched: a wrong file stops the run there.
+  let extensions = new Map<string, SiteExtensions>();
   /** Ask Wikidata for the components of the sites the List is silent on, by their items. */
   const readSilentSites = async (records: UnescoApiRecord[], progress: SyncProgress, budget: WaitBudget): Promise<void> => {
     const sites = records.filter(record => silentSites.has(String(record.id_no).trim()))
@@ -774,7 +757,9 @@ export function syncUnescoSites(
     const history = statements ? historyOfSite(statements, site) : null;
     const reading = heritageReadingOf(record, isInDanger(record), history?.stays ?? null, history?.criteria ?? null);
     const result = await upsertExperience(
-      processed, context, items, { heritage: reading }, silent ? { from: 'wikidata', lines: read } : { from: 'list' },
+      processed, context, items, { heritage: reading }, silent ? { from: 'wikidata', lines: read } : {
+        from: 'list', dated: extensions.get(site), extension: latestExtension(record, Number(recordsReadAt.slice(0, 4))),
+      },
     );
     if (!context.dryRun && factsAnswered && result.experienceId) {
       const run = { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID };
@@ -799,6 +784,7 @@ export function syncUnescoSites(
     sourceCompleteness: 'authoritative',
     fetchItems: async (progress) => {
       recordsReadAt = todayUtc();
+      extensions = readSiteExtensions();
       wikidataLines = null;
       storedWikidataSites = await sitesWithWikidataComponents();
       const fixture = await readFixtureRecords<UnescoApiRecord>('unesco.json');

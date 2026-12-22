@@ -243,6 +243,8 @@ export interface UnescoApiRecord {
   };
   /** The year, as a string: `"2003"`. Every scalar this portal sends is one. */
   date_inscribed?: string | number;
+  /** The years of the site's decisions, its extensions' among them: `"1993, 2015"`. Not which part came with which (#2662). */
+  secondary_dates?: string | null;
   /** `"True"` / `"False"` — the portal's booleans are strings. See `isSet`. */
   danger?: string | number | boolean;
   /**

@@ -43,7 +43,9 @@
  * (`missing_since`) with no view and no position, since the source has
  * stopped saying anything about it; the part stays standing and shown until a
  * curator answers (ADR-0216), and a list that gives the line again lists it
- * again (`reopenDropped`). A new line of a serial site is a new part, unread
+ * again (`reopenDropped`). When a part joined the List is its record's listing
+ * period (`componentListingStarts.ts`, #2662), which a renumbering leaves as it
+ * is. A new line of a serial site is a new part, unread
  * where the site's source holds its arrivals for a curator; a site that
  * becomes serial turns its line's record into a part.
  */
@@ -64,9 +66,13 @@ import {
 import { followTheirRecords, partsBehindSql } from '../../db/partFieldsWriter.js';
 import { shortMovePassesSql } from '../../db/shortMove.js';
 import { lineChanges } from './contentsChangeSet.js';
+import {
+  HELD_START_COLUMNS, HELD_START_JOIN, startOfNewLine, startToWrite, writeStarts, type HeldStart, type StartToWrite,
+} from './componentListingStarts.js';
 import { retirePassAfterNewContent } from './curationDecay.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
 import { sameTypographySql } from './labelFold.js';
+import type { Extension, ListingStart } from './siteExtensions.js';
 import type { ContentItem, ContentsDelta } from './types.js';
 
 /** One line of a site's list: the component's name, reference and coordinate. */
@@ -77,6 +83,8 @@ export interface ComponentLine {
   lat: number;
   /** The line's one Wikidata item, where the reading that gave the line names it (#3078). */
   item?: string | null;
+  /** When the part joined the List, where a source says (`startOfLine`, #2662). */
+  listedSince?: ListingStart;
 }
 
 /**
@@ -85,9 +93,12 @@ export interface ComponentLine {
  * #3078) arrive unread for a curator under any source, but for a line whose
  * item a place readers are already offered claims: that place is published,
  * and it joins the site as a part a reader sees (`joinPlacesClaimingOneItem`).
+ * `extension`: the site's latest decision after its inscription, null where it
+ * had none, absent where the run does not know (`startOfNewLine`).
  */
 export interface LineArrival {
   heldWhateverTheGate?: boolean;
+  extension?: Extension | null;
 }
 
 /** A line as the writer reads it: tidied, in the list's order, with how roughly it is placed. */
@@ -97,7 +108,7 @@ interface Line extends ComponentLine {
 }
 
 /** A record of the site's list line, as stored. */
-interface StoredLine {
+interface StoredLine extends HeldStart {
   id: number;
   part_id: number;
   external_id: string;
@@ -154,8 +165,10 @@ async function storedLines(client: PoolClient | typeof pool, siteId: number): Pr
     `SELECT rec.id, rec.experience_id AS part_id, rec.external_id, rec.reported_name,
             rec.missing_since IS NOT NULL AS missing, rec.experience_id = rec.whole_id AS own,
             (rec.listing_ordinal IS NULL AND rec.reported_name IS NULL AND rec.reported_location IS NULL
-             AND rec.reported_location_rough IS NULL) AS viewless
+             AND rec.reported_location_rough IS NULL) AS viewless,
+            ${HELD_START_COLUMNS}
        FROM ${MEMBERSHIPS} rec
+       ${HELD_START_JOIN}
       WHERE rec.source_id = ${COMPONENT_SOURCE_ID} AND rec.whole_id = $1
       ORDER BY rec.id`,
     [siteId],
@@ -176,9 +189,11 @@ async function pairLines(
   client: PoolClient | typeof pool, siteId: number, lines: readonly Line[], stored: readonly StoredLine[],
 ): Promise<Pair[]> {
   if (lines.length === 0 || stored.length === 0) return [];
-  // A part's name is the list's line under another reference, the strongest
-  // sign of the component after its own reference under the same name.
-  const sameName = `(NOT names_nothing(l.name) AND rec.experience_id <> rec.whole_id
+  // A component's name is the list's line under another reference, the strongest
+  // sign of it after its own reference under the same name: on a site of one
+  // line too, whose line an extension may number last (Tsingy de Bemaraha,
+  // the fourth of the Andrefana Dry Forests).
+  const sameName = `(NOT names_nothing(l.name)
              AND name_match_key(COALESCE(rec.reported_name, part.name)) = name_match_key(l.name))`;
   const agree = `(names_nothing(l.name)
              OR name_match_key(COALESCE(rec.reported_name, part.name)) = name_match_key(l.name))`;
@@ -356,6 +371,8 @@ interface Plan {
   leaving: StoredLine[];
   /** The site's record of its own line, where the site has become serial. */
   ownBecomesPart: StoredLine | null;
+  /** The starts to write on the parts' records the list still gives (#2662). */
+  redated: StartToWrite[];
   serial: boolean;
 }
 
@@ -377,12 +394,13 @@ async function planLines(
     leaving: stored.filter(record => !pairedRecords.has(record.id) && !record.missing
       && !(record.own && record.viewless)),
     ownBecomesPart: serial && own && pairedRecords.has(own.id) ? own : null,
+    redated: serial ? pairs.flatMap(({ line, record }) => startToWrite(record.id, record, line.listedSince)) : [],
     serial,
   };
 }
 
 function planWrites(plan: Plan): boolean {
-  return plan.fresh.length > 0 || plan.leaving.length > 0 || plan.ownBecomesPart !== null
+  return plan.fresh.length > 0 || plan.leaving.length > 0 || plan.ownBecomesPart !== null || plan.redated.length > 0
     || plan.views.some(view => view.differs);
 }
 
@@ -475,6 +493,7 @@ async function writePlan(
     }
   }
   await reopenDropped(client, site, plan.views.filter(view => view.relists).map(view => view.record_id));
+  await writeStarts(client, site, plan.redated);
 
   // The lines the list gives no more: their records keep their parts, with
   // no view and no position (the module note says why).
@@ -491,6 +510,7 @@ async function writePlan(
 
   // The new lines: a part each on a serial site, else the site's own line.
   const added = await insertLines(client, site.id, plan, run, arrival);
+  await writeStarts(client, site, added.starts);
   for (const part of added.parts) placesMoved.add(part);
   partsCreated.push(...added.parts);
   if (added.parts.length > 0) await retirePassAfterNewContent(client, site.id);
@@ -544,14 +564,16 @@ async function insertPart(client: PoolClient, siteId: number, name: string | nul
  * curator (ADR-0213), and wherever `arrival` holds them whatever the gate,
  * but for a line whose item is a place readers are offered (`LineArrival`);
  * on a site of one line its record of itself, which a reader reads through
- * the site.
+ * the site. Answers the parts, and when each that came after its site joined.
  */
 async function insertLines(
   client: PoolClient, siteId: number, plan: Plan, run: { sourceId: number; syncLogId: number | null },
   arrival: LineArrival,
-): Promise<{ parts: number[] }> {
-  if (plan.fresh.length === 0) return { parts: [] };
+): Promise<{ parts: number[]; starts: StartToWrite[] }> {
+  if (plan.fresh.length === 0) return { parts: [], starts: [] };
   const parts: number[] = [];
+  const starts: StartToWrite[] = [];
+  const joined = startOfNewLine(arrival.extension, { held: plan.stored.length > 0, loses: plan.leaving.length > 0 });
   const arrivesHeld = plan.serial
     ? (await client.query<{ held: boolean }>(
       `SELECT ${contentArrivesHeldSql('$1::int', '$2::int', '$3::int')}
@@ -566,7 +588,7 @@ async function insertLines(
     const held = arrivesHeld || (plan.serial && arrival.heldWhateverTheGate === true && !offeredItems.has(line.item ?? ''));
     const holder = plan.serial ? await insertPart(client, siteId, line.name, line.lon, line.lat) : siteId;
     if (plan.serial) parts.push(holder);
-    await client.query(
+    const { rows: [record] } = await client.query<{ id: number }>(
       `INSERT INTO ${MEMBERSHIPS} AS rec
          (experience_id, whole_id, source_id, external_id, curation_state, reported_name, reported_location,
           reported_location_rough, listing_ordinal, first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at)
@@ -575,12 +597,15 @@ async function insertLines(
          FROM (SELECT $3::text AS external_id) rec_new,
               (SELECT $5::text AS name, $7::float8 AS lat, $11::text AS rough) l,
               experiences site
-        WHERE site.id = $2`,
+        WHERE site.id = $2
+       RETURNING id`,
       [holder, siteId, line.ref, held ? 'pending' : 'auto', line.name, line.lon, line.lat, line.ordinal,
         run.syncLogId, plan.lines.length, line.rough],
     );
+    const start = line.listedSince ?? joined;
+    if (plan.serial && start !== 'with-site') starts.push({ recordId: record.id, start });
   }
-  return { parts };
+  return { parts, starts };
 }
 
 /**
