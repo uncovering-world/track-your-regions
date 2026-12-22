@@ -1,7 +1,7 @@
 # ADR-0281: Famous people's places are a kind, named by what happened there
 
 **Date:** 2026-12-22
-**Status:** Accepted
+**Status:** Accepted — decisions 3 and 6 narrowed by [ADR-0289](0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md): the title starts with the person, then says what they did there
 **Narrows:** [ADR-0277](0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md) decision 1, [ADR-0153](0153-a-field-belongs-to-the-place-or-to-one-kind.md) decision 1, [ADR-0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) decision 4
 
 ---

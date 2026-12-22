@@ -333,7 +333,7 @@ describe("a name made of the lives a place was part of (#3349)", () => {
   );
 
   it("raises no question on the person's name, and an open one is taken back once the rule's version changes", async () => {
-    await place({ id: P.wesleyHome, name: 'Where John Fixtureley lived', source: "Famous people's markers", lon: east(110000) });
+    await place({ id: P.wesleyHome, name: 'John Fixtureley: lived here', source: "Famous people's markers", lon: east(110000), reportedName: 'Where John Fixtureley lived' });
     await place({ id: P.wesleyChapel, name: "Fixtureley's Chapel", source: 'Places of worship', lon: east(110012) });
     await drainPairing();
     expect(await pairOf(P.wesleyHome)).toBeUndefined();
@@ -345,7 +345,7 @@ describe("a name made of the lives a place was part of (#3349)", () => {
   });
 
   it('leaves the place its own name, in whichever of its names that stands', async () => {
-    await place({ id: P.house, name: 'Where Jane Fixture lived', source: "Famous people's markers", lon: east(120000), reportedName: 'Fixture Rectory' });
+    await place({ id: P.house, name: 'Jane Fixture: lived here', source: "Famous people's markers", lon: east(120000), reportedName: 'Fixture Rectory' });
     await place({ id: P.houseTwin, name: 'Fixture Rectory', source: 'Archaeology', lon: east(120010) });
     await drainPairing();
     expect(await pairOf(P.house)).toMatchObject({ place_b: P.houseTwin, exact: true, found_by: 'similar' });

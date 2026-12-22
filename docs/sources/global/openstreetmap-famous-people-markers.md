@@ -69,7 +69,7 @@ name a picture on Commons.
   list are in or around Europe.
 - **Identity: 1.** An object re-mapped under another id is another place to the run.
 - **Names: 1.** Few markers carry a name; the catalogue names the place by the person and what they did
-  there. 123 of the 610 held share a name with another: five are "Where Maurice Ravel lived".
+  there. 123 of the 610 held share a name with another: five are "Maurice Ravel: lived here".
 - **Terms: 1.** Share-alike, met by the provenance each place keeps (`metadata.markerObject`, ADR-0059).
 
 ## The tagging docs (read on 2026-12-22, #1884)

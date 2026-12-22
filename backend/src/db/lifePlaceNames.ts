@@ -1,7 +1,7 @@
 /**
  * What a place is called in Famous people's places (ADR-0281 decision 7): what
- * happened there, and its own name after it in brackets, "Birthplace of Isaac
- * Newton (Woolsthorpe Manor)". Made of the lives the place holds whenever it is
+ * happened there, and its own name after it in brackets, "Isaac Newton: born
+ * here (Woolsthorpe Manor)". Made of the lives the place holds whenever it is
  * answered, and stored nowhere; the words are `nameInLives`'s. In every other
  * kind, and where no kind is chosen, a place has its own name.
  */
@@ -38,7 +38,7 @@ export function namingLivesSql(experience = 'e'): string {
 
 /**
  * Whether `name`, a name of the place `placeId`, was made of the lives it was
- * part of: "Where John Wesley lived". Such a name says who, never what the
+ * part of: "John Wesley: lived here". Such a name says who, never what the
  * place is called. Asked of a place in Famous people's places alone, where
  * those names are made: a monument no record holds there may be called the
  * Birthplace of Charles de Gaulle by everybody. Both are SQL expressions.

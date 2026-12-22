@@ -133,42 +133,30 @@ export function listed(words: readonly string[]): string {
   return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
 }
 
-/** Each act as a name says it of one person and of several. */
-const ACT_WORDS: Record<LifeAct, { one: string; several: string }> = {
-  born: { one: 'was born', several: 'were born' },
-  lived: { one: 'lived', several: 'lived' },
-  studied: { one: 'studied', several: 'studied' },
-  worked: { one: 'worked', several: 'worked' },
-  died: { one: 'died', several: 'died' },
-};
-
-const BIRTHPLACE_OF = 'birthplace of';
-const IN_THE_LIFE_OF = 'a place in the life of';
-
-/** What someone did, in the order of a life: "lived, worked and died", "was born and lived", or of several "were born and lived". */
-export function actWords(acts: readonly LifeAct[], people = 1): string {
-  return listed(LIFE_ACTS.filter(act => acts.includes(act)).map(act => ACT_WORDS[act][people > 1 ? 'several' : 'one']));
+/** What someone did, as a sentence says it of them, in the order of a life: "was born", "lived, worked and died". */
+export function actWords(acts: readonly LifeAct[]): string {
+  return listed(LIFE_ACTS.filter(act => acts.includes(act)).map(act => (act === 'born' ? 'was born' : act)));
 }
 
-/** One person as a place's name reads them: their name, and what they did there where that is known. */
+/** One person as a place's title reads them: their name, and what they did there where that is known. */
 type NamedLife = Pick<CommemoratedSubject, 'label' | 'acts' | 'near'>;
 
-/** What the place was to people who did the same there: "birthplace of Franz Schubert", "near where Ada Lovelace lived". */
-function placeOf(lives: readonly NamedLife[]): string {
+/** What a title says of somebody whose life the place was part of, where nobody has read how. */
+const SPENT_TIME = 'spent time';
+
+/** People who did the same there, and what: "Paul Cézanne and Paul Signac: lived and worked here", "Ada Lovelace: lived near here". */
+function deedsOf(lives: readonly NamedLife[]): string {
   const [{ acts = [], near }] = lives;
-  const names = listed(lives.map(({ label }) => label));
-  if (acts.length === 0) return `${IN_THE_LIFE_OF} ${names}`;
-  if (acts.length === 1 && acts[0] === 'born') return `${near ? 'near the ' : ''}${BIRTHPLACE_OF} ${names}`;
-  return `${near ? 'near ' : ''}where ${names} ${actWords(acts, lives.length)}`;
+  return `${listed(lives.map(({ label }) => label))}: ${acts.length ? listed(acts) : SPENT_TIME} ${near ? 'near ' : ''}here`;
 }
 
 /**
- * The name of a place in Famous people's places (ADR-0281), made of whose life
- * it was part of and what they did there: "Birthplace of Franz Schubert", "Where
- * Elin Pelin lived, worked and died", and of two people who did different things
- * "Where A lived and where B died". It names what the place was in the life,
- * never the plaque or the house. Null where nobody is named, which leaves
- * nothing to make a name of.
+ * The title of a place in Famous people's places (ADR-0289), made of whose life
+ * it was part of and what they did there: "Franz Schubert: born here", "Elin
+ * Pelin: lived, worked and died here", and of two people who did different
+ * things "A: lived here; B: died here". It starts with the person and names
+ * neither the plaque nor the house. Null where nobody is named, which leaves
+ * nothing to make a title of.
  */
 export function lifePlaceName(lives: readonly NamedLife[]): string | null {
   if (lives.length === 0) return null;
@@ -179,36 +167,79 @@ export function lifePlaceName(lives: readonly NamedLife[]): string | null {
     const key = `${acts.join(' ')} ${near}`;
     alike.set(key, [...(alike.get(key) ?? []), { label: life.label, acts, near }]);
   }
-  const name = listed([...alike.values()].map(placeOf));
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  return [...alike.values()].map(deedsOf).join('; ');
 }
+
+const ANY_ACT = `(${LIFE_ACTS.join('|')})`;
+
+/** What a title says after a person's colon, as a regular expression: "lived, worked and died here", "spent time here". */
+const DEEDS_PATTERN = `(${ANY_ACT}(, ${ANY_ACT})*( and ${ANY_ACT})?|${SPENT_TIME}) (near )?here`;
 
 /**
  * What a name made of lives looks like (`lifePlaceName`), as one regular
  * expression JavaScript and Postgres both read, asked without regard to case.
- * It is built from the words `lifePlaceName` writes, so a name it makes is
- * always one this finds.
+ * Built from the words `lifePlaceName` writes, so a title it makes is always
+ * one this finds, its place's own name in brackets or not.
+ *
+ * It finds the form ADR-0281 gave these names too, "Where Elin Pelin lived",
+ * "Birthplace of Franz Schubert" and "A place in the life of Karl Marx": a
+ * place keeps the name it is stored under until its source's next run.
  */
 export const LIVES_NAME_PATTERN = [
-  `^(near the )?${BIRTHPLACE_OF} .`,
-  `^${IN_THE_LIFE_OF} .`,
-  `^(near )?where .+ (${[...new Set(LIFE_ACTS.flatMap(act => Object.values(ACT_WORDS[act])))].join('|')})( |,|$)`,
+  `^.+: ${DEEDS_PATTERN}( \\(.+\\))?$`,
+  '^(near the )?birthplace of .',
+  '^a place in the life of .',
+  '^(near )?where .+ (was born|were born|lived|studied|worked|died)( |,|$)',
 ].join('|');
 
 const LIVES_NAME = new RegExp(LIVES_NAME_PATTERN, 'i');
 
-/** Whether a name says what happened in someone's life rather than what the place is called: "Where Elin Pelin lived". */
+/** Whether a name says what happened in someone's life rather than what the place is called: "Elin Pelin: lived here". */
 export const isMadeOfLives = (name: string): boolean => LIVES_NAME.test(name);
 
 /**
  * What a place is called in Famous people's places (ADR-0281 decision 7): what
- * happened there, and its own name after it in brackets, "Birthplace of Isaac
- * Newton (Woolsthorpe Manor)". A name already made of lives is the whole of it,
- * and so is the own name where nobody's life is named.
+ * happened there, and its own name after it in brackets, "Isaac Newton: born
+ * here (Woolsthorpe Manor)". An own name that is itself made of lives, "Where
+ * Isaac Newton was born", would say the same twice and is left out. The own
+ * name is the whole of it where nobody's life is named.
  */
 export function nameInLives(ownName: string, lives: readonly NamedLife[]): string {
-  const made = isMadeOfLives(ownName) ? null : lifePlaceName(lives);
-  return made === null ? ownName : `${made} (${ownName})`;
+  const made = lifePlaceName(lives);
+  if (made === null) return ownName;
+  return isMadeOfLives(ownName) ? made : `${made} (${ownName})`;
+}
+
+/** One piece of a title: a person's name, which a screen sets in bold, or the words round it. */
+export interface TitlePart {
+  text: string;
+  person: boolean;
+}
+
+const TITLE = new RegExp(`^(.+: ${DEEDS_PATTERN})( \\(.+\\))?$`, 'i');
+const DEEDS = new RegExp(`(.+?)(: ${DEEDS_PATTERN}(?:; |$))`, 'gi');
+
+/**
+ * A title of a place in Famous people's places as its parts, whose texts joined
+ * are the title, or null for any other name, which has no part to tell apart: a
+ * place's own, or one a curator wrote in words of their own. Read off the title
+ * itself, since most of what shows a place carries its name alone.
+ *
+ * The last "and" parts two people. A comma never does: "Arthur Wellesley, 1st
+ * Duke of Wellington" holds one, so the first two of three people are one part.
+ */
+export function titleParts(name: string): TitlePart[] | null {
+  const title = TITLE.exec(name);
+  if (!title) return null;
+  const parts = [...title[1].matchAll(DEEDS)].flatMap(([, people, deeds]) => {
+    const and = people.lastIndexOf(' and ');
+    const named = and < 0
+      ? [{ text: people, person: true }]
+      : [{ text: people.slice(0, and), person: true }, { text: ' and ', person: false }, { text: people.slice(and + 5), person: true }];
+    return [...named, { text: deeds, person: false }];
+  });
+  const own = name.slice(title[1].length);
+  return own ? [...parts, { text: own, person: false }] : parts;
 }
 
 /** How many people the world list of ADR-0277 names, whose markers carry a badge (`db/famous-people/people.jsonl`). */

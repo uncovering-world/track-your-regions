@@ -10,8 +10,8 @@ const held = (over: Partial<HeldLifePlace> = {}): HeldLifePlace => ({
 
 describe('what the lives make of a place (ADR-0281)', () => {
   it('names it and files it under the first act, found under each', () => {
-    expect(madeOf(null, [pelin(['died', 'lived'])])).toEqual({ name: 'Where Elin Pelin lived and died', nameLocal: { en: 'Where Elin Pelin lived and died' }, type: 'residence', types: ['residence', 'place-of-death'] });
-    expect(madeOf(held(), [pelin([])])).toMatchObject({ name: 'A place in the life of Elin Pelin', type: null, types: [] });
+    expect(madeOf(null, [pelin(['died', 'lived'])])).toEqual({ name: 'Elin Pelin: lived and died here', nameLocal: { en: 'Elin Pelin: lived and died here' }, type: 'residence', types: ['residence', 'place-of-death'] });
+    expect(madeOf(held(), [pelin([])])).toMatchObject({ name: 'Elin Pelin: spent time here', type: null, types: [] });
   });
 
   it('keeps a name a curator holds, and files it by the acts all the same', () => {
