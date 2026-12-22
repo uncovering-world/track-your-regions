@@ -28,8 +28,10 @@ db/catalogue-coverage/gold/
 ```
 
 The coverage reader and its load never read this folder (`readCoverageFiles` reads `expectations/` and
-`calibration/`). A gold file names its survey line, and the survey lines are not changed, save to correct a line's Wikidata item with its source, or to
-drop an alias that names another thing: a firm that offers the activity, or one house's dish.
+`calibration/`). A gold file names its survey line, and the survey lines are not changed, save for two corrections:
+
+- a line's Wikidata item, point or kind that is wrong, set right with its source in the line's `note`;
+- an alias that names another thing, dropped: a firm that offers the activity, or one house's dish.
 
 ### The field table
 
@@ -178,7 +180,7 @@ Always quote a date: YAML reads an unquoted `1855` as a number, and the schema r
 
 A relation stands where the model stores it, and only there:
 - `part_of`, with its role, on the part;
-- `held_at` on the work;
+- `held_at` on the work, and on the dish, the custom, the class or the event sold, kept or given at the place;
 - `within` on the inner place;
 - `replica_of` and `copy_of` on the copy;
 - `replaced_by` on the place replaced;
@@ -668,6 +670,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     placed only where a page gives the thing that name, and it takes no item of the family.
     A page that says only where a word is used places no dish: the article on the poulet bicyclette, a breed of
     chicken, gives the name to four countries, and Bobo-Dioulasso's grilled chicken is placed in Burkina Faso alone.
+  - A dish, a custom, a class or a festival is `held_at` each place with a file where a page says it is sold, kept or given
+    today: a house, a market, a quarter. Those with no file are a gap of the class `one-of-many-places`.
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
