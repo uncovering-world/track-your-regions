@@ -1721,6 +1721,12 @@ export interface SourceRecordsRow {
   reported_location: string | null;
   reported_image_credit: unknown | null;
   reported_wikipedia_url: string | null;
+  accepted_name: string | null;
+  accepted_subtitle: string | null;
+  accepted_image_url: string | null;
+  accepted_location: string | null;
+  accepted_image_credit: unknown | null;
+  accepted_wikipedia_url: string | null;
   reported_label: string | null;
   wikidata_items: string[] | null;
   created_at: Date;
