@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haymarket
+ids: {wikidata: Q2919185}
+statements:
+  name: Haymarket
+  shape: area
+  location: {lat: -33.88092, lon: 151.20294}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Haymarket,_New_South_Wales"
+  picture: "Haymarket, Sydney.jpg"
+  outline: {osm: relation/5724367}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haymarket,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Thaitown,_Sydney"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket"
+notes: |
+  The suburb at the southern end of the city centre, beside Darling Harbour, that holds much of Chinatown, Thai Town
+  on Campbell Street and Railway Square. The city's produce markets were here from the early 20th century until the
+  1980s, when they moved to Flemington; Paddy's Markets still trade on part of the site, behind the kept walls of the
+  vegetable market of 1909. The Capitol Theatre is on Campbell Street. 8,305 people lived here at the 2021 census, 87%
+  of them born abroad; 40.9% gave Chinese ancestry and 16.2% Thai. The City of Sydney recognised Thai Town in 2013.
+  Chinatown has a file of its own, written within this suburb.

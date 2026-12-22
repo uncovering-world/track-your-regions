@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: darling-harbour
+ids: {wikidata: Q54488}
+statements:
+  name: Darling Harbour
+  alias: ["Long Cove", "Tambalong"]
+  shape: area
+  location: {lat: -33.8723, lon: 151.19896}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Darling_Harbour"
+  picture: "Darlingharbour today.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Darling_Harbour"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/darling-harbour"
+  - "https://www.darlingharbour.com/getting-here"
+unmodelled:
+  - fact: "Darling Harbour, by then largely derelict, was redeveloped as a pedestrian and tourist precinct in the mid-to-late 1980s"
+    missing: "when an old port became the quarter visitors know: a quarter states no stood"
+  - fact: "The Harbourside Shopping Centre on the western shore of Darling Harbour, built in 1988, was demolished in 2023 and flats are being built in its place"
+    missing: "the loss and rebuilding of one part of a quarter that stays open"
+notes: |
+  The waterside precinct west of the city centre, on both sides of Cockle Bay, from Chinatown north to King Street
+  Wharf on the east and the suburb of Pyrmont on the west; it is a locality run by the state's Property NSW, apart
+  from the City of Sydney. The article gives the name of the land in the Dharug language as Tambalong; the park at its
+  middle is Tumbalong Park. It was Long Cove, and commonly Cockle Bay, until Governor Ralph Darling named it after
+  himself in 1826. The museums, the aquarium, the convention centre and the park are walked between, and Harbourside,
+  on the western shore, is being rebuilt with flats, and the precinct's own page announces its first restaurants. The
+  International Convention Centre of December 2016 took the place of an older one, and The Ribbon, opened on 11
+  October 2023, that of the IMAX cinema. The sydney.com page of 2026 still lists Harbourside among the places to eat.

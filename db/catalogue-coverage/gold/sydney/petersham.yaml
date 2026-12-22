@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: petersham
+ids: {wikidata: Q965020}
+statements:
+  name: Petersham
+  alias: ["Little Portugal"]
+  shape: area
+  location: {lat: -33.8961, lon: 151.1543}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Petersham,_New_South_Wales"
+  picture: "PetershamTH.JPG"
+  outline: {osm: relation/5701295}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Petersham,_New_South_Wales"
+unmodelled:
+  - fact: "Major Francis Grose began farming at Petersham in 1793 and named it after his native village in Surrey, and it was a municipality from 1871 until its merger into Marrickville in 1948"
+    missing: "when a suburb was first settled and its years as a town of its own: a quarter states no stood"
+notes: |
+  An inner-west suburb six kilometres south-west of the centre known for its Portuguese restaurants, flame-grilled
+  chicken and shops around New Canterbury Road and Audley Street, where a Portuguese festival is held each year; the
+  council promoted it as Little Portugal. The people themselves are few: 1.8% of the 8,200 counted in 2021 were born
+  in Portugal, and 2.6% spoke Portuguese at home. The article's introduction gives 156 people and 1.9%. The Gadigal
+  lived here.

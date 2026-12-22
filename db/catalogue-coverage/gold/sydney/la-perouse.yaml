@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-perouse
+ids: {wikidata: Q2918153}
+statements:
+  name: La Perouse
+  alias: ["Gooriwal"]
+  shape: area
+  location: {lat: -33.99306, lon: 151.24333}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Perouse,_New_South_Wales"
+  picture: "La Perouse 3.JPG"
+  outline: {osm: relation/3045926}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/La_Perouse,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/la-perouse"
+unmodelled:
+  - fact: "The first building at La Perouse, a stone tower, was put up in 1820-1822, and an Aboriginal reserve was established there by 1885"
+    missing: "when a quarter was first settled: a quarter states no stood"
+notes: |
+  The headland suburb on the northern shore of Botany Bay, 14 km south-east of the centre, with a museum in the old
+  cable station, the monument to Lapérouse, small beaches, and Bare Island offshore. It is named after the French
+  navigator Jean-François de Galaup, comte de Lapérouse, who landed here on 26 January 1788. The Gameygal or Kameygal,
+  a clan of the Dharug people by the article, probably lived here; the name Gooriwal is that of the Muruora-dial. An
+  Aboriginal reserve was established by 1885, and title to it passed to the La Perouse Local Aboriginal Land Council
+  after the Act of 1983; of the 366 people counted in 2021, 32.2% were Aboriginal and Torres Strait Islander. A new
+  ferry wharf opened in February 2025, but no operator had been found for the crossing to Kurnell. Bare Island is shut
+  from 24 August 2026 until late 2027 for the repair of its bridge. The picture is of the Lapérouse monument.

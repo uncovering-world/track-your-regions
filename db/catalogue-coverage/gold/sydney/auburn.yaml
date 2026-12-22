@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auburn
+ids: {wikidata: Q758544}
+statements:
+  name: Auburn
+  shape: area
+  location: {lat: -33.84833, lon: 151.03444}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auburn,_New_South_Wales"
+  picture: "Auburn NSW 2144, Australia - panoramio (15).jpg"
+  outline: {osm: relation/5558591}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Auburn,_New_South_Wales"
+unmodelled:
+  - fact: "Free settlers were given farms in the Auburn area in February 1793, and the subdivision named Auburn was put on sale in May 1878"
+    missing: "when a suburb was first settled and laid out: a quarter states no stood"
+notes: |
+  A suburb 16 km west of the centre with a long shopping street south of its station of Turkish, Middle Eastern and
+  East Asian grocers and restaurants, the Gallipoli Mosque, built largely with the money of the local Turkish
+  community, and the Sri Mandir of 1977, by the article the oldest Hindu temple in Australia. The Botanic Gardens have
+  a file of their own. The area was a market place and a law place of the Aboriginal people, on the border of the
+  Darug and the coastal groups; the Wangal and the Wategoro are named as its first people. The name is from Oliver
+  Goldsmith's poem The Deserted Village. Of the 39,333 people counted in 2021, 38.5% were Muslim, and 8.1% gave
+  Turkish ancestry. The point is Wikidata's; the article's stands 2.2 km to the south-west.

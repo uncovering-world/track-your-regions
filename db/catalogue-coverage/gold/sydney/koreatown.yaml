@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koreatown
+statements:
+  name: Koreatown
+  shape: area
+  location: {value: {lat: -33.87665, lon: 151.20785}, source: "https://www.openstreetmap.org/node/9254756562", note: "OpenStreetMap's node of the quarter; no page read gives its coordinates"}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  picture: {rule: "Korean restaurants on Pitt or Liverpool Street in the city centre", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket"
+  - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
+  - "https://en.wikipedia.org/wiki/Thaitown,_Sydney"
+  - "https://en.wikivoyage.org/wiki/Sydney_City_Centre"
+  - "https://www.openstreetmap.org/node/9254756562"
+notes: |
+  The nickname of the blocks around Pitt Street and Liverpool Street, in the south of the city centre, for their
+  Korean barbecues and other restaurants. It is no suburb and has no fixed limits, no article and no item on Wikidata.
+  The article on Thai Town puts it next to Thai Town and Chinatown, and Wikivoyage speaks of the many Korean
+  restaurants of Liverpool Street. sydney.com names it on its page of Chinatown and Haymarket, but no page read puts
+  it inside either, so it states no within. No page gives a point: it is OpenStreetMap's. Strathfield, in the inner
+  west, is another Korean centre and has its own file.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: katoomba
+ids: {wikidata: Q1530148}
+statements:
+  name: Katoomba
+  alias: ["The Crushers"]
+  shape: area
+  location: {lat: -33.71, lon: 150.31}
+  placed_in: Australia > New South Wales > Blue Mountains
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Katoomba"
+  picture: "Katoomba 3.jpg"
+  outline: {osm: relation/5496187}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Katoomba"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba"
+unmodelled:
+  - fact: "Katoomba was called The Crushers from 1874, took its present name in 1877 and became a municipality in 1889"
+    missing: "the founding and naming of a town: a town states no stood"
+  - fact: "The Gully at Katoomba was declared an Aboriginal Place in May 2002"
+    missing: "a state's declaration of a place of significance to Aboriginal culture and its year"
+notes: |
+  The main town of the Blue Mountains for visitors, at 1,017 m, two hours by train from Sydney, with a steep main
+  street of cafés, second-hand bookshops and Art Deco fronts running from the station towards Echo Point, the Three
+  Sisters and Scenic World. The Carrington Hotel stands at its highest point; the article has it of 1882 and
+  visitnsw.com of 1883. The town is on the lands of the Dharug and Gundungurra. The name is from a word for falling
+  water. At the edge of town, The Gully was home to Aboriginal families until they were evicted between 1955 and 1957
+  for a racetrack. The article dates its declaration as an Aboriginal Place to May 2002 in one line and to 2012 in
+  another. 8,268 people lived here at the 2021 census.

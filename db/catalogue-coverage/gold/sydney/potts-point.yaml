@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: potts-point
+ids: {wikidata: Q2918803}
+statements:
+  name: Potts Point
+  shape: area
+  location: {lat: -33.86806, lon: 151.22417}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Potts_Point"
+  picture: "Potts Point 01.JPG"
+  outline: {osm: relation/5729350}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Potts_Point"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo"
+unmodelled:
+  - fact: "Potts Point took its name from Joseph Hyde Potts, who bought six and a half acres of what had been Woolloomooloo Hill"
+    missing: "when a suburb was laid out and named, which no page read dates: a quarter states no stood"
+notes: |
+  The small, densely populated suburb two kilometres east of the centre, between Woolloomooloo and Elizabeth Bay, of
+  Art Deco blocks of flats, a few early mansions and many restaurants; its article claims the highest concentration of
+  Art Deco architecture in Australia. Kings Cross, the night-life locality at its southern end, is written within it.
+  The land was known as Woolloomooloo Hill until Joseph Hyde Potts, of the Bank of New South Wales, bought six and a
+  half acres and renamed it. 7,183 people lived here at the 2021 census.

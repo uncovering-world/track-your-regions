@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elizabeth-bay
+ids: {wikidata: Q2918794}
+statements:
+  name: Elizabeth Bay
+  alias: ["Gurrajin"]
+  shape: area
+  location: {lat: -33.87143, lon: 151.22841}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Elizabeth_Bay,_New_South_Wales"
+  picture: "Elizabeth bay from darling point.jpg"
+  outline: {osm: relation/5728885}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Elizabeth_Bay,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo"
+unmodelled:
+  - fact: "Alexander Macleay was granted 22 hectares at Elizabeth Bay in 1828"
+    missing: "when a suburb was first granted: a quarter states no stood"
+notes: |
+  The small harbourside suburb three kilometres east of the centre, between Potts Point and Rushcutters Bay, by its
+  article the most densely populated in Australia, around Elizabeth Bay House, the villa of Alexander Macleay, who was
+  granted 22 hectares here in 1828. The suburb takes its name from the bay, and the bay from Elizabeth, wife of
+  Governor Macquarie. The bay is officially dual-named Elizabeth Bay / Gurrajin; Gurrajin is given as the land's name
+  in the Dharug language, while an earlier source has Yarrandabby. This file is of the suburb. 4,878 people lived here
+  at the 2021 census.

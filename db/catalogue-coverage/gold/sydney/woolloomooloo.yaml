@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: woolloomooloo
+ids: {wikidata: Q2678743}
+statements:
+  name: Woolloomooloo
+  shape: area
+  location: {lat: -33.8703, lon: 151.2203}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Woolloomooloo"
+  picture: "Woolloomooloo Bay Sydney.jpg"
+  outline: {osm: relation/5729458}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Woolloomooloo"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo"
+unmodelled:
+  - fact: "Woolloomooloo was granted to John Palmer in 1793 and subdivided in the 1840s"
+    missing: "when a suburb was first granted and laid out: a quarter states no stood"
+notes: |
+  The harbourside suburb 1.5 km east of the centre, between the Domain and Potts Point, with the Finger Wharf (now
+  restaurants, a hotel, flats and a marina), old pubs, the gallery Artspace in the Gunnery, and the navy's Garden
+  Island on its bay. This file is of the suburb and not of the bay, which has an article of its own. The spelling
+  comes from Wolloomooloo House, the homestead of John Palmer, the first landowner; the Aboriginal word behind it is
+  disputed, with "place of plenty", "young black kangaroo" and "burial ground" among the meanings offered. In February
+  1973 the builders' union put a green ban of two years on the suburb, against the clearing of low-income housing.
+  3,792 people lived here at the 2021 census.

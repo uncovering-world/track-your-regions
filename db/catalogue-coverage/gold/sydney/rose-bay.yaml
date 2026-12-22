@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rose-bay
+ids: {wikidata: Q995167}
+statements:
+  name: Rose Bay
+  alias: ["Banarung"]
+  shape: area
+  location: {lat: -33.87333, lon: 151.26778}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rose_Bay,_New_South_Wales"
+  picture: "Living in Rose Bay (6635664145).jpg"
+  outline: {osm: relation/5710428}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rose_Bay,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/double-bay/rose-bay"
+  - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
+notes: |
+  The harbourside suburb seven kilometres east of the centre, with a tree-lined promenade, sailing, and the seaplanes
+  that take off from the bay on flights over the harbour. Flying boats to and from London used it from 1938, which
+  made it the city's first international airport; sydney.com has the base last until 1974. Ferries call from Circular
+  Quay. The land is Banarung in the Dharug language, and the name honours George Rose of the British Treasury; it was
+  in use in 1788. The suburb lies partly in Woollahra and partly in Waverley. 9,911 people lived here at the 2021
+  census. This file is of the suburb. The point is Wikidata's; the article's stands 1.1 km to the west.

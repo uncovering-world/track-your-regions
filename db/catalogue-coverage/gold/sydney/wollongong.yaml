@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wollongong
+ids: {wikidata: Q187861}
+statements:
+  name: Wollongong
+  alias: ["Woolyungah"]
+  shape: area
+  location: {lat: -34.42724, lon: 150.89392}
+  placed_in: Australia > New South Wales > Wollongong
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wollongong"
+  picture: "Mt Keira views 2017 - Wollongong Central.jpg"
+  outline: {osm: relation/6076763}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wollongong"
+  - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/wollongong"
+unmodelled:
+  - fact: "Wollongong was first gazetted as a town on 26 November 1834 and proclaimed a city in 1942"
+    missing: "the founding of a town and its rank as a city: a town states no stood"
+notes: |
+  A coastal city in the Illawarra, 85 km south of Sydney, on a narrow strip between the ocean and the escarpment:
+  beaches, a harbour with two lighthouses, a pedestrian mall on Crown Street, an art gallery and, to the south, the
+  steelworks of Port Kembla and the Nan Tien Temple. It is the third-largest city of New South Wales. In Dharawal it
+  is Woolyungah. The name is believed to be from the Dharawal language and is explained in several ways, among them
+  "sound of the sea". The metropolitan area had 305,691 people at the 2021 census; the suburb at its centre is another
+  thing under the same name. The point is of the article's infobox, in the city centre; Wikidata's stands about a
+  kilometre to the south-west.

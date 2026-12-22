@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: darlinghurst
+ids: {wikidata: Q1011478}
+statements:
+  name: Darlinghurst
+  alias: ["Henrietta Town"]
+  shape: area
+  location: {lat: -33.87917, lon: 151.21917}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Darlinghurst"
+  picture: "Taylor Square, Darlinghurst, Sydney NSW - 2026.jpg"
+  outline: {osm: relation/5726016}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Darlinghurst"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/darlinghurst"
+unmodelled:
+  - fact: "Governor Darling made seventeen grants of land to merchants, public servants and private citizens at Darlinghurst between 1828 and 1831"
+    missing: "when a suburb was first granted: a quarter states no stood"
+notes: |
+  The inner suburb immediately east of the city centre and Hyde Park, of terraces, small theatres, bars and cafés,
+  with Oxford Street and Taylor Square. Oxford Street is the heart of the city's gay and lesbian night life, and the
+  Mardi Gras parade, first held as a protest march in 1978, goes along it; the queer museum Qtopia opened in the
+  suburb in February 2024. The area was called Eastern Hill, then Henrietta Town, after the second name of Governor
+  Macquarie's wife. The gaol, opened in 1841, is now the National Art School. Stanley Street was often called Sydney's
+  first Little Italy. 10,615 people lived here at the 2021 census. The point is Wikidata's; the article's stands some
+  700 m south-east, towards Paddington.

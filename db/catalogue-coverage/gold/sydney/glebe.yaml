@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: glebe
+ids: {wikidata: Q2296779}
+statements:
+  name: Glebe
+  shape: area
+  location: {lat: -33.87978, lon: 151.18541}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Glebe,_New_South_Wales"
+  picture: "Glebe Town Hall.JPG"
+  outline: {osm: relation/5720618}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Glebe,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe"
+unmodelled:
+  - fact: "Governor Phillip granted the glebe of 400 acres to the chaplain Richard Johnson in 1790, and Glebe was made a municipality in 1859, which merged with the City of Sydney in 1948"
+    missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+notes: |
+  The inner-west suburb three kilometres south-west of the centre, beside the university, of Victorian terraces,
+  bookshops and cafés along Glebe Point Road, a Saturday market in the school grounds, and a foreshore walk along
+  Blackwattle Bay, where the new Sydney Fish Market stands. It is named after its land, a glebe of the Church of
+  England. The article writes that Aboriginal people of the Guringai lived here. A women's refuge, Elsie, the first in
+  Australia by the article, was set up in Westmoreland Street in the 1970s, and a green ban saved the villa Lyndhurst
+  from a motorway. The Sze Yup Temple dates from 1898. 11,680 people lived here at the 2021 census.

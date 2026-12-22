@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stanwell-park
+ids: {wikidata: Q493166}
+statements:
+  name: Stanwell Park
+  shape: area
+  location: {lat: -34.22889, lon: 150.98333}
+  placed_in: Australia > New South Wales > Wollongong
+  within: {value: wollongong, source: "https://en.wikipedia.org/wiki/Stanwell_Park", note: "a coastal village and northern suburb of Wollongong"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stanwell_Park"
+  picture: "Stanwell Park from Bald Hill.jpg"
+  outline: {osm: relation/6076722}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Stanwell_Park"
+  - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park"
+unmodelled:
+  - fact: "Stanwell Park was the name of the farm on the land granted to Matthew John Gibbons in 1824; its land was sold in building lots from about 1907"
+    missing: "the beginning and naming of a village: a town states no stood"
+notes: |
+  The beach village in a small valley at the southern edge of the Royal National Park, about an hour by train from
+  Sydney, known for the hang gliders and paragliders that take off from Bald Hill above it. Lawrence Hargrave flew his
+  box kites here in 1894. The article makes it a northern suburb of Wollongong, and visitnsw.com a village just north
+  of it. The Wodiwodi clan of the Tharawal lived here. 1,532 people lived here at the 2021 census.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: windsor
+ids: {wikidata: Q1026964}
+statements:
+  name: Windsor
+  alias: ["Green Hills"]
+  shape: area
+  location: {lat: -33.61361, lon: 150.81167}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Windsor,_New_South_Wales"
+  picture: "GeorgeStreetWindsor.jpg"
+  outline: {osm: relation/5501215}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Windsor,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/windsor"
+unmodelled:
+  - fact: "Windsor was settled in about 1791 as Green Hills and proclaimed a town under its present name on 15 December 1810"
+    missing: "the founding and proclamation of a town: a town states no stood"
+notes: |
+  The old river town on the Hawkesbury, at the north-western edge of the metropolis, with a walk past early colonial
+  buildings: St Matthew's Church and the court house by Francis Greenway, and Thompson Square. It is the third-oldest
+  place of British settlement on the Australian mainland by sydney.com, and the fourth by the article. A market is
+  held in Windsor Mall on Sundays. The Darug lived here, and the river is Deerubbin. The settlement was called Green
+  Hills. The bridge is new, opened on 18 May 2020 in place of the old one despite protests. 1,915 people lived here at
+  the 2021 census.

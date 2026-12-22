@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parramatta
+ids: {wikidata: Q21319}
+statements:
+  name: Parramatta
+  alias: ["Burramatta", "Rose Hill"]
+  shape: area
+  location: {lat: -33.81472, lon: 151.00167}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parramatta"
+  picture: "Parramatta skyline from the west August 2012.jpg"
+  outline: {osm: relation/5634771}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Parramatta"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta"
+  - "https://www.sydney.com/articles/day-trip-to-parramatta"
+unmodelled:
+  - fact: "Governor Phillip founded Parramatta on 2 November 1788 as Rose Hill and gave it its present name on 4 June 1791; it was gazetted as a city on 19 November 1976"
+    missing: "the founding of a town and its rank as a city: a quarter states no stood"
+notes: |
+  The old town at the head of the Parramatta River, 24 km west of the centre, and now the business centre of western
+  Sydney: Parramatta Park with Old Government House, the restaurants of Church Street, the Riverside Theatres and the
+  newly opened Powerhouse Parramatta. This file is of the suburb, the centre of a council area of the same name. The
+  Burramattagal lived here, and the name is told as the place of the eel. It is reached by train, or by ferry up the
+  river. A light rail line opened on 20 December 2024, and the metro is to come in 2032. 30,211 people lived in the
+  suburb at the 2021 census, 27.3% of them of Indian and 15.3% of Chinese ancestry.

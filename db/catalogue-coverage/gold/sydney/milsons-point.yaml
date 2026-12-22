@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: milsons-point
+ids: {wikidata: Q8273433}
+statements:
+  name: Milsons Point
+  shape: area
+  location: {lat: -33.84765, lon: 151.21201}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Milsons_Point"
+  picture: "Milsons Point Ferry Wharf 5.jpg"
+  outline: {osm: relation/2068546}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Milsons_Point"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney"
+  - "https://www.northsydney.nsw.gov.au/"
+unmodelled:
+  - fact: "James Milson, after whom Milsons Point is named, was granted 50 acres there in 1824"
+    missing: "when a suburb was first granted and named: a quarter states no stood"
+notes: |
+  The small harbour suburb at the northern end of the Harbour Bridge, on its western side, with a railway station, a
+  ferry wharf, Luna Park, opened on 4 October 1935, the North Sydney Olympic Pool beside it (shut for renovation by
+  the sydney.com page of 2026, but the council's page of December 2026 holds a New Year's Eve party in it), and
+  Bradfield Park under the bridge. The name is also that of the point of land. It honours James Milson, an early
+  settler. 2,529 people lived here at the 2021 census. Kirribilli is its neighbour east of the bridge.

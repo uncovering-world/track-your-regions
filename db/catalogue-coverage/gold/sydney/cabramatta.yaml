@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cabramatta
+ids: {wikidata: Q1320799}
+statements:
+  name: Cabramatta
+  shape: area
+  location: {lat: -33.89444, lon: 150.9375}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cabramatta"
+  picture: "Cabramatta Freedom Plaza 1.JPG"
+  outline: {osm: relation/5541459}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cabramatta"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/cabramatta"
+  - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
+unmodelled:
+  - fact: "A village formed at Cabramatta in 1814 and took the name of the nearby property Cabramatta Park"
+    missing: "when a village that became a suburb began: a quarter states no stood"
+notes: |
+  The suburb 30 km south-west of the centre that is the heart of the city's Vietnamese community: noodle shops,
+  bakeries, grocers and fabric shops in the arcades around John Street and Freedom Plaza, a pedestrian mall under the
+  Pai Lau, a ceremonial gateway opened in 1991. It was the country of the Cabrogal, of the Dharug; the name is told as
+  the place of the cabro, an edible grub. People from Europe came through the migrant hostel after the war, and from
+  south-east Asia in the 1960s and 1970s. Of the 21,142 people counted in 2021, 37.6% were born in Vietnam and 8.0% in
+  Cambodia.

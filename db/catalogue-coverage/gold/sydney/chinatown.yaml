@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinatown
+ids: {wikidata: Q1068037}
+statements:
+  name: Chinatown
+  shape: area
+  location: {lat: -33.87878, lon: 151.20408}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: haymarket, source: "https://en.wikipedia.org/wiki/Chinatown,_Sydney", note: "it makes up most of the suburb of Haymarket"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chinatown,_Sydney"
+  picture: "Chinatownsyd.jpg"
+  outline: {osm: way/434309411}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chinatown,_Sydney"
+  - "https://en.wikipedia.org/wiki/Haymarket,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/dixon-street"
+  - "https://en.wikipedia.org/wiki/Thaitown,_Sydney"
+unmodelled:
+  - fact: "Sydney's Chinatown, in The Rocks in 1861, had moved to Haymarket by the 1920s"
+    missing: "a quarter's moving from an earlier site to its present one: a quarter states no stood"
+notes: |
+  The Chinese quarter at the southern end of the city centre, around Dixon Street, a pedestrian street since the 1980s
+  between Hay Street and Goulburn Street with a Chinese gateway at each end. It is a locality, not a suburb. The
+  Chinese quarter was in The Rocks in 1861; the markets drew it to Haymarket, where it had settled by the 1920s. On
+  Fridays from four in the afternoon Dixon Street and streets that cross it are closed to cars for the night market.
+  Lunar New Year is kept here for weeks. By 2016 its people and Haymarket's together gave their ancestry as Chinese
+  (31.9%), Thai (18.3%), Indonesian, English and Korean. Thai Town, on Campbell Street, and Koreatown lie next to it.
+  The Chinese Garden of Friendship is in Darling Harbour, west of it.

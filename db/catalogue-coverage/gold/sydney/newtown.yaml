@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: newtown
+ids: {wikidata: Q1851145}
+statements:
+  name: Newtown
+  shape: area
+  location: {lat: -33.8975, lon: 151.18028}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales"
+  picture: "King Street Newtown.jpg"
+  outline: {osm: relation/5688724}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Newtown,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown"
+unmodelled:
+  - fact: "The part of Newtown south of King Street was granted to Nicholas Devine in 1794 and 1799; Newtown was made a municipality on 12 December 1862 and joined the City of Sydney in 1949"
+    missing: "a suburb's years as a town of its own: a quarter states no stood"
+notes: |
+  The inner-west suburb about four kilometres south-west of the centre, strung along King Street, its main street of
+  shops, cafés, pubs and bookshops; terraces of the 19th century and street art fill the side streets. Its area was
+  the Cadigal's, of the Eora, and King Street is said to follow an Aboriginal track. Its name is told of a grocery
+  that John and Margaret Webster opened in 1832; other historians dispute it, since the name was in use some years
+  before. It lies partly in the City of Sydney and partly in the Inner West. The station has stood at the fork of King
+  Street and Enmore Road since 1878. 14,690 people lived here at the 2021 census. The survey's alias King Street is a
+  part and is not copied. The point is Wikidata's; the article's stands some 800 m north.

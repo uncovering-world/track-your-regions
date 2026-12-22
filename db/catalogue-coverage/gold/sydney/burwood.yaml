@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: burwood
+ids: {wikidata: Q1061925}
+statements:
+  name: Burwood
+  shape: area
+  location: {lat: -33.8772, lon: 151.1049}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Burwood,_New_South_Wales"
+  picture: "Burwood Road Burwood.JPG"
+  outline: {osm: relation/5683360}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Burwood,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/attractions/burwood-chinatown"
+  - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
+unmodelled:
+  - fact: "Thomas Rowley was granted Burwood Farm in 1799, the first house was built in 1814 and Burwood became a municipality in 1874"
+    missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+notes: |
+  An inner-west suburb on the railway to Parramatta, visited for Chinese food along Burwood Road and in Burwood
+  Chinatown, an arcade of more than 50 eateries by sydney.com, with a night market from Thursday to Sunday. The Appian
+  Way is a street of Federation houses around a lawn tennis court, on the council's heritage list. The Wangal lived
+  here. Of the 18,224 people counted in 2021, 48.3% gave Chinese ancestry. The survey's alias Burwood Chinatown is the
+  arcade, a part, and is not copied.

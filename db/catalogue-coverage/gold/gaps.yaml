@@ -4739,3 +4739,263 @@
   subject: sydney/susannah-place-museum
   class: uncertain
   missing: "a value held as attributed or probable, apart from one known for certain"
+- fact: "The Rocks was settled shortly after the colony began in 1788"
+  subject: sydney/the-rocks
+  class: founding
+  missing: "when a quarter was first settled: a quarter states no stood"
+- fact: "Hundreds of houses of The Rocks were demolished after the plague of 1900, and several hundred buildings more in the 1920s for the Sydney Harbour Bridge"
+  subject: sydney/the-rocks
+  class: part-state
+  missing: "the loss of part of a quarter whose other streets stand"
+- fact: "Darling Harbour, by then largely derelict, was redeveloped as a pedestrian and tourist precinct in the mid-to-late 1980s"
+  subject: sydney/darling-harbour
+  class: founding
+  missing: "when an old port became the quarter visitors know: a quarter states no stood"
+- fact: "The Harbourside Shopping Centre on the western shore of Darling Harbour, built in 1988, was demolished in 2023 and flats are being built in its place"
+  subject: sydney/darling-harbour
+  class: part-state
+  missing: "the loss and rebuilding of one part of a quarter that stays open"
+- fact: "Sydney's Chinatown, in The Rocks in 1861, had moved to Haymarket by the 1920s"
+  subject: sydney/chinatown
+  class: founding
+  missing: "a quarter's moving from an earlier site to its present one: a quarter states no stood"
+- fact: "The Walsh Bay Wharves Precinct was put on the New South Wales State Heritage Register on 2 April 1999, as number 559"
+  subject: sydney/walsh-bay
+  class: designation
+  missing: "a state's listing of a wharf precinct and its year"
+- fact: "The part of Newtown south of King Street was granted to Nicholas Devine in 1794 and 1799; Newtown was made a municipality on 12 December 1862 and joined the City of Sydney in 1949"
+  subject: sydney/newtown
+  class: founding
+  missing: "a suburb's years as a town of its own: a quarter states no stood"
+- fact: "Enmore was named after Enmore House, built there in 1835"
+  subject: sydney/enmore
+  class: founding
+  missing: "where a suburb began and when: a quarter states no stood"
+- fact: "Manly was planned as a seaside resort by Henry Gilbert Smith in the 1850s, with a wharf completed in October 1855"
+  subject: sydney/manly
+  class: founding
+  missing: "a resort's founding: a quarter states no stood"
+- fact: "The four kilometres of shore from Freshwater Beach to Shelly Beach at Manly were declared the Manly-Freshwater World Surfing Reserve on 10 March 2012"
+  subject: sydney/manly
+  class: designation
+  missing: "a surfers' body's reserve over a stretch of coast and its date"
+- fact: "Land in Surry Hills was granted from the 1790s, and an estate there was first subdivided and sold in 1814"
+  subject: sydney/surry-hills
+  class: founding
+  missing: "when a suburb was granted and laid out: a quarter states no stood"
+- fact: "Governor Darling made seventeen grants of land to merchants, public servants and private citizens at Darlinghurst between 1828 and 1831"
+  subject: sydney/darlinghurst
+  class: founding
+  missing: "when a suburb was first granted: a quarter states no stood"
+- fact: "The crossing at Kings Cross was named Queen's Cross in 1897 and renamed Kings Cross in 1905"
+  subject: sydney/kings-cross
+  class: founding
+  missing: "when a locality took its name: a quarter states no stood"
+- fact: "James Underwood subdivided 50 acres in October 1839 as the Paddington Estate, after the London borough"
+  subject: sydney/paddington
+  class: founding
+  missing: "when a suburb was laid out and named: a quarter states no stood"
+- fact: "Four hundred acres of terraces in Paddington were rezoned in 1968 as the first conservation area in Australia"
+  subject: sydney/paddington
+  class: designation
+  missing: "a planning designation of a quarter as a conservation area and its year"
+- fact: "Land at Camp Cove, Watsons Bay, was first granted in 1793, and subdivision of the suburb started in the 1850s"
+  subject: sydney/watsons-bay
+  class: founding
+  missing: "when a suburb was granted and laid out: a quarter states no stood"
+- fact: "Potts Point took its name from Joseph Hyde Potts, who bought six and a half acres of what had been Woolloomooloo Hill"
+  subject: sydney/potts-point
+  class: founding
+  missing: "when a suburb was laid out and named, which no page read dates: a quarter states no stood"
+- fact: "Alexander Macleay was granted 22 hectares at Elizabeth Bay in 1828"
+  subject: sydney/elizabeth-bay
+  class: founding
+  missing: "when a suburb was first granted: a quarter states no stood"
+- fact: "William Chippendale was granted the estate of 95 acres that gave Chippendale its name in 1819"
+  subject: sydney/chippendale
+  class: founding
+  missing: "when a suburb was first granted and named: a quarter states no stood"
+- fact: "Land at Vaucluse was granted to Thomas Laycock in 1793 and Robert Cardell in 1795, and Sir Henry Browne Hayes, who arrived in 1802, bought it and named his house"
+  subject: sydney/vaucluse
+  class: founding
+  missing: "when a suburb was first granted and named: a quarter states no stood"
+- fact: "Woolloomooloo was granted to John Palmer in 1793 and subdivided in the 1840s"
+  subject: sydney/woolloomooloo
+  class: founding
+  missing: "when a suburb was first granted and laid out: a quarter states no stood"
+- fact: "Balmain was granted to the surgeon William Balmain in 1800 and subdivided from 1836"
+  subject: sydney/balmain
+  class: founding
+  missing: "when a suburb was first granted and laid out: a quarter states no stood"
+- fact: "Much of Balmain is a heritage conservation area"
+  subject: sydney/balmain
+  class: designation
+  missing: "a council's conservation area over a quarter; no page read gives its year"
+- fact: "Governor Phillip granted the glebe of 400 acres to the chaplain Richard Johnson in 1790, and Glebe was made a municipality in 1859, which merged with the City of Sydney in 1948"
+  subject: sydney/glebe
+  class: founding
+  missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+- fact: "Thomas Jones was granted 55 acres on the Pyrmont peninsula in 1795"
+  subject: sydney/pyrmont
+  class: founding
+  missing: "when a suburb was first granted: a quarter states no stood"
+- fact: "William Redfern was granted the 100 acres that became Redfern in 1817; it became a borough in August 1859, and the Municipality of Redfern merged with the City of Sydney on 1 January 1949"
+  subject: sydney/redfern
+  class: founding
+  missing: "a suburb's first grant and its years as a town of its own: a quarter states no stood"
+- fact: "A Heritage Conservation Area covers much of Redfern"
+  subject: sydney/redfern
+  class: designation
+  missing: "a council's conservation area over a quarter; no page read gives its year"
+- fact: "A village formed at Cabramatta in 1814 and took the name of the nearby property Cabramatta Park"
+  subject: sydney/cabramatta
+  class: founding
+  missing: "when a village that became a suburb began: a quarter states no stood"
+- fact: "The Cronulla area was subdivided in 1895, named Gunnamatta by the government in 1899 and renamed Cronulla on 26 February 1908"
+  subject: sydney/cronulla
+  class: founding
+  missing: "when a suburb was laid out and named: a quarter states no stood"
+- fact: "The village of Marrickville was created in 1855 with the subdivision of the Marrick Estate, and became a municipality in 1861, which merged with those of St Peters and Petersham in 1948"
+  subject: sydney/marrickville
+  class: founding
+  missing: "when a suburb was laid out and became a town of its own: a quarter states no stood"
+- fact: "Archibald Mosman was granted land on Mosman Bay in 1831, and Mosman became a municipality in 1893"
+  subject: sydney/mosman
+  class: founding
+  missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+- fact: "Mosman Council has identified the early 20th-century shopping strip of Military Road as a conservation area"
+  subject: sydney/mosman
+  class: designation
+  missing: "a council's conservation area over a street of a suburb; no page read gives its year"
+- fact: "Leichhardt was proclaimed a municipality in 1871 and merged with Annandale and Balmain in 1949"
+  subject: sydney/leichhardt
+  class: founding
+  missing: "a suburb's years as a town of its own: a quarter states no stood"
+- fact: "Governor Phillip founded Parramatta on 2 November 1788 as Rose Hill and gave it its present name on 4 June 1791; it was gazetted as a city on 19 November 1976"
+  subject: sydney/parramatta
+  class: founding
+  missing: "the founding of a town and its rank as a city: a quarter states no stood"
+- fact: "A military depot was built at Penrith in 1815, the name was in use by 1819, and the town became a municipality in 1871 and a city in 1959"
+  subject: sydney/penrith
+  class: founding
+  missing: "the founding of a town and its rank as a city: a town states no stood"
+- fact: "James Ruse was granted land in Harris Park in 1791, and the surgeon John Harris, after whom it is named, had grants there in 1793 and 1805"
+  subject: sydney/harris-park
+  class: founding
+  missing: "when a suburb was first granted and named: a quarter states no stood"
+- fact: "Elizabeth Underwood laid out the village of Ashfield in 1838, the railway station opened in 1855 and the municipal council came in 1872"
+  subject: sydney/ashfield
+  class: founding
+  missing: "when a village that became a suburb was laid out: a quarter states no stood"
+- fact: "Free settlers were given farms in the Auburn area in February 1793, and the subdivision named Auburn was put on sale in May 1878"
+  subject: sydney/auburn
+  class: founding
+  missing: "when a suburb was first settled and laid out: a quarter states no stood"
+- fact: "Thomas Saywell founded the seaside resort of New Brighton at Brighton-Le-Sands in the 1880s, with a tramway from Rockdale begun in 1885 and closed in September 1949"
+  subject: sydney/brighton-le-sands
+  class: founding
+  missing: "a resort's founding: a quarter states no stood"
+- fact: "Thomas Rowley was granted Burwood Farm in 1799, the first house was built in 1814 and Burwood became a municipality in 1874"
+  subject: sydney/burwood
+  class: founding
+  missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
+- fact: "Richard Stanton bought 50 acres in 1901 and laid out Haberfield as a garden suburb"
+  subject: sydney/haberfield
+  class: founding
+  missing: "when a planned suburb was laid out: a quarter states no stood, and a construction is of one building"
+- fact: "The entire suburb of Haberfield is heritage-listed"
+  subject: sydney/haberfield
+  class: designation
+  missing: "a heritage listing of a whole suburb; no page read gives its year"
+- fact: "Kensington took its name in the late 1880s, when its residential land was issued, after the London suburb"
+  subject: sydney/kensington
+  class: founding
+  missing: "when a suburb was laid out and named: a quarter states no stood"
+- fact: "Kingsford was known as South Kensington until it was renamed in 1936"
+  subject: sydney/kingsford
+  class: founding
+  missing: "when a suburb took its name: a quarter states no stood"
+- fact: "Land in Kirribilli was first granted in the 1790s, and its old estates were subdivided from the 1860s"
+  subject: sydney/kirribilli
+  class: founding
+  missing: "when a suburb was granted and laid out: a quarter states no stood"
+- fact: "James Milson, after whom Milsons Point is named, was granted 50 acres there in 1824"
+  subject: sydney/milsons-point
+  class: founding
+  missing: "when a suburb was first granted and named: a quarter states no stood"
+- fact: "Major Francis Grose began farming at Petersham in 1793 and named it after his native village in Surrey, and it was a municipality from 1871 until its merger into Marrickville in 1948"
+  subject: sydney/petersham
+  class: founding
+  missing: "when a suburb was first settled and its years as a town of its own: a quarter states no stood"
+- fact: "Land at Strathfield was granted from 1793, subdivided from 1867, and the council that gave the suburb its name was proclaimed on 2 June 1885"
+  subject: sydney/strathfield
+  class: founding
+  missing: "when a suburb was laid out and named: a quarter states no stood"
+- fact: "Daniel Cooper laid the foundations of Woollahra House, from which Woollahra takes its name, in 1856"
+  subject: sydney/woollahra
+  class: founding
+  missing: "when a suburb began and took its name: a quarter states no stood"
+- fact: "Katoomba was called The Crushers from 1874, took its present name in 1877 and became a municipality in 1889"
+  subject: sydney/katoomba
+  class: founding
+  missing: "the founding and naming of a town: a town states no stood"
+- fact: "The Gully at Katoomba was declared an Aboriginal Place in May 2002"
+  subject: sydney/katoomba
+  class: designation
+  missing: "a state's declaration of a place of significance to Aboriginal culture and its year"
+- fact: "Leura first appears by name on a plan of subdivision of January to March 1881"
+  subject: sydney/leura
+  class: founding
+  missing: "the laying out and naming of a town: a town states no stood"
+- fact: "The town centre of Leura is classified by the National Trust"
+  subject: sydney/leura
+  class: designation
+  missing: "a trust's classification of a town centre; no page read gives its year"
+- fact: "Governor Macquarie named Blackheath in 1815, and its first building, the Scotch Thistle Inn, was put up in 1831; it grew into a town after the railway came in 1869"
+  subject: sydney/blackheath
+  class: founding
+  missing: "the naming and first building of a town: a town states no stood"
+- fact: "The railway stop at Glenbrook was called Wascoe's Siding, then Brookdale in 1878, and was named Glenbrook in 1879; a village grew by the station and was proclaimed six years later"
+  subject: sydney/glenbrook
+  class: founding
+  missing: "the beginning and naming of a village: a town states no stood"
+- fact: "The first settler at Bundeena, Owen Byrne, was granted land in 1832, and the ferry from Cronulla began in 1915"
+  subject: sydney/bundeena
+  class: founding
+  missing: "the beginning of a village: a town states no stood"
+- fact: "Stanwell Park was the name of the farm on the land granted to Matthew John Gibbons in 1824; its land was sold in building lots from about 1907"
+  subject: sydney/stanwell-park
+  class: founding
+  missing: "the beginning and naming of a village: a town states no stood"
+- fact: "Woy Woy was first called Webb's Flat, after James Webb, the first European settler of the Brisbane Water region in 1823, and grew into a town after its railway station opened on 1 February 1889"
+  subject: sydney/woy-woy
+  class: founding
+  missing: "the beginning of a town: a town states no stood"
+- fact: "Windsor was settled in about 1791 as Green Hills and proclaimed a town under its present name on 15 December 1810"
+  subject: sydney/windsor
+  class: founding
+  missing: "the founding and proclamation of a town: a town states no stood"
+- fact: "Wollongong was first gazetted as a town on 26 November 1834 and proclaimed a city in 1942"
+  subject: sydney/wollongong
+  class: founding
+  missing: "the founding of a town and its rank as a city: a town states no stood"
+- fact: "Wharf 10 at Walsh Bay was demolished in 1976"
+  subject: sydney/walsh-bay
+  class: part-state
+  missing: "the loss of a part of a precinct whose other parts stand"
+- fact: "Terraces of the Block on Eveleigh Street, Redfern, were demolished from 1997 and in 2004"
+  subject: sydney/redfern
+  class: part-state
+  missing: "the loss of part of a quarter whose other streets stand"
+- fact: "The first building at La Perouse, a stone tower, was put up in 1820-1822, and an Aboriginal reserve was established there by 1885"
+  subject: sydney/la-perouse
+  class: founding
+  missing: "when a quarter was first settled: a quarter states no stood"
+- fact: "The first wharf on the shore of Circular Quay dates from about 1792, and the Hospital Wharf of 1802 took its place"
+  subject: sydney/circular-quay
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "Double Bay developed soon after the first European settlement of 1788, and a farm lay there by 1814"
+  subject: sydney/double-bay
+  class: founding
+  missing: "when a quarter was first settled: a quarter states no stood"

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surry-hills
+ids: {wikidata: Q2915698}
+statements:
+  name: Surry Hills
+  shape: area
+  location: {lat: -33.88611, lon: 151.21111}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Surry_Hills"
+  picture: "Surry Hills The Clock.JPG"
+  outline: {osm: relation/5724532}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Surry_Hills"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills"
+unmodelled:
+  - fact: "Land in Surry Hills was granted from the 1790s, and an estate there was first subdivided and sold in 1814"
+    missing: "when a suburb was granted and laid out: a quarter states no stood"
+notes: |
+  An inner-east suburb of terrace houses, cafés, restaurants, galleries and theatre within a walk of the city centre,
+  between Central station, Darlinghurst, Paddington and Redfern; Crown Street is its spine and has a file of its own.
+  It was a working-class suburb, lived in largely by Irish immigrants, then the seat of the clothing trade, and later
+  home to newcomers from Greece, Portugal and Italy. A market is held on the first Saturday of the month at Crown and
+  Collins Streets. The light rail has crossed it since 2019. 15,828 people lived here at the 2021 census.

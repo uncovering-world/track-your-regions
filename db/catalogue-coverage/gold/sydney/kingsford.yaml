@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kingsford
+ids: {wikidata: Q2975743}
+statements:
+  name: Kingsford
+  alias: ["South Kensington"]
+  shape: area
+  location: {lat: -33.92333, lon: 151.22611}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kingsford,_New_South_Wales"
+  picture: "Kingsford Anzac Parade 2025-03-15.jpg"
+  outline: {osm: relation/5712639}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kingsford,_New_South_Wales"
+unmodelled:
+  - fact: "Kingsford was known as South Kensington until it was renamed in 1936"
+    missing: "when a suburb took its name: a quarter states no stood"
+notes: |
+  A suburb six kilometres south-east of the centre, next to the University of New South Wales, with a strip of shops
+  and restaurants along Anzac Parade and the end of a light rail line opened in April 2020. Many Greeks from the
+  island of Castellorizo settled here in the 1940s and built a club in 1973. Of the 13,492 people counted in 2021,
+  20.8% gave Chinese and 8.8% Greek ancestry. The name honours the aviator Sir Charles Kingsford Smith. The point is
+  Wikidata's; the article's stands some 500 m north-east.

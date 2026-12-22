@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bundeena
+ids: {wikidata: Q4997514}
+statements:
+  name: Bundeena
+  shape: area
+  location: {lat: -34.08806, lon: 151.15406}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bundeena"
+  picture: "Bundeena, town centre.jpg"
+  outline: {osm: relation/2911900}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bundeena"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/bundeena"
+unmodelled:
+  - fact: "The first settler at Bundeena, Owen Byrne, was granted land in 1832, and the ferry from Cronulla began in 1915"
+    missing: "the beginning of a village: a town states no stood"
+notes: |
+  The beach village on the southern shore of Port Hacking, on the outskirts of southern Sydney, surrounded by the
+  Royal National Park. It is reached by the ferry from Cronulla, of 20 to 30 minutes, or by road through the park. The
+  Coast Track begins here, and a path leads to the engravings of the Dharawal at Jibbon Head. Several known artists
+  live here. The name is an Aboriginal word told as "noise like thunder". The village is no part of the park, so the
+  park is not its within. 2,103 people lived here at the 2021 census.

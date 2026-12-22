@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: redfern
+ids: {wikidata: Q1026829}
+statements:
+  name: Redfern
+  shape: area
+  location: {lat: -33.89334, lon: 151.20461}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Redfern,_New_South_Wales"
+  picture: "Redfern Town Hall.JPG"
+  outline: {osm: relation/3730769}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Redfern,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/redfern-and-waterloo"
+unmodelled:
+  - fact: "William Redfern was granted the 100 acres that became Redfern in 1817; it became a borough in August 1859, and the Municipality of Redfern merged with the City of Sydney on 1 January 1949"
+    missing: "a suburb's first grant and its years as a town of its own: a quarter states no stood"
+  - fact: "A Heritage Conservation Area covers much of Redfern"
+    missing: "a council's conservation area over a quarter; no page read gives its year"
+  - fact: "Terraces of the Block on Eveleigh Street, Redfern, were demolished from 1997 and in 2004"
+    missing: "the loss of part of a quarter whose other streets stand"
+notes: |
+  The inner suburb three kilometres south of the centre, of Victorian terraces, small bars and galleries, with Redfern
+  Park and, by its station, the old railway workshops that are now Carriageworks. It is named after the surgeon
+  William Redfern. From the late 1960s it was a centre of Aboriginal political life in the city: health and legal
+  services began here, and the Aboriginal Housing Company bought the houses of the Block, on Eveleigh Street, which
+  were demolished from 1997 and in 2004 for redevelopment. In 2021 Aboriginal and Torres Strait Islander people were
+  3.2% of its 13,072 people.

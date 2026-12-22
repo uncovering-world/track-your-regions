@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kensington
+ids: {wikidata: Q2916106}
+statements:
+  name: Kensington
+  shape: area
+  location: {lat: -33.9075, lon: 151.22556}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kensington,_New_South_Wales"
+  picture: "(1)California Bungalow Sydney-1.jpg"
+  outline: {osm: relation/3704494}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kensington,_New_South_Wales"
+unmodelled:
+  - fact: "Kensington took its name in the late 1880s, when its residential land was issued, after the London suburb"
+    missing: "when a suburb was laid out and named: a quarter states no stood"
+notes: |
+  A mostly residential suburb four kilometres south-east of the centre, along Anzac Parade, with the main campus of
+  the University of New South Wales, the National Institute of Dramatic Art and a handful of cafés and restaurants.
+  The Gadigal lived here. It was called the Lachlan Mills Estate, Stannumville and Epsom before it took London's name
+  in the late 1880s. The racecourse of 1893 stood where the university is. The light rail from Circular Quay has run
+  here since April 2020. 11,927 people lived here at the 2021 census.

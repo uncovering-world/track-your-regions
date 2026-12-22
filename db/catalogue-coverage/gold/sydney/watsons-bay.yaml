@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: watsons-bay
+ids: {wikidata: Q1002650}
+statements:
+  name: Watsons Bay
+  alias: ["Kutti"]
+  shape: area
+  location: {value: {lat: -33.84109, lon: 151.28087}, source: "https://www.openstreetmap.org/relation/5710430", note: "inside OpenStreetMap's outline of the suburb; Wikidata's point lies 17 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Watsons_Bay"
+  picture: "Watsons bay, New South Wales 2.1.jpg"
+  outline: {osm: relation/5710430}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Watsons_Bay"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay"
+  - "https://www.sydney.com/articles/best-ferry-trips-in-sydney"
+  - "https://www.openstreetmap.org/relation/5710430"
+unmodelled:
+  - fact: "Land at Camp Cove, Watsons Bay, was first granted in 1793, and subdivision of the suburb started in the 1850s"
+    missing: "when a suburb was granted and laid out: a quarter states no stood"
+notes: |
+  The old fishing village at the end of the South Head peninsula, 11 km north-east of the centre: a small beach, a
+  swimming enclosure, a park and seafood restaurants on the harbour side, the cliffs of The Gap on the ocean side, and
+  the walk to South Head. A ferry runs from Circular Quay. The Cadigal called the area Kutti. The First Fleet's men
+  came ashore at Camp Cove on 21 January 1788. The name is the bay's, after Robert Watson, formerly of HMS Sirius,
+  harbour pilot from 1811 and first superintendent of the Macquarie Lighthouse. This file is of the suburb. 883 people
+  lived here at the 2021 census.

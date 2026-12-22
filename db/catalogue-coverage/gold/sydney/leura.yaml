@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: leura
+ids: {wikidata: Q3237124}
+statements:
+  name: Leura
+  shape: area
+  location: {lat: -33.71667, lon: 150.33333}
+  placed_in: Australia > New South Wales > Blue Mountains
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Leura"
+  picture: "Leura bm.jpg"
+  outline: {osm: relation/5496188}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Leura"
+  - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/leura"
+unmodelled:
+  - fact: "Leura first appears by name on a plan of subdivision of January to March 1881"
+    missing: "the laying out and naming of a town: a town states no stood"
+  - fact: "The town centre of Leura is classified by the National Trust"
+    missing: "a trust's classification of a town centre; no page read gives its year"
+notes: |
+  The garden village next to Katoomba, at 985 m on the edge of the Jamison Valley, visited for the shops of Leura
+  Mall, with its flowering cherry trees, for the Everglades gardens, and for the walks to Leura Cascades, Gordon Falls
+  and Sublime Point. Private gardens open in October for the Leura Gardens Festival. No page settles where the name
+  comes from. The toy museum that stood here closed in 2022. 4,503 people lived here at the 2021 census. The point is
+  the article's; Wikidata's stands some 900 m north.

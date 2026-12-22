@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: double-bay
+ids: {wikidata: Q2918686}
+statements:
+  name: Double Bay
+  shape: area
+  location: {lat: -33.8775, lon: 151.2412}
+  placed_in: Australia > New South Wales > Sydney
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Double_Bay"
+  picture: "Double Bay ferry wharf.JPG"
+  outline: {osm: relation/5718744}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Double_Bay"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/double-bay"
+unmodelled:
+  - fact: "Double Bay developed soon after the first European settlement of 1788, and a farm lay there by 1814"
+    missing: "when a quarter was first settled: a quarter states no stood"
+notes: |
+  The harbourside suburb four kilometres east of the centre known for its fashion shops, cafés and restaurants on Bay,
+  Knox and Cross Streets, with Redleaf Beach and Murray Rose Pool to the north-east and a ferry from Circular Quay. It
+  takes its name from the bay, whose shore makes two curves between Point Piper and Darling Point; this file is of the
+  suburb. 4,709 people lived here at the 2021 census.

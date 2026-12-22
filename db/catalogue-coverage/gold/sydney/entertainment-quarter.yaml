@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: entertainment-quarter
+ids: {wikidata: Q7732296}
+statements:
+  name: Entertainment Quarter
+  alias: ["EQ", "Fox Studios Entertainment Precinct"]
+  shape: area
+  location: {lat: -33.89417, lon: 151.22556}
+  placed_in: Australia > New South Wales > Sydney
+  use:
+    - {value: speedway, from: "1926", until: "1996", source: "https://www.entertainmentquarter.com.au/eq-history/", note: "the Sydney Showground Speedway, in the main arena"}
+    - {value: showground, from: "1882", until: "1997", source: "https://www.entertainmentquarter.com.au/eq-history/", note: "of the Royal Agricultural Society, whose Easter Show moved to Sydney Olympic Park"}
+    - {value: entertainment precinct, from: "1998", source: "https://en.wikipedia.org/wiki/The_Entertainment_Quarter", note: "opened together with Fox Studios Australia"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Entertainment_Quarter"
+  picture: "Entertainment Quarter Bent Street.JPG"
+  outline: {osm: way/387976271}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Entertainment_Quarter"
+  - "https://www.entertainmentquarter.com.au/eq-history/"
+  - "https://www.entertainmentquarter.com.au/about-us-entertainment-quarter/"
+  - "https://www.entertainmentquarter.com.au/entertainment-quarter-redevelopment/"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/moore-park"
+notes: |
+  A precinct of cinemas, restaurants, bars, bowling, go-karts and a comedy club around the old Showring, on 11.08
+  hectares beside the film studios and the Sydney Cricket Ground, in the suburb of Moore Park, three kilometres
+  south-east of the centre; its own page puts it within Centennial Parklands. A market is held on Wednesdays and
+  Saturdays. It was opened with Fox Studios as the Fox Studios Entertainment Precinct; the studios are Disney's now.
+  Their theme park, the Backlot, opened on 7 November 1999 and closed in 2001. The state opened a tender for its
+  redevelopment in October 2025, and its managers keep it open meanwhile. Its page names the Gadigal as the custodians
+  of the land. The survey's alias Fox Studios is the neighbour's old name and is not copied.
