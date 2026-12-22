@@ -6279,19 +6279,44 @@ refused, so a refusal is not answered with its neighbour; then one with a pictur
 reading, the lower object id. A marker that names several listed people is one place with several
 subjects. One whose people each have a nearer marker of their own is dropped.
 
+**What they did there** (`acts.ts`, [ADR-0279](../decisions/0279-a-famous-persons-marker-says-what-jev-read-they-did-there.md)). For each person a chosen marker brought in, Jev is asked six yes/no
+questions in one call (`services/jev/actsQuestion.ts`): were they born, did they live, study, work or
+die at the place, and does the inscription speak of somewhere *near* the marker rather than the spot
+itself? A yes counts at 0.6 or more (`ACT_COUNTS_AT`). Each call is a row of
+`workbench.life_act_readings` (`actsStore.ts`), found and asked again as a reading of `life` is, under a
+version of its own (`ACTS_QUESTION_VERSION`); both are asked through `askPairs.ts`. On 70 inscriptions
+drawn at random all five acts were right on 64 at that line: four others lack an act, so their cards say
+less than the marker, and two say *lived* where it does not, Giacomo Leopardi's in Naples and Georg
+Ohm's (2026-12-22). Over all 631, seven read *near*, each rightly: John Snow's plaque in York, "Born near
+here". A marker that says "about a block from" reads *here*, as Martin Luther King's in Atlanta does.
+
+The acts are for the card and admit nothing. A call that failed, or gave an answer outside its
+options, leaves the acts the place holds (`withHeldActs` in `subjectWrites.ts`), and a new place shows
+the general line until a later run reads them. The closing line says how many were left unread and why.
+
 **What is written** (`service.ts`). The place is known by its object, `node/12853567920`, and named
 in English by the person and what it is (`naming.ts`): *Ada Lovelace plaque*, *Franz Kafka memorial
 stone*. Its type is `memorial`. *Commemorates* names the people whose life the marker marks, `via`
-`map-subject`. `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
+`map-subject`, each with their acts (`acts`, `near` in § Whom or what a place commemorates). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
 which also pins the object in later layers; it is no `metadata.osm`, which speaks of an outline and
 goes with it, so a marker merged with a place Wikidata names keeps both. `metadata.inscription` holds the inscription as the map writes
-it; no screen draws it. The picture is the first Commons file the object's `wikimedia_commons` or
+it, a field readers are shown. The picture is the first Commons file the object's `wikimedia_commons` or
 `image` names (`picture.ts`), and is written only with its credit. A category or an image on another
 host is none. The membership, never the place, keeps why the marker is in (ADR-0153): the admission
 code `famous-life`, with the people and their list (`world` where any of them is on it). How sure a
 reading was stays in `workbench.life_marker_readings`. The place's card and Discover's panel show
 "© OpenStreetMap contributors", since its name and point are read from the map (`PlaceMapCredit`,
 ADR-0059 decision 3).
+
+**What the card says** (`MarkedLives`, on Map mode's open card and in Discover's panel). Each person has
+a line in place of *Commemorates*: "Elin Pelin lived, worked and died here", "Ada Lovelace lived near
+here", or, with no act read, "A place in the life of J. R. R. Tolkien". Under it the inscription is
+quoted in its own language. A marker that names anyone of the world list carries the badge *Person known
+worldwide* (`KnownWorldwideChip`) on its row in the list, on its open card, on Discover's card and in
+its panel. A region list's row carries it as `person_known_worldwide`, read off the admission evidence of the
+membership the row is shown under while that membership admits the place (`knownWorldwideSql`), and
+absent everywhere else. A marker a curator let back in holds no evidence, so it shows no badge until a
+run admits it again.
 
 **Leaving.** A marker gone from the map, or whose person left the lists, leaves by the ordinary
 admission sweep. A curator refuses a marker as any place, and the refusal stands on later runs. The
@@ -8731,7 +8756,9 @@ keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines
 (`MAP_SUBJECT`) for a famous person's marker, or `curator`
 (`CURATOR_COMMEMORATION`) for a curator's list. `experience_subjects` holds its subjects in order:
 the item, the label, the English article, the role (below), the source whose run read it (or the
-curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`):
+curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`). A subject read from a marker's
+map tag also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
+reads them and on every other subject:
 
 | `read_from` | What was read | Example |
 |---|---|---|
@@ -8758,7 +8785,9 @@ commemorate?" question for one. A place's own line is the place's whichever kind
 memorial church keeps it under Places of worship. The object read serves the lines as
 `ExperienceDetail.commemorates` and `ExperienceDetail.depicts`, `[{ qid, label, article_url, role }]`,
 empty where the place holds none (`placeSubjectLines` in `experienceQueryController.ts`), and
-`CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …".
+`CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …". On a line `via` `map-subject` each
+subject also carries `acts` and `near`, an empty list where none is read, and `MarkedLives` draws it as
+a line of its own (§ Famous people's markers).
 
 **The run's step** (`services/sync/subjectWrites.ts`). Only Public art's, Monuments & memorials' and
 Famous people's markers' runs read the lines (`SUBJECT_LINE_SOURCE_IDS`), and they send them beside the record, not in its

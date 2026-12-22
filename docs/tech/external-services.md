@@ -403,7 +403,10 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
 - *Complies*: Wikidata is CC0, Wikipedia CC BY-SA and OpenStreetMap ODbL. A run of Famous people's
   markers admits a marker on its reading, with no curator asked (ADR-0277 decision 5). Its output was
   evaluated independently before that use: 44 of 45 random answers were right. It asks at most twelve
-  questions at once, about 1,130 on its first run and only new or changed inscriptions after it. A
+  inscriptions at once, about 1,130 on its first run and only new or changed ones after it. For each
+  person a marker is admitted for, about 630, it makes one more call of six questions, some 1,200
+  tokens, on what they did there; they were evaluated on 70 random inscriptions, 64 of them right on
+  every act. A
   curator decides on every other reading (ADR-0087) but two kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently
