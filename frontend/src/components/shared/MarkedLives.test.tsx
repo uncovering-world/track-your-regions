@@ -29,6 +29,13 @@ describe('MarkedLives', () => {
     expect(screen.queryByText(/Commemorates/)).toBeNull();
   });
 
+  it('says under each person who they were, and nothing where that is not known (#3363)', () => {
+    render(<MarkedLives details={marker([{ ...CEZANNE, description: 'French painter (1839-1906)' }, SIGNAC])} />);
+    const who = screen.getByText('French painter (1839–1906)');
+    expect(who.previousElementSibling?.textContent).toBe('Paul Cézanne lived and worked here');
+    expect(screen.getByText('Paul Signac lived and worked here').nextElementSibling).toBeNull();
+  });
+
   it('says near here where the inscription speaks of a house near the marker', () => {
     render(<MarkedLives details={marker([{ ...SIGNAC, near: true }])} />);
     expect(screen.getByText('Paul Signac lived and worked near here')).toBeTruthy();

@@ -272,7 +272,7 @@ function ExperienceListItemComponent({
   // A whole is ticked by its parts, on its card, so its row shows the state
   // and ticks nothing (#2120).
   const isWhole = experience.has_parts;
-  const subtitle = subtitleOf(experience);
+  const line = subtitleOf(experience);
   // One count on the row, the same in every region's list: a whole's over its
   // leaves, "1 of 34" for the Struve Arc in Moldova's list after a station in
   // Finland; a work cast more than once how many places it stands in, each of
@@ -480,8 +480,8 @@ function ExperienceListItemComponent({
               )}
             </TitleRow>
           }
-          // What the place is, or what happened at a marker, in a line under its name (#1795, #1884).
-          secondary={subtitle ? <PlaceSubtitle subtitle={subtitle} /> : undefined}
+          // What the place is, or who a famous person was and when they were there, under its name (#1795, #3363).
+          secondary={line.subtitle ? <PlaceSubtitle {...line} /> : undefined}
           secondaryTypographyProps={{ component: 'div' }}
         />
 

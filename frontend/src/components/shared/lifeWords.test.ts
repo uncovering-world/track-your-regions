@@ -46,6 +46,7 @@ describe('the years of a life at a marker (ADR-0280)', () => {
 });
 
 describe('subtitleOf', () => {
+  const line = (place: Parameters<typeof subtitleOf>[0]) => subtitleOf(place).subtitle;
   const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number) => ({ label, acts, near: false, from_year, until_year });
 
   it.each<[string | null, LifeAct[], number | undefined, number | undefined]>([
@@ -60,21 +61,47 @@ describe('subtitleOf', () => {
     ['Born in 1883', ['born', 'lived'], 1883, undefined],
     ['1832–1833', [], 1832, 1833],
     [null, ['lived'], undefined, undefined],
-  ])('says "%s" and never what the name says', (line, acts, from, until) => {
-    expect(subtitleOf({ subtitle: null, marked_lives: [life('Franz Schubert', acts, from, until)] })).toBe(line);
+  ])('says "%s" and never what the name says', (says, acts, from, until) => {
+    expect(line({ subtitle: null, marked_lives: [life('Franz Schubert', acts, from, until)] })).toBe(says);
   });
 
   it('says it once of two people whose years are the same, and by name where they differ', () => {
     const villa = [life('Paul Cézanne', ['lived'], 1890, 1895), life('Paul Signac', ['lived'], 1890, 1895)];
-    expect(subtitleOf({ subtitle: null, marked_lives: villa })).toBe('1890–1895');
-    expect(subtitleOf({ subtitle: null, marked_lives: [villa[0], life('Paul Signac', ['lived', 'died'], undefined, 1935)] }))
+    expect(line({ subtitle: null, marked_lives: villa })).toBe('1890–1895');
+    expect(line({ subtitle: null, marked_lives: [villa[0], life('Paul Signac', ['lived', 'died'], undefined, 1935)] }))
       .toBe('Paul Cézanne: 1890–1895; Paul Signac: died in 1935');
-    expect(subtitleOf({ subtitle: null, marked_lives: [life('Paul Cézanne', ['lived']), villa[1]] })).toBe('Paul Signac: 1890–1895');
+    expect(line({ subtitle: null, marked_lives: [life('Paul Cézanne', ['lived']), villa[1]] })).toBe('Paul Signac: 1890–1895');
   });
 
   it('keeps a place’s own subtitle, and says nothing where nothing is known', () => {
-    expect(subtitleOf({ subtitle: 'museum in Vienna', marked_lives: [life('Franz Schubert', ['died'], undefined, 1828)] })).toBe('museum in Vienna');
-    expect([subtitleOf({ subtitle: null }), subtitleOf({ subtitle: null, marked_lives: [life('J. R. R. Tolkien', [])] })]).toEqual([null, null]);
+    expect(line({ subtitle: 'museum in Vienna', marked_lives: [life('Franz Schubert', ['died'], undefined, 1828)] })).toBe('museum in Vienna');
+    expect([line({ subtitle: null }), line({ subtitle: null, marked_lives: [life('J. R. R. Tolkien', [])] })]).toEqual([null, null]);
+  });
+
+  // Franz Grillparzer and Joseph von Eichendorff lived at the same house in Vienna, one after the other.
+  const grillparzer = { ...life('Franz Grillparzer', ['lived'], 1812, 1813), who: 'Austrian dramatist and poet' };
+  const eichendorff = { ...life('Joseph Freiherr von Eichendorff', ['lived'], 1810, 1812), who: 'German poet and novelist' };
+
+  it.each<[string, Partial<typeof grillparzer>]>([
+    ['Austrian dramatist and poet, here 1812–1813', {}],
+    ['Austrian dramatist and poet, near here 1812–1813', { near: true }],
+    ['Austrian dramatist and poet, here in 1812', { until_year: 1812 }],
+    ['Austrian dramatist and poet, here from 1812', { until_year: undefined }],
+    ['Austrian dramatist and poet, here until 1813', { from_year: undefined }],
+    ['Austrian dramatist and poet, died in 1872', { acts: ['lived', 'died'], from_year: undefined, until_year: 1872 }],
+    ['Austrian dramatist and poet, here in 1791', { acts: ['born'], from_year: 1791, until_year: undefined }],
+    ['Austrian dramatist and poet', { from_year: undefined, until_year: undefined }],
+    ['Leader of the resistance of Tirol, here 1812–1813', { who: 'leader of the resistance of Tirol' }],
+  ])('says who they were and when: "%s" (#3363)', (says, over) => {
+    expect(subtitleOf({ subtitle: null, marked_lives: [{ ...grillparzer, ...over }] })).toEqual({ subtitle: says, saysWho: true });
+  });
+
+  it('says it of each of several people in the title’s order, by name only where one is not described', () => {
+    expect(line({ subtitle: null, marked_lives: [grillparzer, eichendorff] }))
+      .toBe('Austrian dramatist and poet, here 1812–1813; German poet and novelist, here 1810–1812');
+    expect(line({ subtitle: null, marked_lives: [grillparzer, { ...eichendorff, who: undefined }] }))
+      .toBe('Franz Grillparzer: Austrian dramatist and poet, here 1812–1813; Joseph Freiherr von Eichendorff: here 1810–1812');
+    expect(line({ subtitle: null, marked_lives: [grillparzer, life('Somebody', [])] })).toBe('Franz Grillparzer: Austrian dramatist and poet, here 1812–1813');
   });
 });
 

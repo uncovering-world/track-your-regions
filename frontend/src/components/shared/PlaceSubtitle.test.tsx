@@ -12,6 +12,13 @@ describe('PlaceSubtitle', () => {
     expect(screen.getByText(LINE)).toHaveAttribute('title', LINE);
   });
 
+  it('cuts the line to one, and to two where it says who a famous person was (#3363)', () => {
+    const { rerender } = render(<PlaceSubtitle subtitle={LINE} />);
+    expect(screen.getByText(LINE)).toHaveStyle({ whiteSpace: 'nowrap' });
+    rerender(<PlaceSubtitle subtitle={LINE} saysWho />);
+    expect(screen.getByText(LINE)).toHaveStyle({ whiteSpace: 'normal' });
+  });
+
   it('draws nothing for a place with no subtitle', () => {
     for (const none of [null, undefined, '', '   ']) {
       const { container } = render(<PlaceSubtitle subtitle={none} />);

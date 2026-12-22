@@ -78,7 +78,7 @@ export function DiscoverHoverCard() {
         ) : (
           <>
             <PlaceTitleLine name={hoverPreview.experienceName} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
-            <PlaceSubtitle subtitle={hoverPreview.subtitle} />
+            <PlaceSubtitle subtitle={hoverPreview.subtitle} saysWho={hoverPreview.saysWho} />
             <HoverMarks marks={hoverPreview.marks} />
             {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>

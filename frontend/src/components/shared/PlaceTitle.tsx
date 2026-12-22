@@ -28,7 +28,7 @@ export function PlaceTitle({ name }: { name: string }) {
 }
 
 /** Two lines close together, cut at the end of the second, whatever the text round them does. */
-const TWO_LINES = {
+export const TWO_LINES = {
   whiteSpace: 'normal', lineHeight: 1.3, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden', overflowWrap: 'anywhere',
 } as const;
 

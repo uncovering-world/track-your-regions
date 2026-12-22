@@ -4,7 +4,7 @@
  * here", or "lived near here" where the inscription speaks of a house near the
  * marker. On a card it is written round the name, so the name can be a link:
  * `before` it and `after` it. In a list the place's name says what happened
- * (`lifePlaceName`), and the line under it says when (`subtitleOf`).
+ * (`lifePlaceName`), and the line under it says who they were and when (`subtitleOf`).
  */
 
 import { actWords, LIFE_ACTS, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
@@ -64,6 +64,23 @@ export function lifeLine(name: string, said: LifeSaid): string {
 }
 
 /**
+ * Who somebody was, as a reader reads Wikidata's words (#3363): with a capital,
+ * and the dash of a span of years, "First President of Austria (1870–1950)".
+ */
+export function whoWords(description: string): string {
+  return (description.charAt(0).toUpperCase() + description.slice(1)).replace(/(\d)-(?=\d)/g, '$1–');
+}
+
+/** When they were there, after who they were: "here 1812–1813", "here in 1828", "died in 1929". Null where no year is said. */
+function whenHere(said: LifeSaid): string | null {
+  const line = yearsLine(said);
+  if (line === null) return null;
+  const words = line.charAt(0).toLowerCase() + line.slice(1);
+  if (/^(born|died) /.test(words)) return words;
+  return `${said.near ? 'near here' : 'here'} ${/^\d+$/.test(words) ? 'in ' : ''}${words}`;
+}
+
+/**
  * When it was, under a name that already says what happened (ADR-0281): "1904–1908",
  * "1828", "From 1945", "Until 1903". Where the year is of one of several acts, the
  * line says which: "Died in 1929". Null where no year is said.
@@ -81,17 +98,47 @@ function yearsLine(said: LifeSaid): string | null {
 /** Whose life a marker marks, as a list's row carries it (ADR-0280). */
 export type MarkedLife = NonNullable<Experience['marked_lives']>[number];
 
+/** The line under a place's name, and whether it says who a person was, which takes two lines where another is cut to one. */
+export interface PlaceLine {
+  subtitle: string | null;
+  saysWho: boolean;
+}
+
 /**
  * The line under a place's name in a list and on a hover card: its subtitle, or
- * on a famous person's place when they were there, which tells apart two places
+ * on a famous person's place who they were and when they were there, "Austrian
+ * dramatist and poet, here 1812–1813" (#3363). The years tell apart two places
  * where Kurt Gödel lived. The name says whose place it is and what happened
- * (`lifePlaceName`), so the line names a person only where two people's years differ.
+ * (`lifePlaceName`), so the line names a person only where two people are there
+ * and who they were is not known of each, or of none and their years differ.
  */
-export function subtitleOf(place: Pick<Experience, 'subtitle' | 'marked_lives'>): string | null {
-  if (place.subtitle?.trim()) return place.subtitle;
-  const lives = (place.marked_lives ?? []).map(({ label, acts, from_year: from, until_year: until }) => ({ label, line: yearsLine({ acts, from, until }) }));
-  if (new Set(lives.map(({ line }) => line)).size <= 1) return lives[0]?.line ?? null;
-  return lives.filter(({ line }) => line !== null)
+export function subtitleOf(place: Pick<Experience, 'subtitle' | 'marked_lives'>): PlaceLine {
+  if (place.subtitle?.trim()) return { subtitle: place.subtitle, saysWho: false };
+  const lives = (place.marked_lives ?? []).map(({ label, who, acts, near, from_year: from, until_year: until }) =>
+    ({ label, who, said: { acts, near, from, until } }));
+  return lives.some(({ who }) => who) ? { subtitle: whoAndWhen(lives), saysWho: true } : { subtitle: whenAlone(lives), saysWho: false };
+}
+
+interface ListedLife {
+  label: string;
+  who?: string;
+  said: LifeSaid;
+}
+
+/** Who each was and when they were there, in the title's order, by name unless each is described. */
+function whoAndWhen(lives: readonly ListedLife[]): string {
+  const named = lives.some(({ who }) => !who);
+  return lives.flatMap(({ label, who, said }) => {
+    const line = [who ? whoWords(who) : null, whenHere(said)].filter(Boolean).join(', ');
+    return line ? [named ? `${label}: ${line}` : line] : [];
+  }).join('; ');
+}
+
+/** When they were there and no more, once where it is the same of all. */
+function whenAlone(lives: readonly ListedLife[]): string | null {
+  const lines = lives.map(({ label, said }) => ({ label, line: yearsLine(said) }));
+  if (new Set(lines.map(({ line }) => line)).size <= 1) return lines[0]?.line ?? null;
+  return lines.filter(({ line }) => line !== null)
     .map(({ label, line }) => `${label}: ${line!.charAt(0).toLowerCase()}${line!.slice(1)}`).join('; ');
 }
 

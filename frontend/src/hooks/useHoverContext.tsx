@@ -30,6 +30,8 @@ export interface HoverPreview {
   experienceName: string;
   /** What the place is, in a line under its name (#1795). */
   subtitle?: string | null;
+  /** Whether that line says who a famous person was, and so may take two (`PlaceSubtitle`). */
+  saysWho?: boolean;
   locationId: number | null;
   locationName: string | null;
   kindName: string | null;

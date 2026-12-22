@@ -14,8 +14,8 @@ import { LifeMarkerFields, withLives } from './LifeMarkerFields';
 type Lines = Record<SubjectLine, CommemoratedSubjectValue[]>;
 
 /** A subject as either line holds it, without what they did at a marker: only *Commemorates* says that. */
-const bare = ({ item, label, articleUrl, role }: CommemoratedSubjectValue): CommemoratedSubjectValue =>
-  ({ item, label, articleUrl, ...(role ? { role } : {}) });
+const bare = ({ item, label, articleUrl, description, role }: CommemoratedSubjectValue): CommemoratedSubjectValue =>
+  ({ item, label, articleUrl, ...(description ? { description } : {}), ...(role ? { role } : {}) });
 
 /** The two lists once `subject` moves off the line `from`, never listed twice. */
 export function moveBetweenLines(lines: Lines, from: SubjectLine, subject: CommemoratedSubjectValue): Lines {
@@ -30,14 +30,15 @@ export function moveBetweenLines(lines: Lines, from: SubjectLine, subject: Comme
 
 /**
  * One line's subjects as the detail read serves them, in the shape the edit
- * sends: a role only where the subject has one (#2485), and what they did there
+ * sends: who they were (#3363) and a role (#2485) only where the subject has one, and what they did there
  * only on a marker (ADR-0279), so any other line compares and sends as it always did.
  */
 export function subjectValues(
-  read: readonly (Pick<CommemoratedSubject, 'qid' | 'label' | 'article_url' | 'acts' | 'near' | 'from_year' | 'until_year'> & { role?: string | null })[] | undefined,
+  read: readonly (Pick<CommemoratedSubject, 'qid' | 'label' | 'article_url' | 'description' | 'acts' | 'near' | 'from_year' | 'until_year'> & { role?: string | null })[] | undefined,
 ): CommemoratedSubjectValue[] {
   return (read ?? []).map(subject => ({
-    item: subject.qid, label: subject.label, articleUrl: subject.article_url, ...(subject.role ? { role: subject.role } : {}),
+    item: subject.qid, label: subject.label, articleUrl: subject.article_url, ...(subject.description ? { description: subject.description } : {}),
+    ...(subject.role ? { role: subject.role } : {}),
     ...(subject.acts ? {
       acts: subject.acts, near: subject.near ?? false,
       ...(subject.from_year ? { fromYear: subject.from_year } : {}), ...(subject.until_year ? { untilYear: subject.until_year } : {}),
