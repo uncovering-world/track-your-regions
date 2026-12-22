@@ -144,11 +144,11 @@ describe('a part whose outline is held', () => {
   it('says how far a part\'s own outline lies from its pin, with both points, where it is too far to stand on (#2816)', () => {
     expect(collapse(assertion.sql)).toContain('part_stands_at(part.id, part.location, NULL) stood');
     expect(assertion.describe({
-      experience_id: 36058, experience_name: 'Church of the Archangel Michael, Binarowa',
-      site_name: 'Wooden Churches of Southern Małopolska', object: 'way/298800497', why: 'far', metres: 907,
-      here: '49.75000, 21.23333', on_outline: '49.75731, 21.22747',
-    })).toBe('Church of the Archangel Michael, Binarowa (Wooden Churches of Southern Małopolska): way/298800497 is its '
-      + 'own outline and lies 907 m from its pin at 49.75000, 21.23333, which stays there. A point on the outline is '
-      + '49.75731, 21.22747 (experience 36058)');
+      experience_id: 3382, experience_name: 'Susan-ri Tomb',
+      site_name: 'Complex of Koguryo Tombs', object: 'way/427835918', why: 'far', metres: 981,
+      here: '38.92060, 125.36140', on_outline: '38.92920, 125.35830',
+    })).toBe('Susan-ri Tomb (Complex of Koguryo Tombs): way/427835918 is its '
+      + 'own outline and lies 981 m from its pin at 38.92060, 125.36140, which stays there. A point on the outline is '
+      + '38.92920, 125.35830 (experience 3382)');
   });
 });

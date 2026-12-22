@@ -1708,9 +1708,9 @@ command line.
    writes each part's outline onto its record in its site
    (`readPartOutlines`, `services/sync/osm/partOutlines.ts`, ADR-0242), by
    the order of trust `docs/tech/experiences.md` § A serial site's parts'
-   outlines gives, moves a part an area names by its reference and its item
-   onto that area (`followTheirPoints`, each site under its lock), and reads
-   the parts again while a read changes one, up to `PART_READ_PASSES`, so a
+   outlines gives, moves a part an area names by two ids (its reference or its
+   site's number, and its item) onto that area (`followTheirRecords`, each site
+   under its lock), and reads the parts again while a read changes one, up to `PART_READ_PASSES`, so a
    part freed by its neighbour's own outline is outlined in the same build;
    on build 85 one read takes about 5 s. The fourth tier, a part's own
    item, reads the areas kept whole for `parts`: Sint-Romboutskathedraal in

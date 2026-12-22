@@ -209,7 +209,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
   });
 
   it('keeps its point where an object names it by one id over 500 m from every point a source gives, and the check names it by its pin', async () => {
-    // Binarowa: the church lies 907 m from the list's point and 592 m from its item's.
+    // As Susan-ri Tomb, which its reference alone names 981 m from the list's point.
     const part = await partId();
     await outline(`ref:whc=${CHALKEON.ref}`);
 

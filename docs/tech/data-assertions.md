@@ -355,7 +355,8 @@ parts of serial World Heritage sites that hold no outline because the area that
 would be theirs is no single part's to take (ADR-0242 decision 4,
 `PART_OUTLINES_HELD_SQL` in `services/sync/osm/partOutlines.ts`). Each row names
 the part, the object and why: `several`, an area holding the pins of several
-parts, as Pompeii's way 26707240 holds the Villa dei Misteri's; or `far`, an area
+parts, as Pompeii's way 26707240 holds the Villa dei Misteri's, or naming the
+part by two ids and holding another's, however far; or `far`, an area
 carrying one of the part's two ids over 1 km from it, as way 169651622 carrying
 one of Cité de Rimbert's. A curator's card for answering them belongs to #2181;
 until then the part stays a pin. On the development layer of build 85, 252 parts
@@ -371,12 +372,14 @@ from its pin, so it keeps its pin rather than stand on the area unasked
 (`part_stands_at()`). A part a kind offers is measured from the pin its kind's
 run last wrote, so one whose run's own view lies on the area is named until that
 run stands it there. The row gives the distance, the pin and a
-point on the outline, the two places a curator chooses between: Binarowa's
-church, way 298800497, 907 m from the list's point. On the development layer of
+point on the outline, the two places a curator chooses between: Susan-ri Tomb,
+way 427835918, 981 m from the list's point. On the development layer of
 build 90 on 2026-12-06 (an estimate before the kind runs of migration 293), 10
 parts: Susan-ri, Anak Tomb No. 2 and No. 3 and Shuseikan by their reference;
 Lestiny, the Rákóczi Wine Cellar and Binarowa by their site's number; Moers-Asberg,
-Bijača and the Eglésia de la Nativitat by their item.
+Bijača and the Eglésia de la Nativitat by their item. The Rákóczi Wine Cellar
+and Binarowa left the list with ADR-0286: the site's number and the part's item
+name their object, so each stands on it.
 
 `place-regions-out-of-step` (`unplacedAssertions.ts`) holds a place's
 region rows to what its ground gives (ADR-0197, ADR-0207, ADR-0232 decision 5). Nothing writes a place's

@@ -62,8 +62,8 @@ export interface ExperienceSnapshot {
   /**
    * On an incoming record: the coordinate is a part's own ground, on the
    * OpenStreetMap area its own outline was read from (`part_stands_at()`,
-   * `asShown`, `acceptedRunWrite.ts`): one naming the part by both its component's
-   * reference and its item, or by one of them within 500 m. It passes the
+   * `asShown`, `acceptedRunWrite.ts`): one naming the part by its component's
+   * reference or its site's number and its item too, or by one id within 500 m. It passes the
    * gate as `named-object`: the object is the part, and a curator asked about
    * a move onto it could only confirm it.
    */
