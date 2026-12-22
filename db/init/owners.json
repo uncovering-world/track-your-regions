@@ -1218,6 +1218,12 @@
    "writer": "mark_place_ground and mark_place_of_record",
    "reader": "settle_place_ground",
    "when": "a write moves a place (its coordinate, outline, line, pin or shape), folds it into another, or changes a point a kind's record reports for a place without a pin; the same transaction's commit places every place marked and takes its rows out, so no reader ever finds one"
+  },
+  {
+   "table": "subject_line_checks",
+   "writer": "services/sync/places/lineCheckStore.ts",
+   "reader": "services/sync/places/lineCheckStore.ts",
+   "when": "the check of a Commemorates line against its article: one row per model's answer about one place's line and the lead of its article"
   }
  ],
  "column_writers": [

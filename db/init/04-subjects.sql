@@ -122,3 +122,29 @@ CREATE UNIQUE INDEX IF NOT EXISTS experience_subjects_one_line ON experience_sub
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_metadata_holds_no_subject_line_check;
 ALTER TABLE experiences ADD CONSTRAINT experiences_metadata_holds_no_subject_line_check
     CHECK (NOT (metadata ?| ARRAY['commemorates', 'depicts']));
+
+-- What one language model answered about one place's whole Commemorates line, read against the lead
+-- of the place's article (#3365, ADR-0295): for every subject of the line, whether the text says the
+-- place commemorates it. Two models are asked, and a subject they refuse is no value of the line:
+-- the Vaillancourt Fountain in San Francisco is named after the sculptor who made it, which
+-- Wikidata's 'named after' alone cannot tell. One row per article, set of subjects, model and
+-- question: a model is asked again only once the article has a later revision, and its answer then
+-- replaces the row. A call that failed keeps none. Writer and reader:
+-- services/sync/places/lineCheckStore.ts.
+CREATE TABLE IF NOT EXISTS workbench.subject_line_checks (
+    -- the edition as Wikidata's sitelinks name it: enwiki, or the edition a lead's pick was read on (ADR-0208)
+    wiki     varchar(40) NOT NULL,
+    -- the article's title on that edition, as the run asked it: 'Vaillancourt Fountain'
+    title    text NOT NULL,
+    -- the items of the line, by number: {Q2861981}
+    subjects varchar(16)[] NOT NULL CONSTRAINT subject_line_checks_subjects_check CHECK (cardinality(subjects) > 0),
+    model    varchar(60) NOT NULL,
+    -- the version of the question asked (LINE_QUESTION_VERSION in services/sync/places/lineCheck.ts)
+    question smallint NOT NULL CONSTRAINT subject_line_checks_question_check CHECK (question > 0),
+    -- the revision of the article whose lead was read
+    revid    bigint NOT NULL,
+    -- one answer per subject: [{"item": "Q2861981", "verdict": "not_this", "subject": "", "evidence": "designed by"}]
+    answers  jsonb NOT NULL CONSTRAINT subject_line_checks_answers_check CHECK (jsonb_typeof(answers) = 'array'),
+    asked_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT subject_line_checks_pkey PRIMARY KEY (wiki, title, subjects, model, question)
+);
