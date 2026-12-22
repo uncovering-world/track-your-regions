@@ -1,0 +1,374 @@
+# container-checklist.yaml
+# OWASP Docker Security Cheat Sheet, and for the Node images the Node.js Docker Cheat Sheet (#3013)
+# Status: pass | partial | fail | n/a | not-checked
+# Updated by: /security-audit (every row), and by the change that alters an image or a service (its rows)
+#
+# A fail or a partial names the issue that owns it. A new image, built or pulled, gets its
+# block in `images` before it lands. The stack runs on developer machines alone: the images
+# and the host a deployment runs are #1324's, and a row it owns is a rule those are built to.
+
+meta:
+  standard: "OWASP Docker Security Cheat Sheet, with the Node.js Docker Cheat Sheet"
+  edition: "the sheets as of 2026-12-20 and 2026-11-08"
+  url: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+  last_audit: "2026-12-22"
+  result: "67 rows: 20 pass, 34 partial, 10 fail, 2 n/a, 1 not-checked. Every partial and fail names its issue: #3386, which this audit filed, #1324, #1693, #512 or #1321."
+
+# The images, with the paths that decide their rows.
+images:
+  I1_node:
+    what: "The images on Node: the backend and its dump worker (backend/Dockerfile on its two bases) and the frontend"
+    inputs:
+      - backend/Dockerfile
+      - backend/.dockerignore
+      - frontend/Dockerfile
+      - frontend/.dockerignore
+      - frontend/docker-entrypoint.sh
+      - packages/shared/.dockerignore
+      - docker-compose.yml
+  I2_cv_python:
+    what: "The computer-vision service"
+    inputs:
+      - cv-python/Dockerfile
+      - docker-compose.yml
+  I3_db_loader:
+    what: "The GADM loader, run by hand for one load (the tools profile)"
+    inputs:
+      - db/Dockerfile
+      - docker-compose.yml
+  I4_database:
+    what: "PostGIS, pulled"
+    inputs:
+      - docker-compose.yml
+  I5_martin:
+    what: "The Martin tile server, pulled"
+    inputs:
+      - docker-compose.yml
+      - martin/config.yaml
+  I6_test:
+    what: "The images no visitor's request reaches: the browser of the test stack (frontend/Dockerfile.e2e) and the SQL gate's PostGIS (scripts/sql-gate/Dockerfile)"
+    inputs:
+      - frontend/Dockerfile.e2e
+      - docker-compose.test.yml
+      - scripts/sql-gate/Dockerfile
+      - scripts/sql-db-check.mjs
+  host:
+    what: "The machine and its Docker daemon"
+    inputs:
+      - docker-compose.yml
+
+items:
+
+  D00_host_up_to_date:
+    desc: "The host's kernel and the Docker Engine are kept up to date, and images are rebuilt regularly"
+    host:
+      status: partial
+      issue: "#1324"
+      notes: "npm run dev rebuilds the images on each start, and the dev stand ran Docker Engine 29.9.3 on 2026-12-22. Nothing states how a deployed host is patched or how often its images are rebuilt: #1324 asks for unattended upgrades with a fixed reboot window."
+
+  D01_daemon_socket:
+    desc: "The Docker daemon's socket is mounted into no container, and the daemon listens on no TCP port"
+    host:
+      status: pass
+      notes: "No service and no script mounts docker.sock. The image scan reads a saved tar instead of the socket (scripts/scan-image.sh), so the scanner never holds the daemon."
+
+  D02_non_root_user:
+    desc: "The container's process runs as an unprivileged user"
+    I1_node:
+      status: pass
+      notes: "USER node before the install, in both Dockerfiles, so the tree it writes is its own and root owns nothing it needs."
+    I2_cv_python:
+      status: pass
+      notes: "USER appuser, whose shell is nologin."
+    I3_db_loader:
+      status: fail
+      issue: "#3386"
+      notes: "The Dockerfile names no user, so a load runs as root. It lasts for one load, serves no port and mounts db/ read-only."
+    I4_database:
+      status: pass
+      notes: "The image starts as root to own its volume and hands over to postgres; every process of the running server is postgres's (read 2026-12-23, on PostgreSQL 18)."
+    I5_martin:
+      status: fail
+      issue: "#3386"
+      notes: "The image names no user and the service sets none, so the tile server runs as root, and it is the one container an anonymous request reaches directly. It listens on 3000 and reads one file, so it needs no root."
+    I6_test:
+      status: partial
+      issue: "#3386"
+      notes: "Playwright's base runs the browser as root, for the length of a test run, on pages the test stack serves. The SQL gate's image is PostGIS's own, as I4."
+
+  D03_capabilities:
+    desc: "A container holds only the kernel capabilities it needs, and none runs privileged"
+    I1_node:
+      status: partial
+      issue: "#3386"
+      notes: "No service is privileged and none adds a capability. None drops Docker's default set either, which a process that is not root can still reach through a setuid binary."
+    I2_cv_python:
+      status: partial
+      issue: "#3386"
+      notes: "As I1."
+    I3_db_loader:
+      status: partial
+      issue: "#3386"
+      notes: "As I1, and it runs as root (D02), so it holds the default set outright."
+    I4_database:
+      status: partial
+      issue: "#3386"
+      notes: "As I1. The entrypoint needs CHOWN, DAC_OVERRIDE, FOWNER, SETGID and SETUID to own the volume and change user, and nothing beyond them."
+    I5_martin:
+      status: partial
+      issue: "#3386"
+      notes: "As I1, and it runs as root (D02), so it holds the default set outright."
+    I6_test:
+      status: partial
+      issue: "#3386"
+      notes: "As I1."
+
+  D04_no_new_privileges:
+    desc: "A process in a container cannot gain privileges through a setuid or setgid binary (no-new-privileges)"
+    I1_node:
+      status: fail
+      issue: "#3386"
+      notes: "No service in docker-compose.yml sets security_opt."
+    I2_cv_python:
+      status: fail
+      issue: "#3386"
+      notes: "As I1."
+    I3_db_loader:
+      status: fail
+      issue: "#3386"
+      notes: "As I1."
+    I4_database:
+      status: fail
+      issue: "#3386"
+      notes: "As I1."
+    I5_martin:
+      status: fail
+      issue: "#3386"
+      notes: "As I1."
+    I6_test:
+      status: fail
+      issue: "#3386"
+      notes: "As I1."
+
+  D05_networks:
+    desc: "Containers that have no need of each other are on separate networks"
+    host:
+      status: partial
+      issue: "#1693"
+      notes: "Compose gives the project a network of its own, so no other project's container reaches it. Within it every service reaches every other: Martin and the frontend can open cv-python, which has no login and trusts the network (SECURITY.md § Trust Boundaries). Which service talks to which is #1693's to draw."
+
+  D05a_published_ports:
+    desc: "A published port is bound to the loopback address, since Docker's rules pass a host firewall by"
+    I1_node:
+      status: pass
+      notes: "The backend and the frontend publish on 127.0.0.1."
+    I2_cv_python:
+      status: pass
+      notes: "Publishes none (expose only)."
+    I3_db_loader:
+      status: pass
+      notes: "Publishes none."
+    I4_database:
+      status: pass
+      notes: "Publishes on 127.0.0.1."
+    I5_martin:
+      status: fail
+      issue: "#512"
+      notes: "Publishes on every interface, with no login, and answers for world views the API hides (SECURITY.md § Known Gaps). #512 takes the port away and puts the backend in front."
+    I6_test:
+      status: pass
+      notes: "The browser and the SQL gate publish none; the test stack's other services take the bindings above."
+
+  D06_security_module:
+    desc: "The default seccomp profile and the host's SELinux or AppArmor stay on"
+    host:
+      status: pass
+      notes: "No service turns a profile off; the bind mounts carry the z label SELinux asks for. scripts/sql-db-check.mjs runs its throwaway PostGIS with label=disable, to read the checkout without relabelling it, on a CI runner or the developer's own machine."
+
+  D07_resource_limits:
+    desc: "Memory, processes and restarts are limited, so that one container cannot starve the host"
+    I1_node:
+      status: partial
+      issue: "#3386"
+      notes: "Memory and swap are limited (#3285, ADR-0276) and the dump worker restarts at most five times. The number of processes is not limited."
+    I2_cv_python:
+      status: partial
+      issue: "#3386"
+      notes: "Memory is limited, and uvicorn takes at most 8 requests at once. The number of processes is not limited."
+    I3_db_loader:
+      status: fail
+      issue: "#3386"
+      notes: "No limit of any kind: it is started by hand and was left out when the services got theirs."
+    I4_database:
+      status: partial
+      issue: "#3386"
+      notes: "Memory is limited, max_connections bounds the backends. The number of processes is not limited."
+    I5_martin:
+      status: partial
+      issue: "#3386"
+      notes: "Memory is limited. The number of processes is not limited."
+    I6_test:
+      status: partial
+      issue: "#3386"
+      notes: "The test stack's services take the limits above; the browser's container has none."
+
+  D08_read_only:
+    desc: "The root filesystem is read-only where the service allows it, and a volume only read is mounted read-only"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "Every source mount is read-only, the database's volume too, and only data/ is written. The root filesystem is writable, since Vite and tsx write their caches beside the code; the host's images run neither."
+    I2_cv_python:
+      status: partial
+      issue: "#3386"
+      notes: "The source mount is read-only. The root filesystem is writable, and the service writes only under data/."
+    I3_db_loader:
+      status: partial
+      issue: "#3386"
+      notes: "Its one mount is read-only. The root filesystem is writable, and the loader writes only to the database."
+    I4_database:
+      status: partial
+      issue: "#3386"
+      notes: "The init scripts are mounted read-only. The root filesystem is writable; the server writes its volume, its socket's folder and /tmp."
+    I5_martin:
+      status: partial
+      issue: "#3386"
+      notes: "The configuration is mounted read-only. The root filesystem is writable, and Martin writes nothing."
+    I6_test:
+      status: n/a
+      notes: "Lives for one test run, whose reports are what it writes."
+
+  D09_scanning:
+    desc: "CI lints every Dockerfile and scans every image the stack builds for known vulnerabilities"
+    I1_node:
+      status: pass
+      notes: "hadolint (lint:docker) and Trivy (security:image, scripts/scan-image.sh) are gates, run on a change to any Dockerfile and once a week. The first scan found busybox in the two Alpine images, fixed upstream and not in the base; the upgrade step #3013 added takes it out. The libraries are npm audit's. Not counted: what npm itself bundles, 36 findings that move with the Node image alone; #1324's images start without npm."
+    I2_cv_python:
+      status: pass
+      notes: "hadolint and Trivy, as I1, with its Python libraries: nothing fixable."
+    I3_db_loader:
+      status: pass
+      notes: "hadolint and Trivy, as I1. Its first scan found 13 fixable CVEs in Ubuntu's packages, OpenSSL and curl among them; the upgrade step #3013 added to db/Dockerfile takes them out. Not counted: 16 in pebble, a program of the base image that nothing here starts."
+    I4_database:
+      status: partial
+      issue: "#1324"
+      notes: "Pulled, not built, so a finding is the publisher's to fix and no red check waits on it. Read by hand on 2026-12-22 with the scan's own rule, fixes alone: postgis/postgis:18-3.7 has none in system packages. It carries 30 in gosu, a start-up helper that listens to nothing. Nothing reads them again on a schedule."
+    I5_martin:
+      status: partial
+      issue: "#1324"
+      notes: "Pulled, as PostGIS is. Read by hand on 2026-12-22: 9 in system packages of its Ubuntu base (libc, OpenSSL, apt), none in Martin itself. A newer release carries them (#2872)."
+    I6_test:
+      status: n/a
+      notes: "Linted as the others. Not scanned: no request from outside reaches either, and neither is deployed."
+
+  D10_daemon_logging:
+    desc: "The Docker daemon logs at level info"
+    host:
+      status: pass
+      notes: "The default, which the dev stand's daemon.json does not change (read 2026-12-22)."
+
+  D11_rootless:
+    desc: "The Docker daemon runs rootless, where the host's needs allow it"
+    host:
+      status: not-checked
+      notes: "The dev stand's daemon runs as root. The sheet asks for a choice per environment, and the environment it matters in is the deployed host, which does not exist yet: #1324 makes the choice with that host's setup."
+
+  D12_secrets:
+    desc: "No secret is in an image's layers, a build argument or a command line"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "No build takes a secret, .dockerignore keeps .env out of both contexts, and gitleaks reads every tracked file. At run time the keys and passwords are environment variables, which docker inspect prints, where the sheet asks for files: how the host holds its secrets is #1324's."
+    I2_cv_python:
+      status: pass
+      notes: "It is given none. The Dockerfile copies three named paths, so nothing else of the folder reaches a layer."
+    I3_db_loader:
+      status: partial
+      issue: "#1324"
+      notes: "The Dockerfile copies two named files. The database password is an environment variable, as I1."
+    I4_database:
+      status: partial
+      issue: "#1324"
+      notes: "The database password is an environment variable, as I1; the image reads one from a file as well (POSTGRES_PASSWORD_FILE)."
+    I5_martin:
+      status: partial
+      issue: "#1324"
+      notes: "The connection string with its password is an environment variable, as I1."
+    I6_test:
+      status: pass
+      notes: "Neither is given a secret."
+
+  D13_supply_chain:
+    desc: "An image's origin is known: its base pinned, its contents listed, its publisher verified"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "The bases are official images, named by a tag that moves (node:22-alpine, node:22-trixie-slim), so a rebuild takes the patches of the day and no two builds are sure to be the same. #1324 builds the host's images in CI and records their digests; the list of what is in them is #3014's."
+    I2_cv_python:
+      status: partial
+      issue: "#1324"
+      notes: "As I1 (python:3.12-slim). The build upgrades Debian's packages on purpose (#393), and requirements.txt pins the Python ones."
+    I3_db_loader:
+      status: partial
+      issue: "#1324"
+      notes: "GDAL's image by a full version tag, without its digest. The build fails when what it installed differs from db/requirements.txt (check_image_versions.py)."
+    I4_database:
+      status: pass
+      notes: "By tag and digest (ADR-0285), the same in docker-compose.yml and the SQL gate."
+    I5_martin:
+      status: pass
+      notes: "By tag and digest; moving it follows martin/README.md."
+    I6_test:
+      status: pass
+      notes: "Playwright's by a full version tag, held to the package's own version; the SQL gate's by tag and digest, its extension by version and checksum."
+
+  # The Node.js Docker Cheat Sheet, for I1 alone. Its rules 4 (user), 7 (vulnerabilities) and
+  # 10 (build secrets) are D02, D09 and D12 above.
+
+  N01_base_tag:
+    desc: "The base image is named explicitly and deterministically"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "A small, explicit image of one major version, not a digest: D13."
+
+  N02_production_dependencies:
+    desc: "The image installs from the lockfile, and production dependencies alone"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "The lockfile is copied, but the install is npm install, which may move it, and it brings the development dependencies: these are the images a developer works in, with Vite, tsx and the test runner. #1324's multi-stage image installs with npm ci --omit=dev."
+
+  N03_production_mode:
+    desc: "NODE_ENV is production in the image that serves people"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "docker-compose.yml sets development by default. With production set, the backend refuses to start on a default secret (validateEnv)."
+
+  N05_events:
+    desc: "The process Docker signals is the server itself, not a package manager or a shell"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "All three start through npm run, so npm is process 1 and passes the signal on. The host's command is node's own."
+
+  N06_graceful_shutdown:
+    desc: "On SIGTERM the server ends what it is doing and closes its connections"
+    I1_node:
+      status: partial
+      issue: "#1321"
+      notes: "The dump worker stops its build on SIGTERM and records why (backend/src/worker.ts). The backend has no handler, so a stop cuts the requests and the run it holds: #1321 moves runs to the worker."
+
+  N08_multi_stage:
+    desc: "What only the build needs is left out of the image that runs"
+    I1_node:
+      status: partial
+      issue: "#1324"
+      notes: "One stage by design: the image is the development environment. #1324 writes the multi-stage one."
+
+  N09_dockerignore:
+    desc: "The build context leaves out node_modules, secrets and build output"
+    I1_node:
+      status: pass
+      notes: "backend/, frontend/ and packages/shared/ each carry a .dockerignore that names them."

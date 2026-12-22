@@ -32,7 +32,7 @@ The maintainer set this rule on 2026-11-16, on #1058.
 | [Agent Control Standard](https://github.com/GenAI-Security-Project/agent-control-standard) | 0.1.6 (announced 2026-09-01) | not now | the coding sessions | ACS-Core, when revisited | [ADR-0249](../decisions/0249-the-agents-are-held-to-the-owasp-agentic-top-10-and-the-agent-control-standard-waits.md) decision 4 |
 | [API Security Top 10](https://owasp.org/www-project-api-security/) | 2023 | adopted | the REST API under `/api`, `/health` and `/images` beside it, the Martin tile server, the CV service, and the native apps' client (#1182) | none (a risk list) | [`api-checklist.yaml`](api-checklist.yaml) (#3011) |
 | [Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/) | CICD-SEC-1 to 10 | adopted | `.github/workflows/`, the DCO check, CodeQL's default setup, the secrets CI holds, Dependabot, branch protection | none (a risk list) | [`cicd-checklist.yaml`](cicd-checklist.yaml) (#3012) |
-| [Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html), with the NodeJS Docker Cheat Sheet | current | adopted | every image `docker-compose.yml` builds or pulls | none (OWASP has no container verification standard) | #3013 |
+| [Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html), with the NodeJS Docker Cheat Sheet | current | adopted | every image `docker-compose.yml` builds or pulls | none (OWASP has no container verification standard) | [`container-checklist.yaml`](container-checklist.yaml) (#3013) |
 | [SCVS](https://scvs.owasp.org/) | 1.0 (2020-06-25) | adopted | npm and pip dependencies, the lockfiles, the base images, the Actions | Level 2 | #3014 |
 | [CycloneDX](https://owasp.org/www-project-cyclonedx/) | ECMA-424 | adopted as SCVS's SBOM format | the SBOM #3014 produces | — | #3014 |
 | [SAMM](https://owaspsamm.org/model/) | 2.0 | adopted | the development process | a target maturity per practice, set by the maintainer | #3015 |
@@ -75,9 +75,8 @@ The maintainer set this rule on 2026-11-16, on #1058.
   and ASVS checks none of it. The review bots' rows stay in the agentic checklist, and the
   CI/CD list refers to them.
 - **Docker Security Cheat Sheet.** The stack is a set of images, and OWASP has no
-  verification standard for containers, so the cheat sheet's rules are the checks. One gap is
-  already known: Trivy scans only the cv-python image (`npm run security:image`), not the
-  backend or the dump worker's.
+  verification standard for containers, so the cheat sheet's rules are the checks, each audited
+  per image.
 - **SCVS 1.0 Level 2.** ASVS 5.0 V15.1.1, V15.1.2 and V15.2.1 ask for remediation time frames
   and an inventory. SCVS says what the inventory holds and how provenance is checked. Level 2
   matches ASVS L2. No SBOM is produced today, and Dependabot watches one action.
