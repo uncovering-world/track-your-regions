@@ -13,7 +13,7 @@ meta:
   edition: "2023"
   url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
   last_audit: "2026-12-24"
-  result: "25 rows: 19 pass, 4 partial, 2 fail. Every partial and fail names its issue: #512, #1324 or #3388. The audit of 2026-12-22 also filed #3389 and #3408, which are closed."
+  result: "25 rows: 20 pass, 4 partial, 1 fail. Every partial and fail names its issue: #512, #1324 or #3388. The audit of 2026-12-22 also filed #3389 and #3408, which are closed."
 
 # Every door a request can knock on (API9). A new one gets its line here before it lands.
 surfaces:
@@ -70,9 +70,8 @@ items:
       status: pass
       notes: "ASVS V2.4.1. Every public and optional route carries a limiter by address (docs/tech/rate-limiting.md) but six, which read no catalogue: /health, the sign-out, and the four steps of a Google or Apple sign-in, whose end is an exchange that has one. Behind a proxy a visitor's address has to be told from the proxy's: API8, deployment."
     how_much_is_read:
-      status: fail
-      issue: "#3388"
-      notes: "The JSON parser takes a body of up to 50 MB on every route, before the caller is known and before the route's limiter (backend/src/index.ts). The size is one admin import's. Measured on Node 22 on 2026-12-22: 48 MB of small objects held the one thread for 0.65 s and took 290 MB of memory."
+      status: pass
+      notes: "A body is read only by a route that declares one, after its limiter and its caller check, and holds at most 1 MB (ADR-0296). Six admin routes name a larger limit and its reason. ASVS request_body_size_limits."
     how_long_a_query_runs:
       status: partial
       issue: "#3388"

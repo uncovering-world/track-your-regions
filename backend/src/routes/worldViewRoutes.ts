@@ -5,7 +5,7 @@
  * else gets 404, which each read that names one says in its `scope`. Every
  * write is `admin`.
  */
-import { defineRoute, NO_BODY, stream } from '../api/route.js';
+import { defineRoute, NO_BODY, stream, type BodyLimit } from '../api/route.js';
 import {
   ComputationCancelled,
   ComputationStartResult,
@@ -109,6 +109,9 @@ import {
 } from '../types/index.js';
 import { updateRegionBodySchema } from '../types/regionUpdateBody.js';
 
+/** What an admin draws or cuts in the editor comes back at the full detail of the divisions under it. */
+const DRAWN_SHAPE: BodyLimit = { megabytes: 50, why: 'a shape cut from divisions at full detail, millions of points along a coast like Canada\'s' };
+
 export const worldViewRoutes = [
   // ===========================================================================
   // World View CRUD
@@ -184,6 +187,7 @@ export const worldViewRoutes = [
     summary: 'Create a region in a world view, optionally with a hand-drawn boundary',
     params: worldViewIdParamSchema,
     body: createRegionBodySchema,
+    bodyLimit: DRAWN_SHAPE,
     response: Region,
     handler: createRegion,
   }),
@@ -312,6 +316,7 @@ export const worldViewRoutes = [
     summary: 'Add GADM divisions to a region, optionally each as a new subregion',
     params: regionIdParamSchema,
     body: addDivisionsToRegionBodySchema,
+    bodyLimit: DRAWN_SHAPE,
     response: DivisionsAdded,
     handler: addDivisionsToRegion,
   }),
@@ -338,6 +343,7 @@ export const worldViewRoutes = [
     summary: "Keep a region's reference map, replacing the one it had",
     params: regionIdParamSchema,
     body: regionImageOverlayBodySchema,
+    bodyLimit: { megabytes: 15, why: 'a reference map of up to 10 MB (`OVERLAY_IMAGE_MAX_BYTES`), a third longer as text' },
     response: NO_BODY,
     noContent: true,
     handler: saveRegionImageOverlay,
@@ -426,6 +432,7 @@ export const worldViewRoutes = [
     summary: 'Save an outline for a region, optionally with its hull, marking whether it is hand-drawn',
     params: regionIdParamSchema,
     body: updateGeometryBodySchema,
+    bodyLimit: DRAWN_SHAPE,
     response: NO_BODY,
     noContent: true,
     handler: updateRegionGeometry,
@@ -455,6 +462,7 @@ export const worldViewRoutes = [
     summary: 'Preview a hull for a region with the given parameters, without saving it',
     params: regionIdParamSchema,
     body: hullPreviewBodySchema,
+    bodyLimit: DRAWN_SHAPE,
     response: HullPreview,
     handler: previewHullGeometry,
   }),

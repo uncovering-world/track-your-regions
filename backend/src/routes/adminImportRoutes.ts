@@ -120,7 +120,7 @@ export const adminImportRoutes = [
   }),
   // Answer a pending AI question during extraction
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-extract/answer', limiter: extractionAnswerLimiter,
+    ...ADMIN, method: 'post', path: '/wv-extract/answer', bodyLimiter: extractionAnswerLimiter,
     summary: 'Answer, accept or skip a question the extraction raised, or delete a learned rule',
     body: wvExtractAnswerSchema,
     response: ExtractionAnswer,
@@ -134,6 +134,7 @@ export const adminImportRoutes = [
     ...ADMIN, method: 'post', path: '/wv-import/import',
     summary: 'Start importing a world view from an uploaded region tree and matching it to divisions',
     body: wvImportBodySchema,
+    bodyLimit: { megabytes: 50, why: 'a whole world view as one tree, up to 50,000 regions with their pages and maps' },
     response: ImportStarted,
     handler: startWorldViewImport,
   }),

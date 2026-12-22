@@ -76,8 +76,8 @@ export const authRoutes = [
   // ===========================================================================
   // The session
   // ===========================================================================
-  // The refresh token rides in the httpOnly cookie (or, for migration, the
-  // body), which the handler reads from the request itself.
+  // The refresh token rides in the httpOnly cookie, which the handler reads
+  // from the request itself.
   defineRoute({
     method: 'post', path: '/refresh', access: 'public', cache: 'token', limiter: refreshLimiter,
     summary: 'Rotate the refresh-token cookie and issue a new access token',
@@ -198,10 +198,10 @@ export const authRoutes = [
     response: REDIRECT,
     handler: startApple,
   }),
-  // Apple answers with a POST whose form body passport reads itself.
   defineRoute({
     method: 'post', path: '/apple/callback', access: 'public', cache: 'no-store',
     summary: 'Finish Sign in with Apple and redirect to the web with a one-time code',
+    foreignForm: 'Apple posts its answer as a form (the code, the state and, once, the name), and passport reads it',
     response: REDIRECT,
     handler: finishApple,
   }),

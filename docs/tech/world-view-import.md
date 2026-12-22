@@ -132,10 +132,10 @@ refused it: the rename route writes what it is given, so `''` would land in
 the column as a value rather than as NULL, and no reader means anything by
 it — a page is either named or not sent.
 
-Additional limits enforced in the controller:
-- **Max 50,000 nodes** — prevents memory exhaustion
-- **Max 15 levels deep** — prevents stack overflow
-- **50 MB body size limit** — prevents oversized payloads
+Additional limits:
+- **Max 50,000 nodes** — prevents memory exhaustion (the controller)
+- **Max 15 levels deep** — prevents stack overflow (the controller)
+- **50 MB of body** — the route's own `bodyLimit`, where every other body holds 1 MB (ADR-0296)
 
 ## The copy the extraction reads
 

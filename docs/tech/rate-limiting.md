@@ -354,7 +354,7 @@ at 60/min and leave the human alone, unless a single call is expensive on its ow
 (a re-match is 20–130s and discards its predecessor's output; a publish is one
 transaction). § 5 above records which routes this has been applied to and why.
 
-**Important:** A rate limiter runs **before** anything else a route does. A route (ADR-0071) names it in its declaration, and the registry puts it first in the chain:
+**Important:** A rate limiter runs **before** anything else a route does, the reading of its body included. A route (ADR-0071) names it in its declaration, and the registry puts it first in the chain. The one that has to read the body to decide, `extractionAnswerLimiter`, is declared as the route's `bodyLimiter` and runs once the caller is known and the body is read (ADR-0296):
 
 ```typescript
 defineRoute({

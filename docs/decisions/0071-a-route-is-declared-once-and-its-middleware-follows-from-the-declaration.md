@@ -1,7 +1,7 @@
 # ADR-0071: A route is declared once, and its middleware follows from the declaration
 
 **Date:** 2026-09-26
-**Status:** Accepted
+**Status:** Accepted — decision 2 narrowed by [ADR-0296](0296-a-route-reads-its-own-body-and-a-requests-reads-have-a-time-limit.md)
 **Issue:** [#793](https://github.com/uncovering-world/track-your-regions/issues/793)
 
 ---

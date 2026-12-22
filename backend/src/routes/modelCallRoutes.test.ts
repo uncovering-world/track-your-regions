@@ -37,7 +37,7 @@ describe('the routes that ask a paid model', () => {
       .map(route => `${route.method.toUpperCase()} ${prefix}${route.path}`));
     expect(limited.sort()).toEqual(MODEL_ROUTES);
     const byAction = MOUNTS.flatMap(({ prefix, routes }) => routes
-      .filter(route => route.limiter === extractionAnswerLimiter)
+      .filter(route => route.bodyLimiter === extractionAnswerLimiter)
       .map(route => `${route.method.toUpperCase()} ${prefix}${route.path}`));
     expect(byAction).toEqual(['POST /api/admin/wv-extract/answer']);
   }, 30000);

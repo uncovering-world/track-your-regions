@@ -59,10 +59,8 @@ app.use((req, res, next) => {
   res.status(403).json({ error: 'Cross-origin request blocked' });
 });
 
-// Body & cookie parsing
+// Cookies only: a body is read by the route that declares one (`api/route.ts`, ADR-0296).
 app.use(cookieParser());
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true })); // Needed for Apple OAuth callback
 
 // Serve cached experience images with long cache headers
 const imagesDir = IMAGES_DIR;

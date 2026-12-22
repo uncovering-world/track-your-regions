@@ -6,10 +6,15 @@
  * answers (`response`). The middleware follows from those fields, in one order
  * for every route:
  *
- *   limiter → the caller (`access`) → the cache header → params → query → body → scope → handler
+ *   limiter → the caller (`access`) → the cache header → the body is read → params → query → body → scope → handler
  *
  * so a caller the route refuses learns nothing about its inputs, and a handler
  * never runs on input its schema did not pass.
+ *
+ * A body is read off the wire here and nowhere else (ADR-0296): only on a route
+ * that declares one, only from a caller the route has let through, and never
+ * past `BODY_MEGABYTES` unless the declaration says how much more and why
+ * (`bodyLimit`).
  *
  * `access` and `cache` have no default: a route that does not say who may call
  * it, or how its answer is kept, does not compile. A path's `:name` segments
@@ -27,7 +32,7 @@
  * registry answers 404 to anyone but an admin before the handler runs.
  */
 
-import { Router, type NextFunction, type Request, type RequestHandler, type Response } from 'express';
+import express, { Router, type NextFunction, type Request, type RequestHandler, type Response } from 'express';
 import { z } from 'zod/v4';
 import { optionalAuth, requireAdmin, requireAuth, requireCurator, type AuthenticatedRequest } from '../middleware/auth.js';
 import { notFound } from '../middleware/errorHandler.js';
@@ -105,6 +110,15 @@ function failureHeaderOf(policy: CachePolicy): string {
 }
 
 export type Method = 'get' | 'post' | 'put' | 'patch' | 'delete';
+
+/** The most a route's body may hold, in megabytes, where its declaration names no other limit. */
+export const BODY_MEGABYTES = 1;
+
+/** A route's own limit on its body, above `BODY_MEGABYTES`, and what it takes that is so large. */
+export interface BodyLimit {
+  readonly megabytes: number;
+  readonly why: string;
+}
 
 /** The names of a path's `:name` segments: `'/:id/items/:itemId'` → `'id' | 'itemId'`. */
 export type PathParams<P extends string> =
@@ -270,6 +284,21 @@ export type RouteDeclaration<
    */
   readonly foreignQuery?: QS extends undefined ? string : never;
   readonly body?: BS;
+  /** How much the body may hold where `BODY_MEGABYTES` is too little; `routerOf` refuses an empty reason. */
+  readonly bodyLimit?: BS extends undefined ? never : BodyLimit;
+  /**
+   * A limiter that reads the body to decide, so it runs once the body is read
+   * and not before: the extraction's answer asks a paid model for some of its
+   * actions and none for the rest. The caller is known by then, so a `public`
+   * or `optional` route takes a `limiter` instead.
+   */
+  readonly bodyLimiter?: BS extends undefined ? never : A extends 'public' | 'optional' ? never : RequestHandler;
+  /**
+   * Why this route's body is a form a third party posts, which the handler
+   * reads from the request itself: Apple's answer to a sign-in. It is held to
+   * no schema, as a `foreignQuery` is, so the route declares no `body`.
+   */
+  readonly foreignForm?: BS extends undefined ? string : never;
   readonly response: RS;
   /** A success status other than 200, for a create. */
   readonly status?: 201;
@@ -307,6 +336,9 @@ export interface Route {
   readonly query?: z.ZodType;
   readonly foreignQuery?: string;
   readonly body?: z.ZodType;
+  readonly bodyLimit?: BodyLimit;
+  readonly bodyLimiter?: RequestHandler;
+  readonly foreignForm?: string;
   readonly response: Answer;
   readonly status?: number;
   readonly noContent?: boolean;
@@ -338,6 +370,20 @@ const CALLER: Record<Access, readonly RequestHandler[]> = {
   curator: [requireAuth as RequestHandler, requireCurator as RequestHandler],
   admin: [requireAuth as RequestHandler, requireAdmin as RequestHandler],
 };
+
+/**
+ * What reads the request's body into `req.body`: JSON up to the route's limit,
+ * a third party's form up to the parser's own 100 kB, and nothing on a route
+ * that takes neither, whose body, if one is sent, is thrown away unread. A body
+ * over the limit is refused by its `Content-Length`, or as soon as it passes
+ * the limit where it has none, and the error handler answers 413.
+ */
+function bodyReaderOf(route: Route): RequestHandler[] {
+  if (route.foreignForm !== undefined) return [express.urlencoded({ extended: false })];
+  if (!route.body) return [];
+  const megabytes = route.bodyLimit?.megabytes ?? BODY_MEGABYTES;
+  return [express.json({ limit: megabytes * 1024 * 1024 }), ...(route.bodyLimiter ? [route.bodyLimiter] : [])];
+}
 
 /** Parse one part of the request, or pass the Zod error to the error handler as a 400. */
 function parsed(schema: z.ZodType | undefined, value: unknown): unknown {
@@ -470,6 +516,7 @@ function chainOf(route: Route): RequestHandler[] {
     ...(route.limiter ? [route.limiter] : []),
     ...CALLER[route.access],
     cacheHeader,
+    ...bodyReaderOf(route),
     handle as RequestHandler,
   ];
 }
@@ -519,6 +566,12 @@ export function routerOf(routes: readonly Route[]): Router {
     }
     if (route.foreignQuery !== undefined && (route.foreignQuery.trim() === '' || route.query)) {
       throw new Error(`${route.method.toUpperCase()} ${route.path} takes a third party's query without saying why, or declares a query besides`);
+    }
+    if (route.bodyLimit && (route.bodyLimit.why.trim() === '' || route.bodyLimit.megabytes <= BODY_MEGABYTES || !route.body)) {
+      throw new Error(`${route.method.toUpperCase()} ${route.path} sets a limit on its body without a body, a larger limit or a reason`);
+    }
+    if (route.foreignForm !== undefined && (route.foreignForm.trim() === '' || route.body)) {
+      throw new Error(`${route.method.toUpperCase()} ${route.path} takes a third party's form without saying why, or declares a body besides`);
     }
     if (declaresAccessToken(route.response) && route.cache !== 'token') {
       throw new Error(`${route.method.toUpperCase()} ${route.path} hands out an access token, and must declare the token cache policy`);
