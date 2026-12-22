@@ -5,7 +5,7 @@ import { livesAfter, madeOf, type HeldLifePlace } from './lifePlace.js';
 const pelin = (acts?: LifeAct[]): CommemoratedSubject => ({ item: 'Q1', label: 'Elin Pelin', articleUrl: null, ...(acts ? { acts, near: false } : {}) });
 const line = (via: Commemorates['via'], ...subjects: CommemoratedSubject[]): Commemorates => ({ via, subjects });
 const held = (over: Partial<HeldLifePlace> = {}): HeldLifePlace => ({
-  name: 'Elin Pelin plaque', nameLocal: { en: 'Elin Pelin plaque', bg: 'Елин Пелин' }, type: 'memorial', keepsName: false, livesClaimed: false, lives: null, ...over,
+  sourceId: 14, name: 'Elin Pelin plaque', nameLocal: { en: 'Elin Pelin plaque', bg: 'Елин Пелин' }, type: 'memorial', keepsName: false, livesClaimed: false, lives: null, ...over,
 });
 
 describe('what the lives make of a place (ADR-0281)', () => {

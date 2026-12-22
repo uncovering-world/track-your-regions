@@ -44,11 +44,16 @@
  *   runs wrote, through the same gate, as a removal: a memorial church
  *   Monuments & memorials refused keeps no "Commemorates" line under Places of
  *   worship that no run would ever correct. A curator's claimed line stays.
+ * - **Whose place it was stands against a monument's run** (ADR-0293): a place
+ *   has one *Commemorates* line, and Famous people's places takes its name from
+ *   it. While a source of that kind stands on the place and admits it, a run of
+ *   Public art or Monuments & memorials leaves a line naming a life as it is
+ *   (`withLifeStanding`), or the two would write over each other for ever.
  */
 
 import type { PoolClient } from 'pg';
 import {
-  commemoratesOf, depictsOf, lifeOf, MAP_SUBJECT, sameSubjects, subjectLineOf, SUBJECT_LINE_FIELDS, SUBJECT_LINE_SOURCE_IDS, SUBJECT_LINES,
+  commemoratesOf, depictsOf, LIFE_SOURCE_IDS, lifeOf, namesALife, sameSubjects, subjectLineOf, SUBJECT_LINE_FIELDS, SUBJECT_LINE_SOURCE_IDS, SUBJECT_LINES,
   type CommemoratedSubject, type Commemorates, type Depicts, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import { jsonEquals } from '@tyr/shared/equality';
@@ -122,7 +127,7 @@ function withWhoFrom(subject: CommemoratedSubject, other: CommemoratedSubject | 
  * nothing off the card. A person whose acts nobody has read keeps none.
  */
 export function withHeldFacts(old: Commemorates | null, next: Commemorates | null): Commemorates | null {
-  if (next?.via !== MAP_SUBJECT) return next;
+  if (next === null || !namesALife(next.via)) return next;
   const held = new Map(old?.subjects.map((subject) => [subject.item, subject]));
   return {
     ...next,
@@ -135,13 +140,13 @@ export function withHeldFacts(old: Commemorates | null, next: Commemorates | nul
 }
 
 /**
- * A curator's list at a famous person's marker with the article and the
+ * A curator's list at a place of a famous person's life with the article and the
  * description the run read of each person it says neither of (#3363): a list
  * saved before the run had read them. Whom it names, their order and what they
  * did there stay the curator's. Null where the run has nothing to add.
  */
 function curatorListFilled(old: Commemorates | null, next: Commemorates | null): Commemorates | null {
-  if (!old || next?.via !== MAP_SUBJECT) return null;
+  if (!old || next === null || !namesALife(next.via)) return null;
   const read = new Map(next.subjects.map((subject) => [subject.item, subject]));
   const filled = { ...old, subjects: old.subjects.map((subject) => withWhoFrom(subject, read.get(subject.item))) };
   return jsonEquals(old, filled) ? null : filled;
@@ -207,14 +212,33 @@ export function decideSubjects(stored: HeldLines, reading: SubjectReading, gate:
  */
 export async function nobodyStandsBehind(query: Pick<PoolClient, 'query'>, placeId: number, sourceId: number): Promise<boolean> {
   if (SUBJECT_LINE_SOURCE_IDS.includes(sourceId)) return false;
-  const result = await query.query<{ orphaned: boolean }>(
-    `SELECT EXISTS (SELECT 1 FROM experience_subject_lines WHERE experience_id = $1)
-        AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m
-                         WHERE m.experience_id = $1 AND m.source_id = ANY($2::int[])
-                           AND ${viewStandsSql('m')} AND ${membershipAdmittedSql('m')}) AS orphaned`,
-    [placeId, [...SUBJECT_LINE_SOURCE_IDS]],
+  const { rows: [held] } = await query.query<{ line: boolean }>(
+    'SELECT EXISTS (SELECT 1 FROM experience_subject_lines WHERE experience_id = $1) AS line', [placeId],
   );
-  return result.rows[0]?.orphaned === true;
+  return held?.line === true && !await admittedBy(query, placeId, SUBJECT_LINE_SOURCE_IDS);
+}
+
+/** Whether a membership of one of these sources stands on the place and admits it. */
+async function admittedBy(query: Pick<PoolClient, 'query'>, placeId: number, sourceIds: readonly number[]): Promise<boolean> {
+  const { rows: [found] } = await query.query<{ admitted: boolean }>(
+    `SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m
+                     WHERE m.experience_id = $1 AND m.source_id = ANY($2::int[])
+                       AND ${viewStandsSql('m')} AND ${membershipAdmittedSql('m')}) AS admitted`,
+    [placeId, [...sourceIds]],
+  );
+  return found?.admitted === true;
+}
+
+/**
+ * The reading of a run of another kind, with *Commemorates* left as it stands
+ * where it names a life and Famous people's places offers the place (ADR-0293).
+ */
+async function withLifeStanding(
+  query: Pick<PoolClient, 'query'>, placeId: number, stored: HeldLines, reading: SubjectReading, sourceId: number,
+): Promise<SubjectReading> {
+  if (LIFE_SOURCE_IDS.includes(sourceId) || !namesALife(stored.commemorates?.value.via)) return reading;
+  if (reading.unread?.includes('commemorates') || !await admittedBy(query, placeId, LIFE_SOURCE_IDS)) return reading;
+  return { ...reading, unread: [...reading.unread ?? [], 'commemorates'] };
 }
 
 /**
@@ -254,8 +278,9 @@ export async function writeSubjects(
   client: PoolClient, lock: LockedExperience, reading: SubjectReading | undefined, gate: SubjectGate,
 ): Promise<SubjectDecision> {
   const stored = await placeSubjectLines(client, lock.id);
-  const open = await openHeldLines(client, lock.id, gate.sourceId, reading?.unread);
-  const decision = decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate, open);
+  const read = reading && await withLifeStanding(client, lock.id, stored, reading, gate.sourceId);
+  const open = await openHeldLines(client, lock.id, gate.sourceId, read?.unread);
+  const decision = decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), gate, open);
   await writeSubjectLines(client, lock, decision.write);
   return decision;
 }
@@ -271,8 +296,9 @@ export async function previewSubjects(
   if (placeId === null) return reading ? withFiled(changeSet, decideSubjects({}, reading, gate)) : changeSet;
   if (!reading && !(await nobodyStandsBehind(query, placeId, gate.sourceId))) return changeSet;
   const stored = await placeSubjectLines(query, placeId);
-  const open = await openHeldLines(query, placeId, gate.sourceId, reading?.unread);
-  return withFiled(changeSet, decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate, open));
+  const read = reading && await withLifeStanding(query, placeId, stored, reading, gate.sourceId);
+  const open = await openHeldLines(query, placeId, gate.sourceId, read?.unread);
+  return withFiled(changeSet, decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), gate, open));
 }
 
 /** Whether a change record's field is one of the subject lines (`SUBJECT_LINE_FIELDS`). */

@@ -13,6 +13,10 @@
  *   one a curator refused, so a refusal is not answered with its neighbour;
  *   then one with a picture, the surer reading, the lower object id. A held
  *   marker that stands unread keeps its neighbours out too.
+ * - **None beside the person's house** (ADR-0293 decision 6): where Famous
+ *   people's houses offers it, the marker is that place, and `houses.ts` has
+ *   joined them. A house a curator refused keeps new markers out, and one
+ *   already offered stays.
  */
 
 import { distanceMeters } from '@tyr/shared/moves';
@@ -53,6 +57,13 @@ export interface Choice {
 
 /** What a chosen marker, or one that stands, keeps its neighbours out by: where it is, and whose. */
 interface Placed { lon: number; lat: number }
+
+/** A house of the kind, as it keeps markers out. */
+export interface PlacedHouse extends Placed {
+  people: readonly string[];
+  /** Offered now; false for one a curator refused. */
+  admitted: boolean;
+}
 
 const TYPE_ORDER = ['node', 'way', 'relation'];
 
@@ -124,13 +135,19 @@ function sortByReading(
 
 /**
  * The markers that become places, given what was read (`readings`, by
- * `pairKey`) and how the source holds each marker it knows (`held`, by ref).
+ * `pairKey`), how the source holds each marker it knows (`held`, by ref) and
+ * the houses of the kind.
  */
 export function chooseMarkers(
   markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>,
+  houses: readonly PlacedHouse[] = [],
 ): Choice {
   const { candidates, ...known } = sortByReading(markers, readings, held);
   const placed = new PlacesByPerson();
+  const refused = new PlacesByPerson();
+  for (const house of houses) {
+    for (const person of house.people) (house.admitted ? placed : refused).add(person, house);
+  }
   for (const marker of known.standing) {
     for (const person of marker.people) placed.add(person.wikidata, marker);
   }
@@ -138,7 +155,8 @@ export function chooseMarkers(
   for (const candidate of candidates.sort(byPreference(held))) {
     const { marker, lives } = candidate;
     // Kept where it is the first of any one of its people here: the others' names stay on it.
-    if (lives.every(({ person }) => placed.near(person.wikidata, marker))) continue;
+    const offered = held.get(marker.ref) === 'admitted';
+    if (lives.every(({ person }) => placed.near(person.wikidata, marker) || (!offered && refused.near(person.wikidata, marker)))) continue;
     for (const { person } of lives) placed.add(person.wikidata, marker);
     chosen.push(candidate);
   }

@@ -10,6 +10,7 @@ import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAs
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
 import { repoFile } from '../../testSupport/repoFile.js';
+import { joinMarkers } from './lifeHouseJoin.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
 
 /**
@@ -137,7 +138,7 @@ const kafkaDid = (...did: string[]) => ({ commemorates: [{ item: 'Q905', label: 
 
 /** One run, and its closing line as the log keeps it. */
 async function run(): Promise<{ status: string; line: string }> {
-  await syncLifeMarkers(null);
+  await syncLifeMarkers(null, {}, joinMarkers);
   const logId = getSyncStatus(LIFE_MARKERS)!.logId!;
   runs.push(logId);
   const { rows } = await pool.query<{ status: string; line: string }>(
@@ -508,10 +509,10 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await run();
     const before = await held();
     await clearLayer();
-    await expect(syncLifeMarkers(null)).rejects.toThrow('No OpenStreetMap layer is held');
+    await expect(syncLifeMarkers(null, {}, joinMarkers)).rejects.toThrow('No OpenStreetMap layer is held');
     runs.push(getSyncStatus(LIFE_MARKERS)!.logId!);
     await layerOf([[KAFKA_SILENT, plaque('Q1'), 14.5, 50.1]]);
-    await expect(syncLifeMarkers(null)).rejects.toThrow('holds no marker that names a listed person');
+    await expect(syncLifeMarkers(null, {}, joinMarkers)).rejects.toThrow('holds no marker that names a listed person');
     runs.push(getSyncStatus(LIFE_MARKERS)!.logId!);
     expect(await held()).toEqual(before);
   });

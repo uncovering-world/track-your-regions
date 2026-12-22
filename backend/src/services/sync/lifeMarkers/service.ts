@@ -34,7 +34,7 @@ import { orchestrateSync } from '../syncOrchestrator.js';
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { typeValues } from '@tyr/shared/placeTypes';
 import {
-  lifeOf, lifePlaceName, LIFE_MARKERS_SOURCE_ID, MAP_SUBJECT, type CommemoratedSubject, type Commemorates,
+  lifeOf, lifePlaceName, LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID, MAP_SUBJECT, type CommemoratedSubject, type Commemorates,
 } from '@tyr/shared/commemorates';
 import type { LifeMarkersTally, SyncProgress, SyncRunOptions } from '../types.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
@@ -43,7 +43,8 @@ import { readActs } from './acts.js';
 import { databaseActs } from './actsStore.js';
 import { pairKey } from './pairs.js';
 import { readLifeMarkers, type LifeMarker } from './candidates.js';
-import { chooseMarkers, type Choice, type ChosenMarker, type Held } from './choice.js';
+import { chooseMarkers, type Choice, type ChosenMarker, type Held, type PlacedHouse } from './choice.js';
+import { placesOfSource, type JoinMarkers } from './houses.js';
 import { heldLifePlace, livesAfter, madeOf } from './lifePlace.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { readPairs, type ReadOptions } from './reading.js';
@@ -76,12 +77,12 @@ export async function markersOfTheLayer(): Promise<{ markers: LifeMarker[]; curr
 
 /** What a run chooses of the layer's markers, and why any is unread. */
 export async function chooseFrom(
-  markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions,
+  markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions, houses: readonly PlacedHouse[] = [],
 ): Promise<Choice & Pick<LifeMarkersTally, 'why'>> {
   const pairs = markers.flatMap(({ inscription, people }) =>
     (inscription === null ? [] : people.map(person => ({ person: person.wikidata, name: person.name, inscription }))));
   const { byPair, why } = await readPairs(pairs, options);
-  return { ...chooseMarkers(markers, byPair, held), why };
+  return { ...chooseMarkers(markers, byPair, held, houses), why };
 }
 
 /** What a run holds between its fetch and its writes. */
@@ -109,14 +110,17 @@ async function creditsOf(chosen: readonly ChosenMarker[], progress: SyncProgress
   });
 }
 
-async function fetchMarkers(state: RunState, progress: SyncProgress): Promise<FetchResult<ChosenMarker>> {
+async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers: JoinMarkers): Promise<FetchResult<ChosenMarker>> {
   progress.statusMessage = 'Reading the markers of famous people from the OpenStreetMap layer...';
   const { markers, currentTo } = await markersOfTheLayer();
+  const houses = await placesOfSource(LIFE_HOMES_SOURCE_ID);
+  // A preview joins nothing, and shows the marker of a house as leaving.
+  if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), await placesOfSource(LIFE_MARKERS_SOURCE_ID));
   const { chosen, standing, waiting, silent, why } = await chooseFrom(markers, await heldMarkers(), {
     store: databaseReadings,
     isCancelled: () => progress.cancel,
     onAsked: (asked, of) => { progress.statusMessage = `Reading what the markers say of each person: ${asked} of ${of}`; },
-  });
+  }, houses);
   if (progress.cancel) throw new Error('Sync cancelled');
   const acts = await readActs(chosen, {
     store: databaseActs,
@@ -182,7 +186,7 @@ export function subjectsOf(
 async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncRunContext): Promise<ProcessItemResult> {
   const { marker } = chosen;
   const commemorates: Commemorates = { via: MAP_SUBJECT, subjects: subjectsOf(chosen, state) };
-  const held = await heldLifePlace(pool, { ref: marker.ref });
+  const held = await heldLifePlace(pool, { sourceId: LIFE_MARKERS_SOURCE_ID, ref: marker.ref });
   // A chosen marker marks somebody's life, so it is always made something.
   const { name, nameLocal, type, types } = madeOf(held, livesAfter(held, commemorates))!;
   const { imageUrl, credit } = creditedPicture(chosen, state.credits, state.stored.get(marker.ref));
@@ -214,7 +218,7 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
 }
 
 /** The source's run, as the orchestrator takes it. */
-export function lifeMarkersSource(): SyncServiceConfig<ChosenMarker> {
+export function lifeMarkersSource(joinMarkers: JoinMarkers): SyncServiceConfig<ChosenMarker> {
   const state: RunState = { currentTo: '', credits: new Map(), stored: new Map(), acts: new Map(), who: new Map() };
   return {
     sourceId: LIFE_MARKERS_SOURCE_ID,
@@ -222,14 +226,14 @@ export function lifeMarkersSource(): SyncServiceConfig<ChosenMarker> {
     // The rule chooses among the layer's markers, so one it no longer names has left the rule, not the ground.
     sourceCompleteness: 'ranked',
     recomputesMembership: true,
-    fetchItems: progress => fetchMarkers(state, progress),
+    fetchItems: progress => fetchMarkers(state, progress, joinMarkers),
     processItem: (chosen, _progress, context) => writeMarker(state, chosen, context),
     getItemName: chosen => lifePlaceName(subjectsOf(chosen, state)) ?? chosen.marker.ref,
     getItemId: ({ marker }) => marker.ref,
   };
 }
 
-/** Run Famous people's markers, as the admin panel starts it. */
-export async function syncLifeMarkers(triggeredBy: number | null, options: SyncRunOptions = {}): Promise<void> {
-  await orchestrateSync(lifeMarkersSource(), triggeredBy, options);
+/** Run Famous people's markers, as the admin panel starts it, handing it the joining of a marker with its house. */
+export async function syncLifeMarkers(triggeredBy: number | null, options: SyncRunOptions, joinMarkers: JoinMarkers): Promise<void> {
+  await orchestrateSync(lifeMarkersSource(joinMarkers), triggeredBy, options);
 }

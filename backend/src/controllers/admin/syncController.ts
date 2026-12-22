@@ -56,7 +56,7 @@ import {
   fixMuseumImages,
   fixUnescoImages,
   syncPlacePass,
-  syncLifeMarkers,
+  syncLifeHomes, syncLifeMarkers,
   fixWorshipImages,
   fixArchaeologyImages,
   runningSyncs,
@@ -73,6 +73,7 @@ import type {
   findComponentItemsQuerySchema, regionAssignmentStatusQuerySchema, reorderSourcesBodySchema, sourceIdParamSchema, startRegionAssignmentBodySchema,
   startSyncBodySchema, syncChangesQuerySchema, syncLogsQuerySchema,
 } from '../../types/index.js';
+import { joinMarkers } from '../experience/lifeHouseJoin.js';
 import {
   cacheSummary, cachedKindsFor, clearCache, setCacheTtl, CACHED_KINDS_BY_SOURCE, type CacheKind,
 } from '../../services/sync/wikidataCache.js';
@@ -130,7 +131,9 @@ const syncRegistry: Record<
   9: syncPlacePass,
   13: syncPlacePass,
   // Famous people's markers (ADR-0277): read from the OpenStreetMap layer, so a run of its own.
-  14: syncLifeMarkers,
+  14: (triggeredBy, options) => syncLifeMarkers(triggeredBy, options, joinMarkers),
+  // Famous people's houses (ADR-0293): the one source that reads articles, so a run of its own too.
+  15: (triggeredBy, options) => syncLifeHomes(triggeredBy, options, joinMarkers),
 };
 
 /**

@@ -21,7 +21,7 @@ import type { CommemoratedSubject, MarkedLife } from '../../api/responses/placeP
 import type { ListedKind, PlaceKind } from '../../api/responses/placeKind.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
-import { MAP_SUBJECT, type Commemorates } from '@tyr/shared/commemorates';
+import { namesALife, type Commemorates } from '@tyr/shared/commemorates';
 import type { HeldLines } from '../../db/subjectWriter.js';
 import type { Maker } from '@tyr/shared/makers';
 import { nameInKind, type NamingLife } from '../../db/lifePlaceNames.js';
@@ -109,7 +109,7 @@ function markedLifeOf({ label, description, acts, near, from_year, until_year }:
 /**
  * A line's subjects as the answer names them (`subjectWriter.ts`, #2650): none
  * where the place holds no line, or a curator's line naming nobody. On a famous
- * person's marker (`MAP_SUBJECT`) each carries what they did there, and an empty
+ * person's marker or house (`namesALife`) each carries what they did there, and an empty
  * list where no run has read it: the card says the place is of their life, never
  * that it commemorates them. A curator's list carries them where the curator said them.
  */
@@ -117,7 +117,7 @@ function servedSubjects(line: Commemorates | undefined): CommemoratedSubject[] {
   return (line?.subjects ?? []).map(subject => ({
     qid: subject.item, label: subject.label, article_url: subject.articleUrl, ...(subject.description ? { description: subject.description } : {}),
     role: subject.role ?? null,
-    ...(line?.via === MAP_SUBJECT || subject.acts ? { acts: subject.acts ?? [], near: subject.near ?? false, ...servedYears(subject.fromYear, subject.untilYear) } : {}),
+    ...(namesALife(line?.via) || subject.acts ? { acts: subject.acts ?? [], near: subject.near ?? false, ...servedYears(subject.fromYear, subject.untilYear) } : {}),
   }));
 }
 
