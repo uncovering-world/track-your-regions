@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: reef-beach
+ids: {wikidata: Q21956826}
+statements:
+  name: Reef Beach
+  shape: area
+  location: {value: {lat: -33.8075, lon: 151.27389}, source: "https://beachsafe.org.au/beach/nsw/manly/balgowlah-heights/reef-beach-2", note: "on the sand"}
+  address: "Beatty Street, Balgowlah Heights NSW 2093"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/reef-beach"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/reef-beach", note: "on the Manly Scenic Walkway; the park is open from sunrise to sunset (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/reef-beach
+  picture: "Sydney - Reef Beach (4158854182).jpg"
+  outline: {osm: way/179541460}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/swimming-spots/reef-beach"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/reef-beach"
+  - "https://en.wikipedia.org/wiki/Sydney_Harbour_National_Park"
+  - "https://beachsafe.org.au/beach/nsw/manly/balgowlah-heights/reef-beach-2"
+unmodelled:
+  - fact: "Remains of Aboriginal ancestors have been returned to Country and buried again at Reef Beach, at a burial site whose access is restricted"
+    missing: "the closure of one part of a place while the rest stands open"
+notes: |
+  A beach at Dobroyd Head with a view across North Harbour to Manly. At low tide one may see Aboriginal carvings in its rocks. A boardwalk
+  and a bench are beside it, and the Arabanoo lookout is above. It has no article.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: penrith-beach
+ids: {}
+statements:
+  name: Penrith Beach
+  alias: [Pondi, Pondi Beach]
+  shape: area
+  location: {value: {lat: -33.69286, lon: 150.67619}, source: "https://www.openstreetmap.org/relation/20386462", note: "inside OpenStreetMap's outline of the beach; Wikivoyage's point lies 41 m outside it. The article's point is of the whole of the Western Sydney Lakes"}
+  address: "1454 Castlereagh Road, Castlereagh NSW 2749"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {until: "2023-12", source: "https://en.wikipedia.org/wiki/Penrith_Beach", note: "an artificial beach laid with sand on the shore of a former quarry"}
+  use: {value: swimming beach, from: "2023-12", source: "https://en.wikipedia.org/wiki/Penrith_Beach"}
+  stood: {from: "2023-12", source: "https://en.wikipedia.org/wiki/Penrith_Beach", note: "opened to the public"}
+  access: {value: open, source: "https://www.nsw.gov.au/visiting-and-exploring-nsw/penrith-beach", note: "free, by car only, with lifeguards: 8:30-19:00 to 31 January 2027, 10:00-18:00 to 31 March, 10:00-16:30 to 26 April (page of 21 December 2026)"}
+  season: {value: "open:11/04", source: "https://www.nsw.gov.au/visiting-and-exploring-nsw/penrith-beach", note: "the season of 2026-27 runs from 27 November 2026 to 26 April 2027; the one before ended on 27 April 2026, by the ministers' release of March 2026"}
+  visible: something
+  website: https://www.nsw.gov.au/visiting-and-exploring-nsw/penrith-beach
+  picture: {rule: "the sand and the lake of Penrith Beach, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: relation/20386462}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nsw.gov.au/visiting-and-exploring-nsw/penrith-beach"
+  - "https://www.nsw.gov.au/ministerial-releases/penrith-beach-season-extended-for-anzac-day-public-holiday"
+  - "https://en.wikipedia.org/wiki/Penrith_Beach"
+  - "https://en.wikivoyage.org/wiki/Outer_Western_Sydney"
+  - "https://www.openstreetmap.org/relation/20386462"
+notes: |
+  An artificial beach on a lake beside the Nepean River, made as an answer to the heatwaves of Western Sydney, about as long as Bondi and some
+  35 metres wide. The part watched by lifeguards is 130 metres long. More than 450,000 people have come since it opened, and
+  the season that began in November 2026 is its fourth. The nickname Pondi joins Penrith and Bondi. Wikipedia's page of the name leads to the
+  article of the Western Sydney Lakes. The beach has no Wikidata item.

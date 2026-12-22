@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: little-marley-beach
+ids: {}
+statements:
+  name: Little Marley Beach
+  alias: [Little Marley]
+  shape: area
+  location: {value: {lat: -34.12127, lon: 151.13552}, source: "https://beachsafe.org.au/beach/nsw/sutherland-shire/bundeena/little-marley", note: "on the sand"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk", note: "on foot only: the walk from Bundeena Drive is 7.8 km there and back; $12 a vehicle to enter the park, which is open 7:00-20:30 (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk
+  picture: "Little Marley Beach in the Royal National Park, Sydney, at Sunrise.jpg"
+  outline: {osm: way/26491957}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bundeena-drive-to-marley-walk"
+  - "https://en.wikipedia.org/wiki/Marley_Beach"
+  - "https://beachsafe.org.au/beach/nsw/sutherland-shire/bundeena/little-marley"
+notes: |
+  A golden arc of about 110 metres, smaller than Marley Beach 500 metres to the north of it and more sheltered. The track
+  comes to it through heath past Deer Pool, and one can walk on north to Bundeena by the Coast Track. Marley Beach itself, the most hazardous
+  unpatrolled beach of the park, is another place. Little Marley has no Wikidata item and no article.

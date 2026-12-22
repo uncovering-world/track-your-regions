@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamarama-beach
+ids: {wikidata: Q21956774}
+statements:
+  name: Tamarama Beach
+  alias: [Glamarama, "Dixon Bay"]
+  shape: area
+  location: {value: {lat: -33.90068, lon: 151.27077}, source: "https://beachsafe.org.au/beach/nsw/waverley/tamarama/tamarama", note: "on the sand"}
+  address: "Tamarama Marine Drive, Tamarama NSW 2026"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches", note: "swim in the flagged area only: waves and currents can be strong (page of November 2026)"}
+  visible: something
+  website: https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches
+  picture: "AUS Sydney, Waverley, Tamarama Beach 006.jpg"
+  outline: {osm: way/173257848}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tamarama,_New_South_Wales"
+  - "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-beaches"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi/attractions/tamarama-beach"
+  - "https://beachsafe.org.au/beach/nsw/waverley/tamarama/tamarama"
+unmodelled:
+  - fact: "An amusement park stood at Tamarama Beach from 1887 to 1911: the Bondi Aquarium, burnt on 11 July 1891 and open again that September, and Wonderland City, which took its place in 1906"
+    missing: "a lost work beside a natural beach, which states no construction of its own"
+notes: |
+  A narrow cove of 80 metres of sand between two headlands, with a park behind it, on the coastal walk between Bondi and
+  Bronte. Experienced surfers come for its waves; for bathers it is the most dangerous patrolled beach of New South Wales by
+  its own surf club, which was founded in 1906. The nickname Glamarama is from the glamorous sunbathers it is known for.
+  The name Tamarama is probably from the Aboriginal 'Gamma Gamma', possibly 'storm'; settlers first called the place Dixon Bay.
+  Each spring it is part of the exhibition Sculpture by the Sea. The article is of the suburb, with a section on the beach.

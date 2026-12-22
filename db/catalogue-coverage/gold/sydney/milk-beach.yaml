@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: milk-beach
+ids: {wikidata: Q21956995}
+statements:
+  name: Milk Beach
+  shape: area
+  location: {value: {lat: -33.85651, lon: 151.26731}, source: "https://www.openstreetmap.org/way/4354525", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 126 m outside it"}
+  address: "Vaucluse Road, Vaucluse NSW 2030"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/milk-beach-vaucluse"}
+  access: {value: open, source: "https://www.sydney.com/articles/secret-beaches-in-sydney", note: "on foot by the Hermitage Foreshore Track (page of 2026)"}
+  visible: something
+  picture: "AUS Sydney, Woollahra, Milk Beach 001.jpg"
+  outline: {osm: way/4354525}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/attractions/milk-beach-vaucluse"
+  - "https://www.sydney.com/articles/secret-beaches-in-sydney"
+  - "https://www.sydney.com/articles/family-friendly-beaches"
+  - "https://beachsafe.org.au/beach/nsw/woollahra/vaucluse/milk-beach"
+  - "https://www.openstreetmap.org/way/4354525"
+notes: |
+  A cove of about 50 metres of sand at Vaucluse, below the heritage-listed Strickland House, with a view of the Harbour Bridge and the
+  city's skyline. The water is calm and shallow; there are no toilets, and the nearest are at Nielsen Park. It has no article.

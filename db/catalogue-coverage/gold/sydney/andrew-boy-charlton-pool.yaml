@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: andrew-boy-charlton-pool
+ids: {wikidata: Q4756155}
+statements:
+  name: Andrew (Boy) Charlton Pool
+  alias:
+    - {value: Andrew Boy Charlton Pool, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/andrew-boy-charlton-pool"}
+    - {value: Domain Baths, until: "1968-01", source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool", note: "until it was renamed"}
+    - {value: ABC Pool, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/andrew-boy-charlton-pool"}
+  shape: point
+  location: {value: {lat: -33.86333889, lon: 151.22198333}, source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool"}
+  address: "1C Mrs Macquaries Road, Sydney NSW 2000"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: the-domain, source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool", note: "in the Domain, on the shore of Woolloomooloo Bay"}
+  construction: {until: "1908-10", source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool", note: "new baths with a fenced swimming area and a concrete platform, in place of older ones; no page read gives the year of the pool of today. Simon Duffin's page has the baths first built in the 1920s"}
+  use: {value: swimming pool, from: "1908-10", source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool"}
+  closure:
+    - {from: "2011", until: "2011", source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool", note: "for a major refurbishment, until the summer season of 2011-12"}
+    - {until: "1968-01", source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool", note: "for a refurbishment; the article does not say since when"}
+  stood: {from: "1908-10", source: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool", note: "opened as the new Domain Baths"}
+  access: {value: open, source: "https://cityofsydneyleisure.com.au/news-and-events/andrew-boy-charlton-pool-reopening-1-september", note: "every day 6:00-20:00, public holidays 7:00-19:00 (page of July 2026); by ticket, $8 for an adult and $5.20 for a child, by the pool's page of entry fees"}
+  season: {value: "open:09/04", source: "https://cityofsydneyleisure.com.au/news-and-events/seasonal-closure-at-andrew-boy-charlton-pool", note: "shut from 1 May to 31 August each year"}
+  visible: something
+  website: https://cityofsydneyleisure.com.au/visit/andrew-boy-charlton-pool
+  wikipedia_url: "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool"
+  picture: "Andrew (Boy) Charlton Pool.jpg"
+  outline: {osm: relation/3745000}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Andrew_\"Boy\"_Charlton_Pool"
+  - "https://cityofsydneyleisure.com.au/visit/andrew-boy-charlton-pool"
+  - "https://cityofsydneyleisure.com.au/visit/andrew-boy-charlton-pool/entry-fees"
+  - "https://cityofsydneyleisure.com.au/news-and-events/seasonal-closure-at-andrew-boy-charlton-pool"
+  - "https://cityofsydneyleisure.com.au/news-and-events/andrew-boy-charlton-pool-reopening-1-september"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/andrew-boy-charlton-pool"
+  - "https://oceanpoolsnsw.net.au/andrew-boy-charlton-pool-woolloomooloo-nsw-2518/"
+unmodelled:
+  - fact: "Bathing places stood on the shore of the Andrew (Boy) Charlton Pool in Woolloomooloo Bay long before it, from Mrs Biggs's ladies' baths of 1833 on, and Australia's first official swimming races were held in the Gentlemen's Baths on 14 February 1846"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  A heated saltwater pool of 50 metres with eight lanes on Woolloomooloo Bay, with a shaded pool for learners and a cafe that looks
+  over the water. It is named after the swimmer Andrew 'Boy' Charlton, who beat Arne Borg of Sweden in the baths in January 1924 before a
+  crowd of 6,000. The aquatic centre of the same name at Manly is another place.

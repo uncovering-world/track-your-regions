@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mahon-pool
+ids: {}
+statements:
+  name: Mahon Pool
+  shape: point
+  location: {value: {lat: -33.94301, lon: 151.26384}, source: "https://www.openstreetmap.org/way/5019363", note: "inside OpenStreetMap's outline of the pool; the tourist board's point lies 19 m outside it"}
+  address: "15R Marine Parade, Maroubra NSW 2035"
+  placed_in: Australia > New South Wales > Sydney
+  construction: {until: "1935", source: "https://www.sydney.com/articles/best-ocean-pools-in-sydney", note: "made from a natural rock pool; Simon Duffin's page of the ocean pools has it built in the 1930s"}
+  use: {value: ocean pool, from: "1935", source: "https://www.sydney.com/articles/best-ocean-pools-in-sydney"}
+  stood: {from: "1935", source: "https://www.sydney.com/articles/best-ocean-pools-in-sydney"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/maroubra/attractions/mahon-pool", note: "down steep steps from the car park on Marine Parade (page of 2026)"}
+  visible: something
+  picture: "Mahon pool.jpg"
+  outline: {osm: way/5019363}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-east/maroubra/attractions/mahon-pool"
+  - "https://www.sydney.com/articles/best-ocean-pools-in-sydney"
+  - "https://oceanpoolsnsw.net.au/mahon-pool-maroubra-nsw-2035/"
+  - "https://en.wikipedia.org/wiki/Maroubra,_New_South_Wales"
+  - "https://www.openstreetmap.org/way/5019363"
+notes: |
+  A rock pool at the foot of the cliffs below Jack Vanny Reserve, north of Maroubra Beach and near Mistral Point. Waves wash
+  over its side as the tide comes in, and in a storm the swim is a hard one. Toilets, showers and change rooms are on the
+  cliff above. It has no Wikidata item and no article.

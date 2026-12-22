@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avalon-beach
+ids: {wikidata: Q21957227}
+statements:
+  name: Avalon Beach
+  shape: area
+  location: {value: {lat: -33.63535, lon: 151.33268}, source: "https://www.openstreetmap.org/relation/5622266", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 41 m outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/avalon-beach", note: "page of 2026; its surf club patrols it, by the article"}
+  visible: something
+  picture: "Avalon Beach (5305708107).jpg"
+  outline: {osm: relation/5622266}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/avalon-beach"
+  - "https://en.wikipedia.org/wiki/Avalon_Beach,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/pittwater/avalon-beach/avalon-2"
+  - "https://www.wikidata.org/wiki/Q21957227"
+  - "https://www.openstreetmap.org/relation/5622266"
+notes: |
+  A surf beach known for its orange sand, coloured by iron oxide, unlike the yellow sand of Sydney's southern beaches. North
+  Avalon breaks along the northern headland, and Little Avalon, for fast rides, on a shallow rock shelf under the southern cliff. A
+  free ocean pool of 25 metres is at the southern end. An episode of Baywatch was shot here in the late 1990s, and the residents
+  turned away the plan to move the series to the beach. The article of the same name is of the suburb.

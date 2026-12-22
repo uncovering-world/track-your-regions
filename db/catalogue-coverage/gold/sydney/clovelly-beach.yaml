@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: clovelly-beach
+ids: {wikidata: Q21957153}
+statements:
+  name: Clovelly Beach
+  shape: area
+  location: {value: {lat: -33.91382, lon: 151.26662}, source: "https://beachsafe.org.au/beach/nsw/randwick/clovelly/clovelly", note: "on the sand at the head of the bay"}
+  address: "Donnellan Circuit, Clovelly NSW 2031"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/clovelly-beach", note: "page of 2026; patrolled in summer, by the article of the suburb"}
+  visible: something
+  picture: "Clovelly Sydney 2025-03-05.jpg"
+  outline: {osm: way/173257859}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Clovelly,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/clovelly-beach"
+  - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
+  - "https://oceanpoolsnsw.net.au/clovelly-ocean-pool-nsw-2096/"
+  - "https://beachsafe.org.au/beach/nsw/randwick/clovelly/clovelly"
+unmodelled:
+  - fact: "Clovelly Beach is inside the Bronte-Coogee Aquatic Reserve"
+    missing: "a protected water over a beach; no page read gives its year"
+  - fact: "Concrete platforms and promenades line both sides of the bay of Clovelly Beach, and a wall at its mouth is what remains of a causeway tried in the 1930s"
+    missing: "works built at a natural beach, which states no construction of its own"
+  - fact: "The rock pool of Clovelly Beach was built in the 1960s"
+    missing: "the building of a part of a natural place, which states no construction of its own"
+notes: |
+  A small beach at the head of a long, narrow bay between two rocky ridges. Both sides of the bay are laid with concrete,
+  where people sun themselves and step down into calm water. Snorkellers see Eastern blue gropers, octopuses and moray
+  eels. On the southern side is a saltwater pool of 25 metres.
+  The place was called Little Coogee until 1913. The surf club was founded in 1906. The article is of the suburb.

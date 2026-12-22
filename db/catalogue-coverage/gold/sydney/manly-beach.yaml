@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manly-beach
+ids: {wikidata: Q3271969}
+statements:
+  name: Manly Beach
+  shape: area
+  location: {value: {lat: -33.79356, lon: 151.28741}, source: "https://www.openstreetmap.org/relation/2970109", note: "inside OpenStreetMap's outline of North Steyne, the middle of the three sections; Beachsafe's point lies some metres outside it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: manly, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/manly-beach"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/manly-beach", note: "swim between the red and yellow flags (page of 2026). By the article, lifeguards are at South Steyne all year and at North Steyne and Queenscliff from October to April"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manly_Beach"
+  picture: "Manly beach.jpg"
+  outline: [{osm: way/223789521}, {osm: relation/2970109}]
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manly_Beach"
+  - "https://en.wikipedia.org/wiki/Manly,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/manly-beach"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+  - "https://beachsafe.org.au/beach/nsw/manly/manly/north-steyne"
+  - "https://www.openstreetmap.org/relation/2970109"
+unmodelled:
+  - fact: "Manly Beach is in the Manly-Freshwater World Surfing Reserve, declared on 10 March 2012 over the shore from Freshwater Beach to Shelly Beach"
+    missing: "a surfers' body's reserve over a stretch of coast and its date"
+notes: |
+  The ocean beach of Manly, lined with Norfolk pines, in three sections from north to south: Queenscliff, which has a file of
+  its own, North Steyne and South Steyne. The Corso leads to it from the ferry wharf. sydney.com gives its length as two
+  kilometres on the beach's page and as three on its list of the best beaches. A surfing contest held here in 1964 was the
+  world's first, by sydney.com. Arthur Phillip named Manly Cove, on the harbour side, for the confidence and manly behaviour
+  of the people he met. A walk along the foreshore leads on to Fairy Bower and Shelly Beach.

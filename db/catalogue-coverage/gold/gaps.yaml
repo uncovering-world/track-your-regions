@@ -4999,3 +4999,207 @@
   subject: sydney/double-bay
   class: founding
   missing: "when a quarter was first settled: a quarter states no stood"
+- fact: "Bondi Beach was added to the Australian National Heritage List on 25 January 2008"
+  subject: sydney/bondi-beach
+  class: designation
+  missing: "a nation's heritage listing of a beach and its year"
+- fact: "Bondi Beach is on the New South Wales State Heritage Register with its park and pavilion, as the Bondi Beach Cultural Landscape, since 23 May 2008"
+  subject: sydney/bondi-beach
+  class: designation
+  missing: "a state's heritage listing of a beach and its year"
+- fact: "Ten hectares at Bondi Beach were dedicated as a public reserve in 1882"
+  subject: sydney/bondi-beach
+  class: designation
+  missing: "a public reserve over a beach and since when"
+- fact: "An amusement pier 180 metres long, with a theatre, a ballroom and a restaurant, stood at Coogee Beach from 24 July 1928 until 1934, when it was demolished after damage by the surf"
+  subject: sydney/coogee-beach
+  class: field-scope
+  missing: "a lost work on a natural beach, which states no construction of its own"
+- fact: "A promenade and a sea wall were built along Bronte Beach in 1914, which left far less sand than before"
+  subject: sydney/bronte-beach
+  class: field-scope
+  missing: "a wall and a promenade built on a natural beach, which states no construction of its own"
+- fact: "Manly Beach is in the Manly-Freshwater World Surfing Reserve, declared on 10 March 2012 over the shore from Freshwater Beach to Shelly Beach"
+  subject: sydney/manly-beach
+  class: designation
+  missing: "a surfers' body's reserve over a stretch of coast and its date"
+- fact: "Shelly Beach at Manly is part of the Cabbage Tree Bay Aquatic Reserve, where nothing may be taken, declared on 31 March 2002"
+  subject: sydney/shelly-beach-manly
+  class: designation
+  missing: "a protected water over a beach and since when"
+- fact: "The walkway from Manly Beach to Shelly Beach was wrecked by the storm of 4 and 5 June 2016 and was barred until August 2016"
+  subject: sydney/shelly-beach-manly
+  class: part-state
+  missing: "the closure of one part of a place while the rest stands open"
+- fact: "An amusement park stood at Tamarama Beach from 1887 to 1911: the Bondi Aquarium, burnt on 11 July 1891 and open again that September, and Wonderland City, which took its place in 1906"
+  subject: sydney/tamarama-beach
+  class: field-scope
+  missing: "a lost work beside a natural beach, which states no construction of its own"
+- fact: "Clovelly Beach is inside the Bronte-Coogee Aquatic Reserve"
+  subject: sydney/clovelly-beach
+  class: designation
+  missing: "a protected water over a beach; no page read gives its year"
+- fact: "Concrete platforms and promenades line both sides of the bay of Clovelly Beach, and a wall at its mouth is what remains of a causeway tried in the 1930s"
+  subject: sydney/clovelly-beach
+  class: field-scope
+  missing: "works built at a natural beach, which states no construction of its own"
+- fact: "An underwater nature trail, marked by sunken drums linked with chains, leads divers and snorkellers through Gordons Bay"
+  subject: sydney/gordons-bay
+  class: field-scope
+  missing: "a trail under water inside a bay, which is no route with a line of its own"
+- fact: "Lady Bay Beach is designated as a nude bathing area"
+  subject: sydney/lady-bay-beach
+  class: designation
+  missing: "a rule of who may bathe how at a beach; no page read gives its year"
+- fact: "Balmoral Beach is on the New South Wales State Heritage Register with Edwards Beach, the promenade, the rotunda and the Bathers' Pavilion, as the Balmoral Beach Conservation Area"
+  subject: sydney/balmoral-beach
+  class: designation
+  missing: "a state's heritage listing of a beach; no page read gives its year"
+- fact: "The southern rock pool of Curl Curl Beach is of the 1920s, and the northern one was built in 1957 after a larger pool of the 1930s was destroyed by a storm in 1947"
+  subject: sydney/curl-curl-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The baths of the rock pool at Dee Why Beach were opened in 1919"
+  subject: sydney/dee-why-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "Freshwater Beach is in the Manly-Freshwater World Surfing Reserve, declared on 10 March 2012 over the shore from Freshwater Beach to Shelly Beach"
+  subject: sydney/freshwater-beach
+  class: designation
+  missing: "a surfers' body's reserve over a stretch of coast and its date"
+- fact: "Maroubra Beach was named a National Surfing Reserve in 2006, the second beach of Australia after Bells Beach"
+  subject: sydney/maroubra-beach
+  class: designation
+  missing: "a surfers' body's reserve over a stretch of coast and its date"
+- fact: "The rock pool at North Narrabeen, at the northern end of Narrabeen Beach, was opened in March 1934"
+  subject: sydney/narrabeen-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The rock pool of Newport Beach was opened early in 1926"
+  subject: sydney/newport-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The rock pool of Bilgola Beach was built in the 1960s"
+  subject: sydney/bilgola-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "A large circular swimming enclosure that could hold 3,000 spectators was built at Clifton Gardens on Chowder Bay by Sydney Ferries Limited after 1906 and burnt down in 1956"
+  subject: sydney/chowder-bay
+  class: field-scope
+  missing: "a lost work on a natural bay, which states no construction of its own"
+- fact: "The sand of Clontarf Beach was washed away by the tsunami of the Chilean earthquake of 1960"
+  subject: sydney/clontarf-beach
+  class: part-state
+  missing: "a loss and a return of a natural place, which has no ruined state"
+- fact: "The netted tidal baths of Gunnamatta Bay were built in 1915"
+  subject: sydney/gunnamatta-bay
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The campground of North Era Beach in Royal National Park was closed for good in 2023"
+  subject: sydney/north-era-beach
+  class: part-state
+  missing: "the closure of one part of a place while the rest stands open"
+- fact: "The rock pool of Whale Beach was built by unemployed labour in the 1930s"
+  subject: sydney/whale-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "Wylie's Baths were added to the New South Wales State Heritage Register on 14 November 2003, and the National Trust of Australia has classified them"
+  subject: sydney/wylie-s-baths
+  class: designation
+  missing: "a state's listing of a swimming pool and its year"
+- fact: "Bathing places stood on the shore of the Andrew (Boy) Charlton Pool in Woolloomooloo Bay long before it, from Mrs Biggs's ladies' baths of 1833 on, and Australia's first official swimming races were held in the Gentlemen's Baths on 14 February 1846"
+  subject: sydney/andrew-boy-charlton-pool
+  class: founding
+  missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+- fact: "The cabins of Burning Palms were added to the New South Wales State Heritage Register on 27 April 2012, with those of Little Garie and Era, as the Royal National Park Coastal Cabin Communities"
+  subject: sydney/burning-palms-beach
+  class: designation
+  missing: "a state's listing of cabins beside a beach and its year"
+- fact: "Cobblers Beach is designated as a nude bathing area"
+  subject: sydney/cobblers-beach
+  class: designation
+  missing: "a rule of who may bathe how at a beach; no page read gives its year"
+- fact: "The rock pool of Collaroy Beach was officially opened in 1926, though it was there earlier, and deepened in 1937"
+  subject: sydney/collaroy-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The builders of Fairy Bower Pool at Manly were local residents, who are not named"
+  subject: sydney/fairy-bower-pool
+  class: many-hands
+  missing: "the makers of a work made by many hands, most of them unnamed"
+- fact: "The wall of Lake Parramatta Dam has been on the New South Wales State Heritage Register since 23 March 2012, and has an indicative listing on the former Register of the National Estate"
+  subject: sydney/lake-parramatta
+  class: designation
+  missing: "a state's listing of a dam and its year"
+- fact: "Lake Parramatta Reserve was proclaimed a Wildlife Refuge on 5 December 2012"
+  subject: sydney/lake-parramatta
+  class: designation
+  missing: "a protected area over a place and since when"
+- fact: "Swimming in Lake Parramatta was not allowed from 1940 until January 2015, for its poor water, while the reserve stayed open"
+  subject: sydney/lake-parramatta
+  class: part-state
+  missing: "the closure of one part of a place while the rest stands open"
+- fact: "McIver's Ladies Baths at Coogee were added to the New South Wales State Heritage Register on 18 November 2011"
+  subject: sydney/mciver-s-ladies-baths
+  class: designation
+  missing: "a state's listing of a swimming pool and its year"
+- fact: "North Sydney Olympic Pool has been a heritage item of the council's Local Environment Plan since 1989"
+  subject: sydney/north-sydney-olympic-pool
+  class: designation
+  missing: "a council's heritage listing of a building and its year"
+- fact: "The ocean pool of Oak Park at Cronulla was finished in its present form in 1931, in place of a bathing area that residents cut out in about 1909"
+  subject: sydney/oak-park-cronulla
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "Obelisk Beach is designated by law as a beach where clothes are optional"
+  subject: sydney/obelisk-beach
+  class: designation
+  missing: "a rule of who may bathe how at a beach; no page read gives its year"
+- fact: "The rock pool of Queenscliff Beach was built in 1937"
+  subject: sydney/queenscliff-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "Remains of Aboriginal ancestors have been returned to Country and buried again at Reef Beach, at a burial site whose access is restricted"
+  subject: sydney/reef-beach
+  class: part-state
+  missing: "the closure of one part of a place while the rest stands open"
+- fact: "The shark net at Shark Beach in Nielsen Park is in place only in the summer months"
+  subject: sydney/shark-beach
+  class: part-state
+  missing: "a state of one part of a place in some months of each year"
+- fact: "A new sea wall was built at Shark Beach in Nielsen Park between 2022 and December 2024, in place of one of the 1930s that a storm damaged in 2016"
+  subject: sydney/shark-beach
+  class: field-scope
+  missing: "a wall built on a natural beach, which states no construction of its own"
+- fact: "Balmoral Beach is on the former Register of the National Estate as the Balmoral Beach Conservation Area"
+  subject: sydney/balmoral-beach
+  class: designation
+  missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+- fact: "The promenade of Balmoral Beach was built in the 1920s, its southern part finished in 1927; with it came the rotunda and the bridge to Rocky Point"
+  subject: sydney/balmoral-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The rock pool of Freshwater Beach was built in 1925"
+  subject: sydney/freshwater-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "Cronulla Beach is a National Surfing Reserve"
+  subject: sydney/cronulla-beach
+  class: designation
+  missing: "a surfers' body's reserve over a stretch of coast and its date"
+- fact: "The first baths on the rocks beside Cronulla Beach were built in 1941, and the rock pool has its present form from the early 1990s"
+  subject: sydney/cronulla-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The rock pool of Clovelly Beach was built in the 1960s"
+  subject: sydney/clovelly-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "Of the ocean pools of Coogee Beach, Giles Baths were built in 1902 and the Ross Jones Memorial Pool in 1947"
+  subject: sydney/coogee-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"
+- fact: "The sea wall of Bondi Beach was built between 1911 and 1920; two groynes on the beach were demolished in 1942"
+  subject: sydney/bondi-beach
+  class: field-scope
+  missing: "the building of a part of a natural place, which states no construction of its own"

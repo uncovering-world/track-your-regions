@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mona-vale-beach
+ids: {wikidata: Q21906168}
+statements:
+  name: Mona Vale Beach
+  shape: area
+  location: {value: {lat: -33.68194, lon: 151.31194}, source: "https://beachsafe.org.au/beach/nsw/pittwater/mona-vale/mona-vale", note: "on the sand of the main beach"}
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/mona-vale-beach", note: "lifesavers at the surf club; The Basin, to the north, has no patrol (page of 2026)"}
+  visible: something
+  picture: "Mona Vale Beach - panoramio (1).jpg"
+  outline: {osm: way/13858412}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/mona-vale-beach"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/mona-vale-rock-pool"
+  - "https://en.wikipedia.org/wiki/Mona_Vale,_New_South_Wales"
+  - "https://oceanpoolsnsw.net.au/mona-vale-rock-pool-nsw-2103/"
+  - "https://beachsafe.org.au/beach/nsw/pittwater/mona-vale/mona-vale"
+notes: |
+  Two beaches parted by a broad rock platform: the main one, a kilometre long, and to the north of it the more sheltered bay called
+  The Basin. The undertow in the gully beside the platform can trouble swimmers.
+  Two rock pools on the platform are ringed by water at high tide. The larger is of 30 metres by its own page of sydney.com and of 25
+  by the beach's; a newspaper wrote of a pool here in December 1930. Aboriginal people knew the area as Bongin Bongin. The
+  article is of the suburb.

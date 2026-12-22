@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: north-sydney-olympic-pool
+ids: {wikidata: Q16934052}
+statements:
+  name: North Sydney Olympic Pool
+  alias: [North Sydney Pool]
+  shape: point
+  location: {value: {lat: -33.849278, lon: 151.211199}, source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool"}
+  address: "4 Alfred Street South, Milsons Point NSW 2061"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: milsons-point, source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool"}
+  construction:
+    - {from: "2021-03", until: "2026-05", source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool", note: "most of the complex rebuilt: by the plans of 2019, the 50-metre pool, the grandstands and the 25-metre pool, with a gym and changing rooms"}
+    - {until: "2001", source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool", note: "an indoor pool of 25 metres on top of the grandstands, pulled down in 2021"}
+    - {until: "1936-04-04", source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool", note: "opened, on the ground of the workshops of the Harbour Bridge"}
+  maker:
+    - {value: Icon Construction, role: builder, source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool", note: "of the rebuilding of 2021 to 2026"}
+    - {value: Rudder & Grout, role: architect, source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool", note: "of the pool of 1936"}
+  use: {value: swimming pool, from: "1936-04-04", source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool"}
+  closure: {from: "2021-02-28", until: "2026-08-07", source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool", note: "for the rebuilding; the pool's own news of 31 July 2026 gives the same day of reopening"}
+  stood: {from: "1936-04-04", source: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool"}
+  access: {value: open, source: "https://northsydneyolympicpool.com.au/casual-entry/", note: "by ticket, $11 for an adult, $8.80 for a child and $7.50 for a spectator (page of December 2026); Monday to Friday 5:30-21:00, weekends 7:00-18:30, by the page of the outdoor pool, with other hours over the summer holidays"}
+  season_rule: "open all year save Christmas Day and Good Friday; on 31 December 2026 to 14:00, then by the ticket of a New Year's party"
+  visible: something
+  website: https://northsydneyolympicpool.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool"
+  picture: {rule: "the outdoor pool as it was rebuilt and opened again in August 2026"}
+  outline: {osm: way/207298636}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/North_Sydney_Olympic_Pool"
+  - "https://northsydneyolympicpool.com.au/"
+  - "https://northsydneyolympicpool.com.au/about-us/"
+  - "https://northsydneyolympicpool.com.au/casual-entry/"
+  - "https://northsydneyolympicpool.com.au/visit-us/"
+  - "https://northsydneyolympicpool.com.au/swim/our-pools/the-olympic-pool/"
+  - "https://northsydneyolympicpool.com.au/news/come-for-a-dip-at-sydneys-wonder-pool/"
+  - "https://northsydneyolympicpool.com.au/news/make-a-splash-this-new-years-eve-at-north-sydney-olympic-pool/"
+  - "https://oceanpoolsnsw.net.au/north-sydney-olympic-pool-nsw-2000/"
+unmodelled:
+  - fact: "North Sydney Olympic Pool has been a heritage item of the council's Local Environment Plan since 1989"
+    missing: "a council's heritage listing of a building and its year"
+notes: |
+  An outdoor pool of 50 metres on the harbour's edge between the Harbour Bridge and Luna Park, with an indoor lap pool
+  and a pool for lessons. It was built with art deco decoration in the Inter-War Free Classical style. The pool held
+  the swimming and diving of the Empire Games in February 1938, and 86 world records were set in it, ten of them by
+  Dawn Fraser. The outdoor pool is heated, first in 2000 by the article and from 1972 by Simon Duffin's page. The
+  rebuilding took years longer than planned, and its cost was put at 122 million dollars in April 2026. Wikipedia's
+  older pictures show the pool as it was before 2021.

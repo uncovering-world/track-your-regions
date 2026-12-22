@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: obelisk-beach
+ids: {wikidata: Q7074702}
+statements:
+  name: Obelisk Beach
+  shape: area
+  location: {value: {lat: -33.82972, lon: 151.26083}, source: "https://beachsafe.org.au/beach/nsw/mosman/mosman/obelisk-beach", note: "on the sand"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://en.wikipedia.org/wiki/Obelisk_Beach"}
+  access: {value: open, source: "https://mosman.nsw.gov.au/recreation/beaches", note: "a nude bathing area (page of September 2026)"}
+  visible: something
+  website: https://mosman.nsw.gov.au/recreation/beaches
+  wikipedia_url: "https://en.wikipedia.org/wiki/Obelisk_Beach"
+  picture: "ObeliskBeachNSW2.jpg"
+  outline: {osm: way/112266963}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Obelisk_Beach"
+  - "https://mosman.nsw.gov.au/recreation/beaches"
+  - "https://en.wikipedia.org/wiki/Mosman,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/mosman/mosman/obelisk-beach"
+unmodelled:
+  - fact: "Obelisk Beach is designated by law as a beach where clothes are optional"
+    missing: "a rule of who may bathe how at a beach; no page read gives its year"
+notes: |
+  A nude beach on the southern side of Middle Head, part of Obelisk Bay, used mostly by gay men. In 1815 Governor Macquarie gave
+  Bungaree land on Georges Head and named him 'Chief of the Broken Bay Tribe', and he and his family kept a fishing boat on this
+  beach. Painters worked here in the early 20th century.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jibbon-beach
+ids: {wikidata: Q21909937}
+statements:
+  name: Jibbon Beach
+  shape: area
+  location: {value: {lat: -34.08149, lon: 151.16223}, source: "https://www.openstreetmap.org/way/172616049", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 2 m outside it"}
+  address: "1 Neil Street, Bundeena NSW 2230"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/jibbon-beach", note: "the same page calls it the beach at the eastern end of Bundeena, the village that the park surrounds"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/jibbon-beach", note: "no patrols and no facilities (page of 2026); an unofficial naturist beach, by the article on the park"}
+  visible: something
+  picture: "Jibbon Beach at Twilight.jpg"
+  outline: {osm: way/172616049}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-south/bundeena/attractions/jibbon-beach"
+  - "https://en.wikipedia.org/wiki/Royal_National_Park"
+  - "https://beachsafe.org.au/beach/nsw/sutherland-shire/bundeena/jibbon"
+  - "https://www.wikidata.org/wiki/Q21909937"
+  - "https://www.openstreetmap.org/way/172616049"
+notes: |
+  A crescent of sand about 800 metres long that looks north over the mouth of Port Hacking. The Jibbon Loop Track to the Aboriginal rock
+  engravings of Jibbon Head, which have a file of their own, starts from it. The name is from a Dharawal word for a sandbar at low
+  tide by sydney.com, and from their name for Port Hacking, Djeebun, by the article of the park. It has no article.

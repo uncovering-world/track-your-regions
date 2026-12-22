@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coogee-beach
+ids: {wikidata: Q21957520}
+statements:
+  name: Coogee Beach
+  shape: area
+  location: {value: {lat: -33.92083, lon: 151.25822}, source: "https://beachsafe.org.au/beach/nsw/randwick/coogee/coogee", note: "on the sand"}
+  address: "Arden Street, Coogee NSW 2034"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/coogee-beach", note: "page of 2026; patrolled all year, by sydney.com's list of the best beaches"}
+  visible: something
+  picture: "AUS Sydney, Randwick, Coogee Beach 008.jpg"
+  outline: {osm: way/29388919}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coogee,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/coogee/attractions/coogee-beach"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+  - "https://beachsafe.org.au/beach/nsw/randwick/coogee/coogee"
+  - "https://en.wikipedia.org/wiki/Wylie's_Baths"
+unmodelled:
+  - fact: "An amusement pier 180 metres long, with a theatre, a ballroom and a restaurant, stood at Coogee Beach from 24 July 1928 until 1934, when it was demolished after damage by the surf"
+    missing: "a lost work on a natural beach, which states no construction of its own"
+  - fact: "Of the ocean pools of Coogee Beach, Giles Baths were built in 1902 and the Ross Jones Memorial Pool in 1947"
+    missing: "the building of a part of a natural place, which states no construction of its own"
+notes: |
+  A sandy bay with a grassy reserve and a promenade behind it. Wedding Cake Island, a rocky reef about 800 metres off
+  the southern headland, shelters it from the roughest seas, but the sand drops off fast at the water's edge and large
+  surf breaks hard on it. The name is said to be from an Aboriginal word for a smelly place, after seaweed drying on
+  the beach; the article also gives Bobroi as a name recalled for the place. The walk from Bondi ends here. Four ocean
+  pools lie on its rocks by sydney.com, two of which have files of their own: McIver's Ladies Baths and Wylie's Baths,
+  to the south. The memorial to victims of the Bali bombing of 2002 is above the northern end. The article is of the
+  suburb.

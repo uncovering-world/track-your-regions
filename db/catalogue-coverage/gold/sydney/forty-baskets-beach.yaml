@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: forty-baskets-beach
+ids: {wikidata: Q21957106}
+statements:
+  name: Forty Baskets Beach
+  shape: area
+  location: {value: {lat: -33.80366, lon: 151.2702}, source: "https://www.openstreetmap.org/way/23240573", note: "inside OpenStreetMap's outline of the beach; the tourist board's point lies 103 m outside it. Wikidata's point is about 700 metres to the north and Beachsafe's about 600; no page read shows which is on the sand"}
+  address: "Forty Baskets Track, Balgowlah Heights NSW 2093"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/forty-baskets-beach", note: "down stairs from above Beatty Street or on foot along the shore from North Harbour Reserve (page of 2026)"}
+  visible: something
+  picture: {rule: "the beach of Forty Baskets with its tidal pool, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/23240573}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/forty-baskets-beach"
+  - "https://www.sydney.com/articles/secret-beaches-in-sydney"
+  - "https://www.wikidata.org/wiki/Q21957106"
+  - "https://beachsafe.org.au/beach/nsw/manly/fairlight/forty-baskets"
+  - "https://www.openstreetmap.org/way/23240573"
+notes: |
+  A harbour beach on the walk from the Spit to Manly, with an enclosed tidal pool, a boardwalk on one side of it, and a small grassy
+  reserve shaded by Norfolk pines. When the tide is very high the walk cannot pass along the beach. It has no article.

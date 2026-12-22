@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: freshwater-beach
+ids: {wikidata: Q5503110}
+statements:
+  name: Freshwater Beach
+  shape: area
+  location: {value: {lat: -33.78173, lon: 151.2909}, source: "https://beachsafe.org.au/beach/nsw/warringah/queenscliff/freshwater", note: "on the sand"}
+  address: "Ocean View Road, Freshwater NSW 2096"
+  placed_in: Australia > New South Wales > Sydney
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/freshwater-beach", note: "page of 2026; patrolled from September to May, by sydney.com's list of the best beaches"}
+  visible: something
+  picture: "Freshwater Beach (4571142312).jpg"
+  outline: {osm: way/4042219}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Freshwater,_New_South_Wales"
+  - "https://en.wikipedia.org/wiki/Manly,_New_South_Wales"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/freshwater-beach"
+  - "https://www.sydney.com/articles/best-beaches-in-sydney"
+  - "https://oceanpoolsnsw.net.au/freshwater-rock-pool-freshwater-nsw-2096/"
+  - "https://beachsafe.org.au/beach/nsw/warringah/queenscliff/freshwater"
+unmodelled:
+  - fact: "Freshwater Beach is in the Manly-Freshwater World Surfing Reserve, declared on 10 March 2012 over the shore from Freshwater Beach to Shelly Beach"
+    missing: "a surfers' body's reserve over a stretch of coast and its date"
+  - fact: "The rock pool of Freshwater Beach was built in 1925"
+    missing: "the building of a part of a natural place, which states no construction of its own"
+notes: |
+  A beach between two headlands north of Manly, where the Hawaiian swimmer Duke Kahanamoku showed Australians how to ride a
+  surfboard. The article has the day as 24 December 1914 and sydney.com as 10 January 1915. A life-size statue of him stands on
+  the northern headland. The beach was named after a creek of fresh water that ran down to it.
+  A saltwater pool of 50 metres lies at its northern end, by the beach's page and by Simon Duffin's of the ocean pools; sydney.com's
+  list of the best beaches puts it at the southern one. The article is of the suburb, which was called Harbord until 2008.

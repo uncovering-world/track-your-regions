@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karloo-pools
+ids: {}
+statements:
+  name: Karloo Pools
+  alias: [Karloo Pool]
+  shape: point
+  location: {value: {lat: -34.0919, lon: 151.02978}, source: "https://www.openstreetmap.org/way/32236793", note: "inside OpenStreetMap's outline of the pool; the park service's point lies 6 m outside it. The point of the page's virtual tour, on the track beside the water; pictures of the pool on Commons are placed within 20 metres of it"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: royal-national-park, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track"}
+  access: {value: open, source: "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track", note: "on foot by the Karloo walking track from Heathcote train station, 10 km there and back to Uloola Falls; the track can be boggy after rain (page of 2026)"}
+  visible: something
+  website: https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track
+  picture: "Karloo Pools - panoramio (3).jpg"
+  outline: {osm: way/32236793}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track"
+  - "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track/visitor-info"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/attractions/karloo-walking-track"
+  - "https://www.openstreetmap.org/way/32236793"
+notes: |
+  A freshwater swimming hole in the bush of Royal National Park, a popular place for a dip and a picnic on the walk from Heathcote. The
+  way down has short steep hills and many steps. The park's page writes of one Karloo Pool. It has no Wikidata item and no article.

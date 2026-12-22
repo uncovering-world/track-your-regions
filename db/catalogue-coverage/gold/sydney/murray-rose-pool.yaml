@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: murray-rose-pool
+ids: {wikidata: Q125469771}
+statements:
+  name: Murray Rose Pool
+  alias:
+    - {value: Redleaf Pool, from: "1941-12", until: "2012-08", source: "https://www.woollahra.nsw.gov.au/Recreation/Harbourside-Beaches-Bays-and-Baths/Murray-Rose-Pool", note: "until the council renamed it"}
+  shape: point
+  location: {value: {lat: -33.87148, lon: 151.24712}, source: "https://www.openstreetmap.org/way/993893902", note: "inside OpenStreetMap's outline of the pool; the tourist board's point lies 61 m outside it"}
+  address: "536 New South Head Road, Double Bay NSW 2028"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: double-bay, source: "https://www.sydney.com/destinations/sydney/sydney-east/double-bay/attractions/redleaf-beach"}
+  construction: {until: "1941-12", source: "https://oceanpoolsnsw.net.au/murray-rose-pool-formerly-redleaf-pool-double-bay-2028/", note: "opened"}
+  use: {value: harbour pool, from: "1941-12", source: "https://oceanpoolsnsw.net.au/murray-rose-pool-formerly-redleaf-pool-double-bay-2028/"}
+  stood: {from: "1941-12", source: "https://oceanpoolsnsw.net.au/murray-rose-pool-formerly-redleaf-pool-double-bay-2028/"}
+  access: {value: open, source: "https://www.woollahra.nsw.gov.au/Recreation/Harbourside-Beaches-Bays-and-Baths/Murray-Rose-Pool", note: "down stairs from New South Head Road; no dogs (page of December 2026)"}
+  visible: something
+  website: https://www.woollahra.nsw.gov.au/Recreation/Harbourside-Beaches-Bays-and-Baths/Murray-Rose-Pool
+  picture: "Redleaf Pool at dusk (Point Piper, Double Bay, New South Wales - 2 May 2007).jpg"
+  outline: {osm: way/993893902}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.woollahra.nsw.gov.au/Recreation/Harbourside-Beaches-Bays-and-Baths/Murray-Rose-Pool"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/double-bay/attractions/redleaf-beach"
+  - "https://oceanpoolsnsw.net.au/murray-rose-pool-formerly-redleaf-pool-double-bay-2028/"
+  - "https://www.wikidata.org/wiki/Q125469771"
+  - "https://www.openstreetmap.org/way/993893902"
+notes: |
+  A tidal enclosure of about 90 by 60 metres in the harbour, netted against sharks, with a walk on pontoons round it and a kiosk on the
+  slope above. It lies at the western end of the beach that sydney.com calls Redleaf Beach and Simon Duffin's page Seven Shillings
+  Beach. It is named after the Olympic swimmer Murray Rose, who learnt to swim in it. It has no article.

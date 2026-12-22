@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castle-rock-beach
+ids: {wikidata: Q21957160}
+statements:
+  name: Castle Rock Beach
+  shape: area
+  location: {value: {lat: -33.81164, lon: 151.25905}, source: "https://www.openstreetmap.org/way/180522305", note: "inside OpenStreetMap's outline of the beach; Beachsafe's point lies 18 m outside it. Wikidata's point is about 400 metres to the south"}
+  address: "17 Ogilvy Road, Clontarf NSW 2093"
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: sydney-harbour-national-park, source: "https://www.sydney.com/articles/secret-beaches-in-sydney", note: "so in the caption of its picture"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/castle-rock-beach", note: "on foot only (page of 2026), from the Spit Bridge to Manly Walk or from Cutler Road, down worn stone steps"}
+  visible: something
+  picture: "Castle Rock - panoramio (5).jpg"
+  outline: {osm: way/180522305}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/manly/attractions/castle-rock-beach"
+  - "https://www.sydney.com/articles/secret-beaches-in-sydney"
+  - "https://en.wikipedia.org/wiki/Clontarf,_New_South_Wales"
+  - "https://beachsafe.org.au/beach/nsw/manly/clontarf/castle-rock"
+  - "https://www.wikidata.org/wiki/Q21957160"
+  - "https://www.openstreetmap.org/way/180522305"
+notes: |
+  A secluded strip of sand 30 metres long and five wide, below sandstone slopes covered with bush, with a large boulder standing free
+  in the shallows. People come to swim and to watch the sun go down. It has no article.

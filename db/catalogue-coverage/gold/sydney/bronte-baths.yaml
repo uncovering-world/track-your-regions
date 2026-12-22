@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bronte-baths
+ids: {wikidata: Q125487046}
+statements:
+  name: Bronte Baths
+  alias: [Bronte ocean pool, Bronte Rock Pool]
+  shape: point
+  location: {value: {lat: -33.90525, lon: 151.26928}, source: "https://www.wikidata.org/wiki/Q125487046"}
+  placed_in: Australia > New South Wales > Sydney
+  within: {value: bronte-beach, source: "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools", note: "on the rocks at the southern end of the beach"}
+  construction: {until: "1887", source: "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools", note: "the pool dates back to 1887 and keeps much the same shape"}
+  use: {value: ocean pool, from: "1887", source: "https://oceanpoolsnsw.net.au/bronte-rock-pool-nsw-2024/"}
+  stood: {from: "1887", source: "https://oceanpoolsnsw.net.au/bronte-rock-pool-nsw-2024/", note: "opened"}
+  access: {value: open, source: "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools", note: "free, every day, but shut for about eight hours once a week for cleaning, on Wednesdays by the text and on Thursdays by the timetable of 2027, and in dangerous surf (page of December 2026)"}
+  visible: something
+  website: https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools
+  picture: "Bronte pool, New South Wales.jpg"
+  outline: {osm: way/103913121}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.waverley.nsw.gov.au/explore-waverley/our-beaches-and-ocean-pools/our-ocean-pools"
+  - "https://www.sydney.com/destinations/sydney/sydney-east/bondi/attractions/bronte-beach-and-baths"
+  - "https://oceanpoolsnsw.net.au/bronte-rock-pool-nsw-2024/"
+  - "https://en.wikipedia.org/wiki/Bronte,_New_South_Wales"
+  - "https://www.wikidata.org/wiki/Q125487046"
+notes: |
+  A saltwater pool of 30 metres under the cliff at the southern end of Bronte Beach, with a shallow part for children. Waves
+  come over its wall around high tide. In its first year men and women were given separate hours. The article of the suburb
+  has it that the stroke called the Australian crawl is believed to have been first seen here in 1899.
+  The council says that the pool will close for a time for works starting in March 2027. It has no article of its own.

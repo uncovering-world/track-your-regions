@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-parramatta
+ids: {wikidata: Q21957564}
+statements:
+  name: Lake Parramatta
+  alias: [Lake Parramatta Reserve]
+  shape: area
+  location: {value: {lat: -33.79, lon: 151.0075}, source: "https://en.wikipedia.org/wiki/Lake_Parramatta", note: "at the lake"}
+  address: "28 Bourke Street, North Parramatta NSW 2151"
+  placed_in: Australia > New South Wales > Sydney
+  construction:
+    - {from: "2024-04", until: "2024-09", source: "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/waterways/lake-parramatta", note: "the swimming area rebuilt with a sloping sandy beach, a retaining wall under the water and paths"}
+    - {until: "1898", source: "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/lake-parramatta-reserve-visitor-guide", note: "the dam raised by 3.3 metres with a concrete rim"}
+    - {from: "1855-06", until: "1856-09", source: "https://en.wikipedia.org/wiki/Lake_Parramatta", note: "the dam of sandstone blocks across Hunts Creek; the stones were cut after the tender of November 1853, and the work stopped for want of money in August 1855"}
+  maker:
+    - {value: Percy Simpson, role: designer, source: "https://en.wikipedia.org/wiki/Lake_Parramatta", note: "of the plans of the dam"}
+    - {value: W. Randle, role: builder, source: "https://en.wikipedia.org/wiki/Lake_Parramatta", note: "the contractor of the dam of 1856"}
+  use:
+    - {value: swimming place, from: "2015-01", source: "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/waterways/lake-parramatta"}
+    - {value: swimming place, from: "1920", until: "1940", source: "https://en.wikipedia.org/wiki/Lake_Parramatta"}
+    - {value: bathing pool, from: "1856-09", until: "1881~", source: "https://en.wikipedia.org/wiki/Lake_Parramatta", note: "for boys, in the first 25 years of the dam"}
+    - {value: water supply, from: "1856-09", until: "1909", source: "https://en.wikipedia.org/wiki/Lake_Parramatta", note: "at first only to fill the older Town Dam; piped to the town from 1881"}
+  stood: {from: "1856-09", source: "https://en.wikipedia.org/wiki/Lake_Parramatta"}
+  access: {value: open, source: "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/lake-parramatta-reserve-visitor-guide", note: "gates 6:30-17:30, to 19:30 in daylight saving time, by the Lackey Street entrance; no cats, and dogs on a lead (page of 2026)"}
+  season_rule: "swimming only while lifeguards are there: 11:00-19:00 at weekends in the season of 2026-27, and every day from 5 December"
+  visible: something
+  website: https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/waterways/lake-parramatta
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Parramatta"
+  picture: "LakeParramatta2019.jpg"
+  outline: {osm: way/8654596}
+kinds:
+  beaches-and-swimming: {}
+  national-parks-and-reserves: {}
+  bridges-and-engineering: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lake_Parramatta"
+  - "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/waterways/lake-parramatta"
+  - "https://www.cityofparramatta.nsw.gov.au/environment/natural-areas/bushland/lake-parramatta-reserve-visitor-guide"
+  - "https://www.cityofparramatta.nsw.gov.au/community/aquatic-centres-and-swimming/swimming-at-lake-parramatta"
+  - "https://www.cityofparramatta.nsw.gov.au/community/parks-and-public-spaces/find-a-park-or-reserve/lake-parramatta-reserve"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/lake-parramatta-reserve-and-recreation-area"
+unmodelled:
+  - fact: "The wall of Lake Parramatta Dam has been on the New South Wales State Heritage Register since 23 March 2012, and has an indicative listing on the former Register of the National Estate"
+    missing: "a state's listing of a dam and its year"
+  - fact: "Lake Parramatta Reserve was proclaimed a Wildlife Refuge on 5 December 2012"
+    missing: "a protected area over a place and since when"
+  - fact: "Swimming in Lake Parramatta was not allowed from 1940 until January 2015, for its poor water, while the reserve stayed open"
+    missing: "the closure of one part of a place while the rest stands open"
+notes: |
+  A lake of 10.5 hectares behind an old arch dam, in 73 hectares of bush two kilometres from the centre of Parramatta, with a swimming area,
+  boats for hire, a playground and walking tracks. The council calls the dam the first large one built in Australia. Edward Orpen Moriarty
+  supervised its building, and C. W. Darley recommended raising it. Shelters, hand stencils and middens of the Burramatagal are in the reserve.
