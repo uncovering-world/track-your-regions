@@ -44,6 +44,41 @@ if (isSmtpConfigured) {
 // =============================================================================
 
 /**
+ * Tell the person that their account was asked to be deleted, the day it is
+ * erased, and how to keep it (#1176). It holds no link that acts: whoever asked
+ * may be a stolen session's holder, and signing in is what tells the two apart.
+ * Rejects where it cannot be sent, and the caller goes on without it.
+ */
+export async function sendDeletionEmail(to: string, erasedAfter: Date): Promise<void> {
+  // A letter has no reader's locale or time zone, so the day is UTC's and says so.
+  const day = `${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(erasedAfter)} (UTC)`;
+  const paragraphs = [
+    'You asked us to delete your account. Nobody else can see your name there any more, and you are signed out everywhere.',
+    `On ${day} we erase the account with your visits, trips and notes.`,
+    'To keep it, sign in before that day and cancel the deletion.',
+    'If you did not ask for this, sign in and cancel it. Then change your password, if you have one.',
+  ];
+  const info = await transporter.sendMail({
+    from: EMAIL_FROM,
+    to,
+    subject: `Your account will be erased on ${day} — Track Your Regions`,
+    text: `Your account will be erased\n\n${paragraphs.join('\n\n')}\n\n${FRONTEND_URL}`,
+    html: `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 16px;">
+      <h2 style="color: #1a1a1a; margin-bottom: 16px;">Your account will be erased</h2>
+      ${paragraphs.map((paragraph) => `<p style="color: #4a4a4a; line-height: 1.5;">${paragraph}</p>`).join('\n      ')}
+      <p><a href="${FRONTEND_URL}" style="color: #1976d2;">Open Track Your Regions</a></p>
+    </div>
+  `,
+  });
+
+  if (!isSmtpConfigured) {
+    // Development: the letter itself, as a verification email is printed.
+    console.log(`\n📧 ACCOUNT DELETION EMAIL (dev mode)\n${(JSON.parse(info.message) as { text: string }).text}\n`);
+  }
+}
+
+/**
  * Send a verification email with a clickable link.
  * In development (no SMTP), the email content is printed to the console. A
  * production server never gets here without SMTP: `validateEnv` refuses to

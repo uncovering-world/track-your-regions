@@ -10,9 +10,10 @@
 
 import { defineRoute, REDIRECT } from '../api/route.js';
 import {
-  AuthMessage, CodeExchangeAnswer, LoggedOut, PasswordChanged, PublicUser, SessionStarted,
+  AccountErased, AuthMessage, CodeExchangeAnswer, DeletionRequested, LoggedOut, PasswordChanged, PublicUser, SessionStarted,
   SignInAnswer,
 } from '../api/responses/auth.js';
+import { cancelAccountDeletion, deleteAccount, eraseAccountNow } from '../controllers/auth/accountDeletionController.js';
 import {
   changePassword, exchangeCode, getProfile, login, logout, refresh, register, resendVerification, verifyEmail,
 } from '../controllers/auth/authController.js';
@@ -23,10 +24,11 @@ import {
   refreshLimiter,
   verifyEmailLimiter,
   exchangeCodeLimiter,
+  deletionChoiceLimiter,
   resendLimiter,
 } from '../middleware/rateLimiter.js';
 import {
-  changePasswordSchema, exchangeCodeSchema, googleStartQuerySchema, loginSchema, registerSchema,
+  changePasswordSchema, deleteAccountSchema, deletionTokenSchema, exchangeCodeSchema, googleStartQuerySchema, loginSchema, registerSchema,
   resendVerificationSchema, verifyEmailSchema,
 } from '../types/auth.js';
 
@@ -102,6 +104,35 @@ export const authRoutes = [
     body: changePasswordSchema,
     response: PasswordChanged,
     handler: changePassword,
+  }),
+
+  // ===========================================================================
+  // Deleting one's own account (#1176, ADR-0282)
+  // ===========================================================================
+  // The sign-in's own limiter and its bucket: a password guessed here counts
+  // with those guessed there.
+  defineRoute({
+    method: 'post', path: '/delete-account', access: 'signed-in', cache: 'no-store', limiter: loginLimiter,
+    summary: 'Ask for the account to be deleted: hide it, end its sessions, and erase it after 14 days',
+    body: deleteAccountSchema,
+    response: DeletionRequested,
+    handler: deleteAccount,
+  }),
+  // Public, since the account has no session: what each takes is the one-time
+  // token its sign-in answered.
+  defineRoute({
+    method: 'post', path: '/cancel-deletion', access: 'public', cache: 'token', limiter: deletionChoiceLimiter,
+    summary: 'Keep an account that waits to be erased, and sign in to it',
+    body: deletionTokenSchema,
+    response: SessionStarted,
+    handler: cancelAccountDeletion,
+  }),
+  defineRoute({
+    method: 'post', path: '/erase-account', access: 'public', cache: 'no-store', limiter: deletionChoiceLimiter,
+    summary: 'Erase an account that waits to be erased now',
+    body: deletionTokenSchema,
+    response: AccountErased,
+    handler: eraseAccountNow,
   }),
 
   // ===========================================================================
