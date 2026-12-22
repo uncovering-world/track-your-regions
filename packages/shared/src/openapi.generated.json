@@ -27985,7 +27985,7 @@
             ]
           },
           "curator_name": {
-            "description": "The curator as they chose to be named, null where they chose nothing — or where no curator acted: the catalogue's own merge of two places sharing a Wikidata item (ADR-0086).",
+            "description": "The curator as they chose to be named, or that their account is deleted; null where they chose nothing — or where no curator acted: the catalogue's own merge of two places sharing a Wikidata item (ADR-0086).",
             "type": [
               "string",
               "null"
@@ -28423,9 +28423,10 @@
                 "type": "null"
               }
             ],
-            "description": "Who acted; null for an act a sync run took itself (a `merged`)."
+            "description": "Who acted; null for an act a sync run took itself (a `merged`), and once the curator's account is deleted."
           },
           "curator_name": {
+            "description": "The curator by name, or that their account is deleted; null where they gave none, and where no curator acted.",
             "type": [
               "string",
               "null"
@@ -28844,7 +28845,7 @@
             ]
           },
           "acceptedBy": {
-            "description": "The display name of whoever accepted it, where the account still exists.",
+            "description": "The display name of whoever accepted it, or that their account is deleted; null where they gave none.",
             "type": [
               "string",
               "null"
@@ -33894,7 +33895,7 @@
         "properties": {
           "by": {
             "type": "string",
-            "description": "The curator, or \"a curator\" where they set no display name."
+            "description": "The curator, or \"a curator\" where they set no display name; that their account is deleted, where it is."
           },
           "at": {
             "type": "string",
@@ -44624,7 +44625,7 @@
             "description": "Null on one a curator entered without a proposal."
           },
           "decidedBy": {
-            "description": "The curator who confirmed or last corrected it, by name; null where unknown.",
+            "description": "The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.",
             "type": [
               "string",
               "null"
@@ -45713,7 +45714,7 @@
             "description": "Null on one a curator entered without a proposal."
           },
           "decidedBy": {
-            "description": "The curator who confirmed or last corrected it, by name; null where unknown.",
+            "description": "The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.",
             "type": [
               "string",
               "null"
@@ -56059,7 +56060,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The admin who started the run; null once their account is deleted."
           },
           "triggered_by_name": {
             "type": [
@@ -56318,7 +56320,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The admin who started the run; null once their account is deleted."
           },
           "triggered_by_name": {
             "type": [

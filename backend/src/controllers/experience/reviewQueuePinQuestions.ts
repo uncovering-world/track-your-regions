@@ -40,7 +40,7 @@ export interface PinQuestionContext {
  */
 export const PINNED_BY = `LEFT JOIN LATERAL (
       SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note,
-             cl.curator_id, cl.region_id, cl.action, cl.reason_code
+             cl.curator_id, cl.actor, cl.region_id, cl.action, cl.reason_code
         FROM experience_curation_log cl
        WHERE (cl.action IN ('admission_overridden', 'admission_confirmed', 'arrival_refused', 'admission_pin_kept', 'kept_out',
                             'kind_added')
@@ -62,7 +62,7 @@ export const PINNED_BY = `LEFT JOIN LATERAL (
  * its history leave it what it was: a membership no run offers.
  */
 export const ADDED_BY = `LEFT JOIN LATERAL (
-      SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.curator_id, cl.region_id
+      SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.curator_id, cl.actor, cl.region_id
         FROM experience_curation_log cl
        WHERE cl.record_id = m.id
          AND cl.action = 'kind_added'

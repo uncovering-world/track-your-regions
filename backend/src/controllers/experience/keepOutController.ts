@@ -29,6 +29,7 @@ import type { z } from 'zod/v4';
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import type { KeptOutOfKind, PlaceKindStandings } from '../../api/responses/curation.js';
+import { actorNameSql } from '../../db/actorName.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience, type UnderLock } from '../../db/experienceWriter.js';
 import {
@@ -174,7 +175,7 @@ export async function listPlaceKinds(
            -- The words stay with the scope, as the pins list keeps a pin out of view outside it.
            CASE WHEN ${queueScopeSql(isAdmin, 'm.source_id')} THEN ${answer('note')} END AS note,
            CASE WHEN ${answered} AND ${nameVisible}
-                THEN u.display_name END AS curator_name,
+                THEN ${actorNameSql(`${answer('actor')} = 'curator'`)} END AS curator_name,
            ${queueScopeSql(isAdmin, 'm.source_id')} AS can_answer
       FROM experiences e
       JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id

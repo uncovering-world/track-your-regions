@@ -108,7 +108,7 @@ export const ChangedField = z.strictObject(changedField).describe('One field a r
 export type ChangedField = z.infer<typeof ChangedField>;
 
 export const FieldClaim = z.strictObject({
-  by: z.string().describe('The curator, or "a curator" where they set no display name.'),
+  by: z.string().describe('The curator, or "a curator" where they set no display name; that their account is deleted, where it is.'),
   at: timestamp,
 }).describe('Who claimed a field, and when.');
 export type FieldClaim = z.infer<typeof FieldClaim>;

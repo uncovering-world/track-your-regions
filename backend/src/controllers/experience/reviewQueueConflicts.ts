@@ -10,6 +10,7 @@
  * kind's ids on the page the keys phase chose, and returns the rows.
  */
 
+import { actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import { changeFieldEntriesSql, firstAskedSql } from '../../db/changeFields.js';
 import { claimsFacingSql, rowKindJoinSql } from '../../db/membership.js';
@@ -95,10 +96,10 @@ export async function queryConflicts(
                        -- answers for the site's own name.
                        'claim', (
                          SELECT jsonb_build_object(
-                                  'by', COALESCE(NULLIF(regexp_replace(u.display_name, '^[[:space:]]+|[[:space:]]+$', '', 'g'), ''), 'a curator'),
+                                  'by', COALESCE(NULLIF(regexp_replace(${actorNameSql("log.actor = 'curator'")}, '^[[:space:]]+|[[:space:]]+$', '', 'g'), ''), 'a curator'),
                                   'at', log.created_at)
                            FROM experience_curation_log log
-                           JOIN users u ON u.id = log.curator_id
+                           LEFT JOIN users u ON u.id = log.curator_id
                           WHERE log.experience_id = e.id
                             AND (log.action = 'edited'
                               OR (log.action = 'location_edited'
@@ -117,13 +118,13 @@ export async function queryConflicts(
                        -- answered twice.
                        'decidedBefore', COALESCE((
                          SELECT jsonb_agg(jsonb_build_object(
-                                  'by', COALESCE(NULLIF(regexp_replace(u.display_name, '^[[:space:]]+|[[:space:]]+$', '', 'g'), ''), 'a curator'),
+                                  'by', COALESCE(NULLIF(regexp_replace(${actorNameSql("log.actor = 'curator'")}, '^[[:space:]]+|[[:space:]]+$', '', 'g'), ''), 'a curator'),
                                   'at', log.created_at,
                                   'action', log.action,
                                   'applied', COALESCE(d->>'applied', d->>'declined'))
                                 ORDER BY log.created_at DESC)
                            FROM experience_curation_log log
-                           JOIN users u ON u.id = log.curator_id
+                           LEFT JOIN users u ON u.id = log.curator_id
                            CROSS JOIN LATERAL jsonb_array_elements(
                                   COALESCE(log.details->'fields', '[]'::jsonb)) d
                           WHERE log.experience_id = e.id

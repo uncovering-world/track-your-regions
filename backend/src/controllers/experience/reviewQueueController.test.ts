@@ -23,6 +23,7 @@ vi.mock('../../db/index.js', () => ({
 }));
 vi.mock('../../services/sync/pairingAfterCommit.js', () => ({ pairingSettled: vi.fn().mockResolvedValue(undefined) }));
 
+import { actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import { admissionAnsweredSql, membershipAdmittedSql, membershipOfferedSql, partRecordSql, placeOfferedSql } from '../../db/membership.js';
@@ -102,7 +103,8 @@ function cardRow(sql: string, row: Record<string, unknown>): Record<string, unkn
 }
 
 /** How a curator's name reaches a card: trimmed of all whitespace, and "a curator" when nothing is left (#998). */
-const BLANK_NAME_FALLBACK = "COALESCE(NULLIF(regexp_replace(u.display_name, '^[[:space:]]+|[[:space:]]+$', '', 'g'), ''), 'a curator')";
+const NAME = actorNameSql("log.actor = 'curator'");
+const BLANK_NAME_FALLBACK = `COALESCE(NULLIF(regexp_replace(${NAME}, '^[[:space:]]+|[[:space:]]+$', '', 'g'), ''), 'a curator')`;
 
 describe('getReviewQueue', () => {
   beforeEach(() => {
@@ -146,7 +148,7 @@ describe('getReviewQueue', () => {
     // fallback. btrim alone removes spaces only.
     const all = mockedQuery.mock.calls.map(c => String(c[0])).join('\n');
     expect(all.split(`'by', ${BLANK_NAME_FALLBACK}`)).toHaveLength(3);
-    expect(all).not.toContain("COALESCE(u.display_name, 'a curator')");
+    expect(all).not.toContain(`COALESCE(${NAME}, 'a curator')`);
   });
 
   it('asks for the confirmed refusals too, since nothing else can show them', async () => {
@@ -1213,7 +1215,7 @@ describe('getReviewQueue', () => {
       // not — and the WHERE form would compose one sentence out of two acts: an
       // earlier curator's name over a later curator's timestamp and words.
       const [answeredSql] = callMatching("'withdrawn-answered' AS kind");
-      expect(answeredSql).toMatch(/SELECT CASE WHEN [\s\S]*? THEN u\.display_name END/);
+      expect(answeredSql).toMatch(/SELECT CASE WHEN [\s\S]*? THEN CASE WHEN u\.id IS NOT NULL/);
       // ...and the scope term sits only in the select list, once per column it
       // names, so it cannot also still be narrowing the rows.
       const verdict = answeredSql.slice(answeredSql.indexOf('LEFT JOIN LATERAL'), answeredSql.indexOf(') act ON TRUE'));
@@ -1305,7 +1307,7 @@ describe('getReviewQueue', () => {
       // Scoped in the select list, never in the WHERE: there it would pick the
       // newest act this reader may see and compose a sentence no single act
       // performed.
-      expect(sql).toMatch(/SELECT CASE WHEN [\s\S]*? THEN u\.display_name END/);
+      expect(sql).toMatch(/SELECT CASE WHEN [\s\S]*? THEN CASE WHEN u\.id IS NOT NULL/);
       // The note is scoped the same way, and unlike the answered-withdrawals list
       // it has to be: that one reads its note from a column on the row, this one
       // from the act, and an act carries the region it was made in. Unscoped, a

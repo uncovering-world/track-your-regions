@@ -28,6 +28,7 @@
  * curator's words.
  */
 
+import { actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
@@ -64,9 +65,9 @@ export async function queryRefusedParts(
   // refusal wrote in the same transaction as the mark. The scope test stays in
   // the select list.
   const decidedBy = (mark: string) => `
-    (SELECT CASE WHEN ${logScopeFilter} THEN u.display_name END
+    (SELECT CASE WHEN ${logScopeFilter} THEN ${actorNameSql("log.actor = 'curator'")} END
        FROM experience_curation_log log
-       JOIN users u ON u.id = log.curator_id
+       LEFT JOIN users u ON u.id = log.curator_id
       WHERE log.experience_id = e.id
         AND log.action = ANY($${params.length + 1}::text[])
         AND log.created_at = ${mark}
@@ -162,7 +163,7 @@ export async function queryRefusedParts(
                log.created_at AS refused_at, rec.missing_since,
                ${unplacedContentsMembershipSql('e.id')} AS membership_id,
                ST_Y(part.pin) AS lat, ST_X(part.pin) AS lon,
-               CASE WHEN ${logScopeFilter} THEN log.display_name END AS refused_by,
+               CASE WHEN ${logScopeFilter} THEN log.name END AS refused_by,
                CASE WHEN ${logScopeFilter} THEN log.details->>'note' END AS note,
                ${someoneVisitedPointSql('rec')} AS visited,
                row_number() OVER (ORDER BY log.created_at DESC NULLS LAST, rec.id) AS rn
@@ -175,9 +176,9 @@ export async function queryRefusedParts(
         JOIN experiences part ON part.id = rec.experience_id
         -- The act that refused the record, which names it.
         LEFT JOIN LATERAL (
-          SELECT act.created_at, act.details, act.region_id, u.display_name
+          SELECT act.created_at, act.details, act.region_id, ${actorNameSql("act.actor = 'curator'")} AS name
             FROM experience_curation_log act
-            JOIN users u ON u.id = act.curator_id
+            LEFT JOIN users u ON u.id = act.curator_id
            WHERE act.experience_id = e.id
              AND act.action = ANY($${params.length + 1}::text[])
              AND act.details->'refusedRecordIds' @> to_jsonb(rec.id)

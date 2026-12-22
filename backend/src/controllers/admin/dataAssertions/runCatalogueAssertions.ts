@@ -20,6 +20,7 @@
  */
 
 import type { AssertionStatus, DataAssertion } from '../../../api/responses/dataAssertions.js';
+import { actorNameSql } from '../../../db/actorName.js';
 import { pool } from '../../../db/index.js';
 import { AssertionUnavailable, type AnyAssertion, type AssertionRow } from './assertion.js';
 import { everyAssertion } from './catalogueAssertions.js';
@@ -107,19 +108,19 @@ export async function readAcceptedNumbers(): Promise<AcceptedNumbersRead> {
 async function readLedger(): Promise<AcceptedNumbers> {
   const result = await pool.query(
     `SELECT DISTINCT ON (a.assertion_id)
-            a.assertion_id, a.accepted_count, a.accepted_at, u.display_name
+            a.assertion_id, a.accepted_count, a.accepted_at, ${actorNameSql('TRUE')} AS accepted_by_name
        FROM data_assertion_acceptances a
        LEFT JOIN users u ON u.id = a.accepted_by
       ORDER BY a.assertion_id, a.accepted_at DESC, a.id DESC`,
   );
   const accepted: AcceptedNumbers = {};
   for (const row of result.rows as {
-    assertion_id: string; accepted_count: number; accepted_at: Date; display_name: string | null;
+    assertion_id: string; accepted_count: number; accepted_at: Date; accepted_by_name: string | null;
   }[]) {
     accepted[row.assertion_id] = {
       count: row.accepted_count,
       acceptedAt: row.accepted_at,
-      acceptedBy: row.display_name,
+      acceptedBy: row.accepted_by_name,
     };
   }
   return accepted;

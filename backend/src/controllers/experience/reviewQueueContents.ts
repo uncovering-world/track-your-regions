@@ -22,6 +22,7 @@
  */
 
 import { POINT_VERDICT_ACTIONS } from '@tyr/shared/curationLog';
+import { actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import { KINDS, MEMBERSHIPS, partRecordSql, recordsAnsweredUnderSql, rowKindJoinSql } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
@@ -548,9 +549,9 @@ export async function queryAnsweredWithdrawals(
           LEFT JOIN LATERAL (
             SELECT CASE WHEN ${logScopeFilter} THEN log.created_at END AS decided_at,
                    CASE WHEN ${logScopeFilter} THEN log.details->>'note' END AS note,
-                   CASE WHEN ${logScopeFilter} THEN u.display_name END AS decided_by
+                   CASE WHEN ${logScopeFilter} THEN ${actorNameSql("log.actor = 'curator'")} END AS decided_by
               FROM experience_curation_log log
-              JOIN users u ON u.id = log.curator_id
+              LEFT JOIN users u ON u.id = log.curator_id
              WHERE log.experience_id = e.id
                AND log.action = ANY($${params.length + 1}::text[])
                -- Compared as text: a cast is a statement-level error on any row

@@ -39,7 +39,7 @@ export const DataAssertion = z.strictObject({
   found: z.number().int().describe('Every row that matched, not only the ones in `sample`.'),
   accepted: z.number().int().nullable(),
   acceptedAt: z.iso.datetime({ offset: true }).nullable(),
-  acceptedBy: z.string().nullable().describe('The display name of whoever accepted it, where the account still exists.'),
+  acceptedBy: z.string().nullable().describe('The display name of whoever accepted it, or that their account is deleted; null where they gave none.'),
   sample: z.array(z.string()).describe('Up to ten rows, each already said the way a person would say it.'),
   context: z.array(z.string()).describe('Lines said beside the rows whatever their number, such as how much of the whole they are; empty for most checks.'),
   error: z.string().nullable().describe('Why the assertion did not run, where it did not: a failure, or (status `unavailable`) what it is waiting for.'),

@@ -532,7 +532,7 @@ export const CurationLogEntry = z.strictObject({
     .describe('What the act changed, in the shape its action writes.'),
   created_at: z.iso.datetime({ offset: true }).nullable(),
   curator_name: z.string().nullable().describe(
-    'The curator as they chose to be named, null where they chose nothing — or where no curator acted: the catalogue\'s'
+    'The curator as they chose to be named, or that their account is deleted; null where they chose nothing — or where no curator acted: the catalogue\'s'
     + ' own merge of two places sharing a Wikidata item (ADR-0086).',
   ),
   folded_id: z.number().int().nullable().describe(
