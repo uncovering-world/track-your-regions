@@ -10,7 +10,7 @@ const figures = (reason: AdmissionFigures['decision']['reason']): AdmissionFigur
 });
 
 describe('the saved route through the rule', () => {
-  it.each(['painting-share', 'held-work', 'osm-site', 'named-by-category', 'needs-a-guide'] as const)(
+  it.each(['painting-share', 'held-work', 'osm-site', 'named-by-category', 'famous-life', 'needs-a-guide'] as const)(
     'does not present fame as the deciding algorithm for %s', reason => {
       expect(isFameDecision(figures(reason))).toBe(false);
       expect(decisionHeading(figures(reason))).toBe('Included by this kind’s own rule');

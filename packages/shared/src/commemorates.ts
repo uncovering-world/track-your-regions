@@ -54,13 +54,15 @@
 
 /**
  * The sources whose runs read whom a place commemorates and what it depicts:
- * Public art (3) and Monuments & memorials (6), read in one pass. A place
- * either holds may carry both lines, so its curation dialog corrects them.
+ * Public art (3) and Monuments & memorials (6), read in one pass, and Famous
+ * people's markers (14), which names whose life a marker marks and depicts
+ * nobody. A place any of them holds may carry both lines, so its curation
+ * dialog corrects them.
  * Every other run keeps what the place holds while one of these stands on it
  * and admits it, and proposes taking the runs' lines off once none does
  * (#2144, #2404, #2421, ADR-0190).
  */
-export const SUBJECT_LINE_SOURCE_IDS: readonly number[] = [3, 6];
+export const SUBJECT_LINE_SOURCE_IDS: readonly number[] = [3, 6, 14];
 
 /** The steps of the reading, in the order they are tried; the first that names anyone answers. */
 export const COMMEMORATION_STEPS = [
@@ -106,6 +108,14 @@ export const WARS_NARROWED_BY_EVENT = 'war-narrowed-by-event';
  */
 export const WARS_NARROWED_TO_PERSON = 'war-narrowed-to-person';
 
+/**
+ * The `via` of a marker of a famous person's life (ADR-0277): the people its
+ * OpenStreetMap object names as its subject (`subject:wikidata`) whose life
+ * the inscription says the marked place was part of. Ada Lovelace's plaque at
+ * Fordhook in London names her.
+ */
+export const MAP_SUBJECT = 'map-subject';
+
 /** The `via` of a curator's own list: no step of the reading, and the one `via` whose list may be empty. */
 export const CURATOR_COMMEMORATION = 'curator';
 
@@ -119,8 +129,8 @@ export const MAX_COMMEMORATED_SUBJECTS = 50;
 /** The ways a war a reading names is narrowed to what the place is for. */
 export type WarNarrowing = typeof WARS_NARROWED_BY_EVENT | typeof WARS_NARROWED_BY_LEAD | typeof WARS_NARROWED_TO_PERSON;
 
-/** Who named a stored value's subjects: a step of the reading, a narrowing of its war, or a curator. */
-export type CommemorationVia = CommemorationStep | WarNarrowing | typeof CURATOR_COMMEMORATION;
+/** Who named a stored value's subjects: a step of the reading, a narrowing of its war, a marker's map object, or a curator. */
+export type CommemorationVia = CommemorationStep | WarNarrowing | typeof MAP_SUBJECT | typeof CURATOR_COMMEMORATION;
 
 /** The longest role a subject carries: a short phrase, "women" or "equestrian", never a sentence. */
 export const MAX_SUBJECT_ROLE_LENGTH = 60;
@@ -149,9 +159,10 @@ export function subjectLineOf(field: string): SubjectLine | null {
 /**
  * Where a subject was read (`experience_subjects.read_from`): a statement of the
  * place's item, a category of its English Wikipedia article, the lead of that
- * article, or a curator's list.
+ * article, the `subject:wikidata` tag of its OpenStreetMap object, or a
+ * curator's list.
  */
-export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'curator'] as const;
+export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'map-tag', 'curator'] as const;
 
 export type SubjectReadFrom = (typeof SUBJECT_READ_FROM)[number];
 
@@ -191,7 +202,8 @@ export interface Depicts {
 }
 
 const VIAS: ReadonlySet<string> = new Set<string>([
-  ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, CURATOR_COMMEMORATION,
+  ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, MAP_SUBJECT,
+  CURATOR_COMMEMORATION,
 ]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {

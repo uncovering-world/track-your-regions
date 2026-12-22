@@ -26,6 +26,11 @@ describe('admissionLine', () => {
   it('names the guide mark together with the readership it requires', () => {
     expect(admissionLine(why('admitted-by-a-mark')).text).toBe('In by a guide or list and its readership minimum.');
   });
+  it('says a marker is in for the life it marks, and by whose list behind the help (ADR-0277)', () => {
+    const lovelace = why('famous-life', { list: 'world', people: ['Q7259'] });
+    expect(admissionLine(lovelace).text).toBe('In because it marks a place of a famous person’s life.');
+    expect(admissionHelp(lovelace)).toContain('The inscription says the place was part of their life.');
+  });
   it('names what the count is of, and bends with it', () => {
     expect(admissionLine(why('painting-share', { paintings: 0, sculptures: 5 })).text)
       .toBe('None of the 5 famous works listed here is a painting. It reads as sculpture or antiquities.');
