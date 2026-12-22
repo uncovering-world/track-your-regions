@@ -11,7 +11,7 @@ const URL = 'http://commons.wikimedia.org/wiki/Special:FilePath/Leibniz.jpg';
 const CREDIT = { author: 'A photographer' } as ImageCredit;
 
 const chosen = (over: Partial<ChosenMarker> = {}): ChosenMarker => ({
-  marker: { ref: 'node/1', kind: 'plaque', lon: 11.58, lat: 50.92, inscription: 'Leibniz\n1663', people: [SUTTNER, LEIBNIZ], wikimediaCommons: null, image: null },
+  marker: { ref: 'node/1', lon: 11.58, lat: 50.92, inscription: 'Leibniz\n1663', people: [SUTTNER, LEIBNIZ], wikimediaCommons: null, image: null },
   lives: [{ person: SUTTNER, confidence: 0.7 }, { person: LEIBNIZ, confidence: 0.9 }], imageUrl: URL, ...over,
 });
 

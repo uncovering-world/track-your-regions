@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  commemoratesOf, depictsOf, sameSubjects, subjectGroups, subjectLineParts, tidyRole, type SubjectLinePart,
+  commemoratesOf, depictsOf, LIFE_ACTS, lifePlaceName, sameSubjects, subjectGroups, subjectLineParts, tidyRole, type LifeAct, type SubjectLinePart,
 } from './commemorates.js';
 
 // The Monument to Minin and Pozharsky (Q187531) depicts Dmitry Pozharsky (Q15756) and Kuzma Minin (Q469785).
@@ -139,5 +139,33 @@ describe('the form a figure is shown in (#2485)', () => {
     expect(words(subjectLineParts([{ label: 'Rhine', role: 'women' }, { label: 'Elbe', role: 'women' }]))).toBe('Rhine and Elbe as women');
     // A line without roles reads as it always has.
     expect(words(subjectLineParts<{ label: string; role?: string }>([{ label: 'Neptune' }, { label: 'Triton' }, { label: 'Medusa' }]))).toBe('Neptune, Triton, Medusa');
+  });
+});
+
+describe("the name of a famous person's place (ADR-0281)", () => {
+  const life = (label: string, acts?: LifeAct[], near = false) => ({ label, acts, near });
+
+  it.each([
+    ['Birthplace of Franz Schubert', [life('Franz Schubert', ['born'])]],
+    ['Near the birthplace of Charles Dickens', [life('Charles Dickens', ['born'], true)]],
+    ['Where Albert Einstein lived', [life('Albert Einstein', ['lived'])]],
+    ['Where Elin Pelin lived, worked and died', [life('Elin Pelin', ['died', 'worked', 'lived'])]],
+    ['Where John Cockcroft was born and lived', [life('John Cockcroft', ['born', 'lived'])]],
+    ['Near where Ada Lovelace lived', [life('Ada Lovelace', ['lived'], true)]],
+    ['A place in the life of J. Robert Oppenheimer', [life('J. Robert Oppenheimer', [])]],
+    ['A place in the life of J. Robert Oppenheimer', [life('J. Robert Oppenheimer')]],
+    ['Where A and B lived', [life('A', ['lived']), life('B', ['lived'])]],
+    ['Birthplace of A and B', [life('A', ['born']), life('B', ['born'])]],
+    ['Where A and B were born and lived', [life('A', ['born', 'lived']), life('B', ['born', 'lived'])]],
+    ['Where A lived and where B died', [life('A', ['lived']), life('B', ['died'])]],
+    ['Where A and C lived and near where B died', [life('A', ['lived']), life('B', ['died'], true), life('C', ['lived'])]],
+    ['Where A lived and a place in the life of B', [life('A', ['lived']), life('B')]],
+  ])('is "%s"', (name, lives) => {
+    expect(lifePlaceName(lives)).toBe(name);
+  });
+
+  it('is none where nobody is named, and names no plaque and no house', () => {
+    expect(lifePlaceName([])).toBeNull();
+    for (const act of LIFE_ACTS) expect(lifePlaceName([life('A', [act])])).not.toMatch(/plaque|house|home/i);
   });
 });

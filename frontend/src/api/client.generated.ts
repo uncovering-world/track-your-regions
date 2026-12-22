@@ -2336,7 +2336,7 @@ export const MarkedLifeActsItem = {
 } as const;
 
 /**
- * One person whose life a marker marks, as a row of a list says it under the marker's name (ADR-0280), which tells apart the Franz Schubert plaques of Vienna.
+ * One person whose life a place was part of: a row's type filters read the acts, and the line under its name the years (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.
  */
 export interface MarkedLife {
   /** The person. */
@@ -13708,6 +13708,11 @@ export const HeldPeriodAnswerBodyUsesAddedItemWhat = {
   'botanical-garden': 'botanical-garden',
   garden: 'garden',
   park: 'park',
+  birthplace: 'birthplace',
+  residence: 'residence',
+  'place-of-study': 'place-of-study',
+  workplace: 'workplace',
+  'place-of-death': 'place-of-death',
 } as const;
 
 /**

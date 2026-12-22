@@ -7,7 +7,7 @@ const ENGELS: ListedPerson = { wikidata: 'Q34787', name: 'Friedrich Engels', lis
 const PEOPLE = new Map([MARX, ENGELS].map(person => [person.wikidata, person]));
 
 const row = (over: Partial<MarkerRow>): MarkerRow => ({
-  osm_type: 'N', osm_id: '1', kind: 'plaque', subjects: 'Q9061', inscription: null, wikimedia_commons: null, image: null, lon: 0, lat: 51, ...over,
+  osm_type: 'N', osm_id: '1', subjects: 'Q9061', inscription: null, wikimedia_commons: null, image: null, lon: 0, lat: 51, ...over,
 });
 
 describe('the markers that name a listed person (ADR-0277)', () => {

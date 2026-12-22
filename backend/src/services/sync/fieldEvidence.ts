@@ -84,8 +84,9 @@ const WHC001_FIELDS: Readonly<Record<string, string>> = {
 
 /** The tag of a marker's OpenStreetMap object each field Famous people's markers write is read from. */
 const MARKER_TAGS: Readonly<Record<string, string>> = {
-  name: 'subject:wikidata',
-  type: 'memorial',
+  // Made of whose life it was and what the inscription says they did there (ADR-0281).
+  name: 'subject:wikidata and inscription',
+  type: 'inscription',
   // Whichever of the two names a file on Commons (`lifeMarkers/picture.ts`).
   imageUrl: 'wikimedia_commons or image',
   location: 'geometry',

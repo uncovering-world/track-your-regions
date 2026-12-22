@@ -128,6 +128,50 @@ export const LIFE_ACTS = ['born', 'lived', 'studied', 'worked', 'died'] as const
 
 export type LifeAct = (typeof LIFE_ACTS)[number];
 
+/** "A", "A and B", "A, B and C". */
+export function listed(words: readonly string[]): string {
+  return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
+}
+
+/** What someone did, in the order of a life: "lived, worked and died", "was born and lived", or of several "were born and lived". */
+export function actWords(acts: readonly LifeAct[], people = 1): string {
+  const born = people > 1 ? 'were born' : 'was born';
+  return listed(LIFE_ACTS.filter(act => acts.includes(act)).map(act => (act === 'born' ? born : act)));
+}
+
+/** One person as a place's name reads them: their name, and what they did there where that is known. */
+type NamedLife = Pick<CommemoratedSubject, 'label' | 'acts' | 'near'>;
+
+/** What the place was to people who did the same there: "birthplace of Franz Schubert", "near where Ada Lovelace lived". */
+function placeOf(lives: readonly NamedLife[]): string {
+  const [{ acts = [], near }] = lives;
+  const names = listed(lives.map(({ label }) => label));
+  if (acts.length === 0) return `a place in the life of ${names}`;
+  if (acts.length === 1 && acts[0] === 'born') return `${near ? 'near the ' : ''}birthplace of ${names}`;
+  return `${near ? 'near ' : ''}where ${names} ${actWords(acts, lives.length)}`;
+}
+
+/**
+ * The name of a place in Famous people's places (ADR-0281), made of whose life
+ * it was part of and what they did there: "Birthplace of Franz Schubert", "Where
+ * Elin Pelin lived, worked and died", and of two people who did different things
+ * "Where A lived and where B died". It names what the place was in the life,
+ * never the plaque or the house. Null where nobody is named, which leaves
+ * nothing to make a name of.
+ */
+export function lifePlaceName(lives: readonly NamedLife[]): string | null {
+  if (lives.length === 0) return null;
+  const alike = new Map<string, NamedLife[]>();
+  for (const life of lives) {
+    const acts = LIFE_ACTS.filter(act => life.acts?.includes(act));
+    const near = life.near === true && acts.length > 0;
+    const key = `${acts.join(' ')} ${near}`;
+    alike.set(key, [...(alike.get(key) ?? []), { label: life.label, acts, near }]);
+  }
+  const name = listed([...alike.values()].map(placeOf));
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
 /** How many people the world list of ADR-0277 names, whose markers carry a badge (`db/famous-people/people.jsonl`). */
 export const WORLD_LIST_SIZE = 500;
 
