@@ -1,7 +1,8 @@
 /**
  * The curator's writes to `experience_merge_proposals` — two near places with
- * similar names answered (#1249, ADR-0046 decisions 2 to 4) — under both
- * places' locks (ADR-0077 decision 4, ADR-0086 decision 6).
+ * similar names answered (#1249, ADR-0046 decisions 2 to 4) — and the
+ * catalogue's *two places* on a reading Jev is sure of (`sureNearPairs.ts`,
+ * ADR-0291), under both places' locks (ADR-0077 decision 4, ADR-0086 decision 6).
  *
  * The table's writers are a closed list the backend lint names
  * (`MERGE_PROPOSAL_WRITE_RULES`): the pass, which proposes, answers *part of*
@@ -24,6 +25,40 @@ import type { CheckValue } from '../../db/schema.generated.js';
 /** The answers a pair takes, in the table's own words: the fourth, `one_with_part`, only a pair one item proposes (#2126). */
 export type MergeProposalAnswer = CheckValue<'experience_merge_proposals', 'answer'>;
 
+/**
+ * The word the history row of the catalogue's *two places* on a reading Jev is
+ * sure of carries as `catalogue` (ADR-0291), as its answer to a component
+ * candidate on a reading does (`CATALOGUE_RULES`).
+ */
+export const ON_JEVS_READING = 'reading';
+
+/**
+ * What the catalogue last answered the pair `p` from, the `catalogue` word of
+ * its history row on the pair's lower place: `wikidata`, `world-heritage-list`
+ * or `reading` (`ON_JEVS_READING`). NULL where it never answered the pair.
+ */
+export const catalogueWordSql = (p: string): string => lastCatalogueAnswerSql(p, 'catalogue');
+
+/** How sure Jev was of the reading the catalogue last answered the pair `p` on; NULL where it answered on none. */
+export const catalogueSureSql = (p: string): string => lastCatalogueAnswerSql(p, 'confidence');
+
+/** One detail of the history row of the catalogue's last answer to the pair `p`, as text. */
+const lastCatalogueAnswerSql = (p: string, detail: 'catalogue' | 'confidence'): string => `(SELECT said.details->>'${detail}' FROM experience_curation_log said
+        WHERE said.experience_id = ${p}.place_a AND said.action = 'merge_proposal_answered' AND said.actor = 'catalogue'
+          AND (said.details->>'proposalId')::int = ${p}.id
+        ORDER BY said.id DESC LIMIT 1)`;
+
+/**
+ * A curator had the pair `p` once: the history of its places holds a curator's
+ * answer to it, or a take-back. Read from the history by the two places, not
+ * from the pair's row: a merge undone opens the pair with no mark, and a pair
+ * the pass drops and finds again is a new row.
+ */
+export const curatorHadPairSql = (p: string): string => `EXISTS (SELECT 1 FROM experience_curation_log had
+        WHERE had.experience_id IN (${p}.place_a, ${p}.place_b) AND had.actor = 'curator'
+          AND had.action IN ('merge_proposal_answered', 'merge_proposal_taken_back')
+          AND (had.details->>'otherId')::int IN (${p}.place_a, ${p}.place_b))`;
+
 /** One pair answered: what the answer was about, for the log. */
 export interface AnsweredPair {
   id: number;
@@ -34,7 +69,8 @@ export interface AnsweredPair {
 /**
  * Record one answer on an open pair of the two locked places, and say which
  * pair it was: a pair already answered, or another pair's id, is left out
- * rather than rewritten. `partId` names the part for `part_of` and is null
+ * rather than rewritten. A null `userId` is the catalogue's answer, marked so
+ * (`answered_by_catalogue`). `partId` names the part for `part_of` and is null
  * otherwise; `withPartId` names the whole's part for `one_with_part` (#2126)
  * and is null otherwise; `mergeId` names the merge *one place* or
  * `one_with_part` ran and is null otherwise — the schema holds each to its
@@ -43,14 +79,15 @@ export interface AnsweredPair {
 export async function answerMergeProposal(
   client: PoolClient,
   locks: { a: LockedExperience; b: LockedExperience },
-  userId: number,
+  userId: number | null,
   proposalId: number,
   answer: MergeProposalAnswer,
   { partId, withPartId, mergeId }: { partId: number | null; withPartId: number | null; mergeId: number | null },
 ): Promise<AnsweredPair | null> {
   const result = await client.query<{ id: number; place_a: number; place_b: number }>(
     `UPDATE experience_merge_proposals p
-        SET answer = $4, part_id = $5, merge_id = $6, answered_by = $7, answered_at = NOW(), with_part_id = $8
+        SET answer = $4, part_id = $5, merge_id = $6, answered_by = $7, answered_at = NOW(), with_part_id = $8,
+            answered_by_catalogue = $7::int IS NULL
       WHERE p.id = $1 AND p.place_a = $2 AND p.place_b = $3 AND p.answer IS NULL
       RETURNING p.id, p.place_a, p.place_b`,
     [proposalId, locks.a.id, locks.b.id, answer, partId, mergeId, userId, withPartId],
@@ -107,10 +144,11 @@ export interface TakenBackPair extends AnsweredPair {
 }
 
 /**
- * Take a pair's *part of* or *two places* back (#1991), the pass's answer from
- * Wikidata or the World Heritage list (ADR-0272) or a curator's, under both
- * places' locks: the pair is open again, on the review queue, and marked, so
- * the pass never answers it again. A curator's no to lying within (#2125) was never a question on the
+ * Take a pair's *part of* or *two places* back (#1991), the catalogue's answer
+ * from Wikidata, the World Heritage list (ADR-0272) or Jev's reading (ADR-0291),
+ * or a curator's, under both places' locks: the pair is open again, on the
+ * review queue, and marked, so the catalogue never answers it again. A curator's
+ * no to lying within (#2125) was never a question on the
  * queue: taking it back gives back the *two places* on the names it replaced,
  * as the history row of the no recorded it, or deletes the pair where there
  * was none; an answerer whose account is deleted since is given back as no one,
@@ -172,7 +210,7 @@ export interface ReplacedAnswer {
   foundBy: string;
   answeredBy: number | null;
   answeredAt: string;
-  /** Whether it was the catalogue's: the World Heritage list's *two places* (ADR-0272); absent on a row logged before it. */
+  /** Whether it was the catalogue's *two places*, from the World Heritage list (ADR-0272) or on Jev's reading (ADR-0291); absent on a row logged before them. */
   catalogue?: boolean;
 }
 
@@ -200,9 +238,9 @@ async function refusedPairSides(
  * places' locks. A pair a curator answered two places because their names
  * are alike becomes this answer, since the curator has now said no to the
  * other question too, and the answer it replaced is answered, for the history
- * row, so a take-back gives it back; the World Heritage list's *two places* on
- * two components (ADR-0272) becomes the curator's alike, and is given back as
- * the list's; a pair the pass holds open, merged or
+ * row, so a take-back gives it back; the catalogue's *two places*, from the
+ * World Heritage list (ADR-0272) or on Jev's reading (ADR-0291), becomes the
+ * curator's alike, and is given back as the catalogue's; a pair the pass holds open, merged or
  * answered part of is never within, and is left as it is. Measured as the
  * pass measures a pair: between the places' pins, with the similarity of
  * their names. Answers the pair's id, or null where it was left.

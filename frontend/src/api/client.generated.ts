@@ -11213,7 +11213,7 @@ export const MergeProposalTakenBackAnswer = {
 } as const;
 
 /**
- * A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it again, from Wikidata or the World Heritage list.
+ * A near pair's answer taken back (#1991): the pair is open on the review queue again, and the catalogue never answers it again.
  */
 export interface MergeProposalTakenBack {
   /**
@@ -11225,7 +11225,7 @@ export interface MergeProposalTakenBack {
   answer: MergeProposalTakenBackAnswer;
   /** The place a *part of* answer named as the part; null for *two places*. */
   partId: number | null;
-  /** Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or the World Heritage list's *two places* (ADR-0272), rather than a curator's. */
+  /** Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or a *two places* from the World Heritage list (ADR-0272) or on Jev's reading (ADR-0291), rather than a curator's. */
   catalogue: boolean;
 }
 
@@ -12756,7 +12756,7 @@ export type MergeProposalSuggestionsSuggestionsItem = {
 };
 
 /**
- * Jev's judgement of the pairs of near places with similar names a place is the lower id of (#1249), per pair it could judge; never applied.
+ * Jev's judgement of the pairs of near places with similar names a place is the lower id of (#1249), per pair it could judge; a suggestion, save a sure *two* standing apart, which the step after a run makes the catalogue's answer (ADR-0291).
  */
 export interface MergeProposalSuggestions {
   /** Whether this deployment asks Jev at all. False: no judgement, nothing else changes. */
@@ -22344,7 +22344,7 @@ export const getPostExperiencesByIdMergeProposalSuggestionsUrl = (id: number,) =
 
 /**
  * Requires a curator or an admin.
- * @summary Ask Jev whether each pair of near places is one place, two places or one part of the other; a suggestion, never applied
+ * @summary Ask Jev whether each pair of near places is one place, two places or one part of the other; a suggestion to the curator
  */
 export const postExperiencesByIdMergeProposalSuggestions = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<MergeProposalSuggestions> => {
 

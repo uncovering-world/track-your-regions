@@ -26,9 +26,9 @@ ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS sync_log_id integer
 -- Who acted: a curator, named by curator_id until their account is deleted, or the catalogue, which
 -- names no one and takes only its own acts (CATALOGUE_ACTIONS): a merge of two places on one
 -- Wikidata item (ADR-0086), an exact component candidate its rule accepts (ADR-0141), a near pair
--- Wikidata answers "part of" (ADR-0150) or the World Heritage list answers "two places" (ADR-0272),
--- a run's refusal of a membership it had admitted, which asks the curator again
--- (admission_changed, ADR-0067), a run's publication of an arrival whose place no longer stands
+-- Wikidata answers "part of" (ADR-0150), or the World Heritage list (ADR-0272) or a reading Jev is
+-- sure of (ADR-0291) answers "two places", a run's refusal of a membership it had admitted, which
+-- asks the curator again (admission_changed, ADR-0067), a run's publication of an arrival whose place no longer stands
 -- and whose end its source dates (published, ADR-0228), and a group of places the World Heritage
 -- list answers (series_question_answered, ADR-0260).
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS actor varchar(10) NOT NULL DEFAULT 'curator';

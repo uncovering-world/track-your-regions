@@ -1,8 +1,10 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn(), connect: vi.fn() }, rollbackQuietly: vi.fn() }));
 
 import { questionFor } from './mergeProposalSuggestionController.js';
+import { PAIR_QUESTION_VERSION } from './mergeProposalSuggestions.js';
 
 /**
  * The question Jev is asked about a pair of near places (#1249), on
@@ -74,5 +76,42 @@ describe('the question about a pair of near places', () => {
     expect(both.instructions).toContain('Both claim the Wikidata item Q957628 as their own.');
     const neither = questionFor({ ...ANCHOR, item: 'Q957628', itemClaimed: false }, { ...PAIR, otherItem: 'Q957628', otherItemClaimed: false });
     expect(neither.instructions).toContain('Both carry the Wikidata item Q957628, neither as its own: several places carry it.');
+  });
+});
+
+/**
+ * One question per sentence frame `questionFor` can say, options included: the
+ * whole's words by how a part belongs, each rule that finds a pair, each way
+ * two items can stand to each other, and the words said where a fact is missing.
+ */
+const EVERY_FRAME = [
+  questionFor(ANCHOR, PAIR),
+  questionFor(
+    { ...ANCHOR, kinds: [], item: null, itemClaimed: false },
+    { ...PAIR, otherPartOf: null, otherPartOfReason: null, otherItem: null, otherItemClaimed: false, otherCountries: [], exact: true },
+  ),
+  questionFor({ ...ANCHOR, partOf: 'Bremen Marketplace', partOfReason: 'curator' as const }, { ...PAIR, otherPartOfReason: 'copy' }),
+  questionFor(ANCHOR, { ...PAIR, otherKinds: ['Archaeology'], otherPartOfReason: 'wikidata_part_of', foundBy: 'outline' }),
+  questionFor(ANCHOR, { ...PAIR, foundBy: 'words', matchedWords: null }),
+  questionFor(ANCHOR, { ...PAIR, foundBy: 'words', matchedWords: ['mtskheta'] }),
+  questionFor(ANCHOR, { ...PAIR, foundBy: 'words', matchedWords: ['svetitskhoveli', 'cathedral'] }),
+  ...[[true, true], [true, false], [false, true], [false, false]].map(([itemClaimed, otherItemClaimed]) => (
+    questionFor({ ...ANCHOR, itemClaimed }, { ...PAIR, otherItem: ANCHOR.item, otherItemClaimed })
+  )),
+];
+
+/** The wording of each version of the question, as a digest of `EVERY_FRAME`. */
+const WORDING_OF: Record<number, string> = {
+  1: '063a52c198e93e8aceb6445d259e3a448f53e8fc846a25730c6deaeeed748c03',
+};
+
+describe("the question's version", () => {
+  it('moves with its wording, since a judgement is kept for, and the catalogue answers on, the question asked', () => {
+    const wording = createHash('sha256').update(JSON.stringify(EVERY_FRAME)).digest('hex');
+    expect(
+      wording,
+      'The question to Jev reads otherwise: raise PAIR_QUESTION_VERSION and hold its new wording here under the new number. '
+      + 'The catalogue answers no pair until the rule is measured on it (sureNearPairs.ts).',
+    ).toBe(WORDING_OF[PAIR_QUESTION_VERSION]);
   });
 });

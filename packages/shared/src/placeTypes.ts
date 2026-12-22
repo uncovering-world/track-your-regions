@@ -223,6 +223,9 @@ export function addableUses(shown: readonly (string | null | undefined)[]): read
   return kinds.flatMap((kind): readonly PlaceTypeEntry[] => TYPE_VOCABULARIES[kind]);
 }
 
+/** Squares & streets, as `experience_kinds` seeds it (`db/init/`): what a kind is asked by, whatever name readers are shown. */
+export const SQUARES_KIND_ID = 9;
+
 /**
  * The kinds that file a place under types, by the kind's row id as
  * `experience_kinds` seeds them (`db/init/`). Parks & gardens is
@@ -230,7 +233,7 @@ export function addableUses(shown: readonly (string | null | undefined)[]): read
  */
 const TYPED_KIND_IDS: Readonly<Record<number, TypedKindSlug>> = {
   1: 'world-heritage', 3: 'public-art', 4: 'places-of-worship', 5: 'archaeology', 6: 'monuments-and-memorials',
-  7: 'towers', 8: 'bridges-and-engineering', 9: 'squares-and-streets', 10: 'skyscrapers',
+  7: 'towers', 8: 'bridges-and-engineering', [SQUARES_KIND_ID]: 'squares-and-streets', 10: 'skyscrapers',
   [FAMOUS_PEOPLES_PLACES_KIND_ID]: 'famous-peoples-places',
 };
 

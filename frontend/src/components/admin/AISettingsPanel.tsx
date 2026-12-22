@@ -296,8 +296,11 @@ export function AISettingsPanel() {
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
             After a World Heritage run or a new Wikidata copy, Jev reads the candidates for World Heritage components. The
-            ones it is sure of are answered without a curator. After every run it also reads the open pairs of near places,
-            and a curator answers them.
+            ones it is sure of are answered without a curator.
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            After every run it also reads the open pairs of near places. Where it is sure of two places, and the two stand
+            apart on the ground, the pair is answered too. A curator answers the rest.
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             Each reading asks at most 1,000 questions, about four cents. Off, Jev reads a pair or a candidate only when its

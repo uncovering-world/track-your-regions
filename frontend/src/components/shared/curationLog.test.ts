@@ -781,6 +781,26 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
  * them: the pass answers the pair two places from the list (#3162, ADR-0272).
  * The first is listed as "Conj. 3 abrigo IIl", the line its source spells.
  */
+describe("a near pair the catalogue answers two places on Jev's reading (ADR-0291)", () => {
+  const details = { proposalId: 1616, otherId: 20768, otherName: 'Plaza Mayor', answer: 'two', catalogue: 'reading' };
+  const answered = { id: 41, action: 'merge_proposal_answered', details };
+
+  it("names the catalogue and the reading, and what it answered", () => {
+    expect(catalogueActor(answered)).toBe("The catalogue, on Jev's reading");
+    expect(formatLogDetails(entry('merge_proposal_answered', details))).toBe('Plaza Mayor (#20768): two places');
+    // The word on another act of the pair names no actor: a curator took the answer back.
+    expect(catalogueActor({ action: 'merge_proposal_taken_back', details })).toBeNull();
+  });
+
+  it("offers it back, and reads the take-back as Jev's reading taken back", () => {
+    expect(takeablePair(answered, [answered])).toBe(1616);
+    const takenBack = { id: 42, action: 'merge_proposal_taken_back', details };
+    expect(takeablePair(answered, [takenBack, answered])).toBeNull();
+    expect(formatLogDetails(entry('merge_proposal_taken_back', details)))
+      .toBe("Plaza Mayor (#20768): two places — taken back from Jev's reading, asked again");
+  });
+});
+
 describe("a near pair the World Heritage list answers two places (ADR-0272)", () => {
   const details = {
     proposalId: 961, otherId: 4809, otherName: "Barranc de l'Infern Conj. 3, abrigo III", answer: 'two',

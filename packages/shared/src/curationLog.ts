@@ -79,8 +79,9 @@ export type CurationLogAction = (typeof CURATION_LOG_ACTIONS)[number];
  * Who acted (`experience_curation_log.actor`, #2650): a curator, who is named,
  * or the catalogue itself, which names no one: a merge of two places on one
  * Wikidata item, an exact component candidate its rule accepts, a near pair
- * Wikidata answers "part of" or the World Heritage list answers "two places"
- * (`merge_proposal_answered`, ADR-0150, ADR-0272), a run that refuses a membership it had
+ * Wikidata answers "part of", or the World Heritage list or a reading Jev is
+ * sure of answers "two places" (`merge_proposal_answered`, ADR-0150, ADR-0272,
+ * ADR-0291), a run that refuses a membership it had
  * admitted (`admission_changed`), a run that lets in, unasked, an arrival
  * whose place no longer stands and whose end its source dates (`published`,
  * #2682), and a group of places the World Heritage list answers

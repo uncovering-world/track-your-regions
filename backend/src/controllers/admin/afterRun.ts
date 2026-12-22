@@ -39,6 +39,9 @@
  *    reads every open near pair it has no kept judgement of (#3370,
  *    `readOpenPairs`), as the pair's card asks it, so that a card is opened
  *    with its judgement on hand. It only reads: no pair is answered by it.
+ *    Then, under the same switch, the pairs Jev is sure are two places standing
+ *    apart are answered *two places*, naming no curator, the ones read before
+ *    among them (`answerSurePairs`, ADR-0291).
  * 6. What a reader is shown in a crowded city is measured again (ADR-0172,
  *    `refreshCrowding`): every place's fame from the run's signals, then the
  *    places ten better-known neighbours of their type crowd out, beside the
@@ -65,7 +68,8 @@
  * said at the end, its closing line extended by what the steps did, and a
  * Cancel pressed meanwhile (`isCancellable` accepts one while `continues`)
  * stops the search between its requests, Jev's reading of the near pairs
- * between its calls, or the pairing before it starts.
+ * between its calls, the answers to them between two pairs, or the pairing
+ * before it starts.
  * The release the run's writer scheduled leaves the entries to the steps,
  * which release them a while after they end, as the writer would have.
  */
@@ -87,6 +91,7 @@ import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCa
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
 import type { PairReadings } from '../experience/mergeProposalSuggestionController.js';
+import type { PairAnswers } from '../experience/sureNearPairs.js';
 import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
 import { holdCopiesForReading } from '../../services/dumps/swapGuard.js';
 
@@ -125,12 +130,13 @@ async function newItemlessComponents(logId: number): Promise<number[]> {
 /**
  * What a run asks Jev, the controllers': the reading of the searched components'
  * open candidates and the catalogue's answer to the sure ones (#3138), and the
- * reading of the open near pairs (#3370).
+ * reading of the open near pairs and its answer to theirs (#3370).
  */
 export interface JevSteps {
   read: ReadOpen;
   answerRead: AcceptExact;
   readPairs: (run: { isCancelled: () => boolean }) => Promise<PairReadings>;
+  answerPairs: (run: { isCancelled: () => boolean }) => Promise<PairAnswers>;
 }
 
 /**
@@ -247,6 +253,37 @@ async function readNearPairs(
 }
 
 /**
+ * What the catalogue's answers to the near pairs came to, as the closing line's
+ * clause, or null where the rule took no pair.
+ */
+function pairAnswersSentence({ answered, left }: PairAnswers): string | null {
+  const pairs = (count: number) => `${count} near pair${count === 1 ? '' : 's'}`;
+  if (answered > 0) return `answered ${pairs(answered)} two places on Jev's reading` + (left > 0 ? `, ${left} left for the next run` : '');
+  if (left === 0) return null;
+  return `${pairs(left)} Jev is sure of wait${left === 1 ? 's' : ''} for the next run`;
+}
+
+/**
+ * The catalogue's *two places* to the near pairs Jev is sure of (ADR-0291),
+ * right after the reading and under its switch, over the pairs read earlier
+ * too. A Cancel stops it between two pairs.
+ */
+async function answerNearPairs(
+  shown: SyncProgress, operation: Operation, index: number, answerPairs: JevSteps['answerPairs'],
+): Promise<string | null> {
+  operation.step(index, 'Answering the near pairs Jev is sure are two places', 1);
+  if (!(await jevComponentRunsOn())) {
+    operation.note('Turned off in AI Settings: a curator answers every near pair');
+    return null;
+  }
+  shown.statusMessage = 'Answering the near pairs Jev is sure are two places...';
+  const answers = await answerPairs({ isCancelled: () => shown.cancel });
+  operation.advance();
+  operation.note(`${answers.answered} near pairs answered two places on Jev's reading, ${answers.left} left`);
+  return pairAnswersSentence(answers);
+}
+
+/**
  * The display of crowded cities, after the pairing: a run's admissions and
  * refusals change which places a city's ten are (ADR-0172).
  */
@@ -328,10 +365,10 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   const searches = startedId === UNESCO_SOURCE_ID;
   const asksSeries = pass.some(sourceId => PLACE_KIND_SOURCES.includes(sourceId));
   const before = searches ? FINDER_STEPS : 0;
-  // The step after the pairing: Jev's reading of the near pairs, where the caller hands it over.
+  // The two steps after the pairing, where the caller hands them over: Jev's reading of the near pairs, and the catalogue's answers on it.
   const paired = before + 2;
-  const read = jev ? paired + 1 : paired;
-  const steps = read + 1 + (asksSeries ? 1 : 0);
+  const answered = jev ? paired + 2 : paired;
+  const steps = answered + 1 + (asksSeries ? 1 : 0);
   const moved = runs.flatMap(run => run.progress.moved ?? []);
   // The parts the search's answers gave an item, whose fourth tier reads it.
   const confirmed: number[] = [];
@@ -367,9 +404,12 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     const outlined = [...new Set([...moved, ...confirmed])].sort((a, b) => a - b);
     await run('the reading of the places\' outlines and lines', () => readMovedOutlines(shown, operation, before + 1, outlined));
     await run('the pairing of near places', () => pairNearPlaces(shown, operation, paired));
-    if (jev) await run('the reading of near pairs with Jev', () => readNearPairs(shown, operation, read, jev.readPairs));
-    await run('the display of crowded cities', () => recountCrowding(shown, operation, read + 1));
-    if (asksSeries) await run('the series check', () => askSeries(shown, operation, read + 2));
+    if (jev) {
+      await run('the reading of near pairs with Jev', () => readNearPairs(shown, operation, paired + 1, jev.readPairs));
+      await run('the answering of near pairs on Jev\'s reading', () => answerNearPairs(shown, operation, answered, jev.answerPairs));
+    }
+    await run('the display of crowded cities', () => recountCrowding(shown, operation, answered + 1));
+    if (asksSeries) await run('the series check', () => askSeries(shown, operation, answered + 2));
     operation.finish(said.join('; '));
   } finally {
     await releaseCopies?.();

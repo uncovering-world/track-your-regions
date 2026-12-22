@@ -16,41 +16,71 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
-import { itemClaimedSql, partOfSql } from './reviewQueueMergeProposals.js';
+import { itemClaimedSql, itemSql, kindNamesSql, partOfSql } from './reviewQueueMergeProposals.js';
+import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 import { partOfReasonSql } from '../../db/placeWholes.js';
 
 /** What Jev can say of a pair: one place, two places, or one part of the other. */
 export type PairJudgement = CheckValue<'experience_merge_suggestions', 'judgement'>;
 
 /**
+ * The version of the question `questionFor` builds (`mergeProposalSuggestionController.ts`).
+ * A change of its words, its options or what it is told is a new question, so
+ * it moves with them: the key then names the version, and no answer to the old
+ * wording stands for the new one. Version 1 is not named in the key, so a key
+ * with no version is version 1's.
+ */
+export const PAIR_QUESTION_VERSION = 1;
+
+/**
  * The pair as a question is built from it, off its proposal row `p` and its
  * places `a` and `b`: what a judgement is recorded for, and what the card
  * compares a judgement with. Built in SQL on both sides, so the two never
- * differ in how a number is spelled. Every fact the question's sentences read
- * is in the key (#2194): the words the pair matched on, the rule that found it
+ * differ in how a number is spelled. Every fact the question's sentences read, and
+ * every one sent with them, is in the key (#2194): the words the pair matched on, the rule that found it
  * and the reach it was asked within (#2125: an outline pair claims no reach),
- * whether each place claims its item, and the serial site each is a part of,
- * so a pass that fills the words, a claim that moves or a part claim on one of
- * the places (a curator's *part of* on another of its pairs, #2847) asks the
- * question again rather than serving the judgement of a question that said
- * something else. How a part belongs to its whole is in it where the question
+ * the kinds and the Wikidata item of each place and whether it claims that
+ * item, the countries of each place, and the serial site each is a part
+ * of, so a pass that fills the words, an item or a claim that moves, a kind a
+ * place joins or a part claim on one of the places (a curator's *part of* on
+ * another of its pairs, #2847) asks the question again rather than serving the
+ * judgement of a question that said something else. How a part belongs to its whole is in it where the question
  * says it otherwise than as a World Heritage component (#2861), so a component's
- * question keeps the key it was always asked under. The usage count (`jevUsageController.ts`) does not
+ * question keeps the key it was always asked under. The question's `version` is in
+ * it from version 2 on (`PAIR_QUESTION_VERSION`). The usage count (`jevUsageController.ts`) does not
  * match on it: an answered pair's places have moved on — a *one place* answer
  * folds one of them, a *part of* makes one a part of the other — so it takes
  * the newest judgement asked before the answer, which is the one the curator
  * saw.
  */
-export function askedPairSql(p = 'p', a = 'a', b = 'b'): string {
+export function askedPairSql(p = 'p', a = 'a', b = 'b', version = PAIR_QUESTION_VERSION): string {
   const aId = `${a}.id`;
   const bId = `${b}.id`;
   return `jsonb_build_object('aName', ${a}.name, 'bName', ${b}.name, 'distanceM', ${p}.distance_m,
                              'similarity', ${p}.name_similarity, 'exact', ${p}.exact,
                              'matchedWords', ${p}.matched_words, 'foundBy', ${p}.found_by, 'reachM', ${p}.reach_m,
+                             'aKinds', ${kindNamesSql(a)}, 'bKinds', ${kindNamesSql(b)},
+                             'aItem', ${itemSql(a)}, 'bItem', ${itemSql(b)},
                              'aItemClaimed', ${itemClaimedSql(a)}, 'bItemClaimed', ${itemClaimedSql(b)},
+                             'aCountries', ${placeCountryNamesSql(aId)},
+                             'bCountries', ${placeCountryNamesSql(bId)},
                              'aPartOf', ${partOfSql(a)}, 'bPartOf', ${partOfSql(b)})
           || jsonb_strip_nulls(jsonb_build_object('aPartAs', NULLIF(${partOfReasonSql(aId)}, 'component'),
-                                                  'bPartAs', NULLIF(${partOfReasonSql(bId)}, 'component')))`;
+                                                  'bPartAs', NULLIF(${partOfReasonSql(bId)}, 'component'),
+                                                  'version', NULLIF(${version}, 1)))`;
+}
+
+/**
+ * The newest judgement kept for the pair `p` of the places `a` and `b` as it
+ * stands (`askedPairSql`), `{ judgement, confidence, model }` as jsonb, or NULL
+ * where Jev has not been asked about it so. A refused answer has a null
+ * judgement: asked, so not asked again.
+ */
+export function pairReadingSql(p: string, a: string, b: string): string {
+  return `(SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence, 'model', g.model)
+             FROM experience_merge_suggestions g
+            WHERE g.place_a = ${p}.place_a AND g.place_b = ${p}.place_b AND g.asked = ${askedPairSql(p, a, b)}
+            ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)`;
 }
 
 /** What Jev answered for one pair, by its proposal. */
