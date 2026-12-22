@@ -1,0 +1,134 @@
+Track Your Regions - Available Commands
+========================================
+
+General:
+  help                     Show this help
+  build                    Build backend + frontend
+  lint                     Lint backend + frontend + packages/shared
+  lint:fix                 Lint and auto-fix backend + frontend
+  typecheck                Type check backend + frontend + packages/shared
+  gates                    What this change asks for: every gate, run or skipped, with its reason
+  check                    The fast gates the change asks for (npm run gates lists them; check:all runs every one)
+  check:all                Every fast gate, whatever changed
+  knip                     Find unused files + dependencies
+  knip:full                Full knip scan (includes exports/types)
+  lint:circular            madge: find circular ts/tsx imports in all three packages
+  lint:scripts             ESLint on scripts/*.mjs, with the backend config run from the root
+  lint:shell               shellcheck on every tracked *.sh outside docs/research/ (Docker)
+  lint:docker              hadolint on every tracked Dockerfile (Docker)
+  lint:actions             actionlint on every .github/workflows file (Docker)
+  lint:md                  markdownlint on every tracked *.md: what does not render
+  lint:links               lychee on every tracked *.md: dead links and anchors (Docker, offline)
+  lint:openapi             Redocly on the OpenAPI document packages/shared/src/openapi.generated.json (Docker)
+  api:breaking             oasdiff: what this change breaks in the OpenAPI document, against its base (Docker)
+  review:surface           How much review this branch asks for, against the budget
+  adr:issues               Hold the ADRs and the open issues built to them to each other (reads GitHub; outside the gate map)
+
+Python (cv-python):
+  setup:py:dev             First-time setup: create cv-python/.venv and install all deps + dev tools
+  lint:py                  Ruff lint cv-python and the loaders in db/
+  lint:py:fix              Ruff lint + auto-fix
+  format:py                Ruff format check
+  format:py:fix            Ruff format apply
+  typecheck:py             mypy on cv-python/app and the loaders in db/
+  check:py                 lint:py + format:py + typecheck:py
+  test:py                  cv-python pytest with coverage + the GADM loader tests
+
+Development:
+  setup                    First-run: create .env + admin account (run once)
+  dev                      Start all services (Docker), rebuilding images so deps match package.json
+  dev:stop                 Stop all services (Docker)
+  dev:restart              Stop, rebuild, and start all services
+  dev:backend              Start backend only (local, no Docker)
+  dev:backend:stop         Stop backend container
+  dev:backend:rebuild      Rebuild and restart backend container
+  dev:backend:restart      Stop, rebuild, start backend
+  dev:frontend             Start frontend only (local, no Docker)
+  dev:frontend:stop        Stop frontend container
+  dev:frontend:rebuild     Rebuild and restart frontend container
+  dev:frontend:restart     Stop, rebuild, start frontend
+  dev:frontend:preview     Serve the production build from the dev stack (what performance is measured on)
+  dev:frontend:dev         Back to the dev server
+  dev:frontend:mode        Say which of the two the dev stack is serving
+  dev:frontend:branch      Serve this checkout's frontend on 5181 against the dev stack's backend, to look at a branch's screens
+  dev:branch               Serve this checkout's backend read-only on 3091 against the dev stack's database, and its frontend on 5181 against it
+
+Testing:
+  test                     Run backend + frontend unit/integration tests (the shared package specs run in the backend lane)
+  test:fast                Alias of test
+  test:coverage            Run backend + frontend coverage
+  test:e2e:smoke           Run Playwright smoke E2E
+  test:e2e:full            Run Playwright full E2E
+  test:db                  Run the database-backed backend specs (a real Postgres, not the mocked pool) inside the isolated test stack; a gate in the map
+  test:api                 Schemathesis against the test stack's backend, as each fixture account, reads only
+  test:stack:up            Start the isolated test stack and leave it up (test:stack:status, test:stack:down)
+  test:py                  Run the Python tests: cv-python (with coverage) + the GADM loader
+  test:db-migrate          Run the shell tests for the migration runner against the dev Postgres (local only, outside the gate map)
+  test:migrate-on-rows     Run the shell tests for the migration-on-rows gate in throwaway Postgres containers (local only, outside the gate map)
+  test:live                Ask each question a source run asks an outside service once, for real (by hand and weekly, outside the gate map)
+
+Performance:
+  perf                     Lighthouse lane: production build on the isolated test stack, budgets in frontend/perf/lighthouse-budgets.json
+  perf:size                Build the frontend and check the bundle-size budget (size-limit)
+  perf:api                 Latency probe (p50/p95) of the hot read endpoints against a running stack
+  perf:local               Everything this machine can measure on its own data: size + Lighthouse on the dev stack in production shape + the probe (the slow tier)
+
+Logs (follow mode):
+  logs                     All services
+  logs:backend             Backend only
+  logs:frontend            Frontend only
+  logs:db                  Database only
+  logs:martin              Martin only
+
+Database:
+  db:up                    Start PostgreSQL container
+  db:down                  Stop PostgreSQL container
+  db:create [name]         Create new database and switch to it
+  db:list                  List all databases
+  db:use <name>            Switch to a database (restarts Martin)
+  db:drop <name>           Drop a database (not golden)
+  db:status                Show current DB info
+  db:shell                 Open psql shell
+  db:load-gadm             Load GADM data (~30 min); reads deployment/gadm_410.gpkg or GADM_GPKG=<file> before downloading
+  db:gadm-attributions     Write each base-layer leaf's country under GADM's point of view, after the view is built (same file)
+  build:project            Build the project from an empty database, stage by stage, in a Compose project of its own (docs/tech/first-run-setup.md)
+  db:migrate               Apply pending db/migrations/ files and record each one, then re-apply the domain files of db/init/
+  db:migrate:status        What this database has been through, and what is pending
+  db:types                 Regenerate backend/src/db/schema.generated.ts from a fresh database built by db/init (Docker)
+  db:types:check           Fail when that file and the schema disagree; a check-tier gate
+  db:migrate-on-rows       Apply the migrations this change adds to the base's schema and smoke fixture, then hold it to a fresh schema; a check-tier gate (Docker)
+  sql:gate                 The SQL rules over the domain files of db/init/: complexity, each function's class, no planner hint; a check-tier gate
+  sql:owners               Hold the domain files to their owner table, db/init/owners.json; a check-tier gate
+  sql:db                   Load the domain files twice (the second time in one transaction each), run plpgsql_check and the restore checks over them, after the gate's own negative tests (Docker, CI's)
+  db:baseline [--through NNN]  Record pending migrations as applied WITHOUT running them, and on an empty ledger that the database starts at the baseline
+  db:seed:e2e              Seed the E2E fixture (backend env must name a test DB)
+  db:dump [file]           Dump DB to file
+  db:restore file          Restore DB from dump
+  db:run-sql               Run SQL from stdin (pipe a .sql file)
+  db:make-admin <email>    Grant admin role to a user
+  db:mark-golden           Protect current DB from deletion
+  db:unmark-golden         Remove golden protection
+
+Martin:
+  martin                   Start Martin standalone (reads active DB)
+  martin:restart           Restart Martin Docker container
+  martin:stop              Stop Martin container
+  martin:logs              Follow Martin logs
+
+Security:
+  security:scan            Semgrep SAST scan (Node, via Docker)
+  security:deps            npm audit for backend + frontend + packages/shared
+  security:py:bandit       Python SAST (Bandit) on cv-python/app and the loaders in db/
+  security:py:semgrep      Semgrep SAST scan (cv-python, via Docker)
+  security:py:deps         pip-audit for cv-python/requirements.txt and the loader image's db/requirements.txt
+  security:py:all          Run all Python security scans
+  security:image           Build every image of the stack and run the Trivy CVE scan
+  security:sbom            The same scan of the backend, dump-worker, frontend and cv-python images, and what each holds as a CycloneDX file in sbom/
+  security:secrets         gitleaks over every tracked file: a generic credential in any file type (Docker)
+  security:all             The check and scan tiers the change asks for (slow Semgrep, Trivy)
+
+Codebase Export:
+  repomix                  Pack codebase into AI-friendly XML file
+
+Tip:
+  npm run                  Show all script names from package.json
