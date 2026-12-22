@@ -25087,6 +25087,24 @@
               "string",
               "null"
             ]
+          },
+          "acts": {
+            "description": "Only on a marker of a famous person's life (ADR-0277): what its inscription says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place, and on a list a curator wrote.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "born",
+                "lived",
+                "studied",
+                "worked",
+                "died"
+              ]
+            }
+          },
+          "near": {
+            "description": "Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -30901,6 +30919,9 @@
             "maximum": 9007199254740991,
             "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
           },
+          "person_known_worldwide": {
+            "$ref": "#/components/schemas/PersonKnownWorldwide"
+          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -36620,9 +36641,10 @@
                     "visits",
                     "pointHints",
                     "kinds",
-                    "lifeMarkers"
+                    "lifeMarkers",
+                    "lifeActs"
                   ],
-                  "description": "What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on what an inscription says (#1884), which no curator answers, so its compared and agreed are 0."
+                  "description": "What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on whether an inscription says a place was part of a person's life (`lifeMarkers`) and what they did there (`lifeActs`, #1884), neither of which a curator answers, so their compared and agreed are 0."
                 },
                 "calls": {
                   "type": "integer",
@@ -40049,6 +40071,9 @@
             "maximum": 9007199254740991,
             "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
           },
+          "person_known_worldwide": {
+            "$ref": "#/components/schemas/PersonKnownWorldwide"
+          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -40901,6 +40926,9 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
+          },
+          "person_known_worldwide": {
+            "$ref": "#/components/schemas/PersonKnownWorldwide"
           },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
@@ -42913,6 +42941,11 @@
           "statement"
         ],
         "additionalProperties": false
+      },
+      "PersonKnownWorldwide": {
+        "type": "boolean",
+        "const": true,
+        "description": "Only on a marker of a famous person's life that names one of the world list's people (ADR-0277 decision 2): Ada Lovelace's plaque in London. It says how widely the person is known, not the plaque."
       },
       "PictureClassResult": {
         "type": "object",

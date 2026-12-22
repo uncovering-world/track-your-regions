@@ -41,12 +41,16 @@ const QUESTION_WORDS: Record<JevUsage['byQuestion'][number]['question'], string>
   visits: 'what a visitor finds at an arriving place',
   kinds: 'which kind, live or planned, an arriving place belongs to',
   lifeMarkers: 'whether a marker stands where a famous person lived, studied or worked',
+  lifeActs: 'what a famous person did at the place their marker stands on',
 };
 
-/** What one question's line says of its calls. No curator answers a marker's inscription, so its line compares nothing. */
+/** What is read of a marker's inscription, which no curator answers, so their lines compare nothing. */
+const UNANSWERED: ReadonlySet<string> = new Set(['lifeMarkers', 'lifeActs']);
+
+/** What one question's line says of its calls. */
 function questionLine({ question, calls, usd, compared, agreed }: JevUsage['byQuestion'][number]): string {
   const asked = `${QUESTION_WORDS[question]}: ${plural(calls, 'suggestion')}, ${costOf(usd)}`;
-  return question === 'lifeMarkers'
+  return UNANSWERED.has(question)
     ? asked
     : `${asked}, curators agreed ${agreementOf(compared, agreed)} of ${plural(compared, 'answer')}`;
 }
