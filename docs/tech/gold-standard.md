@@ -508,6 +508,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   Tōdai-ji, Kōfuku-ji and Kasuga Taisha stand within it.
 - **An imprecise date is written at its precision, never filled in.** "About 1345 BC" is `-1345~`, "the
   1960s" `196X`, and "in the 19th century" `18XX`. A day is written only when a source gives it.
+  A start no page gives is left out, never filled with the century it must lie in: a use known only to have
+  ended in 1891 is `until: "1891"` with no `from`. An end that no page dates is `''`.
 - **A day of a lunisolar calendar is written as its year.** Japan counted months by the moon until 1873, so
   "the 13th day of the 2nd month of Kanbun 7" is `1667`, and the note keeps the Japanese date. A Gregorian
   day is written only where the page gives its own conversion.
@@ -582,6 +584,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A span with no end is today's. The Temple of Saturn has been out of worship since late antiquity, at a
     date no page gives, so its span has neither start nor end.
   - A place of worship with no span is in worship today.
+    A former church that is a museum or a hall has its open span too: Berlin's Friedrichswerder Church.
   - An undated gap between two worships is not written. The Pantheon was a temple until 609 and a church
     after it, and no page says when the temple's cult stopped, so the gold would invent the gap's bounds.
     The model, too, holds a past span only where a dated class sets it or a curator dates it (ADR-0274
@@ -611,6 +614,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
   - Every architect or builder a source credits with a phase is a maker.
+  - A maker and a phase go together, both ways. An architect named in a phase's note is a maker, and a maker's
+    building is a phase: Richard Paulick and the Berlin State Opera's rebuilding of 1951–1955. The article on
+    the building often names them where the article on the institution in it does not.
+  - A house built for its use states that use too, from the day it opened: an opera house, a museum.
   - Patrons, assistants and those who only oversaw the works are not makers. An infobox's "architect" is
     often one of them, so the text decides: Hassan Bey Nur al-Din, who oversaw the building of Cairo's
     Gezirah Palace, stands in its notes.
@@ -632,6 +639,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   day of the week, an hour of each day, a day fixed by a moveable feast. The Porta Portese market is held
   every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
   A closure of a few days at the New Year is a season rule too, not a `season`: it is opening hours.
+  The same holds of a house shut at Christmas each year: a `closure` is a span of its own dates.
 - **What the model cannot hold** goes into the file's `unmodelled` and into `gaps.yaml`: the fact, the
   subject, and what is missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
   - Each gap names its `class` from `gap-classes.yaml`, whose definitions say what the model lacks in
