@@ -83,7 +83,15 @@ export interface ExperienceSnapshot {
    * none, and absent reads as none.
    */
   boundary?: BoundarySnapshot | null;
+  /**
+   * On a stored row: the value a curator said no to for a field of the place's
+   * own, by field (`experience_held_decisions`). Absent where none was refused.
+   */
+  refused?: RefusedValues | null;
 }
+
+/** What a curator refused of a place's own fields: the value, by the field as the diff names it. */
+export type RefusedValues = Readonly<Record<string, unknown>>;
 
 export type FieldSignificance = 'major' | 'minor';
 
@@ -565,6 +573,19 @@ function metadataChanges(
 }
 
 /**
+ * A difference whose value a curator refused passes the gate as nothing. A pass
+ * is for a value nobody has to be asked about, and somebody was asked about
+ * this one and said no: it stays held, and the answer keeps the card away
+ * (`heldFieldAnsweredSql`). Another value is a new question, and may pass.
+ */
+function withoutRefusedPass(diff: RawDiff, refused: RefusedValues | null | undefined): RawDiff {
+  if (!diff.passedTheGate || !refused || !Object.hasOwn(refused, diff.field)) return diff;
+  // A value that is gone is stored as a jsonb null (`answeredValueSql`).
+  if (!jsonEquals(refused[diff.field], diff.new ?? null)) return diff;
+  return { ...diff, passedTheGate: undefined };
+}
+
+/**
  * Whether a credit may pass the gate as the same file's: the place keeps its
  * picture, and no curator owns it — a claimed picture's credit is the claim's,
  * as the upsert's last metadata arm puts it back.
@@ -583,8 +604,10 @@ export function passingMetadataKeys(
   incoming: Record<string, unknown> | null,
   curatedFields: string[],
   sameImage: boolean,
+  refused?: RefusedValues | null,
 ): string[] {
   return metadataChanges(before, incoming, curatedFields, creditMayPass(sameImage, curatedFields))
+    .map(diff => withoutRefusedPass(diff, refused))
     .filter(diff => diff.passedTheGate && !diff.protectedByClaim)
     .map(diff => diff.field.slice(METADATA_CLAIM_PREFIX.length));
 }
@@ -760,7 +783,7 @@ function collectDifferences(
     before.metadata, incoming.metadata, curatedFields, creditMayPass(before.imageUrl === incoming.imageUrl, curatedFields),
   ));
 
-  return diffs;
+  return diffs.map(diff => withoutRefusedPass(diff, before.refused));
 }
 
 /**
