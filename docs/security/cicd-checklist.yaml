@@ -70,7 +70,7 @@ items:
       notes: "Pinned by commit: docker/login-action, anthropics/claude-code-action. On a tag that can be moved: GitHub's own checkout, setup-node, setup-python, cache and upload-artifact. Any action may be used (R/actions/permissions: allowed_actions all, sha_pinning_required false)."
     images:
       status: pass
-      notes: "Each scanner and linter a gate runs in Docker is pinned by digest. The bases of the images the stack builds are #3013's."
+      notes: "Each scanner and linter a gate runs in Docker is pinned by digest. The bases of the images the stack builds are row D13_supply_chain of container-checklist.yaml."
 
   SEC04_poisoned_pipeline:
     desc: "A change cannot make the pipeline run its own code with secrets in reach"
