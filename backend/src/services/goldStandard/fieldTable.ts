@@ -209,7 +209,7 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
   construction: {
     datatype: 'none', scope: 'place', many: false, timed: true,
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
-    live: null, note: 'no period says construction; one of says \'founded\' is an institution\'s founding',
+    live: null, note: 'no period says construction',
   },
   use: {
     datatype: 'text', scope: 'place', many: true, timed: true, domain: { unnamedEnd: true },
@@ -392,6 +392,13 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
     datatype: 'none', scope: 'place', many: true, timed: true,
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
     live: 'place_periods of says \'ruined\'',
+  },
+  // an institution's own beginning, apart from its house's (#3105); acceptable, since a museum's collection,
+  // decree and first opening are each called its founding
+  founded: {
+    datatype: 'none', scope: 'place', many: false, timed: true,
+    goldClass: 'acceptable', model: 'stores', gold: 'shape', version: 1,
+    live: 'place_periods of says \'founded\': one date, with no end',
   },
   // a period of a place of worship's condition, held like a ruin (#3133, ADR-0274 decision 1)
   not_in_worship: {
