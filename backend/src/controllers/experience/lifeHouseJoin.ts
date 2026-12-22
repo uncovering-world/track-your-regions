@@ -1,0 +1,121 @@
+/**
+ * One person's marker and house within 150 m are one place (ADR-0293 decision
+ * 6). The plaque on Berggasse 19 in Vienna and Freud's flat behind it are what a
+ * traveller sees once, so the house gives the place its record and its name,
+ * and the place keeps its visits, its ratings and what a curator said of it.
+ *
+ * Both runs of the kind join them, so neither undoes the other: the houses'
+ * before it writes a house, and the markers' before it chooses, for a marker the
+ * map or an inscription brought to a house since. Only a marker every person of
+ * which the house names is joined: one that names somebody else besides is a
+ * place of theirs too, and stays.
+ *
+ * - **The house has no place yet:** the marker's place becomes it
+ *   (`giveRecordToSource`).
+ * - **Another kind holds the house already** (Freud's museum in London is in
+ *   Archaeology): the marker's place is folded into that one, as any two rows of
+ *   one place are (`mergePlaces`), and the record goes to the house.
+ * - **The house has its place:** the marker's visits are written on it too, and
+ *   the marker is offered no more. A place holds one record of a kind, so the
+ *   two are not folded.
+ */
+
+import type { PoolClient } from 'pg';
+import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID } from '@tyr/shared/commemorates';
+import { pool, rollbackQuietly } from '../../db/index.js';
+import { holdPairingShared, lockTwoExperiences } from '../../db/experienceWriter.js';
+import { MEMBERSHIPS } from '../../db/membership.js';
+import { shareViewTrees } from '../../db/regionWriter.js';
+import { foldVisits } from '../../db/visitWriter.js';
+import { markersOfHouse, type House, type JoinMarkers, type LifePlace } from '../../services/sync/lifeMarkers/houses.js';
+import { giveRecordToSource, standDownRecord } from './membershipWriter.js';
+import { mergePlaces } from './placeMerge.js';
+
+/**
+ * The place that holds the house's item: by its own record of the kind, or in
+ * another kind alone. The record is asked first, since the item identifies no
+ * place while two of them claim it (`place_identifiers.identifies`).
+ */
+async function placeOfHouse(client: Pick<PoolClient, 'query'>, item: string): Promise<{ id: number; inKind: boolean } | null> {
+  const { rows: [own] } = await client.query<{ id: number }>(
+    `SELECT own.experience_id AS id FROM ${MEMBERSHIPS} own WHERE own.source_id = $2 AND own.external_id = $1`, [item, LIFE_HOMES_SOURCE_ID],
+  );
+  if (own) return { id: own.id, inKind: true };
+  const { rows } = await client.query<{ id: number; inKind: boolean }>(
+    `SELECT pi.experience_id AS id,
+            EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = pi.experience_id
+                       AND own.kind_id = (SELECT kind_id FROM experience_sources WHERE id = $2)) AS "inKind"
+       FROM place_identifiers pi
+      WHERE pi.scheme = 'wikidata' AND pi.value = $1 AND pi.identifies
+      ORDER BY "inKind" DESC, pi.experience_id LIMIT 1`,
+    [item, LIFE_HOMES_SOURCE_ID],
+  );
+  return rows[0] ?? null;
+}
+
+async function inTransaction(write: (client: PoolClient) => Promise<void>): Promise<void> {
+  const client = await pool.connect();
+  let unusable: Error | undefined;
+  try {
+    await client.query('BEGIN');
+    // The views' trees and the pairing key before any place, as a merge takes them (`db/locks.ts`).
+    await shareViewTrees(client);
+    await holdPairingShared(client);
+    await write(client);
+    await client.query('COMMIT');
+  } catch (error) {
+    unusable = await rollbackQuietly(client);
+    throw error;
+  } finally {
+    client.release(unusable);
+  }
+}
+
+const recordOf = (marker: LifePlace) => ({ sourceId: LIFE_MARKERS_SOURCE_ID, externalId: marker.externalId });
+const recordOfHouse = (house: House) => ({ sourceId: LIFE_HOMES_SOURCE_ID, externalId: house.externalId });
+
+/** The marker's visits on the house's place too, and the marker offered no more. */
+const standBehind = (marker: LifePlace, houseId: number): Promise<void> => inTransaction(async (client) => {
+  const locked = await lockTwoExperiences(client, marker.placeId, houseId);
+  if (!locked) return;
+  await foldVisits(client, marker.placeId, houseId);
+  await standDownRecord(client, locked.get(marker.placeId)!.lock, recordOf(marker));
+});
+
+const becomeHouse = (marker: LifePlace, house: House): Promise<void> => inTransaction(async (client) => {
+  const locked = await lockTwoExperiences(client, marker.placeId, marker.placeId);
+  if (locked) await giveRecordToSource(client, locked.get(marker.placeId)!.lock, recordOf(marker), recordOfHouse(house));
+});
+
+/** One marker joined with its house; false where the house has no place yet that the marker could join. */
+async function joinOne(house: House, marker: LifePlace): Promise<boolean> {
+  const place = await placeOfHouse(pool, house.externalId);
+  if (place === null) {
+    await becomeHouse(marker, house);
+    return true;
+  }
+  if (!place.inKind) {
+    const { refusal } = await mergePlaces({
+      survivorId: place.id, foldedId: marker.placeId, mergedBy: null, reason: 'equal_wikidata_item',
+      detail: { item: house.externalId, marker: marker.externalId },
+      within: (client, _mergeId, { survivor }) => giveRecordToSource(client, survivor, recordOf(marker), recordOfHouse(house)),
+    });
+    // A site shown by its parts takes no place in: the house joins it by its item first, and the marker then stands behind it.
+    return !refusal;
+  }
+  // A curator's own word on the marker stands beside the house.
+  if (marker.admitted && !marker.pinned) await standBehind(marker, place.id);
+  return true;
+}
+
+/** Every marker that is one of the houses, joined with it: with one house, though the person has two within reach. */
+export const joinMarkers: JoinMarkers = async (houses, markers) => {
+  const joined = new Set<LifePlace>();
+  const waiting = new Set<LifePlace>();
+  for (const house of houses) {
+    for (const marker of markersOfHouse(house, markers.filter(one => !joined.has(one)))) {
+      (await joinOne(house, marker) ? joined : waiting).add(marker);
+    }
+  }
+  return { left: markers.filter(marker => !joined.has(marker)), waiting: [...waiting].filter(marker => !joined.has(marker)) };
+};

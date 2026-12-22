@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeMarkersTally, TimeProposalTally } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, LifeMarkersTally, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -142,6 +142,7 @@ export function completionMessage(
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
     + lifeMarkersSentence(progress.lifeMarkers)
+    + lifeHomesSentence(progress.lifeHomes)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather)
     + unavailableModelSentence(progress.unavailableModel);
@@ -250,7 +251,7 @@ export function timeProposalsSentence(tally: TimeProposalTally | undefined, dryR
 }
 
 /** Why a run left inscriptions unread, as its closing line says it. */
-const MARKERS_UNREAD_AS: Readonly<Record<NonNullable<LifeMarkersTally['why']>, string>> = {
+const UNREAD_AS: Readonly<Record<NonNullable<LifeMarkersTally['why']>, string>> = {
   'not-configured': 'no JEV_API_KEY is set',
   'spending-limit': 'the AI spending limit was reached',
   failed: 'Jev did not answer',
@@ -265,11 +266,30 @@ const MARKERS_UNREAD_AS: Readonly<Record<NonNullable<LifeMarkersTally['why']>, s
 export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string {
   if (!tally) return '';
   const silent = `. Markers without an inscription on OpenStreetMap, not read: ${tally.silent}`;
-  const unread = tally.why === null ? '' : `. Inscriptions left unread, as ${MARKERS_UNREAD_AS[tally.why]}: `
+  const unread = tally.why === null ? '' : `. Inscriptions left unread, as ${UNREAD_AS[tally.why]}: `
     + `${tally.standing} on places left as they are, ${tally.waiting} on new markers the next run reads`;
-  const acts = tally.actsWhy === null ? '' : `. What the people did at the markers left unread, as ${MARKERS_UNREAD_AS[tally.actsWhy]}: `
+  const acts = tally.actsWhy === null ? '' : `. What the people did at the markers left unread, as ${UNREAD_AS[tally.actsWhy]}: `
     + `${tally.actsUnread}, which the next run reads`;
   return `${silent}${unread}${acts}`;
+}
+
+/**
+ * What Famous people's houses read of the articles, for the run's closing line,
+ * and what is left for the next run where anything could not be read (ADR-0293).
+ */
+export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
+  if (!tally) return '';
+  const read = `. Articles read of places that may be a home: ${tally.articles}`;
+  const causes = [
+    ...(tally.articlesFailed ? ['Wikipedia did not answer for some'] : []),
+    ...(tally.why === null ? [] : [UNREAD_AS[tally.why]]),
+  ];
+  const because = causes.length ? `, as ${causes.join(' and ')}` : '';
+  const unread = tally.standing + tally.waiting === 0 ? '' : `. Places left unread${because}: `
+    + `${tally.standing} houses left as they are, ${tally.waiting} new places the next run reads`;
+  const acts = tally.actsWhy === null ? '' : `. What the people did at the houses left unread, as ${UNREAD_AS[tally.actsWhy]}: `
+    + `${tally.actsUnread}, which the next run reads`;
+  return `${read}${unread}${acts}`;
 }
 
 export async function recordSyncFailure(

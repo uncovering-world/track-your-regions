@@ -113,6 +113,21 @@ describe('which markers become places (ADR-0277)', () => {
     expect(refs(chooseMarkers([own, shared], readingsOf([own, shared]), none))).toEqual(['node/1', 'node/2']);
   });
 
+  it('takes no marker beside the person\'s house, and keeps one of somebody else besides (ADR-0293)', () => {
+    const [plaque, shared] = [marker(1), marker(2, { people: [KAFKA, SUTTNER] })];
+    const house = { lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    const choice = chooseMarkers([plaque, shared], readingsOf([plaque, shared]), new Map([['node/1', 'admitted']]), [house]);
+    expect(refs(choice)).toEqual(['node/2']);
+    expect(refs(chooseMarkers([plaque], readingsOf([plaque]), none, [{ ...house, lon: 14.43 }]))).toEqual(['node/1']);
+  });
+
+  it('puts no new marker beside a house a curator refused, and keeps one already offered', () => {
+    const refused = { lon: 14.42, lat: 50.087, people: ['Q905'], admitted: false };
+    const one = marker(1);
+    expect(refs(chooseMarkers([one], readingsOf([one]), none, [refused]))).toEqual([]);
+    expect(refs(chooseMarkers([one], readingsOf([one]), new Map([['node/1', 'admitted']]), [refused]))).toEqual(['node/1']);
+  });
+
   it('orders objects as numbers, nodes before ways before relations', () => {
     expect(['relation/1', 'way/2', 'node/10', 'node/9'].sort(compareRefs)).toEqual(['node/9', 'node/10', 'way/2', 'relation/1']);
   });

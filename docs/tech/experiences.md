@@ -30,7 +30,7 @@ Four concepts, and the words this document and the code use for each (Epic #815 
 
 **Every reader says which of the two it means** (#819). A reader that means the kind reads the membership's `kind_id` — through `rowKindJoinSql` / `rowKindSelectSql` (`backend/src/db/membership.ts`), which join the membership the place is shown under (`shownMembershipSql`: the first of its kinds in display order, an offered one first, ADR-0143 decision 6; per row; a read over the whole catalogue that keeps only shown places, the world map's first screen, reads that order once for every place and picks among shown memberships only, `catalogueKindJoinSql`) and the kind it names, so a list row, a search result, a review card and the counts all carry `kind_id`, `kind_name` and `kind_priority`, and a kind filter asks every kind of the place (below); the kinds are listed by `GET /api/experiences/kinds`. A reader that means the source reads the source row under its own name: migration 055 renamed `experience_categories` to `experience_sources` and every `category_id` that pointed at it to `source_id` (on `experiences`, `experience_sync_logs`, `curator_assignments`, `wikidata_query_cache`, `wikidata_cache_policy`), and the curator scope that names one is `'source'`. The word *category* is gone from the schema and the code, apart from the guards that remember the `experiences.category` column #814 retired; in the sections below *kind* is what a reader browses by, counts, admits and refuses, and *source* is a run, its gate, its cache, its log, its scope. The vision documents use the same words ([`EXPERIENCE-TYPE-AND-SIGNIFICANCE.md`](../vision/EXPERIENCE-TYPE-AND-SIGNIFICANCE.md), [`EXPERIENCES-OVERVIEW.md`](../vision/EXPERIENCES-OVERVIEW.md)).
 
-**What the code holds today** is three tables for the two words (#822, ADR-0045 decision 4). `experience_kinds` is what a traveller browses by, seeded under the ids of the sources that fill them — `World Heritage Sites` (1), `Art Museums` (2), `Public art` (3), `Places of worship` (4), `Archaeology` (5), `Monuments & memorials` (6), `Towers` (7), `Bridges & engineering marvels` (8), `Squares & streets` (9) — so a reader keyed on those ids reads the same colour and order either way and switching it (#819) is a join, not a renumbering. `Skyscrapers` (10) is the first kind whose id is not its source's: sources 10 to 12 fill no kind, so its source is 13 (#1857), and `Famous people's places` (11) is filled by source 14. `experience_sources` is the source table — one row per sync service, with its endpoint, its config, its gate (`requires_curation`, ADR-0025), its `display_priority` (lower first) and the kind it fills (`kind_id`) — and it is what a run, its gate, its cache, its log, the curator scopes and the admin routes key on; what a reader browses by — the groups of the map-mode list, the Discover pills, the pin colour, the chip on a review card — reads the kind off the row's membership (#819). Each row is the only source of one kind:
+**What the code holds today** is three tables for the two words (#822, ADR-0045 decision 4). `experience_kinds` is what a traveller browses by, seeded under the ids of the sources that fill them — `World Heritage Sites` (1), `Art Museums` (2), `Public art` (3), `Places of worship` (4), `Archaeology` (5), `Monuments & memorials` (6), `Towers` (7), `Bridges & engineering marvels` (8), `Squares & streets` (9) — so a reader keyed on those ids reads the same colour and order either way and switching it (#819) is a join, not a renumbering. `Skyscrapers` (10) is the first kind whose id is not its source's: sources 10 to 12 fill no kind, so its source is 13 (#1857), and `Famous people's places` (11) is filled by two sources, 14 and 15. `experience_sources` is the source table — one row per sync service, with its endpoint, its config, its gate (`requires_curation`, ADR-0025), its `display_priority` (lower first) and the kind it fills (`kind_id`) — and it is what a run, its gate, its cache, its log, the curator scopes and the admin routes key on; what a reader browses by — the groups of the map-mode list, the Discover pills, the pin colour, the chip on a review card — reads the kind off the row's membership (#819). Each row is the only source of one kind, save Famous people's two:
 
 - `UNESCO World Heritage Sites` (priority `1`) — fills World Heritage Sites
 - `Art Museums` (priority `2`) — fills Art Museums with the works-first selection (ADR-0023); the row read "Top Art Museums", the selection rule's name, until migration 045 gave it the reader's (ADR-0045 §8, #818)
@@ -44,6 +44,7 @@ Four concepts, and the words this document and the code use for each (Epic #815 
 - `World Heritage components` (priority `10`) — fills no kind: its records place a serial site's parts in their whole, written by the World Heritage run with each part relation, and it has no run, gate or admin card of its own (ADR-0198, § A part's record in its whole). Seeded by migration 181
 - `Skyscrapers` (source 13, priority `13`) — fills kind 10, Skyscrapers, from the same gather, in the same pass (#1857). Seeded gated by migration 327 (§ Skyscrapers below)
 - `Famous people's markers` (source 14, priority `14`) — fills kind 11, Famous people's places: where a famous person was born, lived, studied, worked or died, known by the plaque or stone that marks it in the OpenStreetMap layer (#1884, #3333, [ADR-0277](../decisions/0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md), [ADR-0281](../decisions/0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md)). A run of its own, outside the pass, and not gated. Seeded by `db/init/15-life-markers.sql` (§ Famous people's places below)
+- `Famous people's houses` (source 15, priority `15`) — fills kind 11 too: the house itself, keyed by its Wikidata item, found by the person's own data or by what its Wikipedia article says (#3349, [ADR-0293](../decisions/0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md)). It reads the local Wikidata subset, in a run of its own outside the pass, and is not gated. Seeded by the same file (§ Famous people's houses below)
 
 Every source declares the shape of the ids it knows a place by (`experience_sources.id_scheme`, ADR-0198): `whc-site` for the World Heritage list's properties (`383`), `whc-component` for its components (`383bis-001`), `wikidata` for the nine Wikidata sources, `osm-object` for Famous people's markers (`node/12853567920`), and, declared for the sources to come, `wikidata-statement` and `curator`. The vocabulary and the shapes are `SOURCE_ID_SCHEMES` and `SOURCE_ID_SHAPES` in `@tyr/shared/identifiers`, and `source_id_fits_scheme()` states the same shapes in the schema. Every record, in a kind or in a whole, is held to its source's scheme, or to a curator's key (`curator-<user>-<ms>`), by `source_record_fits_scheme()` (migration 239 for a record in a kind; every one of the 20,402 on the development catalogue fitted on 2026-11-12). A write under another shape is refused with the id, the scheme and the source in its message (`check_violation`): a run's write fails that one item, which the run's log names with its id and the message (`recordItemFailure`), and the run goes on. A curator's manual create names its place by a curator's key; a curator's add to a kind (`insertCuratorKindMembership`) takes a Wikidata item the place carries on another membership, else the place's own key where it fits the source's scheme or is a curator's, else a curator's key of its own — a World Heritage site's number or a part's `part:<id>` is no item.
 
@@ -2565,8 +2566,9 @@ one year late.
 (`live` or `subset`), switched on the source's card in the sync panel
 (`WikidataReaderControls`, `PUT /api/admin/sync/sources/:sourceId/wikidata-reader`).
 The subset is offered only for a source every question of which has a twin
-(`SUBSET_READY_SOURCES`: Public Art, Art Museums, Places of worship and
-Archaeology; UNESCO's own Wikidata questions in `unescoWikidata.ts` have no
+(`SUBSET_READY_SOURCES`, among them Public Art, Art Museums, Places of worship,
+Archaeology and Famous people's houses, which asks live only of people, whom the subset does not
+keep; UNESCO's own Wikidata questions in `unescoWikidata.ts` have no
 twins), since a run that
 read some answers from the subset and the rest live would mix two dates of
 Wikidata. Such a run is handed `subsetOnlyDoor()` by `wikidataRunDoor`
@@ -6552,6 +6554,94 @@ admission sweep. A curator refuses a marker as any place, and the refusal stands
 run asks no curator about its places: they are not gated, and the question about places with nothing
 to see is not asked of them (`ASKING_SOURCES`), since no guide vouches for a plaque.
 
+### Famous people's houses (`lifeHomes/*.ts`)
+
+A marker leads to a famous person's place only where somebody put one up, and nearly every marker the map
+ties to a person stands in Europe. Source 15, *Famous people's houses*, finds the house itself: Freud's flat
+in Vienna, the Casa Azul in Mexico City, the museum in Klushino where Gagarin was born (#3349,
+[ADR-0293](../decisions/0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md)).
+It fills the same kind, keyed by the house's Wikidata item. It has a card and a run of its own on the sync
+panel, reads places from the local Wikidata subset, and is outside the place pass.
+
+**The places read** (`homePlaces` in `places.ts`) are those with a point on earth that any of four ways leads to:
+
+- a listed person's own statement names the building as where they were born, died, lived or worked
+  (`P19`, `P20`, `P551`, `P937`, `statements.ts`). The subset keeps places and no people, so this is asked of
+  the live query service, 400 people a question. A place of study is not asked: a university is no home;
+- English Wikipedia files the article under biographical, literary or historic house museums, or under
+  somebody's birthplaces or homes (`candidates.ts`);
+- the item is of a house museum's class, or is a museum described in words for a home, and three or more
+  Wikipedias write about it;
+- the item is a museum, or a building with a word for a home, and its names or titles hold a listed person's
+  surname. A surname 120 of the buildings or more hold tells nothing and is left out.
+
+A place the source holds is read again whatever leads to it now. On 2026-12-22 the four lead to 11,840
+places, 507 of them by a person's statement; 11,776 have an article, in 62 editions, 8,441 of them the
+English one.
+
+**The articles** (`articles.ts`, `wikipedia.ts`). Each place is read by one article: the English one, else the
+first of the editions `articleOf` lists. A run asks for twenty openings a request, one request at a time.
+What it reads is kept in `workbench.life_home_articles` with the article's revision, so a later run asks only
+which articles were edited, fifty a request, and reads those again. Of a place three or more Wikipedias
+write about it also asks what the article links, and which of the linked titles its text names are people
+(`workbench.life_home_links`). An edition whose `robots.txt` refuses model input is not read. An edition
+that does not answer is left out of the run after its retries, and after five failures the run asks no more.
+What an answer leaves out, or refuses inside an HTTP 200, stays unread and is never kept as empty. English
+titles are looked up in the local dumps first; those keep no redirect to a person, so a title they know
+nothing of (*Hayyim Nahman Bialik*) is asked live.
+
+**Whose home it was** (`whose.ts`, `reading.ts`). Jev is asked one closed question for each person the text
+names (`services/jev/homeQuestion.ts`): was the place part of their life (`life`), was it only made or
+owned by them (`made`), is it about them (`about`), or none of these? The text goes in as data. The people
+asked about are the listed ones the text names (`named.ts`), and, at a place of three or more Wikipedias,
+those the article links besides: fifteen at most, the listed first, each in the order the text names them.
+A name of one word that only stands inside another's is not asked about: Iqbal Manzil is Muhammad Iqbal's
+birthplace and not Muhammad's. A listed person is found by their name in the article's
+language, so "Юрия Алексеевича Гагарина" is Yuri Gagarin, and by a surname alone never: a street named
+after him is not his house. The opening is read first. Where it admits nobody, the first 4,000 characters
+of the whole article are read, and there only a listed person counts, or one the place is named after
+(`namedAfter`): Luchino Visconti filmed in Palazzo Viti and is no reason to go there for him. `life` at 0.6
+or more admits. Each answer is a row of `workbench.life_home_readings`, asked again only when the title,
+the text, the question or the model changes.
+
+**Which places enter** (`chooseHomes` in `choice.ts`). A listed person, by their statement or by the
+article, is enough. Anybody else is only at a house three or more Wikipedias write about, as Bulgakov's
+flat in Moscow. Where a listed person is among them, the house is named for the listed alone: Sabarmati
+Ashram is Gandhi's, though his family lived there too. A tomb is no such place. The membership keeps the
+code `famous-life` with the people and their list, `none` where nobody is on one, and only `world` gives the
+badge. A held house whose article went unread is left as it is, and a new one waits for the next run, as a
+marker does; the closing line counts both and says why.
+
+**What they did there** (`readHomeActs`, `services/jev/homeActsQuestion.ts`) is the markers' question asked
+of the article that admitted the person: the five acts, and the first and last year among those the text
+writes. It asks of nothing near, since the place is the house. An act a person's statement names counts
+too. The answers are rows of `workbench.life_home_act_readings`.
+
+**What is written** (`service.ts`). *Commemorates* names the people, `via` `life-house`, each `read_from`
+`article` or `statement`. The name, the point, the picture and the article come from the subset, as any
+Wikidata place's do; a house with no English label is called by its article's title. A house another kind
+holds already is the same place with one more membership: it keeps its name, its facts and its visits, and
+in this kind it is shown by what happened there. Each person, on a list or not, has who they were and their
+article from the kept copies (`whoTheyWere`), as at a marker. A curator corrects the people, the acts and the
+years in the same dialog as a marker's, which hides the inscription of a place that has none.
+
+**A marker and the house it stands at are one place** (ADR-0293 decision 6), where they are within 150 m and the
+house names every person of the marker. `markersOfHouse` (`lifeMarkers/houses.ts`) finds them and
+`joinMarkers` (`controllers/experience/lifeHouseJoin.ts`) joins them; the panel hands it to both runs. The
+house gives the place its record and its name:
+
+- the house has no place yet: the marker's place becomes the house (`giveRecordToSource`);
+- another kind holds the house: the marker's place is folded into that one (`mergePlaces`), and the history
+  shows it;
+- the house has its place: the marker's visits are written on it too, and the marker is offered no more
+  (`standDownRecord`).
+
+Both runs join them, the houses' before it writes a house and the markers' before it chooses, and the
+markers' run puts no marker of the person beside their house (`chooseMarkers`), so neither undoes the
+other. A marker within reach of two houses of the person joins one of them. A marker that names somebody else besides stays, and so does one a curator let in by hand. One a
+curator kept out becomes the house with that answer on it where the house has no place of its own yet: it is
+one place, so the curator's word on it stands whichever source finds it next.
+
 ### Archaeology (`archaeologySyncService.ts`, `archaeology/*.ts`)
 
 **What the kind is for.** The two things a traveller into archaeology browses together: the
@@ -8982,21 +9072,22 @@ keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines
 `commemorates` or `depicts`, with `via` naming the step that answered (`COMMEMORATION_STEPS` in
 `@tyr/shared/commemorates`), one of the war narrowings (`WarNarrowing`: `war-narrowed-by-event`,
 `war-narrowed-by-lead`, `war-narrowed-to-person`) where one replaced its war, `map-subject`
-(`MAP_SUBJECT`) for a famous person's marker, or `curator`
+(`MAP_SUBJECT`) for a famous person's marker, `life-house` (`LIFE_HOUSE`) for their house, or `curator`
 (`CURATOR_COMMEMORATION`) for a curator's list. `experience_subjects` holds its subjects in order:
 the item, the label, the article (the English one, or a famous person's in another language where there is no English one), who they were
 (`description`, read by Famous people's markers' run and a curator's search alone), the role (below), the source whose run read it (or the
 curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`). A subject read from a marker's
-map tag also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
-reads them, and `from_year` and `until_year`, each null where the marker does not say it. A curator's *Commemorates* list holds them where the curator says them, and every other
+map tag, a house's article or the person's own statement also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
+reads them, and `from_year` and `until_year`, each null where nothing read says it. A curator's *Commemorates* list holds them where the curator says them, and every other
 subject holds null:
 
 | `read_from` | What was read | Example |
 |---|---|---|
-| `statement` | a best-rank statement of the place's item, its id kept in `statement` | the Lincoln Memorial's `P547` names Abraham Lincoln |
+| `statement` | a best-rank statement of the place's item, or of the person's where it names their house, its id kept in `statement` | the Lincoln Memorial's `P547` names Abraham Lincoln |
 | `category` | a category of the place's English article | the Statue of Unity, filed under *Monuments and memorials to Vallabhbhai Patel* |
 | `lead-reading` | the lead of its article, by two models alike or as the event a war is narrowed to | Shaheed Minar in Dhaka: the Bengali language movement |
 | `map-tag` | the `subject:wikidata` tag of the marker's OpenStreetMap object | Ada Lovelace's plaque in London |
+| `article` | the Wikipedia article of a famous person's house, in any edition | the Casa Azul: Frida Kahlo |
 | `curator` | a curator's list | Big Vishnu's *Depicts: Vishnu, Garuda* |
 
 Where a subject was read is decided once the reading is done (`provenanceOf` in
@@ -9016,13 +9107,13 @@ commemorate?" question for one. A place's own line is the place's whichever kind
 memorial church keeps it under Places of worship. The object read serves the lines as
 `ExperienceDetail.commemorates` and `ExperienceDetail.depicts`, `[{ qid, label, article_url, description?, role }]`,
 empty where the place holds none (`placeSubjectLines` in `experienceQueryController.ts`), and
-`CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …". On a line `via` `map-subject` each
+`CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …". On a line `via` `map-subject` or `life-house` (`namesALife`) each
 subject also carries `acts` and `near`, an empty list where none is read, and `from_year` and `until_year` where they
 are known, as does a subject of a curator's
 list that holds them, and `MarkedLives` draws it as a line of its own (§ Famous people's places).
 
-**The run's step** (`services/sync/subjectWrites.ts`). Only Public art's, Monuments & memorials' and
-Famous people's markers' runs read the lines (`SUBJECT_LINE_SOURCE_IDS`), and they send them beside the record, not in its
+**The run's step** (`services/sync/subjectWrites.ts`). Only the runs of Public art, Monuments & memorials and
+Famous people's two sources read the lines (`SUBJECT_LINE_SOURCE_IDS`), and they send them beside the record, not in its
 metadata (`subjects` on `ExperienceUpsertParams`); every other run sends none, so a memorial
 church's Places of worship run or a Towers run proposes removing a line only once no reader stands
 behind it (below). The
@@ -9045,11 +9136,15 @@ on its own as a field, `subjects.commemorates` and `subjects.depicts` (`SUBJECT_
 - *A refusing run proposes nothing* (#2391): where its own membership refuses a place a curator
   passed, the line is held and nothing asked, as for every field of the place (`proposedBy`).
 - *A line is kept while a reader stands behind it* ([ADR-0190](../decisions/0190-a-place-field-some-sources-read-is-kept-while-one-of-them-stands.md)):
-  once no Public art or Monuments & memorials membership stands on the place and admits it, a
+  once no membership of a source that reads the lines stands on the place and admits it, a
   run of another source that holds the place proposes taking off the lines the runs wrote, through
   the same gate, as a removal (`nobodyStandsBehind`, `readingOfNobody`). A memorial church
   Monuments & memorials refused keeps no *Commemorates* line under Places of worship that no run
   would ever correct; a curator's claimed line stays.
+- *Whose life a place was part of stands against another kind's reading* (ADR-0293): Famous people's places
+  takes a place's name from the one *Commemorates* line it has. While that kind offers the place, a run of
+  Public art or Monuments & memorials leaves a line naming a life as it is (`withLifeStanding`); otherwise
+  the two would write over each other at every run.
 
 The review card names the subjects as the card does and says who a proposal adds and drops and which
 step read them (`subjects.commemorates` in `fieldMeaning.tsx`).

@@ -1,0 +1,476 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID } from '@tyr/shared/commemorates';
+import { pool } from '../../db/index.js';
+import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
+import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
+import { syncLifeHomes } from '../../services/sync/lifeHomes/service.js';
+import { buildingsOfLives, peopleAmong } from '../../services/sync/lifeHomes/statements.js';
+import { readFurther, readItems, readLinks, readOpenings } from '../../services/sync/lifeHomes/wikipedia.js';
+import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
+import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
+import { editExperience } from './curationEditController.js';
+import { editExperienceBodySchema } from '../../types/index.js';
+import { getExperience } from './experienceQueryController.js';
+import { joinMarkers } from './lifeHouseJoin.js';
+import { keepOutUnderLock } from './keepOutController.js';
+
+/**
+ * Whole runs of Famous people's houses (ADR-0293) over a small subset, against
+ * PostgreSQL. Jev, Wikipedia, Commons and the questions to live Wikidata are
+ * the only things not run: Jev answers by a word of the text.
+ *
+ * - KLUSHINO: the museum in Gagarin's village, which no other kind holds;
+ * - CASA_AZUL: Kahlo's house, held by Monuments & memorials first, with a plaque
+ *   to her 45 m away;
+ * - FINCA: Hemingway's house, with a plaque of his at its gate that a run of the
+ *   markers found first and a traveller visited;
+ * - STATION: a museum of three Wikipedias that says of nobody that they lived there.
+ */
+
+const MONUMENTS_SOURCE_ID = 6;
+const KLUSHINO = 'Q57540438';
+const CASA_AZUL = 'Q2663377';
+const FINCA = 'Q5449801';
+const STATION = 'Q990033491';
+const HOUSE_MUSEUM = 'Q2087181';
+const MUSEUM = 'Q33506';
+const BUILDING = 'Q41176';
+const GAGARIN = 'Q7327';
+const KAHLO = 'Q5588';
+const HEMINGWAY = 'Q23434';
+const KAHLO_PLAQUE = 990033490001;
+const HEMINGWAY_PLAQUE = 990033490002;
+const ADMIN = '00000000-0000-4000-8000-000000033491';
+const SITE = '990033';
+const SUTTNER_PLAQUE = 990033490003;
+const HEMINGWAY_GARDEN_PLAQUE = 990033490004;
+const DUMP_DAY = '2026-12-14';
+
+interface House { item: string; label: string; words: string; lat: number; lon: number; titles: Record<string, string>; opening: string }
+const HOUSES: House[] = [
+  { item: KLUSHINO, label: 'Yuri Gagarin House Museum', words: 'museum in Klushino, Russia', lat: 55.6711, lon: 34.7394, titles: { enwiki: 'Gagarin House (Klushino)', ruwiki: 'Дом Гагарина' }, opening: 'The house where Yuri Gagarin was born and lived until 1945.' },
+  { item: CASA_AZUL, label: 'Frida Kahlo Museum', words: 'house museum in Mexico City', lat: 19.3551, lon: -99.1625, titles: { enwiki: 'Frida Kahlo Museum', eswiki: 'Museo Frida Kahlo', dewiki: 'Museo Frida Kahlo' }, opening: 'The Blue House, where Frida Kahlo was born, lived and died in 1954.' },
+  { item: FINCA, label: 'Finca Vigía', words: 'house museum in Cuba', lat: 23.0678, lon: -82.2964, titles: { enwiki: 'Finca Vigía', eswiki: 'Finca Vigía', frwiki: 'Finca Vigía' }, opening: 'The house where Ernest Hemingway lived from 1939.' },
+  { item: STATION, label: 'Old Station Museum', words: 'house museum', lat: 50.1, lon: 14.4, titles: { enwiki: 'Old Station', dewiki: 'Alter Bahnhof', frwiki: 'Vieille gare' }, opening: 'A museum of a station. Yuri Gagarin opened it.' },
+];
+const PLAQUES: Array<[id: number, person: string, inscription: string, lon: number, lat: number]> = [
+  [KAHLO_PLAQUE, KAHLO, 'Frida Kahlo lived here', -99.1621, 19.3552],
+  [HEMINGWAY_PLAQUE, HEMINGWAY, 'Ernest Hemingway lived here', -82.2961, 23.0681],
+  // Near no house of hers, so a run of the markers always admits one.
+  [SUTTNER_PLAQUE, 'Q18456', 'Bertha von Suttner lived here', 15.76, 48.63],
+];
+const plaqueRef = (id: number) => `node/${id}`;
+const runs: number[] = [];
+let adminId = 0;
+
+vi.mock('../../services/jev/jevClient.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../../services/jev/jevClient.js')>(), jevConfigured: vi.fn(), askJevChoice: vi.fn(), askJevChoices: vi.fn(),
+}));
+vi.mock('../../services/sync/imageCredit.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../../services/sync/imageCredit.js')>(), fetchCommonsCredits: vi.fn(async () => new Map()),
+}));
+vi.mock('../../services/sync/lifeHomes/statements.js', () => ({
+  buildingsOfLives: vi.fn(), namesOfPeople: vi.fn(async () => new Map()), peopleAmong: vi.fn(async () => new Map()),
+}));
+vi.mock('../../services/sync/lifeHomes/wikipedia.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../../services/sync/lifeHomes/wikipedia.js')>(),
+  readOpenings: vi.fn(), readFurther: vi.fn(),
+  readRevisions: vi.fn(async (_door: unknown, _wiki: string, titles: string[]) => new Map(titles.map(title => [title, 1]))),
+  readLinks: vi.fn(async (_door: unknown, _wiki: string, titles: string[]) => new Map(titles.map(title => [title, []]))),
+  readItems: vi.fn(async () => new Map()),
+}));
+
+const textOf = (state: Record<string, unknown>) => String(state.inscription ?? state.text);
+
+/** A life where the text says the person lived there, by its own word. */
+async function answerByWord({ state }: JevChoiceQuestion) {
+  const choice = textOf(state).includes('lived') ? 'life' : 'none';
+  return { choice, confidence: 0.9, probabilities: { [choice]: 0.9 }, model: JEV_MODEL, inputTokens: 600 };
+}
+
+/** A yes to each act the text holds the word of, and no year. */
+async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
+  const answers = Object.fromEntries(Object.keys(questions).map((key) => {
+    const said = textOf(state).includes(key) ? 'yes' : 'no';
+    const choice = ['from', 'until'].includes(key) ? 'none' : said;
+    return [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }];
+  }));
+  return { answers, model: JEV_MODEL, inputTokens: 1180 };
+}
+
+const SUBSET = 'wikidata_entities, wikidata_claims, wikidata_labels, wikidata_sitelinks, wikidata_class_closure, wikidata_subset_builds';
+
+async function clearSubset(): Promise<void> {
+  await pool.query(`TRUNCATE ${SUBSET}, osm_layer_builds, osm_objects`);
+  await pool.query("DELETE FROM dump_builds WHERE dump IN ('wikidata-entities', 'osm-planet')");
+}
+
+const buildOf = async (dump: string) => (await pool.query<{ id: number }>(
+  "INSERT INTO dump_builds (dump, mode, status) VALUES ($1, 'local', 'success') RETURNING id", [dump],
+)).rows[0].id;
+
+async function subsetOf(houses: readonly House[]): Promise<void> {
+  await clearSubset();
+  await pool.query("INSERT INTO wikidata_subset_builds (build_id, dump_date, counts) VALUES ($1, $2, '{}')", [await buildOf('wikidata-entities'), DUMP_DAY]);
+  await pool.query("INSERT INTO wikidata_class_closure (class, ancestor) SELECT $1, unnest($2::text[])", [HOUSE_MUSEUM, [HOUSE_MUSEUM, MUSEUM, BUILDING]]);
+  for (const { item, label, words, lat, lon, titles } of houses) {
+    const point = { latitude: lat, longitude: lon, altitude: null, precision: 0.0001, globe: 'http://www.wikidata.org/entity/Q2' };
+    const claims = { P31: [{ id: `${item}$1`, value: HOUSE_MUSEUM }], P625: [{ id: `${item}$2`, value: point }] };
+    await pool.query('INSERT INTO wikidata_entities (id, sitelink_count, entity) VALUES ($1, $2, $3)',
+      [item, Object.keys(titles).length, JSON.stringify({ id: item, labels: { en: label }, descriptions: { en: words }, claims, sitelinks: titles })]);
+    await pool.query(
+      `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value)
+       VALUES ($1, 'P31', $1 || '$1', 0, $2, NULL), ($1, 'P625', $1 || '$2', 0, NULL, $3)`, [item, HOUSE_MUSEUM, JSON.stringify(point)],
+    );
+    await pool.query("INSERT INTO wikidata_labels (id, language, label, description) VALUES ($1, 'en', $2, $3)", [item, label, words]);
+    await pool.query('INSERT INTO wikidata_sitelinks (id, site, title) SELECT $1, * FROM unnest($2::text[], $3::text[])', [item, Object.keys(titles), Object.values(titles)]);
+  }
+  await pool.query(
+    `INSERT INTO osm_layer_builds (build_id, planet_file, dump_date, replicated_at, objects, pinned) VALUES ($1, 'planet.osm.pbf', $2, '2026-12-14T00:00:00Z', $3, 0)`,
+    [await buildOf('osm-planet'), DUMP_DAY, PLAQUES.length],
+  );
+  for (const plaque of PLAQUES) await mapPlaque(plaque);
+}
+
+const mapPlaque = ([id, person, inscription, lon, lat]: (typeof PLAQUES)[number]) =>
+  pool.query("INSERT INTO osm_objects (osm_type, osm_id, tags, geom) VALUES ('N', $1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))",
+    [id, JSON.stringify({ historic: 'memorial', memorial: 'plaque', 'subject:wikidata': person, inscription }), lon, lat]);
+
+async function clearPlaces(): Promise<void> {
+  const { rows } = await pool.query<{ id: number }>(
+    `SELECT e.id FROM experiences e
+      WHERE COALESCE(e.merged_into_id, e.id) IN (SELECT experience_id FROM source_records WHERE source_id = ANY($1::int[]) OR external_id = ANY($2::text[]))
+         OR e.id IN (SELECT experience_id FROM source_records WHERE source_id = ANY($1::int[]))`,
+    [[LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID], [CASA_AZUL, SITE]],
+  );
+  const ids = rows.map(({ id }) => id);
+  await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [ids]);
+  await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [ids]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ids]);
+  await pool.query('TRUNCATE life_home_articles, life_home_links, life_home_readings, life_home_act_readings, life_marker_readings, life_act_readings');
+}
+
+/** The closing line of the run a source just made. */
+async function lineOf(sourceId: number, status = 'success'): Promise<string> {
+  const logId = getSyncStatus(sourceId)!.logId!;
+  runs.push(logId);
+  const { rows } = await pool.query<{ status: string; line: string }>('SELECT status, status_message AS line FROM experience_sync_logs WHERE id = $1', [logId]);
+  expect(rows[0].status).toBe(status);
+  return rows[0].line;
+}
+const runHomes = async (options = {}, status?: string) => { await syncLifeHomes(null, options, joinMarkers); return lineOf(LIFE_HOMES_SOURCE_ID, status); };
+const runMarkers = async () => { await syncLifeMarkers(null, {}, joinMarkers); return lineOf(LIFE_MARKERS_SOURCE_ID); };
+
+/** The kind's records, each with its place and whether it is offered. */
+async function kindHolds(): Promise<Record<string, { place: number; admission: string }>> {
+  const { rows } = await pool.query<{ external_id: string; experience_id: number; admission: string }>(
+    'SELECT external_id, experience_id, admission FROM source_records WHERE source_id = ANY($1::int[]) ORDER BY external_id', [[LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID]],
+  );
+  return Object.fromEntries(rows.map(row => [row.external_id, { place: row.experience_id, admission: row.admission }]));
+}
+const placeOf = async (ref: string) => (await kindHolds())[ref]?.place;
+const card = (id: number) => getExperience({ params: { id }, caller: { id: adminId, role: 'admin' } as Express.User });
+const visit = (id: number) => pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [adminId, id]);
+const visited = async () => (await pool.query<{ experience_id: number }>('SELECT experience_id FROM user_visits WHERE user_id = $1 ORDER BY 1', [adminId])).rows.map(row => row.experience_id);
+
+/** The Casa Azul as a run of Monuments & memorials writes it, naming whoever it read there. */
+const monument = (subjects: ExperienceUpsertParams['subjects'] = undefined): ExperienceUpsertParams => ({
+  sourceId: MONUMENTS_SOURCE_ID, externalId: CASA_AZUL, name: 'Frida Kahlo Museum', nameLocal: { en: 'Frida Kahlo Museum' }, subtitle: 'house museum in Mexico City', description: null,
+  type: null, tags: [], lon: -99.1625, lat: 19.3551, imageUrl: null, metadata: { wikidataQid: CASA_AZUL }, subjects,
+});
+
+beforeAll(async () => {
+  await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
+  adminId = (await pool.query<{ id: number }>("INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id", [ADMIN])).rows[0].id;
+});
+
+beforeEach(async () => {
+  vi.mocked(jevConfigured).mockReturnValue(true);
+  vi.mocked(askJevChoice).mockReset().mockImplementation(answerByWord);
+  vi.mocked(askJevChoices).mockReset().mockImplementation(actsByWord);
+  vi.mocked(buildingsOfLives).mockReset().mockResolvedValue(new Map());
+  vi.mocked(peopleAmong).mockReset().mockResolvedValue(new Map());
+  vi.mocked(readLinks).mockReset().mockImplementation(async (_door, _wiki, titles) => new Map(titles.map(title => [title, []])));
+  vi.mocked(readItems).mockReset().mockResolvedValue(new Map());
+  vi.mocked(readOpenings).mockReset().mockImplementation(async (_door, wiki, titles) => new Map(titles.map(title =>
+    [title, { revision: 1, opening: HOUSES.find(house => house.titles[wiki] === title)?.opening ?? '' }])));
+  vi.mocked(readFurther).mockReset().mockResolvedValue('A museum of a station. Yuri Gagarin opened it in 1961.');
+  await clearPlaces();
+  await subsetOf(HOUSES);
+});
+
+afterAll(async () => {
+  await clearPlaces();
+  await clearSubset();
+  await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1::int[])', [runs]);
+  await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
+  await pool.end();
+});
+
+describe("a run of famous people's houses (ADR-0293)", () => {
+  it('admits each house by its article, under its own name, and not the museum nobody lived in', async () => {
+    expect(await runHomes()).toMatch(/3 created.*Articles read of places that may be a home: 4/);
+    expect(Object.keys(await kindHolds())).toEqual([CASA_AZUL, FINCA, KLUSHINO]);
+    const { rows } = await pool.query(
+      `SELECT e.name, m.type, k.name AS kind, m.curation_state, m.admission_code, m.admission_evidence, l.via, s.item, s.read_from, s.acts,
+              e.metadata->>'wikipediaUrl' AS article
+         FROM source_records m JOIN experiences e ON e.id = m.experience_id JOIN experience_kinds k ON k.id = m.kind_id
+         JOIN experience_subject_lines l ON l.experience_id = e.id JOIN experience_subjects s ON s.experience_id = e.id AND s.line = l.line
+        WHERE m.external_id = $1`, [KLUSHINO],
+    );
+    expect(rows).toEqual([{
+      name: 'Yuri Gagarin House Museum', type: 'birthplace', kind: "Famous people's places", curation_state: 'auto',
+      admission_code: 'famous-life', admission_evidence: { list: 'world', people: [GAGARIN] },
+      via: 'life-house', item: GAGARIN, read_from: 'article', acts: ['born', 'lived'], article: 'https://en.wikipedia.org/wiki/Gagarin_House_(Klushino)',
+    }]);
+  });
+
+  it('says who each person was and links their article, on a list or not (#3363)', async () => {
+    const DAUGHTER = 'Q990033492';
+    vi.mocked(readLinks).mockImplementation(async (_door, _wiki, titles) => new Map(titles.map(title => [title, title === 'Finca Vigía' ? ['Greta Holm'] : []])));
+    vi.mocked(readItems).mockResolvedValue(new Map([['Greta Holm', DAUGHTER]]));
+    vi.mocked(peopleAmong).mockResolvedValue(new Map([[DAUGHTER, 'Greta Holm']]));
+    // Hemingway is no longer named there, so the house is of somebody on no list.
+    vi.mocked(readOpenings).mockImplementation(async (_door, wiki, titles) => new Map(titles.map(title =>
+      [title, { revision: 1, opening: title === 'Finca Vigía' ? 'The house where Greta Holm lived.' : HOUSES.find(house => house.titles[wiki] === title)?.opening ?? '' }])));
+    await pool.query(
+      `INSERT INTO wikidata_labels (id, language, label, description) VALUES
+         ($1, 'en', 'Yuri Gagarin', 'Soviet cosmonaut (1934–1968)'), ($2, 'en', 'Greta Holm', 'Danish painter (1880–1950)')`, [GAGARIN, DAUGHTER],
+    );
+    await pool.query("INSERT INTO wikidata_sitelinks (id, site, title) VALUES ($1, 'enwiki', 'Yuri Gagarin'), ($2, 'dawiki', 'Greta Holm')", [GAGARIN, DAUGHTER]);
+    await runHomes();
+    const { rows } = await pool.query(
+      'SELECT item, article_url, description FROM experience_subjects WHERE item = ANY($1) ORDER BY item', [[GAGARIN, DAUGHTER]],
+    );
+    expect(rows).toEqual([
+      { item: GAGARIN, article_url: 'https://en.wikipedia.org/wiki/Yuri_Gagarin', description: 'Soviet cosmonaut (1934–1968)' },
+      { item: DAUGHTER, article_url: 'https://da.wikipedia.org/wiki/Greta_Holm', description: 'Danish painter (1880–1950)' },
+    ]);
+  });
+
+  it('asks nothing it has asked and changes nothing the second time', async () => {
+    await runHomes();
+    const asked = [readOpenings, readFurther, askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length);
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
+    expect([readOpenings, readFurther, askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length)).toEqual(asked);
+  });
+
+  it('writes nothing in a dry run, and keeps what it read', async () => {
+    await runMarkers();
+    const before = await kindHolds();
+    await runHomes({ dryRun: true });
+    expect(await kindHolds()).toEqual(before);
+    expect((await pool.query('SELECT count(*)::int AS kept FROM life_home_articles')).rows[0].kept).toBe(4);
+  });
+
+  it('admits a house by the person\'s own statement where its article says nothing', async () => {
+    vi.mocked(buildingsOfLives).mockResolvedValue(new Map([[STATION, [{ person: GAGARIN, act: 'worked', statement: 'Q7327$1' }]]]));
+    await runHomes();
+    const { commemorates } = await card(await placeOf(STATION));
+    expect(commemorates).toMatchObject([{ qid: GAGARIN, acts: ['worked'] }]);
+    const { rows } = await pool.query('SELECT read_from, statement FROM experience_subjects WHERE experience_id = $1', [await placeOf(STATION)]);
+    expect(rows).toEqual([{ read_from: 'statement', statement: 'Q7327$1' }]);
+  });
+
+  it('leaves a house it holds standing where nothing answers, and takes off one whose article stopped saying so', async () => {
+    await runHomes();
+    await pool.query('TRUNCATE life_home_readings, life_home_articles');
+    vi.mocked(buildingsOfLives).mockResolvedValueOnce(new Map([[STATION, [{ person: GAGARIN, act: 'worked', statement: 'Q7327$2' }]]]));
+    vi.mocked(readOpenings).mockRejectedValue(new Error('503'));
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    // Partial: a run that could not read most of what it holds sweeps nothing away.
+    expect(await runHomes({}, 'partial')).toContain('as Wikipedia did not answer for some: 3 houses left as they are, 0 new places');
+    expect(Object.values(await kindHolds()).map(({ admission }) => admission)).toEqual(['admitted', 'admitted', 'admitted', 'admitted']);
+
+    vi.mocked(readOpenings).mockImplementation(async (_door, _wiki, titles) => new Map(titles.map(title =>
+      [title, { revision: 2, opening: title.startsWith('Gagarin') ? 'A museum.' : 'The house where Frida Kahlo and Ernest Hemingway lived.' }])));
+    await runHomes();
+    const { [KLUSHINO]: left, ...stay } = await kindHolds();
+    expect(left.admission).not.toBe('admitted');
+    expect([stay[CASA_AZUL], stay[FINCA]].map(({ admission }) => admission)).toEqual(['admitted', 'admitted']);
+  });
+
+  it('honours a curator\'s refusal in every later run', async () => {
+    await runHomes();
+    const { rows: [house] } = await pool.query<{ id: number; experience_id: number }>('SELECT id, experience_id FROM source_records WHERE external_id = $1', [KLUSHINO]);
+    await keepOutUnderLock(house.experience_id, adminId, null, { membershipId: house.id, reasonCode: 'not-worth-a-visit' });
+    await runHomes();
+    expect((await kindHolds())[KLUSHINO].admission).toBe('refused');
+  });
+});
+
+describe('a curator who corrects a house', () => {
+  it('saves what the person did there and when in the dialog of a marker, and no run writes over it', async () => {
+    await runHomes();
+    const house = await placeOf(KLUSHINO);
+    const body = { commemorates: [{ item: GAGARIN, label: 'Yuri Gagarin', articleUrl: null, acts: ['born'], near: false, fromYear: 1934, untilYear: 1945 }] };
+    await editExperience({ params: { id: house }, caller: { id: adminId, role: 'admin' } as Express.User, body: editExperienceBodySchema.parse(body) });
+    await runHomes();
+    expect((await card(house)).commemorates).toMatchObject([{ qid: GAGARIN, acts: ['born'], from_year: 1934, until_year: 1945 }]);
+    const { rows } = await pool.query('SELECT type FROM source_records WHERE external_id = $1', [KLUSHINO]);
+    expect(rows).toEqual([{ type: 'birthplace' }]);
+  });
+});
+
+describe('a house another kind holds already', () => {
+  it('is the same place with one more membership, keeping its visits', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await visit(experienceId);
+    await runHomes();
+    expect(await placeOf(CASA_AZUL)).toBe(experienceId);
+    const { rows } = await pool.query('SELECT source_id FROM source_records WHERE experience_id = $1 ORDER BY source_id', [experienceId]);
+    expect(rows).toEqual([{ source_id: MONUMENTS_SOURCE_ID }, { source_id: LIFE_HOMES_SOURCE_ID }]);
+    expect(await visited()).toEqual([experienceId]);
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
+  });
+
+  it('keeps the name, the text and the page a World Heritage site has from its list', async () => {
+    const listed = { ...monument(), sourceId: 1, externalId: SITE, name: 'House of Kahlo', nameLocal: { en: 'House of Kahlo' }, description: 'The text of the list.', metadata: { wikidataQid: CASA_AZUL, unescoUrl: 'https://whc.unesco.org/en/list/990033' } };
+    const { experienceId } = await upsertExperienceRecord(listed);
+    // The site's own item, as World Heritage's run finds it (Luis Barragán House and Studio is Q1046414).
+    await pool.query(
+      `INSERT INTO place_identifiers (experience_id, scheme, value, identifies, claims_identity, basis)
+       VALUES ($1, 'wikidata', $2, true, true, '{site-items}') ON CONFLICT (experience_id, scheme, value) DO UPDATE SET identifies = true, claims_identity = true`,
+      [experienceId, CASA_AZUL],
+    );
+    await runHomes();
+    expect(await placeOf(CASA_AZUL)).toBe(experienceId);
+    const { rows: [place] } = await pool.query("SELECT name, name_local->>'en' AS en, description, metadata->>'unescoUrl' AS page FROM experiences WHERE id = $1", [experienceId]);
+    expect(place).toEqual({ name: 'House of Kahlo', en: 'House of Kahlo', description: 'The text of the list.', page: 'https://whc.unesco.org/en/list/990033' });
+  });
+
+  it('keeps whose house it was where that kind\'s run reads somebody else, for as long as it is offered as one', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await runHomes();
+    const reading = { commemorates: { via: 'commemorates' as const, subjects: [{ item: 'Q5593', label: 'Pablo Picasso', articleUrl: null, readFrom: 'statement' as const }] }, depicts: null };
+    await upsertExperienceRecord(monument(reading));
+    expect((await card(experienceId)).commemorates).toMatchObject([{ qid: KAHLO, acts: ['born', 'lived', 'died'] }]);
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
+  });
+});
+
+describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
+  it('makes the first of two markers the house and puts the second behind it, in one run', async () => {
+    // Some 170 m from the plaque at the gate, so the markers' run offers both, and 130 m from the house.
+    await mapPlaque([HEMINGWAY_GARDEN_PLAQUE, HEMINGWAY, 'Ernest Hemingway lived here', -82.2968, 23.0667]);
+    await runMarkers();
+    const [gate, garden] = [await placeOf(plaqueRef(HEMINGWAY_PLAQUE)), await placeOf(plaqueRef(HEMINGWAY_GARDEN_PLAQUE))];
+    await visit(garden);
+    expect(await runHomes()).toMatch(/1 created/);
+    const once = await kindHolds();
+    expect(once[FINCA]).toEqual({ place: gate, admission: 'admitted' });
+    expect(once[plaqueRef(HEMINGWAY_GARDEN_PLAQUE)]).toEqual({ place: garden, admission: 'refused' });
+    expect(await visited()).toEqual([gate, garden].sort((a, b) => a - b));
+    await runMarkers();
+    await runHomes();
+    expect(await kindHolds()).toEqual(once);
+  });
+
+  it('makes a refused marker\'s place the house, which a curator then has kept out already', async () => {
+    // One place, so a curator's word on it stands whichever source finds it next.
+    await runMarkers();
+    const ref = plaqueRef(HEMINGWAY_PLAQUE);
+    const { rows: [marker] } = await pool.query<{ id: number; experience_id: number }>('SELECT id, experience_id FROM source_records WHERE external_id = $1', [ref]);
+    await keepOutUnderLock(marker.experience_id, adminId, null, { membershipId: marker.id, reasonCode: 'not-worth-a-visit' });
+    await runHomes();
+    const once = await kindHolds();
+    expect(once[FINCA]).toEqual({ place: marker.experience_id, admission: 'refused' });
+    expect(once).not.toHaveProperty([ref]);
+    await runMarkers();
+    await runHomes();
+    expect(await kindHolds()).toEqual(once);
+  });
+
+  it('makes the marker\'s place the house, with its visits, and no run undoes it', async () => {
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
+    await visit(plaque);
+    await runHomes();
+    const once = await kindHolds();
+    expect(once[FINCA].place).toBe(plaque);
+    expect(once).not.toHaveProperty([plaqueRef(HEMINGWAY_PLAQUE)]);
+    expect((await pool.query('SELECT name FROM experiences WHERE id = $1', [plaque])).rows).toEqual([{ name: 'Finca Vigía' }]);
+    expect(await visited()).toEqual([plaque]);
+
+    expect(await runMarkers()).toMatch(/0 created/);
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
+    expect(await kindHolds()).toEqual(once);
+  });
+
+  it('folds the marker\'s place into the one another kind holds the house by', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(KAHLO_PLAQUE));
+    expect(plaque).not.toBe(experienceId);
+    await visit(plaque);
+    await runHomes();
+    const once = await kindHolds();
+    expect(once[CASA_AZUL]).toEqual({ place: experienceId, admission: 'admitted' });
+    expect(once).not.toHaveProperty([plaqueRef(KAHLO_PLAQUE)]);
+    // The folded place keeps its own, for the merge's undo.
+    expect(await visited()).toEqual([experienceId, plaque].sort((a, b) => a - b));
+    await runMarkers();
+    await runHomes();
+    expect(await kindHolds()).toEqual(once);
+  });
+
+  it('joins a marker near two houses of the person with one of them', async () => {
+    const NEXT_DOOR: House = {
+      item: 'Q990033495', label: 'Hemingway Guest House', words: 'house in Cuba', lat: 23.0685, lon: -82.2958,
+      titles: { enwiki: 'Hemingway Guest House' }, opening: 'The house where Ernest Hemingway lived in 1940.',
+    };
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
+    await visit(plaque);
+    await subsetOf([...HOUSES, NEXT_DOOR]);
+    const others = vi.mocked(readOpenings).getMockImplementation()!;
+    vi.mocked(readOpenings).mockImplementation(async (door, wiki, titles) => {
+      const read = await others(door, wiki, titles);
+      if (read.has(NEXT_DOOR.titles[wiki])) read.set(NEXT_DOOR.titles[wiki], { revision: 1, opening: NEXT_DOOR.opening });
+      return read;
+    });
+    expect(await runHomes()).toMatch(/2 created, 2 updated.*0 errors/);
+    const once = await kindHolds();
+    expect(once[FINCA].place).toBe(plaque);
+    expect(once[NEXT_DOOR.item].place).not.toBe(plaque);
+    expect(await visited()).toEqual([plaque]);
+    await runMarkers();
+    expect(await kindHolds()).toEqual(once);
+  });
+
+  it('finds the house by its own record while another place claims its item too', async () => {
+    await runHomes();
+    const house = await placeOf(FINCA);
+    await mapPlaque([HEMINGWAY_GARDEN_PLAQUE, HEMINGWAY, 'Ernest Hemingway lived here', -82.3, 23.1]);
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(HEMINGWAY_GARDEN_PLAQUE));
+    await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(-82.2968, 23.0667), 4326) WHERE id = $1', [plaque]);
+    await pool.query('UPDATE osm_objects SET geom = ST_SetSRID(ST_MakePoint(-82.2968, 23.0667), 4326) WHERE osm_id = $1', [HEMINGWAY_GARDEN_PLAQUE]);
+    // A value two live places claim identifies neither (ADR-0143 decision 2).
+    await pool.query("UPDATE place_identifiers SET identifies = false WHERE scheme = 'wikidata' AND value = $1", [FINCA]);
+    await runMarkers();
+    const held = await kindHolds();
+    expect(held[FINCA]).toEqual({ place: house, admission: 'admitted' });
+    expect(held[plaqueRef(HEMINGWAY_GARDEN_PLAQUE)]).toEqual({ place: plaque, admission: 'refused' });
+  });
+
+  it('writes a later marker\'s visits on the house and offers the marker no more', async () => {
+    // The house came in where no marker of it was known, then a run found the plaque, as before this source was.
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
+    await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(-82.3, 23.1), 4326) WHERE id = $1', [plaque]);
+    await runHomes();
+    const house = await placeOf(FINCA);
+    expect(house).not.toBe(plaque);
+    await visit(plaque);
+    await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(-82.2961, 23.0681), 4326) WHERE id = $1', [plaque]);
+    await runMarkers();
+    expect(await visited()).toEqual([house, plaque].sort((a, b) => a - b));
+    expect((await kindHolds())[FINCA]).toEqual({ place: house, admission: 'admitted' });
+    expect((await kindHolds())[plaqueRef(HEMINGWAY_PLAQUE)].admission).not.toBe('admitted');
+    const once = await kindHolds();
+    await runHomes();
+    await runMarkers();
+    expect(await kindHolds()).toEqual(once);
+  });
+});

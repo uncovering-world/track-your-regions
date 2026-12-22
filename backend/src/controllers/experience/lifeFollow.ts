@@ -11,14 +11,13 @@
  */
 
 import type { PoolClient } from 'pg';
-import { LIFE_MARKERS_SOURCE_ID } from '@tyr/shared/commemorates';
 import { acceptMadeName } from '../../db/acceptedReadings.js';
 import { claimedSql } from '../../db/claims.js';
 import { updateExperienceColumns, type LockedExperience } from '../../db/experienceWriter.js';
 import { heldLifePlace, madeOf } from '../../services/sync/lifeMarkers/lifePlace.js';
 import { setTypeOnSourceMembership } from './membershipWriter.js';
 
-/** What followed, as the history writes a field: empty where the place is no marker's or nothing moved. */
+/** What followed, as the history writes a field: empty where the place is in neither of the kind's sources or nothing moved. */
 export type FollowedLives = Partial<Record<'name' | 'type', { old: string | null; new: string | null }>>;
 
 export async function followLives(client: PoolClient, lock: LockedExperience, written: boolean): Promise<FollowedLives> {
@@ -34,10 +33,10 @@ export async function followLives(client: PoolClient, lock: LockedExperience, wr
       `name_local = CASE WHEN ${claimedSql('experiences', 'name_local')} THEN name_local
                          ELSE COALESCE(name_local, '{}'::jsonb) || jsonb_build_object('en', $2::text) END`,
     ], [made.name]);
-    await acceptMadeName(client, lock, LIFE_MARKERS_SOURCE_ID, made.name);
+    await acceptMadeName(client, lock, held.sourceId, made.name);
     followed.name = { old: held.name, new: made.name };
   }
-  await setTypeOnSourceMembership(client, lock, LIFE_MARKERS_SOURCE_ID, made.type, 'release');
+  await setTypeOnSourceMembership(client, lock, held.sourceId, made.type, 'release');
   if (made.type !== held.type) followed.type = { old: held.type, new: made.type };
   return followed;
 }

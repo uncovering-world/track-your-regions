@@ -446,6 +446,46 @@ async function clearMissingFlags(
   );
 }
 
+/** A record's source and the id that source knows the place by. */
+export interface RecordKey {
+  sourceId: number;
+  externalId: string;
+}
+
+/**
+ * Give a place's record to another source of the same kind (ADR-0293 decision
+ * 6): the plaque on Freud's house in Vienna becomes the house, and the record
+ * goes from the marker's object to the house's item with its state, its pins and
+ * the place's visits. What the old source's last run proposed or asked goes,
+ * since that source no longer reads the record. A record that is not this
+ * place's any more is not moved, and that throws.
+ */
+export async function giveRecordToSource(client: PoolClient, lock: LockedExperience, from: RecordKey, to: RecordKey): Promise<void> {
+  const result = await client.query(`
+      UPDATE ${MEMBERSHIPS}
+      SET source_id = $4,
+          external_id = $5,
+          pending_change_sync_log_id = NULL,
+          ${CLEAR_QUESTION},
+          updated_at = NOW()
+      WHERE experience_id = $1 AND source_id = $2 AND external_id = $3
+    `, [lock.id, from.sourceId, from.externalId, to.sourceId, to.externalId]);
+  if (result.rowCount !== 1) throw new Error(`${from.externalId} is no record of place ${lock.id}`);
+}
+
+/**
+ * Take a record off what a reader sees because another place of its kind is the
+ * same place now (ADR-0293 decision 6), with the reason the sweep gives a record
+ * its run no longer selects. One a curator pinned keeps the curator's word.
+ */
+export async function standDownRecord(client: PoolClient, lock: LockedExperience, key: RecordKey): Promise<void> {
+  await client.query(`
+      UPDATE ${MEMBERSHIPS} m
+      SET admission = 'refused', admission_code = 'not-in-run', admission_evidence = '{}'::jsonb, updated_at = NOW()
+      WHERE m.experience_id = $1 AND m.source_id = $2 AND m.external_id = $3 AND NOT ${claimedSql('m', 'admission')}
+    `, [lock.id, key.sourceId, key.externalId]);
+}
+
 /**
  * Move memberships from one place to another (ADR-0086): every membership of
  * `from` on a merge, or the ones a merge moved, named, on its undo. The place's

@@ -93,6 +93,8 @@ export interface SyncProgress {
   timeProposals?: TimeProposalTally;
   /** What Famous people's markers could not read of the layer's markers (ADR-0277), once it has asked. */
   lifeMarkers?: LifeMarkersTally;
+  /** What Famous people's houses read of the places that may be a home, and could not (ADR-0293), once it has. */
+  lifeHomes?: LifeHomesTally;
   /**
    * The step the run is on, of how many, and how far through it (#1356), for
    * a run that reports through the shared shape: the component item finder
@@ -173,6 +175,27 @@ export interface LifeMarkersTally {
   /** Why any was left unread; null where every inscription was read. */
   why: 'not-configured' | 'spending-limit' | 'failed' | null;
   /** People of the markers written of whom it was not read what they did there: the card says what it said, or only that the place is of their life. */
+  actsUnread: number;
+  /** Why any was; null where every one was read. */
+  actsWhy: LifeMarkersTally['why'];
+}
+
+/**
+ * What one run of Famous people's houses read (ADR-0293): the articles of the
+ * places that may be somebody's home, and the houses it had to leave as they are.
+ */
+export interface LifeHomesTally {
+  /** Articles read, this run or an earlier one and unchanged since. */
+  articles: number;
+  /** Held houses left as they are, unread. */
+  standing: number;
+  /** New places left for the next run, unread. */
+  waiting: number;
+  /** Whether Wikipedia left any article, or whom one links, unread. */
+  articlesFailed: boolean;
+  /** Why Jev left any unread; null where it answered of every person. */
+  why: LifeMarkersTally['why'];
+  /** People of the houses written of whom it was not read what they did there. */
   actsUnread: number;
   /** Why any was; null where every one was read. */
   actsWhy: LifeMarkersTally['why'];
