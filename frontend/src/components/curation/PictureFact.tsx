@@ -50,7 +50,11 @@ export function PictureFact({ url, credit, side, experienceId }: {
   const href = safeHref(url);
   return (
     <Box>
-      <PictureWithCredit url={url} credit={credit} alt={side === 'after' ? 'Proposed picture' : 'Current picture'} />
+      {/* No wider than the picture itself: the credit is one line, and a long one would widen
+          the column until the row's answers stood past the table's edge. */}
+      <Box sx={{ maxWidth: 200 }}>
+        <PictureWithCredit url={url} credit={credit} alt={side === 'after' ? 'Proposed picture' : 'Current picture'} />
+      </Box>
       {/* On both sides: a curator choosing between two pictures reads which is a map or a drawing (#2192).
           A row drawn with no place to ask about (a dialog's preview) carries no mark. */}
       {experienceId !== undefined && <PictureClassMark experienceId={experienceId} url={url} />}
