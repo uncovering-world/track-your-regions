@@ -36,7 +36,9 @@ export const WorldPointsResponse = z.strictObject({
     'Markers only: the object whose card the pin opens: the place itself, or the whole a part is shown by.',
   ),
   name: z.array(z.string().nullable()).optional(),
-  experienceName: z.array(z.string()).optional(),
+  experienceName: z.array(z.string()).optional().describe(
+    'Markers only: what the object is called: what the kind asked for calls it, and its own name on the map of every kind.',
+  ),
   kindId: z.array(z.number().int().nullable()).optional()
     .describe('Markers only: what the pin is coloured by (`kindColors.ts` owns the palette).'),
   type: z.array(z.string().nullable()).optional(),

@@ -15,7 +15,7 @@ import type { GroundedPlace } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
 import { locationLabel, pinLabel } from '../../utils/locationLabel';
 import { ownPoint } from '../../utils/placePosition';
-import { placeKindNames } from '../../utils/placeKinds';
+import { nameInKind, placeKindNames } from '../../utils/placeKinds';
 import { typesOf } from '../../utils/typeChoices';
 
 const NO_KIND_TYPES: ReadonlyMap<string, string> = new Map();
@@ -314,7 +314,9 @@ export function buildGroundedPlaces(
     if (!first) continue;
     const color = experienceColor(first.kind_id, first.type);
     const kindName = placeKindNames(exp);
-    draw({ placeId: exp.id, experienceId: exp.id, locationId: null, name: exp.name, kindName, color }, grounds[exp.id]);
+    // On a map of one kind the place is called what that kind calls it.
+    const name = onlyKindId === null ? exp.name : nameInKind(exp);
+    draw({ placeId: exp.id, experienceId: exp.id, locationId: null, name, kindName, color }, grounds[exp.id]);
     if (!exp.has_parts) continue;
     // The object `wholly` names, Discover's open card, draws every one of its
     // places, as its dots mark every one; another the places its region shows.

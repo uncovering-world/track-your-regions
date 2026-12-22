@@ -38534,6 +38534,10 @@
               "number",
               "null"
             ]
+          },
+          "place_name": {
+            "description": "What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is \"Birthplace of Isaac Newton (Woolsthorpe Manor)\" (ADR-0281).",
+            "type": "string"
           }
         },
         "required": [
@@ -45196,6 +45200,10 @@
               "number",
               "null"
             ]
+          },
+          "place_name": {
+            "description": "What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is \"Birthplace of Isaac Newton (Woolsthorpe Manor)\" (ADR-0281).",
+            "type": "string"
           }
         },
         "required": [
@@ -60075,6 +60083,7 @@
             }
           },
           "experienceName": {
+            "description": "Markers only: what the object is called: what the kind asked for calls it, and its own name on the map of every kind.",
             "type": "array",
             "items": {
               "type": "string"

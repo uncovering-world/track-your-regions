@@ -12,6 +12,7 @@ import PlaceIcon from '@mui/icons-material/Place';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { extractImageUrl, toThumbnailUrl } from '../../hooks/useExperienceContext';
 import { experienceColors, shortKindName } from '../../utils/kindColors';
+import { nameInKind } from '../../utils/placeKinds';
 import { typeWordsOf } from '../../utils/typeChoices';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import type { Experience } from '../../api/experiences';
@@ -237,7 +238,7 @@ export function ExperienceCard({
                 color: titleColor,
               }}
             >
-              {experience.name}
+              {nameInKind(experience)}
             </Typography>
           </ButtonBase>
           {experience.is_new && (

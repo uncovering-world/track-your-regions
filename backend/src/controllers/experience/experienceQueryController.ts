@@ -26,6 +26,7 @@ import {
   descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
+import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
 import { claimedSql } from '../../db/claims.js';
 import { inscribedYearSql } from '../../db/inscription.js';
@@ -201,6 +202,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${placeTimeSql('e')} AS time,
       -- Every kind the place is offered in, none the primary one (#1245).
       ${placeKindsSql('e')} AS kinds,
+      -- The lives Famous people's places names it by (ADR-0281).
+      ${namingLivesSql('e')} AS naming_lives,
       -- The source of the row's first record, its kinds' before any other, beside
       -- the kind it is shown under: a curator's screen names both (#819). A place
       -- belongs to no source (ADR-0084); a part no kind holds is named by its

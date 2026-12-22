@@ -13,16 +13,18 @@
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
-  Experience, ExperienceDetail, ListedKind, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
+  Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
   ListedImageCredit,
-  LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkLeft, WorkVenue,
+  LinkedPlace, PlaceFocus, PlaceTime, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { CommemoratedSubject, MarkedLife } from '../../api/responses/placePeople.js';
+import type { ListedKind, PlaceKind } from '../../api/responses/placeKind.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
 import { MAP_SUBJECT, type Commemorates } from '@tyr/shared/commemorates';
 import type { HeldLines } from '../../db/subjectWriter.js';
 import type { Maker } from '@tyr/shared/makers';
+import { nameInKind, type NamingLife } from '../../db/lifePlaceNames.js';
 import { placeTimeOf } from './placeTime.js';
 import { NO_MARKS, type PlaceMarks } from './closureMarks.js';
 
@@ -98,12 +100,25 @@ function servedSubjects(line: Commemorates | undefined): CommemoratedSubject[] {
   }));
 }
 
+/** A place as each of its kinds names it: its own name, and the lives Famous people's places names it by (`namingLivesSql`). */
+interface KindNamedPlace {
+  name: string;
+  kinds: PlaceKind[] | null;
+  naming_lives?: NamingLife[] | null;
+}
+
+/** What the place is called in a kind, only where that is not its own name. */
+function placeNameIn(kindId: number, place: KindNamedPlace): Pick<PlaceKind, 'place_name'> {
+  const name = nameInKind(kindId, place.name, place.naming_lives);
+  return name === place.name ? {} : { place_name: name };
+}
+
 /**
  * The kinds a place is offered in, as `placeKindsSql` builds them, key by key:
  * stored JSON reaches a reader only through the keys its schema names.
  */
-function kindsOf(kinds: PlaceKind[] | null): PlaceKind[] {
-  return (kinds ?? []).map(kind => ({
+function kindsOf(place: KindNamedPlace): PlaceKind[] {
+  return (place.kinds ?? []).map(kind => ({
     kind_id: kind.kind_id,
     kind_name: kind.kind_name,
     kind_priority: kind.kind_priority,
@@ -112,6 +127,7 @@ function kindsOf(kinds: PlaceKind[] | null): PlaceKind[] {
     external_id: kind.external_id,
     source_membership: kind.source_membership,
     ...(kind.fame !== undefined ? { fame: kind.fame } : {}),
+    ...placeNameIn(kind.kind_id, place),
   }));
 }
 
@@ -120,8 +136,8 @@ function kindsOf(kinds: PlaceKind[] | null): PlaceKind[] {
  * without the id each kind's source knows the place by: no row reads it, and
  * the place's own read carries it (#657).
  */
-function listedKindsOf(kinds: PlaceKind[] | null): ListedKind[] {
-  return (kinds ?? []).map(kind => ({
+function listedKindsOf(place: KindNamedPlace): ListedKind[] {
+  return (place.kinds ?? []).map(kind => ({
     kind_id: kind.kind_id,
     kind_name: kind.kind_name,
     kind_priority: kind.kind_priority,
@@ -129,6 +145,7 @@ function listedKindsOf(kinds: PlaceKind[] | null): ListedKind[] {
     source_id: kind.source_id,
     source_membership: kind.source_membership,
     ...(kind.fame !== undefined ? { fame: kind.fame } : {}),
+    ...placeNameIn(kind.kind_id, place),
   }));
 }
 
@@ -186,6 +203,8 @@ export interface ExperienceListRow extends PlacePosition {
   person_known_worldwide: boolean | null;
   /** Whose life a marker marks (`markedLivesSql`); null on every other place, and on a marker nobody has read. */
   marked_lives: MarkedLifeRow[] | null;
+  /** The lives its name in Famous people's places is made of (`namingLivesSql`). */
+  naming_lives?: NamingLife[] | null;
   source_membership: Membership;
   /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
@@ -211,7 +230,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     ...positionOf(row),
     kind_name: row.kind_name,
     kind_priority: row.kind_priority,
-    kinds: listedKindsOf(row.kinds),
+    kinds: listedKindsOf(row),
     location_count: row.location_count,
     ...(row.stood_at
       ? { stood_at: { longitude: toSixDecimals(row.stood_at.longitude), latitude: toSixDecimals(row.stood_at.latitude) } }
@@ -302,6 +321,8 @@ export interface ExperienceDetailRow extends PlacePosition {
   kind_name: string;
   kind_priority: number;
   kinds: PlaceKind[] | null;
+  /** The lives its name in Famous people's places is made of (`namingLivesSql`). */
+  naming_lives?: NamingLife[] | null;
   source_name: string;
   source_description: string | null;
   part_of_id: number | null;
@@ -362,7 +383,7 @@ export function experienceDetailOf(
     kind_id: row.kind_id,
     kind_name: row.kind_name,
     kind_priority: row.kind_priority,
-    kinds: kindsOf(row.kinds),
+    kinds: kindsOf(row),
     source_name: row.source_name,
     source_description: row.source_description,
     regions,
@@ -422,7 +443,7 @@ export function searchResultOf(row: SearchRow): ExperienceSearchResult {
     kind_id: row.kind_id,
     kind_name: row.kind_name,
     kind_priority: row.kind_priority,
-    kinds: kindsOf(row.kinds),
+    kinds: kindsOf(row),
     leaf_region_names: row.leaf_region_names,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),

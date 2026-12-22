@@ -30,6 +30,7 @@ import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
 import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
+import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { placedOnDaysInReaderRegionsSql, placementsOnDaysSql, stoodAtOnDaysSql } from '../../db/pastPositions.js';
 
 /**
@@ -152,6 +153,9 @@ export function rowColumnsSql(
         -- row's own membership (ADR-0277).
         ${knownWorldwideSql('m')} AS person_known_worldwide,
         ${markedLivesSql('e', 'm')} AS marked_lives,
+        -- The lives Famous people's places names it by (ADR-0281), whatever
+        -- kind the row is under.
+        ${namingLivesSql('e')} AS naming_lives,
         ${lifecycleSelectSql()},
         ${isNewSql('e', readerParam)} AS is_new
         ${rejectionSelect}

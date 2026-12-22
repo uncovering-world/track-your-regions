@@ -40,7 +40,7 @@ import { useFoldedCard, type FoldedInto } from './useFoldedCard';
 import type { AppAddress } from '../utils/appUrl';
 import { queryKeys } from '../api/queryKeys';
 import { cardPlacesQuery } from '../api/experienceCardQueries';
-import { byFame, shownInKind } from '../utils/placeKinds';
+import { byFame, inNameOrder, shownInKind } from '../utils/placeKinds';
 import { ownPoint } from '../utils/placePosition';
 import { useRegionTail, type CrowdedOutCount } from './useRegionTail';
 import { useNoLonger } from './useNoLonger';
@@ -249,15 +249,15 @@ export function useDiscoverExperiences() {
       // The places offered in the selected kind, by any of their memberships,
       // each shown as that kind sees it (ADR-0084, #1245).
       // The best known first, by the fame Map mode orders a kind's group by
-      // (`byFame`, ADR-0172, #2224): Rome's places of worship open on the
+      // (`byFame`, ADR-0172, #2224), then by the name the kind calls them: Rome's places of worship open on the
       // Pantheon, not on an abbey whose name comes first.
       // The kind's section, the last row of its list (ADR-0217 decision 7).
       return {
         ...data,
-        experiences: data.experiences.flatMap(e => {
+        experiences: inNameOrder(data.experiences.flatMap(e => {
           const shown = shownInKind(e, activeView.kindId);
           return shown ? [shown] : [];
-        }).sort(byFame),
+        })).sort(byFame),
         sections: sections.filter(row => row.kind_id === activeView.kindId),
       };
     },

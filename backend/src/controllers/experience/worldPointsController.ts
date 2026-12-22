@@ -56,12 +56,14 @@
  */
 
 import type { z } from 'zod/v4';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { WorldPointsResponse } from '../../api/responses/worldPoints.js';
 import type { worldPointsQuerySchema } from '../../types/index.js';
 import type { PointsDetail } from './worldPointsVocabulary.js';
 import { pool } from '../../db/index.js';
 import { catalogueKindJoinSql, kindMembershipJoinSql, placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
 import { bboxIntersectsSql, parseBbox } from '../../db/bboxEnvelopes.js';
+import { nameInKind, namingLivesSql, type NamingLife } from '../../db/lifePlaceNames.js';
 import { overPlacePins, pinNameSql, pinRoughSql, type PlacePinArm } from '../../db/placePins.js';
 
 /**
@@ -162,6 +164,8 @@ interface PointRow {
   experience_id?: number;
   place_name?: string | null;
   experience_name?: string;
+  /** The lives the map of Famous people's places names it by (`namingLivesSql`); absent on every other map. */
+  naming_lives?: NamingLife[] | null;
   kind_id?: number | null;
   type?: string | null;
   kinds?: PointKind[];
@@ -177,8 +181,13 @@ interface PointRow {
  * Cathedral, a place of worship and a part of its World Heritage site), and
  * the answer draws it once (`onePerPlace`). `kindsJoined` says the place's
  * kinds are joined as `wk` (`shownKindsByPlaceSql`) rather than read per row.
+ * On the map of one kind a place is called what that kind calls it, so Famous
+ * people's places' reads the lives its names are made of; the map of every kind
+ * has chosen none and calls a place by its own name.
  */
-function selectSql(detail: PointsDetail, arm: number, source: PlacePinArm, kindsJoined: boolean): string {
+function selectSql(
+  detail: PointsDetail, arm: number, source: PlacePinArm, { kindsJoined, kindId }: { kindsJoined: boolean; kindId: number | null },
+): string {
   const at = `${source.pin}.pin`;
   const columns = [
     `${coordinateSql('X', at, detail)} AS lng`,
@@ -191,6 +200,7 @@ function selectSql(detail: PointsDetail, arm: number, source: PlacePinArm, kinds
       `${source.placeId} AS experience_id`,
       `${pinNameSql(source.pin, 'e')} AS place_name`,
       'e.name AS experience_name',
+      ...(kindId === FAMOUS_PEOPLES_PLACES_KIND_ID ? [`${namingLivesSql('e')} AS naming_lives`] : []),
       'm.kind_id',
       'm.type',
       kindsJoined ? `COALESCE(wk.kinds, '[]'::json) AS kinds` : `${placeKindsSql('e', true)} AS kinds`,
@@ -257,7 +267,7 @@ export async function getWorldPoints(
   // kinds: read once a site, not once a part (#2301).
   const kindsJoined = (wholes: string | undefined) => detail === 'markers' && wholes !== undefined;
   const arm = (source: PlacePinArm): string => `SELECT
-        ${selectSql(detail, source.wholes === undefined ? 0 : 1, source, kindsJoined(source.wholes))}
+        ${selectSql(detail, source.wholes === undefined ? 0 : 1, source, { kindsJoined: kindsJoined(source.wholes), kindId })}
       FROM ${source.from}
       ${kindJoin}
       ${kindsJoined(source.wholes) ? `LEFT JOIN ${shownKindsByPlaceSql(source.wholes!)} wk ON wk.experience_id = e.id` : ''}
@@ -277,7 +287,7 @@ export async function getWorldPoints(
   const { rows } = await pool.query<PointRow>(query, params);
   const truncated = rows.length > MAX_POINTS;
   const points = onePerPlace(rows);
-  return toColumns(points.length > MAX_POINTS ? points.slice(0, MAX_POINTS) : points, truncated);
+  return toColumns(points.length > MAX_POINTS ? points.slice(0, MAX_POINTS) : points, kindId, truncated);
 }
 
 interface CellRow { lng: number; lat: number; weight: number; truncated: boolean }
@@ -401,7 +411,7 @@ function pointKinds(kinds: PointRow['kinds']): WorldPointKinds {
  * up to `MAX_POINTS` pins, and an intermediate object per point is exactly the
  * cost the columnar shape was chosen to avoid.
  */
-function toColumns(rows: PointRow[], truncated = false): WorldPointsResponse {
+function toColumns(rows: PointRow[], kindId: number | null, truncated = false): WorldPointsResponse {
   const count = rows.length;
   const answer: WorldPointsResponse = {
     detail: 'markers',
@@ -426,7 +436,7 @@ function toColumns(rows: PointRow[], truncated = false): WorldPointsResponse {
       answer.placeId[index] = row.place_id;
       (answer.experienceId as number[])[index] = row.experience_id as number;
       (answer.name as (string | null)[])[index] = row.place_name ?? null;
-      (answer.experienceName as string[])[index] = row.experience_name as string;
+      (answer.experienceName as string[])[index] = nameInKind(kindId, row.experience_name as string, row.naming_lives);
       (answer.kindId as (number | null)[])[index] = row.kind_id ?? null;
       (answer.type as (string | null)[])[index] = row.type ?? null;
       (answer.kinds as WorldPointKinds[])[index] = pointKinds(row.kinds);

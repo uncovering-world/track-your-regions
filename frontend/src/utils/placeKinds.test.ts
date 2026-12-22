@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { kindToOpenIn, mayBeFindOrigin, placeHasExtent, placeKindNames, shownInKind } from './placeKinds';
+import {
+  inNameOrder, kindToOpenIn, mayBeFindOrigin, nameHolds, nameInKind, placeHasExtent, placeKindNames, shownInKind,
+} from './placeKinds';
 
 /** The Capitoline Museums once merged: one place, offered in Art Museums and Archaeology. */
 const CAPITOLINE = {
@@ -92,5 +94,37 @@ describe('whether a place may be where a find came from (#2242)', () => {
     expect(mayBeFindOrigin({ kind_id: 2, type: null, kinds: [
       { kind_id: 2, type: null }, { kind_id: 5, type: 'museum' },
     ] } as never)).toBe(false);
+  });
+});
+
+describe("what a kind calls a place (ADR-0281)", () => {
+  const place = (id: number, name: string, kindId: number, inFamous?: string) => ({
+    id, name, kind_id: kindId,
+    kinds: [{ kind_id: 6 }, { kind_id: 11, ...(inFamous ? { place_name: inFamous } : {}) }],
+  });
+  const WOOLSTHORPE = 'Birthplace of Isaac Newton (Woolsthorpe Manor)';
+
+  it("is the kind's own name for it under that kind, and the place's own name under another", () => {
+    expect(nameInKind(place(1, 'Woolsthorpe Manor', 11, WOOLSTHORPE))).toBe(WOOLSTHORPE);
+    expect(nameInKind(place(1, 'Woolsthorpe Manor', 6, WOOLSTHORPE))).toBe('Woolsthorpe Manor');
+    expect(nameInKind(place(2, 'Where Albert Einstein lived', 11))).toBe('Where Albert Einstein lived');
+    expect(nameInKind({ name: 'Woolsthorpe Manor', kind_id: 11 })).toBe('Woolsthorpe Manor');
+  });
+
+  it("is the place's own name where the surface stands over every kind", () => {
+    expect(nameInKind(place(1, 'Woolsthorpe Manor', 11, WOOLSTHORPE), true)).toBe('Woolsthorpe Manor');
+  });
+
+  it('is found by what happened there and by its own name', () => {
+    const row = place(1, 'Casa Buonarroti', 11, 'Where Michelangelo lived (Casa Buonarroti)');
+    expect(['michelangelo L', 'buonarroti', ''].map(typed => nameHolds(row, typed))).toEqual([true, true, true]);
+    expect(nameHolds(place(1, 'Casa Buonarroti', 6, 'Where Michelangelo lived (Casa Buonarroti)'), 'michelangelo')).toBe(false);
+  });
+
+  it('orders the rows, and leaves rows no kind renames as the answer listed them', () => {
+    const listed = [place(2, 'Where Albert Einstein lived', 11), place(1, 'Woolsthorpe Manor', 11, WOOLSTHORPE)];
+    expect(inNameOrder(listed).map(row => row.id)).toEqual([1, 2]);
+    const own = [place(3, 'Zwinger', 6), place(4, 'Acropolis', 6, 'Where A lived (Acropolis)')];
+    expect(inNameOrder(own)).toBe(own);
   });
 });

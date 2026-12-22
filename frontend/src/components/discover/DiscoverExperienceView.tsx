@@ -32,6 +32,7 @@ import { locationLabel } from '../../utils/locationLabel';
 import { mapOverlaySurface } from '../../theme/mapOverlay';
 import { OVER_THE_GROUNDS } from './discoverMapLayers';
 import { ownPoint } from '../../utils/placePosition';
+import { nameHolds } from '../../utils/placeKinds';
 import { DiscoverExperienceList } from './DiscoverExperienceList';
 import { DiscoverHoverCard } from './DiscoverHoverCard';
 import { useAuth } from '../../hooks/useAuth';
@@ -44,7 +45,6 @@ import { useDiscoverMap } from './useDiscoverMap';
 import { useDiscoverHover } from './useDiscoverHover';
 import { clickedPart, groundLocations, groundedRows, highlightPlaces, shouldFrameSelection, type FlownFor, type SelectedPlace } from './discoverSelection';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../../utils/mapUtils';
-import { foldLabel } from '@tyr/shared/labels';
 import { narrowToType, offeredType, typeChoices } from '../../utils/typeChoices';
 import type { RegionTail } from '../../hooks/useRegionTail';
 import type { RegionNoLonger } from '../../hooks/useNoLonger';
@@ -351,13 +351,11 @@ export function DiscoverExperienceView({
     selectedPartGrounds != null && Object.keys(selectedPartGrounds).length > 0,
   ), [typedExperiences, noLonger.shown, groundsByExperience, selectedExperienceId, findExperience, selectedGround, selectedPartGrounds]);
 
-  // Client-side search filtering. Both sides folded, so a search finds what
-  // the screen shows whatever the row holds (#835).
-  const filteredExperiences = useMemo(() => {
-    const needle = foldLabel(search);
-    if (!needle) return typedExperiences;
-    return typedExperiences.filter((exp) => foldLabel(exp.name).includes(needle));
-  }, [typedExperiences, search]);
+  // Client-side search filtering, by the name each row shows.
+  const filteredExperiences = useMemo(
+    () => (search ? typedExperiences.filter(exp => nameHolds(exp, search)) : typedExperiences),
+    [typedExperiences, search],
+  );
 
   // The folded row after the list (#2224): what the open kind's list leaves out,
   // counted over the type it is narrowed to and Map mode's words for it
@@ -369,9 +367,8 @@ export function DiscoverExperienceView({
     const counts = tail.counts.filter(entry => entry.kindId === kindId && (activeType === null || entry.type === activeType));
     const label = tailLabel(kindId, activeView.kindName, counts);
     if (label === null) return null;
-    const needle = foldLabel(search);
     const places = tail.places.get(kindId)?.filter(exp => (activeType === null || exp.type === activeType)
-      && (!needle || foldLabel(exp.name).includes(needle)));
+      && nameHolds(exp, search));
     return { kindId, label, open: tail.open.has(kindId), places: tail.open.has(kindId) ? places : [], failed: tail.failed.has(kindId) };
   }, [activeView, tail.counts, tail.places, tail.open, tail.failed, activeType, search]);
 

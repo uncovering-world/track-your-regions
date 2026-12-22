@@ -32,7 +32,7 @@ import { markHoveredGround, type GroundUnder } from '../experienceMarkers/ground
 import { pointInView } from '../../utils/viewBounds';
 import { subtitleOf } from '../shared/lifeWords';
 import { marksOfRow } from '../shared/OpeningMarks';
-import { placeKindNames } from '../../utils/placeKinds';
+import { nameInKind, placeKindNames } from '../../utils/placeKinds';
 
 /**
  * Rings for the places of an object that the map is currently drawing as pins.
@@ -126,7 +126,7 @@ function previewOf(exp: Experience, at: [number, number]): HoverPreview {
   const rawImg = extractImageUrl(exp.image_url);
   return {
     experienceId: exp.id,
-    experienceName: exp.name,
+    experienceName: nameInKind(exp),
     subtitle: subtitleOf(exp),
     locationId: null,
     locationName: null,

@@ -7,6 +7,7 @@
  * selection inside it, and the chevron is the row's named toggle.
  */
 
+import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -19,7 +20,7 @@ const groeningemuseum = {
   id: 6237, name: 'Groeningemuseum', kind_id: 2, type: 'museum', location_count: 1, kinds: [],
 } as unknown as Experience;
 
-function renderRow(isSelected = false) {
+function renderRow(isSelected = false, more: Partial<ComponentProps<typeof ExperienceListItem>> = {}) {
   const onClick = vi.fn();
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -43,6 +44,7 @@ function renderRow(isSelected = false) {
           onToggleAllLocations={() => {}}
           onTogglePlace={() => {}}
           onLocationHover={() => {}}
+          {...more}
         />
       </HoverProvider>
     </QueryClientProvider>,
@@ -95,5 +97,28 @@ describe('the title row of a card', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(toggle);
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("the name of a row in Famous people's places (ADR-0281)", () => {
+  /** The house museum Newton was born in, on its row in that kind. */
+  const manor = {
+    ...groeningemuseum, id: 91, name: 'Woolsthorpe Manor', kind_id: 11, type: 'birthplace',
+    kinds: [{ kind_id: 6 }, { kind_id: 11, place_name: 'Birthplace of Isaac Newton (Woolsthorpe Manor)' }],
+  } as unknown as Experience;
+
+  it('is what happened there, with its own name in brackets', () => {
+    renderRow(false, { experience: manor });
+    expect(screen.getByText('Birthplace of Isaac Newton (Woolsthorpe Manor)')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Open Birthplace of Isaac Newton (Woolsthorpe Manor)' })).toBeTruthy();
+  });
+
+  it.each([
+    ['on its row in another kind', { experience: { ...manor, kind_id: 6 } }],
+    ['on the card above the groups', { experience: manor, isAboveGroups: true }],
+    ["among a curator's rejected places", { experience: manor, isRejected: true }],
+  ])('is its own name %s', (_where, more) => {
+    renderRow(false, more);
+    expect(screen.getByText('Woolsthorpe Manor')).toBeTruthy();
   });
 });

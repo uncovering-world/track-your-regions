@@ -133,10 +133,21 @@ export function listed(words: readonly string[]): string {
   return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
 }
 
+/** Each act as a name says it of one person and of several. */
+const ACT_WORDS: Record<LifeAct, { one: string; several: string }> = {
+  born: { one: 'was born', several: 'were born' },
+  lived: { one: 'lived', several: 'lived' },
+  studied: { one: 'studied', several: 'studied' },
+  worked: { one: 'worked', several: 'worked' },
+  died: { one: 'died', several: 'died' },
+};
+
+const BIRTHPLACE_OF = 'birthplace of';
+const IN_THE_LIFE_OF = 'a place in the life of';
+
 /** What someone did, in the order of a life: "lived, worked and died", "was born and lived", or of several "were born and lived". */
 export function actWords(acts: readonly LifeAct[], people = 1): string {
-  const born = people > 1 ? 'were born' : 'was born';
-  return listed(LIFE_ACTS.filter(act => acts.includes(act)).map(act => (act === 'born' ? born : act)));
+  return listed(LIFE_ACTS.filter(act => acts.includes(act)).map(act => ACT_WORDS[act][people > 1 ? 'several' : 'one']));
 }
 
 /** One person as a place's name reads them: their name, and what they did there where that is known. */
@@ -146,8 +157,8 @@ type NamedLife = Pick<CommemoratedSubject, 'label' | 'acts' | 'near'>;
 function placeOf(lives: readonly NamedLife[]): string {
   const [{ acts = [], near }] = lives;
   const names = listed(lives.map(({ label }) => label));
-  if (acts.length === 0) return `a place in the life of ${names}`;
-  if (acts.length === 1 && acts[0] === 'born') return `${near ? 'near the ' : ''}birthplace of ${names}`;
+  if (acts.length === 0) return `${IN_THE_LIFE_OF} ${names}`;
+  if (acts.length === 1 && acts[0] === 'born') return `${near ? 'near the ' : ''}${BIRTHPLACE_OF} ${names}`;
   return `${near ? 'near ' : ''}where ${names} ${actWords(acts, lives.length)}`;
 }
 
@@ -170,6 +181,34 @@ export function lifePlaceName(lives: readonly NamedLife[]): string | null {
   }
   const name = listed([...alike.values()].map(placeOf));
   return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+/**
+ * What a name made of lives looks like (`lifePlaceName`), as one regular
+ * expression JavaScript and Postgres both read, asked without regard to case.
+ * It is built from the words `lifePlaceName` writes, so a name it makes is
+ * always one this finds.
+ */
+export const LIVES_NAME_PATTERN = [
+  `^(near the )?${BIRTHPLACE_OF} .`,
+  `^${IN_THE_LIFE_OF} .`,
+  `^(near )?where .+ (${[...new Set(LIFE_ACTS.flatMap(act => Object.values(ACT_WORDS[act])))].join('|')})( |,|$)`,
+].join('|');
+
+const LIVES_NAME = new RegExp(LIVES_NAME_PATTERN, 'i');
+
+/** Whether a name says what happened in someone's life rather than what the place is called: "Where Elin Pelin lived". */
+export const isMadeOfLives = (name: string): boolean => LIVES_NAME.test(name);
+
+/**
+ * What a place is called in Famous people's places (ADR-0281 decision 7): what
+ * happened there, and its own name after it in brackets, "Birthplace of Isaac
+ * Newton (Woolsthorpe Manor)". A name already made of lives is the whole of it,
+ * and so is the own name where nobody's life is named.
+ */
+export function nameInLives(ownName: string, lives: readonly NamedLife[]): string {
+  const made = isMadeOfLives(ownName) ? null : lifePlaceName(lives);
+  return made === null ? ownName : `${made} (${ownName})`;
 }
 
 /** How many people the world list of ADR-0277 names, whose markers carry a badge (`db/famous-people/people.jsonl`). */

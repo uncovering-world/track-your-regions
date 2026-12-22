@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  commemoratesOf, depictsOf, LIFE_ACTS, lifePlaceName, sameSubjects, subjectGroups, subjectLineParts, tidyRole, type LifeAct, type SubjectLinePart,
+  commemoratesOf, depictsOf, isMadeOfLives, LIFE_ACTS, lifePlaceName, nameInLives, sameSubjects, subjectGroups, subjectLineParts, tidyRole, type LifeAct, type SubjectLinePart,
 } from './commemorates.js';
 
 // The Monument to Minin and Pozharsky (Q187531) depicts Dmitry Pozharsky (Q15756) and Kuzma Minin (Q469785).
@@ -167,5 +167,35 @@ describe("the name of a famous person's place (ADR-0281)", () => {
   it('is none where nobody is named, and names no plaque and no house', () => {
     expect(lifePlaceName([])).toBeNull();
     for (const act of LIFE_ACTS) expect(lifePlaceName([life('A', [act])])).not.toMatch(/plaque|house|home/i);
+  });
+
+  it('finds every name it makes, whatever the acts, however many people and near or at', () => {
+    const acts = Array.from({ length: 2 ** LIFE_ACTS.length }, (_, bits) => LIFE_ACTS.filter((_act, i) => bits & (1 << i)));
+    for (const done of acts) {
+      for (const near of [false, true]) {
+        const one = life('Zoë Akins', done, near);
+        for (const lives of [[one], [one, life('B', done, near)], [one, life('B', ['died'])]]) {
+          expect(isMadeOfLives(lifePlaceName(lives)!)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it.each([
+    'Woolsthorpe Manor', "Wesley's Chapel", 'Mozart Residence', "Goethe's Birthplace", 'Where the Wild Things Are Playground',
+    'The Birthplace of Aviation Museum', 'Einstein Lived Here', 'Birthplace of ',
+  ])('does not take "%s" for one', name => {
+    expect(isMadeOfLives(name)).toBe(false);
+  });
+
+  it('puts the own name of a place in brackets after what happened there', () => {
+    expect(nameInLives('Woolsthorpe Manor', [life('Isaac Newton', ['born'])])).toBe('Birthplace of Isaac Newton (Woolsthorpe Manor)');
+    expect(nameInLives('Mozart Residence', [life('Wolfgang Amadeus Mozart', ['lived', 'worked']), life('Leopold Mozart', ['died'])]))
+      .toBe('Where Wolfgang Amadeus Mozart lived and worked and where Leopold Mozart died (Mozart Residence)');
+  });
+
+  it('leaves alone a name made of lives, whichever lives it was made of, and a place nobody is named at', () => {
+    expect(nameInLives('Where Elin Pelin lived', [life('Elin Pelin', ['lived', 'died'])])).toBe('Where Elin Pelin lived');
+    expect(nameInLives('Woolsthorpe Manor', [])).toBe('Woolsthorpe Manor');
   });
 });

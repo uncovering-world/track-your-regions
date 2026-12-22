@@ -22,7 +22,7 @@
  */
 
 import type { Experience } from '../../api/experiences';
-import { byFame, shownInKind } from '../../utils/placeKinds';
+import { byFame, inNameOrder, shownInKind } from '../../utils/placeKinds';
 
 export interface KindGroup {
   kindName: string;
@@ -74,7 +74,8 @@ export function homeKindOf(exp: Experience, openedKindId: number | null): number
 
 /**
  * The groups, in the kinds' display order, with every place under each of its
- * kinds, the best known first within each (`byFame`).
+ * kinds, the best known first within each (`byFame`) and otherwise by the name
+ * the kind calls it (`inNameOrder`).
  */
 export function groupByEveryKind(listed: Experience[]): KindGroup[] {
   const byName = new Map<string, KindGroup>();
@@ -88,7 +89,7 @@ export function groupByEveryKind(listed: Experience[]): KindGroup[] {
       byName.get(name)!.experiences.push(row);
     }
   }
-  for (const group of byName.values()) group.experiences.sort(byFame);
+  for (const group of byName.values()) group.experiences = inNameOrder(group.experiences).sort(byFame);
   return [...byName.values()].sort((a, b) => a.kindPriority - b.kindPriority);
 }
 

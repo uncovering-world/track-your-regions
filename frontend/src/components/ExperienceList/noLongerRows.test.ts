@@ -34,6 +34,14 @@ describe("a kind's section in the region list", () => {
     expect(sections.get('World Heritage Sites')).toMatchObject([{ heading: 'No longer listed', count: 1, open: false }]);
   });
 
+  it('lists its places by the name the kind calls them (ADR-0281)', () => {
+    const famous = (id: number, name: string, placeName?: string) => ended({
+      ...place(id, name, 11, "Famous people's places"), kinds: [{ kind_id: 11, place_name: placeName }],
+    } as unknown as Experience);
+    const rows = [famous(7, 'Where Franz Kafka lived'), famous(8, 'Zum Elephanten', 'Birthplace of A (Zum Elephanten)')];
+    expect(noLongerSections(rows, new Set()).get("Famous people's places")![0].places.map(row => row.id)).toEqual([8, 7]);
+  });
+
   it("ends the kind's open group, after its own places, and opens its places under it", () => {
     const groups = [{ kindName: 'Monuments & memorials', kindPriority: 6, experiences: [SPIRE] }];
     const folded = flattenGroups(groups, new Set(['Monuments & memorials']), null, new Map(), noLongerSections([PILLAR], new Set()));

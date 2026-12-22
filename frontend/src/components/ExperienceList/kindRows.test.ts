@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Experience } from '../../api/experiences';
+import { nameInKind } from '../../utils/placeKinds';
 import { cardAboveGroups, echoRows, groupByEveryKind, homeKindOf, rowsByKindName } from './kindRows';
 
 /** The Capitoline Museums once merged, beside a museum in one kind. */
@@ -25,6 +26,24 @@ describe('a place in the group of every kind it is offered in', () => {
     expect(names(groups[0].experiences)).toEqual(['Capitoline Museums:2', 'Galleria Doria Pamphilj:2']);
     expect(groups[1].experiences).toEqual([expect.objectContaining({ id: 6214, kind_id: 5, type: 'museum' })]);
     expect(rowsByKindName([CAPITOLINE, DORIA])).toEqual(new Map([['Art Museums', 2], ['Archaeology', 1]]));
+  });
+
+  it("lists a kind's group by the names the kind calls its places (ADR-0281)", () => {
+    const famous = { kind_id: 11, kind_name: "Famous people's places", kind_priority: 11, type: 'birthplace', source_id: 14 };
+    const einstein = { id: 1, name: 'Where Albert Einstein lived', ...famous, kinds: [famous] } as unknown as Experience;
+    const manor = {
+      id: 2, name: 'Woolsthorpe Manor', kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: null,
+      kinds: [
+        { kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: null, source_id: 6 },
+        { ...famous, place_name: 'Birthplace of Isaac Newton (Woolsthorpe Manor)' },
+      ],
+    } as unknown as Experience;
+
+    const [monuments, places] = groupByEveryKind([einstein, manor]);
+    expect(monuments.experiences.map(row => nameInKind(row))).toEqual(['Woolsthorpe Manor']);
+    expect(places.experiences.map(row => nameInKind(row))).toEqual([
+      'Birthplace of Isaac Newton (Woolsthorpe Manor)', 'Where Albert Einstein lived',
+    ]);
   });
 
   it('opens the card in the first kind, and keeps the other row folded', () => {

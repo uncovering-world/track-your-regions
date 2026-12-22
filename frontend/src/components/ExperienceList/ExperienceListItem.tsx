@@ -25,7 +25,7 @@ import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { subtitleOf } from '../shared/lifeWords';
 import { experienceColor } from '../../utils/kindColors';
-import { cardAsksFinds } from '../../utils/placeKinds';
+import { cardAsksFinds, nameInKind } from '../../utils/placeKinds';
 import { cardListsPlaces } from '../../api/experienceCardQueries';
 import { preloadCardImage } from '../../utils/imagePreload';
 import { endsTextSelectionIn } from '../../utils/textSelection';
@@ -229,6 +229,8 @@ function ExperienceListItemComponent({
     if (warmTimer.current) clearTimeout(warmTimer.current);
     warmTimer.current = null;
   }, []);
+  // A curator's rejected row and the card above the groups are under no kind.
+  const shownName = nameInKind(experience, isAboveGroups || isRejected);
   // False until the card's size is decided. A hovered row shortens that wait to
   // whatever its two queries take, having already fetched the picture below.
   const cardReady = useExperienceCardReady(
@@ -449,7 +451,7 @@ function ExperienceListItemComponent({
                 data-visited={isVisited}
                 data-closed={Boolean(experience.closure)}
               >
-                {experience.name}
+                {shownName}
               </TitleText>
               {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
               <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} secular={experience.secular} />
@@ -492,7 +494,7 @@ function ExperienceListItemComponent({
         <IconButton
           size="small"
           aria-expanded={isSelected}
-          aria-label={isSelected ? `Close ${experience.name}` : `Open ${experience.name}`}
+          aria-label={isSelected ? `Close ${shownName}` : `Open ${shownName}`}
           disableRipple
           onClick={(event) => { event.stopPropagation(); onClick(experience); }}
           sx={{ p: 0.25, color: 'action.active' }}

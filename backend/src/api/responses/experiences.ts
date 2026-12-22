@@ -14,6 +14,7 @@ import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { CommemoratedSubject, InscriptionTyped, MarkedLife, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
+import { ListedKind, PlaceKind } from './placeKind.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -288,26 +289,6 @@ export const ExperienceRegionRef = z.strictObject({
 }).describe('A region an object can be opened at, in a world view the caller may see.');
 export type ExperienceRegionRef = z.infer<typeof ExperienceRegionRef>;
 
-export const PlaceKind = z.strictObject({
-  kind_id: z.number().int(),
-  kind_name: z.string(),
-  kind_priority: z.number().int().describe("The kind's display order."),
-  type: z.string().nullable().describe('The type within this kind, which is the membership\'s (#1253). Null where the kind has no types.'),
-  source_id: z.number().int().describe('The source that brought the place into this kind.'),
-  external_id: z.string().describe('The id that source knows the place by, such as a Wikidata item (ADR-0084).'),
-  source_membership: SourceMembership.describe(
-    "Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this"
-    + ' kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind.',
-  ),
-  fame: z.number().nullable().optional().describe(
-    'How well known the place is in this kind, from 0 to 1 (ADR-0172): the mean of its percentiles among the kind and'
-    + ' type\'s places worldwide by readers, Wikivoyage editions and Wikipedia editions. A region\'s list carries it'
-    + ' and orders a kind\'s group by it; null where the kind measures none, or where the place has not been'
-    + ' measured yet.',
-  ),
-}).describe('One kind a place is offered in. A place belongs to no kind, and none of its kinds is the primary one (ADR-0084).');
-export type PlaceKind = z.infer<typeof PlaceKind>;
-
 const placeKinds = z.array(PlaceKind)
   .describe('Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller.');
 
@@ -379,15 +360,6 @@ export const ConditionMark = z.strictObject({
 }).describe('A ruin or a span not in worship on the list\'s date, today or a past year (ADR-0267, ADR-0274): the place is'
   + ' open to visit, so its row is not greyed. Its own card says it in its dates line (`time.ruined`, `time.secular`).');
 export type ConditionMark = z.infer<typeof ConditionMark>;
-
-/**
- * One kind a place is offered in, as a region's list carries it: what its row,
- * its pin's colours and its group's order read. The id the kind's source knows
- * the place by is the place's own read's (`PlaceKind`, #657).
- */
-export const ListedKind = PlaceKind.omit({ external_id: true })
-  .describe('One kind a place is offered in, as a region\'s list carries it. None of its kinds is the primary one (ADR-0084).');
-export type ListedKind = z.infer<typeof ListedKind>;
 
 /**
  * One object in a region's list: what its row shows, and what the list sorts,
