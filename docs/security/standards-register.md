@@ -33,8 +33,8 @@ The maintainer set this rule on 2026-11-16, on #1058.
 | [API Security Top 10](https://owasp.org/www-project-api-security/) | 2023 | adopted | the REST API under `/api`, `/health` and `/images` beside it, the Martin tile server, the CV service, and the native apps' client (#1182) | none (a risk list) | [`api-checklist.yaml`](api-checklist.yaml) (#3011) |
 | [Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/) | CICD-SEC-1 to 10 | adopted | `.github/workflows/`, the DCO check, CodeQL's default setup, the secrets CI holds, Dependabot, branch protection | none (a risk list) | [`cicd-checklist.yaml`](cicd-checklist.yaml) (#3012) |
 | [Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html), with the NodeJS Docker Cheat Sheet | current | adopted | every image `docker-compose.yml` builds or pulls | none (OWASP has no container verification standard) | [`container-checklist.yaml`](container-checklist.yaml) (#3013) |
-| [SCVS](https://scvs.owasp.org/) | 1.0 (2020-06-25) | adopted | npm and pip dependencies, the lockfiles, the base images, the Actions | Level 2 | #3014 |
-| [CycloneDX](https://owasp.org/www-project-cyclonedx/) | ECMA-424 | adopted as SCVS's SBOM format | the SBOM #3014 produces | — | #3014 |
+| [SCVS](https://scvs.owasp.org/) | 1.0 (2020-06-25) | adopted | npm and pip dependencies, the lockfiles, the base images, the Actions | Level 2 | [`scvs-checklist.yaml`](scvs-checklist.yaml) (#3014) |
+| [CycloneDX](https://owasp.org/www-project-cyclonedx/) | ECMA-424 | adopted as SCVS's SBOM format | what each image holds | — | `npm run security:sbom`, and CI's image scan (#3014) |
 | [SAMM](https://owaspsamm.org/model/) | 2.0 | adopted | the development process | a target maturity per practice, set by the maintainer | #3015 |
 | [MASVS](https://mas.owasp.org/MASVS/) | 2.1.0 | adopted for a planned surface | the native iOS and Android apps (#1182) | MAS-L1 with MASVS-PRIVACY | Written onto #1182: its first slice carries the checklist |
 | [Top 10 Proactive Controls](https://top10proactive.owasp.org/) | 2024 | not adopted: ASVS L2 checks the same | developer guidance (C1–C10) | — | Each control is a chapter ASVS 5.0 verifies |
@@ -79,7 +79,7 @@ The maintainer set this rule on 2026-11-16, on #1058.
   per image.
 - **SCVS 1.0 Level 2.** ASVS 5.0 V15.1.1, V15.1.2 and V15.2.1 ask for remediation time frames
   and an inventory. SCVS says what the inventory holds and how provenance is checked. Level 2
-  matches ASVS L2. No SBOM is produced today, and Dependabot watches one action.
+  matches ASVS L2.
 - **SAMM 2.0.** It is the one OWASP model of the process rather than the product. The process
   here has many parts: gates, review bots, ADRs, threat models, queues. SAMM says where it is
   mature. The target maturity per practice is the maintainer's to set, which is why #3015 is a

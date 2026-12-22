@@ -5,6 +5,9 @@
 #
 #   scripts/scan-image.sh               every image
 #   scripts/scan-image.sh backend ...   the named ones
+#   SBOM_DIR=sbom scripts/scan-image.sh ...
+#                                       also write what each image holds, as
+#                                       CycloneDX, to sbom/<image>.cdx.json
 #
 # The images docker-compose.yml only pulls (PostGIS, Martin) are not scanned
 # here: their publishers patch them, and a red check on one would hold every
@@ -74,12 +77,26 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# What an image holds, development packages and the base's own included: the
+# software bill of materials (docs/security/scvs-checklist.yaml, #3014). Read
+# from the image the scan reads, so the list and the verdict are about one build.
+# The tarball is mounted under the image's name because Trivy names the list's
+# subject after the file it is given.
+bill() {
+  local file="$SBOM_DIR/$1.cdx.json"
+  mkdir -p "$SBOM_DIR" || return 1
+  docker run --rm -v "$cache:/root/.cache/trivy" -v "$tarball:/$1.tar:ro,z" "$TRIVY_IMAGE" image \
+    --quiet --input "/$1.tar" --format cyclonedx > "$file" || { rm -f "$file"; return 1; }
+  echo "scan-image: what $1 holds is in $file"
+}
+
 scan() {
   local packages="os"
   [[ "$1" == cv-python ]] && packages="os,library"
   # The caller tests this function, which turns `set -e` off inside it: without
   # the return, a failed save would leave the image before it to be scanned.
   docker save "$2" -o "$tarball" || return 1
+  if [[ -n "${SBOM_DIR:-}" ]]; then bill "$1" || return 1; fi
   # :ro,z — read-only because the scanner has no reason to write to it, and z so
   # the mount carries a label SELinux will let the container read.
   docker run --rm -v "$cache:/root/.cache/trivy" -v "$tarball:/scan.tar:ro,z" "$TRIVY_IMAGE" image \

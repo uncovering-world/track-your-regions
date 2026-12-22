@@ -1,0 +1,384 @@
+# scvs-checklist.yaml
+# OWASP Software Component Verification Standard 1.0, Level 2: the third-party components (#3014)
+# Status: pass | partial | fail | n/a | not-checked
+# Updated by: /security-audit (every row), and by the change that adds a kind of component, a
+# package repository, or a way of installing one (its rows)
+#
+# The descriptions are the standard's own words. Level 3's requirements are not listed: the
+# project is held to Level 2 (standards-register.md). A fail or a partial names the issue that
+# owns it. A row that also answers a row of asvs-checklist.yaml names it in `asvs`. How the
+# pipeline itself is guarded is cicd-checklist.yaml's, and an image's base is
+# container-checklist.yaml's D13: a row here points there.
+
+meta:
+  standard: "OWASP Software Component Verification Standard (SCVS)"
+  edition: "1.0 (2020-06-25)"
+  url: "https://scvs.owasp.org/"
+  target_level: 2
+  last_audit: "2026-12-22"
+  result: "62 rows: 37 pass, 16 partial, 2 fail, 7 n/a."
+
+# What the components are, and where each kind comes from.
+components:
+  npm:
+    what: "The packages of the root, backend, frontend and packages/shared"
+    from: "registry.npmjs.org, through a tracked lockfile each"
+  pip:
+    what: "cv-python's libraries, and the tools its gates run"
+    from: "PyPI, and PyTorch's own index for the CPU build of torch"
+  system:
+    what: "The packages of the base images and what a Dockerfile adds, the GADM loader's Python libraries among them"
+    from: "Alpine's, Debian's and Ubuntu's archives"
+  images:
+    what: "The base images, the images the stack pulls, and the scanners a gate runs"
+    from: "Docker Hub, GHCR and Microsoft's registry"
+  actions:
+    what: "The GitHub Actions the workflows use"
+    from: "github.com, by a tag or a commit"
+
+chapters:
+
+  V1_inventory:
+    "1.1":
+      desc: "All direct and transitive components and their versions are known at completion of a build"
+      level: 1
+      asvs: "V15.1.2"
+      status: pass
+      notes: "npm: in the lockfiles, before the build. The rest is read from the built image into its list (2.9). Of cv-python's libraries the file pins 12 and the image holds 47, so two builds of one commit can differ; 5.6 holds that."
+    "1.2":
+      desc: "Package managers are used to manage all third-party binary components"
+      level: 1
+      status: pass
+      notes: "npm, pip, apk and apt install every program and library; no Dockerfile fetches one by hand. The repository itself holds two font families, unmodified, each file named by the version it was published as and with its licence beside it (frontend/public/fonts)."
+    "1.3":
+      desc: "An accurate inventory of all third-party components is available in a machine-readable format"
+      level: 1
+      asvs: "V15.1.2"
+      status: pass
+      notes: "`npm run security:sbom` writes a CycloneDX file per image. GitHub's dependency graph keeps a second one, in SPDX, for the lockfiles and the actions."
+    "1.4":
+      desc: "Software bill of materials are generated for publicly or commercially available applications"
+      level: 1
+      asvs: "V15.1.2"
+      status: pass
+      notes: "By the same command, for the backend, the frontend and cv-python, which are what a deployed host would run, and for the other two images on request."
+    "1.5":
+      desc: "Software bill of materials are required for new procurements"
+      level: 2
+      status: n/a
+      notes: "Nothing is procured: every component is open source."
+    "1.7":
+      desc: "Components are uniquely identified in a consistent, machine-readable format"
+      level: 1
+      status: pass
+      notes: "Each entry carries a package URL (purl)."
+
+  V2_sbom:
+    "2.1":
+      desc: "A structured, machine readable software bill of materials (SBOM) format is present"
+      level: 1
+      status: pass
+      notes: "CycloneDX, the format the standards register adopted with this standard."
+    "2.2":
+      desc: "SBOM creation is automated and reproducible"
+      level: 2
+      status: pass
+      notes: "One command, from the scanner pinned by digest in scripts/scan-image.sh. CI writes the files with each image scan and keeps them for seven days."
+    "2.3":
+      desc: "Each SBOM has a unique identifier"
+      level: 1
+      status: pass
+      notes: "The serial number CycloneDX asks for, new in every file."
+    "2.4":
+      desc: "SBOM has been signed by publisher, supplier, or certifying authority"
+      level: 2
+      status: fail
+      issue: "#1324"
+      notes: "Nothing is published, so nothing is signed. The release's images are where a signature has a reader."
+    "2.5":
+      desc: "SBOM signature verification exists"
+      level: 2
+      status: fail
+      issue: "#1324"
+      notes: "As 2.4."
+    "2.7":
+      desc: "SBOM is timestamped"
+      level: 1
+      status: pass
+      notes: "In the file's metadata."
+    "2.8":
+      desc: "SBOM is analyzed for risk"
+      level: 1
+      status: pass
+      notes: "The same run scans the image the file describes, and fails on a HIGH or CRITICAL CVE with a fix. The npm and pip audits read the libraries it leaves out."
+    "2.9":
+      desc: "SBOM contains a complete and accurate inventory of all components the SBOM describes"
+      level: 1
+      status: pass
+      notes: "Held on 2026-12-22 to what is installed: of the backend's 499 npm packages and 19 system packages, and of cv-python's 47 Python and 87 system packages, the lists miss none but our own packages/shared, which is a link. They also name what npm and setuptools carry inside themselves."
+    "2.10":
+      desc: "SBOM contains an accurate inventory of all test components for the asset or application it describes"
+      level: 2
+      status: pass
+      notes: "The Node images hold the development packages too, so the files name them. The Playwright image of the test stack has none: it is not part of what is run for anybody."
+    "2.11":
+      desc: "SBOM contains metadata about the asset or software the SBOM describes"
+      level: 2
+      status: pass
+      notes: "The image's name, its digest and its layers."
+    "2.12":
+      desc: "Component identifiers are derived from their native ecosystems (if applicable)"
+      level: 1
+      status: pass
+      notes: "As 1.7: npm's, PyPI's, Alpine's, Debian's and Ubuntu's own names and versions."
+    "2.14":
+      desc: "Components defined in SBOM have accurate license information"
+      level: 1
+      status: partial
+      issue: "#3391"
+      notes: "Each package's own statement. Four npm packages make none that npm reads (arc, passport-local, passport-strategy, pause), nor do four of Debian's libraries."
+    "2.15":
+      desc: "Components defined in SBOM have valid SPDX license ID's or expressions (if applicable)"
+      level: 2
+      status: partial
+      issue: "#3391"
+      notes: "As a package declares it, which is not always an SPDX name: one npm package spells its licence BDS-3-Clause."
+
+  V3_build_environment:
+    "3.1":
+      desc: "Application uses a repeatable build"
+      level: 1
+      status: partial
+      issue: "#1324"
+      notes: "CI installs with npm ci from the lockfiles. The images run npm install, which may move a version the lockfile does not hold, and take each base image by its tag."
+    "3.2":
+      desc: "Documentation exists on how the application is built and instructions for repeating the build"
+      level: 1
+      status: pass
+      notes: "docs/tech/development-guide.md § Verification Workflow, and CONTRIBUTING.md."
+    "3.3":
+      desc: "Application uses a continuous integration build pipeline"
+      level: 1
+      status: pass
+      notes: "GitHub Actions, on every pull request and in the merge queue."
+    "3.4":
+      desc: "Application build pipeline prohibits alteration of build outside of the job performing the build"
+      level: 2
+      status: pass
+      notes: "Each job runs on a fresh machine nobody can sign in to: cicd-checklist.yaml, SEC05."
+    "3.5":
+      desc: "Application build pipeline prohibits alteration of package management settings"
+      level: 2
+      status: pass
+      notes: "No job and no .npmrc changes a registry or a setting of a package manager. The one second index, PyTorch's, is named in a tracked file."
+    "3.6":
+      desc: "Application build pipeline prohibits the execution of arbitrary code outside of the context of a jobs build script"
+      level: 2
+      status: partial
+      issue: "#2901"
+      notes: "A job runs what the branch's own copy of the workflow says: cicd-checklist.yaml, SEC04, own_branches. No stranger's branch runs with a secret in reach."
+    "3.7":
+      desc: "Application build pipeline may only perform builds of source code maintained in version control systems"
+      level: 1
+      status: pass
+      notes: "A job checks out a commit of this repository and nothing else."
+    "3.10":
+      desc: "Application build pipeline enforces authentication and defaults to deny"
+      level: 2
+      status: pass
+      notes: "GitHub's sign-in. A stranger's first pull request waits for approval before anything runs."
+    "3.11":
+      desc: "Application build pipeline enforces authorization and defaults to deny"
+      level: 2
+      status: pass
+      notes: "Only an account with write access starts a run with secrets, and each job states its permissions: cicd-checklist.yaml, SEC05."
+    "3.15":
+      desc: "Application build pipeline has required maintenance cadence where the entire stack is updated, patched, and re-certified for use"
+      level: 2
+      status: pass
+      notes: "GitHub maintains the machines. The scanners and linters are pinned by digest, and their advisories are asked again every week by the scheduled run."
+    "3.17":
+      desc: "All build-time manipulations to source or binaries are known and well defined"
+      level: 1
+      status: pass
+      notes: "tsc and Vite build the code; no package is patched after its install, and every generated file has a gate that builds it again and compares."
+    "3.18":
+      desc: "Checksums of all first-party and third-party components are documented for every build"
+      level: 1
+      status: partial
+      issue: "#3391"
+      notes: "npm: an integrity hash per package. System packages: checked by the archive's own signature. pip: none is written down."
+    "3.19":
+      desc: "Checksums of all components are accessible and delivered out-of-band whenever those components are packaged or distributed"
+      level: 2
+      status: n/a
+      notes: "Nothing is packaged or distributed yet. #1324 records the digests of the first images that are."
+
+  V4_package_management:
+    "4.1":
+      desc: "Binary components are retrieved from a package repository"
+      level: 1
+      status: pass
+      notes: "The repositories under `components` above."
+    "4.2":
+      desc: "Package repository contents are congruent to an authoritative point of origin for open source components"
+      level: 1
+      status: pass
+      notes: "Each is its ecosystem's own, with no mirror of ours between. CI pulls Docker Hub's images through Google's mirror, which holds the same manifests; a reference with a digest is checked against it."
+    "4.3":
+      desc: "Package repository requires strong authentication"
+      level: 2
+      status: pass
+      notes: "Asked of whoever publishes, by npm, PyPI, Docker Hub and GHCR."
+    "4.4":
+      desc: "Package repository supports multi-factor authentication component publishing"
+      level: 2
+      status: pass
+      notes: "npm, PyPI and GitHub offer it, and PyPI asks it of everyone who publishes."
+    "4.6":
+      desc: "Package repository supports security incident reporting"
+      level: 2
+      status: pass
+      notes: "npm, PyPI, GitHub and the three distributions each have a public address for it."
+    "4.8":
+      desc: "Package repository notifies publishers of security issues"
+      level: 2
+      status: pass
+      notes: "GitHub's advisories, which npm and PyPI packages share, and the distributions' trackers."
+    "4.10":
+      desc: "Package repository provides a verifiable way of correlating component versions to specific source codes in version control"
+      level: 2
+      status: partial
+      issue: "#3391"
+      notes: "npm and PyPI offer it as an attestation, which a package may leave out: 34 of the root's 228 packages and 83 of the backend's 517 installed ones carry one, all verified on 2026-12-22 (`npm audit signatures`). A component without one is matched to its source by name and version alone."
+    "4.11":
+      desc: "Package repository provides auditability when components are updated"
+      level: 1
+      status: pass
+      notes: "Each keeps every version with its date, and refuses to replace one."
+    "4.12":
+      desc: "Package repository requires code signing to publish packages to production repositories"
+      level: 2
+      status: partial
+      issue: "#3391"
+      notes: "npm signs what it serves. All 228 packages of the root and the 517 installed for the backend passed that check on 2026-12-22, but no gate repeats it. The distributions sign their archives, and apk and apt check. PyPI signs only an attested package."
+    "4.13":
+      desc: "Package manager verifies the integrity of packages when they are retrieved from remote repository"
+      level: 1
+      status: partial
+      issue: "#3391"
+      notes: "npm: against the lockfile's hash. apk and apt: against the archive's signature. pip: against the hash the index itself gives, since no requirements file holds one."
+    "4.14":
+      desc: "Package manager verifies the integrity of packages when they are retrieved from file system"
+      level: 1
+      status: pass
+      notes: "npm checks its own cache by the same hash; an image is built from no local package file."
+    "4.15":
+      desc: "Package repository enforces use of TLS for all interactions"
+      level: 1
+      status: partial
+      issue: "#3391"
+      notes: "HTTPS everywhere but Debian's and Ubuntu's archives, which the base images read over HTTP: apt checks the archive's signature, so a changed package is refused, and what is installed can be seen on the way."
+    "4.16":
+      desc: "Package manager validates TLS certificate chain to repository and fails securely when validation fails"
+      level: 1
+      status: pass
+      notes: "The package managers' default, and nothing turns it off."
+    "4.18":
+      desc: "Package manager does not execute component code"
+      level: 1
+      status: partial
+      issue: "#3391"
+      notes: "npm runs a package's install script. Two packages of the lockfiles have one, esbuild and fsevents, both for development. pip runs a package's build only where it has no wheel, and every one pinned here has."
+    "4.19":
+      desc: "Package manager documents package installation in machine-readable form"
+      level: 1
+      status: pass
+      notes: "The lockfiles; and in an image, each manager's own database, which is what the SBOM is read from."
+
+  V5_component_analysis:
+    "5.1":
+      desc: "Component can be analyzed with linters and/or static analysis tools"
+      level: 1
+      status: pass
+      notes: "All are open source."
+    "5.2":
+      desc: "Component is analyzed using linters and/or static analysis tools prior to use"
+      level: 2
+      status: partial
+      issue: "#3391"
+      notes: "A new dependency is read by the two reviewers of its pull request, and its known vulnerabilities by a gate. No static analysis reads a dependency's code, and none is planned: for a library in wide use it finds what its own project has already answered."
+    "5.3":
+      desc: "Linting and/or static analysis is performed with every upgrade of a component"
+      level: 2
+      status: partial
+      issue: "#3391"
+      notes: "As 5.2. A Dependabot pull request gets a review of its release notes."
+    "5.4":
+      desc: "An automated process of identifying all publicly disclosed vulnerabilities in third-party and open source components is used"
+      level: 1
+      asvs: "V15.2.1"
+      status: pass
+      notes: "npm audit, pip-audit and Trivy are gates, asked again every week; Dependabot's alerts and its security updates are on. No alert was open on 2026-12-22, and SECURITY.md § How soon a component is fixed says how long each may stay so."
+    "5.6":
+      desc: "An automated process of identifying non-specified component versions is used"
+      level: 1
+      status: partial
+      issue: "#3391"
+      notes: "npm ci fails where the lockfile and the manifest disagree. Nothing names the Python libraries no file pins: 12 are pinned, and the image holds 47."
+    "5.7":
+      desc: "An automated process of identifying out-of-date components is used"
+      level: 1
+      asvs: "V15.2.1"
+      status: partial
+      issue: "#3391"
+      notes: "Dependabot proposes a new version where a security fix needs one, and of one action. Nothing says that a component is merely old: on 2026-12-22 the backend was a major version behind in six direct dependencies and the frontend in two."
+    "5.9":
+      desc: "An automated process of identifying component type is used"
+      level: 2
+      status: pass
+      notes: "CycloneDX's `type`, and the purl's ecosystem."
+    "5.11":
+      desc: "An automated process of identifying component quantity is used"
+      level: 1
+      status: pass
+      notes: "Counted in each file."
+    "5.12":
+      desc: "An automated process of identifying component license is used"
+      level: 1
+      status: partial
+      issue: "#3391"
+      notes: "The SBOM names each licence. Nothing refuses a new component whose licence the project cannot live with."
+
+  V6_pedigree_and_provenance:
+    "6.1":
+      desc: "Point of origin is verifiable for source code and binary components"
+      level: 2
+      status: partial
+      issue: "#3391"
+      notes: "As 4.10."
+    "6.3":
+      desc: "Provenance of modified components is known and documented"
+      level: 1
+      status: n/a
+      notes: "No third-party component is modified. The fonts are copied as they were published."
+    "6.4":
+      desc: "Pedigree of component modification is documented and verifiable"
+      level: 2
+      status: n/a
+      notes: "As 6.3."
+    "6.5":
+      desc: "Modified components are uniquely identified and distinct from origin component"
+      level: 2
+      status: n/a
+      notes: "As 6.3."
+    "6.6":
+      desc: "Modified components are analyzed with the same level of precision as unmodified components"
+      level: 1
+      status: n/a
+      notes: "As 6.3."
+    "6.7":
+      desc: "Risk unique to modified components can be analyzed and associated specifically to modified variant"
+      level: 1
+      status: n/a
+      notes: "As 6.3."
