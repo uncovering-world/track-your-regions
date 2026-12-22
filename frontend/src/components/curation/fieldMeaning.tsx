@@ -316,6 +316,7 @@ const COMMEMORATION_SOURCE: Readonly<Record<CommemorationVia, string>> = {
   'war-narrowed-by-lead': 'Read as a war, narrowed to the battle, campaign or other event within it that the lead of the place’s English Wikipedia article links where it says what the place commemorates',
   'war-narrowed-to-person': 'Read as a war, narrowed to the one person the bust or statue shows: the one Wikidata says it depicts, or the one its name names and English Wikipedia knows as a person',
   'map-subject': 'Read from the marker on OpenStreetMap, whose inscription ties the place to their life',
+  'life-house': 'Read from the house’s Wikipedia article, or from the person’s own places of birth, death, residence and work on Wikidata',
   'curator': 'Listed by a curator',
 };
 

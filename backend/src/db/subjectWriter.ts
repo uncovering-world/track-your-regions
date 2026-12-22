@@ -20,7 +20,7 @@
 
 import type { PoolClient } from 'pg';
 import {
-  commemoratesOf, CURATOR_COMMEMORATION, depictsOf, SUBJECT_LINES,
+  commemoratesOf, CURATOR_COMMEMORATION, depictsOf, readsActs, SUBJECT_LINES,
   type CommemoratedSubject, type Commemorates, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import type { LockedExperience } from './experienceWriter.js';
@@ -51,8 +51,8 @@ function rowOf(line: SubjectLine, subject: CommemoratedSubject, ordinal: number,
     throw new RangeError(`subjectWriter: a run's subject ${subject.item} names where it was read`);
   }
   const readFrom = byCurator ? 'curator' : subject.readFrom;
-  // What they did there and when, on a marker alone: null until a run reads it or a curator says it.
-  const acts = byCurator || readFrom === 'map-tag' ? subject.acts ?? null : null;
+  // What they did there and when, at a place of their life: null until a run reads it or a curator says it.
+  const acts = byCurator || readsActs(subject.readFrom) ? subject.acts ?? null : null;
   return {
     line, ordinal, item: subject.item, label: subject.label, article_url: subject.articleUrl,
     description: subject.description ?? null, role: subject.role ?? null,

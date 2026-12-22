@@ -3,12 +3,13 @@
 -- Abraham Lincoln; Christ the Redeemer depicts Jesus Christ; the Neptune Fountain in Berlin
 -- depicts the Rhine, the Elbe, the Oder and the Vistula as women. Each line is the place's,
 -- whichever kind offers it, and names where each of its subjects was read. The tables are created
--- empty and filled by the Public art, Monuments & memorials and Famous people's markers runs.
+-- empty and filled by the runs of Public art, Monuments & memorials and the two sources of Famous
+-- people's places.
 
 -- A line the run or a curator wrote, with the step that named its subjects (COMMEMORATION_STEPS,
 -- WarNarrowing and CURATOR_COMMEMORATION of @tyr/shared/commemorates): the Statue of Unity's
 -- 'memorials-category', Shaheed Minar in Dhaka's 'lead', Ada Lovelace's plaque in London
--- 'map-subject', a curator's list 'curator'. No row: no
+-- 'map-subject', the Casa Azul's 'life-house', a curator's list 'curator'. No row: no
 -- step named anyone, or the line was never read; a run writes no line that names nobody, since no
 -- reader yet tells the two apart (ADR-0225 decision 7). A row with no subjects is a curator's word
 -- that the place commemorates nobody, which their claim on the line (subjects.commemorates or
@@ -28,14 +29,15 @@ ALTER TABLE experience_subject_lines DROP CONSTRAINT IF EXISTS experience_subjec
 ALTER TABLE experience_subject_lines ADD CONSTRAINT experience_subject_lines_via_check CHECK (via IN (
     'commemorates', 'memorials-category', 'main-subject', 'named-after', 'statues-category',
     'depicts', 'lead', 'war-narrowed-by-event', 'war-narrowed-by-lead', 'war-narrowed-to-person',
-    'map-subject', 'curator'));
+    'map-subject', 'life-house', 'curator'));
 
 -- One subject of a line, in the line's order, and where it was read: a statement of the place's
 -- item (P547 commemorates, P921 main subject, P138 named after, P180 depicts, P793 significant
 -- event), with the statement's id; a category of its English Wikipedia article ('Monuments and
 -- memorials to Abraham Lincoln'); the lead of its article, read by two language models alike
 -- (ADR-0201, ADR-0208) or as the event within a war it links; the subject:wikidata tag of the
--- marker's OpenStreetMap object (ADR-0277); or a curator's list. A subject is
+-- marker's OpenStreetMap object (ADR-0277); the article of a house, read by Jev, or a statement of
+-- the person's own item that names the house (ADR-0293); or a curator's list. A subject is
 -- a Wikidata item: the card links its name to its article. Writer: db/subjectWriter.ts, with its
 -- line. Readers: controllers/experience/experienceQueryController.ts, the run's step and the publish.
 CREATE TABLE IF NOT EXISTS experience_subjects (
@@ -52,10 +54,11 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
     -- the form the work shows the subject in (P3831), without the 'as' the card says:
     -- 'equestrian' on the Lady Godiva statue in Coventry, on whichever line the figure stands
     role          varchar(60) CONSTRAINT experience_subjects_role_check CHECK (role <> ''),
-    -- the source whose run read it (Monuments & memorials, 6; Famous people's markers, 14), or 11 for a curator's line
+    -- the source whose run read it (Monuments & memorials, 6; Famous people's markers, 14, and houses, 15), or 11 for a curator's line
     source_id     integer NOT NULL CONSTRAINT experience_subjects_source_id_fkey REFERENCES experience_sources(id),
     read_from     varchar(12) NOT NULL,
-    -- the statement read, where read_from = 'statement': the Lincoln Memorial's P547 statement
+    -- the statement read, where read_from = 'statement': the Lincoln Memorial's P547 statement, or the
+    -- P19 statement of the person whose birthplace it names
     statement     varchar(80)
         CONSTRAINT experience_subjects_statement_check CHECK (source_id_fits_scheme('wikidata-statement', statement)),
     CONSTRAINT experience_subjects_pkey PRIMARY KEY (experience_id, line, ordinal),
@@ -68,22 +71,23 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 );
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_read_from_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_read_from_check
-    CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'curator'));
+    CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'article', 'curator'));
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_article_url_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_article_url_check
     CHECK (article_url ~ '^https://[a-z][a-z-]{1,15}\.wikipedia\.org/wiki/.+');
 -- Who the subject was, as Wikidata's short English description says it (#3363): 'Austrian dramatist and
--- poet (1791-1872)' of Franz Grillparzer in Vienna. Written by the run of source 14, and by a curator's
+-- poet (1791-1872)' of Franz Grillparzer in Vienna. Written by the runs of sources 14 and 15, and by a curator's
 -- list for whomever they find by name. NULL where Wikidata has none, and on what the other runs wrote,
 -- which read none.
 ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS description varchar(250);
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_description_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_description_check CHECK (description <> '');
--- What the inscription of a famous person's marker says they did there (ADR-0279), a list of
+-- What the inscription of a famous person's marker, the article of their house or their own statement
+-- says they did there (ADR-0279, ADR-0293), a list of
 -- LIFE_ACTS of @tyr/shared/commemorates in the order of a life: {lived,worked,died} on Elin Pelin's
 -- stele in Sofia. Empty where the inscription says none of the five: J. R. R. Tolkien's in Oxford.
--- NULL on every other subject and on a marker whose acts no run has read yet. The run of source 14
--- writes them with the line and leaves the ones the place holds where no answer came; a curator who
+-- NULL on every other subject and on a place whose acts no run has read yet. The runs of sources 14
+-- and 15 write them with the line and leave the ones the place holds where no answer came; a curator who
 -- corrects them writes them on their own list: Giacomo Leopardi {died} at his marker in Naples.
 ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS acts varchar(8)[];
 -- Whether they did it near the marker and not at it: Charles Dickens lived near his plaque in Portsmouth.
@@ -95,8 +99,8 @@ ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_check
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_acts_read;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_read
     CHECK ((acts IS NULL) = (near IS NULL) AND NOT (near AND acts = '{}')
-        AND (acts IS NULL OR (line = 'commemorates' AND read_from IN ('map-tag', 'curator'))));
--- The years the inscription says they were there (ADR-0280): 1723 and 1759 on George Frideric Handel's
+        AND (acts IS NULL OR (line = 'commemorates' AND read_from IN ('map-tag', 'article', 'statement', 'curator'))));
+-- The years the inscription or the article says they were there (ADR-0280): 1723 and 1759 on George Frideric Handel's
 -- plaque in London, the same year twice where it names one, and one of the two where it says only when
 -- they came or left: Golda Meir lived at her marker in Kyiv until 1903. NULL where it says neither, on
 -- every other subject, and never a life's years beside a name. Written and corrected as the acts are.

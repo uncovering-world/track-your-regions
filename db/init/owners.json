@@ -978,6 +978,30 @@
    "writer": "services/sync/lifeMarkers/actsStore.ts",
    "reader": "services/sync/lifeMarkers/actsStore.ts",
    "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about what one person did where one inscription says their life was"
+  },
+  {
+   "table": "life_home_articles",
+   "writer": "services/sync/lifeHomes/articleStore.ts",
+   "reader": "services/sync/lifeHomes/articleStore.ts",
+   "when": "a run of Famous people's houses, a dry run included: one row per place whose article may say whose home it was, as each batch of articles is read"
+  },
+  {
+   "table": "life_home_links",
+   "writer": "services/sync/lifeHomes/articleStore.ts",
+   "reader": "services/sync/lifeHomes/articleStore.ts",
+   "when": "a run of Famous people's houses, a dry run included: one row per title an article links and names, as each batch is looked up"
+  },
+  {
+   "table": "life_home_readings",
+   "writer": "services/sync/lifeHomes/readingStore.ts",
+   "reader": "services/sync/lifeHomes/readingStore.ts",
+   "when": "a run of Famous people's houses, a dry run included: one row per call to Jev about one article and one person it names"
+  },
+  {
+   "table": "life_home_act_readings",
+   "writer": "services/sync/lifeHomes/readingStore.ts",
+   "reader": "services/sync/lifeHomes/readingStore.ts",
+   "when": "a run of Famous people's houses, a dry run included: one row per call to Jev about what one person did at the house one article is of"
   }
  ],
  "column_writers": [
