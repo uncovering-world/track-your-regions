@@ -739,6 +739,8 @@ export interface ExperienceSubjectsRow {
   source_id: number;
   read_from: string;
   statement: string | null;
+  acts: string[] | null;
+  near: boolean | null;
 }
 
 /** The table `experience_sync_bars`. */
@@ -1101,6 +1103,20 @@ export interface LeadDedicationReadingsRow {
   revid: string;
   answer: string | null;
   read_at: Date;
+}
+
+/** The table `life_act_readings`. */
+export interface LifeActReadingsRow {
+  id: number;
+  person: string;
+  inscription: string;
+  question: number;
+  model: string;
+  acts: string[] | null;
+  near: boolean | null;
+  answers: unknown;
+  input_tokens: number;
+  asked_at: Date;
 }
 
 /** The table `life_marker_readings`. */
@@ -2097,6 +2113,7 @@ export const RELATION_SCHEMAS = {
   group_certifications: "public",
   import_runs: "public",
   lead_dedication_readings: "workbench",
+  life_act_readings: "workbench",
   life_marker_readings: "workbench",
   membership_crowding: "public",
   membership_fame: "public",
@@ -2385,6 +2402,7 @@ export const COLUMN_WIDTHS = {
     role: 60,
     read_from: 12,
     statement: 80,
+    acts: 8,
   },
   experience_sync_bars: {
     tier: 12,
@@ -2470,6 +2488,11 @@ export const COLUMN_WIDTHS = {
   import_runs: {
     source_type: 50,
     status: 20,
+  },
+  life_act_readings: {
+    person: 16,
+    model: 40,
+    acts: 8,
   },
   life_marker_readings: {
     person: 16,
@@ -2745,6 +2768,7 @@ export const CHECK_VALUES = {
     via: ["commemorates", "memorials-category", "main-subject", "named-after", "statues-category", "depicts", "lead", "war-narrowed-by-event", "war-narrowed-by-lead", "war-narrowed-to-person", "map-subject", "curator"],
   },
   experience_subjects: {
+    acts: ["born", "lived", "studied", "worked", "died"],
     read_from: ["statement", "category", "lead-reading", "map-tag", "curator"],
   },
   experience_sync_bars: {
@@ -2817,6 +2841,9 @@ export const CHECK_VALUES = {
   },
   import_runs: {
     status: ["running", "matching", "reviewing", "failed"],
+  },
+  life_act_readings: {
+    acts: ["born", "lived", "studied", "worked", "died"],
   },
   life_marker_readings: {
     reading: ["life", "passed", "honour"],

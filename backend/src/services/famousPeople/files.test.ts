@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import { WORLD_LIST_SIZE } from '@tyr/shared/commemorates';
 import { repoFile } from '../../testSupport/repoFile.js';
 import { listedPersonSchema as listed, peopleOf, personSchema as person, readFamousPeople } from './people.js';
 
@@ -53,8 +54,8 @@ describe('the lists of famous people', () => {
     expect(persons.filter((line, i) => i > 0 && itemNumber(line) <= itemNumber(persons[i - 1]))).toEqual([]);
   });
 
-  it('names 500 people of the world', () => {
-    expect(people().filter(line => line.list === 'world')).toHaveLength(500);
+  it('names as many people of the world as the badge on their markers says', () => {
+    expect(people().filter(line => line.list === 'world')).toHaveLength(WORLD_LIST_SIZE);
   });
 
   it('lists nobody who is left out', () => {

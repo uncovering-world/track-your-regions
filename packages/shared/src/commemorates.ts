@@ -116,6 +116,18 @@ export const WARS_NARROWED_TO_PERSON = 'war-narrowed-to-person';
  */
 export const MAP_SUBJECT = 'map-subject';
 
+/**
+ * What a life marker's inscription may say its person did at the place
+ * (ADR-0277), in the order a sentence tells a life. The stele on Elin Pelin's
+ * house in Sofia says he lived, worked and died there.
+ */
+export const LIFE_ACTS = ['born', 'lived', 'studied', 'worked', 'died'] as const;
+
+export type LifeAct = (typeof LIFE_ACTS)[number];
+
+/** How many people the world list of ADR-0277 names, whose markers carry a badge (`db/famous-people/people.jsonl`). */
+export const WORLD_LIST_SIZE = 500;
+
 /** The `via` of a curator's own list: no step of the reading, and the one `via` whose list may be empty. */
 export const CURATOR_COMMEMORATION = 'curator';
 
@@ -181,6 +193,14 @@ export interface CommemoratedSubject {
   readFrom?: Exclude<SubjectReadFrom, 'curator'>;
   /** The id of the statement it was read from (`Q…$…`), where `readFrom` is `statement`. */
   statement?: string;
+  /**
+   * What the inscription says they did there, on a famous person's marker
+   * (`readFrom: 'map-tag'`), in the order of `LIFE_ACTS`: empty where it says
+   * none of them, absent where no run has read it.
+   */
+  acts?: LifeAct[];
+  /** With `acts`: whether they did it near the marker rather than at it. */
+  near?: boolean;
 }
 
 /** The line `commemorates`: the subjects, and the step or the curator that named them. */
@@ -227,10 +247,22 @@ function readAt(value: Record<string, unknown>): Pick<CommemoratedSubject, 'read
   return readFrom === 'statement' && typeof value.statement === 'string' ? { readFrom, statement: value.statement } : { readFrom };
 }
 
+/**
+ * What a subject value says the person did at their marker, key by key, or
+ * nothing where it holds no acts: only a marker's map object brings any. An
+ * empty list is near nothing.
+ */
+function actsAt(value: Record<string, unknown>): Pick<CommemoratedSubject, 'acts' | 'near'> {
+  const { acts: held } = value;
+  if (value.readFrom !== 'map-tag' || !Array.isArray(held)) return {};
+  const acts = LIFE_ACTS.filter(act => held.includes(act));
+  return { acts, near: acts.length > 0 && value.near === true };
+}
+
 /** One subject value, key by key, or null where it names no item or no label; a role only where one is said. */
 function subjectOf(value: unknown): CommemoratedSubject | null {
   if (!isRecord(value) || typeof value.item !== 'string' || typeof value.label !== 'string' || !value.label) return null;
-  const subject = { item: value.item, label: value.label, articleUrl: typeof value.articleUrl === 'string' ? value.articleUrl : null, ...readAt(value) };
+  const subject = { item: value.item, label: value.label, articleUrl: typeof value.articleUrl === 'string' ? value.articleUrl : null, ...readAt(value), ...actsAt(value) };
   const role = typeof value.role === 'string' ? tidyRole(value.role) : '';
   return role ? { ...subject, role } : subject;
 }
@@ -269,8 +301,8 @@ function subjectKeys(value: unknown): Set<string> {
 
 /**
  * Whether two stored values name the same items in the same roles, whatever
- * their order, labels, articles or step: a curator's empty list and no value
- * both name nobody. A line `depicts` is compared the same way, its
+ * their order, labels, articles, acts or step: a curator's empty list and no
+ * value both name nobody. A line `depicts` is compared the same way, its
  * steps being steps of the reading. A role is part of the subject (#2485): a
  * curator's "the Rhine as women" is not the run's plain "the Rhine", so a
  * reading without the role never reads as the line the curator saved.
