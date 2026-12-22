@@ -3603,7 +3603,9 @@ nearest first where the list repeats one (a component across a border is listed 
 past the inscription's variant, as the list renumbers every component when a property is extended
 (`whc_ref_bare`, ADR-0090: Alta's `352` became `352bis`); then by its name within the site, which
 carries a component across a new number and a new spot (ADR-0189, #2182: Getbol's tidal flats, and
-Western Tien-Shan's Boraldaitau area, `1490-005` to `1490-003` and 85 km); and the one line of a
+Western Tien-Shan's Boraldaitau area, `1490-005` to `1490-003` and 85 km), the line of a site of one
+line too, which an extension may number last (Tsingy de Bemaraha, the fourth of the Andrefana Dry
+Forests); and the one line of a
 site of one line takes the one record that site holds. A listed record pairs before a withdrawn
 one, and a nearer before a farther. A record keeps its id, and with it its part, the part's visits
 and every answer keyed on it, whatever the list renumbers or moves.
@@ -3629,6 +3631,24 @@ publishing writes the record's view and the part follows (`publishHeldParts.ts`,
 metres of the same place written more precisely (ADR-0027). A site renamed another way renames a
 part named for it ("Via Appia. Regina Viarum (1708-003)") at the site's next run, which reads the
 part as behind (`partsBehindSql`).
+
+**When each part joined the List** (#2662, ADR-0217 decision 4) is its record's listing period
+(§ Every membership's listings). A part listed with its site holds none: its dates are the site's.
+One that came with an extension holds the year of that decision, and one that may have come later
+holds a period whose start is not known. UNESCO's dataset gives the years of a site's decisions
+(`secondary_dates`) and never which part came with which, so the past is committed data:
+`db/world-heritage-extensions/extensions.jsonl` holds one line for each of the 67 serial sites
+extended by December 2026, with its original parts, those each decision added, those no source
+dates, and the pages it was compiled from, Wikipedia's and the UNEP-WCMC datasheets. An original
+part that grew or was merged with a new one since counts as original. Of the 996 parts 567 joined
+later and 3 are not dated: two islands of Kakadu and one forest of the beech forests. A run reads
+the file before it fetches (`readSiteExtensions`, `services/sync/siteExtensions.ts`), stops on a
+line it refuses, and gives a line the start the file holds under the same reference and the same
+name (`startOfLine`); a list renumbered since then takes nothing from it, and the records keep what
+they hold. A line the file does not hold is dated only where it is new in a list the site already
+held, no line leaves in the same run, and the site's latest decision is of this year or the last;
+on any other extended site its start is not known (`startOfNewLine`, `componentListingStarts.ts`).
+A run corrects a start it wrote and never one a curator decided.
 
 **A line the list no longer gives keeps its record and its part**, marked (`missing_since`) with no
 view and no position, since the source has stopped saying anything about it; the part stays
@@ -10056,6 +10076,20 @@ answer with `place_stood_within()`, the rule a dated trip is held to, which the 
 United Kingdom's list as of 2015 took 245 ms through it against 54 ms spelled. A past list read
 with its subregions (Discover) reads the region's placements first, materialized
 (`region_rows`), so the per-row predicate runs over the region's rows and not the catalogue's.
+
+A serial World Heritage site is where its parts were listed then (#2662, `notYetListedThereSql`,
+`db/pastPositions.ts`). Moravian Church Settlements was inscribed in 2015 with Christiansfeld alone
+and extended in 2024 to the United Kingdom, Germany and the United States: Denmark's list holds it as
+of 2015, and the United Kingdom's holds it under *Not yet listed*, its mark dating its parts in that
+region (`not_yet.extension`, "Extended in 2024"). A region is left out only where a part of the site
+there joined later, none there was listed, and a part elsewhere was. A site none of whose parts was
+listed yet stays in every region, since no part says where it stood. The Routes of Santiago de
+Compostela is why: its listed parts all joined in 2015 and the French Way of 1993 is not among them,
+so as of 2010 it is in Galicia's list, as it was then, and in Asturias's too, which the French Way
+does not cross. A part a curator took out of the site is not asked, though its list line's record
+stays (`heldPartSql`). The rule is asked of the place and not of one membership, since no serial site
+is in a second kind. What a past list draws of such a site stays today's: its "k of N" and its pins are
+those of every part. `partListings.db.test.ts` holds the run and the lists.
 
 A place that moved is where it stood then (#2893, `db/pastPositions.ts`). A past read's
 placements (`placementsOnDaysSql`) are today's, less the places a past position held on every day

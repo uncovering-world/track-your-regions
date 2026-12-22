@@ -58,6 +58,10 @@ id 1, World Heritage Sites) reads it whole in one call to the exports endpoint, 
 copy that is taken again once it is a week old (`backend/src/services/sync/unescoApi.ts`,
 `docs/tech/dumps.md` § GADM and UNESCO's list).
 
+`secondary_dates` holds the years of a property's decisions, its extensions' among them ("1993,
+2015" on the Routes of Santiago de Compostela), and not which component came with which: that is
+committed data (`db/world-heritage-extensions/`, `docs/tech/experiences.md` § A site's list lines).
+
 **The access.** The portal runs Opendatasoft's Explore API v2.1. Its `robots.txt`, read on
 2026-10-25, is the platform's default file:
 
