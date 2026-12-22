@@ -357,7 +357,8 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0276](0276-a-heavy-job-and-a-sync-run-never-run-together-and-a-heavy-job-waits-for-memory.md) | A heavy job and a sync run never run together, and a heavy job waits for memory | Accepted | 2026-12-21 |
 | [0277](0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md) | A marker of a famous person's life enters on the person's fame | Accepted | 2026-12-22 |
 | [0278](0278-a-bridge-street-or-square-the-layer-was-not-cut-for-is-read-live-in-the-run-that-admits-it.md) | A bridge, street or square the layer was not cut for is read live in the run that admits it | Accepted | 2026-12-22 |
-| [0279](0279-a-famous-persons-marker-says-what-jev-read-they-did-there.md) | A famous person's marker says what Jev read they did there | Accepted | 2026-12-22 |
+| [0279](0279-a-famous-persons-marker-says-what-jev-read-they-did-there.md) | A famous person's marker says what Jev read they did there | Accepted — decision 1 narrowed by [0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) | 2026-12-22 |
+| [0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) | A famous person's marker says when they were there, in a list too | Accepted | 2026-12-22 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

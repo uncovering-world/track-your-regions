@@ -1,7 +1,7 @@
 # ADR-0279: A famous person's marker says what Jev read they did there
 
 **Date:** 2026-12-22
-**Status:** Accepted
+**Status:** Accepted — decision 1 narrowed by [ADR-0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md): the one call asks for the years too
 
 ---
 
