@@ -27,6 +27,7 @@ vi.mock('../../hooks/useExperienceContext', async (importOriginal) => ({
   useExperienceContext: () => ({ getExperienceById: () => undefined, triggerFlyTo: () => {} }),
 }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false, user: null }) }));
+vi.mock('../shared/PlaceLink', () => ({ PlaceLink: ({ place }: { place: { name: string } }) => <a href="#whole">{place.name}</a> }));
 // The two own reads, asked only where a case leaves them unanswered.
 vi.mock('../../api/experiences', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../api/experiences')>()),
@@ -59,7 +60,7 @@ const written = (location: ExperienceLocation, regionPath: string): ExperienceLo
   wikidata_item: null, is_part: true, unread: false, refused: false,
 });
 
-function card(client: QueryClient) {
+function card(client: QueryClient, onCurate?: () => void) {
   render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
@@ -76,6 +77,7 @@ function card(client: QueryClient) {
             onToggleAllLocations={() => {}}
             onLocationVisitedToggle={() => {}}
             onLocationHover={() => {}}
+            onCurate={onCurate}
           />
         </HoverProvider>
       </QueryClientProvider>
@@ -121,6 +123,23 @@ describe("an open card's own reads (#657)", () => {
     card(answeredClient());
     expect(screen.getByText('1 outside region')).toBeInTheDocument();
     expect(screen.getByText(/Lombardia/)).toBeInTheDocument();
+  });
+});
+
+describe("a curator's open card (#2618)", () => {
+  // A site is a part of another only by a curator's word; the line is any part's.
+  const WHOLE = { id: 7, name: 'Lakes of the Alps', places: 3, listed: true, kind_id: 1, regions: [] };
+
+  it('names the whole and offers Curate, and no control that edits its parts', async () => {
+    const onCurate = vi.fn();
+    const client = answeredClient();
+    client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, part_of: WHOLE });
+    card(client, onCurate);
+    expect(screen.getByText(WHOLE.name, { exact: false })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /to a whole|part to it|Take out/ })).not.toBeInTheDocument();
+    expect(client.getQueryState(queryKeys.curation.placeParts(SITE))).toBeUndefined();
+    fireEvent.click(screen.getByText('Curate'));
+    expect(onCurate).toHaveBeenCalledOnce();
   });
 });
 

@@ -3,7 +3,8 @@
  *
  * Supports editing (name, subtitle, description, type, picture, links, whom it
  * commemorates and, where the card can carry the line, what it depicts), rejecting, and
- * unrejecting an experience within a region, and lists the places the object
+ * unrejecting an experience within a region, sets the parts of a place and the
+ * wholes it is a part of (`PlaceParts`), and lists the places the object
  * is made of with the way to correct each (`CurationPlaces`). A rejection and
  * a removal from the region say why, picked from the region act's reasons
  * (#863); taking a rejection back asks nothing, since the place returns to
@@ -77,6 +78,7 @@ import { KindSeparation } from './KindSeparation';
 import { PlaceDatesSection } from './PlaceDatesSection';
 import { ClosuresSection } from './ClosuresSection';
 import { PlaceKinds } from './PlaceKinds';
+import { PlaceParts } from '../curation/parts/PlaceParts';
 import { PlaceShapeField } from './PlaceShapeField';
 import type { Reasoned } from './reasonList';
 import { ReasonedButton } from './ReasonPick';
@@ -366,6 +368,12 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         {/* What the List says of a World Heritage Site, and its correction (#2648). */}
         <HeritageFactsSection
           key={`heritage-${experience.id}`} experienceId={experience.id} regionId={regionId} enabled={standsInWorldHeritage(experience)}
+        />
+
+        {/* The parts it is made of and the wholes it is a part of, above the form: each
+            of its answers is saved at once, never by Save Changes (#2118, #2618). */}
+        <PlaceParts
+          key={`parts-${experience.id}`} experienceId={experience.id} regionId={regionId} isSite={standsInWorldHeritage(experience)}
         />
 
         {/* Edit Section */}

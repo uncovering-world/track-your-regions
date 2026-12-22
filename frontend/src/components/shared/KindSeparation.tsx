@@ -9,7 +9,7 @@
  * A place of one kind is offered it too where it is a component of a serial
  * site (ADR-0213 decision 6): UNESCO's list makes it a place, so its only kind
  * may leave and the site keeps its part. Whether it is one is read from the
- * card's *Part of* rows (`fetchPlaceParts`), asked only for a place of one
+ * dialog's *Part of* rows (`fetchPlaceParts`), asked only for a place of one
  * kind.
  */
 

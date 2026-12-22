@@ -6,8 +6,8 @@ import { addPart, holdPartWords, takeOutPart } from './partRecordController.js';
 import { findPartCandidates, listPlaceParts } from './partRecordRead.js';
 
 /**
- * A curator makes a place a part of a whole, or takes it out, from either
- * place's card (#2118), executed against PostgreSQL: the curator's record in
+ * A curator makes a place a part of a whole, or takes it out, from the
+ * dialog of either place (#2118), executed against PostgreSQL: the curator's record in
  * the whole, the relation that follows it, the histories, the refusals, and
  * that no run's write of a source's record undoes the curator's word.
  *

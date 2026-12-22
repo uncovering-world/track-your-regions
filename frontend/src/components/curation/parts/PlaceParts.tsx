@@ -1,13 +1,14 @@
 /**
- * The curator's *Parts* and *Part of* sections on a place's card (#2118), the
- * maintainer's accepted mock of 2026-11-13: on the card itself, in Map mode
- * and in Discover.
+ * The curator's *Parts* and *Part of* sections (#2118), in the curation dialog:
+ * the place's card shows a curator what it shows a reader (#2618).
  *
  * *Parts*, on a place made of parts, lists its parts, each with whose word
  * makes it one, and adds a part at once, with Undo; *Part of*, on a part,
  * lists the wholes it counts toward and adds it to another. Taking one out
- * asks first (`PartRow`). An empty World Heritage site is offered the places
- * near it (the Brâncuși ensemble and its three works). A group of places a
+ * asks first (`PartRow`). The search for a part opens on a press, so its list
+ * of near places never stands between a curator and the rest of the dialog; an
+ * empty World Heritage site then finds the places near it (the Brâncuși
+ * ensemble and its three works). A group of places a
  * curator made, shown by its parts, is offered the catalogue places Wikidata
  * names as its parts, each with *Add*, above the search (#2126, mock M3): the
  * Catacombs of Rome its four catacombs, "Wikidata names 3 more in the
@@ -15,9 +16,9 @@
  * curator chose the group. The first part of a
  * place in a kind of its own that has no shape of its own makes it a place
  * shown only by its parts, a serial object never merged and found by no item
- * (ADR-0218 decision 13), so the card says so before the search, and the add
+ * (ADR-0218 decision 13), so the section says so before the search, and the add
  * says it knew (`makesWhole`); a point, an area or a line keeps its item, and
- * the card says nothing (`in_kind` says which). Every word is a record of the Curators source that
+ * the section says nothing (`in_kind` says which). Every word is a record of the Curators source that
  * no run undoes (`partRecordController.ts`). A part that holds a list line can
  * hand it to the place it names in one act, *Replace with…* (#2527,
  * `partLineController.ts`), and the Undo moves it back.
@@ -60,7 +61,7 @@ interface Word {
 
 type Act = 'add' | 'take-out' | 'replace';
 
-/** How many standing parts a card shows before *Show N more parts*: Wudang's site has 45. */
+/** How many standing parts the section shows before *Show N more parts*: Wudang's site has 45. */
 const FIRST_PARTS = 5;
 
 /** What the snackbar says, and the act its Undo takes. */
@@ -108,8 +109,9 @@ function FirstPartNote({ name }: { name: string }) {
 
 export function PlaceParts({ experienceId, regionId, isSite }: {
   experienceId: number;
+  /** The region whose list the dialog was opened from, re-read with an answer: a first part can take the place's pin off it. */
   regionId: number | null;
-  /** The place stands in World Heritage Sites: with no part yet, it is offered the places near it at once. */
+  /** The place stands in World Heritage Sites: its *Parts* section is drawn with no part in it yet. */
   isSite: boolean;
 }) {
   const queryClient = useQueryClient();
@@ -219,7 +221,9 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
       />
     );
   });
-  const partsSearch = (
+  const partsSearch = opened !== 'part' ? (
+    <Box sx={{ p: 1.25 }}><Button size="small" onClick={() => setOpened('part')}>Add a part to it…</Button></Box>
+  ) : (
     <Box sx={{ p: 1.25 }}>
       {data.merged_onto && standing.length === 0 ? (
         <Alert severity="info" sx={{ py: 0 }}>
@@ -284,9 +288,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
             : <Button size="small" onClick={() => setOpened('whole')}>Add it to a whole…</Button>}
         </Box>
         {!isWhole && !isSite && !data.series && (
-          <Box sx={{ p: 1.25, borderTop: 1, borderColor: 'divider' }}>
-            {opened === 'part' ? partsSearch : <Button size="small" onClick={() => setOpened('part')}>Add a part to it…</Button>}
-          </Box>
+          <Box sx={{ borderTop: 1, borderColor: 'divider' }}>{partsSearch}</Box>
         )}
       </Box>
       {needsWhole && (

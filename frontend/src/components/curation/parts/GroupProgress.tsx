@@ -49,7 +49,8 @@ export function EditProgress({ data }: { data: PlaceParts }) {
   const members = data.parts.filter(row => row.standing).map(row => row.place);
   const initial = data.certification?.certified ?? false;
   const [checked, setChecked] = useState(initial);
-  const answer = useReviewAnswer({ placeId: data.experienceId });
+  // Its own scope: the dialog may be open over a card of the review page, whose refusal is not this answer's.
+  const answer = useReviewAnswer({ placeId: data.experienceId, scope: 'certification' });
   const save = () => answer.press({
     send: () => setGroupCertification(data.experienceId, {
       members: members.map(member => member.id), certified: checked,

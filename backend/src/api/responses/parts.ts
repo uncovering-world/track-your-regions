@@ -1,5 +1,5 @@
 /**
- * What the curator's *Parts* and *Part of* sections on a place's card read and
+ * What the *Parts* and *Part of* sections of the curation dialog read and
  * answer (#2118): a place's parts and the wholes it is a part of, each with
  * whose word makes it one, the places a curator may add, and the answer to an
  * add or a take-out.
@@ -124,7 +124,7 @@ export const PartWordAnswered = z.strictObject({
     'The curator\'s record of the pair the word left standing; null where it withdrew the curator\'s record and the sources decide the pair again.',
   ),
   becameWhole: z.boolean().describe('The place was the whole\'s first part: the whole is now a place made of parts.'),
-}).describe("A curator's word that a place is a part of a whole, or is taken out of it, from either place's card (#2118).");
+}).describe("A curator's word that a place is a part of a whole, or is taken out of it, from the curation dialog of either place (#2118).");
 export type PartWordAnswered = z.infer<typeof PartWordAnswered>;
 
 export const PartLineMoved = z.strictObject({

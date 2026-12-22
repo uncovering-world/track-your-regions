@@ -1,5 +1,5 @@
 /**
- * The curator's *Parts* and *Part of* sections on a place's card (#2118), on
+ * The curation dialog's *Parts* and *Part of* sections (#2118, #2618), on
  * the development catalogue's places of 2026-11-13: the Seville site and its
  * three places, the Giralda beside them, Thessaloniki's line "Rotunda" held by
  * the Arch of Galerius and Rotunda, and the Brâncuși ensemble with no part.
@@ -22,6 +22,8 @@ vi.mock('../../../api/parts', () => ({
 
 import { setGroupCertification, addPart, fetchPlaceParts, findPartCandidates, replacePartLine, takeOutPart } from '../../../api/parts';
 import { ApiError } from '../../../api/fetchUtils';
+import { AnswerBenchContext, type AnswerRow, type AnswerStage } from '../../../hooks/useReviewAnswer';
+import { invalidateExperiences } from '../../../utils/queryInvalidation';
 import { PlaceParts } from './PlaceParts';
 
 const mockedParts = vi.mocked(fetchPlaceParts);
@@ -37,6 +39,8 @@ const row = (p: PartRow['place'], extra: Partial<PartRow> = {}): PartRow => ({
   place: p, in_scope: true, standing: true, list: null, statement: false, curator: null, ...extra,
 });
 const SEVILLE = 1175;
+/** The region whose list the dialog was opened from. */
+const ANDALUSIA = 5;
 const CATHEDRAL = row(place(13223, 'Seville Cathedral', 'Places of worship'), { list: { reference: '383bis-001', name: null } });
 const SITE: Parts = {
   experienceId: SEVILLE, name: 'Cathedral, Alcázar and Archivo de Indias in Seville', in_kind: true, merged_onto: false,
@@ -46,14 +50,19 @@ const GIRALDA: PartCandidate = {
   place: place(40598, 'Giralda', 'Towers'), distance_m: 77, near_name: 'Seville Cathedral', taken: null, kept_out: false, also_part_of: null, named_part: false,
 };
 
-function show(experienceId = SEVILLE, isSite = true) {
+function show(experienceId = SEVILLE, isSite = true, bench: { row: AnswerRow; stage: AnswerStage } | null = null) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
-      <PlaceParts experienceId={experienceId} regionId={5} isSite={isSite} />
+      <AnswerBenchContext.Provider value={bench}>
+        <PlaceParts experienceId={experienceId} regionId={ANDALUSIA} isSite={isSite} />
+      </AnswerBenchContext.Provider>
     </QueryClientProvider>,
   );
 }
+
+/** The search for a part opens on a press (#2618). */
+const openSearch = async () => fireEvent.click(await screen.findByRole('button', { name: 'Add a part to it…' }));
 
 const answer = (act: 'added' | 'put_back' | 'taken_out') => ({
   wholeId: SEVILLE, partId: 40598, act, standing: act !== 'taken_out', keptOut: false, recordId: null, becameWhole: false,
@@ -70,6 +79,8 @@ describe("the Parts section of a place made of parts", () => {
     show();
     expect(await screen.findByText('Parts (1)')).toBeInTheDocument();
     expect(screen.getByText('Named on UNESCO’s list of its places')).toBeInTheDocument();
+    expect(mockedFind).not.toHaveBeenCalled();
+    await openSearch();
     expect(await screen.findByText('77 m from Seville Cathedral, a part')).toBeInTheDocument();
     expect(screen.getByText('Near it')).toBeInTheDocument();
   });
@@ -79,9 +90,12 @@ describe("the Parts section of a place made of parts", () => {
     mockedAdd.mockResolvedValue(answer('added'));
     mockedTakeOut.mockResolvedValue(answer('taken_out'));
     show();
+    await openSearch();
     fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
     await waitFor(() => expect(mockedAdd).toHaveBeenCalledWith(SEVILLE, { partId: 40598, note: undefined, makesWhole: undefined }));
     expect(await screen.findByText('Giralda added as a part.')).toBeInTheDocument();
+    // The open region's list is read again: a first part can take the place's pin off it.
+    expect(invalidateExperiences).toHaveBeenCalledWith(expect.anything(), { experienceId: SEVILLE, regionId: ANDALUSIA });
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     await waitFor(() => expect(mockedTakeOut).toHaveBeenCalledWith(SEVILLE, { partId: 40598, note: undefined }));
   });
@@ -143,6 +157,7 @@ describe("places outside the caller's scope", () => {
     show();
     expect(await screen.findByText('Outside the regions you curate')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Take out…' })).not.toBeInTheDocument();
+    await openSearch();
     expect(await screen.findByText('Outside the regions you curate. A curator of its region adds it.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
   });
@@ -159,6 +174,9 @@ describe('an empty whole and a part', () => {
     });
     mockedAdd.mockResolvedValue({ ...answer('added'), becameWhole: true });
     show(1145);
+    expect(await screen.findByText('No parts yet. Visitors see it as one place with one pin.')).toBeInTheDocument();
+    expect(screen.queryByText(/Its first part makes/)).not.toBeInTheDocument();
+    await openSearch();
     expect(await screen.findByText(/Its first part makes Brâncuși Monumental Ensemble of Târgu Jiu a place shown only by its parts/)).toBeInTheDocument();
     expect(await screen.findByText('972 m from it')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
@@ -251,6 +269,7 @@ describe('a word on a pair, as it is sent (#2718)', () => {
       .mockRejectedValueOnce(new ApiError('Conflict', 409, 'Its first part makes the site a place made of parts.', 'makes-whole'))
       .mockReturnValueOnce(new Promise(resolve => { land = resolve; }));
     show();
+    await openSearch();
     fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
     const anyway = await screen.findByRole('button', { name: 'Add all the same' });
     fireEvent.click(anyway);
@@ -265,6 +284,7 @@ describe('a word on a pair, as it is sent (#2718)', () => {
   it('says why a word was not saved, in one line on the section', async () => {
     mockedAdd.mockRejectedValue(new ApiError('Conflict', 409, 'The Giralda is a part of this whole already.', 'taken'));
     show();
+    await openSearch();
     fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
     expect((await screen.findByRole('alert')).textContent).toBe('Not saved. The Giralda is a part of this whole already.');
     expect(screen.getByRole('button', { name: 'Add' })).toBeEnabled();
@@ -275,6 +295,7 @@ describe('a word on a pair, as it is sent (#2718)', () => {
       .mockRejectedValueOnce(new ApiError('Conflict', 409, 'Its first part makes the site a place made of parts.', 'makes-whole'))
       .mockResolvedValueOnce(answer('added'));
     show();
+    await openSearch();
     fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
     expect(await screen.findByText('Its first part makes the site a place made of parts.')).toBeInTheDocument();
     expect(screen.queryByText(/Not saved/)).toBeNull();
@@ -313,6 +334,7 @@ describe('a group of places a curator made, with no part yet (#2126, mock M3)', 
     expect(screen.getByText('Nothing is drawn on the map until one is added.')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Add' })).toHaveLength(4);
     expect(screen.queryByText('Wikidata says it is a part')).not.toBeInTheDocument();
+    await openSearch();
     expect(screen.getByRole('textbox', { name: 'Add a part: find a place by name' })).toBeInTheDocument();
     await waitFor(() => expect(mockedFind).toHaveBeenCalled());
     expect(screen.queryByText(/370 m from it/)).not.toBeInTheDocument();
@@ -357,6 +379,19 @@ it('withdraws progress for exactly the standing members without taking any out',
   await waitFor(() => expect(setGroupCertification).toHaveBeenCalledWith(SEVILLE, {
     certified: false, members: [CATHEDRAL.place.id, GIRALDA.place.id],
   }));
+});
+
+it('shows no refusal of the review card the dialog is open over', async () => {
+  mockedParts.mockResolvedValue({
+    ...SITE, series: true, parts: [CATHEDRAL, row(GIRALDA.place)], certification: { certified: true, proposed: 2, omitted: [] },
+  });
+  const stage: AnswerStage = {
+    stepAside: vi.fn(), saved: vi.fn(), refused: vi.fn(), clearRefusal: vi.fn(),
+    refusalFor: (_row, scope) => (scope === 'card' ? 'The card was refused.' : null),
+  };
+  show(SEVILLE, false, { row: { key: 'waiting:40598', id: 40598, name: 'Giralda' }, stage });
+  expect(await screen.findByRole('checkbox', { name: /complete list of group members/ })).toBeInTheDocument();
+  expect(screen.queryByText('The card was refused.')).toBeNull();
 });
 
 it('rereads the parts and clears the stale choice after a certification conflict', async () => {

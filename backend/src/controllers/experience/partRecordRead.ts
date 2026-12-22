@@ -1,6 +1,6 @@
 /**
- * What the curator's *Parts* and *Part of* sections read on a place's card
- * (#2118).
+ * What the curator's *Parts* and *Part of* sections of the curation dialog
+ * read (#2118, #2618).
  *
  * GET /api/experiences/:id/parts                         the place's parts and wholes
  * GET /api/experiences/:id/part-candidates?role=&q=      the places a curator may choose

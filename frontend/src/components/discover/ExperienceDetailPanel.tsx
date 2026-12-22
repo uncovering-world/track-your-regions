@@ -61,8 +61,6 @@ import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
 import { CountedFromCaption, LiesWithinLines } from '../shared/LiesWithinLines';
-import { LazyPlaceParts } from '../curation/parts/LazyPlaceParts';
-import { standsInWorldHeritage } from '../../utils/placeKinds';
 import { ContentsSection } from './ContentsSection';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { queryKeys } from '../../api/queryKeys';
@@ -479,17 +477,6 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           onClose={() => setCorrectingWork(null)}
           onDone={setCorrectionNotice}
         />
-
-        {/* A curator's Parts and Part of, on the card itself (#2118). */}
-        {onCurate && (
-          <Box sx={{ mt: 2 }}>
-            <LazyPlaceParts
-              experienceId={experience.id}
-              regionId={address?.regionId ?? null}
-              isSite={standsInWorldHeritage(experience)}
-            />
-          </Box>
-        )}
 
         <Divider sx={{ my: 2 }} />
 

@@ -11618,7 +11618,7 @@ export const PartWordAnsweredAct = {
 } as const;
 
 /**
- * A curator's word that a place is a part of a whole, or is taken out of it, from either place's card (#2118).
+ * A curator's word that a place is a part of a whole, or is taken out of it, from the curation dialog of either place (#2118).
  */
 export interface PartWordAnswered {
   /**
