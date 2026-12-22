@@ -40,6 +40,8 @@ import { AnswerButton, AnswerRefusal } from '../../shared/AnswerButton';
 import { EditProgress } from './GroupProgress';
 import { PartRow } from './PartRow';
 import { Candidate, PartSearch } from './PartSearch';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { NamedPlace } from '../../shared/PlaceTitle';
 
 /**
  * One word on a pair: the whole, the place, and what the curator was told; for
@@ -101,7 +103,7 @@ function partsCaption(standing: number, series: boolean, offered: number): { cap
 function FirstPartNote({ name }: { name: string }) {
   return (
     <Alert severity="warning" sx={{ py: 0, mb: 1 }}>
-      Its first part makes {name} a place shown only by its parts. Visitors then tick its parts, and it is never merged
+      Its first part makes <NamedPlace name={name} /> a place shown only by its parts. Visitors then tick its parts, and it is never merged
       with another place. A run of another kind that lists its Wikidata item brings that place again for review.
     </Alert>
   );
@@ -160,7 +162,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         // Undone, the line moves back, naming this move: both places' words come back as they were.
         const moved = answer as PartLineMoved;
         setSaid({
-          message: `The line ${moved.reference} moved from ${w.partName} to ${w.withName}.`,
+          message: `The line ${moved.reference} moved from ${placeInSentence(w.partName)} to ${placeInSentence(w.withName!)}.`,
           undo: {
             wholeId: w.wholeId, partId: w.withId!, partName: w.withName!, withId: w.partId, withName: w.partName,
             reference: moved.reference, undoes: moved.logId, act: 'replace',
@@ -168,9 +170,10 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         });
       } else if (act === 'take-out') {
         // Undone, the place had the part: its first part asks nothing again.
-        setSaid({ message: `${w.partName} taken out.`, undo: { ...w, note: undefined, makesWhole: true, act: 'add' } });
+        setSaid({ message: `${placeInSentence(w.partName, 'start')} taken out.`, undo: { ...w, note: undefined, makesWhole: true, act: 'add' } });
       } else {
-        const message = (answer as PartWordAnswered).act === 'put_back' ? `${w.partName} put back.` : `${w.partName} added as a part.`;
+        const done = (answer as PartWordAnswered).act === 'put_back' ? 'put back' : 'added as a part';
+        const message = `${placeInSentence(w.partName, 'start')} ${done}.`;
         setSaid({ message, undo: { ...w, note: undefined, act: 'take-out' } });
       }
     },
@@ -217,7 +220,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         regionId={regionId}
         onDated={() => {
           settled(pair);
-          setSaid({ message: `Dates of ${pair.partName} saved.` });
+          setSaid({ message: `Dates of ${placeInSentence(pair.partName)} saved.` });
         }}
         pending={word.busy}
         onTakeOut={note => say({ ...pair, note }, 'take-out')}
@@ -234,7 +237,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
     <Box sx={{ p: 1.25 }}>
       {data.merged_onto && standing.length === 0 ? (
         <Alert severity="info" sx={{ py: 0 }}>
-          Another place was merged into {data.name}. Its first part makes it a place shown only by its parts, which is
+          Another place was merged into <NamedPlace name={data.name} />. Its first part makes it a place shown only by its parts, which is
           never merged, so undo that merge from its history first.
         </Alert>
       ) : (

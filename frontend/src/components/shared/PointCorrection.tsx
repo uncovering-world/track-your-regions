@@ -42,6 +42,7 @@ import { CommonsNearbyPicker } from './CommonsNearbyPicker';
 import { PictureWithCredit } from './PictureWithCredit';
 import type { NearbyPicture } from '../../api/curation';
 import type { ImageCredit } from '../../api/experiences';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /**
  * Why readers do not see the place, where they do not — two causes with two
@@ -129,7 +130,7 @@ export function correctionOutcome(place: PlaceToCorrect, correction: Correction,
   if (correction.description !== undefined) {
     changes.push(correction.description ? 'given a new description' : 'left without a description');
   }
-  const sentences = [`${place.objectName}: ${label} ${joinChanges(changes)}.`];
+  const sentences = [`${placeInSentence(place.objectName, 'start')}: ${label} ${joinChanges(changes)}.`];
   if (place.unseen) {
     sentences.push(`Readers still do not see this place; ${REMEDY[place.unseen]}.`);
   }
@@ -254,7 +255,7 @@ export function PointCorrection({ place, onDone, onCancel }: {
           onChange={(e) => setPicture(e.target.value)}
           size="small"
           fullWidth
-          helperText={`A Wikimedia Commons file, or a picture we host (/images/…). Empty shows ${place.objectName}’s own picture; a Commons photographer is looked up on save.`}
+          helperText={`A Wikimedia Commons file, or a picture we host (/images/…). Empty shows the picture of ${placeInSentence(place.objectName)}; a Commons photographer is looked up on save.`}
         />
       )}
       {/* Offered for a place with no picture of its own: the one nothing else

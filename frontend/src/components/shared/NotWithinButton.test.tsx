@@ -6,6 +6,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { sentence } from '../../test/sentence';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/curation', () => ({ refuseLiesWithin: vi.fn().mockResolvedValue({ proposalId: 7, innerId: 11642, outerId: 41138 }) }));
@@ -22,7 +23,7 @@ describe("a curator's no to lying within", () => {
         <NotWithinButton placeId={11642} outer={SQUARE} />
       </QueryClientProvider>,
     );
-    expect(screen.getByText('Its point is inside the outline of Palace Square.')).toBeTruthy();
+    expect(screen.getByText(sentence('Its point is inside the outline of Palace Square.'))).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Not on it' }));
     await waitFor(() => expect(refuseLiesWithin).toHaveBeenCalledWith(11642, 41138));
   });

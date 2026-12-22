@@ -90,6 +90,7 @@ import { tidyLabel } from '@tyr/shared/labels';
 import { SUBJECT_LINE_SOURCE_IDS } from '@tyr/shared/commemorates';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { queryKeys } from '../../api/queryKeys';
+import { NamedPlace } from './PlaceTitle';
 
 /** Why a place is rejected from the region, or removed from it. */
 type RegionRefusal = Reasoned<typeof REGION_REFUSAL_REASON_CODES>;
@@ -607,7 +608,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
                   Reject from Region
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-                  Hides <strong>{experience.name}</strong> from this region. Other regions are not affected.
+                  Hides <NamedPlace name={experience.name} /> from this region. Other regions are not affected.
                 </Typography>
                 <ReasonedButton
                   label="Reject"

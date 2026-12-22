@@ -18,6 +18,7 @@ import type { AnswerMergeProposalsBody } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { distanceLabel } from '../../utils/moveDescription';
 import { plural } from '../../utils/plural';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 export type MergeGroup = NonNullable<ReviewQueueItem['merge_group']>;
 export type GroupPlace = MergeGroup['places'][number];
@@ -245,7 +246,7 @@ function listed(names: readonly string[]): string {
  */
 export function savedWords(places: readonly GroupPlace[], picks: Picks): string {
   const clusters = clustersOf(places.map(place => place.id), picks);
-  const nameOf = new Map(places.map(place => [place.id, place.name]));
+  const nameOf = new Map(places.map(place => [place.id, placeInSentence(place.name)]));
   const members = new Map<number, number[]>();
   for (const [id, root] of clusters) members.set(root, [...(members.get(root) ?? []), id]);
   const joined = [...members.values()].filter(ids => ids.length > 1);
@@ -266,7 +267,7 @@ export function savedWords(places: readonly GroupPlace[], picks: Picks): string 
   }
   if (parts.length === 1) {
     const pick = picks.get(parts[0].id) as { kind: 'part'; of: number };
-    said.push(`${parts[0].name} a part of ${nameOf.get(pick.of)}`);
+    said.push(`${nameOf.get(parts[0].id)} a part of ${nameOf.get(pick.of)}`);
   } else if (parts.length > 1) said.push(`${plural(parts.length, 'place')} made parts`);
   // The places left apart are counted where the rest is counted; a save that names its places leaves them to the menus.
   if (!one && parts.length !== 1 && apart > 0) said.push(`${apart} apart`);

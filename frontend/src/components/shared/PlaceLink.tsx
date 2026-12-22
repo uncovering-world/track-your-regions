@@ -1,4 +1,5 @@
 import { Link } from '@mui/material';
+import { placeInSentence } from '@tyr/shared/commemorates';
 import type { LinkedPlace } from '../../api/experiences';
 import { useAppAddress } from '../../hooks/useAppAddress';
 import { useNavigation } from '../../hooks/useNavigation';
@@ -16,6 +17,10 @@ import { openableRegion } from '../../utils/openableRegion';
  * has not claimed the place — the name is words, and honest ones: the
  * catalogue holds the thing and this lens cannot reach it.
  *
+ * It stands inside a sentence, "Within Palace Square", so a title made of lives
+ * is worded as a phrase there, "Within the place where Franz Kafka lived"
+ * (`docs/tech/interface-writing.md` § 14).
+ *
  * In Discover the address carries the place's kind, since a Discover card
  * opens inside its kind's list; on the map there is no kind to name.
  */
@@ -24,8 +29,9 @@ export function PlaceLink({ place }: { place: LinkedPlace }) {
   const { address, go } = useAppAddress();
   const worldViewId = isCustomWorldView ? selectedWorldView?.id ?? null : null;
   const region = openableRegion(place.regions, worldViewId);
+  const name = placeInSentence(place.name);
 
-  if (!region || address === null) return <>{place.name}</>;
+  if (!region || address === null) return <>{name}</>;
 
   const mode = address.mode;
   return (
@@ -49,7 +55,7 @@ export function PlaceLink({ place }: { place: LinkedPlace }) {
       }}
       sx={{ verticalAlign: 'baseline', textAlign: 'inherit', font: 'inherit' }}
     >
-      {place.name}
+      {name}
     </Link>
   );
 }

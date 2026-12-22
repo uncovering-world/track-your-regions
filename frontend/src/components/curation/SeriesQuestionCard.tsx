@@ -54,6 +54,8 @@ import { placeLine } from './parts/partWords';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { ItemHeader } from './queueCard';
 import { readingWords } from './VisitReadingLine';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type OnDone = (message?: string) => void;
 type Picked = 'series' | 'not_series' | 'same_place';
@@ -261,14 +263,14 @@ function SamePlaceStep({ item, same, busy, onChoose }: {
 
 /** What Save records, in the button's words: "a group of 4", "a group, no part yet", "one place". */
 function savedWords(picked: Picked, parts: number, same: Same | null): string | null {
-  if (picked === 'same_place') return same && `the same place as ${same.name}`;
+  if (picked === 'same_place') return same && `the same place as ${placeInSentence(same.name)}`;
   if (picked === 'not_series') return 'one place';
   return parts > 0 ? `a group of ${parts.toLocaleString()}` : 'a group, no part yet';
 }
 
 /** The answer in the quiet line's words, once the card steps aside. */
 function saidWords(picked: Picked, parts: number, same: Same | null): string {
-  if (picked === 'same_place') return `The same place as ${same?.name ?? 'another place'}`;
+  if (picked === 'same_place') return `The same place as ${same ? placeInSentence(same.name) : 'another place'}`;
   if (picked === 'not_series') return 'Kept as one place';
   return parts > 0 ? `Made a group of ${places(parts)}` : 'Made a group, no part yet';
 }
@@ -344,7 +346,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
   const candidates = snapshot.isError
     ? <Button onClick={() => void snapshot.refetch()}>Could not load parts. Retry</Button>
     : <Typography variant="body2">Loading parts…</Typography>;
-  const ask = `Is ${item.name} one place, or a group of places?`;
+  const ask = `Is ${placeInSentence(item.name)} one place, or a group of places?`;
   const tick = (id: number, on: boolean) => setTicked((before) => {
     const after = new Set(before);
     if (on) after.add(id); else after.delete(id);
@@ -364,7 +366,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
       }),
       said: saidWords(picked, parts, same),
       outcome: (data) => (data.placementFailed
-        ? `${item.name} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
+        ? `${placeInSentence(item.name, 'start')} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
         : undefined),
       // Answered elsewhere, or its parts changed: the queue is read again.
       onRefused: (error) => {
@@ -394,7 +396,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
             {browse && (snapshot.data ? <SeriesParts data={snapshot.data} question={question} /> : candidates)}
           </>
         )}
-        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{ask}</Typography>
+        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}><SentenceWithPlaces sentence={ask} names={[item.name]} /></Typography>
         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap role="group" aria-label={ask}>
           <ChoiceButton on={picked === 'series'} disabled={busy} onClick={() => setPicked('series')}>A group of places</ChoiceButton>
           <ChoiceButton on={picked === 'not_series'} disabled={busy} onClick={() => setPicked('not_series')}>One place</ChoiceButton>

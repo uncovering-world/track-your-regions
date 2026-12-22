@@ -16,6 +16,7 @@ import type { CrowdingAnswer, CrowdingAnswered, CrowdingAnswerRow, CrowdingGroup
 import { plural } from '../../../utils/plural';
 import { namedWithRest, outOfScopeClause, refusalClauses, stalePlacementClause } from '../../../utils/noticeClauses';
 import { nounOf, type RuleWords } from './rowWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** The reasons a place is taken out of its kind for, a refusal's (#863, #3084). */
 export const TAKE_OUT_REASONS = REFUSAL_REASON_CODES;
@@ -131,7 +132,8 @@ export function listPart(place: Pick<CrowdingGroupPlace, 'standing' | 'crowded'>
 }
 
 /** What a staged answer does, in the Apply bar's words: "show Santa Maria Antiqua anyway". */
-export function stagedWords({ answer, name, standing, reason }: Staged): string {
+export function stagedWords({ answer, name: title, standing, reason }: Staged): string {
+  const name = placeInSentence(title);
   switch (answer) {
     case 'list': return `show ${name} anyway`;
     case 'shadow': return standing === 'shadowed' ? `keep ${name} shadowed` : `shadow ${name}`;

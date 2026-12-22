@@ -212,7 +212,7 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
       }),
     ]);
     show(catacombs, vi.fn());
-    expect(screen.getByText('What are Places of worship’s Catacombs of Rome and Archaeology’s Catacombs of Rome to each other?'))
+    expect(screen.getByRole('heading', { name: 'What are Places of worship’s Catacombs of Rome and Archaeology’s Catacombs of Rome to each other?' }))
       .toBeTruthy();
     expect(cells('The group of places')).toEqual(['The group of places', 'Catacombs of Rome, shown by its parts', '']);
     fireEvent.click(screen.getByRole('button', { name: 'A part of it' }));

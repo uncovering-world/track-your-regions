@@ -21,6 +21,7 @@ import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import { isListYear, thisListYear } from '@tyr/shared/visits';
 import { showYear, useGivenYears, usePastYear } from './pastYear';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** What the strip's ⓘ says while a past year is set. */
 export const pastYearInfo = (year: number): string =>
@@ -85,7 +86,7 @@ export function PastYearControl() {
         {given.map(entry => (
           <MenuItem key={entry.year} selected={year === entry.year} onClick={() => choose(entry.year)}>
             <ListItemIcon>{year === entry.year && <CheckIcon fontSize="small" />}</ListItemIcon>
-            <ListItemText primary={entry.year} secondary={`The year you gave for ${entry.label}`} />
+            <ListItemText primary={entry.year} secondary={`The year you gave for ${placeInSentence(entry.label)}`} />
           </MenuItem>
         ))}
         <MenuItem onClick={() => { setAnchor(null); setTyped(''); setAsking(true); }}>

@@ -23,6 +23,7 @@ import { Box, Button, Divider, ListItemIcon, ListItemText, Menu, MenuItem, Typog
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import CheckIcon from '@mui/icons-material/Check';
 import { sideSaid, type PlaceWithSides } from '../../hooks/usePlaceSides';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** The most regions a question names in its sentence; more are counted, and named in the list. */
 const NAMED_AT_MOST = 3;
@@ -34,12 +35,13 @@ function joined(names: string[], last: 'or' | 'and'): string {
 
 /** The question, with the place's name on a region's row and without it on the place's card. */
 export function sideQuestion(place: PlaceWithSides, named: boolean): string {
+  const lead = placeInSentence(place.name, 'start');
   const names = place.sides.map(side => side.name);
   if (names.length > NAMED_AT_MOST) {
     const which = `which of its ${names.length} regions were you in?`;
-    return named ? `${place.name}: ${which}` : `${which[0].toUpperCase()}${which.slice(1)}`;
+    return named ? `${lead}: ${which}` : `${which[0].toUpperCase()}${which.slice(1)}`;
   }
-  return named ? `${place.name}: ${joined(names, 'or')}?` : `Which region were you in: ${joined(names, 'or')}?`;
+  return named ? `${lead}: ${joined(names, 'or')}?` : `Which region were you in: ${joined(names, 'or')}?`;
 }
 
 /** Where the traveller said they were: "You were in Skåne.", or a count where the names are too many. */

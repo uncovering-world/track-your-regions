@@ -34,6 +34,8 @@ import { AnswerChoice, NotSure, saveLabel } from '../shared/ReasonPick';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { ItemHeader } from './queueCard';
 import { SAID } from './selection/answerWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type OnDone = (message?: string) => void;
 /** The answer picked: where its point is, the point off, or the line drawn off on the side of one near region. */
@@ -180,7 +182,7 @@ export function BorderAskCard({ item, onDone, onSkip }: { item: ReviewQueueItem;
   if (!ask || !leaf) return null;
   const busy = answering.busy;
   const others = ask.near.map((near) => `in ${near.name}`).join(', or ');
-  const question = `Is ${item.name} in ${leaf.name}, or ${others}?`;
+  const question = `Is ${placeInSentence(item.name)} in ${leaf.name}, or ${others}?`;
   const answer = picked ? answerOf(picked, ask, leaf, to) : null;
   const save = () => {
     if (!answer) return;
@@ -188,7 +190,7 @@ export function BorderAskCard({ item, onDone, onSkip }: { item: ReviewQueueItem;
       send: () => answerBorderAsk(item.id, answer.body),
       said: answer.said,
       outcome: (data) => (data.placementFailed
-        ? `${item.name} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
+        ? `${placeInSentence(item.name, 'start')} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
         : undefined),
       // Answered elsewhere, or its point or the border moved: the queue is read again.
       onRefused: (error) => {
@@ -209,7 +211,7 @@ export function BorderAskCard({ item, onDone, onSkip }: { item: ReviewQueueItem;
       <CardContent>
         <ItemHeader item={item} />
         <ReadTable ask={ask} leaf={leaf} />
-        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{question}</Typography>
+        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}><SentenceWithPlaces sentence={question} names={[item.name]} /></Typography>
         <AnswerChoice label={question} value={picked} onChange={setPicked} disabled={busy} answers={answers}>
           <NotSure onSkip={onSkip} busy={busy} />
         </AnswerChoice>

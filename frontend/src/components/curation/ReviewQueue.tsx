@@ -39,6 +39,7 @@ import type { Reasoned } from '../shared/reasonList';
 import { answerNote, ReasonedButton } from '../shared/ReasonPick';
 import { HeritageMissingAnswer } from './HeritageMissing';
 import { HeritageConflictCard, isHeritageConflict } from './HeritageConflict';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 
 /**
@@ -286,7 +287,7 @@ export function refusalOutcomeFor(
   // "not asked about again", not "not proposed again": the source goes on proposing it
   // every run and each one still records a changeset row an admin can see. What the
   // refusal ends is the question, which is the whole of what this feature does.
-  return `${item.name}: ${data.declined.map(fieldLabel).join(', ')} — kept as curated, `
+  return `${placeInSentence(item.name, 'start')}: ${data.declined.map(fieldLabel).join(', ')} — kept as curated, `
     + `and run ${data.fromSyncLogId}’s version will not be asked about again.`;
 }
 
@@ -319,6 +320,7 @@ export function outcomeFor(
     ? ` The place moved, but its regions could not be recomputed in ${worldViewList(data.placementFailedWorldViews)}`
       + ' — they are out of date until an admin re-runs placement.'
     : '';
-  if (parts.length === 0) return stale === '' ? undefined : `${item.name}:${stale}`;
-  return `${item.name}: ${parts.join('; ')} — from run ${data.fromSyncLogId}.${stale}`;
+  const place = placeInSentence(item.name, 'start');
+  if (parts.length === 0) return stale === '' ? undefined : `${place}:${stale}`;
+  return `${place}: ${parts.join('; ')} — from run ${data.fromSyncLogId}.${stale}`;
 }

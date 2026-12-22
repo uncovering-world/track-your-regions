@@ -27,6 +27,8 @@ import { AnswerChoice, answerNote, ReasonPick, saveLabel, type PickedReason } fr
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay } from '../shared/DayChoice';
 import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
 import { SAID } from './selection/answerWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type OnDone = (message?: string) => void;
 type Reason = (typeof GONE_REASON_CODES)[number] | (typeof STANDS_REASON_CODES)[number];
@@ -40,7 +42,7 @@ const ANSWERS: ReadonlyArray<{ value: Answer; label: string }> = [
 /** The question's words: what the card asks, and the line under it. */
 export function goneQuestion(name: string): { question: string; line: string } {
   return {
-    question: `Is ${name} gone?`,
+    question: `Is ${placeInSentence(name)} gone?`,
     line: 'Its sources give no end, so readers see it as standing until you answer. A gone place stays, under "No longer there".',
   };
 }
@@ -88,14 +90,14 @@ export function GoneQuestion({ item, membershipId, settles, onDone }: {
     answering.press({
       said: settles ? said : undefined,
       send: () => answerVisitQuestion(item.id, body),
-      outcome: () => (chosen === 'gone' ? `${item.name}: gone, under "No longer there"` : `${item.name}: still there`),
+      outcome: () => (chosen === 'gone' ? `${placeInSentence(item.name, 'start')}: gone, under "No longer there"` : `${placeInSentence(item.name, 'start')}: still there`),
     });
   };
 
   return (
     <Stack spacing={1.5}>
       <div>
-        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{question}</Typography>
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}><SentenceWithPlaces sentence={question} names={[item.name]} /></Typography>
         <Typography variant="body2" color="text.secondary">{line}</Typography>
       </div>
       <AnswerChoice label={question} value={chosen} onChange={setChosen} disabled={answering.busy} answers={ANSWERS} />

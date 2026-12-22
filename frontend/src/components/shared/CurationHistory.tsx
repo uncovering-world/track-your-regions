@@ -42,6 +42,7 @@ import {
   catalogueActor, takeableItems, takeableKeepOut, takeablePair, takeableSeriesAnswer, undoableMerge, undoableSeparation,
   type TakeableItem,
 } from './curationLog';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 interface CurationHistoryProps {
   experienceId: number;
@@ -123,7 +124,7 @@ function actEntryOf(entry: CurationLogEntry): ActEntry {
     // A curator who set no display name, or a blank one, is still somebody; the
     // catalogue's own acts are nobody's (ADR-0086, ADR-0141).
     who: catalogueActor(entry) ?? leadingNameOf(entry.curator_name) ?? 'A curator',
-    about: entry.folded_id === null ? undefined : `${entry.folded_name ?? 'an entry'} (#${entry.folded_id}), since merged into this place`,
+    about: entry.folded_id === null ? undefined : `${placeInSentence(entry.folded_name || 'an entry')} (#${entry.folded_id}), since merged into this place`,
     batchOf: entry.batch?.count,
   };
 }

@@ -36,7 +36,7 @@ import { distanceLabel } from '../../utils/moveDescription';
 import { plural } from '../../utils/plural';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, NotSure, saveLabel } from '../shared/ReasonPick';
-import { PlaceTitle } from '../shared/PlaceTitle';
+import { NamedPlace, PlaceTitle } from '../shared/PlaceTitle';
 import { JevReading, levelNode, readingLevel } from './JevReading';
 import { GroupOnMap, GroupPlacesTable } from './MergeGroupPlaces';
 import { SharedItemQuestion } from './SharedItemQuestion';
@@ -44,6 +44,7 @@ import {
   groupHead, joinsPartsOfOneWhole, pairAnswers, partnersOf, partsOfOneWhole, picksAmong, regionWords, savedWords, shownPick, withPick,
   type GroupPair, type GroupPlace, type MergeGroup, type PlacePick, type Picks,
 } from './mergeGroup';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type Judgement = MergeProposalSuggestions['suggestions'][number];
 type Choice = 'apart' | 'one' | 'some';
@@ -79,9 +80,9 @@ function picksFor(choice: Choice | '', places: readonly GroupPlace[], menus: Pic
 
 /** "The main chapel (Dzordzor) and The Baran village (Dzordzor) are parts of …, so they stay two places." */
 function partsWords(parts: readonly GroupPlace[]): ReactNode {
-  const names = parts.map(part => <strong key={part.id}>{part.name}</strong>);
+  const names = parts.map((part, i) => <NamedPlace key={part.id} name={part.name} at={i === 0 ? 'start' : 'within'} />);
   const listed = names.flatMap((name, i) => i === 0 ? [name] : [i === names.length - 1 ? ' and ' : ', ', name]);
-  return <>{listed} are parts of <strong>{parts[0].partOf!.name}</strong>, so they stay {names.length === 2 ? 'two' : 'separate'} places.</>;
+  return <>{listed} are parts of <NamedPlace name={parts[0].partOf!.name} />, so they stay {names.length === 2 ? 'two' : 'separate'} places.</>;
 }
 
 /** "Places of worship · World Heritage Sites (Armenian Monastic Ensembles of Iran)": what the places are, each said once. */
@@ -112,7 +113,7 @@ function nearWords(pairs: readonly GroupPair[]): string {
  */
 function statementWords(pair: GroupPair, statement: NonNullable<GroupPair['statement']>, nameOf: (id: number) => string): ReactNode {
   const whole = pair.placeA === statement.partId ? pair.placeB : pair.placeA;
-  return <>Wikidata says <strong>{nameOf(statement.partId)}</strong> is part of <strong>{nameOf(whole)}</strong>, {distanceLabel(pair.distanceM)} from its nearest place.</>;
+  return <>Wikidata says <NamedPlace name={nameOf(statement.partId)} /> is part of <NamedPlace name={nameOf(whole)} />, {distanceLabel(pair.distanceM)} from its nearest place.</>;
 }
 
 /** How the pass found the group: its near pairs in one sentence, and each statement's pair in one of its own. */
@@ -128,7 +129,7 @@ function foundWords(pairs: readonly GroupPair[], nameOf: (id: number) => string)
  * Tumulus Avenue" carry words a sentence's own could be taken for.
  */
 function judgementWords(judgement: Judgement, other: string): ReactNode {
-  const name = <strong>{other}</strong>;
+  const name = <NamedPlace name={other} />;
   if (judgement.judgement === 'one') return <>the same place as {name}</>;
   if (judgement.judgement === 'two') return <>a place apart from {name}</>;
   return <>one a part of the other, with {name}</>;
@@ -140,7 +141,7 @@ function jevWords(readings: ReadonlyArray<{ pair: GroupPair; judgement: Judgemen
   if (readings.length > 1) return `Jev reads ${plural(readings.length, 'pair')}: each is said under its place in “Some are one place…”.`;
   const [{ pair, judgement }] = readings;
   const what = { one: 'one place', two: 'two places', part_of: 'one a part of the other' }[judgement.judgement];
-  return <>Jev reads <strong>{nameOf(pair.placeA)}</strong> and <strong>{nameOf(pair.placeB)}</strong> as {what}, {readingLevel(judgement.confidence) === 'sure' ? 'sure' : 'leaning'}.</>;
+  return <>Jev reads <NamedPlace name={nameOf(pair.placeA)} /> and <NamedPlace name={nameOf(pair.placeB)} /> as {what}, {readingLevel(judgement.confidence) === 'sure' ? 'sure' : 'leaning'}.</>;
 }
 
 /**
@@ -177,12 +178,12 @@ function PlaceMenu({ place, partners, sameAs, nameOf, value, busy, onPick, readi
       <Box sx={{ flex: '1 1 18rem', minWidth: 0 }}>
         <TextField
           select size="small" fullWidth disabled={busy} value={value}
-          slotProps={{ htmlInput: { 'aria-label': `What ${place.name} is` } }}
+          slotProps={{ htmlInput: { 'aria-label': `What ${placeInSentence(place.name)} is` } }}
           onChange={(event) => onPick(pickOf(event.target.value))}
         >
           <MenuItem value="own">A place of its own</MenuItem>
-          {sameAs.map(id => <MenuItem key={`same:${id}`} value={`same:${id}`}>The same place as {nameOf(id)}</MenuItem>)}
-          {partners.map(id => <MenuItem key={`part:${id}`} value={`part:${id}`}>A part of {nameOf(id)}</MenuItem>)}
+          {sameAs.map(id => <MenuItem key={`same:${id}`} value={`same:${id}`}>The same place as {placeInSentence(nameOf(id))}</MenuItem>)}
+          {partners.map(id => <MenuItem key={`part:${id}`} value={`part:${id}`}>A part of {placeInSentence(nameOf(id))}</MenuItem>)}
         </TextField>
         {reading && <Box sx={{ mt: 0.25 }}>{reading}</Box>}
       </Box>

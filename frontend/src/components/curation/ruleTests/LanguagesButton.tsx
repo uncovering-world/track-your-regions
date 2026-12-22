@@ -18,6 +18,7 @@ import type { AdmissionFigures } from '../../../api/admissionFigures';
 import { editionLanguageName } from '../../../utils/editionLanguageNames';
 import { safeHref } from '../../../utils/safeHref';
 import { testFigure } from './ruleTestWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type Language = AdmissionFigures['languages'][number];
 
@@ -60,7 +61,7 @@ export function LanguagesButton({ count, languages, placeName }: {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? popoverId : undefined}
-        aria-label={`${testFigure(count)} Wikipedia languages, the articles about ${placeName}`}
+        aria-label={`${testFigure(count)} Wikipedia languages, the articles about ${placeInSentence(placeName)}`}
         onClick={(event: MouseEvent<HTMLElement>) => setAnchor(event.currentTarget)}
         sx={{ font: 'inherit', verticalAlign: 'baseline', textDecorationStyle: 'dotted' }}
       >

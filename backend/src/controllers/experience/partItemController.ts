@@ -48,6 +48,7 @@ import { releaseRecordItem, reopenConfirmed, setPartRecordItem, type ClaimedItem
 import { componentRecordPermission, componentRecordScope } from './pointItemTakeBackController.js';
 import { takeBackIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
 import { readItemContent, readNamedItem, readRemainingChoice, refuseChangedChoice } from './partItemContent.js';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type Params = z.output<typeof componentRecordParamsSchema>;
 type Queryable = Pick<PoolClient, 'query'>;
@@ -228,7 +229,7 @@ export async function setPartItemUnderLock(
     if (item === now.item && now.chosen) refuse(409, item === null ? 'This part already has no item' : `This part already is ${item}`);
     if (item !== null) {
       const holder = await heldElsewhere(client, recordId, partId, item);
-      if (holder) refuse(409, `${item} is already ${holder.name} (#${holder.id}) — merge the two if they are one place, or take it off there first`);
+      if (holder) refuse(409, `${item} is already ${placeInSentence(holder.name)} (#${holder.id}) — merge the two if they are one place, or take it off there first`);
       await takeBackIdentifierVerdict(client, { experienceId: partId, scheme: 'wikidata', value: item });
     }
     const written = await setPartRecordItem(client, lock, recordId, item, content);

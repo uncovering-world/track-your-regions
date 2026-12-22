@@ -29,6 +29,8 @@ import { periodDateWords, type Period, type PeriodDate } from '../shared/periodW
 import { MoveFact } from './MoveFact';
 import { ReadFold } from './ReadFold';
 import { SAID } from './selection/answerWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type Confirm = (typeof PAST_POSITION_CONFIRM_REASON_CODES)[number];
 type Refuse = (typeof PAST_POSITION_REFUSE_REASON_CODES)[number];
@@ -137,9 +139,10 @@ export function PastPositionQuestion({ item, held, answering, settles, refusal, 
   const source = href ? <Link href={href} target="_blank" rel="noopener noreferrer">{held.source} ↗</Link> : held.source;
   const busy = answering.busy;
   const several = held.proposed.length > 1;
+  const place = placeInSentence(item.name);
   const question = several
-    ? `Did ${item.name} stand at these old sites?`
-    : `Did ${item.name} stand at the old site ${stayWords(last?.from ?? null, last?.until ?? null)}?`;
+    ? `Did ${place} stand at these old sites?`
+    : `Did ${place} stand at the old site ${stayWords(last?.from ?? null, last?.until ?? null)}?`;
 
   const from = chosenDay(fromPick, fromOffer, fromTyped);
   const until = chosenDay(untilPick, untilOffer, untilTyped);
@@ -171,7 +174,7 @@ export function PastPositionQuestion({ item, held, answering, settles, refusal, 
   return (
     <div>
       <SitesTable held={held} source={source} gone={item.gone} />
-      <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{question}</Typography>
+      <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}><SentenceWithPlaces sentence={question} names={[item.name]} /></Typography>
       <AnswerChoice label={question} value={answer} onChange={setAnswer} disabled={busy}
         answers={[
           { value: 'no', label: 'No, never there' },

@@ -36,6 +36,8 @@ import { PROPOSED_TINT } from './FieldRows';
 import { HelpHint } from './HelpHint';
 import { ReadFold } from './ReadFold';
 import { ItemHeader } from './queueCard';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type OnDone = (message?: string) => void;
 type Holds = HandPlacement['formerHolds'];
@@ -216,7 +218,7 @@ function PlacementQuestion({ item, placement, answering, settles, refusal, onSen
   if (choice !== null && picked === null) setPicked(null);
   const queryClient = useQueryClient();
   const busy = answering.busy;
-  const question = `Where does ${item.name} go in ${placement.worldViewName}?`;
+  const question = `Where does ${placeInSentence(item.name)} go in ${placement.worldViewName}?`;
   const save = () => {
     if (!picked) return;
     const body: HandPlacementAnswerBody = picked.answer === 'move'
@@ -228,7 +230,7 @@ function PlacementQuestion({ item, placement, answering, settles, refusal, onSen
       said: settles ? saidWords(picked, placement) : undefined,
       // Left out, a place its own location puts in the region is still found there.
       outcome: (answered) => (picked.answer === 'leave_out' && answered.regionId !== null
-        ? `Its own location keeps ${item.name} in ${placement.regionName}.`
+        ? `Its own location keeps ${placeInSentence(item.name)} in ${placement.regionName}.`
         : undefined),
       // Answered elsewhere, or its region changed: the queue is read again, so
       // the card shows where it is now rather than offering the same answer.
@@ -243,7 +245,7 @@ function PlacementQuestion({ item, placement, answering, settles, refusal, onSen
         {placement.addedByCurator ? 'Added by a curator · placed' : 'Placed'} by hand on {formatDayMonth(placement.placedAt)}
       </Typography>
       <PlacementTable placement={placement} />
-      <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{question}</Typography>
+      <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}><SentenceWithPlaces sentence={question} names={[item.name]} /></Typography>
       <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap role="group" aria-label={question}>
         <ChoiceButton on={picked?.answer === 'keep'} disabled={busy} onClick={() => setPicked({ answer: 'keep' })}>
           Keep it in {placement.regionName}

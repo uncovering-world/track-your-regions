@@ -348,14 +348,36 @@ my answer".
 Many of the catalogue's names are long descriptive titles from the National Heritage List for
 England and from Wikidata labels. Run into the words around them, they hide where one name ends
 and the next begins. So a name inside a sentence the card writes is set in bold. Bold carries no
-meaning of its own, and the sentence still reads the same aloud. The words do not change. The name
-is a React element (`<strong>{name}</strong>`), never spliced into a string, so a name holding
+meaning of its own, and the sentence still reads the same aloud. The words do not change, but for a title made of
+lives (below). The name is a React element (`<strong>{name}</strong>`), never spliced into a string, so a name holding
 `<` or `&` renders as text. A name a person wrote, such as a curator's note, stays as written.
 A place shown by its title rather than in a sentence keeps the title's own weight, with one exception:
 in Famous people's places the title starts with the person, and only the person is bold,
-"**Ada Lovelace**: lived here" (`PlaceTitle`, ADR-0289). Inside a sentence that title is bold whole,
-as any name is.
-The near-places card follows it in Jev's reading of a pair, in each place's reading and in the
+"**Ada Lovelace**: lived here" (`PlaceTitle`, ADR-0289).
+
+**Inside a sentence such a title is worded as a phrase**, since its colon would cut the sentence in two.
+The phrase says what happened there, "the place where Ada Lovelace lived", and is bold whole, as any
+name is. A place whose title ends in a name of its own is that name: "Woolsthorpe Manor". The rule is
+`placeInSentence` in `@tyr/shared/commemorates`, which both sides call and which leaves any other name
+as it is. `NamedPlace` draws it in bold, and `SentenceWithPlaces` does so in a question that is also its
+buttons' label. A name that is a link inside a sentence is worded alike and marked by the link, not by
+bold: "Within the place where Franz Kafka lived" (`PlaceLink`). A title standing as a title keeps its
+form: a card's heading, a row of a list, the label of a button that opens it. The phrase takes no "'s", so a sentence about any place
+says "the dates of …".
+
+**Before:**
+
+> Is Ada Lovelace: lived here in Westminster, or in Camden?
+
+**After:**
+
+> Is **the place where Ada Lovelace lived** in Westminster, or in Camden?
+
+A museum in such a house is asked about by its own name:
+
+> Is **Woolsthorpe Manor** closed?
+
+The near-places card follows the rule in Jev's reading of a pair, in each place's reading and in the
 sentence that keeps parts of one whole apart (`jevWords`, `judgementWords`, `statementWords` and
 `partsWords` in `MergeProposalsCard.tsx`, through `levelNode` in `JevReading.tsx`).
 

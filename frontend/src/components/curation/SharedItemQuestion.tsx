@@ -38,6 +38,8 @@ import { extentLabel } from '../shared/ExtentLine';
 import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { ItemHeader } from './queueCard';
+import { isMadeOfLives, placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type Pair = NonNullable<ReviewQueueItem['merge_group']>['pairs'][number];
 type Shared = NonNullable<Pair['sharedItem']>;
@@ -84,7 +86,7 @@ function partFromPin(part: Part): string {
 /** Where this pin stands among many parts: inside one, or how far from the nearest. */
 function pinAmongParts(shared: Shared): string | null {
   const inside = shared.parts.find(part => part.holdsPin || part.sameOutline);
-  if (inside) return `Inside one of them, ${inside.name}`;
+  if (inside) return `Inside one of them, ${placeInSentence(inside.name)}`;
   const measured = shared.parts.flatMap(part => (part.distanceM === null ? [] : [part.distanceM]));
   return measured.length ? `${distanceLabel(Math.min(...measured))} from the nearest` : null;
 }
@@ -94,6 +96,11 @@ function thisPlace(item: ReviewQueueItem, shared: Shared): string {
   const type = item.kind_type ? `, as ${withArticle(typeWordFor(item.kind_id, item.kind_type).toLowerCase())}` : '';
   const pin = shared.placeHasPin && shared.placeAreaKm2 === null ? ', with one pin' : '';
   return `In ${item.kind_name}${type}${pin}`;
+}
+
+/** This place in the question, by its kind: "Archaeology’s Baalbek"; a place whose title is made of lives by what happened there. */
+function ownTitle(item: ReviewQueueItem): string {
+  return isMadeOfLives(item.name) ? placeInSentence(item.name) : `${item.kind_name}’s ${item.name}`;
 }
 
 /** Whether UNESCO lists the place made of parts, which the card then calls the World Heritage site. */
@@ -293,7 +300,7 @@ function Step({ item, shared, picked, part, busy, onChoose }: {
 function savedWords(picked: Picked, shared: Shared, part: Part | null): string | null {
   if (picked === 'one') return 'the same group';
   if (picked === 'part_of') return `a part of ${shared.wholeName}`;
-  if (picked === 'one_with_part') return part && `the same place as ${part.name}`;
+  if (picked === 'one_with_part') return part && `the same place as ${placeInSentence(part.name)}`;
   return 'unrelated';
 }
 
@@ -301,7 +308,7 @@ function savedWords(picked: Picked, shared: Shared, part: Part | null): string |
 function saidWords(picked: Picked, shared: Shared, part: Part | null): string {
   if (picked === 'one') return `The same group as ${shared.wholeName}`;
   if (picked === 'part_of') return `Made a part of ${shared.wholeName}`;
-  if (picked === 'one_with_part') return `The same place as ${part?.name ?? 'one of its parts'}`;
+  if (picked === 'one_with_part') return `The same place as ${part ? placeInSentence(part.name) : 'one of its parts'}`;
   return `Unrelated to ${shared.wholeName}`;
 }
 
@@ -333,7 +340,7 @@ export function SharedItemQuestion({ item, pair, settles, onDone, onSkip }: {
   const answering = useReviewAnswer({ placeId: item.id, onDone });
   if (!shared) return null;
   const busy = answering.busy;
-  const ask = `What are ${item.kind_name}’s ${item.name} and ${siteTitle(item, shared)} to each other?`;
+  const ask = `What are ${ownTitle(item)} and ${siteTitle(item, shared)} to each other?`;
   const save = () => {
     if (!picked || (picked === 'one_with_part' && !part)) return;
     answering.press({
@@ -345,7 +352,7 @@ export function SharedItemQuestion({ item, pair, settles, onDone, onSkip }: {
         return data;
       },
       said: settles ? saidWords(picked, shared, part) : undefined,
-      outcome: data => (data.refused.length > 0 ? `${item.name}: ${data.refused[0].error}` : undefined),
+      outcome: data => (data.refused.length > 0 ? `${placeInSentence(item.name, 'start')}: ${data.refused[0].error}` : undefined),
     });
   };
   return (
@@ -353,7 +360,7 @@ export function SharedItemQuestion({ item, pair, settles, onDone, onSkip }: {
       <CardContent>
         <ItemHeader item={item} />
         <ReadTable item={item} pair={pair} shared={shared} />
-        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{ask}</Typography>
+        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}><SentenceWithPlaces sentence={ask} names={[item.name, shared.wholeName]} /></Typography>
         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap role="group" aria-label={ask}>
           {ANSWERS.map(([answer, words]) => (
             <ChoiceButton key={answer} on={picked === answer} disabled={busy} onClick={() => setPicked(answer)}>{words}</ChoiceButton>

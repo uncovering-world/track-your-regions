@@ -34,6 +34,7 @@ import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type Picke
 import { periodDateWords, type Period } from '../shared/periodWords';
 import { wordsOfUse } from '../shared/noLongerWords';
 import { SAID } from './selection/answerWords';
+import { NamedPlace } from '../shared/PlaceTitle';
 
 type Confirm = (typeof PERIOD_CONFIRM_REASON_CODES)[number];
 type Refuse = (typeof PERIOD_REFUSE_REASON_CODES)[number];
@@ -147,7 +148,7 @@ export function UsesQuestion({ item, held, answering, settles, refusal, onSend }
   const href = safeHref(item.external_id ? wikidataItemUrl(item.external_id) : null);
   const source = href ? <Link href={href} target="_blank" rel="noopener noreferrer">{held.source} ↗</Link> : held.source;
   const busy = answering.busy;
-  const question = <>Was <strong>{item.name}</strong> each of these, in these years?</>;
+  const question = <>Was <NamedPlace name={item.name} /> each of these, in these years?</>;
   const readOn = new Date(held.askedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
   const rows = tableRows(held);

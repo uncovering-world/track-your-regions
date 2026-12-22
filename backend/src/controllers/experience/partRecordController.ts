@@ -60,6 +60,7 @@ import type { AnswerRefusal } from './lifecycleController.js';
 import { setCuratorPartRecord, withdrawCuratorPartRecord } from './membershipWriter.js';
 import { shownToCallerSql, type CallerParams } from './partRecordRead.js';
 import { standingMergeOntoSql } from '../../db/placeWholes.js';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type PartWord = z.output<typeof partWordBodySchema>;
 type TakeOut = z.output<typeof takeOutPartBodySchema>;
@@ -251,7 +252,7 @@ export function addRefusal(state: PairState): AnswerRefusal | null {
   if (state.chain_refusal === 'loop') {
     return {
       status: 409, code: 'loop',
-      error: `${state.whole_name} is already one of ${state.part_name}'s parts. A whole cannot become a part of its own part.`,
+      error: `${placeInSentence(state.whole_name, 'start')} is already one of the parts of ${placeInSentence(state.part_name)}. A whole cannot become a part of its own part.`,
     };
   }
   if (state.chain_refusal === 'too-deep') {
@@ -285,13 +286,13 @@ export async function serialRefusal(
   if (state.whole_merged_onto) {
     return {
       status: 409, code: 'merged-onto',
-      error: `Another place was merged into ${state.whole_name}, and a place shown only by its parts is never merged. `
+      error: `Another place was merged into ${placeInSentence(state.whole_name)}, and a place shown only by its parts is never merged. `
         + 'Undo that merge from its history first.',
     };
   }
   return {
     status: 409, code: 'makes-whole',
-    error: `This part makes ${state.whole_name} a place shown only by its parts. It is then never merged, and its `
+    error: `This part makes ${placeInSentence(state.whole_name)} a place shown only by its parts. It is then never merged, and its `
       + 'Wikidata item no longer finds it.',
   };
 }
@@ -300,7 +301,7 @@ export async function addWithin(
   client: PoolClient, locks: Locks, state: PairState, authority: Authority, body: PartWord,
 ): Promise<{ result: PartWordAnswered } | { refusal: AnswerRefusal }> {
   if (state.standing) {
-    return { refusal: { status: 409, error: `${state.part_name} is a part of ${state.whole_name} already` } };
+    return { refusal: { status: 409, error: `${placeInSentence(state.part_name, 'start')} is a part of ${placeInSentence(state.whole_name)} already` } };
   }
   const puttingBack = state.curator === 'refused';
   const refusal = addRefusal(state);
@@ -330,7 +331,7 @@ async function takeOutWithin(
   client: PoolClient, locks: Locks, state: PairState, authority: Authority, body: TakeOut,
 ): Promise<{ result: PartWordAnswered } | { refusal: AnswerRefusal }> {
   if (!state.standing) {
-    return { refusal: { status: 409, error: `${state.part_name} is not a part of ${state.whole_name}` } };
+    return { refusal: { status: 409, error: `${placeInSentence(state.part_name, 'start')} is not a part of ${placeInSentence(state.whole_name)}` } };
   }
   // A place a source names is kept out by the curator's refusal, which no run
   // undoes; one only the curator's word made a part simply leaves.

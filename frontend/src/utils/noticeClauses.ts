@@ -12,11 +12,13 @@
 import type { PlacementFailure } from '../api/curation';
 import { plural } from './plural';
 import { worldViewList } from './worldViewList';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** The first five names, then a count — safe where the list is in the same sentence. */
-export function namedWithRest(names: string[], cap = 5): string {
+export function namedWithRest(names: string[], cap = 5, at?: 'start'): string {
   const rest = names.length > cap ? ` and ${names.length - cap} more` : '';
-  return `${names.slice(0, cap).join(', ')}${rest}`;
+  const shown = names.slice(0, cap).map((name, index) => placeInSentence(name, index === 0 ? at : undefined));
+  return `${shown.join(', ')}${rest}`;
 }
 
 /**
@@ -32,7 +34,6 @@ export function refusalClauses(refused: Array<{ name: string; error: string }>):
   const byReason = new Map<string, string[]>();
   for (const r of refused) byReason.set(r.error, [...(byReason.get(r.error) ?? []), r.name]);
   return [...byReason].map(([reason, names]) => {
-    const shown = namedWithRest(names);
     // Quoted and attributed rather than spliced in after a count, because every
     // message `publishUnderLock` produces is phrased for one row ("This row is
     // holding a proposal from a different run — reload to see it"). Reading that
@@ -40,8 +41,8 @@ export function refusalClauses(refused: Array<{ name: string; error: string }>):
     // Terminated here, because the notice joins clauses with a single space and the
     // server's reason carries no full stop of its own — without these the next clause
     // ran on from "reload to see it 3 objects outside your scope".
-    if (names.length === 1) return `${shown} refused — ${reason}.`;
-    return `${plural(names.length, 'object')} refused — ${shown}. Each: “${reason}”.`;
+    if (names.length === 1) return `${namedWithRest(names, 1, 'start')} refused — ${reason}.`;
+    return `${plural(names.length, 'object')} refused — ${namedWithRest(names)}. Each: “${reason}”.`;
   });
 }
 
@@ -62,7 +63,7 @@ export function stalePlacementClause(
   verb = 'published',
 ): string[] {
   if (stale.length === 0) return [];
-  const named = stale.map(o => `${o.name} in ${worldViewList(o.worldViews)}`);
+  const named = stale.map(o => `${placeInSentence(o.name)} in ${worldViewList(o.worldViews)}`);
   const rest = named.length > 5 ? ` and ${named.length - 5} more` : '';
   return [
     `${plural(stale.length, 'object')} ${verb} but could not be re-placed into `

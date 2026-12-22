@@ -58,6 +58,7 @@ import { notOfKind } from '../../utils/experienceTypes';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
 import { ReasonedButton } from '../shared/ReasonPick';
 import { REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type TurnAwayReason = (typeof REFUSAL_REASON_CODES)[number];
 
@@ -618,7 +619,7 @@ function keptOutOutcomeFor(
   arrival: boolean,
   data: Partial<Awaited<ReturnType<typeof refuseContents>>> | undefined,
 ): string {
-  const { name } = item;
+  const name = placeInSentence(item.name, 'start');
   if (arrival && seenIn(item).length > 0) {
     return `${name} kept out of ${item.kind_name}. Readers still see it under ${kindList(seenIn(item))}, and it `
       + 'comes back from the kept-out list at the foot of this page.';
@@ -641,7 +642,7 @@ function keptOutOutcomeFor(
     : '';
   // Where they come back from, said in the line that put them there (#859): the
   // list is collapsed at the foot of this page and nothing else shows them.
-  return `${parts || 'Nothing'} under ${name} turned down. They stay hidden and are no longer `
+  return `${parts || 'Nothing'} under ${placeInSentence(item.name)} turned down. They stay hidden and are no longer `
     + `asked about. They come back from the turned-down list at the foot of this page.${stale}`;
 }
 

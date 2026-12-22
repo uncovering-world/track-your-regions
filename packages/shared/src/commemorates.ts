@@ -242,6 +242,38 @@ export function titleParts(name: string): TitlePart[] | null {
   return own ? [...parts, { text: own, person: false }] : parts;
 }
 
+/** One group of a title, "Ada Lovelace: lived near here", as a clause: "Ada Lovelace lived", near the place. */
+function clauseOf(people: string, deeds: string): { said: string; near: boolean } {
+  const words = deeds.toLowerCase().split(/\W+/);
+  const acts = LIFE_ACTS.filter(act => words.includes(act));
+  const did = acts.length ? actWords(acts) : SPENT_TIME;
+  return { said: `${people} ${people.includes(' and ') ? did.replace('was born', 'were born') : did}`, near: / near here/i.test(deeds) };
+}
+
+/**
+ * A place's name as a sentence takes it (ADR-0289): a title made of lives has a
+ * colon of its own, so "the same place as Franz Kafka: lived here" becomes
+ * "the same place as the place where Franz Kafka lived". A place with a name of its own in
+ * the title's brackets is that name, "Woolsthorpe Manor", and any other name is
+ * itself. `start` opens the sentence, and gives the phrase its capital.
+ *
+ * Read off the title, as `titleParts` is, so a caller holds the name alone. A
+ * title standing as a title keeps its form: a heading, a list's row.
+ */
+export function placeInSentence(name: string, at: 'start' | 'within' = 'within'): string {
+  const title = TITLE.exec(name);
+  if (!title) return name;
+  const own = name.slice(title[1].length);
+  if (own) return own.slice(' ('.length, -')'.length);
+  const clauses = [...title[1].matchAll(DEEDS)].map(([, people, deeds]) => clauseOf(people, deeds));
+  // Each clause says "where" again only where one stands at the place and the one before it near it, or the reverse.
+  const said = clauses.map(({ said: clause, near }, index) => {
+    if (index > 0 && clauses[index - 1].near === near) return clause;
+    return near ? `near where ${clause}` : `where ${clause}`;
+  });
+  return `${at === 'start' ? 'The' : 'the'} place ${listed(said)}`;
+}
+
 /** How many people the world list of ADR-0277 names, whose markers carry a badge (`db/famous-people/people.jsonl`). */
 export const WORLD_LIST_SIZE = 500;
 

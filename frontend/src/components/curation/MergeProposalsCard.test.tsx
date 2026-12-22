@@ -8,6 +8,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { sentence } from '../../test/sentence';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
@@ -87,15 +88,6 @@ function renderCard(subject = DZORDZOR, onDone = vi.fn(), onSkip: (() => void) |
   );
   return { onDone, onSkip };
 }
-
-/**
- * The innermost element whose text holds the sentence `text`: a sentence whose
- * place names are set in bold (#3081) is split across elements, and shares its
- * line with the card's other sentences, so its words are matched on the
- * element that holds them all.
- */
-const sentence = (text: string) => (_: string, element: Element | null) =>
-  Boolean(element?.textContent?.includes(text)) && ![...(element?.children ?? [])].some(child => child.textContent?.includes(text));
 
 /** The bold names inside an element, in order. */
 const boldNames = (element: HTMLElement) => [...element.querySelectorAll('strong')].map(one => one.textContent);

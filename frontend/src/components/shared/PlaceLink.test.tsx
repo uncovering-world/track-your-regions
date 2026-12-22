@@ -8,7 +8,7 @@
  */
 
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 
 const { navState } = vi.hoisted(() => ({
@@ -40,11 +40,11 @@ function Location() {
   return <div data-testid="location">{location.pathname}{location.search}</div>;
 }
 
-function renderAt(path: string, onRowClick = vi.fn()) {
+function renderAt(path: string, onRowClick = vi.fn(), place = ATHENS_MUSEUM) {
   render(
     <MemoryRouter initialEntries={[path]}>
       <div onClick={onRowClick}>
-        <PlaceLink place={ATHENS_MUSEUM} />
+        <PlaceLink place={place} />
       </div>
       <Location />
     </MemoryRouter>,
@@ -68,6 +68,16 @@ describe('PlaceLink', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(
       '/wv/5/r/6918-attica/e/14551-national-archaeological-museum-of-athens',
     );
+  });
+
+  it("words a famous person's place as a phrase, a link or not, and keeps its title in the address (ADR-0289)", () => {
+    renderAt('/wv/5/r/6922-peloponnese', undefined, { ...ATHENS_MUSEUM, name: 'Franz Kafka: lived here' });
+    fireEvent.click(screen.getByRole('button', { name: 'the place where Franz Kafka lived' }));
+    expect(screen.getByTestId('location')).toHaveTextContent('/e/14551-franz-kafka-lived-here');
+    cleanup();
+    navState.isCustomWorldView = false;
+    renderAt('/wv/5/r/6922-peloponnese', undefined, { ...ATHENS_MUSEUM, name: 'Franz Kafka: lived here' });
+    expect(screen.getByText('the place where Franz Kafka lived')).toBeInTheDocument();
   });
 
   it('carries the place\'s kind in Discover, where a card opens inside its kind\'s list', () => {

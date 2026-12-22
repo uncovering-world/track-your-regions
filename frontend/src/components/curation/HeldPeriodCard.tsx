@@ -40,6 +40,8 @@ import { WorshipReadTable } from './WorshipReadTable';
 import { SAID } from './selection/answerWords';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 // Its own chunk: the review page's stays within its budget, and only a curator with a moved place to answer loads it.
 const PastPositionQuestion = lazyChunk(() => import('./PastPositionQuestion').then(m => ({ default: m.PastPositionQuestion })));
@@ -74,15 +76,16 @@ const offerOf = (date: PeriodDate | null): PickedDay | null =>
 export function heldQuestion(
   name: string, held: Pick<HeldPeriod, 'source'>, shape: DatesShape, kind: string | null, role = 'one',
 ): { question: string; line: string } {
+  const place = placeInSentence(name);
   switch (shape.shape) {
     case 'begins':
-      return { question: `Did ${name} become ${role} in ${periodDateWords(shape.from)}?`, line: `Readers see it as ${role} in every year until you answer.` };
+      return { question: `Did ${place} become ${role} in ${periodDateWords(shape.from)}?`, line: `Readers see it as ${role} in every year until you answer.` };
     case 'closed':
-      return { question: `Did ${name} close?`, line: `Readers see it among ${kind ?? 'its kind'} until you answer.` };
+      return { question: `Did ${place} close?`, line: `Readers see it among ${kind ?? 'its kind'} until you answer.` };
     case 'gone': {
       const how = shape.ending ? ': ' + endingWord(shape.ending).toLowerCase() : ' and does not say how';
       return {
-        question: `Is ${name} gone?`,
+        question: `Is ${place} gone?`,
         line: shape.until
           ? `${held.source} ends it on ${periodDateWords(shape.until)}${how}. Readers see it until you answer.`
           : `${held.source} calls it gone and gives no date. Readers see it until you answer.`,
@@ -90,17 +93,17 @@ export function heldQuestion(
     }
     case 'gap':
       return {
-        question: `Was anything of ${name} left to see from ${periodDateWords(shape.from)} to ${periodDateWords(shape.to)}?`,
+        question: `Was anything of ${place} left to see from ${periodDateWords(shape.from)} to ${periodDateWords(shape.to)}?`,
         line: shape.since ? `Readers see it standing since ${periodDateWords(shape.since)} until you answer. A ruin still counts as standing.`
           : 'A ruin still counts as standing.',
       };
     case 'opening':
-      return { question: `Is ${name} open to visitors?`, line: `${held.source} gives an opening still ahead. Readers see it as it stands until you answer.` };
+      return { question: `Is ${place} open to visitors?`, line: `${held.source} gives an opening still ahead. Readers see it as it stands until you answer.` };
     case 'dates':
-      return { question: `Do ${name}'s dates change?`, line: `${held.source} reads them otherwise. Readers see the current ones until you answer.` };
+      return { question: `Do the dates of ${place} change?`, line: `${held.source} reads them otherwise. Readers see the current ones until you answer.` };
     case 'worship':
       return {
-        question: `Is ${name} in worship?`,
+        question: `Is ${place} in worship?`,
         line: 'Readers see no mark until you answer.',
       };
   }
@@ -344,7 +347,7 @@ function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, on
       said: settles ? SAID.saved : undefined,
       // A ruin the place's own dates do not take is left out, and the answer still stands.
       outcome: (saved) => (saved.ruinWritten === false
-        ? `${item.name}: your answer is saved, without the ruin. It does not fit the place's own dates.`
+        ? `${placeInSentence(item.name, 'start')}: your answer is saved, without the ruin. It does not fit the place's own dates.`
         : undefined),
     });
   };
@@ -373,7 +376,7 @@ function HeldPeriodQuestion({ item, held, shape, answering, settles, refusal, on
   return (
     <Stack spacing={1.5}>
       <div>
-        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{question}</Typography>
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}><SentenceWithPlaces sentence={question} names={[item.name]} /></Typography>
         <Typography variant="body2" color="text.secondary">{line}</Typography>
       </div>
       {shape.shape === 'worship'

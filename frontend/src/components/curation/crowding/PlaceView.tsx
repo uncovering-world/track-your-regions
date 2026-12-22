@@ -33,6 +33,7 @@ import { drawnStanding, type Staging, type TakeOutReason } from './crowdingStagi
 import { VenueCreditLine, type FigureColumns } from './FigureTable';
 import { bringIntoView } from './rowInView';
 import { distanceWords, nounOf, ruleReading, whyWords, type RuleWords } from './rowWords';
+import { NamedPlace } from '../../shared/PlaceTitle';
 
 /**
  * The place's picture at a card's size, its credit as a line under it (ADR-0182)
@@ -123,7 +124,7 @@ export function PlaceView({ view, places, rule, staging, columns, frozen = false
           <Typography variant="body2">{ruleReading(place, rule, view.typeExempt)}</Typography>
           <AnswerButtons place={place} staging={staging} frozen={frozen} size="medium" onAnswer={(answer, reason) => onAnswer(place, answer, reason)} />
           <Typography variant="caption" color="text.secondary">
-            The answer is about {place.name} alone. Every other {nounOf(rule, 1)} keeps its own standing.
+            The answer is about <NamedPlace name={place.name} /> alone. Every other {nounOf(rule, 1)} keeps its own standing.
           </Typography>
         </Stack>
       </Paper>

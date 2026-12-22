@@ -163,7 +163,7 @@ describe('an institution\'s founding a source reads otherwise (#3105)', () => {
     show(heldItem(303, 'Gemäldegalerie', {
       ofMembership: false, says: 'founded', current: [open(on(1830))], proposed: [open(on(1998))],
     }));
-    expect(screen.getByText('Do Gemäldegalerie\'s dates change?')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Do the dates of Gemäldegalerie change?' })).toBeTruthy();
     const row = screen.getByRole('row', { name: /Founded/ });
     expect(within(row).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['Founded', '1830', '1998']);
     expect(screen.queryByRole('row', { name: /Built/ })).toBeNull();
@@ -214,7 +214,7 @@ describe('a gap in a place\'s standing', () => {
     show(heldItem(303, 'Old Mill', {
       ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), century), open(on(1960))],
     }));
-    expect(screen.getByText("Do Old Mill's dates change?")).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Do the dates of Old Mill change?' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Yes, its ruin stood' })).toBeNull();
   });
 

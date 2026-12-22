@@ -17,6 +17,7 @@ import type { ExperienceDetail } from '../../api/experiences';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from './ChunkBoundary';
 import { PlaceLink } from './PlaceLink';
+import { NamedPlace } from './PlaceTitle';
 
 // A curator's no to the line, loaded only where the caller may give it (#2125, #2842), behind the
 // boundary that offers a reload when a deployment has replaced its file.
@@ -64,7 +65,7 @@ export function LiesWithinLines({ details, mb = 1.5 }: { details: Details | unde
 export function CountedFromCaption({ name }: { name: string }) {
   return (
     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
-      Counted from your visit to {name}
+      Counted from your visit to <NamedPlace name={name} />
     </Typography>
   );
 }

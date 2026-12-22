@@ -30,6 +30,7 @@ import { takeBackIdentifierVerdict, writeIdentifierVerdict } from './placeIdenti
 import type { AnswerRefusal } from './lifecycleController.js';
 import type { PoolClient } from 'pg';
 import type { IdentifierScheme, IdentifierVerdict } from '@tyr/shared/identifiers';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type IdentifierVerdictBody = z.output<typeof identifierVerdictBodySchema>;
 
@@ -166,7 +167,7 @@ export async function settleIdentifierUnderLock(
         if (holder) {
           return await refuse({
             status: 409,
-            error: `${value} already identifies ${holder.name} (#${holder.id}) — merge the two if they are one place, or take it off that place first`,
+            error: `${value} already identifies ${placeInSentence(holder.name)} (#${holder.id}) — merge the two if they are one place, or take it off that place first`,
           });
         }
       }

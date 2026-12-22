@@ -16,6 +16,7 @@ import type { ExperienceDetail } from '../../api/experiences';
 import { refuseLiesWithin } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
+import { NamedPlace } from './PlaceTitle';
 
 type Outer = ExperienceDetail['lies_within'][number];
 
@@ -40,7 +41,7 @@ export default function NotWithinButton({ placeId, outer }: { placeId: number; o
   return (
     <Box sx={{ mt: -1, mb: 1.5 }}>
       <Typography variant="caption" color="text.secondary">
-        {BASIS_WORDS[outer.basis]} {outer.name}.
+        {BASIS_WORDS[outer.basis]} <NamedPlace name={outer.name} />.
       </Typography>
       <Button size="small" sx={{ ml: 1 }} disabled={refuse.isPending} onClick={() => refuse.mutate()}>
         {outer.square ? 'Not on it' : 'Not within it'}

@@ -44,6 +44,7 @@ import { SAID } from './selection/answerWords';
 import { sourceIdHref, worldHeritagePartsHref } from './SourceId';
 import { kindsOf, recordsOf, viewGroups, type SourceView, type SourceViewField, type ViewGroup } from './sourceGroups';
 import { PictureClassMark } from './PictureClassMark';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type QuietField = NonNullable<ReviewQueueItem['quiet_fields']>[number];
 
@@ -192,7 +193,7 @@ function BothPoints({ name, placeId, groups, onKeep, pending }: {
       <PointPreviewDialog
         open={open}
         onClose={() => setOpen(false)}
-        name={`${name}: where each source puts it`}
+        name={`${placeInSentence(name, 'start')}: where each source puts it`}
         latitude={pins[0].latitude}
         longitude={pins[0].longitude}
         pins={pins}
@@ -204,8 +205,9 @@ function BothPoints({ name, placeId, groups, onKeep, pending }: {
 
 /** What the curator is told once the answer landed. */
 function outcomeOf(name: string, changed: readonly SourceViewField['field'][]): string {
-  if (changed.length === 0) return `${name}: keeps what readers see`;
-  return `${name}: now shows ${changed.map(field => VIEW_FIELD_WORD[field]).join(', ')} from the source you chose`;
+  const place = placeInSentence(name, 'start');
+  if (changed.length === 0) return `${place}: keeps what readers see`;
+  return `${place}: now shows ${changed.map(field => VIEW_FIELD_WORD[field]).join(', ')} from the source you chose`;
 }
 
 /** A small mark beside a value: "readers see this" in the tint, "suggested" in grey. */

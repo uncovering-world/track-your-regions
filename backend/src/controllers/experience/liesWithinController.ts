@@ -28,6 +28,7 @@ import { createError, notFound, Refusal } from '../../middleware/errorHandler.js
 import type { liesWithinParamsSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { refuseLiesWithin } from './mergeProposalAnswers.js';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 const RELOAD = ' Reload the card to see where it stands.';
 
@@ -84,7 +85,7 @@ export async function refuseLiesWithinAnswer(
     );
     const names = new Map(found.rows.map(row => [row.id, row.name]));
     if (standing.rowCount === 0) {
-      return await refuse(409, `${names.get(innerId)} is not within ${names.get(outerId)} now.${RELOAD}`);
+      return await refuse(409, `${placeInSentence(names.get(innerId)!, 'start')} is not within ${placeInSentence(names.get(outerId)!)} now.${RELOAD}`);
     }
     const refused = await refuseLiesWithin(client, { inner: inner.lock, outer: outer.lock }, caller.id);
     if (refused === null) return await refuse(409, `This pair is answered already.${RELOAD}`);
