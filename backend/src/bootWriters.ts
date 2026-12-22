@@ -3,7 +3,8 @@
  * (#2966): the closers of what a previous process left running, the mark
  * that the review queue's kept admin keys are stale (ADR-0262), the
  * near-places pairing's drain, the component search over a new Wikidata copy
- * (#3138), the admin promotion, the standing sweep and the token cleanup. A read-only preview of a branch starts none of them
+ * (#3138), the admin promotion, the standing sweep, the token cleanup and the
+ * erasure of the accounts whose 14 days have passed (#1176). A read-only preview of a branch starts none of them
  * (`isReadOnlyPreview`): against the dev stack's database, a second process
  * would close the runs, builds and computations the stack's own processes are
  * running, and drain the stack's pairing with the branch's code.
@@ -120,6 +121,12 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
   const { STANDING_SWEEP_MS, sweepStanding } = await import('./services/standingSweep.js');
   void sweepStanding();
   repeat(sweepStanding, STANDING_SWEEP_MS);
+
+  // An account whose owner asked for it to be deleted 14 days ago is erased, at
+  // boot and every hour (#1176). Not awaited, and it logs its own failures.
+  const { ERASURE_EVERY_MS, eraseDueAccounts } = await import('./services/accountDeletion.js');
+  void eraseDueAccounts();
+  repeat(eraseDueAccounts, ERASURE_EVERY_MS);
 
   // Schedule periodic cleanup of expired/revoked tokens (every 6 hours)
   repeat(async () => {
