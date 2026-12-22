@@ -1118,6 +1118,7 @@ This project follows **OWASP ASVS 5.0 Level 2**. Key rules:
 
 - **Never** concatenate user input into SQL — use parameterized queries
 - **Always** validate inputs with Zod schemas: a route declaration's `params`, `query` and `body`
+- **Always** read an outside service's answer through `services/outsideAnswer.ts`, with a size and a schema of the fields the client reads (`external-services.md` § How an answer is read). `OUTSIDE_ANSWER_RULES` in `backend/eslint.config.mjs` fails `lint` on a body read elsewhere
 - **Always** verify resource ownership (IDOR prevention)
 - **Always** apply auth middleware to new endpoints
 - **Never** expose secrets in code, configs, logs, or error messages
