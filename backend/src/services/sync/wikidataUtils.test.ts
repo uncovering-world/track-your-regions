@@ -34,13 +34,11 @@ const MALFORMED_BODY =
   '{"results": {"bindings": [{"label": {"value": "Mus\u00e9e\u0007 du Louvre / \u6771\u4eac\u56fd\u7acb\u535a\u7269\u9928"}}]}}';
 
 function ok(body: string): Response {
-  return { ok: true, status: 200, text: async () => body, headers: new Headers() } as unknown as Response;
+  return new Response(body);
 }
 
 function httpError(status: number): Response {
-  return {
-    ok: false, status, text: async () => 'upstream said no', headers: new Headers(),
-  } as unknown as Response;
+  return new Response('upstream said no', { status });
 }
 
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -74,7 +72,7 @@ async function runWithTimers<T>(promise: Promise<T>): Promise<T> {
 
 describe('sparqlQuery', () => {
   it('returns the bindings of a good answer without retrying', async () => {
-    fetchMock.mockResolvedValue(ok(GOOD_BODY));
+    fetchMock.mockImplementation(async () => ok(GOOD_BODY));
 
     const rows = await runWithTimers(sparqlQuery('SELECT * {}', '[Test]'));
 
@@ -83,7 +81,7 @@ describe('sparqlQuery', () => {
   });
 
   it('asks the QLever service, naming the timeout with its unit, which it refuses bare (#3099)', async () => {
-    fetchMock.mockResolvedValue(ok(GOOD_BODY));
+    fetchMock.mockImplementation(async () => ok(GOOD_BODY));
 
     await runWithTimers(sparqlQuery('SELECT * {}', '[Test]'));
 
@@ -104,7 +102,7 @@ describe('sparqlQuery', () => {
   });
 
   it('gives up on a body that never parses, quoting what arrived', async () => {
-    fetchMock.mockResolvedValue(ok(MALFORMED_BODY));
+    fetchMock.mockImplementation(async () => ok(MALFORMED_BODY));
 
     // Not repaired, and not swallowed: if Wikidata really serves this every
     // time, the run must stop and the message must show the bytes.
@@ -114,7 +112,7 @@ describe('sparqlQuery', () => {
   });
 
   it('names the size of the body it could not parse, in bytes and not code units', async () => {
-    fetchMock.mockResolvedValue(ok(MALFORMED_BODY));
+    fetchMock.mockImplementation(async () => ok(MALFORMED_BODY));
 
     // The fixture's two counts differ, which is the point: `String.length` would
     // under-report a body full of non-Latin labels, and the number exists to be
@@ -126,6 +124,14 @@ describe('sparqlQuery', () => {
     // a constructed pattern trips the security lint for no benefit here.
     await expect(runWithTimers(sparqlQuery('SELECT * {}', '[Test]', { retries: 0 })))
       .rejects.toThrow(`${bytes} bytes`);
+  });
+
+  it('asks once for an answer of another shape, and names Wikidata and the path without the value', async () => {
+    fetchMock.mockImplementation(async () => ok('{"results": {"bindings": [{"item": {"value": 42}}]}}'));
+
+    await expect(runWithTimers(sparqlQuery('SELECT * {}', '[Test]')))
+      .rejects.toThrow(/^Wikidata answered with a shape its reader does not know: results\.bindings\[0\]\.item\.value is not of the type string$/);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('still retries a 502, which is the case the malformed one was modelled on', async () => {
@@ -140,7 +146,7 @@ describe('sparqlQuery', () => {
   });
 
   it('does not retry a 400, which no amount of waiting will fix', async () => {
-    fetchMock.mockResolvedValue(httpError(400));
+    fetchMock.mockImplementation(async () => httpError(400));
 
     await expect(runWithTimers(sparqlQuery('SELECT bad {}', '[Test]')))
       .rejects.toThrow(/400/);
@@ -148,7 +154,7 @@ describe('sparqlQuery', () => {
   });
 
   it('asks for a deadline the service can honour, not one it clamps', async () => {
-    fetchMock.mockResolvedValue(ok(GOOD_BODY));
+    fetchMock.mockImplementation(async () => ok(GOOD_BODY));
 
     await runWithTimers(sparqlQuery('SELECT * {}', '[Test]'));
 
@@ -177,7 +183,7 @@ describe('sparqlQuery', () => {
   });
 
   it('stops waiting when the budget is spent, rather than on a fixed count', async () => {
-    fetchMock.mockResolvedValue(httpError(503));
+    fetchMock.mockImplementation(async () => httpError(503));
 
     // The distinction the budget exists for: "busy for a minute" is worth
     // riding out, "down" is not, and a count of retries cannot tell them apart
@@ -189,7 +195,7 @@ describe('sparqlQuery', () => {
 
 describe('a run that is stopped while it waits', () => {
   it('wakes out of a backoff instead of sleeping through the cancel', async () => {
-    fetchMock.mockResolvedValue(httpError(503));
+    fetchMock.mockImplementation(async () => httpError(503));
     let cancelled = false;
 
     const query = sparqlQuery('SELECT * {}', '[Test]', {
@@ -207,7 +213,7 @@ describe('a run that is stopped while it waits', () => {
   });
 
   it('spends one budget across the whole run, not one per query', async () => {
-    fetchMock.mockResolvedValue(httpError(503));
+    fetchMock.mockImplementation(async () => httpError(503));
     const budget = new WaitBudget(20000);
 
     // Two questions, one patience. Per query, a collection sending a few hundred
@@ -280,9 +286,7 @@ describe("the query service's processing-time rule", () => {
       const who = String(init.body).includes('Museums') ? 'museums' : 'worship';
       starts.push([who, Date.now()]);
       if (who === 'museums' && starts.filter(([w]) => w === 'museums').length === 1) {
-        return Promise.resolve({
-          ok: false, status: 429, text: async () => 'slow down', headers: new Headers({ 'retry-after': '60' }),
-        } as unknown as Response);
+        return Promise.resolve(new Response('slow down', { status: 429, headers: { 'retry-after': '60' } }));
       }
       return Promise.resolve(ok(GOOD_BODY));
     });
@@ -305,9 +309,7 @@ describe("the query service's processing-time rule", () => {
       const who = String(init.body).includes('Museums') ? 'museums' : 'worship';
       starts.push([who, Date.now()]);
       if (who === 'museums') {
-        return Promise.resolve({
-          ok: false, status: 429, text: async () => 'slow down', headers: new Headers({ 'retry-after': '3600' }),
-        } as unknown as Response);
+        return Promise.resolve(new Response('slow down', { status: 429, headers: { 'retry-after': '3600' } }));
       }
       return Promise.resolve(ok(GOOD_BODY));
     });
@@ -368,7 +370,7 @@ describe('waitMessage', () => {
 
 describe('what a query that never got an answer is called', () => {
   it('names a 5xx after every retry as unanswered, so a caller may ask a smaller question', async () => {
-    fetchMock.mockResolvedValue(httpError(504));
+    fetchMock.mockImplementation(async () => httpError(504));
     await expect(runWithTimers(sparqlQuery('SELECT * {}', '[Test]', { retries: 0 })))
       .rejects.toBeInstanceOf(SparqlUnanswered);
   });

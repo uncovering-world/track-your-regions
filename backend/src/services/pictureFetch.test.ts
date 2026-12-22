@@ -5,7 +5,8 @@
  */
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { fetchPicture } from './pictureFetch.js';
+import { readBytesAnswer } from './outsideAnswer.js';
+import { fetchPicture, PICTURE_TIMEOUT_MS } from './pictureFetch.js';
 
 const FILE_PATH = 'https://commons.wikimedia.org/wiki/Special:FilePath/Algeria_regions_map.png';
 const REDIRECT = 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Algeria_regions_map.png';
@@ -107,6 +108,49 @@ describe('fetchPicture', () => {
     stubFetch({ [FILE_PATH]: () => new Response(null, { status: 404 }) });
 
     expect((await fetchPicture(FILE_PATH, 'test'))?.status).toBe(404);
+  });
+
+  describe('its one deadline', () => {
+    // Node's own timer behind AbortSignal.timeout is out of the fake clock's reach, so the signal is ours.
+    const deadline = () => {
+      const controller = new AbortController();
+      const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal);
+      const pass = () => controller.abort(new DOMException('The operation timed out', 'TimeoutError'));
+      return { timeout, pass, signal: controller.signal };
+    };
+    afterEach(() => vi.restoreAllMocks());
+
+    it('is set once and carried by every hop', async () => {
+      const { timeout, signal } = deadline();
+      const signals: unknown[] = [];
+      const answers = [redirectTo(REDIRECT), redirectTo(UPLOAD), picture()];
+      vi.stubGlobal('fetch', vi.fn(async (_input: string, init?: RequestInit) => {
+        signals.push(init?.signal);
+        return answers.shift()!;
+      }));
+
+      await fetchPicture(FILE_PATH, 'test');
+
+      expect(timeout).toHaveBeenCalledExactlyOnceWith(PICTURE_TIMEOUT_MS);
+      expect(signals).toEqual([signal, signal, signal]);
+    });
+
+    it('ends the read of a body that stopped coming', async () => {
+      const { pass, signal } = deadline();
+      // A host that sends the head and a few bytes, then nothing: fetch errors the body when its signal aborts.
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode('png'));
+          signal.addEventListener('abort', () => controller.error(signal.reason));
+        },
+      }))));
+
+      const response = await fetchPicture(FILE_PATH, 'test');
+      const read = readBytesAnswer(response!, { service: 'Wikimedia Commons', megabytes: 1 });
+      pass();
+
+      await expect(read).rejects.toMatchObject({ name: 'TimeoutError' });
+    });
   });
 
   it('treats a 3xx with no Location as the answer rather than a hop', async () => {

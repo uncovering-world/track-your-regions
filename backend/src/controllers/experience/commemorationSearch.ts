@@ -16,10 +16,12 @@
  * with a name and no link, so a failure of either answers no candidates.
  */
 
-import type { z } from 'zod/v4';
+import { z } from 'zod/v4';
 import type { CommemorationCandidate, CommemorationCandidates } from '../../api/responses/curation.js';
 import { userAgent } from '../../config/userAgent.js';
 import { failure } from '../../middleware/errorHandler.js';
+import { readActionApiAnswer, wikiMap } from '../../services/actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from '../../services/outsideAnswer.js';
 import { actionApiFetch } from '../../services/wikimediaApi.js';
 import { articleUrl } from '../../services/sync/subset/values.js';
 import type { commemorationSearchQuerySchema } from '../../types/index.js';
@@ -34,40 +36,46 @@ const SUBJECT_SEARCH_TIMEOUT_MS = 10000;
 /** A Wikidata item's id, the only kind of entity a subject is. */
 const ITEM = /^Q[1-9]\d*$/;
 
-type Text = { value?: unknown } | undefined;
+/** A text of either answer; that it is one is tested where it is read (`textOf`). */
+const text = z.object({ value: z.unknown().optional() }).optional();
 
 /** One hit of `wbsearchentities`, as far as it is read. */
-interface SearchHit {
-  id?: unknown;
-  label?: unknown;
-  description?: unknown;
-  display?: { label?: Text; description?: Text };
-}
+const searchHitSchema = z.object({
+  id: z.unknown().optional(),
+  label: z.unknown().optional(),
+  description: z.unknown().optional(),
+  display: wikiMap(z.object({ label: text, description: text }).optional()),
+});
+type SearchHit = z.output<typeof searchHitSchema>;
 
 /** One entity of `wbgetentities`, as far as it is read. */
-interface ItemFacts {
-  labels?: { en?: Text };
-  descriptions?: { en?: Text };
-  sitelinks?: { enwiki?: { title?: unknown } };
-}
+const itemFactsSchema = z.object({
+  labels: wikiMap(z.object({ en: text }).optional()),
+  descriptions: wikiMap(z.object({ en: text }).optional()),
+  sitelinks: wikiMap(z.object({ enwiki: z.object({ title: z.unknown().optional() }).optional() }).optional()),
+});
+type ItemFacts = z.output<typeof itemFactsSchema>;
+
+const searchAnswerSchema = z.object({ search: z.array(searchHitSchema).optional() });
+const factsAnswerSchema = z.object({ entities: z.record(z.string(), itemFactsSchema).optional() });
 
 const textOf = (value: unknown): string | null => (typeof value === 'string' && value.trim() ? value.trim() : null);
 
 /** One Action API answer, read whole; anything but a 200 is a failure of the search. */
-async function askWikidata<T>(params: Record<string, string>, signal: AbortSignal): Promise<T> {
+async function askWikidata<S extends z.ZodType>(params: Record<string, string>, signal: AbortSignal, schema: S): Promise<z.output<S>> {
   const url = new URL(WIKIDATA_API);
   for (const [name, value] of Object.entries({ ...params, format: 'json' })) url.searchParams.set(name, value);
   const response = await actionApiFetch(url.toString(), { headers: { 'User-Agent': USER_AGENT }, signal }, {});
   if (!response.ok) throw new Error(`Wikidata answered ${response.status}`);
-  return await response.json() as T;
+  return readActionApiAnswer(response, { service: 'Wikidata', schema, megabytes: ANSWER_MEGABYTES.actionApi });
 }
 
 /** The items the name finds, best match first, at most `SUBJECT_CANDIDATES`. */
 async function searchItems(name: string, signal: AbortSignal): Promise<Array<SearchHit & { id: string }>> {
-  const data = await askWikidata<{ search?: SearchHit[] }>({
+  const data = await askWikidata({
     action: 'wbsearchentities', search: name, type: 'item',
     language: 'en', uselang: 'en', limit: String(SUBJECT_CANDIDATES),
-  }, signal);
+  }, signal, searchAnswerSchema);
   return (data.search ?? [])
     .filter((hit): hit is SearchHit & { id: string } => typeof hit.id === 'string' && ITEM.test(hit.id))
     .slice(0, SUBJECT_CANDIDATES);
@@ -76,10 +84,10 @@ async function searchItems(name: string, signal: AbortSignal): Promise<Array<Sea
 /** The English label, description and English Wikipedia sitelink of each item, by its id. */
 async function factsOf(items: readonly string[], signal: AbortSignal): Promise<Record<string, ItemFacts>> {
   if (items.length === 0) return {};
-  const data = await askWikidata<{ entities?: Record<string, ItemFacts> }>({
+  const data = await askWikidata({
     action: 'wbgetentities', ids: items.join('|'),
     props: 'sitelinks|labels|descriptions', languages: 'en', sitefilter: 'enwiki',
-  }, signal);
+  }, signal, factsAnswerSchema);
   return data.entities ?? {};
 }
 

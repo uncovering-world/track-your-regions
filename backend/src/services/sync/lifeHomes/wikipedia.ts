@@ -10,11 +10,13 @@
  * from one that does not is absent here, so the next run asks for it again.
  */
 
+import { z } from 'zod/v4';
 import { editionHost } from '@tyr/shared/wikipedia';
+import { pagesAnswerSchema, type PageOf } from '../../actionApiAnswer.js';
 import { FURTHER_CHARS, OPENING_CHARS, sentText } from '../../jev/homeQuestion.js';
 import { chunk } from '../wikidataQueries.js';
 import {
-  askedTitles, askWikipediaOnce, nextContinuation, pagesOf, type CategoryAnswer, type CategoryOptions, type CategoryPage,
+  askedTitles, askWikipediaOnce, nextContinuation, pagesOf, type CategoryOptions,
 } from '../wikipediaCategories.js';
 import type { WaitBudget } from '../wikidataUtils.js';
 
@@ -26,14 +28,17 @@ export const ITEMS_AN_ASK = 50;
 /** As many answers as one question of ten articles' links may take: 500 links each. */
 const LINK_ASKS = 60;
 
-/** A page as these questions answer it. */
-interface ArticlePage extends CategoryPage {
-  extract?: string;
-  lastrevid?: number;
-  links?: { title?: string }[];
+/** A page as these questions answer it; what is not named here is not read. */
+const articlesAnswerSchema = pagesAnswerSchema({
+  extract: z.string().optional(),
+  lastrevid: z.number().optional(),
+  links: z.array(z.object({ title: z.string().optional() })).optional(),
+  pageprops: z.object({ wikibase_item: z.string().optional() }).optional(),
   /** A title no page can have. */
-  invalid?: boolean;
-}
+  invalid: z.boolean().optional(),
+});
+type ArticlesAnswer = z.output<typeof articlesAnswerSchema>;
+type ArticlePage = PageOf<ArticlesAnswer>;
 
 /** An article's opening and the revision it is of; `revision` null where the edition holds no such page. */
 export interface Opening { revision: number | null; opening: string }
@@ -44,15 +49,15 @@ export interface WikipediaDoor extends Pick<CategoryOptions, 'userAgent' | 'isCa
 
 const BASE = { action: 'query', redirects: '1', format: 'json', formatversion: '2' };
 
-const ask = (door: WikipediaDoor, wiki: string, params: Record<string, string>, what: string): Promise<CategoryAnswer> =>
+const ask = (door: WikipediaDoor, wiki: string, params: Record<string, string>, what: string): Promise<ArticlesAnswer> =>
   askWikipediaOnce({ ...BASE, ...params },
-    { ...door, modelInput: true, endpoint: `https://${editionHost(wiki)}.wikipedia.org/w/api.php` }, door.budget, what);
+    { ...door, modelInput: true, endpoint: `https://${editionHost(wiki)}.wikipedia.org/w/api.php` }, door.budget, what, articlesAnswerSchema);
 
 /** Each asked title's page, followed through what the edition calls it and where it redirects. */
-function pageByTitle(titles: readonly string[], answer: CategoryAnswer): Map<string, ArticlePage> {
+function pageByTitle(titles: readonly string[], answer: ArticlesAnswer): Map<string, ArticlePage> {
   const asked = askedTitles([...titles], answer);
   const pages = new Map<string, ArticlePage>();
-  for (const page of pagesOf(answer) as ArticlePage[]) {
+  for (const page of pagesOf(answer)) {
     for (const title of asked.get(page.title ?? '') ?? []) pages.set(title, page);
   }
   return pages;
@@ -104,7 +109,7 @@ export async function readLinks(door: WikipediaDoor, wiki: string, titles: reado
   let asks = 0;
   while (more) {
     asks += 1;
-    const answer: CategoryAnswer = await ask(door, wiki, { prop: 'links', plnamespace: '0', pllimit: 'max', titles: titles.join('|'), ...more }, what);
+    const answer: ArticlesAnswer = await ask(door, wiki, { prop: 'links', plnamespace: '0', pllimit: 'max', titles: titles.join('|'), ...more }, what);
     for (const [title, page] of pageByTitle(titles, answer)) {
       links.set(title, [...(links.get(title) ?? []), ...(page.links ?? []).flatMap(link => (link.title ? [link.title] : []))]);
     }

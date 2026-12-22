@@ -172,7 +172,7 @@ describe('fetchWikipediaCategories', () => {
       error: { code: 'toomanyvalues', info: 'Too many values supplied for parameter "titles".' },
     }), { status: 200 });
     await expect(fetchWikipediaCategories(['Louvre'], { userAgent: 'test', fetchImpl }))
-      .rejects.toThrow(/toomanyvalues.*Too many values/s);
+      .rejects.toThrow(/Wikipedia answered with a refusal: toomanyvalues/);
   });
 
   it('throws when a 200 carries no query at all', async () => {

@@ -87,10 +87,7 @@ describe('osmBatchQuery', () => {
 describe('qleverOsmDoor', () => {
   afterEach(() => { vi.useRealTimers(); });
 
-  const answer = (bindings: SparqlBinding[]) => ({
-    ok: true,
-    json: async () => ({ results: { bindings } }),
-  }) as unknown as Response;
+  const answer = (bindings: SparqlBinding[]) => new Response(JSON.stringify({ results: { bindings } }));
 
   /**
    * The backoff run on fake timers, so waiting out a 503 costs the suite
@@ -140,9 +137,7 @@ describe('qleverOsmDoor', () => {
     const fetchImpl = vi.fn(async () => {
       call += 1;
       if (call === 1) {
-        return {
-          ok: false, status: 503, headers: { get: () => null }, text: async () => 'busy',
-        } as unknown as Response;
+        return new Response('busy', { status: 503 });
       }
       return answer([{ q: { value: 'Q1' } }]);
     });
@@ -170,10 +165,9 @@ describe('qleverOsmDoor', () => {
     const fetchImpl = vi.fn(async () => {
       call += 1;
       if (call === 1) {
-        return {
-          ok: true,
-          json: async () => { throw Object.assign(new Error('The operation was aborted'), { name: 'AbortError' }); },
-        } as unknown as Response;
+        return new Response(new ReadableStream({
+          pull(controller) { controller.error(new DOMException('This operation was aborted', 'AbortError')); },
+        }));
       }
       return answer([{ q: { value: 'Q1' } }]);
     });
@@ -190,9 +184,7 @@ describe('qleverOsmDoor', () => {
   });
 
   it('gives up loudly on a refusal it may not retry', async () => {
-    const fetchImpl = vi.fn(async () => ({
-      ok: false, status: 400, headers: { get: () => null }, text: async () => 'bad query',
-    }) as unknown as Response);
+    const fetchImpl = vi.fn(async () => new Response('bad query', { status: 400 }));
     const door = qleverOsmDoor({ cancel: false, statusMessage: '' }, new WaitBudget(60000), '[T]', {
       fetchImpl: fetchImpl as unknown as typeof fetch,
     });

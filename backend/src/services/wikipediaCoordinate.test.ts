@@ -50,6 +50,16 @@ describe('articleCoordinate', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ['an answer of another shape', { query: { pages: { 7: { coordinates: 'none' } } } }],
+    ['a refusal sent with HTTP 200', { error: { code: 'maxlag', info: 'Waiting for a database server' } }],
+  ])('answers null for %s, and asks again next time', async (_what, body) => {
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(body)));
+    expect(await articleCoordinate(ACHEIROPOIETOS)).toBeNull();
+    fetchMock.mockResolvedValueOnce(pages([{ lat: 40.63, lon: 22.94, primary: true }]));
+    expect(await articleCoordinate(ACHEIROPOIETOS)).toEqual({ latitude: 40.63, longitude: 22.94 });
+  });
+
   it('draws no point off the Earth', async () => {
     fetchMock.mockResolvedValue(pages([{ lat: 4.5, lon: 137.4, primary: true, globe: 'mars' }]));
     expect(await articleCoordinate('https://en.wikipedia.org/wiki/Gale_(crater)')).toBeNull();

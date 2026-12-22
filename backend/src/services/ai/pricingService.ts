@@ -5,6 +5,8 @@
  * Can auto-update from litellm's community-maintained pricing database.
  */
 
+import { z } from 'zod/v4';
+import { ANSWER_MEGABYTES, readJsonAnswer } from '../outsideAnswer.js';
 import type { PricingUpdated } from '../../api/responses/adminAi.js';
 import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
@@ -189,13 +191,18 @@ const LITELLM_PRICING_URL =
 const PRICING_USER_AGENT = userAgent({ purpose: 'model pricing update' });
 const PRICING_TIMEOUT_MS = 30000;
 
-interface LiteLLMEntry {
-  input_cost_per_token?: number;
-  output_cost_per_token?: number;
-  cache_read_input_token_cost?: number;
-  litellm_provider?: string;
-  mode?: string;
-}
+/** The prices of one model, whichever provider sells it. */
+const liteLLMEntrySchema = z.object({
+  input_cost_per_token: z.number().nullish(),
+  output_cost_per_token: z.number().nullish(),
+  cache_read_input_token_cost: z.number().nullish(),
+  litellm_provider: z.string().nullish(),
+  mode: z.string().nullish(),
+});
+type LiteLLMEntry = z.output<typeof liteLLMEntrySchema>;
+
+/** The list: an entry per model, each held to its shape on its own, so an odd one leaves out itself alone. */
+const priceListSchema = z.record(z.string(), z.unknown());
 
 interface OpenAIModelEntry {
   model: string;
@@ -226,12 +233,14 @@ function mapLiteLLMEntry(key: string, entry: LiteLLMEntry): OpenAIModelEntry | n
 }
 
 /**
- * Extract OpenAI text model pricing entries from a raw litellm pricing map.
+ * Extract OpenAI text model pricing entries from a raw litellm pricing map. An
+ * entry of another shape is left out, as a model the list does not price is.
  */
-function extractOpenAIModels(data: Record<string, LiteLLMEntry>): OpenAIModelEntry[] {
+function extractOpenAIModels(data: Record<string, unknown>): OpenAIModelEntry[] {
   const models: OpenAIModelEntry[] = [];
   for (const [key, entry] of Object.entries(data)) {
-    const mapped = mapLiteLLMEntry(key, entry);
+    const fitted = liteLLMEntrySchema.safeParse(entry);
+    const mapped = fitted.success ? mapLiteLLMEntry(key, fitted.data) : null;
     if (mapped) models.push(mapped);
   }
   return models;
@@ -297,7 +306,9 @@ export async function updatePricingFromRemote(): Promise<PricingUpdated> {
     throw new Error(`Failed to fetch pricing: ${response.status} ${response.statusText}`);
   }
 
-  const data = (await response.json()) as Record<string, LiteLLMEntry>;
+  const data = await readJsonAnswer(response, {
+    service: 'LiteLLM\'s price list', schema: priceListSchema, megabytes: ANSWER_MEGABYTES.priceList,
+  });
   const openaiModels = extractOpenAIModels(data);
 
   if (openaiModels.length === 0) {

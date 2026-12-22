@@ -19,32 +19,36 @@
  * hole that sits in no outer ring is dropped rather than drawn on its own.
  */
 
-/** One vertex as Overpass writes it. */
-export interface OverpassPoint {
-  lat: number;
-  lon: number;
-}
+import { z } from 'zod/v4';
 
-export interface OverpassMember {
-  type: 'node' | 'way' | 'relation';
-  ref: number;
-  role?: string;
+const objectType = z.enum(['node', 'way', 'relation']);
+
+/** One vertex as Overpass writes it. */
+const overpassPointSchema = z.object({ lat: z.number(), lon: z.number() });
+export type OverpassPoint = z.output<typeof overpassPointSchema>;
+
+const overpassMemberSchema = z.object({
+  type: objectType,
+  ref: z.number(),
+  role: z.string().optional(),
   /** A way member's vertices under `out geom`. */
-  geometry?: OverpassPoint[];
-}
+  geometry: z.array(overpassPointSchema).optional(),
+});
+export type OverpassMember = z.output<typeof overpassMemberSchema>;
 
 /** One element of an Overpass JSON answer, with what `out tags` or `out geom` put on it. */
-export interface OverpassElement {
-  type: 'node' | 'way' | 'relation';
-  id: number;
-  tags?: Record<string, string>;
-  lat?: number;
-  lon?: number;
+export const overpassElementSchema = z.object({
+  type: objectType,
+  id: z.number(),
+  tags: z.record(z.string(), z.string()).optional(),
+  lat: z.number().optional(),
+  lon: z.number().optional(),
   /** A way's or a relation's centre under `out center`. */
-  center?: OverpassPoint;
-  geometry?: OverpassPoint[];
-  members?: OverpassMember[];
-}
+  center: overpassPointSchema.optional(),
+  geometry: z.array(overpassPointSchema).optional(),
+  members: z.array(overpassMemberSchema).optional(),
+});
+export type OverpassElement = z.output<typeof overpassElementSchema>;
 
 /** What the reader stores of a geometry: its type word, and the WKT where one can be drawn. */
 export interface OverpassGeometry {

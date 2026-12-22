@@ -25,12 +25,15 @@
  * rule, one wording for a refusal.
  */
 
+import { z } from 'zod/v4';
 import { articleEdition } from '@tyr/shared/wikipedia';
 import { actionApiFetch } from '../wikimediaApi.js';
 import {
   withRetries, abortOn, exponentialBackoff, backoffFromRetryAfter, RetrySignal, WaitBudget,
   type SourceWait,
 } from './sourceRetry.js';
+import { pagesAnswerSchema, readActionApiAnswer, wikiAt, type PageOf, type WikiEnvelope } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES, readRefusalText } from '../outsideAnswer.js';
 import { assertRobotsAllow, RobotsRefusal } from '../robots/robotsSignals.js';
 
 /** Exported for the walk next door, so both questions log under one name. */
@@ -74,29 +77,13 @@ const CATEGORY_QUERY: Record<string, string> = {
   redirects: '1', format: 'json', formatversion: '2',
 };
 
-/** A page the API has no article for carries `missing` and no categories, so an empty list falls out. */
-export interface CategoryPage {
-  title?: string;
-  missing?: boolean;
-  categories?: { title?: string }[];
-  /** Which Wikidata item the article is about, where the question asked for it. */
-  pageprops?: { wikibase_item?: string };
-}
-interface TitleHop { from: string; to: string }
-
-export interface CategoryAnswer {
-  query?: {
-    /** An array under `formatversion=2`, an object keyed by page id under version 1. */
-    pages?: CategoryPage[] | Record<string, CategoryPage>;
-    redirects?: TitleHop[];
-    normalized?: TitleHop[];
-    /** What a `list=categorymembers` question answers with: the members themselves. */
-    categorymembers?: { title?: string }[];
-  };
-  continue?: Record<string, string>;
-  /** The Action API's way of saying no inside an HTTP 200. */
-  error?: { code?: string; info?: string };
-}
+/** An article's categories, and which Wikidata item it is about, where the question asked for it. */
+export const categoryAnswerSchema = pagesAnswerSchema({
+  categories: z.array(z.object({ title: z.string().optional() })).optional(),
+  pageprops: z.object({ wikibase_item: z.string().optional() }).optional(),
+});
+export type CategoryAnswer = z.output<typeof categoryAnswerSchema>;
+type CategoryPage = PageOf<CategoryAnswer>;
 
 export interface CategoryOptions {
   userAgent: string;
@@ -143,10 +130,12 @@ export interface CategoryOptions {
    * transport, and every other caller reads the English categories.
    */
   endpoint?: string;
+  /** The most one answer may hold (`ANSWER_MEGABYTES`); an Action API answer's unless the question reads whole items. */
+  megabytes?: number;
 }
 
 async function handleHttpError(response: Response, attempt: number): Promise<never> {
-  const text = await response.text();
+  const text = await readRefusalText(response);
   if (attempt < CATEGORY_MAX_RETRIES && (response.status >= 500 || response.status === 429)) {
     const retryAfter = Number(response.headers.get('retry-after'));
     throw new RetrySignal(
@@ -160,8 +149,8 @@ async function handleHttpError(response: Response, attempt: number): Promise<nev
 /**
  * What is worth another attempt: a timeout, a dropped connection, and the
  * statuses `handleHttpError` already turned into a signal. A body that will not
- * parse is not — the Commons client reads its errors the same way, and a wiki
- * answering HTML answers HTML again a minute later.
+ * parse, or is not of the shape asked for, is not — the Commons client reads its
+ * errors the same way, and a wiki answering HTML answers HTML again a minute later.
  */
 function classify(error: unknown, attempt: number, retries: number): RetrySignal | Error {
   if (error instanceof RetrySignal) return error;
@@ -173,40 +162,6 @@ function classify(error: unknown, attempt: number, retries: number): RetrySignal
     );
   }
   return error instanceof Error ? error : new Error(String(error));
-}
-
-/**
- * Which of the API's own refusals are worth waiting out: `maxlag` is the
- * replication lag every Wikimedia API asks a bot to back off on, and
- * `internal_api_error_*` is their 500 wearing a 200.
- */
-function isRetriableApiError(code: string): boolean {
-  return code === 'maxlag' || code.startsWith('internal_api_error');
-}
-
-/**
- * A 200 that says no, caught rather than read as an answer.
- *
- * The Action API refuses inside a 200, with an `error` object. Taken at face
- * value that is fifty museums with no categories — which is fifty museums this
- * kind refuses — on a run whose log said success. That is the silent refusal
- * this module exists to prevent, so it is an error like any other and the
- * retriable codes wait like a 503.
- *
- * What it does *not* judge is an answer with no `query` at all. For a batch of
- * titles that is the same silence and the caller says so
- * (`readBatch`); for a category with no articles in it, it is the whole truth —
- * the live API answers a generator that matched nothing exactly that way.
- */
-function failOnApiError(answer: CategoryAnswer, attempt: number): void {
-  const { code, info } = answer.error ?? {};
-  if (!(code ?? info)) return;
-  if (attempt < CATEGORY_MAX_RETRIES && code && isRetriableApiError(code)) {
-    throw new RetrySignal(
-      exponentialBackoff(attempt, CATEGORY_BACKOFF_CEILING_MS), `Wikipedia ${code}`,
-    );
-  }
-  throw new Error(`Wikipedia API said ${code ?? 'no'}: ${info ?? 'no reason given'}`);
 }
 
 /** A redirect's target, when it is another Wikipedia host; a refusal when it is not. */
@@ -246,7 +201,7 @@ async function postWikipedia(
     redirect: 'manual',
   }, {
     fetchImpl: options.fetchImpl, unattended: options.unattended === true, isCancelled: options.isCancelled,
-    timeoutMs: options.timeoutMs ?? CATEGORY_TIMEOUT_MS,
+    timeoutMs: options.timeoutMs ?? CATEGORY_TIMEOUT_MS, megabytes: options.megabytes,
   });
   await assertRobotsAllow(endpoint, { modelInput: options.modelInput });
   const first = await send(endpoint);
@@ -255,22 +210,19 @@ async function postWikipedia(
   return target ? send(target) : first;
 }
 
-async function askWikipedia(
-  params: Record<string, string>, options: CategoryOptions, attempt: number,
-): Promise<CategoryAnswer> {
+async function askWikipedia<A extends WikiEnvelope>(
+  params: Record<string, string>, options: CategoryOptions, attempt: number, schema: z.ZodType<A>,
+): Promise<A> {
   const body = new URLSearchParams(params);
   const { signal, release } = abortOn(null, options.isCancelled);
   try {
-    const response = await postWikipedia(options.endpoint ?? ENWIKI_API, body, options, signal);
+    const endpoint = options.endpoint ?? ENWIKI_API;
+    const response = await postWikipedia(endpoint, body, options, signal);
     if (!response.ok) await handleHttpError(response, attempt);
-    let answer: CategoryAnswer;
-    try {
-      answer = await response.json() as CategoryAnswer;
-    } catch {
-      throw new Error('Wikipedia answered with something that is not JSON');
-    }
-    failOnApiError(answer, attempt);
-    return answer;
+    return await readActionApiAnswer(response, {
+      service: wikiAt(endpoint), schema, megabytes: options.megabytes ?? ANSWER_MEGABYTES.actionApi,
+      attempt, retries: CATEGORY_MAX_RETRIES, ceilingMs: CATEGORY_BACKOFF_CEILING_MS,
+    });
   } finally {
     release();
   }
@@ -282,17 +234,25 @@ async function askWikipedia(
  *
  * Exported for the members walk next door: both questions go to the same
  * endpoint under the same retry rule and the same patience, and a second copy
- * of this would be a second way for a lost answer to read as a fact.
+ * of this would be a second way for a lost answer to read as a fact. A question
+ * about anything but categories passes the `schema` its answer is read by.
  */
+export async function askWikipediaOnce<A extends WikiEnvelope>(
+  params: Record<string, string>, options: CategoryOptions, budget: WaitBudget, what: string, schema: z.ZodType<A>,
+): Promise<A>;
 export async function askWikipediaOnce(
   params: Record<string, string>, options: CategoryOptions, budget: WaitBudget, what: string,
-): Promise<CategoryAnswer> {
+): Promise<CategoryAnswer>;
+export async function askWikipediaOnce(
+  params: Record<string, string>, options: CategoryOptions, budget: WaitBudget, what: string,
+  schema: z.ZodType<WikiEnvelope> = categoryAnswerSchema,
+): Promise<WikiEnvelope> {
   try {
     // maxlag only where the budget covers the first wait a lag refusal asks for: with less,
     // withRetries refuses that wait and the read is lost to a lag it could have outlasted.
     const firstWait = exponentialBackoff(0, CATEGORY_BACKOFF_CEILING_MS);
     const asked = { ...options, unattended: options.unattended ?? budget.remainingMs >= firstWait };
-    return await withRetries((attempt) => askWikipedia(params, asked, attempt), {
+    return await withRetries((attempt) => askWikipedia(params, asked, attempt, schema), {
       logPrefix: LOG_PREFIX, retries: CATEGORY_MAX_RETRIES, budget,
       isCancelled: options.isCancelled, onWait: options.onWait, classify,
     });
@@ -320,7 +280,7 @@ export async function askWikipediaOnce(
  * Wikipedia's (#887).
  */
 export function nextContinuation(
-  answer: CategoryAnswer, asks: number, what: string, cap = MAX_ASKS_PER_QUESTION,
+  answer: WikiEnvelope, asks: number, what: string, cap = MAX_ASKS_PER_QUESTION,
 ): Record<string, string> | undefined {
   const cont = answer.continue && Object.keys(answer.continue).length > 0
     ? answer.continue : undefined;
@@ -332,11 +292,14 @@ export function nextContinuation(
   return cont;
 }
 
-/** Both shapes of `query.pages`, so a `formatversion` that does not take is not silence. */
-export function pagesOf(answer: CategoryAnswer): CategoryPage[] {
-  const pages = answer.query?.pages;
-  if (!pages) return [];
-  return Array.isArray(pages) ? pages : Object.values(pages);
+/** The pages of an answer; none where it holds no `query`, which the callers that need one check. */
+export function pagesOf<P>(answer: { query?: { pages?: P[] } }): P[] {
+  return answer.query?.pages ?? [];
+}
+
+/** The part of an answer `askedTitles` reads: how the wiki rewrote the titles asked. */
+export interface TitleHops {
+  query?: Pick<NonNullable<CategoryAnswer['query']>, 'normalized' | 'redirects'>;
 }
 
 /**
@@ -356,7 +319,7 @@ export function pagesOf(answer: CategoryAnswer): CategoryPage[] {
  * walks the same hops back for the same reason: two tags that normalise
  * together are two objects, and both are filed under the item.
  */
-export function askedTitles(titles: string[], answer: CategoryAnswer): Map<string, string[]> {
+export function askedTitles(titles: string[], answer: TitleHops): Map<string, string[]> {
   const asked = new Map(titles.map((title) => [title, [title]]));
   for (const hop of [...(answer.query?.normalized ?? []), ...(answer.query?.redirects ?? [])]) {
     const original = asked.get(hop.from);

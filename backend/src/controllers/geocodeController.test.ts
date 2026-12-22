@@ -41,6 +41,17 @@ describe('searchPlaces', () => {
       .rejects.toMatchObject({ statusCode: 502, message: 'Geocode search failed' });
   });
 
+  it('answers 502 when Nominatim answers in another shape, never a list with holes in it', async () => {
+    reply([{ display_name: KREMLIN, lat: 55.7990218, lon: 49.1061691 }]);
+    await expect(search({ q: 'Kremlin, Kazan' }))
+      .rejects.toMatchObject({ statusCode: 502, message: 'Geocode search failed' });
+  });
+
+  it('reads a place without tags, which Nominatim answers as null', async () => {
+    reply([{ display_name: STREET, lat: '55.7954296', lon: '49.1112151', type: 'unclassified', extratags: null }]);
+    expect((await search({ q: 'Kremlyovskaya Street' })).results[0].wikidataId).toBeNull();
+  });
+
   it('answers 504 when Nominatim does not answer before the deadline', async () => {
     fetchMock.mockRejectedValueOnce(new DOMException('The operation was aborted due to timeout', 'TimeoutError'));
     await expect(search({ q: 'Kul Sharif Mosque' }))
@@ -116,6 +127,11 @@ describe('suggestImage', () => {
       wikidataId: 'Q204871',
       coordinates: { lat: 50.086388888889, lng: 14.411944444444 },
     });
+  });
+
+  it('answers a failure when Wikidata refuses the search, never that no picture was found', async () => {
+    reply({ error: { code: 'ratelimited', info: 'You have exceeded your rate limit.' } });
+    await expect(suggest({ name: 'Charles Bridge' })).rejects.toMatchObject({ message: 'Image suggestion failed' });
   });
 
   it('answers no coordinate the item states on another globe', async () => {

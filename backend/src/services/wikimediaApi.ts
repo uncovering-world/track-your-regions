@@ -19,8 +19,12 @@
  * what it reads of the body. The turn decides when a request leaves, and holds
  * until its body has arrived: the answer is read inside the turn and handed
  * back whole, so a slow body neither overlaps the next request nor escapes the
- * pause a slow answer asks for. The answers are small JSON or wikitext.
+ * pause a slow answer asks for. No more of a body is taken in than the caller's
+ * `megabytes` (`outsideAnswer.ts`): one that is larger ends the request there.
  */
+
+import { wikiAt } from './actionApiAnswer.js';
+import { ANSWER_MEGABYTES, readBytesAnswer, readRefusalText } from './outsideAnswer.js';
 
 /** The gap between two requests that answered quickly: under five a second. */
 export const ACTION_API_GAP_MS = 250;
@@ -53,6 +57,8 @@ export interface ActionApiOptions {
    * spends a caller's patience. Joined with any signal the caller passes.
    */
   timeoutMs?: number;
+  /** The most the answer may hold; `ANSWER_MEGABYTES.actionApi` unless the caller reads something larger. */
+  megabytes?: number;
 }
 
 let turn: Promise<void> = Promise.resolve();
@@ -137,9 +143,16 @@ function notSent(signal: AbortSignal | null | undefined): Error {
 /** The statuses a Response may not carry a body with. */
 const NULL_BODY_STATUSES = new Set([101, 204, 205, 304]);
 
+/** The body read whole, or the start of a refusal's, which its status speaks for. */
+async function bodyOf(response: Response, address: string, megabytes: number): Promise<Uint8Array<ArrayBuffer> | string | null> {
+  if (NULL_BODY_STATUSES.has(response.status)) return null;
+  if (!response.ok) return readRefusalText(response);
+  return new Uint8Array(await readBytesAnswer(response, { service: wikiAt(address), megabytes }));
+}
+
 /** The answer read whole, so the turn is held until the last byte arrived. */
-async function readWhole(response: Response): Promise<Response> {
-  const body = NULL_BODY_STATUSES.has(response.status) ? null : await response.arrayBuffer();
+async function readWhole(response: Response, address: string, megabytes: number): Promise<Response> {
+  const body = await bodyOf(response, address, megabytes);
   return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
 }
 
@@ -172,7 +185,9 @@ async function oneTurn(url: string | URL, init: RequestInit, options: ActionApiO
       const signals = [request.signal, options.timeoutMs === undefined ? undefined : AbortSignal.timeout(options.timeoutMs)]
         .filter((signal): signal is AbortSignal => !!signal);
       const signal = signals.length > 1 ? AbortSignal.any(signals) : signals[0];
-      const response = await readWhole(await (options.fetchImpl ?? fetch)(address, { ...request, signal }));
+      const response = await readWhole(
+        await (options.fetchImpl ?? fetch)(address, { ...request, signal }), address, options.megabytes ?? ANSWER_MEGABYTES.actionApi,
+      );
       const hold = holdOf(response);
       if (hold > 0) heldUntil = Math.max(heldUntil, Date.now() + hold);
       return response;

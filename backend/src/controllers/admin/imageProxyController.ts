@@ -7,6 +7,7 @@
 import type { z } from 'zod/v4';
 import type { ImageBody } from '../../api/route.js';
 import { badRequest, failure } from '../../middleware/errorHandler.js';
+import { ANSWER_MEGABYTES, readBytesAnswer } from '../../services/outsideAnswer.js';
 import { fetchPicture } from '../../services/pictureFetch.js';
 import type { imageProxyQuerySchema } from '../../types/index.js';
 
@@ -29,7 +30,7 @@ export async function proxyImage(
   const contentType = response.headers.get('content-type') || 'image/png';
   if (!contentType.startsWith('image/')) throw badRequest('URL did not return an image');
   try {
-    return { contentType, bytes: Buffer.from(await response.arrayBuffer()) };
+    return { contentType, bytes: await readBytesAnswer(response, { service: 'Wikimedia Commons', megabytes: ANSWER_MEGABYTES.picture }) };
   } catch (err) {
     console.error('Image proxy error:', err);
     throw failure('Failed to fetch image', 502);

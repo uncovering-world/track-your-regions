@@ -30,7 +30,10 @@
  * is stored.
  */
 
+import { z } from 'zod/v4';
 import { actionApiFetch } from '../wikimediaApi.js';
+import { extmetadataSchema, readActionApiAnswer, type PageOf } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES, readRefusalText } from '../outsideAnswer.js';
 import {
   withRetries,
   abortOn,
@@ -241,12 +244,16 @@ export function safeHttpUrl(value: string | null | undefined): string | null {
   return isStorableHttpUrl(trimmed) ? new URL(trimmed).href : null;
 }
 
-interface ExtMetadataValue { value?: string }
-interface CommonsPage {
-  title?: string;
-  missing?: boolean;
-  imageinfo?: Array<{ extmetadata?: Record<string, ExtMetadataValue> }>;
-}
+const creditAnswerSchema = z.object({
+  query: z.object({
+    pages: z.array(z.object({
+      title: z.string().optional(),
+      missing: z.unknown().optional(),
+      imageinfo: z.array(z.object({ extmetadata: extmetadataSchema })).optional(),
+    })).optional(),
+  }).optional(),
+});
+type CommonsPage = PageOf<z.output<typeof creditAnswerSchema>>;
 
 /**
  * What one title costs the query string, measured the way the query is built.
@@ -297,7 +304,7 @@ export function batchTitles(names: string[]): string[][] {
 }
 
 async function handleHttpError(response: Response, attempt: number, retries: number): Promise<never> {
-  const text = await response.text();
+  const text = await readRefusalText(response);
   const retriable = response.status >= 500 || response.status === 429;
   if (attempt < retries && retriable) {
     const retryAfter = Number(response.headers.get('retry-after'));
@@ -346,7 +353,10 @@ async function askCommons(
       signal,
     }, { isCancelled, timeoutMs });
     if (!response.ok) await handleHttpError(response, attempt, CREDIT_MAX_RETRIES);
-    const data = await response.json() as { query?: { pages?: CommonsPage[] } };
+    const data = await readActionApiAnswer(response, {
+      service: 'Wikimedia Commons', schema: creditAnswerSchema, megabytes: ANSWER_MEGABYTES.actionApi,
+      attempt, retries: CREDIT_MAX_RETRIES, ceilingMs: CREDIT_BACKOFF_CEILING_MS,
+    });
     return data.query?.pages ?? [];
   } finally {
     release();

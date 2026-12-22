@@ -1,8 +1,11 @@
+import { z } from 'zod/v4';
 import { pool } from '../../db/index.js';
+import { readActionApiAnswer } from '../actionApiAnswer.js';
+import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { actionApiFetch } from '../wikimediaApi.js';
 import type { PoolClient } from 'pg';
 import { userAgent } from '../../config/userAgent.js';
-import { assertRobotsAllow, RobotsRefusal } from '../robots/robotsSignals.js';
+import { assertRobotsAllow } from '../robots/robotsSignals.js';
 
 // World-view import machinery, and it says so wherever it is called from: an
 // unattended run walking every region, or one Commons map an admin's review
@@ -71,11 +74,31 @@ const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const ATTRIBUTION_MAX = 300;
 
 /** The parts of a Commons map data file (content model `Map.JsonConfig`) the store reads. */
-interface CommonsMapData {
-  license?: unknown;
-  sources?: unknown;
-  data?: { features?: Array<{ geometry?: unknown; properties?: Record<string, string> }> };
-}
+const commonsMapSchema = z.object({
+  license: z.unknown().optional(),
+  sources: z.unknown().optional(),
+  data: z.object({
+    features: z.array(z.object({
+      geometry: z.unknown().optional(),
+      properties: z.object({ title: z.unknown().optional(), fill: z.unknown().optional() }).nullish(),
+    })).optional(),
+  }).optional(),
+});
+type CommonsMapData = z.output<typeof commonsMapSchema>;
+
+/** The Action API's answer about the file's page. */
+const commonsPageAnswerSchema = z.object({
+  query: z.object({
+    pages: z.array(z.object({
+      revisions: z.array(z.object({
+        slots: z.object({ main: z.object({ content: z.unknown().optional() }).optional() }).optional(),
+      })).optional(),
+    })).optional(),
+  }).optional(),
+});
+
+/** What asking Commons for a file came to: the file, no map under that name, or no answer to go by. */
+type CommonsMapRead = { map: CommonsMapData | null } | 'unread';
 
 /** Wikitext as plain text: a wikilink `[[target|label]]` shown by its target. */
 function plainWikitext(text: string): string {
@@ -84,19 +107,55 @@ function plainWikitext(text: string): string {
 }
 
 /**
- * The file's content as the Action API answers it, or null where the page is
- * missing or holds none. The API answers most of its refusals (`ratelimited`,
- * `maxlag`) with HTTP 200 and an `error` body, which says nothing about the
- * file: that answer is `'refused'`, so it is asked again, as a 429 is.
+ * The file as its page holds it. The content is somebody's upload and not the
+ * service's answer, so content that is no map says that of the file: null, as
+ * a page that is missing or holds none.
  */
-async function readCommonsMapData(response: Response): Promise<CommonsMapData | null | 'refused'> {
-  const answer = await response.json() as {
-    error?: unknown;
-    query?: { pages?: Array<{ revisions?: Array<{ slots?: { main?: { content?: unknown } } }> }> };
-  };
-  if (answer.error !== undefined) return 'refused';
-  const content = answer.query?.pages?.[0]?.revisions?.[0]?.slots?.main?.content;
-  return typeof content === 'string' ? JSON.parse(content) as CommonsMapData : null;
+function commonsMapOf(content: unknown): CommonsMapData | null {
+  if (typeof content !== 'string') return null;
+  try {
+    return commonsMapSchema.safeParse(JSON.parse(content)).data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Ask Commons for the file. A refusal says nothing about the file, whichever
+ * way it comes: that is `'unread'`, as an outage and an answer that does not
+ * fit are, so the next match asks again.
+ */
+async function askCommonsMap(commonsFile: string): Promise<CommonsMapRead> {
+  try {
+    const url = new URL(COMMONS_API);
+    url.search = new URLSearchParams({
+      action: 'query',
+      prop: 'revisions',
+      rvprop: 'content',
+      rvslots: 'main',
+      titles: `Data:${commonsFile}`,
+      format: 'json',
+      formatversion: '2',
+    }).toString();
+    await assertRobotsAllow(url.toString());
+    const response = await actionApiFetch(url, {
+      headers: { 'User-Agent': USER_AGENT },
+    // No maxlag: a lag refusal here would read as a map that is not there for this
+    // run, and this read has no retry to wait one out.
+    }, { timeoutMs: 15000, megabytes: ANSWER_MEGABYTES.commonsMap });
+
+    if (!response.ok) {
+      console.warn(`[GeoshapeCache] Commons HTTP ${response.status} for ${commonsFile}`);
+      return response.status === 429 || response.status >= 500 ? 'unread' : { map: null };
+    }
+    const answer = await readActionApiAnswer(response, {
+      service: 'Wikimedia Commons', schema: commonsPageAnswerSchema, megabytes: ANSWER_MEGABYTES.commonsMap,
+    });
+    return { map: commonsMapOf(answer.query?.pages?.[0]?.revisions?.[0]?.slots?.main?.content) };
+  } catch (err) {
+    console.error('[GeoshapeCache] Failed to fetch Commons map %s:', commonsFile, err);
+    return 'unread';
+  }
 }
 
 async function markCommonsMapUnavailable(cacheKey: string): Promise<void> {
@@ -118,7 +177,8 @@ async function markCommonsMapUnavailable(cacheKey: string): Promise<void> {
  * the licence the file declares (`license`, ODbL for a map drawn from
  * OpenStreetMap) and what it was drawn from (`sources`). A shape is drawn on the
  * admin's import dialogs with that credit (`shapeCredit.ts`, #2085), so it is
- * kept with them, and a file that declares no licence is kept as no shape.
+ * kept with them, and a file that declares no licence is kept as no shape. A
+ * read Commons did not answer is kept as nothing, so the next match asks again.
  *
  * Stores geometry in wikidata_geoshapes using "commons:{filename}" as the key.
  */
@@ -136,37 +196,11 @@ export async function getOrFetchCommonsMapGeoshape(commonsFile: string): Promise
 
   await acquireFetchSlot();
 
+  const read = await askCommonsMap(commonsFile);
+  if (read === 'unread') return { available: false };
+  const { map } = read;
+
   try {
-    const url = new URL(COMMONS_API);
-    url.search = new URLSearchParams({
-      action: 'query',
-      prop: 'revisions',
-      rvprop: 'content',
-      rvslots: 'main',
-      titles: `Data:${commonsFile}`,
-      format: 'json',
-      formatversion: '2',
-    }).toString();
-    await assertRobotsAllow(url.toString());
-    const response = await actionApiFetch(url, {
-      headers: { 'User-Agent': USER_AGENT },
-    // No maxlag: a lag refusal here would read as a map that is not there for this
-    // run, and this read has no retry to wait one out.
-    }, { timeoutMs: 15000 });
-
-    if (!response.ok) {
-      console.warn(`[GeoshapeCache] Commons HTTP ${response.status} for ${commonsFile}`);
-      // Don't poison the cache for transient errors (429 rate limit, 5xx server errors).
-      const transient = response.status === 429 || response.status >= 500;
-      if (!transient) await markCommonsMapUnavailable(cacheKey);
-      return { available: false };
-    }
-
-    const map = await readCommonsMapData(response);
-    if (map === 'refused') {
-      console.warn(`[GeoshapeCache] Commons refused the read of ${commonsFile}`);
-      return { available: false };
-    }
     const features = map?.data?.features;
     const licence = typeof map?.license === 'string' ? map.license.trim() : '';
     if (!features || features.length === 0 || !features[0]?.geometry || !licence) {
@@ -179,8 +213,8 @@ export async function getOrFetchCommonsMapGeoshape(commonsFile: string): Promise
 
     // Extract metadata from first feature's properties
     const props = features[0].properties ?? {};
-    const title = plainWikitext(props['title'] ?? '');
-    const color = props['fill'] ?? '';
+    const title = typeof props.title === 'string' ? plainWikitext(props.title) : '';
+    const color = typeof props.fill === 'string' ? props.fill : '';
 
     // Store geometry — pipeline for hand-drawn Commons shapes:
     //   ST_Force2D: strip Z coordinates (Commons GeoJSON often has [lon,lat,0])
@@ -217,9 +251,7 @@ export async function getOrFetchCommonsMapGeoshape(commonsFile: string): Promise
 
     return { available: true, title, color };
   } catch (err) {
-    console.error('[GeoshapeCache] Failed to fetch Commons map %s:', commonsFile, err);
-    // A host's refusal says nothing about the map, and is asked again next time.
-    if (err instanceof RobotsRefusal) return { available: false };
+    console.error('[GeoshapeCache] Failed to store Commons map %s:', commonsFile, err);
     await markCommonsMapUnavailable(cacheKey);
     return { available: false };
   }

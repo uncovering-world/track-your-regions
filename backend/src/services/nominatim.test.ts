@@ -13,7 +13,7 @@ let reverseNominatim: typeof Nominatim.reverseNominatim;
 let NominatimError: typeof Nominatim.NominatimError;
 
 const KREMLIN = { display_name: 'Kazan Kremlin', lat: '55.7990218', lon: '49.1061691' };
-const answer = (places: unknown[]) => ({ ok: true, status: 200, json: async () => places });
+const answer = (body: unknown) => new Response(JSON.stringify(body));
 const options = { limit: 1, userAgent: 'nominatim-spec' };
 
 beforeEach(async () => {
@@ -47,7 +47,7 @@ describe('searchNominatim', () => {
   });
 
   it('answers the same question again from its cache, folding case and spaces', async () => {
-    fetchMock.mockResolvedValue(answer([KREMLIN]));
+    fetchMock.mockImplementation(async () => answer([KREMLIN]));
 
     const first = searchNominatim('Kazan Kremlin', options);
     await vi.runAllTimersAsync();
@@ -59,7 +59,7 @@ describe('searchNominatim', () => {
   });
 
   it('asks again once the cached answer is a day old', async () => {
-    fetchMock.mockResolvedValue(answer([KREMLIN]));
+    fetchMock.mockImplementation(async () => answer([KREMLIN]));
 
     const first = searchNominatim('Kazan Kremlin', options);
     await vi.runAllTimersAsync();
@@ -73,7 +73,7 @@ describe('searchNominatim', () => {
   });
 
   it('does not ask again after a refusal, and caches nothing for it', async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 429, json: async () => [] });
+    fetchMock.mockResolvedValue(new Response('[]', { status: 429 }));
 
     const refused = searchNominatim('Kazan Kremlin', options).catch((e: unknown) => e);
     await vi.runAllTimersAsync();
@@ -144,7 +144,7 @@ describe('reverseNominatim', () => {
     const starts: number[] = [];
     fetchMock.mockImplementation(async (url: string) => {
       starts.push(Date.now());
-      return answer(url.includes('/reverse') ? STREET as unknown as unknown[] : [KREMLIN]);
+      return answer(url.includes('/reverse') ? STREET : [KREMLIN]);
     });
     const both = Promise.all([
       searchNominatim('Kazan Kremlin', options),
@@ -163,7 +163,7 @@ describe('reverseNominatim', () => {
   });
 
   it('answers a point a metre from one already asked from its cache', async () => {
-    fetchMock.mockResolvedValue(answer(STREET as unknown as unknown[]));
+    fetchMock.mockImplementation(async () => answer(STREET));
     const first = reverseNominatim(40.642801, 22.963301, { userAgent: 'nominatim-spec' });
     await vi.runAllTimersAsync();
     await first;
@@ -173,7 +173,7 @@ describe('reverseNominatim', () => {
   });
 
   it('reads a point Nominatim holds nothing at as nothing, not as a failure', async () => {
-    fetchMock.mockResolvedValue(answer({ error: 'Unable to geocode' } as unknown as unknown[]));
+    fetchMock.mockImplementation(async () => answer({ error: 'Unable to geocode' }));
     const found = reverseNominatim(36.0, -30.0, { userAgent: 'nominatim-spec' });
     await vi.runAllTimersAsync();
     expect(await found).toEqual({});

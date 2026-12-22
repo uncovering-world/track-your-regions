@@ -126,14 +126,11 @@ describe('overpassOsmDoor', () => {
   beforeEach(() => { resetOverpassTurn(); });
   afterEach(() => { vi.useRealTimers(); });
 
-  const answer = (elements: OverpassElement[], remark?: string) => ({
-    ok: true,
-    json: async () => ({ elements, ...(remark ? { remark } : {}) }),
-  }) as unknown as Response;
+  const answer = (elements: OverpassElement[], remark?: string) =>
+    new Response(JSON.stringify({ elements, ...(remark ? { remark } : {}) }));
 
-  const refusal = (status: number, retryAfter: string | null = null) => ({
-    ok: false, status, headers: { get: () => retryAfter }, text: async () => 'no',
-  }) as unknown as Response;
+  const refusal = (status: number, retryAfter: string | null = null) =>
+    new Response('no', { status, ...(retryAfter === null ? {} : { headers: { 'retry-after': retryAfter } }) });
 
   const progress = () => ({ cancel: false, statusMessage: '' });
 
@@ -358,9 +355,7 @@ describe('overpassOsmDoor', () => {
   });
 
   it('gives up loudly on an answer with no elements in it from every instance', async () => {
-    const fetchImpl = vi.fn<typeof fetch>(async () => ({
-      ok: true, json: async () => ({ version: 0.6 }),
-    }) as unknown as Response);
+    const fetchImpl = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ version: 0.6 })));
     const door = overpassOsmDoor(progress(), new WaitBudget(60000), '[T]', { fetchImpl });
     await expect(door.send('q')).rejects.toThrow(/without any elements/);
   });
