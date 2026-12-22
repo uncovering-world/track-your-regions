@@ -241,6 +241,9 @@ describe('the access tokens from before a request, once the server has restarted
     const access = generateAccessToken((await findUserById(traveller))!);
     const asked = await requestDeletion(traveller);
     await cancelDeletion(traveller, asked!.requestedAt);
+    // A token of the request's own millisecond is refused with those from before it, so this one waits for a later one.
+    const cancelledAt = Date.now();
+    await vi.waitUntil(() => Date.now() > cancelledAt, { interval: 1 });
     const since = generateAccessToken((await findUserById(traveller))!);
     await restarted(async ({ auth, deletion }) => {
       await deletion.restoreTokenCuts();
