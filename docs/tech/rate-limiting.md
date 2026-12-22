@@ -61,7 +61,8 @@ Per-IP limiting for logged-in user actions (tracking visits, viewed treasures).
 
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
-| `authenticatedLimiter` | 1 min | 60 | Every `userRoutes.ts` endpoint (the account, visited regions/experiences/locations, viewed treasures), plus `POST /api/experiences/new-badges/seen` |
+| `authenticatedLimiter` | 1 min | 60 | Every `userRoutes.ts` endpoint but the data export (the account, visited regions/experiences/locations, viewed treasures), plus `POST /api/experiences/new-badges/seen` |
+| `dataExportLimiter` | 1 min | 6 | `GET /api/users/me/export` and `GET /api/users/me/export/csv` (#591): each reads the whole account in one transaction, a statement per world view, so a burst at the tick's budget could hold every database connection |
 
 Declared on each of `userRoutes.ts`'s routes, since all of them require auth (a path under
 `/api/users` that no route declares is a plain 404 that runs no handler). The badge-impression
@@ -338,6 +339,7 @@ When adding a new route, choose the appropriate limiter:
 | Public read (no auth) | `publicReadLimiter` | `middleware/rateLimiter.ts` |
 | Public search / external API call | `searchLimiter` | `middleware/rateLimiter.ts` |
 | Authenticated user action | `authenticatedLimiter` | `middleware/rateLimiter.ts` |
+| A signed-in user's read of everything they own | `dataExportLimiter` | `middleware/rateLimiter.ts` |
 | Auth flow (login, register, etc.) | Create dedicated limiter | `middleware/rateLimiter.ts` |
 | Admin/curator only | None needed | — |
 | Admin/curator, **and** long-running or destructive | `expensiveAdminLimiter` | `middleware/rateLimiter.ts` |
