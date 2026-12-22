@@ -30,6 +30,7 @@ import {
 } from '../experienceMarkers/scene';
 import { markHoveredGround, type GroundUnder } from '../experienceMarkers/groundPointer';
 import { pointInView } from '../../utils/viewBounds';
+import { subtitleOf } from '../shared/lifeWords';
 import { marksOfRow } from '../shared/OpeningMarks';
 import { placeKindNames } from '../../utils/placeKinds';
 
@@ -126,7 +127,7 @@ function previewOf(exp: Experience, at: [number, number]): HoverPreview {
   return {
     experienceId: exp.id,
     experienceName: exp.name,
-    subtitle: exp.subtitle,
+    subtitle: subtitleOf(exp),
     locationId: null,
     locationName: null,
     kindName: placeKindNames(exp),

@@ -20,8 +20,8 @@ const LEOPARDI: CommemoratedSubjectValue = { item: 'Q172599', label: 'Giacomo Le
 const READ: CommemoratedSubjectValue = { ...LEOPARDI, acts: ['lived'], near: false };
 
 /** The fields with their lists held as the dialog's form holds them, and the lists as they stand. */
-function show({ cut = false, marker = true } = {}) {
-  const held: { lines: Record<'commemorates' | 'depicts', CommemoratedSubjectValue[]> } = { lines: { commemorates: [READ], depicts: [] } };
+function show({ cut = false, marker = true, subject = READ } = {}) {
+  const held: { lines: Record<'commemorates' | 'depicts', CommemoratedSubjectValue[]> } = { lines: { commemorates: [subject], depicts: [] } };
   function Form() {
     const [lines, setLines] = useState(held.lines);
     held.lines = lines;
@@ -63,6 +63,36 @@ describe('the fields of a famous person\'s marker', () => {
     expect(held.lines.commemorates).toEqual([{ ...LEOPARDI, acts: ['born', 'lived'], near: false }]);
     fireEvent.click(screen.getByLabelText('Was born'));
     expect(JSON.stringify(held.lines.commemorates)).toBe(JSON.stringify([READ]));
+  });
+
+  it('takes the years, says them in the line, and is back to what it was once they are cleared', () => {
+    const held = show();
+    const [from, until] = [screen.getByLabelText('From year'), screen.getByLabelText('Until year')];
+    fireEvent.change(from, { target: { value: '1833' } });
+    fireEvent.change(until, { target: { value: '1837' } });
+    expect(screen.getByText('Visitors read “Giacomo Leopardi lived here, 1833–1837”')).toBeInTheDocument();
+    expect(held.lines.commemorates).toEqual([{ ...READ, fromYear: 1833, untilYear: 1837 }]);
+    fireEvent.change(until, { target: { value: '1830' } });
+    expect(screen.getByText('The first year is after the last')).toBeInTheDocument();
+    // Four digits at the most, and digits alone.
+    fireEvent.change(until, { target: { value: '18377' } });
+    expect(until).toHaveValue('1830');
+    fireEvent.change(from, { target: { value: '' } });
+    fireEvent.change(until, { target: { value: 'x' } });
+    expect(JSON.stringify(held.lines.commemorates)).toBe(JSON.stringify([READ]));
+  });
+
+  it('leaves a person listed with no life said as they were once a year or a box is taken back', () => {
+    const held = show({ subject: LEOPARDI });
+    const from = screen.getByLabelText('From year');
+    fireEvent.change(from, { target: { value: '1833' } });
+    expect(held.lines.commemorates).toEqual([{ ...LEOPARDI, acts: [], near: false, fromYear: 1833 }]);
+    fireEvent.change(from, { target: { value: '' } });
+    expect(JSON.stringify(held.lines.commemorates)).toBe(JSON.stringify([LEOPARDI]));
+    expect(screen.getByText('Visitors read “Commemorates: Giacomo Leopardi”')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Died'));
+    fireEvent.click(screen.getByLabelText('Died'));
+    expect(JSON.stringify(held.lines.commemorates)).toBe(JSON.stringify([LEOPARDI]));
   });
 
   it('says where the map cut the inscription, and only there', () => {

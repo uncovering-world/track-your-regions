@@ -3,9 +3,10 @@
  * mode's card and Discover's panel alike.
  *
  * On a famous person's marker each person has a line of their own that says
- * what happened there: "Elin Pelin lived, worked and died here", or "Ada
- * Lovelace lived near here". Where the inscription was read as no act, the line says "A place in the life of J. R.
- * R. Tolkien". A list a curator corrected there reads the same way (ADR-0279).
+ * what happened there and when: "Elin Pelin lived, worked and died here", "Ada
+ * Lovelace lived near here", "George Frideric Handel lived and died here,
+ * 1723–1759". Where the inscription was read as no act, the line says "A place
+ * in the life of J. R. R. Tolkien". A list a curator corrected there reads the same way (ADR-0279).
  * On every other place the line is `CommemoratesLine`'s.
  *
  * Under it stands the inscription, in its own language and script, which tells
@@ -24,7 +25,7 @@ import { lifeWords } from './lifeWords';
 
 /** One person's line: what they did here, the name linked to their article as `CommemoratesLine` links it. */
 function LifeLine({ subject }: { subject: CommemoratedSubject }) {
-  const { before, after } = lifeWords(subject.acts ?? [], subject.near);
+  const { before, after } = lifeWords({ acts: subject.acts, near: subject.near, from: subject.from_year, until: subject.until_year });
   const href = safeHref(subject.article_url);
   return (
     <Typography variant="body2">

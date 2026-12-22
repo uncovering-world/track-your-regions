@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { LifeAct } from '@tyr/shared/commemorates';
-import { lifeWords, markedLineParts } from './lifeWords';
+import { lifeLine, markedLineParts, subtitleOf } from './lifeWords';
 
-const said = (name: string, acts: LifeAct[], near?: boolean) => {
-  const { before, after } = lifeWords(acts, near);
-  return `${before}${name}${after}`;
-};
+const said = (name: string, acts: LifeAct[], near?: boolean) => lifeLine(name, { acts, near });
 
-describe('lifeWords', () => {
+describe('lifeLine', () => {
   it('says what happened there', () => {
     expect(said('Albert Einstein', ['worked'])).toBe('Albert Einstein worked here');
     expect(said('Franz Kafka', ['born'])).toBe('Franz Kafka was born here');
@@ -26,6 +23,48 @@ describe('lifeWords', () => {
   it('claims no act where none was read, near or not', () => {
     expect(said('J. R. R. Tolkien', [])).toBe('A place in the life of J. R. R. Tolkien');
     expect(said('Karl Marx', [], true)).toBe('A place in the life of Karl Marx');
+  });
+});
+
+describe('the years of a life at a marker (ADR-0280)', () => {
+  it.each<[string, LifeAct[], number | null, number | null]>([
+    ['Franz Kafka lived here, 1916–1917', ['lived'], 1916, 1917],
+    ['Franz Kafka lived here in 1917', ['lived'], 1917, 1917],
+    ['Franz Kafka lived here from 1916', ['lived'], 1916, null],
+    ['Franz Kafka lived here until 1917', ['lived'], null, 1917],
+    ['Franz Kafka was born here in 1883', ['born'], 1883, null],
+    ['Franz Kafka died here in 1924', ['died'], null, 1924],
+    ['Franz Kafka lived and died here, 1916–1924', ['lived', 'died'], 1916, 1924],
+    ['Franz Kafka lived and worked here and died here in 1924', ['lived', 'worked', 'died'], null, 1924],
+    ['Franz Kafka was born here in 1883 and lived here', ['born', 'lived'], 1883, null],
+    ['A place in the life of Franz Kafka, 1916–1917', [], 1916, 1917],
+    ['A place in the life of Franz Kafka, 1917', [], 1917, 1917],
+    ['A place in the life of Franz Kafka until 1917', [], null, 1917],
+  ])('says "%s"', (line, acts, from, until) => {
+    expect(lifeLine('Franz Kafka', { acts, near: false, from, until })).toBe(line);
+  });
+});
+
+describe('subtitleOf', () => {
+  const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number, near = false) => ({ label, acts, near, from_year, until_year });
+
+  it('says on a marker what happened there and when, without the name its own name gives', () => {
+    expect(subtitleOf({ subtitle: null, marked_lives: [life('Franz Schubert', ['died'], undefined, 1828)] })).toBe('Died here in 1828');
+    expect(subtitleOf({ subtitle: null, marked_lives: [life('Franz Schubert', ['born'], 1797)] })).toBe('Born here in 1797');
+    expect(subtitleOf({ subtitle: null, marked_lives: [life('Ada Lovelace', ['lived'], undefined, undefined, true)] })).toBe('Lived near here');
+    expect(subtitleOf({ subtitle: null, marked_lives: [life('Otto von Bismarck', [], 1832, 1833)] })).toBe('Here, 1832–1833');
+  });
+
+  it('says it once of two people who did the same, and by name where they differ', () => {
+    const villa = [life('Paul Cézanne', ['lived', 'worked']), life('Paul Signac', ['lived', 'worked'])];
+    expect(subtitleOf({ subtitle: null, marked_lives: villa })).toBe('Lived and worked here');
+    expect(subtitleOf({ subtitle: null, marked_lives: [villa[0], life('Paul Signac', ['died'], undefined, 1935)] }))
+      .toBe('Paul Cézanne lived and worked here; Paul Signac died here in 1935');
+  });
+
+  it('keeps a place’s own subtitle, and says nothing where nothing is known', () => {
+    expect(subtitleOf({ subtitle: 'museum in Vienna', marked_lives: [life('Franz Schubert', ['died'])] })).toBe('museum in Vienna');
+    expect([subtitleOf({ subtitle: null }), subtitleOf({ subtitle: null, marked_lives: [life('J. R. R. Tolkien', [])] })]).toEqual([null, null]);
   });
 });
 

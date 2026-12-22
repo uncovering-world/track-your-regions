@@ -23,6 +23,7 @@ import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
+import { subtitleOf } from '../shared/lifeWords';
 import { experienceColor } from '../../utils/kindColors';
 import { cardAsksFinds } from '../../utils/placeKinds';
 import { cardListsPlaces } from '../../api/experienceCardQueries';
@@ -268,6 +269,7 @@ function ExperienceListItemComponent({
   // A whole is ticked by its parts, on its card, so its row shows the state
   // and ticks nothing (#2120).
   const isWhole = experience.has_parts;
+  const subtitle = subtitleOf(experience);
   // One count on the row, the same in every region's list: a whole's over its
   // leaves, "1 of 34" for the Struve Arc in Moldova's list after a station in
   // Finland; a work cast more than once how many places it stands in, each of
@@ -475,8 +477,8 @@ function ExperienceListItemComponent({
               )}
             </TitleRow>
           }
-          // What the place is, in a line under its name (#1795).
-          secondary={experience.subtitle ? <PlaceSubtitle subtitle={experience.subtitle} /> : undefined}
+          // What the place is, or what happened at a marker, in a line under its name (#1795, #1884).
+          secondary={subtitle ? <PlaceSubtitle subtitle={subtitle} /> : undefined}
           secondaryTypographyProps={{ component: 'div' }}
         />
 

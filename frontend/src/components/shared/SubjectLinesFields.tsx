@@ -34,11 +34,14 @@ export function moveBetweenLines(lines: Lines, from: SubjectLine, subject: Comme
  * only on a marker (ADR-0279), so any other line compares and sends as it always did.
  */
 export function subjectValues(
-  read: readonly (Pick<CommemoratedSubject, 'qid' | 'label' | 'article_url' | 'acts' | 'near'> & { role?: string | null })[] | undefined,
+  read: readonly (Pick<CommemoratedSubject, 'qid' | 'label' | 'article_url' | 'acts' | 'near' | 'from_year' | 'until_year'> & { role?: string | null })[] | undefined,
 ): CommemoratedSubjectValue[] {
   return (read ?? []).map(subject => ({
     item: subject.qid, label: subject.label, articleUrl: subject.article_url, ...(subject.role ? { role: subject.role } : {}),
-    ...(subject.acts ? { acts: subject.acts, near: subject.near ?? false } : {}),
+    ...(subject.acts ? {
+      acts: subject.acts, near: subject.near ?? false,
+      ...(subject.from_year ? { fromYear: subject.from_year } : {}), ...(subject.until_year ? { untilYear: subject.until_year } : {}),
+    } : {}),
   }));
 }
 

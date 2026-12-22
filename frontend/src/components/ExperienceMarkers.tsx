@@ -67,6 +67,7 @@ import { locationLabel, pinLabel, pointOfRow } from '../utils/locationLabel';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
 import { placeKindNames } from '../utils/placeKinds';
 import { pointPicture } from '../utils/pointPicture';
+import { subtitleOf } from './shared/lifeWords';
 import { marksOfRow } from './shared/OpeningMarks';
 
 
@@ -89,7 +90,7 @@ function tryHoverSpecificLocation(
     setHoverPreview({
       experienceId: exp.id,
       experienceName: exp.name,
-      subtitle: exp.subtitle,
+      subtitle: subtitleOf(exp),
       locationId: loc.id,
       locationName: pinLabel(loc, places.length),
       kindName: placeKindNames(exp),
@@ -409,7 +410,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     setHoverPreview({
       experienceId: exp.id,
       experienceName: exp.name,
-      subtitle: exp.subtitle,
+      subtitle: subtitleOf(exp),
       locationId: marker.locationId,
       locationName: marker.locationName,
       kindName: placeKindNames(exp),
