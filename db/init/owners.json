@@ -561,6 +561,55 @@
    "function": "keep_one_admin",
    "kind": "invariant",
    "adr": "ADR-0282"
+  },
+  {
+   "trigger": "trg_shown_follows_record_insert",
+   "table": "source_records",
+   "function": "shown_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0287 d7"
+  },
+  {
+   "trigger": "trg_shown_follows_record_update",
+   "table": "source_records",
+   "function": "shown_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0287 d7"
+  },
+  {
+   "trigger": "trg_shown_follows_record_delete",
+   "table": "source_records",
+   "function": "shown_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0287 d7"
+  },
+  {
+   "trigger": "trg_shown_follows_choices",
+   "table": "experience_view_choices",
+   "function": "shown_follows_choices",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0287 d7"
+  },
+  {
+   "trigger": "trg_shown_follows_place",
+   "table": "experiences",
+   "function": "shown_follows_place",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0287 d7"
+  },
+  {
+   "trigger": "trg_shown_follows_outlines",
+   "table": "record_geometries",
+   "function": "shown_follows_outlines",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0287 d7"
+  },
+  {
+   "trigger": "trg_shown_follows_source_order",
+   "table": "experience_sources",
+   "function": "shown_follows_source_order",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0287 d7"
   }
  ],
  "entry_points": [
@@ -698,9 +747,11 @@
   },
   {
    "function": "shown_reading",
-   "does": "answers what the accepted readings of a place in a kind make it show of its five view fields, and with a record a run brings, what they would make it show with that reading accepted; it writes nothing",
+   "does": "answers what a place in a kind shows of its five view fields, and with a record a run brings, what it would show with that reading accepted; it writes nothing",
    "called_by": [
-    "backend/src/db/shownReading.db.test.ts (its specs)"
+    "backend/src/db/shownReading.ts (a run's upsert and its preview)",
+    "backend/src/services/sync/componentContentWriter.ts (what a part's item gives it)",
+    "db/init/08-ground.sql place_reference_point() (the point a place without one is tested by)"
    ]
   }
  ],

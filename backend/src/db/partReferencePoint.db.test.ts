@@ -5,8 +5,8 @@ import { pool } from './index.js';
 /**
  * The point a part of a serial site holding no coordinate is tested and
  * placed by (`place_reference_point()`, `db/init/08-ground.sql`), against
- * PostgreSQL: where `part_stands_at()` stands the point its kind record gives
- * it, as the kind's run asks it (ADR-0244 decision 1, #2652).
+ * PostgreSQL: where `part_stands_at()` stands the point the order of its
+ * sources gives it (ADR-0244 decision 1, ADR-0287, #2652).
  *
  * The fixture is Suyab as the development catalogue held it: a part of the
  * Silk Roads standing on its own outline, the ruins at Ak-Beshim, which an
@@ -25,8 +25,6 @@ const EAST = { lon: 75.2667, lat: 42.8 };
 /** A point on the ruins 150 m north of the list's point. */
 const ON_RUINS = { lon: 75.20333, lat: 42.80329 };
 
-let archaeology = { id: 0, kind: 0 };
-
 const at = (point: { lon: number; lat: number }) =>
   `ST_SetSRID(ST_MakePoint(${point.lon}, ${point.lat}), 4326)`;
 
@@ -38,24 +36,26 @@ async function partId(): Promise<number> {
   )).rows[0].id;
 }
 
-/** The ruins as the way draws them, 350 m around the list's point (38 ha), read by the tags `tagRead`. */
-async function outline(tagRead: string): Promise<void> {
+/** The ruins as the way draws them, 350 m around the list's point (38 ha), or around `centre`, read by the tags `tagRead`. */
+async function outline(tagRead: string, centre: { lon: number; lat: number } = SUYAB): Promise<void> {
   await pool.query(
     `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, tag_read, door, read_at)
-     SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_Buffer(${at(SUYAB)}::geography, 350)::geometry),
+     SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_Buffer(${at(centre)}::geography, 350)::geometry),
             '{way/1159578900}', $3, 'local', now()
        FROM source_records r WHERE r.whole_id = $1 AND r.source_id = 10 AND r.external_id = $2`,
     [SITE, SUYAB.ref, tagRead],
   );
 }
 
-/** The part's Archaeology record, stating `point`, as the kind's run writes it. */
-async function kindRecord(part: number, point: { lon: number; lat: number }): Promise<void> {
+/** The part's record in a kind, Archaeology's unless said otherwise, stating `point`, as the kind's run writes it: reported, and accepted. */
+async function kindRecord(
+  part: number, point: { lon: number; lat: number }, source = 'Archaeology', item = ITEM,
+): Promise<void> {
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at,
-                                 reported_location)
-     VALUES ($1, $2, $3, $4, 'auto', NOW(), ${at(point)})`,
-    [part, archaeology.kind, archaeology.id, ITEM],
+                                 reported_location, accepted_location)
+     SELECT $1, s.kind_id, s.id, $3, 'auto', NOW(), ${at(point)}, ${at(point)} FROM experience_sources s WHERE s.name = $2`,
+    [part, source, item],
   );
 }
 
@@ -84,12 +84,10 @@ async function clear(): Promise<void> {
 
 beforeEach(async () => {
   await clear();
-  const sources = await pool.query<{ id: number; kind_id: number; name: string }>(
-    `SELECT id, kind_id, name FROM experience_sources WHERE name IN ('UNESCO World Heritage Sites', 'Archaeology')`,
+  const sources = await pool.query<{ id: number; kind_id: number }>(
+    `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   );
-  const unesco = sources.rows.find(row => row.name === 'UNESCO World Heritage Sites')!;
-  const found = sources.rows.find(row => row.name === 'Archaeology')!;
-  archaeology = { id: found.id, kind: found.kind_id };
+  const unesco = sources.rows[0];
   await pool.query(
     `INSERT INTO experiences (id, name, location)
      VALUES ($1, 'Silk Roads (fixture)', ${at({ lon: 75.1, lat: 42.84 })})`,
@@ -135,16 +133,37 @@ describe("a part's reference point is where it stands on its own outline (ADR-02
     expect(after).toMatchObject({ shape: 'area', located: false });
   });
 
-  it("keeps the kind record's point 5 km off where only one id names the ruins", async () => {
-    // Past 500 m one id does not tell the part from a copy of its tag: the
-    // part stays at the point its kind gives it, a point, for a person to look at.
+  it("stands where the list does, not at the kind record 5 km off, where only one id names the ruins", async () => {
     const part = await partId();
     await outline(`ref:whc=${SUYAB.ref}`);
 
     await kindRecord(part, EAST);
 
-    const after = await ground(part, EAST);
+    const after = await ground(part, SUYAB);
     expect(after.from_point).toBeLessThan(0.01);
-    expect(after.shape).toBe('point');
+    expect(after).toMatchObject({ shape: 'area', located: false });
+  });
+
+  it("stands on the ruins the list's point lies on, where two kinds' records come before it 1 km off", async () => {
+    const part = await partId();
+    await outline(`ref:whc=${SUYAB.ref}`);
+
+    await kindRecord(part, { lon: SUYAB.lon + 0.0125, lat: SUYAB.lat });
+    await kindRecord(part, { lon: SUYAB.lon + 0.0135, lat: SUYAB.lat }, 'Places of worship', 'Q9457009');
+
+    expect((await ground(part, SUYAB)).off_ruins).toBeLessThan(1);
+  });
+
+  it("keeps the kind record's point where one id names an outline 1.7 km from both points", async () => {
+    // Past 500 m one id does not tell the part from a copy of its tag: the
+    // part stays a point where its sources put it, for a person to look at.
+    const part = await partId();
+    await outline(`ref:whc=${SUYAB.ref}`, { lon: SUYAB.lon, lat: SUYAB.lat - 0.02 });
+
+    await kindRecord(part, ON_RUINS);
+
+    const after = await ground(part, ON_RUINS);
+    expect(after.from_point).toBeLessThan(0.01);
+    expect(after).toMatchObject({ shape: 'point', located: true });
   });
 });

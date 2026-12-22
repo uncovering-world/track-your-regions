@@ -1,13 +1,13 @@
--- What the sources of a place in a kind make it show (#3350, ADR-0287): its name, subtitle, picture
--- with its credit, coordinate and Wikipedia article, derived from what is accepted of its sources
--- (accepted_* on source_records) by an order of the sources per field. The same accepted readings give
--- the same answer whatever order the runs went in: Cologne Cathedral reads "Cologne Cathedral", as the
--- World Heritage list has it, whether its Places of worship record came before the list's or after.
--- A curator's choice of a source stands over the order. A part no kind holds a record of is named and
--- placed for its line instead (partFollowsSql, backend/src/db/partFieldsWriter.ts). The two divide the
--- parts by one test, whether a record in a kind exists (placeHoldsKindSql), refused, missing or unread
--- ones included: a part whose one kind turned it down is not followed there, so its line names it here.
--- No table is created here.
+-- What a place in a kind shows (#3350, ADR-0287): its name, subtitle, picture with its credit,
+-- coordinate and Wikipedia article, derived from what is accepted of its sources (accepted_* on
+-- source_records) by an order of the sources per field. The same accepted readings give the same
+-- place whatever order the runs went in: Cologne Cathedral reads "Cologne Cathedral", as the World
+-- Heritage list has it, whether its Places of worship record came before the list's or after.
+-- A curator's claim on a field stands over all of it, and a curator's choice of a source over the
+-- order. A part no kind holds a record of is named and placed for its line instead (partFollowsSql,
+-- backend/src/db/partFieldsWriter.ts). The two divide the parts by one test, whether a record in a
+-- kind exists (placeHoldsKindSql), refused, missing or unread ones included: a part whose one kind
+-- turned it down is not followed there, so its line names it here. No table is created here.
 
 -- Class (b): whether the World Heritage list still gives the place part as a component of the site
 -- whole: source 10's record of a part in its whole, a component relation behind it, and the site's
@@ -56,7 +56,7 @@ $$;
 -- Class (b): whether a record counts towards what its place shows (ADR-0287 decision 3): its source
 -- still lists it and its kind admits it, and a reader is shown it, or it is a line of a site that counts
 -- the same way (in_its_site). On a place no reader is shown yet (offered), the records waiting for a
--- curator count, since whoever reads the arrival reads what its source last said.
+-- curator count: there is nothing to protect, and a curator reviews the newest state (ADR-0037 decision 1).
 CREATE OR REPLACE FUNCTION record_counts(rec source_records, in_its_site boolean, offered boolean) RETURNS boolean
 LANGUAGE sql STABLE AS $$
   SELECT (rec).missing_since IS NULL AND (rec).source_membership = 'present' AND (rec).admission <> 'refused'
@@ -133,17 +133,82 @@ LANGUAGE sql STABLE AS $$
   WINDOW same_item AS (PARTITION BY (rec).external_id, (rec).kind_id IS NULL)
 $$;
 
+-- Class (b): the value of a view field, named by its word, as the text a curator's answer records it in
+-- (viewValueSql, backend/src/db/sourceViews.ts): a coordinate as its WKT.
+CREATE OR REPLACE FUNCTION value_of_field(field text, name text, subtitle text, image_url text, location geometry, wikipedia_url text)
+RETURNS text
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT CASE field WHEN 'name' THEN name WHEN 'subtitle' THEN subtitle WHEN 'imageUrl' THEN image_url
+                    WHEN 'location' THEN ST_AsText(location) WHEN 'wikipediaUrl' THEN wikipedia_url END
+$$;
+
+-- Class (b): whether a source of a place has come to give a field a value that answered, the views a
+-- curator's answer recorded by record id, does not hold: it reports another one, or is a source that
+-- arrived since, and that value is accepted. One that waits for a curator changes nothing yet. A
+-- component's record gives the name and the coordinate alone, as placeViewsSql reads it.
+CREATE OR REPLACE FUNCTION answered_otherwise(place integer, field text, answered jsonb, brought source_records) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM records_with(place, brought) held
+     CROSS JOIN LATERAL (SELECT
+       value_of_field(field, (rec).reported_name, (rec).reported_subtitle, (rec).reported_image_url, (rec).reported_location,
+                      (rec).reported_wikipedia_url) AS reported,
+       value_of_field(field, (rec).accepted_name, (rec).accepted_subtitle, (rec).accepted_image_url, (rec).accepted_location,
+                      (rec).accepted_wikipedia_url) AS accepted) gives
+     WHERE record_counts(rec, in_its_site, false) AND ((rec).kind_id IS NOT NULL OR field IN ('name', 'location'))
+       AND gives.reported <> '' AND gives.accepted = gives.reported
+       AND answered ->> (rec).id::text IS DISTINCT FROM gives.reported)
+$$;
+
+-- Class (b): the fields of a place that keep the value it holds, as a curator answered. One is a
+-- choice that names no source: what readers saw was no source's value, and stays until one of the
+-- sources gives something the answer did not weigh (answered_otherwise(), over the record brought as
+-- a run would leave it). A choice whose record was deleted names none either, and is told apart by the value the
+-- place holds: one a recorded view gave was a source's, as openViewFieldsSql
+-- (backend/src/db/sourceViews.ts) reads the same row. The other is a choice of a record that still
+-- waits for a curator and does not count yet: its value was written as it was chosen, and is the
+-- record's to give once it is published.
+CREATE OR REPLACE FUNCTION kept_as_held(place integer, brought source_records DEFAULT NULL) RETURNS text[]
+LANGUAGE sql STABLE AS $$
+  SELECT coalesce(array_agg(c.field::text), '{}')
+    FROM experience_view_choices c JOIN experiences e ON e.id = c.experience_id
+   WHERE c.experience_id = place
+     AND CASE WHEN c.chosen_membership_id IS NULL THEN NOT EXISTS (
+                SELECT 1 FROM jsonb_each_text(c.views) gave
+                 WHERE gave.value = value_of_field(c.field, e.name, e.subtitle, e.image_url, e.location, e.metadata ->> 'wikipediaUrl'))
+                AND NOT answered_otherwise(place, c.field, c.views, brought)
+              ELSE EXISTS (
+                SELECT 1 FROM source_records r
+                 WHERE r.id = c.chosen_membership_id AND r.experience_id = place AND r.curation_state = 'pending' AND r.admission <> 'refused'
+                   AND r.missing_since IS NULL AND r.source_membership = 'present'
+                   AND NOT EXISTS (SELECT 1 FROM counted_views(place) v WHERE v.record_id = r.id)) END
+$$;
+
+-- Class (b): whether a place keeps the value it holds of a field: a curator's answer keeps it
+-- (kept_as_held()), or no source gives one while one of them reports a value that waits.
+CREATE OR REPLACE FUNCTION keeps_field(field text, kept text[], given text, waits boolean) RETURNS boolean
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT field = ANY (kept) OR given IS NULL AND waits
+$$;
+
+-- Class (b): the point a part's own outline is tested against beside the first of points, where the
+-- part would stand: the list's, or the next one where the first is the list's, or the list gives none.
+CREATE OR REPLACE FUNCTION tested_beside(points geometry[], listed geometry) RETURNS geometry
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT CASE WHEN listed IS NULL OR ST_OrderingEquals(points[1], listed) THEN points[2] ELSE listed END
+$$;
+
 -- Class (b): what the counted records make a place show (ADR-0287 decisions 3 and 4), a curator's
--- claims left out: a claimed field is the place's own. Per field the source a curator chose
+-- claims left out: the writer keeps those. Per field the source a curator chose
 -- (experience_view_choices), else the first of the field's order that gives a value, else the older
 -- record. The World Heritage list (source 1) comes first for a name, a subtitle and an article and
 -- last for a picture; its line of a part (source 10) names the part only where no kind does. A
 -- coordinate of another source comes before the list's within 3 km of the list's point and after it
 -- beyond: Maijishan stands where Wikidata puts it, 304 m from the list's point; Trelleborg in Denmark,
 -- whose record carries the item of the Trelleborg in Sweden, where the list does, 119 km away. The
--- coordinate is then stood on the part's own outline (part_stands_at(), ADR-0244), and on_outline
--- says it was. What no source gives stays as the place has it where one of them reports a value that
--- waits, and a name or a coordinate always; else it is empty.
+-- coordinate is then stood on the part's own outline (part_stands_at(), tested_beside(), ADR-0244),
+-- and on_outline says it was. A field a curator's answer keeps is the place's own, and so is one that
+-- waits (keeps_field()); a name or a coordinate no source gives always stays, another is empty.
 -- No row where no record counts: the place keeps what it shows.
 CREATE OR REPLACE FUNCTION shown_reading(place integer, brought source_records DEFAULT NULL)
 RETURNS TABLE (name text, subtitle text, image_url text, image_credit jsonb, location geometry,
@@ -189,14 +254,206 @@ LANGUAGE sql STABLE AS $$
            bool_or('wikipediaUrl' = ANY (r.waiting)) AS article_waits
       FROM ranked r HAVING count(*) > 0
   )
-  SELECT coalesce(b.name, e.name),
-         coalesce(b.subtitle, CASE WHEN b.subtitle_waits THEN nullif(e.subtitle, '') END),
-         coalesce(b.picture ->> 'url', CASE WHEN b.picture_waits THEN nullif(e.image_url, '') END),
-         nullif(CASE WHEN b.picture IS NOT NULL THEN b.picture -> 'credit'
-                     WHEN b.picture_waits THEN e.metadata -> 'imageCredit' END, 'null'::jsonb),
-         coalesce(stood.point, e.location), stood.stands,
-         coalesce(b.article, CASE WHEN b.article_waits THEN nullif(e.metadata ->> 'wikipediaUrl', '') END)
+  SELECT CASE WHEN 'name' = ANY (kept) THEN e.name ELSE coalesce(b.name, e.name) END,
+         CASE WHEN keeps_field('subtitle', kept, b.subtitle, b.subtitle_waits) THEN nullif(e.subtitle, '') ELSE b.subtitle END,
+         CASE WHEN held.picture THEN nullif(e.image_url, '') ELSE b.picture ->> 'url' END,
+         nullif(CASE WHEN held.picture THEN e.metadata -> 'imageCredit' ELSE b.picture -> 'credit' END, 'null'::jsonb),
+         CASE WHEN 'location' = ANY (kept) THEN e.location ELSE coalesce(stood.point, e.location) END,
+         stood.stands AND NOT 'location' = ANY (kept),
+         CASE WHEN keeps_field('wikipediaUrl', kept, b.article, b.article_waits) THEN nullif(e.metadata ->> 'wikipediaUrl', '')
+              ELSE b.article END
     FROM best b
     JOIN experiences e ON e.id = place
-   CROSS JOIN LATERAL part_stands_at(place, b.points[1], b.points[2]) stood
+   CROSS JOIN kept_as_held(place, brought) kept
+   CROSS JOIN LATERAL (SELECT keeps_field('imageUrl', kept, b.picture ->> 'url', b.picture_waits) AS picture) held
+   LEFT JOIN listed ON true
+   CROSS JOIN LATERAL part_stands_at(place, b.points[1], tested_beside(b.points, listed.point)) stood
 $$;
+
+-- Class (b): each place of places shows what shown_reading() makes of its records (ADR-0287
+-- decision 7), the one writer of a derived value: written only where it differs, and never over a
+-- field a curator claimed. The places are locked first, a whole before its parts and then by id, the
+-- order every writer locks them in (placeLockOrderSql, backend/src/db/locks.ts), so each is read as
+-- committed.
+-- The coordinate is written apart, since a write of it has place_ground() settle the shape again: not
+-- on a record shown by its parts, and not where the place's own outline or line stands for it.
+CREATE OR REPLACE FUNCTION settle_shown_values(places integer[]) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM 1 FROM experiences e WHERE e.id = ANY (places)
+    ORDER BY (SELECT count(*) FROM place_ancestors(ARRAY[e.id])), e.id FOR NO KEY UPDATE;
+  WITH shown AS MATERIALIZED (
+    SELECT e.id,
+           CASE WHEN 'name' = ANY (e.curated_fields) THEN e.name ELSE s.name END AS name,
+           CASE WHEN 'subtitle' = ANY (e.curated_fields) THEN e.subtitle ELSE s.subtitle END AS subtitle,
+           CASE WHEN 'image_url' = ANY (e.curated_fields) THEN e.image_url ELSE s.image_url END AS image_url,
+           CASE WHEN 'image_url' = ANY (e.curated_fields) THEN e.metadata -> 'imageCredit' ELSE s.image_credit END AS credit,
+           CASE WHEN 'metadata.wikipediaUrl' = ANY (e.curated_fields) THEN e.metadata -> 'wikipediaUrl'
+                ELSE to_jsonb(s.wikipedia_url) END AS article
+      FROM experiences e CROSS JOIN LATERAL shown_reading(e.id) s
+     WHERE e.id = ANY (places)
+  )
+  UPDATE experiences e
+     SET name = shown.name, subtitle = shown.subtitle, image_url = shown.image_url,
+         metadata = coalesce(e.metadata, '{}'::jsonb) - 'imageCredit' - 'wikipediaUrl'
+                    || CASE WHEN shown.credit IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('imageCredit', shown.credit) END
+                    || CASE WHEN shown.article IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('wikipediaUrl', shown.article) END,
+         updated_at = now()
+    FROM shown
+   WHERE e.id = shown.id
+     AND (e.name, nullif(e.subtitle, ''), nullif(e.image_url, ''), e.metadata -> 'imageCredit', e.metadata -> 'wikipediaUrl')
+         IS DISTINCT FROM (shown.name, nullif(shown.subtitle, ''), nullif(shown.image_url, ''), shown.credit, shown.article);
+  UPDATE experiences e
+     SET location = s.location, updated_at = now()
+    FROM experiences p CROSS JOIN LATERAL shown_reading(p.id) s
+   WHERE p.id = ANY (places) AND e.id = p.id AND s.location IS NOT NULL
+     AND NOT 'location' = ANY (p.curated_fields)
+     AND (p.location IS NULL OR NOT ST_OrderingEquals(p.location, s.location))
+     AND NOT (p.shape = 'none' AND (p.shape_pinned_at IS NOT NULL OR p.class_item IS NOT NULL
+                                    OR EXISTS (SELECT 1 FROM experience_parts held WHERE held.whole_id = p.id)))
+     AND NOT (p.location IS NULL AND ground_is_own(p.shape, p.boundary, p.path, p.curated_fields, s.location));
+END;
+$$;
+
+-- Class (b): a place shows what its records say as they are written: a reading accepted, a record
+-- gained, lost or moved to another place by a merge or a separation, and one that starts or stops
+-- counting. A World Heritage site that does moves its parts too, whose lines count with it.
+CREATE OR REPLACE FUNCTION shown_follows_records() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  moved integer[] := ARRAY[]::integer[];
+BEGIN
+  IF TG_OP <> 'INSERT' THEN
+    moved := moved || OLD.experience_id;
+  END IF;
+  IF TG_OP <> 'DELETE' THEN
+    moved := moved || NEW.experience_id;
+  END IF;
+  PERFORM settle_shown_values(moved);
+  IF 1 IN (OLD.source_id, NEW.source_id) THEN
+    PERFORM settle_shown_values(ARRAY(
+      SELECT part.experience_id FROM source_records part
+       WHERE part.whole_id = ANY (moved) AND part.source_id = 10 AND part.experience_id <> part.whole_id
+         AND EXISTS (SELECT 1 FROM source_records k WHERE k.experience_id = part.experience_id AND k.kind_id IS NOT NULL)));
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_shown_follows_record_insert ON source_records;
+CREATE TRIGGER trg_shown_follows_record_insert
+    AFTER INSERT ON source_records
+    FOR EACH ROW EXECUTE FUNCTION shown_follows_records();
+DROP TRIGGER IF EXISTS trg_shown_follows_record_delete ON source_records;
+CREATE TRIGGER trg_shown_follows_record_delete
+    AFTER DELETE ON source_records
+    FOR EACH ROW EXECUTE FUNCTION shown_follows_records();
+DROP TRIGGER IF EXISTS trg_shown_follows_record_update ON source_records;
+CREATE TRIGGER trg_shown_follows_record_update
+    AFTER UPDATE ON source_records
+    FOR EACH ROW
+    WHEN ((OLD.experience_id, OLD.kind_id, OLD.whole_id, OLD.missing_since IS NULL, OLD.source_membership, OLD.admission,
+           OLD.curation_state = 'pending', OLD.accepted_name, OLD.accepted_subtitle, OLD.accepted_image_url,
+           OLD.accepted_image_credit, OLD.accepted_wikipedia_url, OLD.accepted_location IS NULL)
+          IS DISTINCT FROM
+          (NEW.experience_id, NEW.kind_id, NEW.whole_id, NEW.missing_since IS NULL, NEW.source_membership, NEW.admission,
+           NEW.curation_state = 'pending', NEW.accepted_name, NEW.accepted_subtitle, NEW.accepted_image_url,
+           NEW.accepted_image_credit, NEW.accepted_wikipedia_url, NEW.accepted_location IS NULL)
+          OR NOT ST_OrderingEquals(OLD.accepted_location, NEW.accepted_location))
+    EXECUTE FUNCTION shown_follows_records();
+
+-- Class (b): a place shows the source a curator chose for a field, or goes back to the order once the
+-- choice is gone; a choice a merge moved settles both places.
+CREATE OR REPLACE FUNCTION shown_follows_choices() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP <> 'INSERT' THEN
+    PERFORM settle_shown_values(ARRAY[OLD.experience_id]);
+  END IF;
+  IF TG_OP <> 'DELETE' THEN
+    PERFORM settle_shown_values(ARRAY[NEW.experience_id]);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_shown_follows_choices ON experience_view_choices;
+CREATE TRIGGER trg_shown_follows_choices
+    AFTER INSERT OR UPDATE OR DELETE ON experience_view_choices
+    FOR EACH ROW EXECUTE FUNCTION shown_follows_choices();
+
+-- Class (b): a field a curator lets go shows its sources again; and a place that takes a coordinate
+-- back, its outline or line gone, stands where the order puts it rather than at the reference point
+-- place_ground() gave it. The second write finds nothing to change, so the two never chase each other.
+CREATE OR REPLACE FUNCTION shown_follows_place() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM settle_shown_values(ARRAY[NEW.id]);
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_shown_follows_place ON experiences;
+CREATE TRIGGER trg_shown_follows_place
+    AFTER UPDATE ON experiences
+    FOR EACH ROW
+    WHEN (OLD.curated_fields IS DISTINCT FROM NEW.curated_fields OR (OLD.location IS NULL AND NEW.location IS NOT NULL))
+    EXECUTE FUNCTION shown_follows_place();
+
+-- Class (b): a part in a kind stands on the outline of its own the OpenStreetMap layer draws, changes or
+-- takes away (part_stands_at(), ADR-0244), as a part in no kind does once the layer's build has it
+-- follow its line. It fires after trg_ground_follows_views, so the place's outline is already the new one.
+CREATE OR REPLACE FUNCTION shown_follows_outlines() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM settle_shown_values(ARRAY(
+    SELECT r.experience_id FROM source_records r
+     WHERE r.id IN (OLD.record_id, NEW.record_id) AND r.source_id = 10 AND r.whole_id <> r.experience_id));
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_shown_follows_outlines ON record_geometries;
+CREATE TRIGGER trg_shown_follows_outlines
+    AFTER INSERT OR UPDATE OR DELETE ON record_geometries
+    FOR EACH ROW EXECUTE FUNCTION shown_follows_outlines();
+
+-- Class (b): what a place of several sources shows follows the order an admin gives the sources.
+CREATE OR REPLACE FUNCTION shown_follows_source_order() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM settle_shown_values(ARRAY(
+    SELECT r.experience_id FROM source_records r GROUP BY r.experience_id HAVING count(DISTINCT r.source_id) > 1));
+  RETURN NULL;
+END;
+$$;
+
+-- A database that gets this file for the first time settles every place once: it shows values each
+-- source wrote in the order the sources arrived. The last trigger says whether it has been here. The
+-- places whose coordinate moved are named, since their regions are read from where they stood before:
+-- the admin panel's Region Assignment places every place of a world view again. At INFO, which psql
+-- prints whatever client_min_messages db:migrate sets.
+DO $$
+DECLARE
+  place_ids integer[];
+  stood geometry[];
+  moved integer[];
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger t WHERE t.tgname = 'trg_shown_follows_source_order') THEN
+    SELECT array_agg(e.id ORDER BY e.id), array_agg(e.location ORDER BY e.id) INTO place_ids, stood
+      FROM experiences e WHERE e.merged_into_id IS NULL;
+    PERFORM settle_shown_values(place_ids);
+    SELECT array_agg(e.id ORDER BY e.id) INTO moved
+      FROM unnest(place_ids, stood) AS was(id, location) JOIN experiences e ON e.id = was.id
+     WHERE ST_AsEWKB(e.location) IS DISTINCT FROM ST_AsEWKB(was.location);
+    IF moved IS NOT NULL THEN
+      RAISE INFO '% places moved to the coordinate their sources give. Run Region Assignment in the admin panel for each world view: %',
+        cardinality(moved), array_to_string(moved, ' ');
+    END IF;
+  END IF;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER trg_shown_follows_source_order
+    AFTER UPDATE OF display_priority ON experience_sources
+    FOR EACH STATEMENT EXECUTE FUNCTION shown_follows_source_order();

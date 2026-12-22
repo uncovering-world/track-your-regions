@@ -283,8 +283,8 @@ export function pinArticleSql(pin: string): string {
  * A point the place `e` stands at, as a geometry expression: its pin. A
  * record shown by its parts has none (ADR-0218), and stands at the point it
  * would take back were it to hold a coordinate again (`place_reference_point()`,
- * `db/init/08-ground.sql`: a curator's claimed point, else its kind records'
- * reported point, the World Heritage list's most central component first),
+ * `db/init/08-ground.sql`: a curator's claimed point, else the one the order of
+ * its sources shows, the World Heritage list's its most central component's),
  * else at its first leaf's pin; NULL where it has none of them. Where a tick
  * on the place is (`db/visits.ts`), and the point a membership separated from
  * it takes where the membership's own view gives none
