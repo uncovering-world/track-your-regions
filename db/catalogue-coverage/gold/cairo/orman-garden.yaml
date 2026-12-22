@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: orman-garden
+ids: {wikidata: Q4991033}
+statements:
+  name: Orman Garden
+  alias: [Orman Botanical Garden, Hadiqat Al Orman, حديقة الأورمان]
+  shape: area
+  location: {lat: 30.02917, lon: 31.21306}
+  placed_in: Egypt > Giza Governorate
+  construction: {until: "1875", source: "https://en.wikipedia.org/wiki/Orman_Garden", note: "the text of the Arabic article agrees; its lead says 1873"}
+  maker:
+    - {value: Jean-Pierre Barillet-Deschamps, role: designer, source: "https://en.wikipedia.org/wiki/Orman_Garden"}
+  use:
+    - {value: palace garden, from: "1875", until: "1910", source: "https://ar.wikipedia.org/wiki/حديقة_الأورمان", note: "of the Khedive's palace of Giza"}
+    - {value: public botanical garden, from: "1910", source: "https://en.wikipedia.org/wiki/Orman_Garden", note: "the article writes \"1910/1917\""}
+  access: {value: none, source: "https://www.masrawy.com/news/news_egypt/details/2026/12/13/3093455/بعد-إعلان-موعد-الافتتاح-ننشر-صورة-تذكرة-جنينة-الحيوان-بالجيزة-", note: "still in its last stage of works on 13 December 2026"}
+  closure: {from: "2023-07", source: "https://www.vetogate.com/4926224", note: "handed to the developers together with the zoo and shut \"for a year\""}
+  visible: unknown
+  wikipedia_url: "https://en.wikipedia.org/wiki/Orman_Garden"
+  stood: {from: "1875", source: "https://en.wikipedia.org/wiki/Orman_Garden"}
+  picture: "Orman Garden - Lotus pond 01.jpg"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Orman_Garden"
+  - "https://ar.wikipedia.org/wiki/حديقة_الأورمان"
+  - "https://www.vetogate.com/4926224"
+  - "https://www.egypttoday.com/Article/1/143917/Giza-Zoo-Orman-Garden-Trial-Operations-Set-for-Next-Year"
+  - "https://www.masrawy.com/news/news_egypt/details/2026/12/13/3093455/بعد-إعلان-موعد-الافتتاح-ننشر-صورة-تذكرة-جنينة-الحيوان-بالجيزة-"
+  - "https://www.elwatannews.com/news/details/8416534"
+  - "https://www.elwatannews.com/news/details/8267430"
+notes: |
+  The botanical garden across the street from the Giza Zoo and beside Cairo University: lotus pond, rock, rose and
+  cactus gardens, a seed bank and a small museum of herbaria. Khedive Ismail laid it out as part of his palace's
+  garden, on 95 feddans, to grow fruit; the engineer Delchevalerie oversaw the work, with the head gardener Ibrahim
+  Hammouda. It was parted from the zoo in 1890 and cut to 28 feddans by a new street in 1934. "Orman" is Turkish for a
+  forest. It has been shut with the zoo since July 2023. In December 2025 a trial opening was promised for 2026, and
+  in December 2026 for the second quarter of 2027. Its flower show, held every spring since 1920, was held at the
+  Agricultural Museum in Dokki in 2026. Dokki ends at the street north of it, so no `within` is stated.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fish-garden
+ids: {wikidata: Q6392353}
+statements:
+  name: Fish Garden
+  alias: [Aquarium Grotto Garden, Grotto Garden, Genenet El Asmak, Gabalaya Park, حديقة الأسماك, حديقة الجبلاية]
+  shape: area
+  location: {lat: 30.05663, lon: 31.21871}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/Zamalek"}
+  construction:
+    - {from: "1867", until: "1867", source: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)", note: "the year Khedive Ismail made it; the grotto of his palace's grounds, by the English article on Zamalek"}
+    - {until: "1902-11-21", source: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)", note: "24 tanks repaired for the public opening"}
+  maker: {value: Stanley Flower, role: builder, source: "https://en.wikipedia.org/wiki/Zamalek", note: "a British captain, of the water garden with its African fish; the Arabic article does not name him"}
+  use:
+    - {value: aquarium, from: "1902", source: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)", note: "run by the Giza Zoo, with 33 kinds of Nile fish at the opening"}
+    - {value: public park, from: "1902-11-21", source: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)"}
+  access: {value: open, source: "https://www.maspero.eg/egypt/2026/05/28/958370/الزراعة-تعلن-استقبال-حدائق-الحيوان-الاقليمية-والأسماك-38-ألف-زائر", note: "it received visitors at the feast of May 2026"}
+  closure: {from: "1965", until: "1983", source: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)", note: "for repairs"}
+  visible: something
+  wikipedia_url: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)"
+  stood: {from: "1867", source: "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)"}
+  picture: "Aquarium Grotto Garden by Hatem Moushir 51.JPG"
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://ar.wikipedia.org/wiki/حديقة_الأسماك_(القاهرة)"
+  - "https://en.wikipedia.org/wiki/Zamalek"
+  - "https://www.maspero.eg/economy/2024/12/14/828554/وزير-الزراعة-يتفقد-حديقة-الأسماك-ويوجه-بتطويرها-وتوفير-سبل-الراحة-للزائرين"
+  - "https://www.maspero.eg/egypt/2026/05/28/958370/الزراعة-تعلن-استقبال-حدائق-الحيوان-الاقليمية-والأسماك-38-ألف-زائر"
+notes: |
+  A garden of about nine and a half feddans, the plant gardens beside it included, in Gabalaya Street around an
+  artificial grotto, once in the grounds of the Gezirah Palace: tunnels and hollows shaped like a reef, of clay and
+  red sand, with tanks let into the walls, and lawns with trees from Madagascar, Australia and Thailand. The Arabic
+  article counts 49 tanks of fish; the English article on Zamalek calls it today fish-free. The minister of
+  agriculture ordered in December 2024 that its tanks and paths be renewed. A visitor should come for the grotto, not
+  for fish.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-groppi
+ids: {wikidata: Q6757577}
+statements:
+  name: Café Groppi
+  alias: [Groppi, Maison Groppi, J. Groppi, جروبي]
+  shape: point
+  location: {lat: 30.04763, lon: 31.23812}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://en.wikipedia.org/wiki/Downtown_Cairo"}
+  construction: {until: "1924", source: "https://ar.wikipedia.org/wiki/ميدان_طلعت_حرب", note: "the corner building on Talaat Harb Square whose ground floor it holds"}
+  maker: {value: Giuseppe Mazza, role: architect, source: "https://ar.wikipedia.org/wiki/ميدان_طلعت_حرب", note: "of the building; the article writes جوسيي مازا"}
+  use: {value: café and pastry shop, from: "1924", source: "https://egyptianstreets.com/2025/09/13/groppi-cairos-cultural-and-cinematic-icon/", note: "the English article on Talaat Harb Street says the late 1920s"}
+  access: {value: none, source: "https://www.localguidetoegypt.com/post/13-egyptian-dessert-shops-patisseries-more-than-50-years-old", note: "\"closed and undergoing renovation for the past few years\" by the page of February 2026; no page read tells of a reopening since"}
+  closure:
+    - {from: "2020~", source: "https://egyptianstreets.com/2020/11/21/6-of-downtown-cairos-most-iconic-bars-and-cafes/", note: "under renovation again by 21 November 2020; works on the whole building began on 29 June 2025. No page tells of an opening between them, and none says that it was one closure"}
+    - {from: "2015~", until: "2018", source: "https://egyptianstreets.com/2017/11/02/maison-groppi-cairos-downtown-historical-gem-to-reawaken-following-renovations/", note: "the works had gone on for two years by 2 November 2017; the page of 2025 writes 2017-2018"}
+  visible: something
+  wikipedia_url: "https://ar.wikipedia.org/wiki/جروبي"
+  stood: {from: "1924", source: "https://ar.wikipedia.org/wiki/ميدان_طلعت_حرب"}
+  picture: "J.Groppi.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/جروبي"
+  - "https://ar.wikipedia.org/wiki/ميدان_طلعت_حرب"
+  - "https://en.wikipedia.org/wiki/Downtown_Cairo"
+  - "https://en.wikipedia.org/wiki/Talaat_Harb_Street"
+  - "https://egyptianstreets.com/2025/09/13/groppi-cairos-cultural-and-cinematic-icon/"
+  - "https://egyptianstreets.com/2020/11/21/6-of-downtown-cairos-most-iconic-bars-and-cafes/"
+  - "https://cairo360.com/article/cafes/nostalgic-cairo-cafes-where-history-meets-coffee-and-conversation/"
+  - "https://scenenow.com/News/Downtown-Cairo-s-Historic-Groppi-Caf-Undergoes-Renovations"
+  - "https://www.localguidetoegypt.com/post/vintage-cairo-15-of-the-oldest-restaurants-bars-and-cafes-in-the-city"
+  - "https://www.localguidetoegypt.com/post/13-egyptian-dessert-shops-patisseries-more-than-50-years-old"
+  - "https://egyptianstreets.com/2017/11/02/maison-groppi-cairos-downtown-historical-gem-to-reawaken-following-renovations/"
+  - "https://egyptianstreets.com/2019/06/12/these-five-egyptian-dessert-and-pastry-shops-are-more-than-50-years-old/"
+unmodelled:
+  - fact: "The house of Groppi was founded before its café on Talaat Harb Square: in Alexandria in 1890, or in Cairo in 1891 or 1909, by different pages"
+    missing: "a business's founding at another address before it came to its present one, apart from its use of this building"
+notes: |
+  The famous tea room and chocolate shop of old Cairo, on the ground floor of a corner building on Talaat Harb Square.
+  Giacomo Groppi, a Swiss, came to Egypt in the 1880s. The pages disagree on his first shop: Alexandria in 1890 and
+  Cairo in 1909 (Egyptian Streets), Cairo in 1891 (Local Guide to Egypt), or Cairo in 1909 (Wikipedia). The heirs sold
+  to an Egyptian food company in 1981. Another branch is in Adly Street. Whether it is open is told two ways. Egyptian
+  Streets, on 13 September 2025, has it "remain open", and Cairo 360 two weeks later speaks of "stepping into Groppi"
+  today; Scene Now, on 1 July 2025, has builders at work, and Local Guide to Egypt has it closed in July 2025 and in
+  February 2026. The last two agree with each other and are followed: a judgement.

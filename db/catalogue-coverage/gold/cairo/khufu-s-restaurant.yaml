@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khufu-s-restaurant
+statements:
+  name: "Khufu's"
+  alias: ["Khufu's Restaurant"]
+  shape: point
+  location: {lat: 29.97806, lon: 31.12425}
+  placed_in: Egypt > Giza Governorate
+  within: {value: giza-pyramid-complex, source: "https://egyptianstreets.com/2025/05/21/the-best-breakfast-spots-at-the-pyramids-culinary-magic-meets-ancient-wonder/"}
+  construction: {until: "2022-09", source: "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/", note: "the old building of the area's engineering department, once a scrapyard, made into a complex of restaurants"}
+  use: {value: restaurant, from: "2022-09", source: "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/", note: "its trial opening, by the page of 12 September 2022"}
+  access: {value: open, source: "https://khufus.com/", note: "read in December 2026: by reservation, inside the paid ground of the pyramids"}
+  visible: something
+  website: "https://khufus.com/"
+  stood: true
+  picture: {rule: "The terrace with its tables before the Great Pyramid", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://khufus.com/"
+  - "https://egyptianstreets.com/2025/05/21/the-best-breakfast-spots-at-the-pyramids-culinary-magic-meets-ancient-wonder/"
+  - "https://www.egyptindependent.com/photos-electric-bus-system-7-integrated-service-stations-begin-operating-at-pyramids/"
+  - "https://www.localguidetoegypt.com/post/10-best-restaurants-in-cairo-straight-from-the-mouths-of-locals"
+notes: |
+  A restaurant of new Egyptian cooking on the Giza Plateau, with the pyramids beyond its terrace; its chef is Mostafa
+  Seif, and it is counted among the best of the region. It is part of a complex of restaurants made in an old
+  engineering building, whose first years no page gives, so it stands as `true`. A ticket to the pyramids is needed to
+  come in, by the Local Guide in January 2026. Nothing about the business is historic; the kind is the survey's, the
+  only one for a restaurant. No Wikidata item was found.

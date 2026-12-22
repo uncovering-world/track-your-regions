@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heliopolis
+ids: {wikidata: Q2739389}
+statements:
+  name: Heliopolis
+  alias: [Masr El Gedida, Masr al-Gadida, مصر الجديدة]
+  shape: area
+  location: {lat: 30.1, lon: 31.33333}
+  placed_in: Egypt > Cairo Governorate
+  maker:
+    - {value: Ernest Jaspar, role: architect, source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "the master plan"}
+    - {value: Alexandre Marcel, role: architect, source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "of its grand buildings, with Jaspar and Lasciac"}
+    - {value: Antonio Lasciac, role: architect, source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "of its grand buildings, with Jaspar and Marcel"}
+    - {value: Habib Ayrout, role: architect, source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "the middle-class and workers' housing"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo"
+  picture: "Eliopoli, edifici esotici in sharia ibrahim laqqany, 05.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Heliopolis,_Cairo"
+  - "https://ar.wikipedia.org/wiki/مصر_الجديدة_(حي)"
+  - "https://en.wikivoyage.org/wiki/Cairo/East"
+unmodelled:
+  - fact: "Heliopolis was founded in the desert in 1905 by the company of Édouard Empain and Boghos Nubar"
+    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+notes: |
+  A suburb founded in open desert 10 km north-east of Cairo and now well inside the city, the districts of Masr El
+  Gedida and El Nozha. Its "Heliopolis style" mixes Persian, Moorish and Neoclassical forms, best seen under the
+  arcades of Korba, the shopping and café streets around Baghdad Street. The text dates the founding to 1905, the
+  infobox to 1906, the year Empain set up the railways and oases company. Its namesake, ancient Heliopolis, lies in
+  nearby Ain Shams and is another place. The Baron's palace, the basilica and L'Amphitryon state `within` this file.
+  The survey's alias "Korba" names a part and is not copied. Wikidata's point, 30.1333, 31.3, stands about 5 km
+  north-west of the quarter's own sights; the point is the English article's.

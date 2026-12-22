@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maison-thomas
+ids: {wikidata: Q138647218}
+statements:
+  name: Maison Thomas
+  shape: point
+  location: {lat: 30.05925, lon: 31.22417}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://www.localguidetoegypt.com/post/vintage-cairo-15-of-the-oldest-restaurants-bars-and-cafes-in-the-city"}
+  use: {value: restaurant, from: "1922", source: "https://cairo360.com/article/cafes/nostalgic-cairo-cafes-where-history-meets-coffee-and-conversation/", note: "the year of the house; Cairo 360 calls Zamalek the original branch, and no page says whether at this address"}
+  access: {value: open, source: "https://cairo360.com/article/cafes/nostalgic-cairo-cafes-where-history-meets-coffee-and-conversation/", note: "by that page of September 2025; round the clock, by the Local Guide's of July 2025"}
+  visible: something
+  address: {value: "26 July Street, north side", source: "https://en.wikivoyage.org/wiki/Cairo/Gezira"}
+  stood: true
+  picture: {rule: "The checkerboard-floored room with its counter, or the shop front in 26 July Street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://cairo360.com/article/cafes/nostalgic-cairo-cafes-where-history-meets-coffee-and-conversation/"
+  - "https://www.localguidetoegypt.com/post/vintage-cairo-15-of-the-oldest-restaurants-bars-and-cafes-in-the-city"
+  - "https://www.localguidetoegypt.com/post/21-classic-90s-restaurants-in-cairo-that-are-still-open-until-now"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+  - "https://cairo360.com/article/restaurants/maison-thomas-long-standing-favourite-still-going-strong-in-heliopolis/"
+notes: |
+  A sandwich shop turned pizza house, opened by a French entrepreneur in 1922, by Cairo 360, and known for its thin
+  crust, its checkerboard floor and its hours. Of its four branches the Zamalek one is the best known and is the one
+  written. No page dates the building, so it stands as `true`.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gezira-sporting-club
+ids: {wikidata: Q5555090}
+statements:
+  name: Gezira Sporting Club
+  alias: [Khedivial Sporting Club, Gezira Club, نادي الجزيرة الرياضي]
+  shape: area
+  location: {lat: 30.053996, lon: 31.222851}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/Gezira_Sporting_Club"}
+  use: {value: sports club, from: "1882", source: "https://en.wikipedia.org/wiki/Gezira_Sporting_Club", note: "at first for the British Army only; nationalised in January 1952"}
+  access: {value: restricted, source: "https://en.wikipedia.org/wiki/Gezira_Sporting_Club", note: "a members' club; the article tells of guests let in with a member on a day pass"}
+  visible: something
+  website: "https://www.gsc.eg"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gezira_Sporting_Club"
+  stood: {from: "1882", source: "https://en.wikipedia.org/wiki/Gezira_Sporting_Club"}
+  picture: "Gezira Sporting Club on Zamalek island (14792851861).jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gezira_Sporting_Club"
+  - "https://ar.wikipedia.org/wiki/نادي_الجزيرة_(مصر)"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+notes: |
+  The sports club in the middle of the island, carved out of the Khedivial Botanical Gardens: golf, racing, tennis,
+  cricket, squash and some forty sports. It took the name of Gezira in 1914. Its grounds were 150 acres (the Arabic
+  article writes 150 feddans and gives the same 0.61 km²); a part given over for a youth club in February 1957 left it
+  some 52 feddans, and 6 October Bridge crosses it. The golf course is played as 18 holes over nine fairways. A second
+  branch in 6th of October City has been built since February 2020 and is another place. Neither Wikipedia article
+  gives coordinates; the point is Wikivoyage's, whose page also lists the golf course as open to non-members for a
+  fee.

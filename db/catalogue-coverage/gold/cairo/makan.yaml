@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: makan
+ids: {wikidata: Q42994617}
+statements:
+  name: Makan
+  alias: [Egyptian Center for Culture and Art, Egyptian Center for Culture and Arts Makan, ECCA, مكان]
+  shape: point
+  location: {lat: 30.03819, lon: 31.23829}
+  placed_in: Egypt > Cairo Governorate
+  use: {value: live music venue, from: "2002", source: "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akma/egyptian-center-for-culture-and-arts-makan", note: "the year of the centre's founding, by its own site too"}
+  access: {value: open, source: "https://egyptmusic.org/", note: "for its concerts; the site, read in December 2026, names no closing"}
+  visible: something
+  website: "https://egyptmusic.org/"
+  address: {value: "1 Saad Zaghloul Street, El Mounira", source: "https://egyptmusic.org/"}
+  stood: true
+  picture: {rule: "Musicians playing in the small room with the public around them", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://egyptmusic.org/"
+  - "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akma/egyptian-center-for-culture-and-arts-makan"
+  - "https://www.cairo360.com/article/arts-culture/makan-a-place-of-cultural-keepsake/"
+notes: |
+  A small house of traditional Egyptian music, of the centre that records and keeps it alive: the group Mazaher plays
+  the zar here. It stands in Mounira, east of Garden City, which is no part of Downtown by the articles read, so no
+  `within` is stated. No page dates the building, so it stands as `true`.

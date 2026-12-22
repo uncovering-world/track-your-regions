@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: al-andalus-garden
+ids: {wikidata: Q12207340}
+statements:
+  name: Al-Andalus Garden
+  alias: [Andalus Garden, El Andalos Park, حديقة الأندلس]
+  shape: area
+  location: {lat: 30.04528, lon: 31.2275}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/Zamalek", note: "the ward covers the whole island; the garden lies on its east shore at the head of Qasr el-Nil Bridge"}
+  construction:
+    - {until: "1935", source: "https://ar.wikipedia.org/wiki/حديقة_الأندلس_(القاهرة)", note: "a speaker in Asharq Al-Awsat dates the design to 1929"}
+    - {until: "2024-11-04", source: "https://aawsat.com/يوميات-الشرق/5078563-مصر-افتتاح-حديقة-الأندلس-ضمن-تطوير-القاهرة-التاريخية", note: "restored, its statues, mosaics and fountains among the rest"}
+  maker: {value: Mahmoud Mokhtar, role: artist, source: "https://ar.wikipedia.org/wiki/حديقة_الأندلس_(القاهرة)", note: "the statue of the poet Ahmad Shawqi in its pavilion"}
+  access: {value: open, source: "https://www.maspero.eg/egypt/2024/11/04/819019/افتتاح-حديقة-الأندلس-الأثرية-بعد-تطويرها", note: "opened again on 4 November 2024; no later page read tells of a closing"}
+  closure: {until: "2024-11-04", source: "https://www.maspero.eg/egypt/2024/11/04/819019/افتتاح-حديقة-الأندلس-الأثرية-بعد-تطويرها", note: "for the works; no page read says since when"}
+  visible: something
+  wikipedia_url: "https://ar.wikipedia.org/wiki/حديقة_الأندلس_(القاهرة)"
+  stood: {from: "1935", source: "https://ar.wikipedia.org/wiki/حديقة_الأندلس_(القاهرة)"}
+  picture: {rule: "The sunken pool with its lions and stepped lawns before the arcaded pavilion", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://ar.wikipedia.org/wiki/حديقة_الأندلس_(القاهرة)"
+  - "https://en.wikipedia.org/wiki/Zamalek"
+  - "https://www.maspero.eg/egypt/2024/11/04/819019/افتتاح-حديقة-الأندلس-الأثرية-بعد-تطويرها"
+  - "https://aawsat.com/يوميات-الشرق/5078563-مصر-افتتاح-حديقة-الأندلس-ضمن-تطوير-القاهرة-التاريخية"
+unmodelled:
+  - fact: "Al-Andalus Garden is registered on Egypt's list of Islamic and Coptic antiquities, the first garden to be registered as a monument"
+    missing: "a state's registration of a place as a monument, which is neither a kind nor a World Heritage listing"
+notes: |
+  A formal garden of about two feddans (two and a half by the news of 2024) between the Nile and Gezira Street, made
+  by Muhammad Bey Zulfiqar at the end of King Fuad's reign. No page says whether he designed it or had it made, so he
+  is not written as a maker. The southern part, the Arab Paradise garden, follows the gardens of southern Spain: an
+  arcaded pavilion, five lions pouring water into a sunken pool, benches of marble and tiled walks. The northern part
+  is the Pharaonic garden, with an Egyptian gate and a copy of the statue of Sheikh el-Beled. Abdel Halim Hafez, Farid
+  al-Atrash and Fairuz sang here. The survey had found no item; Q12207340 is the garden's, with the Arabic article's
+  link. Its description puts it in Giza Governorate, which is wrong: it stands in Cairo's, on Gezira.

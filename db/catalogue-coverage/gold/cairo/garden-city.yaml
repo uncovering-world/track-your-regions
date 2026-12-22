@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garden-city
+ids: {wikidata: Q3269057}
+statements:
+  name: Garden City
+  alias: ["Garden City, Cairo", جاردن سيتي]
+  shape: area
+  location: {lat: 30.03528, lon: 31.23111}
+  placed_in: Egypt > Cairo Governorate
+  maker: {value: Jose Lamba, role: designer, source: "https://en.wikivoyage.org/wiki/Cairo/Garden_City", note: "asked in 1905 by the Nile Land and Agricultural Company to design the quarter"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Garden_City,_Cairo"
+  picture: "Garden City, Cairo 2022 01.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Garden_City,_Cairo"
+  - "https://ar.wikipedia.org/wiki/جاردن_سيتي"
+  - "https://en.wikivoyage.org/wiki/Cairo/Garden_City"
+unmodelled:
+  - fact: "Garden City was planned from 1905 by the Nile Land and Agricultural Company as a private development on the English garden city model"
+    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+notes: |
+  A quiet quarter of winding, leafy streets between Qasr al-Ayni Street and the Nile Corniche, south of Tahrir Square,
+  with the American, British and Italian embassies among others. Its plan was drawn with a compass more than a ruler,
+  by Wikivoyage, so that a walk often leads back to where it began. In the 1930s and 1940s it was the elite's quarter.
+  The Arabic article says that Khedive Ismail founded it for the opening of the Suez Canal; the English article and
+  Wikivoyage make it an early-20th-century development, on land where khedivial palaces had stood, and they are
+  followed. In 1318 Sultan al-Nasir Muhammad had opened a planted hippodrome on this ground. The English article names
+  an "Italian architect Beyerly" of "the palace" without saying which, so he is not written as a maker. The picture is
+  the doorway of one of its old houses.

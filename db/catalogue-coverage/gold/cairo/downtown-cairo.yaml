@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: downtown-cairo
+ids: {wikidata: Q2933230}
+statements:
+  name: Downtown Cairo
+  alias: [Khedival Cairo, Wust al-Balad, Wust el-Balad, وسط البلد]
+  shape: area
+  location: {lat: 30.0475, lon: 31.23833}
+  placed_in: Egypt > Cairo Governorate
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Downtown_Cairo"
+  picture: "Suarès Palace at Mostafa Kamel Square in Cairo in 2017.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Downtown_Cairo"
+  - "https://ar.wikipedia.org/wiki/وسط_البلد_(القاهرة)"
+  - "https://en.wikipedia.org/wiki/Abdeen_Palace"
+  - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+unmodelled:
+  - fact: "Downtown Cairo was laid out in the 19th century for Khedive Ismail, to the designs of French architects he commissioned during a visit to Paris"
+    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+  - fact: "Downtown Cairo is a protected Area of Value of the Egyptian government under the name Khedival Cairo"
+    missing: "a state's protected designation of a whole quarter, which is neither a heritage listing the model knows nor a kind"
+notes: |
+  The 19th-century western expansion of Cairo, between the medieval city and the Nile, and the commercial centre of
+  the 20th century: broad gridded streets with Beaux-Arts and Moorish Revival fronts around Tahrir, Talaat Harb and
+  Mustafa Kamel squares. The English article names it as parts of the districts of Qasr al-Nil, Abdeen and Azbakeya,
+  and counts the protected Khedival Cairo as larger, running south to Sayeda Zeinab. The Arabic article's list of
+  districts takes in medieval ones, al-Darb al-Ahmar and al-Khalifa among them, which the English one leaves out; the
+  English one is followed. The architects are named nowhere in the two articles, so no maker is written. Since the
+  2000s the government has restored fronts and shop signs, mostly cosmetic work by the English article. Its squares,
+  palace, museum and old cafés state `within` this file. The survey's alias "Midan Talaat Harb" names a square in it
+  and is not copied.

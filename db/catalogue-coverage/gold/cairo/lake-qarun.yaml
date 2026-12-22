@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-qarun
+ids: {wikidata: Q1330952}
+statements:
+  name: Lake Qarun
+  alias: [Birket Qarun, Lake Qaroun, بحيرة قارون, بركة قارون]
+  shape: area
+  location: {lat: 29.47222, lon: 30.61417}
+  placed_in: Egypt > Faiyum Governorate
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Moeris"
+  picture: "A bout in Qarun Lake.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lake_Moeris"
+  - "https://ar.wikipedia.org/wiki/بحيرة_قارون"
+  - "https://en.wikivoyage.org/wiki/Fayum"
+  - "https://www.youm7.com/story/2026/8/3/محافظة-الفيوم-تبذل-جهودا-كبيرة-للاستمرار-في-آليات-إعادة-التوازن/7502182"
+unmodelled:
+  - fact: "Lake Qarun is a protected area under Egyptian law and was designated a Ramsar wetland, site 2040, on 4 June 2012"
+    missing: "a protected area and an international wetland designation over a place, with its date and number, which is neither a kind nor a heritage listing"
+notes: |
+  A salt lake in the Fayoum depression, its surface about 43 m below the sea (45 by the Arabic article), and what is
+  left of the ancient freshwater Lake Moeris, which filled much of the oasis. The English article and its infobox
+  write of the two lakes as one, "Lake Moeris"; the survey's alias of that name is not copied, for the ancient lake
+  was another water, six times the size and more. The area is 202 km² in English and 330 km² in Arabic. Water birds
+  from the north winter on it. Drainage from the fields has made it saltier and polluted it. In July 2026 sewage works
+  around it stood at 62%, to be finished in December 2028. It is a stop of the Fayoum day trip, in another governorate
+  than the city's. Wikidata's picture is a map; the one written shows a boat on the lake.

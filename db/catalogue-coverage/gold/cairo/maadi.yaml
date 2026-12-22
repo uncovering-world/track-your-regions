@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maadi
+ids: {wikidata: Q589934}
+statements:
+  name: Maadi
+  alias: ["Ma'adi", El-Maadi, المعادي]
+  shape: area
+  location: {lat: 29.9675, lon: 31.25}
+  placed_in: Egypt > Cairo Governorate
+  maker: {value: Alexander J. Adams, role: designer, source: "https://en.wikipedia.org/wiki/Maadi", note: "the town plan of 1905"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maadi"
+  picture: "جزيرة المعادي 1.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maadi"
+  - "https://ar.wikipedia.org/wiki/المعادي"
+unmodelled:
+  - fact: "Modern Maadi began in 1904 with the railway between Cairo and Helwan, was planned in 1905 and was built by the Delta Land Company from 1907"
+    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+notes: |
+  A leafy district on the Nile's east bank, about 12 km upriver from Downtown, of villas, wide streets and
+  roundabouts, popular with foreigners; its street of cafés is Road 9. Adams, a retired Canadian officer, planned it,
+  with strict rules on houses and gardens. The Arabic article credits its beginning to Khedive Ismail, in whose reign
+  the line to Helwan was laid; the English article dates the railway to 1904 and is followed. It stands on the site of
+  a predynastic town of the Maadi culture, c. 4000 BC, which the infobox gives as the first settlement. By tradition
+  the Holy Family embarked here for Upper Egypt, and a church marks the place. The world's first solar thermal power
+  station was built here in 1912-1913 by Frank Shuman. From 1940 the base camp of the New Zealand forces, some 76,000
+  men in all, was in the desert at its edge. The point is Wikidata's, by the railway line; the English article's
+  stands 1.4 km west, on the river. The picture is a view over the Nile at Maadi.

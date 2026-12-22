@@ -2007,3 +2007,103 @@
   subject: cairo/townhouse-gallery
   class: founding
   missing: "an institution's founding and its end, apart from the building it was in"
+- fact: "Downtown Cairo was laid out in the 19th century for Khedive Ismail, to the designs of French architects he commissioned during a visit to Paris"
+  subject: cairo/downtown-cairo
+  class: founding
+  missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "Downtown Cairo is a protected Area of Value of the Egyptian government under the name Khedival Cairo"
+  subject: cairo/downtown-cairo
+  class: designation
+  missing: "a state's protected designation of a whole quarter, which is neither a heritage listing the model knows nor a kind"
+- fact: "The obelisk at the centre of Tahrir Square is of the reign of Ramses II, was unearthed at Tanis in 2019 and set up here in 2020, and the four ram-headed sphinxes around it came from Karnak"
+  subject: cairo/tahrir-square
+  class: reused-part
+  missing: "a part made long before the place and elsewhere, and set into it: its time and origin have no field apart from the place's construction"
+- fact: "The upper floors of Abdeen Palace are reserved for visiting foreign dignitaries, while the museums on its lower floors are open"
+  subject: cairo/abdeen-palace
+  class: part-state
+  missing: "the access of one part of a building that has no file of its own: access speaks of the whole"
+- fact: "Azbakeya grew in the later 15th century around the pond and the residence of the emir Azbak, and was a large quarter by 1495"
+  subject: cairo/azbakeya
+  class: founding
+  missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "Azbakeya Garden, laid out in 1872 by Barillet-Deschamps on the filled pond, was restored by 6 September 2025, and no page read tells of its opening again"
+  subject: cairo/azbakeya
+  class: part-state
+  missing: "the closure of one part of a quarter, a garden with no file of its own, while the quarter is open"
+- fact: "Garden City was planned from 1905 by the Nile Land and Agricultural Company as a private development on the English garden city model"
+  subject: cairo/garden-city
+  class: founding
+  missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "Heliopolis was founded in the desert in 1905 by the company of Édouard Empain and Boghos Nubar"
+  subject: cairo/heliopolis
+  class: founding
+  missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "Modern Maadi began in 1904 with the railway between Cairo and Helwan, was planned in 1905 and was built by the Delta Land Company from 1907"
+  subject: cairo/maadi
+  class: founding
+  missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "Mohandiseen was planned in 1948 by the Ministry of Awqaf on farm estates as Madinat al-Awqaf"
+  subject: cairo/dokki-and-mohandiseen
+  class: founding
+  missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+- fact: "Wadi Degla was made a nature reserve by the prime minister's decrees 47 and 3057 of 1999"
+  subject: cairo/wadi-degla-protectorate
+  class: designation
+  missing: "the year a protected area was designated over a place: the kind says that it is a reserve and not since when"
+- fact: "Lake Qarun is a protected area under Egyptian law and was designated a Ramsar wetland, site 2040, on 4 June 2012"
+  subject: cairo/lake-qarun
+  class: designation
+  missing: "a protected area and an international wetland designation over a place, with its date and number, which is neither a kind nor a heritage listing"
+- fact: "Al-Andalus Garden is registered on Egypt's list of Islamic and Coptic antiquities, the first garden to be registered as a monument"
+  subject: cairo/al-andalus-garden
+  class: designation
+  missing: "a state's registration of a place as a monument, which is neither a kind nor a World Heritage listing"
+- fact: "The Baron Empain Palace is a registered monument of Egypt, by 1993 or March 2007"
+  subject: cairo/baron-empain-palace
+  class: designation
+  missing: "a state's registration of a place as a monument, which is neither a kind nor a World Heritage listing"
+- fact: "An earlier palace on the site of the Gezirah Palace was built by Abd al-Rahman Katkhuda before 1759 and rebuilt by Ibrahim Pasha"
+  subject: cairo/gezirah-palace
+  class: founding
+  missing: "a place's earlier buildings on its site, before what stands: a founding apart from the construction"
+- fact: "The Arabic article names Del Rosso or Schmidt as the Gezirah Palace's architect by another account, beside Julius Franz"
+  subject: cairo/gezirah-palace
+  class: uncertain
+  missing: "a maker held by one account only, apart from one all accounts name"
+- fact: "Cairo's first opera house, the Khedivial Opera House in Azbakeya, opened on 1 November 1869 and burned down on 28 October 1971, and the present house replaced it at another site"
+  subject: cairo/cairo-opera-house
+  class: founding
+  missing: "an institution's founding and its earlier house at another address, apart from the construction of what stands"
+- fact: "The first bridge here, the El Gezira Bridge, was built from 1869 to 1871 by Linant de Bellefonds with the Fives-Lille company, and was replaced by the present one"
+  subject: cairo/qasr-el-nil-bridge
+  class: founding
+  missing: "a place's earlier building on its site, before what stands: a founding apart from the construction"
+- fact: "The four bronze lions of Qasr el-Nil Bridge are of the late 19th century, older than the bridge they guard"
+  subject: cairo/qasr-el-nil-bridge
+  class: reused-part
+  missing: "a part made long before the place and set into it: its time has no field apart from the place's construction"
+- fact: "The house of Groppi was founded before its café on Talaat Harb Square: in Alexandria in 1890, or in Cairo in 1891 or 1909, by different pages"
+  subject: cairo/cafe-groppi
+  class: founding
+  missing: "a business's founding at another address before it came to its present one, apart from its use of this building"
+- fact: "Abou Tarek began in 1963 as a koshari cart in Champollion Street, before the shop"
+  subject: cairo/koshary-abou-tarek
+  class: founding
+  missing: "a business's founding before it had a building, apart from the use of the building it is in"
+- fact: "The house of Simonds was founded in Cairo in 1898, and no page says at which of its addresses"
+  subject: cairo/simonds
+  class: founding
+  missing: "a business's founding, apart from its use of the building it is met in today"
+- fact: "Abou Shakra was founded in 1947 on the banks of the Nile in Downtown Cairo, and is a chain today"
+  subject: cairo/abou-shakra
+  class: founding
+  missing: "a business's founding at another address before it came to its present one, apart from its use of this building"
+- fact: "Le Pacha is said to be the unfinished floating palace of a pasha who died in 1901, bought from his heirs about a century later"
+  subject: cairo/le-pacha-1901
+  class: uncertain
+  missing: "a period held as a legend or probable, apart from one known for certain"
+- fact: "Tahrir Square was the focal point of the Egyptian revolution from 25 January to 11 February 2011"
+  subject: cairo/tahrir-square
+  class: field-scope
+  missing: "an event at a place that neither built nor closed it, with its dates: a place holds its works, its uses and its closures"

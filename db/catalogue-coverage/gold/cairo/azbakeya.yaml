@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: azbakeya
+ids: {wikidata: Q2063168}
+statements:
+  name: Azbakeya
+  alias: [Al Uzbakeya, Auzbekiya, Ezbekieh, الأزبكية]
+  shape: area
+  location: {lat: 30.05278, lon: 31.24833}
+  placed_in: Egypt > Cairo Governorate
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Azbakeya"
+  picture: "Azbakeya Garden new entrance.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Azbakeya"
+  - "https://ar.wikipedia.org/wiki/الأزبكية"
+  - "https://ar.wikipedia.org/wiki/حديقة_الأزبكية"
+  - "https://en.wikipedia.org/wiki/Khedivial_Opera_House"
+  - "https://www.youm7.com/story/2025/8/10/حديقة-الأزبكية-تتنفس-من-جديد-والافتتاح-قريبا-غنت-بها-أم/7081600"
+  - "https://www.maspero.eg/articles/2026/03/12/933717/حديقة-الأزبكية"
+  - "https://www.egyptindependent.com/pm-inspects-revitalization-of-historic-azbakeya-garden-ahead-of-opening/"
+unmodelled:
+  - fact: "Azbakeya grew in the later 15th century around the pond and the residence of the emir Azbak, and was a large quarter by 1495"
+    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+  - fact: "Azbakeya Garden, laid out in 1872 by Barillet-Deschamps on the filled pond, was restored by 6 September 2025, and no page read tells of its opening again"
+    missing: "the closure of one part of a quarter, a garden with no file of its own, while the quarter is open"
+notes: |
+  The district north-east of Downtown named for the emir Azbak, who dug its pond. In the 19th century it was the
+  European quarter of consulates, banks and hotels. Khedive Ismail replanned its square after his visit to Paris in
+  1867, and Cairo's first opera house opened here in 1869; it burned down on 28 October 1971. St Mark's Coptic
+  Cathedral, inaugurated in 1800, was the seat of the Coptic popes until 1971. The second-hand book market, Soor El
+  Azbakeya, began along the garden's fence in 1926 and was at El Darasa from 1991 to 1998. The garden was 18 feddans,
+  walled, with gates on four sides; 26 July Street now cuts it in two and car parks took a large part. No page read
+  tells of its opening again: the state broadcaster's article of March 2026 tells its history only. The point is the
+  English article's. The survey files the line under parks and gardens too, for the garden, and lists the garden's
+  names as aliases. The garden is a place in the district, so the district takes the one kind and the garden's names
+  are not copied: a judgement. The picture shows the garden's new entrance, with the metro sign beside it. Downtown
+  reaches into this district without holding all of it, so no `within` is stated.

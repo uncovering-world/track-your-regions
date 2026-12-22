@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-horreya
+ids: {wikidata: Q12244695}
+statements:
+  name: El Horreya
+  alias: [Cafeteria El Horreya, El Horreya Cafe and Bar, Horreya, مقهى الحرية]
+  shape: point
+  location: {lat: 30.045291, lon: 31.240391}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://www.localguidetoegypt.com/post/vintage-cairo-15-of-the-oldest-restaurants-bars-and-cafes-in-the-city"}
+  use: {value: café and bar, from: "1936-06", source: "https://ar.wikipedia.org/wiki/مقهى_الحرية"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Downtown", note: "an entry edited in October 2025; no later page read tells of a closing"}
+  closure: {from: "2011", until: "2011", source: "https://ar.wikipedia.org/wiki/مقهى_الحرية", note: "for a time during the revolution of 25 January, against the riots"}
+  visible: something
+  wikipedia_url: "https://ar.wikipedia.org/wiki/مقهى_الحرية"
+  address: {value: "Mazloum Street, Bab al-Louq", source: "https://ar.wikipedia.org/wiki/مقهى_الحرية"}
+  stood: true
+  picture: {rule: "The high-ceilinged room with its tall windows, or the corner front with its sign", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/مقهى_الحرية"
+  - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+  - "https://www.localguidetoegypt.com/post/vintage-cairo-15-of-the-oldest-restaurants-bars-and-cafes-in-the-city"
+  - "https://sceneeats.com/Spots/Bar-Hopping-but-Make-It-Historical-A-Tour-Through-Egypt-s-Oldest-Bars"
+  - "https://egyptianstreets.com/2020/11/21/6-of-downtown-cairos-most-iconic-bars-and-cafes/"
+  - "https://www.cairo360.com/article/nightlife/el-horreya-cafe-and-bar-cairos-quintessential-baladi-bar/"
+notes: |
+  "Freedom": a high plain room where tea, coffee and beer are served side by side, one of the last bars of its sort in
+  the centre. Yousef Effendi opened it in 1936 and lost money until the war brought foreign soldiers. The Free
+  Officers, Anwar Sadat above all, and film actors sat here; It was painted and given new furniture in 2010; bullet
+  marks of 2011 are left in the upper panes. Local pages say that it was built over "the remains of Ahmed Orabi",
+  which can only mean something of his house; the Arabic article does not repeat it, and nothing is written of it. A
+  second branch in Heliopolis is another place. Wikidata has two items for it: Q12244695, with the Arabic article but
+  no point, and Q138647217, a bare entry with a point. The first is written; its founding year there, 1938, is against
+  the article's 1936. The point is Wikivoyage's.

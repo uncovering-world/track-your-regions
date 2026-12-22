@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: felfela
+statements:
+  name: Felfela
+  shape: point
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://egyptianstreets.com/2021/07/06/nostalgic-dining-5-cairo-restaurants-from-bygone-times/"}
+  use: {value: restaurant, from: "1959", source: "https://egyptianstreets.com/2021/07/06/nostalgic-dining-5-cairo-restaurants-from-bygone-times/"}
+  access: {value: open, source: "https://www.localguidetoegypt.com/post/10-best-restaurants-in-downtown-cairo-egypt", note: "by that page of January 2026"}
+  visible: something
+  address: {value: "Hoda Shaarawi Street, north end, near Talaat Harb Street", source: "https://www.egyptindependent.com/streets-cairo-antiques-cars-and-kebab-hoda-shaarawi-street/"}
+  stood: true
+  picture: {rule: "The rustic dining room of the Downtown restaurant, or its front", note: "only a plate of its food was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://egyptianstreets.com/2015/06/14/serving-cairos-best-felafel-since-1959/"
+  - "https://egyptianstreets.com/2021/07/06/nostalgic-dining-5-cairo-restaurants-from-bygone-times/"
+  - "https://www.localguidetoegypt.com/post/vintage-cairo-15-of-the-oldest-restaurants-bars-and-cafes-in-the-city"
+  - "https://www.egyptindependent.com/streets-cairo-antiques-cars-and-kebab-hoda-shaarawi-street/"
+  - "https://www.localguidetoegypt.com/post/10-best-restaurants-in-downtown-cairo-egypt"
+notes: |
+  The best-known restaurant for fuul and falafel in Downtown, a rustic, much decorated hall long on every traveller's
+  list, with beer to go with Egyptian food. It has other branches across the city; the one written is the first, in
+  Downtown. No Wikidata item was found and no page read gives its coordinates, so no location is written. No page
+  dates its building, so it stands as `true`.

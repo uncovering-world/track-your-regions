@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-of-heliopolis
+ids: {wikidata: Q23760916}
+statements:
+  name: Basilica of Our Lady of Heliopolis
+  alias: [Our Lady of Heliopolis Co-Cathedral, Basilica of the Holy Virgin, Basilica of Notre Dame, "Basilique Notre Dame d'Heliopolis", كنيسة البازيليك]
+  shape: point
+  location: {lat: 30.0936, lon: 31.3252}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: heliopolis, source: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral"}
+  construction: {from: "1911", until: "1913", source: "https://ar.wikipedia.org/wiki/كنيسة_البازيليك", note: "designed in 1910"}
+  maker: {value: Alexandre Marcel, role: architect, source: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral"}
+  use:
+    - {value: co-cathedral, from: "2008", source: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral", note: "of the Apostolic Vicariate of Alexandria"}
+    - {value: cathedral, from: "1951", until: "1987", source: "https://en.wikipedia.org/wiki/Heliopolis,_Cairo", note: "of the Apostolic Vicariate of Heliopolis, merged into Alexandria's; the years are the vicariate's"}
+    - {value: church, from: "1913", source: "https://ar.wikipedia.org/wiki/كنيسة_البازيليك"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral", note: "a church in use; no page read gives its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral"
+  stood: {from: "1913", source: "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral"}
+  picture: "Baselik church.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Our_Lady_of_Heliopolis_Co-Cathedral"
+  - "https://ar.wikipedia.org/wiki/كنيسة_البازيليك"
+  - "https://www.elwatannews.com/news/details/8394332"
+  - "https://en.wikipedia.org/wiki/Heliopolis,_Cairo"
+notes: |
+  A Roman Catholic church in Byzantine Revival, a small Hagia Sophia with one dome, at the end of al-Ahram Street.
+  Édouard Empain paid for it; he died in Belgium on 22 July 1929 and was laid in its crypt on 17 February 1930. The
+  Arabic infobox names Empain as the architect, but its text says Marcel. "Basilica" is the name the people gave it:
+  its Belgian dedication was Notre-Dame de Tongres. The type is a cathedral's since it shares the vicariate's seat;
+  the survey filed it as a church. A road bridge planned beside it in 2021 met protests; in November 2026 the governor
+  and the urban harmony body went over a competition's scheme for the square and al-Ahram Street, whose first stage is
+  the fronts.

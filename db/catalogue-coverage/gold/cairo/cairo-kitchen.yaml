@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cairo-kitchen
+statements:
+  name: Cairo Kitchen
+  shape: point
+  location: {lat: 30.06002, lon: 31.22107}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://cairo360.com/article/restaurants/cairo-kitchen-revisiting-zamaleks-famed-homemade-egyptian-food-restaurant/"}
+  use: {value: restaurant, from: "2012-04", source: "https://www.cairo360.com/article/restaurants/cairo-kitchen-balady-chic-restaurant-opens-in-zamalek/", note: "\"having just opened\" by the page of 22 April 2012; the first branch"}
+  access: {value: open, source: "https://evendo.com/locations/egypt/cairo/zamalek/best-restaurants", note: "listed on that page of 2026"}
+  visible: something
+  address: {value: "118 26 July Street, entrance from Aziz Osman Street", source: "https://cairo360.com/article/restaurants/cairo-kitchen-revisiting-zamaleks-famed-homemade-egyptian-food-restaurant/"}
+  stood: true
+  picture: {rule: "The bright dining room with its counter of Egyptian dishes", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://cairo360.com/article/restaurants/cairo-kitchen-revisiting-zamaleks-famed-homemade-egyptian-food-restaurant/"
+  - "https://sceneeats.com/Fresh/Cairo-Kitchen-Returns-to-Maadi-with-a-New-Branch"
+  - "https://evendo.com/locations/egypt/cairo/zamalek/best-restaurants"
+  - "https://www.cairo360.com/article/restaurants/cairo-kitchen-balady-chic-restaurant-opens-in-zamalek/"
+  - "https://www.cairo360.com/article/restaurants/cairo-kitchen-new-branch-opens-in-maadi/"
+notes: |
+  A plain modern restaurant of Egyptian home dishes: koshari, fattah, tagines, stuffed vine leaves. The Zamalek branch
+  is written, where the business began in 2012; that of Maadi opened in December 2012, closed and came back at Road
+  231 in 2022. Scene Eats calls Maadi the first, of 2013, against Cairo 360's pages of the time. The business is of
+  2012, so nothing about it is historic: the survey's kind is kept because the register has no other for a restaurant.
+  No Wikidata item was found; the point is the pin of evendo.com's page.
