@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-wine
+statements:
+  name: Samarkand wine
+  alias: [Самаркандское вино]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://traveltomorrow.com/samarkands-khovorenko-winery/", note: "made in the city at the Khovrenko winery"}
+    - {value: Uzbekistan > Samarqand Region > Tayloq District, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "the vineyards and cellars of the Bagizagan winery"}
+  held_at:
+    - {value: khovrenko-winery, source: "https://traveltomorrow.com/samarkands-khovorenko-winery/", note: "a tasting of ten small glasses"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Виноделие_в_Узбекистане"
+  picture: {rule: "Bottles or glasses of Samarkand wine at a tasting", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://traveltomorrow.com/samarkands-khovorenko-winery/"
+  - "https://ru.wikipedia.org/wiki/Виноделие_в_Узбекистане"
+  - "https://en.wikipedia.org/wiki/Uzbek_cuisine"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+unmodelled:
+  - fact: "The wine of Bagizagan is protected by an appellation of origin"
+    class: product-label
+    missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "Samarkand's sweet wines are said to have been known since the 4th century BC, and its modern winemaking began in 1868"
+    class: first-date
+    missing: "when a drink was first made in a place: a drink states no stood"
+notes: |
+  Dessert wines of very sweet grapes: those of the region hold 24 to 26 per cent of sugar on average. Gulyakandoz,
+  Shirin and Aleatico are the names to ask for. Marco Polo praised a wine many years old that he drank with the people
+  of Samarkand, Bukhara and the other cities, though Islam had long since brought winemaking low. The merchant Dmitry
+  Filatov began again in 1868, and his wine won medals in Paris and Antwerp. caravanistan.com asks whether Uzbek wine
+  is any good and answers no, and sends its readers to the tasting all the same. Bagizagan, about 20 km south-east of
+  the city, has 300 hectares of vines; it takes visitors of 18 and older who book at least three days ahead, and has a
+  tasting room in the Silk Road Samarkand complex.
+  It has no item: the search returned a grape and a category.

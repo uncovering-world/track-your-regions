@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shurpa
+ids: {wikidata: Q948244}
+statements:
+  name: Shurpa
+  alias: [Shorva, Chorba, Shoʻrva, Шурпа]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "with much cumin, and basil"}
+    - {value: Tajikistan, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "as shurbo"}
+    - {value: Kazakhstan, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "as sorpa"}
+    - {value: Kyrgyzstan, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "as shorpo, also a clear broth before the boiled meat"}
+    - {value: Turkmenistan, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "by the coast of fish, as asy-sorpa"}
+    - {value: China, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "the page's East Turkestan"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Chorba", note: "as shorwa, of potatoes, beans and meat"}
+    - {value: Turkey, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "as çorba"}
+    - {value: Azerbaijan, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "as şorba"}
+    - {value: Russia, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "Tatarstan, Bashkortostan, Chuvashia, Dagestan, Chechnya, Karachay-Cherkessia and Altai"}
+    - {value: Moldova, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "as chorba, made with kvass"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Chorba", note: "begova čorba"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Chorba", note: "čorba of chicken"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Chorba", note: "chorba, also with frik"}
+    - {value: Egypt, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "of lentils"}
+    - {value: Lebanon, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "of lentils"}
+    - {value: Iraq, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "of rice, chicken and saffron"}
+    - {value: Sudan, source: "https://ru.wikipedia.org/wiki/Шурпа", note: "of mutton and cabbage"}
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Шурпа"
+  picture: "Šurpa, uzbecká kuchyně, OSH restaurace, Praha.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Шурпа"
+  - "https://en.wikipedia.org/wiki/Chorba"
+  - "https://uz.wikipedia.org/wiki/Shoʻrva"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+unmodelled:
+  - fact: "Shurpa is a soup of many countries, which a traveller in Samarkand expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that Samarkand's visitor looks for it"
+notes: |
+  A rich broth of lamb with large pieces of carrot, potato and onion. In Uzbekistan it is either boiled from cold
+  water, qaynatma, or made of meat fried first, qovurma; the Uzbek article counts more than twenty kinds, one of them
+  with chickpeas. Kuza-shurva is cooked in a clay pot in the oven.
+  The item is of the whole family: the English article under it is Chorba, "a broad class" of soups, and the Russian
+  is Shurpa. Both are names the survey gives, so the item is kept. The countries are those of the Turkic peoples and
+  the Tajiks, whose soup the Russian page calls it, and those with a way of making it. Armenia, Libya and India have only
+  a word for it on the pages, and in Romania and Bulgaria the word is for any soup. The
+  Russian page's Yugoslavia is no country today; the English page shows the soup of two of its heirs, Bosnia and
+  Herzegovina and Serbia, and those are placed.
+  The picture is of an Uzbek shurpa in a restaurant in Prague.

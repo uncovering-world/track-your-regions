@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-non
+ids: {wikidata: Q117148246}
+statements:
+  name: Samarkand non
+  alias: [Samarkand bread, Samarqand noni, Самаркандская лепёшка]
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://en.wikipedia.org/wiki/Samarkand_non", note: "it comes from the region of Samarkand"}
+  held_at:
+    - {value: siab-bazaar, source: "https://www.orexca.com/uzbekistan/samarkand/siab-bazaar.htm", note: "sold fresh there; it is baked and sold in many other places too"}
+    - {value: eternal-city, source: "https://www.afisha.uz/ru/gorod/2024/08/26/eternal-city", note: "baked before the visitor in a tandir, in August 2024"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Samarkand_non"
+  picture: "Naan in Samarkand.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Samarkand_non"
+  - "https://en.wikipedia.org/wiki/Uzbek_cuisine"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.orexca.com/uzbekistan/samarkand/siab-bazaar.htm"
+  - "https://www.onetwotrip.com/ru/blog/guides/asia/uzbekskaya-kuhnya-tashkent-i-samarkand/"
+  - "https://www.afisha.uz/ru/gorod/2024/08/26/eternal-city"
+unmodelled:
+  - fact: "Samarkand's bread is sold at bazaars and bakeries all over the city, and the quarter of Galaasiya is known as its birthplace"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A round loaf, thin in the middle and thick at the rim, with a soft crust, baked in a tandir, a clay oven. About
+  15,000 were baked each day in the whole country in 2022, by the English page. The small thick loaves called shirma
+  non are the most popular in the city. A legend tells of a khan of Bukhara who took Samarkand's best baker home, then
+  its flour, then its water, and never got the same bread: what was missing was the air of Samarkand.
+  A chef who wrote of the city in August 2025 tells the same of an emir.
+  Obi non, an alias of the survey, is the plain bread of all Uzbekistan, a wider thing, and is not copied.

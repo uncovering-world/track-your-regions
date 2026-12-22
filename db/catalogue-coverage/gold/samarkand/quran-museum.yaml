@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quran-museum
+statements:
+  name: Quran Museum
+  alias: [Quran Museum (Eternal City), Музей Корана]
+  shape: point
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://www.silkroad-samarkand.com/", note: "the operator's address of the complex"}
+  within: {value: eternal-city, source: "https://www.afisha.uz/ru/gorod/2024/08/26/eternal-city", note: "with a ticket of its own"}
+  access: {value: open, source: "https://discover.silkroad-samarkand.com/venues/5bd8967c-9f9e-4437-b17d-0e32fef099a1", note: "daily 10:00-21:00, shut for lunch 13:00-14:00; the page is not dated. A ticket was 10,000 som in August 2024 (Afisha)"}
+  visible: something
+  website: "https://discover.silkroad-samarkand.com/venues/5bd8967c-9f9e-4437-b17d-0e32fef099a1"
+  stood: true
+  picture: {rule: "Manuscript Qurans or the piece of the Kaaba's cover on show in the museum in the Eternal City", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://discover.silkroad-samarkand.com/venues/5bd8967c-9f9e-4437-b17d-0e32fef099a1"
+  - "https://www.afisha.uz/ru/gorod/2024/08/26/eternal-city"
+  - "https://www.silkroad-samarkand.com/"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The first private museum of the Quran in Uzbekistan, by the operator and Afisha. It has about 40 handwritten Qurans, originals
+  and copies, some of them 350 to 400 years old. The oldest, of about 500 years, came from Pakistan and holds two parts of the
+  book. Beside them are a piece of the kiswa, the cover of the Kaaba, used in 2019 and sewn with gold and silver thread, a Quran that
+  Sultan Abdul Hamid used, and a miniature one of the kind soldiers carried as a talisman.
+  It was open by August 2024; no page read says since when. No Wikidata item was found, and no page read gives its point.

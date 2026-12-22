@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-john-the-baptist-catholic-church
+ids: {wikidata: Q15729689}
+statements:
+  name: St John the Baptist Catholic Church
+  alias: ["St. John the Baptist Church, Samarkand", Avliyo Ioann Baptist cherkovi, Церковь Святого Иоанна Крестителя]
+  shape: point
+  location: {value: {lat: 39.64657, lon: 66.95536}, source: "https://www.openstreetmap.org/way/201223989"}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  construction: {from: "1915", until: "1916", source: "https://ru.wikipedia.org/wiki/Церковь_Святого_Иоанна_Крестителя_(Самарканд)", note: "with the help of prisoners of war from Austria-Hungary"}
+  maker: {value: E. O. Nelle, role: architect, source: "https://ru.wikipedia.org/wiki/Церковь_Святого_Иоанна_Крестителя_(Самарканд)", note: "Evgeny Nelle, a Samarkand architect"}
+  not_in_worship: {from: "1930", until: "1999-03-27", source: "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church,_Samarkand", note: "the Uzbek article has it closed after the October revolution of 1917. The parish had the building back in February 1998; the end is its new consecration"}
+  use:
+    - {value: place of worship, from: "1916", until: "1930", source: "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church,_Samarkand"}
+    - {value: school, from: "1930", until: "", source: "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church,_Samarkand"}
+    - {value: sports hall, until: "199X", source: "https://ru.wikipedia.org/wiki/Церковь_Святого_Иоанна_Крестителя_(Самарканд)", note: "of the society Mehnat, until the middle of the 1990s"}
+    - {value: place of worship, from: "1999-03-27", source: "https://ru.wikipedia.org/wiki/Церковь_Святого_Иоанна_Крестителя_(Самарканд)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "services in Russian and English, and in German too by the Uzbek article; no page read gives the hours"}
+  visible: something
+  dedicated_to: {value: Q40662, source: "https://ru.wikipedia.org/wiki/Церковь_Святого_Иоанна_Крестителя_(Самарканд)", note: "John the Baptist"}
+  address: Mahmud Qoshgʻariy Street 86
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church,_Samarkand"
+  stood: {from: "1916", source: "https://ru.wikipedia.org/wiki/Церковь_Святого_Иоанна_Крестителя_(Самарканд)"}
+  picture: "Church Saint John the Baptist, Samarkand.jpg"
+  outline: {osm: way/201223989}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://ru.wikipedia.org/wiki/Церковь_Святого_Иоанна_Крестителя_(Самарканд)"
+  - "https://uz.wikipedia.org/wiki/Avliyo_Ioann_Baptist_cherkovi"
+  - "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church,_Samarkand"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+  - "https://www.openstreetmap.org/way/201223989"
+notes: |
+  The only Catholic church of the city: a small neo-Gothic hall of light brown brick with pointed windows and a tall bell
+  tower on the street side. The Catholics asked for leave to build in 1905 and were refused. In the First World War prisoners
+  from Austria-Hungary, architects and engineers among them, swelled the community, and leave was given.
+  The spire and every sign of the faith were taken off in Soviet years. The stained glass shows scenes of the Bible, and statues of
+  Christ and Mary stand beside the altar. The inside was renewed in 2021, when an organ came from Poland.
+  The engineers Dombrovsky, Shitko and Rybchinsky led the building work and are no makers. The Armenian church is about 300 m
+  to the northwest.

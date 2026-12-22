@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shashlik
+ids: {wikidata: Q15181}
+statements:
+  name: Shashlik
+  alias: [Kabob, Shashlyk, Шашлык]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan, source: "https://www.advantour.com/uzbekistan/uzbek-food.htm", note: "one of the chief meat dishes: mutton, beef, minced, liver or vegetables"}
+    - {value: Russia, source: "https://en.wikipedia.org/wiki/Shashlik", note: "the word came in the 18th century; a street food of its towns by the 1920s"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Shashlik", note: "in large pieces"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shashlik"
+  picture: "'Shish Kebab's' on display in Bobur Restaurant in Samarkand..jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shashlik"
+  - "https://ru.wikipedia.org/wiki/Шашлык"
+  - "https://uz.wikipedia.org/wiki/Shashlik"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+  - "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/"
+unmodelled:
+  - fact: "Shashlik is a dish of Western and Central Asia and the Caucasus, which a traveller in Samarkand expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that Samarkand's visitor looks for it"
+notes: |
+  Meat on a skewer over glowing coals. In Uzbekistan it is lamb with pieces of the tail's fat, kept for hours in
+  onion, coriander seed, cumin and vinegar; the minced kind is lula kabob. Mansur Shashlik, which people of Samarkand
+  recommend, makes about twenty kinds (Gazeta, August 2025).
+  The Russian article calls it at first a dish of Western and Central Asia and the Caucasus, without naming countries,
+  so the three placed here are those of which a page tells a way of making or a history. It sets Armenia's khorovats and
+  Georgia's mtsvadi beside it as dishes like it. The Crimean Tatar word for a spit gave it its name.

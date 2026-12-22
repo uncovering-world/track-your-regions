@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sharq-taronalari
+ids: {wikidata: Q12831175}
+statements:
+  name: Sharq Taronalari
+  alias: [Melodies of the East, Oriental Melodies, Шарк тароналари, Мелодии Востока]
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://en.wikipedia.org/wiki/Sharq_Taronalari"}
+  held_at:
+    - {value: registan, source: "https://uza.uz/ru/posts/melodii-vostoka-prevratilis-v-melodii-mira_630442", note: "the main stage of 2024 too, by the report on its close, though it had been announced for the Eternal City"}
+  season: {value: "held:08-25/08-30", source: "https://ru.wikipedia.org/wiki/Шарк_Тароналари", note: "the infobox"}
+  season_rule: {value: "Every second year, in the last days of August", source: "https://en.wikipedia.org/wiki/Sharq_Taronalari", note: "so from 1997 to 2019, and next in 2024"}
+  occurrence: {from: "2024-08-26", until: "2024-08-29", source: "https://uza.uz/ru/posts/melodii-vostoka-prevratilis-v-melodii-mira_630442", note: "the 13th. The state agency's report of the evening of 29 August calls the four days finished and the prizes given; the English page and the announcement end it on 30 August"}
+  access: {value: open, source: "https://www.advantour.com/uzbekistan/festivals/sharq-taronalari.htm", note: "a visitor comes to the concerts and the exhibitions; no page read names a price"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sharq_Taronalari"
+  picture: "Shrq3. 24.1.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sharq_Taronalari"
+  - "https://ru.wikipedia.org/wiki/Шарк_Тароналари"
+  - "https://uza.uz/ru/posts/melodii-vostoka-prevratilis-v-melodii-mira_630442"
+  - "https://kun.uz/en/news/2024/08/06/samarkand-to-host-13th-sharq-taronalari-festival-after-five-year-hiatus"
+  - "https://kun.uz/news/2024/08/26/shavkat-mirziyoyev-samarqandda-sharq-taronalari-musiqa-festivalini-ochib-berdi"
+  - "https://kun.uz/en/news/2023/10/19/sharq-taronalari-international-festival-to-move-from-samarkand-to-namangan"
+  - "https://www.advantour.com/uzbekistan/festivals/sharq-taronalari.htm"
+unmodelled:
+  - fact: "Sharq Taronalari was first held in 1997"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Singers, players and dancers from many countries compete before a jury on a stage among the madrasas, with
+  exhibitions, a conference of scholars and a last concert of the winners. The first festival had 31 countries, that
+  of 2019 had 75, and in 2024 more than 400 people came from about 80. The Grand Prix of 2024 went to Simurg, a mugham
+  ensemble led by Elnur Mikailov. After 2019 the pandemic stopped it for five years. In October 2023 it was said to be
+  moving to Namangan; it came back to Samarkand. An edition was due in August 2026, and no page found in December 2026
+  tells of one, so that of 2024 is the last known here. UNESCO supports the festival. The English page's words "UNESCO
+  listed" are of no list of heritage.

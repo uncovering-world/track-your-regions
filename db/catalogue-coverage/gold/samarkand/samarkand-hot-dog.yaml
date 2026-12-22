@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-hot-dog
+statements:
+  name: Samarkand hot dog
+  alias: [Самаркандский хот-дог]
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/", note: "the city's own kind, quite unlike the western one"}
+  picture: {rule: "A Samarkand hot dog, a fried sausage with vegetable salads in a loaf or a thin flatbread", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/"
+notes: |
+  A fried sausage, plain, "Tashkent" or "Canadian", in a fresh loaf or a thin flatbread, with thin sticks of potato,
+  glass noodles, carrot salad, beet salad and achichuk, the salad of tomato and onion, under ketchup or a hot tomato
+  sauce.
+  The house for it is Doner Kebab, a plain snack bar with a few tables in the house of Yuldash Akhunbabaev, a monument
+  of the 20th century. It has made them for more than twenty years, is open from 11:00 to 03:00 every day, and nearly
+  always has a queue. In August 2025 one cost 16,000 soums in a loaf and 23,000 in a flatbread. All of it is from one
+  page, a guide to the city's food by journalists born there.
+  Q181055 is the hot dog in general, a wider thing than this line, and is not written.

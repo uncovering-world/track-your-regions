@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lagman
+ids: {wikidata: Q35778572}
+statements:
+  name: Lagman
+  alias: [Laghman, Lagʻmon, Лагман]
+  shape: none
+  placed_in:
+    - {value: China, source: "https://en.wikipedia.org/wiki/Laghman_(food)", note: "the dish of the Uyghurs and the Dungans, through whom it probably reached Central Asia"}
+    - {value: Uzbekistan, source: "https://ru.wikipedia.org/wiki/Лагман", note: "like a soup, with few noodles"}
+    - {value: Kyrgyzstan, source: "https://ru.wikipedia.org/wiki/Лагман", note: "with pulled or cut noodles, often green radish and potato"}
+    - {value: Kazakhstan, source: "https://ru.wikipedia.org/wiki/Лагман", note: "with strips of omelette"}
+    - {value: Tajikistan, source: "https://ru.wikipedia.org/wiki/Лагман", note: "with sour milk"}
+    - {value: Turkmenistan, source: "https://en.wikipedia.org/wiki/Laghman_(food)"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Laghman_(food)", note: "in the north-east, with chickpeas"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Laghman_(food)", note: "in parts of the north"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Laghman_(food)"
+  picture: "Лагман.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Laghman_(food)"
+  - "https://ru.wikipedia.org/wiki/Лагман"
+  - "https://uz.wikipedia.org/wiki/Lagʻmon"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+unmodelled:
+  - fact: "Lagman is a Uyghur dish of all Central Asia, which a traveller in Samarkand expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that Samarkand's visitor looks for it"
+notes: |
+  Long noodles pulled by hand, under lamb or beef fried with onion, peppers, tomato and garlic, with much or little
+  broth. Qovurma lagman is the fried one, kesma the one with cut noodles.
+  Russia is not placed: the English page has it common there, the Russian says that restaurants of eastern food serve
+  it. The Crimean Tatars took it from the Uzbeks.

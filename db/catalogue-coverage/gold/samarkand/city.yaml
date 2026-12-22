@@ -1,4 +1,4 @@
-complete: false
+complete: true
 # The fields Samarkand's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.
@@ -51,3 +51,11 @@ fields:
   found_at_item: 1
   ruined: 1
   not_in_worship: 1
+notes: |
+  Every line of the survey has a file; none is skipped. The World Heritage property Samarkand - Crossroad of Cultures is met at its
+  parts. The outlines and lines are read from OpenStreetMap's planet data of December 2026. A place
+  with neither is one it draws only as a point, as the Bibi-Khanym Mosque, the Gumbaz Synagogue and most tombs of
+  Shah-i-Zinda, or draws otherwise than the place its pages describe: the Amankutan gorge, whose nature reserve is another
+  ground, the Historic Centre of Shakhrisyabz, whose park is a quarter of it, the Khovrenko winery, whose museum is one house
+  of the works, and the Seven Lakes, drawn as a valley's line. The Russian town and the Quran Museum have no point: no page
+  and no map names one. The dishes, feasts and tours are at no point.

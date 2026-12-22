@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: suzani-embroidery
+ids: {wikidata: Q1432446}
+statements:
+  name: Suzani embroidery
+  alias: [Suzani, Soʻzana, Сюзане]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Suzani_(textile)", note: "Samarkand, Bukhara, Shahrisabz, Nurata and Tashkent have each a kind of their own"}
+    - {value: Tajikistan, source: "https://en.wikipedia.org/wiki/Suzani_(textile)", note: "Khujand, Istaravshan, Isfara, Kulob and Darvaz"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Suzani_(textile)"}
+    - {value: Iran, source: "https://ru.wikipedia.org/wiki/Сюзане", note: "the Persian suzani, made by the art of suzanduzi"}
+  held_at:
+    - {value: urgut-bazaar, source: "https://caravanistan.com/uzbekistan/center/samarkand/", note: "a section of the bazaar sells them; most are made in Gus nearby or in Shahrisabz"}
+    - {value: samarkand-bukhara-silk-carpets-workshop, source: "https://www.advantour.com/us/uzbekistan/samarkand/silk-carpet-factory.htm", note: "sold in its showroom beside the carpets"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Suzani_(textile)"
+  picture: "Kermina Suzani.jpg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2026", source: "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Uzbekistan", note: "UNESCO's Representative List, as \"Embroidery art: Kashtachilik san'ati / Kashidaduzi / Biz keste, bedel keste\", shared with Kazakhstan and Tajikistan: the whole art of embroidery, of which the suzani is one work"}
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Suzani_(textile)"
+  - "https://ru.wikipedia.org/wiki/Сюзане"
+  - "https://uz.wikipedia.org/wiki/Soʻzana"
+  - "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Uzbekistan"
+  - "https://caravanistan.com/uzbekistan/center/samarkand/"
+  - "https://www.advantour.com/us/uzbekistan/samarkand/silk-carpet-factory.htm"
+unmodelled:
+  - fact: "Very few suzanis are older than the late 18th and early 19th centuries, though an envoy to Timur's court described embroideries like them in the early 15th"
+    class: first-date
+    missing: "when a craft is first known: a craft states no stood"
+  - fact: "Suzanis are made in several countries and sold in Urgut, Bukhara, Shahrisabz and Samarkand alike"
+    class: one-of-many-places
+    missing: "an open set of workshops and shops, of which held_at names only those with a file"
+notes: |
+  A large cloth embroidered by hand or by machine, with flowers, leaves, pomegranates, a sun or a moon; the name comes
+  from the Persian for needle. Brides made them as a part of the dowry and gave them to the groom on the wedding day.
+  It is hung on the wall, and in some places over the couple's bed. The Uzbek article names S. Rahmatullayeva and M.
+  Haydarova among Samarkand's makers of today. Machine work began in the 1940s. Ruy González de Clavijo, Castile's
+  envoy to Timur, is the one who described the embroideries of his court. By caravanistan.com the same suzanis cost a
+  little more from the souvenir sellers of Samarkand than in Urgut.

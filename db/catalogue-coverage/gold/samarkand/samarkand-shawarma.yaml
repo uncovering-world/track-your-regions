@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-shawarma
+statements:
+  name: Samarkand shawarma
+  alias: [Самаркандская шаурма, Lavash, Turk-kabob]
+  shape: none
+  placed_in: {value: Uzbekistan > Samarqand Region > Samarkand, source: "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/", note: "the shawarma that people born in the city call legendary; the dish itself is of the Levant"}
+  picture: {rule: "Shawarma in lavash or pita as it is sold in Samarkand", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/"
+  - "https://ru.wikipedia.org/wiki/Шаурма"
+  - "https://en.wikipedia.org/wiki/Shawarma"
+unmodelled:
+  - fact: "Shawarma came up in the Levant under the Ottoman Empire and is sold all over the world; Samarkand has a way of its own with it"
+    class: belongs-elsewhere
+    missing: "a city's own form of a dish of other countries: the city is placed, and nothing ties the form to the dish it comes from"
+notes: |
+  Chicken or beef kept for 12 hours in spices and yoghurt, roasted on an upright spit and laid in slices in fresh
+  lavash or pita, under a thick layer of tomato, cucumber, cabbage and greens, with two sauces, one of mayonnaise and
+  one of tomato and hot pepper. The house for it is Hamd, one of the first in the city, 25 years old in August 2025
+  and always full, open from 08:30 to 02:00 every day; a portion cost from 27,000 to 57,000 soums.
+  In Uzbekistan it is often called turk-kabob when it comes in a small bread like pita, and just lavash when it is
+  rolled in one. Q3412448 is shawarma everywhere, a wider thing than this line, and is not written.

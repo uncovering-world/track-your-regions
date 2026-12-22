@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samarkand-regional-museum-of-local-lore
+ids: {wikidata: Q25514519}
+statements:
+  name: Samarkand Regional Museum of Local Lore
+  alias: [Regional Studies Museum, Kalantarov house, Samarqand viloyat oʻlkashunoslik muzeyi, Самаркандский областной краеведческий музей]
+  shape: point
+  location: {lat: 39.65358, lon: 66.95394}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  construction: {from: "1902", until: "1916", source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей", note: "a merchant's mansion, five buildings round a court by the Uzbek article; the drawing room is of 1914"}
+  maker:
+    - {value: E. O. Nelle, role: architect, source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей"}
+    - {value: Usto Kamol, role: artist, source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей", note: "one of the masters who decorated the rooms"}
+    - {value: Usto Sodiq, role: artist, source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей", note: "one of the masters who decorated the rooms"}
+    - {value: Usto Hafiz, role: artist, source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей", note: "one of the masters who decorated the rooms"}
+  use:
+    - {value: house of the merchant Abram Kalantarov, until: "", source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей"}
+    - {value: museum, from: "1981-12", source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей", note: "part of the Samarkand Museum-Reserve since 1982"}
+  access: {value: open, source: "https://samarkandmuseum.uz/muzei-dlya-menyu/samarkandskii-oblastnoi-kraevedceskii-muzei", note: "09:00-18:00, at weekends too; 25,000 som for a foreigner, 15,000 under 18, by the museum-reserve's price list. Read in December 2026"}
+  visible: something
+  website: "https://samarkandmuseum.uz/muzei-dlya-menyu/samarkandskii-oblastnoi-kraevedceskii-muzei"
+  address: Abdurahmon Jomiy Street 51
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей"
+  stood: {from: "1916", source: "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей"}
+  picture: "Kalantarov uyi, hozirda Oʻlkashunoslik muzeyi 2.jpg"
+kinds:
+  history-museums: {}
+  historic-houses: {}
+sources:
+  - "https://ru.wikipedia.org/wiki/Самаркандский_областной_краеведческий_музей"
+  - "https://uz.wikipedia.org/wiki/Samarqand_viloyat_oʻlkashunoslik_muzeyi"
+  - "https://samarkandmuseum.uz/muzei-dlya-menyu/samarkandskii-oblastnoi-kraevedceskii-muzei"
+  - "https://samarkandmuseum.uz/preiskurant"
+notes: |
+  A rich merchant's town house, visited as much for its rooms as for its cases. The drawing room keeps its first
+  decoration: a carved ceiling painted in oils, walls of carved ganch, plaster grilles with coloured glass, tiled stoves and a
+  crystal chandelier. The Empire furniture in it is of the late 18th and early 19th century; the tale that it was
+  Napoleon's is one of several versions, the Russian article says.
+  The history rooms are on the ground floor, from the first people to the early 20th century, and the nature rooms, with stuffed
+  animals and herbaria, on the floor above. A show on the Jews of the region was set up with the Joint. More than 2,000
+  things are out.
+  It is not the State Museum of the History of Culture of Uzbekistan, another museum of the same reserve.

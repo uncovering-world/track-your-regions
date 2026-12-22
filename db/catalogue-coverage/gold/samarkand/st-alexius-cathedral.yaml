@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-alexius-cathedral
+ids: {wikidata: Q3580831}
+statements:
+  name: St Alexius Cathedral
+  alias: [Orthodox Cathedral of St. Alexei of Moscow, Cathedral of St. Alexius of Moscow, Avliyo Aleksis Moskva sobori, Собор Святителя Алексия Московского]
+  shape: point
+  location: {lat: 39.6467, lon: 66.9583}
+  placed_in: Uzbekistan > Samarqand Region > Samarkand
+  within: {value: russian-town, source: "https://www.orexca.com/uzbekistan/samarkand/russian_samarkand.htm", note: "among the buildings of the European part"}
+  construction: {from: "1909", until: "1911", source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)", note: "finished by the autumn of 1911 and consecrated in 1912; the dome and the bell tower were taken down after the closing of the 1920s, and no page read dates those that stand"}
+  maker:
+    - {value: Fyodor Verzhbitsky, role: architect, source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)", note: "the design of 1902, meant for garrison churches across Turkestan, was made from his model church"}
+    - {value: Fyodor Smirnov, role: architect, source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)", note: "the military engineer, co-author of the design"}
+  not_in_worship: {from: "192X", until: "1996-11-13", source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)", note: "handed back in 1996 and consecrated anew on that day by Patriarch Alexy II"}
+  use:
+    - {value: garrison church, from: "1912", until: "192X", source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)"}
+    - {value: building of an army unit, until: "", source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)", note: "in Soviet times; then it was handed to the state museum-reserve"}
+    - {value: place of worship, from: "1996", source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Samarkand", note: "daily 09:00-19:00"}
+  visible: something
+  dedicated_to: {value: Q717251, source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)", note: "Alexius, Metropolitan of Moscow; the feast is on 25 February"}
+  address: Bobur Mirzo Street
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)"
+  stood: {from: "1911", source: "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)"}
+  picture: "Orthodox church in Samarkand 19-49.JPG"
+  outline: {osm: way/201223897}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://ru.wikipedia.org/wiki/Собор_Святителя_Алексия_Московского_(Самарканд)"
+  - "https://uz.wikipedia.org/wiki/Avliyo_Aleksis_Moskva_sobori_(Samarqand)"
+  - "https://www.orexca.com/uzbekistan/samarkand/russian_samarkand.htm"
+  - "https://en.wikivoyage.org/wiki/Samarkand"
+notes: |
+  The garrison's church on a corner of the former military town, in a plain form of the Russian style, with an
+  eight-sided bell tower over the door. Inside is one hall of 24 by 16 m without columns.
+  It is called a cathedral, sobor, but it is not a bishop's: it belongs to the Samarkand deanery of the eparchy of Tashkent, so the
+  type is church. Wikivoyage calls it the largest of the city's three Orthodox churches in use, and the Church of the
+  Intercession the main one.
+  The house number is told in two ways: 70 in the Russian infobox, 1 in Wikivoyage. The parish's site in the infobox
+  leads to an advertisement of casinos now, so no website is written.

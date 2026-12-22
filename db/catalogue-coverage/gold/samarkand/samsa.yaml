@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samsa
+ids: {wikidata: Q3470936}
+statements:
+  name: Samsa
+  alias: [Somsa, Самса]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Samsa_(food)", note: "baked on the wall of a tandoor"}
+    - {value: Tajikistan, source: "https://en.wikipedia.org/wiki/Samsa_(food)", note: "the three-cornered sambusa-i varaki"}
+    - {value: Kazakhstan, source: "https://en.wikipedia.org/wiki/Samsa_(food)"}
+    - {value: Kyrgyzstan, source: "https://en.wikipedia.org/wiki/Samsa_(food)"}
+    - {value: Turkmenistan, source: "https://en.wikipedia.org/wiki/Samsa_(food)"}
+    - {value: China > Xinjiang, source: "https://en.wikipedia.org/wiki/Samsa_(food)"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Samsa_(food)"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Samsa_(food)"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Samsa_(food)"}
+    - {value: Russia, source: "https://uz.wikipedia.org/wiki/Somsa", note: "Tatarstan"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Samsa_(food)"
+  picture: "Ouzbékistan-Samsas.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Samsa_(food)"
+  - "https://ru.wikipedia.org/wiki/Самса"
+  - "https://uz.wikipedia.org/wiki/Somsa"
+  - "https://www.advantour.com/uzbekistan/uzbek-food.htm"
+  - "https://www.gazeta.uz/ru/2025/08/15/food-guide-samarkand/"
+unmodelled:
+  - fact: "Samsa is a dish of all Central Asia and beyond, which a traveller in Samarkand expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that Samarkand's visitor looks for it"
+  - fact: "Samsa is supposed to have appeared in Central Asia in about the 10th century"
+    class: first-date
+    missing: "a dish's first date; a dish states no stood"
+notes: |
+  A hot pastry of plain or flaky dough, round, square or three-cornered, filled with chopped lamb, fat of the tail and
+  onion, or with pumpkin, potato, greens in spring. It is sold in the street and at bazaars straight from the tandoor,
+  and eaten with vinegar or a tomato sauce. Samarkand's own is three-cornered, of thin flaky dough round lamb and much
+  onion, by Gazeta's guide to the city's food of August 2025. Vranje in Serbia has another pastry of the same name,
+  without a filling, which places no dish of ours there. The Indian samosa, fried, is a relation with an article of
+  its own.
+  The history told by the Uzbek article is a joke somebody left in it, and nothing of it is used.
