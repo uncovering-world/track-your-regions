@@ -275,6 +275,13 @@ describe('an edit of whom a place commemorates (#2144)', () => {
     expect(line).toBe('subjects.commemorates: "Dmitry Pozharsky, Kuzma Minin" → "(nobody)"');
   });
 
+  it("says what a person did at their marker, so a correction of it alone reads as one (ADR-0279)", () => {
+    // Giacomo Leopardi's marker in Naples, read as a home; he died there.
+    const leopardi = (act: string, via: string) => ({ via, subjects: [{ item: 'Q172599', label: 'Giacomo Leopardi', articleUrl: null, acts: [act], near: false }] });
+    expect(formatLogDetails(entry('edited', { 'subjects.commemorates': { old: leopardi('lived', 'map-subject'), new: leopardi('died', 'curator') } })))
+      .toBe('subjects.commemorates: "Giacomo Leopardi lived here" → "Giacomo Leopardi died here"');
+  });
+
   it('keeps the whole line, so a change of role alone still reads as one (#2485)', () => {
     // The Neptune Fountain's four rivers: the role stands past the fortieth character.
     const rivers = (role: string) => ({ via: 'curator', subjects: ['Rhine', 'Elbe', 'Oder', 'Vistula'].map(

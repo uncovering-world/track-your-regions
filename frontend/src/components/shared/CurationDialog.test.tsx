@@ -841,6 +841,26 @@ describe('CurationDialog and whom a place commemorates (#2144)', () => {
   });
 });
 
+describe("CurationDialog and a famous person's marker (ADR-0279)", () => {
+  it('sends what the person did there and the inscription typed whole, on a marker alone', async () => {
+    // Giacomo Leopardi's marker in Naples, which the run read as a home; he died there. What each box does: LifeMarkerFields.test.tsx.
+    const leopardi = { qid: 'Q172599', label: 'Giacomo Leopardi', article_url: null, acts: ['lived'], near: false };
+    const marker = { ...bamiyan, kinds: [{ ...bamiyan.kinds[0], kind_id: 6, source_id: 14, type: 'memorial' }] } as Experience;
+    mockedDetail.mockReset().mockResolvedValue({ ...marker, ...SHAPE_READ, metadata: { inscription: 'Qui | morì' }, commemorates: [leopardi], depicts: [] });
+    mockedEdit.mockReset().mockResolvedValue({ success: true, experienceId: marker.id, curatedFields: ['subjects.commemorates', 'metadata.inscription'] });
+    renderDialog(marker);
+    fireEvent.click(await screen.findByLabelText('Lived'));
+    fireEvent.click(screen.getByLabelText('Died'));
+    expect(screen.getByLabelText('Inscription')).toHaveValue('Qui\nmorì');
+    fireEvent.change(screen.getByLabelText('Inscription'), { target: { value: 'Qui\nmorì Giacomo Leopardi' } });
+    save();
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(marker.id, {
+      commemorates: [{ item: 'Q172599', label: 'Giacomo Leopardi', articleUrl: null, acts: ['died'], near: false }],
+      inscription: 'Qui\nmorì Giacomo Leopardi',
+    }));
+  });
+});
+
 describe('CurationDialog and what a work depicts (#2421)', () => {
   // Big Vishnu (Q12498977) shows Vishnu (Q11380) riding Garuda (Q188676).
   const garuda = { qid: 'Q188676', label: 'Garuda', article_url: 'https://en.wikipedia.org/wiki/Garuda' };

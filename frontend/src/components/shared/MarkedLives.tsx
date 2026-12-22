@@ -5,8 +5,8 @@
  * On a famous person's marker each person has a line of their own that says
  * what happened there: "Elin Pelin lived, worked and died here", or "Ada
  * Lovelace lived near here". Where the inscription was read as no act, the line says "A place in the life of J. R.
- * R. Tolkien". On every other place, and on a list a curator wrote, the line is
- * `CommemoratesLine`'s.
+ * R. Tolkien". A list a curator corrected there reads the same way (ADR-0279).
+ * On every other place the line is `CommemoratesLine`'s.
  *
  * Under it stands the inscription, in its own language and script, which tells
  * apart the nine plaques of Maurice Ravel. It is somebody else's text: drawn as
@@ -81,7 +81,7 @@ function Inscription({ text, mb, onHeightChange }: { text: string; mb: number; o
 }
 
 export function MarkedLives({ details, mb = 1.5, onHeightChange }: {
-  details: Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata'> | undefined;
+  details: Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata' | 'inscription_typed'> | undefined;
   mb?: number;
   /** Told before paint when the inscription opens or folds, where the card stands in a measured row. */
   onHeightChange?: () => void;
@@ -89,7 +89,7 @@ export function MarkedLives({ details, mb = 1.5, onHeightChange }: {
   if (!details) return null;
   const lives = details.commemorates.filter(subject => subject.acts);
   const others = details.commemorates.filter(subject => !subject.acts);
-  const inscription = inscriptionText(details.metadata?.inscription);
+  const inscription = inscriptionText(details.metadata?.inscription, details.inscription_typed);
   return (
     <>
       {lives.length > 0 && (

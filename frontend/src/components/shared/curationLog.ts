@@ -30,7 +30,7 @@
 
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { POINT_VERDICT_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
-import { commemoratesOf, subjectLineParts } from '@tyr/shared/commemorates';
+import { commemoratesOf } from '@tyr/shared/commemorates';
 import { fieldLabel } from '../curation/fieldMeaning';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
@@ -49,6 +49,7 @@ import type { CurationLogEntry } from '../../api/curation';
 import { formatClosureChanged, formatSeasonChanged, formatTimeProposalAnswered } from './closureLogWords';
 import { formatPastPositionChanged } from './pastPositionLogWords';
 import { formatConditionChanged } from './conditionLogWords';
+import { markedLineParts } from './lifeWords';
 
 // Six hues, and the sense each carries. The colour is the reader's first cue down a
 // column of chips, so two acts that mean opposite things must not share one.
@@ -333,7 +334,8 @@ export function logValue(value: unknown, max = 40): string {
   // nobody it means.
   const commemorated = commemoratesOf(value);
   if (commemorated) {
-    return subjectLineParts(commemorated.subjects).map(part => ('text' in part ? part.text : part.subject.label)).join('') || '(nobody)';
+    // On a famous person's marker, what each did there too (ADR-0279), the only thing a correction of it changes.
+    return markedLineParts(commemorated.subjects, true).map(part => ('text' in part ? part.text : part.subject.label)).join('') || '(nobody)';
   }
   // Absent rather than falsy. A flag is a boolean and the counters are numbers, so a
   // source proposal this catalogue really receives — `artworkCount: 0`, a flag set to

@@ -29,7 +29,7 @@ import { Chip, Link, Stack, Typography } from '@mui/material';
 import { isEmptyValue } from '@tyr/shared/equality';
 import { placeFieldUnseen } from '@tyr/shared/placeFields';
 import {
-  commemoratesOf, depictsOf, subjectLineParts, type CommemoratedSubject, type CommemorationVia,
+  commemoratesOf, depictsOf, type CommemoratedSubject, type CommemorationVia,
 } from '@tyr/shared/commemorates';
 import type { ImageCredit } from '../../api/experiences';
 import type { ChangedField } from '../../api/reviewQueue';
@@ -47,6 +47,7 @@ import type { MadeDate } from '../../api/experiences';
 import { spanText } from '../../utils/heritageWords';
 import { extentLabel } from '../shared/ExtentLine';
 import { SHAPE_CHOICES } from '../shared/PlaceShapeField';
+import { markedLineParts } from '../shared/lifeWords';
 import { PictureFact } from './PictureFact';
 import { MoveFact } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
@@ -329,10 +330,10 @@ function depictsLabel(value: unknown): ReactNode {
   return subjectsLabel(depictsOf(value)?.subjects) ?? 'no figure named';
 }
 
-/** The subjects as the card words them, each role after its figures (#2485). */
+/** The subjects as the card words them: what each did at a marker (ADR-0279), each role after its figures (#2485). */
 function subjectsLabel(subjects: readonly CommemoratedSubject[] | undefined): ReactNode {
   if (!subjects?.length) return null;
-  return subjectLineParts(subjects).map((part, i) => {
+  return markedLineParts(subjects).map((part, i) => {
     if ('text' in part) return <span key={`text-${i}`}>{part.text}</span>;
     const href = safeHref(part.subject.articleUrl);
     return <span key={part.subject.item}>{href ? <ExternalLink href={href}>{part.subject.label}</ExternalLink> : part.subject.label}</span>;

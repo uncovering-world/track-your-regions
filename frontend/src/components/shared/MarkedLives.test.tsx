@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { CommemoratedSubject, ExperienceDetail } from '../../api/experiences';
 import { MarkedLives } from './MarkedLives';
 
-type Marker = Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata'>;
+type Marker = Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata' | 'inscription_typed'>;
 
 const marker = (commemorates: CommemoratedSubject[], inscription?: string): Marker =>
   ({ id: 1, commemorates, metadata: inscription === undefined ? null : { inscription } });
@@ -39,6 +39,13 @@ describe('MarkedLives', () => {
     expect(screen.getByText('Commemorates: Paul Signac')).toBeTruthy();
     expect(screen.queryByText(/here$/)).toBeNull();
     expect(screen.getByText(VILLA)).toBeTruthy();
+  });
+
+  it('quotes one a curator typed as they typed it, slashes and length alike (ADR-0279)', () => {
+    const typed = `${'a'.repeat(120)} / ${'b'.repeat(132)}`;
+    render(<MarkedLives details={{ ...marker([SIGNAC], typed), inscription_typed: true }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Show the whole inscription' }));
+    expect(screen.getByText(typed)).toBeTruthy();
   });
 
   it('reads a place no marker marks as it always has', () => {
