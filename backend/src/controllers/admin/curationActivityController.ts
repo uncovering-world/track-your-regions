@@ -6,7 +6,7 @@
 
 import type { z } from 'zod/v4';
 import type { CurationActivity, CuratorActivity, CuratorActivityEntry } from '../../api/responses/admin.js';
-import { actorNameSql } from '../../db/actorName.js';
+import { actorIdSql, actorNameSql } from '../../db/actorName.js';
 import { pool } from '../../db/index.js';
 import type {
   ExperienceCurationLogRow, ExperiencesRow, RegionsRow, UsersRow,
@@ -105,7 +105,10 @@ async function readCurationActivity(
   const values: unknown[] = [];
   const param = (value: unknown) => { values.push(value); return `$${values.length}`; };
   const where: string[] = [`NOT (cl.actor = 'catalogue' AND cl.action = ANY(${param(RUN_ACTIONS)}::text[]))`];
-  if (curatorId !== undefined) where.push(`cl.curator_id = ${param(curatorId)}`);
+  // No act is found by an account that waits to be erased, as by one that is gone (ADR-0282).
+  if (curatorId !== undefined) {
+    where.push(`cl.curator_id = (SELECT id FROM users WHERE id = ${param(curatorId)} AND deletion_requested_at IS NULL)`);
+  }
   if (action !== undefined) where.push(`cl.action = ${param(action)}`);
   if (since !== undefined) where.push(`cl.created_at >= ${param(since)}::timestamptz`);
   if (before !== undefined) where.push(`cl.created_at < ${param(before)}::timestamptz`);
@@ -172,7 +175,7 @@ async function readCurationActivity(
   const result = await pool.query<ActivityRow & CountsRow>(`${ctes},
     page AS (
     SELECT
-      en.id, en.action, en.created_at, en.details, en.curator_id,
+      en.id, en.action, en.created_at, en.details, ${actorIdSql('en.curator_id')} AS curator_id,
       ${actorNameSql("en.actor = 'curator'")} AS curator_name,
       e.id AS experience_id,
       e.name AS experience_name,
@@ -244,7 +247,7 @@ export async function getCurationActivity(
     readCurationActivity(query),
     pool.query<{ id: UsersRow['id']; name: UsersRow['display_name'] }>(`
       SELECT u.id, u.display_name AS name FROM users u
-       WHERE EXISTS (SELECT 1 FROM experience_curation_log cl WHERE cl.curator_id = u.id)
+       WHERE u.deletion_requested_at IS NULL AND EXISTS (SELECT 1 FROM experience_curation_log cl WHERE cl.curator_id = u.id)
        ORDER BY u.display_name NULLS LAST, u.id`),
   ]);
   return { ...page, curators: actors.rows };

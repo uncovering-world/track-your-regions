@@ -77,9 +77,9 @@ describe('listing curators by role and assignment', () => {
     await answerRoute(listCuratorsRoute, {} as never, res as never);
 
     // The people read keeps an admin whatever they hold, and a curator only
-    // while an assignment stands (#905).
+    // while an assignment stands (#905), and nobody who asked to be deleted (#1176).
     const sql = String(mockedQuery.mock.calls[0][0]).replace(/\s+/g, ' ');
-    expect(sql).toMatch(/WHERE u.role = 'admin' OR \(u.role = 'curator' AND EXISTS \(SELECT 1 FROM curator_assignments ca WHERE ca.user_id = u.id\)\)/i);
+    expect(sql).toMatch(/WHERE u.deletion_requested_at IS NULL AND \(u.role = 'admin' OR \(u.role = 'curator' AND EXISTS \(SELECT 1 FROM curator_assignments ca WHERE ca.user_id = u.id\)\)\)/i);
     expect(mockedQuery.mock.calls[1][1]).toEqual([[ADMIN.id, CANDIDATE]]);
     expect(res.json).toHaveBeenCalledWith([
       { user_id: ADMIN.id, display_name: 'Admin', email: 'admin@example.org', role: 'admin', avatar_url: null, scopes: [] },
