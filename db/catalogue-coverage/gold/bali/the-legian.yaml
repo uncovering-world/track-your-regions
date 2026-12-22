@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-legian
+ids: {wikidata: Q110775023}
+statements:
+  name: The Legian Seminyak, Bali
+  alias: [The Legian, The Legian Bali, Legian Bali]
+  shape: point
+  location: {value: {lat: -8.68452, lon: 115.15342}, source: "https://www.openstreetmap.org/way/560871233", note: "inside OpenStreetMap's outline of the main house; Wikidata's point lies just outside it"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: seminyak, source: "https://id.wikipedia.org/wiki/The_Legian_Seminyak,_Bali", note: "on the beach"}
+  stood: {from: "1996", source: "https://id.wikipedia.org/wiki/The_Legian_Seminyak,_Bali"}
+  maker:
+    - {value: Hendra Hadiprana, role: architect, source: "https://id.wikipedia.org/wiki/The_Legian_Seminyak,_Bali"}
+    - {value: Jaya Ibrahim, role: architect, source: "https://id.wikipedia.org/wiki/The_Legian_Seminyak,_Bali"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-beachfront-hotels-in-bali/", note: "as a hotel, in the guide of May 2026"}
+  visible: something
+  website: https://www.lhm-hotels.com/en/the-legian-seminyak-bali
+  wikipedia_url: "https://id.wikipedia.org/wiki/The_Legian_Seminyak,_Bali"
+  picture: "Legian Pool (68042765).jpeg"
+  outline: {osm: way/560871233}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://id.wikipedia.org/wiki/The_Legian_Seminyak,_Bali"
+  - "https://www.lhm-hotels.com/en/the-legian-seminyak-bali"
+  - "https://thehoneycombers.com/bali/best-beachfront-hotels-in-bali/"
+  - "https://thehoneycombers.com/bali/michelin-key-hotels-in-bali-indonesia/"
+  - "https://www.wikidata.org/wiki/Q110775023"
+  - "https://www.openstreetmap.org/way/560871233"
+notes: |
+  A hotel of suites on the beach of Seminyak, built for the banker Robby Djohan: a main house of four storeys and villas across the street, 80 rooms in all.
+  In spite of its name it is not in the town of legian.

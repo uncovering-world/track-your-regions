@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sacred-monkey-forest
+ids: {wikidata: Q3025956}
+statements:
+  name: Sacred Monkey Forest Sanctuary
+  alias: [Ubud Monkey Forest, Mandala Suci Wenara Wana, Mandala Wisata Wenara Wana, Padangtegal Monkey Forest]
+  shape: area
+  location: {lat: -8.51882, lon: 115.25838}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikipedia.org/wiki/Ubud_Monkey_Forest", note: "at Padangtegal, on the southern edge of the town"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/", note: "every day 09:00-18:00, from Rp 100,000 for an adult, by the guide of March 2026"}
+  visible: something
+  website: https://monkeyforestubud.com
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ubud_Monkey_Forest"
+  address: "Jalan Monkey Forest, Padangtegal, Ubud"
+  picture: "Monkey Forest.jpg"
+  outline: {osm: relation/9732447}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ubud_Monkey_Forest"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://thehoneycombers.com/bali/things-to-do-in-ubud/"
+  - "https://monkeyforestubud.com"
+  - "https://www.wikidata.org/wiki/Q3025956"
+unmodelled:
+  - fact: "The holy parts of the Monkey Forest's three temples are closed to all but those who come to pray, while the forest is open"
+    missing: "access to one part of a place that differs from the rest; access speaks of the whole"
+notes: |
+  A steep jungle ravine of about 10 hectares at the end of Ubud's main street, with great banyans, mossy stone carvings and some 1,260 long-tailed macaques by the
+  count of 2023. They walk among the visitors, and take glasses, phones and anything that rustles.
+  To the village of Padangtegal, which owns and runs it, the forest is holy ground. Its three temples are of about 1350, the main one being
+  pura-dalem-agung-padangtegal.

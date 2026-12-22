@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-smorgas
+statements:
+  name: Café Smörgås
+  alias: [Cafe Smorgas, Smorgås Café]
+  shape: point
+  location: {value: {lat: -8.693253, lon: 115.263802}, source: "https://en.wikivoyage.org/wiki/Sanur"}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: sanur, source: "https://en.wikivoyage.org/wiki/Sanur"}
+  stood: true
+  use: {value: restaurant, from: "2006", source: "https://scandasia.com/cafe-smorgas-in-sanur-from-a-swedish-dream-to-a-balinese-reality/"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-cafes-in-sanur/", note: "every day 07:00-22:30, by the guide of July 2026"}
+  visible: something
+  address: "Jalan Danau Tamblingan 56, Sanur"
+  picture: {rule: "The café from the street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://scandasia.com/cafe-smorgas-in-sanur-from-a-swedish-dream-to-a-balinese-reality/"
+  - "https://thehoneycombers.com/bali/best-cafes-in-sanur/"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+notes: |
+  A Swedish café in the tropics, opened by a couple from Stockholm because there was hardly a place in Sanur for a good coffee and a sandwich. Its meatballs sell best, to locals
+  too, and it has cooked for the international schools near by.
+  It has no Wikidata item.

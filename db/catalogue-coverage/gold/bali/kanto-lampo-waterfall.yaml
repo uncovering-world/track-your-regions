@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanto-lampo-waterfall
+ids: {wikidata: Q113010681}
+statements:
+  name: Kanto Lampo Waterfall
+  alias: [Air Terjun Kanto Lampo, Grobogan Kanto Lampo]
+  shape: point
+  location: {lat: -8.53234, lon: 115.33298}
+  placed_in: Indonesia > Bali > Gianyar
+  closure: {from: "2020-03", until: "2020-06", source: "https://www.nusabali.com/berita/95828/satu-satunya-air-terjun-berundak-di-gianyar-kato-lampo-suguhkan-wisata-air-terjun-yang-berbeda", note: "for the pandemic"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7877068/treking-main-air-dan-foto-instagramable-di-air-terjun-kanto-lampo", note: "06:30-17:30, Rp 25,000 in cash, in April 2025"}
+  visible: something
+  wikipedia_url: "https://ban.wikipedia.org/wiki/Grobogan_Kanto_Lampo"
+  picture: "Kanto lampo.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://ban.wikipedia.org/wiki/Grobogan_Kanto_Lampo"
+  - "https://www.nusabali.com/berita/95828/satu-satunya-air-terjun-berundak-di-gianyar-kato-lampo-suguhkan-wisata-air-terjun-yang-berbeda"
+  - "https://www.detik.com/bali/wisata/d-7877068/treking-main-air-dan-foto-instagramable-di-air-terjun-kanto-lampo"
+  - "https://www.detik.com/bali/wisata/d-7877502/air-terjun-kanto-lampo-lebih-dikenal-turis-asing-dibandingkan-domestik"
+  - "https://www.wikidata.org/wiki/Q113010681"
+unmodelled:
+  - fact: "Kanto Lampo Waterfall was opened to visitors in 2015; before, it was a spring that the villagers hold holy"
+    missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+notes: |
+  Water spreads over a stair of dark rock, 15 m high, and visitors stand on the steps of it for their picture. It
+  comes from an irrigation channel that broke through, by the Balinese article, and there is little of it but in the
+  rains.
+  The village of Beng, at the edge of Gianyar town, runs the place. By another page an angler found the fall in 2016.
+  The name is that of a tree which grows around it.

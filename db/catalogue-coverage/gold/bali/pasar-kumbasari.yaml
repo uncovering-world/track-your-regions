@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasar-kumbasari
+ids: {wikidata: [Q107612837, Q19730421]}
+statements:
+  name: Pasar Kumbasari
+  alias: [Kumbasari Market, Kumbasari Art Market, Pasar Seni Kumbasari, Pasar Payuk, Peken Kumbasari]
+  shape: point
+  location: {value: {lat: -8.6558, lon: 115.21186}, source: "https://www.openstreetmap.org/way/314738900", note: "inside OpenStreetMap's outline of the hall; Wikidata's point lies just outside it"}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: denpasar, source: "https://ban.wikipedia.org/wiki/Peken_Kumbasari", note: "in the middle of the city"}
+  construction:
+    - {from: "1977", until: "1978-03", source: "https://ban.wikipedia.org/wiki/Peken_Kumbasari", note: "built in 1977; the plaque by the door dates its shops from 22 March 1978"}
+    - {from: "2001", until: "2001", source: "https://ban.wikipedia.org/wiki/Peken_Kumbasari", note: "rebuilt after a fire in 2000"}
+  stood: {from: "1978-03-22", source: "https://ban.wikipedia.org/wiki/Peken_Kumbasari"}
+  access: {value: open, source: "https://www.balipost.com/tag/pasar-kumbasari", note: "at work in November 2026; no page read gives hours"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Pasar_Kumbasari"
+  address: "Jalan Gajah Mada, Denpasar"
+  picture: "Pasar Kumbasari, Bali.jpg"
+  outline: {osm: way/314738900}
+kinds:
+  markets: {}
+sources:
+  - "https://ban.wikipedia.org/wiki/Peken_Kumbasari"
+  - "https://id.wikipedia.org/wiki/Pasar_Kumbasari"
+  - "https://www.nusabali.com/berita/147052/pasar-kumbasari-pasar-seni-satu-satunya-kota-denpasar-yang-luput-dari-pandang"
+  - "https://www.nusabali.com/berita/203044/relokasi-pedagang-pasar-kumbasari-capai-75-persen"
+  - "https://www.balipost.com/tag/pasar-kumbasari"
+  - "https://www.wikidata.org/wiki/Q107612837"
+  - "https://www.openstreetmap.org/way/314738900"
+notes: |
+  Denpasar's art market, across the river from pasar-badung: food and offerings on the ground floor, clothes above, and on the third and fourth floors the
+  wholesalers of craft and souvenirs from whom shops in Ubud and Canggu buy.
+  It took the place of an older market of pots, the Pasar Payuk. After the flood of 10 September 2025 the traders of its forecourt sold in
+  Pasar Badung's; they began to come back a year later.
+  Two Wikidata items stand for the one market.

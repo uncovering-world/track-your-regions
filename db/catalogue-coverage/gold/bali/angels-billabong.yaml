@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: angels-billabong
+ids: {wikidata: Q123511366}
+statements:
+  name: Angel's Billabong
+  alias: [Angel Billabong]
+  shape: point
+  location: {lat: -8.73352, lon: 115.44899}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: "https://en.wikivoyage.org/wiki/Nusa_Penida"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/", note: "to be seen from above: swimming is not permitted, by the guide of January 2026"}
+  visible: something
+  picture: "Angel's Billabong, Nusa Penida.jpg"
+  outline: {osm: way/709619834}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nusa_Penida"
+  - "https://www.balipost.com/news/2023/01/12/316517/Karena-Ini-Pemkab-Tutup-Akses...html"
+  - "https://www.balipost.com/news/2026/12/06/602854/Jelang-Nataru,Pengelola-DTW-di...html"
+  - "https://www.nusabali.com/berita/190067/jalan-menuju-broken-beach-dan-angel-billabong-akan-dilebarkan"
+  - "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/"
+  - "https://www.wikidata.org/wiki/Q123511366"
+unmodelled:
+  - fact: "In January 2023 Klungkung regency forbade going down to the pool of Angel's Billabong and bathing there, while the place itself stayed open"
+    missing: "a closure of one part of a place while the rest is open; access and closure speak of the whole"
+notes: |
+  A natural pool in the rock at the edge of the sea, clear and green at low tide, on the west coast of Nusa Penida by the village of Bunga Mekar.
+  At high tide wild waves break over the rocks and the currents are strong: look at it from above.
+  No page read says that the ban of 2023 was lifted, though Wikivoyage still tells readers to go in at low tide.
+  broken-beach is a short walk away. The narrow road to both was to be widened in 2026.

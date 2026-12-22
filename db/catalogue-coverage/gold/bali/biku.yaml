@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biku
+statements:
+  name: Biku
+  alias: [Biku Bali]
+  shape: point
+  location: {value: {lat: -8.68014, lon: 115.15223}, source: "https://www.openstreetmap.org/node/14026373994", note: "OpenStreetMap's node of the house; no page read gives a point"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: kerobokan, source: "https://lokasibali.com/lokasi/biku", note: "at Petitenget, which guides count to Seminyak"}
+  stood: true
+  use: {value: restaurant, from: "2009~", source: "https://www.nowbali.co.id/?p=29130", note: "open for more than seven years in June 2016"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-afternoon-tea-bali/", note: "afternoon tea every day 11:00-18:00, by the guide of September 2026"}
+  visible: something
+  website: https://bikubali.com/
+  address: "Jalan Taman Ganesha, Gang Bina 888, Petitenget"
+  picture: {rule: "The teak house from the courtyard", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://bikubali.com/"
+  - "https://thehoneycombers.com/bali/best-afternoon-tea-bali/"
+  - "https://lokasibali.com/lokasi/biku"
+  - "https://eatbook.sg/biku-bali/"
+  - "https://www.nowbali.co.id/?p=29130"
+  - "https://www.openstreetmap.org/node/14026373994"
+unmodelled:
+  - fact: "Biku is housed in a teak joglo about 150 years old, which was brought over from East Java"
+    missing: "an old building moved to where it stands: its own age and origin, apart from the place's construction"
+notes: |
+  A tea room, restaurant and bookshop in an old Javanese teak house, known for its afternoon tea: scones and
+  sandwiches, or an Asian set, with some 50 teas to choose from. It has no Wikidata item.

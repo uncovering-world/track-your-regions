@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ubud-art-market
+ids: {wikidata: [Q123165240, Q136101591]}
+statements:
+  name: Ubud Art Market
+  alias: [Ubud Market, Pasar Seni Ubud, Pasar Ubud, Pasar Tematik Ubud, Peken Ubud]
+  shape: point
+  location: {value: {lat: -8.50793, lon: 115.26354}, source: "https://www.openstreetmap.org/way/238194819", note: "inside OpenStreetMap's outline of the market; Wikidata's point lies 55 m outside it, by the palace"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://ban.wikipedia.org/wiki/Peken_Ubud", note: "in the middle of the town, across the road from the palace"}
+  construction: {from: "2022", until: "2023-04-05", source: "https://www.balipost.com/news/2025/08/28/484250/Pasar-Ubud-Mulai-Direnovasi-1...html", note: "the market renewed, inside and out, as the Pasar Tematik; the governor opened it on 5 April 2023, by detik"}
+  stood: true
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/", note: "every day from about 08:00 to 18:00, stall by stall, by the guide of March 2026"}
+  visible: something
+  wikipedia_url: "https://ban.wikipedia.org/wiki/Peken_Ubud"
+  address: "Jalan Raya Ubud 35, Ubud"
+  picture: {rule: "The market as renewed in 2023, from the street", note: "the pictures on Commons are of the older buildings"}
+  outline: {osm: way/238194819}
+kinds:
+  markets: {}
+sources:
+  - "https://ban.wikipedia.org/wiki/Peken_Ubud"
+  - "https://www.balipost.com/news/2025/08/28/484250/Pasar-Ubud-Mulai-Direnovasi-1...html"
+  - "https://www.detik.com/bali/berita/d-6657571/gubernur-koster-resmikan-pasar-tematik-ubud-harap-kunjungan-turis-naik"
+  - "https://www.balipost.com/news/2026/02/17/528607/Sempat-Lumpuh-Akibat-Kebakaran,Pasar...html"
+  - "https://thehoneycombers.com/bali/things-to-do-in-ubud/"
+  - "https://www.wikidata.org/wiki/Q123165240"
+  - "https://www.openstreetmap.org/way/238194819"
+unmodelled:
+  - fact: "The basement of Ubud's market burnt on 17 August 2024; the eastern block was shut from 20 August 2024 and blessed for use again on 16 February 2026"
+    missing: "a closure of one part of a place while the rest works; closure speaks of the whole"
+notes: |
+  Two markets in one: food, flowers and offerings for the town in the morning, then crafts for the visitors for the
+  rest of the day, batik, baskets, silver, carvings and paintings. Come early, and bargain.
+  Once it met only every third day; no page read dates its first buildings. The market of today has two floors and a
+  basement, where the fire of 2024 took hundreds of stalls. Two Wikidata items stand for the one market.

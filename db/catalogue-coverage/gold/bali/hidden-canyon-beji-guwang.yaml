@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hidden-canyon-beji-guwang
+statements:
+  name: Hidden Canyon Beji Guwang
+  alias: [Hidden Canyon Guwang, Beji Guwang]
+  shape: area
+  location: {value: {lat: -8.60954, lon: 115.28925}, source: "https://www.openstreetmap.org/node/5572544413", note: "OpenStreetMap's node of the canyon; no page read gives a point"}
+  placed_in: Indonesia > Bali > Gianyar
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7081898/menjelajah-hidden-canyon-beji-guwang-keindahan-tersembunyi-di-gianyar", note: "every day 08:30-16:30, Rp 240,000 with a local guide, in 2023, by the page of December 2023, the last one that was read"}
+  visible: something
+  picture: {rule: "Walkers in the water between the carved walls of the canyon", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.balipost.com/news/2018/04/04/41895/Hidden-Canyon,Wisata-Susur-Sungai...html"
+  - "https://www.nusabali.com/berita/95437/hidden-canyon-guwang-surga-tersembunyi-bagi-penyuka-keindahan-dan-tantangan"
+  - "https://www.detik.com/bali/wisata/d-7081898/menjelajah-hidden-canyon-beji-guwang-keindahan-tersembunyi-di-gianyar"
+  - "https://www.openstreetmap.org/node/5572544413"
+unmodelled:
+  - fact: "The canyon at Guwang was opened to visitors in October 2015"
+    missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+notes: |
+  A narrow river gorge with walls the water has carved, at the village of Guwang near Sukawati. It is a walk in the
+  river itself, wading and climbing over slippery rock, and on through the rice fields, about 3.5 km in all; a guide
+  of the village goes along.
+  It has no Wikidata item.

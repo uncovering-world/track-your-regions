@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: naughty-nuris
+statements:
+  name: Naughty Nuri's Warung
+  alias: [Naughty Nuri's, Naughty Nuri's Warung and Grill, Naughty Nuri's Ubud]
+  shape: point
+  location: {value: {lat: -8.4925, lon: 115.2533}, source: "https://en.wikivoyage.org/wiki/Ubud", note: "opposite the Neka Art Museum"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikivoyage.org/wiki/Ubud"}
+  stood: true
+  use: {value: restaurant, from: "1995", source: "https://lokasibali.com/lokasi/naughty-nuri-s-ubud"}
+  access: {value: open, source: "https://lokasibali.com/lokasi/naughty-nuri-s-ubud", note: "every day; that listing opens it at 08:00, Wikivoyage at 10:00, and neither is dated"}
+  visible: something
+  address: "Jalan Raya Sanggingan 88X, Kedewatan, Ubud"
+  picture: {rule: "The open front with its smoking grill", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://lokasibali.com/lokasi/naughty-nuri-s-ubud"
+  - "https://finnsbeachclub.com/guides/best-pork-ribs-bali/"
+  - "https://thehoneycombers.com/bali/pick-best-restaurants-go-kids-fun-meals-bali"
+notes: |
+  An open-front roadside shack under a corrugated roof, opposite neka-art-museum, known for sticky pork ribs from the grill and strong martinis, and the first of what has become a chain.
+  The survey's item, Q48784192, is the chain and is not written. There are houses at Seminyak, Jimbaran and Sanur too, and a guide of April 2026
+  describes the one in Sanur; the last dated page that names this one is of August 2024.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nusa-ceningan
+ids: {wikidata: Q3315165}
+statements:
+  name: Nusa Ceningan
+  alias: [Pulau Ceningan, Ceningan Island]
+  shape: area
+  location: {lat: -8.7, lon: 115.45139}
+  placed_in: Indonesia > Bali > Klungkung
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Nusa_Ceningan", note: "by boat, or over the suspension bridge from Nusa Lembongan, which takes walkers and two-wheelers only"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nusa_Ceningan"
+  picture: "Ceningan island aerial 2026 01.jpg"
+  outline: {osm: relation/9904711}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nusa_Ceningan"
+  - "https://id.wikipedia.org/wiki/Nusa_Ceningan"
+  - "https://en.wikivoyage.org/wiki/Nusa_Lembongan"
+  - "https://www.detik.com/bali/wisata/d-8409328/spot-spot-menarik-yang-wajib-dikunjungi-saat-liburan-ke-nusa-ceningan"
+  - "https://www.balipost.com/news/2025/09/08/487501/Pembangunan-Jembatan-Ceningan-Lembongan-Gunakan...html"
+  - "https://www.wikidata.org/wiki/Q3315165"
+notes: |
+  The smallest and quietest of the three islands, 3.9 km long and 1.1 wide, between Lembongan and Penida, with 1,523 people.
+  Seaweed is farmed in the shallow channel towards Lembongan, and the ridge looks west over it to Bali at sunset. It has a
+  surf break of its own, the blue-lagoon-ceningan, and the cliff-jumping platforms of Mahana Point.
+  A bridge for cars from Lembongan was to be built in 2026, by the Bali Post of September 2025; no page read tells of its works.

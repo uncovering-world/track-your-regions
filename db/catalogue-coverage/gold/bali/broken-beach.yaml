@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: broken-beach
+ids: {wikidata: Q123511515}
+statements:
+  name: Broken Beach
+  alias: [Pasih Uug, Pasih Uwug]
+  shape: point
+  location: {lat: -8.7329, lon: 115.45088}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: "https://en.wikivoyage.org/wiki/Nusa_Penida"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/", note: "named among the island's sights by the guide of January 2026"}
+  visible: something
+  picture: "Broken Beach Nusa Penida.jpg"
+  outline: {osm: relation/9869701}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nusa_Penida"
+  - "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/"
+  - "https://www.nusabali.com/berita/190067/jalan-menuju-broken-beach-dan-angel-billabong-akan-dilebarkan"
+  - "https://www.balipost.com/news/2026/12/06/602854/Jelang-Nataru,Pengelola-DTW-di...html"
+  - "https://www.wikidata.org/wiki/Q123511515"
+notes: |
+  A round hole in the coast with the sea at the bottom of it, which comes in under an arch of rock. It is looked at from the clifftop
+  and is no beach to bathe at. angels-billabong is 100 m away, and most people see the two together.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: waterbom-bali
+ids: {wikidata: Q7973895}
+statements:
+  name: Waterbom Bali
+  alias: [Waterbom Park, Waterbom]
+  shape: area
+  location: {lat: -8.72848, lon: 115.16952}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: kuta, source: "https://en.wikivoyage.org/wiki/Kuta"}
+  construction: {from: "1989~", until: "1993-12-07", source: "https://www.waterbom-bali.com/our-story", note: "four years in the building"}
+  stood: {from: "1993-12-07", source: "https://www.waterbom-bali.com/our-story", note: "its opening"}
+  maker: {value: WhiteWater West, role: builder, source: "https://id.wikipedia.org/wiki/Waterbom_Park", note: "of the slides"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/waterbom-bali/", note: "by ticket, every day from 09:00, by the guide of November 2026"}
+  visible: something
+  website: https://www.waterbom-bali.com/
+  wikipedia_url: "https://id.wikipedia.org/wiki/Waterbom_Park"
+  address: "Jalan Kartika Plaza, Kuta"
+  picture: "Cabanas At Waterbom Amusement Park, Kuta Bali.JPG"
+  outline: {osm: way/499650673}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://www.waterbom-bali.com/our-story"
+  - "https://waterbom-bali.com/our-park"
+  - "https://www.waterbom-bali.com/"
+  - "https://id.wikipedia.org/wiki/Waterbom_Park"
+  - "https://en.wikivoyage.org/wiki/Kuta"
+  - "https://thehoneycombers.com/bali/waterbom-bali/"
+  - "https://www.wikidata.org/wiki/Q7973895"
+notes: |
+  A water park of about five hectares in Kuta, whose slides were built round the trees that stood there.
+  It opened with five big slides and three small ones, and has 28 slides and attractions, trapdoor falls and a lazy river among them.

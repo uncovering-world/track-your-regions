@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: devils-tear
+statements:
+  name: Devil's Tear
+  alias: [Devil's Tears]
+  shape: point
+  location: {value: {lat: -8.6908, lon: 115.4293}, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-lembongan, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan", note: "free in the middle of 2026, with a ticket booth that was not in use; ropes keep people from the edge"}
+  visible: something
+  picture: "Devil's Tear, Nusa Lembongan.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nusa_Lembongan"
+  - "https://www.detik.com/bali/wisata/d-7094634/devils-tears-lembongan-water-blow-menjulang-hingga-sunset-terbaik"
+  - "https://www.detik.com/bali/wisata/d-6898404/8-tempat-wisata-di-nusa-lembongan-bali-nggak-cukup-datang-sekali"
+notes: |
+  A rocky outcrop beside dream-beach where the swell runs into a hollow under the cliff and is thrown back out as spray, at times
+  with a rainbow in it. Best with a high sea, and at sunset.
+  People have died here, taken off the rock by a wave: stay behind the ropes.
+  It has no Wikidata item.

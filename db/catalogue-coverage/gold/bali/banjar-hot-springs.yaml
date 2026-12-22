@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: banjar-hot-springs
+ids: {wikidata: [Q122956574, Q116266113]}
+statements:
+  name: Banjar Hot Springs
+  alias: [Air Panas Banjar, Banjar Tega Hot Springs, Yeh Panas Banjar]
+  shape: area
+  location: {lat: -8.21054, lon: 114.96705}
+  placed_in: Indonesia > Bali > Buleleng
+  construction:
+    - {until: "1986", source: "https://www.nusabali.com/berita/2865/air-dipercaya-mengalir-langsung-dari-gunung-batukaru", note: "two more pools; the bath was opened to the public that year"}
+    - {from: "1942~", until: "1942~", source: "https://www.nusabali.com/berita/2865/air-dipercaya-mengalir-langsung-dari-gunung-batukaru", note: "the easternmost pool, with the three high spouts, made by the Japanese"}
+  stood: {from: "1942~", source: "https://www.nusabali.com/berita/2865/air-dipercaya-mengalir-langsung-dari-gunung-batukaru"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Lovina", note: "07:00-18:00. A page of July 2024 gives Rp 20,000 for an adult and 10,000 for a child"}
+  visible: something
+  website: https://banjarhotspring.co.id/
+  picture: "Thermes d'Air Panas Banjar.JPG"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.nusabali.com/berita/2865/air-dipercaya-mengalir-langsung-dari-gunung-batukaru"
+  - "https://www.detik.com/bali/wisata/d-7458121/air-panas-banjar-buleleng-daya-tarik-lokasi-dan-harga-tiket-masuk"
+  - "https://en.wikivoyage.org/wiki/Lovina"
+  - "https://banjarhotspring.co.id/"
+  - "https://www.wikidata.org/wiki/Q122956574"
+notes: |
+  Three warm, sulphurous pools on terraces in a garden, 10 km west of Lovina, filled through the mouths of carved stone figures. The villagers bathed
+  at the spring under bamboo spouts before the Japanese took it over in about 1942 and built the first pool.
+  It has been run as a bath for visitors since 1986.

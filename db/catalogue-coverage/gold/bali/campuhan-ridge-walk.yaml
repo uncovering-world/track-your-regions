@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: campuhan-ridge-walk
+ids: {wikidata: Q123510205}
+statements:
+  name: Campuhan Ridge Walk
+  alias: [Bukit Campuhan, Campuhan Hill]
+  shape: line
+  location: {value: {lat: -8.503661, lon: 115.2547}, source: "https://en.wikivoyage.org/wiki/Ubud", note: "its start, beside the temple"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://en.wikivoyage.org/wiki/Ubud"}
+  length_km: {value: 2, source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/", note: "free and at any hour, by the guide of March 2026"}
+  visible: something
+  picture: "Campuhan Ridge Walk, Ubud, Bali, 20220822 1422 0140.jpg"
+  line: [{osm: way/827349576}, {osm: way/827349575}, {osm: way/827349574}, {osm: way/827349577}, {osm: way/827349578}]
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://thehoneycombers.com/bali/things-to-do-in-ubud/"
+  - "https://www.nowbali.co.id/bali-foot-walkers-wonderland/"
+  - "https://www.wikidata.org/wiki/Q123510205"
+notes: |
+  A paved path along a green ridge from pura-gunung-lebah, where two rivers meet at the edge of Ubud, to the village of Bangkiang Sidem: about half an hour, best
+  soon after sunrise or late in the afternoon.
+  Wikivoyage says that by 2026 building has ruined the views it was praised for, and calls it a nice enough walk still.

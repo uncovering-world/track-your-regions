@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nusa-lembongan
+ids: {wikidata: Q1970352}
+statements:
+  name: Nusa Lembongan
+  alias: [Pulau Lembongan, Lembongan Island]
+  shape: area
+  location: {value: {lat: -8.681767, lon: 115.451117}, source: "https://en.wikipedia.org/wiki/Nusa_Lembongan", note: "the Indonesian article's infobox holds the point of Nusa Penida"}
+  placed_in: Indonesia > Bali > Klungkung
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Nusa_Lembongan", note: "by speedboat, about 30 minutes from Sanur, at regular intervals in daylight"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nusa_Lembongan"
+  picture: "Nusa Lembongan Dream Beach.jpg"
+  outline: {osm: relation/9830649}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nusa_Lembongan"
+  - "https://id.wikipedia.org/wiki/Nusa_Lembongan"
+  - "https://en.wikivoyage.org/wiki/Nusa_Lembongan"
+  - "https://www.detik.com/bali/wisata/d-6898404/8-tempat-wisata-di-nusa-lembongan-bali-nggak-cukup-datang-sekali"
+  - "https://www.wikidata.org/wiki/Q1970352"
+notes: |
+  A small island of about 8 square kilometres and 5,000 people, 12 km from Bali across the Badung Strait, with coral reefs, white beaches, low
+  limestone cliffs and 212 hectares of mangroves in the north-east. Of the three islands of its district it has the most
+  places to stay and to eat. People get about by scooter and on foot; there are very few cars.
+  Its two villages are Jungutbatu in the north and Lembongan in the south, to which Nusa Ceningan belongs too.
+  The yellow-bridge leads over to nusa-ceningan.

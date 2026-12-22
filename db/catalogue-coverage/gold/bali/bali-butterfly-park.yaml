@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-butterfly-park
+ids: {wikidata: Q30672224}
+statements:
+  name: Bali Butterfly Park
+  alias: [Taman Kupu Kupu, Taman Kupu-Kupu Lestari]
+  shape: area
+  location: {lat: -8.48023, lon: 115.13156}
+  placed_in: Indonesia > Bali > Tabanan
+  construction: {from: "1992", until: "1996", source: "https://www.detik.com/bali/wisata/d-6183011/melali-yuk-ke-taman-kupu-kupu-tabanan-ada-kupu-kupu-sayap-surga"}
+  stood: {from: "1996-12-17", source: "https://visitbali.id/property/bali-animal-attraction-in-tabanan-bali-butterfly-park", note: "its opening"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7312444/bali-butterfly-park-cek-daya-tarik-hingga-rutenya", note: "every day 08:00-17:00, by the page of April 2024, the last one that was read"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bali_Butterfly_Park"
+  address: "Banjar Sandan Lebah, Wanasari, Tabanan"
+  picture: {rule: "Butterflies in the garden", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-6183011/melali-yuk-ke-taman-kupu-kupu-tabanan-ada-kupu-kupu-sayap-surga"
+  - "https://visitbali.id/property/bali-animal-attraction-in-tabanan-bali-butterfly-park"
+  - "https://www.detik.com/bali/wisata/d-7312444/bali-butterfly-park-cek-daya-tarik-hingga-rutenya"
+  - "https://www.wikidata.org/wiki/Q30672224"
+  - "https://en.wikipedia.org/wiki/Bali_Butterfly_Park"
+notes: |
+  A tropical garden of one hectare at Wanasari, north of Tabanan, where butterflies from all over Indonesia fly round the visitors.

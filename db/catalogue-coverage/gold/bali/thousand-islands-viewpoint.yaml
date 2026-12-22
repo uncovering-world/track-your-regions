@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thousand-islands-viewpoint
+statements:
+  name: Thousand Islands Viewpoint
+  alias: [Pulau Seribu, Rumah Pohon Batu Molenteng, Molenteng Tree House]
+  shape: point
+  location: {value: {lat: -8.778578, lon: 115.616836}, source: "https://en.wikivoyage.org/wiki/Nusa_Penida", note: "the listing of the tree house"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: "https://www.detik.com/bali/wisata/d-6503161/rumah-pohon-batu-molenteng-destinasi-unik-di-nusa-penida"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6503161/rumah-pohon-batu-molenteng-destinasi-unik-di-nusa-penida", note: "Rp 10,000 and 5,000 to park, in January 2023, the last dated page that was read"}
+  visible: something
+  picture: "Amazing Tree House at Nusa Penida.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.detik.com/bali/wisata/d-6503161/rumah-pohon-batu-molenteng-destinasi-unik-di-nusa-penida"
+  - "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/"
+  - "https://commons.wikimedia.org/wiki/File:Amazing_Tree_House_at_Nusa_Penida.jpg"
+  - "https://en.wikivoyage.org/wiki/Nusa_Penida"
+notes: |
+  A clifftop at the eastern end of Nusa Penida, above atuh-beach, over a sea dotted with steep green islets. The tree house Batu Molenteng stands
+  on it, and people sleep there and climb up for the picture. From the car park it is a quarter of an hour on foot along a steep, stony
+  slope, with ropes to hold.
+  It has no Wikidata item.

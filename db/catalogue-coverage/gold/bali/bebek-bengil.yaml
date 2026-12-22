@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bebek-bengil
+statements:
+  name: Bebek Bengil
+  alias: [Dirty Duck Diner, Dirty Duck]
+  shape: point
+  location: {value: {lat: -8.5178, lon: 115.2637}, source: "https://en.wikivoyage.org/wiki/Ubud"}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://bebekbengil.co.id/en/about-us", note: "at Padangtegal"}
+  stood: true
+  use: {value: restaurant, from: "1990", source: "https://bebekbengil.co.id/en/about-us"}
+  access: {value: open, source: "https://bebekbengil.co.id/en", note: "the house's own page, with news of September 2026; Wikivoyage gives 11:00-22:00 every day"}
+  visible: something
+  website: https://bebekbengil.co.id/
+  address: "Jalan Hanoman, Padangtegal, Ubud"
+  picture: "Bebek bengil, Ubud, Bali.JPG"
+  outline: {osm: way/512366894}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://bebekbengil.co.id/en/about-us"
+  - "https://bebekbengil.co.id/en"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://www.thejakartapost.com/news/2009/03/22/bebek-bengil-dirty-duck-makes-a-splash-jakarta.html"
+notes: |
+  A garden restaurant at Padangtegal, in the south of Ubud, that serves duck steamed with spices and then fried crisp, half a duck to a plate. The tale of the name: a flock of
+  muddy ducks from the rice fields ran in as the house was about to open, its first guests.
+  There are other houses now, at Nusa Dua, Jimbaran and Jakarta; the one written is the first. No Wikidata item.

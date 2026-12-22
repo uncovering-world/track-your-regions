@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasar-sindhu
+statements:
+  name: Pasar Sindhu
+  alias: [Sindhu Market, Sindhu Night Market, Sanur Night Market, Pasar Sindu]
+  shape: area
+  location: {value: {lat: -8.68523, lon: 115.25999}, source: "https://www.openstreetmap.org/node/6805049371", note: "OpenStreetMap's node of the night market; no page read gives a point"}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: sanur, source: "https://thehoneycombers.com/bali/things-to-do-in-sanur/"}
+  construction: {until: "2009", source: "https://travel.detik.com/domestic-destination/d-3420266/melongok-pasar-tradisional-sindu-denpasar-yang-bersih-bikin-nyaman-turis", note: "renewed by the village"}
+  stood: true
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-sanur/", note: "the food carts of the evening are in the guide of October 2026; a page of December 2023 gives 18:00-23:00"}
+  visible: something
+  address: "Jalan Pasar Sindu 5, Sanur"
+  picture: {rule: "The food carts of the evening", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://thehoneycombers.com/bali/things-to-do-in-sanur/"
+  - "https://travel.detik.com/domestic-destination/d-3420266/melongok-pasar-tradisional-sindu-denpasar-yang-bersih-bikin-nyaman-turis"
+  - "https://www.detik.com/bali/kuliner/d-7114573/7-spot-kuliner-malam-di-denpasar-cocok-untuk-malam-tahun-baru"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+  - "https://www.openstreetmap.org/node/6805049371"
+notes: |
+  Sanur's market, by Jalan Danau Tamblingan: a tidy hall for vegetables and fruit by day, which the village paid for
+  and renewed itself in 2009, and after dark a yard of food carts with smoke, satay, martabak and noodles, where
+  locals and visitors eat side by side.
+  An art market near by goes by the same name at times. No item was found.

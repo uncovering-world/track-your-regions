@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: men-tempeh
+statements:
+  name: Ayam Betutu Men Tempeh
+  alias: [Men Tempeh, Ayam Betutu Men Tempeh 1978, Warung Betutu Gilimanuk Men Tempeh]
+  shape: point
+  location: {value: {lat: -8.16805, lon: 114.436}, source: "https://commons.wikimedia.org/wiki/File:Ayam_Betutu_-_panoramio.jpg", note: "where a picture of a sign with the name was taken, at the old terminal; several houses there use the name, and the picture does not show which one this is"}
+  placed_in: Indonesia > Bali > Jembrana
+  within: {value: gilimanuk, source: "https://www.detik.com/bali/kuliner/d-6062058/merasakan-sensasi-pedas-ayam-betutu-gilimanuk-pas-pakai-sambal-matah", note: "at the old bus terminal"}
+  stood: true
+  use: {value: restaurant, from: "1978", source: "https://www.detik.com/bali/kuliner/d-6062058/merasakan-sensasi-pedas-ayam-betutu-gilimanuk-pas-pakai-sambal-matah"}
+  access: {value: open, source: "https://www.goodnewsfromindonesia.id/2023/02/06/men-tempeh-penyebar-kelezatan-ayam-betutu-hingga-jadi-identitas-bali", note: "at work in February 2023, by the last page that names it; none read gives hours"}
+  visible: something
+  picture: {rule: "The house with Men Tempeh's statue in front", note: "the one picture on Commons may show a neighbour of the same name"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.detik.com/bali/kuliner/d-6062058/merasakan-sensasi-pedas-ayam-betutu-gilimanuk-pas-pakai-sambal-matah"
+  - "https://food.detik.com/rumah-makan/d-5546688/men-tempeh-1978-ayam-betutu-gilimanuk-legendaris-yang-nendang-pedasnya"
+  - "https://www.goodnewsfromindonesia.id/2023/02/06/men-tempeh-penyebar-kelezatan-ayam-betutu-hingga-jadi-identitas-bali"
+  - "https://willmeyrick.com/the-betutu-story/"
+  - "https://commons.wikimedia.org/wiki/File:Ayam_Betutu_-_panoramio.jpg"
+notes: |
+  The eating house that made Gilimanuk's betutu famous: a village chicken boiled until tender in a thick, very hot spice paste, eaten with peanuts and water spinach. Bus drivers and
+  their passengers spread its name.
+  Ni Nyoman Rarud, whom everyone called Men Tempeh, began it in 1978. Others near by use the name; hers has her photograph on the wall and her
+  statue in front. It has no Wikidata item.

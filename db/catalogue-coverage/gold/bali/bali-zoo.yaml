@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bali-zoo
+ids: {wikidata: Q75331465}
+statements:
+  name: Bali Zoo
+  alias: [Kebun Binatang Bali, Bali Zoo Park]
+  shape: area
+  location: {lat: -8.592, lon: 115.26656}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: celuk, source: "https://www.openstreetmap.org/relation/20447678", note: "by its point, inside OpenStreetMap's outline"}
+  stood: {from: "2002", source: "https://en.wikipedia.org/wiki/Bali_Zoo"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8308877/bali-zoo-hentikan-aktivitas-gajah-tunggang", note: "at work in January 2026, without the elephant rides since the first of the month"}
+  visible: something
+  website: https://www.bali-zoo.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bali_Zoo"
+  picture: "Bali Zoo.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bali_Zoo"
+  - "https://www.detik.com/bali/berita/d-8308877/bali-zoo-hentikan-aktivitas-gajah-tunggang"
+  - "https://www.bali-zoo.com/"
+  - "https://www.wikidata.org/wiki/Q75331465"
+  - "https://www.openstreetmap.org/relation/20447678"
+notes: |
+  The island's first zoo, at Singapadu, with more than 600 animals of 60 species, visited mostly by Indonesian families. An animal-welfare group found
+  abuse there in 2018 and in 2023, elephant riding above all; the rides ended on 1 January 2026.
+  In December 2024 the river swept away and killed one of its elephants, Molly.

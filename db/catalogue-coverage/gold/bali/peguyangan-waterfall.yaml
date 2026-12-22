@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peguyangan-waterfall
+ids: {wikidata: Q124345952}
+statements:
+  name: Peguyangan Waterfall
+  alias: [Peguyangan Spring, Guyangan, Air Terjun Peguyangan, Mata Air Guyangan]
+  shape: point
+  location: {lat: -8.78144, lon: 115.5184}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: "https://en.wikivoyage.org/wiki/Nusa_Penida"}
+  access: {value: open, source: "https://bali.idntimes.com/travel/destination/informasi-wisata-air-terjun-peguyangan-hidden-gem-di-nusa-penida-c1c2-01-vthpp-s28pdw", note: "at any hour and free, in August 2024; the page advises 06:00-19:00"}
+  visible: something
+  dedicated_to:
+    - {value: Q11380, source: "https://travel.detik.com/cerita-perjalanan/d-5391891/petualangan-epik-menuju-mata-air-guyangan-di-bali", note: "Vishnu, the first of the three altars of Pura Segara Kidul"}
+    - {value: Q11389, source: "https://travel.detik.com/cerita-perjalanan/d-5391891/petualangan-epik-menuju-mata-air-guyangan-di-bali", note: "Brahma"}
+    - {value: Q11378, source: "https://travel.detik.com/cerita-perjalanan/d-5391891/petualangan-epik-menuju-mata-air-guyangan-di-bali", note: "Shiva"}
+  picture: {rule: "The blue stairway down the cliff to the spring", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  natural-landmarks: {}
+  places-of-worship: {type: holy site}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nusa_Penida"
+  - "https://bali.idntimes.com/travel/destination/informasi-wisata-air-terjun-peguyangan-hidden-gem-di-nusa-penida-c1c2-01-vthpp-s28pdw"
+  - "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/"
+  - "https://travel.detik.com/cerita-perjalanan/d-5391891/petualangan-epik-menuju-mata-air-guyangan-di-bali"
+  - "https://www.wikidata.org/wiki/Q124345952"
+notes: |
+  A spring that runs out of the sea cliff of southern Nusa Penida and falls through small pools to the waves. The
+  waterfall is slight: people come for the way down, hundreds of steep steps painted blue and hung on the cliff, and
+  for the shrines at its foot.
+  It is a holy place, where Balinese come to pray and to cleanse themselves; dress for a temple. Women do not enter
+  while they menstruate. An altar of Kanjeng Ratu Kidul, the queen of the southern sea, stands beside the three of the
+  gods.

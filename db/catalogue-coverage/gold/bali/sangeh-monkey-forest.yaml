@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sangeh-monkey-forest
+ids: {wikidata: Q13096785}
+statements:
+  name: Sangeh Monkey Forest
+  alias: [Alas Pala Sangeh, Taman Wisata Alam Sangeh, Sangeh]
+  shape: area
+  location: {value: {lat: -8.4802, lon: 115.20613}, source: "https://www.openstreetmap.org/way/544177708", note: "inside OpenStreetMap's outline of the forest; Wikidata's point lies just outside it"}
+  placed_in: Indonesia > Bali > Badung
+  closure: {from: "2025-12-03", until: "2025-12-10", source: "https://www.nusabali.com/berita/207782/sangeh-monkey-forest-perketat-sop-evakuasi-wisatawan-pasca-musibah-pohon-tumbang", note: "a whirlwind felled dozens of trees and killed one of the staff; opened again on 11 December"}
+  access: {value: open, source: "https://www.nusabali.com/berita/207782/sangeh-monkey-forest-perketat-sop-evakuasi-wisatawan-pasca-musibah-pohon-tumbang", note: "open again since 11 December 2025; a page of February 2023 gives the hours as 07:30-18:00. The state announced it shut, with its other parks of Bali, for 18-20 March 2026, over Nyepi"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Taman_Wisata_Alam_Sangeh"
+  picture: "Monkeyatsangeh.jpg"
+  outline: {osm: way/544177708}
+kinds:
+  zoos-and-aquariums: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Taman_Wisata_Alam_Sangeh"
+  - "https://ban.wikipedia.org/wiki/Taman_Wisata_Alam_Sangeh"
+  - "https://en.wikivoyage.org/wiki/Tabanan"
+  - "https://www.nusabali.com/berita/207782/sangeh-monkey-forest-perketat-sop-evakuasi-wisatawan-pasca-musibah-pohon-tumbang"
+  - "https://www.nusabali.com/berita/136083/eksotisme-wisata-sangeh-monkey-forest-di-bali"
+  - "https://www.nusabali.com/berita/210229/pohon-pala-di-sangeh-monkey-fores-diyakini-pingit"
+  - "https://www.wikidata.org/wiki/Q13096785"
+  - "https://www.openstreetmap.org/way/544177708"
+  - "https://travel.detik.com/travel-news/d-8407329/pengumuman-menhut-tutup-tn-dan-taman-wisata-alam-saat-libur-idulfitri-nyepi"
+unmodelled:
+  - fact: "The forest of Sangeh was made a nature reserve on 21 February 1919, the oldest on Bali, and has been a nature recreation park of the state since 16 February 1993"
+    missing: "a nature reserve or park of the state and its dates, a designation that is neither a kind nor a listing of the model"
+notes: |
+  A holy forest of about 14 hectares with tame long-tailed macaques, quieter than the one in Ubud. Its tall grey trees are called pala, nutmeg, but
+  are a rare dipterocarp, and they grow in almost nothing but their own kind here.
+  In the middle stands the mossy temple Pura Bukit Sari, held to be a foundation of the royal house of Mengwi in the 17th century. Bukit Sari, which guides
+  give as another name of the forest, is the temple's.

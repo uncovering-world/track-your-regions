@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tegenungan-waterfall
+ids: {wikidata: Q25462922}
+statements:
+  name: Tegenungan Waterfall
+  alias: [Air Terjun Tegenungan, Grobogan Tegenungan]
+  shape: point
+  location: {lat: -8.57523, lon: 115.2907}
+  placed_in: Indonesia > Bali > Gianyar
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-ubud/", note: "every day 06:30-18:30, by the guide of March 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tegenungan_Waterfall"
+  picture: "Tegenungan Waterfall 2017-08-18 (2).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tegenungan_Waterfall"
+  - "https://id.wikipedia.org/wiki/Air_Terjun_Tegenungan"
+  - "https://ban.wikipedia.org/wiki/Grobogan_Tegenungan"
+  - "https://en.wikivoyage.org/wiki/Ubud"
+  - "https://thehoneycombers.com/bali/things-to-do-in-ubud/"
+  - "https://www.wikidata.org/wiki/Q25462922"
+notes: |
+  A broad, strong fall of 15 m on the Petanu river at Kemenuh, 25 minutes by scooter from Ubud, and one of the easiest on Bali to reach: more than 150 steps
+  lead down. It is crowded for that reason, least so early in the morning. In the rains the water is brown.
+  The Indonesian article's point lies more than 2 km north of the fall.

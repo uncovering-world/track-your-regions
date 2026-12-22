@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: finns-beach-club
+ids: {wikidata: Q111441874}
+statements:
+  name: Finns Beach Club
+  alias: [FINNS Beach Club]
+  shape: point
+  location: {lat: -8.66677, lon: 115.1394}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: canggu, source: "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/", note: "on Berawa Beach"}
+  stood: {from: "2016-06~", source: "https://thebeatbali.com/news/finns-beach-club-canggu-opens-doors", note: "its opening, in the news of 16 June 2016"}
+  maker: {value: PBM Architecture, role: architect, source: "https://finnsbeachclub.com/"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/", note: "adults only, no charge to enter, by the guide of August 2026"}
+  visible: something
+  website: https://finnsbeachclub.com/
+  picture: "Beach Club Canggu.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://thebeatbali.com/news/finns-beach-club-canggu-opens-doors"
+  - "https://finnsbeachclub.com/"
+  - "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/"
+  - "https://en.wikivoyage.org/wiki/Canggu"
+  - "https://www.wikidata.org/wiki/Q111441874"
+notes: |
+  A party on the black sand of berawa-beach every day of the week, under tall bamboo roofs in front of a surf break:
+  pools, eleven bars, several kitchens and DJs from the day into the night. The description of the picture names no
+  club; the lit sign in it reads FINNS.

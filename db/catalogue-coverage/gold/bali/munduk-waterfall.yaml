@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: munduk-waterfall
+ids: {wikidata: [Q123239394, Q135977524, Q24855165]}
+statements:
+  name: Munduk Waterfall
+  alias: [Red Coral Waterfall, Tanah Barak Waterfall, Air Terjun Munduk]
+  shape: point
+  location: {lat: -8.25809, lon: 115.06983}
+  placed_in: Indonesia > Bali > Buleleng
+  within: {value: munduk, source: "https://en.wikivoyage.org/wiki/Bedugul", note: "on the road to Bedugul, east of the village"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/hiking-in-bali-outdoor-activities/", note: "an easy walk from the village road, by the guide of April 2026"}
+  visible: something
+  wikipedia_url: "https://ban.wikipedia.org/wiki/Grobogan_Munduk"
+  picture: "Munduk air terjun 2009.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bedugul"
+  - "https://ban.wikipedia.org/wiki/Grobogan_Munduk"
+  - "https://thehoneycombers.com/bali/hiking-in-bali-outdoor-activities/"
+  - "https://www.detik.com/bali/wisata/d-6505923/10-air-terjun-paling-populer-di-buleleng-yang-wajib-dikunjungi"
+  - "https://www.wikidata.org/wiki/Q123239394"
+notes: |
+  The best known of the falls round Munduk: a single spout down a mossy rock wall, reached in some 20 minutes on foot
+  from the road, slippery in the wet. A path goes on to the other falls of the valley. Wikivoyage puts it 1 km west of
+  the village's market, against its own points, which have it east.
+  Three Wikidata items stand for it. Q123239394 calls it Red Coral Waterfall, as the guide does, "Munduk Waterfall
+  (AKA Red Coral Waterfall)"; the Balinese article names a Red Coral as another fall near by.

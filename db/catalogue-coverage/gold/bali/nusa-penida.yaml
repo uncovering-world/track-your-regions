@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nusa-penida
+ids: {wikidata: Q1520301}
+statements:
+  name: Nusa Penida
+  alias: [Pulau Nusa Penida, Penida Island]
+  shape: area
+  location: {lat: -8.73333, lon: 115.53333}
+  placed_in: Indonesia > Bali > Klungkung
+  access: {value: open, source: "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/", note: "by fast boat from Sanur, among other harbours, by the guide of January 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nusa_Penida"
+  picture: "Kelingking Beach (T-Rex Bay) of Nusa Penida, Bali (2025) - img 11.jpg"
+  outline: {osm: relation/3236970}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nusa_Penida"
+  - "https://id.wikipedia.org/wiki/Nusa_Penida"
+  - "https://en.wikivoyage.org/wiki/Nusa_Penida"
+  - "https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/"
+  - "https://www.balipost.com/news/2026/12/06/602854/Jelang-Nataru,Pengelola-DTW-di...html"
+  - "https://www.wikidata.org/wiki/Q1520301"
+notes: |
+  The largest of the three islands off Bali's south-east coast, dry and hilly, up to 524 m high, with sheer limestone cliffs
+  along its south. Its villages have protected its birds by their own rules since 2006.
+  About 3,000 visitors a day came in 2026, by the Bali Post of December, most of them for the day only.
+  Its sights have files of their own: kelingking-beach, angels-billabong, broken-beach, crystal-bay, atuh-beach, goa-giri-putri.
+  The district Nusa Penida, which takes in Lembongan and Ceningan too, is another item, Q4201319.

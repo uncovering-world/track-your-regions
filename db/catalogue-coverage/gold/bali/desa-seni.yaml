@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: desa-seni
+statements:
+  name: Desa Seni
+  alias: [Desa Seni Baturiti, Desa Seni A Village Resort]
+  shape: point
+  location: {value: {lat: -8.31094, lon: 115.19981}, source: "https://retreat.guru/centers/8204-1/desa-seni-baturiti", note: "from the plus code it gives, M5QX+JW"}
+  placed_in: Indonesia > Bali > Tabanan
+  stood: true
+  access: {value: open, source: "https://retreat.guru/centers/8204-1/desa-seni-baturiti", note: "as a hotel, with its schedule for 2027"}
+  visible: something
+  website: https://www.desaseni.com/
+  address: "Antapan, Baturiti, Tabanan"
+  picture: {rule: "One of the old wooden houses in its garden", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.desaseni.com/"
+  - "https://www.desaseni.com/location/"
+  - "https://www.desaseni.com/the-hotel-a-new-experience-baturiti/"
+  - "https://retreat.guru/centers/8204-1/desa-seni-baturiti"
+  - "https://en.wikivoyage.org/wiki/Canggu"
+  - "https://thehoneycombers.com/bali/canggu-hotel-bali-murah-resort/"
+unmodelled:
+  - fact: "Desa Seni stood at Berawa, by Canggu, before it moved to the hills of Baturiti"
+    missing: "a business's years at another address before it came to its present one"
+  - fact: "Each guest house of Desa Seni is an old wooden house from elsewhere in Indonesia, restored"
+    missing: "old buildings moved to where they stand: their age and origin, apart from the place's construction"
+notes: |
+  A hotel built like a village of old Indonesian wooden houses, with yoga, a garden that feeds the kitchen, and
+  classes in the arts. The guides mean the one near the beach at Canggu, Jalan Kayu Putih 13, at -8.66593, 115.14687,
+  and one of June 2025 still lists it there. The house's own pages know only the new one, in the hills near Bedugul,
+  90 minutes from the airport. No page read says when it moved.

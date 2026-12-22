@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-batu-jimbar
+statements:
+  name: Café Batu Jimbar
+  alias: [Cafe Batu Jimbar]
+  shape: point
+  location: {value: {lat: -8.695385, lon: 115.263808}, source: "https://en.wikivoyage.org/wiki/Sanur"}
+  placed_in: Indonesia > Bali > Denpasar
+  within: {value: sanur, source: "https://en.wikivoyage.org/wiki/Sanur"}
+  stood: true
+  use: {value: restaurant, from: "199X", source: "https://thehoneycombers.com/bali/best-cafes-in-sanur/"}
+  access: {value: open, source: "https://thehoneycombers.com/bali/best-cafes-in-sanur/", note: "every day 06:30-23:00, by the guide of July 2026"}
+  visible: something
+  website: https://www.cafebatujimbar.com/
+  address: "Jalan Danau Tamblingan 75A, Sanur"
+  picture: {rule: "The terrace on Jalan Danau Tamblingan", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://thehoneycombers.com/bali/best-cafes-in-sanur/"
+  - "https://en.wikivoyage.org/wiki/Sanur"
+  - "https://www.optionstheedge.com/node/3760"
+  - "https://www.cafebatujimbar.com/"
+notes: |
+  A café on Sanur's main street, an institution of the town since the 1990s, for an Indonesian breakfast above all. The family that opened it had begun with an
+  organic vegetable farm at Pupuan, in the hills of Tabanan.
+  It has no Wikidata item.
