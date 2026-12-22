@@ -72,7 +72,7 @@ scraping, mining or AI use. The English edition `eng.taiwan.net.tw` answers its 
 error page that holds no rules and carries the same kind of copyright notice; it counts with the
 Chinese edition as one source.
 
-**What decides it.** Not decided: completeness against the region's canon is measured by the
+**What decides it.** Not decided: completeness against the region's list of known places is measured by the
 Taipei list, so the total is `unknown` and the verdict `provisional`.
 
 **What the survey measured.** Two list pages by fetch, one at a time (Taipei City and New Taipei

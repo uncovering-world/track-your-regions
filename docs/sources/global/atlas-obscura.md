@@ -58,9 +58,9 @@ catalogue would use is the fact that a Wikidata item carries an Atlas Obscura pl
 fact is a Wikidata statement under CC0, written by Wikidata's editors, and is read from the
 dump.
 
-**What was measured (2026-10-25)**, on the dump of 2026-10-19 and the canons of #1864:
+**What was measured (2026-10-25)**, on the dump of 2026-10-19 and the calibration lists of #1864:
 
-- **On the canons.** Atlas Obscura marks 20 of the 34 Public art canon entries under the 22-edition
+- **On the calibration lists.** Atlas Obscura marks 20 of the 34 Public art calibration entries under the 22-edition
   line, and no other travel platform marks one it does not. Among them are the Crown Fountain
   (13 editions), Cadillac Ranch (10), the Kelpies (17), Salvation Mountain (10), Spoonbridge and
   Cherry (2), Escadaria Selarón (11) and Puppy in Bilbao (9). It also marks 11 of the 29
@@ -72,7 +72,7 @@ dump.
 - **How selective it is.** Of the 16,334 places with a coordinate that carry it, a Wikivoyage
   edition uses 43.9 %, against 2.0 % of all places. Of the 1,050 sculptures, statues, murals and
   fountains among them, 64 have 20 or more Wikipedia editions, so as a gate for Public art it
-  brings about a thousand places, the canon's misses among them.
+  brings about a thousand places, the calibration list's misses among them.
 
 **Completeness.** It is a selection, not a register. It is strongest in the United States
 (5,775 of the places) and the United Kingdom (1,846), and the link is as complete as
@@ -100,7 +100,7 @@ Public art read it as one of the two marks of its marks door, superseded by [ADR
 that passes the kind's rule, that a Wikivoyage edition uses **or** whose item carries an Atlas
 Obscura place ID, and that the latest year reads 20,000 times or over enters, whatever its count of
 Wikipedia editions, for a curator — the maintainer's decision of 2026-10-30 on #2034, sized on the
-#1997 report (20,000 readers reaches 15 of the canon's missing tops in 207 places; 25,000 only 9).
+#1997 report (20,000 readers reaches 15 of the calibration list's missing tops in 207 places; 25,000 only 9).
 No `experience_sources` row is written from it: the mark enters Public art's own run (source 3), and
 the arrival names it in the curator's question ("Atlas Obscura lists it"). The statement is read from
 the subset's entity JSON as the street-art rule reads it (`fetchStreetArtMarks`, `subset/streetArt.ts`);
@@ -114,4 +114,4 @@ carries an Atlas Obscura place ID, or that a Wikivoyage edition uses, enters at 
 pool's 90th percentile of readers a year (`places/worldBars.ts`, `readAtlas`, read from the subset
 through `fetchStreetArtMarks`). With the mark the review's point admitted 147 more places, among
 them Florence's Porcellino, Munich's Glockenspiel, Chicago's Crown Fountain and Madrid's Fuente del
-Ángel Caído, and the canon moved from 0.850 to 0.852 with the judged noise unchanged.
+Ángel Caído, and calibration recall moved from 0.850 to 0.852 with the judged noise unchanged.

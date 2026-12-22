@@ -106,7 +106,7 @@ else.
 
 **What decides it.** Adopted *per kind* as the surroundings tier's source (ADR-0178), with § 4's
 three conditions measured on the kind's calibration list, and kept when a native source arrives:
-- coverage against the unit's canon;
+- coverage against the unit's list of known places;
 - the share of rows with an item (all, here);
 - a floor on the group where the cut ranks places against each other. For places that is ADR-0171's
   floor on the place's neighbours of its own density, within the register's radius (ADR-0181). The local fame of art museums needs no floor, since its bar is

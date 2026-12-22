@@ -73,7 +73,7 @@ material: "The material on this website must not be republished online or offlin
 permission" (1.1), and "must not be reproduced without our prior consent" (1.2); they name no
 robot, scraping, mining or AI use.
 
-**What decides it.** Not decided: completeness against the region's canon is measured by the
+**What decides it.** Not decided: completeness against the region's list of known places is measured by the
 Port of Spain list, so the total is `unknown` and the verdict `provisional`.
 
 **What the survey measured.** Sixteen pages by fetch, one at a time: the home page, the *Things

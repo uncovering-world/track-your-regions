@@ -73,7 +73,7 @@ No terms page is linked; the footer reads "© ลิขสิทธิ์ 2026 b
 the privacy policy at https://www.bangkoktourist.com/privacy/ covers personal data and cookies
 with nothing on automated reading, copying or AI. `/.well-known/tdmrep.json` answers 404.
 
-**What decides it.** Not decided: completeness against the city's canon is measured by the
+**What decides it.** Not decided: completeness against the city's list of known places is measured by the
 Bangkok list, so the total is `unknown` and the verdict `provisional`. It is a resident's
 selection with the regional tier's usual gaps, no number and no point per place, and in Thai
 only. The top-ten list and the itinerary are the editorial cut.

@@ -75,7 +75,7 @@ otherwise indicated, only permitted for private, non-commercial use." The German
 no reservation of text-and-data mining under § 44b UrhG, and `/.well-known/tdmrep.json` answers
 404.
 
-**What decides it.** Not yet decided: completeness against the city's canon is measured when the
+**What decides it.** Not yet decided: completeness against the city's list of known places is measured when the
 Berlin list is merged, so the total is `unknown` and the verdict `provisional`. It has a number of
 its own per place and, on the page read, a point; whether every place page carries both is owed.
 The top lists and itineraries are the editorial cut; the directories enumerate. The legal notice

@@ -78,4 +78,4 @@ CC BY and ODC-BY. The database right is waived by the licence.
 editorial cut built in (the label), so the tier's cut is the label plus the art domains of the
 Muséofile base. The place that shows it: the musée Zadkine, a Musée de France no world line
 reaches. Owed before `evaluated`: the Muséofile base's thematic domains read for the Paris
-rows, and the canon of Paris art museums a person names, found and missed.
+rows, and the list of Paris art museums a person names, found and missed.

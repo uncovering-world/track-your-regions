@@ -93,7 +93,7 @@ automated traffic removed (`readWorks`, the reading Art Museums' works door uses
 ## The line
 
 Two reference lists measured the options. That was the reading the line was chosen on; the line
-is checked after every run against the canon in `db/catalogue-coverage/calibration/towers.jsonl`
+is checked after every run against the calibration list in `db/catalogue-coverage/calibration/towers.jsonl`
 (#1951), compiled independently of what the line measures (`docs/tech/catalogue-coverage.md`).
 The two lists:
 
@@ -124,7 +124,7 @@ door that admitted it cannot be asked without a year (§ The guide door). The ru
 
 ## The guide door (2026-10-31, #1972, ADR-0168)
 
-The canon (`db/catalogue-coverage/calibration/towers.jsonl`, #1951) showed twelve tops the line
+The calibration list (`db/catalogue-coverage/calibration/towers.jsonl`, #1951) showed twelve tops the line
 cannot reach: ten described in fewer than 15 languages — the Asinelli Tower (9 editions), the Dom
 Tower of Utrecht (8), the Torrazzo of Cremona and Kalta Minor (14) — and two in the pool under
 25,000 readers, the Iron Pagoda of Kaifeng and the Songyue Pagoda. The #1997 report measured a
@@ -138,7 +138,7 @@ follows the year.
 
 Measured on the dev subset, read-only, main against the branch by item: the door brings **110**
 towers for a curator, 17 inside the pool and 93 under its floor, and loses none the line admitted.
-Twelve of the canon's sixteen reachable tops are among them (the two pagodas, the Torrazzo, Kalta
+Twelve of the calibration list's sixteen reachable tops are among them (the two pagodas, the Torrazzo, Kalta
 Minor, the Torre dei Lamberti, the Martinitoren, Reunion Tower, the Three Pagodas of Chongsheng
 Temple, the Leaning Tower of Nevyansk, the Asinelli, the Dom Tower and the Garisenda); with them
 Kiek in de Kök, the Kızıl Kule, the Troitskaya Tower, the Gros Horloge, the Guinigi Tower and the

@@ -67,7 +67,7 @@ the same through the fetch tool and to an ordinary client; `/.well-known/tdmrep.
 404. No terms page is linked; the footer links a privacy policy, which says nothing of robots,
 scraping, mining or AI.
 
-**What decides it.** Not decided: completeness against the region's canon is measured by the
+**What decides it.** Not decided: completeness against the region's list of known places is measured by the
 Higüey list, so the total is `unknown` and the verdict `provisional`.
 
 **What the survey measured.** Three pages by fetch, one at a time: the basilica's page, the page

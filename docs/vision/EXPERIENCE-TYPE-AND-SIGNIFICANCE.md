@@ -204,7 +204,7 @@ Note: `format`, `experience_style`, `visit_context`, and `access` are all **clos
 | Kind | Automated sourcing | Manual curation needed |
 |---|---|---|
 | Art, history, science, natural-history museums | Good coverage via Wikidata (museum type properties, collection data) | Minimal — mainly significance validation |
-| Archaeology museums | Measured 2026-09-13: Wikidata's class types only 28 of them at the world line and misses the canon outright — the British Museum, the Pergamon, the Bardo, the Museo del Oro — so the rule reads English Wikipedia's `Archaeological museums in …` category beside the class (ADR-0058) | A museum famous as an institution whose holdings are not itemised (the Larco Museum, the National Museum of Korea) is the regional tier's and a curator's |
+| Archaeology museums | Measured 2026-09-13: Wikidata's class types only 28 of them at the world line and misses the best-known outright — the British Museum, the Pergamon, the Bardo, the Museo del Oro — so the rule reads English Wikipedia's `Archaeological museums in …` category beside the class (ADR-0058) | A museum famous as an institution whose holdings are not itemised (the Larco Museum, the National Museum of Korea) is the regional tier's and a curator's |
 | Ethnography, religion | Moderate — Wikidata coverage varies by region | Sensitivity review recommended |
 | Memorial & personal | Good for major memorials, patchy for personal museums | House-museums often need manual entry |
 | Niche | Low — highly heterogeneous | Highest manual effort, but also lowest volume |

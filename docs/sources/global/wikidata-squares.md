@@ -87,7 +87,7 @@ Khaosan Road, and kept nothing out that the line does not.
 ## What the line was chosen on
 
 The list below is the reading the line was chosen on, drawn from the run's own candidates. The
-list the line is checked against after every run is the canon in
+list the line is checked against after every run is the calibration list in
 `db/catalogue-coverage/calibration/squares-and-streets.jsonl` (#1951), compiled independently of what the line
 measures (`docs/tech/catalogue-coverage.md`).
 

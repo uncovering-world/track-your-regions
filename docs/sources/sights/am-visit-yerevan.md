@@ -75,7 +75,7 @@ prior written permission of the Yerevan Municipality". Nothing on automated acce
 page, read for this record, opens: "Reference to www.visityerevan.am is obligatory." The privacy
 policy on the same page "comes into force on 11.11.2021".
 
-**What decides it.** Not yet decided: completeness against the city's canon was not measured, so
+**What decides it.** Not yet decided: completeness against the city's list of known places was not measured, so
 the total is `unknown` and the verdict `provisional`. It has a number of its own per place and,
 on the page read, what looks like a state list's index for the monument: together the identity a
 sync needs, if the index proves to be on every monument. It has no signal of which of its places

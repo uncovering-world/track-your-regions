@@ -27,7 +27,7 @@ defect. So no check lists the near pairs nobody has answered, which the queue as
 as one card per group (`reviewQueueMergeProposals.ts`), nor a point near another
 region, which the border ask asks (`borderAskPredicates.ts`, ADR-0254). A point
 farther from the line than the ask reaches stands where GADM's line puts it, and
-a line drawn off there is the canon's to redraw (ADR-0254 decision 6, #3045;
+a line drawn off there is the extraction project's to redraw (ADR-0254 decision 6, #3045;
 #3064).
 
 ## A rule is absolute; the catalogue is not
