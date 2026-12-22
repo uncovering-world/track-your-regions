@@ -6,9 +6,16 @@
  * under *Depicts* instead, with the role it carries. Both lists are the
  * dialog's form values, sent whole.
  */
+import type { CommemoratedSubject } from '../../api/experiences';
 import { CommemoratesField, type CommemoratedSubjectValue, type SubjectLine } from './CommemoratesField';
+import type { FieldProps } from '../../hooks/useEditForm';
+import { LifeMarkerFields, withLives } from './LifeMarkerFields';
 
 type Lines = Record<SubjectLine, CommemoratedSubjectValue[]>;
+
+/** A subject as either line holds it, without what they did at a marker: only *Commemorates* says that. */
+const bare = ({ item, label, articleUrl, role }: CommemoratedSubjectValue): CommemoratedSubjectValue =>
+  ({ item, label, articleUrl, ...(role ? { role } : {}) });
 
 /** The two lists once `subject` moves off the line `from`, never listed twice. */
 export function moveBetweenLines(lines: Lines, from: SubjectLine, subject: CommemoratedSubjectValue): Lines {
@@ -17,34 +24,40 @@ export function moveBetweenLines(lines: Lines, from: SubjectLine, subject: Comme
   return {
     ...lines,
     [from]: lines[from].filter(listed => listed.item !== subject.item),
-    [to]: already ? lines[to] : [...lines[to], subject],
+    [to]: already ? lines[to] : [...lines[to], bare(subject)],
   } as Lines;
 }
 
 /**
  * One line's subjects as the detail read serves them, in the shape the edit
- * sends: a role only where the subject has one (#2485), so a line without
- * roles compares and sends as it always did.
+ * sends: a role only where the subject has one (#2485), and what they did there
+ * only on a marker (ADR-0279), so any other line compares and sends as it always did.
  */
 export function subjectValues(
-  read: readonly { qid: string; label: string; article_url: string | null; role?: string | null }[] | undefined,
+  read: readonly (Pick<CommemoratedSubject, 'qid' | 'label' | 'article_url' | 'acts' | 'near'> & { role?: string | null })[] | undefined,
 ): CommemoratedSubjectValue[] {
   return (read ?? []).map(subject => ({
     item: subject.qid, label: subject.label, articleUrl: subject.article_url, ...(subject.role ? { role: subject.role } : {}),
+    ...(subject.acts ? { acts: subject.acts, near: subject.near ?? false } : {}),
   }));
 }
 
-export function SubjectLinesFields({ lines, errors, onChange, showsDepicts, disabled }: {
+export function SubjectLinesFields({ lines, errors, onChange, showsDepicts, marker, disabled }: {
   lines: Lines;
   errors: Partial<Record<SubjectLine, string>>;
   onChange: (line: SubjectLine, subjects: CommemoratedSubjectValue[]) => void;
   /** Whether the card can carry the *Depicts* line, and so the dialog corrects it. */
   showsDepicts: boolean;
+  /** On a famous person's marker: its inscription, corrected under the people with what each did there. */
+  marker?: { inscription: FieldProps<string>; cut: boolean };
   disabled: boolean;
 }) {
+  // A person who joins a marker's list, found or moved from *Depicts*, joins it as one whose life it marks.
+  const setCommemorates = (subjects: CommemoratedSubjectValue[]) =>
+    onChange('commemorates', marker ? withLives(lines.commemorates, subjects) : subjects);
   const move = (from: SubjectLine, subject: CommemoratedSubjectValue) => {
     const moved = moveBetweenLines(lines, from, subject);
-    onChange('commemorates', moved.commemorates);
+    setCommemorates(moved.commemorates);
     onChange('depicts', moved.depicts);
   };
   return (
@@ -52,11 +65,20 @@ export function SubjectLinesFields({ lines, errors, onChange, showsDepicts, disa
       <CommemoratesField
         subjects={lines.commemorates}
         elsewhere={showsDepicts ? lines.depicts : []}
-        onChange={subjects => onChange('commemorates', subjects)}
+        onChange={setCommemorates}
         onMove={showsDepicts ? subject => move('commemorates', subject) : undefined}
         error={errors.commemorates}
         disabled={disabled}
       />
+      {marker && (
+        <LifeMarkerFields
+          subjects={lines.commemorates}
+          onChange={subjects => onChange('commemorates', subjects)}
+          inscription={marker.inscription}
+          cut={marker.cut}
+          disabled={disabled}
+        />
+      )}
       {showsDepicts && (
         <CommemoratesField
           line="depicts"

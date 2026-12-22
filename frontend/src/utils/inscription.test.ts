@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { foldedInscription, inscriptionText } from './inscription';
+import { foldedInscription, inscriptionLines, inscriptionText, isCutInscription } from './inscription';
 
 // node/11516911881, Dimitar Blagoev's in Saint Petersburg, on one line of 234 characters.
 const BLAGOEV = '1856-1924 Жил в Петербурге в 1880-1885 гг. Вступил здесь в революционное движение Создал одну из первых марксистских групп Организовал выход нелегальной социал-демократической газеты "Рабочий" Основатель Болгарской коммунистической партии';
@@ -23,8 +23,21 @@ describe('inscriptionText', () => {
     expect(inscriptionText(marked)).toBe(marked);
   });
 
+  it('gives a curator the lines without the ellipsis, and says the map cut them', () => {
+    const cut = `Hier wohnte / ${'a'.repeat(241)}`;
+    expect(inscriptionLines(cut)).toBe(`Hier wohnte\n${'a'.repeat(241)}`);
+    expect([cut, 'Hier wohnte', undefined].map(value => isCutInscription(value))).toEqual([true, false, false]);
+  });
+
+  it('leaves one a curator typed as they typed it, whatever its length', () => {
+    const typed = 'Jean Moulin / Max | 1899\n\nIci naquit';
+    expect([inscriptionLines(typed, true), inscriptionText(typed, true)]).toEqual([typed, typed]);
+    expect(inscriptionText('a'.repeat(255), true)).toBe('a'.repeat(255));
+    expect(isCutInscription('a'.repeat(255), true)).toBe(false);
+  });
+
   it('is empty for anything that is no text', () => {
-    expect([undefined, null, 7, {}, '  '].map(inscriptionText)).toEqual(['', '', '', '', '']);
+    expect([undefined, null, 7, {}, '  '].map(value => inscriptionText(value))).toEqual(['', '', '', '', '']);
   });
 });
 

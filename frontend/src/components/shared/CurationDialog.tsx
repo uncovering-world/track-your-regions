@@ -68,6 +68,8 @@ import { ReadFailedNote } from './ReadFailedNote';
 import { CurationPlaces } from './CurationPlaces';
 import { CurationHistory } from './CurationHistory';
 import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
+import { marksALife } from './LifeMarkerFields';
+import { inscriptionLines, isCutInscription } from '../../utils/inscription';
 import { MakersField, makerValues, tidyMakers } from './MakersField';
 import { PlacePins } from './AdmissionPins';
 import { PlaceIdentifiers } from './PlaceIdentifiers';
@@ -139,7 +141,7 @@ function creditForPreview(editImageUrl: string, row: CurationTarget): ImageCredi
 /** What the edit form holds, named by the request body's keys (ADR-0076). */
 type EditFields = Required<Pick<Parameters<typeof editExperience>[1],
   'name' | 'subtitle' | 'description' | 'type' | 'imageUrl' | 'websiteUrl' | 'wikipediaUrl' | 'descriptionAdapted'
-  | 'commemorates' | 'depicts' | 'makers' | 'shape'>>;
+  | 'commemorates' | 'inscription' | 'depicts' | 'makers' | 'shape'>>;
 
 /** The source whose run writes a place's description (ADR-0149). */
 const UNESCO_SOURCE_ID = 1;
@@ -257,6 +259,8 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
       // Whom the place commemorates, off the detail read, as the card names them
       // (#2144): sent whole once changed, an emptied list included.
       commemorates: subjectValues(detailQuery.data?.commemorates),
+      // What its marker says, with the map's marks for a line break read as one, or as a curator typed it (ADR-0279).
+      inscription: inscriptionLines(metadata?.inscription, detailQuery.data?.inscription_typed),
       // The figures the work depicts, the same way (#2421).
       depicts: subjectValues(detailQuery.data?.depicts),
       // Who made it and in what role, the same way (#2651).
@@ -496,6 +500,8 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             errors={{ commemorates: form.errors.commemorates, depicts: form.errors.depicts }}
             onChange={(line, subjects) => form.set(line, subjects)}
             showsDepicts={showsDepicts}
+            marker={marksALife(experience.kinds, detailQuery.data)
+              ? { inscription: form.field('inscription'), cut: isCutInscription(metadata?.inscription, detailQuery.data?.inscription_typed) } : undefined}
             // Editable only once the stored lists are read: an unread list is not an empty one.
             disabled={isPending || !detailQuery.isSuccess}
           />

@@ -11,6 +11,9 @@
  * stops there, often inside a word: Hans Christian Andersen's in Vienna ends
  * "Hans Christian Anders". One of that length is ended with an ellipsis, since
  * the stone goes on.
+ *
+ * One a curator typed (`typed`, ADR-0279) is shown as they typed it: a slash is
+ * a slash, a blank line stays, and it ends where they ended it, whatever its length.
  */
 
 /** The most characters OpenStreetMap keeps of one tag. */
@@ -27,11 +30,22 @@ const FOLDED_LINES = 4;
 const ELLIPSIS = '…';
 const ENDS_OPEN = /(?:…|\.\.\.|\[…\]|\[\.\.\.\])$/;
 
-/** The inscription as its lines, joined by line breaks; empty where there is none. */
-export function inscriptionText(value: unknown): string {
+/** The inscription as its lines, joined by line breaks, as a curator edits it; empty where there is none. */
+export function inscriptionLines(value: unknown, typed = false): string {
   if (typeof value !== 'string') return '';
-  const text = value.split(/\n|\||\/\s/).map(line => line.trim()).filter(Boolean).join('\n');
-  return [...value].length >= MAP_VALUE_LIMIT && !ENDS_OPEN.test(text) ? text + ELLIPSIS : text;
+  if (typed) return value.trim();
+  return value.split(/\n|\||\/\s/).map(line => line.trim()).filter(Boolean).join('\n');
+}
+
+/** Whether the map cut the inscription at its limit. */
+export function isCutInscription(value: unknown, typed = false): boolean {
+  return !typed && typeof value === 'string' && [...value].length === MAP_VALUE_LIMIT;
+}
+
+/** The inscription as a card quotes it: its lines, ended with an ellipsis where the map cut it. */
+export function inscriptionText(value: unknown, typed = false): string {
+  const text = inscriptionLines(value, typed);
+  return isCutInscription(value, typed) && !ENDS_OPEN.test(text) ? text + ELLIPSIS : text;
 }
 
 /**

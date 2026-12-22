@@ -454,6 +454,9 @@ describe('whom a place commemorates (#2144)', () => {
     expect(said('subjects.commemorates', both)).toBe('Dmitry Pozharsky, Kuzma Minin');
     expect(screen.getByRole('link', { name: 'Dmitry Pozharsky' }).getAttribute('href')).toBe(POZHARSKY.articleUrl);
     expect(screen.queryByRole('link', { name: 'Kuzma Minin' })).toBeNull();
+    // On a famous person's marker, as its card says it (ADR-0279).
+    expect(said('subjects.commemorates', { via: 'curator', subjects: [{ ...POZHARSKY, acts: ['lived'], near: true }] })).toBe('Dmitry Pozharsky lived near here');
+    expect(screen.getByRole('link', { name: 'Dmitry Pozharsky' })).toHaveAttribute('href', POZHARSKY.articleUrl);
   });
 
   it('says who a proposal adds and drops, and where the proposed names were read', () => {
