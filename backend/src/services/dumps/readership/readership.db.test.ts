@@ -19,7 +19,11 @@ vi.mock('../read.js', () => ({
       await consumer.abort();
       throw new Error(`size mismatch on ${file.fileName}`);
     }
-    await consumer.commit();
+    // A read whose commit fails is aborted too, as `readDump` aborts one.
+    await consumer.commit().catch(async (error: unknown) => {
+      await consumer.abort();
+      throw error;
+    });
     return { bytes: 1000, lines: lines.length, checksumActual: null };
   },
 }));
@@ -44,6 +48,7 @@ vi.mock('./readershipMonth.js', async importOriginal => ({
 
 import { pool } from '../../../db/index.js';
 import type { DumpFile } from '../catalog.js';
+import { dropEveryMonth } from './monthTables.fixtures.js';
 import { buildReadership, latestReadership, readershipArchives, readershipWindow, refuseOverlappingYear } from './readershipBuild.js';
 
 const ITEM = 'Q99436001';
@@ -74,8 +79,7 @@ const file = (yyyymm: string): DumpFile => ({
 const options = () => ({ buildId, signal: new AbortController().signal, onPhase: () => undefined });
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM readership_months WHERE item = ANY($1)', [[ITEM, OTHER, CHAPEL]]);
-  await pool.query('DELETE FROM readership_month_files');
+  await dropEveryMonth();
   await pool.query('DELETE FROM readership_staging');
   await pool.query('DELETE FROM wikidata_sitelinks WHERE id = ANY($1)', [[ITEM, OTHER, CHAPEL]]);
   await pool.query(`DELETE FROM wikipedia_redirects WHERE site = 'enwiki' AND title = ANY($1)`, [['Cologne Minster', 'Small chapel']]);
@@ -196,6 +200,59 @@ describe('readership kept by month (#1436)', () => {
     expect((await pool.query('SELECT 1 FROM readership_staging')).rowCount).toBe(0);
     expect(await latestReadership()).toMatchObject({ dumpDate: '2026-02-01', needs: 'rebuild' });
   });
+
+  it('waits for a query that reads the year, which reads the old month whole, and holds no later reader behind it (#3322)', async () => {
+    await buildReadership(file('202609'), options());
+    await pool.query(`UPDATE readership_month_files SET redirects_build_id = 0 WHERE month = '2026-09-01'`);
+    reads.lines.set('pageviews-202609-user.bz2', month(150));
+    const sum = `SELECT sum(views)::int AS n FROM readership_months WHERE month = '2026-09-01' AND item = $1`;
+    const reader = await pool.connect();
+    try {
+      await reader.query('BEGIN');
+      expect((await reader.query(sum, [ITEM])).rows).toEqual([{ n: 694 }]);
+
+      let waiting: () => void;
+      const waits = new Promise<void>(resolve => { waiting = resolve; });
+      const built = buildReadership(file('202609'), {
+        ...options(), askEveryMs: 200,
+        onPhase: message => { if (message.startsWith('Waiting to swap in until a query')) waiting(); },
+      });
+      await Promise.race([waits, built]);
+      expect((await reader.query(sum, [ITEM])).rows).toEqual([{ n: 694 }]);
+      // A swap that waited for its lock without end would hold this reader, and every other, behind it.
+      const later = await pool.connect();
+      try {
+        await later.query(`SET statement_timeout = '10s'`);
+        expect((await later.query(sum, [ITEM])).rows).toEqual([{ n: 694 }]);
+      } finally {
+        later.release(true);
+      }
+      await reader.query('COMMIT');
+      await built;
+      expect((await reader.query(sum, [ITEM])).rows).toEqual([{ n: 994 }]);
+    } finally {
+      reader.release(true);
+    }
+  }, 30_000);
+
+  it('drops the month it folded where the build is cancelled before the swap (#3322)', async () => {
+    await buildReadership(file('202609'), options());
+    await pool.query(`UPDATE readership_month_files SET redirects_build_id = 0 WHERE month = '2026-09-01'`);
+    const cancel = new AbortController();
+    const reader = await pool.connect();
+    try {
+      await reader.query('BEGIN');
+      await reader.query('SELECT 1 FROM readership_months LIMIT 1');
+      await expect(buildReadership(file('202609'), {
+        ...options(), signal: cancel.signal, askEveryMs: 60_000,
+        onPhase: message => { if (message.startsWith('Waiting to swap in until a query')) setTimeout(() => cancel.abort(new Error('Cancelled.')), 50); },
+      })).rejects.toThrow('Cancelled.');
+    } finally {
+      reader.release(true);
+    }
+    expect((await pool.query(`SELECT tablename FROM pg_tables WHERE tablename ~ '^readership_months_.*_next$'`)).rows).toEqual([]);
+    expect((await rows('2026-09-01')).find(r => r.site === 'dewiki')?.views).toBe(404);
+  }, 30_000);
 
   it('keeps an earlier year beside the current one, which the current year\'s cleanup leaves and the year in place ignores (#2230)', async () => {
     for (const m of readershipWindow('2025-09-01')) {

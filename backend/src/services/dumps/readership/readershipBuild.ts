@@ -38,6 +38,7 @@
  */
 
 import { readdir } from 'node:fs/promises';
+import { setTimeout as sleep } from 'node:timers/promises';
 import type { DumpFile } from '../catalog.js';
 import { dumpNamed, pageviewsFileName as fileNameOf } from '../catalog.js';
 import { fetchText, sizeOf } from '../fetch.js';
@@ -48,10 +49,11 @@ import { shapeChecked } from '../shapeCheck.js';
 import { PAGEVIEW_SHAPE } from './pageviewShape.js';
 import type { FoldTitles } from './foldTitles.js';
 import { DAILY_FLOOR, MONTH_FLOOR, MonthSummer } from './monthSummer.js';
+import { dropNextMonths, settleYear, yearIsRead } from './monthTables.js';
 import {
-  dropMonthsBefore, emptyStaging, foldTitles, keepMonth, keptMonths, redirectsInPlace, refuseShortMonth, stageRows, type KeptMonth,
+  dropMonthsBefore, emptyStaging, foldMonth, foldTitles, keptMonths, redirectsInPlace, refuseShortMonth, stageRows, swapMonthIn, type KeptMonth,
 } from './readershipMonth.js';
-import { swapWhenNoRunReads } from '../swapGuard.js';
+import { ASK_EVERY_MS, swapWhenNoRunReads, type QuietOptions } from '../swapGuard.js';
 
 /** How many months readership reads (ADR-0055 decision 1). */
 export const READERSHIP_MONTHS = 12;
@@ -74,7 +76,7 @@ const daysIn = (month: string) => {
   return new Date(Date.UTC(year, mon, 0)).getUTCDate();
 };
 
-type BuildOptions = ReadOptions & {
+type BuildOptions = ReadOptions & Pick<QuietOptions, 'askEveryMs'> & {
   buildId: number;
   onPhase: (message: string) => void;
   trial?: boolean;
@@ -143,6 +145,27 @@ function readOnce(options: BuildOptions): () => Promise<FoldTitles> {
   };
 }
 
+/**
+ * Change the year once no run reads it, as a swap does. A reader outside the
+ * runs, such as a query by hand, is waited for too: where one holds the year,
+ * the change gives up its lock soon, so no other reader queues behind it, and
+ * the build says so and tries again.
+ */
+async function changeYear<T>(options: BuildOptions, change: () => Promise<T>): Promise<T> {
+  for (;;) {
+    try {
+      return await swapWhenNoRunReads(options, change);
+    } catch (error) {
+      if (!yearIsRead(error)) throw error;
+      options.onPhase('Waiting to swap in until a query that reads the year ends...');
+      await sleep(options.askEveryMs ?? ASK_EVERY_MS, undefined, { signal: options.signal }).catch((cause: unknown) => {
+        options.signal.throwIfAborted();
+        throw cause;
+      });
+    }
+  }
+}
+
 /** Read one month's file and keep it under `windowEnd`'s year; answers what was read and kept. */
 async function keepOneMonth(
   file: DumpFile, month: string, windowEnd: string | null, folded: () => Promise<FoldTitles>, options: BuildOptions,
@@ -161,10 +184,15 @@ async function keepOneMonth(
       const monthRead = { buildId, month, fileName: file.fileName, lines: summer.lines, editions: summer.editionViews, windowEnd };
       refuseShortMonth(monthRead);
       options.onPhase(`Keeping ${month.slice(0, 7)}: summing ${file.fileName} per item...`);
+      const summed = await foldMonth(monthRead, options.signal);
       // A month kept changes what a run's scores read, so it waits for the runs as a swap does.
-      kept = await swapWhenNoRunReads(options, () => keepMonth(monthRead));
+      await changeYear(options, () => swapMonthIn(monthRead, summed));
+      kept = summed.kept;
     },
-    abort: () => emptyStaging(),
+    abort: async () => {
+      await dropNextMonths();
+      await emptyStaging();
+    },
   }, file, PAGEVIEW_SHAPE, { writesAsItReads: true }), options);
   return { bytes: read.bytes, lines: read.lines, kept };
 }
@@ -199,7 +227,8 @@ export async function buildReadership(file: DumpFile, options: BuildOptions): Pr
   const window = readershipWindow(file.date);
   const year = await keepMissingMonths(file, window, windowEnd, options);
   // Dropping the months before the twelve changes the year a run reads, as keeping a month does.
-  const dropped = windowEnd === null ? await swapWhenNoRunReads(options, () => dropMonthsBefore(window[0])) : 0;
+  const dropped = windowEnd === null ? await changeYear(options, () => dropMonthsBefore(window[0])) : 0;
+  if (year.read > 0) await settleYear(options.signal);
   await retireCopies(options, window[0], retiredOfYear(await keptMonths(), windowEnd));
   return { ...year.newest, checksumActual: null, summary: summaryOf(year.read, year.said, dropped, window[0], options.windowEnd) };
 }
