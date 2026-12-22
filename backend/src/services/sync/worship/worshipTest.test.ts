@@ -97,6 +97,11 @@ const REAL_PROPERTY = 'Q684740';
 const GEOGRAPHIC_LOCATION = 'Q2221906';
 
 // A place to stay Wikidata files under the worship tree, and a monastery that is one too.
+const BAPTISTERY = 'Q210077';
+const HERMITAGE_CHURCH = 'Q56750657';
+const JESUIT_CHURCH = 'Q56395672';
+const HACHIMAN_SHRINE = 'Q11390939';
+const CATHOLICISM = 'Q1841';
 const RETREAT_CENTER = 'Q106115017';
 const VIHARA = 'Q844619';
 const HERMITAGE = 'Q513550';
@@ -135,9 +140,11 @@ const trees = buildWorshipTrees({
     monastery: [MONASTERY, TIBETAN_MONASTERY, VIHARA],
     mosque: [MOSQUE],
     synagogue: [SYNAGOGUE],
-    chapel: [CHAPEL],
-    church: [CHURCH, BASILICA, CHAPEL, ORTHODOX_CHURCH, CATHOLIC_CHURCH],
-    shrine: [SHINTO_SHRINE],
+    baptistery: [BAPTISTERY],
+    // `hermitage church` is a chapel's subclass; the Jesuit and votive churches, Wikidata's too, leave the tree (`without`).
+    chapel: [CHAPEL, HERMITAGE_CHURCH, BAPTISTERY],
+    church: [CHURCH, BASILICA, CHAPEL, ORTHODOX_CHURCH, CATHOLIC_CHURCH, HERMITAGE_CHURCH, BAPTISTERY, JESUIT_CHURCH],
+    shrine: [SHINTO_SHRINE, HACHIMAN_SHRINE],
     // `wat` is under `Buddhist temple` as well as under `vihāra`; the override
     // is what settles which of the two words wins, not this tree.
     temple: [BUDDHIST_TEMPLE, HINDU_TEMPLE, ANCIENT_GREEK_TEMPLE, WAT],
@@ -557,6 +564,41 @@ describe('typeOf', () => {
     expect(typeOf(['Q10300916', TIBETAN_MONASTERY], trees)).toBe('monastery');
   });
 
+  it('takes a word the place states itself before a chapel or a shrine read through the tree', () => {
+    // Santa Cristina de Lena (19 sitelinks): `hermitage church, monument, church building`.
+    expect(typeOf([HERMITAGE_CHURCH, CHURCH], trees)).toBe('church');
+    // San Baudelio de Berlanga (7) states the hermitage church alone.
+    expect(typeOf([MUSEUM, HERMITAGE_CHURCH], trees)).toBe('chapel');
+    // Yakushi-ji (29): `Hachiman shrine, chokugan-ji, Buddhist temple`.
+    expect(typeOf([HACHIMAN_SHRINE, 'Q10901138', BUDDHIST_TEMPLE], trees)).toBe('temple');
+    // The Erawan Shrine in Bangkok states the generic word itself: `shrine, Hindu temple`.
+    expect(typeOf([SHRINE, HINDU_TEMPLE], trees)).toBe('shrine');
+    // Durham is a cathedral by its tree, whatever else it states.
+    expect(typeOf([CATHOLIC_CATHEDRAL, CHURCH], trees)).toBe('cathedral');
+    // A building stays one beside a statement that its ground is holy.
+    expect(typeOf([HACHIMAN_SHRINE, SACRED_PLACE], trees)).toBe('shrine');
+  });
+
+  it('calls a Jesuit church a church and a baptistery a baptistery', () => {
+    // The Church of the Society of Jesus in Quito (9): `Jesuit church` alone.
+    expect(typeOf([JESUIT_CHURCH], trees)).toBe('church');
+    // Florence's (42) is `minor basilica, baptistery`, Parma's (16) `baptistery, church building`.
+    expect(typeOf([BASILICA, BAPTISTERY], trees)).toBe('baptistery');
+    expect(typeOf([BAPTISTERY, CHURCH], trees)).toBe('baptistery');
+  });
+
+  it('calls a place that states only the generic temple a church where its faith is Christian', () => {
+    // San Francisco in Cusco: `temple`, Catholicism.
+    expect(worshipVerdict(facts([TEMPLE], { religions: [CATHOLICISM] }), trees)).toEqual({ pass: true, type: 'church' });
+    // A Russian храм named by its church body, not by the faith.
+    expect(typeOf([TEMPLE], trees, ['Q60995'])).toBe('church');
+    expect(typeOf([TEMPLE], trees, [HINDUISM])).toBe('temple');
+    // Salt Lake City's is a temple to everyone who goes to see it.
+    expect(typeOf([TEMPLE], trees, ['Q42504'])).toBe('temple');
+    // A Roman temple that became a church and lost it again is still the temple it was built as.
+    expect(typeOf([TEMPLE, 'Q867143'], trees, [CATHOLICISM])).toBe('temple');
+  });
+
   it('reaches a type root the fetched tree did not list', () => {
     // The roots are a floor under the fetched trees, so a bounded closure that
     // refuses a hop still types Harmandir Sahib's `gurdwara` class a temple.
@@ -601,6 +643,10 @@ describe('typeToday', () => {
   it('calls Hagia Sophia a mosque, its best-rank classes the mosque and the museum that hold', () => {
     // Q12506: a mosque since 2020 and a museum since 2024, at preferred rank.
     expect(typeToday([MOSQUE, MUSEUM], 'mosque', held([MOSQUE, MUSEUM]), trees)).toBe('mosque');
+  });
+
+  it('keeps a generic temple of a Christian faith a church once another of its classes has ended (#3375)', () => {
+    expect(typeToday([TEMPLE, MUSEUM], 'church', held([TEMPLE, MUSEUM], [TEMPLE]), trees, [CATHOLICISM])).toBe('church');
   });
 
   it('leaves a place with no ended class, or whose statements were not read, as its classes type it', () => {

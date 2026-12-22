@@ -59,6 +59,7 @@ export const PLACES_OF_WORSHIP_TYPES = [
   { value: 'cathedral', label: 'Cathedral' },
   { value: 'church', label: 'Church' },
   { value: 'chapel', label: 'Chapel' },
+  { value: 'baptistery', label: 'Baptistery' },
   { value: 'monastery', label: 'Monastery' },
   { value: 'mosque', label: 'Mosque' },
   { value: 'temple', label: 'Temple' },

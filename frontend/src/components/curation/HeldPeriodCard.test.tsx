@@ -460,7 +460,7 @@ describe("a place's uses (#3133, ADR-0217 decision 2)", () => {
     // The kind's types, and nothing else: a span not in worship is a condition, set in Dates (#3254).
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'What it was' }));
     const options = within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent);
-    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site']);
+    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Baptistery', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site']);
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Church' }));
     fireEvent.change(screen.getAllByLabelText('Year')[0], { target: { value: '537' } });
     fireEvent.change(screen.getAllByLabelText('Year')[1], { target: { value: '1453' } });
@@ -487,7 +487,7 @@ describe("a place's uses (#3133, ADR-0217 decision 2)", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add a use…' }));
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'What it was' }));
     const options = within(screen.getByRole('listbox')).getAllByRole('option').map((option) => option.textContent);
-    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site']);
+    expect(options).toEqual(['Cathedral', 'Church', 'Chapel', 'Baptistery', 'Monastery', 'Mosque', 'Temple', 'Shrine', 'Synagogue', 'Sacred mountain', 'Holy site']);
   });
 
   it('records a no where every use is refused and none is added', async () => {

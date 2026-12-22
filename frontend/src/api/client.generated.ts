@@ -13925,6 +13925,7 @@ export const HeldPeriodAnswerBodyUsesAddedItemWhat = {
   cathedral: 'cathedral',
   church: 'church',
   chapel: 'chapel',
+  baptistery: 'baptistery',
   monastery: 'monastery',
   mosque: 'mosque',
   temple: 'temple',

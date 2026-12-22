@@ -33,7 +33,9 @@ import { fetchMuseumClasses } from '../museum/queries.js';
  * cheap: 1265 classes under the root, measured, and a few dozen under most
  * type roots.
  *
- * Only the `roots` of each entry are walked, never its `direct` classes: the
+ * An entry's `without` is walked too, and what it reaches leaves the type's tree.
+ *
+ * Of the rest only the `roots` are walked, never the `direct` classes: the
  * generic `temple` and `shrine` have the whole kind under them — measured
  * 2026-09-08, `church building`, `cathedral` and `chapel` are under both — so
  * they are matched as a row's own class and their trees are never asked for.
@@ -58,14 +60,19 @@ export async function fetchWorshipTrees(run: QueryRunner): Promise<WorshipTrees>
   }
 
   const typeTrees = {} as Record<WorshipType, string[]>;
-  for (const { type, roots } of TYPE_ROOTS) {
+  for (const { type, roots, without } of TYPE_ROOTS) {
     run.phase(`Reading what a ${type} is...`);
     const classes: string[] = [];
     for (const root of roots) {
       await run.step();
       classes.push(...(await fetchClassTree(run.sparql, root, `${type} classes`)));
     }
-    typeTrees[type] = classes;
+    const left = new Set<string>();
+    for (const root of without ?? []) {
+      await run.step();
+      for (const cls of [root, ...(await fetchClassTree(run.sparql, root, `classes that are no ${type}`))]) left.add(cls);
+    }
+    typeTrees[type] = classes.filter((cls) => !left.has(cls));
   }
   return buildWorshipTrees({ worship, sacred, museums, readingRooms, typeTrees });
 }

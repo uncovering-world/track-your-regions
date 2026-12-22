@@ -281,8 +281,8 @@ async function fetchWorshipItems(
   // Each place's type is read from the classes that hold today, whichever door or tier typed it (#3255):
   // the Lala Mustafa Pasha Mosque, a cathedral until 1571, is a mosque.
   const standing = await fetchStandingFacts(sparql, items.map((place) => place.qid));
-  const { trees } = shareOf(gathered, WORSHIP_KIND);
-  for (const place of items) place.type = typeToday(place.classes, place.type, standing.get(place.qid), trees);
+  const { trees, facts } = shareOf(gathered, WORSHIP_KIND);
+  for (const place of items) place.type = typeToday(place.classes, place.type, standing.get(place.qid), trees, facts.get(place.qid)?.religions);
   // A place Wikidata says was never built is refused whichever door or tier admitted it (#2259);
   // one that stood and went is not: its periods say it ended (#2649).
   await refuseNeverBuilt(items, filtered, standing, { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);

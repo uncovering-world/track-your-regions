@@ -17,6 +17,8 @@
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import {
+  CHRISTIAN_FAITHS,
+  GENERIC_TEMPLE,
   RETREAT_CLASSES,
   WORSHIP_KILL_CLASSES,
   WORSHIP_PART_CLASSES,
@@ -101,7 +103,7 @@ export function worshipVerdict(e: WorshipFacts, trees: WorshipTrees): WorshipRes
     return { pass: false, why: why('no-coordinate') };
   }
 
-  return { pass: true, type: typeOf(e.classes, trees) };
+  return { pass: true, type: typeOf(e.classes, trees, e.religions) };
 }
 
 /**
@@ -139,9 +141,36 @@ function holyPlaceRefusal(e: WorshipFacts, trees: WorshipTrees): AdmissionWhy | 
   return why('not-a-place-to-visit', { labels: [`holy ${landform ? LANDFORM_CLASSES[landform] : 'mountain'}`], unnamedFaith: true });
 }
 
+/** The types whose tree reaches classes a traveller names by another word, so a word the place states itself comes first (#3375). */
+const GIVES_WAY: ReadonlySet<WorshipType> = new Set(['chapel', 'shrine']);
+
+/** The types of a holy place that is no building: a chapel or a shrine never gives way to one. */
+const NO_BUILDING: ReadonlySet<WorshipType> = new Set(['sacred mountain', 'holy site']);
+
+/** Whether the row itself states the type's word: one of its roots or of the classes it is matched by directly. */
+const states = ({ roots, direct }: (typeof TYPE_ROOTS)[number], classes: readonly string[]): boolean =>
+  classes.some((c) => roots.includes(c) || direct?.includes(c));
+
+/** Whether the only temple the row states is the generic one, of a Christian faith. */
+const isChristianTemple = (classes: readonly string[], religions: readonly string[], trees: Pick<WorshipTrees, 'types'>): boolean =>
+  religions.some((faith) => CHRISTIAN_FAITHS[faith])
+  && classes.every((c) => c === GENERIC_TEMPLE || !trees.types.get('temple')?.has(c));
+
 /**
  * What a traveller would call the place: the first type in `TYPE_ROOTS`'
  * precedence whose tree the row's classes reach, or nothing.
+ *
+ * A chapel or a shrine reached only through the tree gives way to a later word
+ * for a building the row states itself (`GIVES_WAY`): Yakushi-ji states *Buddhist temple* and
+ * a class under *Shinto shrine*, and is a temple; Santa Cristina de Lena states
+ * *church building* and *hermitage church*, and is a church. Ronchamp states
+ * *chapel* beside *church building* and stays a chapel. No other type gives
+ * way: Durham is a cathedral by its tree, and a *kenesa* that also states
+ * *church building* is still the Karaites' synagogue.
+ *
+ * The generic *temple* of a place whose faith is Christian is a church, the
+ * Spanish and Russian word taken over as it stands (`CHRISTIAN_FAITHS`): San
+ * Francisco in Cusco.
  *
  * Nothing is a real answer. A row typed only `religious building` is a place
  * of worship none of the type words fits, and it is admitted untyped rather
@@ -150,19 +179,22 @@ function holyPlaceRefusal(e: WorshipFacts, trees: WorshipTrees): AdmissionWhy | 
  * `TYPE_OVERRIDES` runs first, and holds one class: a Thai `wat` is a temple
  * whatever the class graph files it under. Everything else is the precedence.
  */
-export function typeOf(classes: readonly string[], trees: Pick<WorshipTrees, 'types'>): WorshipType | null {
+export function typeOf(
+  classes: readonly string[], trees: Pick<WorshipTrees, 'types'>, religions: readonly string[] = [],
+): WorshipType | null {
   for (const cls of classes) {
     const override = TYPE_OVERRIDES[cls];
     if (override) return override;
   }
-  for (const { type } of TYPE_ROOTS) {
-    const tree = trees.types.get(type);
-    if (!tree || !classes.some((c) => tree.has(c))) continue;
-    // A holy site that is a mountain is a sacred mountain, whichever holy
-    // class Wikidata gave it: Mount Arafat is `mountain, sacred place`.
-    return type === 'holy site' && classes.some((c) => MOUNTAIN_FORMS[c]) ? 'sacred mountain' : type;
-  }
-  return null;
+  const reached = TYPE_ROOTS.findIndex(({ type }) => classes.some((c) => trees.types.get(type)?.has(c)));
+  if (reached < 0) return null;
+  const first = TYPE_ROOTS[reached];
+  const { type } = GIVES_WAY.has(first.type) && !states(first, classes)
+    ? TYPE_ROOTS.slice(reached + 1).find((later) => !NO_BUILDING.has(later.type) && states(later, classes)) ?? first : first;
+  // A holy site that is a mountain is a sacred mountain, whichever holy
+  // class Wikidata gave it: Mount Arafat is `mountain, sacred place`.
+  if (type === 'holy site' && classes.some((c) => MOUNTAIN_FORMS[c])) return 'sacred mountain';
+  return type === 'temple' && isChristianTemple(classes, religions, trees) ? 'church' : type;
 }
 
 /**
@@ -187,10 +219,10 @@ export function typeOf(classes: readonly string[], trees: Pick<WorshipTrees, 'ty
  */
 export function typeToday(
   classes: readonly string[], type: WorshipType | null, facts: Pick<StandingFacts, 'classes' | 'standingClasses'> | undefined,
-  trees: Pick<WorshipTrees, 'types'>,
+  trees: Pick<WorshipTrees, 'types'>, religions: readonly string[] = [],
 ): WorshipType | null {
   if (!facts) return type;
   const ended = new Set(facts.classes.filter((cls) => !facts.standingClasses.includes(cls)));
   if (!classes.some((cls) => ended.has(cls))) return type;
-  return typeOf(classes.filter((cls) => !ended.has(cls)), trees) ?? type;
+  return typeOf(classes.filter((cls) => !ended.has(cls)), trees, religions) ?? type;
 }
