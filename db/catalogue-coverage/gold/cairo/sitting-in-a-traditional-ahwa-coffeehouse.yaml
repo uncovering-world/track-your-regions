@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sitting-in-a-traditional-ahwa-coffeehouse
+statements:
+  name: Sitting in a traditional ahwa
+  alias: [Traditional coffeehouse, Ahawy, Maqha, مقهى]
+  shape: none
+  is_class: true
+  placed_in: {value: Egypt, source: "https://en.wikipedia.org/wiki/Coffeehouse", note: "the country's coffee house; Wikivoyage calls Cairo one of the best cities in the world for it"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo", note: "foreigners are invariably made welcome; women may feel uncomfortable in poor, traditional quarters"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coffeehouse"
+  picture: "Flickr - dlisbona - Cafe klatsch, Cairo style.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coffeehouse"
+  - "https://ar.wikipedia.org/wiki/مقهى"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://egyptianstreets.com/2022/05/22/el-ahwa-exploring-the-everyday-egyptian-mans-favourite-leisurely-haunt/"
+  - "https://egyptianstreets.com/2026/06/14/the-emotional-role-of-el-ahwa-where-little-goes-a-long-way/"
+unmodelled:
+  - fact: "The ahwa is a coffee house of all Egypt that a traveller in Cairo expects to sit in there"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "Some say that Cairo has more than 20,000 coffee houses; El Fishawy, El Horreya and Café Riche are the ones of the gold"
+    missing: "a custom kept at an open set of houses, of which the gold can name only the few it has files for"
+  - fact: "Coffee houses reached Cairo by the early 16th century, and by the same page Egypt's first ahwa opened around the 1850s"
+    missing: "the date a class of houses first appeared in a place, which the source gives in two ways; a class object has no period of its own"
+notes: |
+  Anything from a counter with plastic chairs and tables put out on the street to a decorated old room: tea more
+  than coffee, a water pipe, backgammon, talk and football on the screen. The word is Egypt's for both the coffee
+  and the house; its server is the ahwagy.
+  By custom a men's place: Egyptian Streets wrote in 2022 that women rarely sit in one, and Wikivoyage that this has
+  loosened, and that in Downtown and the visitors' part of Islamic Cairo women alone need expect no more than the
+  usual hassle. Those two quarters are the best to try it in. In Ramadan groups sit there from after the evening
+  prayers till the meal before dawn (Egyptian Streets, 14 June 2026).
+  A class object: a tick on it is "I sat in one". No Wikidata item of the ahwa; the article is of coffee houses
+  everywhere, with a section on Egypt's.

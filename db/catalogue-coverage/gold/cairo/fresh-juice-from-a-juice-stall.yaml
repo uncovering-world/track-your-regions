@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fresh-juice-from-a-juice-stall
+statements:
+  name: Fresh juice from a juice stall
+  alias: [Juice bars, Juice shops, عصير طازج]
+  shape: none
+  placed_in: {value: Egypt, source: "https://en.wikivoyage.org/wiki/Egypt", note: "juices are found all over the country"}
+  season_rule: {value: "Pressed from whatever is in season, and best liked in the hot summer", source: "https://en.wikivoyage.org/wiki/Cairo"}
+  picture: "Fakhfakhina.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://en.wikivoyage.org/wiki/Egypt"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Juice stalls are found all over Egypt, and a traveller in Cairo expects to drink at one"
+    missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, though Cairo's stalls are the ones a page tells of"
+  - fact: "Fresh juice is sold at stalls spread over all of Cairo, at almost every place a visitor goes, and no page closes their list"
+    missing: "a drink sold at an open set of stalls, none of which has a file"
+notes: |
+  Fresh-pressed orange, lemon, mango, strawberry, guava or pomegranate from a street stall or shop, beside
+  sugarcane, liquorice and sobia; the prices follow the season. Many also serve fakhfakhina, a kind of fruit salad,
+  which the picture shows by its name.
+  Wikivoyage's warning: the hygiene is not of Western standards, and some sellers thin the juice with tap water.
+  Sugarcane and tamarind juice have files of their own. No Wikidata item, and no article of its own.

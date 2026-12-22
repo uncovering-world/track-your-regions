@@ -2107,3 +2107,243 @@
   subject: cairo/tahrir-square
   class: field-scope
   missing: "an event at a place that neither built nor closed it, with its dates: a place holds its works, its uses and its closures"
+- fact: "Koshari is Egypt's national dish and a street food sold all over the country, which a traveller in Cairo expects to eat there, at houses such as Koshary Abou Tarek"
+  subject: cairo/koshari
+  class: belongs-elsewhere
+  missing: "a national dish that a city's travellers expect: placed in Egypt it is not listed in Cairo, and nothing ties it to the houses of the gold that serve it"
+- fact: "Richard Burton's account of 1853, of the breakfast of the people of Suez, is thought to be the earliest known English-language reference to koshari"
+  subject: cairo/koshari
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Feluccas are hired at the river bank in Garden City, across from the Four Seasons, in Zamalek and in Maadi, and also from piers in Giza"
+  subject: cairo/felucca-sail-on-the-nile
+  class: one-of-many-places
+  missing: "an activity that starts at an open set of moorings, none of which has a file"
+- fact: "Khafre's pyramid at Giza and the Bent Pyramid at Dahshur can be gone into too, and Menkaure's could until September 2026"
+  subject: cairo/going-inside-a-pyramid-great-pyramid-red-pyramid
+  class: one-of-many-places
+  missing: "an activity offered at more places than its line names: held_at is stated whole, and here it holds the two of the line"
+- fact: "Ful medames is the breakfast of all Egypt and of a score of other countries, which a traveller in Cairo expects to eat there"
+  subject: cairo/ful-medames
+  class: belongs-elsewhere
+  missing: "a dish of a country and of many others that a city's travellers expect: its countries are placed, and Cairo, where the traveller looks for it, is not"
+- fact: "Some writers trace ful medames to ancient Egypt, while the finds the page tells of are 2,600 dried beans at a late Neolithic site near Nazareth and a mention in the Jerusalem Talmud"
+  subject: cairo/ful-medames
+  class: uncertain
+  missing: "an origin that is suggested and not shown; no field holds where a dish began, nor marks it as uncertain"
+- fact: "Molokhia is held by many Egyptians for the national dish, and lamb is preferred in it in Cairo, where a traveller expects to eat it"
+  subject: cairo/molokhia
+  class: belongs-elsewhere
+  missing: "a dish of a country and of many others that a city's travellers expect: its countries are placed, and Cairo's own way with it is not"
+- fact: "Ta'amiya is a street food of all Egypt that a traveller in Cairo expects to eat there"
+  subject: cairo/ta-amiya
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Falafel most likely began in Egypt by the English page, and in the Levant by the Arabic page's infobox"
+  subject: cairo/ta-amiya
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "The ahwa is a coffee house of all Egypt that a traveller in Cairo expects to sit in there"
+  subject: cairo/sitting-in-a-traditional-ahwa-coffeehouse
+  class: belongs-elsewhere
+  missing: "a custom of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Some say that Cairo has more than 20,000 coffee houses; El Fishawy, El Horreya and Café Riche are the ones of the gold"
+  subject: cairo/sitting-in-a-traditional-ahwa-coffeehouse
+  class: one-of-many-places
+  missing: "a custom kept at an open set of houses, of which the gold can name only the few it has files for"
+- fact: "Coffee houses reached Cairo by the early 16th century, and by the same page Egypt's first ahwa opened around the 1850s"
+  subject: cairo/sitting-in-a-traditional-ahwa-coffeehouse
+  class: first-date
+  missing: "the date a class of houses first appeared in a place, which the source gives in two ways; a class object has no period of its own"
+- fact: "Tea is the national drink of Egypt, ahead of coffee, and a traveller in Cairo expects to drink it with mint in a coffee house"
+  subject: cairo/tea-shai-often-with-mint
+  class: belongs-elsewhere
+  missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Egyptians have known tea since the 16th century, and it spread during the First World War"
+  subject: cairo/tea-shai-often-with-mint
+  class: first-date
+  missing: "when a drink came into a country, known only by its century; a drink has no field for it"
+- fact: "Feteer meshaltet is a pastry of the whole Egyptian countryside that a traveller in Cairo expects to eat there"
+  subject: cairo/feteer-meshaltet
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Feteer meshaltet is traced to ancient Egypt, where a layered bread called maltoot was laid in the temples as an offering"
+  subject: cairo/feteer-meshaltet
+  class: first-date
+  missing: "when a dish was first made, known only by an age; a dish has no field for it"
+- fact: "Hamam mahshi is a dish of all Egypt that a traveller in Cairo expects to eat there"
+  subject: cairo/hamam-mahshi
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Karkadeh is drunk from Senegal to Indonesia, and a traveller in Cairo expects it from the city's vendors and cafés"
+  subject: cairo/karkadeh
+  class: belongs-elsewhere
+  missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "Shisha is smoked in Egypt and across the Arab world, and a traveller in Cairo expects to smoke or see it in the coffee houses"
+  subject: cairo/shisha
+  class: belongs-elsewhere
+  missing: "a custom of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "The water pipe was invented at Fatehpur Sikri by Akbar's physician Abul-Fath Gilani, or came from Safavid Persia and spread from there to India"
+  subject: cairo/shisha
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a custom began, nor that it is uncertain"
+- fact: "The sound and light show at Giza opened in 1960 by its company, and in 1961 or the early 1960s by Wikipedia"
+  subject: cairo/sound-and-light-show-at-the-pyramids
+  class: first-date
+  missing: "the year a recurring show or festival was first held; occurrence holds the days of one edition; and the sources differ on it"
+- fact: "Turkish-style coffee is made across the Middle East, the Balkans and the Caucasus, and a traveller in Cairo expects it in any coffee house"
+  subject: cairo/turkish-style-coffee-ahwa
+  class: belongs-elsewhere
+  missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "The Turkish way of making coffee is claimed for the Yemen, for Damascus and for the Ottoman court of the 16th century"
+  subject: cairo/turkish-style-coffee-ahwa
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a drink began, nor that it is uncertain"
+- fact: "Umm Ali is a national dessert of Egypt that a traveller in Cairo expects to eat there"
+  subject: cairo/umm-ali
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "The first known recipe of Umm Ali is of the 19th century, though legend ties it to the death of Shajar al-Durr in 1257"
+  subject: cairo/umm-ali
+  class: first-date
+  missing: "a dish's first recorded date, apart from the date a legend gives it"
+- fact: "Horse rides also start from stables outside the site, by the Sphinx and farther off, and go out into the desert"
+  subject: cairo/camel-or-horse-ride-at-the-giza-pyramids
+  class: one-of-many-places
+  missing: "an activity that starts at an open set of stables, none of which has a file"
+- fact: "Dinner cruises are run by several ships on the Nile in Cairo, the Nile Maxim among them"
+  subject: cairo/nile-dinner-cruise
+  class: one-of-many-places
+  missing: "an activity offered on an open set of ships, none of which has a file"
+- fact: "Basbousa is a sweet of Egypt and of the whole Middle East that a traveller in Cairo expects to eat there"
+  subject: cairo/basbousa
+  class: belongs-elsewhere
+  missing: "a sweet of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "Basbousa may have grown out of ma'mounia, a sweet of about the 9th century, or have first been made in the Ottoman Empire in the 16th"
+  subject: cairo/basbousa
+  class: uncertain
+  missing: "an origin and an age the sources give two of; no field holds where or when a dish began, nor that it is uncertain"
+- fact: "Shawarma is a dish of the Levant that a traveller in Cairo expects to eat there, in an Egyptian and a Syrian style"
+  subject: cairo/shawarma
+  class: belongs-elsewhere
+  missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "The vertical spit of shawarma came up in the Ottoman Empire in the 19th century, and Britannica credits it to a butcher of Bursa named Iskender"
+  subject: cairo/shawarma
+  class: first-date
+  missing: "when a way of cooking was first used, known only by its century; a dish has no field for it"
+- fact: "Juice stalls are found all over Egypt, and a traveller in Cairo expects to drink at one"
+  subject: cairo/fresh-juice-from-a-juice-stall
+  class: belongs-elsewhere
+  missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, though Cairo's stalls are the ones a page tells of"
+- fact: "Fresh juice is sold at stalls spread over all of Cairo, at almost every place a visitor goes, and no page closes their list"
+  subject: cairo/fresh-juice-from-a-juice-stall
+  class: one-of-many-places
+  missing: "a drink sold at an open set of stalls, none of which has a file"
+- fact: "Kebab and kofta are the grill of all Egypt that a traveller in Cairo expects to eat there"
+  subject: cairo/kebab-and-kofta
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Mahshi is a dish of all Egypt that a traveller in Cairo expects to eat there"
+  subject: cairo/mahshi
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "The origin of stuffed vegetables and leaves is disputed: Ottoman court cooking, Armenian, Greek or older Arab cooking are each named"
+  subject: cairo/mahshi
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "Sahlab is a winter drink of the lands of the Ottoman Empire that a traveller in Cairo expects in its coffee houses"
+  subject: cairo/sahlab
+  class: belongs-elsewhere
+  missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "Sugarcane juice is drunk from Brazil to Vietnam, and a traveller in Cairo expects it from the city's juice shops"
+  subject: cairo/sugarcane-juice
+  class: belongs-elsewhere
+  missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "Ramadan moves through the solar year by the moon: it began on 19 February in 2026 and is expected about 8 February in 2027"
+  subject: cairo/ramadan-nights
+  class: moving-season
+  missing: "the season of a month of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+- fact: "The nights of Ramadan are kept all over Cairo, with tables of free food in many streets, the best known in Matareya"
+  subject: cairo/ramadan-nights
+  class: one-of-many-places
+  missing: "a feast kept in many places, of which held_at names only those a visitor is sent to"
+- fact: "Aish baladi is the daily bread of all Egypt that a traveller in Cairo meets at every meal"
+  subject: cairo/aish-baladi
+  class: belongs-elsewhere
+  missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Today's aish baladi is the modern form of a flat bread of ancient Egypt"
+  subject: cairo/aish-baladi
+  class: first-date
+  missing: "when a bread was first baked, known only by an age; a dish has no field for it"
+- fact: "Food walks of Downtown and Islamic Cairo are led by several companies, and each picks its own stops"
+  subject: cairo/street-food-tour
+  class: one-of-many-places
+  missing: "a round offered by an open set of guides with stops of their own, which held_at would have to name whole"
+- fact: "Kunafa is a sweet of Egypt and the Levant that a traveller in Cairo expects to eat there, in Ramadan above all"
+  subject: cairo/kunafa
+  class: belongs-elsewhere
+  missing: "a sweet of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "The story of kunafa's making for a ruler to still his hunger in Ramadan is told of Fatimid Egypt and of Mu'awiya I in Umayyad Damascus"
+  subject: cairo/kunafa
+  class: uncertain
+  missing: "an origin the sources give two of; no field holds where a dish began, nor that it is uncertain"
+- fact: "Egyptian beer is a drink of the whole country that a traveller in Cairo expects to find in its bars"
+  subject: cairo/egyptian-beer
+  class: belongs-elsewhere
+  missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+- fact: "Egypt's modern beer industry was founded by Belgian businessmen in 1897, and a brewery of the time of Narmer was confirmed at Abydos in 2021"
+  subject: cairo/egyptian-beer
+  class: first-date
+  missing: "when a drink was first made in a country, once in antiquity and again in the industry of today; a drink has no field for either"
+- fact: "By one story a butcher named al-Hawawsh invented hawawshi in 1971 at his stall in Cairo's Souk al-Tawfikiya, and by others it goes back to a recipe of the 13th century"
+  subject: cairo/hawawshi
+  class: uncertain
+  missing: "a dish's origin that the sources dispute; no field holds where, when or by whom a dish was first made, nor that it is uncertain"
+- fact: "Hawawshi is a dish of all Egypt, told to have begun in Cairo, that a traveller in the city expects to eat there"
+  subject: cairo/hawawshi
+  class: belongs-elsewhere
+  missing: "a dish of a whole country with its home told in one city: placed in Egypt it is not listed in Cairo, and Cairo's part in it is a story no page confirms"
+- fact: "Egypt's fatta is the feast dish of the country and one of a family found from Morocco to Iraq, which a traveller in Cairo expects to eat there"
+  subject: cairo/fattah
+  class: belongs-elsewhere
+  missing: "a dish of many countries that a city's travellers expect in one country's form: its countries are placed alike, and Egypt's own form is told in words only"
+- fact: "It is a common belief that fatta goes back to Pharaonic Egypt; the pages date nothing older than the cookbook of the 10th century that has dishes like it"
+  subject: cairo/fattah
+  class: uncertain
+  missing: "an origin that is believed and not shown; no field holds how old a dish is, nor that it is uncertain"
+- fact: "Sham el-Nessim is held to go back to ancient Egypt, by the Arabic page to about 2700 BC, while the English page calls its origin insufficiently documented and a guide says Shemu was a season and no known feast"
+  subject: cairo/sham-el-nessim
+  class: uncertain
+  missing: "a claim of a feast's age held as attributed, and disputed; a festival has no beginning in the model"
+- fact: "Sham el-Nessim is kept in parks, in gardens and on the banks of the Nile all over Egypt"
+  subject: cairo/sham-el-nessim
+  class: one-of-many-places
+  missing: "a feast kept in many places, which held_at would have to state whole"
+- fact: "The Cairo International Film Festival was founded on 16 August 1976 and first held that year"
+  subject: cairo/cairo-international-film-festival
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Most of the festival's films are shown at cinemas in and around Downtown Cairo, beside the Opera House"
+  subject: cairo/cairo-international-film-festival
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "Coptic Christmas is kept in every Coptic church of Cairo and of Egypt, and the pope's own liturgy in January 2026 was in the Cathedral of the Nativity in the New Administrative Capital"
+  subject: cairo/coptic-christmas
+  class: one-of-many-places
+  missing: "a feast kept in many places, which held_at would have to state whole; the cathedral has no file"
+- fact: "Tamarind juice is drunk from Mexico to Java, and a traveller in Cairo expects it in the coffee houses and in Ramadan"
+  subject: cairo/tamarind-juice
+  class: belongs-elsewhere
+  missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "Rice pudding is eaten in almost every part of the world, and Egypt's roz bi laban is what a traveller in Cairo expects"
+  subject: cairo/rice-pudding
+  class: belongs-elsewhere
+  missing: "one country's form of a dish the whole world makes: placed in Egypt it is not listed in Cairo, and the world's dish has no country to be placed in"
+- fact: "Mezze is a way of eating of Turkey, the Levant and the Balkans that a traveller in Cairo expects at the start of a meal"
+  subject: cairo/mezze
+  class: belongs-elsewhere
+  missing: "a way of eating of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+- fact: "The word meze is Persian by way of Turkish, and the custom is put in ancient Persia by one writer and in the Byzantine Empire by the page"
+  subject: cairo/mezze
+  class: uncertain
+  missing: "an origin the sources give two of; no field holds where a custom of eating began, nor that it is uncertain"

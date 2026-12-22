@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-fayoum-oasis
+statements:
+  name: Day trip to the Fayoum oasis
+  alias: [Day trip to Faiyum]
+  shape: line
+  placed_in: {value: Egypt > Faiyum Governorate, source: "https://en.wikivoyage.org/wiki/Fayum", note: "90 km from Cairo"}
+  access: {value: open, source: "https://www.memphistours.com/egypt/day-tour-to-el-fayoum-from-cairo", note: "tours every day, from USD 154 a head"}
+  picture: "The whales fossils at Wadi El-Hitan, Egypt 2017.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.memphistours.com/egypt/day-tour-to-el-fayoum-from-cairo"
+  - "https://www.memphistours.com/egypt/el-fayoum"
+  - "https://egyptianstreets.com/2025/03/20/best-day-trips-from-cairo-hurghada-and-sharm-el-sheikh/"
+  - "https://en.wikivoyage.org/wiki/Fayum"
+notes: |
+  An oasis fed by a branch of the Nile, with a salt lake and the desert behind it, about 95 km from Cairo. Memphis
+  Tours' day goes first to Wadi el-Hitan, the Valley of the Whales, a World Heritage site where skeletons of whales
+  lie in the sand, some 90 km past the city of Fayoum, then by Mudawara Mountain to the two lakes and the waterfalls
+  of Wadi el-Rayan, which are drainage water led there in the 1970s. Egyptian Streets adds Lake Qarun and the
+  potters of Tunis village.
+  Lake Qarun is the one stop with a file and states its membership; Wadi el-Hitan, Wadi el-Rayan and Tunis village
+  have none. Q1399125 is the oasis and not the trip. The line is not drawn.

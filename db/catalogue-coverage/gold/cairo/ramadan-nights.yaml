@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ramadan-nights
+statements:
+  name: Ramadan nights
+  alias: [Ramadan in Cairo, رمضان في مصر]
+  shape: none
+  placed_in: {value: Egypt > Cairo Governorate, source: "https://pureniletours.com/ramadan-vibes-in-egypt/", note: "the nights of Islamic Cairo"}
+  held_at:
+    - {value: al-muizz-street, source: "https://dailynewsegypt.com/2024/03/26/exploring-ramadan-in-cairo-a-journey-through-history-and-culture/"}
+    - {value: khan-el-khalili, source: "https://pureniletours.com/ramadan-vibes-in-egypt/"}
+  season_rule: {value: "Every night of Ramadan, the ninth month of the Islamic calendar, from sunset to before dawn; expected from about 8 February to 8 March in 2027, by the sighting of the moon", source: "https://pureniletours.com/egypt-in-march/"}
+  occurrence: {from: "2026-02-19", until: "2026-03-19", source: "https://www.egyptindependent.com/egypt-officially-announces-friday-as-the-first-day-of-eid-al-fitr/", note: "Eid al-Fitr began on 20 March; the first day by Egyptian Streets of 17 February 2026"}
+  access: {value: open, source: "https://pureniletours.com/ramadan-vibes-in-egypt/", note: "visitors need not fast; eat and drink out of sight by day, and watch the night prayers from a distance"}
+  wikipedia_url: "https://ar.wikipedia.org/wiki/رمضان_في_مصر"
+  picture: "Ramadan at Al Hussein Mosque.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/رمضان_في_مصر"
+  - "https://pureniletours.com/ramadan-vibes-in-egypt/"
+  - "https://egyptianstreets.com/2026/02/17/ramadan-in-egypt-starts-on-thursday-19-february/"
+  - "https://dailynewsegypt.com/2024/03/26/exploring-ramadan-in-cairo-a-journey-through-history-and-culture/"
+  - "https://pureniletours.com/egypt-in-march/"
+  - "https://en.wikipedia.org/wiki/Fanous"
+  - "https://www.egyptindependent.com/egypt-officially-announces-friday-as-the-first-day-of-eid-al-fitr/"
+unmodelled:
+  - fact: "Ramadan moves through the solar year by the moon: it began on 19 February in 2026 and is expected about 8 February in 2027"
+    missing: "the season of a month of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "The nights of Ramadan are kept all over Cairo, with tables of free food in many streets, the best known in Matareya"
+    missing: "a feast kept in many places, of which held_at names only those a visitor is sent to"
+notes: |
+  After the sunset meal the old city stays awake till late: people walk on Al-Muizz Street, round al-Hussein and in
+  Khan el-Khalili among lamps and the fanous, the Ramadan lantern; old houses such as Bayt al-Suhaymi hold evenings,
+  stalls sell kunafa and qatayef, and tents serve the meal before dawn.
+  The cannon at sunset, the mesaharati who wakes people with his drum and the mawa'id al-rahman, tables where anyone
+  eats free, belong to the month in Egypt. The lantern is told to come from the night Cairo met the Fatimid caliph
+  al-Mu'izz with lights.
+  By day some local restaurants serve less or shut. Dar al-Ifta announces the first day on the evening before, when
+  the moon has been looked for. Q41662 is the month itself and is not written.

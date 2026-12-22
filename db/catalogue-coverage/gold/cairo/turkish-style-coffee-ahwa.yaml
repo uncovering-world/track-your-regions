@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: turkish-style-coffee-ahwa
+ids: {wikidata: Q43022}
+statements:
+  name: Turkish-style coffee
+  alias: [Ahwa, Ahwa turki, Turkish coffee, Egyptian coffee, قهوة تركية]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Egyptian_cuisine", note: "the usual way of making coffee; also called Egyptian coffee"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "also called Syrian coffee"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "as Greek coffee"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "as Armenian coffee, with cardamom"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "as Bosnian coffee, made a little differently"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "also called Serbian coffee"}
+    - {value: Slovenia, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: Montenegro, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Turkish_coffee"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Turkish_coffee"
+  picture: "Turkish coffee in Cairo.JPG"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Turkish_coffee"
+  - "https://ar.wikipedia.org/wiki/قهوة_تركية"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://egyptianstreets.com/2022/05/22/el-ahwa-exploring-the-everyday-egyptian-mans-favourite-leisurely-haunt/"
+unmodelled:
+  - fact: "Turkish-style coffee is made across the Middle East, the Balkans and the Caucasus, and a traveller in Cairo expects it in any coffee house"
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+  - fact: "The Turkish way of making coffee is claimed for the Yemen, for Damascus and for the Ottoman court of the 16th century"
+    missing: "an origin the sources dispute; no field holds where a drink began, nor that it is uncertain"
+notes: |
+  Very fine coffee brought to the boil with its sugar in a small pot, the kanakah, and poured with its grounds into
+  a small cup, the fengan. The sugar is asked for with the order: sada is none, 'al riha a little, mazbout medium,
+  ziyada very sweet.
+  Coffee came from the Hijaz to Cairo and from there went on to Syria and Istanbul; in the 18th century Cairo's
+  merchants moved the Yemen's coffee to the Islamic world. UNESCO's living-heritage listing is of Turkey's coffee
+  culture, not of Egypt's.
+  The Czech, Slovak, Polish and Lithuanian drink of the same name is poured in the cup without the pot, and is left
+  out.

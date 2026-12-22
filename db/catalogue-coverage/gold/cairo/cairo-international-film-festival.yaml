@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cairo-international-film-festival
+ids: {wikidata: Q1025968}
+statements:
+  name: Cairo International Film Festival
+  alias: [CIFF, مهرجان القاهرة السينمائي الدولي]
+  shape: none
+  placed_in: {value: Egypt > Cairo Governorate, source: "https://en.wikipedia.org/wiki/Cairo_International_Film_Festival"}
+  held_at: {value: cairo-opera-house, source: "https://en.wikipedia.org/wiki/Cairo_International_Film_Festival", note: "its headquarters"}
+  season: {value: "held:11/11", source: "https://www.ciff.org.eg/", note: "ten days in the middle of November in 2025 and in 2026"}
+  occurrence: {from: "2026-11-11", until: "2026-11-20", source: "https://www.ciff.org.eg/", note: "the 47th"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Cairo_International_Film_Festival", note: "tens of thousands of visitors a year"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cairo_International_Film_Festival"
+  website: "https://www.ciff.org.eg/"
+  picture: "A panel discussion 0.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.ciff.org.eg/"
+  - "https://en.wikipedia.org/wiki/Cairo_International_Film_Festival"
+  - "https://ar.wikipedia.org/wiki/مهرجان_القاهرة_السينمائي_الدولي"
+unmodelled:
+  - fact: "The Cairo International Film Festival was founded on 16 August 1976 and first held that year"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Most of the festival's films are shown at cinemas in and around Downtown Cairo, beside the Opera House"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  The one festival of competing feature films in Africa and the Arab world that the producers' federation FIAPF
+  ranks in its category A, and by the Arabic page the second oldest in the Arab world after Carthage. About 150
+  films are shown, some twenty of them competing for the Golden Pyramid.
+  Kamal El Mallakh and other critics founded it after a visit to the Berlin festival in 1975. The 45th, in 2023, was
+  cancelled over the war in Gaza. The 47th was won by the Austrian and German film Four Minus Three. The
+  picture is of a panel of its days for the trade; Commons has many of its guests and none of a screening.

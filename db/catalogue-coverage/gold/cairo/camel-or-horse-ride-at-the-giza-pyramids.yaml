@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camel-or-horse-ride-at-the-giza-pyramids
+statements:
+  name: Camel or horse ride at the Giza pyramids
+  alias: [Camel ride at the pyramids, Horse riding in the desert]
+  shape: none
+  placed_in: {value: Egypt > Giza Governorate, source: "judgement", note: "the pyramids'"}
+  held_at: {value: giza-pyramid-complex, source: "https://pureniletours.com/pyramids-of-giza-revamp-tourism/", note: "by licensed handlers, in zones of the plateau set for them"}
+  access: {value: open, source: "https://pureniletours.com/can-you-tour-the-pyramids-in-egypt-complete-visitor-guide-2026/", note: "offered at the edge of the site in 2026; the price is bargained for"}
+  picture: "Camel and it's rider in Giza.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://pureniletours.com/pyramids-of-giza-revamp-tourism/"
+  - "https://pureniletours.com/can-you-tour-the-pyramids-in-egypt-complete-visitor-guide-2026/"
+  - "https://egyptianstreets.com/2025/04/11/new-giza-pyramids-entrance-system-sparks-controversy/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+  - "https://www.egyptindependent.com/they-are-harming-egypt-naguib-sawiris-slams-presence-of-camel-horse-owners-near-pyramids/"
+unmodelled:
+  - fact: "Horse rides also start from stables outside the site, by the Sphinx and farther off, and go out into the desert"
+    missing: "an activity that starts at an open set of stables, none of which has a file"
+notes: |
+  A camel or a horse for a turn on the plateau, or from a stable outside its wall into the desert, an hour or as far
+  as Abusir and Saqqara. In 2025 the handlers were moved to zones away from the entrance, and protested by blocking
+  the site's buses (Egyptian Streets, 11 April 2025).
+  Look at the animals first. PETA and other groups have documented their abuse here; take only a handler with a
+  visible licence (pureniletours.com, April 2026). Wikivoyage names two stables known for treating their horses
+  well, FB Stables and the Cairo Horse Riding School, whose horses are mostly rescued ones; its entries are old.
+  Agree the whole price, the way and the getting off before mounting, and pay at the end: another price is often
+  asked for on the way back. The site can be seen on foot and by its electric buses, and nobody needs a ride. No
+  Wikidata item.

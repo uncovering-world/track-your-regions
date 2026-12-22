@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basbousa
+ids: {wikidata: Q2317875}
+statements:
+  name: Basbousa
+  alias: [Basboosa, Hareesa, بسبوسة]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "the infobox"}
+    - {value: Turkey, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "as revani"}
+    - {value: Syria, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "the infobox"}
+    - {value: Palestine, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "the infobox"}
+    - {value: Armenia, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "as shamali"}
+    - {value: Bulgaria, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "as revane"}
+    - {value: Greece, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "as revani"}
+    - {value: Iran, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "the infobox"}
+    - {value: Kuwait, source: "https://en.wikipedia.org/wiki/Basbousa", note: "the variant pastusha"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Basbousa", note: "a variant with orange juice"}
+    - {value: Libya, source: "https://en.wikipedia.org/wiki/Basbousa", note: "a variant with dates"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Basbousa", note: "a variant, kalb el louz"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Basbousa", note: "a variant, shendetlie"}
+    - {value: Bahrain, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "filled with dates"}
+    - {value: Yemen, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "filled with dates"}
+    - {value: Saudi Arabia, source: "https://ar.wikipedia.org/wiki/بسبوسة", note: "eaten hot"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basbousa"
+  picture: "Basboosa.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Basbousa"
+  - "https://ar.wikipedia.org/wiki/بسبوسة"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Basbousa is a sweet of Egypt and of the whole Middle East that a traveller in Cairo expects to eat there"
+    missing: "a sweet of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+  - fact: "Basbousa may have grown out of ma'mounia, a sweet of about the 9th century, or have first been made in the Ottoman Empire in the 16th"
+    missing: "an origin and an age the sources give two of; no field holds where or when a dish began, nor that it is uncertain"
+notes: |
+  A cake of semolina soaked in syrup, cut in pieces and often topped with a nut; filled with clotted cream (qishta)
+  in an Egyptian and Levantine kind. In Egypt it is eaten cold, by the Arabic page, and it is a sweet of iftar in
+  Ramadan.
+  The countries are the ones a page gives a place or a variant to. The Gulf states, the Balkans and the Levant are
+  named as regions too; the Cypriot Greek, Macedonian and Somali names are listed as words, without a word of the
+  country, and are left out.

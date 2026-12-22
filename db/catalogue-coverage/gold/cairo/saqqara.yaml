@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 29.87111, lon: 31.21639}
   placed_in: Egypt > Giza Governorate
-  part_of: {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Saqqara", note: "the infobox: the pyramid fields from Giza to Dahshur, 86-002"}
+  part_of:
+    - {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Saqqara", note: "the infobox: the pyramid fields from Giza to Dahshur, 86-002"}
+    - {value: day-trip-saqqara-memphis-and-dahshur, role: member, ordinal: 1, source: "https://en.wikivoyage.org/wiki/Saqqara", note: "travellers often join it with Memphis and Dahshur on one day"}
   ruined: {source: "https://en.wikipedia.org/wiki/Pyramid_of_Unas", note: "in part, at a date no page gives: the pyramid of Unas is ruined, as are all the others of the Fifth Dynasty; Djoser's pyramid and the decorated mastabas stand"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/saqqara/", note: "every day 08:00-16:00, EGP 600 for foreigners by the page of 4 August 2026; Djoser's pyramid, the Southern Tomb, the Serapeum, the tomb of Mereruka and the nobles' and New Kingdom tombs take tickets of their own, or one inclusive ticket of EGP 1400"}
   visible: something

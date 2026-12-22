@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nile-dinner-cruise
+statements:
+  name: Nile dinner cruise
+  alias: [Dinner cruise in Cairo]
+  shape: none
+  placed_in: {value: Egypt > Cairo Governorate, source: "https://en.wikivoyage.org/wiki/Cairo/Gezira", note: "the Nile Maxim, the ship the Marriott runs in Zamalek"}
+  season_rule: {value: Every evening, source: "https://www.memphistours.com/egypt/dinner_cruise_at_night_on_the_nile"}
+  access: {value: open, source: "https://www.memphistours.com/egypt/dinner_cruise_at_night_on_the_nile", note: "USD 125 a head with transfers and without drinks, valid until 30 April 2027; USD 80 to 150 in all by a guide of 7 October 2026, which also lists cruises at USD 40 a head"}
+  picture: "20111110 Egypt 0421 Cairo dinner cruise.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.memphistours.com/egypt/dinner_cruise_at_night_on_the_nile"
+  - "https://gowithguide.com/blog/felucca-ride-in-cairo-what-to-expect-real-costs-how-to-book-the-right-sail-6318"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+unmodelled:
+  - fact: "Dinner cruises are run by several ships on the Nile in Cairo, the Nile Maxim among them"
+    missing: "an activity offered on an open set of ships, none of which has a file"
+notes: |
+  Dinner on a motor ship on the river after dark, with a belly dancer, a folklore show with a tanoura dancer and
+  oriental and Western music; about three hours with the way there and back (Memphis Tours). Drinks and tips are
+  extra.
+  The picture is of the dancer on such a ship in 2011. A felucca is the quiet way to be on the river:
+  felucca-sail-on-the-nile. No Wikidata item, and no article of its own.

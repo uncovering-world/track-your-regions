@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sound-and-light-show-at-the-pyramids
+statements:
+  name: Sound and light show at the pyramids
+  alias: [Son et Lumière, Pyramids Sound and Light Show, الصوت والضوء]
+  shape: none
+  placed_in: {value: Egypt > Giza Governorate, source: "judgement", note: "the pyramids'"}
+  held_at: {value: giza-pyramid-complex, source: "https://www.soundandlight.show/en/about-us", note: "before the Great Sphinx"}
+  season_rule: {value: "Some evenings of the week, after dark, until it stopped in December 2025", source: "https://www.elwatannews.com/news/details/7654029", note: "Wednesday to Saturday at 19:30 and 20:30 in November 2024; on named dates only, at 20:30, in September 2025; the company's page still says every day"}
+  access: {value: none, source: "https://www.dostor.org/5360679", note: "stopped at the end of December 2025 while a new show is built; the company's page still sells it in December 2026, at USD 20, USD 11 for a child of 6 to 12 and USD 26 for a VIP seat"}
+  closure: {from: "2025-12", source: "https://www.dostor.org/5360679", note: "reported on 29 December 2025; by El Taameer of 20 May 2026 the new show's opening was put off to the end of 2026, and no page read tells of it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Son_et_lumière_(show)"
+  website: "https://www.soundandlight.show/en/show/pyramids-show"
+  picture: "Son et lumière sound and light show at Giza 2.JPG"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://www.soundandlight.show/en/show/pyramids-show"
+  - "https://www.soundandlight.show/en/about-us"
+  - "https://en.wikipedia.org/wiki/Son_et_lumière_(show)"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+  - "https://www.dostor.org/5360679"
+  - "https://eltaameer.com/archives/447099"
+  - "https://www.elwatannews.com/news/details/7654029"
+  - "https://www.elwatannews.com/news/details/8122954"
+  - "https://www.elbalad.news/7156861"
+unmodelled:
+  - fact: "The sound and light show at Giza opened in 1960 by its company, and in 1961 or the early 1960s by Wikipedia"
+    missing: "the year a recurring show or festival was first held; occurrence holds the days of one edition; and the sources differ on it"
+notes: |
+  The show has been stopped since the end of December 2025, so ask whether the new one has opened before you pay for a
+  ticket: the company told the tour agencies to send nobody during the works, and its list for the winter from 30
+  October 2026 names Karnak, Edfu, Philae, Abu Simbel and Alexandria but not Giza (Sada El-Balad), while its own page
+  and some guides still offer the show. As it was, the Sphinx told the story of the pyramids of Khufu, Khafre and
+  Menkaure while coloured light played on them, in one of ten languages. Run by the Misr Company for Sound and Light;
+  it opened under Nasser, and by the English page was Africa's first.
+  The seats are by the Sphinx, on Abu al-Hol Square in Nazlet el-Semman. Wikivoyage found it kitsch and good fun, and
+  its history often wrong. No Wikidata item of Giza's own.

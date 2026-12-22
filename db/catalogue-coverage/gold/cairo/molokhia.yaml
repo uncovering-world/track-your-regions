@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: molokhia
+ids: {wikidata: Q2905196}
+statements:
+  name: Molokhia
+  alias: [Mulukhiyah, Molokhiyya, "Jew's mallow", ملوخية]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "said by the page to originate here"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Mulukhiyah"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Mulukhiyah"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Mulukhiyah"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Mulukhiyah"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as molohiya, among Greek and Turkish Cypriots"}
+    - {value: Sudan, source: "https://en.wikipedia.org/wiki/Mulukhiyah"}
+    - {value: Libya, source: "https://en.wikipedia.org/wiki/Mulukhiyah"}
+    - {value: Tunisia, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "from jute powder, with lamb or beef"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Mulukhiyah"}
+    - {value: Morocco, source: "https://ar.wikipedia.org/wiki/ملوخية_(طعام)", note: "the infobox"}
+    - {value: Saudi Arabia, source: "https://ar.wikipedia.org/wiki/ملوخية_(طعام)", note: "a section of its own"}
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as ewedu, among the Yoruba"}
+    - {value: Benin, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as ewedu"}
+    - {value: Togo, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as ewedu"}
+    - {value: Kenya, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as murere, murenda or apoth"}
+    - {value: Liberia, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as palaver sauce"}
+    - {value: Gambia, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as kereng-kereng"}
+    - {value: Ghana, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as ademe or ayoyo, in soups"}
+    - {value: Haiti, source: "https://en.wikipedia.org/wiki/Mulukhiyah", note: "as lalo"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mulukhiyah"
+  picture: "Molokheya Egypt, 2012.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mulukhiyah"
+  - "https://ar.wikipedia.org/wiki/ملوخية_(طعام)"
+unmodelled:
+  - fact: "Molokhia is held by many Egyptians for the national dish, and lamb is preferred in it in Cairo, where a traveller expects to eat it"
+    missing: "a dish of a country and of many others that a city's travellers expect: its countries are placed, and Cairo's own way with it is not"
+notes: |
+  A thick green soup of finely chopped jute leaves in the broth of the meat, finished with garlic and coriander fried
+  in butter, and eaten with rice or eish baladi. In Egypt the meat is usually chicken or rabbit, and lamb when there
+  is some, above all in Cairo.
+  The Fatimid caliph al-Hakim forbade it on 7 Muharram 395 AH, which fell in October 1004, though the page prints
+  1005, and Druze who hold to his word do not eat it. The 14th-century Egyptian cookbook Kanz al-fawa'id has it as a
+  stew of meat.
+  The leaf is one, and the dishes made of it differ from country to country: each country here is one a page gives a
+  dish to. The Philippines, where the page gives only a name for the leaf, and the Gulf, named without its countries,
+  are left out.

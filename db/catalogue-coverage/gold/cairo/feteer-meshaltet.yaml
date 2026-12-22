@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feteer-meshaltet
+ids: {wikidata: Q12230920}
+statements:
+  name: Feteer meshaltet
+  alias: [Fetir, Feteer, Egyptian pancake, فطير مشلتت]
+  shape: none
+  placed_in: {value: Egypt, source: "https://en.wikipedia.org/wiki/Feteer_meshaltet", note: "the infobox"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Feteer_meshaltet"
+  picture: "Egyptian-food-16.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Feteer_meshaltet"
+  - "https://ar.wikipedia.org/wiki/فطير_مشلتت"
+unmodelled:
+  - fact: "Feteer meshaltet is a pastry of the whole Egyptian countryside that a traveller in Cairo expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "Feteer meshaltet is traced to ancient Egypt, where a layered bread called maltoot was laid in the temples as an offering"
+    missing: "when a dish was first made, known only by an age; a dish has no field for it"
+notes: |
+  A flaky pastry of many thin layers of dough and ghee: dipped in honey or molasses or spread with jam, or eaten
+  with cheese such as mish, olives and pickles. The same dough with a filling is called feteer alone. A dish of
+  welcome, made for guests, holidays and weddings; it was served to President Obama on his visit of June 2009.
+  The Arabic page has a recipe close to today's found in the tomb of Rekhmire, vizier of Thutmose III and Amenhotep
+  II. The Palestinian maltoot, made with olive oil at the olive harvest, is a similar bread by the English page and
+  not this one.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: koshari
+ids: {wikidata: Q1197104}
+statements:
+  name: Koshari
+  alias: [Koshary, Kushari, كشري]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Koshary", note: "its national dish by the page; the infobox gives Egypt"}
+    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Koshary", note: "popular there in recent years, with variations of its own"}
+    - {value: Iraq, source: "https://ar.wikipedia.org/wiki/كشري", note: "with split yellow lentils, beside sour kubba"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Koshary"
+  picture: "Egyptian food Koshary.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Koshary"
+  - "https://ar.wikipedia.org/wiki/كشري"
+  - "https://en.wikipedia.org/wiki/List_of_Intangible_Cultural_Heritage_elements_in_Egypt"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Koshari is Egypt's national dish and a street food sold all over the country, which a traveller in Cairo expects to eat there, at houses such as Koshary Abou Tarek"
+    missing: "a national dish that a city's travellers expect: placed in Egypt it is not listed in Cairo, and nothing ties it to the houses of the gold that serve it"
+  - fact: "Richard Burton's account of 1853, of the breakfast of the people of Suez, is thought to be the earliest known English-language reference to koshari"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Rice, brown lentils, pasta and vermicelli under chickpeas, a garlicky tomato sauce, garlic vinegar and crisp fried
+  onions; without animal products as long as the frying is in vegetable oil. The name comes from the Hindi khichri.
+  Some houses serve nothing else; Koshary Abou Tarek has a file.
+  UNESCO's Representative List of the Intangible Cultural Heritage of Humanity took it in 2025, as "Koshary, daily
+  life dish and practices associated with it", Egypt's element (the English list of Egypt's elements). It is a
+  listing of the custom, not a World Heritage one, so no heritage field holds it.
+  Alexandria makes it with yellow lentils and eggs and leaves out the tomato sauce. The English page has it popular
+  in Eastern Arabia of late too, a region without its countries, and served in restaurants in Japan, which is not
+  made there as its own. The Arabic page sets the Levant's mujaddara beside it as a like dish of another name.

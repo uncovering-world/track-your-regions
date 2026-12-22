@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sham-el-nessim
+ids: {wikidata: Q3312662}
+statements:
+  name: Sham el-Nessim
+  alias: [Sham Ennessim, شم النسيم]
+  shape: none
+  placed_in: {value: Egypt, source: "https://en.wikipedia.org/wiki/Sham_Ennessim", note: "a public holiday"}
+  season: {value: "held:04/05~", source: "https://pureniletours.com/egypt-sham-el-nessim-2026-travel-guide/", note: "13 April in 2026, 3 May in 2027, 17 April in 2028"}
+  season_rule: {value: The Monday after the Coptic Orthodox Easter, source: "https://en.wikipedia.org/wiki/Sham_Ennessim"}
+  occurrence: {from: "2026-04-13", until: "2026-04-13", source: "https://pureniletours.com/egypt-sham-el-nessim-2026-travel-guide/"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Sham_Ennessim", note: "kept outdoors, by Egyptians of every faith"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sham_Ennessim"
+  picture: "احتفالات شم النسيم بالقناطر الخيرية 01.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sham_Ennessim"
+  - "https://ar.wikipedia.org/wiki/شم_النسيم"
+  - "https://pureniletours.com/egypt-sham-el-nessim-2026-travel-guide/"
+  - "https://www.memphistours.com/egypt/sham-elnessim-ancient-spring-festival"
+  - "https://www.elbalad.news/7222605"
+unmodelled:
+  - fact: "Sham el-Nessim is held to go back to ancient Egypt, by the Arabic page to about 2700 BC, while the English page calls its origin insufficiently documented and a guide says Shemu was a season and no known feast"
+    missing: "a claim of a feast's age held as attributed, and disputed; a festival has no beginning in the model"
+  - fact: "Sham el-Nessim is kept in parks, in gardens and on the banks of the Nile all over Egypt"
+    missing: "a feast kept in many places, which held_at would have to state whole"
+notes: |
+  The spring holiday of all Egyptians: families go out to the parks and the banks of the Nile with a picnic of fesikh,
+  which is grey mullet salted and fermented, or smoked herring, with spring onions, lettuce, lupin beans and coloured
+  boiled eggs. The name is read as smelling the breeze. The parks are packed that day, and a visitor may simply go
+  too. Giza Zoo, once the place for it, has been shut since 2023 and is due to open again at the end of 2027 (Sada
+  El-Balad, 19 December 2026).
+  Badly made fesikh can give botulism: in April 2026 the health ministry's advice was to buy it from licensed shops
+  only.
+  Under the Fatimids the caliph led a procession through Cairo on the day. The picture is of the holiday at El Qanater
+  el-Khayreya, north of Cairo.

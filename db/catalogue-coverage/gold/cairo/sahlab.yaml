@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sahlab
+ids: {wikidata: Q693187}
+statements:
+  name: Sahlab
+  alias: [Salep, Sahleb, سحلب]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://ar.wikipedia.org/wiki/سحلب_(مشروب)", note: "well known above all here, in the Levant and in the Hejaz"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Salep", note: "a traditional winter drink"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Salep"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Salep"}
+  season_rule: {value: Usually drunk in winter, source: "https://en.wikivoyage.org/wiki/Cairo"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Salep"
+  picture: "Sahlab with crushed pistachio and cinnamon.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Salep"
+  - "https://ar.wikipedia.org/wiki/سحلب_(مشروب)"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+unmodelled:
+  - fact: "Sahlab is a winter drink of the lands of the Ottoman Empire that a traveller in Cairo expects in its coffee houses"
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+notes: |
+  Hot thick sweet milk with cinnamon and nuts on top. True salep is a flour of the tubers of wild orchids, dying out
+  where they are dug and illegal to export from Turkey, so it is usually made with corn starch or rice flour and
+  vanilla now.
+  The Levant, the Hejaz and the states of the Arabian peninsula are named by the pages as regions, without their
+  countries.

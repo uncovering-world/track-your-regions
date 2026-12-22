@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sugarcane-juice
+ids: {wikidata: Q718680}
+statements:
+  name: Sugarcane juice
+  alias: [Asab, Asir asab, عصير قصب]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "as asab, one of its most popular drinks"}
+    - {value: Brazil, source: "https://en.wikipedia.org/wiki/Sugarcane_juice", note: "as caldo de cana or garapa"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Kenya, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Myanmar, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Sugarcane_juice", note: "its national drink since 2019"}
+    - {value: Vietnam, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Saudi Arabia, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "brought by Egyptians, Indians and Pakistanis"}
+    - {value: Bangladesh, source: "https://ar.wikipedia.org/wiki/عصير_قصب"}
+    - {value: China > Hong Kong, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "sold since 1970"}
+    - {value: Tanzania, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "in Zanzibar, with ginger"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sugarcane_juice"
+  picture: "Sugar cane juice1.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sugarcane_juice"
+  - "https://ar.wikipedia.org/wiki/عصير_قصب"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+unmodelled:
+  - fact: "Sugarcane juice is drunk from Brazil to Vietnam, and a traveller in Cairo expects it from the city's juice shops"
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+notes: |
+  The juice of the cane, pressed by machine and best drunk at once, since it spoils and turns to alcohol. It is
+  cheap, and sold in juice shops all over Egypt; the largest is at Saft El Laban in Giza, and the cane of Minya is
+  the most prized. Egyptians also mix it with lemon and let it ferment.
+  The English page warns of moulds' toxins found in Egypt's juice. Madagascar, where the page has only a fermented
+  drink, and the United States, where it tells of a label, are left out.

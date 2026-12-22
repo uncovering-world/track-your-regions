@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamarind-juice
+ids: {wikidata: Q117037449}
+statements:
+  name: Tamarind juice
+  alias: [Tamr hindi, تمر هندي]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Egyptian_cuisine", note: "as tamr hindi, sour and chilled"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as air asem or es asem"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as demirhindi şerbeti"}
+    - {value: Cameroon, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as djabbe, in the north"}
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as agua de tamarindo"}
+  season_rule: {value: Drunk above all in summer and in Ramadan, source: "https://en.wikipedia.org/wiki/Egyptian_cuisine", note: "Ramadan by the Arabic page on the month in Egypt"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tamarind_juice"
+  picture: "Fresh Tamarind Juice.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tamarind_juice"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://ar.wikipedia.org/wiki/رمضان_في_مصر"
+  - "https://ar.wikipedia.org/wiki/مطبخ_مصري"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+unmodelled:
+  - fact: "Tamarind juice is drunk from Mexico to Java, and a traveller in Cairo expects it in the coffee houses and in Ramadan"
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+notes: |
+  The sour brown pulp of tamarind pods steeped in water, strained, sweetened and served cold. In Egypt it is sold in
+  juice shops and as a powder at the spice sellers', and is seldom made at home; in Ramadan it stands beside
+  liquorice, sobia and apricot juice on the stalls (the Arabic pages).
+  The name means Indian dates. The picture shows a glass of it with its pods, made in Uganda; none of it in Egypt was
+  found, and the Commons picture of a tamr hindi seller is of Damascus.

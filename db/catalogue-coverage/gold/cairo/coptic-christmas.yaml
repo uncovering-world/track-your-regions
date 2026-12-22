@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coptic-christmas
+ids: {wikidata: Q3345903}
+statements:
+  name: Coptic Christmas
+  alias: [عيد الميلاد]
+  shape: none
+  placed_in: {value: Egypt, source: "https://pureniletours.com/coptic-christmas-in-egypt/", note: "a public holiday of the whole country"}
+  season: {value: "held:01-06/01-07", source: "https://pureniletours.com/coptic-christmas-in-egypt/", note: "the eve and the day"}
+  season_rule: {value: "29 Koiak of the Coptic calendar, which is 25 December of the Julian calendar and 7 January of ours; the liturgy is on the evening of the 6th", source: "https://en.wikipedia.org/wiki/Coptic_calendar", note: "the liturgy by pureniletours.com"}
+  occurrence: {from: "2026-01-06", until: "2026-01-07", source: "https://www.egypttoday.com/Article/1/144367/President-El-Sisi-and-First-Lady-extend-Christmas-greetings-to"}
+  access: {value: open, source: "https://pureniletours.com/coptic-christmas-in-egypt/", note: "a church may let visitors in or not, so ask it before; nobody is sure of a place at the great liturgy"}
+  picture: {rule: "The Christmas Eve liturgy in a Coptic church of Cairo", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://pureniletours.com/coptic-christmas-in-egypt/"
+  - "https://www.thenationalnews.com/mena/2022/01/05/what-is-coptic-christmas-and-how-will-egypt-celebrate-this-year/"
+  - "https://www.egypttoday.com/Article/1/144367/President-El-Sisi-and-First-Lady-extend-Christmas-greetings-to"
+  - "https://en.wikipedia.org/wiki/Coptic_calendar"
+unmodelled:
+  - fact: "Coptic Christmas is kept in every Coptic church of Cairo and of Egypt, and the pope's own liturgy in January 2026 was in the Cathedral of the Nativity in the New Administrative Capital"
+    missing: "a feast kept in many places, which held_at would have to state whole; the cathedral has no file"
+notes: |
+  Copts end a fast of 43 days with the liturgy on Christmas Eve, which begins in the evening and goes on to midnight
+  or past it, and go home to a festive meal, fatta often. The day itself is for families, and no page read tells of a
+  public festivity made for visitors.
+  It is the Copts' feast and a holiday for all Egypt; in January 2026 the president came to the cathedral on the eve.
+  A visitor may see the churches of Coptic Cairo by day, or ask a parish church whether guests are welcome that night;
+  communion is not for guests.
+  The next is on Thursday 7 January 2027. Wikipedia has no article on it in English: the title leads to the Coptic
+  calendar, which has a few lines on the feast.

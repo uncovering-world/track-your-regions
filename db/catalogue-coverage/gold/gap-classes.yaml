@@ -52,6 +52,11 @@
 - class: seasonal-relation
   definition: >-
     A relation that changes within each year, with its months or its days, where a relation is timed by dates.
+- class: moving-season
+  definition: >-
+    A recurrence set by a calendar that wanders through the solar year, so that no months or days of a season hold
+    it: a month or a feast of the Islamic calendar, which comes about eleven days earlier each year. A feast that
+    keeps to a month or two, such as Easter, is held by season.
 - class: one-of-many-places
   definition: >-
     A subject kept, held or offered in many places, where the gold can name only one or a few of them: a

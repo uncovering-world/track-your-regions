@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: street-food-tour
+statements:
+  name: Street-food round of Downtown and Islamic Cairo
+  alias: [Food tour, Street-food tour]
+  shape: none
+  placed_in: {value: Egypt > Cairo Governorate, source: "https://belliesenroute.com/dtonline", note: "meets near Tahrir Square"}
+  season_rule: {value: "The Downtown tour runs from Saturday to Thursday, and on Fridays in a limited form", source: "https://belliesenroute.com/dtonline"}
+  access: {value: open, source: "https://belliesenroute.com/dtonline", note: "USD 72 and 14% tax a head with all the food, for two to seven guests, seen in December 2026"}
+  picture: {rule: "People eating at a street stall or a small shop on a food tour of Downtown Cairo", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://belliesenroute.com/dtonline"
+  - "https://egyptianstreets.com/2021/07/04/bellies-en-route-egypts-first-food-tour-company-takes-on-heliopolis/"
+unmodelled:
+  - fact: "Food walks of Downtown and Islamic Cairo are led by several companies, and each picks its own stops"
+    missing: "a round offered by an open set of guides with stops of their own, which held_at would have to name whole"
+notes: |
+  Bellies En-Route, by Egyptian Streets the first food tour company of Egypt, started in 2016, leads one through
+  Downtown: four to five hours on foot and seven stops or more, for the national dish, home cooking, molokhia and
+  sweets, ending on a rooftop bar. There is a choice without meat.
+  The round can be made alone too: Koshary Abou Tarek and Felfela are open to all and have files. The survey's line
+  names Islamic Cairo beside Downtown; no page read has a tour's stops there. No Wikidata item.

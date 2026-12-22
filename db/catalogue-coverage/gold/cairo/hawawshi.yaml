@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hawawshi
+ids: {wikidata: Q5684686}
+statements:
+  name: Hawawshi
+  alias: [Hawwaoshi, حواوشي]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Hawawshi", note: "the infobox"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Hawawshi", note: "known as muhajib, with soup or a yoghurt salad"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hawawshi"
+  picture: "Egyptian meatloaf.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hawawshi"
+  - "https://ar.wikipedia.org/wiki/حواوشي"
+unmodelled:
+  - fact: "By one story a butcher named al-Hawawsh invented hawawshi in 1971 at his stall in Cairo's Souk al-Tawfikiya, and by others it goes back to a recipe of the 13th century"
+    missing: "a dish's origin that the sources dispute; no field holds where, when or by whom a dish was first made, nor that it is uncertain"
+  - fact: "Hawawshi is a dish of all Egypt, told to have begun in Cairo, that a traveller in the city expects to eat there"
+    missing: "a dish of a whole country with its home told in one city: placed in Egypt it is not listed in Cairo, and Cairo's part in it is a story no page confirms"
+notes: |
+  Eish baladi filled with spiced minced meat, onion and parsley and baked in the oven till the bread is crisp with
+  the fat; in Alexandria the meat goes between two rounds of raw dough. Sold to take away.
+  The English page calls the butcher Ahmed al-Hawawsh, the Arabic one Mohamed Hawawshi, and the Arabic page says
+  that who invented it has not been confirmed. The older recipe is in the cookbook Kitab al-Wusla of Ibn al-Adim.
+  The best is reported from Sharqia Governorate.
+  The Levant makes it with saj bread, a region the page names without its countries.

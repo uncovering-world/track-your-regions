@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: going-inside-a-pyramid-great-pyramid-red-pyramid
+statements:
+  name: Going inside a pyramid
+  alias: [Inside the Great Pyramid, Inside the Red Pyramid]
+  shape: none
+  placed_in: {value: Egypt > Giza Governorate, source: "judgement", note: "both pyramids stand in it"}
+  held_at:
+    - {value: great-pyramid-of-giza, source: "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/", note: "by a ticket of its own beside the area ticket"}
+    - {value: red-pyramid, source: "https://egymonuments.gov.eg/en/monuments/the-red-pyramid/", note: "on Dahshur's ticket"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/", note: "every day; the Great Pyramid from 07:00 and the Red Pyramid from 08:00, to 17:00 and in winter to 16:00"}
+  picture: "DahshurRedPyrChamber.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
+  - "https://egymonuments.gov.eg/en/monuments/the-red-pyramid/"
+  - "https://pureniletours.com/pyramids-of-giza-revamp-tourism/"
+  - "https://en.wikivoyage.org/wiki/Cairo/Giza"
+  - "https://en.wikivoyage.org/wiki/Dahshur"
+  - "https://www.egyptindependent.com/egypt-announces-closure-of-the-pyramid-of-menkaure/"
+  - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
+unmodelled:
+  - fact: "Khafre's pyramid at Giza and the Bent Pyramid at Dahshur can be gone into too, and Menkaure's could until September 2026"
+    missing: "an activity offered at more places than its line names: held_at is stated whole, and here it holds the two of the line"
+notes: |
+  In the Great Pyramid a narrow, warm passage, stooped for long stretches, climbs into the Grand Gallery, 47 m long
+  and 8.5 m high, and to the King's Chamber with its granite sarcophagus. The inside took a ticket of EGP 1,500 in
+  April 2026, with a limited number a day that sells out from October to April (pureniletours.com); the ministry's
+  page of 29 March 2026 has EGP 1,000. It is not for people with claustrophobia.
+  In the Red Pyramid 125 steps lead up to the entrance and a sloping passage of 63 m down to three chambers with
+  corbelled roofs. It costs nothing beyond Dahshur's ticket, though the man at the tunnel may ask for a tip, which
+  nobody owes him (Wikivoyage), and it sees far fewer people.
+  Khafre's took EGP 280 in April 2026; it reopened in September 2026, when Menkaure's was shut in its turn (Egypt
+  Independent). Climbing a pyramid from outside is illegal and dangerous. The picture is of a chamber of the Red
+  Pyramid. No Wikidata item.

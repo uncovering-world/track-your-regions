@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ta-amiya
+statements:
+  name: "Ta'amiya"
+  alias: [Taameya, Egyptian falafel, طعمية]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Falafel", note: "made of fava beans; called falafel in Alexandria and Lower Egypt by the Arabic page"}
+    - {value: Sudan, source: "https://en.wikipedia.org/wiki/Falafel", note: "called ta'amiya there too, and made of chickpeas by the Arabic page"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Falafel"
+  picture: "Egypt falafel.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Falafel"
+  - "https://ar.wikipedia.org/wiki/فلافل"
+unmodelled:
+  - fact: "Ta'amiya is a street food of all Egypt that a traveller in Cairo expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "Falafel most likely began in Egypt by the English page, and in the Levant by the Arabic page's infobox"
+    missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+notes: |
+  Balls or flat patties of ground fava beans with herbs, fried, green inside when the herbs are many, sometimes with
+  sesame on top; served with tomatoes, tahini and rocket, and the main breakfast of millions beside ful (the Arabic
+  page). In the Levant falafel is made of chickpeas.
+  The first written references to it in Egypt are of the 19th century; a Pharaonic origin is speculation by the
+  English page. The Arabic page has it as the Copts' fasting food, and all but gone from the tables in Ramadan.
+  No Wikidata item is written: Q188788 is falafel of every kind and country, and the line is Egypt's own, by the
+  name Egypt and Sudan give it. The article is the family's, whose sections tell of this one.

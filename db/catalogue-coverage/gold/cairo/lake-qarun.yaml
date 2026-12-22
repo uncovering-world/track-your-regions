@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 29.47222, lon: 30.61417}
   placed_in: Egypt > Faiyum Governorate
+  part_of: {value: day-trip-fayoum-oasis, role: member, source: "https://egyptianstreets.com/2025/03/20/best-day-trips-from-cairo-hurghada-and-sharm-el-sheikh/", note: "no page read gives its place in the order"}
   access: open
   visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Moeris"
@@ -19,6 +20,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/بحيرة_قارون"
   - "https://en.wikivoyage.org/wiki/Fayum"
   - "https://www.youm7.com/story/2026/8/3/محافظة-الفيوم-تبذل-جهودا-كبيرة-للاستمرار-في-آليات-إعادة-التوازن/7502182"
+  - "https://egyptianstreets.com/2025/03/20/best-day-trips-from-cairo-hurghada-and-sharm-el-sheikh/"
 unmodelled:
   - fact: "Lake Qarun is a protected area under Egyptian law and was designated a Ramsar wetland, site 2040, on 4 June 2012"
     missing: "a protected area and an international wetland designation over a place, with its date and number, which is neither a kind nor a heritage listing"

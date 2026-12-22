@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ful-medames
+ids: {wikidata: Q1473422}
+statements:
+  name: Ful medames
+  alias: [Ful, Fūl, Foul, فول مدمس]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "a staple and a national dish; the infobox gives Egypt"}
+    - {value: Iraq, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "a popular breakfast, above all in Aleppo"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "as a dip with tahini"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "often on top of hummus"}
+    - {value: Saudi Arabia, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Bahrain, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Somalia, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "a breakfast staple, spicier"}
+    - {value: Djibouti, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Ethiopia, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "with berbere and wheat bread"}
+    - {value: Eritrea, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "with berbere and wheat bread"}
+    - {value: South Sudan, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Sudan, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Morocco, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "known as bissara"}
+    - {value: Libya, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "exported there from Egypt, by the page"}
+    - {value: Malta, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "as ful bit-tewm, a Lenten dish"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "in Johor, adapted as kacang pool"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Ful_medames", note: "adapted as kacang pool"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ful_medames"
+  picture: "Ful medames (arabic meal).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ful_medames"
+  - "https://ar.wikipedia.org/wiki/فول_مدمس"
+unmodelled:
+  - fact: "Ful medames is the breakfast of all Egypt and of a score of other countries, which a traveller in Cairo expects to eat there"
+    missing: "a dish of a country and of many others that a city's travellers expect: its countries are placed, and Cairo, where the traveller looks for it, is not"
+  - fact: "Some writers trace ful medames to ancient Egypt, while the finds the page tells of are 2,600 dried beans at a late Neolithic site near Nazareth and a mention in the Jerusalem Talmud"
+    missing: "an origin that is suggested and not shown; no field holds where a dish began, nor marks it as uncertain"
+notes: |
+  Fava beans cooked till very soft in a large metal jug and served out of it, with oil and cumin, and with garlic,
+  onion, lemon, tahini or egg to taste.
+  In the Middle Ages Cairo's was made round the Princess Baths, a block north of the minarets of the Mosque of
+  Sultan al-Muayyad above Bab Zuweila: the embers of the bath's fires kept great pots of beans simmering all night,
+  and cookshops from all over the city bought there. In 1860 Edward William Lane described it cooked in a
+  pear-shaped pot buried to the neck in hot ashes.
+  Each country is one the English page names; the Arabic page adds that it is a staple of the Saudi breakfast.
