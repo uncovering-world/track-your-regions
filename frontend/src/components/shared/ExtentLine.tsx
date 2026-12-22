@@ -17,7 +17,8 @@
  * Quiet on purpose, like the picture credit: an obligation, not a headline.
  */
 
-import { Link, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
+import { OsmCreditLink } from './OsmCreditLink';
 
 /**
  * The area as a traveller would say it: hectares up to a square kilometre,
@@ -51,15 +52,7 @@ export function ExtentLine({ areaKm2 }: { areaKm2: number | null | undefined }) 
   return (
     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
       {`Extent ${extentLabel(areaKm2)} · `}
-      <Link
-        href="https://www.openstreetmap.org/copyright"
-        target="_blank"
-        rel="noopener noreferrer"
-        color="inherit"
-        underline="hover"
-      >
-        © OpenStreetMap contributors
-      </Link>
+      <OsmCreditLink />
     </Typography>
   );
 }

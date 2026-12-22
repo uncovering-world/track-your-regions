@@ -41,7 +41,7 @@ import {
 } from '../../api/experienceCardQueries';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ReadFailedNote } from '../shared/ReadFailedNote';
-import { ExtentLine } from '../shared/ExtentLine';
+import { PlaceMapCredit } from '../shared/PlaceMapCredit';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
 import { DatesLine } from '../shared/DatesLine';
@@ -439,9 +439,9 @@ function ExperienceExpandedDetailsComponent({
       <CommemoratesLine subjects={details?.commemorates} />
       <CommemoratesLine subjects={details?.depicts} word="Depicts" />
 
-      {/* How much ground it covers, and whose map says so (ADR-0059). Rendered
-          from the detail read the card already issues. */}
-      <ExtentLine areaKm2={details?.area_km2} />
+      {/* How much ground it covers, and whose map says so, or the map's credit
+          alone on a place read from it (ADR-0059). */}
+      <PlaceMapCredit details={details} />
 
       {/* The place's pages, in words, on a line of their own (#1190). */}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1, ml: -0.5, '&:empty': { display: 'none' } }}>

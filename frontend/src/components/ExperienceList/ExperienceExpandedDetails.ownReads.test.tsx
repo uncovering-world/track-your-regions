@@ -5,7 +5,8 @@
  * under a place outside the region from the reads it waited for. Prehistoric
  * Pile Dwellings around the Alps on Switzerland's list, one part in the region
  * and one in Lombardy. A read that failed is said on the card, with a way to
- * ask again, and never drawn as an answer that had nothing to say.
+ * ask again, and never drawn as an answer that had nothing to say. A place read
+ * from an OpenStreetMap object carries the map's credit from the same read.
  */
 
 import { describe, expect, it, vi } from 'vitest';
@@ -162,5 +163,29 @@ describe("an open card whose own read failed (#657)", () => {
     card(client);
     expect(screen.getByText('Lagozza di Besnate')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
+  });
+});
+
+describe('what the card owes OpenStreetMap (ADR-0059, ADR-0277)', () => {
+  const credits = (details: object) => {
+    const client = answeredClient();
+    client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, ...details });
+    card(client);
+    return screen.queryAllByRole('link', { name: '© OpenStreetMap contributors' });
+  };
+
+  it('credits a place that is itself an object of the map, once', () => {
+    const [credit, ...others] = credits({ external_id: 'node/12853567920' });
+    expect(credit).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
+    expect(others).toEqual([]);
+  });
+
+  it('leaves the credit to the extent line where the place has one', () => {
+    expect(credits({ external_id: 'node/12853567920', area_km2: 0.056761 })).toHaveLength(1);
+    expect(screen.getByText(/Extent 5.7 ha/)).toBeInTheDocument();
+  });
+
+  it('credits nothing on a place read from elsewhere', () => {
+    expect(credits({ external_id: '1363' })).toEqual([]);
   });
 });
