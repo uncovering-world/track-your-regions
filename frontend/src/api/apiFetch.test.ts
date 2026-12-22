@@ -3,7 +3,7 @@ import { API_URL, apiFetch, setAccessToken } from './fetchUtils';
 import { AuthError, login } from './auth';
 import { fetchImageViaProxy } from './admin';
 import {
-  getExperiencesReviewQueue, postExperiencesReviewAnswer, putExperiencesReviewSetAsideBySyncLogId,
+  getExperiencesReviewQueue, getUsersMeExportCsv, postExperiencesReviewAnswer, putExperiencesReviewSetAsideBySyncLogId,
 } from './client.generated';
 
 /**
@@ -215,10 +215,11 @@ describe('a session call answered 401, by what the refresh says (#2506)', () => 
 });
 
 /**
- * An image route answers a picture, not JSON. The editor's canvas reads its
- * pixels through the proxy, so `apiFetch` hands the Blob back as it came.
+ * An image route answers a picture and an export a table, not JSON. The
+ * editor's canvas reads the picture's pixels through the proxy, and the table
+ * is saved as a file, so `apiFetch` hands the Blob back as it came.
  */
-describe('apiFetch on an image answer', () => {
+describe('apiFetch on an answer of bytes', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
   });
@@ -236,5 +237,13 @@ describe('apiFetch on an image answer', () => {
     const url = new URL(String(fetchSpy.mock.calls[0][0]));
     expect(url.pathname).toBe('/api/admin/image-proxy');
     expect(url.searchParams.get('url')).toBe(source);
+  });
+
+  it('hands a CSV answer back as bytes, so its byte-order mark is still first', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => (
+      new Response('\uFEFFName\r\n', { headers: { 'Content-Type': 'text/csv; charset=utf-8' } })
+    )));
+    const table = await getUsersMeExportCsv();
+    expect([...new Uint8Array(await table.arrayBuffer())].slice(0, 4)).toEqual([0xef, 0xbb, 0xbf, 'N'.charCodeAt(0)]);
   });
 });

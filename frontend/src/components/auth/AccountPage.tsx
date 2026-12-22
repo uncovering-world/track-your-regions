@@ -6,6 +6,7 @@ import { ChangePasswordForm } from './ChangePasswordForm';
 import { displayNameOf } from '../../utils/displayName';
 import { MapsAppSetting } from './MapsAppSetting';
 import { ReadingLanguagesSetting } from './ReadingLanguagesSetting';
+import { YourDataSection } from './YourDataSection';
 
 /** How an account signs in, in the words a person would use. */
 const PROVIDER_LABEL: Record<AuthProvider, string> = {
@@ -28,9 +29,10 @@ function signsInWithProvider(provider: AuthProvider | null): boolean {
 }
 
 /**
- * The account area: who you are, the password you sign in with, and the maps
- * app places open in — the one part a signed-out visitor sees too, since their
- * choice is kept in the browser (#1604).
+ * The account area: who you are, the password you sign in with, the maps app
+ * places open in and the languages you read, and your own data to take away.
+ * A signed-out visitor sees the two choices, since theirs are kept in the
+ * browser (#1604).
  *
  * Deliberately plain. It exists because a password that cannot be rotated is
  * the one a person keeps after a breach — the endpoint has been there since
@@ -127,6 +129,14 @@ export function AccountPage() {
 
       {maps(true)}
       {reading(true)}
+
+      <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
+        <Typography variant="h6" component="h2" gutterBottom>
+          Your data
+        </Typography>
+        <Divider sx={{ mb: 2 }} />
+        <YourDataSection />
+      </Paper>
     </Container>
   );
 }

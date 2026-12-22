@@ -298,8 +298,8 @@ async function parseJsonResponse<T>(response: Response, noContent: () => T): Pro
     const issues = fieldIssuesOf(error.details);
     throw new ApiError(refusalMessage(error.error, response.status, issues), response.status, error.error, error.code, issues, error);
   }
-  // An image route answers a picture, which the generated types call a Blob.
-  if (response.headers?.get('Content-Type')?.startsWith('image/')) return response.blob() as Promise<T>;
+  // A picture and a table are answered as bytes, which the generated types call a Blob: a table read as text loses its byte-order mark.
+  if (/^(?:image\/|text\/csv)/.test(response.headers?.get('Content-Type') ?? '')) return response.blob() as Promise<T>;
   return response.json();
 }
 
