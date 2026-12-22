@@ -375,7 +375,7 @@ export function visitOfRow(row: { experience_id: number | null; treasure_id: num
  * visit's place) says. A visit on a folded place is kept for the merge's
  * undo and never read or written (#2120).
  */
-function liveVisitSql(v: string, vp: string): string {
+export function liveVisitSql(v: string, vp: string): string {
   return `(${v}.experience_id IS NULL OR ${vp}.merged_into_id IS NULL)`;
 }
 

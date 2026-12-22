@@ -162,6 +162,20 @@ export const authenticatedLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later' },
 });
 
+/**
+ * A traveller's download of everything they recorded (#591): a whole-account
+ * read, which holds one pool client for its transaction and runs a statement
+ * per world view, so sixty a minute of it from one address could keep the pool
+ * from every other request. Six are both files and a few tries again.
+ */
+export const dataExportLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 6,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many downloads, please try again in a minute' },
+});
+
 // =============================================================================
 // Expensive Admin Operation Rate Limiter
 // =============================================================================

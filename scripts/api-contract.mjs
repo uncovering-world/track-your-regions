@@ -66,6 +66,8 @@ export const EXCLUDED = {
   getAuthGoogleCallback: 'finishes a Google sign-in the lane never started',
   getAuthApple: 'redirects to Apple',
   getAdminDataAssertions: 'runs every catalogue check, and is limited to five calls a minute on purpose',
+  getUsersMeExport: 'reads a whole account, and is limited to six calls a minute on purpose',
+  getUsersMeExportCsv: 'shares the limit of getUsersMeExport',
   getWorldViewsRegionsByRegionIdGeometryComputeStream: 'computes and stores a region geometry',
   getAdminWvImportMatchesByWorldViewIdColorMatchStream: 'starts the colour-match pipeline',
   getAdminWvImportMatchesByWorldViewIdCoverageStream: 'runs the coverage analysis',
