@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: whale-watching
+statements:
+  name: Whale watching
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/things-to-do/nature-and-parks/whale-watching"}
+  season: {value: "open:05/11", source: "https://www.sydney.com/things-to-do/nature-and-parks/whale-watching"}
+  season_rule: {value: "May to November: most whales pass northward in late June and early July, mothers with calves southward in October and November", source: "https://www.sydney.com/things-to-do/nature-and-parks/whale-watching"}
+  access: {value: open, source: "https://www.sydney.com/things-to-do/nature-and-parks/whale-watching", note: "free from the headlands; boats daily in the season"}
+  picture: "Whale Watching in Sydney.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://www.sydney.com/things-to-do/nature-and-parks/whale-watching"
+  - "https://www.nationalparks.nsw.gov.au/wild-about-whales/whale-watching-tips-and-guidelines"
+  - "https://www.nationalparks.nsw.gov.au/wild-about-whales/top-whale-watching-spots"
+  - "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/approaching-marine-mammals-in-nsw/approach-distances-for-whales-dolphins-and-dugongs"
+unmodelled:
+  - fact: "Whales are watched from many headlands, Cape Solander, North Head, South Head and Barrenjoey among them, and from boats out of Circular Quay, Darling Harbour and Manly"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Some forty thousand humpback whales pass Sydney every year, north to warm water in autumn and winter and back in
+  spring. Boats go out to them, and may come no nearer than 100 metres, or 300 where there is a calf; from Cape
+  Solander, where there is a covered platform, field glasses are enough. Take something warm: most of the season is
+  winter. Manly Ocean Adventures is one firm of several.

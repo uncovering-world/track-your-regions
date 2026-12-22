@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sculpture-by-the-sea
+ids: {wikidata: Q7439458}
+statements:
+  name: Sculpture by the Sea
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://sculpturebythesea.com/bondi/"}
+  held_at:
+    - {value: bondi-to-coogee-coastal-walk, source: "https://sculpturebythesea.com/bondi/", note: "on its first 2 km, from Bondi to Tamarama"}
+    - {value: tamarama-beach, source: "https://www.sydney.com/events/sculpture-by-the-sea", note: "where it ends"}
+  season: {value: "held:10/11", source: "https://www.sydney.com/events/sculpture-by-the-sea", note: "16 October to 2 November in 2026"}
+  season_rule: {value: "Eighteen days from the second half of October to early November", source: "https://sculpturebythesea.com/bondi/"}
+  occurrence: {from: "2027-10-22", until: "2027-11-08", source: "https://sculpturebythesea.com/bondi/"}
+  access: {value: open, source: "https://sculpturebythesea.com/bondi/", note: "free, on a public path; a voluntary contribution is asked for"}
+  website: https://sculpturebythesea.com/bondi/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sculpture_by_the_Sea"
+  picture: "Sculptures by the Sea (01).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://sculpturebythesea.com/bondi/"
+  - "https://en.wikipedia.org/wiki/Sculpture_by_the_Sea"
+  - "https://sculpturebythesea.com/about/history/"
+  - "https://www.sydney.com/events/sculpture-by-the-sea"
+unmodelled:
+  - fact: "Sculpture by the Sea was first held in 1997, for one day and in daylight only, and for several days from 1998"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  More than a hundred sculptures by artists from Australia and abroad stand for eighteen days on the cliffs, rocks and sand of the path from Bondi to Tamarama. David Handley began it.
+  The subject is the exhibition at Bondi: a sister show under the same name is held at Cottesloe, near Perth, in March.
+  Some half a million people walk the two kilometres while it stands.

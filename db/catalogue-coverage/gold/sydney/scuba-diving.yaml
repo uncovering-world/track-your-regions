@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: scuba-diving
+statements:
+  name: Scuba diving
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/best-scuba-diving-in-sydney"}
+  access: {value: open, source: "https://www.sydney.com/articles/best-scuba-diving-in-sydney", note: "for certified divers; courses and a first dive with a teacher are to be had"}
+  picture: {rule: "A diver at one of Sydney's sites, best with a weedy sea dragon or a grey nurse shark", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.sydney.com/articles/best-scuba-diving-in-sydney"
+  - "https://divebondi.com.au/"
+  - "https://www.sydney.com/articles/best-snorkelling-in-sydney"
+unmodelled:
+  - fact: "Sydney is dived at many sites, Shelly Beach, Bare Island, Chowder Bay, Gordons Bay, Long Reef and the wreck of the Valiant off Barrenjoey among them"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Weedy sea dragons off Kurnell, sponge gardens at Bare Island, White's seahorses on the nets of Chowder Bay, and grey
+  nurse sharks, off Long Reef. Many sites are entered from the shore. The Valiant, a tug on the bottom at 27 metres
+  off Barrenjoey, needs a boat.

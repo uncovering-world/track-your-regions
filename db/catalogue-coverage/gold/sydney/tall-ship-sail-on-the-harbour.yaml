@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tall-ship-sail-on-the-harbour
+statements:
+  name: Tall ship sail on Sydney Harbour
+  alias: [Tall ship sail on the harbour]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://sydneytallships.com.au/cruise/afternoon-discovery-cruise/"}
+  held_at:
+    - {value: sydney-harbour-port-jackson, source: "https://sydneytallships.com.au/cruise/afternoon-discovery-cruise/"}
+    - {value: the-rocks, source: "https://sydneytallships.com.au/cruise/afternoon-discovery-cruise/", note: "the ships leave from Campbell's Cove"}
+  access: {value: open, source: "https://sydneytallships.com.au/cruise/afternoon-discovery-cruise/", note: "by ticket, daily; 79 dollars for an adult"}
+  website: https://sydneytallships.com.au/
+  picture: "Southern Swan (ship, 1922) and the Sydney Harbour Bridge.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://sydneytallships.com.au/cruise/afternoon-discovery-cruise/"
+  - "https://sydneytallships.com.au/cruise/learn-the-ropes-tall-ship-sail-training-cruise/"
+  - "https://www.sydney.com/things-to-do/tours/sydney-harbour-tall-ships"
+notes: |
+  An hour and a half under canvas, wind allowing, past the Opera House and Fort Denison and under the bridge, on one
+  of two old square-riggers, the Southern Swan and the Søren Larsen. Passengers may haul on a rope or steer, and for a
+  further charge climb the mast in a harness. A longer trip, Learn the Ropes, is for those who want to work the ship.
+  The barque James Craig, which has a file of its own, takes passengers out to sea at weekends.

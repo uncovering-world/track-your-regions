@@ -5999,3 +5999,255 @@
   subject: sydney/the-hydro-majestic
   class: person-tie
   missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+- fact: "BridgeClimb was launched on 1 October 1998"
+  subject: sydney/bridgeclimb
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The first recorded owner of a fish and chip shop in Australia is Athanasias Comino, from Greece, who opened in Sydney's Oxford Street in 1879 after the pattern of a Welshman's shop"
+  subject: sydney/fish-and-chips
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Fish and chips is a dish of England, of the nineteenth century, that Australia took over"
+  subject: sydney/fish-and-chips
+  class: belongs-elsewhere
+  missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
+- fact: "Vines were first planted in the Hunter Valley in the 1820s; James Busby made the first large planting in 1825"
+  subject: sydney/hunter-valley-wine
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+- fact: "Hunter Valley has been a protected geographical indication for wine since 1 May 1996, and Hunter, the region within it, since 18 March 1997"
+  subject: sydney/hunter-valley-wine
+  class: designation
+  missing: "a protected designation of a food or drink and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+- fact: "Kayaks are hired and tours begin at many places of the harbour, among them the Spit Bridge, Manly, Kirribilli and Lavender Bay"
+  subject: sydney/kayaking-on-the-harbour
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Sydney swims at dozens of beaches and ocean pools, the Bondi Icebergs, Bronte Baths, Wylie's Baths, McIver's Ladies Baths and Mahon Pool among them"
+  subject: sydney/swimming-in-an-ocean-pool-or-at-the-beach
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Whales are watched from many headlands, Cape Solander, North Head, South Head and Barrenjoey among them, and from boats out of Circular Quay, Darling Harbour and Manly"
+  subject: sydney/whale-watching
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Sculpture by the Sea was first held in 1997, for one day and in daylight only, and for several days from 1998"
+  subject: sydney/sculpture-by-the-sea
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The first Mardi Gras was a march on the night of 24 June 1978, which ended in 53 arrests; it moved to the summer in 1981"
+  subject: sydney/sydney-gay-and-lesbian-mardi-gras
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The first Mardi Gras of 1978 was held in June, and the event was called the Sydney Gay Mardi Gras from 1981 and the Sydney Gay and Lesbian Mardi Gras from 1988"
+  subject: sydney/sydney-gay-and-lesbian-mardi-gras
+  class: founding
+  missing: "a festival's earlier form and names; a place has no period for a name and none for what it was before"
+- fact: "Vivid Sydney was first held in 2009"
+  subject: sydney/vivid-sydney
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Sydney's walkers use many tracks, in the Royal, Ku-ring-gai Chase, Sydney Harbour and Blue Mountains national parks above all"
+  subject: sydney/bushwalking
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "The old pubs of The Rocks and Millers Point are the Lord Nelson, the Hero of Waterloo and the Fortune of War, with the Endeavour Tap Rooms and Harts Pub for newer beer"
+  subject: sydney/craft-beer-and-the-historic-pubs-of-the-rocks
+  class: one-of-many-places
+  missing: "the houses of a round of pubs, for which the gold has no files that held_at could name"
+- fact: "The Sydney Festival was first held in January 1977"
+  subject: sydney/sydney-festival
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Sydney Festival uses theatres, halls and parks all over the city beside those named, among them the Roslyn Packer Theatre, the City Recital Hall and Redfern Park"
+  subject: sydney/sydney-festival
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "The fireworks on the harbour at the New Year began in 1976"
+  subject: sydney/sydney-new-year-s-eve-fireworks
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Many firms take people out on the harbour, from Circular Quay, Darling Harbour, Manly Cove and other wharves"
+  subject: sydney/harbour-cruise-or-sailing-on-sydney-harbour
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Palm Beach has stood in for Summer Bay in the television series Home and Away since 1988"
+  subject: sydney/home-and-away-filming-locations-at-palm-beach
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The Sydney to Hobart Yacht Race was first sailed in 1945, when Rani won it"
+  subject: sydney/sydney-to-hobart-yacht-race-start
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Cricket is played above all at the Sydney Cricket Ground; rugby league is played on the home grounds of nine clubs and in the stadiums at Moore Park, Parramatta and Sydney Olympic Park"
+  subject: sydney/a-cricket-or-rugby-league-match
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Aboriginal guides lead tours in The Rocks, the Royal Botanic Garden, Barangaroo and Bondi, on the water and over the arch of the bridge"
+  subject: sydney/aboriginal-cultural-tours
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "The Biennale of Sydney was first held in 1973, in the exhibition hall of the new Opera House"
+  subject: sydney/biennale-of-sydney
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The 25th Biennale was shown at the White Bay Power Station and at Penrith Regional Gallery too"
+  subject: sydney/biennale-of-sydney
+  class: one-of-many-places
+  missing: "the other places of a festival, for which the gold has no file that held_at could name"
+- fact: "Sydney is cycled on many paths, the Bay Run, the Narrabeen Lagoon Trail, the Cooks River path and the drive round Centennial Park among them"
+  subject: sydney/cycling
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Greek food is sold in Marrickville and Brighton-Le-Sands by many cafés, cake shops and restaurants, the Corinthian Rotisserie, the Athena Cake Shop and the Lamia Super Deli among them"
+  subject: sydney/greek-food-in-marrickville-and-brighton-le-sands
+  class: one-of-many-places
+  missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+- fact: "Lunar New Year is kept with festivals of their own in Cabramatta, Burwood, Chatswood, Eastwood and Hurstville"
+  subject: sydney/lunar-new-year-festival
+  class: one-of-many-places
+  missing: "festivals of the same feast elsewhere in the city; held_at names where this one is held"
+- fact: "Sydney is dived at many sites, Shelly Beach, Bare Island, Chowder Bay, Gordons Bay, Long Reef and the wreck of the Valiant off Barrenjoey among them"
+  subject: sydney/scuba-diving
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "The Sydney Royal Easter Show was first held in 1823, at Parramatta"
+  subject: sydney/sydney-royal-easter-show
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Vietnamese food is sold in Cabramatta by many restaurants, bakeries and stalls, Pho Tau Bay, Tan Viet Noodle House and Viet Hoa Hot Bread among them"
+  subject: sydney/vietnamese-food-in-cabramatta
+  class: one-of-many-places
+  missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+- fact: "Sydney's windsurfers and kitesurfers use Botany Bay, Long Reef, Collaroy, Balmoral and Cronulla"
+  subject: sydney/windsurfing-and-kitesurfing
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Yum cha is a custom of the Cantonese south of China, of Guangdong, Guangxi, Hong Kong and Macau, which came to Sydney with its emigrants"
+  subject: sydney/yum-cha-in-chinatown
+  class: belongs-elsewhere
+  missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
+- fact: "The Archibald Prize was first awarded in 1921"
+  subject: sydney/archibald-prize-exhibition
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Australia Day Regatta has been sailed on the harbour since 1837 and the Tall Ships Race since 1994"
+  subject: sydney/australia-day-on-the-harbour
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Bonza Bike Tours has led rides since 2004"
+  subject: sydney/bonza-bike-tours
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "Carols in the Domain was first held in 1983"
+  subject: sydney/carols-in-the-domain
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The City2Surf was first run on 5 September 1971, by some two thousand people"
+  subject: sydney/city2surf
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The City2Surf is a race over a course of 14 km, from the city by William Street, Rose Bay and Heartbreak Hill to Bondi"
+  subject: sydney/city2surf
+  class: vocabulary
+  missing: "a length for an event: line and length_km belong to a route, and a race has the shape none"
+- fact: "Sydney is fished from wharves, rocks and boats all over the harbour, Pittwater, Botany Bay and the coast"
+  subject: sydney/fishing
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Where the flat white began is disputed: Alan Preston put it on his menu in Sydney in 1985 and said that he brought it from far north Queensland, cafés of Auckland and Wellington claim it for New Zealand in the 1980s, and the historian Ian Bersten thinks that it began in England in the 1950s"
+  subject: sydney/flat-white
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "A review of a Sydney café named a flat white in May 1983"
+  subject: sydney/flat-white
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+- fact: "Ghost tours are led at Parramatta, Campbelltown and Picton too"
+  subject: sydney/ghost-tours
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "The Golden Slipper was first run in 1957"
+  subject: sydney/golden-slipper
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Golf is played on many courses, public Moore Park and the private New South Wales Golf Club at La Perouse among them"
+  subject: sydney/golf
+  class: one-of-many-places
+  missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+- fact: "Italian food is sold in Leichhardt and Haberfield by many cafés, pastry shops and restaurants, none of which is the one"
+  subject: sydney/italian-food-in-leichhardt-and-haberfield
+  class: one-of-many-places
+  missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+- fact: "Kangaroo has been eaten by the Aboriginal people of Australia for more than forty thousand years; as food for people its sale was made legal in New South Wales in 1993"
+  subject: sydney/kangaroo
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Kangaroo is a meat of the whole continent, not of Sydney"
+  subject: sydney/kangaroo
+  class: belongs-elsewhere
+  missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
+- fact: "Kosher and Jewish food is sold in Bondi by a handful of shops and restaurants"
+  subject: sydney/kosher-and-jewish-food-in-bondi
+  class: one-of-many-places
+  missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+- fact: "The meat pie is eaten all over Australia and New Zealand, and is not a dish of Sydney's own"
+  subject: sydney/meat-pie
+  class: belongs-elsewhere
+  missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
+- fact: "The Newtown Festival was held yearly from 1978"
+  subject: sydney/newtown-festival
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "Australia and New Zealand both claim the pavlova: a New Zealand recipe of 1929 is set against the cake of Bert Sachse at a hotel in Perth in 1935, and two writers trace it to a German and Austrian meringue cake"
+  subject: sydney/pavlova
+  class: uncertain
+  missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+- fact: "A recipe by the name of pavlova was printed in New Zealand in 1911 for a frozen sweet and in Sydney in 1926 for a jelly; the first for a cake is New Zealand's, of 1929"
+  subject: sydney/pavlova
+  class: first-date
+  missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+- fact: "Portuguese food is sold in Petersham by several restaurants, bakeries and shops, none of which is the one"
+  subject: sydney/portuguese-food-in-petersham
+  class: one-of-many-places
+  missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+- fact: "Boats have been let at Audley Boatshed since 1893"
+  subject: sydney/rowing-and-canoeing-from-audley-boatshed
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The first flying boat left Rose Bay on 5 July 1938, for London, a journey of ten days"
+  subject: sydney/seaplane-flight-from-rose-bay
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The Sydney Film Festival was first held in June 1954, at the University of Sydney"
+  subject: sydney/sydney-film-festival
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Sydney Film Festival shows its films at cinemas in the city, Newtown, Cremorne and Randwick beside the houses named"
+  subject: sydney/sydney-film-festival
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "The Sydney Fringe was first held in September 2010"
+  subject: sydney/sydney-fringe-festival
+  class: first-date
+  missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+- fact: "The Sydney Fringe puts on more than 350 events in over 70 venues all over the city"
+  subject: sydney/sydney-fringe-festival
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "An earlier Sydney Fringe Festival was held at Bondi from 1994 to 2002"
+  subject: sydney/sydney-fringe-festival
+  class: founding
+  missing: "an earlier festival of the same name; a place has no field for what bore its name before"
+- fact: "Guided walks through The Rocks have been led since 1978"
+  subject: sydney/walking-tour-of-the-rocks
+  class: first-date
+  missing: "a start of an activity, which states no stood"
+- fact: "The Sydney Gay and Lesbian Mardi Gras has more than a hundred events, in theatres, clubs and cinemas all over the city"
+  subject: sydney/sydney-gay-and-lesbian-mardi-gras
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+- fact: "Vivid Sydney has concerts, talks and dinners at other houses all over the city beside the places of its lights"
+  subject: sydney/vivid-sydney
+  class: one-of-many-places
+  missing: "the other places of a festival, which held_at would have to name whole and no page read lists"

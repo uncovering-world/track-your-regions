@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-film-festival
+ids: {wikidata: Q260979}
+statements:
+  name: Sydney Film Festival
+  alias: [SFF]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Sydney_Film_Festival"}
+  held_at:
+    - {value: state-theatre, from: "1974", source: "https://en.wikipedia.org/wiki/Sydney_Film_Festival", note: "the flagship"}
+    - {value: art-gallery-of-new-south-wales, source: "https://en.wikipedia.org/wiki/Sydney_Film_Festival"}
+    - {value: sydney-opera-house, source: "https://en.wikipedia.org/wiki/Sydney_Film_Festival", note: "the Playhouse"}
+    - {value: sydney-town-hall, source: "https://www.sff.org.au/", note: "the festival hub, in the lower hall"}
+    - {value: martin-place, source: "https://www.sff.org.au/", note: "a free outdoor screen"}
+    - {value: rose-bay, from: "1968", until: "1973", source: "https://en.wikipedia.org/wiki/Sydney_Film_Festival", note: "the Wintergarden"}
+  season: {value: "held:06/06", source: "https://en.wikipedia.org/wiki/Sydney_Film_Festival"}
+  season_rule: {value: "Twelve days in June", source: "https://en.wikipedia.org/wiki/Sydney_Film_Festival"}
+  occurrence: {from: "2027-06-09", until: "2027-06-20", source: "https://cms.sff.org.au/wp-content/uploads/2026/10/26-10-12-SFF2027-Submissions-Open-MR.pdf", note: "the 74th"}
+  access: {value: open, source: "https://www.sff.org.au/about/our-organisation/", note: "ticketed by film"}
+  website: https://www.sff.org.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Film_Festival"
+  picture: "Sydney Film Festival (8957650845).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Film_Festival"
+  - "https://www.sff.org.au/"
+  - "https://cms.sff.org.au/wp-content/uploads/2026/10/26-10-12-SFF2027-Submissions-Open-MR.pdf"
+  - "https://www.sff.org.au/about/our-organisation/"
+unmodelled:
+  - fact: "The Sydney Film Festival was first held in June 1954, at the University of Sydney"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Sydney Film Festival shows its films at cinemas in the city, Newtown, Cremorne and Randwick beside the houses named"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  More than 240 films from some seventy countries in twelve days. Twelve of them compete for the Sydney Film Prize; the evenings at the State Theatre, a picture palace, are the ones to go to.
+  It went online in 2020, and in 2021 was moved to November.

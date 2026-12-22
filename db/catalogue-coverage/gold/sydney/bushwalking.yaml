@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bushwalking
+statements:
+  name: Bushwalking
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/hikes-near-sydney-accessible-by-public-transport"}
+  season_rule: {value: "All year; tracks and whole parks are closed on days of fire danger and after heavy rain", source: judgement, note: "the parks give out alerts and closures by the day"}
+  access: {value: open, source: "https://www.sydney.com/articles/hikes-near-sydney-accessible-by-public-transport", note: "free on the tracks"}
+  picture: "269 National Pass, Wentworth Falls, Oct 79 (52157112721).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.sydney.com/articles/hikes-near-sydney-accessible-by-public-transport"
+unmodelled:
+  - fact: "Sydney's walkers use many tracks, in the Royal, Ku-ring-gai Chase, Sydney Harbour and Blue Mountains national parks above all"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  What others call hiking. Much of the country round the city is national park, and a good part of it is reached by
+  train: the Royal National Park in the south, Ku-ring-gai Chase in the north, the Blue Mountains in the west. Look at
+  the park's alerts before setting out. The great walks, the National Pass at Wentworth Falls and that from Bondi to
+  Coogee among them, have files of their own.

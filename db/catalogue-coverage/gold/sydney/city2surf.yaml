@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: city2surf
+ids: {wikidata: Q5122945}
+statements:
+  name: City2Surf
+  alias: [City to Surf]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://city2surf.com.au/event-info/course-info/"}
+  held_at:
+    - {value: hyde-park, source: "https://city2surf.com.au/event-info/course-info/", note: "the start, where Park Street and College Street meet beside it"}
+    - {value: rose-bay, source: "https://city2surf.com.au/event-info/course-info/", note: "on the way"}
+    - {value: bondi-beach, source: "https://city2surf.com.au/event-info/course-info/", note: "the finish, on Queen Elizabeth Drive"}
+    - {value: vaucluse, source: "https://city2surf.com.au/event-info/course-info/", note: "on the way"}
+  season: {value: "held:08-08/08-14", source: "https://en.wikipedia.org/wiki/City2Surf_(Sydney)"}
+  season_rule: {value: "The second Sunday of August, in the morning", source: "https://en.wikipedia.org/wiki/City2Surf_(Sydney)"}
+  occurrence: {from: "2027-08-08", until: "2027-08-08", source: "https://city2surf.com.au/"}
+  access: {value: open, source: "https://city2surf.com.au/", note: "for all who enter; the places have sold out three years running"}
+  website: https://city2surf.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/City2Surf_(Sydney)"
+  picture: "City2Surf runners, 2007 (cropped).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://city2surf.com.au/event-info/course-info/"
+  - "https://en.wikipedia.org/wiki/City2Surf_(Sydney)"
+  - "https://city2surf.com.au/"
+  - "https://city2surf.com.au/history/c2s-history/"
+  - "https://city2surf.com.au/history/news/elite-field-2026/"
+unmodelled:
+  - fact: "The City2Surf was first run on 5 September 1971, by some two thousand people"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The City2Surf is a race over a course of 14 km, from the city by William Street, Rose Bay and Heartbreak Hill to Bondi"
+    missing: "a length for an event: line and length_km belong to a route, and a race has the shape none"
+notes: |
+  A fun run of 14 km from the edge of Hyde Park to the sea at Bondi, with some ninety thousand runners and walkers, bands on the way and many in costume; it calls itself the largest of the world.
+  Heartbreak Hill, the climb of about two kilometres from Rose Bay, is where it is lost. San Francisco's Bay to Breakers was the model.
+  In 2020 and 2021 it was run apart, each entrant alone.

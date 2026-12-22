@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kosher-and-jewish-food-in-bondi
+statements:
+  name: Kosher and Jewish food in Bondi
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Bondi_Beach"}
+  held_at: {value: bondi-beach, source: "https://en.wikipedia.org/wiki/Bondi_Beach"}
+  picture: {rule: "A Jewish bakery, delicatessen or kosher restaurant of Bondi, or a dish served there", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+
+sources:
+  - "https://en.wikipedia.org/wiki/Bondi_Beach"
+  - "https://www.sbs.com.au/food/article/featured-businesses-jewish/0meybdrz7"
+  - "https://www.jwire.com.au/melbourne-kosher-eatery-opens-in-sydney/"
+  - "https://tablejourney.com/australia/sydney/dietary/kosher/"
+unmodelled:
+  - fact: "Kosher and Jewish food is sold in Bondi by a handful of shops and restaurants"
+    missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+notes: |
+  Many Jewish migrants from Poland, Russia, Hungary and Germany settled in Bondi after the Second World War: a kosher
+  butcher, groceries and small restaurants on and around Hall Street. The restaurants under rabbinical supervision
+  have changed since 2018. Whoever keeps kosher asks for the current certificate first. In December 2025 gunmen
+  attacked a Hanukkah gathering at the beach and killed fifteen people.

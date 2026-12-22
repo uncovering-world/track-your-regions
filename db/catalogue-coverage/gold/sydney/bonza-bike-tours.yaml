@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bonza-bike-tours
+statements:
+  name: Bonza Bike Tours
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/things-to-do/tours/bonza-bike-tours"}
+  held_at: {value: the-rocks, source: "https://www.sydney.com/things-to-do/tours/bonza-bike-tours", note: "where the tours begin, at 30 Harrington Street"}
+  access: {value: open, source: "https://bonzabiketours.com/tours/sydney-classic-tour/", note: "by booking; closed on Christmas Day, Boxing Day, New Year's Day, Australia Day, Good Friday and Anzac Day. The Sydney Classic takes four hours from 10:30 am, for 149 dollars"}
+  website: https://bonzabiketours.com/
+  picture: "Bonza Bike Tours - Helmet.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.sydney.com/things-to-do/tours/bonza-bike-tours"
+  - "https://bonzabiketours.com/tours/sydney-classic-tour/"
+  - "https://bonzabiketours.com/tours/"
+  - "https://bonzabiketours.com/"
+unmodelled:
+  - fact: "Bonza Bike Tours has led rides since 2004"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A firm in The Rocks with guides, bicycles and red helmets. Its best known ride, the Sydney Classic, is an easy round
+  of the centre: over the harbour bridge, by the Opera House, Hyde Park, Chinatown and Darling Harbour, with a stop at
+  an old pub. There are a shorter one, a longer one over the bridge to North Sydney, and one at Manly. It hires out
+  bicycles too, for those who would rather go alone.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biennale-of-sydney
+ids: {wikidata: Q857674}
+statements:
+  name: Biennale of Sydney
+  alias: [Sydney Biennale]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Biennale_of_Sydney"}
+  held_at:
+    - {value: art-gallery-of-new-south-wales, from: "2026-03-14", until: "2026-06-14", source: "https://www.biennaleofsydney.art/biennale/25th-biennale-of-sydney-2026/"}
+    - {value: campbelltown-arts-centre, from: "2026-03-14", until: "2026-06-14", source: "https://www.biennaleofsydney.art/biennale/25th-biennale-of-sydney-2026/"}
+    - {value: chau-chak-wing-museum, from: "2026-03-14", until: "2026-06-14", source: "https://www.biennaleofsydney.art/biennale/25th-biennale-of-sydney-2026/"}
+  season: {value: "held:03/06", source: "https://www.biennaleofsydney.art/biennale/25th-biennale-of-sydney-2026/"}
+  season_rule: {value: "Every second year, in the even ones, for about three months from March", source: "https://www.biennaleofsydney.art/about-us/", note: "so since 2014; the earlier ones were held in the middle of the year"}
+  occurrence: {from: "2026-03-14", until: "2026-06-14", source: "https://www.biennaleofsydney.art/biennale/25th-biennale-of-sydney-2026/", note: "the 25th. The 26th is for 2028; its days are not announced"}
+  access: {value: open, source: "https://www.biennaleofsydney.art/biennale/25th-biennale-of-sydney-2026/", note: "many of its tours, talks and workshops are free"}
+  website: https://www.biennaleofsydney.art/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Biennale_of_Sydney"
+  picture: "Crushedcaroperahouse.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Biennale_of_Sydney"
+  - "https://www.biennaleofsydney.art/biennale/25th-biennale-of-sydney-2026/"
+  - "https://www.biennaleofsydney.art/about-us/"
+unmodelled:
+  - fact: "The Biennale of Sydney was first held in 1973, in the exhibition hall of the new Opera House"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The 25th Biennale was shown at the White Bay Power Station and at Penrith Regional Gallery too"
+    missing: "the other places of a festival, for which the gold has no file that held_at could name"
+notes: |
+  An exhibition of contemporary art from all the world, spread over museums and old industrial halls, every second
+  year; it is the third oldest biennial, after Venice and São Paulo. Franco Belgiorno-Nettis, whose firm was
+  Transfield, founded it. There is none in 2027. The venues change from one edition to the next, so the three named
+  are those of 2026. That of 2020 was closed ten days after it opened, and went online.

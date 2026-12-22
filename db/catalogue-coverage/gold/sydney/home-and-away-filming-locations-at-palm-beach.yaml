@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: home-and-away-filming-locations-at-palm-beach
+statements:
+  name: Home and Away filming locations at Palm Beach
+  alias: [Home and Away tour]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.tourstogo.com.au/things-to-do/visit-home-aways-summer-bay/"}
+  held_at:
+    - {value: palm-beach, source: "https://www.tourstogo.com.au/things-to-do/visit-home-aways-summer-bay/", note: "the surf club, the beach and the boathouse"}
+    - {value: barrenjoey-lighthouse, source: "https://www.tourstogo.com.au/things-to-do/visit-home-aways-summer-bay/"}
+    - {value: the-boathouse-palm-beach, source: "https://www.tourstogo.com.au/things-to-do/visit-home-aways-summer-bay/"}
+  access: {value: open, source: "https://www.tourstogo.com.au/things-to-do/visit-home-aways-summer-bay/", note: "free to walk round on one's own; private firms run tours from the city"}
+  picture: "Home and Away Filming.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.tourstogo.com.au/things-to-do/visit-home-aways-summer-bay/"
+  - "https://palmbeachnews.com.au/home-and-away-filming-moves-from-palm-beach-to-western-australia/"
+  - "https://hellomanly.com.au/listing/official-home-and-away-tour-to-summer-bay/"
+  - "https://en.wikipedia.org/wiki/Home_and_Away"
+unmodelled:
+  - fact: "Palm Beach has stood in for Summer Bay in the television series Home and Away since 1988"
+    missing: "a start of an activity, which states no stood"
+notes: |
+  Summer Bay, the seaside town of the serial Home and Away, is Palm Beach at the northern tip of the city, an hour or
+  so by road. The surf club, the boathouse and the lighthouse on the headland lie within a few hundred metres of each
+  other, and one sees them on one's own in an afternoon. Filming days are not announced, so no tour can promise the
+  cast. The rooms of the houses are in a studio in the city. Tours run all the year. Celeb Time Tours leaves The Rocks
+  at 10:30 am and ends at Manly about 3:30 pm: most Mondays and Tuesdays for a likely day of filming, Wednesday and
+  Friday to Sunday with an actor. Its days are those of a page of January 2025, so ask before planning on one. A part
+  of the story was filmed in Western Australia in 2026, and Palm Beach stays the main place.

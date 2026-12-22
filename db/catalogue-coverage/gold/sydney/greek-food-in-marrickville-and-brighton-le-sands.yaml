@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: greek-food-in-marrickville-and-brighton-le-sands
+statements:
+  name: Greek food in Marrickville and Brighton-Le-Sands
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/destinations/sydney/inner-sydney/marrickville"}
+  held_at:
+    - {value: marrickville, source: "https://www.sydney.com/destinations/sydney/inner-sydney/marrickville"}
+    - {value: brighton-le-sands, source: "https://en.wikipedia.org/wiki/Brighton-Le-Sands,_New_South_Wales"}
+  picture: {rule: "A Greek dish, cake shop or delicatessen in Marrickville or Brighton-Le-Sands", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+
+sources:
+  - "https://www.sydney.com/destinations/sydney/inner-sydney/marrickville"
+  - "https://en.wikipedia.org/wiki/Brighton-Le-Sands,_New_South_Wales"
+  - "https://www.innerwest.nsw.gov.au/news/little-greece-community-celebration"
+  - "https://en.wikipedia.org/wiki/Marrickville"
+  - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
+unmodelled:
+  - fact: "Greek food is sold in Marrickville and Brighton-Le-Sands by many cafés, cake shops and restaurants, the Corinthian Rotisserie, the Athena Cake Shop and the Lamia Super Deli among them"
+    missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+notes: |
+  Marrickville was once the hub of Sydney's Greeks, and a stretch of it is now officially Little Greece. The
+  Corinthian Rotisserie, with meat on the spit, the Athena Cake Shop and the Lamia Super Deli are the houses to look
+  for. Brighton-Le-Sands on Botany Bay has been called Little Greece by the Bay since the late 1970s, for its many
+  cafés and restaurants. Marrickville's Greek shops are fewer than they were; Vietnamese bakeries stand beside them.

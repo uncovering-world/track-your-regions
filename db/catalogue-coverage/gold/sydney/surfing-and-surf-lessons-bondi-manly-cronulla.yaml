@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing-and-surf-lessons-bondi-manly-cronulla
+statements:
+  name: Surfing and surf lessons at Bondi, Manly and Cronulla
+  
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/best-surf-beaches-in-sydney"}
+  held_at:
+    - {value: bondi-beach, source: "https://www.sydney.com/articles/best-surf-beaches-in-sydney"}
+    - {value: manly-beach, source: "https://www.sydney.com/articles/best-surf-beaches-in-sydney"}
+    - {value: cronulla-beach, source: "https://www.sydney.com/articles/best-surf-beaches-in-sydney"}
+  access: {value: open, source: "https://www.sydney.com/articles/best-surf-beaches-in-sydney", note: "free with one's own board; lessons and boards by booking"}
+  picture: "(1)Bondi Beach surfer-1.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.sydney.com/articles/best-surf-beaches-in-sydney"
+  - "https://www.sydney.com/articles/sydney-surf-trips"
+  - "https://manlysurfschool.com/"
+  - "https://letsgosurfing.com.au/"
+notes: |
+  Three beaches that take the beginner and the skilled alike, with schools and boards for hire. Manly has easy waves
+  at its south end and steeper ones farther north; at Bondi a first lesson and a champion share the water; Cronulla's
+  long sand has many breaks and, off the point, the hollow waves of Shark Island, over rock. The water between the
+  flags is for swimmers. Manly Surf School has taught since 1995. Freshwater, next to Manly, is where Australian
+  surfing is said to have begun.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-festival
+ids: {wikidata: Q7659934}
+statements:
+  name: Sydney Festival
+  alias: [Festival of Sydney]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Sydney_Festival"}
+  held_at:
+    - {value: barangaroo-reserve, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027", note: "the free festival hub of 2027, from 8 to 24 January, and The Cutaway below it"}
+    - {value: sydney-opera-house, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027"}
+    - {value: bondi-beach, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027"}
+    - {value: darling-harbour, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027"}
+    - {value: bondi-pavilion, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027"}
+    - {value: art-gallery-of-new-south-wales, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027"}
+    - {value: carriageworks, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027"}
+  season: {value: "held:01/01", source: "https://en.wikipedia.org/wiki/Sydney_Festival"}
+  season_rule: {value: "About three weeks every January", source: "https://en.wikipedia.org/wiki/Sydney_Festival"}
+  occurrence: {from: "2027-01-07", until: "2027-01-25", source: "https://www.sydneyfestival.org.au/"}
+  access: {value: open, source: "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027", note: "a part of the programme is free, the rest is ticketed by event"}
+  website: https://www.sydneyfestival.org.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Festival"
+  picture: "Symphony in the Domain 2007.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Festival"
+  - "https://www.sydneyfestival.org.au/stories/free-affordable-events-summer-2027"
+  - "https://www.sydneyfestival.org.au/"
+unmodelled:
+  - fact: "The Sydney Festival was first held in January 1977"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The Sydney Festival uses theatres, halls and parks all over the city beside those named, among them the Roslyn Packer Theatre, the City Recital Hall and Redfern Park"
+    missing: "the other places of a festival, which held_at would have to name whole and no page read lists"
+notes: |
+  The city's festival of the arts at the height of summer: theatre, dance, circus, music and large free works out of doors, more than a hundred events in three weeks.
+  It followed the Waratah Festival, a spring festival that had been held since 1956.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-slipper
+ids: {wikidata: Q4216044}
+statements:
+  name: Golden Slipper
+  alias: [Golden Slipper Stakes]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Golden_Slipper_Stakes"}
+  held_at: {value: rosehill-gardens-racecourse, source: "https://en.wikipedia.org/wiki/Golden_Slipper_Stakes"}
+  season: {value: "held:03/03", source: "https://en.wikipedia.org/wiki/Golden_Slipper_Stakes"}
+  season_rule: {value: "A Saturday in the second half of March", source: "https://www.racingnsw.com.au/wp-content/uploads/2026-27-Race-Dates-4.pdf"}
+  occurrence: {from: "2027-03-20", until: "2027-03-20", source: "https://www.racingnsw.com.au/wp-content/uploads/2026-27-Race-Dates-4.pdf"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/rosehill-gardens-racecourse", note: "by ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Slipper_Stakes"
+  picture: "AAMI (7052969315).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Golden_Slipper_Stakes"
+  - "https://www.racingnsw.com.au/wp-content/uploads/2026-27-Race-Dates-4.pdf"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/rosehill-gardens-racecourse"
+unmodelled:
+  - fact: "The Golden Slipper was first run in 1957"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The richest race in the world for horses two years old: 1,200 metres on turf, for five million dollars.
+  The day of 2027 is the one in the racing authority's calendar, which may still change.

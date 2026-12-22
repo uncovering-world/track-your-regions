@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-to-hobart-yacht-race-start
+ids: {wikidata: Q1890261}
+statements:
+  name: Start of the Sydney to Hobart Yacht Race
+  alias: [Rolex Sydney Hobart Yacht Race]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Sydney_to_Hobart_Yacht_Race"}
+  held_at: {value: sydney-harbour-port-jackson, source: "https://www.rolexsydneyhobart.com/spectators/"}
+  season: {value: "held:12-26/12-26", source: "https://en.wikipedia.org/wiki/Sydney_to_Hobart_Yacht_Race"}
+  season_rule: {value: "Every Boxing Day at 1 pm", source: "https://www.rolexsydneyhobart.com/spectators/"}
+  occurrence: {from: "2026-12-26", until: "2026-12-26", source: "https://www.rolexsydneyhobart.com/spectators/", note: "warning guns at 12:50 and 12:55"}
+  access: {value: open, source: "https://www.rolexsydneyhobart.com/spectators/", note: "free from the headlands and from the club at Darling Point; private boats keep out of an exclusion zone"}
+  website: https://www.rolexsydneyhobart.com/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_to_Hobart_Yacht_Race"
+  picture: "77th Rolex Sydney Hobart Yacht Race spectators.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_to_Hobart_Yacht_Race"
+  - "https://www.rolexsydneyhobart.com/spectators/"
+  - "https://www.rolexsydneyhobart.com/race/2026/news/pre-race/rolex-sydney-hobart-101-get-to-know-one-of-the-worlds-toughest-ocean-challenges/"
+  - "https://www.rolexsydneyhobart.com/about-the-race/history/historical-facts/"
+unmodelled:
+  - fact: "The Sydney to Hobart Yacht Race was first sailed in 1945, when Rani won it"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  What a visitor sees is the start: the fleet, with the hundred-foot maxis in front, tacks down the harbour and out through the Heads, bound for Hobart, 628 nautical miles away. The item and the article are of the whole race.
+  South Head, North Head, Watsons Bay and Shark Beach at Nielsen Park are the race's own advice for a place on land.
+  The Cruising Yacht Club of Australia runs it. It was called off in 2020.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-royal-easter-show
+ids: {wikidata: Q4215918}
+statements:
+  name: Sydney Royal Easter Show
+  alias: [Royal Easter Show, The Easter Show]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://en.wikipedia.org/wiki/Sydney_Royal_Easter_Show"}
+  held_at:
+    - {value: sydney-olympic-park, from: "1998", source: "https://en.wikipedia.org/wiki/Sydney_Royal_Easter_Show", note: "the Sydney Showground"}
+    - {value: moore-park, from: "1882~", until: "1997", source: "https://en.wikipedia.org/wiki/Sydney_Royal_Easter_Show", note: "on land given in 1881"}
+    - {value: parramatta-park, from: "1823", until: "1868", source: "https://en.wikipedia.org/wiki/Sydney_Royal_Easter_Show"}
+  season: {value: "held:03/04", source: "https://en.wikipedia.org/wiki/Sydney_Royal_Easter_Show"}
+  season_rule: {value: "Twelve days around Easter", source: "https://www.eastershow.com.au/"}
+  occurrence: {from: "2027-03-19", until: "2027-03-30", source: "https://www.eastershow.com.au/"}
+  access: {value: open, source: "https://www.eastershow.com.au/visit-us/", note: "by ticket, 56 dollars at the gate and less ahead; one goes in from 8:30 am to 7:30 pm, and the rides run until 9:30 pm"}
+  website: https://www.eastershow.com.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sydney_Royal_Easter_Show"
+  picture: "Woodchopping state rivalry.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sydney_Royal_Easter_Show"
+  - "https://www.eastershow.com.au/"
+  - "https://www.eastershow.com.au/visit-us/"
+  - "https://www.eastershow.com.au/about-us/"
+  - "https://www.eastershow.com.au/ticket-information/"
+unmodelled:
+  - fact: "The Sydney Royal Easter Show was first held in 1823, at Parramatta"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The country comes to the city: cattle, horses and other livestock are judged, axemen race through logs, and there are rides, displays of produce and a pavilion of showbags for the children. The Royal Agricultural Society of New South Wales, founded in 1822, runs it.
+  It moved from Parramatta to Prince Alfred Park in 1869, to Moore Park in the 1880s and to Homebush in 1998. It was not held in 1919, from 1942 to 1946 and in 2020.

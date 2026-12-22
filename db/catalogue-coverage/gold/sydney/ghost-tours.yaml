@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ghost-tours
+statements:
+  name: Ghost tours
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/articles/haunted-sites-and-ghost-tours-in-sydney"}
+  held_at:
+    - {value: q-station-north-head-quarantine-station, source: "https://www.sydney.com/articles/haunted-sites-and-ghost-tours-in-sydney"}
+    - {value: the-rocks, source: "https://www.sydney.com/articles/haunted-sites-and-ghost-tours-in-sydney"}
+    - {value: old-government-house-parramatta, source: "https://www.sydney.com/articles/haunted-sites-and-ghost-tours-in-sydney"}
+  access: {value: open, source: "https://www.sydney.com/articles/haunted-sites-and-ghost-tours-in-sydney", note: "by booking, after dark"}
+  picture: {rule: "A guide with lanterns and a group after dark, at the Quarantine Station or in The Rocks", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.sydney.com/articles/haunted-sites-and-ghost-tours-in-sydney"
+  - "https://www.sydney.com/things-to-do/tours/the-rocks-ghost-tours/the-rocks-ghost-tours"
+  - "https://www.sydney.com/things-to-do/tours/quarantine-ghost-tours/ghost-trackers"
+unmodelled:
+  - fact: "Ghost tours are led at Parramatta, Campbelltown and Picton too"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  History by lantern light. The one to take is at the old Quarantine Station on North Head, where ships with sickness aboard were held and many of those who landed never left: every night a tour goes round its buildings, empty paths and burial grounds.
+  In The Rocks two firms walk the lanes by night, for an hour and a half or two; twelve years is the age advised on one of them. The Quarantine Station has a milder tour for families with children from eight.

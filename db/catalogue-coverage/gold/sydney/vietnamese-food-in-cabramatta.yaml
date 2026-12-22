@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vietnamese-food-in-cabramatta
+statements:
+  name: Vietnamese food in Cabramatta
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/destinations/sydney/sydney-west/cabramatta"}
+  held_at: {value: cabramatta, source: "https://www.sydney.com/destinations/sydney/sydney-west/cabramatta", note: "around John Street and Freedom Plaza"}
+  picture: {rule: "A bowl of pho, a bread roll shop or a food stall in Cabramatta", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-west/cabramatta"
+  - "https://en.wikipedia.org/wiki/Cabramatta"
+unmodelled:
+  - fact: "Vietnamese food is sold in Cabramatta by many restaurants, bakeries and stalls, Pho Tau Bay, Tan Viet Noodle House and Viet Hoa Hot Bread among them"
+    missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
+notes: |
+  Pho at Pho Tau Bay, rolls of crusty bread with pork at Viet Hoa, rice paper rolls filled at the table at Phu Quoc,
+  egg noodles with crisp chicken at Tan Viet, in arcades and lanes among shops for herbs, spices and cloth. It is one
+  of the largest Vietnamese communities of Australia, and more than a third of the suburb's people have Vietnamese
+  forebears. Chinese, Thai, Lao and Cambodian kitchens stand among the Vietnamese ones. Guided food tours go round the
+  shops.

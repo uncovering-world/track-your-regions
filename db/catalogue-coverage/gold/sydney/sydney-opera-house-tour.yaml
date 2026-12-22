@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sydney-opera-house-tour
+statements:
+  name: Sydney Opera House Tour
+  alias: [Opera House tour]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: judgement, note: "the Opera House's"}
+  held_at: {value: sydney-opera-house, source: "https://www.sydneyoperahouse.com/tours/sydney-opera-house-tour"}
+  access: {value: open, source: "https://www.sydneyoperahouse.com/tours/sydney-opera-house-tour", note: "by ticket, daily but for 25 and 31 December 2026; an adult pays 50 dollars when booking ahead, 52 from April 2027"}
+  website: https://www.sydneyoperahouse.com/tours
+  picture: "Joan Sutherland Theatre, Sydney Opera House, 2023 01.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.sydneyoperahouse.com/tours/sydney-opera-house-tour"
+  - "https://www.sydneyoperahouse.com/tours"
+  - "https://www.sydneyoperahouse.com/tours/backstage-tour"
+notes: |
+  The way to see the inside without a ticket for a performance: an hour with a guide under the sails and into the halls, unless a rehearsal has one of them. It climbs some 300 steps; a tour by lifts is to be had. English is the main language, with tours in Chinese, French, German, Japanese, Korean and Spanish too.
+  The Backstage Tour, at seven in the morning, takes twelve people at most through the corridors, the rehearsal rooms and the orchestra pit, for two and a quarter hours with breakfast in the Green Room; it is for those of ten and older and costs four times as much.

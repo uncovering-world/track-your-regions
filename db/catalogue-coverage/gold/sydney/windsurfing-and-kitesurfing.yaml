@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: windsurfing-and-kitesurfing
+statements:
+  name: Windsurfing and kitesurfing
+  shape: none
+  is_class: true
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/long-reef-beach"}
+  season_rule: {value: "When the wind blows; on Botany Bay it comes up in the afternoon", source: "https://en.wikivoyage.org/wiki/Botany_Bay"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/long-reef-beach", note: "from public beaches"}
+  picture: "Botany Bay NSW 2019, Australia - panoramio (8).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/long-reef-beach"
+  - "https://en.wikivoyage.org/wiki/Botany_Bay"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/balmoral-beach"
+  - "https://www.sydney.com/destinations/sydney/sydney-north/northern-beaches/attractions/collaroy-beach"
+  - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla"
+unmodelled:
+  - fact: "Sydney's windsurfers and kitesurfers use Botany Bay, Long Reef, Collaroy, Balmoral and Cronulla"
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Botany Bay, wide and shallow, is the city's best known water for the windsurfer. Long Reef and Collaroy are open
+  beaches, with waves; lessons on a windsurfer are given on the sheltered bay at Balmoral.

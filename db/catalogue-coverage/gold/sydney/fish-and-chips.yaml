@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fish-and-chips
+ids: {wikidata: Q203925}
+statements:
+  name: Fish and chips
+  shape: none
+  placed_in:
+    - {value: Australia, source: "https://en.wikipedia.org/wiki/Fish_and_chips"}
+    - {value: United Kingdom, source: "https://en.wikipedia.org/wiki/Fish_and_chips", note: "where the dish comes from"}
+    - {value: New Zealand, source: "https://en.wikipedia.org/wiki/Fish_and_chips", note: "the most popular takeaway food there"}
+    - {value: Ireland, source: "https://en.wikipedia.org/wiki/Fish_and_chips"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Fish_and_chips", note: "a pub dish across the country, and a staple on its Atlantic side"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fish_and_chips"
+  picture: "Fish and Chips Ocean Foods Drummoyne.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.sydney.com/articles/best-fish-and-chips-in-sydney"
+  - "https://en.wikipedia.org/wiki/Fish_and_chips"
+unmodelled:
+  - fact: "The first recorded owner of a fish and chip shop in Australia is Athanasias Comino, from Greece, who opened in Sydney's Oxford Street in 1879 after the pattern of a Welshman's shop"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Fish and chips is a dish of England, of the nineteenth century, that Australia took over"
+    missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
+notes: |
+  Fish in batter and thick fried potatoes, eaten by the water for choice. In Sydney's shops the fish may be ling, hake or flathead, and a potato scallop, a slice of potato in batter, goes with it.
+  The beaches and the harbour are where to eat it: Watsons Bay, where doyles-on-the-beach has a file of its own, Balmoral, Manly's Shelly Beach. Petersham has a shop of name inland.

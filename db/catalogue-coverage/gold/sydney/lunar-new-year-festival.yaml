@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lunar-new-year-festival
+statements:
+  name: Sydney Lunar Festival
+  alias: [Lunar New Year Festival, Chinese New Year Festival]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/events/lunar-new-year"}
+  held_at:
+    - {value: haymarket, source: "https://www.sydney.com/events/lunar-new-year", note: "the street festival"}
+    - {value: chinatown, source: "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket"}
+    - {value: darling-harbour, source: "https://www.darlingharbour.com/whats-on/campaigns/lunar-new-year", note: "the Goat Year's programme of 2027"}
+    - {value: cockle-bay, source: "https://www.darlingharbour.com/whats-on/campaigns/lunar-new-year", note: "the dragon boats and the fireworks"}
+    - {value: chinese-garden-of-friendship, source: "https://www.sydney.com/events/lunar-new-year", note: "a workshop for children in 2026"}
+  season: {value: "held:01/03", source: "https://www.sydney.com/events/lunar-new-year", note: "it follows the lunar New Year, which falls between late January and the third week of February"}
+  season_rule: {value: "About two weeks around the lunar New Year", source: "https://www.sydney.com/events/lunar-new-year"}
+  occurrence: {from: "2026-02-14", until: "2026-03-01", source: "https://www.sydney.com/events/lunar-new-year", note: "the Year of the Horse. For the Year of the Goat Darling Harbour announces 6 to 21 February 2027, with dragon boats on the 13th and 14th"}
+  access: {value: open, source: "https://www.sydney.com/events/lunar-new-year", note: "the street events are free"}
+  website: https://www.sydney.com/events/lunar-new-year
+  picture: "Artist performing cultural dance at Chinese new year festival at Tumbalong park, Darling Harbour, Sydney 2019.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.sydney.com/events/lunar-new-year"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket"
+  - "https://www.darlingharbour.com/whats-on/campaigns/lunar-new-year"
+  - "https://www.sydney.com/destinations/sydney/sydney-west/cabramatta/events/cabramatta-lunar-new-year-festival"
+unmodelled:
+  - fact: "Lunar New Year is kept with festivals of their own in Cabramatta, Burwood, Chatswood, Eastwood and Hurstville"
+    missing: "festivals of the same feast elsewhere in the city; held_at names where this one is held"
+notes: |
+  The New Year of the Chinese, Vietnamese and Korean calendars, said to be kept here with one of the largest festivals outside Asia: lion dances, lanterns, food stalls in the lanes of Haymarket and dragon boats on Cockle Bay.
+  The suburbs keep their own days: Cabramatta's is on 20 February 2027.

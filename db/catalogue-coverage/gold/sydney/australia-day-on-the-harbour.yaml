@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: australia-day-on-the-harbour
+
+statements:
+  name: Australia Day on the harbour
+  alias: [Australia Day]
+  shape: none
+  placed_in: {value: Australia > New South Wales > Sydney, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney"}
+  held_at:
+    - {value: sydney-harbour-port-jackson, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "the Ferrython, the Tall Ships Race and the regatta"}
+    - {value: sydney-opera-house, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "the dawn reflection, and the evening concert on the forecourt"}
+    - {value: barangaroo-reserve, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "the WugulOra ceremony, on Walumil Lawns"}
+    - {value: circular-quay, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "events on the shore"}
+    - {value: the-rocks, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "the wheelchair race through its streets"}
+    - {value: sydney-harbour-bridge, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "the flags are raised at dawn; the ferries start there and the tall ships finish"}
+    - {value: bradleys-head, source: "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/events/tall-ships-race", note: "where the tall ships start"}
+  season: {value: "held:01-26/01-26", source: "https://en.wikipedia.org/wiki/Australia_Day"}
+  season_rule: {value: "Every 26 January, from dawn to the fireworks", source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney"}
+  occurrence: {from: "2027-01-26", until: "2027-01-26", source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "a Tuesday"}
+  access: {value: open, source: "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney", note: "free from the shore; the evening concert asks for a ticket, which is free"}
+  website: https://www.australiaday.org.au/
+  wikipedia_url: "https://en.wikipedia.org/wiki/Australia_Day"
+  picture: "Tall ships Australia Day 2025.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.sydney.com/destinations/sydney/sydney-city/circular-quay/events/australia-day-sydney"
+  - "https://en.wikipedia.org/wiki/Australia_Day"
+  - "https://www.australiaday.org.au/about/respectful-first-nations-engagement"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/events/australia-day-ferrython"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/events/tall-ships-race"
+  - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/events/australia-day-regatta"
+unmodelled:
+  - fact: "The Australia Day Regatta has been sailed on the harbour since 1837 and the Tall Ships Race since 1994"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The national day marks the landing of the First Fleet at Sydney Cove on 26 January 1788. On the harbour ferries race
+  from the bridge twice round Fort Denison to the Opera House, 21 guns are fired at midday, tall ships race from
+  Bradleys Head to the bridge, and the oldest regatta still sailed fills the water. For many First Nations people it
+  is a day of mourning, called Invasion Day or Survival Day; a Day of Mourning was first held in 1938. The morning
+  begins with a dawn reflection and with WugulOra, a ceremony of the Gadigal and other First Nations people at
+  Barangaroo. The article is of the national day; this file is of its keeping on Sydney's harbour.
