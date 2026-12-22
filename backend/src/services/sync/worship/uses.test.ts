@@ -14,6 +14,9 @@ import { worshipUses } from './uses.js';
 const MOSQUE = 'Q32815';
 const CHURCH = 'Q16970';
 const EASTERN_ORTHODOX_CHURCH = 'Q2031836';
+const CHAPEL = 'Q108325';
+const FILIAL_CHURCH = 'Q1129743';
+const JESUIT_CHURCH = 'Q56395672';
 const WAT = 'Q427287';
 const RELIGIOUS_BUILDING = 'Q24398318';
 const BELL_TOWER = 'Q200334';
@@ -35,6 +38,7 @@ const TREE: Record<string, string[]> = {
   [MOSQUE]: [MOSQUE, STRUCTURE_OF_WORSHIP],
   [CHURCH]: [CHURCH, STRUCTURE_OF_WORSHIP],
   [EASTERN_ORTHODOX_CHURCH]: [EASTERN_ORTHODOX_CHURCH, CHURCH, STRUCTURE_OF_WORSHIP],
+  [JESUIT_CHURCH]: [JESUIT_CHURCH, FILIAL_CHURCH, CHAPEL, CHURCH, STRUCTURE_OF_WORSHIP],
   [WAT]: [WAT, STRUCTURE_OF_WORSHIP],
   [RELIGIOUS_BUILDING]: [RELIGIOUS_BUILDING, STRUCTURE_OF_WORSHIP],
   [RAILWAY_BRIDGE]: [RAILWAY_BRIDGE, BRIDGE],
@@ -57,6 +61,10 @@ describe('worshipUses: what Places of worship reads a use as (#3133)', () => {
     expect([...(read.worship ?? [])].sort()).toEqual([MOSQUE, EASTERN_ORTHODOX_CHURCH, WAT, RELIGIOUS_BUILDING, BELL_TOWER].sort());
     expect(read.worship?.has(MUSEUM)).toBe(false);
     expect(read.worship?.has(WAREHOUSE)).toBe(false);
+  });
+
+  it('reads a Jesuit church as a church, as the kind reads a place of it (#3375)', async () => {
+    expect((await worshipUses(service(), [JESUIT_CHURCH])).types.get(JESUIT_CHURCH)).toBe('church');
   });
 
   it('asks only the classes it is given, against the kind\'s roots', async () => {

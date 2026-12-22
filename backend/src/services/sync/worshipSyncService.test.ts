@@ -42,9 +42,12 @@ vi.mock('./worship/pipeline.js', () => ({ collectPlacesOfWorship: vi.fn() }));
 vi.mock('./places/heldInMuseum.js', () => ({
   readAdmittedMuseums: vi.fn(async () => new Map()), refuseHeldInMuseums: vi.fn(async () => 0), statementsThrough: vi.fn(),
 }));
-// The places come from the pass's gather, which the mocked pipeline never asks; its trees type a cathedral and a mosque.
+// The places come from the pass's gather, which the mocked pipeline never asks; its trees type a cathedral, a mosque and a temple,
+// and the one place it read, a fixture's own, is a *templo* of the Catholic faith.
 vi.mock('./places/gather.js', () => ({
-  shareOf: vi.fn(() => ({ trees: { types: new Map([['cathedral', new Set(['Q2977'])], ['mosque', new Set(['Q32815'])]]) } })),
+  shareOf: vi.fn(() => ({ trees: { types: new Map([['cathedral', new Set(['Q2977'])], ['mosque', new Set(['Q32815'])], ['temple', new Set(['Q44539'])]]) },
+    facts: new Map([['Q9450501', { religions: ['Q1841'] }]]),
+  })),
 }));
 // The surroundings tier is its own module's (`surroundingsTier.test.ts`); here it brings nothing.
 vi.mock('./places/surroundingsTier.js', async (importOriginal) => ({
@@ -346,6 +349,20 @@ describe('what the worship run fetches', () => {
     expect(result.items.map((p) => p.type)).toEqual(['mosque']);
     expect(vi.mocked(fetchStandingFacts)).toHaveBeenCalledTimes(1);
     expect(vi.mocked(refuseNeverBuilt).mock.calls[0][2]).toBe(standing);
+  });
+
+  it('keeps a templo of a Christian faith a church once another of its classes has ended (#3375)', async () => {
+    const { fetchStandingFacts } = await import('./places/gone.js');
+    vi.mocked(fetchStandingFacts).mockResolvedValueOnce(new Map([['Q9450501', standingFactsOf({ P31: [
+      { id: 'Q9450501$a', value: 'Q44539' },
+      { id: 'Q9450501$b', value: 'Q33506', qualifiers: { P582: [{ time: '+1990-00-00T00:00:00Z', precision: 9 }] } },
+    ] } as unknown as Record<string, CompactStatement[]>)]]));
+    mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: [] });
+    collected([place({ qid: 'Q9450501', label: 'Fixture Templo', type: 'church', classes: ['Q44539', 'Q33506'], artworks: [] })]);
+
+    const result = await (await configOf()).fetchItems(progress(), []);
+
+    expect(result.items.map((p) => p.type)).toEqual(['church']);
   });
 });
 

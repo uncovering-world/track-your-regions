@@ -19,11 +19,12 @@ import { typeOf } from './worshipTest.js';
 
 /** Each use class's type and the classes of worship, read as the kind's run reads its places' types. */
 export async function worshipUses(sparql: SparqlFn, classes: readonly string[]): Promise<UseTypes> {
-  const typeRoots = TYPE_ROOTS.flatMap(({ roots }) => roots);
+  const typeRoots = TYPE_ROOTS.flatMap(({ roots, without }) => [...roots, ...(without ?? [])]);
   const under = await fetchRootsOfClasses(sparql, [...classes], [WORSHIP_ROOT, SACRED_PLACE_ROOT, SACRED_MOUNTAIN_ROOT, ...typeRoots]);
   // Each type's tree as far as these classes reach it, with its roots and the classes it matches directly, as the run's trees hold them.
-  const trees = new Map<WorshipType, ReadonlySet<string>>(TYPE_ROOTS.map(({ type, roots, direct }) => [type, new Set([
-    ...classes.filter((cls) => roots.some((root) => under.get(cls)?.includes(root))), ...roots, ...(direct ?? []),
+  const reaches = (cls: string, roots: readonly string[] = []) => roots.some((root) => under.get(cls)?.includes(root));
+  const trees = new Map<WorshipType, ReadonlySet<string>>(TYPE_ROOTS.map(({ type, roots, direct, without }) => [type, new Set([
+    ...classes.filter((cls) => reaches(cls, roots) && !reaches(cls, without)), ...roots, ...(direct ?? []),
   ])]));
   const types = new Map<string, string>();
   const worship = new Set<string>();

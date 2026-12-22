@@ -20,6 +20,10 @@ const ARTISTS_HOME_MUSEUM = 'Q11982370';
 const CASTLE = 'Q23413';
 const CHAPEL = 'Q108325';
 const CASTLE_CHAPEL = 'Q1015103';
+const FILIAL_CHURCH = 'Q1129743';
+const JESUIT_CHURCH = 'Q56395672';
+const CHURCH = 'Q16970';
+const ASHRAM = 'Q466449';
 
 /**
  * Wikidata's trees as the subset of 2026-11-23 holds them: the historic house
@@ -30,7 +34,9 @@ const TREES: Record<string, string[]> = {
   [MUSEUM]: [MUSEUM, ART_MUSEUM],
   [HISTORIC_HOUSE_MUSEUM]: [HISTORIC_HOUSE_MUSEUM, ARTISTS_HOME_MUSEUM],
   [WORSHIP_ROOT]: [WORSHIP_ROOT, CHAPEL, CASTLE_CHAPEL],
-  [CHAPEL]: [CHAPEL, CASTLE_CHAPEL],
+  [CHAPEL]: [CHAPEL, CASTLE_CHAPEL, FILIAL_CHURCH, JESUIT_CHURCH, ASHRAM],
+  [CHURCH]: [CHURCH, CHAPEL, CASTLE_CHAPEL, FILIAL_CHURCH, JESUIT_CHURCH, ASHRAM],
+  [FILIAL_CHURCH]: [FILIAL_CHURCH, JESUIT_CHURCH],
 };
 
 const ENTITY = 'http://www.wikidata.org/entity/';
@@ -84,5 +90,17 @@ describe('fetchWorshipTrees: what a museum is', () => {
     const run = runner();
     await fetchWorshipTrees(run);
     expect(run.unpaced()).toBe(0);
+  });
+});
+
+describe('fetchWorshipTrees: what a type is', () => {
+  it('leaves out of the chapels the churches Wikidata files under them, and an ashram out of both (#3375)', async () => {
+    const { types } = await fetchWorshipTrees(runner());
+    const chapels = types.get('chapel');
+    expect(chapels?.has(CASTLE_CHAPEL)).toBe(true);
+    expect(chapels?.has(FILIAL_CHURCH)).toBe(false);
+    expect(chapels?.has(JESUIT_CHURCH)).toBe(false);
+    expect(types.get('church')?.has(JESUIT_CHURCH)).toBe(true);
+    expect([...types].filter(([, classes]) => classes.has(ASHRAM))).toEqual([]);
   });
 });

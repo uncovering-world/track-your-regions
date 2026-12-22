@@ -210,6 +210,49 @@ export const RETREAT_CLASSES: Record<string, string> = {
   Q106115017: 'retreat center',
 };
 
+/** `temple`, matched as a row's own class: any building of any faith in some languages' words (`typeOf`). */
+export const GENERIC_TEMPLE = 'Q44539';
+
+/**
+ * The Christian faiths (`P140`) that make a place stating only the generic
+ * *temple* a church (`typeOf`, #3375): the branches, and the church bodies the
+ * catalogue's places name, read from it on 2026-12-23. The Church of Jesus
+ * Christ of Latter-day Saints (Q42504) is left out: its temples are temples.
+ */
+export const CHRISTIAN_FAITHS: Record<string, string> = {
+  Q5043: 'Christianity',
+  Q1841: 'Catholicism',
+  Q9592: 'Catholic Church',
+  Q3333484: 'Eastern Orthodoxy',
+  Q35032: 'Eastern Orthodox Church',
+  Q23540: 'Protestantism',
+  Q597526: 'Latin Church',
+  Q472189: 'Ukrainian Greek Catholic Church',
+  Q7970362: 'Greek Orthodoxy',
+  Q60995: 'Russian Orthodox Church',
+  Q188814: 'Serbian Orthodox Church',
+  Q181901: 'Romanian Orthodox Church',
+  Q192173: 'Georgian Orthodox Church',
+  Q242758: 'Bulgarian Orthodox Church',
+  Q598783: 'Belarusian Orthodox Church',
+  Q752474: 'Ukrainian Orthodox Church (Moscow Patriarchate)',
+  Q906685: 'Macedonian Orthodox Church',
+  Q683724: 'Armenian Apostolic Church',
+  Q198998: 'Coptic Orthodox Church',
+  Q179829: 'Ethiopian Orthodox Tewahedo Church',
+  Q210540: 'Syriac Orthodox Church',
+  Q75809: 'Lutheranism',
+  Q6423963: 'Anglicanism',
+  Q82708: 'Church of England',
+  Q682443: 'Episcopal Church',
+  Q170111: 'Protestant Church in Germany',
+  Q391951: 'Protestant Church in the Netherlands',
+  Q1379849: 'Evangelical Lutheran Church of Finland',
+  Q666860: 'Church of Norway',
+  Q749243: 'Church of Sweden',
+  Q855585: 'Church of Denmark',
+};
+
 /** What a reader filters a place of worship by. */
 export type WorshipType = PlaceTypeOf<'places-of-worship'>;
 
@@ -240,11 +283,16 @@ export type WorshipType = PlaceTypeOf<'places-of-worship'>;
  * `temple` and a tourist-attraction grade, and nothing else — is still a
  * temple, which is what the direct match is for.
  *
+ * **`without` is what a root's tree reaches and the word is not true of**
+ * (#3375): the classes under it leave the type's tree. A chapel to Wikidata is
+ * also a *filial church*, and under that every *Jesuit church*, so the Gesù in
+ * Rome came out a chapel.
+ *
  * The roots are a floor under whatever the run fetched, the way
  * `WORSHIP_CLASSES` is a floor under the worship set: a bounded closure that
  * refuses a hop still types a row that carries the root itself.
  */
-export const TYPE_ROOTS: { type: WorshipType; roots: string[]; direct?: string[] }[] = [
+export const TYPE_ROOTS: { type: WorshipType; roots: string[]; direct?: string[]; without?: string[] }[] = [
   // cathedral
   { type: 'cathedral', roots: ['Q2977'] },
   // monastery
@@ -253,10 +301,15 @@ export const TYPE_ROOTS: { type: WorshipType; roots: string[]; direct?: string[]
   { type: 'mosque', roots: ['Q32815'] },
   // synagogue
   { type: 'synagogue', roots: ['Q34627'] },
-  // chapel
-  { type: 'chapel', roots: ['Q108325'] },
+  // baptistery: under both chapel and church building, and before them, so that
+  // Parma's, which states church building too, reads as Florence's does.
+  { type: 'baptistery', roots: ['Q210077'] },
+  // chapel, without filial church (the Gesù, the Asam Church), votive church (Il
+  // Redentore, the Votive Church in Szeged) and ashram, which no type word fits
+  // (Sri Aurobindo's) and which Wikidata files under both chapel and church.
+  { type: 'chapel', roots: ['Q108325'], without: ['Q1129743', 'Q693842', 'Q466449'] },
   // church building
-  { type: 'church', roots: ['Q16970'] },
+  { type: 'church', roots: ['Q16970'], without: ['Q466449'] },
   // Shinto shrine, imamzadeh, dargah and the Confucian royal ancestral shrine —
   // walked; shrine, matched as the row's own class only. The last three are the
   // dry run's: Iran's great pilgrimage shrines are typed `imamzadeh` (Q136868)
@@ -289,7 +342,7 @@ export const TYPE_ROOTS: { type: WorshipType; roots: string[]; direct?: string[]
     type: 'temple',
     roots: ['Q5393308', 'Q842402', 'Q337986', 'Q267596', 'Q867143', 'Q855747',
       'Q199451', 'Q180987', 'Q58621988', 'Q618618', 'Q2613100', 'Q1151612'],
-    direct: ['Q44539'],
+    direct: [GENERIC_TEMPLE],
   },
   // sacred mountain, then sacred place: a holy place no building word fits,
   // the Western Wall, Ahu Tongariki. Last, so a building always names itself

@@ -167,7 +167,7 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
     finds the place through (ADR-0084)
   - `Type`: The type within the kind, one closed vocabulary per kind — 'cultural' /
     'natural' / 'mixed' for a World Heritage site, 'sculpture' / 'religious-statue' / 'equestrian-statue' / 'fountain' / 'street-art' / 'clock' / 'installation' / 'roadside-giant' for public art,
-    'cathedral' / 'church' / 'chapel' / 'monastery' / 'mosque' / 'temple' / 'shrine' /
+    'cathedral' / 'church' / 'chapel' / 'baptistery' / 'monastery' / 'mosque' / 'temple' / 'shrine' /
     'synagogue' / 'sacred mountain' / 'holy site' for a place of worship, 'site' / 'museum' for archaeology — and NULL for an
     art museum, whose kind has no types (ADR-0045, #814; on the membership since ADR-0084, #1253); every kind's list is `@tyr/shared/placeTypes` (#2319)
   - `MissingSince` / `SourceMembership`: Whether the membership's source still lists the
