@@ -53,7 +53,15 @@ const DRAWER_WIDTH = 240;
 
 type AdminSection = 'overview' | 'sync' | 'assignment' | 'history' | 'checks' | 'dumps' | 'curators' | 'activity' | 'ai' | 'cv' | 'extractionRules' | 'wvImport';
 
-export function AdminDashboard() {
+/**
+ * The admin panel's frame: its menu, and the section open in it.
+ *
+ * `footer` is the line that ends every page (`SiteFooter`), handed over by the
+ * shell. Importing it here would make it a module the shell shares with a lazy
+ * screen, which moves the router between the shell's chunks and takes the entry
+ * chunk over its budget (`docs/tech/performance.md` § The shell's shared code in one chunk).
+ */
+export function AdminDashboard({ footer }: { footer: React.ReactNode }) {
   const { isAdmin, isLoading } = useAuth();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -229,9 +237,13 @@ export function AdminDashboard() {
           p: 3,
           width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
           mt: { xs: 8, md: 0 },
+          display: 'flex',
+          flexDirection: 'column',
+          minWidth: 0,
         }}
       >
         <Container maxWidth="lg">{renderContent()}</Container>
+        {footer}
       </Box>
     </Box>
   );

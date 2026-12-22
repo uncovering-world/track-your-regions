@@ -242,6 +242,10 @@ export function RegisterDialog({ open, onClose, onSwitchToLogin }: RegisterDialo
           </Box>
 
           <Box sx={{ mt: 2, textAlign: 'center' }}>
+            {/* In a tab of its own, so what is typed here stays. */}
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+              The <Link href="/privacy" target="_blank" rel="noopener">privacy page</Link> says what this site records about you.
+            </Typography>
             <Typography variant="body2" color="text.secondary">
               Already have an account?{' '}
               <Link

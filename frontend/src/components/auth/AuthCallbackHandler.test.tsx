@@ -6,12 +6,13 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
-import { Route, Routes } from 'react-router';
+import { Link, Route, Routes } from 'react-router';
 import { getAccessToken, setAccessToken } from '../../api/fetchUtils';
-import { authServer, renderTab, sessionOf, tokenOf, traveller, type Answer } from '../../test/authServer';
+import { authServer, holdAnswer, renderTab, sessionOf, tokenOf, traveller, type Answer } from '../../test/authServer';
 import { AuthCallbackHandler } from './AuthCallbackHandler';
 import { noteDeletionReturn } from './deletionReturn';
 import { UserMenu } from './UserMenu';
+import { VerifyEmailPage } from './VerifyEmailPage';
 
 const WAITING = { deletionToken: 'f'.repeat(64), erasedAfter: '2031-01-05T12:00:00.000Z' };
 const marta = traveller({ authProvider: 'google' });
@@ -50,6 +51,45 @@ describe('a provider sign-in', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     arrive({ 'POST /exchange-code': [401, { error: 'Invalid or expired authorization code' }] });
     expect((await screen.findByRole('alert')).textContent).toBe('Authentication failed. Please try again.');
+  });
+});
+
+describe('a person who follows the link to the privacy page before the redirect', () => {
+  const landings = (
+    <>
+      <Link to="/privacy">Privacy</Link>
+      <Routes>
+        <Route path="/auth/callback" element={<AuthCallbackHandler />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
+        <Route path="*" element={null} />
+      </Routes>
+    </>
+  );
+
+  it('stays there, signed in, once the provider\'s code is exchanged', async () => {
+    authServer({ 'GET /me': [200, marta], 'POST /exchange-code': [200, { accessToken: tokenOf(41, 'fresh') }] });
+    const exchange = holdAnswer('/exchange-code');
+    renderTab(landings, '/auth/callback?code=c');
+    await waitFor(() => expect(exchange.made()).toBe(true));
+    fireEvent.click(screen.getByRole('link', { name: 'Privacy' }));
+    await act(async () => { exchange.release(); });
+    await waitFor(() => expect(getAccessToken()).toBe(tokenOf(41, 'fresh')));
+    await act(async () => { await new Promise(resolve => { setTimeout(resolve, 20); }); });
+    expect(address()).toBe('/privacy null');
+  });
+
+  it.each([[true, '/privacy null'], [false, '/ null']])('is not taken home after the email is verified (left: %s)', async (left, at) => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      authServer({ 'GET /me': [200, marta], 'POST /verify-email': [200, sessionOf(marta)] });
+      renderTab(landings, '/verify-email?token=t');
+      await screen.findByText('Email verified!');
+      if (left) fireEvent.click(screen.getByRole('link', { name: 'Privacy' }));
+      await act(async () => { await vi.advanceTimersByTimeAsync(2500); });
+      expect(address()).toBe(at);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

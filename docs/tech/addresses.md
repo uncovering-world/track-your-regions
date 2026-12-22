@@ -25,6 +25,8 @@ implemented, and the rules that keep it honest. The decision behind it is
 | `/review?sort=question&q=cologne&source=1,3&kind=held&region=6737&run=98&aside=show&row=waiting:126` | …that feed's whole working set: the order, the search, the `source`, `kind`, `region` and `run` filters, the set-aside batches shown, and the question open on the right — on the catalogue of 2026-09-07, Cologne Cathedral's held proposal from run 98 |
 | `/review?region=6737&row=waiting:126&view=map` | The same questions on a map instead of listed (#2477), framed on the region, with the card of the question open beside it — see § The review page |
 | `/review?view=crowded&crowd=7-9-square` | The review page's *Crowded cities* tab, open on Berlin's squares as Berlin's page shows them, in the crowded city's window; `&place=4412` opens one of them in its own circle — see § The review page |
+| `/privacy`, `/legal-notice` | What the site records about a person, and who runs it (#1177): pages, not places, with nothing in the address |
+| `/account#your-data`, `/account#delete-account` | The Account page, scrolled to that section once the account is read (`AccountPage`), where the privacy page leads |
 
 Two rules decide where a piece of state goes:
 

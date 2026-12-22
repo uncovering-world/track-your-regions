@@ -18,14 +18,18 @@ const PHONE_HIDDEN = {
   position: 'absolute', width: '1px', height: '1px', margin: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap',
 } as const;
 
+/** How a view's button looks: underlined where that view is the page on screen, and faded elsewhere. */
+const tab = (current: boolean) => ({
+  'aria-current': current ? 'page' as const : undefined,
+  sx: { opacity: current ? 1 : 0.7, borderBottom: current ? '2px solid currentColor' : 'none', borderRadius: 0, px: 1.5, pb: 0.5 },
+});
+
 export function Header() {
   const { mode, toggleMode } = useAppTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const { address, go } = useAppAddress();
   const { selectedWorldView } = useNavigation();
-  const isDiscover = address?.mode === 'discover';
-  const isReview = location.pathname === '/review';
   const { isCurator } = useAuth();
 
   // The place carries over between the two views: the world view and the region
@@ -67,13 +71,7 @@ export function Header() {
             size="small"
             startIcon={<MapIcon />}
             onClick={() => goToMode('map')}
-            sx={{
-              opacity: isDiscover ? 0.7 : 1,
-              borderBottom: isDiscover ? 'none' : '2px solid currentColor',
-              borderRadius: 0,
-              px: 1.5,
-              pb: 0.5,
-            }}
+            {...tab(address?.mode === 'map')}
           >
             Map
           </Button>
@@ -82,13 +80,7 @@ export function Header() {
             size="small"
             startIcon={<ExploreIcon />}
             onClick={() => goToMode('discover')}
-            sx={{
-              opacity: isDiscover ? 1 : 0.7,
-              borderBottom: isDiscover ? '2px solid currentColor' : 'none',
-              borderRadius: 0,
-              px: 1.5,
-              pb: 0.5,
-            }}
+            {...tab(address?.mode === 'discover')}
           >
             Discover
           </Button>
@@ -100,13 +92,7 @@ export function Header() {
               size="small"
               startIcon={<FactCheckIcon />}
               onClick={() => navigate('/review')}
-              sx={{
-                opacity: isReview ? 1 : 0.7,
-                borderBottom: isReview ? '2px solid currentColor' : 'none',
-                borderRadius: 0,
-                px: 1.5,
-                pb: 0.5,
-              }}
+              {...tab(location.pathname === '/review')}
             >
               Review
             </Button>
