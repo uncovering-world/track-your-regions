@@ -1,6 +1,7 @@
 -- World Heritage (#2648, ADR-0227): what UNESCO's list says of a site, held on the site's World
--- Heritage membership (its record in source_records) and on nothing else. Two tables: the
--- inscription's criteria and area, and the stays on the List of World Heritage in Danger. The
+-- Heritage membership (its record in source_records). Two tables: the inscription's criteria and
+-- area, and the stays on the List of World Heritage in Danger. The first also holds the areas of a
+-- serial site's components (#2811), each on the component's record in the site. The
 -- periods the membership is on the List are its listings, which every membership holds
 -- (record_listings, 05-time.sql). The UNESCO run fills them and a curator answers them, both
 -- through db/heritageWriter.ts under the place's lock (ADR-0069). And the curator's questions
@@ -9,10 +10,15 @@
 -- roughly really stands, with Jev's judgements of both (the last five tables of this file). The
 -- tables are created empty and filled by the runs.
 
--- What UNESCO's list says of an inscription: one row per World Heritage membership. Writer:
--- db/heritageWriter.ts, for the UNESCO run (services/sync/unescoSyncService.ts) and for a curator's
--- publish of a held change. Readers: db/inscription.ts (placement's reach, the review card), and
--- outline_over_its_property() (08-ground.sql), which tells a site's outline from its buffer zone.
+-- What UNESCO's list says of an inscription: one row per World Heritage membership, and one per
+-- component's record in its site that a source gives an area (#2811). A row says the record has an
+-- inscribed figure, never that its place is a World Heritage site: a reader picks the record first,
+-- a site's by its kind (kind_id), a component's by its whole (whole_id). Writer:
+-- db/heritageWriter.ts, for the UNESCO run (services/sync/unescoSyncService.ts, and
+-- services/sync/componentAreas.ts for the components) and for a curator's publish of a held change.
+-- Readers: db/inscription.ts (placement's reach, the review card, and whether a site's areas add
+-- up), and outline_over_its_property() (08-ground.sql), which tells a site's outline from its buffer
+-- zone and reads the site's own row alone.
 CREATE TABLE IF NOT EXISTS record_heritage_inscriptions (
     record_id integer CONSTRAINT record_heritage_inscriptions_pkey PRIMARY KEY
         CONSTRAINT record_heritage_inscriptions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
@@ -22,12 +28,22 @@ CREATE TABLE IF NOT EXISTS record_heritage_inscriptions (
     criteria varchar(6)[]
         CONSTRAINT record_heritage_inscriptions_criteria_check CHECK (criteria IS NULL OR (cardinality(criteria) > 0
             AND criteria <@ ARRAY['(i)', '(ii)', '(iii)', '(iv)', '(v)', '(vi)', '(vii)', '(viii)', '(ix)', '(x)']::varchar[])),
-    -- The inscribed property's area in hectares, the core zone and never its buffer zone: Seville
+    -- The inscribed area in hectares, the property's on a site's row and the component's on a
+    -- component's (Fort Henry of the Rideau Canal), the core zone and never its buffer zone: Seville
     -- 12, Liverpool 136 (its buffer zone of 750.5 is not it), to the four places the dataset gives,
     -- so the Rietveld Schroder House stays 0.0075 (75 square metres). NULL where none is given: the
     -- dataset's 0.0 for the Struve Geodetic Arc, and for 84 other sites, is no area, and is read as none.
     area_ha numeric(16,4) CONSTRAINT record_heritage_inscriptions_area_ha_check CHECK (area_ha > 0)
 );
+-- A component's buffer zone in hectares (the Roman Theatre of Orange 116, beside its 9.41 inscribed),
+-- NULL where none is given and on every site's own row, whose dataset gives none.
+ALTER TABLE record_heritage_inscriptions ADD COLUMN IF NOT EXISTS buffer_ha numeric(16,4)
+    CONSTRAINT record_heritage_inscriptions_buffer_ha_check CHECK (buffer_ha > 0);
+-- Where a component's areas come from: the Wikidata item they were read from, whose editors copied
+-- them from UNESCO's pages (Orange's theatre, Q958961). NULL on a site's own row, whose area is the
+-- List's, or, on a delisted site, its item's (services/sync/delistedSites.ts).
+ALTER TABLE record_heritage_inscriptions ADD COLUMN IF NOT EXISTS areas_item varchar(20)
+    CONSTRAINT record_heritage_inscriptions_areas_item_check CHECK (areas_item ~ '^Q[1-9][0-9]*$');
 
 -- When the property stood on the List of World Heritage in Danger: a period per stay, in the period
 -- block place_periods uses. Cologne Cathedral 2004 -> 2006; Liverpool 2012 -> 21 July 2021 (its
@@ -63,31 +79,61 @@ CREATE TABLE IF NOT EXISTS record_danger_periods (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_record_danger_periods_open ON record_danger_periods (record_id) WHERE NOT ended;
 
--- Class (a): an inscription or a stay on the Danger List stands only on a membership of source 1 in a kind
--- whose list is kept outside the catalogue, which a CHECK cannot read off another row: Cologne
--- Cathedral's World Heritage membership holds criteria (i)(ii)(iv), its Places of worship one none.
+-- Class (a): an inscription stands on a World Heritage membership, of source 1 in a kind whose list is
+-- kept outside the catalogue, or on a component's record in its whole (World Heritage components, 10),
+-- which a CHECK cannot read off another row: Cologne Cathedral's World Heritage membership holds
+-- criteria (i)(ii)(iv), its Places of worship one none. A component's row holds areas alone, since
+-- the criteria are the whole property's, and only a component's row holds a buffer zone and an item.
 CREATE OR REPLACE FUNCTION inscription_on_heritage_record() RETURNS trigger
 LANGUAGE plpgsql AS $$
+DECLARE
+  of_component boolean;
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM source_records r
-                     JOIN experience_kinds k ON k.id = r.kind_id
-                    WHERE r.id = NEW.record_id AND r.source_id = 1 AND k.list_kept_outside) THEN
-        RAISE EXCEPTION '% row on record %: not a World Heritage membership of source 1', TG_TABLE_NAME, NEW.record_id
-            USING ERRCODE = 'check_violation';
-    END IF;
-    RETURN NEW;
+  SELECT r.whole_id IS NOT NULL INTO of_component
+    FROM source_records r LEFT JOIN experience_kinds k ON k.id = r.kind_id
+   WHERE r.id = NEW.record_id
+     AND ((r.source_id = 1 AND k.list_kept_outside) OR (r.source_id = 10 AND r.whole_id IS NOT NULL));
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'inscription on record %: neither a World Heritage membership of source 1 nor a component''s record in its site', NEW.record_id
+      USING ERRCODE = 'check_violation';
+  END IF;
+  IF of_component AND NEW.criteria IS NOT NULL THEN
+    RAISE EXCEPTION 'inscription on component record %: the criteria are the whole property''s', NEW.record_id
+      USING ERRCODE = 'check_violation';
+  END IF;
+  IF NOT of_component AND (NEW.buffer_ha IS NOT NULL OR NEW.areas_item IS NOT NULL) THEN
+    RAISE EXCEPTION 'inscription on record %: a buffer zone and an item are a component''s', NEW.record_id
+      USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
 END;
 $$;
 
 DROP TRIGGER IF EXISTS trg_inscription_on_heritage_record ON record_heritage_inscriptions;
 CREATE TRIGGER trg_inscription_on_heritage_record
-    BEFORE INSERT OR UPDATE OF record_id ON record_heritage_inscriptions
+    BEFORE INSERT OR UPDATE OF record_id, criteria, buffer_ha, areas_item ON record_heritage_inscriptions
     FOR EACH ROW EXECUTE FUNCTION inscription_on_heritage_record();
+
+-- Class (a): a stay on the Danger List stands only on a World Heritage membership of source 1, which a
+-- CHECK cannot read off another row. The Committee lists a property whole, so a component's record
+-- holds none: the Bamiyan Valley's stay from 2003 is the site's, never the Buddhas'.
+CREATE OR REPLACE FUNCTION danger_stay_on_heritage_record() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM source_records r
+                   JOIN experience_kinds k ON k.id = r.kind_id
+                  WHERE r.id = NEW.record_id AND r.source_id = 1 AND k.list_kept_outside) THEN
+    RAISE EXCEPTION 'danger stay on record %: not a World Heritage membership of source 1', NEW.record_id
+      USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END;
+$$;
 
 DROP TRIGGER IF EXISTS trg_inscription_on_heritage_record ON record_danger_periods;
 CREATE TRIGGER trg_inscription_on_heritage_record
     BEFORE INSERT OR UPDATE OF record_id ON record_danger_periods
-    FOR EACH ROW EXECUTE FUNCTION inscription_on_heritage_record();
+    FOR EACH ROW EXECUTE FUNCTION danger_stay_on_heritage_record();
 
 -- Class (a): one record's stays on the Danger List hold together, which no CHECK can state across
 -- rows: they do not overlap, their ordinals follow their beginnings (Cologne 2004 -> 2006 is stay 1,
@@ -143,14 +189,15 @@ CREATE CONSTRAINT TRIGGER trg_danger_periods_hold
 
 -- Class (b): the pairing pass's due set follows its inputs, and an inscribed area is one: the reach
 -- a site's area gives decides how far its points pair (candidatePairsSql), so a new area marks the
--- site's place due, as mark_pairing_due() marks a membership's other inputs.
+-- site's place due, as mark_pairing_due() marks a membership's other inputs. A component's area
+-- (kind_id NULL) is no input of the reach, so it marks nothing.
 CREATE OR REPLACE FUNCTION inscription_area_marks_pairing() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
   rec integer := CASE WHEN TG_OP = 'DELETE' THEN OLD.record_id ELSE NEW.record_id END;
 BEGIN
   INSERT INTO experience_pairing_due (experience_id)
-  SELECT r.experience_id FROM source_records r WHERE r.id = rec
+  SELECT r.experience_id FROM source_records r WHERE r.id = rec AND r.kind_id IS NOT NULL
   ON CONFLICT (experience_id) DO UPDATE SET marked_at = now();
   RETURN NULL;
 END;
@@ -170,13 +217,14 @@ CREATE TRIGGER trg_inscription_area_change_marks_pairing
 -- Class (b): a place's shape follows the inscribed area its default reads (ADR-0239): an outline
 -- more than three times the property is no outline of the place's own, so a new area, a changed one
 -- or one taken away settles the site's place again (settle_place_shapes()). Lumbini, inscribed with
--- 2 ha, stays a pin under its 761 ha outline.
+-- 2 ha, stays a pin under its 761 ha outline. No shape reads a component's area, so its row
+-- (kind_id NULL) settles nothing.
 CREATE OR REPLACE FUNCTION place_shape_follows_inscription() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
   rec integer := CASE WHEN TG_OP = 'DELETE' THEN OLD.record_id ELSE NEW.record_id END;
 BEGIN
-  PERFORM settle_place_shapes(ARRAY(SELECT r.experience_id FROM source_records r WHERE r.id = rec));
+  PERFORM settle_place_shapes(ARRAY(SELECT r.experience_id FROM source_records r WHERE r.id = rec AND r.kind_id IS NOT NULL));
   RETURN NULL;
 END;
 $$;

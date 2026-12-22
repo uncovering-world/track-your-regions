@@ -1366,6 +1366,8 @@ export interface RecordHeritageInscriptionsRow {
   record_id: number;
   criteria: string[] | null;
   area_ha: string | null;
+  buffer_ha: string | null;
+  areas_item: string | null;
 }
 
 /** The table `record_listings`. */
@@ -2548,6 +2550,7 @@ export const COLUMN_WIDTHS = {
   },
   record_heritage_inscriptions: {
     criteria: 6,
+    areas_item: 20,
   },
   record_listings: {
     from_span: 10,
