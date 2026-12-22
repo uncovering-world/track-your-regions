@@ -1485,6 +1485,188 @@ export interface MyPreferencesBody {
 }
 
 /**
+ * Null asks each time.
+ */
+export type MyExportAccountSettingsMapsApp = typeof MyExportAccountSettingsMapsApp[keyof typeof MyExportAccountSettingsMapsApp] | null;
+
+
+export const MyExportAccountSettingsMapsApp = {
+  device: 'device',
+  osm: 'osm',
+  google: 'google',
+} as const;
+
+export type MyExportAccountSettings = {
+  /** Null asks each time. */
+  mapsApp: MyExportAccountSettingsMapsApp;
+  /** First choice first; null reads the browser's. */
+  readingLanguages: string[] | null;
+};
+
+export type MyExportAccount = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  email: string | null;
+  signsInWith: string[];
+  memberSince: string | null;
+  settings: MyExportAccountSettings;
+};
+
+/**
+ * One tick of the traveller's, on a place, on a work seen or on a region.
+ */
+export type ExportedVisit = {
+  on: 'place';
+  name: string;
+  /**
+     * The site or the work it is a part of: Struve Geodetic Arc for one of its stations.
+     * @nullable
+     */
+  partOf: string | null;
+  /** The kinds it is listed under today; empty for a part listed under its site. */
+  kinds: string[];
+  /**
+     * Null for a site that stands only at its parts.
+     * @nullable
+     */
+  latitude: number | null;
+  /** @nullable */
+  longitude: number | null;
+  /**
+     * Its Wikidata item, by which another tool can match it.
+     * @nullable
+     */
+  wikidata: string | null;
+  /**
+     * Its number on the World Heritage List, or its component number there.
+     * @nullable
+     */
+  worldHeritage: string | null;
+  /**
+     * Whose work the name or the coordinate is taken from, where its licence asks to be named: "© OpenStreetMap contributors" for a coordinate read off an outline or a line.
+     * @nullable
+     */
+  credit: string | null;
+  /**
+     * When the tick was made, not when the traveller was there: that is a trip's.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  markedAt: string;
+  /** @nullable */
+  notes: string | null;
+  /** 1 to 5. */
+  rating: number | null;
+  /** Newest first, a trip with no date last. */
+  trips: ({
+  /** When, as precisely as the traveller gave it: 2015, 2019-03 or 2022-08-14; null for a trip whose date they do not remember. */
+  date: string | null;
+})[];
+} | {
+  on: 'work';
+  name: string;
+  makers: string[];
+  wikidata: string;
+  /**
+     * When the tick was made, not when the traveller was there: that is a trip's.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  markedAt: string;
+  /** @nullable */
+  notes: string | null;
+  /** 1 to 5. */
+  rating: number | null;
+  /** Newest first, a trip with no date last. */
+  trips: ({
+  /** When, as precisely as the traveller gave it: 2015, 2019-03 or 2022-08-14; null for a trip whose date they do not remember. */
+  date: string | null;
+  /**
+     * The place it was seen at; null where the trip names none.
+     * @nullable
+     */
+  seenAt: string | null;
+})[];
+} | {
+  on: 'region';
+  name: string;
+  /** The names of the regions above it, from the top of its world view down. */
+  within: string[];
+  worldView: string;
+  /** counted: the tick counts as this region visited. somewhere: the region holds others and the tick does not say which. closed: the region no longer exists. */
+  how: 'counted' | 'somewhere' | 'closed';
+  /**
+     * The region the tick stood on before an edit of the world view moved it.
+     * @nullable
+     */
+  movedFrom: string | null;
+  /**
+     * Whose work the name or the coordinate is taken from, where its licence asks to be named: "© OpenStreetMap contributors" for a coordinate read off an outline or a line.
+     * @nullable
+     */
+  credit: string | null;
+  /**
+     * When the tick was made, not when the traveller was there: that is a trip's.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  markedAt: string;
+  /** @nullable */
+  notes: string | null;
+  /** 1 to 5. */
+  rating: number | null;
+  /** Newest first, a trip with no date last. */
+  trips: ({
+  /** When, as precisely as the traveller gave it: 2015, 2019-03 or 2022-08-14; null for a trip whose date they do not remember. */
+  date: string | null;
+})[];
+};
+
+export type ExportedWorldViewRegionsItemHow = typeof ExportedWorldViewRegionsItemHow[keyof typeof ExportedWorldViewRegionsItemHow];
+
+
+export const ExportedWorldViewRegionsItemHow = {
+  counted: 'counted',
+  somewhere: 'somewhere',
+} as const;
+
+export type ExportedWorldViewRegionsItem = {
+  name: string;
+  /** The names of the regions above it, from the top of its world view down. */
+  within: string[];
+  how: ExportedWorldViewRegionsItemHow;
+};
+
+/**
+ * The regions of one world view the traveller's visits paint, as its map shows them.
+ */
+export interface ExportedWorldView {
+  worldView: string;
+  /**
+     * Whose work the name or the coordinate is taken from, where its licence asks to be named: "© OpenStreetMap contributors" for a coordinate read off an outline or a line.
+     * @nullable
+     */
+  credit: string | null;
+  /** In name order under each region above. */
+  regions: ExportedWorldViewRegionsItem[];
+}
+
+/**
+ * Everything the signed-in traveller recorded, by name (#591).
+ */
+export interface MyExport {
+  format: 'track-your-regions-export';
+  version: 1;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  exportedAt: string;
+  /** What the file leaves out on purpose, in words. */
+  notIncluded: string[];
+  account: MyExportAccount;
+  /** Newest tick first. */
+  visits: ExportedVisit[];
+  /** Read from the visits above for each world view the traveller may open, and kept here for convenience. A view they paint nothing in is not listed. */
+  regionsVisited: ExportedWorldView[];
+}
+
+/**
  * counted: a visit counts in the region, by a tick on a region of the view's counting layer (its leaves) or a place ticked in one, here or in a region under it: Toscana, Italy and Europe after the Uffizi. somewhere: the reader was in it and has not said where on the layer, by a tick above the layer (France), a tick in another view that this view holds only above the layer, or a place in two counted regions whose side is not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them).
  */
 export type RegionVisitStateHow = typeof RegionVisitStateHow[keyof typeof RegionVisitStateHow];
@@ -17493,6 +17675,56 @@ return apiFetch<MyPreferences>(getPutUsersMePreferencesUrl(),
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(myPreferencesBody)
+  }
+);}
+
+
+
+export const getGetUsersMeExportUrl = () => {
+
+
+
+
+  return `/api/users/me/export`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Download everything the caller recorded, by name: their account, settings, visits, trips, notes and the regions these paint
+ */
+export const getUsersMeExport = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MyExport> => {
+
+  return apiFetch<MyExport>(getGetUsersMeExportUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetUsersMeExportCsvUrl = () => {
+
+
+
+
+  return `/api/users/me/export/csv`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Download the caller's visits as a table for a spreadsheet, one row a tick
+ */
+export const getUsersMeExportCsv = async ( options?: Parameters<typeof apiFetch>[1]): Promise<Blob> => {
+
+  return apiFetch<Blob>(getGetUsersMeExportCsvUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
   }
 );}
 
