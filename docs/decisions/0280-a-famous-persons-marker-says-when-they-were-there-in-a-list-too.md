@@ -1,7 +1,7 @@
 # ADR-0280: A famous person's marker says when they were there, in a list too
 
 **Date:** 2026-12-22
-**Status:** Accepted
+**Status:** Accepted — decision 4 narrowed by [ADR-0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md): the name says what happened, and the line under it only when
 
 ---
 

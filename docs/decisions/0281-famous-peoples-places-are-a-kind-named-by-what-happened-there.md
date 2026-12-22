@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-22
 **Status:** Accepted
-**Narrows:** [ADR-0277](0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md) decision 1, [ADR-0153](0153-a-field-belongs-to-the-place-or-to-one-kind.md) decision 1
+**Narrows:** [ADR-0277](0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md) decision 1, [ADR-0153](0153-a-field-belongs-to-the-place-or-to-one-kind.md) decision 1, [ADR-0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) decision 4
 
 ---
 
