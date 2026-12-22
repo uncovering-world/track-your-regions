@@ -14,6 +14,7 @@ import { formatApproximateDate } from '../../../utils/dateFormat';
 import { plural } from '../../../utils/plural';
 import { OFFER_SESSION_KEY, OFFER_SILENCE_KEY } from '../visitRemovals';
 import { OFFER } from './offerThresholds';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 const HOUR = 3_600_000;
 
@@ -302,7 +303,8 @@ export function savedSentence(line: Extract<OfferLine, { kind: 'saved' }>, now: 
 }
 
 /** Up to two places by name, then how many more: "Museo del Prado, Museo Thyssen-Bornemisza and 1 more place". */
-function namePlaces(labels: string[]): string {
+function namePlaces(titles: string[], at?: 'start'): string {
+  const labels = titles.map((title, index) => placeInSentence(title, index === 0 ? at : undefined));
   if (labels.length === 1) return labels[0];
   if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
   return `${labels[0]}, ${labels[1]} and ${plural(labels.length - 2, 'more place')}`;
@@ -329,7 +331,7 @@ export function guessesSentence(guesses: Guess[], now: number): string {
   const as = (group: Guess[]) => (sameDate(group[0].date, dayOf(now)) ? 'today' : formatApproximateDate(group[0].date));
   const [first, ...rest] = byDate;
   const others = rest.map(group => `, ${namePlaces(group.map(g => g.label))} as ${as(group)}`).join('');
-  return `${namePlaces(first.map(g => g.label))} ${first.length === 1 ? 'was' : 'were'} saved as ${as(first)}${others}. When were you there?`;
+  return `${namePlaces(first.map(g => g.label), 'start')} ${first.length === 1 ? 'was' : 'were'} saved as ${as(first)}${others}. When were you there?`;
 }
 
 /** What its answer moved: "Moved to 2019: Museo del Prado and Museo Thyssen-Bornemisza". */
@@ -347,7 +349,7 @@ export function movedSentence(guesses: Guess[], date: TripDateBody): string {
 export function askSentence(line: Extract<OfferLine, { kind: 'ask' }>): string {
   if (line.why) return line.why;
   if (line.seen && line.count === 1) {
-    return line.seen.at ? `When did you see ${line.seen.work} at ${line.seen.at}?` : `When did you see ${line.seen.work}?`;
+    return line.seen.at ? `When did you see ${line.seen.work} at ${placeInSentence(line.seen.at)}?` : `When did you see ${line.seen.work}?`;
   }
   return line.count > 1 ? `When were you at these ${line.count} places?` : 'When were you here?';
 }
@@ -377,7 +379,7 @@ export function askYears(line: Extract<OfferLine, { kind: 'ask' }>, now: number)
   const first = firstOf(line);
   const latest = yearsFitting(line.stood, new Date(now).getFullYear(), first ? 3 : 4)
     .map(year => ({ year, label: String(year) }));
-  return first ? [{ year: first.year, label: `${first.year}, like ${first.label}` }, ...latest] : latest;
+  return first ? [{ year: first.year, label: `${first.year}, like ${placeInSentence(first.label)}` }, ...latest] : latest;
 }
 
 /**

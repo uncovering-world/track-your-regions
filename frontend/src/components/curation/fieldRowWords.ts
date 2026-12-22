@@ -15,6 +15,7 @@ import { isOsmObject } from '@tyr/shared/identifiers';
 import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import type { FieldEvidence, ProposedField } from '../../api/reviewQueue';
 import type { FactKind, FactRow } from './factRows';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** A card's rows by the field each answers, in order: one table row per field. */
 export function rowsByField(rows: readonly FactRow[]): Array<[string, FactRow[]]> {
@@ -83,7 +84,7 @@ export function moveNote(field: Pick<ProposedField, 'old' | 'new' | 'proposedNea
   const entered = field.regionCrossings?.find(crossing => crossing.to)?.to;
   if (entered) return `${move}, into ${entered}`;
   const near = field.proposedNear;
-  if (near?.what === 'place') return `${move}, near ${near.name}`;
+  if (near?.what === 'place') return `${move}, near ${placeInSentence(near.name)}`;
   if (near?.what === 'region' && !field.regionCrossings?.length) return `${move}, still in ${near.name}`;
   return move;
 }
@@ -99,7 +100,7 @@ export function standsNote(field: Pick<ProposedField, 'old' | 'new' | 'currentNe
   const to = pointOf(field.new);
   const near = field.currentNear;
   if (!from || !to || !near || metresBetween(from, to) <= LOCATION_UNCHANGED_METERS) return null;
-  return near.what === 'place' ? `near ${near.name}` : `in ${near.name}`;
+  return near.what === 'place' ? `near ${placeInSentence(near.name)}` : `in ${near.name}`;
 }
 
 /**

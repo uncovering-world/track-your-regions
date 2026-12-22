@@ -17,6 +17,7 @@ import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
 import { datedEndLine, datedValueWords, formatLogDetails, logValue as clippedValue, partListingLabel, reconciledLines, releasedContents } from './curationLog';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
 const logValue = (value: unknown) => clippedValue(value, Number.POSITIVE_INFINITY);
@@ -209,7 +210,7 @@ function lineMoved(_act: Act, d: Record<string, unknown>): ActRow[] | null {
   const line = text(d.lineName) ? `${d.lineName} (${String(d.reference)})` : String(d.reference);
   const rows: ActRow[] = [{ fact: `${line} in ${whole}`, before: text(d.fromName), after: text(d.toName) }];
   // A curator overriding a source: the place the line left stays out while a source still names it.
-  if (d.keptOut === true) rows.push({ fact: null, note: `${text(d.fromName) ?? 'The place it left'} kept out while a source still names it` });
+  if (d.keptOut === true) rows.push({ fact: null, note: `${placeInSentence(text(d.fromName) ?? 'The place it left', 'start')} kept out while a source still names it` });
   return rows;
 }
 

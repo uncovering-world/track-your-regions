@@ -7,6 +7,7 @@
 
 import { pool } from '../../db/index.js';
 import { sharesAWholeSql } from './partWriter.js';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** What the refusals read of an answer: its pair, what it says, and the part it names. */
 export interface AnswerRead {
@@ -66,7 +67,7 @@ async function partAndOneRefusal(
     if (!clusters.places.has(whole) && clusters.find(whole) !== clusters.find(answer.partId)) continue;
     const named = await pool.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [whole]);
     const name = named.rows[0]?.name ?? 'A place';
-    return `${name} cannot be one place with another and have a part in the same answer. Save one of the two first.`;
+    return `${placeInSentence(name, 'start')} cannot be one place with another and have a part in the same answer. Save one of the two first.`;
   }
   return null;
 }
@@ -89,7 +90,7 @@ async function partsOfOneWholeRefusal(clusters: OneClusters): Promise<string | n
   );
   const both = read.rows.find(row => clusters.find(row.a) === clusters.find(row.b));
   if (!both) return null;
-  return `${both.a_name} and ${both.b_name} are parts of one whole, and two parts of one whole stay two places: `
+  return `${placeInSentence(both.a_name, 'start')} and ${placeInSentence(both.b_name)} are parts of one whole, and two parts of one whole stay two places: `
     + 'make only one of them one place with another.';
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  commemoratesOf, depictsOf, isMadeOfLives, LIFE_ACTS, lifePlaceName, nameInLives, sameSubjects, subjectGroups, subjectLineParts, tidyRole, titleParts, type LifeAct, type SubjectLinePart,
+  commemoratesOf, depictsOf, isMadeOfLives, LIFE_ACTS, lifePlaceName, nameInLives, placeInSentence, sameSubjects, subjectGroups, subjectLineParts, tidyRole, titleParts, type LifeAct, type SubjectLinePart,
 } from './commemorates.js';
 
 // The Monument to Minin and Pozharsky (Q187531) depicts Dmitry Pozharsky (Q15756) and Kuzma Minin (Q469785).
@@ -233,5 +233,44 @@ describe("the title of a famous person's place (ADR-0289)", () => {
   it('is the own name where nobody is named at the place', () => {
     expect(nameInLives('Woolsthorpe Manor', [])).toBe('Woolsthorpe Manor');
     expect(nameInLives('Where Elin Pelin lived', [])).toBe('Where Elin Pelin lived');
+  });
+});
+
+describe("a famous person's place inside a sentence (ADR-0289)", () => {
+  it.each([
+    ['Ada Lovelace: lived here', 'the place where Ada Lovelace lived'],
+    ['Franz Schubert: born here', 'the place where Franz Schubert was born'],
+    ['Elin Pelin: lived, worked and died here', 'the place where Elin Pelin lived, worked and died'],
+    ['Paul Cézanne and Paul Signac: lived and worked here', 'the place where Paul Cézanne and Paul Signac lived and worked'],
+    ['Jacob Grimm and Wilhelm Grimm: born and lived here', 'the place where Jacob Grimm and Wilhelm Grimm were born and lived'],
+    ['Arthur Wellesley, 1st Duke of Wellington: born here', 'the place where Arthur Wellesley, 1st Duke of Wellington was born'],
+    ['A: born here; B: lived here', 'the place where A was born and B lived'],
+    ['A: born here; B: lived here; C: died here', 'the place where A was born, B lived and C died'],
+    ['Alfred Hitchcock: born near here', 'the place near where Alfred Hitchcock was born'],
+    ['A: born near here; B: lived near here', 'the place near where A was born and B lived'],
+    ['A: born here; B: lived near here', 'the place where A was born and near where B lived'],
+    ['Rigas Feraios: spent time here', 'the place where Rigas Feraios spent time'],
+    ['Isaac Newton: born here (Woolsthorpe Manor)', 'Woolsthorpe Manor'],
+  ])('words "%s" as "%s"', (title, phrase) => {
+    expect(placeInSentence(title)).toBe(phrase);
+  });
+
+  it('opens a sentence with a capital', () => {
+    expect(placeInSentence('Ada Lovelace: lived here', 'start')).toBe('The place where Ada Lovelace lived');
+    expect(placeInSentence('Isaac Newton: born here (Woolsthorpe Manor)', 'start')).toBe('Woolsthorpe Manor');
+  });
+
+  it.each(['Pergamon Museum', 'Where Ada Lovelace lived', 'Miniatur Wunderland: a model railway here', 'de Young Museum'])('leaves "%s" as it is', (name) => {
+    expect(placeInSentence(name)).toBe(name);
+    expect(placeInSentence(name, 'start')).toBe(name);
+  });
+
+  it('words every title the catalogue makes, with no colon left', () => {
+    for (const acts of [[], ...LIFE_ACTS.map(act => [act]), [...LIFE_ACTS]]) {
+      for (const near of [false, true]) {
+        const title = lifePlaceName([{ label: 'A', acts, near }, { label: 'B', acts: ['died'] }])!;
+        expect(placeInSentence(title)).toMatch(/^the place (near )?where A [a-z, ]+B[a-z ]* died$|^the place where A and B died$/);
+      }
+    }
   });
 });

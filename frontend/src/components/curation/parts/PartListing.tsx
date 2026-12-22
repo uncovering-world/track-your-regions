@@ -18,6 +18,8 @@ import { AnswerButton, AnswerRefusal } from '../../shared/AnswerButton';
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, typedOf, type DayPick, type PickedDay } from '../../shared/DayChoice';
 import { ReasonPick, saveLabel, type PickedReason } from '../../shared/ReasonPick';
 import { joinedWords, listingWords } from './partListingWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { NamedPlace } from '../../shared/PlaceTitle';
 
 type Line = NonNullable<PartRow['list']>;
 type Dates = Line['dates'];
@@ -80,10 +82,10 @@ function ListingDialog({ placeId, wholeId, wholeName, partId, partName, line, re
 
   return (
     <Dialog open onClose={saving ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>When {partName} joined the World Heritage List</DialogTitle>
+      <DialogTitle>When <NamedPlace name={partName} /> joined the World Heritage List</DialogTitle>
       <DialogContent>
         <Typography variant="body2" sx={{ mb: 2 }}>
-          A part of {wholeName}. Lists of a past year show the site in a region from the year its first part there joined.
+          A part of <NamedPlace name={wholeName} />. Lists of a past year show the site in a region from the year its first part there joined.
         </Typography>
         <Stack spacing={2}>
           <DayChoice
@@ -121,7 +123,7 @@ export function PartListing({ canChange, ...props }: Props) {
       {canChange && (
         <Button
           size="small" variant="text" sx={{ ml: 0.5, py: 0, minWidth: 0 }} onClick={() => setOpen(true)}
-          aria-label={`Change when ${props.partName} joined the List, ${joinedWords(dates.joined, dates.with_site)}`}
+          aria-label={`Change when ${placeInSentence(props.partName)} joined the List, ${joinedWords(dates.joined, dates.with_site)}`}
         >
           Change…
         </Button>

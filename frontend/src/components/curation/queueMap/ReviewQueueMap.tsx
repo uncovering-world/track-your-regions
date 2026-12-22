@@ -53,6 +53,7 @@ import {
 } from './queueMapLayers';
 import { useQueueMapNames } from './useQueueMapNames';
 import { useQueueMapRead } from './useQueueMapRead';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** The closest the points are framed: a chip that leaves one place shows it among its streets. */
 const SPREAD_MAX_ZOOM = 14;
@@ -218,7 +219,7 @@ export function ReviewQueueMap({
   const entryName = (placeId: number) => nameOf(placeId) ?? (namesPending ? 'Reading its name…' : 'Could not read its name');
   const pickedTitle = pickedPlaces.length > 1
     ? `${plural(pickedQuestions.length, 'question')} about ${plural(pickedPlaces.length, 'place')} here`
-    : `${plural(pickedQuestions.length, 'question')} about ${pickedName ?? 'this place'}`;
+    : `${plural(pickedQuestions.length, 'question')} about ${placeInSentence(pickedName || 'this place')}`;
 
   return (
     <Stack spacing={1}>

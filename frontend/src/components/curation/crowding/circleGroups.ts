@@ -22,6 +22,7 @@
 import type { CrowdingPlaceView } from '../../../api/crowding';
 import { notMeasuredLine } from './crowdingWords';
 import { nounOf, type RuleWords } from './rowWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type Neighbour = CrowdingPlaceView['around'][number];
 
@@ -75,7 +76,7 @@ export function rowNote(entry: Neighbour, view: Pick<CrowdingPlaceView, 'place' 
       return entry.score === place.score ? 'As well known as it, and not counted against it.' : null;
     case 'measured':
       if (view.typeExempt) return `Not compared. ${view.kind.name} never hides a place of this type.`;
-      return view.measurable ? `Not compared until ${place.name} is measured.` : `Not compared. ${place.name} is never measured.`;
+      return view.measurable ? `Not compared until ${placeInSentence(place.name)} is measured.` : `Not compared. ${placeInSentence(place.name, 'start')} is never measured.`;
     case 'unmeasured':
       return 'Not measured yet.';
   }

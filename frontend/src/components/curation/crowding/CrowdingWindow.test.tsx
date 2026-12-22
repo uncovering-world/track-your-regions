@@ -10,6 +10,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useState } from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { sentence } from '../../../test/sentence';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../../api/crowdingAnswers', async importOriginal => ({
@@ -147,7 +148,7 @@ describe('the window open on a place, as a way in opens it', () => {
     expect(mockedPlace).toHaveBeenCalledWith(SCHLOSSPLATZ);
     expect(mockedGroup).toHaveBeenCalledWith(berlinGroup.group);
     expect(screen.getByText(/^The rule shadows it: 13 better-known squares stand within 10 km of it\./)).toBeInTheDocument();
-    expect(screen.getByText('The answer is about Schloßplatz alone. Every other square keeps its own standing.')).toBeInTheDocument();
+    expect(screen.getByText(sentence('The answer is about Schloßplatz alone. Every other square keeps its own standing.'))).toBeInTheDocument();
 
     const around = within(screen.getByRole('region', { name: 'The places around it' }));
     expect(around.getByText('13 better-known squares within 10 km. One other is less known.')).toBeInTheDocument();

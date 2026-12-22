@@ -17,6 +17,7 @@ import {
 import { plural } from '../../utils/plural';
 import { worldViewList } from '../../utils/worldViewList';
 import { fieldLabel } from './fieldMeaning';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /**
  * What the publication did to the object's parts, one clause per part.
@@ -111,7 +112,7 @@ export function publishOutcomeFor(
   // fields and the table does not draw all of them.
   if (data.heldLeftOpen > 0) parts.push('the rest of the card is still waiting');
 
-  const outcome = `${item.name}: ${parts.join('; ')}.`;
+  const outcome = `${placeInSentence(item.name, 'start')}: ${parts.join('; ')}.`;
   if (!data.placementFailed) return outcome;
   // Named, and addressed to someone who cannot fix it. Re-assigning regions is
   // admin-only end to end, and this page's ordinary reader is a region- or
@@ -167,7 +168,7 @@ export function heldRefusalOutcomeFor(
     ...data.declinedParts.flatMap(part => part.fields.map(f => `${fieldLabel(f)} of ${part.name}`)),
   ];
   if (named.length === 0) return undefined;
-  const settled = `${item.name}: ${named.join(', ')} refused — readers keep what they see, `
+  const settled = `${placeInSentence(item.name, 'start')}: ${named.join(', ')} refused — readers keep what they see, `
     + `and run ${data.fromSyncLogId} has to propose something different to ask again.`;
   if (data.heldLeftOpen === 0) return settled;
   return `${settled} The rest of the card is still waiting.`;

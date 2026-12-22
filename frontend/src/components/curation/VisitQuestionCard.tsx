@@ -30,6 +30,7 @@ import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { SAID } from './selection/answerWords';
 import { GoneQuestion } from './GoneQuestion';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type OnDone = (message?: string) => void;
 type VisitQuestion = NonNullable<ReviewQueueItem['visit_question']>;
@@ -76,9 +77,10 @@ function FoundWitnesses({ witnesses, membershipId, placeName }: {
 
 /** The outcome line the page shows once the answer lands. */
 function outcomeFor(item: ReviewQueueItem, result: VisitQuestionAnswered): string {
+  const place = placeInSentence(item.name, 'start');
   return result.answer === 'refused'
-    ? `${item.name}: out of ${item.kind_name}, in the kept-out list`
-    : `${item.name}: kept in ${item.kind_name}`;
+    ? `${place}: out of ${item.kind_name}, in the kept-out list`
+    : `${place}: kept in ${item.kind_name}`;
 }
 
 export function VisitQuestionCard({ items, onDone }: { items: ReviewQueueItem[]; onDone: OnDone }) {

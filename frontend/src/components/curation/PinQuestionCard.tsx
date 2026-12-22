@@ -25,6 +25,7 @@ import { CrowdingWayIn } from './crowding/CrowdingWayIn';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { SAID } from './selection/answerWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type OnDone = (message?: string) => void;
 type PinQuestion = NonNullable<ReviewQueueItem['pin_question']>;
@@ -70,10 +71,11 @@ function ruleThenWords(question: PinQuestion): string {
 
 /** The outcome line the page shows once the answer lands. */
 function outcomeFor(item: ReviewQueueItem, result: PinQuestionAnswered): string {
-  if (result.pinned) return `${item.name}: your answer stands in ${item.kind_name}`;
+  const place = placeInSentence(item.name, 'start');
+  if (result.pinned) return `${place}: your answer stands in ${item.kind_name}`;
   return result.admission === 'admitted'
-    ? `${item.name}: back in ${item.kind_name}, as the rule now decides`
-    : `${item.name}: out of ${item.kind_name}, as the rule now decides`;
+    ? `${place}: back in ${item.kind_name}, as the rule now decides`
+    : `${place}: out of ${item.kind_name}, as the rule now decides`;
 }
 
 /** One pin's question. On a card of several kinds an answer leaves the others asked, so the card stays (`settles` false). */

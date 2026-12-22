@@ -30,7 +30,7 @@
 
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { POINT_VERDICT_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
-import { commemoratesOf } from '@tyr/shared/commemorates';
+import { commemoratesOf, placeInSentence } from '@tyr/shared/commemorates';
 import { fieldLabel } from '../curation/fieldMeaning';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
@@ -700,9 +700,9 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
  */
 function formatPartWord(d: Record<string, unknown>): string | null {
   if (typeof d.partName !== 'string' || typeof d.wholeName !== 'string') return null;
-  const parts = [`${d.partName} in ${d.wholeName}`];
+  const parts = [`${placeInSentence(d.partName, 'start')} in ${placeInSentence(d.wholeName)}`];
   if (d.keptOut === true) parts.push('kept out while a source still names it');
-  if (d.becameWhole === true) parts.push(`${d.wholeName} became a place made of parts`);
+  if (d.becameWhole === true) parts.push(`${placeInSentence(d.wholeName, 'start')} became a place made of parts`);
   if (typeof d.note === 'string' && d.note.trim()) parts.push(`"${d.note.trim()}"`);
   return parts.join(' · ');
 }
@@ -711,8 +711,8 @@ function formatPartWord(d: Record<string, unknown>): string | null {
 function formatLineMoved(d: Record<string, unknown>): string | null {
   if (typeof d.fromName !== 'string' || typeof d.toName !== 'string' || typeof d.wholeName !== 'string') return null;
   const line = typeof d.lineName === 'string' && d.lineName ? `${d.lineName} (${d.reference})` : String(d.reference);
-  const parts = [`${line} in ${d.wholeName}`, `from ${d.fromName} to ${d.toName}`];
-  if (d.keptOut === true) parts.push(`${d.fromName} kept out while a source still names it`);
+  const parts = [`${line} in ${placeInSentence(d.wholeName)}`, `from ${placeInSentence(d.fromName)} to ${placeInSentence(d.toName)}`];
+  if (d.keptOut === true) parts.push(`${placeInSentence(d.fromName, 'start')} kept out while a source still names it`);
   if (typeof d.note === 'string' && d.note.trim()) parts.push(`"${d.note.trim()}"`);
   return parts.join(' · ');
 }
@@ -855,11 +855,11 @@ function componentsBasisLine(value: unknown): string | null {
 /** The pair and what it was answered, in the history's words. */
 function pairAnswerLine(d: Record<string, unknown>): string | null {
   if (typeof d.answer !== 'string') return null;
-  const other = mergedPlace(d.otherName, d.otherId);
+  const other = mergedPlace(d.otherName, d.otherId, 'start');
   if (d.foundBy === 'shared_item') return sharedItemAnswerLine(d, other);
   // Asked as a group (#2829), the pair's two places are named: the merge may have kept a third place's id.
   if (d.answer === 'one') {
-    return typeof d.placeName === 'string' ? `${d.placeName} and ${other}: one place` : `${other}: one place with this one`;
+    return typeof d.placeName === 'string' ? `${placeInSentence(d.placeName, 'start')} and ${mergedPlace(d.otherName, d.otherId)}: one place` : `${other}: one place with this one`;
   }
   // A curator's no to one place lying within the other (#2125), on either place's history.
   if (d.answer === 'two' && d.foundBy === 'within') {
@@ -944,11 +944,11 @@ function formatSeriesAnswered(d: Record<string, unknown>): string | null {
   if (d.answer === 'not_series') return 'One place';
   if (d.answer === 'same_place') {
     const [same] = namesIn([d.sameAs]);
-    return same ? `The same place as ${same}` : 'The same place as another place';
+    return same ? `The same place as ${placeInSentence(same)}` : 'The same place as another place';
   }
   if (d.answer !== 'series') return null;
   const members = namesIn(d.members);
-  const answer = members.length > 0 ? `A group of places: ${members.join(', ')}` : 'A group of places, no part yet';
+  const answer = members.length > 0 ? `A group of places: ${members.map(name => placeInSentence(name)).join(', ')}` : 'A group of places, no part yet';
   const basis = d.catalogue === WORLD_HERITAGE_LIST ? listBasisLine(d.basis) : null;
   return basis === null ? answer : `${answer}\n${basis}`;
 }
@@ -1115,9 +1115,9 @@ function formatCrowdingAnswered(d: Record<string, unknown>): string | null {
     .filter(Boolean).join(' — ');
 }
 
-/** A place a merge row names: by the name it had at the act, and its id, which tells two of one name apart. */
-function mergedPlace(name: unknown, id: unknown): string {
-  return typeof name === 'string' && name !== '' ? `${name} (#${id})` : `Place #${id}`;
+/** A place a merge row names in its sentence: by the name it had at the act, and its id, which tells two of one name apart. */
+function mergedPlace(name: unknown, id: unknown, at?: 'start'): string {
+  return typeof name === 'string' && name !== '' ? `${placeInSentence(name, at)} (#${id})` : `Place #${id}`;
 }
 
 /**
@@ -1127,7 +1127,7 @@ function mergedPlace(name: unknown, id: unknown): string {
  * (#13198), bringing Archaeology".
  */
 function formatMerge(action: 'merged' | 'merge_undone', d: Record<string, unknown>): string {
-  const folded = mergedPlace(d.foldedName, d.foldedId);
+  const folded = mergedPlace(d.foldedName, d.foldedId, 'start');
   const kinds = Array.isArray(d.kinds) && d.kinds.length > 0 ? d.kinds.join(', ') : null;
   if (action === 'merge_undone') return [`${folded} is its own place again`, kinds && `with ${kinds}`].filter(Boolean).join(', ');
   const into = `${folded} merged into ${mergedPlace(d.survivorName, d.survivorId)}`;

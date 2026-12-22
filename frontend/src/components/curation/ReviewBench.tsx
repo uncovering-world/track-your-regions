@@ -32,6 +32,7 @@ import { WithdrawnCard } from './WithdrawnPoints';
 import { SteppedAside } from './SteppedAside';
 import { JevIntroProvider } from './JevReading';
 import { AnswerBenchContext, type AnswerStage, type AsideLine } from '../../hooks/useReviewAnswer';
+import { NamedPlace } from '../shared/PlaceTitle';
 
 // Its own chunk, loaded when a border ask comes up: the review page's chunk stays within its budget.
 const BorderAskCard = lazyChunk(() => import('./BorderAskCard').then(m => ({ default: m.BorderAskCard })));
@@ -205,7 +206,7 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {!row.item && !row.sections && (
         <Alert severity="warning">
           This question could not be opened. Reload the page. If it still does not open, the
-          queue and the screen disagree about what {row.name} is asking.
+          queue and the screen disagree about what <NamedPlace name={row.name} /> is asking.
         </Alert>
       )}
     </>

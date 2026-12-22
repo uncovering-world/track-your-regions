@@ -29,6 +29,7 @@ import { GuardedMap } from '../../shared/GuardedMap';
 import { CIRCLE_GROUPS, circleGroups, groupOf, GROUP_WORDS, type CircleGroup } from './circleGroups';
 import { drawnStanding, type DrawnStanding, type Staging } from './crowdingStaging';
 import { distanceWords, whyWords, type RuleWords } from './rowWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** A dot's look: fill, edge and size. A shadowed place is hollow, so it reads apart without its colour. */
 interface Look { fill: string; edge: string; size: number; ring?: string }
@@ -127,7 +128,7 @@ function dotsOf(view: CrowdingMapView, staging: Staging): Drawn[] {
   if (view.kind === 'region') {
     return view.places.map(place => ({
       id: place.membershipId, name: place.name, latitude: place.latitude, longitude: place.longitude,
-      look: STANDING_LOOK[drawnStanding(place, staging)], says: `${place.name}: ${whyWords(place, view.rule, view.typeExempt)}`,
+      look: STANDING_LOOK[drawnStanding(place, staging)], says: `${placeInSentence(place.name, 'start')}: ${whyWords(place, view.rule, view.typeExempt)}`,
       layer: 0,
     }));
   }
@@ -138,7 +139,7 @@ function dotsOf(view: CrowdingMapView, staging: Staging): Drawn[] {
       return {
         id: entry.membershipId, name: entry.name, latitude: entry.latitude, longitude: entry.longitude,
         look: GROUP_LOOK[group],
-        says: `${entry.name}, ${distanceWords(entry.distanceM)}: ${GROUP_WORDS[group]}`,
+        says: `${placeInSentence(entry.name, 'start')}, ${distanceWords(entry.distanceM)}: ${GROUP_WORDS[group]}`,
         layer: group === 'compared' ? 1 : 0,
       };
     }),

@@ -6463,6 +6463,12 @@ page's title, a picture's alternative text and a control's label hold the same w
 row cuts a name to one line, this title takes two (`PlaceTitleLine`). Since a name starts with the person, a
 list ordered by name is ordered by the person.
 
+**A sentence takes the title as a phrase**, since the title has a colon of its own: "Is the place where Ada
+Lovelace lived in Westminster, or in Camden?". `placeInSentence` (`@tyr/shared/commemorates`) reads the phrase off the title, and the
+curator's questions, the lines after an answer, the history, the links from one
+place's card to another (`PlaceLink`) and the backend's refusals call it. A place with a
+name of its own in the title's brackets is that name (`docs/tech/interface-writing.md` § 14).
+
 **A place with a name of its own** is called in this kind by what happened there, with its own name in
 brackets: "Isaac Newton: born here (Woolsthorpe Manor)" (ADR-0281 decision 7). In every other kind it
 is Woolsthorpe Manor. The name is made whenever it is answered and is stored nowhere. `nameInLives`

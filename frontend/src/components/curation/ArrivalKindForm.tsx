@@ -19,13 +19,15 @@ import { typeLabelFor, typeOptionsFor } from '../../utils/experienceTypes';
 import type { ReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton } from '../shared/AnswerButton';
 import { movedToKind } from './selection/answerWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** What the curator is told once the answer landed. */
 export function arrivalKindOutcome(name: string, kindId: number, type: string | null, result: ArrivalAnsweredWithKind): string {
+  const place = placeInSentence(name, 'start');
   const into = type ? `${result.kind} as ${typeLabelFor(kindId, type).toLowerCase()}` : result.kind;
-  if (!result.stays) return `${name}: added to ${into} and kept out of ${result.fromKind}`;
-  if (result.arrivalPublished) return `${name}: added to ${into}, and published in ${result.fromKind} too`;
-  return `${name}: added to ${into}; its arrival in ${result.fromKind} still waits — ${result.arrivalWaits ?? 'the publish was refused'}`;
+  if (!result.stays) return `${place}: added to ${into} and kept out of ${result.fromKind}`;
+  if (result.arrivalPublished) return `${place}: added to ${into}, and published in ${result.fromKind} too`;
+  return `${place}: added to ${into}; its arrival in ${result.fromKind} still waits — ${result.arrivalWaits ?? 'the publish was refused'}`;
 }
 
 export function ArrivalKindForm({ experienceId, name, membershipId, arrivingKind, initialKindId, answer, onCancel }: {

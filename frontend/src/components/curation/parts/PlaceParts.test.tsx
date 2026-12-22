@@ -7,6 +7,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { sentence } from '../../../test/sentence';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { PartCandidate, PartRow, PlaceParts as Parts } from '../../../api/parts';
 
@@ -181,7 +182,7 @@ describe('an empty whole and a part', () => {
     expect(await screen.findByText('No parts yet. Visitors see it as one place with one pin.')).toBeInTheDocument();
     expect(screen.queryByText(/Its first part makes/)).not.toBeInTheDocument();
     await openSearch();
-    expect(await screen.findByText(/Its first part makes Brâncuși Monumental Ensemble of Târgu Jiu a place shown only by its parts/)).toBeInTheDocument();
+    expect(await screen.findByText(sentence('Its first part makes Brâncuși Monumental Ensemble of Târgu Jiu a place shown only by its parts'))).toBeInTheDocument();
     expect(await screen.findByText('972 m from it')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
     await waitFor(() => expect(mockedAdd).toHaveBeenCalledWith(1145, { partId: 42802, note: undefined, makesWhole: true }));
@@ -197,7 +198,7 @@ describe('an empty whole and a part', () => {
     expect(await screen.findByText('Part of')).toBeInTheDocument();
     expect(screen.getByText(SITE.name)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Add a part to it…' }));
-    expect(screen.getByText(/Another place was merged into Seville Cathedral/)).toBeInTheDocument();
+    expect(screen.getByText(sentence('Another place was merged into Seville Cathedral'))).toBeInTheDocument();
   });
 });
 

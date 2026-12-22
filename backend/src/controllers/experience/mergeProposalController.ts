@@ -46,6 +46,7 @@ import {
   mergeProposalOpenSql, pairAnchorSql, pairMembershipSql, pairOnCardSql, pairOtherSql,
 } from './reviewQueuePredicates.js';
 import { SAME_GROUP } from '../../db/placeWholes.js';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /**
  * One pair and the answer the curator gives it; `partId` names the part for
@@ -415,7 +416,7 @@ async function answerRefusal(
     return answer.answer === 'one_with_part' ? { error: 'Only a place and a place made of parts that share an item have parts to name' } : null;
   }
   if (answer.answer === 'part_of' && answer.partId !== pair.anchor_id) {
-    return { error: `${pair.other_name} is made of parts and is a part of nothing here` };
+    return { error: `${placeInSentence(pair.other_name, 'start')} is made of parts and is a part of nothing here` };
   }
   if (answer.answer !== 'one_with_part') return { withPart: null };
   const part = await client.query<WithPart>(
@@ -423,7 +424,7 @@ async function answerRefusal(
       WHERE x.whole_id = $1 AND x.part_id = $2 AND pp.merged_into_id IS NULL`,
     [pair.other_id, answer.withPartId],
   );
-  return part.rows[0] ? { withPart: part.rows[0] } : { error: `The part named is not one of ${pair.other_name}'s${RELOAD}` };
+  return part.rows[0] ? { withPart: part.rows[0] } : { error: `The part named is not a part of ${placeInSentence(pair.other_name)}${RELOAD}` };
 }
 
 /**

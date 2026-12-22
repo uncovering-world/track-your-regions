@@ -39,6 +39,7 @@ import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer'
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { HelpHint } from './HelpHint';
 import { displayNameOf } from '../../utils/displayName';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /**
  * What decides whether the take-back is offered, and which question to name where
@@ -112,9 +113,9 @@ export function askedAgainOutcome(
   // Where the re-placement failed: named for an admin through the helper every
   // other placement line uses, since a curator cannot re-assign anything.
   const stale = data?.placementFailed
-    ? ` ${objectName} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)} — tell an admin.`
+    ? ` ${placeInSentence(objectName, 'start')} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)} — tell an admin.`
     : '';
-  return `${parts || 'Nothing'} under ${objectName} is asked about again.${counted}${stale}`;
+  return `${parts || 'Nothing'} under ${placeInSentence(objectName)} is asked about again.${counted}${stale}`;
 }
 
 /**

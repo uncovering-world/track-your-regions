@@ -92,6 +92,14 @@ describe('a proposed closure', () => {
     expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
   });
 
+  it("asks about a famous person's place by what happened there, in bold, under its title (ADR-0289)", () => {
+    show([{ ...PERGAMON, name: 'Ada Lovelace: lived here' } as ReviewQueueItem]);
+    const question = screen.getByRole('heading', { name: 'Is the place where Ada Lovelace lived closed?' });
+    expect(question.querySelector('strong')?.textContent).toBe('the place where Ada Lovelace lived');
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Ada Lovelace: lived here');
+    expect(screen.getByRole('group', { name: 'Is the place where Ada Lovelace lived closed?' })).toBeTruthy();
+  });
+
   it("links the place's Wikipedia article in the card's head", () => {
     show([PERGAMON]);
     expect(screen.getByRole('link', { name: 'Wikipedia' }).getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Pergamon_Museum');

@@ -58,6 +58,7 @@ import { mergePlaces } from './placeMerge.js';
 import { placeAfterRelease } from './publishContents.js';
 import { seriesQuestionOpenSql, seriesQuestionUnansweredSql } from './seriesQuestionPredicates.js';
 import { withdrawStatementPartRecord } from '../../services/sync/statementPartWriter.js';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 type SeriesAnswer = z.output<typeof seriesAnswerBodySchema>;
 export type Outcome<T> = { result: T; refusal?: undefined } | { refusal: AnswerRefusal; result?: undefined };
@@ -265,7 +266,7 @@ async function makeGroup(
     const state = await readPair(client, placeId, memberId, caller);
     // Adding it would put it back, which the take-back could not undo: that is its card's act.
     if (state.curator === 'refused') {
-      return { status: 409, error: `A curator kept ${state.part_name} out of ${state.whole_name}. Put it back from its card, or leave it unticked.` };
+      return { status: 409, error: `A curator kept ${placeInSentence(state.part_name)} out of ${placeInSentence(state.whole_name)}. Put it back from its card, or leave it unticked.` };
     }
     const authority: Authority = { userId: caller.id, wholeRegionId: regions.get(placeId) ?? null, partRegionId: regions.get(memberId) ?? null };
     // The step says a group's first part makes it a place made of parts; a loop or a fifth level is refused with its chain.

@@ -7,6 +7,7 @@
 import type { PartCandidate, PartRow, PartSearchRole } from '../../../api/parts';
 import { formatDay } from '../../../utils/dateFormat';
 import { distanceLabel } from '../../../utils/moveDescription';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** Beyond this, a candidate is named far from the whole's parts and asked about. */
 export const FAR_M = 50_000;
@@ -47,7 +48,7 @@ function dayOf(at: string | null): string {
 export function nearLine(candidate: PartCandidate, role: PartSearchRole): string | null {
   if (candidate.distance_m === null) return null;
   const distance = distanceLabel(candidate.distance_m);
-  if (candidate.near_name) return `${distance} from ${candidate.near_name}, a part`;
+  if (candidate.near_name) return `${distance} from ${placeInSentence(candidate.near_name)}, a part`;
   return role === 'whole' ? `${distance} from this place` : `${distance} from it`;
 }
 
@@ -62,19 +63,20 @@ export function aboutLine(candidate: PartCandidate, role: PartSearchRole): strin
 
 /** Why a candidate cannot be chosen, in the curator's words; null where it can. */
 export function takenLine(candidate: PartCandidate, role: PartSearchRole, selfName: string): string | null {
+  const self = placeInSentence(selfName);
   switch (candidate.taken) {
     case 'self': return role === 'same' ? 'It is this place.' : 'A place cannot be a part of itself.';
     case 'whole': return 'A place shown only by its parts is never merged. Choose the part that is the same place.';
-    case 'one-whole': return `It is a part of a whole ${selfName} is a part of too. Two parts of one whole are two places.`;
-    case 'kind': return `It stands in a kind ${selfName} stands in too. One place holds one record of a kind.`;
+    case 'one-whole': return `It is a part of a whole ${self} is a part of too. Two parts of one whole are two places.`;
+    case 'kind': return `It stands in a kind ${self} stands in too. One place holds one record of a kind.`;
     case 'already':
       if (role === 'line') return 'Holds a line of the list already';
       return role === 'part' ? 'Already a part' : 'Already part of it';
     case 'loop':
-      if (role === 'same') return `It is a whole or a part of ${selfName}. A place and its own part are two places.`;
+      if (role === 'same') return `It is a whole or a part of ${self}. A place and its own part are two places.`;
       return role !== 'whole'
-        ? `${selfName} is one of its parts. A whole cannot become a part of its own part.`
-        : `It is one of ${selfName}’s parts. A whole cannot become a part of its own part.`;
+        ? `${placeInSentence(selfName, 'start')} is one of its parts. A whole cannot become a part of its own part.`
+        : `It is one of the parts of ${self}. A whole cannot become a part of its own part.`;
     case 'scope': return OUTSIDE_SCOPE;
     default: return null;
   }

@@ -41,6 +41,8 @@ import { SAID } from './selection/answerWords';
 import {
   closedMonths, closedWords, closureWords, monthDaysWords, openWords, siteName,
 } from './timeProposalWords';
+import { placeInSentence } from '@tyr/shared/commemorates';
+import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type OnDone = (message?: string) => void;
 type Body = Omit<TimeProposalAnswerBody, 'proposalId'>;
@@ -117,11 +119,11 @@ function WhatWeRead({ proposal }: { proposal: TimeProposal }) {
 }
 
 /** What was read, then the question and the answers and what follows them. */
-function Ask({ proposal, question, children }: { proposal: TimeProposal; question: string; children: ReactNode }) {
+function Ask({ proposal, question, place, children }: { proposal: TimeProposal; question: string; place: string; children: ReactNode }) {
   return (
     <div>
       <WhatWeRead proposal={proposal} />
-      <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{question}</Typography>
+      <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}><SentenceWithPlaces sentence={question} names={[place]} /></Typography>
       {children}
     </div>
   );
@@ -171,9 +173,9 @@ function ClosureQuestion({ item, proposal, say, busy, refusal, onSkip }: Questio
   const recordNo = () => {
     if (refused) say({ answer: 'no', reasonCode: refused.reasonCode, ...withNote(refused.note) });
   };
-  const question = `Is ${item.name} closed?`;
+  const question = `Is ${placeInSentence(item.name)} closed?`;
   return (
-    <Ask proposal={proposal} question={question}>
+    <Ask proposal={proposal} question={question} place={item.name}>
       <AnswerChoice label={question} value={answer} onChange={setAnswer} disabled={busy}
         answers={[{ value: 'no', label: 'No, it is open' }, { value: 'yes', label: 'Yes, closed' }]}>
         <NotSure onSkip={onSkip} busy={busy} />
@@ -236,7 +238,7 @@ function SeasonQuestion({ item, proposal, say, busy, refusal, onSkip }: Question
   const question = `Is it closed from ${monthDaysWords(closed.from, closed.until)}?`;
   const readyYes = !!confirmed && (answer === 'yes' || isSeason(picked.from, picked.until));
   return (
-    <Ask proposal={proposal} question={question}>
+    <Ask proposal={proposal} question={question} place={item.name}>
       <AnswerChoice label={question} value={answer} onChange={setAnswer} disabled={busy}
         answers={[{ value: 'no', label: 'No, open all year' }, { value: 'yes', label: 'Yes' }, { value: 'other', label: 'Other months…' }]}>
         <NotSure onSkip={onSkip} busy={busy} />

@@ -22,6 +22,7 @@ import { fetchPlaceParts } from '../../api/parts';
 import { queryKeys } from '../../api/queryKeys';
 import type { Experience } from '../../api/experiences';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 export function KindSeparation({ experience, regionId, onSeparated }: {
   experience: Pick<Experience, 'id' | 'kinds'>;
@@ -56,7 +57,7 @@ export function KindSeparation({ experience, regionId, onSeparated }: {
       <Typography variant="subtitle2" sx={{ mb: 0.5 }}>Separate a kind</Typography>
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
         {site
-          ? `A part of ${site.place.name}, and one place with ${kinds[0].kind_name}. If that is another place, separate it.`
+          ? `A part of ${placeInSentence(site.place.name)}, and one place with ${kinds[0].kind_name}. If that is another place, separate it.`
           : `One place for ${kinds.map(kind => kind.kind_name).join(' and ')}. If one of them is another place, separate it.`}
       </Typography>
       {separation.isError && (
@@ -81,7 +82,7 @@ export function KindSeparation({ experience, regionId, onSeparated }: {
         >
           {chosen.kind_name} becomes a place of its own, with the points and works it places.{' '}
           {site
-            ? `This place stays a part of ${site.place.name} and keeps its visits.`
+            ? `This place stays a part of ${placeInSentence(site.place.name)} and keeps its visits.`
             : 'This place keeps its other kinds and its visits.'}{' '}
           Travellers who marked it visited are asked which of the two they visited.
         </Alert>

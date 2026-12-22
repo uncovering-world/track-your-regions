@@ -24,6 +24,7 @@ import { DenseThumbnail } from '../../shared/DenseThumbnail';
 import { PartListing } from './PartListing';
 import { PartSearch } from './PartSearch';
 import { claimLines, keptOutLine, placeLine, sourceNames } from './partWords';
+import { NamedPlace } from '../../shared/PlaceTitle';
 
 /** What a row outside the caller's scope says in place of its buttons. */
 const ANSWERED_ELSEWHERE = 'Outside the regions you curate';
@@ -139,7 +140,7 @@ export function PartRow({ row, wholeId, wholeName, partId, partName, side, regio
         <Stack spacing={1.25} sx={{ mt: 1.25 }}>
           <Typography variant="body2">
             UNESCO’s list names the line {line.reference}{line.name ? ` “${line.name}”` : ''} here. Choose the place the
-            line names: the line and its count move there, and {row.place.name} leaves {wholeName}.
+            line names: the line and its count move there, and <NamedPlace name={row.place.name} /> leaves <NamedPlace name={wholeName} />.
           </Typography>
           <PartSearch
             experienceId={wholeId}

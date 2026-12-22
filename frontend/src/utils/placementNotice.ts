@@ -14,13 +14,14 @@
 
 import type { PlacementFailure } from '../api/curation';
 import { worldViewList } from './worldViewList';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 export function placementNotice(
   item: { name: string },
   data?: { placementFailed?: true; placementFailedWorldViews?: PlacementFailure[] },
 ): string | undefined {
   if (!data?.placementFailed) return undefined;
-  return `${item.name}: the answer was recorded, but the point could not be re-placed in `
+  return `${placeInSentence(item.name, 'start')}: the answer was recorded, but the point could not be re-placed in `
     + `${worldViewList(data.placementFailedWorldViews)}. Its regions are out of date until an `
     + 'admin re-runs placement.';
 }

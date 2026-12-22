@@ -31,6 +31,7 @@ import { fetchGuideArticles, type GuideArticles } from '../../api/guideArticles'
 import { queryKeys } from '../../api/queryKeys';
 import { editionLanguageName } from '../../utils/editionLanguageNames';
 import { safeHref } from '../../utils/safeHref';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** How long an answer is reused when the popover opens again: the copy changes once a build swaps in. */
 const STALE_MS = 10 * 60_000;
@@ -153,7 +154,7 @@ export function GuideArticlesButton({ membershipId, placeName, children, spoken,
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? popoverId : undefined}
-        aria-label={`${spoken ?? children}, the Wikivoyage articles about ${placeName}`}
+        aria-label={`${spoken ?? children}, the Wikivoyage articles about ${placeInSentence(placeName)}`}
         onClick={(event: MouseEvent<HTMLElement>) => {
           event.stopPropagation();
           setAnchor(event.currentTarget);
@@ -181,7 +182,7 @@ export function GuideArticlesButton({ membershipId, placeName, children, spoken,
       >
         <Stack direction="row" alignItems="flex-start" spacing={1} sx={{ mb: 1 }}>
           <Typography id={headingId} variant="subtitle2" sx={{ flex: 1, minWidth: 0 }}>
-            {`Wikivoyage articles about ${placeName}`}
+            {`Wikivoyage articles about ${placeInSentence(placeName)}`}
           </Typography>
           <IconButton size="small" aria-label="Close" onClick={() => setAnchor(null)} sx={{ mt: -0.5, mr: -0.5 }}>
             <CloseIcon fontSize="small" />
