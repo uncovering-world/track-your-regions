@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wannsee
+ids: {wikidata: Q3908364}
+statements:
+  name: Großer Wannsee
+  alias: [Wannsee, Wannensee]
+  shape: area
+  location: {lat: 52.4275, lon: 13.17306}
+  placed_in: Germany > Berlin
+  use: {value: bathing lake, from: "1907-05", source: "https://de.wikipedia.org/wiki/Strandbad_Wannsee", note: "when the ban on bathing was lifted"}
+  access: {value: open, source: "https://www.berlinerbaeder.de/baeder/detail/strandbad-wannsee/", note: "the lake lies open and boats cross it all year; its lido opens in the summer season only, 6.50 euros"}
+  visible: something
+  website: https://www.visitberlin.de/en/wannsee-berlin
+  wikipedia_url: https://en.wikipedia.org/wiki/Großer_Wannsee
+  picture: "Grosser Wannsee Berlin.jpg"
+  outline: {osm: way/4436463}
+kinds:
+  beaches-and-swimming: {}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Großer_Wannsee"
+  - "https://de.wikipedia.org/wiki/Großer_Wannsee"
+  - "https://de.wikipedia.org/wiki/Strandbad_Wannsee"
+  - "https://www.berlinerbaeder.de/baeder/detail/strandbad-wannsee/"
+  - "https://www.visitberlin.de/en/wannsee-berlin"
+  - "https://www.visitberlin.de/en/strandbad-wannsee"
+unmodelled:
+  - fact: "The Strandbad Wannsee on the lake's east bank is a protected monument, number 09075289 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The lido on the Wannsee opens in summer only, and its sun decks and upper walk have been shut since 2012"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+notes: |
+  A wide bay of the Havel in the south-west, Berlin's bathtub, as people say. The survey names the lake and its lido together; the item is the lake's.
+  The lido, Strandbad Wannsee, with an item of its own (Q1545614), opened in 1907, has 1,275 m of sand on the east bank, and calls itself the
+  largest on an inland water in Europe. Its long yellow brick halls were built in 1929 and 1930 to designs of Richard Ermisch and Martin Wagner.
+  On the west bank are Max Liebermann's villa and the House of the Wannsee Conference, where the murder of Europe's Jews was talked through on 20 January
+  1942. Ferries go to Kladow and Potsdam.
+  The quarter of Wannsee, west of the lake, is another thing, and the lido is in the quarter of Nikolassee.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kastanienallee
+ids: {wikidata: Q320413}
+statements:
+  name: Kastanienallee
+  shape: line
+  location: {lat: 52.5386, lon: 13.4097}
+  placed_in: Germany > Berlin
+  length_km: {value: 0.975, source: "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)"}
+  stood: {from: "1826", source: "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)"}
+  construction:
+    - {from: "2014", until: "2014", source: "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)", note: "the roadway and pavements of the part in Prenzlauer Berg made anew, with cycle lanes"}
+    - {from: "1856", until: "1856", source: "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)", note: "made longer to Fehrbelliner Straße"}
+    - {from: "1826", until: "1826", source: "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)", note: "by the landowner Wilhelm Griebenow, who planted the chestnut trees"}
+  maker:
+    - {value: Wilhelm Griebenow, role: creator, source: "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)", note: "who laid it out"}
+  use: {value: "street of shops, cafes and bars", source: "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)", note: "no page read says since when"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/going-out-eberswalder-strasse
+  wikipedia_url: https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)
+  picture: "Kastanienallee Balkonaufnahme.jpg"
+  line: [{osm: way/4068019}, {osm: way/11103963}, {osm: way/30123475}, {osm: way/32320374}, {osm: way/94133659}, {osm: way/344753256}, {osm: way/390614076}, {osm: way/690429978}, {osm: way/1158157064}, {osm: way/1158157065}, {osm: way/1158185611}, {osm: way/1158185612}, {osm: way/1158188957}, {osm: way/1158188958}, {osm: way/1254736562}, {osm: way/1259320615}, {osm: way/1460587662}, {osm: way/1460587663}, {osm: way/1460587664}, {osm: way/1460587665}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://de.wikipedia.org/wiki/Kastanienallee_(Berlin-Prenzlauer_Berg)"
+  - "https://www.visitberlin.de/en/going-out-eberswalder-strasse"
+unmodelled:
+  - fact: "38 houses on Kastanienallee were protected monuments in 2024"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A street just under a kilometre long with chestnut trees, most of them planted since 1980, tramlines, old tenements and one café after another, from Schönhauser Allee down
+  towards Rosenthaler Platz. At its top end is the Prater, Berlin's oldest beer garden, where beer was poured from about 1837. The house at
+  number 77, of about 1850, is one of the oldest of the quarter.
+  Its south end, past Schwedter Straße, is in the quarter of Mitte and the rest in Prenzlauer Berg, so no quarter is stated.
+  There is no English article on it.

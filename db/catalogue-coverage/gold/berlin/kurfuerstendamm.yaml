@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kurfuerstendamm
+ids: {wikidata: Q160272}
+statements:
+  name: Kurfürstendamm
+  alias: Ku'damm
+  shape: line
+  location: {lat: 52.50083, lon: 13.31278}
+  placed_in: Germany > Berlin
+  length_km: 3.5
+  stood: {from: "1542~", source: "https://de.wikipedia.org/wiki/Kurfürstendamm", note: "a causeway to the hunting lodge in the Grunewald"}
+  construction:
+    - {from: "1883~", until: "1886", source: "https://de.wikipedia.org/wiki/Kurfürstendamm", note: "made into a boulevard 53 m wide; the building company was founded in December 1882"}
+    - {from: "1542~", until: "1542~", source: "https://de.wikipedia.org/wiki/Kurfürstendamm"}
+  use:
+    - {value: shopping street and boulevard, from: "1886-05-05", source: "https://de.wikipedia.org/wiki/Kurfürstendamm", note: "its birthday is the day the steam tram opened"}
+    - {value: riding path, from: "1542~", until: "188X", source: "https://de.wikipedia.org/wiki/Kurfürstendamm", note: "of the prince elector Joachim II and his followers, then a country road"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/kurfurstendamm
+  wikipedia_url: https://en.wikipedia.org/wiki/Kurfürstendamm
+  picture: "Kurfürstendamm 2003.JPG"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Kurfürstendamm"
+  - "https://de.wikipedia.org/wiki/Kurfürstendamm"
+  - "https://www.visitberlin.de/en/kurfurstendamm"
+unmodelled:
+  - fact: "The traffic pulpit on Joachimsthaler Platz, on the Kurfürstendamm, is a protected monument"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The grand street of the old West Berlin, from Breitscheidplatz and the Memorial Church to Halensee. The east part, with the dear shops, is the one
+  visitors walk. Bismarck, who had seen the Champs-Élysées, pressed for its width, fixed by a cabinet order of 2 June 1875.
+  In the 1920s it was the street of cafés, cinemas and theatres. Crowds of Nazis attacked Jews here in 1931 and 1935. The war broke many of its
+  houses, and after it the street was the shop window of the West.
+  It runs through four quarters, Charlottenburg, Wilmersdorf, Halensee and Grunewald, so no quarter is stated. KaDeWe is not on it but on
+  Tauentzienstraße, which goes on from its east end. The traffic pulpit on Joachimsthaler Platz, out of use since 1962, is a protected monument.

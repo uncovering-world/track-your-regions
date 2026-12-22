@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gardens-of-the-world
+ids: {wikidata: Q464302}
+statements:
+  name: Gardens of the World
+  alias: [Gärten der Welt, Erholungspark Marzahn, Berliner Gartenschau]
+  shape: area
+  location: {lat: 52.53944, lon: 13.57667}
+  placed_in: Germany > Berlin
+  stood: {from: "1987-05-09", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt"}
+  construction:
+    - {from: "2019-10", until: "2021-10-19", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Jewish garden"}
+    - {from: "2013", until: "2017-04-13", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "made twice as large for the garden show of 2017"}
+    - {from: "2000", until: "2011", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the gardens of the world, from the Chinese one of October 2000 to the Christian one of April 2011; no page read gives the start of the works"}
+    - {from: "1985", until: "1987-05-09", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the garden show of East Berlin"}
+  maker:
+    - {value: Atelier le balto, role: designer, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Jewish garden"}
+    - {value: Manfred Pernice, role: artist, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Jewish garden, with Atelier le balto"}
+    - {value: Wilfried Kuehn, role: artist, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Jewish garden, with Atelier le balto"}
+    - {value: Haas Architekten, role: architect, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the tropical hall of 2017 round the Balinese garden"}
+    - {value: Relais Landschaftsarchitekten, role: designer, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Christian garden"}
+    - {value: Gottfried Funeck, role: designer, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the park of 1987"}
+    - {value: Shunmyō Masuno, role: designer, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Japanese garden"}
+    - {value: Institute of classical garden architecture in Beijing, role: designer, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Chinese garden"}
+    - {value: I Putu Edy Semara, role: architect, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Balinese garden"}
+    - {value: Kamel Louafi, role: designer, source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "the Oriental garden"}
+  use:
+    - {value: park, from: "1987-05-09", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt"}
+    - {value: garden show, from: "2017-04-13", until: "2017-10-15", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "IGA Berlin 2017"}
+  closure: {from: "2017-10-15", until: "2017-12-01", source: "https://de.wikipedia.org/wiki/Gärten_der_Welt", note: "changed over after the show"}
+  access: {value: open, source: "https://www.gaertenderwelt.de/besuch-planen/oeffnungszeiten/", note: "every day from 9:00 to nightfall, last way in at 16:00 from November to February, 18:00 in March and October and 20:00 from April to September; 9 euros in summer, 4 in winter"}
+  visible: something
+  website: https://www.gaertenderwelt.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Gärten_der_Welt
+  picture: "Chinesischer Garten Marzahn.JPG"
+  outline: {osm: way/549688688}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Gärten_der_Welt"
+  - "https://de.wikipedia.org/wiki/Gärten_der_Welt"
+  - "https://www.gaertenderwelt.de/besuch-planen/oeffnungszeiten/"
+  - "https://www.gaertenderwelt.de/besuch-planen/eintrittspreise/"
+  - "https://gruen-berlin.de/en/projects/parks/gaerten-der-welt"
+unmodelled:
+  - fact: "Some of the theme gardens in the Gardens of the World are closed in the winter months while the park is open"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
+notes: |
+  A park in Marzahn, in the east of the city, with a Chinese, a Japanese, a Balinese, a Korean, an Oriental, an Italian, a Christian, an English and a
+  Jewish garden, and a maze. The Chinese garden of 2000 is the largest in Europe, its parts brought and built by craftsmen from Beijing.
+  East Berlin opened it as the answer to the garden show in the West's Britz. A cable car crosses to it from the underground station.

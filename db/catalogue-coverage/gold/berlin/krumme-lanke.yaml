@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krumme-lanke
+ids: {wikidata: Q568396}
+statements:
+  name: Krumme Lanke
+  alias: Krummensee
+  shape: area
+  location: {lat: 52.45, lon: 13.2311}
+  placed_in: Germany > Berlin
+  use: {value: bathing lake, source: "https://de.wikipedia.org/wiki/Krumme_Lanke", note: "no page read says since when"}
+  access: {value: open, source: judgement, note: "a lake with an open path all round it, free at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/krumme-lanke
+  wikipedia_url: https://en.wikipedia.org/wiki/Krumme_Lanke
+  picture: "Krumme Lanke in Berlin.jpg"
+  outline: {osm: way/4469529}
+kinds:
+  beaches-and-swimming: {}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Krumme_Lanke"
+  - "https://de.wikipedia.org/wiki/Krumme_Lanke"
+  - "https://www.visitberlin.de/en/krumme-lanke"
+notes: |
+  A bent, narrow lake of 15 hectares in the woods of the south-west, next to Schlachtensee, with a path of 2.5 km round it. People swim at
+  several places, the sandy one at the north end first; bathers have drowned here, the last in 2026.
+  Its name means the crooked water. A British bomber shot down in 1944 lay in it until the wreck was raised from December 1970. The underground station of the same name
+  is a kilometre off.
+  The pages have it at the forest's edge, so no `within` is stated.

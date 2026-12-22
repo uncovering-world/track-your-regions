@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fez-wuhlheide
+ids: {wikidata: Q54245102}
+statements:
+  name: FEZ Wuhlheide
+  alias: [FEZ-Berlin, Freizeit- und Erholungszentrum, Pionierpalast Ernst Thälmann]
+  shape: area
+  location: {lat: 52.46136, lon: 13.54867}
+  placed_in: Germany > Berlin
+  stood: {from: "1979-10-03", source: "https://de.wikipedia.org/wiki/FEZ-Berlin"}
+  season_rule: {value: "Closed at the turn of the year, 23 December 2026 to 3 January 2027, but for a show on 2 January", source: "https://fez-berlin.de/service/oeffnungszeitenfezberlin"}
+  construction: {from: "1976-06-02", until: "1979-10-03", source: "https://de.wikipedia.org/wiki/Wuhlheide"}
+  maker:
+    - {value: Günter Stahn, role: architect, source: "https://de.wikipedia.org/wiki/FEZ-Berlin"}
+    - {value: Peter Sylvester, role: artist, source: "https://de.wikipedia.org/wiki/FEZ-Berlin", note: "the wall mosaic inside"}
+  use:
+    - {value: leisure centre, from: "1990", source: "https://de.wikipedia.org/wiki/FEZ-Berlin", note: "for children, young people and families"}
+    - {value: pioneer palace, from: "1979-10-03", until: "1990", source: "https://de.wikipedia.org/wiki/FEZ-Berlin", note: "the house of the GDR's children's organisation"}
+  access: {value: open, source: "https://fez-berlin.de/service/oeffnungszeitenfezberlin", note: "Monday to Friday 9:00-21:00, to 20:00 in the school holidays and shut on Mondays in the summer ones, weekends and public holidays 10:00-18:00; the parts and the pool keep hours of their own. Read in December 2026"}
+  visible: something
+  address: "Straße zum FEZ 2, 12459 Berlin"
+  website: https://fez-berlin.de
+  wikipedia_url: https://de.wikipedia.org/wiki/FEZ-Berlin
+  picture: "FEZ Haupteingang - panoramio.jpg"
+  outline: {osm: way/42553026}
+sources:
+  - "https://de.wikipedia.org/wiki/FEZ-Berlin"
+  - "https://de.wikipedia.org/wiki/Wuhlheide"
+  - "https://fez-berlin.de/service/oeffnungszeitenfezberlin"
+unmodelled:
+  - fact: "FEZ-Berlin is a leisure centre for children and families, with a theatre, a pool, a space centre and a children's museum"
+    missing: "a kind for a children's leisure centre: no kind of the list takes it whole"
+  - fact: "FEZ-Berlin has been a protected monument since 28 May 2025"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The ground of FEZ Wuhlheide was opened as a pioneer park, laid out by Reinhold Lingner, on 27 July 1951"
+    missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
+notes: |
+  A great house of larch wood and sand-lime brick in the Wuhlheide woods, built as the GDR's chief palace of the Young Pioneers for the state's thirtieth birthday, and now
+  what its article calls Europe's largest centre of its kind for children and families: theatre, workshops, a pool, playgrounds, a bathing lake with sand and a space centre.
+  The narrow-gauge park railway, which the Pioneers' children once ran, comes to it.
+  The wood it stands in, the old people's park and the open-air stage are other places.
+  The survey found no Wikidata item; this one has the German article.

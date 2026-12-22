@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: unter-den-linden
+ids: {wikidata: Q160899}
+statements:
+  name: Unter den Linden
+  alias: [die Linden, Lindenallee]
+  shape: line
+  location: {value: {lat: 52.51667, lon: 13.38917}, source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "at the crossing with Friedrichstraße; Wikidata's point is at the west end"}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Unter_den_Linden"}
+  length_km: {value: 1.5, source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "about; 940 m until 1937, when the name was carried on to the Palace Bridge"}
+  stood: {from: "1573", source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "as a riding path from the palace to the Tiergarten"}
+  construction:
+    - {from: "1963", until: "1964", source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "the street laid out anew"}
+    - {from: "195X", until: "195X", source: "https://en.wikipedia.org/wiki/Unter_den_Linden", note: "the lime trees planted again"}
+    - {from: "1934", until: "1935", source: "https://en.wikipedia.org/wiki/Unter_den_Linden", note: "most of the trees were felled for the S-Bahn tunnel; by the German article the roadways were widened from 1934"}
+    - {from: "1674", until: "1737", source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "the houses along it, in several steps"}
+    - {from: "1647", until: "1647", source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "paths laid firm and planted with walnut and lime trees"}
+    - {from: "1573", until: "1573", source: "https://de.wikipedia.org/wiki/Unter_den_Linden"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "made the squares by the opera and the arsenal into a triumphal way after the victory over Napoleon"}
+    - {value: Christian Daniel Rauch, role: artist, source: "https://en.wikipedia.org/wiki/Unter_den_Linden", note: "the horseman of Frederick the Great, 1851"}
+    - {value: Ludwig Schupmann, role: designer, source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "the lamps of 1888"}
+    - {value: Heinz Mehlan, role: designer, source: "https://de.wikipedia.org/wiki/Unter_den_Linden", note: "the street of 1963-1964"}
+  use:
+    - {value: boulevard, from: "1647", source: "https://de.wikipedia.org/wiki/Unter_den_Linden"}
+    - {value: riding path, from: "1573", until: "1647", source: "https://de.wikipedia.org/wiki/Unter_den_Linden"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/unter-den-linden
+  wikipedia_url: https://en.wikipedia.org/wiki/Unter_den_Linden
+  picture: "Unter den Linden von oben.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Unter_den_Linden"
+  - "https://de.wikipedia.org/wiki/Unter_den_Linden"
+  - "https://www.visitberlin.de/en/unter-den-linden"
+unmodelled:
+  - fact: "Between Friedrichstraße and Charlottenstraße only the northern of the four rows of trees on Unter den Linden stands in 2026"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+notes: |
+  Berlin's oldest boulevard, 60 m wide, from the Palace Bridge and the Humboldt Forum to Pariser Platz and the Brandenburg Gate, with a walk
+  under lime trees in its middle. On the way stand the old arsenal, the Neue Wache, the State Opera, Bebelplatz and the university.
+  The horseman of Frederick the Great was taken away in 1950, came back near its place in 1987 and to its own place in 2000.
+  The Wall made a dead end of the street from 1961 until it fell, and the war had broken most of its houses; those of the east part stood again by the end of the
+  1960s, save the Alte Kommandantur, built again in 2003.
+  The Electress Dorothea is said to have planted the first lime tree in 1680; the German article dates the first planting to 1647.

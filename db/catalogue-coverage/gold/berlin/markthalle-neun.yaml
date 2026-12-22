@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: markthalle-neun
+ids: {wikidata: Q1226563}
+statements:
+  name: Markthalle Neun
+  alias: [Markthalle IX, Eisenbahnmarkthalle]
+  shape: point
+  location: {lat: 52.5022, lon: 13.4315}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Markthalle_IX"}
+  stood: {from: "1891", source: "https://de.wikipedia.org/wiki/Markthalle_IX"}
+  construction:
+    - {from: "2011", until: "2011", source: "https://de.wikipedia.org/wiki/Markthalle_IX", note: "repaired and rebuilt step by step from the summer to late autumn, and opened again on 1 October"}
+    - {until: "1891", source: "https://de.wikipedia.org/wiki/Markthalle_IX", note: "no page read says when it was begun"}
+  maker:
+    - {value: Hermann Blankenstein, role: architect, source: "https://de.wikipedia.org/wiki/Markthalle_IX", note: "to his standard plan for the city's halls"}
+    - {value: August Lindemann, role: architect, source: "https://de.wikipedia.org/wiki/Markthalle_IX"}
+  use: {value: market hall, from: "1891", source: "https://de.wikipedia.org/wiki/Markthalle_IX", note: "with ever more discount shops in it from the 1950s to 2021"}
+  season_rule: {value: "Stalls from Monday to Saturday, the weekly market on Tuesdays, Fridays and Saturdays, Street Food Thursday on Thursdays from 17:00 to 22:00, themed markets on some Sundays", source: "https://markthalleneun.de/maerkte/street-food-thursday", note: "the days of the weekly market are the German article's"}
+  access: {value: open, source: "https://markthalleneun.de/en", note: "the doors: Monday to Saturday 8:00-20:00, Thursday to 22:00; many stalls open at noon. Closed on Christmas Day and the day after; read in December 2026"}
+  visible: something
+  address: "Eisenbahnstraße 42/43, 10997 Berlin"
+  website: https://markthalleneun.de/en
+  wikipedia_url: https://de.wikipedia.org/wiki/Markthalle_IX
+  picture: "Eisenbahnmarkthalle2 Berlin.JPG"
+  outline: {osm: relation/9503840}
+kinds:
+  markets: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Markthalle_IX"
+  - "https://www.visitberlin.de/en/markthalle-neun"
+  - "https://markthalleneun.de/en"
+  - "https://markthalleneun.de/markt"
+  - "https://markthalleneun.de/maerkte/street-food-thursday"
+unmodelled:
+  - fact: "Markthalle Neun is a protected monument, number 09031223 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  One of the fourteen market halls that Berlin built at the end of the 19th century to take the markets off the squares, and one of the few still a market. Three
+  men saved it from being sold for a shopping centre, bought it in 2012 and must keep small stalls in it for fifteen years. It has bakers, a butcher and a
+  brewery in the cellar.
+  Street Food Thursday, since April 2013, is what most visitors come for; the hall calls it Germany's first street food market. It is this place on one evening and has no file.
+  Neighbours marched when the Aldi shop had to leave in April 2021, for they feared the hall was becoming too dear for them.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoo-station
+ids: {wikidata: Q681785}
+statements:
+  name: Bahnhof Zoo
+  alias: [Zoo Station, Berlin Zoologischer Garten station, Bahnhof Berlin Zoologischer Garten]
+  shape: area
+  location: {lat: 52.50722, lon: 13.3325}
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten"}
+  stood: {from: "1882-02-07", source: "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten", note: "as a station; the halls of today are of 1934-1940, put up while the trains ran on"}
+  construction:
+    - {from: "2015", source: "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten", note: "under repair; the main hall was largely done early in 2021, and since 2023 the work has been said to take some years more than 2027"}
+    - {from: "1934", until: "1940", source: "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten", note: "pulled down whole and built anew for the Olympic Games: the S-Bahn hall, used from the summer of 1936, was finished in December 1938 and the hall of the long-distance trains in 1940, its glass years after the war"}
+    - {until: "1882-02-07", source: "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten", note: "the first hall; no page read says when it was begun. A second platform followed in 1884 and the underground station in 1902"}
+  use: {value: railway station, from: "1882-02-07", source: "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten"}
+  access: {value: open, source: judgement, note: "a station with regional trains, S-Bahn and U-Bahn and shops, open to all; no page read gives hours"}
+  visible: something
+  address: "Hardenbergplatz, 10623 Berlin"
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Zoologischer_Garten_station
+  picture: "Berlin Bahnhof Zoo Zoologischer Garten 2007.jpg"
+  outline: {osm: way/96955257}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Zoologischer_Garten_station"
+  - "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten"
+unmodelled:
+  - fact: "Travellers go to the Zoologischer Garten station as the place of the book and the film Christiane F. – Wir Kinder vom Bahnhof Zoo"
+    missing: "a kind for the places of films and books, which no kind of the list takes"
+  - fact: "The Zoologischer Garten station is a protected monument, number 09040500 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The chief station of West Berlin: from 18 May 1952 it was the only one with long-distance trains there, on two platforms. The big trains left it for the new
+  Hauptbahnhof on 28 May 2006; a few ICE stop again early and late in the day since December 2025.
+  People come for Christiane F.'s book of 1978, the film of 1981 and the series of 2021. In the 1970s and 1980s the back of the station on Jebensstraße was
+  where young addicts sold themselves. Police cleared it at the end of the 1980s. Homeless people still gather there, and there is a mission for them.
+  No page read names an architect.

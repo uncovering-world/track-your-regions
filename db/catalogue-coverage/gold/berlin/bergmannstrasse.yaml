@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bergmannstrasse
+ids: {wikidata: Q820025}
+statements:
+  name: Bergmannstraße
+  alias: Weinbergsweg
+  shape: line
+  location: {lat: 52.48917, lon: 13.39389}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)"}
+  length_km: {value: 1.3, source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)"}
+  stood: {from: "17XX", source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)", note: "laid out in the first third of the 18th century as Weinbergsweg; named after the Bergmann family on 20 April 1837"}
+  maker:
+    - {value: Hans Heinrich Müller, role: architect, source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)", note: "the transformer station at 5-7, 1929-1931"}
+    - {value: Hermann Blankenstein, role: architect, source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)", note: "the school at 28-29, 1885"}
+    - {value: Ludwig Hoffmann, role: architect, source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)", note: "the school at 60-65, 1901-1902"}
+    - {value: Fritz Haack, role: architect, source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)", note: "the school at 60-65, with Hoffmann"}
+  construction:
+    - {from: "1871", until: "1931", source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)", note: "the old houses that stand along it, the first of 1871, the last a transformer station of 1931"}
+  use: {value: "street of shops, cafes and restaurants", from: "199X", source: "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)", note: "since the Wall fell"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/bergmannstrasse
+  wikipedia_url: https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)
+  picture: "Bergmann4.jpg"
+  line: [{osm: way/25066080}, {osm: way/80706109}, {osm: way/106820465}, {osm: way/168227964}, {osm: way/664568614}, {osm: way/851506422}, {osm: way/851506423}, {osm: way/851506424}, {osm: way/957237073}, {osm: way/957237074}, {osm: way/962654821}, {osm: way/962654822}, {osm: way/1056883858}, {osm: way/1059672153}, {osm: way/1070246576}, {osm: way/1070246579}, {osm: way/1191507408}, {osm: way/1425755347}, {osm: way/1449315096}, {osm: way/1466764435}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://de.wikipedia.org/wiki/Bergmannstraße_(Berlin)"
+  - "https://www.visitberlin.de/en/bergmannstrasse"
+unmodelled:
+  - fact: "Many houses, two schools, the transformer station and the graveyards on Bergmannstraße are protected monuments, the station under number 09031137"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The main street of the Bergmannkiez in the west of Kreuzberg, from Mehringdamm to Südstern: thrift shops, cafés, restaurants, and the
+  Marheineke market hall halfway along. The war did little harm to its houses, though the market hall burnt out. A street feast with jazz fills it each
+  June. The east half passes the graveyards and is a cycle street.
+  There is no English article on it.

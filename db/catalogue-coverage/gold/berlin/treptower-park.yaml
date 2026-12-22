@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: treptower-park
+ids: {wikidata: Q666937}
+statements:
+  name: Treptower Park
+  shape: area
+  location: {lat: 52.49028, lon: 13.47}
+  placed_in: Germany > Berlin
+  stood: {from: "1882", source: "https://de.wikipedia.org/wiki/Treptower_Park", note: "in use from that year and finished in 1888"}
+  construction:
+    - {from: "1957", until: "1958", source: "https://de.wikipedia.org/wiki/Treptower_Park", note: "the summer flower garden, turned into the rose garden for 1969"}
+    - {from: "1876", until: "1888", source: "https://de.wikipedia.org/wiki/Treptower_Park"}
+  maker:
+    - {value: Georg Pniower, role: designer, source: "https://de.wikipedia.org/wiki/Treptower_Park", note: "the summer flower garden"}
+    - {value: Hermann Mächtig, role: designer, source: "https://de.wikipedia.org/wiki/Treptower_Park", note: "who finished the park after Meyer's death in 1877"}
+    - {value: Gustav Meyer, role: designer, source: "https://de.wikipedia.org/wiki/Treptower_Park"}
+  use:
+    - {value: park, from: "1882", source: "https://de.wikipedia.org/wiki/Treptower_Park"}
+    - {value: exhibition ground, from: "1896-05-01", until: "1896-10-15", source: "https://de.wikipedia.org/wiki/Treptower_Park", note: "the great industrial exhibition of Berlin, with one on the colonies and one on Cairo"}
+  access: {value: open, source: judgement, note: "an open park, free at any time; no page read gives hours"}
+  visible: something
+  website: https://www.visitberlin.de/en/treptow-park
+  wikipedia_url: https://en.wikipedia.org/wiki/Treptower_Park
+  picture: "Berlin Treptower Park - Wiese.jpg"
+  outline: {osm: way/4685998}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Treptower_Park"
+  - "https://de.wikipedia.org/wiki/Treptower_Park"
+  - "https://www.visitberlin.de/en/treptow-park"
+unmodelled:
+  - fact: "Treptower Park is a protected garden monument, number 09046091 in Berlin's list, and the Zenner inn in it is listed with its garden"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A park of 88 hectares on the Spree in the south-east, one of four that are left of Berlin's people's parks of the 19th century: meadows, plane trees, a
+  rose garden, a carp pond, the harbour of the river boats and the Zenner beer garden.
+  Most who come from afar come for the Soviet war memorial in its middle, a place of its own, as is the Archenhold observatory.

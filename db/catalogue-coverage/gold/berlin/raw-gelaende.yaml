@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: raw-gelaende
+ids: {wikidata: Q71585379}
+statements:
+  name: RAW-Gelände
+  alias: [RAW-Friedrichshain, RAW-Tempel, "Reichsbahnausbesserungswerk Berlin"]
+  shape: area
+  location: {value: {lat: 52.5071, lon: 13.4532}, source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain"}
+  placed_in: Germany > Berlin
+  within: {value: friedrichshain, source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain"}
+  stood: {from: "1867-10-01", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain"}
+  construction:
+    - {from: "1882", until: "", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "made larger after the Stadtbahn was opened"}
+    - {until: "1867-10-01", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "no page read says when it was begun"}
+  use:
+    - {value: culture and nightlife grounds, from: "1999", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "studios, clubs, concert halls, a skate hall, a climbing tower and a flea market"}
+    - {value: railway workshop, from: "1995", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "one hall in the south, where Talgo looks after its night trains"}
+    - {value: railway workshop, from: "1867-10-01", until: "1995", source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "for engines and wagons; shut step by step from 31 October 1991"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/RAW-Friedrichshain", note: "five gates, open day and night; each house keeps hours of its own. The flea market is on Sundays from 8:00"}
+  visible: something
+  address: "Revaler Straße 99, 10245 Berlin"
+  wikipedia_url: https://de.wikipedia.org/wiki/RAW-Friedrichshain
+  picture: "Berlin RAW-Gelande mural Der Kegel.jpg"
+  outline: {osm: way/130277322}
+kinds:
+  public-art: {type: street-art}
+  live-music-venues: {}
+  markets: {}
+sources:
+  - "https://de.wikipedia.org/wiki/RAW-Friedrichshain"
+  - "https://www.visitberlin.de/en/urban-art-berlin"
+  - "https://www.berlin.de/ba-friedrichshain-kreuzberg/aktuelles/pressemitteilungen/2026/pressemitteilung.1681469.php"
+  - "https://www.berlin.de/ba-friedrichshain-kreuzberg/aktuelles/pressemitteilungen/2026/pressemitteilung.1702010.php"
+  - "https://www.berlin.de/en/shopping/markets/flea-markets/3130505-2983302-flea-market-raw.en.html"
+unmodelled:
+  - fact: "The old workshop buildings of the RAW-Gelände along Revaler Straße are protected as a group, number 09070001 in Berlin's list, and its air-raid tower by itself, number 09040002"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A former railway works with walls painted from end to end, gone over by day for the murals and by night for its clubs: Cassiopeia, Astra, Urban Spree and others. The climbing
+  tower, the Kegel, is one of the air-raid towers put up in Germany between the wars. In the Nazi years 2,000 forced labourers worked here.
+  Whether it lasts is open. In June 2026 the owner of the western part told clubs to leave. The borough and the city then agreed with him on a lease from September 2026 for two or three years,
+  while a plan is made that keeps the arts houses for thirty years and lets flats be built beside them. Two assemblies had still to vote on it, and no page read tells how they did.
+  The survey found no Wikidata item; this one, without a point of its own, has the German article.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: friedrichshain
+ids: {wikidata: Q317056}
+statements:
+  name: Friedrichshain
+  alias: Berlin-Friedrichshain
+  shape: area
+  location: {lat: 52.51583, lon: 13.45417}
+  placed_in: Germany > Berlin
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Friedrichshain
+  picture: "Simon-Dach-Straße Berlin.jpg"
+  outline: {osm: relation/55763}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Friedrichshain"
+  - "https://de.wikipedia.org/wiki/Berlin-Friedrichshain"
+unmodelled:
+  - fact: "Friedrichshain was made a borough of Berlin in 1920 and has been a quarter of the borough of Friedrichshain-Kreuzberg since 2001"
+    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+notes: |
+  An old workers' quarter of East Berlin between the Spree and the park that gave its name. Visitors go out round Simon-Dach-Straße, Boxhagener Platz
+  and the former railway works on Revaler Straße, and see the East Side Gallery and the grand houses of Karl-Marx-Allee.
+  It was one of the parts of Berlin hardest hit by bombs, for its factories. The Nazis called it Horst-Wessel-Stadt. Squatters were driven out of the houses in
+  Mainzer Straße in November 1990.
+  This file is the quarter; the park Volkspark Friedrichshain lies at its north edge.

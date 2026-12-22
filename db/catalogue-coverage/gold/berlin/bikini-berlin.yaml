@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bikini-berlin
+ids: {wikidata: Q860063}
+statements:
+  name: Bikini Berlin
+  alias: [Bikini-Haus, Zentrum am Zoo]
+  shape: area
+  location: {lat: 52.5054, lon: 13.3362}
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://de.wikipedia.org/wiki/Bikini-Haus"}
+  stood: {from: "1957", source: "https://de.wikipedia.org/wiki/Bikini-Haus"}
+  construction:
+    - {from: "2010-12-02", until: "2014-04-03", source: "https://en.wikipedia.org/wiki/Bikini-Berlin", note: "stripped to the concrete frame, with a new mall and a terrace on the side of the zoo; the German article ends the works in 2013"}
+    - {from: "1955", until: "1957", source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "the English article begins in 1956"}
+  maker:
+    - {value: Paul Schwebes, role: architect, source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "1955-1957"}
+    - {value: Hans Schoszberger, role: architect, source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "1955-1957"}
+    - {value: SAQ, role: architect, source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "the plan of the rebuilding, by the Belgian office round the artist Arne Quinze"}
+    - {value: Hild und K, role: architect, source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "the rebuilding of 2010-2014"}
+  use:
+    - {value: shopping mall, from: "2014-04-03", source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "with a food market, Kantini, since January 2018"}
+    - {value: exhibition hall, from: "1978~", until: "", source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "the Staatliche Kunsthalle on the second floor, which was open to the air before; no page read gives its end"}
+    - {value: clothing factory, from: "1957", until: "", source: "https://de.wikipedia.org/wiki/Bikini-Haus", note: "about 700 sewing machines on the upper floors, over shops; no page read gives its end"}
+  closure: {from: "2010-12-02", until: "2014-04-03", source: "https://en.wikipedia.org/wiki/Bikini-Berlin", note: "for the rebuilding"}
+  access: {value: open, source: "https://www.visitberlin.de/en/bikini-berlin", note: "a shopping mall; no page read gives its hours"}
+  visible: something
+  address: "Budapester Straße 38-50, 10787 Berlin"
+  website: https://www.bikiniberlin.de/en/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Bikini-Berlin
+  picture: "Bikini Berlin Straßenansicht 2014.jpg"
+  outline: {osm: way/364457341}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bikini-Berlin"
+  - "https://de.wikipedia.org/wiki/Bikini-Haus"
+  - "https://www.visitberlin.de/en/bikini-berlin"
+unmodelled:
+  - fact: "Bikini Berlin is a protected monument, number 09040473 in Berlin's list, as part of the Zentrum am Zoo"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A long house of the 1950s opposite the Memorial Church, now a mall of small shops, with wooden boxes let to young firms for a time and a terrace
+  and big windows over the monkeys of the zoo. The name comes from the open floor in its middle, which parted the shops below from the
+  sewing rooms above.
+  Hans Poelzig's cinema Capitol of the 1920s stood on the ground before, and was bombed on 23 November 1943.
+  The name is used for the whole group too, with the Zoo Palast cinema, a hotel, a car park and the tower on Hardenbergplatz. The point is the
+  long house.

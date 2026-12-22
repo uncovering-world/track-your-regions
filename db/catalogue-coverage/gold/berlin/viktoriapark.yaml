@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: viktoriapark
+ids: {wikidata: Q566495}
+statements:
+  name: Viktoriapark
+  shape: area
+  location: {lat: 52.48889, lon: 13.38056}
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://de.wikipedia.org/wiki/Viktoriapark"}
+  stood: {from: "1894", source: "https://de.wikipedia.org/wiki/Viktoriapark", note: "the park; the monument on the hill is of 1821"}
+  construction:
+    - {from: "1913", until: "1916", source: "https://de.wikipedia.org/wiki/Viktoriapark", note: "made larger to the west"}
+    - {until: "1896", source: "https://de.wikipedia.org/wiki/Viktoriapark", note: "the bronze in the pond"}
+    - {from: "1888", until: "1894", source: "https://de.wikipedia.org/wiki/Viktoriapark"}
+  maker:
+    - {value: Albert Brodersen, role: designer, source: "https://de.wikipedia.org/wiki/Viktoriapark", note: "the west part"}
+    - {value: Hermann Mächtig, role: designer, source: "https://de.wikipedia.org/wiki/Viktoriapark"}
+    - {value: Ernst Herter, role: artist, source: "https://de.wikipedia.org/wiki/Viktoriapark", note: "the bronze of a fisherman and a mermaid in the pond, 1896"}
+  use: {value: park, from: "1894", source: "https://de.wikipedia.org/wiki/Viktoriapark"}
+  access: {value: open, source: judgement, note: "an open park, free at any time; no page read gives hours. The waterfall runs in summer"}
+  visible: something
+  website: https://www.visitberlin.de/en/viktoriapark
+  wikipedia_url: https://en.wikipedia.org/wiki/Viktoriapark
+  picture: "Viktoriapark B-Kreuzberg 06-2017 img1.jpg"
+  outline: {osm: way/4638994}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Viktoriapark"
+  - "https://de.wikipedia.org/wiki/Viktoriapark"
+  - "https://de.wikipedia.org/wiki/Nationaldenkmal_für_die_Befreiungskriege"
+  - "https://www.visitberlin.de/en/viktoriapark"
+unmodelled:
+  - fact: "Viktoriapark has been a protected garden monument in full since 1980, number 09046157 in Berlin's list; the monument on the hill is number 09031258"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The waterfall in Viktoriapark runs in summer only, while the park is open all year"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+notes: |
+  The park on the Kreuzberg, at 66 m the highest natural hill of the inner city, with a made waterfall that drops 24 m down to the street and a wide
+  view from Schinkel's iron monument to the wars against Napoleon, whose cross gave the hill and then the quarter its name.
+  The survey's entry is the park with its waterfall; the monument has an item and articles of its own and is named here as what stands on its top.
+  Wine grows on its slope again since 1968.

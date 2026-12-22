@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grunewald
+ids: {wikidata: Q11705528}
+statements:
+  name: Grunewald
+  alias: [Teltower Heide, Spandower Heide]
+  shape: area
+  location: {lat: 52.4667, lon: 13.25}
+  placed_in: Germany > Berlin
+  use:
+    - {value: forest for walks and timber, from: "1879", source: "https://de.wikipedia.org/wiki/Grunewald_(Forst)", note: "sought by Berliners once the railway came that year"}
+    - {value: hunting ground, from: "1542", until: "1904", source: "https://de.wikipedia.org/wiki/Grunewald_(Forst)", note: "of the electors, kings and emperors; fenced from 1849"}
+    - {value: military training ground, from: "194X", until: "199X", source: "https://de.wikipedia.org/wiki/Grunewald_(Forst)", note: "the American forces shut large parts for a shooting range and stores"}
+  access: {value: open, source: judgement, note: "a forest with paths, free at any time; a few fenced grounds are shut, such as the police's blasting ground"}
+  visible: something
+  website: https://www.visitberlin.de/en/grunewald
+  wikipedia_url: https://en.wikipedia.org/wiki/Grunewald_(forest)
+  picture: "Grunewald unua vidpunkto.JPG"
+  outline: {osm: relation/3410}
+kinds:
+  national-parks-and-reserves: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Grunewald_(forest)"
+  - "https://de.wikipedia.org/wiki/Grunewald_(Forst)"
+  - "https://www.visitberlin.de/en/grunewald"
+unmodelled:
+  - fact: "The Grunewald is a protected landscape and in parts a nature reserve"
+    missing: "a protected area over a place, which is no membership of a kind, and since when"
+notes: |
+  Some 3,000 hectares of pine and oak in the west of the city, between the Havel and the villas, with a chain of lakes
+  in it: Grunewaldsee, Krumme Lanke and Schlachtensee. The hunting lodge of 1542, Zum grünen Wald, gave it its name.
+  This is the forest. The quarter and the villa colony called Grunewald are other things with items of their own.
+  Teufelsberg, a hill of war rubble with an old listening station, stands at its north end, and the Grunewald Tower
+  above the Havel. Greater Berlin bought much of it for good in 1915, after 30,000 people had signed against its
+  felling in 1904.

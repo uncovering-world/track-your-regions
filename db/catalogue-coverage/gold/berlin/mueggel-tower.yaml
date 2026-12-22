@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mueggel-tower
+ids: {wikidata: Q895969}
+statements:
+  name: Müggel Tower
+  alias: [Müggelturm]
+  shape: point
+  location: {value: {lat: 52.41731, lon: 13.62508}, source: "https://www.openstreetmap.org/way/277991410", note: "inside OpenStreetMap's outline; the articles' point lies some metres outside it"}
+  placed_in: Germany > Berlin
+  within: {value: koepenick, source: "https://de.wikipedia.org/wiki/Müggelturm"}
+  stood: {from: "1961", source: "https://de.wikipedia.org/wiki/Müggelturm", note: "opened on New Year's Eve, 31 December 1961; its top was put on in August 1960"}
+  construction: {from: "1959-10-06", until: "1961-12-31", source: "https://de.wikipedia.org/wiki/Müggelturm"}
+  maker:
+    - {value: Jörg Streitparth, role: architect, source: "https://de.wikipedia.org/wiki/Müggelturm", note: "leader of the students of the art school at Weißensee who won the contest"}
+    - {value: Siegfried Wagner, role: architect, source: "https://de.wikipedia.org/wiki/Müggelturm", note: "with Streitparth"}
+    - {value: Klaus Weißhaupt, role: architect, source: "https://de.wikipedia.org/wiki/Müggelturm", note: "with Streitparth"}
+  use: {value: lookout tower, from: "1961-12-31", source: "https://de.wikipedia.org/wiki/Müggelturm"}
+  closure: {until: "2018-05-01", source: "https://www.visitberlin.de/en/muggelturm-tower-berlin", note: "after four years of repair; no page read gives the day it shut"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Müggelturm", note: "10:00-18:00 in summer and to 17:00 in winter, as of 2021 or before; 126 steps and a ticket, by the tourist office's page of 2018. No page read gives the hours of 2026"}
+  visible: something
+  website: https://www.visitberlin.de/en/muggelturm-tower-berlin
+  wikipedia_url: https://en.wikipedia.org/wiki/Müggelturm
+  picture: "Berlin Müggelturm 3.jpg"
+  outline: {osm: way/277991410}
+kinds:
+  viewpoints: {}
+  towers: {type: observation-tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Müggelturm"
+  - "https://de.wikipedia.org/wiki/Müggelturm"
+  - "https://www.visitberlin.de/en/muggelturm-tower-berlin"
+  - "https://www.openstreetmap.org/way/277991410"
+unmodelled:
+  - fact: "The Müggelturm and its restaurant have been a protected monument since May 1995, number 09045793 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "A wooden tower stood on the same hill before the Müggelturm, 10 m high from about 1880, made larger as a pagoda by Max Jacob in 1889 and burnt down on 19 May 1958"
+    missing: "a building on the same ground before the present one, whose times and makers the place does not hold"
+notes: |
+  A plain white tower almost 30 m high with nine floors of windows, on a wooded hill south of the Müggelsee, which it looks over as far as the
+  middle of Berlin. The East Berliners gave money and unpaid work for it, and 240,000 came each year.
+  Stairs of 111 and of 374 steps climb the hill from either side.

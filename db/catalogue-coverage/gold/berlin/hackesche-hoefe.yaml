@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hackesche-hoefe
+ids: {wikidata: Q736425}
+statements:
+  name: Hackesche Höfe
+  shape: area
+  location: {lat: 52.52417, lon: 13.40222}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Hackesche_Höfe"}
+  stood: {from: "1906-09-23", source: "https://de.wikipedia.org/wiki/Hackesche_Höfe", note: "opened that day; the works went on into 1907"}
+  construction:
+    - {from: "1994", until: "1997", source: "https://de.wikipedia.org/wiki/Hackesche_Höfe", note: "repaired, with the street front made again after the lost one; the tourist office starts it in 1993"}
+    - {from: "1905", until: "1907", source: "https://de.wikipedia.org/wiki/Hackesche_Höfe"}
+  maker:
+    - {value: Kurt Berndt, role: architect, source: "https://de.wikipedia.org/wiki/Hackesche_Höfe", note: "who built it too"}
+    - {value: August Endell, role: architect, source: "https://de.wikipedia.org/wiki/Hackesche_Höfe", note: "the glazed fronts of the first court and the festival rooms"}
+  use:
+    - {value: "shops, offices, theatre, cinema and flats", from: "1997", source: "https://de.wikipedia.org/wiki/Hackesche_Höfe"}
+    - {value: "works, offices and flats", from: "1906", until: "", source: "https://de.wikipedia.org/wiki/Hackesche_Höfe", note: "with Wilhelm Neumann's festival rooms; many firms left in the 1920s, and a department store firm had much of it until the end of the war"}
+  season_rule: {value: "Daily 9:00-22:00; the shops keep hours of their own", source: "https://www.hackesche-hoefe.de/"}
+  access: {value: open, source: "https://www.hackesche-hoefe.de/", note: "free; the courts with flats are shut in the evening"}
+  visible: something
+  address: "Rosenthaler Straße 40, 10178 Berlin"
+  website: https://www.hackesche-hoefe.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Hackesche_Höfe
+  picture: "Hackesche Höfe Berlin1.JPG"
+  outline: {osm: way/337201828}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hackesche_Höfe"
+  - "https://de.wikipedia.org/wiki/Hackesche_Höfe"
+  - "https://www.hackesche-hoefe.de/"
+  - "https://www.visitberlin.de/en/hackesche-hofe"
+unmodelled:
+  - fact: "The Hackesche Höfe have been a protected monument since 1977, number 09080215 in Berlin's list; the tourist office says since 1972"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Eight courts one behind the other between Rosenthaler Straße and Sophienstraße, the largest group of its sort in Germany. The first, by August Endell, has
+  walls of coloured glazed brick, blue and white on one side and brown on the other. The cinema and the Chamäleon theatre are off it.
+  The festival rooms are mostly lost: the great hall went about 1930. The street front was stripped in the 1960s, when the courts belonged to
+  the state and were let go; what a visitor sees there is of 1997.

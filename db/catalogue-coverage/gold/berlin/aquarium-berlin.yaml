@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aquarium-berlin
+ids: {wikidata: Q317985}
+statements:
+  name: Aquarium Berlin
+  alias: [Berlin Aquarium, Zoo-Aquarium Berlin]
+  shape: point
+  location: {lat: 52.50583, lon: 13.34056}
+  placed_in: Germany > Berlin
+  within: {value: berlin-zoo, source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "on the zoo's ground, with a second way in from Budapester Straße"}
+  stood:
+    - {from: "1952-09-13", source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "opened again in part; the crocodile hall followed in November 1956 and the insects in 1959"}
+    - {from: "1913-08-18", until: "1943-11-23", reason: destroyed, source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "bombed to its foundation walls in the night to the 24th"}
+  ruined: {from: "1943-11-23", until: "1952-09-13", source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "its cellars were left, and it was built again on them"}
+  construction:
+    - {from: "2023", source: "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin", note: "renewed in part; no page read gives the end"}
+    - {from: "1978", until: "1983", source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "the eight-sided annexe, built by 1980, and the renewal of the old house, which stayed open in part"}
+    - {until: "1959", source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "built again on the ruin, whose cellars were left; no page read says in what year this began"}
+    - {from: "1911", until: "1913", source: "https://de.wikipedia.org/wiki/Aquarium_Berlin"}
+  maker:
+    - {value: Zaar & Vahl, role: architect, source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "the house of 1913"}
+    - {value: Oskar Heinroth, role: designer, source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "the whole plan and how the animals were to be kept; its first keeper"}
+    - {value: Heinrich Harder, role: artist, source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "the reliefs and mosaics of extinct animals and the iguanodon at the door"}
+    - {value: Hans Joachim Ihle, role: artist, source: "https://de.wikipedia.org/wiki/Aquarium_Berlin", note: "the house's art at the renewal ended in 1983, with Harder's front made again after old drawings and photographs"}
+  use:
+    - {value: aquarium, from: "1952-09-13", source: "https://de.wikipedia.org/wiki/Aquarium_Berlin"}
+    - {value: aquarium, from: "1913-08-18", until: "1943-11-23", source: "https://de.wikipedia.org/wiki/Aquarium_Berlin"}
+  access: {value: open, source: "https://www.aquarium-berlin.de/en/tickets-service/opening-hours", note: "every day of the year 9:00-18:00, the last way in at 17:00; to 14:00 on 24 December. 16-25 euros by the day, 24-37 with the zoo; read in December 2026"}
+  visible: something
+  address: "Budapester Straße 32, 10787 Berlin"
+  website: https://www.aquarium-berlin.de/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Berlin_Aquarium
+  picture: "Zoo Berlin Aquarium Fassade 3.jpg"
+  outline: {osm: way/18330093}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Berlin_Aquarium"
+  - "https://de.wikipedia.org/wiki/Aquarium_Berlin"
+  - "https://de.wikipedia.org/wiki/Zoologischer_Garten_Berlin"
+  - "https://www.visitberlin.de/en/aquarium-berlin"
+  - "https://www.aquarium-berlin.de/en/tickets-service/opening-hours"
+  - "https://www.aquarium-berlin.de/en/tickets-service/tickets-pricing"
+unmodelled:
+  - fact: "Aquarium Berlin is protected together with the zoo, number 09050439 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Fish, corals and jellyfish on the ground floor, reptiles above and insects at the top, in a house by the zoo's Elephant Gate. The hall in its middle, where one
+  walks over the crocodiles, was the first of its kind in 1913.
+  The city's first aquarium, Alfred Brehm's on Unter den Linden, was another house: it ran from 1869 to 30 September 1910.
+  The counts of animals differ from page to page.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: natur-park-suedgelaende
+ids: {wikidata: Q1422089}
+statements:
+  name: Natur-Park Schöneberger Südgelände
+  alias: Natur Park Südgelände
+  shape: area
+  location: {lat: 52.45974, lon: 13.358}
+  placed_in: Germany > Berlin
+  within: {value: schoeneberg, source: "https://de.wikipedia.org/wiki/Natur-Park_Südgelände"}
+  stood: {from: "1999", source: "https://de.wikipedia.org/wiki/Natur-Park_Südgelände", note: "opened in form that year and shown at Expo 2000; the page of Grün Berlin gives 2000"}
+  construction: {from: "1995~", until: "1999", source: "https://de.wikipedia.org/wiki/Natur-Park_Südgelände", note: "paths and works of art, after the railway gave the ground to the city in 1995"}
+  maker: {value: Odious, role: artist, source: "https://en.wikipedia.org/wiki/Natur-Park_Südgelände", note: "the steel works in the park and its raised path"}
+  use:
+    - {value: park, from: "1999", source: "https://de.wikipedia.org/wiki/Natur-Park_Südgelände"}
+    - {value: wasteland, from: "1952~", until: "1995~", source: "https://de.wikipedia.org/wiki/Natur-Park_Südgelände", note: "left to trees and birds after the trains stopped"}
+    - {value: railway yard, from: "1889", until: "1952~", source: "https://de.wikipedia.org/wiki/Natur-Park_Südgelände", note: "the west part of the Tempelhof yard; no page read gives the year in which it closed, and an engine shed beside it was used until 1993"}
+  access: {value: open, source: "https://www.natur-park-suedgelaende.de/service-infos/besuch-planen/", note: "every day from 9:00, to 16:00 from November to February, 18:00 in March and October, 20:00 in April and September and 21:00 in summer; 1 euro"}
+  visible: something
+  website: https://www.natur-park-suedgelaende.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Natur-Park_Südgelände
+  picture: "Schöneberger Südgelände Uhuuuu.jpg"
+  outline: {osm: way/23484395}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Natur-Park_Südgelände"
+  - "https://de.wikipedia.org/wiki/Natur-Park_Südgelände"
+  - "https://www.natur-park-suedgelaende.de/service-infos/besuch-planen/"
+  - "https://gruen-berlin.de/en/projects/parks/natur-park-suedgelaende"
+unmodelled:
+  - fact: "Parts of the Natur-Park Südgelände have been a nature reserve and the rest protected landscape since spring 1999"
+    missing: "a protected area over a place, which is no membership of a kind, and since when"
+notes: |
+  A shunting yard that trees took over: 18 hectares of wood and dry grass grown up between rails, with a steam engine of 1940, a turntable, a water tower
+  about 50 m high and rusty steel works of art. In the reserve a raised steel path keeps walkers off the ground.
+  Citizens stopped the clearing of the ground for a goods station in 1980. The park won the Carlo Scarpa Prize in 2022.

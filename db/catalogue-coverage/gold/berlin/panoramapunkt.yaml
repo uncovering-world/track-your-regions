@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: panoramapunkt
+ids: {wikidata: Q1779433}
+statements:
+  name: Panoramapunkt
+  alias: [Kollhoff Tower, Kollhoff-Tower]
+  shape: point
+  location: {value: {lat: 52.50906, lon: 13.37502}, source: "https://www.openstreetmap.org/way/658563176", note: "inside OpenStreetMap's outline; the item's point lies some metres outside the tower"}
+  placed_in: Germany > Berlin
+  within: {value: potsdamer-platz, source: "https://de.wikipedia.org/wiki/Kollhoff-Tower"}
+  stood: {from: "1999", source: "https://de.wikipedia.org/wiki/Kollhoff-Tower", note: "the tower; the platform on its roof opened on 15 April 2000"}
+  construction:
+    - {from: "1995", until: "1999", source: "https://de.wikipedia.org/wiki/Kollhoff-Tower"}
+  maker:
+    - {value: Hans Kollhoff, role: architect, source: "https://de.wikipedia.org/wiki/Kollhoff-Tower", note: "of Kollhoff und Timmermann"}
+  use:
+    - {value: observation deck, from: "2000-04-15", source: "https://de.wikipedia.org/wiki/Kollhoff-Tower", note: "on the 24th and 25th floors, with a cafe and a show on the square's history"}
+    - {value: offices, from: "1999", source: "https://de.wikipedia.org/wiki/Kollhoff-Tower"}
+  closure: {from: "2009", until: "2010-06", source: "https://de.wikipedia.org/wiki/Kollhoff-Tower", note: "the platform, for the repairs of the front"}
+  season_rule: {value: "Summer: 10:00-19:00. Winter: 10:00-18:00. Last lift 30 minutes before", source: "https://www.visitberlin.de/en/panoramapunkt"}
+  access: {value: open, source: "https://panoramapunkt.de/en/", note: "a ticket for the lift"}
+  visible: something
+  address: "Potsdamer Platz 1, 10785 Berlin"
+  website: https://panoramapunkt.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kollhoff-Tower
+  picture: "Potsdamer Platz - Kollhoff-Tower, 20060603.jpg"
+  outline: {osm: way/658563176}
+kinds:
+  viewpoints: {}
+  skyscrapers: {type: observation-deck}
+sources:
+  - "https://de.wikipedia.org/wiki/Kollhoff-Tower"
+  - "https://www.visitberlin.de/en/panoramapunkt"
+  - "https://panoramapunkt.de/en/"
+  - "https://www.openstreetmap.org/way/658563176"
+notes: |
+  A platform on top of a red-brick tower 103 m high at the west side of Potsdamer Platz, reached by a lift of 90 m in
+  20 seconds, which its own page calls the fastest in Europe. The café has shorter hours, from 11:00 to 18:00 in
+  summer and to 17:00 in winter. Wikidata's item is the tower's; the platform has none of its own. The neighbour
+  across the street, the Bahntower, is of the same height.

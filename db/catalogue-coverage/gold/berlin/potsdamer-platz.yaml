@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: potsdamer-platz
+ids: {wikidata: Q152252}
+statements:
+  name: Potsdamer Platz
+  alias: [Platz vor dem Potsdamer Tor]
+  shape: area
+  location: {lat: 52.50894, lon: 13.37633}
+  placed_in: Germany > Berlin
+  stood: {from: "1734", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the open ground before the gate of 1734, a crossing of five roads; it has its name since 8 July 1831"}
+  construction:
+    - {from: "1993-10-11", until: "1998-10-02", source: "https://en.wikipedia.org/wiki/Potsdamer_Platz", note: "the Daimler-Benz quarter, from the first spade to its opening; the Sony Center opened in 2000 and the last houses later"}
+    - {from: "1823", until: "1824", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the gate built anew with two gatehouses like temples"}
+    - {from: "1734", until: "1734", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the first gate"}
+  maker:
+    - {value: Hilmer & Sattler, role: designer, source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the plan of the new quarter, which won in 1991"}
+    - {value: Renzo Piano, role: architect, source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the Daimler-Benz quarter"}
+    - {value: Hans Kollhoff, role: architect, source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the brick tower with the viewing deck"}
+    - {value: Helmut Jahn, role: architect, source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the Sony Center and the railway's tower"}
+    - {value: Richard Rogers, role: architect, source: "https://en.wikipedia.org/wiki/Potsdamer_Platz", note: "houses of the Daimler-Benz quarter"}
+    - {value: Rafael Moneo, role: architect, source: "https://en.wikipedia.org/wiki/Potsdamer_Platz", note: "houses of the Daimler-Benz quarter"}
+    - {value: Arata Isozaki, role: architect, source: "https://en.wikipedia.org/wiki/Potsdamer_Platz", note: "houses of the Daimler-Benz quarter"}
+    - {value: Jean Krämer, role: architect, source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the clock tower with traffic lights of 1924, of which a copy stands"}
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "the gatehouses of 1824, gone"}
+  use:
+    - {value: square with a new quarter, from: "1998-10-02", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "offices, flats, hotels, theatre and shops"}
+    - {value: border strip, from: "1961-08", until: "1989-11-12", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "empty ground cut by the Wall"}
+    - {value: black market, from: "1945", until: "1948~", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "where the Soviet, British and American sectors met; the end is of the line painted across the square in August 1948"}
+    - {value: traffic square, from: "1831", until: "1945", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "with the terminus of the Potsdam railway from 1838"}
+  closure: {from: "1961-08", until: "1989-11-12", source: "https://de.wikipedia.org/wiki/Potsdamer_Platz", note: "cut by the Wall until a crossing was opened"}
+  access: {value: open, source: judgement, note: "a square and streets, open at any time"}
+  visible: something
+  website: https://www.potsdamerplatz.de/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/Potsdamer_Platz
+  picture: "PotsdamerPlatz Vogelperspektive 2004 1.jpg"
+  outline: {osm: relation/3200536}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Potsdamer_Platz"
+  - "https://de.wikipedia.org/wiki/Potsdamer_Platz"
+  - "https://www.potsdamerplatz.de/en/"
+unmodelled:
+  - fact: "The clock tower with traffic lights on Potsdamer Platz is a copy of 1997 of the one of 1924, taken down in October 1937"
+    missing: "the original of a copy that no longer exists: replica_of names a place that stands"
+notes: |
+  Europe's busiest crossing in the 1920s, wasteland beside the Wall for a generation, and the largest building site of the 1990s. The name
+  is used for the crossing and for the new quarter to its west, and both are meant here.
+  The bombs of 1943 and 1944 and the battle of April 1945 left most of it in ruins, which were cleared later. Of the old houses the Weinhaus Huth
+  stands, and the rooms of the Hotel Esplanade are set into the Sony Center. Slabs of the Wall stand by the station's entrance.
+  The first traffic light in Germany hung on the tower of 1924, by Jean Krämer; its copy came to the square on 26 September 1997 and to its
+  present spot in 2000.
+  The square lies in two quarters, Tiergarten and Mitte, so no quarter is stated. The Sony Center and the Panoramapunkt have files of their own.

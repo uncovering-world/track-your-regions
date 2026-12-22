@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: schoeneberg
+ids: {wikidata: Q313189}
+statements:
+  name: Schöneberg
+  alias: Berlin-Schöneberg
+  shape: area
+  location: {lat: 52.48306, lon: 13.34972}
+  placed_in: Germany > Berlin
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Schöneberg
+  picture: "Rth Schoeneberg 07 view from tower.jpg"
+  outline: {osm: relation/55751}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Schöneberg"
+  - "https://de.wikipedia.org/wiki/Berlin-Schöneberg"
+unmodelled:
+  - fact: "Schöneberg is first named on 3 November 1264; it became a town on 1 April 1898 and joined Berlin on 1 October 1920, and has been a quarter of the borough of Tempelhof-Schöneberg since 2001"
+    missing: "a quarter's founding or its joining to the city, which is no time of standing"
+notes: |
+  A quarter of the old West Berlin between Kreuzberg and the Kurfürstendamm. Round Nollendorfplatz it has been the city's gay quarter since the 1920s.
+  Christopher Isherwood lived in Nollendorfstraße 17, where Goodbye to Berlin is set; Marlene Dietrich was born in Leberstraße, and David Bowie lived at Hauptstraße 155 from 1976 to 1978.
+  From the town hall President Kennedy said "Ich bin ein Berliner" on 26 June 1963.
+  The air raids destroyed about a third of its flats.

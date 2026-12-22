@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kollwitzplatz
+ids: {wikidata: Q872494}
+statements:
+  name: Kollwitzplatz
+  alias: Wörther Platz
+  shape: area
+  location: {lat: 52.5362, lon: 13.4172}
+  placed_in: Germany > Berlin
+  within: {value: prenzlauer-berg, source: "https://de.wikipedia.org/wiki/Kollwitzplatz"}
+  stood: {from: "1887", source: "https://en.wikipedia.org/wiki/Kollwitzplatz", note: "laid out as a garden square from 1885 or 1886; the ground was kept free from 1872 and named in 1875"}
+  construction:
+    - {from: "1977", until: "1977", source: "https://de.wikipedia.org/wiki/Kollwitzplatz", note: "made over again"}
+    - {from: "1949", until: "1949", source: "https://de.wikipedia.org/wiki/Kollwitzplatz", note: "cleared of the shelters of the war and planted anew, with a playground"}
+    - {from: "1885", until: "1887", source: "https://en.wikipedia.org/wiki/Kollwitzplatz", note: "the German article begins it in 1886"}
+  maker:
+    - {value: Hermann Mächtig, role: designer, source: "https://de.wikipedia.org/wiki/Kollwitzplatz", note: "head of the city's parks, who laid it out"}
+    - {value: Gustav Seitz, role: artist, source: "https://en.wikipedia.org/wiki/Kollwitzplatz", note: "the bronze of Käthe Kollwitz, 1961"}
+    - {value: Reinhold Lingner, role: designer, source: "https://de.wikipedia.org/wiki/Kollwitzplatz", note: "the square of 1949"}
+  use:
+    - {value: garden square with playgrounds, from: "1887", source: "https://de.wikipedia.org/wiki/Kollwitzplatz", note: "the playgrounds since 1949"}
+    - {value: market, from: "2000", source: "https://en.wikipedia.org/wiki/Kollwitzplatz", note: "in the streets at its side, on Saturday 9:00-18:00, and an organic one on Thursday"}
+  access: {value: open, source: judgement, note: "a square with a low fence and eight gates; no page read says that they are ever shut"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Kollwitzplatz
+  picture: "PrenzlauerBergKollwitzplatz-1.jpg"
+  outline: {osm: way/24638848}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Kollwitzplatz"
+  - "https://de.wikipedia.org/wiki/Kollwitzplatz"
+unmodelled:
+  - fact: "The garden on Kollwitzplatz is a protected monument, as the German article says"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A three-sided green square in Prenzlauer Berg with trees, playgrounds and cafés round it, in one of the dearest
+  quarters of the city. Käthe and Karl Kollwitz lived on it from 1891, in a house lost in the war. The city named the
+  square on 8 July 1947 after Karl, the doctor, by their son's wish, and the street after Käthe; the English article
+  and most people take it for hers. Her statue in the middle, on which children climb, is of 1961.
+  Bombs took five of its eleven corner houses in the war; most gaps were filled in the 1990s.

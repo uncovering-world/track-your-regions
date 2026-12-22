@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gendarmenmarkt
+ids: {wikidata: Q170103}
+statements:
+  name: Gendarmenmarkt
+  alias: [Friedrichstädtischer Markt, Platz der Akademie, Schillerplatz]
+  shape: area
+  location: {lat: 52.51361, lon: 13.39278}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Gendarmenmarkt"}
+  stood: {from: "1688", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt"}
+  construction:
+    - {from: "2022-10", until: "2025-03", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the paving made anew, with a system under it that lets the rain sink in; the north third was left out to save money; the buildings on it stayed open"}
+    - {from: "1976", until: "1993", source: "https://en.wikipedia.org/wiki/Gendarmenmarkt", note: "the square and its burnt-out buildings rebuilt; the German Cathedral opened again only in 1996"}
+    - {from: "1936", until: "1936", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the garden taken away and the ground paved for parades"}
+    - {from: "1780", until: "1785", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the two domed towers beside the churches"}
+    - {from: "1773", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the stables pulled down and three-storey houses built round the square; no page read gives their end"}
+    - {from: "1688", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt"}
+  maker:
+    - {value: Johann Arnold Nering, role: architect, source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the first layout"}
+    - {value: Georg Christian Unger, role: architect, source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the houses round it from 1773"}
+    - {value: Carl von Gontard, role: architect, source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the domed towers"}
+    - {value: Reinhold Begas, role: artist, source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "the Schiller monument in the middle, 1871"}
+  use:
+    - {value: square, from: "1773", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt"}
+    - {value: stables, from: "1736", until: "1773", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "of the Gens d'armes regiment, which gave the name"}
+    - {value: market, from: "1688~", until: "", source: "https://de.wikipedia.org/wiki/Gendarmenmarkt", note: "one of the markets of the Friedrichstadt; no page read gives its end"}
+  access: {value: open, source: judgement, note: "a square, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/gendarmenmarkt
+  wikipedia_url: https://en.wikipedia.org/wiki/Gendarmenmarkt
+  picture: "Gendarmenmarkt 2010 11 01.jpg"
+  outline: {osm: way/844740667}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Gendarmenmarkt"
+  - "https://de.wikipedia.org/wiki/Gendarmenmarkt"
+  - "https://www.visitberlin.de/en/gendarmenmarkt"
+unmodelled:
+  - fact: "Gendarmenmarkt has been a protected monument since 5 February 2021, number 09065281 in Berlin's list, and the buildings round it stand there as a group, 09065014"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  Often called Berlin's finest square: the concert hall between two churches with the same domed towers, the French Cathedral in the north and
+  the German Cathedral in the south. The three have files of their own.
+  Names over time: Lindenmarkt, Mittelmarkt and Friedrichstädtischer Markt, Neuer Markt, Gendarmenmarkt since 1799. The middle was
+  Schillerplatz from 1871 to 1936. From 1950 to 1991 the square was Platz der Akademie, after the academy of sciences on its side.
+  Bombs and fire in the Second World War left the three great buildings as shells. The Schiller monument was taken away in 1936 and stands again before the concert hall.
+  In December a Christmas market fills it, and in July the Classic Open Air concerts, almost every year since 1992.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nollendorfplatz
+ids: {wikidata: Q181132}
+statements:
+  name: Nollendorfplatz
+  alias: [Regenbogenkiez, Nolle]
+  shape: area
+  location: {lat: 52.4992, lon: 13.3539}
+  placed_in: Germany > Berlin
+  within: {value: schoeneberg, source: "https://de.wikipedia.org/wiki/Nollendorfplatz"}
+  stood: {from: "1880", source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "laid out that year; it has had its name since 27 November 1864"}
+  construction:
+    - {from: "1999", until: "", source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "the station repaired, with an open iron frame in the shape of the lost dome"}
+    - {from: "1971~", source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "made over for motor traffic after 1971; no page read gives the end"}
+    - {from: "1905", until: "1906", source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "the theatre"}
+    - {until: "1902", source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "the raised station, with a dome; the fountain under it is of 1904"}
+    - {from: "1880", until: "1880", source: "https://de.wikipedia.org/wiki/Nollendorfplatz"}
+  maker:
+    - {value: Peter Joseph Lenné, role: designer, source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "his older plans were followed"}
+    - {value: Wilhelm Cremer, role: architect, source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "the domed station of 1902"}
+    - {value: Richard Wolffenstein, role: architect, source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "the domed station, with Cremer"}
+    - {value: Ernst Westphal, role: artist, source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "the Nickelmann fountain of 1904"}
+    - {value: Albert Fröhlich, role: architect, source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "the theatre of 1906, later the Metropol"}
+  use:
+    - {value: traffic junction, from: "1971~", source: "https://de.wikipedia.org/wiki/Nollendorfplatz"}
+    - {value: garden square, from: "1880", until: "194X", source: "https://de.wikipedia.org/wiki/Nollendorfplatz", note: "a round lawn with flowers and trees, broken in the war"}
+  access: {value: open, source: judgement, note: "a square, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/nollendorfplatz-winterfeldtplatz
+  wikipedia_url: https://en.wikipedia.org/wiki/Nollendorfplatz
+  picture: "Nollendorfplatz B-Schoeneberg 06-2017 img2.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Nollendorfplatz"
+  - "https://de.wikipedia.org/wiki/Nollendorfplatz"
+  - "https://www.visitberlin.de/en/nollendorfplatz-winterfeldtplatz"
+notes: |
+  A traffic junction with a raised railway station, which people seek for what lies round it: Berlin's gay quarter in Motzstraße, Fuggerstraße and
+  Eisenacher Straße, known since the 1920s for the Eldorado club and Christopher Isherwood's rooms in Nollendorfstraße. The
+  Nazis shut the bars. A plaque on the station, there since 1989, is the first public memorial in a German city to the
+  homosexual victims of the Nazis.
+  Of the three proud buildings of the 1900s the American Church is gone, the theatre keeps its front house, where Erwin Piscator worked from 1927 to
+  1931, and the station has an open iron frame since 1999 in place of its lost glass dome.
+  The survey's entry names the square; Regenbogenkiez, the quarter round it, has no item that an article names.

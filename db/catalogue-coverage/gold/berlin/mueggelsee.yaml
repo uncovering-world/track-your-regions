@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mueggelsee
+ids: {wikidata: Q694789}
+statements:
+  name: Müggelsee
+  alias: Großer Müggelsee
+  shape: area
+  location: {lat: 52.43333, lon: 13.65}
+  placed_in: Germany > Berlin
+  use: {value: bathing lake, source: "https://de.wikipedia.org/wiki/Müggelsee", note: "no page read says since when; the first huts of its lido are of 1910"}
+  access: {value: open, source: "https://www.visitberlin.de/en/lake-muggelsee", note: "the lake and its beaches are open and free, the lido's beach also while its houses are being repaired"}
+  visible: something
+  website: https://www.visitberlin.de/en/lake-muggelsee
+  wikipedia_url: https://en.wikipedia.org/wiki/Müggelsee
+  picture: "Müggelsee 1.JPG"
+  outline: {osm: way/277545599}
+kinds:
+  beaches-and-swimming: {}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Müggelsee"
+  - "https://de.wikipedia.org/wiki/Müggelsee"
+  - "https://de.wikipedia.org/wiki/Strandbad_Müggelsee"
+  - "https://www.visitberlin.de/en/lake-muggelsee"
+  - "https://www.visitberlin.de/en/freibad-muggelsee"
+unmodelled:
+  - fact: "Parts of the Müggelsee's banks and water have been a nature reserve since 2017, and the lake a protected landscape and a part of a Natura 2000 area"
+    missing: "a protected area over a place, which is no membership of a kind, and since when"
+  - fact: "The Strandbad Müggelsee on the north bank is a protected monument, number 09045770 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+  - fact: "The houses of the Strandbad Müggelsee have been under repair since July 2021 while its beach stays open"
+    missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
+notes: |
+  Berlin's largest lake, 7.4 square km in the south-east, through which the Spree flows. East Berlin's answer to the Wannsee: a lido built in 1929 and
+  1930 to designs of Martin Wagner and Friedrich Hennings, sailing boats, beer gardens, and the wooded Müggelberge with their tower on the south bank.
+  Two more bathing places are at Friedrichshagen and on the small lake beside it.
+  It lies in three quarters, Köpenick, Friedrichshagen and Rahnsdorf, so none is stated.

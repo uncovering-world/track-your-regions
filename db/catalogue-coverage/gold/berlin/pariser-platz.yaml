@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pariser-platz
+ids: {wikidata: Q156716}
+statements:
+  name: Pariser Platz
+  alias: [Quarrée, Viereck]
+  shape: area
+  location: {lat: 52.51639, lon: 13.37889}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Pariser_Platz"}
+  stood: {from: "1734", source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "laid out from 1732 with the enlargement of the Dorotheenstadt"}
+  construction:
+    - {from: "199X", until: "2008", source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the square made again after its old pattern, with its fountains, and the houses round it built anew, the last of them finished in 2008"}
+    - {from: "1900~", until: "1900~", source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the arc-lamp candelabra set up"}
+    - {from: "1880", until: "1880", source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the flower beds and the fountains"}
+    - {from: "1732", until: "1734", source: "https://de.wikipedia.org/wiki/Pariser_Platz"}
+  maker:
+    - {value: Klaus von Krosigk, role: designer, source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the square of today, after the old one"}
+    - {value: Bruno Flierl, role: designer, source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the rules for the new houses, with Walter Rolfes"}
+    - {value: Walter Rolfes, role: designer, source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the rules for the new houses, with Bruno Flierl"}
+    - {value: Hermann Mächtig, role: designer, source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the beds and fountains of 1880"}
+    - {value: August Vogel, role: artist, source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the candelabra"}
+    - {value: Philipp Gerlach, role: architect, source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "the first layout"}
+  use:
+    - {value: square, from: "1990~", source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "without through traffic since 2002"}
+    - {value: border strip, from: "1961", until: "1989", source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "empty ground behind the Wall"}
+    - {value: square, from: "1734", until: "1961", source: "https://de.wikipedia.org/wiki/Pariser_Platz"}
+  closure: {from: "1961", until: "1989", source: "https://de.wikipedia.org/wiki/Pariser_Platz", note: "in the forbidden strip of the border"}
+  access: {value: open, source: judgement, note: "a square for people on foot, open at any time"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Pariser_Platz
+  picture: "Pariser Platz (Berlin-Mitte) msu-1602-.jpg"
+  outline: {osm: way/38210407}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Pariser_Platz"
+  - "https://de.wikipedia.org/wiki/Pariser_Platz"
+unmodelled:
+  - fact: "Pariser Platz is in Berlin's list of monuments, as a garden monument, number 09010204"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  The square on the east side of the Brandenburg Gate, at the end of Unter den Linden. It was called Viereck or Quarrée until 1814, when it
+  took the name of Paris, which the allies had entered that year. The finest addresses of the city stood round it: the Academy of Arts, the French embassy,
+  the Hotel Adlon, the house of the painter Max Liebermann. By the end of the war nearly all lay in ruins, and East Germany cleared what was left.
+  All the houses of today are new, built to fixed rules of height and stone; the academy's glass front and Frank Gehry's bank keep to them or
+  break them. The gate and the Hotel Adlon have files of their own where the survey names them.

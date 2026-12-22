@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iga-cable-car
+ids: {wikidata: Q29043581}
+statements:
+  name: IGA Cable Car
+  alias: [Seilbahn Gärten der Welt, IGA-Seilbahn, Berlin Cableway]
+  shape: line
+  location: {value: {lat: 52.53398, lon: 13.58045}, source: "https://en.wikipedia.org/wiki/IGA_Cable_Car", note: "the item has none"}
+  placed_in: Germany > Berlin
+  length_km: {value: 1.5, source: "https://de.wikipedia.org/wiki/Seilbahn_Gärten_der_Welt_–_Berlin"}
+  stood: {from: "2016-09", source: "https://de.wikipedia.org/wiki/Seilbahn_Gärten_der_Welt_–_Berlin", note: "built by September 2016, opened on 13 April 2017"}
+  construction: {from: "2016-03", until: "2016-09", source: "https://de.wikipedia.org/wiki/Seilbahn_Gärten_der_Welt_–_Berlin"}
+  maker: {value: Leitner, role: builder, source: "https://de.wikipedia.org/wiki/Seilbahn_Gärten_der_Welt_–_Berlin", note: "who built and paid for it, and ran it until the end of 2020"}
+  use: {value: cable car, from: "2017-04-13", source: "https://de.wikipedia.org/wiki/Seilbahn_Gärten_der_Welt_–_Berlin"}
+  closure:
+    - {from: "2026-11-02", until: "2026-12-05", source: "https://www.gaertenderwelt.de/erlebnisse/seilbahn/", note: "the yearly overhaul"}
+    - {from: "2017-10-15", until: "2017-12-01", source: "https://de.wikipedia.org/wiki/Seilbahn_Gärten_der_Welt_–_Berlin"}
+  access: {value: open, source: "https://www.gaertenderwelt.de/erlebnisse/seilbahn/", note: "in winter on Saturday and Sunday and in the Christmas and winter holidays, 10:00-16:30; every day from 20 March 2027. Not in high wind. Both ways 7.50 euros"}
+  visible: something
+  website: https://gruen-berlin.de/projekte/infrastruktur/seilbahn/ueber-das-projekt
+  wikipedia_url: https://en.wikipedia.org/wiki/IGA_Cable_Car
+  picture: "Kienberg B-Marzahn 06-2017 img07.jpg"
+  line: [{osm: way/335201546}, {osm: way/654590808}]
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/IGA_Cable_Car"
+  - "https://de.wikipedia.org/wiki/Seilbahn_Gärten_der_Welt_–_Berlin"
+  - "https://www.gaertenderwelt.de/erlebnisse/seilbahn/"
+  - "https://gruen-berlin.de/projekte/infrastruktur/seilbahn/service-infos"
+notes: |
+  Berlin's only cable car, 1.5 km from the underground station Kienberg over the hill of that name to the Gardens of the World, in five minutes and
+  about 30 m up, with 64 cabins, six of them with a floor of glass. Halfway one can get out at the look-out Wolkenhain.
+  Built for the garden show IGA 2017, it runs on in 2026 under the city's own company.

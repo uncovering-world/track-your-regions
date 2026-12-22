@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: schlachtensee
+ids: {wikidata: Q896095}
+statements:
+  name: Schlachtensee
+  shape: area
+  location: {lat: 52.44278, lon: 13.21667}
+  placed_in: Germany > Berlin
+  use: {value: bathing lake, source: "https://de.wikipedia.org/wiki/Schlachtensee", note: "no page read says since when"}
+  access: {value: open, source: judgement, note: "a lake with an open path all round it, free at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/schlachtensee
+  wikipedia_url: https://en.wikipedia.org/wiki/Schlachtensee_(lake)
+  picture: "Schlachtensee.jpg"
+  outline: {osm: way/4317997}
+kinds:
+  beaches-and-swimming: {}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Schlachtensee_(lake)"
+  - "https://de.wikipedia.org/wiki/Schlachtensee"
+  - "https://www.visitberlin.de/en/schlachtensee"
+notes: |
+  A long narrow lake at the edge of the Grunewald, right below its own S-Bahn station, 42 hectares and up to 8.5 m deep, with clear water, grassy
+  banks and bays to swim from and a path of 5.5 km round it. The Fischerhütte, an old inn, is on the east bank, where boats are hired.
+  The water has been cleaned since 1981, when treated water from the Wannsee was first let in. The name has nothing to do with a battle.
+  The pages have it at the forest's edge, so no `within` is stated. The quarter south of it has the same name.

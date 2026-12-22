@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: landwehr-canal
+ids: {wikidata: Q671428}
+statements:
+  name: Landwehr Canal
+  alias: [Landwehrkanal]
+  shape: line
+  location: {lat: 52.4978, lon: 13.3925}
+  placed_in: Germany > Berlin
+  length_km: {value: 10.73, source: "https://de.wikipedia.org/wiki/Landwehrkanal"}
+  stood: {from: "1850-09-02", source: "https://de.wikipedia.org/wiki/Landwehrkanal"}
+  construction:
+    - {from: "1936", until: "1941", source: "https://de.wikipedia.org/wiki/Landwehrkanal", note: "made deeper, the locks moved and enlarged"}
+    - {from: "1883", until: "1890", source: "https://de.wikipedia.org/wiki/Landwehrkanal", note: "made wider, with steep walls"}
+    - {from: "1845", until: "1850-09-02", source: "https://de.wikipedia.org/wiki/Landwehrkanal"}
+  maker:
+    - {value: Peter Joseph Lenné, role: designer, source: "https://en.wikipedia.org/wiki/Landwehr_Canal"}
+    - {value: Helfft, role: builder, source: "https://de.wikipedia.org/wiki/Landwehrkanal", note: "the engineer who led the works"}
+  use:
+    - {value: canal for tour boats, source: "https://de.wikipedia.org/wiki/Landwehrkanal", note: "after the war the goods went over to the roads; no page read gives a year"}
+    - {value: canal for freight, from: "1850-09-02", until: "", source: "https://de.wikipedia.org/wiki/Landwehrkanal"}
+  closure: {from: "2009-11", until: "2010-03", source: "https://de.wikipedia.org/wiki/Landwehrkanal", note: "to boats, while the walls were made firm"}
+  access: {value: open, source: judgement, note: "paths and streets along both banks, free at any time; tour boats in the season"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Landwehr_Canal
+  picture: "Landwehrkanal in B-Kreuzberg 07-2014.jpg"
+  line: [{osm: way/4041237}, {osm: way/4492319}, {osm: way/4492320}, {osm: way/132922979}, {osm: way/159589277}, {osm: way/159589278}, {osm: way/159589279}, {osm: way/159589281}, {osm: way/159589282}, {osm: way/456830610}, {osm: way/456830611}]
+sources:
+  - "https://en.wikipedia.org/wiki/Landwehr_Canal"
+  - "https://de.wikipedia.org/wiki/Landwehrkanal"
+unmodelled:
+  - fact: "The Landwehrkanal is a canal, which travellers walk along for its banks and cafés"
+    missing: "a kind for a canal as a whole: the bridges kind takes its locks and lifts and leaves the canal itself out"
+  - fact: "The walls of the Landwehrkanal with their railings and stairs are a protected monument, number 09050364 in Berlin's list"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  A canal from the Spree at the east harbour to the Spree in Charlottenburg, dug south of the old city to take the barges off the river. People walk, sit and
+  drink along it in Kreuzberg and Neukölln, by the Turkish market on Maybachufer and under the raised railway.
+  In January 1919 the soldiers who murdered Rosa Luxemburg threw her body into it; a memorial by the Lichtenstein bridge tells of it.
+  Its first part follows a ditch of before 1700, used to float timber from 1705.
+  A long object: the item's point is in Kreuzberg, and the line is to be taken from an extract.

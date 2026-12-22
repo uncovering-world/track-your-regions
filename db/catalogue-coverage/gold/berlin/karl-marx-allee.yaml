@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karl-marx-allee
+ids: {wikidata: Q683226}
+statements:
+  name: Karl-Marx-Allee
+  alias: [Stalinallee, Große Frankfurter Straße]
+  shape: line
+  location: {lat: 52.51769, lon: 13.43525}
+  placed_in: Germany > Berlin
+  length_km: 3
+  stood: {from: "1708", source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "laid out as the road to the palace of Friedrichsfelde"}
+  construction:
+    - {from: "1959", until: "1971", source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the part between Strausberger Platz and Alexanderplatz, in concrete panels"}
+    - {from: "1949", until: "1960", source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the part between Strausberger Platz and Frankfurter Tor; the foundation stone was laid on 3 February 1952, and the two towers at Frankfurter Tor came last"}
+    - {from: "1708", until: "1708", source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee"}
+  maker:
+    - {value: Hermann Henselmann, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the towers of Strausberger Platz and Frankfurter Tor"}
+    - {value: Egon Hartmann, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "won the competition of 1951"}
+    - {value: Richard Paulick, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee"}
+    - {value: Hanns Hopp, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee"}
+    - {value: Karl Souradny, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee"}
+    - {value: Kurt W. Leucht, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee"}
+    - {value: Ludmilla Herzenstein, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the two plain houses of 1949-1950"}
+    - {value: Rolf Göpfert, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "Strausberger Platz, with Henselmann"}
+    - {value: Emil Leibold, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "Strausberger Platz, with Henselmann"}
+    - {value: Edmund Collein, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the plan of the west part"}
+    - {value: Werner Dutschke, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the plan of the west part"}
+    - {value: Josef Kaiser, role: architect, source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the Kosmos cinema and houses of the west part"}
+  use:
+    - {value: boulevard, from: "1949-12-21", source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "flats over shops, cafés and cinemas"}
+    - {value: parade street, from: "1977", until: "1989", source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "of 1 May each year, and of the army each October from 1979"}
+    - {value: highway, from: "1708", source: "https://de.wikipedia.org/wiki/Karl-Marx-Allee", note: "the road to Frankfurt on the Oder, today federal roads 1 and 5"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  website: https://www.visitberlin.de/en/karl-marx-allee
+  wikipedia_url: https://en.wikipedia.org/wiki/Karl-Marx-Allee
+  picture: "Karl-Marx-Allee Fernsehturm.jpg"
+kinds:
+  squares-and-streets: {type: street}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Karl-Marx-Allee"
+  - "https://de.wikipedia.org/wiki/Karl-Marx-Allee"
+  - "https://www.visitberlin.de/en/karl-marx-allee"
+  - "https://www.visitberlin.de/en/stalinallee"
+unmodelled:
+  - fact: "The houses of Karl-Marx-Allee are protected monuments, the shop pavilions of the west part under number 09011370"
+    missing: "a state's protection of a monument, which is no membership of a kind, and since when"
+notes: |
+  East Berlin's showpiece street, 90 m wide: palaces for workers in the style of Stalin's Moscow from Strausberger Platz to Frankfurter Tor, and
+  plain blocks of the 1960s with the Kino International towards Alexanderplatz. Nearly all that stood here before lay in ruins by 1945.
+  It was named Stalinallee on 21 December 1949 and Karl-Marx-Allee on 13 November 1961, when Stalin's statue went. The strike of its builders
+  on 16 June 1953 began the rising of the next day.
+  The German article gives it 3 km; the English one gives 2.3 km, the part of the 1950s.
+  It runs through two quarters, Mitte and Friedrichshain, so no quarter is stated. Berlin asked for it to be made World Heritage together with the Hansaviertel;
+  the application was not sent on.

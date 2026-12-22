@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kadewe
+ids: {wikidata: Q686011}
+statements:
+  name: KaDeWe
+  alias: Kaufhaus des Westens
+  shape: area
+  location: {lat: 52.50167, lon: 13.34111}
+  placed_in: Germany > Berlin
+  within: {value: schoeneberg, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "at its north edge; the ground was in Charlottenburg until 1 April 1938"}
+  stood: {from: "1907-03-27", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens"}
+  construction:
+    - {from: "2016", until: "2022-11", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "divided into four houses round four wells with escalators, a glass front on the roof; the plan was shown in January 2016, and the shop stayed open"}
+    - {from: "1991", until: "1996", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "a seventh floor under a glass dome"}
+    - {from: "1967", until: "1978-04-06", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "rebuilt and enlarged in steps"}
+    - {from: "1950", until: "1956", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "rebuilt after the war in a plainer form"}
+    - {from: "1929", until: "1930", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "two full floors and two roof floors more"}
+    - {from: "190X", until: "1907-03-27", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "planned from 1905; no page read says when the building was begun"}
+  maker:
+    - {value: Johann Emil Schaudt, role: architect, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "the first building, and the floors of 1930"}
+    - {value: Franz Habich, role: designer, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "the first inside"}
+    - {value: Georg Wrba, role: artist, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "the marble doorways of the first hall"}
+    - {value: Harald Ströming, role: architect, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "1929-1930"}
+    - {value: "Ernsting & Partner", role: architect, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "1929-1930"}
+    - {value: Hans Soll, role: architect, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "the rebuilding from 1950"}
+    - {value: OMA, role: architect, source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "Rem Koolhaas's office, the works finished in 2022"}
+  use: {value: department store, from: "1907-03-27", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens"}
+  closure: {from: "1943-11", until: "1950-07-03", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "burnt out; the two lowest floors opened first"}
+  ruined: {from: "1943-11", until: "1950", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens", note: "a bomber fell on it in the raids of 22 to 24 November 1943 and set it on fire"}
+  access: {value: open, source: "https://www.visitberlin.de/en/kadewe", note: "a shop, 10:00-20:00; the page gives Sunday the same hours, a day when shops in Berlin are shut as a rule"}
+  visible: something
+  address: "Tauentzienstraße 21-24, 10789 Berlin"
+  website: {value: "https://www.kadewe.de/", source: "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kaufhaus_des_Westens
+  picture: "Berlin, Schoeneberg, Tauentzienstrasse 21-24, KaDeWe.jpg"
+  outline: {osm: way/60541581}
+kinds:
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kaufhaus_des_Westens"
+  - "https://de.wikipedia.org/wiki/Kaufhaus_des_Westens"
+  - "https://www.visitberlin.de/en/kadewe"
+notes: |
+  Germany's best-known department store, on Wittenbergplatz, founded by Adolf Jandorf for the rich new west of the city. People come for its food
+  hall on the sixth floor, there since the end of the 1920s and called the second largest of any department store. The sales floors measure 60,000 m².
+  The Tietz family, who bought it in 1926, were forced out by the Nazis in 1933 and 1934. In November 1989 up to 200,000 East Germans a day came
+  to look.
+  Its company filed for bankruptcy in January 2024, and the Central Group of Thailand bought the building that April; the shop was
+  open all the time.
+  Its own site was not read, as its certificate failed; its address is the one the store is known by.
