@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-island
+ids: {wikidata: Q151963, whc: "896"}
+statements:
+  name: Museum Island
+  alias: [Museumsinsel, Museumsinsel Berlin]
+  shape: area
+  location: {lat: 52.52139, lon: 13.39556}
+  placed_in: Germany > Berlin
+  within: {value: mitte, source: "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)", note: "the northern part of the Spree island, in the quarter Berlin-Mitte"}
+  stood: {from: "1830-08-03", source: "https://en.wikipedia.org/wiki/Museum_Island", note: "the ensemble starts with its first museum, the Altes Museum, opened on 3 August 1830; the fifth, the Pergamon Museum, was opened in 1930"}
+  construction:
+    - {from: "2009", until: "2018", source: "https://de.wikipedia.org/wiki/James-Simon-Galerie", note: "the James Simon Gallery, the visitor centre, which has no file of its own; the foundation stone was laid on 18 October 2013 and it was opened on 12 July 2019"}
+  maker: {value: David Chipperfield, role: architect, source: "https://de.wikipedia.org/wiki/James-Simon-Galerie", note: "of the James Simon Gallery; the architects of the five museums stand in their files"}
+  use: {value: museums, from: "1830-08-03", source: "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/james-simon-galerie/plan-your-visit/", note: "the island is walked freely; each museum has its own door and hours, and one Museum Island ticket is sold for all. The Pergamon Museum is shut until 4 June 2027"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/museumsinsel-berlin/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Museum_Island
+  picture: "Museumsinsel Berlin Juli 2021 1.jpg"
+  outline: {osm: way/330840129}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1999", source: "https://en.wikipedia.org/wiki/Museum_Island"}
+    criterion: [ii, iv]
+    area_ha: {value: 8.6, source: "https://en.wikipedia.org/wiki/Museum_Island", note: "the infobox of both articles"}
+    buffer_ha: {value: 22.5, source: "https://en.wikipedia.org/wiki/Museum_Island", note: "the infobox"}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_Island"
+  - "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)"
+  - "https://de.wikipedia.org/wiki/James-Simon-Galerie"
+  - "https://www.smb.museum/en/museums-institutions/james-simon-galerie/plan-your-visit/"
+notes: |
+  Five museums raised between 1830 and 1930 at the north end of the island in the Spree: the Altes Museum (1830), the
+  Neues Museum (1855), the Alte Nationalgalerie (1876), the Bode Museum (1904) and the Pergamon Museum (1930). Each
+  has its own door and ticket and is a component of the island, with its own construction in its own file. The James
+  Simon Gallery, opened in 2019, is the visitor centre in front of the Neues Museum and the way in for groups; it has
+  no file, so its building is written here. Walks under colonnades and an underground passage are to join four of the
+  museums (the Archaeological Promenade of the master plan of 1999).
+  The English article counts the Lustgarten and Berlin Cathedral to the island too, and these stand within it. The
+  Humboldt Forum is across the road to the south. By the German article over 70 per cent of the museums was destroyed
+  in the Second World War, and each museum's file says how it fared.

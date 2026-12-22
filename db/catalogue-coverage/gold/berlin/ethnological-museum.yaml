@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ethnological-museum
+ids: {wikidata: Q688353}
+statements:
+  name: Ethnological Museum
+  alias: [Ethnologisches Museum, Ethnological Museum of Berlin, Museum für Völkerkunde]
+  shape: point
+  location: {lat: 52.5175, lon: 13.40278}
+  address: "Humboldt Forum, Schloßplatz, 10178 Berlin"
+  placed_in: Germany > Berlin
+  part_of: {value: humboldt-forum, role: feature, source: "https://en.wikipedia.org/wiki/Ethnological_Museum_of_Berlin", note: "its show rooms on the upper floors"}
+  use: {value: ethnological museum, from: "2021-09-22", source: "https://de.wikipedia.org/wiki/Ethnologisches_Museum_(Berlin)", note: "the first part; the rest followed in 2022"}
+  stood: {from: "2020", source: "https://de.wikipedia.org/wiki/Berliner_Schloss", note: "the Humboldt Forum"}
+  access: {value: open, source: "https://www.humboldtforum.org/en/visit/", note: "closed on Tuesday, 10:30-18:30"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/ethnologisches-museum/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Ethnological_Museum_of_Berlin
+  picture: "Humboldt Forum-9148.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ethnological_Museum_of_Berlin"
+  - "https://de.wikipedia.org/wiki/Ethnologisches_Museum_(Berlin)"
+  - "https://www.smb.museum/en/museums-institutions/ethnologisches-museum/about-us/profile/"
+  - "https://www.humboldtforum.org/en/visit/"
+  - "https://de.wikipedia.org/wiki/Berliner_Schloss"
+unmodelled:
+  - fact: "Berlin's Ethnological Museum was founded in 1873, and was in a house of its own from 1886 and in Dahlem until January 2017 before the Humboldt Forum"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  Outrigger boats of the Pacific, Benin bronzes, and voices recorded round the world, from a collection of some 500,000 objects, much of it gathered under
+  colonial rule; bronzes and other things are being given back to Nigeria and Namibia. The show rooms share the
+  Humboldt Forum with the Museum of Asian Art. Older guides send people to Dahlem, where the store and the research remain; the exhibitions
+  there were shut in January 2017.

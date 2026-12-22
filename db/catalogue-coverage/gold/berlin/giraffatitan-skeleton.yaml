@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: giraffatitan-skeleton
+ids: {wikidata: Q114362988}
+statements:
+  name: Giraffatitan skeleton
+  alias: [Brachiosaurus brancai, Giraffatitan brancai, Oskar, HMN SII]
+  held_at:
+    - {value: museum-fuer-naturkunde, from: "2007", source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)", note: "set up again in a new pose in the central hall, which opened on 13 July 2007"}
+    - {value: museum-fuer-naturkunde, from: "1937", until: "2005", source: "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)", note: "taken down while the hall was repaired"}
+  found_at_item: {value: Q1432102, source: "https://en.wikipedia.org/wiki/Museum_für_Naturkunde_Berlin", note: "Tendaguru in Tanzania, then German East Africa, dug from 1909 to 1913"}
+  iconic: true
+  wikipedia_url: https://en.wikipedia.org/wiki/Giraffatitan
+  picture: "Giraffatitan brancai Naturkundemuseum Berlin.jpg"
+  work_type: skeleton
+kinds:
+  notable-works: {}
+  natural-history-specimens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_für_Naturkunde_Berlin"
+  - "https://de.wikipedia.org/wiki/Museum_für_Naturkunde_(Berlin)"
+  - "https://en.wikipedia.org/wiki/Giraffatitan"
+  - "https://de.wikipedia.org/wiki/Giraffatitan"
+notes: |
+  The tallest mounted dinosaur skeleton in the world, 13.27 m high, put together from the bones of several animals, most of them of one, and
+  modelled parts. Werner Janensch dug them up in Germany's colony in East Africa. Called Brachiosaurus until a study
+  of 2009. The skeleton of Diplodocus beside it is a cast of the one in Pittsburgh.

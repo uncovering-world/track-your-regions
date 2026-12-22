@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bode-museum
+ids: {wikidata: Q157825, osm: relation/2186879}
+statements:
+  name: Bode Museum
+  alias: [Bode-Museum]
+  shape: point
+  location: {lat: 52.52194, lon: 13.39472}
+  placed_in: Germany > Berlin
+  part_of: {value: museum-island, role: component, source: "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)", note: "one of the five museums of the island, with a door and a ticket of its own"}
+  construction: {from: "1897", until: "1904", source: "https://de.wikipedia.org/wiki/Bode-Museum", note: "the museum's own page also starts in 1897; the opening lines of both articles say 1898"}
+  maker:
+    - {value: Ernst von Ihne, role: architect, source: "https://de.wikipedia.org/wiki/Bode-Museum"}
+    - {value: Max Hasak, role: architect, source: "https://de.wikipedia.org/wiki/Bode-Museum", note: "with Ihne in the German infobox; the text calls him the head of the works, who raised the building with him"}
+  use: {value: museum, from: "1904-10-18", source: "https://de.wikipedia.org/wiki/Bode-Museum", note: "opened as the Kaiser-Friedrich-Museum, and named after Wilhelm von Bode since 1 March 1956"}
+  stood: {from: "1904-10-18", source: "https://de.wikipedia.org/wiki/Bode-Museum"}
+  closure:
+    - {from: "1997", until: "2006-10-17", source: "https://en.wikipedia.org/wiki/Bode_Museum", note: "for repairs; the day it opened again is the German article on the island's, and the English article has the 18th"}
+    - {until: "1954", source: "https://de.wikipedia.org/wiki/Bode-Museum", note: "damaged in the war; the first parts of its collections were shown again from 1954, and no page read says since when it was shut"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/bode-museum/plan-your-visit/", note: "Tuesday to Friday 10:00-17:00, Saturday and Sunday 10:00-18:00, closed on Monday; the way in is over the Monbijou Bridge"}
+  visible: something
+  address: "Am Kupfergraben, 10178 Berlin"
+  website: https://www.smb.museum/en/museums-institutions/bode-museum/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Bode_Museum
+  picture: "Berlin Museumsinsel Fernsehturm.jpg"
+  outline: {osm: relation/4211594}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bode_Museum"
+  - "https://de.wikipedia.org/wiki/Bode-Museum"
+  - "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)"
+  - "https://www.smb.museum/en/museums-institutions/bode-museum/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/bode-museum/about-us/profile/"
+notes: |
+  The domed neo-Baroque museum on the island's northern tip, reached by a bridge over each arm of the Spree: the sculpture
+  collection, Byzantine art, and the coin cabinet, from which a gold coin of 100 kg was stolen on 27 March 2017.
+  Some 150 paintings of the Gemäldegalerie hang among the sculptures. It stands on 6,000 m², so it is a point.
+  A bronze horseman of Frederick III stood before it from 1904 and was melted down in 1951.
+  By the museum's page the building was "badly damaged" in the war and restored in stages from 1948 to 1986; by the German article
+  its damage was the least on the island, and it got an emergency roof only in 1951. That is no ruin, and a restoration is no
+  phase.

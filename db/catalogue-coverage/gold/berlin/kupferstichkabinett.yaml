@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kupferstichkabinett
+ids: {wikidata: Q555946}
+statements:
+  name: Kupferstichkabinett
+  alias: [Museum of Prints and Drawings, Kupferstichkabinett Berlin]
+  shape: point
+  location: {value: {lat: 52.50834, lon: 13.36666}, source: "https://www.openstreetmap.org/way/22990276", note: "inside OpenStreetMap's outline; the item's point lies outside its walls"}
+  address: "Johanna-und-Eduard-Arnhold-Platz, 10785 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: kulturforum, source: "https://en.wikipedia.org/wiki/Kupferstichkabinett_Berlin"}
+  construction: {from: "1987", until: "1992", source: "https://de.wikipedia.org/wiki/Kulturforum_Berlin", note: "one building with the Art Library; opened in 1994"}
+  maker: {value: Rolf Gutbrod, role: architect, source: "https://de.wikipedia.org/wiki/Kulturforum_Berlin", note: "the museum's own German article credits Hilmer & Sattler und Albrecht, who built the Gemäldegalerie next to it"}
+  use: {value: museum of prints and drawings, from: "1994", source: "https://en.wikipedia.org/wiki/Kupferstichkabinett_Berlin"}
+  stood: {from: "1992", source: "https://de.wikipedia.org/wiki/Kulturforum_Berlin"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/kupferstichkabinett/plan-your-visit/", note: "a ticket; closed on Monday, Tuesday to Friday 10:00-18:00, weekends 11:00-18:00"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/kupferstichkabinett/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Kupferstichkabinett_Berlin
+  picture: "Berlin Kulturforum Kunstbibliothek und Kupferstichkabinett.jpg"
+  outline: {osm: way/22990276}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kupferstichkabinett_Berlin"
+  - "https://de.wikipedia.org/wiki/Kupferstichkabinett_Berlin"
+  - "https://de.wikipedia.org/wiki/Kulturforum_Berlin"
+  - "https://www.smb.museum/en/museums-institutions/kupferstichkabinett/about-us/profile/"
+  - "https://www.smb.museum/en/museums-institutions/kupferstichkabinett/plan-your-visit/"
+  - "https://www.openstreetmap.org/way/22990276"
+unmodelled:
+  - fact: "The architect of the Kupferstichkabinett's building is Rolf Gutbrod by one article and Hilmer & Sattler und Albrecht by another"
+    missing: "a disputed or attributed maker: a maker is stated as certain"
+  - fact: "Berlin's Kupferstichkabinett was founded in 1831 and first housed in what is now the Altes Museum"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  The largest collection of graphic art in Germany, with 550,000 prints and 110,000 drawings, Botticelli's drawings for Dante and
+  sheets by Dürer, Rembrandt and Menzel among them. Paper bears little light, so it has no permanent hanging: it shows a few at a time.

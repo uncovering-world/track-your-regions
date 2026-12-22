@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-berggruen
+ids: {wikidata: Q641630}
+statements:
+  name: Museum Berggruen
+  alias: [Berggruen Museum, Sammlung Berggruen]
+  shape: point
+  location: {lat: 52.5192, lon: 13.2953}
+  address: "Schloßstraße 1, 14059 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/"}
+  construction:
+    - {until: "2013-03-16", source: "https://de.wikipedia.org/wiki/Museum_Berggruen", note: "the glass link to the commandant's house next door, planned from 2008"}
+    
+    - {from: "1851", until: "1859", source: "https://de.wikipedia.org/wiki/Schloßstraße_(Charlottenburg)", note: "the western Stüler building"}
+  maker:
+    - {value: Kuehn Malvezzi, role: architect, source: "https://de.wikipedia.org/wiki/Museum_Berggruen", note: "the glass link"}
+    - {value: Hilmer & Sattler und Albrecht, role: architect, source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/", note: "the conversion for the collection"}
+    - {value: Friedrich August Stüler, role: architect, source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/"}
+  use:
+    - {value: art museum, from: "1996-09", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/"}
+    - {value: museum of antiquities, from: "1960", until: "", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/", note: "West Berlin's Antikensammlung, now on Museum Island"}
+    - {value: employment office, from: "1945~", until: "", source: "https://de.wikipedia.org/wiki/Schloßstraße_(Charlottenburg)", note: "after the war"}
+    - {value: police academy, from: "1929", until: "", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/"}
+    - {value: barracks, from: "1859", until: "", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/", note: "of the officers of the Gardes du Corps"}
+  stood: {from: "1859", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/", note: "badly damaged in the war and restored by 1958"}
+  closure:
+    - {from: "2022-09-05", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/whats-new/detail/museum-berggruen-exhibition-tour-during-the-renovation-of-the-stuelerbau-building/", note: "being repaired; the page planned for 2025, and the collection is in Miami until 28 February 2027"}
+  access: {value: none, source: "https://www.visitberlin.de/en/museum-berggruen", note: "it stays shut for the repair"}
+  visible: something
+  website: https://www.smb.museum/en/museums-institutions/museum-berggruen/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Berggruen_Museum
+  picture: "Berlin2008-MuseumBerggruen1.JPG"
+  outline: {osm: way/87646457}
+kinds:
+  art-museums: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Schloßstraße_(Charlottenburg)"
+  - "https://en.wikipedia.org/wiki/Berggruen_Museum"
+  - "https://de.wikipedia.org/wiki/Museum_Berggruen"
+  - "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/"
+  - "https://www.smb.museum/en/museums-institutions/museum-berggruen/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/whats-new/detail/museum-berggruen-exhibition-tour-during-the-renovation-of-the-stuelerbau-building/"
+  - "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/whats-new/detail/museum-berggruen-travels-to-miami-from-october-2026/"
+  - "https://www.visitberlin.de/en/museum-berggruen"
+notes: |
+  Picasso, Klee, Matisse and Giacometti, gathered by the dealer Heinz Berggruen, who had fled Berlin and sold the city
+  his collection for a fraction of its worth. One of two domed guardhouses facing Charlottenburg Palace; the other
+  holds the Scharf-Gerstenberg Collection of Surrealists, which stays open. No page read says when this one opens
+  again.

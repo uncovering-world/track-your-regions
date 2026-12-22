@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: pergamon-altar
+ids: {wikidata: Q158058}
+statements:
+  name: Pergamon Altar
+  alias: [Pergamonaltar, Great Altar of Pergamon]
+  held_at:
+    - {value: pergamon-museum, from: "1959", source: "https://en.wikipedia.org/wiki/Pergamon_Altar", note: "set up again after its return from the Soviet Union, mostly as in 1930; its hall has been shut since 2014 and is to open on 4 June 2027"}
+    - {value: pergamon-museum, from: "1930", until: "1941", source: "https://en.wikipedia.org/wiki/Pergamon_Altar", note: "taken down two years after the museum shut in 1939"}
+    - {value: neues-museum, from: "1908", until: "1930", source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "the sculptures, in its eastern colonnade"}
+    - {value: pergamon-museum, from: "1901", until: "1908", source: "https://de.wikipedia.org/wiki/Pergamonmuseum", note: "in the first building on the ground"}
+    - {value: altes-museum, from: "1879", until: "1901", source: "https://en.wikipedia.org/wiki/Pergamon_Altar", note: "the pieces, as they came from the dig, in rooms too full to show them well"}
+  found_at_item: {value: Q18986, source: "https://en.wikipedia.org/wiki/Pergamon_Altar", note: "the acropolis of Pergamon, at Bergama in Turkey, dug by Carl Humann from September 1878"}
+  iconic: true
+  depicts: [Q1160680, Q916442]
+  wikipedia_url: https://en.wikipedia.org/wiki/Pergamon_Altar
+  picture: "Berlin - Pergamonmuseum - Altar 02.jpg"
+  work_type: altar
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pergamon_Altar"
+  - "https://de.wikipedia.org/wiki/Pergamonaltar"
+  - "https://de.wikipedia.org/wiki/Pergamonmuseum"
+  - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/"
+unmodelled:
+  - fact: "The Pergamon Altar was built in the 2nd century BC under King Eumenes II"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+  - fact: "Some scholars give the design of the Pergamon Altar to the sculptor Phyromachos"
+    missing: "a maker held by some as probable, apart from one known for certain"
+notes: |
+  The west front of the great altar with its stairs, rebuilt indoors, and round the walls the frieze of the gods
+  fighting the giants, 113 m long, with the smaller frieze of Telephus. Many sculptors worked on it, and the one
+  signature found is Theorretos's. It cannot be seen at the end of 2026: the hall has been shut since 2014, and is to
+  open again on 4 June 2027. Some of the originals from Pergamon are shown in the panorama building across from the
+  island. From the end of the war to 1958 the sculptures were in the stores of the Hermitage in Leningrad. The base of
+  the altar is still at Bergama.

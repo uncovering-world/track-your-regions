@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-garden-potsdam
+ids: {wikidata: Q314807}
+statements:
+  name: New Garden
+  alias: [Neuer Garten, "New Garden, Potsdam"]
+  shape: area
+  location: {lat: 52.41556, lon: 13.06944}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: potsdam, source: "https://en.wikipedia.org/wiki/New_Garden,_Potsdam", note: "in the north of the town, between the Heiliger See and the Jungfernsee"}
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "in the list of 1990"}
+  stood: {from: "1787", source: "https://en.wikipedia.org/wiki/New_Garden,_Potsdam"}
+  construction:
+    - {from: "1816", until: "", source: "https://en.wikipedia.org/wiki/New_Garden,_Potsdam", note: "opened into a wide landscape garden; no page read gives an end"}
+    - {from: "1787", until: "1796", source: "https://de.wikipedia.org/wiki/Neuer_Garten", note: "the garden and its houses under Frederick William II"}
+  maker:
+    - {value: Peter Joseph Lenné, role: designer, source: "https://en.wikipedia.org/wiki/New_Garden,_Potsdam", note: "from 1816"}
+    - {value: Johann August Eyserbeck, role: designer, source: "https://en.wikipedia.org/wiki/New_Garden,_Potsdam", note: "from 1787"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/neuer-garten", note: "every day from 8:00 to nightfall; no ticket"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/neuer-garten
+  wikipedia_url: https://en.wikipedia.org/wiki/New_Garden,_Potsdam
+  picture: "2020-09-23 Potsdam 1DX 1556 by Stepro.jpg"
+  outline: {osm: way/96783378}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Garden,_Potsdam"
+  - "https://de.wikipedia.org/wiki/Neuer_Garten"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/neuer-garten"
+notes: |
+  A landscape park of 102.5 hectares on two lakes, laid out as the opposite of Sanssouci's baroque garden, with views to
+  Peacock Island, Glienicke, Babelsberg and Sacrow. Its palaces are the Marble Palace of 1787-1793, which has no file, and Cecilienhof,
+  which has one. Its smaller houses play at being ruins and tombs: a kitchen like a sunken temple, an ice house like a pyramid, a Gothic
+  library. A strip of 13 hectares by the water was cleared for the border from 1960 to 1990 and has been planted again.

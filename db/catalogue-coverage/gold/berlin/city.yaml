@@ -1,0 +1,54 @@
+complete: false
+# The fields Berlin's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1
+notes: |
+  Being written.

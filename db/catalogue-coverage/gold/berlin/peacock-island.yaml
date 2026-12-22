@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peacock-island
+ids: {wikidata: Q677973}
+statements:
+  name: Peacock Island
+  alias: [Pfaueninsel, Kaninchenwerder]
+  shape: area
+  location: {lat: 52.43444, lon: 13.13083}
+  placed_in: Germany > Berlin
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "in the list of 1990"}
+  construction:
+    - {from: "1821", until: "1834", source: "https://en.wikipedia.org/wiki/Pfaueninsel", note: "the park redesigned by Lenné, with houses by Schinkel"}
+    - {from: "1794", until: "1797", source: "https://en.wikipedia.org/wiki/Pfaueninsel", note: "the palace and the first landscape garden"}
+  maker:
+    - {value: Peter Joseph Lenné, role: designer, source: "https://en.wikipedia.org/wiki/Pfaueninsel", note: "the park, from 1821"}
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://de.wikipedia.org/wiki/Pfaueninsel", note: "the Kavaliershaus as it stands, the Swiss House and the lost Palm House"}
+    - {value: Johann August Eyserbeck, role: designer, source: "https://en.wikipedia.org/wiki/Pfaueninsel", note: "one of the makers of the first garden"}
+    - {value: Johann Gottlieb Brendel, role: architect, source: "https://en.wikipedia.org/wiki/Pfaueninsel", note: "the palace"}
+  use:
+    - {value: park and nature reserve, from: "1924", source: "https://de.wikipedia.org/wiki/Pfaueninsel"}
+    - {value: royal menagerie, from: "1821", until: "1842", source: "https://de.wikipedia.org/wiki/Pfaueninsel", note: "its animals started the Berlin Zoo"}
+    - {value: summer residence of the kings of Prussia, from: "1797", until: "1840", source: "https://de.wikipedia.org/wiki/Pfaueninsel"}
+    - {value: glassworks of Johann Kunckel, from: "1685", until: "1689", source: "https://en.wikipedia.org/wiki/Pfaueninsel", note: "burnt down"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/pfaueninsel", note: "by the ferry, every day 10:00-16:00 from November to February; the ferry has a ticket"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/pfaueninsel
+  wikipedia_url: https://en.wikipedia.org/wiki/Pfaueninsel
+  picture: "Schloss Pfaueninsel.jpg"
+  outline: {osm: way/25179280}
+kinds:
+  parks-and-gardens: {}
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pfaueninsel"
+  - "https://de.wikipedia.org/wiki/Pfaueninsel"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/pfaueninsel"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-pfaueninsel"
+unmodelled:
+  - fact: "The palace on Peacock Island is shut from November to March, while the island is open all year"
+    missing: "a season of a house in a park: season and closure speak of the whole"
+  - fact: "Peacock Island has been a nature reserve since 28 February 1924"
+    missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+notes: |
+  An island of 67 hectares in the Havel, a landscape park with some 400 old oaks and free-walking peacocks. The white palace of 1794-1797
+  is built as a ruin and keeps its rooms as they were made; it is open by guided tour from April to October. At the other end stands the dairy, a Gothic
+  ruin that never was a church. The Palm House of 1831 burnt down in May 1880. The island is in Berlin's district of
+  Steglitz-Zehlendorf, across the water from Potsdam. An island has no year of coming to be, so no stood.

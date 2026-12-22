@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: german-museum-of-technology
+ids: {wikidata: Q706530}
+statements:
+  name: German Museum of Technology
+  alias: [Deutsches Technikmuseum, Deutsches Technikmuseum Berlin, Museum für Verkehr und Technik]
+  shape: area
+  location: {lat: 52.49861, lon: 13.3775}
+  address: "Trebbiner Straße 9, 10963 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: kreuzberg, source: "https://en.wikipedia.org/wiki/German_Museum_of_Technology"}
+  construction:
+    - {from: "1996", until: "2003", source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum", note: "the new building on the canal, handed over on 21 March 2001 and inaugurated on 14 December 2003"}
+    - {until: "1874", source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum", note: "the engine sheds of the Anhalter Bahnhof's depot, which hold the railway halls; no page read gives when they were begun"}
+  maker:
+    - {value: Ulrich Wolff, role: architect, source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum", note: "the new building"}
+    - {value: Helge Pitz, role: architect, source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum", note: "the new building"}
+  use:
+    - {value: museum of technology, from: "1983", source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum", note: "founded in 1982 as the Museum of Transport and Technology, renamed in 1996"}
+    - {value: railway depot, from: "1874", until: "", source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum", note: "derelict for some 30 years before 1987, by the English article"}
+  stood: {from: "1874", source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum"}
+  access: {value: open, source: "https://technikmuseum.berlin/en/visit/info", note: "a ticket; closed on Monday, Tuesday to Friday from 9:00 to 17:30; the park shuts at 16:00 in winter"}
+  visible: something
+  website: https://technikmuseum.berlin/en/
+  wikipedia_url: https://en.wikipedia.org/wiki/German_Museum_of_Technology
+  picture: "Vorplatz Deutsches Technikmuseum mit Science Center Sprektrum.jpg"
+  outline: {osm: way/31622818}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/German_Museum_of_Technology"
+  - "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum"
+  - "https://technikmuseum.berlin/en/visit/info"
+  - https://technikmuseum.berlin/en/
+notes: |
+  Locomotives in two old roundhouses, ships and aircraft in the new building by the Landwehr Canal, a park with two
+  windmills, a brewery and a forge, and Zuse's computers. The hall on the railways shows a goods wagon of the kind that carried
+  Berlin's Jews to the camps. Some of the railway halls are being laid out anew until about 2028. On the outside of the new
+  building hangs a plane of the airlift's type, which has a file. The Spectrum science centre next door belongs to it.

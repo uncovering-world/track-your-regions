@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: glienicke-palace
+ids: {wikidata: [Q301684, Q2052534]}
+statements:
+  name: Glienicke Palace and park
+  alias: [Schloss Glienicke, Glienicke Palace, Park Klein-Glienicke, Glienicke Park, Volkspark Glienicke]
+  shape: area
+  location: {lat: 52.4142, lon: 13.0953}
+  placed_in: Germany > Berlin
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin", note: "in the list of 1990, \"Schloss Glienicke and Park Klein-Glienicke\""}
+  construction:
+    - {from: "1825", until: "", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke", note: "the country house made a villa in the Italian manner, by Schinkel; the page dates the work to 1825 alone"}
+    - {from: "1816", until: "1870", source: "https://en.wikipedia.org/wiki/Park_Glienicke", note: "the park, begun with the pleasure ground for Hardenberg"}
+    - {from: "1753", until: "1753", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke", note: "the country house of Johann Jakob Mirow"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://en.wikipedia.org/wiki/Glienicke_Palace"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://en.wikipedia.org/wiki/Park_Glienicke", note: "the park, from 1816"}
+    - {value: Ludwig Persius, role: architect, source: "https://de.wikipedia.org/wiki/Park_Klein-Glienicke", note: "carried out Schinkel's houses in the park, and from 1836 built his own"}
+    - {value: Ferdinand von Arnim, role: architect, source: "https://de.wikipedia.org/wiki/Park_Klein-Glienicke", note: "Prince Carl's builder after Persius's death in 1845"}
+  use:
+    - {value: palace museum, from: "1987-01-01", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke", note: "with the museum of the court gardeners in the west wing since 22 April 2006"}
+    - {value: adult education college, from: "1976", until: "1986", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke"}
+    - {value: sports hotel, from: "1950", until: "1976", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke"}
+    - {value: mess of Soviet officers, from: "1945", until: "", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke", note: "for a short while"}
+    - {value: military hospital, from: "1942~", until: "1945", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke", note: "until the surrender"}
+    - {value: residence of Prince Carl of Prussia, from: "1824", until: "1883", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke"}
+  stood: {from: "1753", source: "https://de.wikipedia.org/wiki/Schloss_Glienicke", note: "the country house that Schinkel rebuilt"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/schloss-glienicke", note: "the palace by guided tour, only on Saturday and Sunday in November and December; the park, by judgement, at any time"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/schloss-glienicke
+  wikipedia_url: https://en.wikipedia.org/wiki/Glienicke_Palace
+  picture: "Schloss Glienicke Süden.jpg"
+  outline: {osm: relation/11891202}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Glienicke_Palace"
+  - "https://de.wikipedia.org/wiki/Schloss_Glienicke"
+  - "https://en.wikipedia.org/wiki/Park_Glienicke"
+  - "https://de.wikipedia.org/wiki/Park_Klein-Glienicke"
+  - "https://en.wikipedia.org/wiki/Palaces_and_Parks_of_Potsdam_and_Berlin"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-glienicke"
+unmodelled:
+  - fact: "The whole of Glienicke, its houses and its garden, was listed as a monument in 1982"
+    missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
+notes: |
+  Prince Carl of Prussia's villa by the Havel and the park of 116 hectares round it, on the Berlin side of the
+  Glienicke Bridge. The survey takes the two as one, so both items are here. Prince Carl set pieces of ancient
+  sculpture into its walls, and in the park Schinkel built the Casino and the two tea houses, the Great and the Small
+  Curiosity. The Jagdschloss Glienicke across the road is another house and has no file.

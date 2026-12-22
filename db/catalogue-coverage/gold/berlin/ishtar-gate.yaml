@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: ishtar-gate
+ids: {wikidata: Q26082}
+statements:
+  name: Ishtar Gate
+  alias: [Ischtar-Tor, Ishtar Gate of Babylon]
+  held_at: {value: pergamon-museum, from: "1930", source: "https://de.wikipedia.org/wiki/Ischtar-Tor", note: "built up in the south wing, in the Vorderasiatisches Museum, and shown since 1930"}
+  found_at_item: {value: Q5684, source: "https://en.wikipedia.org/wiki/Ishtar_Gate", note: "Babylon in Iraq, dug up by Robert Koldewey from 1902"}
+  iconic: true
+  wikipedia_url: https://en.wikipedia.org/wiki/Ishtar_Gate
+  picture: "Ishtar Gate at Berlin Museum.jpg"
+  work_type: gate
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ishtar_Gate"
+  - "https://de.wikipedia.org/wiki/Ischtar-Tor"
+  - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/"
+unmodelled:
+  - fact: "The Ishtar Gate was built in Babylon under Nebuchadnezzar II, who reigned from 605 to 562 BC"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  The smaller front gate of Babylon's northern city gate, blue with rows of bulls and dragons, put together in Berlin from
+  the glazed fragments of the dig with new bricks between them, to Walter Andrae's drawings. The foundations of the main gate
+  are still in Babylon. A smaller replica stands in Iraq. It cannot be seen now: the whole museum has been shut since 23
+  October 2023, and the south wing it stands in is to stay shut until about 2037, though the north wing opens on 4 June
+  2027 and is to show "a selection of highlights" of its collection.
+  The survey's item is the gate itself, whose point on Wikidata is Babylon.

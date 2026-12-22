@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: broehan-museum
+ids: {wikidata: Q568767}
+statements:
+  name: Bröhan Museum
+  alias: [Bröhan-Museum]
+  shape: point
+  location: {lat: 52.5188, lon: 13.2954}
+  address: "Schloßstraße 1a, 14059 Berlin"
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://en.wikipedia.org/wiki/Bröhan_Museum"}
+  use:
+    - {value: museum of decorative arts, from: "1983-10-14", source: "https://de.wikipedia.org/wiki/Bröhan-Museum"}
+    - {value: police academy, from: "1929", until: "", source: "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/", note: "with the Stüler building next door"}
+    - {value: barracks, until: "", source: "https://de.wikipedia.org/wiki/Bröhan-Museum", note: "built for the guards regiment of the palace"}
+  stood: true
+  access: {value: open, source: "https://www.broehan-museum.de/service/", note: "a ticket; closed on Monday, 11:00-18:00"}
+  visible: something
+  website: https://www.broehan-museum.de/
+  wikipedia_url: https://en.wikipedia.org/wiki/Bröhan_Museum
+  picture: "Bröhan-Museum.jpg"
+  outline: {osm: way/93942770}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.smb.museum/en/museums-institutions/museum-berggruen/about-us/profile/"
+  - "https://www.visitberlin.de/en/brohan-museum"
+  - "https://en.wikipedia.org/wiki/Bröhan_Museum"
+  - "https://de.wikipedia.org/wiki/Bröhan-Museum"
+  - "https://www.broehan-museum.de/service/"
+  - "https://www.broehan-museum.de/das-museum/geschichte-des-hauses/"
+unmodelled:
+  - fact: "The Bröhan Museum was opened in 1973 in a villa in Dahlem, and moved into its present building in 1983"
+    missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
+notes: |
+  Art Nouveau, Art Deco and Functionalism, rooms of furniture, porcelain and glass from 1889 to 1939 with pictures of the Berlin
+  Secession, given to the city by the businessman Karl H. Bröhan. The barracks it stands in belong to the group round
+  Charlottenburg Palace, and no page read says when they were built or by whom.

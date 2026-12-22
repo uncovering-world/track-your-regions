@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-palace-potsdam
+ids: {wikidata: Q677383}
+statements:
+  name: New Palace
+  alias: [Neues Palais, "New Palace, Potsdam", Schloss Friedrichskron]
+  shape: point
+  location: {lat: 52.4013, lon: 13.01603}
+  placed_in: Germany > Brandenburg > Potsdam
+  within: {value: park-sanssouci, source: "https://en.wikipedia.org/wiki/Sanssouci_Park", note: "at the west end of the main avenue"}
+  part_of: {value: palaces-and-parks-of-potsdam-and-berlin, role: component, source: "https://de.wikipedia.org/wiki/Neues_Palais", note: "inscribed in 1990, in the part the list calls Palace and Park of Sanssouci"}
+  construction: {from: "1763", until: "1769", source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam"}
+  maker:
+    - {value: Johann Gottfried Büring, role: architect, source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam", note: "left after a quarrel with the king"}
+    - {value: Heinrich Ludwig Manger, role: architect, source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam"}
+    - {value: Carl von Gontard, role: architect, source: "https://de.wikipedia.org/wiki/Neues_Palais", note: "led the work from 1764, and built the Communs"}
+    - {value: Jean Laurent Legeay, role: architect, source: "https://de.wikipedia.org/wiki/Neues_Palais", note: "the first plans of the Communs"}
+    - {value: Johann Christian Hoppenhaupt, role: designer, source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam", note: "the theatre"}
+  use:
+    - {value: palace museum, from: "1918", source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam", note: "after the Emperor's abdication; the article says that it was a museum until the Second World War, and no page read says when it opened again"}
+    - {value: residence of the Hohenzollerns, from: "1859", until: "1918", source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam", note: "of Frederick III and then William II"}
+    - {value: guest palace and festival house of the king, from: "1769", until: "1786", source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam", note: "seldom used after Frederick the Great's death"}
+  stood: {from: "1769", source: "https://en.wikipedia.org/wiki/New_Palace,_Potsdam"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/neues-palais", note: "a ticket, with a guide from November to March; closed on Tuesday, 10:00-16:30 in November and December; the King's Apartment is shut for repairs"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/neues-palais
+  wikipedia_url: https://en.wikipedia.org/wiki/New_Palace,_Potsdam
+  picture: "Potsdam Sanssouci 07-2017 img4.jpg"
+  outline: {osm: way/13792205}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/New_Palace,_Potsdam"
+  - "https://de.wikipedia.org/wiki/Neues_Palais"
+  - "https://en.wikipedia.org/wiki/Sanssouci_Park"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/neues-palais"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/park-sanssouci"
+unmodelled:
+  - fact: "The King's Apartment in the New Palace at Potsdam is shut for repairs at the end of 2026, while the rest of the palace is open"
+    missing: "a closure of a part of a palace while the rest is open: closure speaks of the whole"
+notes: |
+  Frederick the Great's largest palace, with over 200 rooms, raised after the Seven Years' War to show that Prussia
+  was not spent: the Grotto Hall, the Marble Hall and a theatre. Behind it stand the Communs, the domed kitchens and
+  servants' houses of 1766-1769, now the university's. It came through the war and looks much as in 1918. For the 99
+  days of Frederick III in 1888 it was called Friedrichskron.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: charlottenburg-palace
+ids: {wikidata: Q154996}
+statements:
+  name: Charlottenburg Palace
+  alias: [Schloss Charlottenburg, Schloß Charlottenburg, Lietzenburg]
+  shape: area
+  location: {value: {lat: 52.52065, lon: 13.29516}, source: "https://www.openstreetmap.org/way/186517395", note: "inside OpenStreetMap's outline of the palace; Wikidata's point lies just north of it, in the garden"}
+  placed_in: Germany > Berlin
+  within: {value: charlottenburg, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "in the district of Charlottenburg, which took its name from the palace"}
+  construction:
+    - {until: "1957", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the dome, the middle and most of the New Wing, burnt out in 1943, built again; urged from 1948"}
+    - {from: "1788", until: "1791", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the Palace Theatre at the west end, by Langhans"}
+    - {from: "1740", until: "1747", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the New Wing of Frederick the Great"}
+    - {from: "1702", until: "1713", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "Eosander's side wings, the domed tower of 1709-1712 and the Great Orangery"}
+    - {from: "1695", until: "1699", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the first small palace, inaugurated on 11 July 1699"}
+  maker:
+    - {value: Carl Gotthard Langhans, role: architect, source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the theatre and the Small Orangery"}
+    - {value: Georg Wenzeslaus von Knobelsdorff, role: architect, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the New Wing"}
+    - {value: Johann Friedrich Eosander von Göthe, role: architect, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the extension from 1702"}
+    - {value: Andreas Schlüter, role: architect, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "with Grünberg finished the first palace"}
+    - {value: Martin Grünberg, role: architect, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "with Schlüter finished the first palace"}
+    - {value: Johann Arnold Nering, role: architect, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the first palace; he died while it was being built"}
+  use:
+    - {value: seat of the president of Germany, from: "2004", until: "2006", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "to early 2006, while Bellevue Palace was repaired"}
+    - {value: palace museum, from: "1888", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "no longer a residence, it could be visited"}
+    - {value: residence of the Hohenzollerns, from: "1699", until: "1888", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the summer residence of the kings of Prussia; Frederick III was the last to live here"}
+  stood: {from: "1699", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "badly damaged on the night of 23 November 1943 and rebuilt by 1957"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/schloss-charlottenburg-altes-schloss", note: "a ticket; closed on Monday, Tuesday to Sunday 10:00-16:30 in November and December"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/schloss-charlottenburg-altes-schloss
+  wikipedia_url: https://en.wikipedia.org/wiki/Schloss_Charlottenburg
+  picture: "Schloss Charlottenburg 2025.jpg"
+  outline: [{osm: way/186517395}, {osm: way/817867263}]
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"
+  - "https://de.wikipedia.org/wiki/Schloss_Charlottenburg"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-charlottenburg-altes-schloss"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-charlottenburg-neuer-fluegel"
+  - "https://www.openstreetmap.org/way/186517395"
+notes: |
+  Berlin's largest palace, built for Sophie Charlotte as Lietzenburg and named after her when she died in 1705. The Old
+  Palace holds the baroque state rooms and the Porcelain Cabinet; the New Wing holds Frederick the Great's
+  White Hall and Golden Gallery and has a door of its own. Much of the inside is a rebuilding after the war. The Amber Room was made
+  for here and given to Peter the Great in 1716. Schlüter's horseman of the Great Elector has stood in the forecourt since 1952.
+  From 2004 to early 2006 it was the seat of Germany's president. The former theatre holds the Käthe Kollwitz Museum, which has a
+  file. The palace is not a part of the World Heritage property of Potsdam and Berlin: neither article lists it there.

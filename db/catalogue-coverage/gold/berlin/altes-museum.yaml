@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: altes-museum
+ids: {wikidata: Q156722, osm: relation/3619}
+statements:
+  name: Altes Museum
+  alias: [Old Museum, Königliches Museum]
+  shape: point
+  location: {lat: 52.51944, lon: 13.39889}
+  placed_in: Germany > Berlin
+  part_of: {value: museum-island, role: component, source: "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)", note: "one of the five museums of the island, with a door and a ticket of its own"}
+  construction:
+    - {from: "1825", until: "1828", source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "the building; both articles' first lines run to its opening in 1830"}
+    - {from: "1951", until: "1966", source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "raised again from the burnt shell; inside, only the rotunda in its old form"}
+  maker:
+    - {value: Karl Friedrich Schinkel, role: architect, source: "https://de.wikipedia.org/wiki/Altes_Museum"}
+    - {value: Hans Erich Bogatzky, role: architect, source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "the rebuilding of 1951-1966"}
+    - {value: Theodor Voissen, role: architect, source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "the rebuilding of 1951-1966"}
+  use:
+    - {value: museum, from: "1966", source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "since the rebuilding"}
+    - {value: furniture store, from: "1942~", until: "1945", source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "after the collection was moved out"}
+    - {value: museum, from: "1830-08-03", until: "1942~", source: "https://en.wikipedia.org/wiki/Altes_Museum", note: "opened as the Royal Museum on 3 August 1830; the German article notes another source for 1 April 1830. Named the Altes Museum since 1845"}
+  stood: {from: "1828", source: "https://en.wikipedia.org/wiki/Altes_Museum", note: "construction was completed in 1828"}
+  ruined: {from: "1945-05-08", until: "1966", source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "bombed in 1941 and 1943 and burnt out on 8 May 1945 when a munitions lorry beside it blew up; rebuilt from 1951"}
+  closure: {from: "1942~", until: "1966", source: "https://de.wikipedia.org/wiki/Altes_Museum", note: "from the moving out of the collection to the end of the rebuilding; no page read gives the days"}
+  access: {value: open, source: "https://www.smb.museum/en/museums-institutions/altes-museum/plan-your-visit/", note: "Tuesday to Friday 10:00-17:00, Saturday and Sunday 10:00-18:00, closed on Monday"}
+  visible: something
+  address: "Am Lustgarten, 10178 Berlin"
+  website: https://www.smb.museum/en/museums-institutions/altes-museum/home/
+  wikipedia_url: https://en.wikipedia.org/wiki/Altes_Museum
+  picture: "Altes Museum, Berlin 2012.jpg"
+  outline: {osm: relation/3619}
+kinds:
+  archaeology: {type: museum}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Altes_Museum"
+  - "https://de.wikipedia.org/wiki/Altes_Museum"
+  - "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)"
+  - "https://www.smb.museum/en/museums-institutions/altes-museum/plan-your-visit/"
+  - "https://www.smb.museum/en/museums-institutions/altes-museum/about-us/profile/"
+notes: |
+  Schinkel's museum on the north side of the Lustgarten, the first of the island, with eighteen Ionic columns across
+  its front and a domed rotunda modelled on Rome's Pantheon. It shows the Greek collection on the main floor and the Etruscan and
+  Roman ones above since July 2010; from August 2005 to 2009 the Egyptian Museum was shown there. Its ground is
+  4,785 m², so it is a point. The frescoes of its portico, to Schinkel's designs, were lost in the war and after it.
+  No page read gives the day it opened again after the war. In August 2026 the foundation that runs it said that the
+  building must be renovated in the 2030s, by the German article: it is open until then.

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lustgarten
+ids: {wikidata: Q702512}
+statements:
+  name: Lustgarten
+  alias: [Pleasure Garden]
+  shape: area
+  location: {lat: 52.51861, lon: 13.39972}
+  placed_in: Germany > Berlin
+  within: {value: museum-island, source: "https://en.wikipedia.org/wiki/Museum_Island", note: "\"Museum Island further comprises the Lustgarten park and the Berlin Cathedral\""}
+  stood: {from: "1573", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "laid out as the palace's kitchen garden; the pleasure garden is of 1645-1646"}
+  construction:
+    - {from: "1998", until: "1999", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "the garden that stands, by Hans Loidl's office after Schinkel's and Lenné's plans"}
+    - {from: "1935", until: "1936", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "paved for parades; the English article says 1934"}
+    - {from: "1871", until: "1871", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "Strack's diagonal paths, with the horseman of Frederick William III unveiled on 16 June 1871"}
+    - {from: "1826", until: "1829", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "Lenné's garden, on Schinkel's ideas"}
+    - {from: "1645", until: "1646", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "the pleasure garden of the Great Elector, called Lustgarten since 1646"}
+    - {from: "1573", until: "1573", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "the kitchen garden of Elector Johann Georg"}
+  maker:
+    - {value: Hans Loidl, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "1998-1999"}
+    - {value: Conrad Dammeier, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "the parade ground of 1935-1936"}
+    - {value: Johann Heinrich Strack, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "1871"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "1826-1829"}
+    - {value: Karl Friedrich Schinkel, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "whose ideas Lenné followed"}
+    - {value: Michael Hanff, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "the court gardener of 1645"}
+    - {value: Johann Mauritz, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "the military engineer of 1645"}
+    - {value: Johann Gregor Memhardt, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "of great influence on the garden; he built its summer house in 1650"}
+    - {value: Desiderius Corbinianus, role: designer, source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "the kitchen garden of 1573"}
+  use:
+    - {value: park, from: "1999", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)"}
+    - {value: parade ground and place of rallies, from: "1936", until: "1998", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "under the Nazis, and a part of the Marx-Engels-Platz from 1951"}
+    - {value: park, from: "1790", until: "1936", source: "https://en.wikipedia.org/wiki/Lustgarten", note: "Napoleon's troops drilled on it in 1806, and it was the place of the great demonstrations of the Weimar years"}
+    - {value: parade ground, from: "1713", until: "1790", source: "https://en.wikipedia.org/wiki/Lustgarten", note: "under Frederick William I, who had the garden cleared"}
+    - {value: palace garden, from: "1573", until: "1713", source: "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)", note: "open to all in the time of the gardener Elsholtz, from 1657"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Lustgarten", note: "open all year"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Lustgarten
+  picture: "Altes Museum & Lustgarten.jpg"
+  outline: {osm: way/16000014}
+kinds:
+  parks-and-gardens: {}
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Lustgarten"
+  - "https://de.wikipedia.org/wiki/Lustgarten_(Berlin)"
+  - "https://en.wikipedia.org/wiki/Museum_Island"
+notes: |
+  Two hectares of lawn with fountains between the Altes Museum, Berlin Cathedral and the Humboldt Forum, once the garden of the
+  palace and also one of the city's squares. Before the museum's stairs stands Cantian's granite bowl of 6.91 m across,
+  set up here in 1831 and brought back to its place in 1981. A stone of 1981 by Jürgen Raue recalls the resistance group of Herbert
+  Baum, which attacked a Nazi exhibition here on 18 May 1942. The horseman of Frederick William III by Albert Wolff is gone: the
+  English article has it removed in 1934 and melted down in 1944.

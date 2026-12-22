@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: charlottenburg-palace-gardens
+ids: {wikidata: Q860309}
+statements:
+  name: Charlottenburg Palace gardens
+  alias: [Schlossgarten Charlottenburg, Schlosspark Charlottenburg, Charlottenburg Palace Park]
+  shape: area
+  location: {lat: 52.5212, lon: 13.2957}
+  placed_in: Germany > Berlin
+  part_of: {value: charlottenburg-palace, role: feature, source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "\"Zum Bauensemble gehört auch der Schlossgarten\"; walked without the palace's ticket"}
+  stood: {from: "1697", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the Prussian palaces foundation says from 1695"}
+  construction:
+    - {from: "1958", until: "1968", source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the baroque parterre by the palace laid out anew after the war, not as it first was"}
+    - {from: "1787", until: "", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "turned into an English landscape garden, by Eyserbeck and Steiner and from 1819 by Lenné; no page read gives an end"}
+    - {from: "1697", until: "", source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the baroque garden; no page read gives an end"}
+  maker:
+    - {value: Siméon Godeau, role: designer, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the baroque garden"}
+    - {value: Johann August Eyserbeck, role: designer, source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "court gardener here from 1788, the landscape garden"}
+    - {value: Georg Steiner, role: designer, source: "https://en.wikipedia.org/wiki/Schloss_Charlottenburg", note: "the landscape garden"}
+    - {value: Peter Joseph Lenné, role: designer, source: "https://de.wikipedia.org/wiki/Schloss_Charlottenburg", note: "from 1819"}
+  access: {value: open, source: "https://www.spsg.de/schloesser-gaerten/objekt/schlossgarten-charlottenburg", note: "every day from 8:00 to nightfall; no ticket"}
+  visible: something
+  website: https://www.spsg.de/schloesser-gaerten/objekt/schlossgarten-charlottenburg
+  wikipedia_url: https://de.wikipedia.org/wiki/Schloss_Charlottenburg
+  picture: "Berlin. Charlottenburg 043.JPG"
+  outline: {osm: way/815670035}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"
+  - "https://de.wikipedia.org/wiki/Schloss_Charlottenburg"
+  - "https://www.spsg.de/schloesser-gaerten/objekt/schlossgarten-charlottenburg"
+unmodelled:
+  - fact: "The New Pavilion in the garden of Charlottenburg Palace is shut at the end of 2026, while the garden is open"
+    missing: "a closure of a house in a garden that is open: closure speaks of the whole"
+notes: |
+  The palace's garden of 55 hectares to the Spree: a baroque parterre by the house and a landscape garden round the
+  Carp Pond behind it. In it stand Langhans's Belvedere of 1788 with a collection of Berlin porcelain, the mausoleum of Queen
+  Louise, built from 1810, and Schinkel's New Pavilion of 1824-1825; none has a file. No article is of the garden alone: both write of it
+  in the palace's.
