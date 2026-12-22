@@ -17,11 +17,10 @@
  *    onto the object (`followTheirRecords`, `db/partFieldsWriter.ts`).
  *    So does an area tagged with the site's number that carries the part's own
  *    item (ADR-0286): St Leonard's in Lipnica Murowana is way 228793723,
- *    21.6 km from the list's point. An item two parts of the site carry names
- *    neither. Joined with such an area are the areas carrying the same item
- *    within `PART_PIECE_REACH_M` of it: Avdat's ruins carry both ids and lie
- *    in the national park that carries the item, and the Augusteum stands
- *    36 m from the Lutherhaus.
+ *    21.6 km from the list's point. Joined with such an area are the areas
+ *    carrying the same item within `PART_PIECE_REACH_M` of it: Avdat's ruins
+ *    carry both ids and lie in the national park that carries the item, and
+ *    the Augusteum stands 36 m from the Lutherhaus.
  * 2. **Its reference**, on an area within `PART_REACH_M` of the part's pin and
  *    nearer to it than to any other part: a mapper's numbering off by one
  *    names the neighbour, which stands nearer. Nor where an area carrying the
@@ -42,8 +41,7 @@
  *    of its item's area at least (`PART_UNDER_ITS_ITEM`), or, where no item
  *    draws an area, when it lies within its own reach of the pin
  *    (`PART_PIECE_REACH_M`): Mount Wuyi's second part is no 1.6 ha piece
- *    794 m off. A part's own inscribed area (#2811) is evidence no outline
- *    rule reads, so a part no item draws is bounded by the property alone.
+ *    794 m off.
  * 4. **Its item**, on an area within the reach that is no administrative or
  *    cadastral boundary: Britz's Hufeisensiedlung is way 256541563 by
  *    Q644490, which carries no reference; Pingyao's county is never Pingyao.
@@ -59,12 +57,28 @@
  *    pin is no part's, however near. Kin Bineola is its 567 ha unit of Chaco
  *    Culture's relation 9808426.
  *
+ * At every tier (ADR-0288):
+ *
+ * - an object over `PART_OVER_ITS_OWN_AREA` times the part's own inscribed
+ *   area (#2811) is not the part's, each object judged by itself, and a lower
+ *   tier may still give the part one: Tell Eridu's reference is on its buffer
+ *   zone of 1,048 ha, its item on the city. A site whose areas do not add up
+ *   measures nothing (`areasAreYardstickSql`), so a slip in a figure takes no
+ *   outline away: the Cité du Rivage ancienne, 7.2 ha, is given 0.0547. A part
+ *   with no area of its own, or on such a site, is bounded by the property
+ *   alone. Nothing is held for being narrow: a building is nearly always the
+ *   right one in its inscribed grounds;
+ * - a `place=region` is no part's (Marmolada, Brenta);
+ * - an item two parts of one site carry names neither, at tiers 1 and 4: the
+ *   list puts Dzordzor's chapel and its village at one point, under one item.
+ *
  * An area that holds another part's pin is never one part's at any tier, unless
  * that part stands on an outline of its own inside it, which is drawn above it:
  * Pompeii's area around the Villa dei Misteri, once the Villa holds its own.
  * Such an area, at any distance where it names the part by two ids, and an
- * area tagged with one of the part's ids alone that lies past the reach, is
- * held for a person (`PART_OUTLINES_HELD_SQL`, the check `part-outline-held`).
+ * area tagged with one of the part's ids alone that lies past the reach, and
+ * one refused as far wider than the part, is held for a person
+ * (`PART_OUTLINES_HELD_SQL`, the check `part-outline-held`).
  * An outline over three times the site's inscribed property is no part's
  * (`outline_over_the_property()`), as it is no site's.
  *
@@ -88,6 +102,7 @@ import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipAdmittedInKindSql, partRecordSql, WORLD_HERITAGE_SOURCE_ID,
 } from '../../../db/membership.js';
 import { claimedSql } from '../../../db/claims.js';
+import { areasAreYardstickSql } from '../../../db/inscription.js';
 import { followTheirRecords, partFollowsSql } from '../../../db/partFieldsWriter.js';
 import { hasPinSql } from '../../../db/readerPredicates.js';
 import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
@@ -129,6 +144,16 @@ export const PART_UNDER_ITS_ITEM = 0.25;
  * same distance.
  */
 export const PART_PIECE_REACH_M = 100;
+
+/**
+ * How many times its own inscribed area an object may cover and still be the
+ * part's (ADR-0288). The Keutschacher See's lake is 666 times its pile
+ * dwelling, and the nature reserve around the Sacro Monte of Ghiffa 18 times
+ * the chapels, while Aztec Ruins' national monument, 11.6 times the ruins'
+ * 11 ha, is the place a traveller goes to. Between twice and this many times,
+ * nearly every object is the part with its grounds.
+ */
+export const PART_OVER_ITS_OWN_AREA = 15;
 
 /**
  * The tags of a boundary drawn for administration, never a place: Pingyao's
@@ -173,6 +198,24 @@ export async function partItems(): Promise<string[]> {
 }
 
 /**
+ * The layer object `alias` may be a part's outline at some tier: an area, and
+ * no `place=region`, which names a stretch of country rather than a place in
+ * it. The massif of Brenta is drawn with 71,009 ha around an inscribed 11,135.
+ */
+function mayOutlineAPartSql(alias: string): string {
+  return `(${isAreaSql(alias)} AND ${alias}.tags->>'place' IS DISTINCT FROM 'region')`;
+}
+
+/** `m2` is too much ground to be the part's, whose own inscribed area is `ownHa`, NULL where nothing measures it. */
+function wideSql(m2: string, ownHa: string): string {
+  return `COALESCE(${m2} / 10000 > ${PART_OVER_ITS_OWN_AREA} * ${ownHa}, false)`;
+}
+
+/** Another part of the site of `p` carries the item of the layer object `o` too, so the item names neither (ADR-0286, ADR-0288). */
+const SHARED_ITEM_SQL = `EXISTS (SELECT 1 FROM parts twin
+                        WHERE twin.whole_id = p.whole_id AND twin.part_id <> p.part_id AND o.wikidata = ANY (twin.items))`;
+
+/**
  * Whether the area `geom` holds the pin of `x`, a part of the same site, as
  * that part's: not where `x` stands on an outline of its own lying inside the
  * area, a smaller place drawn above it.
@@ -209,7 +252,8 @@ export function sitesOfPlacesSql(whole: string, n: number): string {
 function partAreasSql(scope: string): string {
   return `
   sites AS MATERIALIZED (
-    SELECT DISTINCT ON (m.experience_id) m.experience_id AS whole_id, m.external_id AS whc, i.area_ha
+    SELECT DISTINCT ON (m.experience_id) m.experience_id AS whole_id, m.external_id AS whc, i.area_ha,
+           ${areasAreYardstickSql('m.experience_id')} AS adds_up
       FROM ${MEMBERSHIPS} m LEFT JOIN record_heritage_inscriptions i ON i.record_id = m.id
      WHERE m.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'
        AND EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = m.experience_id)
@@ -223,30 +267,34 @@ function partAreasSql(scope: string): string {
        AND ${hasPinSql('pe')} AND pe.merged_into_id IS NULL AND NOT pe.gone),
   parts AS MATERIALIZED (
     SELECT r.id AS record_id, r.whole_id, r.experience_id AS part_id, r.external_id AS ref,
-           COALESCE(r.wikidata_items, '{}') AS items, x.pin
+           COALESCE(r.wikidata_items, '{}') AS items, x.pin,
+           -- What the part was inscribed with, where the site's areas measure anything.
+           CASE WHEN s.adds_up THEN inscribed.area_ha END AS own_ha
       FROM ${MEMBERSHIPS} r JOIN pins x ON x.whole_id = r.whole_id AND x.part_id = r.experience_id
+      JOIN sites s ON s.whole_id = r.whole_id
+      LEFT JOIN record_heritage_inscriptions inscribed ON inscribed.record_id = r.id
      WHERE r.source_id = ${COMPONENT_SOURCE_ID} AND r.whole_id <> r.experience_id),
   objects AS MATERIALIZED (
     SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'ref' AS by, ${objectRefSql('o')} AS ref, o.geom,
-           'ref:whc=' || p.ref || CASE WHEN o.wikidata = ANY (p.items) THEN ' wikidata=' || o.wikidata ELSE '' END AS tag
+           'ref:whc=' || p.ref || CASE WHEN o.wikidata = ANY (p.items) THEN ' wikidata=' || o.wikidata ELSE '' END AS tag,
+           false AS shared, ${wideSql('ST_Area(o.geom::geography)', 'p.own_ha')} AS wide
       FROM parts p JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' = p.ref
-     WHERE ${isAreaSql('o')}
+     WHERE ${mayOutlineAPartSql('o')}
     UNION ALL
-    SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'item', ${objectRefSql('o')}, o.geom, 'wikidata=' || o.wikidata
+    SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'item', ${objectRefSql('o')}, o.geom, 'wikidata=' || o.wikidata,
+           ${SHARED_ITEM_SQL}, ${wideSql('ST_Area(o.geom::geography)', 'p.own_ha')}
       FROM parts p JOIN osm_objects o ON o.wikidata = ANY (p.items)
-     WHERE ${isAreaSql('o')} AND NOT ${ADMINISTRATIVE_SQL}
+     WHERE ${mayOutlineAPartSql('o')} AND NOT ${ADMINISTRATIVE_SQL}
     UNION ALL
-    -- The site's number and the part's own item on one area. An item two
-    -- parts of the site carry names neither of them.
+    -- The site's number and the part's own item on one area.
     SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'number', ${objectRefSql('o')}, o.geom,
-           'ref:whc=' || (o.tags->>'ref:whc') || ' wikidata=' || o.wikidata
+           'ref:whc=' || (o.tags->>'ref:whc') || ' wikidata=' || o.wikidata,
+           false, ${wideSql('ST_Area(o.geom::geography)', 'p.own_ha')}
       FROM sites s JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (s.whc, s.whc || 'rev')
       JOIN parts p ON p.whole_id = s.whole_id AND o.wikidata = ANY (p.items)
-     WHERE ${isAreaSql('o')}
-       AND NOT EXISTS (SELECT 1 FROM parts twin
-                        WHERE twin.whole_id = p.whole_id AND twin.part_id <> p.part_id AND o.wikidata = ANY (twin.items))),
+     WHERE ${mayOutlineAPartSql('o')} AND NOT ${SHARED_ITEM_SQL}),
   judged AS MATERIALIZED (
-    SELECT c.record_id, c.whole_id, c.by, c.ref, c.tag, c.geom,
+    SELECT c.record_id, c.whole_id, c.by, c.ref, c.tag, c.geom, c.shared, c.wide,
            ST_Covers(c.geom, c.pin) AS holds,
            ST_DWithin(c.geom::geography, c.pin::geography, ${PART_REACH_M}) AS near,
            ST_Distance(c.geom::geography, c.pin::geography) AS from_pin,
@@ -255,12 +303,12 @@ function partAreasSql(scope: string): string {
                             AND ST_Distance(c.geom::geography, x.pin::geography)
                                 < ST_Distance(c.geom::geography, c.pin::geography)), false) AS nearer
       FROM objects c LEFT JOIN pins x ON x.whole_id = c.whole_id AND x.part_id <> c.part_id
-     GROUP BY c.record_id, c.whole_id, c.part_id, c.pin, c.by, c.ref, c.tag, c.geom),
+     GROUP BY c.record_id, c.whole_id, c.part_id, c.pin, c.by, c.ref, c.tag, c.geom, c.shared, c.wide),
   polygons AS MATERIALIZED (
     SELECT s.whole_id, ${objectRefSql('o')} AS ref, 'ref:whc=' || (o.tags->>'ref:whc') AS tag, piece.geom
       FROM sites s JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (s.whc, s.whc || 'rev')
      CROSS JOIN LATERAL ST_Dump(o.geom) piece
-     WHERE ${isAreaSql('o')} AND ST_Dimension(piece.geom) = 2),
+     WHERE ${mayOutlineAPartSql('o')} AND ST_Dimension(piece.geom) = 2),
   measured AS MATERIALIZED (
     SELECT g.whole_id, g.ref, g.tag, g.geom, x.part_id, ${holdsPinOfSql('g.geom', 'x')} AS holds,
            ST_Distance(g.geom::geography, x.pin::geography) AS d
@@ -282,16 +330,17 @@ function partAreasSql(scope: string): string {
       FROM sites s JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (s.whc, s.whc || 'rev')
       JOIN osm_objects member ON member.site_relations @> ARRAY['relation/' || o.osm_id]
      CROSS JOIN LATERAL ST_Dump(member.geom) piece
-     WHERE o.osm_type = 'R' AND o.tags->>'type' = 'site' AND ${isAreaSql('member')} AND ST_Dimension(piece.geom) = 2),
+     WHERE o.osm_type = 'R' AND o.tags->>'type' = 'site' AND ${mayOutlineAPartSql('member')} AND ST_Dimension(piece.geom) = 2),
   ringed AS MATERIALIZED (
     SELECT g.whole_id, g.ref, g.tag, g.geom, ST_Area(g.geom::geography) AS m2,
            array_agg(x.part_id ORDER BY x.part_id) FILTER (WHERE ${holdsPinOfSql('g.geom', 'x')}) AS holding
       FROM rings g JOIN pins x ON x.whole_id = g.whole_id AND ST_Covers(g.geom, x.pin)
      GROUP BY g.whole_id, g.ref, g.tag, g.geom),
   item_areas AS MATERIALIZED (
+    -- An object that is not the part's says nothing of how large the part is.
     SELECT DISTINCT ON (its.record_id) its.record_id, ST_Area(its.geom::geography) AS m2
       FROM objects its
-     WHERE its.by = 'item'
+     WHERE its.by = 'item' AND NOT its.wide AND NOT its.shared
      ORDER BY its.record_id, ST_Distance(its.geom::geography, its.pin::geography), ST_Area(its.geom) DESC)`;
 }
 
@@ -306,21 +355,21 @@ function partAreasSql(scope: string): string {
 function partTiersSql(scope: string): string {
   return `
   ${partAreasSql(scope)},
-  candidates AS (
-    SELECT j.record_id, 1 AS tier, j.ref, j.tag, j.geom FROM judged j
+  offered AS (
+    SELECT j.record_id, 1 AS tier, j.ref, j.tag, j.geom, j.wide FROM judged j
      WHERE j.tag LIKE '% wikidata=%' AND j.others = 0
     UNION ALL
     -- Joined with an area named by the site's number and the item: each area
     -- beside it that carries the same item. Avdat's ruins carry both, and lie in
     -- the national park that carries the item.
-    SELECT j.record_id, 1, j.ref, j.tag, j.geom FROM judged j
+    SELECT j.record_id, 1, j.ref, j.tag, j.geom, j.wide FROM judged j
      WHERE j.by = 'item' AND j.others = 0
        AND EXISTS (SELECT 1 FROM judged named
-                    WHERE named.record_id = j.record_id AND named.by = 'number' AND named.others = 0
+                    WHERE named.record_id = j.record_id AND named.by = 'number' AND named.others = 0 AND NOT named.wide
                       AND named.ref <> j.ref AND named.tag LIKE '% ' || j.tag
                       AND ST_DWithin(named.geom::geography, j.geom::geography, ${PART_PIECE_REACH_M}))
     UNION ALL
-    SELECT j.record_id, 2, j.ref, j.tag, j.geom FROM judged j
+    SELECT j.record_id, 2, j.ref, j.tag, j.geom, j.wide FROM judged j
      WHERE j.by = 'ref' AND j.near AND j.others = 0 AND NOT j.nearer
        -- Nor where an area the part's own item draws, which tier 4 could give
        -- it, lies apart from it and nearer its pin: the reference was copied
@@ -328,9 +377,10 @@ function partTiersSql(scope: string): string {
        -- from the palace its item outlines.
        AND NOT EXISTS (SELECT 1 FROM judged its
                         WHERE its.record_id = j.record_id AND its.by = 'item' AND its.near AND its.others = 0
+                          AND NOT its.shared AND NOT its.wide
                           AND NOT ST_Intersects(its.geom, j.geom) AND its.from_pin < j.from_pin)
     UNION ALL
-    SELECT p.record_id, 3, g.ref, g.tag, g.geom
+    SELECT p.record_id, 3, g.ref, g.tag, g.geom, ${wideSql('g.m2', 'p.own_ha')}
       FROM given g JOIN parts p ON p.whole_id = g.whole_id LEFT JOIN item_areas i ON i.record_id = p.record_id
      WHERE NOT COALESCE(g.m2 > ${PART_OVER_ITS_ITEM} * i.m2, false)
        AND ((cardinality(g.holding) = 1 AND g.holding[1] = p.part_id)
@@ -342,13 +392,17 @@ function partTiersSql(scope: string): string {
                   OR CASE WHEN i.m2 IS NOT NULL THEN g.m2 >= ${PART_UNDER_ITS_ITEM} * i.m2
                           ELSE g.distances[1] <= greatest(${PART_PIECE_REACH_M}, 2 * sqrt(g.m2 / pi())) END)))
     UNION ALL
-    SELECT j.record_id, 4, j.ref, j.tag, j.geom FROM judged j
-     WHERE j.by = 'item' AND j.near AND j.others = 0
+    SELECT j.record_id, 4, j.ref, j.tag, j.geom, j.wide FROM judged j
+     WHERE j.by = 'item' AND j.near AND j.others = 0 AND NOT j.shared
     UNION ALL
-    SELECT p.record_id, 5, g.ref, g.tag, g.geom
+    SELECT p.record_id, 5, g.ref, g.tag, g.geom, ${wideSql('g.m2', 'p.own_ha')}
       FROM ringed g JOIN parts p ON p.whole_id = g.whole_id LEFT JOIN item_areas i ON i.record_id = p.record_id
      WHERE cardinality(g.holding) = 1 AND g.holding[1] = p.part_id
        AND NOT COALESCE(g.m2 > ${PART_OVER_ITS_ITEM} * i.m2, false)),
+  candidates AS (
+    -- Each object by itself: one far wider than the part is not the part's,
+    -- and leaves the tier's others.
+    SELECT o.record_id, o.tier, o.ref, o.tag, o.geom FROM offered o WHERE NOT o.wide),
   tiers AS (
     -- Each tier's areas joined, as the outline would be: the property's bound
     -- holds of the whole outline, never of each piece alone.
@@ -383,7 +437,9 @@ function partOutlinesSql(scope: string): string {
  * (Pompeii's area and the Villa dei Misteri; a ring of the site's relation
  * around the Colline Saint-Nicaise and the Champagne cellars under it), and `far` for an area that
  * carries only one of the part's ids and lies past the reach (way 169651622,
- * by one of Cité de Rimbert's ids). The check `part-outline-held`
+ * by one of Cité de Rimbert's ids), and `wide` for one a tier would give the
+ * part but for its size against the part's own inscribed area (the Keutschacher
+ * See around its pile dwelling). The check `part-outline-held`
  * lists them.
  */
 export const PART_OUTLINES_HELD_SQL = `
@@ -401,10 +457,12 @@ export const PART_OUTLINES_HELD_SQL = `
     SELECT p.record_id, g.ref, 'several'
       FROM (SELECT whole_id, ref, holding FROM given UNION ALL SELECT whole_id, ref, holding FROM ringed) g
       JOIN parts p ON p.whole_id = g.whole_id
-     WHERE cardinality(g.holding) > 1 AND p.part_id = ANY (g.holding))
+     WHERE cardinality(g.holding) > 1 AND p.part_id = ANY (g.holding)
+    UNION
+    SELECT o.record_id, o.ref, 'wide' FROM offered o WHERE o.wide)
   SELECT p.whole_id, p.part_id, held.ref, min(held.why) AS why
     FROM held JOIN parts p ON p.record_id = held.record_id
-   WHERE NOT EXISTS (SELECT 1 FROM kept WHERE kept.record_id = held.record_id)
+   WHERE NOT EXISTS (SELECT 1 FROM chosen WHERE chosen.record_id = held.record_id)
    GROUP BY p.whole_id, p.part_id, held.ref`;
 
 /**

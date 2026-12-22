@@ -358,14 +358,20 @@ the part, the object and why: `several`, an area holding the pins of several
 parts, as Pompeii's way 26707240 holds the Villa dei Misteri's, or naming the
 part by two ids and holding another's, however far; or `far`, an area
 carrying one of the part's two ids over 1 km from it, as way 169651622 carrying
-one of Cité de Rimbert's. A curator's card for answering them belongs to #2181;
+one of Cité de Rimbert's; or `wide`, an area a rule would give the part but for
+covering over fifteen times the area the part itself was inscribed with
+([ADR-0288](../decisions/0288-an-object-over-fifteen-times-a-parts-own-inscribed-area-is-not-the-parts.md)),
+as the lake around the Keutschacher See's pile dwelling. On a copy of the
+development catalogue on 2026-12-22, 8 parts are `wide`: Keutschacher See, the
+Imperial Steel Works, the University of Virginia, Ogimachi Village 2, Ghiffa's
+Sacro Monte, the Maurel Frères Building, Kerkuane and Taliesin. A curator's card for answering them belongs to #2181;
 until then the part stays a pin. On the development layer of build 85, 252 parts
 of 58 sites on 2026-12-06: 186 `several`, 68 `far`; with the site relations'
 rings read (ADR-0243), 241 parts of 59 sites, 181 `several` and 61 `far`, 11 of
 them under a ring holding several parts' pins, as relation 8756343 rings the
 Colline Saint-Nicaise with the Champagne houses' cellars under it. A site's polygon refused for
 its size against the part's own item or the property (ADR-0242 decision 2) is not
-listed: the part takes its item's area by itself where one is near. The check
+listed, nor is a `place=region`: the part takes its item's area by itself where one is near. The check
 names a third case with them, `far` too (`PART_POINTS_HELD_SQL`, #2816): a part
 whose own outline, read from an area only one of its ids names, lies over 500 m
 from its pin, so it keeps its pin rather than stand on the area unasked

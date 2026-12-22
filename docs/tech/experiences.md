@@ -4685,10 +4685,13 @@ A sum too large counts whatever share of the components has an area, and one too
 one has. The Atsinanana's slip is one item standing for the six parcels of Masoala, so its whole area
 is read onto each. The Rideau Canal (1221) is no such site: its canal is 21,427 ha of 21,455 and its
 forts are the rest. Nor is a site of one component, whose area is the property's by nature
-(Shulgan-Tash, 1743). The two checks that measure an outline by the inscribed area leave these sites
+(Shulgan-Tash, 1743). The two checks that measure an outline by the inscribed area, and the rule on a
+part's outline far wider than its own area, leave these sites
 out (`areasAreYardstickSql`), and `world-heritage-areas-do-not-add-up` lists them
 (`docs/tech/data-assertions.md`). The mark is computed at each read, so a corrected figure lifts it.
-No shape or outline rule reads a component's area.
+The parts' outlines read a component's
+area, on the sites whose areas add up (§ A serial site's parts' outlines); no
+shape rule does.
 
 **The run writes them through the gate, as four fields** (`heritageWrites.ts`, `heritage.criteria`,
 `heritage.area`, `heritage.danger`, `heritage.listing` in `@tyr/shared/placeFields`). The criteria
@@ -7645,7 +7648,7 @@ of that tier joined:
    ([ADR-0286](../decisions/0286-an-area-with-the-sites-number-and-the-parts-own-item-is-the-parts-at-any-distance.md)):
    St Leonard's in Lipnica Murowana is way 228793723, 21.6 km from the list's point, and the
    terraces of Bangaan and Mayoyao are each their own, though the list's point of Bangaan lies on
-   Mayoyao's. An item two parts of one site carry names neither. With an area of this second form
+   Mayoyao's. With an area of this second form
    go the areas carrying the same item that hold no other part's pin and lie within 100 m of it
    (`PART_PIECE_REACH_M`): Avdat's ruins (21 ha) carry both ids and lie in the national park
    (207 ha) that carries the item, and the Augusteum stands 36 m from the Lutherhaus;
@@ -7664,10 +7667,10 @@ of that tier joined:
    (`PART_OVER_ITS_ITEM`; relation 361693 draws Werrikimbe with the parks beside it, 100,767 ha
    against the park's 35,066), and a polygon the part is only nearest to is its own if a piece of
    the same object holds its pin (Siemensstadt), or it covers a quarter of the item's area
-   (`PART_UNDER_ITS_ITEM`). Where no item draws one, it must lie within 100 m or twice the radius
+   (`PART_UNDER_ITS_ITEM`). An area of the item refused as wide, or of an item two parts share, is no such
+   size (ADR-0288). Where no item draws one, it must lie within 100 m or twice the radius
    of a disc of its area (`PART_PIECE_REACH_M`): Mount Wuyi's second part takes no 1.6 ha piece
-   794 m off. A part's own inscribed area (§ A site's history on the lists) is evidence no outline
-   rule reads, so a part no item draws is bounded by the property alone (Kerripit Beech Flora Reserve, 36,984 ha of Gondwana);
+   794 m off;
 4. an area carrying the part's item within 1 km, never an administrative or cadastral boundary
    (`ADMINISTRATIVE_TAGS`): Britz's Hufeisensiedlung is way 256541563 by Q644490. The layer
    keeps whole every area carrying a part's item that is no such boundary (`partItems`,
@@ -7690,14 +7693,34 @@ of that tier joined:
    Lake Nakuru is its 19,052 ha national park; Cité de Rimbert, whose reference way 169651622
    lies over a kilometre off, is its 5.35 ha estate in relation 6356435.
 
+Three rules hold at every tier
+([ADR-0288](../decisions/0288-an-object-over-fifteen-times-a-parts-own-inscribed-area-is-not-the-parts.md)):
+
+- **An object over fifteen times the part's own inscribed area is not the part's**
+  (`PART_OVER_ITS_OWN_AREA`; § A site's history on the lists says where that area comes from). Each
+  object is judged by itself, and a lower tier may still give the part one. Tell Eridu's reference is
+  on its buffer zone, 1,048 ha for an inscribed 33, and its item on the city's ruins; the Keutschacher
+  See's pile dwelling, 0.21 ha, keeps its pin rather than the whole lake. Aztec Ruins' national
+  monument, 11.6 times the inscribed ruins, stays its outline. A part with no area of its own, or on a
+  site whose areas do not add up (`areasAreYardstickSql`), is bounded by the property alone: so the
+  Cité du Rivage ancienne keeps its 7.2 ha estate against a figure of 0.0547 ha, and Kerripit Beech
+  Flora Reserve still takes 36,984 ha of Gondwana. A figure that changed is read by the next read of
+  the parts' outlines. Nothing is refused for being narrow: Suoyang's fortress, 24 ha of an inscribed
+  15,789, is the place a traveller goes to.
+- **A `place=region` is no part's**: Marmolada's and the Brenta's are mountain regions 14 and
+  6 times what was inscribed.
+- **An item two parts of one site carry names neither**, by itself or with the site's number: the
+  list puts Dzordzor's chapel and its village at one point under one item, so neither takes the chapel.
+
 An area holding another part's pin is no single part's, unless that part stands on an outline of
 its own inside it: Pompeii's area holds the Villa dei Misteri, and is Pompeii's once the Villa holds
 its own. An outline over three times the site's inscribed area is no part's
 (`outline_over_the_property()`, measured on a tier's areas joined). An area holding several parts'
 pins, or one naming the part by two ids and holding another part's pin, however far, or one
-carrying only one of the part's two ids over 1 km off, gives the part nothing and is
+carrying only one of the part's two ids over 1 km off, or one refused for its size against the
+part's own inscribed area (`wide`), gives the part nothing and is
 named by the check `part-outline-held` (`PART_OUTLINES_HELD_SQL`); a polygon refused for its size
-is not named there, since the part takes its item's area by tier 4 where one is near. Once a part holds an outline, `place_ground()` decides its shape as any
+against the item's area or the property is not named there, since the part takes its item's area by tier 4 where one is near. Once a part holds an outline, `place_ground()` decides its shape as any
 place's: Dorrigo, 7,918 ha by the site's polygon, is an area, never its whole national park by its
 item.
 
