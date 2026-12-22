@@ -7,13 +7,14 @@
  * (`VIEW_CHOICE_WRITE_RULES`): this module alone. A choice records the views of
  * the field as they stand, by the expression the open question compares with
  * (`viewsOfFieldSql`), so the answer holds while every source still standing
- * keeps sending what it sent (`openViewFieldsSql`). Which value the place then shows is the caller's
- * (`viewChoiceController.ts`).
+ * keeps sending what it sent (`openViewFieldsSql`). The place shows the chosen
+ * source's value, or keeps the one it holds, by the choice itself
+ * (`shown_reading()`, ADR-0287).
  */
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { viewsOfFieldSql, type ViewField } from '../../db/sourceViews.js';
+import { placeViewsSql, viewsOfFieldSql, viewValueSql, type ViewField } from '../../db/sourceViews.js';
 
 /** One field answered: the membership whose view the place shows, or null to keep what it holds. */
 export interface ViewChoice {
@@ -43,9 +44,32 @@ export async function recordViewChoices(
 }
 
 /**
+ * Record that a curator took the value the record `membershipId` proposed for
+ * `fields` over their own: the choice of that source, which the place then
+ * shows whatever the order of its sources says. Where its view no longer
+ * stands or gives none (the source emptied the field), the choice names no
+ * source and keeps the value the place then holds (`kept_as_held()`). Before
+ * the claim on the field is let go, since the place shows its sources again as
+ * it goes.
+ */
+export async function recordTakenViews(
+  client: PoolClient, lock: LockedExperience, userId: number, membershipId: number | null, fields: readonly ViewField[],
+): Promise<void> {
+  if (fields.length === 0) return;
+  const { rows } = await client.query<{ field: ViewField }>(
+    `SELECT f AS field FROM ${placeViewsSql('$1::int')}, unnest($3::text[]) AS f
+      WHERE v.membership_id = $2 AND NULLIF(${viewValueSql('f', 'v')}, '') IS NOT NULL`,
+    [lock.id, membershipId, fields],
+  );
+  const given = new Set(rows.map(row => row.field));
+  await recordViewChoices(client, lock, userId, fields.map(field => ({ field, membershipId: given.has(field) ? membershipId : null })));
+}
+
+/**
  * Move a place's choices to another place on a merge, or the ones a merge moved
  * back on its undo (ADR-0086). Where the survivor already holds one for the
- * field, the survivor's stands.
+ * field, the survivor's stands. A choice that names no source is about the value
+ * its own place holds, and stays with it.
  */
 export async function moveViewChoices(
   client: PoolClient,
@@ -55,7 +79,8 @@ export async function moveViewChoices(
 ): Promise<number[]> {
   const result = await client.query<{ id: number }>(
     `UPDATE experience_view_choices f SET experience_id = $2
-      WHERE f.experience_id = $1 AND ($3::int[] IS NULL OR f.id = ANY($3::int[]))
+      WHERE f.experience_id = $1
+        AND (f.id = ANY($3::int[]) OR ($3::int[] IS NULL AND f.chosen_membership_id IS NOT NULL))
         AND NOT EXISTS (SELECT 1 FROM experience_view_choices s WHERE s.experience_id = $2 AND s.field = f.field)
       RETURNING f.id`,
     [from.id, to.id, only ?? null],

@@ -35,7 +35,8 @@
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
-  holdPairingShared, lockPartsAndRegionKeys, lockTwoExperiences, markFolded, type LockedExperience,
+  holdPairingShared, lockPartsAndRegionKeys, lockTwoExperiences, markFolded, showAgain, shownWithoutAKind,
+  type LockedExperience, type ShownFields,
 } from '../../db/experienceWriter.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
@@ -97,6 +98,14 @@ export interface MergeRecord {
    * instead (`parts`), which moved with the folded place's own records.
    */
   wholeRecords?: number[];
+  /**
+   * What the survivor showed where it held no kind's record (#3350): the
+   * records the merge brought it name and picture it from then on, and once
+   * they are gone nothing stands behind the values they gave. Absent where a
+   * kind of its own gives them, and on a merge recorded before the shown value
+   * was derived.
+   */
+  shownBefore?: ShownFields;
   /**
    * The visits a folded visit was copied in as, and the survivor's visits it
    * reconciled, before and after: the undo takes back only what nobody has
@@ -277,6 +286,7 @@ async function partAtAnyDepth(client: PoolClient, a: number, b: number): Promise
 /** The moves, in the order `db/locks.ts` asks: the objects are locked; their contents follow. */
 async function moveEverything(client: PoolClient, folded: LockedExperience, survivor: LockedExperience): Promise<MergeRecord> {
   await lockPartsAndRegionKeys(client, [folded, survivor]);
+  const shownBefore = await shownWithoutAKind(client, survivor);
   const foldedLinks = await foldLinks(client, folded, survivor);
   const links = await moveLinks(client, folded, survivor);
   const memberships = await moveMemberships(client, folded, survivor);
@@ -291,6 +301,7 @@ async function moveEverything(client: PoolClient, folded: LockedExperience, surv
   return {
     memberships, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
     assignments, named, namedAdded, viewChoices, wholeRecords, visits,
+    ...(shownBefore ? { shownBefore } : {}),
   };
 }
 
@@ -527,6 +538,7 @@ async function moveEverythingBack(
   await moveManualAssignments(client, survivor.id, folded.id, record);
   await moveViewChoices(client, survivor, folded, record.viewChoices ?? []);
   await moveWholeRecords(client, survivor, folded, record.wholeRecords ?? []);
+  if (record.shownBefore) await showAgain(client, survivor, record.shownBefore);
   // Whichever of the two is a component part again is named and placed for its
   // line: while the merge stood, the site's run may have renamed or moved it,
   // and a place no relation named did not follow.

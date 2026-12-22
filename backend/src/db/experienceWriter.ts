@@ -485,6 +485,8 @@ export async function insertCuratedExperience(
     tags: string | null;
     metadata: string | null;
     createdBy: number;
+    /** The fields the curator wrote, claimed from the start (below). */
+    claims: readonly string[];
   },
 ): Promise<LockedExperience> {
   const inserted = await client.query(`
@@ -496,17 +498,69 @@ export async function insertCuratedExperience(
       $1, $2,
       ST_SetSRID(ST_MakePoint($3, $4), 4326), $5, $6,
       $7, true, $8, 'active',
-      -- The curator wrote the description, so it is claimed from the start: a
-      -- merge that later brings a source's membership here neither credits the
-      -- text to that source nor lets its next run replace it (ADR-0149).
-      CASE WHEN $2::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END
+      -- What the curator wrote is claimed from the start: a merge that later
+      -- brings a source's membership here neither shows that source's value over
+      -- it (shown_reading(), ADR-0287) nor credits the text to that source, and
+      -- no run replaces it (ADR-0149).
+      $9::varchar[]
     ) RETURNING id
   `, [
     row.name, row.description,
     row.longitude, row.latitude, row.imageUrl, row.tags,
-    row.metadata, row.createdBy,
+    row.metadata, row.createdBy, row.claims,
   ]);
   return { id: inserted.rows[0].id as number } as LockedExperience;
+}
+
+/** The five fields a place shows, with the picture's credit, as a merge's record keeps them; the coordinate as its stored form. */
+export interface ShownFields {
+  name: string;
+  subtitle: string | null;
+  imageUrl: string | null;
+  imageCredit: unknown;
+  wikipediaUrl: string | null;
+  location: string | null;
+}
+
+/**
+ * What the locked place shows, where it is in no kind, else null: a place in
+ * one shows what its sources give it (`shown_reading()`, ADR-0287).
+ */
+export async function shownWithoutAKind(client: PoolClient, lock: LockedExperience): Promise<ShownFields | null> {
+  const { rows } = await client.query<ShownFields>(
+    `SELECT e.name, e.subtitle, e.image_url AS "imageUrl", e.metadata -> 'imageCredit' AS "imageCredit",
+            e.metadata ->> 'wikipediaUrl' AS "wikipediaUrl", e.location::text AS location
+       FROM experiences e WHERE e.id = $1 AND NOT ${placeHoldsKindSql('e.id')}`,
+    [lock.id],
+  );
+  return rows[0] ?? null;
+}
+
+/**
+ * Give the locked place back what it showed before a merge brought it the
+ * records of a kind (`shownWithoutAKind`), now that they are gone: no source
+ * stands behind what they gave it. A place still in a kind shows that kind's
+ * values, and a field a curator claimed is the curator's.
+ */
+export async function showAgain(client: PoolClient, lock: LockedExperience, shown: ShownFields): Promise<void> {
+  const kept = (claim: string, held: string, before: string) =>
+    `CASE WHEN ${claimedSql('e', claim)} THEN ${held} ELSE ${before} END`;
+  const keyed = (key: string, value: string) =>
+    `CASE WHEN ${value} IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('${key}', ${value}) END`;
+  await client.query(
+    `UPDATE experiences e
+        SET name = ${kept('name', 'e.name', '$2::text')},
+            subtitle = ${kept('subtitle', 'e.subtitle', '$3::text')},
+            image_url = ${kept('image_url', 'e.image_url', '$4::text')},
+            metadata = COALESCE(e.metadata, '{}'::jsonb) - 'imageCredit' - 'wikipediaUrl'
+                       || ${keyed('imageCredit', kept('image_url', "e.metadata -> 'imageCredit'", '$5::jsonb'))}
+                       || ${keyed('wikipediaUrl', kept('metadata.wikipediaUrl', "e.metadata -> 'wikipediaUrl'", 'to_jsonb($6::text)'))},
+            location = ${kept('location', 'e.location', '$7::geometry')},
+            updated_at = NOW()
+      WHERE e.id = $1 AND NOT ${placeHoldsKindSql('e.id')}`,
+    [lock.id, shown.name, shown.subtitle, shown.imageUrl,
+      shown.imageCredit ? JSON.stringify(shown.imageCredit) : null, shown.wikipediaUrl, shown.location],
+  );
 }
 
 /**

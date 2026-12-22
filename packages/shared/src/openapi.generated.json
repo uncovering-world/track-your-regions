@@ -58675,6 +58675,19 @@
       "ViewsChosen": {
         "type": "object",
         "properties": {
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,

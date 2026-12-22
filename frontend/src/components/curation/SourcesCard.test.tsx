@@ -311,6 +311,16 @@ describe('a place two sources describe differently', () => {
     ));
   });
 
+  it('says where the place could not be placed again once the point chosen moved it', async () => {
+    mockedChoose.mockResolvedValue({
+      experienceId: 450, fields: ['name'], changed: ['name'], placementFailed: true, placementFailedWorldViews: [{ id: 2, name: 'Administrative' }],
+    });
+    const onDone = renderCard();
+    fireEvent.click(radio('Name: Places of worship'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(expect.stringMatching(/could not be re-placed in .*Administrative/)));
+  });
+
   it("marks the value Jev is sure of as suggested, with no figure, and chooses nothing for the curator", async () => {
     mockedSuggest.mockResolvedValue({ configured: true, suggestions: [
       { field: 'name', membershipId: 3045, confidence: 0.96 },

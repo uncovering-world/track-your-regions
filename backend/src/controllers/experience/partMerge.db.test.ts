@@ -98,8 +98,9 @@ beforeEach(async () => {
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at,
-                                 reported_name, reported_location)
-     SELECT $1, s.kind_id, s.id, 'Q9961001', 'auto', NOW(), 'Karnak Temple Complex', ST_SetSRID(ST_MakePoint(32.6575, 25.7189), 4326)
+                                 reported_name, reported_location, accepted_name, accepted_location)
+     SELECT $1, s.kind_id, s.id, 'Q9961001', 'auto', NOW(), 'Karnak Temple Complex', ST_SetSRID(ST_MakePoint(32.6575, 25.7189), 4326),
+            'Karnak Temple Complex', ST_SetSRID(ST_MakePoint(32.6575, 25.7189), 4326)
        FROM experience_sources s WHERE s.name = 'Places of worship'`,
     [COMPLEX],
   );
@@ -175,6 +176,37 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
     expect((await undoMerge(outcome.result!.mergeId, adminId)).refusal).toBeUndefined();
     const temple = await pool.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [templeId]);
     expect(temple.rows[0].name).toBe('Temple of Amun-Ra at Karnak');
+  });
+
+  it('gives a part of its own the picture and texts it showed back on the undo, and leaves what a curator claimed meanwhile', async () => {
+    const templeId = (await parts()).find(p => p.external_ref === KARNAK.ref)!.part_id;
+    const shown = async () => (await pool.query(
+      `SELECT subtitle, image_url AS image, metadata -> 'imageCredit' ->> 'author' AS author, metadata ->> 'wikipediaUrl' AS article,
+              ST_X(location) AS lon FROM experiences WHERE id = $1`, [templeId],
+    )).rows[0];
+    const show = (author: string) => pool.query(
+      `UPDATE experiences SET subtitle = $2, image_url = $3, metadata = jsonb_build_object('wikipediaUrl', $4::text,
+              'imageCredit', jsonb_build_object('author', $2::text, 'license', 'CC BY-SA 4.0', 'licenseUrl', NULL)) WHERE id = $1`,
+      [templeId, author, `http://commons.wikimedia.org/wiki/Special:FilePath/${author}.jpg`, `https://en.wikipedia.org/wiki/${author}`],
+    );
+    await show('Pylon');
+    const before = await shown();
+    await pool.query(
+      `UPDATE source_records SET accepted_subtitle = 'The complex', accepted_image_url = 'http://commons.wikimedia.org/wiki/Special:FilePath/Lake.jpg',
+              accepted_image_credit = '{"author": "Lake"}', accepted_wikipedia_url = 'https://en.wikipedia.org/wiki/Karnak'
+        WHERE experience_id = $1 AND kind_id IS NOT NULL`, [COMPLEX],
+    );
+    const fold = () => mergePlaces({ survivorId: templeId, foldedId: COMPLEX, mergedBy: null, reason: 'equal_wikidata_item' });
+
+    const first = await fold();
+    expect(await shown()).toMatchObject({ subtitle: 'The complex', author: 'Lake', article: 'https://en.wikipedia.org/wiki/Karnak' });
+    expect((await undoMerge(first.result!.mergeId, adminId)).refusal).toBeUndefined();
+    expect(await shown()).toEqual(before);
+
+    const second = await fold();
+    await pool.query(`UPDATE experiences SET subtitle = 'Mine', curated_fields = '{subtitle}' WHERE id = $1`, [templeId]);
+    expect((await undoMerge(second.result!.mergeId, adminId)).refusal).toBeUndefined();
+    expect(await shown()).toEqual({ ...before, subtitle: 'Mine' });
   });
 
   it('refuses to fold a site and its own part into one place, a place made of parts never being merged', async () => {

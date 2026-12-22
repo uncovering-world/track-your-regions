@@ -22,12 +22,13 @@ import { claimKeyFor, METADATA_CLAIM_PREFIX } from '../../services/sync/changeSe
 import { answeredHeldRows, heldRowKey, tidyNameValue } from './heldDecisions.js';
 import { acceptedWrites, type PictureCredit } from './acceptedWrites.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
-import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { userAgent } from '../../config/userAgent.js';
-import { placeAfterRelease } from './publishContents.js';
+import { groundOf, placeMoved } from './movedGround.js';
 import { placementReport } from './placementReport.js';
+import { recordTakenViews } from './viewChoices.js';
 import { conflictChangeOpenSql } from './reviewQueuePredicates.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
+import { VIEW_FIELDS } from '../../db/sourceViews.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
 import { acceptTypeOnSourceMembership, membershipClaimsBy, setRecordClaims } from './membershipWriter.js';
@@ -118,10 +119,8 @@ export async function acceptSourceUnderLock(
   // it used to be. After the commit, like every other placement here — a placement
   // inside the transaction would hold the row lock across a world-view sweep.
   const placementFailures = movesPlace
-    ? await placeAfterRelease(experienceId, 'A curator accepted the source coordinate for experience %d')
+    ? await placeMoved(experienceId, 'A curator accepted the source coordinate for experience %d')
     : [];
-  // The outline at the coordinate it is back on, read after the response (#3293).
-  if (movesPlace) readOutlinesAfterCommit([experienceId]);
 
   return { result: {
     experienceId,
@@ -285,7 +284,7 @@ async function applyProposedFields(
   /** Whether accepting the picture also dropped the curator's credit for it. */
   releasedCredit: boolean;
   fromSyncLogId: number;
-  /** Whether the place's own coordinate was written, which its regions follow. */
+  /** Whether the place or a part of it stands elsewhere, which its regions follow. */
   movesPlace: boolean;
   refusal?: { status?: number; error: string; fromSyncLogId?: number };
 }> {
@@ -300,6 +299,7 @@ async function applyProposedFields(
       curated_fields: string[] | null; image_credit: unknown; metadata: unknown; name_local: unknown; shown_by_parts: boolean;
     }>(client, experienceId, `curated_fields, metadata, name_local, ${shownByPartsSql('experiences')} AS shown_by_parts, metadata->'imageCredit' AS image_credit`);
     const placeClaims: string[] = locked?.row.curated_fields ?? [];
+    const stoodAt = locked && await groundOf(client, locked.lock);
     const hadCredit = locked?.row.image_credit != null;
 
     // Same predicate as the queue, withdrawal check included: a conflict a
@@ -406,6 +406,11 @@ async function applyProposedFields(
     if (writes.unwritable.length > 0) {
       return await refuse(`The source's ${writes.unwritable.join(', ')} cannot be stored here: keep the current value`);
     }
+    // The value taken is a choice of its source, so the place shows it over the order of its sources (ADR-0287).
+    await recordTakenViews(
+      client, locked.lock, userId, (proposal.rows[0].membership_id as number | null) ?? null,
+      VIEW_FIELDS.filter(field => acceptedFieldsOf(writes.written).includes(field)),
+    );
     // The claims released go with the columns, a subject line's and the makers' among them.
     if (placeOpen.length > 0 || Object.keys(linesTaken).length > 0 || open.some(p => isMakersField(p.field))) {
       await updateExperienceColumns(client, locked.lock, [
@@ -428,7 +433,6 @@ async function applyProposedFields(
       // The run's makers, as it proposed them (#2651).
       ...await acceptMakers(client, locked.lock, open),
     ];
-    const movesPlace = writes.written.includes('location');
     // What the curator took is accepted of the proposing source (ADR-0287); a source whose record left the place holds none.
     if (proposal.rows[0].membership_id != null) {
       await acceptReadings(
@@ -464,6 +468,7 @@ async function applyProposedFields(
         releasedCredit: releasedCredit || undefined,
       },
     });
+    const movesPlace = writes.written.includes('location') || stoodAt !== await groundOf(client, locked.lock);
     await client.query('COMMIT');
     return {
       applied: written,

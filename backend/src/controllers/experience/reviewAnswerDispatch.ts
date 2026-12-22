@@ -315,7 +315,7 @@ async function answerSources(who: Answerer, answer: Answer): Promise<Outcome> {
   if (choices.length === 0) return refused(409, 'The sources no longer disagree about this place — reload to see where it stands');
   const outcome = await chooseViewsUnderLock(experienceId, userId, logRegionId, choices, scopedSourceIds);
   if (outcome.refusal) return refusedBy(outcome.refusal);
-  return { did: { fields: outcome.result!.fields.length } };
+  return { did: { fields: outcome.result!.fields.length }, placement: placementOf(outcome.result!) };
 }
 
 /**

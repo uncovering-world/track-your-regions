@@ -56,6 +56,16 @@ function validateCreateManualInput(body: CreateManualBody): string | null {
   return null;
 }
 
+/** The fields of the place a curator wrote, by the words its claims name them with. */
+function writtenFields(body: CreateManualBody): string[] {
+  return [
+    'name', 'location',
+    ...(body.description ? ['description'] : []),
+    ...(body.imageUrl ? ['image_url'] : []),
+    ...(body.wikipediaUrl ? ['metadata.wikipediaUrl'] : []),
+  ];
+}
+
 /**
  * Insert the rows a hand-made experience needs: the experience itself, its
  * membership, its one location, its region link (a curator's manual row, which
@@ -100,6 +110,7 @@ async function insertManualExperience(
     tags: body.tags ? JSON.stringify(body.tags) : null,
     metadata,
     createdBy: userId,
+    claims: writtenFields(body),
   });
   const experienceId = created.id;
 
