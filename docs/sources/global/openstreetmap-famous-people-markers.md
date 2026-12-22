@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://opendatacommons.org/licenses/odbl/1-0/
 family: global
-kinds: [monuments-and-memorials]
+kinds: [famous-peoples-places]
 tier: world
 unit: { level: any, code: none, name: "the world, read from the catalogue's OpenStreetMap layer (ADR-0134)" }
 row:
@@ -51,10 +51,10 @@ looked_at: 2026-12-22
 
 # OpenStreetMap's plaques and stones that name a famous person
 
-The second source of Monuments & memorials (`experience_sources` id 14, *Famous people's markers*).
+The source of Famous people's places (`experience_sources` id 14, *Famous people's markers*).
 It is read from the layer [`openstreetmap-planet.md`](openstreetmap-planet.md) describes, whose terms
-are that record's. The rule is ADR-0277 and the code is `docs/tech/experiences.md` § Famous people's
-markers.
+are that record's. The rule is ADR-0277, what the places are called is ADR-0281, and the code is
+`docs/tech/experiences.md` § Famous people's places.
 
 **What was measured** (2026-12-22, read-only, the layer current to 2026-12-14). 1,763 markers name a
 listed person, 1,782 pairs of a marker and a person. 1,134 pairs have an inscription. Jev reads 628
@@ -63,12 +63,13 @@ of them as a place of the person's life at 0.6 or more, and one place per person
 name a picture on Commons.
 
 **Scorecard notes.**
-- **Completeness: 1.** 641 of the 1,763 markers have no inscription, Einstein's stone at
-  Haberlandstraße 8 among them. The genre is European: 124 of the study's 127 places of the world
+- **Completeness: 1.** 641 of the 1,763 markers have no inscription, the one at Einstein's
+  home on Haberlandstraße in Berlin among them (`node/671785382`): a transparent board of 2013, tagged
+  `plaque`, with an older stone beside it. The genre is European: 124 of the study's 127 places of the world
   list are in or around Europe.
 - **Identity: 1.** An object re-mapped under another id is another place to the run.
-- **Names: 1.** Few markers carry a name; the catalogue names one by its person. 200 of the 609 share
-  a name with another: nine are called *Maurice Ravel plaque*.
+- **Names: 1.** Few markers carry a name; the catalogue names the place by the person and what they did
+  there. 123 of the 610 held share a name with another: five are "Where Maurice Ravel lived".
 - **Terms: 1.** Share-alike, met by the provenance each place keeps (`metadata.markerObject`, ADR-0059).
 
 ## The tagging docs (read on 2026-12-22, #1884)

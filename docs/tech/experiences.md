@@ -30,7 +30,7 @@ Four concepts, and the words this document and the code use for each (Epic #815 
 
 **Every reader says which of the two it means** (#819). A reader that means the kind reads the membership's `kind_id` — through `rowKindJoinSql` / `rowKindSelectSql` (`backend/src/db/membership.ts`), which join the membership the place is shown under (`shownMembershipSql`: the first of its kinds in display order, an offered one first, ADR-0143 decision 6; per row; a read over the whole catalogue that keeps only shown places, the world map's first screen, reads that order once for every place and picks among shown memberships only, `catalogueKindJoinSql`) and the kind it names, so a list row, a search result, a review card and the counts all carry `kind_id`, `kind_name` and `kind_priority`, and a kind filter asks every kind of the place (below); the kinds are listed by `GET /api/experiences/kinds`. A reader that means the source reads the source row under its own name: migration 055 renamed `experience_categories` to `experience_sources` and every `category_id` that pointed at it to `source_id` (on `experiences`, `experience_sync_logs`, `curator_assignments`, `wikidata_query_cache`, `wikidata_cache_policy`), and the curator scope that names one is `'source'`. The word *category* is gone from the schema and the code, apart from the guards that remember the `experiences.category` column #814 retired; in the sections below *kind* is what a reader browses by, counts, admits and refuses, and *source* is a run, its gate, its cache, its log, its scope. The vision documents use the same words ([`EXPERIENCE-TYPE-AND-SIGNIFICANCE.md`](../vision/EXPERIENCE-TYPE-AND-SIGNIFICANCE.md), [`EXPERIENCES-OVERVIEW.md`](../vision/EXPERIENCES-OVERVIEW.md)).
 
-**What the code holds today** is three tables for the two words (#822, ADR-0045 decision 4). `experience_kinds` is what a traveller browses by, seeded under the ids of the sources that fill them — `World Heritage Sites` (1), `Art Museums` (2), `Public art` (3), `Places of worship` (4), `Archaeology` (5), `Monuments & memorials` (6), `Towers` (7), `Bridges & engineering marvels` (8), `Squares & streets` (9) — so a reader keyed on those ids reads the same colour and order either way and switching it (#819) is a join, not a renumbering. `Skyscrapers` (10) is the first kind whose id is not its source's: sources 10 to 12 fill no kind, so its source is 13 (#1857). `experience_sources` is the source table — one row per sync service, with its endpoint, its config, its gate (`requires_curation`, ADR-0025), its `display_priority` (lower first) and the kind it fills (`kind_id`) — and it is what a run, its gate, its cache, its log, the curator scopes and the admin routes key on; what a reader browses by — the groups of the map-mode list, the Discover pills, the pin colour, the chip on a review card — reads the kind off the row's membership (#819). Each row is the only source of one kind, but for the last, a second source of Monuments & memorials:
+**What the code holds today** is three tables for the two words (#822, ADR-0045 decision 4). `experience_kinds` is what a traveller browses by, seeded under the ids of the sources that fill them — `World Heritage Sites` (1), `Art Museums` (2), `Public art` (3), `Places of worship` (4), `Archaeology` (5), `Monuments & memorials` (6), `Towers` (7), `Bridges & engineering marvels` (8), `Squares & streets` (9) — so a reader keyed on those ids reads the same colour and order either way and switching it (#819) is a join, not a renumbering. `Skyscrapers` (10) is the first kind whose id is not its source's: sources 10 to 12 fill no kind, so its source is 13 (#1857), and `Famous people's places` (11) is filled by source 14. `experience_sources` is the source table — one row per sync service, with its endpoint, its config, its gate (`requires_curation`, ADR-0025), its `display_priority` (lower first) and the kind it fills (`kind_id`) — and it is what a run, its gate, its cache, its log, the curator scopes and the admin routes key on; what a reader browses by — the groups of the map-mode list, the Discover pills, the pin colour, the chip on a review card — reads the kind off the row's membership (#819). Each row is the only source of one kind:
 
 - `UNESCO World Heritage Sites` (priority `1`) — fills World Heritage Sites
 - `Art Museums` (priority `2`) — fills Art Museums with the works-first selection (ADR-0023); the row read "Top Art Museums", the selection rule's name, until migration 045 gave it the reader's (ADR-0045 §8, #818)
@@ -43,11 +43,11 @@ Four concepts, and the words this document and the code use for each (Epic #815 
 - `Squares & streets` (priority `9`) — fills the kind from the same gather, in the same pass (#1867). Seeded gated by migration 151, with its line in code (§ Squares & streets below)
 - `World Heritage components` (priority `10`) — fills no kind: its records place a serial site's parts in their whole, written by the World Heritage run with each part relation, and it has no run, gate or admin card of its own (ADR-0198, § A part's record in its whole). Seeded by migration 181
 - `Skyscrapers` (source 13, priority `13`) — fills kind 10, Skyscrapers, from the same gather, in the same pass (#1857). Seeded gated by migration 327 (§ Skyscrapers below)
-- `Famous people's markers` (source 14, priority `14`) — the second source of kind 6, Monuments & memorials: plaques and stones that mark a place of a famous person's life, read from the OpenStreetMap layer (#1884, [ADR-0277](../decisions/0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md)). A run of its own, outside the pass, and not gated. Seeded by `db/init/15-life-markers.sql` (§ Famous people's markers below)
+- `Famous people's markers` (source 14, priority `14`) — fills kind 11, Famous people's places: where a famous person was born, lived, studied, worked or died, known by the plaque or stone that marks it in the OpenStreetMap layer (#1884, #3333, [ADR-0277](../decisions/0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md), [ADR-0281](../decisions/0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md)). A run of its own, outside the pass, and not gated. Seeded by `db/init/15-life-markers.sql` (§ Famous people's places below)
 
 Every source declares the shape of the ids it knows a place by (`experience_sources.id_scheme`, ADR-0198): `whc-site` for the World Heritage list's properties (`383`), `whc-component` for its components (`383bis-001`), `wikidata` for the nine Wikidata sources, `osm-object` for Famous people's markers (`node/12853567920`), and, declared for the sources to come, `wikidata-statement` and `curator`. The vocabulary and the shapes are `SOURCE_ID_SCHEMES` and `SOURCE_ID_SHAPES` in `@tyr/shared/identifiers`, and `source_id_fits_scheme()` states the same shapes in the schema. Every record, in a kind or in a whole, is held to its source's scheme, or to a curator's key (`curator-<user>-<ms>`), by `source_record_fits_scheme()` (migration 239 for a record in a kind; every one of the 20,402 on the development catalogue fitted on 2026-11-12). A write under another shape is refused with the id, the scheme and the source in its message (`check_violation`): a run's write fails that one item, which the run's log names with its id and the message (`recordItemFailure`), and the run goes on. A curator's manual create names its place by a curator's key; a curator's add to a kind (`insertCuratorKindMembership`) takes a Wikidata item the place carries on another membership, else the place's own key where it fits the source's scheme or is a curator's, else a curator's key of its own — a World Heritage site's number or a part's `part:<id>` is no item.
 
-`source_records.type` is the **type within a kind** (the place's own `experiences.type` until ADR-0084 moved it onto the membership, #1253; #814; the column was called `category` until then, the word the rest of the code used for the kind and its source until #819): one closed vocabulary per kind, `cultural` / `natural` / `mixed` for World Heritage and `sculpture` / `fountain` / `street-art` / `clock` for public art, `cathedral` / `church` / `chapel` / `monastery` / `mosque` / `temple` / `shrine` / `synagogue` / `sacred mountain` / `holy site` for a place of worship, `site` / `museum` for Archaeology, and **NULL for an art museum** — an art museum and an archaeology museum are two kinds, not two types (ADR-0045 decision 1), while `museum` as an Archaeology type says which of that kind's two things this one is, the excavation or the museum of its finds (ADR-0058 decision 1). Until #814 every museum row carried the literal `art`, written by the museum sync, which is why the archaeological museums of Naples, Athens and Cyprus, the Church of Our Lady in Bruges and the Roman Forum, all admitted for one famous work, were typed `art` too (ADR-0045's context counts them against Wikidata as of its date). `@tyr/shared/placeTypes` is the one place the vocabularies live (#2319): each type is declared with the word a reader sees for it, in the order a kind reads its types where it reads them in order, and the run's type (`TowerType`, `WikidataLandmark['type']`, …) is derived from it, so a kind's types are stated once and a type cannot be declared without its word. `utils/experienceTypes.ts` reads them: the dialogs offer a kind its own list and a museum none, and the review card explains a proposed type in the words of the vocabulary its value is from. A place is one row of `experiences` and each of its memberships in a kind is a row of `source_records` (below); a monument that is also a World Heritage point is still two places today — the Statue of Liberty is ids 382 and 11565 — and becomes one place with two memberships by #755's merge. Refusal as a curator-confirmed withdrawal of one membership (ADR-0045 decision 6) lands with #755 as well; today a refusal is the run's write on the membership, and the curator confirms or overrides it.
+`source_records.type` is the **type within a kind** (the place's own `experiences.type` until ADR-0084 moved it onto the membership, #1253; #814; the column was called `category` until then, the word the rest of the code used for the kind and its source until #819): one closed vocabulary per kind, `cultural` / `natural` / `mixed` for World Heritage and `sculpture` / `fountain` / `street-art` / `clock` for public art, `cathedral` / `church` / `chapel` / `monastery` / `mosque` / `temple` / `shrine` / `synagogue` / `sacred mountain` / `holy site` for a place of worship, `site` / `museum` for Archaeology, `birthplace` / `residence` / `place-of-study` / `workplace` / `place-of-death` for Famous people's places, and **NULL for an art museum** — an art museum and an archaeology museum are two kinds, not two types (ADR-0045 decision 1), while `museum` as an Archaeology type says which of that kind's two things this one is, the excavation or the museum of its finds (ADR-0058 decision 1). Until #814 every museum row carried the literal `art`, written by the museum sync, which is why the archaeological museums of Naples, Athens and Cyprus, the Church of Our Lady in Bruges and the Roman Forum, all admitted for one famous work, were typed `art` too (ADR-0045's context counts them against Wikidata as of its date). `@tyr/shared/placeTypes` is the one place the vocabularies live (#2319): each type is declared with the word a reader sees for it, in the order a kind reads its types where it reads them in order, and the run's type (`TowerType`, `WikidataLandmark['type']`, …) is derived from it, so a kind's types are stated once and a type cannot be declared without its word. `utils/experienceTypes.ts` reads them: the dialogs offer a kind its own list and a museum none, and the review card explains a proposed type in the words of the vocabulary its value is from. A place is one row of `experiences` and each of its memberships in a kind is a row of `source_records` (below); a monument that is also a World Heritage point is still two places today — the Statue of Liberty is ids 382 and 11565 — and becomes one place with two memberships by #755's merge. Refusal as a curator-confirmed withdrawal of one membership (ADR-0045 decision 6) lands with #755 as well; today a refusal is the run's write on the membership, and the curator confirms or overrides it.
 
 **"Holds treasures" is derived, never stored** (ADR-0052 decision 8). A place says how many things there are to look at inside it from the offered links themselves: `treasure_count` is counted per row beside the region read (`experienceRegionQuery.ts`), by the same predicates the treasures endpoint uses — `offeredLinkSql` for a link the source still places (ADR-0044) and the published state on both the link and the work (ADR-0025) — and `TreasuresInsideChip` draws it as "3 treasures inside" on the map-mode row, the Discover card and both hover cards. No column and no flag a run has to remember to keep in step. The chip is silent for the kinds whose row lists its holdings already — art museums (`kind_id` 2) and Archaeology (5), whose museums hold finds the row lists the same way — where the count is the point of the card rather than a side note; every other kind that links treasures gets it wherever the count is above zero. A church admitted for its own fame counts zero, one admitted for its *Pietà* counts it.
 
@@ -6268,13 +6268,16 @@ Trinity Lavra were already the ones that received a work and folded away in log 
 each is its venue's `admitted_for_item`. The first live run is the maintainer's, and it arrives gated
 (`requires_curation = true`, ADR-0025): a community-edited source's first rows wait for a person.
 
-### Famous people's markers (`lifeMarkers/*.ts`)
+### Famous people's places (`lifeMarkers/*.ts`)
 
-A plaque where Ada Lovelace lived is little known itself and has no Wikidata item, so the rule of
-Monuments & memorials, which asks how famous the place is, never meets it. Source 14 brings such
-markers into the kind on the fame of the person (#1884,
+**Famous people's places** (kind 11, [ADR-0281](../decisions/0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md)) holds a place where a famous person was born, lived, studied,
+worked or died. The house Ada Lovelace lived in is little known itself and has no Wikidata item, so no rule
+that asks how famous a place is meets it. Source 14, *Famous people's markers*, finds such places by the
+plaques and stones that mark them, and admits them on the fame of the person (#1884,
 [ADR-0277](../decisions/0277-a-marker-of-a-famous-persons-life-enters-on-the-persons-fame.md)).
-It has a card and a run of its own on the sync panel: it reads no Wikidata, so it is outside the
+The marker is how the place is known and no part of what it is, so neither its name nor its type speaks of
+one. What was raised to remember a person stays in Monuments & memorials. The kind has no
+`crowding_limit`, so a city lists every one of its places. The source has a card and a run of its own on the sync panel: it reads no Wikidata, so it is outside the
 place pass.
 
 **Who counts** is committed data: `db/famous-people/people.jsonl`, the world list and the local one.
@@ -6327,13 +6330,11 @@ Ohm's (2026-12-22). Over all 631, seven read *near*, each rightly: John Snow's p
 here". A marker that says "about a block from" reads *here*, as Martin Luther King's in Atlanta does.
 Version 2 read the acts of 9 of 613 differently, all near the line (ADR-0280).
 
-The acts are for the card and admit nothing. A call that failed, or gave an answer outside its
-options, leaves the acts the place holds (`withHeldActs` in `subjectWrites.ts`), and a new place shows
-the general line until a later run reads them. The closing line says how many were left unread and why.
+The acts admit nothing. They make the place's name, its types and the card's line. A call that failed, or gave an answer outside its
+options, leaves the acts the place holds (`withHeldActs` in `subjectWrites.ts`), and a new place is
+"A place in the life of …", with no type, until a later run reads them. The closing line says how many were left unread and why.
 
-**What is written** (`service.ts`). The place is known by its object, `node/12853567920`, and named
-in English by the person and what it is (`naming.ts`): *Ada Lovelace plaque*, *Franz Kafka memorial
-stone*. Its type is `memorial`. *Commemorates* names the people whose life the marker marks, `via`
+**What is written** (`service.ts`). The place is known by its object, `node/12853567920`. *Commemorates* names the people whose life the marker marks, `via`
 `map-subject`, each with their acts and years (`acts`, `near`, `from_year`, `until_year` in § Whom or what a place commemorates). `metadata.markerObject` holds the object, the tag and the day of the layer (ADR-0059),
 which also pins the object in later layers; it is no `metadata.osm`, which speaks of an outline and
 goes with it, so a marker merged with a place Wikidata names keeps both. `metadata.inscription` holds the inscription as the map writes
@@ -6345,6 +6346,22 @@ reading was stays in `workbench.life_marker_readings`. The place's card and Disc
 "© OpenStreetMap contributors", since its name and point are read from the map (`PlaceMapCredit`,
 ADR-0059 decision 3).
 
+**The name and the types** are made from the people and their acts, by one rule the run, a curator's edit and
+the filters share. `lifePlaceName` (`@tyr/shared/commemorates`) gives the name: "Birthplace of Christian
+Doppler", "Where Elin Pelin lived, worked and died", "Near where Ada Lovelace lived", "Where Paul Cézanne
+and Paul Signac lived and worked", and "A place in the life of Karl Marx" where no act was read. It never
+says plaque, stone or house. `typesOfActs` (`@tyr/shared/placeTypes`) gives a type for each act, in the
+order of a life. The membership's `type` holds the first, NULL with no act. The filters read them all off
+`marked_lives` (`typesOf` in `utils/typeChoices.ts`), so Elin Pelin's house in Sofia is found under
+Residence, Workplace and Place of death, and is counted under each. The chips' counts may so add up to
+more than *All*.
+
+The run keeps what a curator holds (`lifePlace.ts`). It makes the name and the type from a curator's list
+of people where that is claimed, and writes no name over one a curator claimed, so it files no question
+about them. The type follows the acts alone: one written by hand gives way to them, since the reader's
+filters ask the acts. A place a curator added by hand, or one another kind admits too, keeps its own name.
+Two places may share a name: four in Vienna are "Where Kurt Gödel lived".
+
 **What the card says** (`MarkedLives`, on Map mode's open card and in Discover's panel). Each person has
 a line in place of *Commemorates*: "Elin Pelin lived, worked and died here", "Ada Lovelace lived near
 here", "George Frideric Handel lived and died here, 1723–1759", or, with no act read, "A place in the life of J. R. R. Tolkien". Under it the inscription is
@@ -6355,19 +6372,27 @@ membership the row is shown under while that membership admits the place (`known
 absent everywhere else. A marker a curator let back in holds no evidence, so it shows no badge until a
 run admits it again.
 
-**What a list says** (ADR-0280). Six plaques in Vienna are named *Franz Schubert plaque*, so the line under a
-marker's name says which: "Died here in 1828", "Worked here in 1821", "Lived and worked here, 1818–1825". It
+**What a list says** (ADR-0280, narrowed by ADR-0281). The name says whose place it is and what happened, so
+the line under it says when: "1924–1927" under one "Where Kurt Gödel lived" and "1939–1940" under another,
+"1828" under "Where Franz Schubert died", "From 1945", "Until 1903". A year of one of several acts says
+which: "Died in 1929". A place with no year read has no line. It
 stands where a place's subtitle does, on the list's row, Discover's card and both hover cards (`subtitleOf`
 in `lifeWords.ts`), and gives way to a subtitle a curator writes. The row carries the people, their acts and
 their years as `marked_lives` (`markedLivesSql`), and the words are made from them, so a curator's
-correction moves the row and the card alike. Two people who did different things there are named.
+correction moves the row and the card alike. Two people whose years differ are named, each with theirs.
 
 **A curator's correction** (ADR-0279 decision 6). On a marker the curation dialog asks, for each person
 under *Commemorates*, what they did there: a box per act, one for *Near the marker, not at it*, the years
 from and until, and the line visitors will read (`LifeMarkerFields`). They travel on the list
 (`commemorates[].acts`, `near`, `fromYear` and `untilYear` of `PATCH /api/experiences/:id/edit`), so correcting one makes the list the curator's: it is
 claimed, a later run writes none of its own acts over it, and the curator is asked again only where the
-marker comes to name other people. A person the curator adds there starts with no act, "A place in the
+marker comes to name other people. The place's name and type follow in the same transaction
+(`followLives` in `lifeFollow.ts`, ADR-0281 decision 4), by the run's own rule: they are written and not
+claimed, the edit's history row names both changes, and the review queue is asked nothing. A name or a type
+that is claimed, or sent in the same edit, stays. Accepting the source's list again does the same
+(`acceptSourceController.ts`). The dialog offers no *Type* on such a place, since its types are the acts
+ticked below, and says under *Name* that it follows them until the curator types another. An emptied list
+leaves the name and the type as they are. A person the curator adds there starts with no act, "A place in the
 life of …". The inscription is a field beside them (`inscription`, up to 2,000 characters), claimed as
 `metadata.inscription`. OpenStreetMap keeps 255 characters of a tag, so Hans Christian Andersen's in
 Vienna stops inside his name; the dialog says so, and the curator types the rest from a photo.
@@ -8847,7 +8872,7 @@ empty where the place holds none (`placeSubjectLines` in `experienceQueryControl
 `CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …". On a line `via` `map-subject` each
 subject also carries `acts` and `near`, an empty list where none is read, and `from_year` and `until_year` where they
 are known, as does a subject of a curator's
-list that holds them, and `MarkedLives` draws it as a line of its own (§ Famous people's markers).
+list that holds them, and `MarkedLives` draws it as a line of its own (§ Famous people's places).
 
 **The run's step** (`services/sync/subjectWrites.ts`). Only Public art's, Monuments & memorials' and
 Famous people's markers' runs read the lines (`SUBJECT_LINE_SOURCE_IDS`), and they send them beside the record, not in its
@@ -10220,7 +10245,7 @@ moved and offers no way back from there, which the panel's *Back to today* still
 with no year to offer reads no list ahead, today's included: a place that never moved costs its
 card no read.
 
-**Discover's type chips** (#589, `typeChoices`, `offeredType` and `narrowToType` in `frontend/src/utils/typeChoices.ts`, drawn by `DiscoverExperienceList`). A kind's list offers its rows' types (`type`, the membership's, #1253) as chips named by the kind's vocabulary (`typeLabelFor`, `experienceTypes.ts`), the most common first, each with how many of the list's rows it keeps, and *All* with the list's own count. A list whose rows are all of one type, or of none, offers none. The choice narrows the rows and the map's pins (`DiscoverExperienceView` builds the markers from the narrowed rows), like the kind, while the name filter narrows only the rows; the heading says how many rows the two leave of the list (`n of N`). It is held in the view and reset with the region or the kind; a choice the rows no longer offer — a type only lost places held, the lost places hidden again — narrows nothing (`offeredType`), since no chip would be left to take it back. The list is filtered on the client: the by-region read already answers the whole region (`WHOLE_REGION_LIMIT`), so the counts are the rows themselves and the read needs no parameter.
+**Discover's type chips** (#589, `typeChoices`, `offeredType` and `narrowToType` in `frontend/src/utils/typeChoices.ts`, drawn by `DiscoverExperienceList`). A kind's list offers its rows' types (`typesOf`: the membership's `type`, #1253, or in Famous people's places one per act, ADR-0281) as chips named by the kind's vocabulary (`typeLabelFor`, `experienceTypes.ts`), the most common first, each with how many of the list's rows it keeps, and *All* with the list's own count. A list whose rows are all of one type, or of none, offers none. The choice narrows the rows and the map's pins (`DiscoverExperienceView` builds the markers from the narrowed rows), like the kind, while the name filter narrows only the rows; the heading says how many rows the two leave of the list (`n of N`). It is held in the view and reset with the region or the kind; a choice the rows no longer offer — a type only lost places held, the lost places hidden again — narrows nothing (`offeredType`), since no chip would be left to take it back. The list is filtered on the client: the by-region read already answers the whole region (`WHOLE_REGION_LIMIT`), so the counts are the rows themselves and the read needs no parameter.
 
 **Map mode's type chips** (#589, drawn by `GroupHeader`, narrowed by `narrowGroups` in `frontend/src/components/ExperienceList/kindTypes.ts`). Map mode's list holds a group per kind, so the chips hang under an open group's header and narrow that group alone: *All* with the kind's count, then its types, each with its count. The experience context holds the choice per kind name for the region it was made in, so another region starts unnarrowed (`setKindType`). It reads what each kind offers off the region's whole list (`kindTypeIndex` in `frontend/src/utils/kindTypeIndex.ts`: the kind's id, which labels the chips for any visitor, its types and its size), not off the part the map's view leaves, so a pan never takes a chip away. The choice the list and the map narrow by is the chosen type while the kind still offers it (`effectiveKindTypes`, the `offeredType` rule Discover follows). A type that only hidden lost places held narrows nothing, since no chip would be left to take it back. `buildExperienceMarkers` reads the same map, so a place keeps its pin only where an open kind shows it in the chosen type, and a place in two kinds keeps the other kind's colour. The open card's row stays whatever its type, and its places stay drawn by the highlight layer, which is fed whatever the base markers hold. The header then counts `n of N`.
 
