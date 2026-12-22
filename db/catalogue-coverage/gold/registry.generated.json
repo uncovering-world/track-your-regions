@@ -397,7 +397,7 @@
       "gold": "shape",
       "version": 1,
       "live": null,
-      "note": "no period says construction; one of says 'founded' is an institution's founding"
+      "note": "no period says construction"
     },
     "use": {
       "datatype": "text",
@@ -941,6 +941,17 @@
       "gold": "shape",
       "version": 1,
       "live": "place_periods of says 'ruined'"
+    },
+    "founded": {
+      "datatype": "none",
+      "scope": "place",
+      "many": false,
+      "timed": true,
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "place_periods of says 'founded': one date, with no end"
     },
     "not_in_worship": {
       "datatype": "none",
