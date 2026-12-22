@@ -585,11 +585,11 @@ export type SeparationUndone = z.infer<typeof SeparationUndone>;
 
 const ViewFieldWord = z.enum(VIEW_FIELDS);
 
-export const ViewsChosen = z.strictObject({
+export const ViewsChosen = placement.extend({
   experienceId: z.number().int(),
   fields: z.array(ViewFieldWord).describe('The fields answered.'),
   changed: z.array(ViewFieldWord).describe('The fields whose value the place now shows differently.'),
-}).describe('A curator\'s choice between two sources\' views of a place (#1246): the place shows the chosen source\'s value of each field, and the question stays answered until a source sends something different.');
+}).superRefine(placementTogether).describe('A curator\'s choice between two sources\' views of a place (#1246): the place shows the chosen source\'s value of each field, and the question stays answered until a source sends something different.');
 export type ViewsChosen = z.infer<typeof ViewsChosen>;
 
 export const ComponentItemsAnswered = z.strictObject({

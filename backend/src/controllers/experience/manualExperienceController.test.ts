@@ -122,21 +122,21 @@ describe('createManualExperience curation state', () => {
     expect(membershipParams).toEqual([EXPERIENCE_ID, SOURCE_ID, expect.stringMatching(/^curator-\d+-\d+$/), null]);
 
     // The state values are literals, not new bound parameters; the type within
-    // the kind went to the membership (ADR-0084), so the place binds eight.
+    // the kind went to the membership (ADR-0084), so the place binds nine.
     const [, params] = mockClientQuery.mock.calls.find(
       ([callSql]) => typeof callSql === 'string' && /INSERT INTO experiences/.test(callSql),
     ) as [string, unknown[]];
-    expect(params).toHaveLength(8);
+    expect(params).toHaveLength(9);
 
     expect(res.status).toHaveBeenCalledWith(201);
   });
 
-  it('claims the description the curator wrote, so no source is credited with it (ADR-0149)', async () => {
+  it('claims what the curator wrote, so no source a merge brings writes over it (ADR-0149, ADR-0287)', async () => {
     queueQueries();
     await callCreateManualExperience().done;
 
     const insert = mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experiences'));
-    expect(insert?.[0]).toContain(`CASE WHEN $2::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END`);
+    expect(insert?.[1]?.at(-1)).toEqual(['name', 'location', 'description']);
   });
 
   it('records the region it was created in, why, and the curator\'s words (#863)', async () => {

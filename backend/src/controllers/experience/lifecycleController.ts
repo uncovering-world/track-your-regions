@@ -27,6 +27,8 @@ import { loggedRegion } from '../../middleware/auth.js';
 import type { experienceAdmissionBodySchema, idParamSchema, placeStateBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { contentsReached, publishContents } from './publishContents.js';
+import { groundOf, placeMoved } from './movedGround.js';
+import { placementReport } from './placementReport.js';
 import { answerAdmissionOnMembership, answerListings } from './membershipWriter.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import { answerKindListingUnderLock, sourcedDay, type ListingDay } from './kindListingController.js';
@@ -432,6 +434,7 @@ export async function answerAdmissionUnderLock(
   let locationsPublished = 0;
   let treasureLinksPublished = 0;
   let treasuresPublished = 0;
+  let moved: boolean;
   try {
     await client.query('BEGIN');
 
@@ -451,6 +454,7 @@ export async function answerAdmissionUnderLock(
     // `setExperienceState` guards the same gap.
     const locked = await lockExperience(client, experienceId);
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
+    const stoodAt = await groundOf(client, locked.lock);
     // The verdict, its code, the pin and the gate state are the membership's
     // (#822), read in the statement after the place's lock — the one every
     // writer of the membership takes. Its own statement because a statement's
@@ -544,10 +548,12 @@ export async function answerAdmissionUnderLock(
     ({ locationsPublished, treasureLinksPublished, treasuresPublished } =
       await publishArrivalContents(client, locked.lock, reach));
 
-    // No placement: an admission verdict moves no ground, and the parts it
-    // publishes were placed already, unread as they were (ADR-0025 decision
-    // 5); which of the place's regions a reader finds it in follows the
-    // records' gate in this transaction (`refresh_place_regions()`, ADR-0197).
+    // The parts it publishes were placed already, unread as they were (ADR-0025
+    // decision 5), and which of the place's regions a reader finds it in
+    // follows the records' gate in this transaction
+    // (`refresh_place_regions()`, ADR-0197). A kind put back or kept out moves
+    // the place where its source decides where the place stands (ADR-0287).
+    moved = stoodAt !== await groundOf(client, locked.lock);
 
     // The membership answered (#1264), so a kept-out card reads its own
     // decision and note rather than the place's latest.
@@ -569,8 +575,10 @@ export async function answerAdmissionUnderLock(
     client.release(unusable);
   }
 
+  const failures = moved ? await placeMoved(experienceId, 'A verdict on a kind of experience %d moved it') : [];
   return { result: {
     experienceId,
+    ...placementReport(failures),
     admission: admitted ? 'admitted' : 'refused',
     published: publishes,
     // The rest mirrors `publish`'s own response, deliberately: a curator who

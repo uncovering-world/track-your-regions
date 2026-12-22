@@ -11046,6 +11046,13 @@ export const ViewsChosenChangedItem = {
  * A curator's choice between two sources' views of a place (#1246): the place shows the chosen source's value of each field, and the question stays answered until a source sends something different.
  */
 export interface ViewsChosen {
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991

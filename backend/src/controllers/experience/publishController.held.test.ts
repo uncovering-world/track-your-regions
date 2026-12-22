@@ -245,7 +245,7 @@ describe('publishing a held proposal', () => {
     expect(only(queries, 'AS changed_fields, contents FROM').params).toEqual([5, 53]);
   });
 
-  it('takes the lock in a statement of its own and reads the membership in the next', async () => {
+  it('takes the lock in a statement of its own and reads the membership after it', async () => {
     grantScope();
     const { client, queries } = makeClient({
       row: { curation_state: 'auto', pending_change_sync_log_id: 53 },
@@ -262,10 +262,11 @@ describe('publishing a held proposal', () => {
     // proposal over, losing it (`db/locks.ts`).
     const locked = queries.findIndex(q => q.sql.includes(OBJECT_LOCK));
     expect(queries[locked].sql).toBe(`SELECT id FROM experiences WHERE id = $1 ${OBJECT_LOCK}`);
-    expect(queries[locked + 1].sql).toContain('m.id AS membership_id');
-    expect(queries[locked + 1].sql).not.toContain(OBJECT_LOCK);
+    const read = queries.findIndex(q => q.sql.includes('m.id AS membership_id'));
+    expect(read).toBeGreaterThan(locked);
+    expect(queries[read].sql).not.toContain(OBJECT_LOCK);
     // The place, and the membership the card named — none here (#1264).
-    expect(queries[locked + 1].params).toEqual([5, null]);
+    expect(queries[read].params).toEqual([5, null]);
   });
 
   it('writes all nine content fields, not the five accept-source can', async () => {

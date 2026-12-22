@@ -211,9 +211,10 @@ const acceptReading = (client: PoolClient, lock: LockedExperience, recordId: num
 const NO_READING: ItemReading = { image_url: null, 'metadata.imageCredit': null, subtitle: null, 'metadata.wikipediaUrl': null };
 
 /**
- * The fields a confirmed item writes on its part (ADR-0156 decision 3): each
+ * The fields a confirmed item gives its part (ADR-0156 decision 3): each
  * where the part holds no claim on it, and, on a part that holds a kind of its
- * own, only where the kind brought nothing, as the run fills it.
+ * own, only where the kind brought nothing: such a part shows them by the
+ * record's accepted reading, which no column write goes with (`writePartPlaceFields`).
  */
 function partFieldsOfItem(row: RecordHeld, content: ClaimedItemContent): PartPlaceWrite['fields'] {
   const picture = content.imageUrl !== null && content.credit !== null && isCommonsPictureUrl(content.imageUrl);
@@ -354,8 +355,8 @@ async function followRemaining(
  * credit, the subtitle and the article (#1963) go where no curator has claimed
  * the field — a part with no item has no run-written picture, subtitle or
  * article, so an unclaimed one is what the confirmation wrote (ADR-0156
- * decision 3). A part that holds a kind of its own keeps them, since its kind
- * writes them too. A part whose record in another site holds a curator's
+ * decision 3). A part that holds a kind of its own shows what its sources
+ * still give, once the record's reading is emptied (`shown_reading()`). A part whose record in another site holds a curator's
  * choice takes that choice's item's fields instead (`remaining`, read before
  * the lock by the caller, #1944): no run writes the part while that choice
  * stands, so clearing them would leave it bare and keeping them would show

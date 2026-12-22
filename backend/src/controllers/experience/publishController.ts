@@ -42,7 +42,8 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema, publishExperienceBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
-import { contentsReached, publishContents, placeAfterRelease, worksPublished } from './publishContents.js';
+import { contentsReached, publishContents, worksPublished } from './publishContents.js';
+import { groundOf, placeMoved } from './movedGround.js';
 import { placementReport } from './placementReport.js';
 import { heldFieldWrites, publicationAssignments, type HeldBefore, type HeldFieldWrites } from './publishHeldFields.js';
 import {
@@ -60,7 +61,6 @@ import { publishHeritage } from '../../services/sync/heritageWrites.js';
 import { publishSubjects, type ReconciledLine } from '../../services/sync/subjectWrites.js';
 import { publishMakers } from '../../services/sync/makerWrites.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
-import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 
 /**
  * What the curator asked to be published.
@@ -439,18 +439,16 @@ async function planHeldAnswer(
 
 /**
  * Place the object again where the publish moved its ground or a part's: a
- * published coordinate, the place's or a part's line (ADR-0232 decision 5).
+ * published coordinate, the place's or a part's line (ADR-0232 decision 5), or
+ * an arrival whose source the place then stands by (`moved`, `groundOf`).
  * Nothing otherwise, so a publish that moves nothing places nothing.
  */
 async function placeWhatMoved(
-  experienceId: number, applied: readonly string[], appliedParts: readonly AppliedPart[],
-): Promise<Awaited<ReturnType<typeof placeAfterRelease>>> {
-  const movesGround = applied.includes('location') || appliedParts.some(part => part.fields.includes('location'));
+  experienceId: number, applied: readonly string[], appliedParts: readonly AppliedPart[], moved: boolean,
+): ReturnType<typeof placeMoved> {
+  const movesGround = moved || applied.includes('location') || appliedParts.some(part => part.fields.includes('location'));
   if (!movesGround) return [];
-  const failures = await placeAfterRelease(experienceId, 'Publishing a coordinate of experience %d moved its ground');
-  // The outline at the ground the publish moved, read after the response (#3293).
-  readOutlinesAfterCommit([experienceId]);
-  return failures;
+  return await placeMoved(experienceId, 'Publishing a coordinate of experience %d moved its ground');
 }
 
 /** Publishing an arrival accepts what its source reports; publishing a held field accepts that field (ADR-0287). */
@@ -540,6 +538,7 @@ export async function publishUnderLock(
     // applied over and lost (`db/locks.ts`).
     const locked = await lockExperience(client, experienceId);
     if (!locked) return await refuse(404, 'Experience not found');
+    const stoodAt = await groundOf(client, locked.lock);
 
     const read = await client.query(
       // `image_url` joins the read for the credit rule (#722): the credit a run
@@ -716,13 +715,14 @@ export async function publishUnderLock(
       },
     });
     await alsoUnderLock?.(client, locked.lock);
+    const moved = stoodAt !== await groundOf(client, locked.lock);
 
     await client.query('COMMIT');
 
     // Placement runs here and nowhere else in this endpoint, and only for a
     // publish that moved the place's ground or a part's: a published coordinate,
-    // the place's or a part's line (ADR-0232 decision 5: a place is placed by
-    // its coordinate, outline and line). Which of the place's regions a
+    // the place's or a part's line, or an arrival whose source moves the place
+    // (ADR-0232 decision 5: a place is placed by its coordinate, outline and line). Which of the place's regions a
     // reader finds it in also changes when a record turns from unread to read,
     // and the trigger on the record's gate refreshes that in this transaction
     // (`place_regions_follow_changed_records()`, ADR-0197), from where the ground was
@@ -736,7 +736,7 @@ export async function publishUnderLock(
     // After the COMMIT and off this client, since `assignRegionsForExperiences`
     // opens a transaction of its own.
     const { placementFailed, placementFailedWorldViews } = placementReport(
-      await placeWhatMoved(experienceId, applied, appliedParts));
+      await placeWhatMoved(experienceId, applied, appliedParts, moved));
 
     // Every key is written into this literal, the optional ones as `undefined`
     // (which JSON drops) rather than spread in from a conditional object:

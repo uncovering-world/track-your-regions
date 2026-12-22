@@ -112,6 +112,10 @@ export async function lockPartRows(client: PoolClient, partIds: readonly number[
  * of `fields` is left as it is; a credit belongs to one photograph, so a
  * picture written without one drops the old one's. A part named for its
  * article is named anew once the article changes (`followTheirRecords`).
+ * Of a part in a kind only the claims are written: it shows what the database
+ * derives from what is accepted of its sources (`shown_reading()`, ADR-0287),
+ * so its caller accepts the values on the part's record (`writeItemReadings`)
+ * and the part follows.
  * With `unlessChosen`, the run's write, a part one of whose records holds a
  * curator's choice by the time the statement runs is left alone (#1944): the
  * choice was made under another site's lock, after the run read the part. The
@@ -130,8 +134,9 @@ export async function writePartPlaceFields(
   if (unlessChosen) await lockPartRows(client, rows.map(row => row.part_id as number));
   const result = await client.query<{ part_id: number }>(
     `WITH w AS (
-       SELECT * FROM jsonb_to_recordset($2::jsonb)
-                AS w(part_id int, fields jsonb, add_claims text[], drop_claims text[])
+       SELECT part_id, CASE WHEN ${placeHoldsKindSql('given.part_id')} THEN '{}'::jsonb ELSE fields END AS fields, add_claims, drop_claims
+         FROM jsonb_to_recordset($2::jsonb)
+                AS given(part_id int, fields jsonb, add_claims text[], drop_claims text[])
      )
      UPDATE experiences e
         SET ${PART_FIELDS_SET}
@@ -317,8 +322,8 @@ export function isHeldLineField(field: string): field is HeldLineField {
  * wrote (ADR-0037), as `publishHeldParts.ts` planned them: the name and the
  * coordinate on the line's view, the part's record in the site the lock holds,
  * after which the part follows it (`followTheirRecords`); the rest on the part
- * itself, and on that record as its reading of the item. Each is accepted there
- * (ADR-0287). A coordinate is `{ lon, lat }`, as the changeset records it. The
+ * itself, where it is in no kind, and on that record as its reading of the item.
+ * Each is accepted there (ADR-0287), and a part in a kind follows that. A coordinate is `{ lon, lat }`, as the changeset records it. The
  * values arrive as data; anything outside the closed list is refused rather
  * than put into a statement.
  */

@@ -29,6 +29,8 @@ import type { chooseViewsBodySchema, idParamSchema } from '../../types/index.js'
 import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
 import { userAgent } from '../../config/userAgent.js';
 import { resolveEverySourceScope } from './experienceScope.js';
+import { groundOf, placeMoved } from './movedGround.js';
+import { placementReport } from './placementReport.js';
 import { recordViewChoices, type ViewChoice } from './viewChoices.js';
 
 /** Why a picture is not taken: a photograph is never shown without its photographer (ADR-0043). */
@@ -110,16 +112,23 @@ export async function keepingChoices(experienceId: number): Promise<ViewChoice[]
 
 /**
  * One choice, under the lock: the chosen view re-read — still this place's,
- * still standing, still reporting the field — and written to the place where
- * the place shows something else. A picture nobody can credit is refused.
+ * still standing, still reporting the field — recorded, and written to the
+ * place where the place shows something else. Recorded before it is written:
+ * the choice is what keeps the value over the order of the sources, also of a
+ * source whose record still waits for a curator (`kept_as_held()`, ADR-0287).
+ * A picture nobody can credit is refused.
  */
 async function applyChoice(
   client: PoolClient,
   lock: LockedExperience,
+  userId: number,
   choice: ViewChoice,
   pictureCredit: PictureCredit | null,
 ): Promise<{ refusal: ChoiceRefusal } | { changed: boolean; detail: Record<string, unknown> }> {
-  if (choice.membershipId === null) return { changed: false, detail: { field: choice.field, membershipId: null } };
+  if (choice.membershipId === null) {
+    await recordViewChoices(client, lock, userId, [choice]);
+    return { changed: false, detail: { field: choice.field, membershipId: null } };
+  }
   const view = await client.query<{
     differs: boolean; kind_name: string; source_name: string; value: string | null; credited: boolean; url: string | null;
   }>(
@@ -146,6 +155,7 @@ async function applyChoice(
       ? { refusal: { status: 409, error: 'That source sent another picture while you answered — reload to see it' } }
       : { refusal: { status: 503, error: UNCREDITED } };
   }
+  await recordViewChoices(client, lock, userId, [choice]);
   if (found.differs) {
     // The credit is bound only for the picture, the one assignment that reads it.
     const params = choice.field === 'imageUrl' ? [choice.membershipId, JSON.stringify(credit)] : [choice.membershipId];
@@ -162,11 +172,14 @@ async function applyChoice(
   };
 }
 
+/** What the choices did, and the world views the place could not be placed in where they moved it. */
+type ChoicesMade = Pick<ViewsChosen, 'fields' | 'changed' | 'placementFailed' | 'placementFailedWorldViews'>;
+
 /**
- * Apply and record the choices under the place's lock. Refuses, changing
- * nothing, a field no longer asked about — answered meanwhile, or a source
- * that changed its view — and a membership that is not a standing view of
- * that field on this place.
+ * Apply and record the choices under the place's lock, and place the place
+ * again where they moved it. Refuses, changing nothing, a field no longer
+ * asked about — answered meanwhile, or a source that changed its view — and a
+ * membership that is not a standing view of that field on this place.
  */
 export async function chooseViewsUnderLock(
   experienceId: number,
@@ -177,9 +190,11 @@ export async function chooseViewsUnderLock(
   scopedSourceIds: readonly number[],
   /** The chosen picture's credit where its view recorded none (`missingPictureCredit`). */
   pictureCredit: PictureCredit | null = null,
-): Promise<{ result?: { fields: ViewField[]; changed: ViewField[] }; refusal?: ChoiceRefusal }> {
+): Promise<{ result?: ChoicesMade; refusal?: ChoiceRefusal }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
+  const changed: ViewField[] = [];
+  let moved: boolean;
   try {
     await client.query('BEGIN');
     const refuse = async (status: number, error: string): Promise<{ refusal: ChoiceRefusal }> => {
@@ -189,6 +204,7 @@ export async function chooseViewsUnderLock(
     const locked = await lockExperience(client, experienceId);
     if (!locked) return await refuse(404, 'Experience not found');
     const { lock } = locked;
+    const stoodAt = await groundOf(client, lock);
 
     // The question as it stands under the lock, in a statement of its own
     // (`db/locks.ts`): a run that changed a view during the wait has changed it.
@@ -204,29 +220,29 @@ export async function chooseViewsUnderLock(
     if (held.rows[0].source_ids.join(',') !== [...scopedSourceIds].sort((a, b) => a - b).join(',')) {
       return await refuse(409, 'The place changed while you answered — reload to see where it stands');
     }
-    const changed: ViewField[] = [];
     const details: Record<string, unknown>[] = [];
     for (const choice of choices) {
       if (!openFields.has(choice.field)) {
         return await refuse(409, 'The sources no longer disagree about this, or it was answered — reload to see where it stands');
       }
-      const applied = await applyChoice(client, lock, choice, pictureCredit);
+      const applied = await applyChoice(client, lock, userId, choice, pictureCredit);
       if ('refusal' in applied) return await refuse(applied.refusal.status, applied.refusal.error);
       if (applied.changed) changed.push(choice.field);
       details.push(applied.detail);
     }
-    await recordViewChoices(client, lock, userId, choices);
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'views_chosen', regionId: logRegionId, details: { choices: details },
     });
+    moved = stoodAt !== await groundOf(client, lock);
     await client.query('COMMIT');
-    return { result: { fields: choices.map(choice => choice.field), changed } };
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;
   } finally {
     client.release(unusable);
   }
+  const failures = moved ? await placeMoved(experienceId, 'A curator chose where experience %d stands') : [];
+  return { result: { fields: choices.map(choice => choice.field), changed, ...placementReport(failures) } };
 }
 
 /**

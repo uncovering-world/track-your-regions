@@ -929,10 +929,11 @@ describe('setExperienceAdmission', () => {
     // verdict beside a column holding the other.
     expect(queries[0].sql).toBe('BEGIN');
     expect(queries[1].sql).toContain(OBJECT_LOCK);
-    // The membership in the statement after it, with no lock of its own: a
+    // The membership in a statement after it, with no lock of its own: a
     // statement's snapshot is taken before it waits for the lock, so the
     // locking statement cannot see what the lock holder wrote (`db/locks.ts`).
-    expect(queries[2].sql).toContain('m.id AS membership_id');
-    expect(queries[2].sql).not.toContain(OBJECT_LOCK);
+    const read = queries.findIndex(q => q.sql.includes('m.id AS membership_id'));
+    expect(read).toBeGreaterThan(1);
+    expect(queries[read].sql).not.toContain(OBJECT_LOCK);
   });
 });

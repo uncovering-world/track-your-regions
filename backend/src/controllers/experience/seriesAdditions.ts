@@ -99,6 +99,8 @@ export async function addSelectedPlaces(
     const place = await insertCuratedExperience(client, {
       name: row.label, latitude: row.latitude, longitude: row.longitude, createdBy: caller.id,
       description: null, imageUrl: null, tags: null, metadata: null,
+      // The name and the coordinate are the item's, which a source that lists it may correct.
+      claims: [],
     });
     await writeIdentifierVerdict(client, {
       experienceId: place.id, scheme: 'wikidata', value: row.item, verdict: 'identifies',

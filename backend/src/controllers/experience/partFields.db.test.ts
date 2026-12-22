@@ -7,6 +7,7 @@ import { correctPlace } from './placeCorrectionController.js';
 import { editExperience } from './curationEditController.js';
 import { claimRecordItem, releaseRecordItem } from './componentItemAnswers.js';
 import { lockExperience } from '../../db/experienceWriter.js';
+import { writeHeldLineFields, writePartPlaceFields } from '../../db/partFieldsWriter.js';
 import { editExperienceBodySchema, experienceLocationsQuerySchema } from '../../types/index.js';
 
 /**
@@ -178,17 +179,19 @@ const thebesRecordOf = async (partId: number) => (await pool.query<{ id: number 
   'SELECT id FROM source_records WHERE experience_id = $1 AND source_id = 10 AND whole_id = $2', [partId, THEBES],
 )).rows[0].id;
 
+/** The Luxor Temple as Places of worship brings it: a picture of its own, no subtitle. */
+const worshipped = (partId: number, picture: string) => pool.query(
+  `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at,
+                               reported_name, accepted_name, reported_image_url, accepted_image_url)
+   VALUES ($1, 4, 4, 'Q9985002', 'verified', NOW(), 'Luxor Temple', 'Luxor Temple', $2, $2)`, [partId, picture],
+);
+
 describe('a component item confirmed or taken back on a part that holds a kind of its own (ADR-0156)', () => {
-  it('only fills what the part lacks, and takes nothing off its row', async () => {
+  it('gives what its kind does not, and takes it off again', async () => {
     const before = await luxor();
     const picture = 'http://commons.wikimedia.org/wiki/Special:FilePath/Luxor%20temple%20fixture.jpg';
     const kinds = 'http://commons.wikimedia.org/wiki/Special:FilePath/Luxor%20worship%20fixture.jpg';
-    // The Luxor Temple as Places of worship brought it: a picture of its own, no subtitle.
-    await pool.query('UPDATE experiences SET image_url = $2 WHERE id = $1', [before.part_id, kinds]);
-    await pool.query(
-      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-       VALUES ($1, 4, 4, 'Q9985002', 'verified', NOW())`, [before.part_id],
-    );
+    await worshipped(before.part_id, kinds);
     const row = async () => (await pool.query<{ image_url: string | null; subtitle: string | null }>(
       'SELECT image_url, subtitle FROM experiences WHERE id = $1', [before.part_id],
     )).rows[0];
@@ -217,7 +220,54 @@ describe('a component item confirmed or taken back on a part that holds a kind o
     } finally {
       again.release();
     }
-    expect(await row()).toEqual({ image_url: kinds, subtitle: 'ancient Egyptian temple' });
+    expect(await row()).toEqual({ image_url: kinds, subtitle: null });
+  });
+
+  it('takes a claim on the part itself but no value, which its sources give it', async () => {
+    const before = await luxor();
+    await worshipped(before.part_id, 'http://commons.wikimedia.org/wiki/Special:FilePath/Luxor%20worship%20fixture.jpg');
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const locked = await lockExperience(client, before.part_id);
+      const write = { partId: before.part_id, fields: { subtitle: 'Written past its sources' }, addClaims: ['image_url'] };
+      expect(await writePartPlaceFields(client, locked!.lock, [write])).toEqual([before.part_id]);
+      await client.query('COMMIT');
+    } finally {
+      client.release();
+    }
+    expect(await luxor()).toMatchObject({ subtitle: null, claims: ['image_url'] });
+  });
+
+  it("shows a held subtitle once it is published, and its kind's picture over the held one", async () => {
+    const before = await luxor();
+    const kinds = 'http://commons.wikimedia.org/wiki/Special:FilePath/Luxor%20worship%20fixture.jpg';
+    const held = 'http://commons.wikimedia.org/wiki/Special:FilePath/Luxor%20temple%20fixture.jpg';
+    await worshipped(before.part_id, kinds);
+    const recordId = await thebesRecordOf(before.part_id);
+    await pool.query('UPDATE source_records SET wikidata_items = $2 WHERE id = $1', [recordId, ['Q9985001']]);
+
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const locked = await lockExperience(client, THEBES);
+      const { keptOut } = await writeHeldLineFields(client, locked!.lock, recordId, [
+        { field: 'image_url', value: held }, { field: 'subtitle', value: 'ancient Egyptian temple' },
+      ]);
+      expect(keptOut).toEqual([]);
+      await client.query('COMMIT');
+    } finally {
+      client.release();
+    }
+    const stored = async () => (await pool.query(
+      `SELECT e.image_url, e.subtitle, r.accepted_image_url AS accepted FROM experiences e JOIN source_records r ON r.id = $2 WHERE e.id = $1`,
+      [before.part_id, recordId],
+    )).rows[0];
+    const shown = { image_url: kinds, subtitle: 'ancient Egyptian temple', accepted: held };
+    expect(await stored()).toEqual(shown);
+    // What the next settle makes of it is what the publish showed.
+    await pool.query('SELECT settle_shown_values(ARRAY[$1::int])', [before.part_id]);
+    expect(await stored()).toEqual(shown);
   });
 });
 
