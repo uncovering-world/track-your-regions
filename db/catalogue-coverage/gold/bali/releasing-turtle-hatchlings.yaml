@@ -25,6 +25,7 @@ sources:
   - "https://www.nusabali.com/berita/194960/pulau-serangan-jadi-rumah-aman-penyu-bertelur-4000-tukik-berhasil-ditetaskan"
 unmodelled:
   - fact: "Hatchlings are released on other beaches of Bali as well"
+    class: one-of-many-places
     missing: "an open set of beaches; held_at names Kuta and the centre on Serangan"
 notes: |
   Volunteers gather the eggs that sea turtles lay on the beach, where dogs and feet would break them, and let them

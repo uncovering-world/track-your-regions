@@ -20,6 +20,7 @@ sources:
   - https://www.japan-guide.com/e/e4104.html
 unmodelled:
   - fact: "The Shaka Triad of Hōryū-ji's Kondō was made in 623, by the inscription on its halo"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Not a survey line: the gilt-bronze Shaka between two bodhisattvas (87.5, 92.3 and 93.9 cm) in the central bay of

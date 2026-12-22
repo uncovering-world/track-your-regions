@@ -26,6 +26,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "Cobblers Beach is designated as a nude bathing area"
+    class: designation
     missing: "a rule of who may bathe how at a beach; no page read gives its year"
 notes: |
   A cove in the bush on the northern edge of Middle Head, looking to Dobroyd Head and Grotto Point Lighthouse, good for snorkelling and

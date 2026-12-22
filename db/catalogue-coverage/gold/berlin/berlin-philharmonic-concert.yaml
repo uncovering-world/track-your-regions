@@ -19,6 +19,7 @@ sources:
   - "https://www.visitberlin.de/en/philharmonie-berlin"
 unmodelled:
   - fact: "The Berlin Philharmonic was founded by its own players on 1 May 1882"
+    class: founding
     missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
 notes: |
   One of the world's leading orchestras, of 128 players who choose their own chief conductor: Kirill Petrenko since 2019. In the Philharmonie they sit in the middle of the hall with listeners on all sides.

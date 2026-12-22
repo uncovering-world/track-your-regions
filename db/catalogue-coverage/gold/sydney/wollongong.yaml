@@ -22,6 +22,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Grand_Pacific_Drive"
 unmodelled:
   - fact: "Wollongong was first gazetted as a town on 26 November 1834 and proclaimed a city in 1942"
+    class: founding
     missing: "the founding of a town and its rank as a city: a town states no stood"
 notes: |
   A coastal city in the Illawarra, 85 km south of Sydney, on a narrow strip between the ocean and the escarpment:

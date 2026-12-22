@@ -28,6 +28,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "One reading of Garcilaso has Tipón built by Viracocha Inca as a refuge for his father Yawar Waqaq"
+    class: uncertain
     missing: "a second, contested account of who built a place and when, beside the accepted one"
 notes: |
   Wide stone terraces watered by Inca canals and fountains that still run, above the village of Choquepata, in

@@ -20,8 +20,10 @@ sources:
   - "https://www.pratergarten.de/"
 unmodelled:
   - fact: "Berlin has beer gardens in every part of the city, the Prater, the Café am Neuen See and the Schleusenkrug among them"
+    class: one-of-many-places
     missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
   - fact: "The beer garden comes from Bavaria, where brewers were first officially allowed to sell beer from their cellars in 1812"
+    class: belongs-elsewhere
     missing: "a custom that has come from another region: placed_in says where it is kept, and no field says where it came from"
 notes: |
   A bench under large trees and beer from the barrel: the tourist office calls Berlin's beer gardens little living rooms in the open. In the Prater, the city's oldest, guests have sat so since 1837; the Schleusenkrug looks on

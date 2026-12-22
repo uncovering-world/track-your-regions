@@ -24,8 +24,10 @@ sources:
   - "https://www.thenationalnews.com/news/mena/2026/05/01/the-derelict-buildings-becoming-a-blot-on-the-landscape-of-cairos-majestic-medieval-quarter/"
 unmodelled:
   - fact: "Cairo was founded in 969 by Jawhar al-Siqilli as the palace city of the Fatimid caliph al-Mu'izz"
+    class: founding
     missing: "a town's founding: a neighbourhood states no stood, and construction dates one building's works"
   - fact: "In May 2026 derelict and half-fallen houses stood among the restored monuments of Historic Cairo, with families still living in some of them"
+    class: part-state
     missing: "the state of a part of a place: closure and access speak of the whole"
 notes: |
   The old city of Cairo. The Fatimids laid the walled city out north-east of the older Fustat in 969; the walls of

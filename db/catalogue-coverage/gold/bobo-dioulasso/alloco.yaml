@@ -18,6 +18,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
 unmodelled:
   - fact: "Alloco is an Ivorian snack that a traveller in Bobo-Dioulasso expects to buy on its streets"
+    class: belongs-elsewhere
     missing: "a dish of two countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
 notes: |
   Ripe plantain cut up and fried in oil, eaten with onion and chilli. It came to Bobo-Dioulasso from Côte d'Ivoire.

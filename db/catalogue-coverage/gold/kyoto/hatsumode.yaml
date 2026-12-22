@@ -17,8 +17,10 @@ sources:
   - https://ja.wikipedia.org/wiki/初詣
 unmodelled:
   - fact: "Hatsumōde is made at any shrine or temple the visitor chooses, Shinto or Buddhist alike, all over Japan; in Kyoto, Fushimi Inari-taisha alone had 2.7 million visitors in the first three days of January 2010, and no source gives a closed list of the places it is made at"
+    class: one-of-many-places
     missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
   - fact: "Hatsumōde as a New Year's visit to a famous shrine, apart from the lucky direction or the shrine's fair day, took shape in the mid-Meiji period with the railway companies' campaigns, and in Kansai settled from the end of the Taishō period"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The first visit of the year to a shrine or temple, to make the year's wishes, buy new amulets and return the old,

@@ -23,8 +23,10 @@ sources:
   - https://andina.pe/agencia/noticia-sagrada-imagen-del-senor-los-temblores-recorre-las-calles-y-bendice-a-fieles-del-cusco-1069086.aspx
 unmodelled:
   - fact: "The procession of the Señor de los Temblores was instituted on 31 March 1650 and moved to Holy Monday in 1741"
+    class: first-date
     missing: "when a yearly procession was first held and when its day was changed; a season holds one rule with no years of its own"
   - fact: "Holy Week is kept all over the Catholic world, and Cusco keeps it with a procession of its own"
+    class: one-of-many-places
     missing: "a feast kept everywhere and celebrated in one place in its own way: the statements here are of Cusco's, and nothing says that it is one of many"
 notes: |
   What Cusco is known for in Holy Week is Holy Monday, when the Señor de los Temblores, the dark crucifix of the cathedral,

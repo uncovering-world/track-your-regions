@@ -23,6 +23,7 @@ sources:
   - https://en.wikipedia.org/wiki/Pope_Eugene_IV
 unmodelled:
   - fact: "Piazza della Rotonda was cleared and paved by order of Eugenius IV, and only his pontificate, 1431-1447, dates it"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The pedestrian square in front of the Pantheon, about 60 by 40 m, named for the Pantheon's popular name,

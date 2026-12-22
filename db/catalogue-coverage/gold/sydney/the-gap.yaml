@@ -25,6 +25,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q17004967"
 unmodelled:
   - fact: "The headland round The Gap became a garrison in 1871, with barracks finished by 1877, and parts of it were opened to the public in 1990"
+    class: field-scope
     missing: "a garrison and its barracks on a natural cliff, which states no construction or use of its own"
 notes: |
   An ocean cliff of yellow sandstone at Watsons Bay, behind the harbour beaches. The Birrabirragal lived here. A

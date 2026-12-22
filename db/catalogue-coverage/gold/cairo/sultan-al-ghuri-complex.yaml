@@ -35,6 +35,7 @@ sources:
   - "https://www.cdf.gov.eg/?q=taxonomy/term/83"
 unmodelled:
   - fact: "The brick dome of al-Ghuri's mausoleum was given up for a flat wooden roof in 1860"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   Two buildings face each other over al-Muizz Street under a wooden roof: the mosque-madrasa on the west, still a

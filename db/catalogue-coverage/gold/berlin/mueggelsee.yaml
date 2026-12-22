@@ -26,10 +26,13 @@ sources:
   - "https://www.visitberlin.de/en/freibad-muggelsee"
 unmodelled:
   - fact: "Parts of the Müggelsee's banks and water have been a nature reserve since 2017, and the lake a protected landscape and a part of a Natura 2000 area"
+    class: designation
     missing: "a protected area over a place, which is no membership of a kind, and since when"
   - fact: "The Strandbad Müggelsee on the north bank is a protected monument, number 09045770 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The houses of the Strandbad Müggelsee have been under repair since July 2021 while its beach stays open"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
 notes: |
   Berlin's largest lake, 7.4 square km in the south-east, through which the Spree flows. East Berlin's answer to the Wannsee: a lido built in 1929 and

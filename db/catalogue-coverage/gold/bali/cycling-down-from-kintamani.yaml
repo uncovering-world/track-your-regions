@@ -21,6 +21,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Bali"
 unmodelled:
   - fact: "Several companies ride down from Kintamani to the villages around Ubud, each by back roads of its own"
+    class: one-of-many-places
     missing: "an open set of tours over several routes; no one line and no one venue holds them"
 notes: |
   The day begins with breakfast on the rim of the crater, facing Mount Batur, and then rolls downhill for some 25

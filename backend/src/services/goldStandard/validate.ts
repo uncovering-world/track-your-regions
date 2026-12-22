@@ -4,29 +4,28 @@
  * reference that resolves to a subject of the right sort, a cycle of parts, a
  * slug or a Wikidata item used twice, a file whose item is not its survey
  * line's, a survey line named twice or missing from a complete city, a relation
- * sourced by Wikidata alone, an unmodelled fact the gaps list lacks, a gap
- * whose class `gap-classes.yaml` does not define or a class no gap is in, and a
- * city's declared fields held to the field table: a field the table renamed or
+ * sourced by Wikidata alone, an unmodelled fact whose class `gap-classes.yaml`
+ * does not define or a class no such fact is in, and a city's declared fields
+ * held to the field table: a field the table renamed or
  * removed, one declared at an older version than the table's, and a statement in
  * a field its city has not declared (ADR-0270 decisions 2 and 3).
  *
  * Layout (`docs/tech/gold-standard.md`): `gold/<city>/<slug>.yaml`, one file per
  * subject, the city's `city.yaml`, `gold/world/` for what no reference city
- * holds, `gold/gaps.yaml` and its classes, `gold/gap-classes.yaml`. A city's folder is named by its survey region's slug.
+ * holds, and the classes of what the model could not hold, `gold/gap-classes.yaml`. A city's folder is named by its survey region's slug.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import type { CoverageFiles } from '../catalogueCoverage/files.js';
 import {
-  RELATIONS, SLUG, cityFileSchema, gapClassesFileSchema, gapsFileSchema, goldFileSchema, statementsOf, statementValue,
+  RELATIONS, SLUG, cityFileSchema, gapClassesFileSchema, goldFileSchema, statementsOf, statementValue,
   type GoldFile, type GoldKinds,
 } from './fileSchema.js';
 import type { GoldRegistry } from './registry.js';
 
 export const WORLD = 'world';
 const CITY_FILE = 'city.yaml';
-const GAPS_FILE = 'gaps.yaml';
 const GAP_CLASSES_FILE = 'gap-classes.yaml';
 
 /** A gold subject as read: its key (`city/slug`), its file and what it states. */
@@ -37,7 +36,7 @@ export interface GoldRead {
   problems: string[];
   /** each city's declared fields, by the field's name, at the version it was annotated at */
   declared: Map<string, Record<string, number>>;
-  /** the gap register and its classes, as read; empty where either file failed its schema */
+  /** what the files say the model could not hold, and the classes it is filed under, empty where their file failed its schema */
   gaps: { fact: string; subject: string; class: string }[];
   gapClasses: { class: string; definition: string }[];
 }
@@ -331,7 +330,7 @@ function checkGapClasses(goldDir: string, gaps: { subject: string; class: string
   }
   const used = new Set(gaps.map((gap) => gap.class));
   for (const gap of gaps) {
-    if (!classes.has(gap.class)) problems.push(`${GAPS_FILE}: ${gap.subject}: ${gap.class} is no class of ${GAP_CLASSES_FILE}`);
+    if (!classes.has(gap.class)) problems.push(`${gap.subject}.yaml: ${gap.class} is no class of ${GAP_CLASSES_FILE}`);
   }
   for (const name of classes) {
     if (!used.has(name)) problems.push(`${GAP_CLASSES_FILE}: ${name} holds no gap; remove it with its last entry`);
@@ -339,31 +338,9 @@ function checkGapClasses(goldDir: string, gaps: { subject: string; class: string
   return parsed.data;
 }
 
-/** The register of what the model could not hold, each entry naming a subject the gold has. */
+/** The gap register: what each subject's file says the model could not hold, under the classes the gaps are filed by. */
 function checkGaps(goldDir: string, read: GoldRead): void {
-  const { subjects, problems } = read;
-  const path = join(goldDir, GAPS_FILE);
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- the repository's gold folder
-  if (!existsSync(path)) {
-    problems.push(`${GAPS_FILE}: the file is missing`);
-    return;
-  }
-  const parsed = gapsFileSchema.safeParse(readYaml(path, GAPS_FILE, problems) ?? []);
-  if (!parsed.success) {
-    issues(GAPS_FILE, parsed.error, problems);
-    return;
-  }
-  for (const gap of parsed.data) {
-    if (!gap.subject.includes('/')) problems.push(`${GAPS_FILE}: ${gap.subject}: name the subject as city/slug`);
-    else if (!subjects.has(gap.subject)) problems.push(`${GAPS_FILE}: ${gap.subject} is no gold file`);
-  }
-  read.gaps = parsed.data.map(({ fact, subject, class: name }) => ({ fact, subject, class: name }));
-  read.gapClasses = checkGapClasses(goldDir, read.gaps, problems);
-  // A file's unmodelled fact is the gap's record in the subject; the list is what the model check reads.
-  const listed = new Set(parsed.data.map((gap) => `${gap.subject}\n${gap.fact}`));
-  for (const subject of subjects.values()) {
-    for (const { fact } of subject.data.unmodelled ?? []) {
-      if (!listed.has(`${subject.key}\n${fact}`)) problems.push(`${subject.file}: unmodelled "${fact}" is not in ${GAPS_FILE} under ${subject.key}`);
-    }
-  }
+  read.gaps = [...read.subjects.values()].flatMap(({ key, data }) =>
+    (data.unmodelled ?? []).map(({ fact, class: name }) => ({ fact, subject: key, class: name })));
+  read.gapClasses = checkGapClasses(goldDir, read.gaps, read.problems);
 }

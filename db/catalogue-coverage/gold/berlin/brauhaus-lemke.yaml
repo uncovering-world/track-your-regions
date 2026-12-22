@@ -27,6 +27,7 @@ sources:
   - "https://www.berlin.de/en/tourism/insider-tips/beer-gardens/9240789-9086094-lemke.en.html"
 unmodelled:
   - fact: "Brauhaus Lemke is one of four houses of the same brewery: besides the first, at Hackescher Markt, there are the Biermeisterei by Alexanderplatz, the Luisenbräu by Charlottenburg Palace and the Tiergartenquelle"
+    class: one-of-many-places
     missing: "a subject kept at several places of its own, of which the gold names one: a firm's other houses have no field"
 notes: |
   Oli Lemke and his friends opened a brewhouse in an arch under the railway at Hackescher Markt on 21 November 1999, and it became one of the city's craft breweries. The house serves Berlin dishes with its own beers, a tasting board

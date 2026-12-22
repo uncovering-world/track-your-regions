@@ -44,8 +44,10 @@ sources:
   - "https://www.tierpark-berlin.de/en/tickets-service/tickets-pricing"
 unmodelled:
   - fact: "The Alfred-Brehm-Haus in the Tierpark Berlin is a protected monument, number 09040206 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The elephants' house of the Tierpark Berlin is being rebuilt from 2020 to 2027, its snake farm has been shut since September 2017 and its crocodile house since the spring of 2021, while the park is open"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
 notes: |
   East Berlin's answer to the zoo, which lay in the west: 160 hectares of old palace park with wide avenues and big

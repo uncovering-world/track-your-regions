@@ -21,6 +21,7 @@ sources:
   - "https://www.bonditomanly.com/"
 unmodelled:
   - fact: "The Bondi to Manly Walk was announced on 25 November 2018 and officially opened on 8 December 2019"
+    class: first-date
     missing: "the day a walking route was opened that was made by joining older paths"
 notes: |
   A walk round the shores of Sydney Harbour from Bondi Beach over the Harbour Bridge to Manly Beach, made by joining

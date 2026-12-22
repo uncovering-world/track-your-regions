@@ -19,6 +19,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-south/cronulla"
 unmodelled:
   - fact: "Sydney's windsurfers and kitesurfers use Botany Bay, Long Reef, Collaroy, Balmoral and Cronulla"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   Botany Bay, wide and shallow, is the city's best known water for the windsurfer. Long Reef and Collaroy are open

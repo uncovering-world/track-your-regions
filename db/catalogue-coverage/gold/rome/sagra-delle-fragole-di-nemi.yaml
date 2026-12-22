@@ -14,6 +14,7 @@ sources:
   - https://it.wikipedia.org/wiki/Nemi
 unmodelled:
   - fact: "The municipal archives of Nemi first record the strawberry festival in 1922"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The festival of Nemi's strawberries, held every year on the first Sunday of June, with a procession in costume.

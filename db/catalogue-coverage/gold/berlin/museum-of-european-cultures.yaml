@@ -33,6 +33,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Ethnologisches_Museum_(Berlin)"
 unmodelled:
   - fact: "The Museum of European Cultures was formed in 1999 from two older museums, the first of them founded in 1889, and has been in its present building since 2005"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   How people in Europe lived from the 18th century to now: a Venetian gondola, bridal crowns, coffee cups, and a mechanical Christmas mountain. It is the

@@ -34,6 +34,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5710430"
 unmodelled:
   - fact: "Hornby Lighthouse is on the New South Wales State Heritage Register, since 2 April 1999 by one line of its article and since 18 April 2000 by its infobox, and on the former Register of the National Estate"
+    class: designation
     missing: "a state's listing of a lighthouse and its year"
 notes: |
   The red and white striped tower on the tip of South Head, 9.1 m high, that lights the way into the harbour. It was built after the wreck of the Dunbar in August 1857 and

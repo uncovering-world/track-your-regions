@@ -40,8 +40,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "Pachacútec, who reigned 1438-1471, rebuilt the Coricancha; no page dates the work by year"
+    class: bounded-date
     missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
   - fact: "The convent of Santo Domingo is built on the foundations of the Inca temple of the Sun and holds four of its rooms in its cloister"
+    class: reused-part
     missing: "a part of the place made apart from it, before it, and kept inside it: the place holds its constructions in one list, and none says which part of the building it made"
 notes: |
   The chief temple of the Inca Empire, and the Dominican church and convent that stand on it since the 16th century: one

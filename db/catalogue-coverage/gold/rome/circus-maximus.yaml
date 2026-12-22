@@ -33,6 +33,7 @@ sources:
   - https://it.wikipedia.org/wiki/Circo_Massimo
 unmodelled:
   - fact: "The Circus Maximus's rebuilding of the starting gates under Caracalla is dated only by his reign, 198-217"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A public park on the ground of the circus. A paid virtual-reality tour of about 40 minutes is shown in

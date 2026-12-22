@@ -24,6 +24,7 @@ sources:
   - "https://id.wikipedia.org/wiki/Gunung_Batur"
 unmodelled:
   - fact: "The nature recreation park Panelokan is one of the two the state keeps round Mount Batur"
+    class: designation
     missing: "a nature park of the state, a designation that is neither a kind nor a listing of the model"
 notes: |
   The stretch of the rim road above Lake Batur from which most visitors see the volcano and the lake without a climb,

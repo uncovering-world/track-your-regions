@@ -29,6 +29,7 @@ sources:
   - "https://www.visitberlin.de/en/museum-der-kulturbrauerei"
 unmodelled:
   - fact: "The brewery that the Museum in the Kulturbrauerei is in has been a protected monument since 1974"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Everyday life in the GDR in 800 things, by the foundation that also runs the Tränenpalast: the work brigade, the shops with little in

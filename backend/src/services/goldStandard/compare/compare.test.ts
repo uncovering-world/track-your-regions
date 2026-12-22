@@ -126,7 +126,6 @@ let gold: GoldRead;
 beforeAll(() => {
   dir = mkdtempSync(join(tmpdir(), 'gold-compare-'));
   mkdirSync(join(dir, 'berlin'));
-  writeFileSync(join(dir, 'gaps.yaml'), '[]\n');
   writeFileSync(join(dir, 'gap-classes.yaml'), '[]\n');
   for (const [name, text] of Object.entries(BERLIN)) writeFileSync(join(dir, 'berlin', name), text);
   gold = validateGold(dir, registry, coverage);

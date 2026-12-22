@@ -24,6 +24,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q123511366"
 unmodelled:
   - fact: "In January 2023 Klungkung regency forbade going down to the pool of Angel's Billabong and bathing there, while the place itself stayed open"
+    class: part-state
     missing: "a closure of one part of a place while the rest is open; access and closure speak of the whole"
 notes: |
   A natural pool in the rock at the edge of the sea, clear and green at low tide, on the west coast of Nusa Penida by the village of Bunga Mekar.

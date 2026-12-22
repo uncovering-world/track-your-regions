@@ -25,6 +25,7 @@ sources:
   - https://en.wikipedia.org/wiki/Arashiyama
 unmodelled:
   - fact: "Togetsukyō Bridge is said to have been first built by the monk Dōshō in 836, about 100 m upstream of its present site, as the Hōrin-ji bridge, before Suminokura Ryōi moved it to the present site in 1606"
+    class: founding
     missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   The 155 m bridge over the Katsura River (here the Ōi) at Arashiyama, part of Kyoto prefectural road 29. By

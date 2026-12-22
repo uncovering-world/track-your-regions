@@ -32,8 +32,10 @@ sources:
   - https://id.wikipedia.org/wiki/Pura_Luhur_Batukaru
 unmodelled:
   - fact: "By the English article Pura Luhur Batukaru was destroyed in 1604 and rebuilt in 1959; by the Indonesian one a king prayed in it in 1605, and 1959 was a repair"
+    class: uncertain
     missing: "two accounts of whether a building fell and was built again: stood holds one of them and not that the other is told"
   - fact: "Pura Luhur Batukaru is dedicated to Mahadewa, the god of Mount Batukaru and of the west"
+    class: field-scope
     missing: "a Balinese god of a direction, for whom no Wikidata item was found; dedicated_to holds items"
 notes: |
   The temple of the west among Bali's nine directional temples, high on the southern slope of Mount

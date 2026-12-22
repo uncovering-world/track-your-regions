@@ -26,6 +26,7 @@ sources:
   - "https://mattsnextsteps.com/10-best-things-to-do-in-bobo-dioulasso-complete-guide/"
 unmodelled:
   - fact: "The Grand Marché of Bobo-Dioulasso was inaugurated in 1951 or created in 1952, by one and the same page"
+    class: uncertain
     missing: "a date the sources give in two ways; stood holds one start and not that it is disputed"
 notes: |
   The covered central market behind a wall in the neo-Sudanese style, on the axis from the town hall to the railway

@@ -18,6 +18,7 @@ sources:
   - https://en.wikipedia.org/wiki/Adashino_Nenbutsu-ji
 unmodelled:
   - fact: "The Sentō Kuyō began in the mid-Meiji period, when the local people gathered into the temple the stone Buddhas and stupas lying buried and scattered at Adashino and held a memorial for them"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The thousand-lights memorial of Adashino Nenbutsu-ji: in the evening visitors set candles among the stone Buddhas

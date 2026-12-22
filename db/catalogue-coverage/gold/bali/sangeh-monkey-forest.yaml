@@ -29,6 +29,7 @@ sources:
   - "https://travel.detik.com/travel-news/d-8407329/pengumuman-menhut-tutup-tn-dan-taman-wisata-alam-saat-libur-idulfitri-nyepi"
 unmodelled:
   - fact: "The forest of Sangeh was made a nature reserve on 21 February 1919, the oldest on Bali, and has been a nature recreation park of the state since 16 February 1993"
+    class: designation
     missing: "a nature reserve or park of the state and its dates, a designation that is neither a kind nor a listing of the model"
 notes: |
   A holy forest of about 14 hectares with tame long-tailed macaques, quieter than the one in Ubud. Its tall grey trees are called pala, nutmeg, but

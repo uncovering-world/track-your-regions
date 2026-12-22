@@ -18,6 +18,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Auburn,_New_South_Wales"
 unmodelled:
   - fact: "Free settlers were given farms in the Auburn area in February 1793, and the subdivision named Auburn was put on sale in May 1878"
+    class: founding
     missing: "when a suburb was first settled and laid out: a quarter states no stood"
 notes: |
   A suburb 16 km west of the centre with a long shopping street south of its station of Turkish, Middle Eastern and

@@ -38,6 +38,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5724367"
 unmodelled:
   - fact: "The Hydraulic Pump Station of Haymarket in Sydney, now the Pumphouse bar, was put on the New South Wales State Heritage Register on 2 April 1999"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   A beer in the station that once pushed water under pressure beneath the streets to work Sydney's lifts and cranes; two

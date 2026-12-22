@@ -26,8 +26,10 @@ sources:
   - "https://www.biennaleofsydney.art/about-us/"
 unmodelled:
   - fact: "The Biennale of Sydney was first held in 1973, in the exhibition hall of the new Opera House"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The 25th Biennale was shown at the White Bay Power Station and at Penrith Regional Gallery too"
+    class: one-of-many-places
     missing: "the other places of a festival, for which the gold has no file that held_at could name"
 notes: |
   An exhibition of contemporary art from all the world, spread over museums and old industrial halls, every second

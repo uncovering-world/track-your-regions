@@ -17,6 +17,7 @@ sources:
   - https://andina.pe/agencia/noticia-tasteatlas-highlights-andeanspanish-fusion-in-cuscos-cuisine-947791.aspx
 unmodelled:
   - fact: "Pachamanca is a dish of Peru's central Andes that travellers in Cusco are told to try"
+    class: belongs-elsewhere
     missing: "a dish of other regions that a city's visitors expect to eat there: placed in Peru it is not listed in Cusco, and placing it in Cusco alone would claim it from the central Andes, though Cusco has a version of its own"
 notes: |
   Meat marinated in herbs, with potatoes, broad beans, sweet potatoes and maize, baked on hot stones in a pit covered with

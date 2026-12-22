@@ -31,6 +31,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q7011771"
 unmodelled:
   - fact: "The NSW Rail Museum was founded in 1962 as the New South Wales Rail Transport Museum and first opened to the public at Enfield in 1972, before it moved to Thirlmere"
+    class: founding
     missing: "an institution's founding and its earlier site, apart from the one it is on"
 notes: |
   Steam engines and carriages of the state's railways on a site a kilometre long beside an old main line, at a village an hour south-west of the city. It is outside the

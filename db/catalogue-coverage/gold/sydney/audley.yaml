@@ -24,8 +24,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Audley,_New_South_Wales"
 unmodelled:
   - fact: "Audley in the Royal National Park is a riverside picnic ground with a boatshed, a dance hall and a visitor centre"
+    class: no-kind
     missing: "a kind for a picnic ground or a day-trip spot inside a national park"
   - fact: "The floodgates of the weir at Audley were built in 1900, its boatshed has worked since 1893, and its dance hall was built in 1949 and refurbished in 2010"
+    class: field-scope
     missing: "the building of parts of a locality, which states no construction of its own"
 notes: |
   A riverside precinct of the Royal National Park, where the Hacking River meets Kangaroo Creek: lawns under trees,

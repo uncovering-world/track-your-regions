@@ -15,8 +15,10 @@ sources:
   - "https://fr.wikipedia.org/wiki/Faso_Dan_Fani"
 unmodelled:
   - fact: "Faso Dan Fani has been protected since 2021 by an official label"
+    class: designation
     missing: "a protected designation of a craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Faso Dan Fani is the cloth of all Burkina Faso, which a traveller in Bobo-Dioulasso expects to buy there"
+    class: belongs-elsewhere
     missing: "a craft of a whole country that a city's travellers expect: placed in Burkina Faso it is not listed in Bobo-Dioulasso"
 notes: |
   "The woven cloth of the homeland" in Dioula: cotton woven by hand in strips up to 30 cm wide, sewn together,

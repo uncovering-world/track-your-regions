@@ -23,6 +23,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/sutherland-shire/greenhills-beach/oak-park"
 unmodelled:
   - fact: "The ocean pool of Oak Park at Cronulla was finished in its present form in 1931, in place of a bathing area that residents cut out in about 1909"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A small beach, an ocean pool walled off from it and a grassy park with barbecues on the Esplanade of Cronulla,

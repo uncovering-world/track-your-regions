@@ -26,6 +26,7 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Ujigami Shrine's haiden was built in the early Kamakura period, the only date the Japanese page gives"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A shrine on the east bank of the Uji, paired with Uji Shrine next to it until the two were parted in the Meiji

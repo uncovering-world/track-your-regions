@@ -21,8 +21,10 @@ sources:
   - https://en.wikipedia.org/wiki/Capitoline_Museums
 unmodelled:
   - fact: "The Dying Gaul is a Roman marble copy of a lost Hellenistic bronze, perhaps from Attalus I's monument at Pergamon"
+    class: lost-original
     missing: a copy of an original that no longer exists
   - fact: "The Dying Gaul very likely came from the Gardens of Sallust, dug up when the Villa Ludovisi was built in the early 17th century"
+    class: uncertain
     missing: "a find spot held as probable, apart from one known for certain"
 notes: |
   First recorded in the Ludovisi collection in 1623; bought for the Capitoline Museum from the Ludovisi heirs
@@ -32,4 +34,4 @@ notes: |
   also says it was placed there in 1733, before the purchase it describes, so the purchase year is written.
   Depicts a dying Galatian (Gaulish) warrior. No find spot is written: the English page says the Ludovisi
   acquired it during the digs for the Villa Ludovisi and that "it is very likely" it came from the Gardens of
-  Sallust, a probable spot (gaps.yaml). No maker is written: an anonymous Roman copy.
+  Sallust, a probable spot (unmodelled). No maker is written: an anonymous Roman copy.

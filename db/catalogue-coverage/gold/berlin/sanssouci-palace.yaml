@@ -41,6 +41,7 @@ sources:
   - "https://www.openstreetmap.org/way/142038726"
 unmodelled:
   - fact: "Frederick the Great died in Sanssouci Palace on 17 August 1786"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   Frederick the Great's small summer house over the vineyard terraces, a single storey with ten principal rooms, most of them with their

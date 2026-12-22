@@ -33,8 +33,10 @@ sources:
   - "https://de.wikipedia.org/wiki/Kollwitzplatz"
 unmodelled:
   - fact: "The garden on Kollwitzplatz is a protected monument, as the German article says"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "Käthe and Karl Kollwitz lived on Kollwitzplatz from 1891 to 1943, in a corner house that the war destroyed"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   A three-sided green square in Prenzlauer Berg with trees, playgrounds and cafés round it, in one of the dearest

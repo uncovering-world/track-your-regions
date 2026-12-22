@@ -22,6 +22,7 @@ sources:
   - https://www.openstreetmap.org/node/256592934
 unmodelled:
   - fact: "The Fassi business began in 1880 as Giacomo Fassi's ice and beer shop in Via delle Quattro Fontane, moved to Piazza Navona in 1907 and Via Piave in 1910, and reached Via Principe Eugenio 65 in May 1928 (other sources say 1924 or the early 1930s)"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   One of the oldest ice-cream parlours in Italy, at Via Principe Eugenio 65 in the Esquilino. Giacomo Fassi

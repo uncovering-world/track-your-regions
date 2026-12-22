@@ -22,6 +22,7 @@ sources:
   - "https://www.sydneymetro.info/article/wait-almost-over-southwest-metro-gets-official-opening-date"
 unmodelled:
   - fact: "The village of Marrickville was created in 1855 with the subdivision of the Marrick Estate, and became a municipality in 1861, which merged with those of St Peters and Petersham in 1948"
+    class: founding
     missing: "when a suburb was laid out and became a town of its own: a quarter states no stood"
 notes: |
   The inner-west suburb seven kilometres south-west of the centre, on the Cooks River, of old workshops turned into

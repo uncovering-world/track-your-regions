@@ -39,6 +39,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Pariser_Platz"
 unmodelled:
   - fact: "Pariser Platz is in Berlin's list of monuments, as a garden monument, number 09010204"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The square on the east side of the Brandenburg Gate, at the end of Unter den Linden. It was called Viereck or Quarrée until 1814, when it

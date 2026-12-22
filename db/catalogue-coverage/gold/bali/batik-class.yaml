@@ -17,6 +17,7 @@ sources:
   - https://en.wikipedia.org/wiki/Batik
 unmodelled:
   - fact: "Batik classes are given at Threads of Life, Nirvana Batik and Five Art Studio around Ubud, and at other studios"
+    class: one-of-many-places
     missing: "an open set of studios; held_at states its venues whole, and none of these has a file"
 notes: |
   A half-day or longer in which one draws on white cotton with hot wax, dyes it and boils the wax out, and takes the cloth

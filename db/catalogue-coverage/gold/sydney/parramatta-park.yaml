@@ -31,6 +31,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5634771"
 unmodelled:
   - fact: "Parramatta Park was gazetted as a National Park in 1917"
+    class: designation
     missing: "a designation of a park by the state and its year"
 notes: |
   Eighty-five hectares on both banks of the Parramatta River at the edge of the centre of Parramatta, on the land of

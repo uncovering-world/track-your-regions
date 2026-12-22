@@ -24,6 +24,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5993629"
 unmodelled:
   - fact: "Berowra Valley National Park was gazetted in September 2012, after a bushland park reserved in 1964 and 1987 and the Berowra Valley Regional Park of 27 March 1998"
+    class: designation
     missing: "the gazettal of a national park and of the reserves before it, and their dates"
 notes: |
   3,884 hectares of bush along Berowra Creek between the suburbs of Hornsby, Galston and Pennant Hills, about 20 km

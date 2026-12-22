@@ -33,6 +33,7 @@ sources:
   - "https://www.openstreetmap.org/relation/55763"
 unmodelled:
   - fact: "The Computerspielemuseum was founded in 1997 and had its exhibition elsewhere in Berlin until 2000"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
 notes: |
   The world's first museum of computer games, with consoles from the Magnavox Odyssey of 1972 on, an arcade of the 1980s to play in, and the

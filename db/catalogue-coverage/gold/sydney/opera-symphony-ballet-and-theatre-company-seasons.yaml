@@ -28,6 +28,7 @@ sources:
   - "https://australianballet.com.au/season-packages/sydney"
 unmodelled:
   - fact: "The companies whose seasons fill Sydney's stages were formed apart from the houses they play in: the symphony in 1932, the opera in 1956, the ballet in 1962 and the theatre company in 1978"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the building it is in"
 notes: |
   Sydney's four large companies. The Sydney Symphony gives up to 150 concerts a year under Simone Young, the first woman to be its chief conductor. Opera Australia plays at the Opera House for about eight months of the year and is in Melbourne for the rest. The Australian Ballet lives in Melbourne and comes for seasons. The Sydney Theatre Company plays at its own Wharf, at the Roslyn Packer Theatre across the road and in the Opera House's Drama Theatre.

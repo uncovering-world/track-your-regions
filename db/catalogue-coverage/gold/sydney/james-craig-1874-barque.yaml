@@ -19,8 +19,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q948738"
 unmodelled:
   - fact: "The James Craig was launched at Sunderland as the Clan Macleod on 18 February 1874, was given its present name in 1905, lay as a hulk from 1911, was refloated in Tasmania in 1972 and restored until 2001"
+    class: field-scope
     missing: "a work's time and place of making and its restoration: construction is a place's field, and a work has none"
   - fact: "The James Craig is owned by the Sydney Heritage Fleet and berthed at the Australian National Maritime Museum"
+    class: owner
     missing: "the owner of a work that is kept at another body's museum"
 notes: |
   An iron sailing ship of 1874 that still sails: one of four barques of the 19th century in the world that can, and no replica. Visitors board it at the wharf on most weekdays,

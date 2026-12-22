@@ -31,6 +31,7 @@ sources:
   - https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/
 unmodelled:
   - fact: "The Villa of the Quintilii was built in Hadrian's reign (117-138) by the brothers Quintilius, as brick stamps of the reception rooms show"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A great Roman villa beyond the fifth milestone of the Via Appia Antica, reaching to the seventh kilometre of the

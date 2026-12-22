@@ -18,6 +18,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Leichhardt,_New_South_Wales"
 unmodelled:
   - fact: "Italian food is sold in Leichhardt and Haberfield by many cafés, pastry shops and restaurants, none of which is the one"
+    class: one-of-many-places
     missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
 notes: |
   Leichhardt was Sydney's Little Italy: two houses of 1952, a cake shop and a café, are still there among the

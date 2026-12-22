@@ -42,8 +42,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q6970484"
 unmodelled:
   - fact: "The former Darlinghurst Gaol was put on the New South Wales State Heritage Register in 2021 and was listed by the National Trust in 1976"
+    class: designation
     missing: "a state's listing of a gaol and its year"
   - fact: "The National Art School counts its beginning from the art classes of the Sydney Mechanics' School of Arts in Pitt Street in 1843, and has been in the Darlinghurst Gaol since 1922"
+    class: founding
     missing: "a school's founding before it came to the building"
 notes: |
   A prison of sandstone with a round chapel in the middle and six cell blocks round it, behind a wall whose blocks

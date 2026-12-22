@@ -23,8 +23,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q386874"
 unmodelled:
   - fact: "The Grose Valley was reserved from sale in 1875 as 'a national spectacle', and part of it is now a declared wilderness area"
+    class: designation
     missing: "a state's reservation of a valley and its wilderness declaration, and their years"
   - fact: "The two tracks from Govetts Leap into the Grose Valley, the descent and the Rodriguez Pass, are closed since 2020, as they were from October 2003 to December 2007"
+    class: part-state
     missing: "the closing of some ways into a valley while others are open"
 notes: |
   The gorge of the Grose River below Blackheath and Mount Victoria, officially the Grose Gorge, with sandstone cliffs

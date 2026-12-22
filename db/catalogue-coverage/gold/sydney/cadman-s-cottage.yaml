@@ -39,12 +39,16 @@ sources:
   - "https://www.wikidata.org/wiki/Q1025284"
 unmodelled:
   - fact: "Cadman's Cottage was proclaimed a historic site in April 1972 and was put on the New South Wales State Heritage Register on 2 April 1999"
+    class: designation
     missing: "a state's listing and its declaration of a house, and their years"
   - fact: "The design of Cadman's Cottage is suspected to be Francis Greenway's, with no solid evidence"
+    class: uncertain
     missing: "a maker held as possible, apart from one known for certain"
   - fact: "The room added to Cadman's Cottage about 1845 is attributed to Mortimer Lewis, with no document to show it"
+    class: uncertain
     missing: "a value held as attributed or probable, apart from one known for certain"
   - fact: "John Cadman, the government's coxswain, lived in Cadman's Cottage from 1827 to 1845"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The second-oldest dwelling left in the city, a small stone house of two floors that stood at the water's edge until the quay was filled out; the shore is now

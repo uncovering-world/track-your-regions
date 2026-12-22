@@ -23,6 +23,7 @@ sources:
   - "https://www.artgallery.nsw.gov.au/art/prizes/archibald/"
 unmodelled:
   - fact: "The Archibald Prize was first awarded in 1921"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   Every year the finalists of Australia's best known portrait prize hang together, and the country argues about the winner. With them hang those of the Wynne and the Sulman Prize.

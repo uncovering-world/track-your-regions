@@ -24,10 +24,13 @@ sources:
   - "https://www.balipost.com/news/2026/12/10/604122/Tiga-Budaya-Denpasar-Ditetapkan-Jadi...html"
 unmodelled:
   - fact: "Omed-omedan is held in the street before the hall of Banjar Kaja in Sesetan, in the south of Denpasar"
+    class: belongs-elsewhere
     missing: "a quarter of a city, which is no region and has no file for held_at to name"
   - fact: "Omed-omedan is thought to have been held since the 17th century"
+    class: uncertain
     missing: "a beginning held as probable only, and of a custom, which has no construction"
   - fact: "Indonesia listed Omed-omedan as national intangible heritage on 9 December 2026"
+    class: designation
     missing: "a state's designation of a custom and its day; no kind of a feast holds a listing"
 notes: |
   Forty young men and sixty young women, 17 to 30 and unmarried, face each other in two rows in the street, and one from each

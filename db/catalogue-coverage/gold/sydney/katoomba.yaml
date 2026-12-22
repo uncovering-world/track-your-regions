@@ -20,8 +20,10 @@ sources:
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/katoomba"
 unmodelled:
   - fact: "Katoomba was called The Crushers from 1874, took its present name in 1877 and became a municipality in 1889"
+    class: founding
     missing: "the founding and naming of a town: a town states no stood"
   - fact: "The Gully at Katoomba was declared an Aboriginal Place in May 2002"
+    class: designation
     missing: "a state's declaration of a place of significance to Aboriginal culture and its year"
 notes: |
   The main town of the Blue Mountains for visitors, at 1,017 m, two hours by train from Sydney, with a steep main

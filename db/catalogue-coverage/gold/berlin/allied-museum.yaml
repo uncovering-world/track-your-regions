@@ -29,6 +29,7 @@ sources:
   - "https://www.visitberlin.de/en/allied-museum"
 unmodelled:
   - fact: "The former cinema Outpost, in which the Allied Museum is, is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The museum of the American, British and French forces in Berlin from 1945 to 1994, in two buildings of the American garrison in the

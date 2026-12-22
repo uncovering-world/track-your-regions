@@ -29,8 +29,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Victoria_Park,_Sydney"
 unmodelled:
   - fact: "The ground of Victoria Park in Sydney was a part of Grose Farm, which was set aside for the University of Sydney in 1853"
+    class: founding
     missing: "what the ground was before the park, a use older than the place's own start"
   - fact: "Victoria Park in Sydney was put on the New South Wales State Heritage Register on 31 August 2018, together with the University of Sydney, and on the City of Sydney's heritage list on 14 December 2012"
+    class: designation
     missing: "a state's and a council's listings of a park and their years"
 notes: |
   Nine hectares of lawns, old trees and a small lake in front of the University of Sydney, which it was parted from in

@@ -37,8 +37,10 @@ sources:
   - "https://www.openstreetmap.org/relation/5652143"
 unmodelled:
   - fact: "The Sky Safari cable car of Taronga Zoo, opened in 1987, was taken out of use on 31 January 2023, and a new one is planned to open late in 2027"
+    class: part-state
     missing: "the closing of one part of a zoo while the rest stays open"
   - fact: "The zoo of Sydney was opened in 1884 at Billy Goat Swamp in Moore Park, before its animals were moved to Taronga in 1916"
+    class: founding
     missing: "a zoo's founding at another site before it came to this one"
 notes: |
   The city's zoo on a slope above the harbour, 28 hectares, twelve minutes by ferry from the centre. Taronga is given

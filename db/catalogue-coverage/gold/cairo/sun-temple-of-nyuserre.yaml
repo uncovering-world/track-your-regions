@@ -29,6 +29,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Temple_solaire_d'Abou_Ghorab"
 unmodelled:
   - fact: "The Sun Temple of Nyuserre was built in his reign, about 2455 to 2420 BC, probably late in it"
+    class: bounded-date
     missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   One of the best preserved temples of the sun of ancient Egypt, at Abu Gorab, about 1 km north of the Abusir

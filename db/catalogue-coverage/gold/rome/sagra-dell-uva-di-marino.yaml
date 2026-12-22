@@ -16,6 +16,7 @@ sources:
   - https://en.wikipedia.org/wiki/Marino_Wine_Festival
 unmodelled:
   - fact: "The Sagra dell'Uva of Marino was established in 1925 by the poet Leone Ciprelli, its first edition held on 4 October 1925"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   Marino's grape festival on the first Sunday of October, whose high point is the "miracle of the fountains": the

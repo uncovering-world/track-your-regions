@@ -22,8 +22,10 @@ sources:
   - https://www.potsdam.de/en
 unmodelled:
   - fact: "Potsdam has been a member of UNESCO's network of creative cities, for film, since 2019"
+    class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
   - fact: "Potsdam was first named in a charter of 3 July 993 and has been a town since 1345"
+    class: founding
     missing: "the first mention of a place and the year it was given its rank; stood and construction are a building's"
 notes: |
   The capital of the state of Brandenburg, on the Havel at Berlin's south-western border, with 185,137 people at the end of

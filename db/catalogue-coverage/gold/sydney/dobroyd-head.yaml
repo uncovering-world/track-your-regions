@@ -23,8 +23,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q5286863"
 unmodelled:
   - fact: "Dobroyd Head was set aside as a defence reserve of 100 hectares in 1871 and became part of Sydney Harbour National Park in 1975"
+    class: designation
     missing: "the setting aside of land and its years"
   - fact: "Small cabins were built round Crater Cove on Dobroyd Head between 1923 and 1963 and were lived in until the 1980s"
+    class: field-scope
     missing: "buildings on a natural headland, which states no construction or use of its own"
 notes: |
   A headland of heath opposite the harbour's mouth, between Middle Harbour and North Harbour. Simeon Lord, who owned

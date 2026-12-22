@@ -20,6 +20,7 @@ sources:
   - "https://www.burkinatourism.com/Les-Pics-de-Sindou-Un-Patrimoine-Impressionnant-au-Burkina-Faso.html"
 unmodelled:
   - fact: "The Pics de Sindou are protected by a nature reserve of the same name"
+    class: designation
     missing: "a protected area over a place: the kind says that it is a landmark, and no field holds the reserve"
 notes: |
   A chain of sandstone needles beside the town of Sindou, 45 km west of Banfora, worn by wind and rain, which the

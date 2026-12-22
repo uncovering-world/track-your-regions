@@ -26,8 +26,10 @@ sources:
   - "https://www.egyptindependent.com/egypt-officially-announces-friday-as-the-first-day-of-eid-al-fitr/"
 unmodelled:
   - fact: "Ramadan moves through the solar year by the moon: it began on 19 February in 2026 and is expected about 8 February in 2027"
+    class: moving-season
     missing: "the season of a month of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
   - fact: "The nights of Ramadan are kept all over Cairo, with tables of free food in many streets, the best known in Matareya"
+    class: one-of-many-places
     missing: "a feast kept in many places, of which held_at names only those a visitor is sent to"
 notes: |
   After the sunset meal the old city stays awake till late: people walk on Al-Muizz Street, round al-Hussein and in

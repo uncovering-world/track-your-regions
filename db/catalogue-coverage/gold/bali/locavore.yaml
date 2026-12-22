@@ -27,6 +27,7 @@ sources:
   - "https://locavorenxt.com/"
 unmodelled:
   - fact: "Locavore was opened in 2013 in the middle of Ubud and closed there in 2023, before it began again as Locavore NXT at Lodtunduh"
+    class: founding
     missing: "a business's founding and years at another address before it came to its present one"
 notes: |
   The restaurant that made Bali's own produce a cuisine: one long tasting menu of dishes made of what grows and is caught in Indonesia, by the chefs Eelke Plasmeijer and Ray Adriansyah. It

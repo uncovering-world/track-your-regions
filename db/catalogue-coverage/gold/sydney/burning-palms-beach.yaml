@@ -27,6 +27,7 @@ sources:
   - "https://www.openstreetmap.org/way/40800824"
 unmodelled:
   - fact: "The cabins of Burning Palms were added to the New South Wales State Heritage Register on 27 April 2012, with those of Little Garie and Era, as the Royal National Park Coastal Cabin Communities"
+    class: designation
     missing: "a state's listing of cabins beside a beach and its year"
 notes: |
   A secluded beach near the southern end of Royal National Park, reached by a steep path through forest and grass. Shacks built between the

@@ -30,6 +30,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "The palaces of Chinchero were built on the order of Túpac Yupanqui, who reigned 1471-1493"
+    class: bounded-date
     missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
 notes: |
   The palace walls and terraces of an Inca estate at 3,750 m, 30 km from Cusco, beside the weavers' town. The ruins

@@ -31,6 +31,7 @@ sources:
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
 unmodelled:
   - fact: "The Mercedarians founded their house in Cusco in 1535-1536 and began its first church about 1538, when Pizarro gave them the ground"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The Mercedarians' church and convent, with a Renaissance and a Baroque cloister and a museum whose best-known

@@ -23,6 +23,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q835267"
 unmodelled:
   - fact: "Lane Cove National Park was established in 1938 by the infobox of its article; it was a park of a trust, then a regional park of the state from 1982, and has had its name since 1992"
+    class: designation
     missing: "the declaration of a park and its year, with what it was called before"
 notes: |
   A strip of bush of 670 hectares along the Lane Cove River in the middle of Sydney's northern suburbs, seldom more

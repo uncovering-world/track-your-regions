@@ -29,8 +29,10 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/walsh-bay"
 unmodelled:
   - fact: "The Walsh Bay Wharves Precinct was put on the New South Wales State Heritage Register on 2 April 1999, as number 559"
+    class: designation
     missing: "a state's listing of a wharf precinct and its year"
   - fact: "Wharf 10 at Walsh Bay was demolished in 1976"
+    class: part-state
     missing: "the loss of a part of a precinct whose other parts stand"
 notes: |
   The finger wharves on Hickson Road, west of the Harbour Bridge, in the suburb of Millers Point, which has no file. A

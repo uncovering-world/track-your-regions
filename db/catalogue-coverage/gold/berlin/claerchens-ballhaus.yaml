@@ -34,6 +34,7 @@ sources:
   - "https://claerchensball.haus/tanz/"
 unmodelled:
   - fact: "Clärchens Ballhaus was the back house of Auguststraße 24/25; the front house was destroyed in the war and its ruin taken away in 1965, which left the garden on the street"
+    class: part-state
     missing: "the loss or the moving of a part, and when: ruined and stood speak of the whole place"
 notes: |
   One of the last ballrooms of about 1900 in a city that had some nine hundred, danced in through two wars and the whole of the GDR, when it stayed in private hands. Clara Bühler, Clärchen, ran it from her husband's death on.

@@ -17,6 +17,7 @@ sources:
   - https://turismoroma.it/it/eventi/estate-romana-2025
 unmodelled:
   - fact: "The Estate Romana was conceived by the architect Renato Nicolini and began on 25 August 1977 with film screenings in the Basilica of Maxentius"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The city's summer programme of open-air cinema, concerts, performances, exhibitions and guided visits, promoted

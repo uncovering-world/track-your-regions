@@ -33,6 +33,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5496187"
 unmodelled:
   - fact: "The Honeymoon Bridge, by which the Giant Stairway reaches the first of the Three Sisters, is closed for good for the risk of a rockfall, by the park's alert of 28 October 2026"
+    class: part-state
     missing: "the closing of one part of a stairway while the rest stays open"
 notes: |
   A stairway of stone and steel beside the Three Sisters, from Echo Point some 300 metres down into the Jamison

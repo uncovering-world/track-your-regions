@@ -24,6 +24,7 @@ sources:
   - https://ja.wikipedia.org/wiki/宮川町
 unmodelled:
   - fact: "Each geisha quarter holds its autumn dance in its own theatre on its own days: Gion Kōbu's Onshū-kai in early October, Miyagawa-chō's Mizue-kai and Pontochō's Suimei-kai in October, Gion Higashi's Gion Odori in early November and Kamishichiken's Kotobuki-kai in mid-November"
+    class: seasonal-relation
     missing: "a venue that changes with the days of each year's season; held_at is timed by dates, not by the days of each year"
 notes: |
   The autumn programmes of Kyoto's five geisha quarters (kagai), which the city's tourism site lists together as the

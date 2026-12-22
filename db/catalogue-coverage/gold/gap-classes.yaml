@@ -1,4 +1,5 @@
-# The classes of the gap register, gaps.yaml (#3294, docs/tech/gold-standard.md § What the model cannot hold).
+# The classes of what the model cannot hold, each fact standing in its subject's file under `unmodelled` (#3294,
+# docs/tech/gold-standard.md § What the model cannot hold).
 # A class names one thing the model lacks, so that the same gap met in several cities, and written in other
 # words, is counted as one. Its definition is what an annotator applies to the next fact. A class is added
 # only when no definition here holds the fact, and it is removed with its last entry.

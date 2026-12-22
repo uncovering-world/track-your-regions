@@ -14,6 +14,7 @@ sources:
   - https://en.wikipedia.org/wiki/Gelato
 unmodelled:
   - fact: "Gelato is an Italian ice cream that a traveller in Rome expects to eat there, at parlours such as Giolitti and the Palazzo del Freddo Giovanni Fassi"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Italy it is not listed in Rome, and placing it in Rome too would claim it as Rome's; nor can a dish name the places of the gold that serve it, since held_at places an event or a work and part_of of role seen_here answers only for a class"
 notes: |
   Italian ice cream, lower in butterfat and denser than other styles; its invention is credited variously to

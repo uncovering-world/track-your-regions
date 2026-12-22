@@ -30,10 +30,13 @@ sources:
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
   - fact: "Nison-in burned entirely in the Ōnin War (1467-1477), in a year the pages do not give"
+    class: bounded-date
     missing: "a date known only by its bounds: the end of the first period is written as the century"
   - fact: "Nison-in's outer gate is by tradition a gate of Fushimi Castle, moved to the temple in 1613"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Nison-in's bell tower is dated only to the Keichō era (1596-1615)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A Tendai temple at the foot of Mount Ogura, named for its two main images, Shaka and Amida (Important Cultural

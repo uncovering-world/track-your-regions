@@ -34,6 +34,7 @@ sources:
   - https://en.wikipedia.org/wiki/Buddhist_Monuments_in_the_H%C5%8Dry%C5%AB-ji_Area
 unmodelled:
   - fact: "Hōryū-ji was rebuilt after the fire of 670 with its Kondō complete by 693 and the pagoda's and middle gate's figures finished by 711; the period it stood again is known only to start before 693"
+    class: bounded-date
     missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
 notes: |
   The temple of Prince Shōtoku, head of the Shōtoku school since 1950. The first temple, the Wakakusa-garan, burned

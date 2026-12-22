@@ -21,6 +21,7 @@ sources:
   - "https://egymonuments.gov.eg/en/museums/egyptian-museum/"
 unmodelled:
   - fact: "Khafre Enthroned was carved in the king's reign, about 2558-2532 BC"
+    class: field-scope
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The builder of the second pyramid of Giza on his throne, 1.68 m high, with the falcon Horus spreading its wings

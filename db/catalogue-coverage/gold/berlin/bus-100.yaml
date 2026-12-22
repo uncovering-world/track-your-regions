@@ -18,6 +18,7 @@ sources:
   - "https://www.berlin.de/en/tourism/bus-tours/"
 unmodelled:
   - fact: "Line 100 was made after Germany's reunification as the first bus line to join East and West Berlin"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   The tour of the city for the price of a bus ticket. Line 100 goes from Zoologischer Garten to Alexanderplatz by the Memorial Church, the Victory Column, Bellevue Palace, the Reichstag, Unter den Linden, Museum Island and the cathedral, and one may

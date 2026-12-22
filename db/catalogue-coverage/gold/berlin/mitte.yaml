@@ -20,6 +20,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Berlin-Mitte"
 unmodelled:
   - fact: "Mitte was made a borough of Berlin in 1920 out of the old city and its suburbs, and has been a quarter of the larger borough of the same name since 2001"
+    class: founding
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
 notes: |
   The heart of Berlin: the two old towns by the Spree, Museum Island, Unter den Linden, the Brandenburg Gate, Alexanderplatz and, in the north,

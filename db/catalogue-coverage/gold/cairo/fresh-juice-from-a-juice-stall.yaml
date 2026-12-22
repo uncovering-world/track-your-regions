@@ -16,8 +16,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
 unmodelled:
   - fact: "Juice stalls are found all over Egypt, and a traveller in Cairo expects to drink at one"
+    class: belongs-elsewhere
     missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, though Cairo's stalls are the ones a page tells of"
   - fact: "Fresh juice is sold at stalls spread over all of Cairo, at almost every place a visitor goes, and no page closes their list"
+    class: one-of-many-places
     missing: "a drink sold at an open set of stalls, none of which has a file"
 notes: |
   Fresh-pressed orange, lemon, mango, strawberry, guava or pomegranate from a street stall or shop, beside

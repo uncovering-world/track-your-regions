@@ -42,6 +42,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5634771"
 unmodelled:
   - fact: "Hambledon Cottage was put on the New South Wales State Heritage Register on 21 September 2012, and its keepers' page says that it is now on the National Heritage List as part of Parramatta's Colonial Farms"
+    class: designation
     missing: "a state's and a nation's own listing of a house, and their years"
 notes: |
   A cottage of the 1820s on the Macarthurs' land, across the way from their Elizabeth Farm. The family lent it to friends such as the archdeacon Thomas Hobbes Scott. The historical society

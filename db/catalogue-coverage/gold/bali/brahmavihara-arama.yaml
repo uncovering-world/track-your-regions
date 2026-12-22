@@ -27,7 +27,9 @@ sources:
   - "https://www.detik.com/bali/berita/d-8507899/5-vihara-buddha-di-bali-untuk-rayakan-waisak-2026-ada-yang-mirip-borobudur"
   - "https://www.openstreetmap.org/way/262475858"
 unmodelled:
-  - {fact: "Ida Bagus Giri founded the monastery in 1958 by the hot springs of Banjar, and it moved to its present ground in 1969 because the first was hard to reach", missing: "the founding of a community at another site, before the buildings that stand"}
+  - fact: "Ida Bagus Giri founded the monastery in 1958 by the hot springs of Banjar, and it moved to its present ground in 1969 because the first was hard to reach"
+    class: founding
+    missing: "the founding of a community at another site, before the buildings that stand"
 notes: |
   The largest Buddhist monastery on Bali, in the hills near Lovina: an orange roof, gold Buddhas, a small copy of
   Borobudur and carving that is Balinese all over. Its founder Bhante Giri is Ida Bagus Giri, whose son heads the

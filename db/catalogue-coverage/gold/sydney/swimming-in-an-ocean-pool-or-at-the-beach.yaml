@@ -17,6 +17,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Sydney"
 unmodelled:
   - fact: "Sydney swims at dozens of beaches and ocean pools, the Bondi Icebergs, Bronte Baths, Wylie's Baths, McIver's Ladies Baths and Mahon Pool among them"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The ocean pools, filled by the sea, are where to swim when the surf is too much.

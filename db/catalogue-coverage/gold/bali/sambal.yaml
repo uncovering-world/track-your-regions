@@ -26,6 +26,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Sambal stands on every table of Bali, which has a sambal of its own, the raw sambal matah"
+    class: belongs-elsewhere
     missing: "a food of many countries that an island's travellers expect: placed in Indonesia it is not listed in Bali, and its Balinese form is one of its kinds and no file"
 notes: |
   A paste of chillies pounded with shallots, garlic, salt and mostly shrimp paste, raw or fried, put beside nearly every

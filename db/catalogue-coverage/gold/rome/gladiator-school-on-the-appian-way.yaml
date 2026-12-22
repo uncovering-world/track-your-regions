@@ -16,6 +16,7 @@ sources:
   - https://www.slate.com/blogs/atlas_obscura/2013/12/20/duel_like_an_ancient_roman_at_this_gladiator_school_in_italy.html
 unmodelled:
   - fact: "The Gruppo Storico Romano runs a gladiator school on the Via Appia Antica, a two-hour class of sword training with a tour of its museum"
+    class: no-kind
     missing: "a kind of the register for a class in historical re-enactment; the survey line files it under no kind, and none of the register's activity kinds fits it"
 notes: |
   The school of the Gruppo Storico Romano, a re-enactment association founded on 21 April 1994 (Turismo Roma),

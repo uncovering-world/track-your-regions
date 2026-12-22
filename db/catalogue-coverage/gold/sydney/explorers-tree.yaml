@@ -22,6 +22,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5496187"
 unmodelled:
   - fact: "The Explorers Tree near Katoomba is held to be the one in which Blaxland, Lawson and Wentworth cut their initials in 1813, on the first crossing of the Blue Mountains by settlers; their journals do not name it, and it is first mentioned in 1867"
+    class: uncertain
     missing: "a claim about what happened at a place, held by some and doubted by others"
 notes: |
   A Blue Mountains ash that stood on Explorers Hill, also called Pulpit Hill, beside the Great Western Highway about 2

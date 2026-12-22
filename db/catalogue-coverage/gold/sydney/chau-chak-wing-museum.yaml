@@ -31,6 +31,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q113059363"
 unmodelled:
   - fact: "The Chau Chak Wing Museum joins the Nicholson Collection of antiquities, founded in 1860, the Macleay Collections of natural history and the University Art Collection, each older than it"
+    class: founding
     missing: "the founding of the collections that a museum joined, before it was built"
 notes: |
   The University of Sydney's museum on its Camperdown campus, across from the Main Quadrangle: antiquities of Egypt, Greece and Rome, the oldest natural history

@@ -22,6 +22,7 @@ sources:
   - https://andina.pe/agencia/noticia-tasteatlas-highlights-andeanspanish-fusion-in-cuscos-cuisine-947791.aspx
 unmodelled:
   - fact: "Cuy is eaten all over the Andes, from Colombia to Bolivia, and a visitor to Cusco expects it as the food of the region's feasts"
+    class: belongs-elsewhere
     missing: "a food of four countries that is a holiday food of one region: placed_in names the countries, and nothing says how much a Cusco traveller looks for it"
 notes: |
   Guinea pig, roasted, spit-roasted or fried flat under a stone (chactado), and often brought to the table whole. Wikivoyage calls it the

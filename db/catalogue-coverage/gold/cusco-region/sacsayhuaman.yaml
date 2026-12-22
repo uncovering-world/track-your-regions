@@ -27,6 +27,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "Sacsayhuamán's walls are dated only to the reigns of Pachacútec, Túpac Yupanqui and Huayna Cápac, between 1438 and 1527"
+    class: bounded-date
     missing: "bounds on a construction no page dates by year: its from and until are the first reign's start and the last one's end, which the statement gives as the years of building"
 notes: |
   The Inca citadel on the hill at Cusco's northern edge, at 3,700 m, 2 km from the main square: three zigzag walls of

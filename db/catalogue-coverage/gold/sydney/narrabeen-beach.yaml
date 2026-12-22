@@ -25,6 +25,7 @@ sources:
   - "https://www.sydney.com/articles/day-trip-to-the-northern-beaches"
 unmodelled:
   - fact: "The rock pool at North Narrabeen, at the northern end of Narrabeen Beach, was opened in March 1934"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   More than three kilometres of sand from Long Reef to the mouth of Narrabeen Lagoon, by sydney.com, which counts Collaroy

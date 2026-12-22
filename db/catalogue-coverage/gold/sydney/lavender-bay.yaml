@@ -19,8 +19,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q21907230"
 unmodelled:
   - fact: "The Lavender Bay Baths, also Cavill's Baths, a tidal swimming pool of 1910, once lay beside the ferry wharf of Lavender Bay"
+    class: field-scope
     missing: "a lost work on a natural bay, which states no construction of its own"
   - fact: "The painters Brett Whiteley and Peter Kingston lived above Lavender Bay"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   A small bay of the harbour beside the Harbour Bridge. The painters Brett Whiteley and Peter Kingston lived above it,

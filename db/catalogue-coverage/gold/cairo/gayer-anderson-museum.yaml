@@ -31,10 +31,13 @@ sources:
   - "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum"
 unmodelled:
   - fact: "The Damascus Room of the Gayer-Anderson Museum was made in Damascus in 1691 and set up here in 1937"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "The two houses of the Gayer-Anderson Museum were joined by a bridge at the third floor at a time that no page knows"
+    class: bounded-date
     missing: "a construction of unknown date: construction holds a start and an end, and neither is known"
   - fact: "Robert Gayer-Anderson lived in the houses of the Gayer-Anderson Museum from 1935 to 1942"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   Two Ottoman houses joined by a bridge, furnished by the British army doctor and collector Robert Gayer-Anderson, who

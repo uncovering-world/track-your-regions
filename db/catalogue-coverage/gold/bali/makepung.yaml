@@ -25,10 +25,13 @@ sources:
   - "https://www.nusabali.com/berita/150101/19-warisan-budaya-bali-lolos-wbtb-indonesia-tahun-2023"
 unmodelled:
   - fact: "Makepung grew out of the ploughing of the rice fields and spread around 1930"
+    class: first-date
     missing: "about when a sport began; construction is a building's period"
   - fact: "The races are run on several tracks around Negara, the All In One circuit at Pengambengan and the fields of Kaliakah among them"
+    class: one-of-many-places
     missing: "an open set of tracks, none of which has a file; held_at states its venues whole"
   - fact: "Indonesia listed Makepung as national intangible heritage in 2013"
+    class: designation
     missing: "a state's designation of a sport and its year, which is no kind and no listing the model holds"
 notes: |
   Pairs of water buffaloes in horns of paint and flags drag a small cart and its driver down an earth track at full run. The

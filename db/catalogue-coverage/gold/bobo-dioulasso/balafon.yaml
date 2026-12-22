@@ -21,6 +21,7 @@ sources:
   - "https://libreinfo.net/bobo-dioulasso-les-infrastructures-culturelles-se-meurent-les-acteurs-sindignent/"
 unmodelled:
   - fact: "The balafon is played across West Africa, and Bobo-Dioulasso calls itself its capital"
+    class: belongs-elsewhere
     missing: "a music of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
 notes: |
   A xylophone of hardwood keys over calabashes, and the music made on it at feasts, funerals and in the bars. The

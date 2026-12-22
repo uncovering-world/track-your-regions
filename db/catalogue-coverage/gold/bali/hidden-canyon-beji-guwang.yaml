@@ -19,6 +19,7 @@ sources:
   - "https://www.openstreetmap.org/node/5572544413"
 unmodelled:
   - fact: "The canyon at Guwang was opened to visitors in October 2015"
+    class: first-date
     missing: "the year a natural place was opened to visitors; stood and construction are a building's"
 notes: |
   A narrow river gorge with walls the water has carved, at the village of Guwang near Sukawati. It is a walk in the

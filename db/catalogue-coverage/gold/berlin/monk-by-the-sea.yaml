@@ -22,6 +22,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Der_Mönch_am_Meer"
 unmodelled:
   - fact: "The Monk by the Sea was painted between 1808 and 1810"
+    class: field-scope
     missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   A small figure on a strip of shore before an empty sea and sky, 110 by 171.5 cm. King Frederick William III bought it with its

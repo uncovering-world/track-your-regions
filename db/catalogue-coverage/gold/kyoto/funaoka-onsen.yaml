@@ -27,6 +27,7 @@ sources:
   - https://en.wikipedia.org/wiki/Funaoka_Onsen
 unmodelled:
   - fact: "Funaoka Onsen fell on hard times in the war and after it, and reopened as an ordinary public bath in 1947; when it closed is not known"
+    class: bounded-date
     missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
 notes: |
   A neighbourhood public bath (sentō) of Kyoto at the south foot of Funaokayama, on the south side of

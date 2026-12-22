@@ -31,6 +31,7 @@ sources:
   - https://ja.wikipedia.org/wiki/石山寺
 unmodelled:
   - fact: "Ishiyama-dera's great east gate is dated only to the Keichō era (1596-1615), when Yodo-dono had it all but newly built"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A Tō-ji Shingon temple on the Seta River at the south end of Lake Biwa, built on outcrops of wollastonite (a

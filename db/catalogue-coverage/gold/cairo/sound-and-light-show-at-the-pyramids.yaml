@@ -27,6 +27,7 @@ sources:
   - "https://www.elbalad.news/7156861"
 unmodelled:
   - fact: "The sound and light show at Giza opened in 1960 by its company, and in 1961 or the early 1960s by Wikipedia"
+    class: first-date
     missing: "the year a recurring show or festival was first held; occurrence holds the days of one edition; and the sources differ on it"
 notes: |
   The show has been stopped since the end of December 2025, so ask whether the new one has opened before you pay for a

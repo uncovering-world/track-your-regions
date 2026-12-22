@@ -22,6 +22,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Kyoto/Higashiyama
 unmodelled:
   - fact: "The rickshaw was invented in Tokyo in 1869 and first plied its streets in 1870, and first served tourists in 1970 at Hida-Takayama, from where it spread to Kyoto and other old towns"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
 notes: |
   A ride in a two-wheeled cart pulled by a runner, today a sightseeing tour in old towns: the puller is a guide to

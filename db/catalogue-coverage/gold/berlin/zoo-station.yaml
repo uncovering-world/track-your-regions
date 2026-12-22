@@ -26,8 +26,10 @@ sources:
   - "https://de.wikipedia.org/wiki/Bahnhof_Berlin_Zoologischer_Garten"
 unmodelled:
   - fact: "Travellers go to the Zoologischer Garten station as the place of the book and the film Christiane F. – Wir Kinder vom Bahnhof Zoo"
+    class: no-kind
     missing: "a kind for the places of films and books, which no kind of the list takes"
   - fact: "The Zoologischer Garten station is a protected monument, number 09040500 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The chief station of West Berlin: from 18 May 1952 it was the only one with long-distance trains there, on two platforms. The big trains left it for the new

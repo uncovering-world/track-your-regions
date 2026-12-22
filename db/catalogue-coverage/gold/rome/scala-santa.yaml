@@ -28,6 +28,7 @@ sources:
   - https://it.wikipedia.org/wiki/Scala_Santa
 unmodelled:
   - fact: "The Scala Santa's sanctuary stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status"
+    class: extraterritorial
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 notes: |
   Twenty-eight marble steps, by tradition those of Pilate's praetorium, climbed only on one's knees, in the

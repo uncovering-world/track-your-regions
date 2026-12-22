@@ -30,6 +30,7 @@ sources:
   - "https://www.bennelong.com.au/"
 unmodelled:
   - fact: "A restaurant called Bennelong was in the Sydney Opera House before 2001, when Guillaume Brahimi won the contract to run it and renamed it"
+    class: founding
     missing: "a place's first use under the same name before the years a page gives"
 notes: |
   Dinner in one of the sails of the Opera House, with the harbour outside the glass. Guillaume Brahimi's restaurant in

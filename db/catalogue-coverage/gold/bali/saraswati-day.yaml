@@ -21,6 +21,7 @@ sources:
   - https://www.idntimes.com/life/inspiration/kalender-bali-2026-00-17z4g-xvz4fx
 unmodelled:
   - fact: "Saraswati Day comes every 210 days, in 2026 on 4 April and on 31 October"
+    class: moving-season
     missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
 notes: |
   The day knowledge came down to earth. Books, palm-leaf manuscripts and whatever holds learning are laid out and given

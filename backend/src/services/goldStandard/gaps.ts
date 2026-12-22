@@ -2,8 +2,8 @@
  * The gap register tallied by class (#3294, ADR-0270 decision 5): what the model lacks, counted by how many cities
  * met it and how many facts, so the model's changes are chosen by what recurs rather than by one city.
  *
- * The files are `gold/gaps.yaml` and `gold/gap-classes.yaml`; `gold:check` holds them to each other, and this
- * module only counts.
+ * The facts are the subjects' own (`unmodelled`), each under a class of `gold/gap-classes.yaml`; `gold:check` holds
+ * the two to each other, and this module only counts.
  */
 import { table } from './compare/report.js';
 import { WORLD } from './validate.js';
@@ -18,7 +18,7 @@ export interface GapRow {
   /** the cities the class was met in, by name, sorted */
   cities: string[];
   subjects: number;
-  /** the first fact of the class, as the register lists it */
+  /** the first fact of the class, in the order the files are read */
   example: string;
 }
 

@@ -21,6 +21,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/warringah/collaroy-beach/collaroy"
 unmodelled:
   - fact: "The rock pool of Collaroy Beach was officially opened in 1926, though it was there earlier, and deepened in 1937"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   The southern end of the long strand that goes on as Narrabeen Beach, 3.4 kilometres together. It is partly sheltered from

@@ -28,6 +28,7 @@ sources:
   - "https://www.eastershow.com.au/ticket-information/"
 unmodelled:
   - fact: "The Sydney Royal Easter Show was first held in 1823, at Parramatta"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The country comes to the city: cattle, horses and other livestock are judged, axemen race through logs, and there are rides, displays of produce and a pavilion of showbags for the children. The Royal Agricultural Society of New South Wales, founded in 1822, runs it.

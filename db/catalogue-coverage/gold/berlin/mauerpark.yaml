@@ -41,6 +41,7 @@ sources:
   - "https://gruen-berlin.de/projekte/parks/mauerpark/service-infos"
 unmodelled:
   - fact: "The 300 m of the inner Wall on the bank in Mauerpark have been a protected monument since 2001"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A long meadow on the old death strip, full on Sundays: the flea market with some 400 stalls, street musicians, and from spring to autumn karaoke

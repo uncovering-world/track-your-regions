@@ -19,6 +19,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Indonesia listed Arak Bali as national intangible heritage in 2022"
+    class: designation
     missing: "a state's designation of a drink and its year; no kind of drink holds a listing"
 notes: |
   The clear, strong spirit of Bali, distilled from soured palm wine, tuak, in village stills. The governor's rule of 2020 on

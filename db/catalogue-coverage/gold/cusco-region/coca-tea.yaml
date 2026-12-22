@@ -23,6 +23,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "Coca tea is a drink of the whole Andes, and hotels in Cusco offer it to arriving guests against altitude sickness"
+    class: belongs-elsewhere
     missing: "a drink of six countries that greets the visitor to one city; no field ties it to Cusco without making it Cusco's"
 notes: |
   An infusion of coca leaves, greenish yellow and slightly bitter, offered in most hotels in Cusco against the height. Wikivoyage

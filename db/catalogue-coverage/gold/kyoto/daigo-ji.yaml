@@ -32,6 +32,7 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Daigo-ji's Kondō was moved from Mangan-ji in Kii Province, the move begun in 1598 for Toyotomi Hideyoshi and finished in 1600"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Daigo school of Shingon, in two precincts an hour's steep walk apart: Shimo-Daigo at the

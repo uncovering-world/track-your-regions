@@ -28,8 +28,10 @@ sources:
   - https://www.japan-guide.com/e/e3912.html
 unmodelled:
   - fact: "Jōjakkō-ji's main hall is the guest hall of Fushimi Castle and its Niōmon a gate of Honkoku-ji of the Jōwa era (1345-1350), moved to the temple in the Keichō era and in 1616"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Jōjakkō-ji's main hall is dated only to the Keichō era (1596-1615)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A Nichiren temple on the slope of Mount Ogura, on the site held to be that of Fujiwara no Teika's Ogura villa.

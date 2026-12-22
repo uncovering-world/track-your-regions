@@ -23,8 +23,10 @@ sources:
   - "https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html"
 unmodelled:
   - fact: "The Bali Kite Festival is held on the beach of Padang Galak at Kesiman Petilan, north of Sanur"
+    class: belongs-elsewhere
     missing: "a beach at the edge of a city, which is no region and has no file for held_at to name"
   - fact: "Indonesia listed Bali's traditional kites as national intangible heritage in 2024"
+    class: designation
     missing: "a state's designation of a custom and its year; no kind of a feast holds a listing"
 notes: |
   Teams of the banjars, each with its flags and its gamelan, fly kites up to ten metres long: the bebean, a fish; the

@@ -17,6 +17,7 @@ sources:
   - https://en.wikipedia.org/wiki/Chūgū-ji
 unmodelled:
   - fact: "Chūgū-ji's bodhisattva in meditation is of the Asuka period"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Not a survey line: the half-seated pensive bodhisattva of camphor wood, 132 cm (87 cm seated), black-lacquered

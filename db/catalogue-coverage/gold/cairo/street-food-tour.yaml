@@ -16,6 +16,7 @@ sources:
   - "https://egyptianstreets.com/2021/07/04/bellies-en-route-egypts-first-food-tour-company-takes-on-heliopolis/"
 unmodelled:
   - fact: "Food walks of Downtown and Islamic Cairo are led by several companies, and each picks its own stops"
+    class: one-of-many-places
     missing: "a round offered by an open set of guides with stops of their own, which held_at would have to name whole"
 notes: |
   Bellies En-Route, by Egyptian Streets the first food tour company of Egypt, started in 2016, leads one through

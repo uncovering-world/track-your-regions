@@ -41,8 +41,10 @@ sources:
   - "https://www.openstreetmap.org/relation/16566"
 unmodelled:
   - fact: "The remains of the Wall on Bernauer Straße were put under protection as a monument on 2 October 1990"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The 70 m of border at the Berlin Wall Memorial were set up again in 1998, some of the wall's pieces and the watchtower from other stretches"
+    class: reused-part
     missing: "a structure built with parts of other places: no relation says it holds them"
 notes: |
   1.4 km of the former border strip along Bernauer Straße, where the housefronts were in the East and the pavement in the West. The one

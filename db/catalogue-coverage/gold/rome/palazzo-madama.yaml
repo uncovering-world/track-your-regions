@@ -35,6 +35,7 @@ sources:
   - https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)
 unmodelled:
   - fact: "Palazzo Madama's original core was built between 1479, when the land was given, and January 1503, when it was bequeathed; no closer date is known"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The Medici's Roman palace beside Piazza Navona, bought by Cardinal Giovanni de' Medici, later Leo X, in 1505,

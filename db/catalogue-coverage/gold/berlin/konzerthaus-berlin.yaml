@@ -55,10 +55,13 @@ sources:
   - "https://www.konzerthaus.de/en/impressum"
 unmodelled:
   - fact: "Two theatres stood on the ground of the Konzerthaus before it: Johann Boumann's French playhouse of 1776, and Carl Gotthard Langhans's National Theatre, opened in 1802 and burnt down on 29 July 1817"
+    class: founding
     missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
   - fact: "Schinkel had to build the foundations, part of the walls and the portico's columns of the burnt National Theatre into the Konzerthaus"
+    class: reused-part
     missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
   - fact: "The Konzerthaus is a protected monument on Berlin's list, number 09065015"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Schinkel's theatre between the two domes of the Gendarmenmarkt, built under Heinrich Bürde and Wilhelm Berger.

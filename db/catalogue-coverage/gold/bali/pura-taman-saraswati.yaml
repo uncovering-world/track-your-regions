@@ -28,6 +28,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Ubud"
 unmodelled:
   - fact: "The inner sanctum of Pura Taman Saraswati is for worshippers; a visitor sees the pond and the outer court"
+    class: part-state
     missing: "courts shut to visitors: access and closure speak of the whole temple"
 notes: |
   The temple of the goddess of learning in the middle of Ubud, at the end of a straight walk between two halves of a

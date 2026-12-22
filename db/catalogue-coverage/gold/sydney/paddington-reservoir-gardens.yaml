@@ -42,6 +42,7 @@ sources:
   - "https://www.openstreetmap.org/relation/2943469"
 unmodelled:
   - fact: "The Paddington Reservoir was put on the New South Wales State Heritage Register on 2 April 1999, after the National Trust had classified it in 1985"
+    class: designation
     missing: "a state's and a trust's listings of a building and their years"
 notes: |
   A sunken garden among the brick vaults of a reservoir of the 1860s on Oxford Street. The water came from the Botany

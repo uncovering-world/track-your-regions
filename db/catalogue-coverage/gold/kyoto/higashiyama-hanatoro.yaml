@@ -21,6 +21,7 @@ sources:
   - https://www.pref.kyoto.jp/kanko/news/2021/r3hanatouro.html
 unmodelled:
   - fact: "The Higashiyama Hanatōro was first lit in March 2003, the first of Kyoto's Hanatōro"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   An evening illumination of the lanes at the foot of the Higashiyama hills in early spring, with lanterns made in

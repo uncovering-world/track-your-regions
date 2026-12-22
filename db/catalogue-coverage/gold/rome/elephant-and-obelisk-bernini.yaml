@@ -22,6 +22,7 @@ sources:
   - https://en.wikipedia.org/wiki/Elephant_and_Obelisk
 unmodelled:
   - fact: "The obelisk Bernini's elephant carries was raised by Pharaoh Apries at Sais about 580 BC and found in 1665 beside Santa Maria sopra Minerva; the monument was unveiled in 1667"
+    class: reused-part
     missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
 notes: |
   Designed by Bernini for Alexander VII and unveiled in 1667 in Piazza della Minerva, beside Santa Maria sopra

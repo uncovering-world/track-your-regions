@@ -17,8 +17,10 @@ sources:
   - https://ja.wikipedia.org/wiki/紅葉
 unmodelled:
   - fact: "Kyoto's autumn colours are seen across the city and its hills, at Tōfuku-ji, Arashiyama, Kiyomizu-dera, Eikandō, Nanzen-ji, Sanzen-in in Ōhara, Kurama and Kibune and many other temples; the guide's list is of its most popular spots, and no source gives a closed list"
+    class: one-of-many-places
     missing: "a subject met at an open set of places, none of them its own; held_at is stated whole, and no source closes the list"
   - fact: "Admiring the autumn leaves is said to have begun in the Heian period, when the branches were broken off and held in the palm to be looked at"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   Momijigari, the outing to see the autumn leaves; the Japanese page names Kyoto's shrines and temples among the

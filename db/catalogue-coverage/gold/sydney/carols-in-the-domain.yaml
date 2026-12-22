@@ -22,6 +22,7 @@ sources:
   - "https://www.salvationarmy.org.au/our-faith/christmas/events/carols-in-the-domain/"
 unmodelled:
   - fact: "Carols in the Domain was first held in 1983"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   One of Australia's largest free Christmas events: people sit on the grass of the park on a summer evening and sing with the stars, the orchestra and the choirs on the stage. It is broadcast live, and candle bags are sold for charity.

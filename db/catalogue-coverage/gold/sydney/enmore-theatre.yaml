@@ -49,6 +49,7 @@ sources:
   - "https://www.openstreetmap.org/way/175699808"
 unmodelled:
   - fact: "The Enmore Theatre was put on the local heritage list, now that of the Inner West Council, on 12 December 2011, and is classified by the National Trust and listed by the Australian Institute of Architects"
+    class: designation
     missing: "a council's, a trust's or an institute's listing of a building, and its year"
 notes: |
   Sydney's longest-running live theatre, a picture palace of the suburbs that became a house for bands and comedians. It holds 1,700 seated or 2,500 with the seats out. The Rolling Stones, Bob Dylan and Coldplay have played it. On 3 March 2022 the dance floor gave way during a concert; nobody was hurt and the shows went on.

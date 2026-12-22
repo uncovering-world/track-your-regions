@@ -18,6 +18,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ubud
 unmodelled:
   - fact: "Yoga is taught at many studios of Ubud, The Yoga Barn the one named most"
+    class: one-of-many-places
     missing: "an open set of studios; held_at names the town and cannot name them"
 notes: |
   Ubud is where Bali's yoga gathered: halls open to the trees, classes for every level, breathing, sound

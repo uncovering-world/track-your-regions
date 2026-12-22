@@ -28,6 +28,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Giza"
 unmodelled:
   - fact: "The Pyramid of Khafre was built in Khafre's reign, c. 2558-2532 BC, about 2550 BC by its infobox"
+    class: bounded-date
     missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   The second pyramid of Giza, tomb of Khafre, son of Khufu. It was 143.5 m high and stands 136.4 m now, on a base of

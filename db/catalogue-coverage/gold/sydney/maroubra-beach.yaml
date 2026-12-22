@@ -21,6 +21,7 @@ sources:
   - "https://www.openstreetmap.org/relation/2251446"
 unmodelled:
   - fact: "Maroubra Beach was named a National Surfing Reserve in 2006, the second beach of Australia after Bells Beach"
+    class: designation
     missing: "a surfers' body's reserve over a stretch of coast and its date"
 notes: |
   About a kilometre of sand on Maroubra Bay, with strong, hollow waves that draw serious surfers all year. The name is

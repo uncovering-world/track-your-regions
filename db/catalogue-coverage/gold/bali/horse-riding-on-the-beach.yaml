@@ -19,6 +19,7 @@ sources:
   - https://finnsbeachclub.com/guides/bali-horseback-riding/
 unmodelled:
   - fact: "Stables at Sanur, Saba, Yeh Gangga, Canggu and elsewhere take riders out"
+    class: one-of-many-places
     missing: "an open set of stables; held_at would have to state it whole, and none has a file"
 notes: |
   A ride along the sand on a quiet horse, with a guide beside it.

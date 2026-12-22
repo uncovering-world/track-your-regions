@@ -41,8 +41,10 @@ sources:
   - "https://www.visitberlin.de/en/kloster-chorin"
 unmodelled:
   - fact: "Chorin Abbey was founded in 1258 as Mariensee on an island in the Parsteiner See and moved to its present ground on 8 September 1273"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
   - fact: "Chorin Abbey is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A Cistercian abbey of red brick by a lake in the woods of the Schorfheide, some 50 km north-east of Berlin: a roofed church without its

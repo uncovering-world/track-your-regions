@@ -23,6 +23,7 @@ sources:
   - https://www.culturacusco.gob.pe/parques/saqsaywaman/
 unmodelled:
   - fact: "Amaru Marka Wasi was possibly the residence of Amaru Yupanqui, Pachacútec's eldest son"
+    class: uncertain
     missing: "a use held as possible: a use states what the place was, and nothing marks it as a conjecture"
 notes: |
   A rock outcrop with Inca walls at its foot, on the plateau above Cusco, between Q'enqo and Puka Pukara,

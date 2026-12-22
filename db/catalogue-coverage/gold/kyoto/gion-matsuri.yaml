@@ -18,8 +18,10 @@ sources:
   - https://ja.wikipedia.org/wiki/祇園祭
 unmodelled:
   - fact: "The Gion Matsuri is traced to the goryō-e of 869, when 66 halberds were raised to drive out the plague, and was held every year from 970"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "UNESCO put the Yamahoko float ceremony of the Gion Matsuri on its Representative List in 2009"
+    class: designation
     missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
 notes: |
   Yasaka Shrine's festival, held through the whole of July and known above all for its two processions of yamaboko

@@ -12,6 +12,7 @@ sources:
   - https://en.wikipedia.org/wiki/Stefano_Callegari_(chef)
 unmodelled:
   - fact: "The trapizzino was created in 2008 by Stefano Callegari at 00100, his shop in Testaccio"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 notes: |
   Pizza dough filled with Rome's traditional dishes, its name a blend of tramezzino and pizza. The

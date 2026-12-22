@@ -22,6 +22,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/attractions/rosehill-gardens-racecourse"
 unmodelled:
   - fact: "The Golden Slipper was first run in 1957"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The richest race in the world for horses two years old: 1,200 metres on turf, for five million dollars.

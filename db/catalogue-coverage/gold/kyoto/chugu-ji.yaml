@@ -25,8 +25,10 @@ sources:
   - https://ja.wikipedia.org/wiki/中宮寺
 unmodelled:
   - fact: "Chūgū-ji was founded as a nunnery in the first half of the 7th century, by tradition by Prince Shōtoku for his mother, about 500 m east of its present ground, where its first golden hall and pagoda were excavated from 1963 (the Chūgū-ji ruins, a Historic Site)"
+    class: founding
     missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Chūgū-ji moved to its present ground at about the end of the 16th century, in a year no page gives"
+    class: bounded-date
     missing: "a date known only by its bounds: the start is written as the decade the estimate points to"
 notes: |
   A nunnery of the Shōtoku school beside the East Precinct (Tōin) of Hōryū-ji, which it has been at one with

@@ -31,8 +31,10 @@ sources:
   - "https://de.wikipedia.org/wiki/Landwehrkanal"
 unmodelled:
   - fact: "The Landwehrkanal is a canal, which travellers walk along for its banks and cafés"
+    class: no-kind
     missing: "a kind for a canal as a whole: the bridges kind takes its locks and lifts and leaves the canal itself out"
   - fact: "The walls of the Landwehrkanal with their railings and stairs are a protected monument, number 09050364 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A canal from the Spree at the east harbour to the Spree in Charlottenburg, dug south of the old city to take the barges off the river. People walk, sit and

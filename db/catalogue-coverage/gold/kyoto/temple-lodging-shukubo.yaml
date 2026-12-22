@@ -18,6 +18,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Kyoto/Arashiyama
 unmodelled:
   - fact: "The shukubō is a temple lodging of the whole country that a traveller in Kyoto expects to stay at there, many of Kyoto's temples running one"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
 notes: |
   A lodging within a Buddhist temple where visitors may stay overnight; built for monks and worshippers, most now

@@ -30,6 +30,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/attractions/golden-age-cinema-and-bar"
 unmodelled:
   - fact: "Paramount House in Sydney's Surry Hills, where the Golden Age Cinema is, is listed as heritage"
+    class: designation
     missing: "a council's, a trust's or an institute's listing of a building, and its year"
 notes: |
   A small cinema and a bar in the basement of the Art Deco house from which Paramount Pictures sent out its films, whose screening room was there too. It plays old and new films, and on Saturday nights there is free live music in the bar.

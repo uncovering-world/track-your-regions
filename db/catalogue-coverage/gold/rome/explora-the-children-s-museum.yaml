@@ -18,6 +18,7 @@ sources:
   - https://www.wikidata.org/wiki/Q55377956
 unmodelled:
   - fact: "Explora is a children's museum, where children learn through play"
+    class: no-kind
     missing: "a kind of the register for a children's museum; the survey line files it under no kind, and none of the register's museum kinds fits it"
 notes: |
   Rome's children's museum, in a pavilion at Via Flaminia 82, a few steps from Piazza del Popolo and Piazzale

@@ -18,8 +18,7 @@ reviewed, and the annotation guidelines.
 db/catalogue-coverage/gold/
   registry.generated.json   the field table as JSON, for a reader outside the backend
   schema.generated.json     the JSON Schema of a gold file, for an editor
-  gaps.yaml                 what the model could not hold, each fact under a class
-  gap-classes.yaml          the gaps' classes, each with its definition
+  gap-classes.yaml          the classes of what the model could not hold, each with its definition
   <city>/                   a city, named by its survey region's slug (regions.jsonl)
     city.yaml               whether the city is complete, the fields it has annotated, and the survey lines
                             it leaves out, each with its reason
@@ -132,8 +131,9 @@ notes: |
 - **`sources`** are the pages the file was written from. A statement can name its own `source`.
   `judgement` stands for the annotator's word, and its `note` says why. The place's `website` is among the
   `sources` only if it was read.
-- **`unmodelled`** lists the facts about this subject that the model could not hold, each with what it
-  lacks. The same fact goes into `gaps.yaml`, word for word, and the check refuses a file whose fact is missing there.
+- **`unmodelled`** lists the facts about this subject that the model could not hold, each with the `class` of
+  the gap (`gap-classes.yaml`) and what is `missing`. The files hold the only copy: together they are the gap
+  register, and `npm run gold:gaps` reads it from them.
 
 ### A statement
 
@@ -222,7 +222,6 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - a field of one value stated twice;
 - in a city whose `city.yaml` says `complete: true`, a survey line with no file and no reason to skip it;
 - a relation sourced by Wikidata alone;
-- a gap naming no gold file, and a file's `unmodelled` fact that `gaps.yaml` does not list under it;
 - a gap whose class `gap-classes.yaml` does not define, a class defined twice, and a class no gap is in;
 - in a city's declaration, a field the table retired or does not have, a machinery field, and a field at
   another version than the table's;
@@ -608,7 +607,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **A phase known only by its bounds is written as those bounds, and recorded as a gap.** A pope's
   pontificate or "before 132" is not a period of building, and the model has no form for a bound. So the
   statement takes the bounds as its `from` and `until` and says so in its note, and the subject's
-  `unmodelled` and `gaps.yaml` record what is lost. A chapel known only to have been built under Paschal I
+  `unmodelled` records what is lost. A chapel known only to have been built under Paschal I
   is written `0817`–`0824`, the years of his pontificate.
 - **Uses, makers and access are stated whole.**
   - A place's earlier uses are written beside its current one: Palazzo Chigi's embassies and ministries
@@ -658,8 +657,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
   A closure of a few days at the New Year is a season rule too, not a `season`: it is opening hours.
   The same holds of a house shut at Christmas each year: a `closure` is a span of its own dates.
-- **What the model cannot hold** goes into the file's `unmodelled` and into `gaps.yaml`: the fact, the
-  subject, and what is missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
+- **What the model cannot hold** goes into the file's `unmodelled`: the fact, its class, and what is
+  missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
   - Each gap names its `class` from `gap-classes.yaml`, whose definitions say what the model lacks in
     words that hold across cities. A gap's `missing` says it for this fact; its class says which recurring
     lack it is, so that one lack met in several cities, and written in other words, is counted as one.

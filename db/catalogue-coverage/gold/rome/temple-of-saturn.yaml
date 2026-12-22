@@ -28,6 +28,7 @@ sources:
   - https://en.wikipedia.org/wiki/Temple_of_Saturn
 unmodelled:
   - fact: "The present Temple of Saturn was rebuilt after a fire in 360, at a date not known more closely"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The present ruins, eight columns of the porch, are the third temple, rebuilt after a fire in 360; the first is

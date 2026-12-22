@@ -20,6 +20,7 @@ sources:
   - https://id.wikipedia.org/wiki/Tumpek_Uduh
 unmodelled:
   - fact: "A tumpek comes every 35 days, and each of the six every 210 days"
+    class: moving-season
     missing: "days of a 210-day calendar, which wander through the solar year; no months of a season hold them"
 notes: |
   Six days, each for one sort of thing a life rests on. Landep: blades and all that is made of metal, and so today the

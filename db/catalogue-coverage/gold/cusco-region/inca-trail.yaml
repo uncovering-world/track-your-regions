@@ -37,6 +37,7 @@ sources:
   - https://elperuano.pe/noticia/310370-machu-picchu-nuevo-sistema-permitira-comprar-entradas-hasta-con-un-ano-de-anticipacion
 unmodelled:
   - fact: "The Inca road to Machu Picchu is given to Pachacútec, who reigned about 1438-1471"
+    class: bounded-date
     missing: "a road's building known only by the reign it is given to; a construction needs its own start and end"
 notes: |
   The walk to Machu Picchu along an Inca road, past Patallacta, Runkuraqay, Sayaqmarka, Phuyupatamarca, Intipata and

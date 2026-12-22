@@ -16,6 +16,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ubud
 unmodelled:
   - fact: "Guides name fourteen cooking schools across Bali and two dozen in Ubud alone"
+    class: one-of-many-places
     missing: "an open set of schools; held_at would have to state it whole, and none has a file"
 notes: |
   Half a day that mostly begins at a market in the morning, goes on to grinding the spice paste by hand, and ends at the table

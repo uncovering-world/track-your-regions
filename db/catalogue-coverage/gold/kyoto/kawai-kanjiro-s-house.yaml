@@ -24,6 +24,7 @@ sources:
   - https://en.wikipedia.org/wiki/Kawai_Kanjirō
 unmodelled:
   - fact: "The potter Kawai Kanjirō lived and worked in his house in Kyoto from 1937 until he died on 18 November 1966"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   The house and workshop the potter Kawai Kanjirō (1890-1966) designed on the model of the farmhouses of his

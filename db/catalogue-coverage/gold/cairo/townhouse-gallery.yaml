@@ -27,6 +27,7 @@ sources:
   - "https://www.openstreetmap.org/way/769165203"
 unmodelled:
   - fact: "The Townhouse Gallery was founded by William Wells and Yasser Gerab in 1998 and stopped its work in 2019, while its house stands"
+    class: founding
     missing: "an institution's founding and its end, apart from the building it was in"
 notes: |
   An independent, non-profit space for contemporary art, in a street of car mechanics downtown, with the Factory, an

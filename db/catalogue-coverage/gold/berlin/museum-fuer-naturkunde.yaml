@@ -37,8 +37,10 @@ sources:
   - "https://www.museumfuernaturkunde.berlin/en/museum/museums-evolution-zukunftsplan/bau/"
 unmodelled:
   - fact: "The historic Bird Hall of the Museum für Naturkunde is shut for restoration, while the dinosaur hall and the other galleries are open"
+    class: part-state
     missing: "a closure of a part of a building while the rest is open"
   - fact: "Berlin's natural history museum was founded in 1810 with the university, and moved into its present building in 1889"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   It shows the tallest mounted dinosaur in the world and the T. rex Tristan Otto, both with files of

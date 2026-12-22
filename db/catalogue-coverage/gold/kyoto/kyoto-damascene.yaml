@@ -15,6 +15,7 @@ sources:
   - https://www.pref.kyoto.jp/senshoku/dento.html
 unmodelled:
   - fact: "Kyō-zōgan is a Kyōmono designated craft of Kyoto Prefecture"
+    class: designation
     missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   Gold and silver inlaid into a fine cross-hatched iron ground, finished with lacquer so that the metals shine on

@@ -25,6 +25,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
 unmodelled:
   - fact: "The house of Simonds was founded in Cairo in 1898, and no page says at which of its addresses"
+    class: founding
     missing: "a business's founding, apart from its use of the building it is met in today"
 notes: |
   An old café and bakery with a small stand-up bar in Zamalek's main street, loved for cappuccino and pastry. The

@@ -18,6 +18,7 @@ sources:
   - "https://www.nationalparks.nsw.gov.au/things-to-do/guided-tours/aboriginal-cultural-cruise-sydney-harbour"
 unmodelled:
   - fact: "Aboriginal guides lead tours in The Rocks, the Royal Botanic Garden, Barangaroo and Bondi, on the water and over the arch of the bridge"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The city as the Gadigal and their neighbours know it, told by First Nations guides. In The Rocks the Aboriginal

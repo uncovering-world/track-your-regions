@@ -24,6 +24,7 @@ sources:
   - https://www.wikidata.org/wiki/Q59652236
 unmodelled:
   - fact: "Penglipuran is believed to have been settled from Bayung Gede in the reign of I Dewa Gede Putu Tangkeban III, while its own site puts it in the 14th century"
+    class: uncertain
     missing: "a founding that is only believed, with two versions; no field holds a doubtful founding beside another"
 notes: |
   A highland village kept to its old plan: one paved street climbs to the temple, and on both sides stand house gates of one

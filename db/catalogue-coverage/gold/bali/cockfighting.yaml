@@ -21,8 +21,10 @@ sources:
   - "https://id.wikipedia.org/wiki/Kitab_Undang-Undang_Hukum_Pidana_Indonesia"
 unmodelled:
   - fact: "Tajen is held in villages all over Bali, at temples when a rite calls for blood and in rings out of the law's sight"
+    class: one-of-many-places
     missing: "a custom of an open set of villages; held_at would have to state every one"
   - fact: "Inscriptions of 933 and 944 of the saka reckoning, about AD 1011 and 1022, tell of tabuh rah, the rite of shed blood"
+    class: first-date
     missing: "the first record of a custom; construction is a building's period"
 notes: |
   Two things under one name. Tabuh rah is a rite: a few cocks fight at a temple, and the loser's blood is given to the

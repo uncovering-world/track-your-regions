@@ -15,6 +15,7 @@ sources:
   - https://antipode-bolivia.com/en-map-pisac-market
 unmodelled:
   - fact: "Several bakeries of Pisac bake bread and empanadas in wood-fired clay ovens, the hornos coloniales"
+    class: one-of-many-places
     missing: "a class of small places at an open set of addresses in one town; the gold can name only the town, and no page lists them"
 notes: |
   The bakeries of Pisac that bake bread and empanadas in wood-fired clay ovens, a stop on every market day. A class

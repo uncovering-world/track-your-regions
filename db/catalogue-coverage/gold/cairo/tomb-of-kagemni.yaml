@@ -28,6 +28,7 @@ sources:
   - "https://www.openstreetmap.org/way/1247572461"
 unmodelled:
   - fact: "The tomb of Kagemni was built when he was vizier in Teti's reign, c. 2345-2323 BC; no page gives the years of its building"
+    class: bounded-date
     missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
 notes: |
   The mastaba of Kagemni, vizier early in the reign of Teti, beside Mereruka's: 32 m square, of large limestone

@@ -32,6 +32,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/the-doss-house"
 unmodelled:
   - fact: "Unwin's Stores in The Rocks, where The Doss House is, were put on the New South Wales State Heritage Register on 10 May 2002"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   A whisky bar between the sandstone walls of a cellar of the 1840s, with fireplaces and some 150 bottles. sydney.com

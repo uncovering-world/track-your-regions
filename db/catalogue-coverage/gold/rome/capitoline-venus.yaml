@@ -21,6 +21,7 @@ sources:
   - https://it.wikipedia.org/wiki/Venere_capitolina
 unmodelled:
   - fact: "The Capitoline Venus is an Antonine marble copy of a lost late Hellenistic statue that derives from Praxiteles' Aphrodite of Knidos"
+    class: lost-original
     missing: a copy of an original that no longer exists
 notes: |
   Found on the Viminal under Clement X (1670-1676) near San Vitale; Benedict XIV bought it from the Stazi

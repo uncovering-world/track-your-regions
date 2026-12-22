@@ -31,8 +31,10 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Ryōan-ji's abbot's hall was built in 1606 as the abbot's hall of its sub-temple Seigen-in, and it and the imperial messenger's gate, once Seigen-in's Chinese gate, were moved here after the fire of 1797"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "The Zōroku-an tea house of Ryōan-ji and its tea garden are not open to visitors"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   A sub-temple of Myōshin-ji outside its precinct (Rinzai, Myōshin-ji school), on ground that was part of the

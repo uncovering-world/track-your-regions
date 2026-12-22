@@ -23,10 +23,13 @@ sources:
   - https://bali.idntimes.com/science/discovery/diantari-putri/64-budaya-bali-jadi-warisan-budaya-tak-benda-selama-7-tahun
 unmodelled:
   - fact: "Topeng is danced at temple rites all over Bali, and no page read names a stage where a visitor finds it on an ordinary evening"
+    class: one-of-many-places
     missing: "the open set of temples where a dance is given; held_at would have to state it whole"
   - fact: "Topeng Sidakarya is traced to a priest from Java, Brahmana Keling, who was turned away from Besakih in the reign of Dalem Waturenggong and cursed the king's rite"
+    class: uncertain
     missing: "an origin told as a legend, apart from a history known for certain"
   - fact: "Indonesia listed Topeng Sidakarya as national intangible heritage in 2015"
+    class: designation
     missing: "a state's designation of a dance and its year, which is no kind and no listing the model holds"
 notes: |
   Dance drama in wooden masks, of kenanga or pule wood, on the chronicles of Bali's kings. The masks are types: the strong

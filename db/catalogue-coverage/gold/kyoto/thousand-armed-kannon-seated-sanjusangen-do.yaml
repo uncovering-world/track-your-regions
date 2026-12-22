@@ -21,6 +21,7 @@ sources:
   - https://en.wikipedia.org/wiki/Sanjūsangen-dō
 unmodelled:
   - fact: "Tankei's seated Thousand-armed Kannon was begun in 1251 and finished in 1254"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Not a survey line: the principal image at the centre of the hall, between the two banks of the 1,001 standing

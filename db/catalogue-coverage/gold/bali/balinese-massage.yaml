@@ -20,6 +20,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Kuta
 unmodelled:
   - fact: "Balinese massage is given at spas, salons and on beaches in every resort of the island"
+    class: one-of-many-places
     missing: "the open set of places that offer a treatment; held_at would have to state it whole"
 notes: |
   A firm massage with scented oil that presses, rolls and strokes the skin and works on points of the body, with something of

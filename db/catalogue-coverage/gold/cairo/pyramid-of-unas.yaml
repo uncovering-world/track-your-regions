@@ -28,6 +28,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/هرم_أوناس"
 unmodelled:
   - fact: "The Pyramid of Unas was built in Unas's reign, c. 2375-2345 BC; no page gives the years of its building"
+    class: bounded-date
     missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   The pyramid of Unas, last king of the Fifth Dynasty, the smallest of the Old Kingdom: 43 m high when built, on a

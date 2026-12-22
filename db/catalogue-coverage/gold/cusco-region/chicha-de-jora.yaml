@@ -23,6 +23,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ollantaytambo
 unmodelled:
   - fact: "Chicha de jora is drunk from Bolivia to Costa Rica, and in Cusco it is the drink of the picanterías"
+    class: belongs-elsewhere
     missing: "a drink of five countries with a home in one city's taverns: the countries are placed, and the picanterías of Cusco, where a traveller drinks it, are not"
 notes: |
   A cloudy, sourish beer of sprouted maize, 1 to 3% strong, drunk from half-litre glasses. In the Cusco area the first

@@ -26,6 +26,7 @@ sources:
   - "https://babmsr.com/en/2025/12/04/demolition-of-cairos-historic-cemeteries-erases-1200-years-of-history"
 unmodelled:
   - fact: "Since 2020 parts of the City of the Dead have been cleared for highways, and by December 2025 the tombs around Sayyida Nafisa and the north of the Lesser Cemetery were almost gone"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   Cairo's belt of cemeteries under the Muqattam hill, some 6.4 km from north to south, begun beside Fustat in 642 and

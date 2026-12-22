@@ -44,8 +44,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q1192985"
 unmodelled:
   - fact: "Sydney Town Hall was put on the New South Wales State Heritage Register on 5 March 2010, and is on the former Register of the National Estate"
+    class: designation
     missing: "a state's listing of a building and its year"
   - fact: "The ground of Sydney Town Hall was the city's official burial ground from 1792 to 1820"
+    class: founding
     missing: "what was on a building's ground before it: stood and construction speak of the building"
 notes: |
   The sandstone town hall in the French style of the Second Empire, with a clock tower, a glass dome over the vestibule and the largest organ with tubular pneumatic action. It stands on

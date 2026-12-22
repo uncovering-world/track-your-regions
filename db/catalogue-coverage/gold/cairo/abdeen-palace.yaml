@@ -36,6 +36,7 @@ sources:
   - "https://www.elwatannews.com/news/details/7448103"
 unmodelled:
   - fact: "The upper floors of Abdeen Palace are reserved for visiting foreign dignitaries, while the museums on its lower floors are open"
+    class: part-state
     missing: "the access of one part of a building that has no file of its own: access speaks of the whole"
 notes: |
   The palace Khedive Ismail built to move the government down from the Citadel, on the site of a small mansion of

@@ -30,8 +30,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
 unmodelled:
   - fact: "The National Museum of Egyptian Civilization was officially opened on 3 April 2021, after a partial opening in 2017"
+    class: founding
     missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
   - fact: "The National Museum of Egyptian Civilization holds an ancient dye house, at least as old as the first century of the Fatimid period"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   Egypt from prehistory to our day in one museum at al-Fustat, by the lake of Ain el-Sira, on 33.5 feddans, some 14

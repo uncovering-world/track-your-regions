@@ -24,8 +24,10 @@ sources:
   - https://www.detik.com/bali/berita/d-8404838/pawai-ogoh-ogoh-saat-pengerupukan-di-catur-muka-dibatasi-hingga-pukul-00-00
 unmodelled:
   - fact: "The ogoh-ogoh parades as they are known today are thought to have grown up in the 1980s"
+    class: first-date
     missing: "when a custom began, and that only as an estimate; construction is a building's period"
   - fact: "Every banjar of Bali makes its ogoh-ogoh and carries it through its own streets; 78 of them were put down for the Catur Muka crossing of Denpasar in 2026"
+    class: one-of-many-places
     missing: "a custom kept in every village and quarter at once; held_at would have to state all of them"
 notes: |
   Giant demons of bamboo, paper and foam, weeks or months in the making by the young people of each banjar, are

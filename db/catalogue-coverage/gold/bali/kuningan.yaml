@@ -22,8 +22,10 @@ sources:
   - "https://www.balipost.com/news/2026/09/24/583957/Galungan-Kuningan-Jadi-WBTB,Pemprov-Bali...html"
 unmodelled:
   - fact: "Kuningan comes ten days after Galungan, every 210 days, and so in other months each time"
+    class: moving-season
     missing: "a feast of a 210-day calendar, which wanders through the solar year; no months of a season hold it"
   - fact: "Indonesia listed Galungan and Kuningan as national intangible heritage in 2025"
+    class: designation
     missing: "a state's designation of two feasts together and its year; no kind of a feast holds a listing"
 notes: |
   The last day of Galungan, when the ancestors go back. Yellow rice is offered, and the shrines are hung with tamiang, round

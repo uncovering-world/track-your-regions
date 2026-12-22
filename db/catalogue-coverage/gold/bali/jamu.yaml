@@ -16,10 +16,13 @@ sources:
   - https://www.detik.com/bali/berita/d-6407134/sandiaga-ingin-minuman-loloh-cemcem-dari-penglipuran-bali-mendunia
 unmodelled:
   - fact: "Jamu is a custom of Java first, and travellers on Bali are offered it in cafes and spas as part of the island"
+    class: belongs-elsewhere
     missing: "a custom of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali"
   - fact: "Indonesia listed jamu as national intangible heritage in 2019"
+    class: designation
     missing: "a state's designation of a custom and its year, which is no kind and no listing the model holds"
   - fact: "UNESCO put jamu wellness culture on its list of living heritage in December 2023"
+    class: designation
     missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
 notes: |
   Medicine to drink: roots, bark, leaves and fruit, boiled or pressed and taken against an ill or to stay well. In

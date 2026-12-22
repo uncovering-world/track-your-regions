@@ -23,6 +23,7 @@ sources:
   - "https://www.elwatannews.com/news/details/8273724"
 unmodelled:
   - fact: "Wadi Degla was made a nature reserve by the prime minister's decrees 47 and 3057 of 1999"
+    class: designation
     missing: "the year a protected area was designated over a place: the kind says that it is a reserve and not since when"
 notes: |
   A dry limestone valley in the desert east of Maadi, about 30 km long, with walls some 50 m high rich in marine

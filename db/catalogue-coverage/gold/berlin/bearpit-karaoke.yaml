@@ -18,6 +18,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Mauerpark"
 unmodelled:
   - fact: "The karaoke in the Mauerpark was first held in late February 2009"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   On a fine Sunday anyone may go down into the stone bowl of the Mauerpark, take the microphone from Joe Hatchiban and sing a favourite song to a couple of hundred strangers, sure of loud applause. He brings the

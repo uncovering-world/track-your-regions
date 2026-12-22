@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/things-to-do/tours/quarantine-ghost-tours/ghost-trackers"
 unmodelled:
   - fact: "Ghost tours are led at Parramatta, Campbelltown and Picton too"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   History by lantern light. The one to take is at the old Quarantine Station on North Head, where ships with sickness aboard were held and many of those who landed never left: every night a tour goes round its buildings, empty paths and burial grounds.

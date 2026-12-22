@@ -41,8 +41,10 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=896
 unmodelled:
   - fact: "The bishop's church of Cusco was the first church of El Triunfo from 1538 until the present cathedral was opened in 1654"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
   - fact: "Cusco Cathedral is built largely of red granite and andesite taken from the Inca walls of Sacsayhuamán"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The bishop's church of Cusco, on the ground of the Inca buildings Suntur Wasi and Kiswarkancha, by tradition the

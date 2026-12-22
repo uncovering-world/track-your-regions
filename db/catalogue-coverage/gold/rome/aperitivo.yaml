@@ -11,6 +11,7 @@ sources:
   - https://en.wikipedia.org/wiki/Ap%C3%A9ritif_and_digestif
 unmodelled:
   - fact: "The aperitivo, a drink before dinner, is an Italian custom that a traveller in Rome expects to keep there"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Italy it is not listed in Rome, and placing it in Rome too would claim it as Rome's"
 notes: |
   The pre-dinner drink, usually dry, often with something to eat. It belongs to Italy, Turin, where modern vermouth

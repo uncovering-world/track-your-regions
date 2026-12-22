@@ -23,6 +23,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21956838"
 unmodelled:
   - fact: "The rock pool of Queenscliff Beach was built in 1937"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   The northern end of Manly's long beach, below Queenscliff headland. Surfers know it for the bombora, the heavy waves

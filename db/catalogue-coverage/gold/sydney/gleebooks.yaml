@@ -21,6 +21,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Glebe_Point_Road"
 unmodelled:
   - fact: "Gleebooks, a bookshop of Sydney, opened on 26 January 1975 at 191 Glebe Point Road and moved to number 49 in 1990"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   An independent bookshop near the university, with talks by writers in the room upstairs. It began with second-hand books and took in new ones later.

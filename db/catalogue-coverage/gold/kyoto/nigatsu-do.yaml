@@ -30,6 +30,7 @@ sources:
   - https://www.japan-guide.com/e/e4100.html
 unmodelled:
   - fact: "The first Nigatsu-dō is estimated to have been completed somewhere between 756 and 772"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The hall of Tōdai-ji where the Shuni-e (Omizutori) is held each year, now from 1 to 14 March; its veranda looks

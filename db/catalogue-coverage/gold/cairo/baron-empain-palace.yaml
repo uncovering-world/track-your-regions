@@ -34,6 +34,7 @@ sources:
   - "https://www.cairo360.com/article/sights-travel/baron-palace-announces-ticket-prices-as-renovation-completes/"
 unmodelled:
   - fact: "The Baron Empain Palace is a registered monument of Egypt, by 1993 or March 2007"
+    class: designation
     missing: "a state's registration of a place as a monument, which is neither a kind nor a World Heritage listing"
 notes: |
   The villa of Édouard Empain, the founder of Heliopolis, of reinforced concrete shaped after Angkor Wat and the

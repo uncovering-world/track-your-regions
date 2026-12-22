@@ -39,8 +39,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q5196499"
 unmodelled:
   - fact: "Customs House in Sydney was put on the New South Wales State Heritage Register on 2 April 1999 and on the Commonwealth Heritage List on 22 June 2004"
+    class: designation
     missing: "a state's and a nation's listing of a building and their years"
   - fact: "The first customs house of Sydney was built in 1800 at another spot"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   The sandstone front that faces the ferries: customs worked here for 145 years, and the city has owned it since 1994. Under

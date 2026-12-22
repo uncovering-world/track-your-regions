@@ -20,6 +20,7 @@ sources:
   - "https://www.visitnsw.com/destinations/central-coast/gosford-area/woy-woy"
 unmodelled:
   - fact: "Woy Woy was first called Webb's Flat, after James Webb, the first European settler of the Brisbane Water region in 1823, and grew into a town after its railway station opened on 1 February 1889"
+    class: founding
     missing: "the beginning of a town: a town states no stood"
 notes: |
   The waterside town of the Central Coast on Brisbane Water, 84 km north of Sydney and about an hour and a quarter by

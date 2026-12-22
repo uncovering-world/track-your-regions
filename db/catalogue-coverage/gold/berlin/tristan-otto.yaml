@@ -22,6 +22,7 @@ sources:
   - "https://www.museumfuernaturkunde.berlin/en/plan-your-visit/exhibition/dinosaurs-age-of-the-giant-lizards/"
 unmodelled:
   - fact: "The Tyrannosaurus Tristan Otto belongs to two private collectors, who lend it to Berlin's natural history museum"
+    class: owner
     missing: "the owner of a work, apart from the museum that holds it"
 notes: |
   A skeleton of Tyrannosaurus rex, one of the best kept known, with 170 of about 300 bones. The skull on the skeleton is a light

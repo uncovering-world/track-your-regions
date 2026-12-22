@@ -22,6 +22,7 @@ sources:
   - "https://www.openstreetmap.org/way/23240543"
 unmodelled:
   - fact: "The sand of Clontarf Beach was washed away by the tsunami of the Chilean earthquake of 1960"
+    class: part-state
     missing: "a loss and a return of a natural place, which has no ruined state"
 notes: |
   A beach of calm water on Middle Harbour, just past the Spit Bridge, with a netted area for swimmers, a park and a playground, all

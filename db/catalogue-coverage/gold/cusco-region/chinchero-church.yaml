@@ -23,8 +23,10 @@ sources:
   - https://cosituc.gob.pe/chinchero/
 unmodelled:
   - fact: "The church of Chinchero was ordered by Viceroy Toledo, who was in Cusco in 1570-1572, and was finished in 1607; no page read gives the year it was begun"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The church of Chinchero stands on Inca walls of the palace of Túpac Yupanqui, which serve as its foundations"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The white church of the weavers' town of Chinchero, about 3,750 m up and 30 km from Cusco, painted inside from

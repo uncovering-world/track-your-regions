@@ -25,6 +25,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5487638"
 unmodelled:
   - fact: "iFLY Downunder in Penrith is a hall for indoor skydiving, where visitors float on the air of a wind tunnel"
+    class: no-kind
     missing: "a kind for a hall of one thrill or sport that is no theme park"
 notes: |
   A vertical wind tunnel with glass walls beside the Penrith Panthers club, where one floats on a stream of air with an

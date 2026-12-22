@@ -30,6 +30,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
 unmodelled:
   - fact: "A stretch of 1.5 km of Saladin's city wall, with its towers and two gates, was dug out along the park's western edge"
+    class: belongs-elsewhere
     missing: "a neighbour's fact found by the works at this place: the wall is a subject of its own, which no survey line names"
 notes: |
   A park of 30 ha on the Darassa hills, dug from 1997 by the English article and from 1992 by the Arabic, five

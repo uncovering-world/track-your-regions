@@ -30,10 +30,13 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara
 unmodelled:
   - fact: "Tōshōdai-ji's lecture hall is the East Court Assembly Hall of the Heijō Palace, moved and altered around 760"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Tōshōdai-ji's Miei-dō is the Shinden of Kōfuku-ji's Ichijō-in, built in 1649 and moved here in 1964, and its founder's hall a hall built in the Genroku era for the Tokugawa shōguns' tablets and moved here in 1881"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Tōshōdai-ji's Kondō was built at the end of the 8th century, after 781, the year its timber was felled; no year of its completion is known"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The head temple of the Ritsu school, founded by the Chinese monk Ganjin. Its Kondō, built after 781 by the felling

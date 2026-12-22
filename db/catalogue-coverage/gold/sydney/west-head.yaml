@@ -25,6 +25,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21898882"
 unmodelled:
   - fact: "An army battery with two 4.7-inch guns and two searchlights was built below the West Head lookout in 1942 against an invasion, and a steep track with ladders leads down to what is left of it"
+    class: field-scope
     missing: "a fort built on a natural headland, which states no construction or use of its own"
 notes: |
   The headland between Pittwater and Broken Bay, with a wide sandstone lookout to Barrenjoey, Lion Island and the

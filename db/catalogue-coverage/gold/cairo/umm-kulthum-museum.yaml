@@ -25,6 +25,7 @@ sources:
   - "https://www.elwatannews.com/news/details/8261624"
 unmodelled:
   - fact: "The Umm Kulthum Museum was established in 1998 and opened on 28 December 2001"
+    class: founding
     missing: "an institution's founding apart from the day it opened: use holds one start"
 notes: |
   The museum of Umm Kulthum, Egypt's great singer, at the southern tip of Roda Island, between the Nilometer and the

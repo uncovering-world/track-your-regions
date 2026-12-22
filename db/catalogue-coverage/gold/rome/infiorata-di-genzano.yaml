@@ -19,6 +19,7 @@ sources:
   - https://service.exibart.com/wp-content/uploads/formidable/7/COMUNICATO_STAMPA_OPEN_CALL_INFIORATA_2026.docx
 unmodelled:
   - fact: "The first Infiorata of Genzano is dated by some to 1778 and by others to 6 June 1782; it has been laid in Via Italo Belardi since 1875"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   A carpet of flower petals of about 1,890 m2, laid in pictures along Via Italo Belardi, the street that climbs from

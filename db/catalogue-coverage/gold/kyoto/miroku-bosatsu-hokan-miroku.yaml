@@ -17,6 +17,7 @@ sources:
   - https://en.wikipedia.org/wiki/Kōryū-ji
 unmodelled:
   - fact: "The Hōkan Miroku of Kōryū-ji is of the 7th century, most likely brought from the Korean peninsula, perhaps the statue the Nihon Shoki says came from Silla in 623"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   The pensive half-seated Maitreya, right hand to its cheek, 123.3 cm (84.2 cm seated), carved from a single block

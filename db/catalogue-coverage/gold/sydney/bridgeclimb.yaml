@@ -22,6 +22,7 @@ sources:
   - "https://www.sydney.com/articles/aboriginal-cultural-tours-and-experiences"
 unmodelled:
   - fact: "BridgeClimb was launched on 1 October 1998"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   With a guide one climbs over the arch of the harbour bridge to its top, 134 metres above the water, in about three

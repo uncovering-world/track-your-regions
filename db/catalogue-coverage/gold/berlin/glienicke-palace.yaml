@@ -44,6 +44,7 @@ sources:
   - "https://www.spsg.de/schloesser-gaerten/objekt/schloss-glienicke"
 unmodelled:
   - fact: "The whole of Glienicke, its houses and its garden, was listed as a monument in 1982"
+    class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
 notes: |
   Prince Carl of Prussia's villa by the Havel and the park of 116 hectares round it, on the Berlin side of the

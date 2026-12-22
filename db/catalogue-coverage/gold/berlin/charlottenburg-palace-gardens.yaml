@@ -33,6 +33,7 @@ sources:
   - "https://www.spsg.de/schloesser-gaerten/objekt/schlossgarten-charlottenburg"
 unmodelled:
   - fact: "The New Pavilion in the garden of Charlottenburg Palace is shut at the end of 2026, while the garden is open"
+    class: part-state
     missing: "a closure of a house in a garden that is open: closure speaks of the whole"
 notes: |
   The palace's garden of 55 hectares to the Spree: a baroque parterre by the house and a landscape garden round the

@@ -19,6 +19,7 @@ sources:
   - "https://www.egyptindependent.com/they-are-harming-egypt-naguib-sawiris-slams-presence-of-camel-horse-owners-near-pyramids/"
 unmodelled:
   - fact: "Horse rides also start from stables outside the site, by the Sphinx and farther off, and go out into the desert"
+    class: one-of-many-places
     missing: "an activity that starts at an open set of stables, none of which has a file"
 notes: |
   A camel or a horse for a turn on the plateau, or from a stable outside its wall into the desert, an hour or as far

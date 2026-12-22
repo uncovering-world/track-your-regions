@@ -233,7 +233,7 @@ export function goldFileSchema(registry: GoldRegistry, kinds: GoldKinds) {
     ids: idsSchema.optional(),
     kinds: z.partialRecord(z.enum(kinds.slugs as [string, ...string[]]), membership).optional(),
     sources: z.array(z.string().min(1)).min(1),
-    unmodelled: z.array(z.strictObject({ fact: z.string().min(1), missing: z.string().min(1) })).optional(),
+    unmodelled: z.array(z.strictObject({ fact: z.string().min(1), class: z.string().regex(SLUG), missing: z.string().min(1) })).optional(),
     notes: z.string().optional(),
   };
   return z.discriminatedUnion('subject', [
@@ -280,15 +280,6 @@ export const cityFileSchema = z.strictObject({
   skipped: z.array(z.strictObject({ slug: z.string().regex(SLUG), reason: z.string().min(1) })).default([]),
   notes: z.string().optional(),
 });
-
-/** One fact the model could not hold, where it was met, the class of what it lacks, and what would hold it. */
-export const gapsFileSchema = z.array(z.strictObject({
-  fact: z.string().min(1),
-  subject: z.string().regex(SUBJECT_REF),
-  class: z.string().regex(SLUG),
-  missing: z.string().min(1),
-  proposal: z.string().optional(),
-}));
 
 /** The classes a gap is filed under, each with the definition an annotator applies to the next fact. */
 export const gapClassesFileSchema = z.array(z.strictObject({

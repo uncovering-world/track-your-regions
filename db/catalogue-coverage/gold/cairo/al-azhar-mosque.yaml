@@ -38,12 +38,16 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
 unmodelled:
   - fact: "Al-Azhar became a place of teaching in 975, and its first 35 scholars were paid from 988 or 989"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
   - fact: "The minaret of Qaytbay at al-Azhar was built in 1483 or in 1495"
+    class: uncertain
     missing: "a date held as one of two years, which one EDTF value of the phase cannot say with its reason"
   - fact: "The columns of al-Azhar's prayer hall came from pharaonic, Roman and Coptic buildings"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "The Friday sermon was not given at al-Azhar from Saladin's time after 1171 to January 1266"
+    class: field-scope
     missing: "a pause of one rite in a mosque still prayed in: not_in_worship is the end of all worship"
 notes: |
   The first mosque of Fatimid Cairo and the seat of Sunni learning, founded with the city. Its site is 15,600 m2 by

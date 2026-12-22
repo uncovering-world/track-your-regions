@@ -20,6 +20,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/فلوكة"
 unmodelled:
   - fact: "Feluccas are hired at the river bank in Garden City, across from the Four Seasons, in Zamalek and in Maadi, and also from piers in Giza"
+    class: one-of-many-places
     missing: "an activity that starts at an open set of moorings, none of which has a file"
 notes: |
   A wooden boat with one or two tall three-cornered sails, a crew of two or three and room for about ten, with

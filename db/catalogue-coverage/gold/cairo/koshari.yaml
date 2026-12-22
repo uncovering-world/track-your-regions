@@ -21,10 +21,13 @@ sources:
   - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
 unmodelled:
   - fact: "Koshari is Egypt's national dish and a street food sold all over the country, which a traveller in Cairo expects to eat there, at houses such as Koshary Abou Tarek"
+    class: belongs-elsewhere
     missing: "a national dish that a city's travellers expect: placed in Egypt it is not listed in Cairo, and nothing ties it to the houses of the gold that serve it"
   - fact: "Richard Burton's account of 1853, of the breakfast of the people of Suez, is thought to be the earliest known English-language reference to koshari"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "UNESCO put koshari, 'Koshary, daily life dish and practices associated with it', on its Representative List in 2025"
+    class: designation
     missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
 notes: |
   Rice, brown lentils, pasta and vermicelli under chickpeas, a garlicky tomato sauce, garlic vinegar and crisp fried

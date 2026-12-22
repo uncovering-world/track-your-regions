@@ -24,6 +24,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q5637307"
 unmodelled:
   - fact: "The causeway at Audley, a weir that parts the fresh water of the Hacking River from the salt, was built in 1899"
+    class: field-scope
     missing: "a work built on a river, which states no construction of its own"
 notes: |
   The river of Royal National Park, from two waterfalls below the Illawarra escarpment north to Port Hacking, its

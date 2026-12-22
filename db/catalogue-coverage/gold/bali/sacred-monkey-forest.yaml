@@ -26,6 +26,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q3025956"
 unmodelled:
   - fact: "The holy parts of the Monkey Forest's three temples are closed to all but those who come to pray, while the forest is open"
+    class: part-state
     missing: "access to one part of a place that differs from the rest; access speaks of the whole"
 notes: |
   A steep jungle ravine of about 10 hectares at the end of Ubud's main street, with great banyans, mossy stone carvings and some 1,260 long-tailed macaques by the

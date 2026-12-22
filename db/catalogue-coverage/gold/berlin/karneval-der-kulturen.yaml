@@ -25,6 +25,7 @@ sources:
   - "https://karneval.berlin/faq/"
 unmodelled:
   - fact: "The first Karneval der Kulturen was held on 15 and 16 May 1996"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   Berlin's migrant and world cultures in the street for four days: a street festival with music and food around Blücherplatz, and on Pentecost Sunday a procession of costumed and dancing groups that some 770,000 people came to see in 2026.

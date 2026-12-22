@@ -27,8 +27,10 @@ sources:
   - https://www.detik.com/bali/wisata/d-7429919/sejarah-pura-uluwatu-daya-tarik-lokasi-beserta-rutenya
 unmodelled:
   - fact: "Tradition says that the sage Mpu Kuturan enlarged an older small temple at Uluwatu in the 11th century, and that Dang Hyang Nirartha added its lotus thrones in the 16th"
+    class: uncertain
     missing: "a founding known by tradition alone, given to one sage and a later one; no field holds a doubtful founding"
   - fact: "The central courts of Pura Luhur Uluwatu may be entered only during special rituals"
+    class: part-state
     missing: "courts shut to visitors: access and closure speak of the whole temple"
 notes: |
   A sea temple on the edge of a cliff 70 m above the Indian Ocean, at the south-western tip of Bali, one of the

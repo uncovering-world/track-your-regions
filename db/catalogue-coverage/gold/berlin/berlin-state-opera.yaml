@@ -56,6 +56,7 @@ sources:
   - "https://www.staatsoper-berlin.de/en/service/how-to-get-there/staatsoper-unter-den-linden.35/"
 unmodelled:
   - fact: "The Berlin State Opera is a protected monument on Berlin's list, number 09095952"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The opera house Frederick the Great put beside his boulevard, the first theatre of the city outside a palace. Three

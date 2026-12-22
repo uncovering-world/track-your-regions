@@ -17,6 +17,7 @@ sources:
   - https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome
 unmodelled:
   - fact: "Philip Neri began the walk to the seven churches around 1553"
+    class: first-date
     missing: "the date a route or itinerary was first laid out; construction is a building's period"
 notes: |
   The walk Philip Neri drew up around 1553, in this order: St Peter's, St Paul Outside the Walls, San Sebastiano,

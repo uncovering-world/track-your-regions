@@ -30,6 +30,7 @@ sources:
   - https://en.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi
 unmodelled:
   - fact: "The obelisk on the Fountain of the Four Rivers, a Roman work of Domitian's time, lay in ruins in the Circus of Maxentius on the Appian Way, where it was found in 1647, and was raised on the fountain built in 1648-1651"
+    class: reused-part
     missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
 notes: |
   Commissioned by Innocent X for the centre of Piazza Navona, in front of Sant'Agnese in Agone; Bernini won the

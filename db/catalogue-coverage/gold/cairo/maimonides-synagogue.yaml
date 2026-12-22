@@ -31,6 +31,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/كنيس_موسى_بن_ميمون"
 unmodelled:
   - fact: "Maimonides is believed to have been buried for a time in the synagogue before he was taken to Tiberias, and some believe that he never left"
+    class: uncertain
     missing: "a burial held as a tradition, apart from one known for certain"
 notes: |
   The synagogue of Cairo's lost Jewish quarter where the philosopher and physician Moses Maimonides studied and

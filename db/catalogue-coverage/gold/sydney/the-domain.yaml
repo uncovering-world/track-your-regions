@@ -30,6 +30,7 @@ sources:
   - "https://www.botanicgardens.org.au/discover-and-learn/horticulture-and-history/digging-our-history-1900s"
 unmodelled:
   - fact: "The Domain in Sydney was put on the New South Wales State Heritage Register on 2 April 1999, together with the Royal Botanic Garden"
+    class: designation
     missing: "a state's listing of a park and its year"
 notes: |
   Open lawns of 34 hectares behind the Art Gallery and Parliament House, on Gadigal country, for sport, concerts,

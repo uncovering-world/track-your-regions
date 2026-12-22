@@ -40,8 +40,10 @@ sources:
   - "https://de.wikipedia.org/wiki/E-Werk_(Berlin)"
 unmodelled:
   - fact: "The Museum for Film and Television was in the Sony Center on Potsdamer Platz from 25 September 2000 to 31 October 2024"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
   - fact: "The E-Werk, the house of the Museum for Film and Television, has been a protected monument since 1987"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The museum of the German film archive. Until October 2024 it had its permanent exhibition, with much on Marlene Dietrich, in the Sony

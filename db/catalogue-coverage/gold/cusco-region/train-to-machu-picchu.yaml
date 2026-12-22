@@ -38,8 +38,10 @@ sources:
   - https://andina.pe/agencia/noticia-peru-trains-to-machu-picchu-are-operating-normally-on-all-routes-and-schedules-1057781.aspx
 unmodelled:
   - fact: "The trains between Machu Picchu Pueblo and Hidroeléctrica are suspended since the rockslide of 8 December 2026, while the rest of the line runs"
+    class: part-state
     missing: "a closure of one stretch of a line: closure shuts the whole, and trains run from Cusco to Machu Picchu Pueblo"
   - fact: "From January to April every PeruRail service to Machu Picchu from Cusco starts by bus, and the train is boarded at Ollantaytambo or Pachar"
+    class: part-state
     missing: "a stretch of a line that has no train for four months of each year while the rest runs; a season opens or closes the whole"
 notes: |
   The narrow-gauge line (914 mm) down the Urubamba to Aguas Calientes, which no road reaches. Two companies sell seats on the

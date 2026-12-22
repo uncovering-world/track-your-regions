@@ -23,6 +23,7 @@ sources:
   - "https://www.openstreetmap.org/way/14041635"
 unmodelled:
   - fact: "The rock pool of Newport Beach was opened early in 1926"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A beach of 1.3 kilometres with reddish golden sand between Bungan and Bilgola, facing east. Its best-known break is The Peak,

@@ -36,6 +36,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/ملوخية_(طعام)"
 unmodelled:
   - fact: "Molokhia is held by many Egyptians for the national dish, and lamb is preferred in it in Cairo, where a traveller expects to eat it"
+    class: belongs-elsewhere
     missing: "a dish of a country and of many others that a city's travellers expect: its countries are placed, and Cairo's own way with it is not"
 notes: |
   A thick green soup of finely chopped jute leaves in the broth of the meat, finished with garlic and coriander fried

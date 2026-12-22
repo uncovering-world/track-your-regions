@@ -29,13 +29,14 @@ sources:
   - https://ja.wikipedia.org/wiki/三千院
 unmodelled:
   - fact: "Sanzen-in traces its origin to Saichō's hall on Mount Hiei in the Enryaku era (782-806); its seat moved to Sakamoto, then within Kyoto, and settled at its Ōhara office only in 1871, when it took the name Sanzen-in"
+    class: founding
     missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
 notes: |
   A Tendai monzeki temple, the main sight of Ōhara. The Kajii monzeki, as it was long called, set up an office in
   Ōhara beside the Gokuraku-in in 1156; that office became its seat after the Ōnin War, lost it to a new seat near
   the palace in 1698, and became the seat again, named Sanzen-in, in 1871. The place is the Ōhara precinct, so
   its standing starts with the Ōjō Gokuraku-in, whose Amida triad is a National Treasure; the institution's older
-  history is a founding the model cannot hold (gaps.yaml). The Shinden is of 1926.
+  history is a founding the model cannot hold (unmodelled). The Shinden is of 1926.
   Shape: a precinct of halls and moss gardens walked in the open, so an area. Its construction is the phases of
   its main halls as the Japanese page dates them; the guest hall, of palace timber and
   dated only to the Keichō era, is not a designated building and is left out.

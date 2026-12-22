@@ -17,8 +17,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "Pisco sour is a cocktail of Lima, Peru's national drink, that a visitor to Cusco finds on its menus"
+    class: belongs-elsewhere
     missing: "a national drink that a city's visitors look for: it is Peru's, was born in another city, and nothing states that Cusco serves it"
   - fact: "The pisco sour was created in Lima by Victor Vaughen Morris, whose bar opened in 1916; it is first named in print in September 1920"
+    class: first-date
     missing: "when a drink was first made and first named: a drink is no building, and has no period"
 notes: |
   Pisco, the Peruvian grape brandy, shaken with lime juice, syrup, ice and egg white, with drops of Angostura bitters. Most

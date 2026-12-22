@@ -44,6 +44,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q2680709"
 unmodelled:
   - fact: "Government House in Sydney was put on the New South Wales State Heritage Register on 13 December 2011"
+    class: designation
     missing: "a state's listing of a house and its year"
 notes: |
   The governor's stone house near the Opera House, in a Gothic style with battlements and towers. The governor lives and works here, so a visit

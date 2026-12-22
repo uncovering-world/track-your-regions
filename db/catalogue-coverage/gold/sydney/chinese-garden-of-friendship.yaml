@@ -36,6 +36,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"
 unmodelled:
   - fact: "The Chinese Garden of Friendship in Sydney was put on the New South Wales State Heritage Register on 5 October 2018"
+    class: designation
     missing: "a state's listing of a garden and its year"
 notes: |
   A walled garden of one hectare in the Cantonese style beside Chinatown, with a lake, a waterfall, rocks and

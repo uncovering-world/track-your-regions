@@ -53,12 +53,16 @@ sources:
   - "https://www.visitberlin.de/en/berlin-cathedral"
 unmodelled:
   - fact: "The cathedral's chapter was founded in 1465, and it had a chapel in the palace and a church south of it before it came to this ground in 1750"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
   - fact: "The memorial church on the north side of Berlin Cathedral was blown up on 30 October 1975 and not rebuilt"
+    class: part-state
     missing: "the loss or the moving of a part of a place while the rest stands: stood speaks of the whole"
   - fact: "The crypt of Berlin Cathedral was closed for six years, until 1 March 2026, while the church was open"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"
   - fact: "Berlin Cathedral is a protected monument on Berlin's list, number 09030066"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The great domed church of the Hohenzollern kings and emperors beside the Lustgarten. It is called a cathedral, and has never been the seat

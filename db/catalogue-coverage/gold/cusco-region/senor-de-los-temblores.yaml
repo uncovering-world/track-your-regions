@@ -19,8 +19,10 @@ sources:
   - https://es.wikipedia.org/wiki/Señor_de_los_Temblores
 unmodelled:
   - fact: "The Señor de los Temblores was made in the Cusco region about 1570"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "By popular tradition the Señor de los Temblores was carved in Spain on the order of Philip II, or by an Indian carver near Mollepata in the place of the Spanish image; studies of its materials show local work"
+    class: uncertain
     missing: "an origin or a maker held by tradition, apart from one known for certain"
 notes: |
   The dark crucifix of the cathedral, sworn patron of Cusco since 1720. The people carried it round the square in

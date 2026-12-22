@@ -15,6 +15,7 @@ sources:
   - "https://mooreparkgolf.com.au/"
 unmodelled:
   - fact: "Golf is played on many courses, public Moore Park and the private New South Wales Golf Club at La Perouse among them"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   Moore Park, a public course of 18 holes fifteen minutes from the centre, is the easiest to reach. The New South Wales Golf Club, on the cliffs of La Perouse at the mouth of Botany Bay, was laid out by Alister MacKenzie and is the famous one; it takes visitors during the week. Bondi has nine holes above the sea.

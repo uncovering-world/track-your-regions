@@ -25,6 +25,7 @@ sources:
   - "https://www.openstreetmap.org/relation/5638545"
 unmodelled:
   - fact: "The ground of Bicentennial Park in Sydney was in part a rubbish dump until the park was made in the 1980s"
+    class: founding
     missing: "what the ground was before the place, a use older than the place's own start"
 notes: |
   Lawns, a lake and wetlands at Sydney Olympic Park, with a view of Homebush Bay, made for the two hundredth year of

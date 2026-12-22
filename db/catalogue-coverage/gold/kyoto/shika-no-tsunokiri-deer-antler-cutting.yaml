@@ -20,6 +20,7 @@ sources:
   - https://ja.wikipedia.org/wiki/奈良のシカ
 unmodelled:
   - fact: "The antler cutting was begun in 1672 at the order of the Nara magistrate Mizoguchi Nobukatsu, who asked Kōfuku-ji, then the keeper of the deer, to cut the stags' antlers"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The yearly cutting of the stags' antlers by the Nara Deer Preservation Foundation, done so that the stags, rough in

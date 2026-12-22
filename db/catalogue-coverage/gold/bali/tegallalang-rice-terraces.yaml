@@ -26,6 +26,7 @@ sources:
   - "https://finnsbeachclub.com/guides/bali-road-trip/"
 unmodelled:
   - fact: "The Indonesian article on the World Heritage property counts Tegallalang's rice fields in its Pakerisan component, which the other lists of that component leave out"
+    class: uncertain
     missing: "a membership of a listed site that one page states and others do not; part_of and within are stated or left out"
 notes: |
   Steep, narrow terraces along the road from Ubud to Kintamani, about 9 km north of Ubud, the ones most visitors to Ubud see. Cafes, souvenir

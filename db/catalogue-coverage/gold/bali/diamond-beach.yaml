@@ -25,6 +25,7 @@ sources:
   - https://www.wikidata.org/wiki/Q78336550
 unmodelled:
   - fact: "The zip line and the swing on the cliff of Diamond Beach were shut at the end of August 2026 for want of permits, while the beach stayed open"
+    class: part-state
     missing: "a part shut to visitors, and its date; access speaks of the whole"
 notes: |
   A white beach at the eastern end of Nusa Penida below sheer cliffs, with a rock in the sea shaped like a cut diamond, which gives it its name. A stair

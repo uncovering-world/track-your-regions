@@ -36,6 +36,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/the-strand-arcade"
 unmodelled:
   - fact: "The Strand Arcade in Sydney was put on the New South Wales State Heritage Register on 13 December 2011, number 1864"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   The last of the five arcades of Victorian Sydney and the only one left in its old form: three storeys of iron galleries and cedar stairs under a tinted glass roof, 104 metres from George Street to Pitt Street Mall. The Nut Shop opened in it in 1939 and is there still.

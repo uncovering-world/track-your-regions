@@ -30,6 +30,7 @@ sources:
   - "https://www.openstreetmap.org/way/1119139833"
 unmodelled:
   - fact: "The candi of Gunung Kawi are thought to honour King Udayana, his queen and his sons, or King Anak Wungsu and his queens"
+    class: uncertain
     missing: "whom a funeral monument commemorates, where the sources hold two theories; commemorates states one as known"
 notes: |
   Ten shrines cut into the cliffs on both banks of the Pakerisan, each in a niche some 7 m high: five on the east bank, four

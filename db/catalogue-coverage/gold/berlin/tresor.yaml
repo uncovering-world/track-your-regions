@@ -33,8 +33,10 @@ sources:
   - "https://www.visitberlin.de/en/tresor"
 unmodelled:
   - fact: "Tresor opened on 13 March 1991 in the vault, built in 1926, of the former Wertheim department store at Leipziger Straße 126; its last night there was on 16 April 2005, and the house was pulled down at the end of May 2005"
+    class: founding
     missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
   - fact: "Part of the old Wertheim vault's safe-deposit boxes was moved into the rooms of Tresor in the power station"
+    class: reused-part
     missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
 notes: |
   Berlin's first techno club, much of it to the sound of Detroit: it opened three months after its founders had found the vault of a dead department store, left empty since the GDR's time. The name means safe.

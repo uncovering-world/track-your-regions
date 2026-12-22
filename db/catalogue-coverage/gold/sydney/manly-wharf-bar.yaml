@@ -34,8 +34,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Manly_Wharf"
 unmodelled:
   - fact: "Manly Wharf, where Felons Manly, the former Manly Wharf Bar, is, was put on the New South Wales State Heritage Register on 18 April 2000"
+    class: designation
     missing: "a state's listing of a building and its year"
   - fact: "The first wharf at Manly, where Felons Manly is, was built in 1855 or 1856"
+    class: founding
     missing: "a place's founding before what stands today"
 notes: |
   The Wharf Bar the guides name is gone by that name. The Artemus Group bought Manly Wharf in April 2024, and on 17

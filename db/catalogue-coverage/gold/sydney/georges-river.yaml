@@ -21,6 +21,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q603258"
 unmodelled:
   - fact: "A weir was built across the Georges River at Liverpool in 1836 by David Lennox with convicts, and the tide still stops there"
+    class: field-scope
     missing: "a work built on a river, which states no construction of its own"
 notes: |
   The river of Sydney's south-west and south: from swamps east of Appin north through sandstone gorges past

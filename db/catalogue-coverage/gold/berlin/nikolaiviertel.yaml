@@ -30,10 +30,13 @@ sources:
   - "https://www.visitberlin.de/en/nikolai-quarter"
 unmodelled:
   - fact: "The Nikolaiviertel is the oldest settled ground of Berlin, from about 1200"
+    class: founding
     missing: "a quarter's founding or its joining to the city, which is no time of standing"
   - fact: "The Nikolaiviertel has been a protected monument since the start of 2018, number 09011266 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The front of the Ephraim-Palais in the Nikolaiviertel, taken down in 1936, was set up again with its old stones 12 m from its place"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   Where Berlin began, by the mill dam over the Spree, and at the same time East Germany's last great piece of building: a few old houses, some

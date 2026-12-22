@@ -20,6 +20,7 @@ sources:
   - https://en.wikipedia.org/wiki/Giolitti
 unmodelled:
   - fact: "Giolitti was founded in 1890 by Giuseppe and Bernardina Giolitti, whose first creamery was in Salita del Grillo; the parlour a traveller visits is in Via degli Uffici del Vicario"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   Café, pastry shop and reportedly the oldest ice-cream parlour in Rome, in Via degli Uffici del Vicario near the

@@ -17,6 +17,7 @@ sources:
   - https://it.wikipedia.org/wiki/Cucina_romana
 unmodelled:
   - fact: "Abbacchio is protected by the European Union with the PGI mark, as Abbacchio Romano IGP"
+    class: designation
     missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
 notes: |
   Suckling lamb in the Romanesco sense, the offspring of the sheep still suckling or just weaned; roasted

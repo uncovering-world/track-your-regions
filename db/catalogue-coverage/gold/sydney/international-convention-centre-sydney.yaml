@@ -32,6 +32,7 @@ sources:
   - "https://iccsydney.com.au/about/"
 unmodelled:
   - fact: "The Sydney Convention and Exhibition Centre of 1988 stood on the ground of the International Convention Centre Sydney until it was demolished from December 2013"
+    class: founding
     missing: "a building's predecessor on its site: stood and construction speak of the building that is here"
 notes: |
   Three joined buildings on the west side of Darling Harbour for congresses, fairs and concerts. The large theatre seats 9,000 and is the city's main concert hall for touring stars; it has changed its name with its sponsors and has been the TikTok Entertainment Centre since November 2025. The Darling Harbour Theatre seats 2,500.

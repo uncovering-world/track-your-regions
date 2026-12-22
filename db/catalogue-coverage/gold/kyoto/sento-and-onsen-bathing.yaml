@@ -19,8 +19,10 @@ sources:
   - https://en.wikivoyage.org/wiki/Kyoto
 unmodelled:
   - fact: "The sentō is a public bath of the whole country that a traveller in Kyoto expects to bathe in there, at Funaoka Onsen among Kyoto's 140"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
   - fact: "Kyoto's first public baths were documented in the 13th century, and in the Muromachi period bathhouses multiplied in the city"
+    class: first-date
     missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
 notes: |
   The Japanese communal bathhouse, entered for a fee (the English page). Wikivoyage: Kyoto's first public baths

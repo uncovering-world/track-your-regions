@@ -23,6 +23,7 @@ sources:
   - "https://www.gonomad.com/3304-burkina-faso-dafras-sacred-fish"
 unmodelled:
   - fact: "Dolo is a beer of Burkina Faso and its neighbours that a traveller in Bobo-Dioulasso expects to taste in the old town"
+    class: belongs-elsewhere
     missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
 notes: |
   A beer of sprouted red sorghum or millet, brewed in a day, left to ferment overnight and drunk the next day,

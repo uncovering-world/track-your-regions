@@ -18,6 +18,7 @@ sources:
   - https://en.wikipedia.org/wiki/Castelfusano
 unmodelled:
   - fact: "Arson destroyed much of the pinewood of Castelfusano in July 2000"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A protected urban park of 916 ha in the comune of Rome, between Ostia and Casal Palocco, made a regional urban

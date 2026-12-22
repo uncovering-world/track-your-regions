@@ -29,8 +29,10 @@ sources:
   - https://it.wikipedia.org/wiki/Portico_di_Ottavia
 unmodelled:
   - fact: "The Portico of Metellus is dated only by bounds: after Metellus' triumph of 146 BC, with its temple dedicated by 131 BC"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The arch of the Portico of Octavia is dated only from the earthquake of 442, a bound on its start"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The colonnaded enclosure near the Circus Flaminius that held the temples of Juno Regina and Jupiter Stator and a

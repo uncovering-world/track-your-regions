@@ -38,8 +38,10 @@ sources:
   - "https://www.pratergarten.de/"
 unmodelled:
   - fact: "The garden of the Prater is shut in winter, while its restaurant stays open"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole, and one part of this one is shut while the rest is open"
   - fact: "The restaurant of the Prater is a protected monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Berlin's oldest beer garden, on Kastanienallee, with 600 to 800 seats in the garden. The Kalbo family, who had it from 1852, made it a place of plays and variety for the workers of the new quarter; its name is

@@ -16,6 +16,7 @@ sources:
   - https://id.wikipedia.org/wiki/Bakso
 unmodelled:
   - fact: "Bakso is sold from carts and stalls all across Indonesia, Bali among it, where pork bakso is found as well"
+    class: belongs-elsewhere
     missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
 notes: |
   Springy balls of finely ground beef and tapioca in a clear beef broth with noodles, greens and fried shallots,

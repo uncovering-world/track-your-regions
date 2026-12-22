@@ -37,6 +37,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q6750607"
 unmodelled:
   - fact: "The Manly Art Gallery's committee was formed in 1924 and its collection was first kept in the Town Hall, before the gallery opened on its present site in 1930"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the building it is in"
 notes: |
   The oldest suburban public gallery of New South Wales, by the water a few minutes from the ferry, with Australian paintings and ceramics, and swimsuits and other things of the

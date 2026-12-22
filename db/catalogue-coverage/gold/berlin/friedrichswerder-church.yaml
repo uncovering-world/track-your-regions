@@ -41,8 +41,10 @@ sources:
   - "https://www.openstreetmap.org/way/24044937"
 unmodelled:
   - fact: "The parishes of the Friedrichswerder had a church in a rebuilt riding house from 1701, before the present church was built"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
   - fact: "The Friedrichswerder Church is a protected monument on Berlin's list, number 09065027"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Schinkel's church of red brick, the first Neo-Gothic one in Berlin, with two square towers and one nave, now a hall of sculpture of

@@ -31,8 +31,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q7263617"
 unmodelled:
   - fact: "The first Pyrmont Bridge, a wooden toll bridge opened on 17 March 1858, crossed the bay here until the present one took its place in 1902"
+    class: founding
     missing: "a bridge's predecessor on its site: stood and construction speak of the bridge that is here"
   - fact: "Pyrmont Bridge was named a National Engineering Landmark in 1992 and was put on the New South Wales State Heritage Register on 28 June 2002"
+    class: designation
     missing: "a state's listing and an engineers' body's own of a bridge, and their years"
 notes: |
   The bridge between the city and Pyrmont, 369 metres long, whose two steel spans in the middle swing aside for ships; it was one of the first swing bridges in the world

@@ -20,6 +20,7 @@ sources:
   - https://www.japan-guide.com/e/e3938.html
 unmodelled:
   - fact: "The Jikkokubune and Sanjukkoku-bune carried sake, rice and travellers between Fushimi and Osaka from the Edo period until the end of the Meiji period, and the sightseeing boats were started again in 1998"
+    class: first-date
     missing: "the year a route was first laid out; a route that is no building has no period of its own"
 notes: |
   Sightseeing boats, with twenty seats, on the Horikawa canal of Fushimi's sake district, run by the NPO Fushimi

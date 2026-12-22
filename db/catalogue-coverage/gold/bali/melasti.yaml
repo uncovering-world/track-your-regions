@@ -23,6 +23,7 @@ sources:
   - https://bali.com/bali/travel-guide/culture/melasti-ceremony/
 unmodelled:
   - fact: "Each village takes its sacred objects to a beach, a lake or a river of its own; Sanur, Kuta, Seminyak and Nusa Dua are beaches where visitors see it"
+    class: one-of-many-places
     missing: "a rite kept at an open set of beaches and lakes, of which held_at could name only the few with files"
 notes: |
   Whole villages in white walk to the water with the images and vessels of their temples under parasols, to wash off the

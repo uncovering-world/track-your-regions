@@ -35,8 +35,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q17028094"
 unmodelled:
   - fact: "The University of Sydney's main quadrangle was put on the local government heritage list on 14 December 2012"
+    class: designation
     missing: "a city's own listing of a building and its year"
   - fact: "The Nicholson Museum was in the Quadrangle; its antiquities are now in the Chau Chak Wing Museum across the way"
+    class: part-state
     missing: "a part of a building that was a museum and is one no more"
 notes: |
   The first building of Australia's first university, a sandstone court after those of Oxford and Cambridge with gargoyles, among them a kangaroo, and a carillon in the clock tower. The

@@ -22,6 +22,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q21957508"
 unmodelled:
   - fact: "The rock pool of Whale Beach was built by unemployed labour in the 1930s"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A beach of 600 metres facing east between two headlands 40 metres high, Little Head and Careel Head. Off the rocks at its northern

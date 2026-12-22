@@ -21,6 +21,7 @@ sources:
   - "https://www.barangaroo.com/eat-drink/muum-maam"
 unmodelled:
   - fact: "Muum Maam, a Thai restaurant of Sydney, first opened in Surry Hills in 2010 before it came to Barangaroo in 2016"
+    class: founding
     missing: "a place's founding at another site before it came to this one"
 notes: |
   Thai street food by day and a slower dinner at night, on the walk along the water at Barangaroo. The name is slang for

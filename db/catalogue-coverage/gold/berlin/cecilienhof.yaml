@@ -38,6 +38,7 @@ sources:
   - "https://www.openstreetmap.org/relation/7661"
 unmodelled:
   - fact: "Cecilienhof has held the European Heritage Label since 2011"
+    class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
 notes: |
   The last palace the Hohenzollerns built, in the look of an English Tudor country house, with 176 rooms round its courts. Truman,

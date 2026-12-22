@@ -33,6 +33,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Finger_Wharf"
 unmodelled:
   - fact: "Woolloomooloo's Finger Wharf, where Kingsleys is, was put on the New South Wales State Heritage Register in April 2000"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   Steak on the old wool wharf, with the harbour and the city from the table. The picture is of the wharf. No page read

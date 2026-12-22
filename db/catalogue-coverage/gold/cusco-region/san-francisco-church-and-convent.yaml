@@ -29,8 +29,10 @@ sources:
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
 unmodelled:
   - fact: "Francisco Domínguez Chávez is named as the architect of San Francisco by some and as its chief mason by others, who hold the architect unknown"
+    class: uncertain
     missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "The Franciscans settled in San Blas in 1534, moved to the Inca palace of Qasana on the main square in 1538, and came to their present ground in 1549"
+    class: founding
     missing: "an institution's founding at another site before the place came to its present one"
 notes: |
   The Franciscans' church and convent, with one tower, a choir of cedar carved in 1652 by the friars Luis Montes,

@@ -20,6 +20,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q116266150"
 unmodelled:
   - fact: "Bunut Bolong has been a sight for visitors since the 1980s"
+    class: first-date
     missing: "the year a natural place was opened to visitors; stood and construction are a building's"
 notes: |
   A giant fig tree on the hill road from Pekutatan to Pupuan with the road running straight through it. A footpath passed under its roots before; the

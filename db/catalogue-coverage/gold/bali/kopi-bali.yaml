@@ -19,6 +19,7 @@ sources:
   - https://finnsbeachclub.com/guides/bali-coffee/
 unmodelled:
   - fact: "Kintamani's arabica was given a geographical indication in 2008"
+    class: designation
     missing: "a protected name of origin and its year, which is no kind and no listing the model holds"
 notes: |
   Coffee made without a filter: boiling water goes over a spoonful of fine powder in the glass, and one waits until

@@ -21,10 +21,13 @@ sources:
   - https://kosanji.com/chojujinbutsugiga/
 unmodelled:
   - fact: "Of the Chōjū-jinbutsu-giga's four scrolls, the first two are of the late Heian period and the last two of the Kamakura period"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The Chōjū-jinbutsu-giga is traditionally attributed to Toba Sōjō Kakuyū; other painters have been named, and none is proven"
+    class: uncertain
     missing: "a value held as attributed or probable, apart from one known for certain"
   - fact: "Kōzan-ji owns the Chōjū-jinbutsu-giga, which is kept in the Tokyo and Kyoto National Museums, while the temple shows reproductions"
+    class: owner
     missing: "a work's owner apart from the place that holds it: held_at names the holder, and an owner that has deposited the work elsewhere has no field"
 notes: |
   Four ink handscrolls (甲乙丙丁), about 30 cm high and 9 to 12 m long, the first with its rabbits, frogs and monkeys

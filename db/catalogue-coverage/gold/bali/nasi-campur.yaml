@@ -23,6 +23,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Nasi campur Bali, with lawar and sate lilit on the plate, is the everyday meal a traveller on Bali expects, and a form of a dish of five countries"
+    class: belongs-elsewhere
     missing: "a dish of a wider region that an island's travellers expect: placed in Indonesia it is not listed in Bali, and its Balinese form is one of its kinds and no file"
 notes: |
   A mound of white rice with a little of many things round it. On Bali these are shredded chicken, sate lilit, lawar, long

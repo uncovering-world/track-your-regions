@@ -25,6 +25,7 @@ sources:
   - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
 unmodelled:
   - fact: "Indonesia listed the kare-kare of Tenganan Pagringsingan as national intangible heritage in 2017"
+    class: designation
     missing: "a state's designation of a custom and its year; no kind of a feast holds a listing"
 notes: |
   The men and boys of Tenganan fight bare-chested, one pair after another, each with a bundle of thorny pandan leaves and a

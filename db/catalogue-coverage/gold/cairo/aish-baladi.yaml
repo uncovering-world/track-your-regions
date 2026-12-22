@@ -17,8 +17,10 @@ sources:
   - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
 unmodelled:
   - fact: "Aish baladi is the daily bread of all Egypt that a traveller in Cairo meets at every meal"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
   - fact: "Today's aish baladi is the modern form of a flat bread of ancient Egypt"
+    class: first-date
     missing: "when a bread was first baked, known only by an age; a dish has no field for it"
 notes: |
   A round flat bread with a crust rich in wheat bran, blown into a pocket by the heat of the oven floor; filled as a

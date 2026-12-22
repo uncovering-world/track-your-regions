@@ -29,6 +29,7 @@ sources:
   - "https://www.openstreetmap.org/relation/20447774"
 unmodelled:
   - fact: "Lake Tamblingan and Lake Buyan have been a nature recreation park of 1,703 hectares since 22 January 1997"
+    class: designation
     missing: "a nature park of the state, a designation with a day and an area that is neither a kind nor a listing of the model"
 notes: |
   The smallest and wildest of the three lakes in the caldera above Bedugul, 1.6 square kilometres and 1,217 m up, below

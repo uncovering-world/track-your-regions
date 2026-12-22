@@ -32,6 +32,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q4216004"
 unmodelled:
   - fact: "The Star began as a temporary casino opened on 13 September 1995, two years before its present building"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the building it is in"
 notes: |
   The first casino of New South Wales, renamed from Star City on 16 September 2011, with the Lyric theatre and a hall for events. Its own site gives

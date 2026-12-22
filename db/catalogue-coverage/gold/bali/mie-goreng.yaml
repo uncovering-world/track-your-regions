@@ -16,6 +16,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Bali
 unmodelled:
   - fact: "Mie goreng is found at street stalls and in restaurants all over Indonesia, and a traveller on Bali meets it on nearly every menu"
+    class: belongs-elsewhere
     missing: "a national dish that an island's travellers expect: placed in Indonesia it is not listed in Bali"
 notes: |
   Thin yellow noodles fried with garlic, shallots, cabbage, egg and chicken or prawns, sweetened with soy sauce, with fried

@@ -37,8 +37,10 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Ginkaku-ji's middle gate is dated only to the Kan'ei era (1624-1644)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "The fire of 1550 burned all the buildings of Ginkaku-ji's villa but the Silver Pavilion and the Tōgu-dō"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A sub-temple of Shōkoku-ji outside its precinct (Rinzai, Shōkoku-ji school), the Ashikaga shogun Yoshimasa's

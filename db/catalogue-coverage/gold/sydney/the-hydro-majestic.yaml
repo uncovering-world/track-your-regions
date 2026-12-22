@@ -35,10 +35,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q5954603"
 unmodelled:
   - fact: "The Hydro Majestic at Medlow Bath in the Blue Mountains received a heritage listing in 1984"
+    class: designation
     missing: "a listing of a building and its year"
   - fact: "The Hydro Majestic at Medlow Bath lost its gallery building to fire in 1905, its laundry in 1912 and its first Belgravia wing in 1922"
+    class: part-state
     missing: "the loss of parts of a place, and when"
   - fact: "Edmund Barton, the first prime minister of Australia, died in the Hydro Majestic at Medlow Bath in 1920"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   A long hotel on the edge of the cliff over the Megalong Valley, with a domed hall brought from Chicago. The draw is

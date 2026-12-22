@@ -17,6 +17,7 @@ sources:
   - "https://tablejourney.com/australia/sydney/dietary/kosher/"
 unmodelled:
   - fact: "Kosher and Jewish food is sold in Bondi by a handful of shops and restaurants"
+    class: one-of-many-places
     missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
 notes: |
   Many Jewish migrants from Poland, Russia, Hungary and Germany settled in Bondi after the Second World War: a kosher

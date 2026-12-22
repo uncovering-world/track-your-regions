@@ -19,8 +19,10 @@ sources:
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/leura"
 unmodelled:
   - fact: "Leura first appears by name on a plan of subdivision of January to March 1881"
+    class: founding
     missing: "the laying out and naming of a town: a town states no stood"
   - fact: "The town centre of Leura is classified by the National Trust"
+    class: designation
     missing: "a trust's classification of a town centre; no page read gives its year"
 notes: |
   The garden village next to Katoomba, at 985 m on the edge of the Jamison Valley, visited for the shops of Leura

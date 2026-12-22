@@ -21,8 +21,10 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
 unmodelled:
   - fact: "Downtown Cairo was laid out in the 19th century for Khedive Ismail, to the designs of French architects he commissioned during a visit to Paris"
+    class: founding
     missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
   - fact: "Downtown Cairo is a protected Area of Value of the Egyptian government under the name Khedival Cairo"
+    class: designation
     missing: "a state's protected designation of a whole quarter, which is neither a heritage listing the model knows nor a kind"
 notes: |
   The 19th-century western expansion of Cairo, between the medieval city and the Nile, and the commercial centre of

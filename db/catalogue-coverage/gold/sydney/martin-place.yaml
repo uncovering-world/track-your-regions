@@ -26,6 +26,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/events/martin-place-christmas-markets-0"
 unmodelled:
   - fact: "Several buildings on Sydney's Martin Place, among them the General Post Office, Challis House and the Reserve Bank, are listed as heritage"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   The civic heart of the city, a street without cars from George Street to Macquarie Street, between the old Post Office and the great banks. The Cenotaph of 1927 stands in it, and a fountain and a small amphitheatre. In November and December it has Sydney's largest Christmas tree, and in 2026 a Christmas market on 23 and 24 December.

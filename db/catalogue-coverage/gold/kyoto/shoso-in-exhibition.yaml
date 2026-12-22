@@ -20,6 +20,7 @@ sources:
   - https://shosoin-ten.jp/
 unmodelled:
   - fact: "The first Shōsō-in exhibition opened on 19 October 1946 at the Nara Imperial Household Museum and ran for 22 days, a showing asked for when the treasures moved there during the war were to go back to the repository"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   The yearly showing of some 60 to 70 of the Shōsō-in's treasures, chosen by the Shōsō-in office after the repository's

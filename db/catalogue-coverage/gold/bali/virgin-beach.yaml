@@ -22,6 +22,7 @@ sources:
   - https://www.wikidata.org/wiki/Q116266108
 unmodelled:
   - fact: "The marine protected area declared round Candidasa in 2017 reaches east to the north end of Virgin Beach"
+    class: designation
     missing: "a marine protected area, and the year it was declared; no field holds a protection"
 notes: |
   A curve of white sand between two green headlands near the village of Bugbug, in a part of Bali where most sand is dark.

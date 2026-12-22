@@ -18,6 +18,7 @@ sources:
   - https://it.wikipedia.org/wiki/Festa_de_Noantri
 unmodelled:
   - fact: "The religious feast of the Madonna del Carmine in Trastevere is traced to 1535, and the popular Festa de' Noantri to the 1920s"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   Trastevere's festival in honour of Our Lady of Mount Carmel, from 16 to 30 July: the statue kept in Sant'Agata

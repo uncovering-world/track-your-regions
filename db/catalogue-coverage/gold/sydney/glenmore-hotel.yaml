@@ -34,8 +34,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q58205252"
 unmodelled:
   - fact: "The Glenmore Hotel in The Rocks was put on the New South Wales State Heritage Register on 10 May 2002"
+    class: designation
     missing: "a state's listing of a building and its year"
   - fact: "An older Glenmore Hotel stood to the north on Cumberland Street in The Rocks and was given up in July 1921 for the approaches of the Harbour Bridge"
+    class: founding
     missing: "a place's founding at another site before it came to this one"
 notes: |
   A pub of 1921 above the Argyle Cut, climbed for its rooftop: the harbour lies in front, and a roof slides over most of

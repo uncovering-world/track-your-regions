@@ -30,6 +30,7 @@ sources:
   - "https://www.visitberlin.de/en/going-out-oranienstrasse"
 unmodelled:
   - fact: "The block of flats and workshops at Oranienstraße 6 is a protected monument, as other houses of the street have been since the 1990s"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The main street of SO 36, the east of Kreuzberg: bars, kebab shops, bookshops and the club SO36 between Görlitzer Bahnhof and Moritzplatz, in

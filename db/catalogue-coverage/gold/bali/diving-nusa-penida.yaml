@@ -22,6 +22,7 @@ sources:
   - https://thehoneycombers.com/bali/things-to-do-in-nusa-penida-attractions/
 unmodelled:
   - fact: "The mantas come to Manta Point off the south coast of Nusa Penida, a dive site without a file"
+    class: belongs-elsewhere
     missing: "a point in the sea where an activity is held, beside the island and the bay that have files"
 notes: |
   Manta rays are off the island all the year round; the mola mola, the ocean sunfish, lives in the cold deep and comes up to

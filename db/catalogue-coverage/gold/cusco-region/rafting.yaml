@@ -20,6 +20,7 @@ sources:
   - https://andina.pe/agencia/noticia-cusco-dispone-cierre-temporal-a-actividad-del-canotaje-turistico-ante-las-lluvias-intensas-1059401.aspx
 unmodelled:
   - fact: "Rafting trips from Cusco run on several stretches of the Vilcanota and on the Apurímac"
+    class: one-of-many-places
     missing: "the stretches of river an activity is offered on: they are no places of the gold, and the two provinces placed do not tell a gentle stretch from a hard one"
 notes: |
   A day on the Vilcanota, the upper Urubamba, some two hours of rapids from the Chuquicahuana or Cusipata stretches, with

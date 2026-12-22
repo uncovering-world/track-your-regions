@@ -36,6 +36,7 @@ sources:
   - "https://www.sydney.com/things-to-do/tours/sydney-cricket-ground-scg-tours"
 unmodelled:
   - fact: "The Members' and Ladies' Pavilions of the Sydney Cricket Ground are listed as heritage"
+    class: designation
     missing: "a council's, a trust's or an institute's listing of a building, and its year"
 notes: |
   The ground of Don Bradman and of the New Year's Test, whose first test was played in February 1882. Two pavilions of the 19th century stand among the large new stands, and the whole holds 48,000 people. In winter it is the home of the Sydney Swans, who play Australian football.

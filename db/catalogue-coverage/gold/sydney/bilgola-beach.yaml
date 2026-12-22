@@ -22,6 +22,7 @@ sources:
   - "https://www.openstreetmap.org/way/4042505"
 unmodelled:
   - fact: "The rock pool of Bilgola Beach was built in the 1960s"
+    class: field-scope
     missing: "the building of a part of a natural place, which states no construction of its own"
 notes: |
   A quiet surf beach of 500 metres that faces south-east below steep headlands, with Bilgola Head to the north and Newport Head

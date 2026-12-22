@@ -29,6 +29,7 @@ sources:
   - https://www.basilicasantamariamaggiore.va/
 unmodelled:
   - fact: "Santa Maria Maggiore stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
+    class: extraterritorial
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 notes: |
   Built under Celestine I and consecrated by Sixtus III on 5 August 434. Ferdinando Fuga built the present

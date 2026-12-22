@@ -19,8 +19,10 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/balmain"
 unmodelled:
   - fact: "Balmain was granted to the surgeon William Balmain in 1800 and subdivided from 1836"
+    class: founding
     missing: "when a suburb was first granted and laid out: a quarter states no stood"
   - fact: "Much of Balmain is a heritage conservation area"
+    class: designation
     missing: "a council's conservation area over a quarter; no page read gives its year"
 notes: |
   The harbour peninsula two kilometres west of the centre, of workers' cottages, terraces and corner pubs, with shops

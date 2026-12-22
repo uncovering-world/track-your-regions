@@ -29,8 +29,10 @@ sources:
   - "https://city2surf.com.au/history/news/elite-field-2026/"
 unmodelled:
   - fact: "The City2Surf was first run on 5 September 1971, by some two thousand people"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
   - fact: "The City2Surf is a race over a course of 14 km, from the city by William Street, Rose Bay and Heartbreak Hill to Bondi"
+    class: vocabulary
     missing: "a length for an event: line and length_km belong to a route, and a race has the shape none"
 notes: |
   A fun run of 14 km from the edge of Hyde Park to the sea at Bondi, with some ninety thousand runners and walkers, bands on the way and many in costume; it calls itself the largest of the world.

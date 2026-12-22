@@ -29,10 +29,13 @@ sources:
   - https://ja.wikipedia.org/wiki/興聖寺_(宇治市)
 unmodelled:
   - fact: "Kōshō-ji was founded by Dōgen in 1233 at Fukakusa in Kyoto, the first Sōtō temple in Japan, and was abandoned after he left for Echizen in 1243, long before it was re-founded at Uji in 1648"
+    class: founding
     missing: a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field
   - fact: "Kōshō-ji's main hall, founder's hall, monks' hall, kitchen, bell tower and gate are said to have been built in 1648 with the remains of the abandoned Fushimi Castle"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Kōshō-ji's stone front gate is dated only to the Keian era (1648-1651)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A Sōtō Zen temple on the east bank of the Uji River, upstream of the Byōdō-in, reached up the Kotozaka, a

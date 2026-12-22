@@ -33,8 +33,10 @@ sources:
   - "https://www.openstreetmap.org/way/277991410"
 unmodelled:
   - fact: "The Müggelturm and its restaurant have been a protected monument since May 1995, number 09045793 in Berlin's list"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "A wooden tower stood on the same hill before the Müggelturm, 10 m high from about 1880, made larger as a pagoda by Max Jacob in 1889 and burnt down on 19 May 1958"
+    class: founding
     missing: "a building on the same ground before the present one, whose times and makers the place does not hold"
 notes: |
   A plain white tower almost 30 m high with nine floors of windows, on a wooded hill south of the Müggelsee, which it looks over as far as the

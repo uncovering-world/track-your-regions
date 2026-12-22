@@ -19,8 +19,10 @@ sources:
   - https://bali.idntimes.com/science/discovery/diantari-putri/64-budaya-bali-jadi-warisan-budaya-tak-benda-selama-7-tahun
 unmodelled:
   - fact: "Indonesia listed the gringsing weaving of Tenganan as national intangible heritage between 2013 and 2019"
+    class: designation
     missing: "a state's designation of a craft and its year, which is no kind and no listing the model holds"
   - fact: "Geringsing is named in the Nagarakretagama, an Old Javanese poem of 1365"
+    class: first-date
     missing: "when a custom, a drink or a craft was first recorded; construction is a building's period"
 notes: |
   Cloth in which both the warp and the weft are tied and dyed before weaving, so that the pattern appears only when the two

@@ -19,6 +19,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-north/north-sydney"
 unmodelled:
   - fact: "Land in Kirribilli was first granted in the 1790s, and its old estates were subdivided from the 1860s"
+    class: founding
     missing: "when a suburb was granted and laid out: a quarter states no stood"
 notes: |
   The harbour suburb at the northern end of the Harbour Bridge, on its eastern side, opposite the Opera House, of

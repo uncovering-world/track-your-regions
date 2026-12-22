@@ -19,6 +19,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ubud
 unmodelled:
   - fact: "The rafts run down the Ayung for some 17 kilometres, by an older page 12 from Payangan to Kedewatan, west of Ubud"
+    class: belongs-elsewhere
     missing: "a river, which has an item, Q1863583, and no file, for held_at to name"
 notes: |
   About two and a half hours in a rubber raft (Bali Post, May 2026; two by detik in 2013) at the bottom of a green

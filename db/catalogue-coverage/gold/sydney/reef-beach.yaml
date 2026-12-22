@@ -23,6 +23,7 @@ sources:
   - "https://beachsafe.org.au/beach/nsw/manly/balgowlah-heights/reef-beach-2"
 unmodelled:
   - fact: "Remains of Aboriginal ancestors have been returned to Country and buried again at Reef Beach, at a burial site whose access is restricted"
+    class: part-state
     missing: "the closure of one part of a place while the rest stands open"
 notes: |
   A beach at Dobroyd Head with a view across North Harbour to Manly. At low tide one may see Aboriginal carvings in its rocks. A boardwalk

@@ -31,6 +31,7 @@ sources:
   - https://andina.pe/agencia/noticia-qeswachaka-fascinante-cruce-del-ultimo-puente-inca-la-fiesta-del-senor-exaltacion-1090898.aspx
 unmodelled:
   - fact: "A bridge of grass rope has hung at Q'eswachaka for more than 600 years, renewed every year by the communities on both banks"
+    class: first-date
     missing: "when a place began that is made anew every year: no construction can be stated, since none of the fabric is older than the last renewal"
 notes: |
   The last Inca rope bridge, 28 m long and 1.2 m wide, of twisted ichu grass over the gorge of the Apurímac, at 3,700 m. A

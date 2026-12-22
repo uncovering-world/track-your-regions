@@ -29,6 +29,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Zamalek"
 unmodelled:
   - fact: "A Mokhtar museum of 59 statues opened in 1952 in an annexe of the Museum of Modern Art, ten years before the present one"
+    class: founding
     missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
 notes: |
   The works of Mahmoud Mokhtar (1891-1934), called the father of modern Egyptian sculpture: 85 pieces in bronze,

@@ -19,8 +19,10 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/paddington"
 unmodelled:
   - fact: "James Underwood subdivided 50 acres in October 1839 as the Paddington Estate, after the London borough"
+    class: founding
     missing: "when a suburb was laid out and named: a quarter states no stood"
   - fact: "Four hundred acres of terraces in Paddington were rezoned in 1968 as the first conservation area in Australia"
+    class: designation
     missing: "a planning designation of a quarter as a conservation area and its year"
 notes: |
   The suburb three kilometres east of the centre known for its rows of Victorian terraces, its galleries and its

@@ -23,6 +23,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q23073909"
 unmodelled:
   - fact: "The top of Wedding Cake Rock has been fenced off since May 2015, and a study that year found that it would fall into the sea within ten years; it still stands in December 2026"
+    class: part-state
     missing: "the state of a rock that may be looked at and not stepped on, and since when"
 notes: |
   A white block of sandstone with sharp edges at the brink of the cliff, 25 metres above the sea. Iron has been washed

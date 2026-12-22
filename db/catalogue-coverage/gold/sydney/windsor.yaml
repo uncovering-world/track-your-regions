@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-north/windsor"
 unmodelled:
   - fact: "Windsor was settled in about 1791 as Green Hills and proclaimed a town under its present name on 15 December 1810"
+    class: founding
     missing: "the founding and proclamation of a town: a town states no stood"
 notes: |
   The old river town on the Hawkesbury, at the north-western edge of the metropolis, with a walk past early colonial

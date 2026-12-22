@@ -22,6 +22,7 @@ sources:
   - "https://www.visitnsw.com/destinations/south-coast/wollongong-and-surrounds/stanwell-park/attractions/grand-pacific-drive-sydney-wollongong-and-beyond"
 unmodelled:
   - fact: "Stanwell Park was the name of the farm on the land granted to Matthew John Gibbons in 1824; its land was sold in building lots from about 1907"
+    class: founding
     missing: "the beginning and naming of a village: a town states no stood"
 notes: |
   The beach village in a small valley at the southern edge of the Royal National Park, about an hour by train from

@@ -27,6 +27,7 @@ sources:
   - "https://www.sydneynewyearseve.com/guide"
 unmodelled:
   - fact: "The fireworks on the harbour at the New Year began in 1976"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   Among the first great cities to greet the New Year, Sydney does it with fireworks from the bridge, from barges along

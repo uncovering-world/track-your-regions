@@ -29,6 +29,7 @@ sources:
   - "https://thejoeypalmbeach.com.au/"
 unmodelled:
   - fact: "A boatshed of about 1947 stood by Pittwater at Palm Beach until February 2022, and The Boathouse was in it from 2009; The Joey is in the house built in its place"
+    class: founding
     missing: "a place's founding before what stands today"
 notes: |
   The Boathouse the guides send people to is gone. Its boatshed on Pittwater, below Barrenjoey, was pulled down in 2022,

@@ -19,6 +19,7 @@ sources:
   - "https://www.visitberlin.de/en/tickets/1-hour-city-boat-tour-through-berlin"
 unmodelled:
   - fact: "Several firms run boat tours on the Spree, from landing stages at Friedrichstraße, Jannowitzbrücke, Charlottenburg and Treptow among others"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   Berlin from below its bridges: a tour of an hour goes past the Nikolai Quarter, Museum Island and the government quarter, and many have an audio guide. One of nearly four hours takes in the Landwehr Canal

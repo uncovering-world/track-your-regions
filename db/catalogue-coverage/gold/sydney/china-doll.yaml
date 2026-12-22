@@ -32,6 +32,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Finger_Wharf"
 unmodelled:
   - fact: "Woolloomooloo's Finger Wharf, where China Doll is, was put on the New South Wales State Heritage Register in April 2000"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   Dinner on the old wool wharf: dishes from China, Hong Kong, Japan and South East Asia, with the city's skyline over

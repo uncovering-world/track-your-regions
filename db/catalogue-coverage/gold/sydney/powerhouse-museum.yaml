@@ -35,6 +35,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q2107035"
 unmodelled:
   - fact: "The Powerhouse Museum was founded in 1879, lost its first collection when the Garden Palace burnt in September 1882, was kept in the Agricultural Hall and opened on Harris Street as the Technological Museum in August 1893, before it moved into the power station in March 1988"
+    class: founding
     missing: "an institution's founding and its three earlier houses, apart from the use of the building it is in"
 notes: |
   The state's museum of science, technology and design, whose best-known house is the old tram power station at Ultimo, shut for a

@@ -23,6 +23,7 @@ sources:
   - https://en.wikipedia.org/wiki/Vatican_Gardens
 unmodelled:
   - fact: "Julius II's re-landscaping of the Vatican Gardens is dated only by his pontificate, 1503-1513"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Visited only on guided tours the Vatican Museums sell. They are not a part of the museums: the gardens

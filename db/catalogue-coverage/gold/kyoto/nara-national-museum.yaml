@@ -36,6 +36,7 @@ sources:
   - https://ja.wikipedia.org/wiki/奈良公園
 unmodelled:
   - fact: "The Imperial Nara Museum was established as an institution in 1889; its building was built in 1892-1894 and the museum opened on 29 April 1895"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The national museum of Buddhist art, on the former precinct of Kōfuku-ji at the west end of Nara Park. Its

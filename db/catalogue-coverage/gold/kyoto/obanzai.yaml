@@ -15,6 +15,7 @@ sources:
   - https://ja.wikipedia.org/wiki/おばんざい
 unmodelled:
   - fact: "The word obanzai spread from a column of Kyoto home cooking under that title that the Asahi Shimbun's Kyoto bureau began on 4 January 1964; a menu book of 1849 (Kaei 2), the Nenjū bansairoku, already used the word bansai"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 notes: |
   The everyday home cooking of Kyoto: light simmered dishes of Kyoto vegetables, dried goods and tofu with dashi of

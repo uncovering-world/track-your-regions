@@ -33,6 +33,7 @@ sources:
   - "https://www.openstreetmap.org/way/173669301"
 unmodelled:
   - fact: "McIver's Ladies Baths at Coogee were added to the New South Wales State Heritage Register on 18 November 2011"
+    class: designation
     missing: "a state's listing of a swimming pool and its year"
 notes: |
   An ocean pool of about 20 metres on the rocks south of Coogee Beach, in Grant Reserve, hidden from the path; steps

@@ -26,6 +26,7 @@ sources:
   - "http://www.lepacha.com/"
 unmodelled:
   - fact: "Le Pacha is said to be the unfinished floating palace of a pasha who died in 1901, bought from his heirs about a century later"
+    class: uncertain
     missing: "a period held as a legend or probable, apart from one known for certain"
 notes: |
   A boat moored on the island's east bank with several restaurants aboard, Egyptian and Lebanese, French and Italian

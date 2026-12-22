@@ -35,10 +35,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q844329"
 unmodelled:
   - fact: "The Australian National Maritime Museum was founded by the federal government in June 1985, before it had a building"
+    class: founding
     missing: "an institution's opening, two years after its building was finished"
   - fact: "The Cape Bowling Green Lighthouse of 1874 at the Australian National Maritime Museum was moved here in 1987 from its cape near Townsville in Queensland"
+    class: reused-part
     missing: "a building made elsewhere and set up on the museum's ground: it has no time or origin of its own"
   - fact: "Action Stations at the Australian National Maritime Museum shut on 19 October 2026, to give way to a new navy pavilion"
+    class: part-state
     missing: "the closure of one pavilion of a museum that is open"
 notes: |
   Galleries under roofs shaped like sails, and ships at the wharf: the destroyer HMAS Vampire, the submarine HMAS

@@ -20,6 +20,7 @@ sources:
   - https://ja.wikipedia.org/wiki/由岐神社
 unmodelled:
   - fact: "The Kurama Fire Festival is traced to 940, when the villagers of Kurama met the Yuki deity, moved from the imperial palace, with bonfires of reeds from the Kamo River"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   One of Kyoto's three strange festivals: from about 18:00 the village lights bonfires before its houses, children

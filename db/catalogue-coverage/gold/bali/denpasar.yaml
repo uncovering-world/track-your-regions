@@ -24,6 +24,7 @@ sources:
   - https://www.wikidata.org/wiki/Q11506
 unmodelled:
   - fact: "Denpasar was founded on 27 February 1788 by I Gusti Ngurah Made Pemecutan"
+    class: founding
     missing: "a city's founding: the day and the founder; stood and construction are a building's"
 notes: |
   The capital of Bali and its largest city, with 685,333 people in June 2026: markets, temples, the Bali Museum and the squares

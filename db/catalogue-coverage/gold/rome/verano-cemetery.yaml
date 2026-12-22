@@ -36,6 +36,7 @@ sources:
   - https://it.wikipedia.org/wiki/Cimitero_del_Verano
 unmodelled:
   - fact: "Pius IX's completion of the Verano is dated only from his election in 1846"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Rome's monumental municipal cemetery, 83 ha in the quartiere Tiburtino beside San Lorenzo fuori le Mura, outside

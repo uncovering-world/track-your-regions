@@ -30,6 +30,7 @@ sources:
   - "https://www.openstreetmap.org/way/1244575543"
 unmodelled:
   - fact: "The Church of St. Barbara was built under the governor Abd al-Aziz ibn Marwan, 685-705, and is also called a church of the 5th or 6th century; no page gives the year"
+    class: bounded-date
     missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
 notes: |
   A Coptic parish church on the eastern side of Babylon Fortress, first dedicated to Cyrus and John, and Barbara's

@@ -36,6 +36,7 @@ sources:
   - "https://www.visitberlin.de/en/book-burning-memorial-bebelplatz"
 unmodelled:
   - fact: "The buildings round the Bebelplatz are a protected ensemble"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The square of Frederick the Great's forum, south of Unter den Linden, between the State Opera, the Old Library, the Old Palace and St

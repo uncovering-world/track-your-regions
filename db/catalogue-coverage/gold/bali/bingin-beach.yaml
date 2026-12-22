@@ -22,6 +22,7 @@ sources:
   - https://www.wikidata.org/wiki/Q124343204
 unmodelled:
   - fact: "The 48 cafes, restaurants and villas on the cliff of Bingin were demolished from 21 July 2025, and the beach below stayed"
+    class: part-state
     missing: "the state of one part of a place, and its date; existence speaks of the whole"
 notes: |
   A small beach under the cliffs of Pecatu, famous among surfers for the wave on its reef and with others for the sunset. It is reached on

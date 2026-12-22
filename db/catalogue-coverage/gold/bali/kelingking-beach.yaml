@@ -28,6 +28,7 @@ sources:
   - "https://www.openstreetmap.org/relation/9869698"
 unmodelled:
   - fact: "The unfinished 182-metre glass lift on the cliff of Kelingking was ordered down in November 2025 and still stood in April 2026, its fate before a court"
+    class: part-state
     missing: "the state of one part of a place, and its date; existence speaks of the whole"
 notes: |
   The best-known view of Nusa Penida: a green headland shaped like the head of a tyrannosaur, with a white beach at its foot.

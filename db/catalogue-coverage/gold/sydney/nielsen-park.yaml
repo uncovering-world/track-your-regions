@@ -30,8 +30,10 @@ sources:
   - "https://www.openstreetmap.org/relation/5710429"
 unmodelled:
   - fact: "Greycliffe House, a villa designed by John Hilly and finished in 1851, stands in Nielsen Park and is older than the park"
+    class: reused-part
     missing: "a part older than the park it stands in, whose own time has no field"
   - fact: "Nielsen Park was put on the New South Wales State Heritage Register on 28 August 2017"
+    class: designation
     missing: "a state's listing of a park and its year"
 notes: |
   Lawns under old fig trees above the harbour at Vaucluse, with Shark Beach, picnic grounds, a restaurant in the kiosk

@@ -36,6 +36,7 @@ sources:
   - "https://www.visitberlin.de/en/badeschiff-der-arena"
 unmodelled:
   - fact: "The pool of the Badeschiff is the middle part of a river barge that pushed convoys once used"
+    class: reused-part
     missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
 notes: |
   A blue pool afloat in the Spree, because the river itself was too dirty to swim in: 32.5 m long and 8.2 m wide, filled with fresh water, with a wooden jetty to a beach of sand and a bar. One swims with the Oberbaumbrücke and the

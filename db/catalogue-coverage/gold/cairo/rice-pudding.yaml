@@ -16,6 +16,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/كشري"
 unmodelled:
   - fact: "Rice pudding is eaten in almost every part of the world, and Egypt's roz bi laban is what a traveller in Cairo expects"
+    class: belongs-elsewhere
     missing: "one country's form of a dish the whole world makes: placed in Egypt it is not listed in Cairo, and the world's dish has no country to be placed in"
 notes: |
   Rice cooked in milk with sugar and vanilla, often topped with cinnamon, raisins, coconut and nuts. The houses that

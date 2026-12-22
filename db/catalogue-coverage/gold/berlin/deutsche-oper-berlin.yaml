@@ -30,10 +30,13 @@ sources:
   - "https://deutscheoperberlin.de/en_EN/service"
 unmodelled:
   - fact: "The Deutsches Opernhaus, which the town of Charlottenburg had Heinrich Seeling build in 1911 and 1912, stood on the ground of the Deutsche Oper; it opened on 7 November 1912, was altered by Paul Baumgarten in 1935, burnt out on 23 November 1943 and was pulled down after the war"
+    class: founding
     missing: "a building on the same ground before the present one, which construction, a period of what stands, does not hold"
   - fact: "The stage of the Deutsche Oper and its side buildings with workshops and stores were only partly destroyed in the war, and Bornemann had to build his house on to them"
+    class: reused-part
     missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
   - fact: "The Deutsche Oper is a protected monument on Berlin's list, number 09096099"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The largest of Berlin's three opera houses, with 1,859 seats. The front on Bismarckstraße is one closed wall of concrete

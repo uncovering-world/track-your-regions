@@ -29,6 +29,7 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=944
 unmodelled:
   - fact: "The walls and tower of the church of Andahuaylillas stand on cut stones of an Inca temple, reused as its foundations"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   A village church of adobe, plain outside, whose murals, gilded altarpieces and painted Mudéjar ceiling have

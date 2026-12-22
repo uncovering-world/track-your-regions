@@ -21,6 +21,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Al-Darb_al-Ahmar"
 unmodelled:
   - fact: "Since January 2023 one ticket lets into five monuments of the Darb al-Ahmar walk, sold at the Khayrbak complex"
+    class: no-kind
     missing: "a ticket shared by several places: access is one place's"
 notes: |
   The walk from the southern gate of the old city through the quarter of al-Darb al-Ahmar, along Darb al-Ahmar

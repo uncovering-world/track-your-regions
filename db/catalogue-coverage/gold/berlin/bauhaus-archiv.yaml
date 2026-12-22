@@ -35,10 +35,13 @@ sources:
   - "https://www.bauhaus.de/temporary-bauhaus-archiv/"
 unmodelled:
   - fact: "The Bauhaus-Archiv was founded in 1960 in Darmstadt and moved to Berlin in 1971"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
   - fact: "The building of the Bauhaus-Archiv was listed as a monument in 1997"
+    class: designation
     missing: "a building's or a place's listing or label, and its year; no field holds a designation that is neither a kind's membership nor a World Heritage listing"
   - fact: "While its own building is shut, the Bauhaus-Archiv has shown its work in Knesebeckstraße since June 2018"
+    class: institution-away
     missing: "a venue an institution uses for a time while its own house is shut; the file is of the house, and use and closure say nothing of where the company went"
 notes: |
   The largest collection there is on the Bauhaus, the school of design of 1919-1933, in a house with a row of saw-tooth roofs that

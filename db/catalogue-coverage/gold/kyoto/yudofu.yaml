@@ -17,6 +17,7 @@ sources:
   - https://ja.wikipedia.org/wiki/京料理
 unmodelled:
   - fact: "Yudōfu is held to have begun around Nanzen-ji, in Kyoto"
+    class: belongs-elsewhere
     missing: "a dish tied to the place it began at; placed_in names a region of the region tree, and the neighbourhood of Nanzen-ji is a place"
 notes: |
   Tofu warmed in water over a sheet of kelp in an earthenware pot and eaten with a dipping sauce and condiments.

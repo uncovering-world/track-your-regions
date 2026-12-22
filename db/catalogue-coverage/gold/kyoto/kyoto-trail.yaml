@@ -19,6 +19,7 @@ sources:
   - https://ja.wikipedia.org/wiki/京都一周トレイル
 unmodelled:
   - fact: "The Kyoto Trail was laid out in stages from the Higashiyama course, opened in May 1993, to the Nishiyama course, opened in March 2005; the Keihoku course was added in 2010 and the Fushimi-Fukakusa route on 15 November 2014"
+    class: first-date
     missing: "the year a route was first laid out; a route that is no building has no period of its own"
 notes: |
   A waymarked hiking course of 83.3 km round the hills that enclose the Kyoto basin, the Higashiyama, Kitayama and

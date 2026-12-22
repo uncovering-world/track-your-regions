@@ -29,6 +29,7 @@ sources:
   - "https://www.visitberlin.de/en/going-out-eberswalder-strasse"
 unmodelled:
   - fact: "38 houses on Kastanienallee were protected monuments in 2024"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A street just under a kilometre long with chestnut trees, most of them planted since 1980, tramlines, old tenements and one café after another, from Schönhauser Allee down

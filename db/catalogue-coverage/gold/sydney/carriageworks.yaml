@@ -42,6 +42,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/redfern-and-waterloo/attractions/carriageworks"
 unmodelled:
   - fact: "The Eveleigh Railway Workshops in Sydney, of which Carriageworks is a part, were put on the Register of the National Estate on 26 April 1988 and on the New South Wales State Heritage Register on 2 April 1999, number 1140"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   The sheds where the state's railway carriages were built and mended for a century, now Australia's largest centre for contemporary art and performance: theatre, dance, exhibitions, fashion shows and fairs. The Great Strike of 1917 started within these walls.

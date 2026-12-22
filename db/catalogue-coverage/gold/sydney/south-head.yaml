@@ -24,8 +24,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q21922548"
 unmodelled:
   - fact: "Gun emplacements of the 19th century and a cobbled road of the 1870s are on South Head, and HMAS Watson, a training base of the navy, stands on it"
+    class: field-scope
     missing: "forts and a base on a natural headland, which states no construction or use of its own"
   - fact: "The old military structures of South Head are repaired from 2026 to 2027, with some areas fenced off, while the headland and its trail stay open"
+    class: part-state
     missing: "the state of a part of a headland under repair while the rest is open"
 notes: |
   The southern gate of the harbour, north of Watsons Bay: a short walk from Camp Cove past Lady Bay Beach to Hornby

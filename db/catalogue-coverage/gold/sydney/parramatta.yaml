@@ -21,6 +21,7 @@ sources:
   - "https://www.sydney.com/articles/day-trip-to-parramatta"
 unmodelled:
   - fact: "Governor Phillip founded Parramatta on 2 November 1788 as Rose Hill and gave it its present name on 4 June 1791; it was gazetted as a city on 19 November 1976"
+    class: founding
     missing: "the founding of a town and its rank as a city: a quarter states no stood"
 notes: |
   The old town at the head of the Parramatta River, 24 km west of the centre, and now the business centre of western

@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/articles/the-tastiest-eat-streets-in-sydney"
 unmodelled:
   - fact: "A village formed at Cabramatta in 1814 and took the name of the nearby property Cabramatta Park"
+    class: founding
     missing: "when a village that became a suburb began: a quarter states no stood"
 notes: |
   The suburb 30 km south-west of the centre that is the heart of the city's Vietnamese community: noodle shops,

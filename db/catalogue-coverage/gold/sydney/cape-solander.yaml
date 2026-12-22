@@ -25,6 +25,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q99220011"
 unmodelled:
   - fact: "The state built a platform for watching whales at the car park of Cape Solander for 2.5 million dollars"
+    class: field-scope
     missing: "a platform on a natural headland, which states no construction of its own"
 notes: |
   A cape of pale sandstone cliffs at the southern lip of Botany Bay, one of the best places near Sydney to watch

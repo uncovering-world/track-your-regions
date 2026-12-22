@@ -19,6 +19,7 @@ sources:
   - https://terandes.com/en/blog/conoce-peru/inca-jungle-trek-the-ultimate-guide-to-the-most-epic-adventure-to-machu-picchu/
 unmodelled:
   - fact: "The bicycle tours from Cusco go over the plains of Chinchero to Maras or down from Abra Málaga to Santa María"
+    class: one-of-many-places
     missing: "the rides an activity consists of: two routes among an open number, which held_at cannot name since they are no venues"
 notes: |
   Downhill rides sold in Cusco. The two best known are over the plains of Chinchero, past Inca ruins and down by the salt pans of

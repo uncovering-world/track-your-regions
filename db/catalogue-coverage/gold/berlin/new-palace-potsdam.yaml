@@ -38,6 +38,7 @@ sources:
   - "https://www.spsg.de/schloesser-gaerten/objekt/park-sanssouci"
 unmodelled:
   - fact: "The King's Apartment in the New Palace at Potsdam is shut for repairs at the end of 2026, while the rest of the palace is open"
+    class: part-state
     missing: "a closure of a part of a palace while the rest is open: closure speaks of the whole"
 notes: |
   Frederick the Great's largest palace, with over 200 rooms, raised after the Seven Years' War to show that Prussia

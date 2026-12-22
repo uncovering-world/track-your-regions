@@ -23,6 +23,7 @@ sources:
   - https://www.japan-guide.com/e/e4100.html
 unmodelled:
   - fact: "The Great Buddha of Nara was begun at its present site in 745 and its eyes were opened in 752; its head is of the Edo period and most of its body of the Kamakura repair"
+    class: field-scope
     missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   A gilt-bronze seated Vairocana (Rushana) about 14.7 m high, the principal image of Tōdai-ji's Great Buddha Hall.

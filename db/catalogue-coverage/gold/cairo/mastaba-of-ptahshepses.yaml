@@ -26,6 +26,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/بتاح_شبسس"
 unmodelled:
   - fact: "The mastaba of Ptahshepses was built in three phases in the reign of Nyuserre, c. 2458-2422 BC, from before his tenth year to his thirtieth"
+    class: bounded-date
     missing: "a tomb dated by the king its owner served: construction would read the reign's bounds as the building's"
 notes: |
   The tomb of Ptahshepses, vizier and son-in-law of King Nyuserre, held by many to be the most extensive non-royal

@@ -22,8 +22,10 @@ sources:
   - https://www.japan-guide.com/e/e3967.html
 unmodelled:
   - fact: "The Takao kawadoko serves lunch until the end of November, two months after the Kamo River's platforms are taken down"
+    class: seasonal-relation
     missing: "a venue that changes with the season; held_at is timed by dates, not by the months of each year"
   - fact: "Dining platforms on the Kamo River became a yearly custom in the early 17th century, and until the end of the 18th century stood only between the two parades of the Gion festival"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
 notes: |
   Dining on raised wooden platforms over or beside a river in summer: yuka on the Kamo River, kawadoko in Kibune and
@@ -37,5 +39,5 @@ notes: |
   cooler than the city, has them roofed and higher, and its fireflies can be seen from mid-June to mid-July (the
   Japanese page). Japan-guide: Ponto-chō's restaurants put up their kawayuka from May to September, and Kibune's
   kaiseki on the river costs 3,000 to 20,000 yen. The season is the Kamo River's, the line's best-known venue;
-  Takao's longer one is filed (gaps.yaml). The picture is a platform on the Kamo River, of a Starbucks as its file
+  Takao's longer one is filed (unmodelled). The picture is a platform on the Kamo River, of a Starbucks as its file
   name says.

@@ -31,6 +31,7 @@ sources:
   - "https://www.greatersydneyparklands.nsw.gov.au/visit/centennial-parklands"
 unmodelled:
   - fact: "Centennial Park in Sydney was put on the Australian National Heritage List on 3 October 2018"
+    class: designation
     missing: "a nation's listing of a park and its year"
 notes: |
   A wide park of ponds, woods, gardens and sports fields east of the city. Its round road, Grand Drive, is 3.8 km

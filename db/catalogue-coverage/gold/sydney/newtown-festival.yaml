@@ -18,6 +18,7 @@ sources:
   - "https://www.cimbusinessevents.com.au/newtown-festival-calls-it-quits-after-40-years/"
 unmodelled:
   - fact: "The Newtown Festival was held yearly from 1978"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   It is no longer held. For forty years bands and hundreds of stalls filled the park beside St Stephen's Church in

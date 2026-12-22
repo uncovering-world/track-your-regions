@@ -32,8 +32,10 @@ sources:
   - "https://larenaissance.com.au/"
 unmodelled:
   - fact: "La Renaissance Patisserie in Sydney was founded in 1974, and no page read says where it was before Gannon House"
+    class: founding
     missing: "a place's founding before it came to its present house"
   - fact: "Gannon House, where La Renaissance Patisserie of The Rocks is, was put on the New South Wales State Heritage Register on 10 May 2002"
+    class: designation
     missing: "a state's listing of a house and its year"
 notes: |
   A French cake shop with a leafy courtyard behind one of the last houses of about 1840 on this stretch of Argyle

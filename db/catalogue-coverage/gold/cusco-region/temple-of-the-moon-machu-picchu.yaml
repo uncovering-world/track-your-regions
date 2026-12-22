@@ -33,6 +33,7 @@ sources:
   - https://busquedas.elperuano.pe/dispositivo/NL/2459029-1
 unmodelled:
   - fact: "The Temple of the Moon is said to date back 1,500 years, some nine centuries before the Inca city it belongs to"
+    class: uncertain
     missing: "a construction date marked as doubtful: the statement would hold the figure as if it were established"
 notes: |
   Shallow caves on the north side of Huayna Picchu, lined with fine Inca masonry with false doorways and niches, with an

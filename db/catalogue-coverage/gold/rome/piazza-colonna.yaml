@@ -21,6 +21,7 @@ sources:
   - https://it.wikipedia.org/wiki/Piazza_Colonna
 unmodelled:
   - fact: "Piazza Colonna was laid out by Sixtus V, and only his pontificate, 1585-1590, dates it"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The rectangular square on Via del Corso at the centre of the rione Colonna, named for the Column of Marcus

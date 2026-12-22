@@ -39,6 +39,7 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/alte-nationalgalerie/about-us/profile/"
 unmodelled:
   - fact: "The National Gallery was founded in 1861 with the banker Wagener's bequest, and shown at the Academy of Arts until its building opened in 1876"
+    class: founding
     missing: "an institution's founding, apart from the construction of the building it is in"
 notes: |
   The temple-like gallery of 19th-century art on a tall base, with a bronze of Frederick William IV on horseback on

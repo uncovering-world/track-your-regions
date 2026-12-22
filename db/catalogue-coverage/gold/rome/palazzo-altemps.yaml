@@ -34,8 +34,10 @@ sources:
   - https://en.wikipedia.org/wiki/Palazzo_Altemps
 unmodelled:
   - fact: "Palazzo Altemps's first building is dated only by bounds: designed in the 15th century and not finished before 1480"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "Martino Longhi's enlargement of Palazzo Altemps is dated only from Cardinal Altemps's purchase of the palace in 1568"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   A 15th-century palace on Piazza Sant'Apollinare, a few dozen metres from Piazza Navona, bought in 1568 by

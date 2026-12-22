@@ -30,6 +30,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q111407703"
 unmodelled:
   - fact: "The two houses of The Old Clare Hotel in Chippendale, a former pub and the office of a brewery, are listed as heritage"
+    class: designation
     missing: "a listing of a building, its register and its year"
 notes: |
   A hotel of 69 rooms made of a corner pub and the panelled offices of the brewery next to it, at the top of Kensington

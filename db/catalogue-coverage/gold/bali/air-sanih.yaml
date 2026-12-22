@@ -21,6 +21,7 @@ sources:
   - "https://travel.detik.com/domestic-destination/d-3080827/yeh-sanih-pemandian-di-bali-yang-punya-mitos-awet-jodoh"
 unmodelled:
   - fact: "People hold that the spring of Air Sanih comes from Lake Batur, for a duck lost on the lake was found in its pool"
+    class: uncertain
     missing: "a legend of where a spring's water comes from; no field holds what is only told"
 notes: |
   A cold spring that fills two bathing pools by the sea in a garden on the north coast, 15 to 17 km east of Singaraja: one up to a metre and a half deep

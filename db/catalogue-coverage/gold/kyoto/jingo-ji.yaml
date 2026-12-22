@@ -30,10 +30,13 @@ sources:
   - https://ja.wikipedia.org/wiki/神護寺
 unmodelled:
   - fact: "Jingo-ji burned whole in war at a date the Japanese page gives only as the Tenbun era (1532-1555)"
+    class: bounded-date
     missing: "a date known only by its bounds: a period holds a start and an end, not bounds on them"
   - fact: "Jingo-ji's bell tower is dated only to the Genna era (1615-1624)"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
   - fact: "Kūkai lived at Jingo-ji before he had Tō-ji and Kōya-san"
+    class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
 notes: |
   A Shingon mountain temple on Mount Takao, reached by a long stair from the Kiyotaki River, known for its maples

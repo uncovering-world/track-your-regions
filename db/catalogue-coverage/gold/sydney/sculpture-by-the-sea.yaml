@@ -25,6 +25,7 @@ sources:
   - "https://www.sydney.com/events/sculpture-by-the-sea"
 unmodelled:
   - fact: "Sculpture by the Sea was first held in 1997, for one day and in daylight only, and for several days from 1998"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   More than a hundred sculptures by artists from Australia and abroad stand for eighteen days on the cliffs, rocks and sand of the path from Bondi to Tamarama. David Handley began it.

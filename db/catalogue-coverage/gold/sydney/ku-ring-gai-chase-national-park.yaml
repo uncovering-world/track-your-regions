@@ -26,10 +26,13 @@ sources:
   - "https://www.wikidata.org/wiki/Q1322496"
 unmodelled:
   - fact: "Ku-ring-gai Chase was reserved in December 1894, took in West Head in 1951 and became a national park under the act of 1967"
+    class: designation
     missing: "the reservation of a park, its growth and its change of rank, and their dates"
   - fact: "Ku-ring-gai Chase National Park is on the Australian National Heritage List since December 2006"
+    class: designation
     missing: "a nation's heritage listing of a park and its date"
   - fact: "The Kalkari lookout of Ku-ring-gai Chase National Park is closed until 31 July 2027, and the park's Berowra walking track from Apple Tree Bay to the Mount Kuring-gai access track until further notice, by the park's alerts of 2026"
+    class: part-state
     missing: "the closing of one lookout of an open park"
 notes: |
   Bush, creeks and drowned valleys between the Hawkesbury River, Pittwater and the motorway, some 25 km north of the

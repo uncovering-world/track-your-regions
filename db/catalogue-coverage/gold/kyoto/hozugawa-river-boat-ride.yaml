@@ -22,6 +22,7 @@ sources:
   - https://en.wikipedia.org/wiki/Hozu_River
 unmodelled:
   - fact: "Sightseeing boats have run down the Hozu River from Kameoka to Arashiyama since 1885"
+    class: first-date
     missing: "the year a route was first laid out; a route that is no building has no period of its own"
 notes: |
   A ride of about two hours down the Hozu Gorge from Kameoka to Arashiyama in flat-bottomed wooden boats steered by

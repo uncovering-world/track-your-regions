@@ -27,6 +27,7 @@ sources:
   - https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede
 unmodelled:
   - fact: "Paschal I's rebuilding of Santa Prassede is dated only by its start in 817 and his pontificate, which ended in 824"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   Near Santa Maria Maggiore; its entrance on Via di Santa Prassede leads straight into the right aisle. Its

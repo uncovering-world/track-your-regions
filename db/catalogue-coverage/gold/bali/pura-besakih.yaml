@@ -29,8 +29,10 @@ sources:
   - https://id.wikipedia.org/wiki/Pura_Besakih
 unmodelled:
   - fact: "The origins of Pura Besakih are unclear: it was certainly a Hindu temple from 1284, and the stepped stone bases of its shrines resemble pyramids of at least 2,000 years ago"
+    class: bounded-date
     missing: "a building known only to have stood by a year, and thought far older: stood holds a start, and not the latest it can be"
   - fact: "Visitors who are not Hindu may not enter the inner courtyard of Pura Penataran Agung at Besakih"
+    class: part-state
     missing: "a courtyard shut to those who do not pray: access and closure speak of the whole complex"
 notes: |
   The mother temple of Bali, its largest and holiest, nearly 1,000 m up the south-western slope of Mount Agung: 23

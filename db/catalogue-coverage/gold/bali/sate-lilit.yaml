@@ -18,6 +18,7 @@ sources:
   - https://www.balipost.com/news/2026/09/24/583948/158-Budaya-Bali-Berstatus-WBTB.html
 unmodelled:
   - fact: "Indonesia listed sate lilit as national intangible heritage in 2022"
+    class: designation
     missing: "a state's designation of a dish and its year; no kind of food holds a listing"
 notes: |
   The satay of Bali: minced pork, fish or chicken with grated coconut, coconut milk and spices, pressed round a flat stick of

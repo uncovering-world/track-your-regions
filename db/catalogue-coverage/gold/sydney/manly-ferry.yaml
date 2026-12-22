@@ -24,6 +24,7 @@ sources:
   - "https://transportnsw.info/tickets-fares/fares/adult-opal-fares"
 unmodelled:
   - fact: "A ferry has run between Sydney and Manly since the 1850s: Henry Gilbert Smith chartered a paddle steamer in 1853, and by 1855 there were two trips each weekday"
+    class: first-date
     missing: "the date an activity or a line began; a line that is no building states no stood"
 notes: |
   The public ferry from Circular Quay past the Opera House and across the open mouth of the harbour to the wharf at Manly. The big green and yellow boats of the Freshwater class, of the 1980s, share the line with smaller ones of the Emerald class.

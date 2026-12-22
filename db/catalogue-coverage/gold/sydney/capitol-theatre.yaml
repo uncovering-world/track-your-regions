@@ -47,6 +47,7 @@ sources:
   - "https://www.openstreetmap.org/way/253551270"
 unmodelled:
   - fact: "The Capitol Theatre in Sydney was put on the New South Wales State Heritage Register on 2 April 1999, number 391, and is on the Register of the National Estate"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   The house for the big musicals in Haymarket, first a vegetable market, then a circus with elephants and seals, then the only atmospheric picture palace to survive largely whole in Australia: one sits as in an Italian garden. It has 2,094 seats.

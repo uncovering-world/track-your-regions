@@ -21,6 +21,7 @@ sources:
   - https://www.detik.com/bali/berita/d-8065942/kisah-tumpukan-mayat-tak-berbau-busuk-di-kuburan-trunyan-bali
 unmodelled:
   - fact: "Nobody knows when Kedisan was founded; an 11th-century copper plate found at Trunyan names it among the villages round the lake"
+    class: first-date
     missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
 notes: |
   A farming village on the southern shore of Lake Batur, one of the eight villages round the lake, with 2,319 people in

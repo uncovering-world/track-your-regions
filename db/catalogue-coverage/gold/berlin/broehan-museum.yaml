@@ -32,6 +32,7 @@ sources:
   - "https://www.broehan-museum.de/das-museum/geschichte-des-hauses/"
 unmodelled:
   - fact: "The Bröhan Museum was opened in 1973 in a villa in Dahlem, and moved into its present building in 1983"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   Art Nouveau, Art Deco and Functionalism, rooms of furniture, porcelain and glass from 1889 to 1939 with pictures of the Berlin

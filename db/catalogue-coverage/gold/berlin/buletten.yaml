@@ -17,6 +17,7 @@ sources:
   - "https://www.pratergarten.de/gaststaette"
 unmodelled:
   - fact: "The fried meatball called Bulette in Berlin is eaten all over Germany under other names"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
 notes: |
   A flat ball of minced meat, soaked roll, egg and onion, fried brown, eaten with potato salad, or at the bar of a pub

@@ -31,8 +31,10 @@ sources:
   - "https://www.cairo360.com/ar/article/معالم-وسياحة/saint-george-round-church-old-cairo-egypt/"
 unmodelled:
   - fact: "A chapel beside the Church of St. George is held to mark a cave where the Holy Family sheltered"
+    class: uncertain
     missing: "an event held as a tradition, apart from one known to have happened"
   - fact: "The crypt under the Church of St. George, with the tombs of patriarchs of Alexandria, is closed to the public"
+    class: part-state
     missing: "the state of a part of a place: closure and access speak of the whole"
 notes: |
   The Greek Orthodox church of the Patriarchal Monastery of St George, round and on a round Roman tower of Babylon

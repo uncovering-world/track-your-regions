@@ -19,6 +19,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Cuisine_burkinabè"
 unmodelled:
   - fact: "Soumbala seasons the cooking of all West Africa, and a traveller in Bobo-Dioulasso expects it there"
+    class: belongs-elsewhere
     missing: "a food of many countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
 notes: |
   Seeds of the néré tree boiled, fermented for three or four days and rolled into strong-smelling balls that season

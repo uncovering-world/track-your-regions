@@ -30,6 +30,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/new-kingdom-cemetery/"
 unmodelled:
   - fact: "Horemheb built his tomb at Saqqara before he became king about 1323 BC, about 1320 BC by its infobox"
+    class: bounded-date
     missing: "a building known only to be older than a year: construction holds an end, not the latest it can be"
 notes: |
   The tomb Horemheb built for himself while he was Tutankhamun's highest general, before he became the last king of

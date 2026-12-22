@@ -18,10 +18,13 @@ sources:
   - "https://www.pratergarten.de/gaststaette"
 unmodelled:
   - fact: "Königsberger Klopse are eaten all over Germany, and Berlin's visitor finds them on the menu of its old inns"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Germany it is not listed in Berlin, and placing it in Berlin would claim it as Berlin's"
   - fact: "Königsberger Klopse come from East Prussia and are named after Königsberg, which is Kaliningrad in Russia today"
+    class: belongs-elsewhere
     missing: "a dish that has left the country it comes from: placed_in says where it is eaten, and no field says where it came from"
   - fact: "Königsberger Klopse are described in print in 1845"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
 notes: |
   Boiled meatballs of veal, or of beef and pork, with anchovy, in a white sauce sharp with lemon and capers, with potatoes and often beetroot. In Königsberg itself they were called sour Klopse.

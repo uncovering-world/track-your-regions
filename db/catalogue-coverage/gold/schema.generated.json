@@ -1636,6 +1636,10 @@
             "type": "string",
             "minLength": 1
           },
+          "class": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
           "missing": {
             "type": "string",
             "minLength": 1
@@ -1643,6 +1647,7 @@
         },
         "required": [
           "fact",
+          "class",
           "missing"
         ],
         "additionalProperties": false

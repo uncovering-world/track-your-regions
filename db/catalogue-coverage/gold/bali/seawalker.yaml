@@ -16,6 +16,7 @@ sources:
   - https://www.detik.com/bali/wisata/d-6889224/10-rekomendasi-water-sport-seru-dan-menantang-di-tanjung-benoa-bali
 unmodelled:
   - fact: "Sea walks are offered by several companies off Tanjung Benoa"
+    class: one-of-many-places
     missing: "an open set of companies and a peninsula that has no file, for held_at to name"
 notes: |
   A walk on the sea bed under a helmet with a window, into which air is pumped, so that the head stays dry: for those who

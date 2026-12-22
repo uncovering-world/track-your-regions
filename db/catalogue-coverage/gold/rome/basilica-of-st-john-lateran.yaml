@@ -45,8 +45,10 @@ sources:
   - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
 unmodelled:
   - fact: "St John Lateran stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
+    class: extraterritorial
     missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
   - fact: "The Lateran's apse for Nicholas IV, its rebuilding for Sixtus V and Borromini's renewal for Innocent X are dated only by their popes' pontificates"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The cathedral of Rome, the pope's seat. Founded in 324; damaged by the fires of 1308 and 1360 and rebuilt
@@ -57,7 +59,7 @@ notes: |
   with a phase. The fire after 1308 is 1360 on the Italian page and in one sentence of the English page, which
   gives 1362 in another.
   Like Santa Maria Maggiore and St Paul's,
-  it is Italian territory with extraterritorial status (gaps.yaml).
+  it is Italian territory with extraterritorial status (unmodelled).
   Dedicated to the Most Holy Saviour, which the English page links as "Christ the Saviour" to Jesus (Q302);
   Salvator Mundi (Q51625), that title of Jesus, is kept beside it. Its secondary dedicatees are Saints John the
   Baptist (Q40662) and John the Evangelist (Q328804).

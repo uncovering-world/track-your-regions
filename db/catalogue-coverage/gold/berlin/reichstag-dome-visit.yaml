@@ -21,6 +21,7 @@ sources:
   - "https://www.visitberlin.de/en/reichstag-in-berlin"
 unmodelled:
   - fact: "Visitors have gone up into the glass dome of the Reichstag since it was finished in 1999"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   A lift takes visitors to the roof, 24 m up. Two ramps of 230 m wind up and down inside the dome, which is 38 m wide and 23.5 m

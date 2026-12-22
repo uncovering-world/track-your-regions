@@ -36,12 +36,16 @@ sources:
   - "https://www.openstreetmap.org/relation/5496188"
 unmodelled:
   - fact: "The backdrop of the garden theatre at Everglades in Leura is the sandstone porch of the London Chartered Bank of Australia, built in George Street, Sydney, in 1866"
+    class: reused-part
     missing: "a part older than the place it stands in, brought from another building"
   - fact: "The house at Everglades in Leura is attributed to Paul Sorensen, and Henri Van de Velde may have had a hand in the garden"
+    class: uncertain
     missing: "a maker held as attributed, apart from one known for certain"
   - fact: "A large house of Mrs Stonier, built in 1915-16, stood at Everglades in Leura where the Van de Veldes put theirs twenty years later"
+    class: founding
     missing: "what stood on the ground before the present house"
   - fact: "Everglades in Leura was put on the New South Wales State Heritage Register on 1 March 2002"
+    class: designation
     missing: "a state's listing of a garden and its year"
 notes: |
   A garden of the 1930s on a steep slope above the Jamison Valley: terraces with dry-stone walls, a grotto pool, a

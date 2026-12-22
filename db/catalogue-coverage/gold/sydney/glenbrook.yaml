@@ -20,6 +20,7 @@ sources:
   - "https://www.visitnsw.com/destinations/blue-mountains/katoomba-area/springwood/destination-information/glenbrook"
 unmodelled:
   - fact: "The railway stop at Glenbrook was called Wascoe's Siding, then Brookdale in 1878, and was named Glenbrook in 1879; a village grew by the station and was proclaimed six years later"
+    class: founding
     missing: "the beginning and naming of a village: a town states no stood"
 notes: |
   The village of the lower Blue Mountains, 63 km west of the centre of Sydney and at 163 m, with cafés, a visitor

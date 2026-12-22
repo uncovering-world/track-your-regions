@@ -30,6 +30,7 @@ sources:
   - "https://egymonuments.gov.eg/en/monuments/the-southern-tomb/"
 unmodelled:
   - fact: "The Pyramid of Djoser was built in Djoser's reign, c. 2667-2648 BC; no page gives the years of its building closer"
+    class: bounded-date
     missing: "the years of building inside a reign: construction would read the reign's first and last years as its own"
 notes: |
   The first pyramid of Egypt, tomb of King Djoser of the Third Dynasty: six stepped mastabas one on another, designed

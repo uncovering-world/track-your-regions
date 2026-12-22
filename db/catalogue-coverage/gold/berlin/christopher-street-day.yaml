@@ -24,6 +24,7 @@ sources:
   - "https://csd-berlin.de/aktuelles/statement-des-vorstandes-des-berliner-csd-e-v-zum-anschlag-beim-48-csd"
 unmodelled:
   - fact: "The first Christopher Street Day of Berlin was held on 30 June 1979, with 400 people"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   Berlin's Pride march, one of the largest processions of the city, with floats and people on foot. Its makers call it a demonstration and not a parade. Since 2021 it goes from Leipziger Straße past Potsdamer Platz and Nollendorfplatz to the

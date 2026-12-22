@@ -27,6 +27,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-west/cabramatta/events/cabramatta-lunar-new-year-festival"
 unmodelled:
   - fact: "Lunar New Year is kept with festivals of their own in Cabramatta, Burwood, Chatswood, Eastwood and Hurstville"
+    class: one-of-many-places
     missing: "festivals of the same feast elsewhere in the city; held_at names where this one is held"
 notes: |
   The New Year of the Chinese, Vietnamese and Korean calendars, said to be kept here with one of the largest festivals outside Asia: lion dances, lanterns, food stalls in the lanes of Haymarket and dragon boats on Cockle Bay.

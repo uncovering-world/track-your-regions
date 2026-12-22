@@ -19,6 +19,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown"
 unmodelled:
   - fact: "The part of Newtown south of King Street was granted to Nicholas Devine in 1794 and 1799; Newtown was made a municipality on 12 December 1862 and joined the City of Sydney in 1949"
+    class: founding
     missing: "a suburb's years as a town of its own: a quarter states no stood"
 notes: |
   The inner-west suburb about four kilometres south-west of the centre, strung along King Street, its main street of

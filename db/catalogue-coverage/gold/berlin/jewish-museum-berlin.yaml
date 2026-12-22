@@ -46,8 +46,10 @@ sources:
   - "https://www.visitberlin.de/en/judisches-museum-jewish-museum-berlin"
 unmodelled:
   - fact: "Berlin's first Jewish museum opened on Oranienburger Straße on 24 January 1933 and was shut by the Gestapo on 10 November 1938"
+    class: founding
     missing: "an institution's founding and its earlier house, apart from the use of the building it is in"
   - fact: "The garden behind the Kollegienhaus of the Jewish Museum is a protected garden monument"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   A museum of Jewish life in Germany, in a baroque courthouse and Libeskind's building of 1999 clad in zinc, which are joined only

@@ -32,8 +32,10 @@ sources:
   - "https://ar.wikipedia.org/wiki/مسجد_الإمام_الحسين_(القاهرة)"
 unmodelled:
   - fact: "The head of Husayn ibn Ali is held by tradition to be buried here, and Karbala, Damascus and other cities claim it too"
+    class: uncertain
     missing: "a relic or a burial held as a tradition, apart from one known for certain"
   - fact: "The foot of the Green Gate of 1154 and its minaret of 1237 survive in the mosque of 1874"
+    class: part-state
     missing: "a part of the place older than the building that stands: stood and construction speak of the whole"
 notes: |
   The shrine of the Prophet's grandson on the square by Khan el-Khalili, the most venerated mosque of Cairo. The

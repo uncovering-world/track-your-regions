@@ -33,8 +33,10 @@ sources:
   - "https://www.visitberlin.de/en/viktoriapark"
 unmodelled:
   - fact: "Viktoriapark has been a protected garden monument in full since 1980, number 09046157 in Berlin's list; the monument on the hill is number 09031258"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
   - fact: "The waterfall in Viktoriapark runs in summer only, while the park is open all year"
+    class: part-state
     missing: "the state of a part of a place while the rest is open: closure and access speak of the whole"
 notes: |
   The park on the Kreuzberg, at 66 m the highest natural hill of the inner city, with a made waterfall that drops 24 m down to the street and a wide

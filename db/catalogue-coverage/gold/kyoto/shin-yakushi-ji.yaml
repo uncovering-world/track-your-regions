@@ -23,6 +23,7 @@ sources:
   - https://ja.wikipedia.org/wiki/新薬師寺
 unmodelled:
   - fact: "Lightning in 780 burned Shin-Yakushi-ji's west pagoda and a typhoon in 962 felled its golden hall, and the temple was never restored to its old size"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A Kegon temple in Takabatake, south of the Kasuga Taisha's second torii, once one of the ten great temples of

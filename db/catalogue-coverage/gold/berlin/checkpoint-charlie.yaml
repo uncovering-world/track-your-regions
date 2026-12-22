@@ -32,8 +32,10 @@ sources:
   - "https://www.stiftung-berliner-mauer.de/en/checkpoint-charlie"
 unmodelled:
   - fact: "The guardhouse at Checkpoint Charlie is a copy, set up on 13 August 2000, of the first hut of 1961, which is gone"
+    class: lost-original
     missing: "the original of a copy that no longer exists: replica_of names a place that stands"
   - fact: "The ground and the bare walls at Checkpoint Charlie have been a protected monument area since June 2018"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   The crossing on Friedrichstraße between the Soviet and the American sectors, the third Allied checkpoint after Alpha at Helmstedt and Bravo at

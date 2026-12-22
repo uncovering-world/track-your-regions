@@ -36,8 +36,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q5061591"
 unmodelled:
   - fact: "The brewery yard, its brick stack and administration building, and terraces and warehouses of Kensington Street, older than Central Park, were kept in the new quarter"
+    class: reused-part
     missing: "the parts of a quarter made before it and kept in it: they have no time or origin of their own"
   - fact: "A brewery stood for many decades on the ground of Central Park and closed in the 2000s"
+    class: founding
     missing: "a place's founding before what stands today, or at another site before the place came to this one; construction holds what stands, and a founding apart from it has no field"
 notes: |
   A quarter of flats, shops and a park on the ground of a brewery that closed in the 2000s, known for One Central Park: a tower 117 m high with plants hung down its walls and a

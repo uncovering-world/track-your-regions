@@ -23,6 +23,7 @@ sources:
   - "https://www.wikidata.org/wiki/Q3538030"
 unmodelled:
   - fact: "Below Wentworth Falls the Wentworth Pass and the Slack Stairs are closed, and so is the National Pass west of the middle crossing of the falls after a major landslide, by the park's alert of 20 October 2026"
+    class: part-state
     missing: "the closing of the tracks below a waterfall while its top and its lookouts are open"
 notes: |
   A waterfall in three tiers on Jamison Creek, where it drops into the Jamison Valley. The pages give its height as

@@ -26,6 +26,7 @@ sources:
   - "https://ar.wikipedia.org/wiki/هرم_نفر_إر_كارع_كاكاي"
 unmodelled:
   - fact: "The Pyramid of Neferirkare was built in his reign in the 25th century BC, and no page read dates it closer"
+    class: bounded-date
     missing: "a building known only to fall within a century: construction would read the century as the years of building"
 notes: |
   The tallest pyramid of Abusir, on its highest ground. It was begun as a step pyramid, then enlarged into a true

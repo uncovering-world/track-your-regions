@@ -23,6 +23,7 @@ sources:
   - "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/"
 unmodelled:
   - fact: "Khafre's pyramid at Giza and the Bent Pyramid at Dahshur can be gone into too, and Menkaure's could until September 2026"
+    class: one-of-many-places
     missing: "an activity offered at more places than its line names: held_at is stated whole, and here it holds the two of the line"
 notes: |
   In the Great Pyramid a narrow, warm passage, stooped for long stretches, climbs into the Grand Gallery, 47 m long

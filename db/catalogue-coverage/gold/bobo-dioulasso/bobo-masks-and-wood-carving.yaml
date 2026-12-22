@@ -15,6 +15,7 @@ sources:
   - "https://www.routard.com/fr/guide/afrique/burkina-faso/sud-ouest/bobo-dioulasso"
 unmodelled:
   - fact: "The masks and statues are carved in the artisans' quarters of Koko and Tounouma, which have no file"
+    class: belongs-elsewhere
     missing: "a craft tied to the quarter it is made in; placed_in names a region of the region tree, and the quarter is a place"
 notes: |
   Animal masks in black, white and red, copies of those that dance at the funerals, with statues, cut by woodcarvers

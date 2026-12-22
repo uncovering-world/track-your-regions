@@ -16,8 +16,10 @@ sources:
   - "https://www.sydney.com/articles/native-ingredients-in-sydney-restaurants-and-cafes"
 unmodelled:
   - fact: "Kangaroo has been eaten by the Aboriginal people of Australia for more than forty thousand years; as food for people its sale was made legal in New South Wales in 1993"
+    class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "Kangaroo is a meat of the whole continent, not of Sydney"
+    class: belongs-elsewhere
     missing: "a dish of the whole country that is not the region's own; placed_in says where it is at home, and nothing says it came from elsewhere"
 notes: |
   A lean red meat with a taste of game, either cooked for a very long time or for a very short one, because it has

@@ -26,6 +26,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Cuzco
 unmodelled:
   - fact: "Puka Pukara is held to have been probably built in the reign of Pachacútec, 1438-1471"
+    class: bounded-date
     missing: "bounds on a construction no page dates by year: its from and until are the reign's, which the statement gives as the years of building"
 notes: |
   Walls, terraces and stairs of rough stone, red at dusk, on a rise by the road to Písac, some 7 km from Cusco, above

@@ -31,6 +31,7 @@ sources:
   - "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/about-us/profile/"
 unmodelled:
   - fact: "Berlin's Gemäldegalerie was opened in 1830 in what is now the Altes Museum, and moved to its present building in 1998"
+    class: founding
     missing: "an institution's founding and its earlier houses, apart from the use of the building it is in"
 notes: |
   European painting from the 13th to the 18th century in 72 rooms round a long hall: van Eyck, Bruegel, Dürer, Raphael, Titian,

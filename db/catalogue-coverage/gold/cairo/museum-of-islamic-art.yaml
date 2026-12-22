@@ -33,6 +33,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
 unmodelled:
   - fact: "The Museum of Islamic Art began in 1880 in the Mosque of al-Hakim, and opened in its own building on 28 December 1903"
+    class: founding
     missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
 notes: |
   One of the largest collections of Islamic art: more than 100,000 pieces, some 4,500 of them shown in 25 halls,

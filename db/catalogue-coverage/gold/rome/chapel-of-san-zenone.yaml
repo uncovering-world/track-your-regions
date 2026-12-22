@@ -20,6 +20,7 @@ sources:
   - https://it.wikipedia.org/wiki/Sacello_di_San_Zenone
 unmodelled:
   - fact: "The Chapel of San Zenone was built by Pope Paschal I, who reigned 817-824; no page read gives the years of its building"
+    class: bounded-date
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
 notes: |
   The funerary chapel Pope Paschal I built for his mother Theodora, off the right aisle of Santa Prassede,

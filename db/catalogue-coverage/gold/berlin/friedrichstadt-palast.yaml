@@ -37,10 +37,13 @@ sources:
   - "https://www.palast.berlin/en/backstage/history/"
 unmodelled:
   - fact: "The first Friedrichstadt-Palast stood about 200 metres south-west of today's: a market hall of 1867, a circus from 1873 and, rebuilt by Hans Poelzig, Max Reinhardt's Großes Schauspielhaus from 29 November 1919; it had the name of today from 1947, was shut on 29 February 1980 and pulled down from 1985"
+    class: founding
     missing: "an institution's founding and its earlier houses; the institution is older than the building the gold describes"
   - fact: "A piece of the old market hall's front, found in a Kreuzberg courtyard in 2016, is shown by the Friedrichstadt-Palast"
+    class: reused-part
     missing: "a part of the place made apart from it and set into it later, whose own date and origin have no field"
   - fact: "The Friedrichstadt-Palast has been a protected monument since 2020"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Berlin's revue: a great show on what the house calls the world's largest theatre stage, and a line of 32 dancers' legs that is its trade mark. The house of 1984 was the last great building the GDR put up in

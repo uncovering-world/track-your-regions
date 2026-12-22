@@ -38,6 +38,7 @@ sources:
   - "https://www.youm7.com/5087586"
 unmodelled:
   - fact: "The Museum of Modern Egyptian Art was proposed in 1927 and had five homes in Cairo and Dokki before Pavilion 3"
+    class: founding
     missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
 notes: |
   The state's collection of Egyptian art since the start of the 20th century, more than 13,000 paintings and

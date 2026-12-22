@@ -22,6 +22,7 @@ sources:
   - https://www.wikidata.org/wiki/Q4747059
 unmodelled:
   - fact: "Amlapura counts 22 June 1611 as the day it was established"
+    class: founding
     missing: "a town's founding day; stood and construction are a building's"
 notes: |
   The capital of the regency of Karangasem, a small and tidy town at the south-eastern foot of Mount Agung, once a

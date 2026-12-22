@@ -23,8 +23,10 @@ sources:
   - https://www.wikidata.org/wiki/Q2536942
 unmodelled:
   - fact: "Batuan is mentioned in records of about 1,000 years ago"
+    class: first-date
     missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
   - fact: "An inscription of saka 944 in the temple Pura Puseh dates the founding of Batuan to 1022"
+    class: founding
     missing: "a village's founding year, known from an inscription; stood and construction are a building's"
 notes: |
   A village of painters about 10 km south of Ubud. The Batuan style of painting began here in the 1930s, and galleries

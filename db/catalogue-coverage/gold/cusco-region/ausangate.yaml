@@ -22,6 +22,7 @@ sources:
   - https://en.wikivoyage.org/wiki/Ausangate_circuit
 unmodelled:
   - fact: "Ausangate lies in the regional conservation area of its name, by Supreme Decree 012-2019-MINAM"
+    class: designation
     missing: "a state's protected area declared over a mountain, which is neither a kind of the mountain nor a heritage listing"
 notes: |
   The highest mountain of the Cusco region and the fifth of Peru, in the Cordillera de Vilcanota, a sacred mountain (apu)

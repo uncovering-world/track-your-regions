@@ -36,6 +36,7 @@ sources:
   - "https://www.egypttoday.com/Article/4/142230/Tutankhamun-Treasures-Move-to-GEM-for-First-Ever-Full-Showcase"
 unmodelled:
   - fact: "The Grand Egyptian Museum was officially opened on 1 November 2025, after a trial opening of its main galleries from 16 October 2024"
+    class: founding
     missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
 notes: |
   The museum of ancient Egypt about 2 km from the pyramids of Giza, on some 50 hectares, hence an area. It has over

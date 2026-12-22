@@ -26,6 +26,7 @@ sources:
   - "https://www.warmemorialsregister.nsw.gov.au/node/319276"
 unmodelled:
   - fact: "The North Head site, with the Third Quarantine Cemetery, was put on the Australian National Heritage List on 12 May 2006"
+    class: designation
     missing: "a nation's own listing of a place and its year"
 notes: |
   The graves of more than 240 people who died of smallpox, plague and influenza in quarantine at North Head, on a slope that looks over the harbour. It was opened for the smallpox epidemic of

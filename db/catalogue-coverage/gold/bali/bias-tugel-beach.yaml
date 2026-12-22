@@ -24,6 +24,7 @@ sources:
   - https://www.wikidata.org/wiki/Q124347551
 unmodelled:
   - fact: "Bias Tugel Beach has been part of a marine protected area since 2017"
+    class: designation
     missing: "a marine protected area, and the year it was declared; no field holds a protection"
 notes: |
   A white cove about 130 metres long over the hill from Padangbai's harbour, with a few warungs, snorkelling, and waves

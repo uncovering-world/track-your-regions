@@ -28,6 +28,7 @@ sources:
   - "https://egymonuments.gov.eg/en/news/opening-of-the-tombs-of-edo-and-qar/"
 unmodelled:
   - fact: "The first mastabas of Giza's Eastern Cemetery were built in Khufu's reign, c. 2589-2566 BC, about its 17th to 24th years"
+    class: bounded-date
     missing: "building dated by the regnal years of a king whose own years are approximate: construction would read the reign's bounds as the building's"
 notes: |
   The cemetery east of the Great Pyramid, cemetery G 7000: three queens' pyramids 45 to 49 m wide, given to

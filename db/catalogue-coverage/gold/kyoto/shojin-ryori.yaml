@@ -16,6 +16,7 @@ sources:
   - https://ja.wikipedia.org/wiki/精進料理
 unmodelled:
   - fact: "Shōjin ryōri is the cooking of Japan's Buddhist temples that a traveller in Kyoto expects to eat there, served at temples such as Tenryū-ji, in the style developed around Daitoku-ji, and as fucha ryōri at Manpuku-ji in Uji"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's; nor can a dish name the places of the gold that serve it, since held_at places an event or a work and part_of of role seen_here answers only for a class"
 notes: |
   The vegetarian cooking of Buddhist temples, without meat or fish, of vegetables, tofu, yuba, fu, konnyaku and

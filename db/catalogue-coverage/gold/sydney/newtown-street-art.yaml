@@ -27,8 +27,10 @@ sources:
   - "https://www.wikidata.org/wiki/Q17016839"
 unmodelled:
   - fact: "The street art of Newtown was painted by many people over forty years, of whom the page names a few"
+    class: many-hands
     missing: "works by many makers, most of them unnamed, held as one place"
   - fact: "The I Have a Dream mural in King Street, Newtown, is heritage-listed"
+    class: designation
     missing: "a state's protection of a monument, which is no membership of a kind, and since when"
 notes: |
   Murals, stencils and tags on the walls along King Street and the lanes by the railway. The survey's second name, I Have a Dream, is one mural: Martin Luther King and his words

@@ -22,6 +22,7 @@ sources:
   - "https://www.openstreetmap.org/way/59470503"
 unmodelled:
   - fact: "The forest of Kou was classified as a protected forest in 1951, by another page in 1941"
+    class: designation
     missing: "the year a protected area was designated over a place: the kind says that it is a reserve and not since when"
 notes: |
   A gallery forest of the Guinean type, 115 ha, on the springs that give Bobo-Dioulasso its water, some 15 to 20 km

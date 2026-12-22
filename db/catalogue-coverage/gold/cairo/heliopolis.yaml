@@ -26,6 +26,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Cairo/East"
 unmodelled:
   - fact: "Heliopolis was founded in the desert in 1905 by the company of Édouard Empain and Boghos Nubar"
+    class: founding
     missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
 notes: |
   A suburb founded in open desert 10 km north-east of Cairo and now well inside the city, the districts of Masr El

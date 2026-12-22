@@ -15,6 +15,7 @@ sources:
   - "https://www.innerwest.nsw.gov.au/whats-on/bairro-portugues"
 unmodelled:
   - fact: "Portuguese food is sold in Petersham by several restaurants, bakeries and shops, none of which is the one"
+    class: one-of-many-places
     missing: "an experience of an open row of houses; held_at names the quarter and cannot name them"
 notes: |
   Chicken grilled over flames, dishes of cod, and small tarts of custard in pastry, in the few streets called Little Portugal. The Portuguese came here from Paddington in the late twentieth century, for cheaper housing; few still live here, but the shops have stayed.

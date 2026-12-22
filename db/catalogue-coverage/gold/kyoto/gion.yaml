@@ -19,6 +19,7 @@ sources:
   - https://www.japan-guide.com/e/e3902.html
 unmodelled:
   - fact: "Whole lanes of Gion are closed to tourists, while the rest of the quarter is walked freely"
+    class: part-state
     missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   Kyoto's best-known geisha district, grown from the Kamakura period as the town before the gate of the Gion

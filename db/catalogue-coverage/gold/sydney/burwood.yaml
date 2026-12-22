@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/articles/underrated-suburbs-to-visit-in-western-sydney"
 unmodelled:
   - fact: "Thomas Rowley was granted Burwood Farm in 1799, the first house was built in 1814 and Burwood became a municipality in 1874"
+    class: founding
     missing: "when a suburb was first granted and became a town of its own: a quarter states no stood"
 notes: |
   An inner-west suburb on the railway to Parramatta, visited for Chinese food along Burwood Road and in Burwood

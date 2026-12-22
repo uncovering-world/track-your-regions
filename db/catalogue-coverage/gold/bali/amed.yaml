@@ -23,6 +23,7 @@ sources:
   - https://www.wikidata.org/wiki/Q18209257
 unmodelled:
   - fact: "The coast from just east of Amed to the island's easternmost point has been a marine protected area since 2017, part of the Karangasem Bali Marine Conservation area"
+    class: designation
     missing: "a marine protected area, and the year it was declared; no field holds a protection"
 notes: |
   A string of fishing villages on some 14 km of dry coast under Mount Agung, where people come to dive, snorkel and do

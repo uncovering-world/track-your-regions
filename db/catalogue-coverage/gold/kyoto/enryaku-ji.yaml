@@ -38,6 +38,7 @@ sources:
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
 unmodelled:
   - fact: "Enryaku-ji's Shaka-dō was the Miroku-dō of Onjō-ji (Mii-dera), moved to Mount Hiei in 1595, its great study a part of Murai Kichibei's house in Tokyo, moved in 1928, and its Great Lecture Hall of 1634 was moved from a Tōshōgū in Sakamoto in 1964"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
 notes: |
   The head temple of the Tendai school, founded by Saichō on Mount Hiei, in three precincts (Tōtō, Saitō and

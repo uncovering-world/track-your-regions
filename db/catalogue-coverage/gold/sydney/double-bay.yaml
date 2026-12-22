@@ -19,6 +19,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-east/double-bay"
 unmodelled:
   - fact: "Double Bay developed soon after the first European settlement of 1788, and a farm lay there by 1814"
+    class: founding
     missing: "when a quarter was first settled: a quarter states no stood"
 notes: |
   The harbourside suburb four kilometres east of the centre known for its fashion shops, cafés and restaurants on Bay,

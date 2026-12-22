@@ -18,6 +18,7 @@ sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/fortune-war"
 unmodelled:
   - fact: "The old pubs of The Rocks and Millers Point are the Lord Nelson, the Hero of Waterloo and the Fortune of War, with the Endeavour Tap Rooms and Harts Pub for newer beer"
+    class: one-of-many-places
     missing: "the houses of a round of pubs, for which the gold has no files that held_at could name"
 notes: |
   Three old houses, two of which claim to be the oldest. The Lord Nelson in Kent Street, a block of sandstone, calls

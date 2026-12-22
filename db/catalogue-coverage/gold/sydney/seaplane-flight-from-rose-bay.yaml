@@ -20,6 +20,7 @@ sources:
   - "https://www.sydney.com/things-to-do/tours/sydney-seaplane"
 unmodelled:
   - fact: "The first flying boat left Rose Bay on 5 July 1938, for London, a journey of ten days"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   A small floatplane runs along the harbour, lifts off, and for a quarter of an hour or longer shows the bridge, the Opera House and the ocean beaches from above. Others fly out to lunch at a restaurant on the Hawkesbury or at Palm Beach and home again.

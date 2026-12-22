@@ -17,10 +17,13 @@ sources:
   - https://www.japan-guide.com/e/e3902.html
 unmodelled:
   - fact: "Ikebana is an art of the whole country, established in Kyoto, that a traveller in Kyoto expects to meet there"
+    class: belongs-elsewhere
     missing: "a custom of a whole country that a city's travellers expect: placed in Japan it is not listed in Kyoto, and placing it in Kyoto too would claim it as Kyoto's"
   - fact: "Kadō is held to have been established in the mid-Muromachi period by Ikenobō Senkei, a monk of Rokkaku-dō in Kyoto, whose temple gave the Ikenobō school its name"
+    class: first-date
     missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
   - fact: "Ikebana is shown and taught at many places in Kyoto, Gion Corner's show among them, and no one place holds it"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
 notes: |
   The Japanese art of arranging flowers. Its establishment is attributed to Ikenobō Senkei, a monk of Rokkaku-dō

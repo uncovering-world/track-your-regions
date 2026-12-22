@@ -16,6 +16,7 @@ sources:
   - "https://fr.wikipedia.org/wiki/Djembé"
 unmodelled:
   - fact: "Drumming is taught in Bobo-Dioulasso at centres such as Les Bambous, none of which has a file"
+    class: one-of-many-places
     missing: "an activity offered at an open set of places; held_at states its venues whole"
 notes: |
   Lessons with the drummers of the city, whose griots' quarter carves djembes, balafons and flutes. The cultural

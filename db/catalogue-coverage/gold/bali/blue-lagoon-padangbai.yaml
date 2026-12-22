@@ -23,6 +23,7 @@ sources:
   - https://www.wikidata.org/wiki/Q124347512
 unmodelled:
   - fact: "Blue Lagoon at Padangbai has been part of a marine protected area since 2017"
+    class: designation
     missing: "a marine protected area, and the year it was declared; no field holds a protection"
 notes: |
   A cove just over the headland from Padangbai's harbour, one of the best places on Bali to snorkel or dive from the shore:

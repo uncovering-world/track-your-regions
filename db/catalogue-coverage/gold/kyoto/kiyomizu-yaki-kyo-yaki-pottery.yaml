@@ -20,10 +20,13 @@ sources:
   - https://www.japan-guide.com/e/e3959.html
 unmodelled:
   - fact: "Kiyomizu-yaki is named for the kilns of Gojōzaka, the approach to Kiyomizu-dera, where the pottery fair is held from 8 to 10 August, and its pottery is sold in the shops of the Higashiyama district"
+    class: belongs-elsewhere
     missing: "a craft tied to the quarter of the city it is made and sold in; placed_in names a region of the region tree, and Gojōzaka and the Higashiyama district are places"
   - fact: "Kyō-yaki and Kiyomizu-yaki are a Traditional Craft designated by the Minister of Economy, Trade and Industry, and a Kyōmono designated craft of Kyoto Prefecture"
+    class: designation
     missing: "a designation of a traditional craft and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
   - fact: "Kyō-yaki in its present line is thought to have begun by the late 1590s; Kiyomizu-yaki is attested by 1643; painted Omuro ware is recorded in 1650 (Keian 3), and Nonomura Ninsei first made red-enamelled Omuro ware a year or two later"
+    class: first-date
     missing: "the date a class of objects is first seen in a place; construction is a building's period, and a craft has no field for when it began"
 notes: |
   The pottery of Kyoto, an umbrella name for many kilns and styles, most of them stoneware with overglaze enamels,

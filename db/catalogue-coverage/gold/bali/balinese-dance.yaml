@@ -20,6 +20,7 @@ sources:
   - https://www.nowbali.co.id/balis-nightly-cultural-performances/
 unmodelled:
   - fact: "Balinese dance is danced in the courtyards of temples all over the island and staged for visitors every night in many places, Uluwatu, Batubulan and Ubud among them"
+    class: one-of-many-places
     missing: "the open set of temples and stages where a dance tradition is met; held_at would have to state it whole"
 notes: |
   The dances of the Balinese, angular and intensely expressive, told with the fingers, the hands, the head and the eyes.

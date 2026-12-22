@@ -30,8 +30,10 @@ sources:
   - https://ja.wikipedia.org/wiki/神泉苑
 unmodelled:
   - fact: "Shinsen-en's main hall is the Daigensui-dō of Tō-ji, moved here in 1847"
+    class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
   - fact: "Nijō Castle took most of the ground of Shinsen-en in 1602"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The last remnant of the Heian palace's great pond garden, now a Tō-ji Shingon temple of a few halls around the

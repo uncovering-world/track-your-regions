@@ -31,6 +31,7 @@ sources:
   - "https://www.sff.org.au/about/our-organisation/"
 unmodelled:
   - fact: "The State Theatre in Sydney, with the State Building and its Wurlitzer organ, was put on the New South Wales State Heritage Register on 2 April 1999, number 446"
+    class: designation
     missing: "a state's listing of a building and its year"
 notes: |
   A picture palace of 1929 with 2,034 seats, where one goes from a Gothic lobby through a domed stair hall to a

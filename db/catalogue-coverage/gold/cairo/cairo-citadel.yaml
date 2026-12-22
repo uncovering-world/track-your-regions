@@ -34,6 +34,7 @@ sources:
   - "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel"
 unmodelled:
   - fact: "Most of the Mamluk palaces of the Citadel, with al-Nasir Muhammad's Great Iwan, were pulled down by Muhammad Ali in 1825"
+    class: part-state
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The fortress on a spur of the Muqattam hill from which Egypt was ruled for almost 700 years. The northern enclosure

@@ -25,6 +25,7 @@ sources:
   - https://www.turismoroma.it/it/eventi/concerto-del-primo-maggio-2026
 unmodelled:
   - fact: "The Concerto del Primo Maggio has been organised every year since 1990 by the trade unions CGIL, CISL and UIL"
+    class: first-date
     missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
 notes: |
   A free open-air concert on Labour Day, 1 May, promoted by the three union confederations, held in the square in

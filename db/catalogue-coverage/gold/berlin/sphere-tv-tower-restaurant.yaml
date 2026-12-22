@@ -21,6 +21,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"
 unmodelled:
   - fact: "The Berlin TV Tower has had a restaurant that turns since October 1969"
+    class: first-date
     missing: "a start of an activity, which states no stood"
 notes: |
   A meal in a ring that turns once in half an hour, 207 m up. Until the works of the late 1990s it took an hour. It was the Telecafé under

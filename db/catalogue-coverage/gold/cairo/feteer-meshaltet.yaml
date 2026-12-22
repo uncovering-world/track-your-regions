@@ -16,8 +16,10 @@ sources:
   - "https://ar.wikipedia.org/wiki/فطير_مشلتت"
 unmodelled:
   - fact: "Feteer meshaltet is a pastry of the whole Egyptian countryside that a traveller in Cairo expects to eat there"
+    class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
   - fact: "Feteer meshaltet is traced to ancient Egypt, where a layered bread called maltoot was laid in the temples as an offering"
+    class: first-date
     missing: "when a dish was first made, known only by an age; a dish has no field for it"
 notes: |
   A flaky pastry of many thin layers of dough and ghee: dipped in honey or molasses or spread with jam, or eaten

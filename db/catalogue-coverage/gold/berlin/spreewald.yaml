@@ -30,6 +30,7 @@ sources:
   - "https://www.visitberlin.de/en/spreewald-biosphere-reserve-biospharenreservat-spreewald"
 unmodelled:
   - fact: "The Spreewald has been a biosphere reserve since 1 October 1990, with UNESCO's name for it since 1991"
+    class: designation
     missing: "a protected area over a place, which is no membership of a kind, and since when"
 notes: |
   A lowland in Brandenburg, some 90 km south-east of Berlin, where the Spree splits into hundreds of channels, and digging made more of them. Visitors are
