@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lembongan-seaweed-farms
+ids: {}
+statements:
+  name: Seaweed farms of Nusa Lembongan
+  alias: [Lembongan seaweed farms]
+  shape: area
+  location: {value: {lat: -8.6946, lon: 115.4413}, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan", note: "the farms by the southern side of Lembongan village, the easiest to reach"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-lembongan, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan"}
+  closure: {from: "2017-01", until: "2020", source: "https://mongabay.co.id/2018/09/30/kisah-hilangnya-rumput-laut-nusa-lembongan/", note: "no farms from January 2017, when prices fell, buyers left and tourism paid better; a few trial plots in 2018, and most families went back to it in the pandemic of 2020"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nusa_Lembongan", note: "seen from the shore; in May 2025 seaweed was harvested at Jungut Batu too"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Nusa_Lembongan
+  picture: "Seaweed farming -Nusa Lembongan, Bali-16Aug2009 edit.jpg"
+kinds:
+  cultural-landscapes: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nusa_Lembongan
+  - https://en.wikivoyage.org/wiki/Nusa_Lembongan
+  - https://mongabay.co.id/2018/09/30/kisah-hilangnya-rumput-laut-nusa-lembongan/
+  - https://mongabay.co.id/2020/09/28/pariwisata-mati-rumput-laut-hidup-lagi-bagian-1/
+  - https://mongabay.co.id/2020/09/29/jika-pariwisata-hidup-lagi-apakah-pertanian-kembali-mati-bagian-2/
+  - https://rri.co.id/denpasar/ekonomi/bisnis/1543686/pln-wujudkan-kemandirian-ekonomi-melalui-panen-rumput-laut
+notes: |
+  Plots of seaweed on stakes and lines in the shallow, clear water round Nusa Lembongan, worked from small wooden boats,
+  with the harvest drying on the shore. It goes to factories in Surabaya that make carrageenan. It was
+  the island's living before the tourists; it died out for some years as tourism grew, and came back when the visitors stayed away. In 2025 a
+  programme of the state electricity company and Udayana University brought in a first harvest at Jungut Batu, from two hectares.
+  How much is farmed at the end of 2026 no page read says. It has no Wikidata item and no article; the one linked is the island's.

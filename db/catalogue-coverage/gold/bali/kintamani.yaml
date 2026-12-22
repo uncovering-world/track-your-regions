@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kintamani
+ids: {wikidata: Q39173}
+statements:
+  name: Kintamani
+  alias: [Kecamatan Kintamani]
+  shape: area
+  location: {value: {lat: -8.25806, lon: 115.32861}, source: "https://en.wikipedia.org/wiki/Kintamani,_Bali", note: "on the caldera's western rim. Wikidata and the Indonesian article give the middle of the district, -8.239, 115.32203, 2.2 km north"}
+  placed_in: Indonesia > Bali > Bangli
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8413924/viral-wisatawan-diminta-rp-25-ribu-di-kintamani-dispar-buka-suara", note: "the rim road at Penelokan is a paid sight: in March 2026 a foreign visitor paid 50,000 rupiah at one of five posts, and those passing through or going to pray paid nothing"}
+  visible: something
+  website: https://kintamani.banglikab.go.id
+  wikipedia_url: https://en.wikipedia.org/wiki/Kintamani,_Bali
+  picture: "Mount Batur Panorama from Kintamani Bali Indonesia 2012 12.jpg"
+  outline: {osm: relation/20447233}
+kinds:
+  towns-and-villages: {}
+  viewpoints: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kintamani,_Bali
+  - https://www.detik.com/bali/berita/d-8413924/viral-wisatawan-diminta-rp-25-ribu-di-kintamani-dispar-buka-suara
+  - https://id.wikipedia.org/wiki/Kintamani,_Bangli
+  - https://en.wikivoyage.org/wiki/Kintamani
+notes: |
+  The highland district round the caldera of Mount Batur, 48 villages with 112,463 people at the census of 2020 on
+  366.9 square kilometres, and what travellers call the whole caldera country: the villages of Penelokan, Batur and
+  Kintamani on the rim, about 1,500 m up, and Toya Bungkah by the lake. Nineteen of its villages are Bali Aga.
+  It gave its name to the Kintamani dog.
+  The file is the district, the item the survey line holds; the village of the same name, which is its seat, has an item of
+  its own, Q12491723. The lake, the volcano, Mount Abang, the temples of Batur and Penulisan and the villages of the lake state
+  their within.

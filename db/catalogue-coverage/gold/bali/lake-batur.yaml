@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-batur
+ids: {wikidata: Q13511216, whc: "1194rev-002"}
+statements:
+  name: Lake Batur
+  alias: [Danau Batur, Danu Batur]
+  shape: area
+  location: {value: {lat: -8.25833, lon: 115.40833}, source: "https://en.wikipedia.org/wiki/Lake_Batur", note: "Wikidata gives -8.2569, 115.4088, 160 m away; both are on the water"}
+  placed_in: Indonesia > Bali > Bangli
+  part_of: {value: cultural-landscape-of-bali-province, role: component, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "one of the property's five sites, 1,606.4 hectares with a buffer zone of 210"}
+  within: {value: kintamani, source: "https://en.wikipedia.org/wiki/Lake_Batur"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Batur
+  picture: "Lake Batur & Mount Abang 2013-11-10 (10849153196).jpg"
+  outline: {osm: relation/9747883}
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Lake_Batur
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://id.wikipedia.org/wiki/Danau_Batur
+  - https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Batur
+  - https://en.wikivoyage.org/wiki/Kintamani
+notes: |
+  Bali's largest lake, 15.9 square kilometres and 1,031 m up: a crater lake inside the caldera of Mount Batur and south-east of the volcano, 88 m at its
+  deepest. Eight villages touch it, Kedisan, Songan and Trunyan among them, and boats cross from Kedisan to Trunyan. Hot
+  springs run into it at Toya Bungkah. On 19 June 2011 thousands of its fish died when the season's cold turned the
+  water over and brought up gases from the bottom; the colour was normal again two days later.
+  It is held as the source of the island's springs and rivers, and its goddess is Dewi Danu of Pura Ulun Danu Batur.

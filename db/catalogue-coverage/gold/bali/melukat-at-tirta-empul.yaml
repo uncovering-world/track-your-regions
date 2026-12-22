@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melukat-at-tirta-empul
+ids: {}
+statements:
+  name: Melukat at Tirta Empul
+  alias: [Purification bath at Tirta Empul]
+  shape: none
+  placed_in: {value: Indonesia > Bali > Gianyar, source: "https://id.wikipedia.org/wiki/Pura_Tirta_Empul"}
+  held_at: {value: tirta-empul, source: "https://en.wikipedia.org/wiki/Tirta_Empul"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "visitors may take part, dressed in a sarong"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Melukat
+  picture: "Bali - bathing (Melukat) at Pura Tirta Empul (2025) - img 03.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tirta_Empul
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://en.wikipedia.org/wiki/Melukat
+  - https://id.wikipedia.org/wiki/Melukat
+  - https://id.wikipedia.org/wiki/Pura_Tirta_Empul
+unmodelled:
+  - fact: "Melukat is performed at temples all over Bali that have a spring, a river, a lake or the sea beside them, and Tirta Empul is the one its visitors go to"
+    missing: "the open set of places where a rite is kept; held_at would have to state it whole, and the file names the one the survey means"
+notes: |
+  The Balinese Hindu rite of cleansing mind and body with water, handed down for generations. A priest says mantras
+  over offerings, and the one to be cleansed is bathed; the name comes from the Old Javanese lukat, purification. At
+  Tirta Empul it is done under the spouts of the two pools.
+  Q17166624 is the rite, wherever it is performed; the file is of its performance at Tirta Empul, and takes no item.

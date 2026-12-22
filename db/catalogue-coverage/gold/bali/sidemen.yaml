@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sidemen
+ids: {wikidata: Q4201397}
+statements:
+  name: Sidemen
+  alias: [Sidemen valley, Kecamatan Sidemen]
+  shape: area
+  location: {lat: -8.484374, lon: 115.44481}
+  placed_in: Indonesia > Bali > Karangasem
+  access: open
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Sidemen,_Karangasem
+  picture: "Sidemen sawah countryside (Bali, Indonesia 2016) (30039194120).jpg"
+  outline: {osm: relation/14264425}
+kinds:
+  towns-and-villages: {}
+  cultural-landscapes: {}
+sources:
+  - https://id.wikipedia.org/wiki/Sidemen,_Karangasem
+  - https://www.nowbali.co.id/bali-road-trip-itinerary-east-bali/
+  - https://rri.co.id/voice-of-indonesia/tourism/2751706/bali-promotes-slow-travel-through-ubud-sanur-sidemen-jatiluwih
+  - https://www.wikidata.org/wiki/Q4201397
+notes: |
+  A country district of ten villages, 35.15 square kilometres, in wide valleys of rice terraces with a view of Mount Agung, where travellers go for
+  walks through the fields and for what Ubud was twenty years ago. Its weavers make endek and songket, and arak is
+  distilled here; rafting on the Telaga Waja is near. It is about an hour and three quarters by car from the south of the island.
+  The file is the district, as the survey line; the village has its own item, Q14723019. The survey's alias "Sidemen and
+  Selat" also names the neighbouring district and is not copied.

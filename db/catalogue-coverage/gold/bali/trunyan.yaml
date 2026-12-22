@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trunyan
+ids: {wikidata: Q4260571}
+statements:
+  name: Trunyan
+  alias: [Terunyan, Desa Trunyan]
+  shape: area
+  location: {lat: -8.2525, lon: 115.425556}
+  placed_in: Indonesia > Bali > Bangli
+  within: {value: kintamani, source: "https://id.wikipedia.org/wiki/Terunyan,_Kintamani,_Bangli"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8065942/kisah-tumpukan-mayat-tak-berbau-busuk-di-kuburan-trunyan-bali", note: "the cemetery is reached by a hired boat over Lake Batur, 20 to 30 minutes from Kedisan, Cemara Landung or Toya Bungkah"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Trunyan
+  picture: "Trunyan 200507.jpg"
+  outline: {osm: relation/20447848}
+kinds:
+  towns-and-villages: {}
+  cemeteries: {}
+sources:
+  - https://id.wikipedia.org/wiki/Terunyan,_Kintamani,_Bangli
+  - https://www.detik.com/bali/berita/d-8065942/kisah-tumpukan-mayat-tak-berbau-busuk-di-kuburan-trunyan-bali
+  - https://en.wikipedia.org/wiki/Trunyan
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.wikidata.org/wiki/Q123019077
+notes: |
+  A Bali Aga village on the eastern shore of Lake Batur, visited for its open-air burial ground. The dead are neither
+  buried nor burnt but laid under a cloth beneath the taru menyan, a fragrant tree said to take away the smell and to have given
+  the village its name. There are three grounds: Sema Wayah, for the married who died a natural death, never more than eleven
+  bodies at once; Sema Muda, for children and the unmarried; and Sema Bantas, for those who died by accident or violence.
+  The village god, Ratu Gede Pancering Jagat, has an effigy four metres tall, and masked youths dance the Barong Brutuk at
+  a feast on the full moon of the fourth Balinese month, about October.
+  The cemetery has an item of its own, Q123019077, at -8.2449, 115.42653, about 850 m north of the village's point; the survey
+  makes village and cemetery one line, and so does the file. The survey's alias "Trunyan cemetery" names a part and is not copied.
+  Wikivoyage warns that visitors are not always made welcome and that the price of the boat should be settled first.

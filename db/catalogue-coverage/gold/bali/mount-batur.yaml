@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-batur
+ids: {wikidata: Q43876}
+statements:
+  name: Mount Batur
+  alias: [Gunung Batur]
+  shape: area
+  location: {value: {lat: -8.23889, lon: 115.3775}, source: "https://en.wikipedia.org/wiki/Mount_Batur", note: "Wikidata gives -8.24194, 115.375, 440 m away; both fall on the cones at the top"}
+  placed_in: Indonesia > Bali > Bangli
+  part_of: {value: mount-batur-sunrise-trek, role: member, source: "https://en.wikivoyage.org/wiki/Kintamani", note: "the walk's end; the pages name no other stops with files, so no order is written"}
+  within: {value: kintamani, source: "https://en.wikivoyage.org/wiki/Kintamani"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8430288/gunung-batur-destinasi-wisata-di-bali-yang-ramah-bagi-pendaki-pemula", note: "open to climbers in April 2026, by the routes of Pura Pasar Agung, Serongga, Culali and Toya Bungkah; a guide is advised. Which parts are safe changes with the volcano"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Batur
+  picture: "Mount Batur2.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Mount_Batur
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.detik.com/bali/wisata/d-8430288/gunung-batur-destinasi-wisata-di-bali-yang-ramah-bagi-pendaki-pemula
+  - https://id.wikipedia.org/wiki/Gunung_Batur
+unmodelled:
+  - fact: "The caldera of Mount Batur has been a UNESCO Global Geopark since 20 September 2012"
+    missing: "a geopark, which is a designation of UNESCO's and no World Heritage listing, and the day it was given"
+  - fact: "The nature recreation park Gunung Batur Bukit Payang is one of the two the state keeps round Mount Batur"
+    missing: "a nature park of the state, a designation that is neither a kind nor a listing of the model"
+notes: |
+  An active volcano of 1,717 m in the middle of two nested calderas. The larger, 10 by 13 km, collapsed about 29,300
+  years ago and holds Lake Batur in its south-east; the smaller, 7.5 km across, about 20,150 years ago, though another
+  estimate is older. The first documented eruption was in 1804 and the last in 2000. The lava field of 1963 is seen
+  from Kintamani on the rim; the eruption of 1926 buried the old village of Batur and its temple.
+  Its climb before dawn is the file mount-batur-sunrise-trek.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-buyan
+ids: {wikidata: Q12480808}
+statements:
+  name: Lake Buyan
+  alias: [Danau Buyan]
+  shape: area
+  location: {lat: -8.245, lon: 115.123056}
+  placed_in: Indonesia > Bali > Buleleng
+  within:
+    - {value: subak-landscape-of-catur-angga-batukaru, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "one of the two lakes in the World Heritage component"}
+    - {value: bedugul, source: "https://en.wikipedia.org/wiki/Bedugul"}
+  part_of: {value: ubud-to-singaraja-over-the-mountains, role: member, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "a stop of the road between the coasts; the page tells it from the north"}
+  access: open
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Danau_Buyan
+  picture: "Danau Buyan.jpg"
+  outline: {osm: way/1447118450}
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://en.wikipedia.org/wiki/Bedugul
+  - https://id.wikipedia.org/wiki/Danau_Buyan
+  - "https://finnsbeachclub.com/guides/bali-road-trip/"
+unmodelled:
+  - fact: "Lake Buyan and Lake Tamblingan have been a nature recreation park of 1,703 hectares since 22 January 1997"
+    missing: "a nature park of the state, a designation with a day and an area that is neither a kind nor a listing of the model"
+notes: |
+  The middle of the three lakes in the caldera above Bedugul, 336 hectares, at Pancasari: Tamblingan is 1 km west of it over a
+  neck of forest, and Bratan about 6 km east. People fish from small boats without motors, and there are two campsites and
+  strawberry fields. The lake has shrunk since 2004, as fields took its water and soil washed in; in 2006 it was about 54 m deep.

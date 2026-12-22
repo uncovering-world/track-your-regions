@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-taman-ayun
+ids: {wikidata: Q1028566, whc: "1194rev-005"}
+statements:
+  name: Pura Taman Ayun
+  alias: [Taman Ayun Temple, Mengwi Water Temple, Taman Ayun]
+  shape: area
+  location: {lat: -8.541608, lon: 115.172603}
+  placed_in: Indonesia > Bali > Badung
+  part_of: {value: cultural-landscape-of-bali-province, role: component, source: "https://en.wikipedia.org/wiki/Pura_Taman_Ayun", note: "one of the property's five sites: the compound's 6.9 hectares with a buffer zone of 51.3"}
+  construction: {from: "1632", until: "1634", source: "https://id.wikipedia.org/wiki/Pura_Taman_Ayun", note: "the English article gives 1634 alone; the temple was renovated in 1750, and its last major renovation was in 1937"}
+  stood: {from: "1634", source: "https://en.wikipedia.org/wiki/Pura_Taman_Ayun"}
+  ruined: {from: "1917-01-21", until: "1937", source: "https://indonesiakaya.com/pustaka-indonesia/pura-taman-ayun-warisan-kerajaan-mengwi-di-bali/", note: "broken by the earthquake of 21 January 1917 and restored whole in 1937"}
+  maker:
+    - {value: Ing Khang Ghoew, role: architect, source: "https://id.wikipedia.org/wiki/Pura_Taman_Ayun", note: "a man of Chinese descent from Banyuwangi, also called I Kaco, who helped the king with the building; the infobox calls him Tan Hu Cin Jin"}
+    - {value: Hobin Ho, role: architect, source: "https://en.wikipedia.org/wiki/Pura_Taman_Ayun", note: "of the renovation of 1750, after Henk Schulte Nordholt"}
+  access: {value: open, source: "https://indonesiakaya.com/pustaka-indonesia/pura-taman-ayun-warisan-kerajaan-mengwi-di-bali/", note: "a visitor goes as far as the middle court and follows the path round the inner wall; the inner sanctuary is for worshippers"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Pura_Taman_Ayun
+  picture: "Pura taman ayun.jpg"
+kinds:
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Pura_Taman_Ayun
+  - https://id.wikipedia.org/wiki/Pura_Taman_Ayun
+  - https://en.wikivoyage.org/wiki/Tabanan
+  - https://indonesiakaya.com/pustaka-indonesia/pura-taman-ayun-warisan-kerajaan-mengwi-di-bali/
+  - https://www.detik.com/bali/berita/d-8708554/taman-ayun-barong-festival-2026-digelar-november-ini-jadwal-dan-acaranya
+unmodelled:
+  - fact: "The inner sanctuary of Pura Taman Ayun is closed to visitors, who walk round it outside the wall"
+    missing: "a courtyard shut to those who do not pray: access and closure speak of the whole temple"
+notes: |
+  The family temple of the kings of Mengwi, where their ancestors are honoured with the gods, built by I Gusti Agung
+  Putu; the name means "beautiful garden". A wide moat holds the compound on three sides
+  and a bridge on the south leads in; the outer court, the middle court and the inner sanctuary with its rows of meru, of
+  two to eleven roofs, rise one above another. Its water is said to feed three subaks. The English article calls it the
+  second-largest temple in Bali. The hall by the outer court holds a gallery and a film on its history.
+  It lies in the town of Mengwi; the survey's alias "Mengwi" is the town and is not copied. indonesiakaya.com puts its founding
+  in the 18th century, against both articles. A Barong festival was announced for November 2026.
+  Wikivoyage gives the hours as daily 08:00-18:00.

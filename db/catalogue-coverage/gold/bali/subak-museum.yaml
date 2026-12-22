@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: subak-museum
+ids: {wikidata: Q31173235}
+statements:
+  name: Subak Museum
+  alias: [Museum Subak, Museum Subak Bali]
+  shape: point
+  location: {lat: -8.545302, lon: 115.13808}
+  placed_in: Indonesia > Bali > Tabanan
+  address: Jalan Gatot Subroto, Banjar Sanggulan, Banjar Anyar, Kediri, Tabanan
+  construction: {from: "2023-07", until: "2023-12~", source: "https://www.detik.com/bali/berita/d-6826165/pengumuman-museum-subak-tutup-hingga-akhir-2023", note: "the museum's building pulled down and built anew by the ministry of public works, to be done by December 2023"}
+  stood:
+    - {from: "1981-10-13", until: "2023-07", reason: demolished, source: "https://www.detik.com/bali/wisata/d-6020149/mau-belajar-tentang-subak-ke-sini-aja", note: "all its buildings were taken down in July 2023, by the notice of the closing"}
+    - {from: "2023-12~", source: "https://www.detik.com/bali/berita/d-6826165/pengumuman-museum-subak-tutup-hingga-akhir-2023", note: "today's building, on the same ground"}
+  use: {value: museum, from: "1981-10-13", source: "https://www.detik.com/bali/wisata/d-6020149/mau-belajar-tentang-subak-ke-sini-aja", note: "opened by the governor Ida Bagus Mantra"}
+  closure: {from: "2023-07", until: "2023-12~", source: "https://www.detik.com/bali/berita/d-6826165/pengumuman-museum-subak-tutup-hingga-akhir-2023", note: "shut for the rebuilding until the end of the year as announced; the museum was in use again in October 2024"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6020149/mau-belajar-tentang-subak-ke-sini-aja", note: "by ticket; in 2022 from Monday to Friday, a half day on Friday. The museum held a children's day in October 2024"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Museum_Subak
+  picture: {rule: "the museum's gate or its hall of farming tools at Sanggulan", note: "no picture of it was found on Commons in December 2026; the article's are stored at the Indonesian Wikipedia"}
+  outline: {osm: way/1124775199}
+kinds:
+  history-museums: {}
+sources:
+  - https://www.detik.com/bali/berita/d-6826165/pengumuman-museum-subak-tutup-hingga-akhir-2023
+  - https://www.detik.com/bali/wisata/d-6020149/mau-belajar-tentang-subak-ke-sini-aja
+  - https://id.wikipedia.org/wiki/Museum_Subak
+  - https://www.detik.com/edu/foto/d-7604533/serunya-anak-anak-belajar-permainan-tradisional-di-museum-subak-bali
+unmodelled:
+  - fact: "The Subak Museum was proposed in 1975 by I Gusti Ketut Kaler, six years before it opened"
+    missing: "a museum's own founding, by a founder and in a year before the building it has today"
+notes: |
+  A small museum of the subak, the irrigation society of Bali's rice farmers, at Banjar Sanggulan by the town of Tabanan: farming tools from all Bali, a model
+  of the subak of Tedung in Gianyar, a room for films and an open-air part. I Gusti Ketut Kaler proposed it in 1975, when machines
+  were driving out the old tools. The province's culture office ran it for a time, and the regency's does now.
+  It is no component of the World Heritage property.

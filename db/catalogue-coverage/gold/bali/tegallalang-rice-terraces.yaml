@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tegallalang-rice-terraces
+ids: {wikidata: Q123510179}
+statements:
+  name: Tegallalang rice terraces
+  alias: [Tegalalang Rice Terrace, Ceking rice terraces, Ceking Tegallalang Rice Terrace, Tegallalang Rice Terraces]
+  shape: area
+  location: {value: {lat: -8.4333, lon: 115.28}, source: "https://www.wikidata.org/wiki/Q123510179", note: "Wikivoyage's point, -8.44766, 115.27721, is 1.6 km south, nearer the village; the pages put the terraces 9 to 10 km from Ubud, which fits this one"}
+  placed_in: Indonesia > Bali > Gianyar
+  part_of: {value: ubud-to-singaraja-over-the-mountains, role: member, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "a stop of the road between the coasts; the page tells it from the north"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7093289/wisata-tegalalang-rice-terrace-harga-jam-buka-dan-daya-tariknya", note: "at any hour, for a donation to the farmers and small fees for the swings and photograph stands; the cafes close at 18:00"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Tegallalang
+  picture: "Tegallalang rice terraces SF0001.jpg"
+  outline: {osm: way/123203251}
+kinds:
+  cultural-landscapes: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tegallalang
+  - https://www.wikidata.org/wiki/Q123510179
+  - https://www.detik.com/bali/wisata/d-7093289/wisata-tegalalang-rice-terrace-harga-jam-buka-dan-daya-tariknya
+  - https://www.detik.com/bali/wisata/d-6062317/menyusuri-ceking-tegallalang-rice-terrace-foto-dengan-view-persawahan
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://id.wikipedia.org/wiki/Lanskap_kultur_Provinsi_Bali
+  - "https://finnsbeachclub.com/guides/bali-road-trip/"
+unmodelled:
+  - fact: "The Indonesian article on the World Heritage property counts Tegallalang's rice fields in its Pakerisan component, which the other lists of that component leave out"
+    missing: "a membership of a listed site that one page states and others do not; part_of and within are stated or left out"
+notes: |
+  Steep, narrow terraces along the road from Ubud to Kintamani, about 9 km north of Ubud, the ones most visitors to Ubud see. Cafes, souvenir
+  stalls, swings and photograph stands line the rim, and paths go down among the fields.
+  They are often said to be World Heritage. The Indonesian article on the property and Wikidata put them in the Pakerisan
+  component; the Indonesian article on the river names four temples and not these terraces, and the English article on the subak does
+  not name them. Neither within nor part_of is therefore stated.
+  The survey line holds the village's item, Q12520307; the terraces have their own, Q123510179.

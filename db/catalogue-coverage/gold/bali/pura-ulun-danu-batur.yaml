@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-ulun-danu-batur
+ids: {wikidata: Q2390081, whc: "1194rev-001"}
+statements:
+  name: Pura Ulun Danu Batur
+  alias: [Pura Batur, Pura Ulun Danu, Ulun Danu Batur Temple]
+  shape: point
+  location: {value: {lat: -8.254719, lon: 115.335851}, source: "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Batur"}
+  placed_in: Indonesia > Bali > Bangli
+  part_of: {value: cultural-landscape-of-bali-province, role: component, source: "https://en.wikipedia.org/wiki/Subak_(irrigation)", note: "one of the property's five sites, 1.4 hectares with a buffer zone of 31.1"}
+  within: {value: kintamani, source: "https://en.wikivoyage.org/wiki/Kintamani"}
+  construction: {from: "1926", until: "1926", source: "https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Batur", note: "today's temple on the outer rim, built after the eruption of 1926 and finished the same year"}
+  stood: {from: "1926", source: "https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Batur", note: "at its present place; the older temple stood at the south-western foot of the volcano"}
+  dedicated_to: [Q11380, Q5268237]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Kintamani", note: "entry is by donation"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Batur
+  picture: "Pura Ulun Batur middle gate.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Batur
+  - https://en.wikipedia.org/wiki/Subak_(irrigation)
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://id.wikipedia.org/wiki/Pura_Ulun_Danu_Batur
+  - https://id.wikipedia.org/wiki/Kintamani,_Bangli
+unmodelled:
+  - fact: "Pura Ulun Danu Batur was first established in the 17th century at the south-western foot of Mount Batur, and was moved to the caldera's rim after the eruption of 1926"
+    missing: "a temple's founding at another place, apart from the building of the one that stands"
+  - fact: "A lontar tradition holds that Pura Ulun Danu Batur existed in the time of Mpu Kuturan, in the 10th or 11th century"
+    missing: "a founding by tradition that a dated one contradicts; no field holds a doubtful founding beside another"
+  - fact: "The eleven-roofed meru of Pura Ulun Danu Batur survived the eruption of 1926 and was carried from the old temple to the new"
+    missing: "a shrine older than the temple it stands in, brought from another place; the temple holds one construction"
+notes: |
+  The supreme water temple of Bali, on the road along the rim of the Batur caldera, dedicated to Vishnu and to Dewi Danu,
+  the goddess of Lake Batur, whom the farmers' subaks turn to for water. It has nine temples with 285 shrines and
+  pavilions; the greatest is Pura Penataran Agung Batur, with five courtyards and a meru of eleven roofs.
+  The old temple stood below, beside the village of Batur. The lava of 1917 stopped at its gate, which was taken for a good
+  sign, and that of 1926 buried it but for the great meru. The English article dates that eruption to 3 August 1926
+  and the Indonesian one to 21 April. The rebuilt temple's own festival falls on the full moon of the tenth month,
+  usually late March to early April.

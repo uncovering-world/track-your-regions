@@ -2583,3 +2583,131 @@
   subject: bobo-dioulasso/bobo-masks-and-wood-carving
   class: belongs-elsewhere
   missing: "a craft tied to the quarter it is made in; placed_in names a region of the region tree, and the quarter is a place"
+- fact: "The subak, Bali's cooperative of rice farmers who share one source of water, was developed in the 9th century, and the property is inscribed for it"
+  subject: bali/cultural-landscape-of-bali-province
+  class: first-date
+  missing: "the age of a custom of sharing water that a landscape is inscribed for; construction is a building's period, and the terraces have no single one"
+- fact: "A 10th-century inscription mentions the terraces of Catur Angga Batukaru, which makes them among the oldest on Bali"
+  subject: bali/subak-landscape-of-catur-angga-batukaru
+  class: bounded-date
+  missing: "the first written record of a farmed landscape: it bounds the terraces' age from one side, and construction holds a start and an end"
+- fact: "The caldera of Mount Batur has been a UNESCO Global Geopark since 20 September 2012"
+  subject: bali/mount-batur
+  class: designation
+  missing: "a geopark, which is a designation of UNESCO's and no World Heritage listing, and the day it was given"
+- fact: "Pura Ulun Danu Batur was first established in the 17th century at the south-western foot of Mount Batur, and was moved to the caldera's rim after the eruption of 1926"
+  subject: bali/pura-ulun-danu-batur
+  class: founding
+  missing: "a temple's founding at another place, apart from the building of the one that stands"
+- fact: "A lontar tradition holds that Pura Ulun Danu Batur existed in the time of Mpu Kuturan, in the 10th or 11th century"
+  subject: bali/pura-ulun-danu-batur
+  class: uncertain
+  missing: "a founding by tradition that a dated one contradicts; no field holds a doubtful founding beside another"
+- fact: "The eleven-roofed meru of Pura Ulun Danu Batur survived the eruption of 1926 and was carried from the old temple to the new"
+  subject: bali/pura-ulun-danu-batur
+  class: reused-part
+  missing: "a shrine older than the temple it stands in, brought from another place; the temple holds one construction"
+- fact: "The inner sanctuary of Pura Taman Ayun is closed to visitors, who walk round it outside the wall"
+  subject: bali/pura-taman-ayun
+  class: part-state
+  missing: "a courtyard shut to those who do not pray: access and closure speak of the whole temple"
+- fact: "Nobody knows when Kedisan was founded; an 11th-century copper plate found at Trunyan names it among the villages round the lake"
+  subject: bali/kedisan
+  class: first-date
+  missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+- fact: "The Indonesian article on the World Heritage property counts Tegallalang's rice fields in its Pakerisan component, which the other lists of that component leave out"
+  subject: bali/tegallalang-rice-terraces
+  class: uncertain
+  missing: "a membership of a listed site that one page states and others do not; part_of and within are stated or left out"
+- fact: "Pura Puncak Penulisan is thought to have been first built in Bali's bronze age"
+  subject: bali/pura-puncak-penulisan
+  class: uncertain
+  missing: "a founding that is only thought of, set by an age of prehistory and not by years"
+- fact: "The Subak Museum was proposed in 1975 by I Gusti Ketut Kaler, six years before it opened"
+  subject: bali/subak-museum
+  class: founding
+  missing: "a museum's own founding, by a founder and in a year before the building it has today"
+- fact: "Melukat is performed at temples all over Bali that have a spring, a river, a lake or the sea beside them, and Tirta Empul is the one its visitors go to"
+  subject: bali/melukat-at-tirta-empul
+  class: one-of-many-places
+  missing: "the open set of places where a rite is kept; held_at would have to state it whole, and the file names the one the survey means"
+- fact: "The candi of Gunung Kawi are thought to honour King Udayana, his queen and his sons, or King Anak Wungsu and his queens"
+  subject: bali/gunung-kawi
+  class: uncertain
+  missing: "whom a funeral monument commemorates, where the sources hold two theories; commemorates states one as known"
+- fact: "Goa Gajah is put in the 9th century by some and in the 11th by its letters and its style"
+  subject: bali/goa-gajah
+  class: uncertain
+  missing: "two datings of one building side by side; construction and stood hold one"
+- fact: "The relief of Yeh Pulu was carved in the 14th or 15th century"
+  subject: bali/yeh-pulu
+  class: bounded-date
+  missing: "a carving known only to fall within two centuries: construction holds a start and an end, not bounds on them"
+- fact: "The origins of Pura Besakih are unclear: it was certainly a Hindu temple from 1284, and the stepped stone bases of its shrines resemble pyramids of at least 2,000 years ago"
+  subject: bali/pura-besakih
+  class: bounded-date
+  missing: "a building known only to have stood by a year, and thought far older: stood holds a start, and not the latest it can be"
+- fact: "Visitors who are not Hindu may not enter the inner courtyard of Pura Penataran Agung at Besakih"
+  subject: bali/pura-besakih
+  class: part-state
+  missing: "a courtyard shut to those who do not pray: access and closure speak of the whole complex"
+- fact: "The climb of Mount Agung is closed whenever the temples on its slopes keep their great feasts, on days of the Balinese calendar"
+  subject: bali/mount-agung-ascent
+  class: moving-season
+  missing: "a closing that returns with a feast of the 210-day or the lunar calendar; season holds days of the solar year and closure single spells"
+- fact: "Worship on Mount Lempuyang is believed to be older than most of Bali's temples, and an inscription tells of a king sent to build a temple there"
+  subject: bali/pura-lempuyang
+  class: uncertain
+  missing: "a founding known from belief and legend; stood can only say that the temple stands"
+- fact: "Pura Lempuyang is closed to tourists for some days at every anniversary of the temple, once in 210 days"
+  subject: bali/pura-lempuyang
+  class: moving-season
+  missing: "a closing that returns by the 210-day calendar; season holds days of the solar year and closure single spells"
+- fact: "Pura Lempuyang Luhur is dedicated to Iswara, the guardian of the east"
+  subject: bali/pura-lempuyang
+  class: field-scope
+  missing: "a Balinese god of a direction, for whom no Wikidata item was found; dedicated_to holds items"
+- fact: "Tradition says that the sage Mpu Kuturan enlarged an older small temple at Uluwatu in the 11th century, and that Dang Hyang Nirartha added its lotus thrones in the 16th"
+  subject: bali/pura-luhur-uluwatu
+  class: uncertain
+  missing: "a founding known by tradition alone, given to one sage and a later one; no field holds a doubtful founding"
+- fact: "Lake Buyan and Lake Tamblingan have been a nature recreation park of 1,703 hectares since 22 January 1997"
+  subject: bali/lake-buyan
+  class: designation
+  missing: "a nature park of the state, a designation with a day and an area that is neither a kind nor a listing of the model"
+- fact: "Lake Tamblingan and Lake Buyan have been a nature recreation park of 1,703 hectares since 22 January 1997"
+  subject: bali/lake-tamblingan
+  class: designation
+  missing: "a nature park of the state, a designation with a day and an area that is neither a kind nor a listing of the model"
+- fact: "By the English article Pura Luhur Batukaru was destroyed in 1604 and rebuilt in 1959; by the Indonesian one a king prayed in it in 1605, and 1959 was a repair"
+  subject: bali/pura-luhur-batukaru
+  class: uncertain
+  missing: "two accounts of whether a building fell and was built again: stood holds one of them and not that the other is told"
+- fact: "Pura Luhur Batukaru is dedicated to Mahadewa, the god of Mount Batukaru and of the west"
+  subject: bali/pura-luhur-batukaru
+  class: field-scope
+  missing: "a Balinese god of a direction, for whom no Wikidata item was found; dedicated_to holds items"
+- fact: "Pura Kehen already stood when an inscription of 882-914 named it Hyang Api, and nobody can say when it was founded"
+  subject: bali/pura-kehen
+  class: bounded-date
+  missing: "a building known only to have stood by a year: stood holds a start, and not the latest it can be"
+- fact: "The central courts of Pura Luhur Uluwatu may be entered only during special rituals"
+  subject: bali/pura-luhur-uluwatu
+  class: part-state
+  missing: "courts shut to visitors: access and closure speak of the whole temple"
+- fact: "Tradition makes Dang Hyang Nirartha, a holy man of the 16th century, the maker of Pura Tanah Lot"
+  subject: bali/pura-tanah-lot
+  class: uncertain
+  missing: "a maker known by tradition alone: maker states him as known"
+- fact: "The nature recreation park Gunung Batur Bukit Payang is one of the two the state keeps round Mount Batur"
+  subject: bali/mount-batur
+  class: designation
+  missing: "a nature park of the state, a designation that is neither a kind nor a listing of the model"
+- fact: "The nature recreation park Panelokan is one of the two the state keeps round Mount Batur"
+  subject: bali/penelokan
+  class: designation
+  missing: "a nature park of the state, a designation that is neither a kind nor a listing of the model"
+- fact: "Not every court of Pura Lempuyang is open to visitors"
+  subject: bali/pura-lempuyang
+  class: part-state
+  missing: "courts shut to visitors: access and closure speak of the whole temple"

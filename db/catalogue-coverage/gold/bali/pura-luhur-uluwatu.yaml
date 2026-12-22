@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pura-luhur-uluwatu
+ids: {wikidata: Q1381933}
+statements:
+  name: Pura Luhur Uluwatu
+  alias: [Uluwatu Temple, Pura Uluwatu, Pura Luhur Ulu Watu]
+  shape: point
+  location: {lat: -8.82939, lon: 115.084405}
+  placed_in: Indonesia > Bali > Badung
+  stood: {from: "10XX?", source: "https://en.wikipedia.org/wiki/Uluwatu_Temple", note: "by tradition the work of Mpu Kuturan, on the place of a small older temple"}
+  dedicated_to: [Q855310]
+  address: "Pecatu, Kuta Selatan, Badung"
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8345313/4-tempat-nonton-tari-kecak-di-bali-lengkap-lokasi-jadwal-dan-harga-tiket", note: "07:00-19:00, by a ticket that includes a sarong; by Wikivoyage the central courts are entered only during special rituals"}
+  visible: something
+  website: https://uluwatutemple.id
+  wikipedia_url: https://en.wikipedia.org/wiki/Uluwatu_Temple
+  picture: "Uluwatu Temple.jpg"
+  outline: {osm: way/707659668}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - https://www.detik.com/bali/berita/d-8345313/4-tempat-nonton-tari-kecak-di-bali-lengkap-lokasi-jadwal-dan-harga-tiket
+  - https://en.wikipedia.org/wiki/Uluwatu_Temple
+  - https://id.wikipedia.org/wiki/Pura_Luhur_Uluwatu
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - https://www.detik.com/bali/wisata/d-7429919/sejarah-pura-uluwatu-daya-tarik-lokasi-beserta-rutenya
+unmodelled:
+  - fact: "Tradition says that the sage Mpu Kuturan enlarged an older small temple at Uluwatu in the 11th century, and that Dang Hyang Nirartha added its lotus thrones in the 16th"
+    missing: "a founding known by tradition alone, given to one sage and a later one; no field holds a doubtful founding"
+  - fact: "The central courts of Pura Luhur Uluwatu may be entered only during special rituals"
+    missing: "courts shut to visitors: access and closure speak of the whole temple"
+notes: |
+  A sea temple on the edge of a cliff 70 m above the Indian Ocean, at the south-western tip of Bali, one of the
+  island's nine directional temples, dedicated to God as Rudra. The holy man Dang Hyang Nirartha is said to have left
+  this world here, ngeluhur, from which it is called Luhur. Its feast falls on Tuesday Kliwon of the week Medangsia,
+  every 210 days. The macaques of the wood before it snatch sunglasses and cameras and give them back for fruit. A
+  kecak is danced on the cliff beside it at sunset.
+  A paper gives Mpu Kuturan's founding as the 9th century, against the 11th of the articles.

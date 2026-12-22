@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-batur-sunrise-trek
+ids: {}
+statements:
+  name: Mount Batur sunrise trek
+  alias: [Mount Batur sunrise hike, Climbing Mount Batur]
+  shape: line
+  placed_in: {value: Indonesia > Bali > Bangli, source: "https://en.wikivoyage.org/wiki/Kintamani"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8430288/gunung-batur-destinasi-wisata-di-bali-yang-ramah-bagi-pendaki-pemula", note: "open in April 2026: a walker may go alone, and the page advises a guide. Wikivoyage says the guides' association at Toya Bungkah lets nobody up without one"}
+  season_rule: {value: "all year; the paths are slippery in the rain, and the climb is best avoided from December to February", source: "https://en.wikivoyage.org/wiki/Kintamani"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Batur
+  picture: "People on Mount Batur.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Kintamani
+  - https://www.detik.com/bali/wisata/d-8430288/gunung-batur-destinasi-wisata-di-bali-yang-ramah-bagi-pendaki-pemula
+  - https://en.wikipedia.org/wiki/Mount_Batur
+notes: |
+  The climb of Mount Batur (1,717 m) in the dark, timed to be at the top for sunrise over Mount Agung, about two hours up.
+  Two starts are common: Toya Bungkah on the lake, half of it through forest, and Pura Jati, over bare lava. A paper of
+  April 2026 names the start at Pura Pasar Agung as the shortest, under an hour, with Serongga, Culali and Toya Bungkah beside it;
+  that temple is Batur's own and not the Pura Pasar Agung on Mount Agung. Hotels drive walkers up from about two in the morning.
+  The two sources differ on the guide: Wikivoyage describes an association that makes everybody hire one, and the paper of
+  2026 says a walker may go alone. No length is written, since no page read gives one. No page has the trek for its own;
+  the article linked is the mountain's.

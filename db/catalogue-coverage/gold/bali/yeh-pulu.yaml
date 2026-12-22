@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yeh-pulu
+ids: {wikidata: [Q56391504, Q114741272, Q97307991]}
+statements:
+  name: Yeh Pulu
+  alias: [Pura Yeh Pulu, Yeh Pulu relief]
+  shape: point
+  location: {value: {lat: -8.53151, lon: 115.29302}, source: "https://www.openstreetmap.org/way/664352767", note: "inside OpenStreetMap's outline, and 20 m from Wikidata's point; the guide's, -8.530064, 115.293128, is 160 m north"}
+  placed_in: Indonesia > Bali > Gianyar
+  construction: {from: "13XX", until: "14XX", source: "https://id.wikipedia.org/wiki/Pura_Yeh_Pulu", note: "bounds, not dates: carved about the 14th or 15th century"}
+  stood: {from: "14XX", source: "https://id.wikipedia.org/wiki/Pura_Yeh_Pulu"}
+  address: "Banjar Batulumbang, Bedulu, Blahbatuh, Gianyar"
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ubud", note: "daily 07:00-18:00 by ticket; a sarong is lent"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Yeh_Pulu
+  picture: "Yeh Pulu.jpg"
+  outline: {osm: way/664352767}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://id.wikipedia.org/wiki/Pura_Yeh_Pulu
+  - https://id.wikipedia.org/wiki/Yeh_Pulu
+  - "https://www.openstreetmap.org/way/664352767"
+unmodelled:
+  - fact: "The relief of Yeh Pulu was carved in the 14th or 15th century"
+    missing: "a carving known only to fall within two centuries: construction holds a start and an end, not bounds on them"
+notes: |
+  A frieze about 25 m long and up to 2 m high carved in a rock face among rice fields at Bedulu, 500 m south-east of
+  Goa Gajah: men carrying jars, a hunt, a rider with a woman holding his horse's tail, and at the end Ganesha in a
+  niche. A holy well is beside it, and its priest blesses visitors with the water. The chief of Ubud found it in 1925,
+  damaged by water from the fields above. Wikidata has three items for the place, all written.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goa-gajah
+ids: {wikidata: Q2037360}
+statements:
+  name: Goa Gajah
+  alias: [Elephant Cave, Gua Gajah]
+  shape: area
+  location: {lat: -8.523389, lon: 115.286358}
+  placed_in: Indonesia > Bali > Gianyar
+  construction: {from: "10XX~", until: "10XX~", source: "https://id.wikipedia.org/wiki/Goa_Gajah", note: "from the letters on the cave's wall"}
+  stood: {from: "10XX~", source: "https://id.wikipedia.org/wiki/Goa_Gajah", note: "the letters on the cave's wall are of the 11th century; the English article says it was built in the 9th and, from its style, probably dates from the 11th"}
+  address: "Jalan Goa Gajah, Banjar Gua, Bedulu, Blahbatuh, Gianyar"
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-7189043/pesona-goa-gajah-lokasi-sejarah-hingga-daya-tariknya", note: "daily 08:00-18:00 by ticket; a sarong is lent to those in shorts"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Goa_Gajah
+  picture: "Goa Gajah Front.JPG"
+  outline: {osm: way/1026007014}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - https://id.wikipedia.org/wiki/Goa_Gajah
+  - https://www.detik.com/bali/wisata/d-7189043/pesona-goa-gajah-lokasi-sejarah-hingga-daya-tariknya
+  - https://en.wikipedia.org/wiki/Goa_Gajah
+  - https://en.wikivoyage.org/wiki/Ubud
+unmodelled:
+  - fact: "Goa Gajah is put in the 9th century by some and in the 11th by its letters and its style"
+    missing: "two datings of one building side by side; construction and stood hold one"
+notes: |
+  A cave cut by hand into the rock at Bedulu, entered through the mouth of a carved demon with rolling eyes. Its passage,
+  shaped like a T, holds three lingga at one end and a Ganesha at the other. Both Hindus and Buddhists used the
+  place: below, by the stream, lie the fallen pieces of a carved stupa.
+  A Dutch official, L.C. Heyting, reported it in 1923; the bathing pools before the cave, where stone women pour water, were not dug out
+  until 1954. Of the seven figures one was lost to an earthquake. The poem Desawarnana of 1365 names Lwa Gajah, the
+  "elephant river", from which the name may come. It was on Indonesia's tentative list for the World Heritage from 1995 to 2015
+  and is in no listed site.
