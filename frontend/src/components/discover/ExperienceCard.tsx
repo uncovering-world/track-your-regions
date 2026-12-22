@@ -20,6 +20,7 @@ import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
+import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { VisitStatusMark } from '../shared/VisitStatusMark';
 import type { VisitedStatus } from '@tyr/shared/visits';
@@ -310,6 +311,8 @@ export function ExperienceCard({
               <WarningAmberIcon sx={{ fontSize: 12, color: 'error.main' }} />
             </Tooltip>
           )}
+          {/* Beside the type and not the name, which it would cut on a narrow card. */}
+          <KnownWorldwideChip place={experience} on="row" />
         </Box>
       </Box>
 

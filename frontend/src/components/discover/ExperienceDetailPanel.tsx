@@ -52,6 +52,8 @@ import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ReadFailedNote } from '../shared/ReadFailedNote';
 import { PlaceMapCredit } from '../shared/PlaceMapCredit';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
+import { MarkedLives } from '../shared/MarkedLives';
+import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { DescriptionText } from '../shared/DescriptionText';
 import { DatesLine } from '../shared/DatesLine';
 import { PastSitesLine } from '../shared/PastSitesLine';
@@ -265,6 +267,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           {experience.in_danger && (
             <Chip label={inDangerLabel(experience.danger_since)} size="small" color="error" />
           )}
+          <KnownWorldwideChip place={experience} on="card" />
         </Box>
 
         {/* A work cast more than once says where it stands, to every reader (ADR-0232 decision 4). */}
@@ -328,8 +331,9 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         )}
 
         {/* Whom or what it commemorates, and the people and figures the work
-            shows: the lines Map mode's card carries too (#2144, #2404, #2436). */}
-        <CommemoratesLine subjects={details?.commemorates} mb={2} />
+            shows: the lines Map mode's card carries too (#2144, #2404, #2436).
+            On a famous person's marker, what happened there and what it says. */}
+        <MarkedLives details={details} mb={2} />
         <CommemoratesLine subjects={details?.depicts} word="Depicts" mb={2} />
 
         {/* The same line Map mode's card carries: one place described two ways

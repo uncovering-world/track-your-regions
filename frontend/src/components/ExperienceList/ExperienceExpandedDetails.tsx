@@ -43,6 +43,8 @@ import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ReadFailedNote } from '../shared/ReadFailedNote';
 import { PlaceMapCredit } from '../shared/PlaceMapCredit';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
+import { MarkedLives } from '../shared/MarkedLives';
+import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { DescriptionText } from '../shared/DescriptionText';
 import { DatesLine } from '../shared/DatesLine';
 import { PastSitesLine, seenYears } from '../shared/PastSitesLine';
@@ -386,6 +388,7 @@ function ExperienceExpandedDetailsComponent({
         {experience.in_danger && (
           <Chip label={inDangerLabel(experience.danger_since)} size="small" color="error" />
         )}
+        <KnownWorldwideChip place={experience} on="card" />
         {/* Only once the batch has settled. `inRegionCount` comes from it while
             `totalLocations` falls back to `experience.location_count`, so before
             it resolves the two disagree by construction and the chip states a
@@ -435,8 +438,9 @@ function ExperienceExpandedDetailsComponent({
       )}
 
       {/* Whom or what it commemorates (#2144), and the people and figures the
-          work shows (#2404, #2436), from the same detail read. */}
-      <CommemoratesLine subjects={details?.commemorates} />
+          work shows (#2404, #2436), from the same detail read. On a famous
+          person's marker, what happened there and what the marker says. */}
+      <MarkedLives details={details} onHeightChange={onHeightChange} />
       <CommemoratesLine subjects={details?.depicts} word="Depicts" />
 
       {/* How much ground it covers, and whose map says so, or the map's credit
