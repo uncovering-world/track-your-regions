@@ -47,8 +47,8 @@
  */
 
 import { MEMBERSHIP_ENDING, periodOf, periodsFault, samePlaceDate, statedAfter, type CalendarDay } from '@tyr/shared/lifetime';
-import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import type { HeldPeriods, PeriodsBy, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { statedByCurator } from '../../db/statedBy.js';
 
 /**
  * What the gate compares of a period, a place's or a work's at a place
@@ -73,12 +73,10 @@ export const sameList = (a: readonly GatedPeriod[], b: readonly GatedPeriod[]): 
   a.length === b.length && a.every((period, index) => samePeriod(period, b[index]));
 
 /**
- * Whether a curator set the list or decided it: no run writes over that. A
- * curator's own list is the curator source's, so it stays the curator's once
- * the account that decided it is deleted and `decidedBy` is cleared.
+ * Whether a curator set the list or decided it: no run writes over that, a
+ * source's list a curator said yes to among them.
  */
-export const decidedByCurator = (held: HeldPeriods | undefined): boolean =>
-  held !== undefined && (held.decidedBy !== null || held.sourceId === CURATOR_SOURCE_ID);
+export const decidedByCurator = (held: HeldPeriods | undefined): boolean => held !== undefined && statedByCurator(held);
 
 /**
  * What a kind's standing says of the building, as the union counts it: a list

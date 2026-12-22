@@ -22,7 +22,7 @@ export function seriesQuestionOpenSql(q = 'q', e = 'e'): string {
  * as …* asks again inside its merge, which may have folded the place asked.
  */
 export function seriesQuestionUnansweredSql(q = 'q', e = 'e'): string {
-  return `${q}.answer IS NULL AND ${e}.shape_pinned_by IS NULL
+  return `${q}.answer IS NULL AND ${e}.shape_pinned_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM experience_parts x WHERE x.whole_id = ${e}.id)`;
 }
 

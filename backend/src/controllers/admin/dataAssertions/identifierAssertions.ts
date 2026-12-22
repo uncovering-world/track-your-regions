@@ -167,7 +167,7 @@ const mergeOntoAWhole: CatalogueAssertion = {
     + 'A merge of the same group is not listed: a curator\'s answer that the two are one group, or a separation\'s undo. '
     + 'Otherwise a curator undoes the merge from its history, and the other place gets its kind and pin back.',
   sql: `SELECT m.id AS merge_id, m.survivor_id, s.name AS survivor_name, m.folded_id, f.name AS folded_name,
-               m.merged_by IS NULL AS by_catalogue
+               m.reason = 'equal_wikidata_item' AS by_catalogue
           FROM experience_merges m
           JOIN experiences s ON s.id = m.survivor_id
           JOIN experiences f ON f.id = m.folded_id

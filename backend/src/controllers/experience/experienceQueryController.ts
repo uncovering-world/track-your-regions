@@ -210,7 +210,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     FROM experiences e
     -- The point shape_rule() tests an outline and a line against: the coordinate, else the reference point.
     CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
-    CROSS JOIN LATERAL shape_rule(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_by IS NOT NULL) ruled
+    CROSS JOIN LATERAL shape_rule(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_at IS NOT NULL) ruled
     ${rowKindJoinSql('e')}
     LEFT JOIN experiences pw ON pw.id = ${wholeOfSql('e.id')}
     ${rowKindJoinSql('pw', 'wm', 'wk')}

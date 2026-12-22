@@ -130,7 +130,7 @@ export const curatorHadSeriesQuestionSql = (place: string): string => `EXISTS (
     SELECT 1 FROM experience_curation_log had
      WHERE had.experience_id = ${place}
        AND (had.action = 'series_question_taken_back'
-            OR had.action = 'series_question_answered' AND had.curator_id IS NOT NULL))`;
+            OR had.action = 'series_question_answered' AND had.actor = 'curator'))`;
 
 /**
  * Record the catalogue's answer *A group of places* to the open question of

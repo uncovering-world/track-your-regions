@@ -72,7 +72,7 @@ function refusalOf(before: ListLineDates, body: Body, joined: SourcedDate | null
 function corrected(
   listings: readonly StoredListing[], joined: SourcedDate | null, left: SourcedDate | null, curatorId: number,
 ): StoredListing[] {
-  const by = { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId };
+  const by = { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId, decidedAt: null };
   if (listings.length === 0) return [{ from: joined, ended: false, until: null, ending: null, ...by }];
   return listings.map((listing, index) => {
     const from = index === 0 ? joined : listing.from;

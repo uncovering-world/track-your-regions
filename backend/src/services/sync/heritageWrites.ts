@@ -50,6 +50,7 @@ import {
 import { writeListings, type ListingPeriod, type StoredListing } from '../../db/listingWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
+import { statedByCurator } from '../../db/statedBy.js';
 import { REMEASURED_SHARE, type ChangeSetResult, type FieldChange, type GatePass } from './changeSet.js';
 import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 
@@ -209,8 +210,7 @@ export const samePeriods = (a: readonly HeritagePeriod[], b: readonly HeritagePe
  * yet. The list's own dates are its first ones.
  */
 const undatedEnd = (listing: StoredListing): boolean =>
-  listing.ended && listing.from === null && listing.until === null && listing.decidedBy === null
-  && listing.sourceId !== CURATOR_SOURCE_ID;
+  listing.ended && listing.from === null && listing.until === null && !statedByCurator(listing);
 
 /**
  * The listings the run proposes: the list's own where the record holds none,
@@ -223,7 +223,7 @@ function listingsOf(reading: HeritageReading, stored: readonly StoredListing[]):
   if (!last) return { listings: [first], pass: 'first-date' };
   if (stored.length === 1 && reading.listing.ended && undatedEnd(last)) return { listings: [first], pass: 'first-date' };
   if (last.ended && !reading.listing.ended) {
-    return { listings: [...stored.slice(0, -1), { ...last, ended: false, until: null, ending: null, decidedBy: null, sourceId: UNESCO_SOURCE_ID }], always: true };
+    return { listings: [...stored.slice(0, -1), { ...last, ended: false, until: null, ending: null, sourceId: UNESCO_SOURCE_ID, decidedBy: null, decidedAt: null }], always: true };
   }
   if (last.ended || last.sourceId === CURATOR_SOURCE_ID) return { listings: [...stored] };
   return { listings: [...stored.slice(0, -1), { ...last, from: reading.listing.from }] };
