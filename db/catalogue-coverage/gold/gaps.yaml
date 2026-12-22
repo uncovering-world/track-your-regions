@@ -2519,10 +2519,6 @@
   subject: bobo-dioulasso/sortie-des-masques
   class: one-of-many-places
   missing: "the places of a rite, which held_at would have to name whole; only Dioulassoba has a file"
-- fact: "The balafon of the Senufo has been on UNESCO's list of the intangible heritage since 2012, and by the French article the balafon as such since 6 December 2024"
-  subject: bobo-dioulasso/balafon
-  class: designation
-  missing: "an inscription on UNESCO's list of the intangible heritage and when it was made: the kind says that it is such heritage and not since when"
 - fact: "The balafon is played across West Africa, and Bobo-Dioulasso calls itself its capital"
   subject: bobo-dioulasso/balafon
   class: belongs-elsewhere
@@ -2963,3 +2959,15 @@
   subject: bali/bunut-bolong
   class: first-date
   missing: "the year a natural place was opened to visitors; stood and construction are a building's"
+- fact: "UNESCO put koshari, 'Koshary, daily life dish and practices associated with it', on its Representative List in 2025"
+  subject: cairo/koshari
+  class: designation
+  missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
+- fact: "UNESCO put the pilgrimage of Qoyllur Rit'i on its Representative List on 27 November 2011"
+  subject: cusco-region/qoyllur-rit-i
+  class: designation
+  missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"
+- fact: "UNESCO put the Yamahoko float ceremony of the Gion Matsuri on its Representative List in 2009"
+  subject: kyoto/gion-matsuri
+  class: designation
+  missing: "UNESCO's list of living heritage and the year of the entry, for a feast or a dish: listed stands under intangible-heritage, a kind of activities alone"

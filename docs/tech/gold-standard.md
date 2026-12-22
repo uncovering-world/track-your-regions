@@ -120,7 +120,9 @@ notes: |
   place's kind stand the membership's fields:
   - `type`, taken only from the kind's vocabulary in `@tyr/shared/placeTypes`. A kind with no vocabulary
     takes no type.
-  - `listed`.
+  - `listed`, the span a list has held the subject: UNESCO's World Heritage List under `world-heritage`, and
+    its lists of living heritage under `intangible-heritage`. That kind is one of activities, so a feast or a
+    dish UNESCO inscribed is a `designation` gap, and so is an entry in a country's own list.
   - World Heritage's `criterion`, `area_ha`, `buffer_ha`, `buffer_outline` and `danger`, which stand under
     `world-heritage` alone.
   - the `place_or_kind` fields where they hold for one kind only.
