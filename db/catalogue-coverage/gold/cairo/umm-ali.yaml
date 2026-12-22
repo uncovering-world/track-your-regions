@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: umm-ali
+ids: {wikidata: Q2022950}
+statements:
+  name: Umm Ali
+  alias: [Om Ali, Omali, "Ali's mother", أم علي]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Om_Ali", note: "a national dessert"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Om_Ali", note: "a variant called khumaiaa"}
+    - {value: Iraq, source: "https://en.wikipedia.org/wiki/Om_Ali", note: "a variant called khumaiaa"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Om_Ali"
+  picture: "Om Ali in Khal el Khalili.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Om_Ali"
+  - "https://ar.wikipedia.org/wiki/أم_علي_(حلوى)"
+unmodelled:
+  - fact: "Umm Ali is a national dessert of Egypt that a traveller in Cairo expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "The first known recipe of Umm Ali is of the 19th century, though legend ties it to the death of Shajar al-Durr in 1257"
+    missing: "a dish's first recorded date, apart from the date a legend gives it"
+notes: |
+  Torn bread or puff pastry with nuts, coconut and raisins, under hot sweet milk and cream, baked till golden.
+  Common on the table of iftar in Ramadan.
+  The name means Ali's mother: the first wife of the sultan Aybak, who by the legend had it made to celebrate the
+  death of her rival Shajar al-Durr. The pages know no historical evidence for it. The picture was taken in Khan
+  el-Khalili by its name.

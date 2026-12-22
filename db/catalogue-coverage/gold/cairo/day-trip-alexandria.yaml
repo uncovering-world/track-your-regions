@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-alexandria
+statements:
+  name: Day trip to Alexandria
+  shape: line
+  placed_in: {value: Egypt > Alexandria Governorate, source: "https://en.wikivoyage.org/wiki/Alexandria", note: "some thirty trains a day from Cairo, the fastest in 2 hours 40 minutes"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Alexandria", note: "a foreigner's seat on the train was USD 35 or 40 one way in October 2025"}
+  picture: "A front view of Citadel of Qaitbay.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Alexandria"
+  - "https://gowithguide.com/blog/day-trip-to-alexandria-from-cairo-is-it-worth-it-and-which-tour-should-you-book-6274"
+  - "https://www.memphistours.com/egypt/alexandria-day-excursion"
+  - "https://egyptianstreets.com/2025/03/20/best-day-trips-from-cairo-hurghada-and-sharm-el-sheikh/"
+notes: |
+  The day out to the Mediterranean: about 220 km each way, five to seven hours on the road there and back by a
+  guide, which advises keeping to three or four sights. Those are the catacombs of Kom el-Shoqafa, Pompey's Pillar,
+  the Citadel of Qaitbay and the Bibliotheca Alexandrina, with fish for lunch by the sea.
+  Trains leave from Ramses Station and end at Misr Station in the middle of the city; at Sidi Gaber, 3 km before it,
+  stay on.
+  None of the stops is in the survey of Cairo and none has a file, so none states a membership. The line is not
+  drawn. The picture is of the citadel. No Wikidata item.

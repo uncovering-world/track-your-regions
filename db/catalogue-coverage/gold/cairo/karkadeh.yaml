@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karkadeh
+ids: {wikidata: Q940047}
+statements:
+  name: Karkadeh
+  alias: [Hibiscus tea, Karkade, Ennab, كركديه]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "hot or cold; weddings are toasted with it"}
+    - {value: Sudan, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "often warm; weddings are toasted with it"}
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as zobo"}
+    - {value: Ghana, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as sobolo"}
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as agua de Jamaica"}
+    - {value: Jamaica, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "spiced, at Christmas"}
+    - {value: Brazil, source: "https://en.wikipedia.org/wiki/Hibiscus_tea"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "one of the red drinks of soul food"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as krachiap, iced"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Hibiscus_tea"}
+    - {value: Cambodia, source: "https://en.wikipedia.org/wiki/Hibiscus_tea"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Hibiscus_tea"}
+    - {value: Italy, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as carcadè, first brought from Eritrea"}
+  season_rule: {value: "Drunk all year, warm in winter and cold in the warmer months", source: "https://en.wikivoyage.org/wiki/Cairo"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  picture: "Hibiscus tea.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  - "https://ar.wikipedia.org/wiki/شاي_كركديه"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://en.wikivoyage.org/wiki/Egypt"
+unmodelled:
+  - fact: "Karkadeh is drunk from Senegal to Indonesia, and a traveller in Cairo expects it from the city's vendors and cafés"
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+notes: |
+  An infusion of the dried crimson calyces of the roselle, tart like cranberry and served very sweet. By the English
+  page many vendors and open-air cafés on a typical Cairo street sell it. Wikivoyage has it as a speciality of
+  Luxor, popular across the country.
+  The plant was domesticated in West Africa, where the infobox puts the drink's origin. That the pharaohs drank it
+  is told by the pages and shown by none. The countries are the ones the English page names; Central America and the
+  Caribbean are named as regions too, and the Arabic page adds the west of Sudan's white kind.

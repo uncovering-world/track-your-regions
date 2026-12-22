@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aish-baladi
+ids: {wikidata: Q135266265}
+statements:
+  name: Aish baladi
+  alias: [Eish baladi, Baladi bread, عيش بلدي]
+  shape: none
+  placed_in: {value: Egypt, source: "https://en.wikipedia.org/wiki/Eish_baladi", note: "the infobox"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eish_baladi"
+  picture: "Bread mohanad.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eish_baladi"
+  - "https://ar.wikipedia.org/wiki/عيش_بلدي"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Aish baladi is the daily bread of all Egypt that a traveller in Cairo meets at every meal"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "Today's aish baladi is the modern form of a flat bread of ancient Egypt"
+    missing: "when a bread was first baked, known only by an age; a dish has no field for it"
+notes: |
+  A round flat bread with a crust rich in wheat bran, blown into a pocket by the heat of the oven floor; filled as a
+  sandwich, or torn to eat with dips and stews. In Cairo its sellers cycle through the traffic with a basket of
+  loaves balanced on them.
+  Eish means life, and baladi of the country. The state's subsidy on it is among its most sensitive policies:
+  bread's price lay behind the riots of 1977 and the rising of 2011.

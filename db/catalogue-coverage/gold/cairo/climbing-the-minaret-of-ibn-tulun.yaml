@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climbing-the-minaret-of-ibn-tulun
+statements:
+  name: Climbing the minaret of Ibn Tulun
+  alias: [Ibn Tulun minaret climb, مئذنة ابن طولون]
+  shape: none
+  placed_in: {value: Egypt > Cairo Governorate, source: "judgement", note: "the mosque's"}
+  held_at: {value: mosque-of-ibn-tulun, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "its minaret can be climbed for the view"}
+  season_rule: {value: "In the mosque's hours, 09:00 to 17:00", source: "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo", note: "no page of 2025 or 2026 read says that the stair is open or shut to visitors"}
+  picture: "Cairo, moschea di ibn tulun, minareto a spirale 01.JPG"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"
+  - "https://evendo.com/locations/egypt/cairo/landmark/ibn-tulun-mosque"
+  - "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque"
+  - "https://www.masrawy.com/news/news_essays/details/2026/4/22/2976515/%D8%AD%D9%88%D8%A7%D8%AF%D9%8A%D8%AA-%D8%A7%D9%84%D9%85%D8%A2%D8%B0%D9%86"
+  - "https://www.cairo360.com/article/sights-travel/ibn-tulun-mosque-cairos-oldest-and-largest-mosque/"
+notes: |
+  The one minaret of its kind in Cairo, with the stair winding round its outside (Cairo 360), so that whoever climbs
+  it is seen by everybody (Masrawy, 22 April 2026). From the top one sees how the mosque is laid out, and Islamic
+  Cairo around it. Wikivoyage and an undated guide (evendo.com) offer the climb; Cairo 360 added in 2010: if it is
+  open.
+  The minaret itself is told of in the mosque's file. No Wikidata item.

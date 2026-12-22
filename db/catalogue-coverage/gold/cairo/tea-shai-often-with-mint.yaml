@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tea-shai-often-with-mint
+ids: {wikidata: Q86673125}
+statements:
+  name: Shai
+  alias: [Egyptian tea, Mint tea, شاي]
+  shape: none
+  placed_in: {value: Egypt, source: "https://ar.wikipedia.org/wiki/الشاي_في_مصر"}
+  wikipedia_url: "https://ar.wikipedia.org/wiki/الشاي_في_مصر"
+  picture: "Mint Tea at El Fishawy's.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://ar.wikipedia.org/wiki/الشاي_في_مصر"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://egyptianstreets.com/2022/05/22/el-ahwa-exploring-the-everyday-egyptian-mans-favourite-leisurely-haunt/"
+unmodelled:
+  - fact: "Tea is the national drink of Egypt, ahead of coffee, and a traveller in Cairo expects to drink it with mint in a coffee house"
+    missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "Egyptians have known tea since the 16th century, and it spread during the First World War"
+    missing: "when a drink came into a country, known only by its century; a drink has no field for it"
+notes: |
+  Black tea in a glass, very sweet, with fresh mint on request. Koshari tea, the way of Lower Egypt, is loose tea
+  steeped in boiled water; sa'idi tea, of Upper Egypt, is boiled for minutes over a strong flame, dark and bitter.
+  Shay miza has milk in it, and talqima is how sweet it is wanted (Egyptian Streets).
+  The first thing offered to a guest: serving it is called a duty. All of it is imported, chiefly from Kenya, Sri
+  Lanka and India, some 85,000 tonnes a year. The picture was taken at El Fishawy, which has a file.
+  The item, Egyptian tea culture, has no English article.

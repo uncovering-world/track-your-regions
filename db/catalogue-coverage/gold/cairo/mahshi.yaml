@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mahshi
+ids: {wikidata: Q3066798}
+statements:
+  name: Mahshi
+  alias: [Stuffed vegetables, محشي]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Dolma", note: "waraq enab in summer, cabbage in winter"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Dolma", note: "as mahshi yabraq"}
+    - {value: Kuwait, source: "https://en.wikipedia.org/wiki/Dolma", note: "as mahshi brag"}
+    - {value: Palestine, source: "https://ar.wikipedia.org/wiki/محشي", note: "aubergine and courgette stuffed the Palestinian way, in its pictures"}
+  season_rule: {value: In Egypt vine leaves are stuffed in summer and cabbage in winter, source: "https://en.wikipedia.org/wiki/Dolma"}
+  wikipedia_url: "https://ar.wikipedia.org/wiki/محشي"
+  picture: "Egyptian cuisine - Mahshi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dolma"
+  - "https://ar.wikipedia.org/wiki/محشي"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Mahshi is a dish of all Egypt that a traveller in Cairo expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "The origin of stuffed vegetables and leaves is disputed: Ottoman court cooking, Armenian, Greek or older Arab cooking are each named"
+    missing: "an origin the sources dispute; no field holds where a dish began, nor that it is uncertain"
+notes: |
+  Vine leaves, cabbage, aubergine, courgette, peppers or tomatoes filled with rice, tomato, onion, dill and parsley,
+  with meat or without, and cooked in a pot; a main dish in Egypt.
+  The family is wider by far: the English article, Dolma, follows it from the Balkans to Iran and India, and the
+  Arabic one adds French, Vietnamese and Thai stuffed dishes. The countries here are the ones whose dish a page calls
+  mahshi, so Iraq's dolma, which the Arabic page has too, is left out. The English title Mahshi leads to Dolma.

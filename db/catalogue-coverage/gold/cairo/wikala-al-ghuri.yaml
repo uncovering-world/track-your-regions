@@ -11,7 +11,7 @@ statements:
   within: {value: historic-cairo, source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri", note: "a caravanserai in medieval Cairo, just east of the al-Ghuri complex"}
   construction: {from: "1504", until: "1505", source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"}
   use:
-    - {value: performance venue, source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri", note: "cultural shows with Sufi whirling; no page says since when"}
+    - {value: performance venue, source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri", note: "cultural shows; the Tanoura troupe left for the Ghuri Dome about the end of 2021; no page says since when"}
     - {value: artists' studios, source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"}
     - {value: caravanserai, from: "1505", until: "", source: "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri", note: "with flats for rent on the three upper floors"}
   access: {value: open, source: "https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt", note: "EGP 100 for foreigners in November 2024"}
@@ -28,10 +28,12 @@ sources:
   - "https://de.wikivoyage.org/wiki/Kairo/Islamische_Altstadt"
   - "https://ar.wikipedia.org/wiki/وكالة_الغوري"
   - "https://en.wikipedia.org/wiki/Islamic_Cairo"
+  - "https://aawsat.com/home/article/4031061/«مجموعة-السلطان-الغوري»-روعة-معمار-القاهرة-نهاراً-والفن-ليلاً"
 notes: |
-  Sultan al-Ghuri's caravanserai south of al-Azhar Street, five storeys round a court, the best kept of its kind
-  in Cairo. Its rent paid for the sultan's mosque and tomb to the west. It was built with them, but it is another
+  Sultan al-Ghuri's caravanserai south of al-Azhar Street, five storeys round a court, the best kept of its kind in
+  Cairo. Its rent paid for the sultan's mosque and tomb to the west. It was built with them, but it is another
   building with its own door and ticket, so it is no part of the complex: a judgement.
-  It is not on the survey; it is written as the venue of the survey's Tanoura whirling dervish show, which the
-  al-Tannoura troupe gives in its court (https://en.wikipedia.org/wiki/Islamic_Cairo). Q23975642, also "Wikalat
-  al-Ghuri", is another one, of 1511, in Khan el-Khalili. It was restored in 2004.
+  It is not on the survey; it is written because the survey names it as the venue of the Tanoura whirling dervish
+  show, which the al-Tannoura troupe gave in its court until about 2021 and now gives in the Ghuri Dome, in
+  sultan-al-ghuri-complex (Asharq Al-Awsat, 7 December 2022). Q23975642, also "Wikalat al-Ghuri", is another one, of
+  1511, in Khan el-Khalili. It was restored in 2004.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kunafa
+ids: {wikidata: Q219123}
+statements:
+  name: Kunafa
+  alias: [Konafa, Knafeh, Kanafeh, كنافة]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Knafeh", note: "especially popular here and in the Levant"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Knafeh", note: "Nablus's cheese kunafa, and Gaza's"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Knafeh"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Knafeh", note: "the variety osmalieh"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Knafeh", note: "in sesame bread, as a street food"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Knafeh", note: "as künefe, of Hatay"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Knafeh"}
+    - {value: Greece, source: "https://ar.wikipedia.org/wiki/كنافة"}
+  season_rule: {value: "Made all year, and above all in Ramadan", source: "https://ar.wikipedia.org/wiki/كنافة"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Knafeh"
+  picture: "EgyptianKonafaWithCream PhotoByWaelNawaraKonafa.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Knafeh"
+  - "https://ar.wikipedia.org/wiki/كنافة"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Kunafa is a sweet of Egypt and the Levant that a traveller in Cairo expects to eat there, in Ramadan above all"
+    missing: "a sweet of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+  - fact: "The story of kunafa's making for a ruler to still his hunger in Ramadan is told of Fatimid Egypt and of Mu'awiya I in Umayyad Damascus"
+    missing: "an origin the sources give two of; no field holds where a dish began, nor that it is uncertain"
+notes: |
+  Threads of dough in butter over a filling of cheese, cream or nuts, baked and soaked in syrup. The story of its
+  making for a fasting caliph is written down as early as the 10th century.
+  Turkey holds a geographical indication for the künefe of Hatay, and none is told of Egypt's. The Arabic page names
+  the Caucasus too, a region without its countries. The picture is Egypt's kind, with cream.

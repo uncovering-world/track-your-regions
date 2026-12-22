@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 29.84944, lon: 31.255}
   placed_in: Egypt > Giza Governorate
-  part_of: {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Memphis_and_its_Necropolis_–_the_Pyramid_Fields_from_Giza_to_Dahshur", note: "the Site of Memphis, 86-001"}
+  part_of:
+    - {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Memphis_and_its_Necropolis_–_the_Pyramid_Fields_from_Giza_to_Dahshur", note: "the Site of Memphis, 86-001"}
+    - {value: day-trip-saqqara-memphis-and-dahshur, role: member, ordinal: 2, source: "https://en.wikivoyage.org/wiki/Memphis_(Egypt)", note: "best joined with Saqqara and the other sites nearby"}
   ruined: {source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "low ruins and scattered stone about the village of Mit Rahina; largely abandoned after Fustat was founded in 641, and a source of stone for the places around"}
   use: {value: open-air museum, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "\"open to the public as an open-air museum\"; no page read says since when"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "the museum by its own ticket; no page of 2025 or 2026 read gives its price or hours"}

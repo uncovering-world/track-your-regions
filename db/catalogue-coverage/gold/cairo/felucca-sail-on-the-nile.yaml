@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: felucca-sail-on-the-nile
+statements:
+  name: Felucca sail on the Nile
+  alias: [Felucca ride, Felucca, فلوكة]
+  shape: none
+  placed_in: {value: Egypt > Cairo Governorate, source: "https://egyptianstreets.com/2022/01/19/felucca-culture-egypts-sailing-legacy/", note: "moored at Garden City, Zamalek and Maadi"}
+  season_rule: {value: "Any day, for an hour or two; best liked at sunset", source: "https://gowithguide.com/blog/felucca-ride-in-cairo-what-to-expect-real-costs-how-to-book-the-right-sail-6318"}
+  access: {value: open, source: "https://gowithguide.com/blog/felucca-ride-in-cairo-what-to-expect-real-costs-how-to-book-the-right-sail-6318", note: "USD 10 to 30 a head in a shared boat and USD 25 to 90 for one of your own, by a guide updated on 7 October 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Felucca"
+  picture: "Cairo - Nile - sailboat.JPG"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://gowithguide.com/blog/felucca-ride-in-cairo-what-to-expect-real-costs-how-to-book-the-right-sail-6318"
+  - "https://egyptianstreets.com/2022/01/19/felucca-culture-egypts-sailing-legacy/"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://en.wikipedia.org/wiki/Felucca"
+  - "https://ar.wikipedia.org/wiki/فلوكة"
+unmodelled:
+  - fact: "Feluccas are hired at the river bank in Garden City, across from the Four Seasons, in Zamalek and in Maadi, and also from piers in Giza"
+    missing: "an activity that starts at an open set of moorings, none of which has a file"
+notes: |
+  A wooden boat with one or two tall three-cornered sails, a crew of two or three and room for about ten, with
+  cushions round the deck. There is no motor in the old kind, so it goes with the wind; ask, since on a calm day
+  some boatmen turn to an engine.
+  Boatmen and touts call along the Corniche. Agree the time and the price first and pay after the ride, or it may
+  come out shorter than promised (Wikivoyage). The half-hour public boats with loud music are another thing, and so
+  are the sails of several days between Aswan and Luxor.
+  No Wikidata item: the article is of the boat, found round the Mediterranean and in Iraq and Sudan too.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mezze
+ids: {wikidata: Q818674}
+statements:
+  name: Mezze
+  alias: [Meze, Salatat, مزة]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Egyptian_cuisine", note: "commonly called salatat, at the start of a meal"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Meze", note: "with rakı"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Meze", note: "with ouzo or tsipouro"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Montenegro, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Meze"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Meze", note: "as mezelic"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Meze"
+  picture: "Middle Eastern Food From a Restaurant in Egypt.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Meze"
+  - "https://ar.wikipedia.org/wiki/مقبلات"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Mezze is a way of eating of Turkey, the Levant and the Balkans that a traveller in Cairo expects at the start of a meal"
+    missing: "a way of eating of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+  - fact: "The word meze is Persian by way of Turkish, and the custom is put in ancient Persia by one writer and in the Byzantine Empire by the page"
+    missing: "an origin the sources give two of; no field holds where a custom of eating began, nor that it is uncertain"
+notes: |
+  Small dishes set out together: tahini, hummus, baba ghanoush, pickles, stuffed leaves, salads and cheese, taken
+  with bread. In Egypt they open a meal of several courses; where alcohol is drunk they go with arak, rakı or beer.
+  Egypt's own word is salatat. The picture shows falafel, hummus, tahini and bread on an Egyptian restaurant's
+  table.

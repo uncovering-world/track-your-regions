@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fattah
+ids: {wikidata: Q5437969}
+statements:
+  name: Fattah
+  alias: [Fatta, Fatteh, فتة]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Fatteh", note: "as fatta"}
+    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Fatteh", note: "savoury and sweet; also called fatoot"}
+    - {value: Morocco, source: "https://en.wikipedia.org/wiki/Fatteh", note: "a section of its own"}
+    - {value: Iraq, source: "https://en.wikipedia.org/wiki/Fatteh", note: "as tashrib"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Fatteh", note: "with chicken and yogurt"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Fatteh"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Fatteh"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Fatteh", note: "mansaf can be counted as one"}
+    - {value: Sudan, source: "https://ar.wikipedia.org/wiki/فتة"}
+    - {value: Libya, source: "https://en.wikipedia.org/wiki/Fatteh", note: "in its gallery"}
+  season_rule: {value: "In Egypt, eaten above all at Eid al-Fitr and Eid al-Adha, and by the Copts at Christmas", source: "https://en.wikipedia.org/wiki/Fatteh", note: "the Copts' Christmas by The National of 5 January 2022"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fatteh"
+  picture: "Fattah at Felfela Restaurant - Cairo Egypt October 2009.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fatteh"
+  - "https://ar.wikipedia.org/wiki/فتة"
+  - "https://www.thenationalnews.com/mena/2022/01/05/what-is-coptic-christmas-and-how-will-egypt-celebrate-this-year/"
+unmodelled:
+  - fact: "Egypt's fatta is the feast dish of the country and one of a family found from Morocco to Iraq, which a traveller in Cairo expects to eat there"
+    missing: "a dish of many countries that a city's travellers expect in one country's form: its countries are placed alike, and Egypt's own form is told in words only"
+  - fact: "It is a common belief that fatta goes back to Pharaonic Egypt; the pages date nothing older than the cookbook of the 10th century that has dishes like it"
+    missing: "an origin that is believed and not shown; no field holds how old a dish is, nor that it is uncertain"
+notes: |
+  In Egypt, crisp flatbread in a garlic and vinegar meat broth under rice, with a garlic tomato sauce and pieces of
+  meat on top. It is made for the two Eids and for a woman's first pregnancy, and fattat kawari', with the feet of
+  the animal slaughtered, for Eid al-Adha; the Copts make it at Christmas. Elsewhere it is made with chickpeas,
+  yogurt or aubergine.
+  The Arabic page calls it a dish of iftar in Ramadan, and common already in the Fatimid state. The picture is
+  Egypt's kind, served at Felfela, which has a file.

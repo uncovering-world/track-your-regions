@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kebab-and-kofta
+statements:
+  name: Kebab and kofta
+  alias: [Kabab and kofta, Mashwiyat, كباب وكفتة]
+  shape: none
+  placed_in: {value: Egypt, source: "https://en.wikipedia.org/wiki/Egyptian_cuisine", note: "grilled meats, together called mashwiyat"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  picture: "Mixed grill - Khan el-Khalili - Cairo, Egypt.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://en.wikipedia.org/wiki/Kebab"
+  - "https://en.wikipedia.org/wiki/Kofta"
+  - "https://ar.wikipedia.org/wiki/كباب"
+  - "https://ar.wikipedia.org/wiki/كفتة"
+unmodelled:
+  - fact: "Kebab and kofta are the grill of all Egypt that a traveller in Cairo expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+notes: |
+  Kebab, pieces of lamb or beef, and kofta, minced meat with spices, grilled over charcoal and set out together:
+  what Egypt calls mashwiyat with the other grilled cuts.
+  The line is the pair as Egypt serves it, so Egypt alone is written. Each half is a family of its own: kebab
+  (Q179010) by the Arabic page began in Aleppo and is popular from Greece to Afghanistan, and kofta (Q752388) is
+  told of nineteen countries from Bosnia to India. Neither item is the pair, and none is written.

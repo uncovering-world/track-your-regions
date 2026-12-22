@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: egyptian-beer
+statements:
+  name: Egyptian beer
+  alias: [Beer in Egypt, بيرة مصرية]
+  shape: none
+  placed_in: {value: Egypt, source: "https://en.wikipedia.org/wiki/Beer_in_Egypt"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beer_in_Egypt"
+  picture: "EgFoodStella.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beer_in_Egypt"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://ar.wikipedia.org/wiki/الأهرام_للمشروبات"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://en.wikivoyage.org/wiki/Egypt"
+unmodelled:
+  - fact: "Egyptian beer is a drink of the whole country that a traveller in Cairo expects to find in its bars"
+    missing: "a drink of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+  - fact: "Egypt's modern beer industry was founded by Belgian businessmen in 1897, and a brewery of the time of Narmer was confirmed at Abydos in 2021"
+    missing: "when a drink was first made in a country, once in antiquity and again in the industry of today; a drink has no field for either"
+notes: |
+  Lagers, above all Stella, which is not the Belgian Stella Artois, and Sakara, both of the Al Ahram Beverages
+  Company, which Heineken owns and which holds most of the market. The first breweries were the Crown in Alexandria
+  and the Pyramid in Giza; they were nationalised in 1963, sold in 1997 and bought by Heineken in 2002. Stella and
+  Sakara are brands and are not written as names of the drink.
+  Observant Muslims tend to avoid alcohol, and the kinds without it, Birell and Fayrouz, are very popular. Cheaper
+  restaurants serve no alcohol by Wikivoyage. Bouza, an older beer of barley and bread of up to 7%, is brewed at
+  home. El Horreya, a café that serves beer, has a file.
+  No Wikidata item of the drink was found: Q15975258 is the brand Stella.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shawarma
+ids: {wikidata: Q3412448}
+statements:
+  name: Shawarma
+  alias: [Shawerma, Shaorma, شاورما]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Shawarma", note: "with tahini, and also in eish fino"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Shawarma", note: "with garlic sauce"}
+    - {value: Turkey, source: "https://ar.wikipedia.org/wiki/شاورما", note: "the infobox; the upright spit began there, as döner"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Shawarma", note: "prepared there, in a picture of 1950"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Shawarma", note: "with sumac, onions and tahini"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Shawarma", note: "mostly of turkey"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Shawarma"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Shawarma"}
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Shawarma", note: "a street food of Lagos"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Shawarma", note: "in Ottawa above all, through its Lebanese community"}
+    - {value: United Arab Emirates, source: "https://ar.wikipedia.org/wiki/شاورما", note: "on a horizontal spit over coals"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shawarma"
+  picture: "Shwerma.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shawarma"
+  - "https://ar.wikipedia.org/wiki/شاورما"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+unmodelled:
+  - fact: "Shawarma is a dish of the Levant that a traveller in Cairo expects to eat there, in an Egyptian and a Syrian style"
+    missing: "a dish of other countries at home in a city: its countries are placed, and nothing says that Cairo's visitor looks for it"
+  - fact: "The vertical spit of shawarma came up in the Ottoman Empire in the 19th century, and Britannica credits it to a butcher of Bursa named Iskender"
+    missing: "when a way of cooking was first used, known only by its century; a dish has no field for it"
+notes: |
+  Marinated slices of lamb, beef or chicken stacked on a turning upright spit and shaved off as they brown. Egypt's
+  comes with tahini, the Syrian with garlic sauce; both are widely sold in Egypt, a contrast the page puts down to the
+  country's Syrian refugees. Socrates Spiro's Egyptian dictionary of 1895 already has the word, as a rich stew or
+  roast meat.
+  The English page calls it a street food of the whole world; the countries listed are the ones it or the Arabic page
+  gives a way of making or a home to. Lebanese emigrants took it to Mexico, Canada and Nigeria.

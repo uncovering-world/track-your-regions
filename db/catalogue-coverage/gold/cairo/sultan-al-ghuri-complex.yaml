@@ -15,7 +15,7 @@ statements:
     - {from: "1512", until: "1513", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the dome of the mausoleum, rebuilt twice"}
   use:
     - {value: madrasa, from: "1503", until: "", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the western building"}
-    - {value: arts centre, source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_الغوري", note: "the Creativity Centre in the Ghuri Dome, in the eastern building, with troupes of religious song; no page says since when"}
+    - {value: arts centre, source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_الغوري", note: "the Creativity Centre in the Ghuri Dome, in the eastern building, with troupes of religious song and the Tanoura show on Saturday and Wednesday evenings; no page says since when"}
     - {value: Sufi lodge, from: "1504~", until: "", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "the khanqah, in the eastern building"}
     - {value: public fountain, from: "1504", until: "", source: "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex", note: "with a Quran school over it"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/sultan-al-ghuri-complex", note: "EGP 150 for foreigners, 09:00-17:00"}
@@ -31,6 +31,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Sultan_al-Ghuri_Complex"
   - "https://egymonuments.gov.eg/en/monuments/sultan-al-ghuri-complex"
   - "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_الغوري"
+  - "https://www.cdf.gov.eg/?q=taxonomy/term/83"
 unmodelled:
   - fact: "The brick dome of al-Ghuri's mausoleum was given up for a flat wooden roof in 1860"
     missing: "the loss of a part of a place: stood and closure speak of the whole"

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tanoura-whirling-dervish-show-at-wikala-of-al-ghuri
+statements:
+  name: Tanoura show at al-Ghuri
+  alias: [Tanoura show at the Wikala of al-Ghuri, Al Tannoura troupe, Whirling dervish show, Sufi dancing, التنورة]
+  shape: none
+  placed_in: {value: Egypt > Cairo Governorate, source: "judgement", note: "the Ghuri complex's"}
+  held_at: {value: sultan-al-ghuri-complex, source: "https://www.cdf.gov.eg/?q=taxonomy/term/83", note: "the Creativity Centre in the Ghuri Dome; it moved there from the Wikala of al-Ghuri about the end of 2021, by Asharq Al-Awsat of 7 December 2022"}
+  season_rule: {value: "Saturday and Wednesday, 19:30 to 21:00", source: "https://www.cairo360.com/ar/article/فن-وثقافة/haflat-tanoura-bayt-al-ghouri-cairo-august/", note: "as of August 2026; in Ramadan of 2025 at 21:00"}
+  access: {value: open, source: "https://www.cairo360.com/ar/article/فن-وثقافة/haflat-tanoura-bayt-al-ghouri-cairo-august/", note: "EGP 90 for foreigners and EGP 15 for Egyptians in August 2026; sold at the door from about an hour before"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sufi_whirling"
+  picture: "Tanoura Dancer.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://pureniletours.com/tanoura-show-at-wekalet-el-ghouri-cairo-guide/"
+  - "https://www.memphistours.com/egypt/al-tannoura-egyptian-heritage-dance-troupe-cairo"
+  - "https://en.wikipedia.org/wiki/Sufi_whirling"
+  - "https://ar.wikipedia.org/wiki/رقص_صوفي"
+  - "https://en.wikipedia.org/wiki/Wikala_of_al-Ghuri"
+  - "https://www.cdf.gov.eg/?q=taxonomy/term/83"
+  - "https://www.cairo360.com/ar/article/فن-وثقافة/haflat-tanoura-bayt-al-ghouri-cairo-august/"
+  - "https://aawsat.com/home/article/4031061/«مجموعة-السلطان-الغوري»-روعة-معمار-القاهرة-نهاراً-والفن-ليلاً"
+  - "https://www.elwatannews.com/news/details/8048367"
+  - "https://www.youm7.com/story/2024/6/5/فن-وإبداع-وخفة-أداء-التنورة-تواصل-عروضها-بوكالة-الغوري/6593860"
+  - "https://www.vetogate.com/5524457"
+notes: |
+  Live music, and then dancers who turn and turn in wide skirts of many colours, on the stage of the Ghuri Dome, the
+  eastern building of the sultan's complex. Until about 2021 it was in the court of the Wikala of al-Ghuri, the
+  caravanserai close by, and guides, Youm7 in June 2024 and an old page of the Cultural Development Fund still send
+  people there, on other days and at 20:00. An evening can be cancelled for a state occasion, as on 1 November 2025.
+  The company is the state's Al Tannoura troupe, which has danced in more than thirty countries (Memphis Tours).
+  Tanoura means the skirt. The dance grew in Egypt out of the whirling of the Mevlevi order, with drums, a lantern and
+  bright colours added; it is danced at Sufi feasts and also on a stage by people who are no Sufis. What visitors see
+  here is a performance and not a rite. UNESCO's listing, proclaimed in 2005, is of the Mevlevi ceremony of Turkey.
+  The troupe was founded in February 1988 at the Ghuri palace (Youm7). The survey's item, Q6753460, is the dance and
+  not this show, and is not written; the article is on Sufi whirling, with a section on Egypt's.

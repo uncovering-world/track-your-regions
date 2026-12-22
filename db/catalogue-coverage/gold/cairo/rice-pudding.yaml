@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rice-pudding
+statements:
+  name: Rice pudding
+  alias: [Roz bi laban, Roz bil laban, أرز باللبن]
+  shape: none
+  placed_in: {value: Egypt, source: "https://ar.wikipedia.org/wiki/أرز_بالحليب", note: "called roz bi laban"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rice_pudding"
+  picture: "Rizbihaleeb.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rice_pudding"
+  - "https://ar.wikipedia.org/wiki/أرز_بالحليب"
+  - "https://ar.wikipedia.org/wiki/كشري"
+unmodelled:
+  - fact: "Rice pudding is eaten in almost every part of the world, and Egypt's roz bi laban is what a traveller in Cairo expects"
+    missing: "one country's form of a dish the whole world makes: placed in Egypt it is not listed in Cairo, and the world's dish has no country to be placed in"
+notes: |
+  Rice cooked in milk with sugar and vanilla, often topped with cinnamon, raisins, coconut and nuts. The houses that
+  sell koshari sell it too (the Arabic page on koshari).
+  The pages give a form of it to dozens of countries, from Turkey's sütlaç to India's kheer. The line is Egypt's, by
+  the name Egypt gives it, so no other country is written and the item of the whole family, Q19029, is not either.

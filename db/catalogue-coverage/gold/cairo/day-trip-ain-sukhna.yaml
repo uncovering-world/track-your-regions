@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-ain-sukhna
+statements:
+  name: Day trip to Ain Sokhna
+  alias: [Day trip to Ain Sukhna]
+  shape: line
+  placed_in: {value: Egypt > Suez Governorate, source: "https://en.wikipedia.org/wiki/Ain_Sokhna", note: "about 120 km east of Cairo, on the Gulf of Suez"}
+  access: {value: open, source: "https://www.egypttoday.com/Article/6/58032/What-you-can-do-in-a-one-day-trip-to", note: "almost two hours by car in 2018; by a guide an hour and a half, and two and a half by bus"}
+  picture: "Ain Sokhna by Hatem Moushir 1.JPG"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ain_Sokhna"
+  - "https://ar.wikipedia.org/wiki/العين_السخنة"
+  - "https://www.egypttoday.com/Article/6/58032/What-you-can-do-in-a-one-day-trip-to"
+  - "https://www.experienceegypt.eg/en/city/29/al-ain-al-sukhna"
+  - "https://gowithguide.com/blog/4-day-trips-from-cairo-you-have-to-try-5318"
+  - "https://en.wikivoyage.org/wiki/Ain_Sokhna"
+notes: |
+  One of the nearest beaches of the Red Sea to Cairo, on the Gulf of Suez with mountains behind it: hotels and
+  holiday homes along some 60 km of coast, fish restaurants and kite surfing. Many Cairenes come for a day or a
+  weekend. The name means the hot spring, after its warm sulphur springs.
+  The pages give 88 to 140 km, by the road taken. There was a port here from the Old Kingdom on, for the voyages
+  across to the mines of Sinai.
+  The trip goes to one place, which has no file. Q405881 is the town and not the trip. The line
+  is not drawn.

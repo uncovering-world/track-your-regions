@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 29.80639, lon: 31.20806}
   placed_in: Egypt > Giza Governorate
-  part_of: {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Dahshur", note: "the infobox: the pyramid fields from Giza to Dahshur, 86-002, of which it is the southern end"}
+  part_of:
+    - {value: memphis-and-its-necropolis, role: component, source: "https://en.wikipedia.org/wiki/Dahshur", note: "the infobox: the pyramid fields from Giza to Dahshur, 86-002, of which it is the southern end"}
+    - {value: day-trip-saqqara-memphis-and-dahshur, role: member, ordinal: 3, source: "https://en.wikivoyage.org/wiki/Dahshur", note: "best reached by car, usually on a trip to Saqqara and Memphis"}
   ruined: {source: "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/", note: "in part, at a date no page gives: the Middle Kingdom pyramids are in a bad state, the White one a pile of rubble by Wikivoyage; Sneferu's two stand"}
   closure: {until: "1996", source: "https://en.wikivoyage.org/wiki/Dahshur", note: "a restricted military zone until 1996; no page read says since when"}
   access: {value: open, source: "https://egymonuments.gov.eg/en/archaeological-sites/dahshur/", note: "every day 08:00-16:00, EGP 200 for foreigners, by the page of 30 November 2026; by Wikivoyage in November 2024 only the Red and the Bent Pyramid could be reached"}

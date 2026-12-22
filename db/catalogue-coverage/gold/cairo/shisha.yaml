@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shisha
+ids: {wikidata: Q105397}
+statements:
+  name: Shisha
+  alias: [Sheesha, Water pipe, Hookah, Nargileh, شيشة]
+  shape: none
+  placed_in:
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Sudan, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Kuwait, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Bahrain, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Qatar, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Oman, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: United Arab Emirates, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Saudi Arabia, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Tunisia, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Morocco, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+    - {value: Somalia, source: "https://en.wikipedia.org/wiki/Hookah", note: "the word shisha is used"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hookah"
+  picture: "Shisha in a Cairo market (2715600240).jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hookah"
+  - "https://ar.wikipedia.org/wiki/نارجيلة"
+  - "https://en.wikivoyage.org/wiki/Cairo"
+  - "https://egyptianstreets.com/2022/05/22/el-ahwa-exploring-the-everyday-egyptian-mans-favourite-leisurely-haunt/"
+unmodelled:
+  - fact: "Shisha is smoked in Egypt and across the Arab world, and a traveller in Cairo expects to smoke or see it in the coffee houses"
+    missing: "a custom of many countries that a city's travellers expect: its countries are placed, and nothing says that Cairo's visitor looks for it"
+  - fact: "The water pipe was invented at Fatehpur Sikri by Akbar's physician Abul-Fath Gilani, or came from Safavid Persia and spread from there to India"
+    missing: "an origin the sources dispute; no field holds where a custom began, nor that it is uncertain"
+notes: |
+  Tobacco under a hot coal, its smoke drawn through water and a hose. A coffee house brings it to the table: a hagar
+  is one filling, and me'assel the flavoured tobacco soaked in molasses (Egyptian Streets), though Wikivoyage has
+  mu'assal as the pure tobacco and tofah as the apple one.
+  For many it is the main attraction of a coffee house, and by Wikivoyage no longer only for men. The World Health
+  Organization finds the smoke toxic, and its smoking addictive (the Arabic page).
+  The pipe is known from India to the Balkans under other names, argileh, narghile, qalyan and huqqa; the countries
+  here are the Arab ones the English page gives the name shisha to, and it also has the word in Kenya, where the pipe
+  is banned, in Germany, Austria and Switzerland. The picture shows pipes for sale in a Cairo market.

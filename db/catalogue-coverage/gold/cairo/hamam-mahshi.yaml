@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hamam-mahshi
+ids: {wikidata: Q133696315}
+statements:
+  name: Hamam mahshi
+  alias: [Stuffed pigeon, حمام محشي]
+  shape: none
+  placed_in: {value: Egypt, source: "https://en.wikipedia.org/wiki/Hamam_mahshi", note: "the infobox"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hamam_mahshi"
+  picture: "Hamam mahshi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hamam_mahshi"
+  - "https://ar.wikipedia.org/wiki/حمام_محشي"
+unmodelled:
+  - fact: "Hamam mahshi is a dish of all Egypt that a traveller in Cairo expects to eat there"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Egypt it is not listed in Cairo, and placing it in Cairo would claim it as Cairo's"
+notes: |
+  Pigeon stuffed with half-cooked rice or freekeh, the green wheat, with onion, the liver and cinnamon, simmered
+  till tender and then roasted or grilled brown. Served hot with bread, salad and tahini, to honoured guests and at
+  feasts. The picture's page calls it an Egyptian delicacy.

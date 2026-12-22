@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-saqqara-memphis-and-dahshur
+statements:
+  name: "Day trip to Saqqara, Memphis and Dahshur"
+  shape: line
+  placed_in: {value: Egypt > Giza Governorate, source: "https://en.wikivoyage.org/wiki/Dahshur", note: "all three lie in it, 24 to 35 km south of Cairo"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Dahshur", note: "about EGP 4,000 for a private half day in 2026, with entrance fees and lunch"}
+  picture: "Saqqara pyramid.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Saqqara"
+  - "https://en.wikivoyage.org/wiki/Memphis_(Egypt)"
+  - "https://en.wikivoyage.org/wiki/Dahshur"
+  - "https://gowithguide.com/egypt/tour/cairo-saqqara-complex-step-pyramid-dahshur-and-memphis-15901"
+  - "https://pureniletours.com/egypt-itinerary-10-and-14-days/"
+notes: |
+  The oldest pyramids in one day: Saqqara with the Step Pyramid, 32 km south of Cairo; the open-air museum of
+  Memphis at Mit Rahina, 24 km; and Dahshur with the Bent and the Red Pyramid, 35 km. Wikivoyage says travellers
+  often join the three, and that a car is needed; a guide's tour takes eight hours (gowithguide.com). Dahshur sees
+  far fewer people than Giza.
+  The three state their membership from their side, in the order of the line's name. The tours read start at Saqqara
+  and go to Dahshur before Memphis, so the order is not fixed. The line is not drawn. The picture shows Saqqara, the
+  first stop. No Wikidata item.
