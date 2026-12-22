@@ -1,0 +1,78 @@
+---
+slug: wikipedia-famous-people-houses
+name: Wikipedia's articles of houses that were part of a famous person's life
+publisher: Wikipedia's editors (the articles); Wikidata's editors (the items); the Wikimedia Foundation (hosting)
+urls:
+  home: https://www.wikipedia.org/
+  dataset: none
+  api: https://en.wikipedia.org/w/api.php
+  terms: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+family: global
+kinds: [famous-peoples-places]
+tier: world
+unit: { level: any, code: none, name: "the world, read from the local Wikidata subset and each place's article" }
+row:
+  identity: "a Wikidata item (Q2663377), stable"
+  wikidata_link: qid
+  coordinates: all
+  languages: [every language with a Wikipedia]
+  signal: "whose life the house was part of: the person's own statements, and what the house's article says, with three Wikipedias where the person is on no list (ADR-0293)"
+terms:
+  licence: "CC BY-SA 4.0 (Wikipedia's text), CC0 (Wikidata)"
+  database_right: none
+  attribution: "none owed: no text of an article is shown, and the card links the article"
+  agent: unknown
+  agent_rests_on: "site-access.md has the wikis' pages; the run reads the Action API"
+  program: allowed
+  program_rests_on: "the Action API at its published limits (external-services.md § Wikimedia Action API)"
+  model: "up to 4,000 characters of an article are sent to Jev; an edition whose robots.txt refuses model input is not read"
+access:
+  mode: api
+  format: "JSON from action=query (extracts, links, pageprops)"
+  cadence: "at a run; an article is read again when its revision changes"
+  volume: "11,776 articles in 62 editions, about ten thousand requests on the first run (2026-12-22, scaled from 83 random places)"
+  rate: "one request at a time, a quarter of a second apart"
+scorecard:
+  date: 2026-12-22
+  completeness: 1
+  identity: 2
+  coordinates: 2
+  names: 2
+  signal: 2
+  terms: 2
+  access: 1
+  cadence: 2
+  total: 14
+  verdict: adoptable
+status: adopted
+issue: 3349
+looked_at: 2026-12-22
+---
+
+# Wikipedia's articles of houses that were part of a famous person's life
+
+The second source of Famous people's places (`experience_sources` id 15, *Famous people's houses*),
+beside [`openstreetmap-famous-people-markers.md`](openstreetmap-famous-people-markers.md). The rule is
+ADR-0293 and the code is `docs/tech/experiences.md` § Famous people's houses.
+
+**What was measured** (2026-12-22, read-only, with the run's own code). 11,840 places may be a home: 507 that
+a listed person's statement names, and the rest by a category, a class or a name. 4,721 of the 11,776 with an
+article have one in three or more Wikipedias, which is where the people an article links are asked about too.
+Of the 52 places the surveys name it finds 26, and of the 58 it admitted among those read by hand one was
+wrong: Harvington Hall, named by a chancellor whose family took its name from the place. ADR-0293 § Context has
+what the reading was measured on.
+
+**Scorecard notes.**
+- **Completeness: 1.** About half of the places guides name are found. A house with no article is not, nor
+  one whose article does not say that the person lived there, as Jan Matejko's manor in Kraków.
+- **Access: 1.** The first run makes some ten thousand requests one at a time and takes hours; a later one
+  reads what was edited.
+
+## What the reading settles
+
+- An article is read in English where there is one, else in the first of Russian, Spanish, French, German,
+  Portuguese, Polish and Turkish (`EDITIONS` in `articleStore.ts`), else in any edition.
+- A category says less than the article. *Historic house museums* holds town houses, manors and a cave
+  dwelling besides: about half of those read were nobody's home.
+- An item's own statements name whom a museum is about (`P547`, `P138`) and not that they lived there, so
+  only the person's own (`P19`, `P20`, `P551`, `P937`) admit a building without its article.

@@ -28,35 +28,42 @@ export const ACT_COUNTS_AT = 0.6;
 
 const INTRO = 'A small marker carries this inscription about the person. The place is the house or site where it stands, or one it calls near, next door or opposite. Read it in its own language. ';
 
-const yesOrNo = (ask: string, yes: string, no: string): JevChoiceAsked => ({ instructions: INTRO + ask, criteria: { yes, no } });
+/** One yes/no question, after the words that say what is being read. */
+export const yesOrNo = (intro: string, ask: string, yes: string, no: string): JevChoiceAsked => ({ instructions: intro + ask, criteria: { yes, no } });
 
 const QUESTIONS: Readonly<Record<LifeAct | 'near', JevChoiceAsked>> = {
   born: yesOrNo(
+    INTRO,
     'Does the inscription say the person was born at this place?',
     'It says they were born here or near here, in this house or in one near this site, or calls this the house of their birth.',
     'It does not say so. A year of birth beside a year of death, or a birth in some other place, is not enough.',
   ),
   lived: yesOrNo(
+    INTRO,
     'Does the inscription say the person lived at this place?',
     'It says they lived, resided, lodged, stayed for weeks or longer, or spent their childhood here or near here, or calls it their home. A bare name with a few years from the middle of the life says so too.',
     'It says only something else of them here, such as being born, dying, studying or working, or it ties their living to some other place.',
   ),
   studied: yesOrNo(
+    INTRO,
     'Does the inscription say the person studied at this place?',
     'It says they went to school, were educated, trained or studied here.',
     'It does not say so. That they were a student while living here is not enough.',
   ),
   worked: yesOrNo(
+    INTRO,
     'Does the inscription say the person worked at this place?',
     'It says they worked, practised, taught, had an office or a workshop here, or wrote, composed, painted or began a work here.',
     'It does not say so. A profession, a title or a famous work named without saying it was done here is not enough.',
   ),
   died: yesOrNo(
+    INTRO,
     'Does the inscription say the person died at this place?',
     'It says they died or were killed here.',
     'It does not say so. A year of death, or living here until the year of death, is not enough.',
   ),
   near: yesOrNo(
+    INTRO,
     'Does the inscription say that the house or site it speaks of is somewhere near, and not the very spot where the marker stands?',
     'It says near here, near this site, close by, next door, opposite, or names another address or a building some way off.',
     'It says here, in this house, on this site, on this spot, or that a house which stood here is gone, or it says nothing of where. An inscription that names a second house beside this one is this too.',
@@ -85,7 +92,8 @@ export function yearsWritten(inscription: string): string[] {
   return [...years].sort();
 }
 
-const NO_YEAR = 'none';
+/** The option of a question of years that picks none of them. */
+export const NO_YEAR = 'none';
 const NO_SUCH_YEAR = 'It gives no such year. The years of the person’s birth and death beside their name, of the marker, of the building, or of an event in some other place are not such years.';
 
 /** The two questions of years, over the ones the inscription writes; none where it writes none. */

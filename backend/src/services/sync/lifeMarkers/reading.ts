@@ -10,7 +10,8 @@
 
 import { askJevChoice, JevAnswerRefused, JEV_MODEL } from '../../jev/jevClient.js';
 import { lifeQuestion, LIFE_QUESTION_VERSION, sentInscription, type LifeReading } from '../../jev/lifeQuestion.js';
-import { askPairs, type Answered, type AskOptions, type Pair, type Readings } from './askPairs.js';
+import { askPairs, type Answered, type AskOptions, type Readings } from '../../jev/askPairs.js';
+import { keyOfPair, pairKey, type Pair } from './pairs.js';
 import type { ReadingStore } from './readingStore.js';
 
 /** How sure an answer of `life` has to be to admit the marker. */
@@ -48,8 +49,9 @@ async function askLife(pair: Pair, store: ReadingStore): Promise<Answered<PairRe
 /** What each pair's inscription is read as (`askPairs`). */
 export function readPairs(pairs: readonly Pair[], { store, ...options }: ReadOptions): Promise<Readings<PairReading>> {
   return askPairs(pairs, {
-    kept: async people => (await store.kept(people, LIFE_QUESTION_VERSION, JEV_MODEL))
-      .map(({ person, inscription, reading, confidence }) => ({ person, inscription, reading: { reading, confidence } })),
+    keyOf: keyOfPair,
+    kept: async people => new Map((await store.kept(people, LIFE_QUESTION_VERSION, JEV_MODEL))
+      .map(({ person, inscription, reading, confidence }) => [pairKey(person, inscription), { reading, confidence }])),
     ask: pair => askLife(pair, store),
   }, options);
 }

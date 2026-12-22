@@ -136,7 +136,16 @@ and is switched off in June 2027, and its hostname does not move over.
     articles, extracts), `sync/visit/visitReading.ts` `articleLeads` (also behind a review card's first two sentences,
     `controllers/experience/reviewArticleLeads.ts`: a curator opening any review card, the articles
     not read in the last day, twenty titles an ask, waiting at most 5 s) and `articleLead`, and
-    `services/wikipediaCoordinate.ts`.
+    `services/wikipediaCoordinate.ts`; and `sync/lifeHomes/wikipedia.ts`, a run of Famous people's
+    houses (#3349): openings twenty an ask, a whole article one an ask, the links of ten articles
+    together, the items of linked titles and the revisions fifty an ask, in every edition a house is
+    read in. Its first run makes about ten thousand requests: 631 for the openings of 11,776
+    articles, some 1,300 for links, 300 for the items of linked titles and 7,800 for whole articles,
+    which the service gives one a request (measured on 83 random places on 2026-12-22 and scaled). A
+    later run asks about 250 times for revisions, and for what was edited. With a quarter of a second
+    between them it stays under the 200 a minute of a client that names itself. A probe that sent no
+    contact got the 10 a minute of an unidentified one and a 429 at every seventh request. A run waits
+    as long as a 429 says, fifteen minutes in all, and the next goes on from what is kept
   - Commons: `sync/imageCredit.ts` (`extmetadata`, 50 titles a call), `sync/visit/commonsPhotos.ts`,
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
     (a Commons `.map` file) and `services/pictureFetch.ts`.
@@ -171,7 +180,8 @@ and is switched off in June 2027, and its hostname does not move over.
   turn, User-Agent (`userAgent({ bot: true })`) and pause as the English read, at most one more
   lead a place. The text is CC BY-SA. Each read is flagged `modelInput`, so a site's
   `ai-input=no` signal would stop it, and enwiki states none; the robots check is asked of each
-  edition's host it reads.
+  edition's host it reads. Up to 1,500 characters of a house's opening, or 4,000 of its whole article,
+  in the edition it is read in, are sent to Jev by a run of Famous people's houses (ADR-0293).
 
 **Commons thumbnails** (`commons.wikimedia.org/wiki/Special:FilePath/…?width=N`, drawn by the
 reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
@@ -395,7 +405,8 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   credit, coordinates, an OSM tag — and up to 1,500 characters of an English Wikipedia lead for a
   visit reading and a kind reading, the kind reading with the catalogue's kinds and the coverage
   register's planned place kinds and their definitions. For Famous people's markers, a person's name
-  and up to 900 characters of a marker's inscription as OpenStreetMap holds it. No user's data.
+  and up to 900 characters of a marker's inscription as OpenStreetMap holds it; for Famous people's
+  houses, a person's name and up to 4,000 characters of the house's Wikipedia article. No user's data.
 - *Rules:* the [Master Customer Agreement](https://typesafe.ai/legal/mca) and the acceptable use
   policy, updated 2026-09-23:
   - the customer holds the rights to what it sends;
@@ -410,7 +421,12 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   inscriptions at once, about 1,130 on its first run and only new or changed ones after it. For each
   person a marker is admitted for, about 630, it makes one more call of six questions, some 1,200
   tokens, on what they did there; they were evaluated on 70 random inscriptions, 64 of them right on
-  every act. A
+  every act. A run of Famous people's houses admits a house on its reading the same way (ADR-0293
+  decision 3): of 42 homes among 120 places read by hand it admitted 37 at 0.6, and 9 of the other
+  78, three of which are homes too. Its first run
+  asks some 36,000 questions of about a thousand tokens, three a place, by a probe of 83 random places on
+  2026-12-22, and one more of some 1,700 tokens for each person admitted; a later run asks only of a text
+  that changed. A
   curator decides on every other reading (ADR-0087) but two kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently

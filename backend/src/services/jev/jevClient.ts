@@ -6,13 +6,15 @@
  * suggestion, and nothing else changes. What is sent is catalogue data only —
  * a place's name, its country and kinds, each source's value, a picture's file
  * name and credit, a coordinate, a component and the item found beside it, a
- * marker's inscription and the famous person it names (ADR-0277) — and never
+ * marker's inscription and the famous person it names (ADR-0277), a house's
+ * Wikipedia article and a person it names (ADR-0293) — and never
  * anything about a user. Jev answers a `choice` with the option it picks, a
  * probability per option and a confidence; a curator decides, and the answer
  * is applied on its own only where ADR-0264 says: a component candidate read
  * as the same place, sure of it, with nothing against it. A marker's
- * inscription is the exception: a run reads it as it reads its source, and
- * the reading admits the marker with no curator asked (ADR-0277 decision 5).
+ * inscription and a house's article are the exception: a run reads them as it
+ * reads its source, and the reading admits the place with no curator asked
+ * (ADR-0277 decision 5, ADR-0293 decision 3).
  *
  * One ask carries one question or many (`askJevChoices`): the service's own
  * guidance is to batch the questions of one decision into one call, which is

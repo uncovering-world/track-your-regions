@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import type { ListedPerson } from '../../famousPeople/people.js';
+import { askedAbout, ListedNames, PEOPLE_AN_ARTICLE, titlesNamed } from './named.js';
+
+const person = (wikidata: string, name: string): ListedPerson => ({ wikidata, name, list: 'world' });
+const PEOPLE = [
+  person('Q7327', 'Yuri Gagarin'), person('Q5582', 'Vincent van Gogh'), person('Q991', 'Fyodor Dostoevsky'),
+  person('Q23114', 'Lu Xun'), person('Q9682', 'Elizabeth II'), person('Q179157', 'The Notorious B.I.G.'), person('Q79972', 'James VI and I'), person('Q1067', 'Dante Alighieri'), person('Q692', 'William Shakespeare'), person('Q762', 'Voltaire'), person('Q6691', 'Homer'),
+];
+const NAMES = new Map([
+  ['ru', new Map([['Q7327', 'Юрий Алексеевич Гагарин'], ['Q991', 'Фёдор Михайлович Достоевский']])],
+  ['zh', new Map([['Q23114', '鲁迅']])],
+]);
+const named = (language: string, text: string) => new ListedNames(PEOPLE, NAMES, language).in(text).map(({ wikidata }) => wikidata);
+
+describe('the listed people a text names (ADR-0293 decision 3)', () => {
+  it.each([
+    ['a bent name and a patronymic', 'ru', 'Дом, где прошло детство Юрия Алексеевича Гагарина', ['Q7327']],
+    ['initials', 'ru', 'Музей-квартира Ф. М. Достоевского', ['Q991']],
+    ['a surname first', 'ru', 'Гагарин, Юрий — лётчик', ['Q7327']],
+    ['a name in a script with no spaces', 'zh', '北京鲁迅博物馆是', ['Q23114']],
+    ['the English name in another edition', 'de', 'Das Haus von William Shakespeare', ['Q692']],
+    ['a queen by her number', 'en', 'Elizabeth II stayed at Balmoral', ['Q9682']],
+    ['a name of one word', 'fr', 'Le château de Voltaire à Ferney', ['Q762']],
+  ])('finds %s', (_what, language, text, people) => {
+    expect(named(language, text)).toEqual(people);
+  });
+
+  it.each([
+    ['a brother', 'en', 'Theo van Gogh sold it in 1890'],
+    ['a lone letter or number', 'en', 'The house and I: Queen Elizabeth opened it, James and Anna B. G. ran it until World War II'],
+    ['a surname alone, as a street carries it', 'ru', 'Музей на улице Гагарина в Калуге'],
+    ['a shorter word', 'en', 'It was home to a family of weavers'],
+    ['another Yuri', 'en', 'Yuri Dolgorukiy built it'],
+    ['nobody', 'en', 'A house of 1780'],
+  ])('does not take %s for them', (_what, language, text) => {
+    expect(named(language, text)).toEqual([]);
+  });
+});
+
+it('names the listed in the order the text does, so the fifteen asked about begin with the house\'s own', () => {
+  expect(named('en', 'Vincent van Gogh lived here; Voltaire and Dante Alighieri are on the shelves, and Fyodor Dostoevsky'))
+    .toEqual(['Q5582', 'Q762', 'Q1067', 'Q991']);
+});
+
+describe('the linked titles a text names', () => {
+  it('finds one whole or by its longest word, in the order of the text', () => {
+    expect(titlesNamed('The house of Leo Tolstoy and of Sofia Behrs in Moscow', ['Moscow', 'Paris', 'Tolstoy, Leo', 'Sophia Tolstaya (writer)', 'Sofia']))
+      .toEqual(['Tolstoy, Leo', 'Sofia', 'Moscow']);
+  });
+  it('finds one the text writes with its stress', () => {
+    expect(titlesNamed('Дом-музей Ви́ктора Миха́йловича Васнецо́ва — музей', ['Васнецов, Виктор Михайлович'])).toHaveLength(1);
+  });
+  it('finds nothing by a short word', () => {
+    expect(titlesNamed('A house of the poet', ['Li Po (poet)', '(disambiguation)'])).toEqual([]);
+  });
+});
+
+describe('whom one article is asked about', () => {
+  it('asks of the listed first, of nobody twice, and of no more than fifteen', () => {
+    const linked = Array.from({ length: 20 }, (_, i) => ({ wikidata: `Q${i + 100}`, name: `Person ${i}` }));
+    const asked = askedAbout('Gagarin was born here', [PEOPLE[0]], [{ wikidata: 'Q7327', name: 'Gagarin' }, ...linked]);
+    expect(asked).toHaveLength(PEOPLE_AN_ARTICLE);
+    expect(asked.slice(0, 2)).toEqual([{ wikidata: 'Q7327', name: 'Yuri Gagarin' }, linked[0]]);
+  });
+
+  it('asks nothing of a name of one word that only stands in a longer one', () => {
+    const prophet = person('Q9458', 'Muhammad');
+    const poet = { wikidata: 'Q484141', name: 'Muhammad Iqbal' };
+    const asked = (text: string) => askedAbout(text, [prophet], [poet]).map(({ wikidata }) => wikidata);
+    expect(asked('Iqbal Manzil is the birthplace of the poet Muhammad Iqbal in Sialkot')).toEqual(['Q484141']);
+    expect(asked('A house of the poet Muhammad Iqbal, with a verse on the life of Muhammad in its hall')).toEqual(['Q9458', 'Q484141']);
+  });
+});

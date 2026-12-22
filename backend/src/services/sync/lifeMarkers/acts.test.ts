@@ -4,7 +4,7 @@ import { ACTS_QUESTION_VERSION } from '../../jev/actsQuestion.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import { readActs } from './acts.js';
 import type { ActsStore, AskedActs, KeptActs } from './actsStore.js';
-import { pairKey } from './askPairs.js';
+import { pairKey } from './pairs.js';
 import type { ChosenMarker } from './choice.js';
 
 vi.mock('../../jev/jevClient.js', async importOriginal => ({

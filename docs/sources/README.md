@@ -41,6 +41,7 @@ docs/sources/
     ├── wikidata-archaeology.md
     ├── wikipedia-archaeological-museum-categories.md
     ├── wikipedia-archaeological-sites-categories.md
+    ├── wikipedia-famous-people-houses.md
     ├── wikipedia-sql-dumps.md
     ├── idai-gazetteer.md
     ├── geonames.md
