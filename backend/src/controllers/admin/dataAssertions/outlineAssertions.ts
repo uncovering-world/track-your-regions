@@ -6,10 +6,11 @@
  * an outline or a line the place does not show is still looked at.
  */
 
+import { areasAreYardstickSql } from '../../../db/inscription.js';
 import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
 import { PART_OUTLINES_HELD_SQL, PART_POINTS_HELD_SQL } from '../../../services/sync/osm/partOutlines.js';
 import { isAreaSql } from '../../../services/sync/osm/siteOutlines.js';
-import { count, text } from './assertion.js';
+import { count, hectares, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 
 /** How much of the land two outlines of one place hold between them they must share to agree. */
@@ -41,12 +42,6 @@ const distance = (metres: number) =>
 /** A point the way a curator reads it and pastes it into a map: latitude, longitude, to the metre. */
 const latLonSql = (point: string) =>
   `round(ST_Y(${point})::numeric, 5) || ', ' || round(ST_X(${point})::numeric, 5)`;
-
-/** An area the way a curator reads it: hectares, and square metres under one, where a chapel's footprint is not 0 ha. */
-const hectares = (row: AssertionRow, column: string) => {
-  const ha = Number(row[column]);
-  return ha < 1 ? `${Math.round(ha * 10_000)} m²` : `${Number(ha.toFixed(1))} ha`;
-};
 
 /**
  * A source's outline of a place lying more than a kilometre from its point.
@@ -158,7 +153,8 @@ const lineAwayFromItsPlace: CatalogueAssertion = {
  * zone is never a place's outline (ADR-0218 decision 6), and no source gives
  * one apart yet. The test is `outline_over_the_property()`
  * (`db/init/08-ground.sql`), which the area rule asks too (ADR-0239): an
- * outline this check names never makes its site an area.
+ * outline this check names never makes its site an area. A site whose areas do
+ * not add up is not measured by them (`areasAreYardstickSql`).
  */
 const outlineOverTheInscribedArea: CatalogueAssertion = {
   id: 'outline-over-the-inscribed-area',
@@ -182,6 +178,7 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
            AND whs.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND whs.kind_id IS NOT NULL
           JOIN record_heritage_inscriptions i ON i.record_id = whs.id
          WHERE g.role = 'outline' AND outline_over_the_property(g.geom, i.area_ha)
+           AND ${areasAreYardstickSql('e.id')}
          ORDER BY ST_Area(g.geom::geography) / 10000 / i.area_ha DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it covers `
     + `${hectares(row, 'outline_ha')}, the property was inscribed with ${hectares(row, 'inscribed_ha')} `
@@ -200,7 +197,8 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
  * the historic centre of Venice, 45 ha of its lagoon's 70,176, into one
  * arbitrary point (#3036). The cure is the inscribed boundary (#2814) or the
  * site's parts, and this is the number to watch until they arrive. 81 sites,
- * 100 outlines, on the development catalogue on 2026-12-14.
+ * 100 outlines, on the development catalogue on 2026-12-14. A site whose areas
+ * do not add up is not measured by them (`areasAreYardstickSql`).
  */
 const outlineUnderTheInscribedArea: CatalogueAssertion = {
   id: 'outline-under-the-inscribed-area',
@@ -226,6 +224,7 @@ const outlineUnderTheInscribedArea: CatalogueAssertion = {
           JOIN record_heritage_inscriptions i ON i.record_id = whs.id
          WHERE g.role = 'outline' AND i.area_ha IS NOT NULL
            AND ST_Area(g.geom::geography) / 10000 < ${UNDER_THE_PROPERTY} * i.area_ha
+           AND ${areasAreYardstickSql('e.id')}
          ORDER BY i.area_ha / GREATEST(ST_Area(g.geom::geography) / 10000, 0.0001) DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it, `
     + `${text(row, 'objects')}, covers ${hectares(row, 'outline_ha')}, the property was inscribed with ${hectares(row, 'inscribed_ha')} `

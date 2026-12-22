@@ -310,6 +310,22 @@ centre of Venice (45 ha of its lagoon's 70,176) into one arbitrary point (#3036)
 The fix is the property's own boundary (#2814) or its parts. On the development
 catalogue on 2026-12-14 the check lists 100 outlines of 81 sites.
 
+Neither check reads a site whose own areas do not fit each other
+(`areasAreYardstickSql`, #2811): an area with a slip in it proves nothing about
+an outline. `world-heritage-areas-do-not-add-up` (`heritageAreaAssertions.ts`) is
+the number to watch that lists those sites, one row each with its plainest cause:
+
+- a part larger than the property: Monte Albán, given 400,000 ha of 4,375;
+- a part given exactly the property's area: the Jesuit Block of Córdoba;
+- parts that do not add up to the property within a tenth: the Rainforests of the
+  Atsinanana, at 3.4 times it;
+- parts with areas in a property that has none: the Works of Antoni Gaudí.
+
+The parts' areas are Wikidata's, copied by hand from UNESCO's pages, so a slip is
+corrected there and the next World Heritage run reads it. The rule is stated in
+`docs/tech/experiences.md` § A site's history on the lists. On the development
+catalogue on 2026-12-22 the figures the first run will write put 20 sites on it.
+
 `outlines-disagree` (`outlineAssertions.ts`) is a number to watch: the pairs of
 two sources' outlines of one place that share less than half of the land they
 hold between them (`OUTLINES_AGREE_AT`, the intersection over the union on the

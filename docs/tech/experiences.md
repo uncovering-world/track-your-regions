@@ -4437,6 +4437,24 @@ the one that applies to its buffer zone (`Q64364418`), on the item carrying the 
 - A component the list no longer gives keeps what it held, and so does every component where the
   subset is not built.
 
+**The figures are evidence, and some are wrong** (`areaFaultsSql`, `db/inscription.ts`). A serial
+site's areas are no yardstick where one of these holds, in this order, read over the components the
+list still gives:
+
+| What is wrong | A site |
+|---|---|
+| A component is larger than its property | Monte Albán (415-002), given 400,000 ha of 4,375 |
+| A component is given exactly the property's area | the Jesuit Block of Córdoba (995-001), 38.12 ha |
+| The components do not add up to the property within a tenth | the Rainforests of the Atsinanana (1257), 3.4 times the property |
+| The components have areas and the property none | the Works of Antoni Gaudí (320) |
+
+A sum too large counts whatever share of the components has an area, and one too small only once every
+one has. The Atsinanana's slip is one item standing for the six parcels of Masoala, so its whole area
+is read onto each. The Rideau Canal (1221) is no such site: its canal is 21,427 ha of 21,455 and its
+forts are the rest. Nor is a site of one component, whose area is the property's by nature
+(Shulgan-Tash, 1743). The two checks that measure an outline by the inscribed area leave these sites
+out (`areasAreYardstickSql`), and `world-heritage-areas-do-not-add-up` lists them
+(`docs/tech/data-assertions.md`). The mark is computed at each read, so a corrected figure lifts it.
 No shape or outline rule reads a component's area.
 
 **The run writes them through the gate, as four fields** (`heritageWrites.ts`, `heritage.criteria`,

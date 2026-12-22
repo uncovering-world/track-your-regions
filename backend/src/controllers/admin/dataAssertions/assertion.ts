@@ -103,3 +103,9 @@ export const text = (row: AssertionRow, key: string): string =>
 
 /** `int4` comes back as a number, `count(*)` as a string. Both survive this. */
 export const count = (row: AssertionRow, key: string): number => Number(row[key] ?? 0);
+
+/** An area the way a reader reads it: hectares, and square metres under one, where a chapel's footprint is not 0 ha. */
+export const hectares = (row: AssertionRow, column: string): string => {
+  const ha = Number(row[column]);
+  return ha < 1 ? `${Math.round(ha * 10_000).toLocaleString('en-US')} m²` : `${ha.toLocaleString('en-US', { maximumFractionDigits: 1 })} ha`;
+};

@@ -69,10 +69,13 @@ describe('the catalogue assertions as a set', () => {
     // each row is a curator's look rather than a binding that is wrong. A
     // candidate the catalogue refused on Jev's reading is ADR-0271's: refused by
     // the rule, and listed so the refusals are read back and taken back.
+    // A site whose areas do not add up is #2811's: the figures are UNESCO's and
+    // Wikidata's, and no check measures by them.
     const watches = everyAssertion.filter(a => a.kind === 'watch').map(a => a.id);
     expect(watches).toEqual([
       'item-holding-another-part', 'component-candidate-refused-on-reading',
       'coordinate-disagrees-with-a-source', 'visits-on-places-no-reader-is-shown', 'line-away-from-its-place', 'outline-under-the-inscribed-area', 'outlines-disagree', 'outline-only-in-a-site-relation', 'part-outline-held',
+      'world-heritage-areas-do-not-add-up',
       'anchor-far-from-its-region',
       'work-makers-unconfirmed', 'archaeology-site-twin-of-a-world-heritage-row',
       'rough-points-with-a-hint', 'rough-points-with-no-hint', 'work-no-offered-place-holds',
