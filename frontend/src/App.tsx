@@ -9,6 +9,7 @@ import { NavigationPane } from './components/NavigationPane';
 import { MainDisplay, setExplorationModeListener } from './components/MainDisplay';
 import { DiscoverPage } from './components/discover/DiscoverPage';
 import { AuthCallbackHandler, VerifyEmailPage } from './components/auth';
+import { useSignedInAgain } from './components/auth/useSignedInAgain';
 import { LoadingSpinner } from './components/shared/LoadingSpinner';
 import { ChunkBoundary } from './components/shared/ChunkBoundary';
 import { VisitRefusedSnackbar } from './components/shared/VisitRefusedSnackbar';
@@ -150,11 +151,12 @@ function MainContent() {
 
 /** The account area. The page itself says what a signed-out visitor sees. */
 function AccountContent() {
+  const sentBack = useSignedInAgain();
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'auto' }}>
       <Header />
       <ChunkBoundary fallback={<LoadingSpinner />}>
-        <AccountPage />
+        <AccountPage {...sentBack} />
       </ChunkBoundary>
     </Box>
   );

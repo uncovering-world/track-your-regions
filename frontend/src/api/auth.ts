@@ -3,12 +3,12 @@
  */
 
 import type {
-  AuthMessage, CodeExchangeAnswer, MyAccount, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
+  AuthMessage, CodeExchangeAnswer, DeletionRequested, MyAccount, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
 } from './client.generated';
-import { API_URL, ApiError } from './fetchUtils';
+import { accountMadeAs, API_URL, ApiError, refuseAnotherAccount } from './fetchUtils';
 import {
   getAuthMe, getGetAuthAppleUrl, getGetAuthGoogleUrl, getUsersMe, postAuthCancelDeletion, postAuthChangePassword,
-  postAuthEraseAccount, postAuthExchangeCode, postAuthLogin, postAuthLogout, postAuthRegister, postAuthResendVerification, postAuthVerifyEmail,
+  postAuthDeleteAccount, postAuthEraseAccount, postAuthExchangeCode, postAuthLogin, postAuthLogout, postAuthRegister, postAuthResendVerification, postAuthVerifyEmail,
   type ChangePasswordBody,
 } from './client.generated';
 import type { LoginCredentials, RegisterCredentials } from '../types/auth';
@@ -152,6 +152,30 @@ export async function changePassword(input: ChangePasswordInput): Promise<Passwo
     return await postAuthChangePassword(input, { tokenPolicy: 'strict' });
   } catch (error) {
     throw refusal(error, 'Password change failed');
+  }
+}
+
+/**
+ * Ask for the account to be deleted: hidden and signed out everywhere now,
+ * erased after the moment answered (#1176). An account with no password sends
+ * none, and the server asks for a fresh sign-in instead.
+ *
+ * `strict`, as `changePassword` is: a 401 is a wrong password. A request made in
+ * another tab ends this session too, and would answer the same 401, so whether
+ * the session stands is asked first, and once more after a 401, for a request
+ * that came between: where it has ended, the tab signs out. Nothing is sent once
+ * another tab has signed this one in to another account. A refusal goes on as
+ * the `ApiError` it is: the dialog says each beside what it is about.
+ */
+export async function deleteAccount(password: string | undefined): Promise<DeletionRequested> {
+  const madeAs = accountMadeAs();
+  await getAuthMe();
+  refuseAnotherAccount(madeAs);
+  try {
+    return await postAuthDeleteAccount({ password }, { tokenPolicy: 'strict' });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) await getAuthMe();
+    throw error;
   }
 }
 

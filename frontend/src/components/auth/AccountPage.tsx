@@ -1,36 +1,21 @@
+import { useEffect, useRef, useState } from 'react';
 import { Alert, Chip, Container, Divider, Paper, Typography } from '@mui/material';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import { useAuth } from '../../hooks/useAuth';
-import type { AuthProvider } from '../../types/auth';
 import { ChangePasswordForm } from './ChangePasswordForm';
+import { DeleteAccountSection } from './DeleteAccountSection';
+import { DeletionAsked } from './DeletionAsked';
 import { displayNameOf } from '../../utils/displayName';
 import { MapsAppSetting } from './MapsAppSetting';
+import { PROVIDER_LABEL, signsInWithProvider } from './providers';
 import { ReadingLanguagesSetting } from './ReadingLanguagesSetting';
+import type { useSignedInAgain } from './useSignedInAgain';
 import { YourDataSection } from './YourDataSection';
-
-/** How an account signs in, in the words a person would use. */
-const PROVIDER_LABEL: Record<AuthProvider, string> = {
-  local: 'Email and password',
-  google: 'Google',
-  apple: 'Apple',
-};
-
-/**
- * An account signed in through a provider has no password of its own — the
- * server refuses `change-password` for it with "not available for OAuth
- * accounts". Only a *known* provider counts: an account whose provider the
- * profile does not name may still hold a password (`auth_provider` is nullable),
- * and the two failures are not equal. Offering a form that answers with the
- * server's own refusal is recoverable; withholding it from someone who has a
- * password to change is not.
- */
-function signsInWithProvider(provider: AuthProvider | null): boolean {
-  return provider === 'google' || provider === 'apple';
-}
 
 /**
  * The account area: who you are, the password you sign in with, the maps app
- * places open in and the languages you read, and your own data to take away.
+ * places open in and the languages you read, your own data to take away, and the
+ * account's end (#1176).
  * A signed-out visitor sees the two choices, since theirs are kept in the
  * browser (#1604).
  *
@@ -38,10 +23,21 @@ function signsInWithProvider(provider: AuthProvider | null): boolean {
  * the one a person keeps after a breach — the endpoint has been there since
  * February 2026 with no way for anyone to reach it (#326).
  */
-export function AccountPage() {
+export function AccountPage({ signedInAgain, onSignedInAgainSaid }: ReturnType<typeof useSignedInAgain>) {
   const { user, isAuthenticated, isLoading } = useAuth();
+  /** The account this page has just asked to delete is erased after this moment: all there is to say until someone signs in. */
+  const [erasedAfter, setErasedAfter] = useState<string | null>(null);
+  // Who was signed in here last: an answer about an account another has replaced says nothing here,
+  // whether that one is still signed in or has left.
+  const lastHere = useRef<number | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    lastHere.current = user.id;
+    setErasedAfter(null);
+  }, [user]);
 
   if (isLoading) return null;
+  if (!isAuthenticated && erasedAfter) return <DeletionAsked erasedAfter={erasedAfter} />;
 
   const maps = (signedIn: boolean) => (
     <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
@@ -136,6 +132,19 @@ export function AccountPage() {
         </Typography>
         <Divider sx={{ mb: 2 }} />
         <YourDataSection />
+      </Paper>
+
+      <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
+        <Typography variant="h6" component="h2" gutterBottom>
+          Delete account
+        </Typography>
+        <Divider sx={{ mb: 2 }} />
+        {/* Another account in this tab starts it anew: no dialog left open names one and acts on the other. */}
+        <DeleteAccountSection
+          key={user.id} user={user}
+          onAsked={(day) => { if (lastHere.current === user.id) setErasedAfter(day); }}
+          signedInAgain={signedInAgain} onSignedInAgainSaid={onSignedInAgainSaid}
+        />
       </Paper>
     </Container>
   );

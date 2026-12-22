@@ -18,6 +18,7 @@ import {
   getCurrentUser,
   verifyEmail as apiVerifyEmail,
   changePassword as apiChangePassword,
+  deleteAccount as apiDeleteAccount,
   cancelDeletion as apiCancelDeletion,
   setLastGoogleEmail,
   clearLastGoogleEmail,
@@ -53,6 +54,8 @@ interface AuthContextType extends AuthState {
   verifyEmail: (token: string) => Promise<void>;
   changePassword: (input: ChangePasswordInput) => Promise<string>;
   logout: () => Promise<void>;
+  /** Asks for the account to be deleted and signs this tab out; answers the moment it is erased after (#1176). */
+  deleteAccount: (password: string | undefined) => Promise<string>;
   /** Keeps an account that waits to be erased, and signs in to it. */
   cancelDeletion: (deletionToken: string) => Promise<void>;
   getAccessToken: () => string | null;
@@ -278,10 +281,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return response.message;
   }, []);
 
-  const logout = useCallback(async (): Promise<void> => {
-    // The token the server is to blacklist, taken before the state is cleared.
-    const endingToken = getGlobalAccessToken();
-    // Clear local state first
+  /** The tab holds no session any more, by its traveller's own choice. */
+  const endSession = useCallback((): void => {
     accessToken = null;
     setGlobalAccessToken(null);
     tokenExpiresAt = null;
@@ -294,10 +295,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // until its owner chooses to leave (SECURITY.md § Data Classification, #2554).
     // A session that expires keeps it, as the account's own hint.
     clearLastGoogleEmail();
+  }, [forgetIdentity]);
+
+  const logout = useCallback(async (): Promise<void> => {
+    // The token the server is to blacklist, taken before the state is cleared.
+    const endingToken = getGlobalAccessToken();
+    endSession();
 
     // Then notify server (fire and forget) — server clears cookie
     await apiLogout(endingToken);
-  }, [forgetIdentity]);
+  }, [endSession]);
+
+  const deleteAccount = useCallback(async (password: string | undefined): Promise<string> => {
+    const asked = getHeldAccount();
+    const { erasedAfter } = await apiDeleteAccount(password);
+    // The server has ended every session of the account, this one's cookie included. An
+    // account another tab signed this one in to meanwhile is not the one that was asked about.
+    if ((getHeldAccount() ?? asked) === asked) endSession();
+    return erasedAfter;
+  }, [endSession]);
 
   const cancelDeletion = useCallback(async (deletionToken: string): Promise<void> => {
     const session = await apiCancelDeletion(deletionToken);
@@ -408,6 +424,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     verifyEmail,
     changePassword,
     logout,
+    deleteAccount,
     cancelDeletion,
     getAccessToken,
     authFetch,

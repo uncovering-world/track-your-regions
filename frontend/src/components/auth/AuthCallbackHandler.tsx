@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Box, CircularProgress, Typography, Alert } from '@mui/material';
 import { exchangeAuthCode, type DeletionPending } from '../../api/auth';
+import { useAuth } from '../../hooks/useAuth';
+import { takeDeletionReturn } from './deletionReturn';
+import type { AccountPageState } from './useSignedInAgain';
 import { SignInDialogs, type SignInDialog } from './SignInDialogs';
 
 /**
@@ -11,12 +14,17 @@ import { SignInDialogs, type SignInDialog } from './SignInDialogs';
  * An account that waits to be erased answers no session: the sign-in dialog
  * opens on that (#1176), and closing it leads home.
  *
+ * A person who signs in again to delete their account arrives with a session,
+ * which AuthProvider renews as the page loads. The exchange waits for that, so
+ * the older session's token never replaces the fresh sign-in's.
+ *
  * Uses a ref guard to prevent StrictMode's double-effect from consuming the
  * one-time auth code twice (second attempt would 401 and flash an error).
  */
 export function AuthCallbackHandler() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { isLoading } = useAuth();
   const [waiting, setWaiting] = useState<DeletionPending | null>(null);
   const [signInDialog, setSignInDialog] = useState<SignInDialog>('login');
   const [error, setError] = useState<string | null>(null);
@@ -24,12 +32,13 @@ export function AuthCallbackHandler() {
 
   useEffect(() => {
     // Guard against StrictMode double-fire — the auth code is one-time-use
-    if (exchangeStarted.current) return;
+    if (isLoading || exchangeStarted.current) return;
     exchangeStarted.current = true;
 
     const handleCallback = async () => {
       const code = searchParams.get('code');
       const errorParam = searchParams.get('error');
+      const toDelete = takeDeletionReturn();
 
       if (errorParam) {
         setError(decodeURIComponent(errorParam));
@@ -58,7 +67,8 @@ export function AuthCallbackHandler() {
         if (handleOAuthResult) {
           const success = await handleOAuthResult(answer.accessToken);
           if (success) {
-            navigate('/', { replace: true });
+            const again: AccountPageState = { signedInAgain: true };
+            navigate(toDelete ? '/account' : '/', { replace: true, state: toDelete ? again : null });
             return;
           }
         }
@@ -72,7 +82,7 @@ export function AuthCallbackHandler() {
     };
 
     handleCallback();
-  }, [searchParams, navigate]);
+  }, [searchParams, navigate, isLoading]);
 
   if (waiting) {
     return (
