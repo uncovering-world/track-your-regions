@@ -1254,6 +1254,76 @@ a screen is refused, so the screen is looked at, never answered. The stack's set
 the main checkout's `.env` (`STACK_ENV_FILE` names another), and `BRANCH_API_PORT` moves the backend
 off 3091. Ctrl-C stops both servers.
 
+### Screenshots in a pull request
+
+A pull request that changes what a person sees in the web app shows it in its description. The maintainer
+judges a screen from there, without checking the branch out.
+
+**When they are owed** is read from `git diff --name-only main...HEAD`:
+
+| The branch changes | The description has |
+|---|---|
+| Files under `frontend/src/` or `frontend/public/`, or `frontend/index.html`, and a screen looks, reads or behaves differently | *Screenshots* with pictures |
+| The same files, and every screen stays as it was (a hook moved, a type, a query key) | *Screenshots* with one line: "Nothing on screen changes", and why |
+| There only specs, `frontend/src/test/` or the generated clients | no section |
+| Nothing there, but a screen draws something else: a tile function, a sentence the backend sends as it stands | *Screenshots* with pictures |
+| Only data that a later run writes | no section |
+
+**What they show:**
+
+- **Something new:** the few pictures that show how it works, each with one line above it that says what to look at.
+- **Something changed:** before and after in a two-column table, the same place at the same size.
+- **A movement** (a drag, a transition): a short recording, `.mp4` or `.webm`.
+- An empty, a refused or a failed state only where the change is about it.
+
+**How they are taken.** Of real places in the development data, from the branch's own server
+(§ Looking at a branch's screens). *After* is the branch on 5181. *Before* is the stack's own frontend on
+5173, which serves `main`: it is taken when the work starts, since `main` can move and a run can change
+the place. The width is the one the screen is used at, 1280 on a desktop. A phone's picture, 390 wide, is
+added where the layout differs there, and a dark one where a colour changes. A picture is cut to the part
+that changed, with enough around it to tell where it is.
+
+A screen that has an address and needs no sign-in takes one command, from `frontend/`:
+
+```bash
+npx playwright screenshot --channel=chrome --viewport-size=1280,800 --wait-for-timeout=6000 \
+  'http://localhost:5181/discover' <scratch>/after.png    # add --load-storage <file> for the dark theme
+```
+
+The theme is kept in the browser's storage, so the file for the dark one holds
+`{"cookies":[],"origins":[{"origin":"http://localhost:5181","localStorage":[{"name":"theme-mode","value":"dark"}]}]}`.
+A screen that needs a click takes a short Playwright script, or the browser an agent drives.
+
+**What must not be in them.** The pictures are public, and one taken out of the description can still be
+opened by its address. None shows:
+
+- a real person's name, email, picture, visits or notes. The header names whoever is signed in, so a
+  signed-in screen is cut below it, or taken in the isolated test stack as a fixture account;
+- a key, a token or a secret setting;
+- a private address: a machine's name or an IP in an address bar.
+
+**Whoever attaches a picture looks at it first**, against the line written above it and the list just given.
+
+**Attaching them** needs GitHub CLI 2.104.0 (`gh --version`), whose `--attach` uploads a file and puts its
+address where the description names it. With the pictures beside the body's file:
+
+```markdown
+| Before | After |
+|---|---|
+| ![The list with two filters](./before.png) | ![The list with one filter](./after.png) |
+```
+
+```bash
+gh pr create … --body-file <scratch>/pr.md --attach <scratch>/before.png --attach <scratch>/after.png
+gh pr edit <n> --body-file <scratch>/pr.md --attach <scratch>/after.png    # a later round changed the screen
+```
+
+With an older `gh`, open the pull request without them, say so under *Screenshots*, and drag the files into
+the description on GitHub's page.
+
+A later round that changes the screen renews its pictures in the same wave. A picture that no longer shows
+what the branch does is wrong in the way a stale sentence is.
+
 ### The shape the smoke lane browses
 
 The test stack's frontend comes up in one of two shapes: the dev server
