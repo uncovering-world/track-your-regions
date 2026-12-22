@@ -21,6 +21,10 @@
  */
 
 import { pool } from './index.js';
+import {
+  liveShapesJoinSql, liveShapeSql, liveShapesParam, liveViewStandsSql, pointOnlyObjects, recordsScopeSql,
+  type LiveRead, type PointOnlyObject,
+} from './liveShapes.js';
 import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql } from './membership.js';
 import { hasPinSql } from './readerPredicates.js';
 import { placesScopeSql, writeRecordViews, type ViewsWritten } from './recordGeometryWriter.js';
@@ -76,9 +80,10 @@ function drawsTheStructureSql(o: string): string {
  * The items are also handed to the layer's item index as one array: over the
  * thousand-odd records of a kind with its arrivals, the planner otherwise
  * merges the records with the whole index: 18 s against 57 ms on the
- * development layer.
+ * development layer. With `live`, the objects' shapes read live, the
+ * parameter of that number, stand in for the layer's points (ADR-0278).
  */
-function linesSql(scope: string): string {
+function linesSql(scope: string, live?: number): string {
   return `
   WITH lined AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS item,
@@ -87,11 +92,12 @@ function linesSql(scope: string): string {
      WHERE ${linedRecordsSql('m')} AND ${hasPinSql('e')} AND e.merged_into_id IS NULL AND ${scope}),
   drawn AS (
     SELECT lined.record_id,
-           CASE o.osm_type WHEN 'N' THEN 'node/' WHEN 'W' THEN 'way/' ELSE 'relation/' END || o.osm_id AS ref, o.geom
-      FROM lined JOIN osm_objects o ON o.wikidata = lined.item
+           CASE o.osm_type WHEN 'N' THEN 'node/' WHEN 'W' THEN 'way/' ELSE 'relation/' END || o.osm_id AS ref,
+           ${live ? liveShapeSql('o') : 'o.geom'} AS geom
+      FROM lined JOIN osm_objects o ON o.wikidata = lined.item ${live ? liveShapesJoinSql('o', live) : ''}
      WHERE o.wikidata = ANY(ARRAY(SELECT item FROM lined))
        AND ${drawsTheStructureSql('o')}
-       AND ST_DWithin(o.geom::geography, lined.location::geography, $2)),
+       AND ST_DWithin((${live ? liveShapeSql('o') : 'o.geom'})::geography, lined.location::geography, $2)),
   pieces AS (
     SELECT drawn.record_id, drawn.ref, piece.geom
       FROM drawn CROSS JOIN LATERAL (
@@ -126,7 +132,8 @@ export async function linedItems(sourceId: number): Promise<string[]> {
  * whose place another kind admits is left as it stands, its line the one last
  * read (ADR-0236). With `places`, only those places' records are read and
  * written (#3293): what a run's after-step reads for the places it created
- * or moved, which it then places itself. Every line
+ * or moved, which it then places itself. A line read live for an item the
+ * layer was not cut for stands until a build cuts it (`liveViewStandsSql`). Every line
  * the source holds is stamped with the layer it was read from, and the places
  * whose line changed (a new one, another, or none any more) are answered. The
  * statement commits on its own; the build then places every place
@@ -139,10 +146,29 @@ export function writeLines(sourceId: number, layerInstant: Date, places?: readon
     viewsSql: linesSql(places ? placesScopeSql('m', 3) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
                 WHERE r.source_id = $1 AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}
+                  AND NOT (${linedRecordsSql('r')} AND ${liveViewStandsSql('r', 'line', drawsTheStructureSql)})
                   AND ${places ? placesScopeSql('r', 3) : 'TRUE'}`,
     params: [sourceId, LINE_REACH_M, ...(places ? [[...places]] : [])],
     door: 'local',
     readAt: layerInstant,
+  });
+}
+
+/** The objects that draw a line of the source `sourceId` for one of `places` and that the layer holds as a point only. */
+export function pointOnlyLineObjects(sourceId: number, places: readonly number[]): Promise<PointOnlyObject[]> {
+  return pointOnlyObjects(places, linedRecordsSql, drawsTheStructureSql, [sourceId]);
+}
+
+/** Write the lines of the records of the source `sourceId` in `live`, their objects' shapes read live through QLever at `readAt` (ADR-0278). */
+export function writeLiveLines(sourceId: number, live: LiveRead, readAt: Date): Promise<ViewsWritten> {
+  return writeRecordViews(pool, {
+    role: 'line',
+    viewsSql: linesSql(recordsScopeSql('m', 3), 4),
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
+                WHERE ${linedRecordsSql('r')} AND ${recordsScopeSql('r', 3)}`,
+    params: [sourceId, LINE_REACH_M, [...live.records], liveShapesParam(live.shapes)],
+    door: 'qlever',
+    readAt,
   });
 }
 

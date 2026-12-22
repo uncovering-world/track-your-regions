@@ -38,7 +38,7 @@ vi.mock('../experience/equalItemMerges.js', () => ({
 }));
 vi.mock('../../services/sync/osm/placesOutlines.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/osm/placesOutlines.js')>()),
-  readPlacesOutlines: vi.fn(async () => ({ sites: [], parts: [2914], lines: [], placed: [2914] })),
+  readPlacesOutlines: vi.fn(async () => ({ sites: [], parts: [2914], lines: [], placed: [2914], waiting: [] })),
 }));
 
 import { pool } from '../../db/index.js';
@@ -279,10 +279,10 @@ describe('the outlines of the places the runs moved or gave an item (#3293)', ()
     await afterRun(3, [3, 6], accept);
 
     expect(readPlacesOutlines).toHaveBeenCalledTimes(1);
-    expect(readPlacesOutlines).toHaveBeenCalledWith([2909, 2914, 4100]);
+    expect(readPlacesOutlines).toHaveBeenCalledWith([2909, 2914, 4100], expect.anything());
     expect(vi.mocked(readPlacesOutlines).mock.invocationCallOrder[0])
       .toBeLessThan(vi.mocked(drainPairing).mock.invocationCallOrder[0]);
-    expect(second.statusMessage).toMatch(/^Sync completed: 502; 1 outline read again from the OpenStreetMap layer; 2 changed places paired again/);
+    expect(second.statusMessage).toMatch(/^Sync completed: 502; 1 outline read again from OpenStreetMap; 2 changed places paired again/);
   });
 
   it('reads nothing where no run moved a place, and says nothing of it', async () => {
@@ -342,7 +342,7 @@ describe('the outlines of the places the runs moved or gave an item (#3293)', ()
 
     await afterRun(1, [1], accept);
 
-    expect(readPlacesOutlines).toHaveBeenCalledWith([2909, 2914, 4100]);
+    expect(readPlacesOutlines).toHaveBeenCalledWith([2909, 2914, 4100], expect.anything());
   });
 
   it('reads the parts a search gave an item before it failed: their answers are committed', async () => {
@@ -356,7 +356,7 @@ describe('the outlines of the places the runs moved or gave an item (#3293)', ()
 
     await afterRun(1, [1], accept);
 
-    expect(readPlacesOutlines).toHaveBeenCalledWith([2914]);
+    expect(readPlacesOutlines).toHaveBeenCalledWith([2914], expect.anything());
   });
 
   it('reads nothing for a search whose answers gave no part an item, where no place moved', async () => {

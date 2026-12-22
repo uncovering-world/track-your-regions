@@ -6,7 +6,8 @@
  * curator moved, take the outline the OpenStreetMap layer in place gives them
  * by the layer build's rules (`readPlacesOutlines`), rather than wait for the
  * layer's next build. A bridge or street whose point a curator moved takes its
- * line the same way, where the layer was cut for it. Britz's Hufeisensiedlung, given its item by a curator,
+ * line the same way, read live where the layer was not cut for it
+ * (`liveOutlines.ts`). Britz's Hufeisensiedlung, given its item by a curator,
  * held no outline for a week beside the area carrying that item.
  *
  * The read takes a few seconds for one serial site, too long to hold a
@@ -26,6 +27,7 @@
  */
 
 import { holdCopiesForReading } from '../../dumps/swapGuard.js';
+import { liveDoor } from './liveOutlines.js';
 import { readPlacesOutlines } from './placesOutlines.js';
 
 let waiting = new Set<number>();
@@ -36,12 +38,13 @@ async function readHoldingTheLayer(places: readonly number[]): Promise<void> {
   try {
     const release = await holdCopiesForReading();
     try {
-      const read = await readPlacesOutlines(places);
+      const read = await readPlacesOutlines(places, liveDoor({ cancel: false, statusMessage: '' }));
       if (read === null) {
         console.log('[Outlines] No OpenStreetMap layer is held: the outlines and lines of places %s wait for its first build', places.join(', '));
-      } else if (read.sites.length + read.parts.length + read.lines.length > 0) {
-        console.log('[Outlines] An answer on places %s changed the outlines of sites %s and parts %s, and the lines of %s',
-          places.join(', '), read.sites.join(', ') || 'none', read.parts.join(', ') || 'none', read.lines.join(', ') || 'none');
+      } else if (read.sites.length + read.parts.length + read.lines.length + read.waiting.length > 0) {
+        console.log('[Outlines] An answer on places %s changed the outlines of sites %s and parts %s, and the lines of %s; %s wait for the next layer build',
+          places.join(', '), read.sites.join(', ') || 'none', read.parts.join(', ') || 'none', read.lines.join(', ') || 'none',
+          read.waiting.join(', ') || 'none');
       }
     } finally {
       await release();

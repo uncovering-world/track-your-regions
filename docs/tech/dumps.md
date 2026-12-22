@@ -1691,16 +1691,29 @@ command line.
    whose outline or line changed and the parts that followed. Both the statements and
    the records whose outline or line they decide are kept to those places, so a
    record outside them keeps what the last build read, and nothing
-   is read over the whole world, which takes minutes on a busy host. The
-   layer draws a line only for an item it was cut for, kept whole
-   (`lined`, `streetLined`, `layerSelection.ts`): an arrival admitted after
-   the cut has its line from the next build (ADR-0194, ADR-0212), unless its
-   objects are kept whole by another rule, as a bridge's area tagged
-   `historic=bridge` is. On the development stack on 2026-12-21, of the
-   three bridges and streets admitted after build 11's cut, the read gives
-   the Million Dollar Bridge its 991 m line from its area (way 990104712) in
-   31 ms; the Benjamin Sheares Bridge and the South East Busway, whose
-   relations the layer holds only as points, wait for the next build. A run
+   is read over the whole world, which takes minutes on a busy host.
+
+   The layer draws only what it was cut for, kept whole (`lined`,
+   `streetLined`, `surfaced`, `layerSelection.ts`). A bridge, a street or a
+   square admitted after the cut stands in it as a way or a relation with a
+   point, and its shape is read live (ADR-0278, `readLiveOutlines`,
+   `services/sync/osm/liveOutlines.ts`): the objects of those places that the
+   reader's own rule would draw and that are points (`pointOnlyObjects`,
+   `db/liveShapes.ts`) are asked of the QLever mirror by their own address
+   (`osmShapesQuery`), up to a hundred at a time, a second apart. The shapes
+   stand in for the points in the same statements, and the view names its door,
+   `qlever`. A place is written only where all its objects were answered. The
+   others wait for the next build, as does everything left when the mirror
+   stops answering, and the closing line counts them. A read of the layer, the
+   build's own or *Read the outlines again*, leaves a view read live as it
+   stands while the layer still holds one of its objects as a point and the
+   kind still admits the place (`liveViewStandsSql`). The build that cuts the item takes it over. A part of
+   a serial site is not read live and waits for the build. On the development
+   stack on 2026-12-22 three places were read this way: the Million Dollar
+   Bridge, the Benjamin Sheares Bridge and the South East Busway, three shapes
+   in 0.3 s.
+
+   A run
    on a machine with no layer swapped in, or one holding no object, reads
    nothing and says so on its closing line. Every source's run asks, since
    a kind's run moves a part it offers: for a run that moved none of these
