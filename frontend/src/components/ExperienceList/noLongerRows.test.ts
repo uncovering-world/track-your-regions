@@ -38,7 +38,7 @@ describe("a kind's section in the region list", () => {
     const famous = (id: number, name: string, placeName?: string) => ended({
       ...place(id, name, 11, "Famous people's places"), kinds: [{ kind_id: 11, place_name: placeName }],
     } as unknown as Experience);
-    const rows = [famous(7, 'Where Franz Kafka lived'), famous(8, 'Zum Elephanten', 'Birthplace of A (Zum Elephanten)')];
+    const rows = [famous(7, 'Franz Kafka: lived here'), famous(8, 'Zum Elephanten', 'A: born here (Zum Elephanten)')];
     expect(noLongerSections(rows, new Set()).get("Famous people's places")![0].places.map(row => row.id)).toEqual([8, 7]);
   });
 

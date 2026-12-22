@@ -46,10 +46,10 @@ describe('the outlines Discover draws', () => {
 
   it("is called what the open kind calls the place, and by its own name on a map of every kind (ADR-0281)", () => {
     const home = row(5, 'Woolsthorpe Manor', {
-      kind_id: 11, kinds: [{ kind_id: 11, kind_name: "Famous people's places", place_name: 'Birthplace of Isaac Newton (Woolsthorpe Manor)' }],
+      kind_id: 11, kinds: [{ kind_id: 11, kind_name: "Famous people's places", place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' }],
     } as unknown as Partial<Experience>);
     const named = (kindId: number | null) => buildGroundedPlaces([home], { 5: NAVONA_GROUND }, {}, new Set(), kindId).map(drawn => drawn.name);
-    expect(named(11)).toEqual(['Birthplace of Isaac Newton (Woolsthorpe Manor)']);
+    expect(named(11)).toEqual(['Isaac Newton: born here (Woolsthorpe Manor)']);
     expect(named(null)).toEqual(['Woolsthorpe Manor']);
   });
 

@@ -16,6 +16,7 @@ import { Box, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import type * as maplibregl from 'maplibre-gl';
 import { groundsUnderPointer, type GroundUnder } from './groundPointer';
 import { POINTER_LAYERS } from './markerUnderPointer';
+import { PlaceTitleLine } from '../shared/PlaceTitle';
 import type { PlaceHere } from '../../hooks/useHoverContext';
 
 interface GroundChooserProps {
@@ -73,7 +74,7 @@ export function GroundChooser({ map, open, choose, above = POINTER_LAYERS }: Gro
         >
           <PlaceSwatch color={place.color} />
           <ListItemText
-            primary={place.name}
+            primary={<PlaceTitleLine name={place.name} component="span" variant="inherit" />}
             secondary={place.kindName}
             slotProps={{ primary: { noWrap: true }, secondary: { noWrap: true } }}
           />
@@ -114,9 +115,7 @@ export function GroundPlacesList({ places }: { places: ReadonlyArray<PlaceHere> 
         <Box key={`${place.experienceId}-${place.locationId ?? ''}`} sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
           <PlaceSwatch color={place.color} />
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>
-              {place.name}
-            </Typography>
+            <PlaceTitleLine name={place.name} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
             {place.kindName && (
               <Typography variant="caption" component="div" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
                 {place.kindName}

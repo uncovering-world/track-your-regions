@@ -70,6 +70,7 @@ import { WholeVisitButton } from '../shared/WholeVisitButton';
 import { WholeVisitAsk } from '../shared/WholeVisitAsk';
 import { LazyTripsSection } from '../shared/lazyVisitTrips';
 import { PlaceSidesOnCard } from '../shared/PlaceSidesOnCard';
+import { PlaceTitleLine } from '../shared/PlaceTitle';
 import type { VisitedStatus } from '@tyr/shared/visits';
 
 interface ExperienceDetailPanelProps {
@@ -213,9 +214,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         }}
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 600 }} noWrap>
-            {nameInKind(experience)}
-          </Typography>
+          <PlaceTitleLine name={nameInKind(experience)} variant="subtitle1" sx={{ fontWeight: 600 }} />
           <PlaceSubtitle subtitle={experience.subtitle} />
         </Box>
         <IconButton aria-label="Close" size="small" onClick={onClose}>

@@ -24,6 +24,7 @@ import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
+import { PlaceTitleLine } from '../shared/PlaceTitle';
 import { subtitleOf } from '../shared/lifeWords';
 import { VisitStatusMark } from '../shared/VisitStatusMark';
 import type { VisitedStatus } from '@tyr/shared/visits';
@@ -225,10 +226,10 @@ export function ExperienceCard({
             }}
             sx={{ minWidth: 0, maxWidth: '100%', justifyContent: 'flex-start', textAlign: 'left', borderRadius: 0.5 }}
           >
-            <Typography
+            <PlaceTitleLine
+              name={nameInKind(experience)}
               component="span"
               variant="body2"
-              noWrap
               sx={{
                 display: 'block',
                 fontWeight: 600,
@@ -237,9 +238,7 @@ export function ExperienceCard({
                 textDecoration: (isRejected || isVisited) ? 'line-through' : 'none',
                 color: titleColor,
               }}
-            >
-              {nameInKind(experience)}
-            </Typography>
+            />
           </ButtonBase>
           {experience.is_new && (
             <Chip

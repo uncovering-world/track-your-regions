@@ -31,10 +31,11 @@ import type { LinkedPlace } from '../../api/experiences';
 import { buildAppUrl } from '../../utils/appUrl';
 import { lastWorldView } from '../../utils/lastWorldView';
 import { openableRegion } from '../../utils/openableRegion';
+import { PlaceTitle } from '../shared/PlaceTitle';
 
 export function ReviewPlaceLink({ place }: { place: LinkedPlace }) {
   const region = openableRegion(place.regions, lastWorldView()) ?? place.regions[0];
-  if (!region) return <>{place.name}</>;
+  if (!region) return <PlaceTitle name={place.name} />;
   const href = buildAppUrl(
     { mode: 'map', worldViewId: region.world_view_id, regionId: region.id, experienceId: place.id, pointId: null, kindId: null },
     { region: region.name, experience: place.name },
@@ -51,7 +52,7 @@ export function ReviewPlaceLink({ place }: { place: LinkedPlace }) {
       onClick={(event) => event.stopPropagation()}
       sx={{ verticalAlign: 'baseline', font: 'inherit' }}
     >
-      {place.name}
+      <PlaceTitle name={place.name} />
     </Link>
   );
 }

@@ -6444,6 +6444,14 @@ A place keeps the name stored for it until the source's next run, which writes t
 one it keeps. Source 14 has no curation gate, so no review card opens. An address holds the place's id, so a
 link with the old words in it opens the same place and takes the new ones.
 
+**The person is in bold** wherever a screen shows the name as a title (`PlaceTitle`,
+`components/shared/`): the list's row, Discover's card and panel, both hover cards, the line of a visit
+and the review page. `titleParts` (`@tyr/shared/commemorates`) reads the people off the name itself, since
+most answers carry the name alone; any other name has no such part. Search results, the
+page's title, a picture's alternative text and a control's label hold the same words as plain text. Where a
+row cuts a name to one line, this title takes two (`PlaceTitleLine`). Since a name starts with the person, a
+list ordered by name is ordered by the person.
+
 **A place with a name of its own** is called in this kind by what happened there, with its own name in
 brackets: "Isaac Newton: born here (Woolsthorpe Manor)" (ADR-0281 decision 7). In every other kind it
 is Woolsthorpe Manor. The name is made whenever it is answered and is stored nowhere. `nameInLives`
