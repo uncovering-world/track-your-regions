@@ -35,6 +35,8 @@ sources:
 unmodelled:
   - fact: "The Imperial Museum of Kyoto was established as an institution in May 1889; its main hall was built in 1892-1895 and the museum opened in May 1897"
     missing: "an institution's founding, apart from the construction of the building it is in"
+  - fact: "The Meiji Kotokan of the Kyoto National Museum has been closed since 2015 before its seismic works, while the museum's other galleries are open"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   One museum on one walled ground in Higashiyama, on the former precinct of Hōkō-ji, across Shichijō-dōri from
   Sanjūsangen-dō; one ticket for its grounds and galleries. The Meiji Kotokan has been closed since 2015 before

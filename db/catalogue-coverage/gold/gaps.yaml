@@ -387,6 +387,50 @@
   subject: rome/portico-of-octavia
   class: bounded-date
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "About a third of the Domus Aurea's rooms are open to visitors, and the rest are not"
+  subject: rome/domus-aurea
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The Villa Reale and its grounds in Villa Ada are the Egyptian embassy and consulate and stay closed, while the rest of the park is open"
+  subject: rome/villa-ada
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The palace of Villa Aldobrandini is lived in by the family and closed, while the park is visited"
+  subject: rome/villa-aldobrandini-frascati
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The east wing of the Collegio Romano is the seat of the Ministry of Culture, and the west wing holds the Liceo Visconti"
+  subject: rome/collegio-romano
+  class: part-state
+  missing: "the use of a part of a place: a use speaks of the whole"
+- fact: "The stretch of the Aurelian Walls on the right bank of the Tiber was replaced by Urban VIII's Janiculum Walls in 1641-1643"
+  subject: rome/aurelian-walls
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The walls of the Roman Ghetto were torn down in 1888 and the ghetto almost wholly demolished"
+  subject: rome/jewish-ghetto
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Much of the rione Monti was demolished between 1924 and 1936 for the Via dei Fori Imperiali"
+  subject: rome/monti
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Vanvitelli's façade of Santa Maria degli Angeli was pulled down in 1911"
+  subject: rome/santa-maria-degli-angeli-e-dei-martiri
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The outer ambulatory of Santo Stefano Rotondo was given up in the rebuilding of 1139-1143 and later pulled down"
+  subject: rome/santo-stefano-rotondo
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The first of the four floors of the Catacombs of San Sebastiano is almost gone"
+  subject: rome/catacombs-of-san-sebastiano
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Arson destroyed much of the pinewood of Castelfusano in July 2000"
+  subject: rome/pinewood-of-castelfusano
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
 - fact: "To-ji's Nandaimon was built in 1601 as the west gate of Sanjusangen-do and moved to To-ji in 1895"
   subject: kyoto/to-ji
   class: reused-part
@@ -1207,6 +1251,82 @@
   subject: kyoto/shosei-en-garden
   class: reused-part
   missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+- fact: "The main temple (honbō) of Daitoku-ji is closed to visitors save for a day each October, while its precinct is walked freely"
+  subject: kyoto/daitoku-ji
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The Zōroku-an tea house of Ryōan-ji and its tea garden are not open to visitors"
+  subject: kyoto/ryoan-ji
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The Meiji Kotokan of the Kyoto National Museum has been closed since 2015 before its seismic works, while the museum's other galleries are open"
+  subject: kyoto/kyoto-national-museum
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The Kyoto Railway Museum's exit through the old Nijō Station building is shut from October 2026 to about January 2028, while the museum is open"
+  subject: kyoto/kyoto-railway-museum
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The observation deck and the restaurants of Kyoto Tower were closed from 2 December 2012 to 1 April 2013, while its hotel and shops stayed open"
+  subject: kyoto/kyoto-tower
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The rooms of the Katsura Imperial Villa are not open, while its gardens are seen on guided tours"
+  subject: kyoto/katsura-imperial-villa
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The 9.4 km Kasugayama trail round the Kasugayama Primeval Forest is open only on some stretches"
+  subject: kyoto/kasugayama-primeval-forest
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "Whole lanes of Gion are closed to tourists, while the rest of the quarter is walked freely"
+  subject: kyoto/gion
+  class: part-state
+  missing: "a closure of a part of a place: closure and access speak of the whole"
+- fact: "The second keep of Nijō Castle burned by lightning in 1750 and was not rebuilt"
+  subject: kyoto/nijo-castle
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The Ninomaru Palace of Nijō Castle was the Kyoto prefectural office from 1871 to 1885"
+  subject: kyoto/nijo-castle
+  class: part-state
+  missing: "the use of a part of a place: a use speaks of the whole"
+- fact: "The main hall of Kōdai-ji burned and was not rebuilt"
+  subject: kyoto/kodai-ji
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Lightning in 780 burned Shin-Yakushi-ji's west pagoda and a typhoon in 962 felled its golden hall, and the temple was never restored to its old size"
+  subject: kyoto/shin-yakushi-ji
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Nijō Castle took most of the ground of Shinsen-en in 1602"
+  subject: kyoto/shinsen-en
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The shop wing of Nijō Jinya was pulled down for the Taishō enthronement"
+  subject: kyoto/nijo-jinya
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The buildings of the Sentō Imperial Palace burned in 1854 and were never rebuilt, while its garden stands"
+  subject: kyoto/sento-imperial-palace
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The golden hall (Kondō) of Gangō-ji fell in a storm in 1472 and was not rebuilt"
+  subject: kyoto/gango-ji
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "Nearly half the buildings of the Kyoto Imperial Palace were taken down in 1945 to stop fires from air raids, and only some have been put back"
+  subject: kyoto/kyoto-imperial-palace
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The fire of 1336 burned nearly all of Byōdō-in but the Phoenix Hall"
+  subject: kyoto/byodo-in
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
+- fact: "The fire of 1550 burned all the buildings of Ginkaku-ji's villa but the Silver Pavilion and the Tōgu-dō"
+  subject: kyoto/ginkaku-ji
+  class: part-state
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
 - fact: "Salt has been drawn at Maras since before the Incas, by finds of Chanapata pottery from about 700 BC"
   subject: cusco-region/maras-salt-pans
   class: first-date
@@ -1678,7 +1798,7 @@
 - fact: "In May 2026 derelict and half-fallen houses stood among the restored monuments of Historic Cairo, with families still living in some of them"
   subject: cairo/historic-cairo
   class: part-state
-  missing: "the state of a part of a place: closure, ruined and stood speak of the whole"
+  missing: "the state of a part of a place: closure and access speak of the whole"
 - fact: "The first Khan el-Khalili was built in Barquq's first reign, 1382-1389, and no page gives its year of completion"
   subject: cairo/khan-el-khalili
   class: bounded-date
@@ -1827,7 +1947,7 @@
   subject: cairo/city-of-the-dead
   class: part-state
   missing: "the loss of a part of a place: stood and closure speak of the whole"
-- fact: "Much of Qaytbay's walled quarter is gone, and of its great apartment house only a half-buried ruin is left"
+- fact: "Much of Qaytbay's walled quarter is gone: many of the buildings that faced each other across its street have vanished"
   subject: cairo/funerary-complex-of-sultan-qaytbay
   class: part-state
   missing: "the loss of a part of a place: stood and closure speak of the whole"
@@ -1994,7 +2114,7 @@
 - fact: "The harem of the Manasterly Palace was demolished for a water station, and only the men's halls stand"
   subject: cairo/manasterly-palace
   class: part-state
-  missing: "the state of a part of a place: closure, ruined and stood speak of the whole"
+  missing: "the loss of a part of a place: stood and closure speak of the whole"
 - fact: "The Nilometer on Roda Island is given to al-Farghani as well as to Ahmad ibn Muhammad al-Hasib"
   subject: cairo/nilometer-on-roda-island
   class: uncertain

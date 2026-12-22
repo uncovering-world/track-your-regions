@@ -31,6 +31,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace
   - https://ja.wikipedia.org/wiki/京都御所
+unmodelled:
+  - fact: "Nearly half the buildings of the Kyoto Imperial Palace were taken down in 1945 to stop fires from air raids, and only some have been put back"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The emperors' palace from 1337 to 1869, on the ground of the Tsuchimikado Higashinotōin palace, a sato-dairi of
   the Fujiwara 1.7 km east of the Heian palace: a walled rectangle of 11 ha, about 250 m by 450 m, in the

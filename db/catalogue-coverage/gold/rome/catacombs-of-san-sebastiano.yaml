@@ -26,6 +26,9 @@ sources:
   - https://it.wikipedia.org/wiki/Catacombe_di_San_Sebastiano
   - https://en.wikipedia.org/wiki/Catacombs_of_Rome
   - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
+unmodelled:
+  - fact: "The first of the four floors of the Catacombs of San Sebastiano is almost gone"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A catacomb on the Via Appia Antica in the Ardeatino quarter, beneath the basilica of San Sebastiano fuori le
   mura, one of the very few Christian cemeteries always accessible, and so one of the least preserved: of its four

@@ -16,6 +16,9 @@ kinds:
 sources:
   - https://it.wikipedia.org/wiki/Parco_urbano_Pineta_di_Castel_Fusano
   - https://en.wikipedia.org/wiki/Castelfusano
+unmodelled:
+  - fact: "Arson destroyed much of the pinewood of Castelfusano in July 2000"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   A protected urban park of 916 ha in the comune of Rome, between Ostia and Casal Palocco, made a regional urban
   park by Lazio on 26 June 1980 and part of the state's Litorale Romano nature reserve since 1996 (the Italian

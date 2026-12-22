@@ -10,6 +10,7 @@ statements:
   placed_in: Egypt > Cairo Governorate
   within: {value: city-of-the-dead, source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay", note: "in the Northern Cemetery"}
   construction: {from: "1470-04", until: "1474-11", source: "https://ar.wikipedia.org/wiki/مجموعة_السلطان_الأشرف_قايتباي", note: "founded in Shawwal 874 AH, built from 877/1472, opened whole in Rajab 879"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay", note: "the apartment house north of the mosque alone, half buried under the street, its vaulted entrance still seen; at a date no page gives; the mosque and the mausoleum stand"}
   use:
     - {value: madrasa, from: "1474", until: "", source: "https://en.wikipedia.org/wiki/Funerary_complex_of_Sultan_Qaytbay", note: "the mosque of today was built as one"}
     - {value: arts centre, from: "2016", source: "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)", note: "in the sultan's reception hall, the maq'ad, restored by ARCHiNOS"}
@@ -29,7 +30,7 @@ sources:
   - "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"
   - "https://egymonuments.gov.eg/en/monuments/the-complex-of-sultan-qayitbay-in-the-mamluk-cemetery"
 unmodelled:
-  - fact: "Much of Qaytbay's walled quarter is gone, and of its great apartment house only a half-buried ruin is left"
+  - fact: "Much of Qaytbay's walled quarter is gone: many of the buildings that faced each other across its street have vanished"
     missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The masterpiece of late Mamluk building, on the one-pound note: a madrasa now a mosque, with the sultan's tomb

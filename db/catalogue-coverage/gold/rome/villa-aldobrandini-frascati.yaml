@@ -24,6 +24,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Villa_Aldobrandini
   - https://it.wikipedia.org/wiki/Villa_Aldobrandini_(Frascati)
+unmodelled:
+  - fact: "The palace of Villa Aldobrandini is lived in by the family and closed, while the park is visited"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   The villa above Frascati, called Belvedere for its view towards Rome, given by Clement VIII to his nephew Cardinal
   Pietro Aldobrandini in 1598. Giacomo della Porta rebuilt the earlier villa of 1550 from 1598; after his death

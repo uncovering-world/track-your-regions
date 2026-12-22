@@ -33,6 +33,9 @@ sources:
   - https://ja.wikipedia.org/wiki/平等院
   - https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in
   - https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)
+unmodelled:
+  - fact: "The fire of 1336 burned nearly all of Byōdō-in but the Phoenix Hall"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The temple Fujiwara no Yorimichi made of his villa at Uji in 1052. Its Phoenix Hall, built as the Amida Hall in
   1053, holds Jōchō's seated Amida, the only work securely his; it is the only original building left after the fire of

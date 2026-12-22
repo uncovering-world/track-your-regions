@@ -27,6 +27,8 @@ sources:
 unmodelled:
   - fact: "Santo Stefano Rotondo is dated only by Leo I's commission (440-461) and Simplicius's consecration (468-483), and Rossellino's work by Nicholas V's pontificate (1447-1455)"
     missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+  - fact: "The outer ambulatory of Santo Stefano Rotondo was given up in the rebuilding of 1139-1143 and later pulled down"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   Rome's first church on a circular plan, on the Caelian. Commissioned under Leo I (its roof beams date to about
   455) and consecrated by Simplicius between 468 and 483; Innocent II rebuilt it in 1139-1143, abandoning the

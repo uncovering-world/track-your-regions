@@ -28,6 +28,8 @@ sources:
 unmodelled:
   - fact: "Gangō-ji's Zenshitsu holds timber felled in 582, by a dendrochronological study of 2000, and part of its main hall's roof is laid with tiles of the Asuka to Nara periods"
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+  - fact: "The golden hall (Kondō) of Gangō-ji fell in a storm in 1472 and was not rebuilt"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   The temple Soga no Umako founded in Asuka in 593, moved to the new capital in 718. It declined in the Heian period;
   a peasant uprising's fire in 1451 burned the Kondō and other main halls, and the Kondō, rebuilt, fell in a storm

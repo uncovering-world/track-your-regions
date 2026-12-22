@@ -23,6 +23,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Domus_Aurea
   - https://www.turismoroma.it/en/node/57874
+unmodelled:
+  - fact: "About a third of the Domus Aurea's rooms are open to visitors, and the rest are not"
+    missing: "a closure of a part of a place: closure and access speak of the whole"
 notes: |
   Nero's palace, begun after the fire of 64. About a third of its rooms are open; it reopened in 2014.
   The website is Wikidata's P856; the park's site did not answer an automated reader from here.

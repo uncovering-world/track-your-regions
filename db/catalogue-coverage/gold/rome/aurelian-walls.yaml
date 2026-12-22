@@ -20,6 +20,9 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Aurelian_Walls
   - https://it.wikipedia.org/wiki/Mura_aureliane
+unmodelled:
+  - fact: "The stretch of the Aurelian Walls on the right bank of the Tiber was replaced by Urban VIII's Janiculum Walls in 1641-1643"
+    missing: "the loss of a part of a place: stood and closure speak of the whole"
 notes: |
   Rome's walls of AD 271-275 under Aurelian, a circuit of about 19 km in brick-faced concrete, enclosing the
   seven hills, the Campus Martius and Trastevere; the Italian page dates the start to 270 or probably 271 and
