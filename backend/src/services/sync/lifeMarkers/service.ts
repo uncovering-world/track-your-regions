@@ -8,7 +8,8 @@
  * A run computes the whole membership again: the listed people
  * (`famousPeople/people.ts`), the markers of the OpenStreetMap layer that name
  * them (`candidates.ts`), what each inscription says (`reading.ts`), one
- * marker per person within 150 m (`choice.ts`). What it does not choose leaves
+ * marker per person within 150 m (`choice.ts`), and what each person did there,
+ * for the card (`acts.ts`). What it does not choose leaves
  * by the ordinary sweep (ADR-0024), except a held marker it could not read,
  * which stands (`FetchResult.unread`).
  *
@@ -28,9 +29,13 @@ import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig 
 import { orchestrateSync } from '../syncOrchestrator.js';
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
-import { MAP_SUBJECT } from '@tyr/shared/commemorates';
-import type { SyncProgress, SyncRunOptions } from '../types.js';
+import { MAP_SUBJECT, type CommemoratedSubject } from '@tyr/shared/commemorates';
+import type { LifeMarkersTally, SyncProgress, SyncRunOptions } from '../types.js';
+import type { ActsReading } from '../../jev/actsQuestion.js';
 import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from '../wikidataUtils.js';
+import { readActs } from './acts.js';
+import { databaseActs } from './actsStore.js';
+import { pairKey } from './askPairs.js';
 import { readLifeMarkers, type LifeMarker } from './candidates.js';
 import { chooseMarkers, type Choice, type ChosenMarker, type Held } from './choice.js';
 import { markerName } from './naming.js';
@@ -68,7 +73,7 @@ export async function markersOfTheLayer(): Promise<{ markers: LifeMarker[]; curr
 /** What a run chooses of the layer's markers, and why any is unread. */
 export async function chooseFrom(
   markers: readonly LifeMarker[], held: ReadonlyMap<string, Held>, options: ReadOptions,
-): Promise<Choice & Pick<NonNullable<SyncProgress['lifeMarkers']>, 'why'>> {
+): Promise<Choice & Pick<LifeMarkersTally, 'why'>> {
   const pairs = markers.flatMap(({ inscription, people }) =>
     (inscription === null ? [] : people.map(person => ({ person: person.wikidata, name: person.name, inscription }))));
   const { byPair, why } = await readPairs(pairs, options);
@@ -81,6 +86,8 @@ interface RunState {
   currentTo: string;
   credits: Map<string, ImageCredit>;
   stored: Map<string, StoredCredit>;
+  /** What was read of each person at each marker, by `pairKey`. */
+  acts: ReadonlyMap<string, ActsReading>;
 }
 
 /** Who took the chosen markers' pictures, asked of Commons as every run asks. */
@@ -105,7 +112,14 @@ async function fetchMarkers(state: RunState, progress: SyncProgress): Promise<Fe
     onAsked: (asked, of) => { progress.statusMessage = `Reading what the markers say of each person: ${asked} of ${of}`; },
   });
   if (progress.cancel) throw new Error('Sync cancelled');
-  progress.lifeMarkers = { silent, standing: standing.length, waiting, why };
+  const acts = await readActs(chosen, {
+    store: databaseActs,
+    isCancelled: () => progress.cancel,
+    onAsked: (asked, of) => { progress.statusMessage = `Reading what each person did there: ${asked} of ${of}`; },
+  });
+  if (progress.cancel) throw new Error('Sync cancelled');
+  state.acts = acts.byPair;
+  progress.lifeMarkers = { silent, standing: standing.length, waiting, why, actsUnread: acts.unread, actsWhy: acts.why };
   state.currentTo = currentTo;
   state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
   state.credits = await creditsOf(chosen, progress);
@@ -141,6 +155,19 @@ export function admittedFor({ lives }: Pick<ChosenMarker, 'lives'>): AdmissionWh
   });
 }
 
+/**
+ * The people whose life the marker marks, each with what the inscription says
+ * they did there; one whose acts were not read says nothing of them, so the
+ * line keeps those it holds.
+ */
+export function subjectsOf({ marker, lives }: Pick<ChosenMarker, 'marker' | 'lives'>, acts: ReadonlyMap<string, ActsReading>): CommemoratedSubject[] {
+  return lives.map(({ person }) => {
+    const read = acts.get(pairKey(person.wikidata, marker.inscription ?? ''));
+    const near = read !== undefined && read.near && read.acts.length > 0;
+    return { item: person.wikidata, label: person.name, articleUrl: null, readFrom: 'map-tag', ...(read ? { acts: read.acts, near } : {}) };
+  });
+}
+
 async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncRunContext): Promise<ProcessItemResult> {
   const { marker, lives } = chosen;
   const name = markerName(marker.kind, lives.map(({ person }) => person));
@@ -167,10 +194,7 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
       ...credit,
     },
     subjects: {
-      commemorates: {
-        via: MAP_SUBJECT,
-        subjects: lives.map(({ person }) => ({ item: person.wikidata, label: person.name, articleUrl: null, readFrom: 'map-tag' as const })),
-      },
+      commemorates: { via: MAP_SUBJECT, subjects: subjectsOf(chosen, state.acts) },
       depicts: null,
     },
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
@@ -180,7 +204,7 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
 
 /** The source's run, as the orchestrator takes it. */
 export function lifeMarkersSource(): SyncServiceConfig<ChosenMarker> {
-  const state: RunState = { currentTo: '', credits: new Map(), stored: new Map() };
+  const state: RunState = { currentTo: '', credits: new Map(), stored: new Map(), acts: new Map() };
   return {
     sourceId: LIFE_MARKERS_SOURCE_ID,
     logPrefix: LOG_PREFIX,

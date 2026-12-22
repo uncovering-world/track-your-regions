@@ -17,9 +17,10 @@
 
 import { distanceMeters } from '@tyr/shared/moves';
 import type { ListedPerson } from '../../famousPeople/people.js';
+import { pairKey } from './askPairs.js';
 import type { LifeMarker } from './candidates.js';
 import { pictureOf } from './picture.js';
-import { admits, pairKey, type PairReading } from './reading.js';
+import { admits, type PairReading } from './reading.js';
 
 /** Within this of one another, one person's markers are one place. */
 export const ONE_PLACE_METERS = 150;

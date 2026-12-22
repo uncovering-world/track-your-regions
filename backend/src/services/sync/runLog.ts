@@ -259,14 +259,17 @@ const MARKERS_UNREAD_AS: Readonly<Record<NonNullable<LifeMarkersTally['why']>, s
 /**
  * What a run of Famous people's markers knows nothing of (ADR-0277), for its
  * closing line: the markers with no inscription, and, where Jev did not read
- * one, how many places stand as they were and how many markers wait.
+ * one, how many places stand as they were and how many markers wait, and how
+ * often it did not read what a person did at a marker it wrote.
  */
 export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string {
   if (!tally) return '';
   const silent = `. Markers without an inscription on OpenStreetMap, not read: ${tally.silent}`;
-  if (tally.why === null) return silent;
-  return `${silent}. Inscriptions left unread, as ${MARKERS_UNREAD_AS[tally.why]}: `
+  const unread = tally.why === null ? '' : `. Inscriptions left unread, as ${MARKERS_UNREAD_AS[tally.why]}: `
     + `${tally.standing} on places left as they are, ${tally.waiting} on new markers the next run reads`;
+  const acts = tally.actsWhy === null ? '' : `. What the people did at the markers left unread, as ${MARKERS_UNREAD_AS[tally.actsWhy]}: `
+    + `${tally.actsUnread}, which the next run reads`;
+  return `${silent}${unread}${acts}`;
 }
 
 export async function recordSyncFailure(

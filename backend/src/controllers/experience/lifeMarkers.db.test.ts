@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
 import { keepOutUnderLock } from './keepOutController.js';
-import { askJevChoice, jevConfigured, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
+import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
 
 /**
  * Whole runs of Famous people's markers (ADR-0277) over a small layer, against
  * PostgreSQL. Jev and Commons are the only things not run: Jev answers by a
- * word of the inscription, and Commons credits every file it is asked about.
+ * word of the inscription, for whether it was a life and for what they did there, and Commons credits every file it is asked about.
  *
  * The layer, in Prague, Harmannsdorf and Merano:
  * - KAFKA_HOME: a plaque that says Kafka lived there, with a picture;
@@ -35,6 +35,7 @@ vi.mock('../../services/jev/jevClient.js', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/jev/jevClient.js')>(),
   jevConfigured: vi.fn(),
   askJevChoice: vi.fn(),
+  askJevChoices: vi.fn(),
 }));
 vi.mock('../../services/sync/imageCredit.js', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/sync/imageCredit.js')>(),
@@ -46,7 +47,16 @@ vi.mock('../../services/sync/imageCredit.js', async importOriginal => ({
 /** What Jev answers of an inscription: by the word that says it. */
 async function answerByWord({ state }: JevChoiceQuestion) {
   const choice = String(state.inscription).includes('lived') ? 'life' : 'passed';
-  return { choice, confidence: 0.9, probabilities: { [choice]: 0.9 }, model: 'jev-spec', inputTokens: 600 };
+  return { choice, confidence: 0.9, probabilities: { [choice]: 0.9 }, model: JEV_MODEL, inputTokens: 600 };
+}
+
+/** What Jev answers of what the person did there: a yes to each act the inscription holds the word of, and to near. */
+async function actsByWord(state: Record<string, unknown>, questions: Record<string, unknown>) {
+  const answers = Object.fromEntries(Object.keys(questions).map((key) => {
+    const choice = String(state.inscription).includes(key) ? 'yes' : 'no';
+    return [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }];
+  }));
+  return { answers, model: JEV_MODEL, inputTokens: 1180 };
 }
 
 type Mapped = [id: number, tags: Record<string, string>, lon: number, lat: number];
@@ -56,7 +66,7 @@ const LAYER: Mapped[] = [
   [KAFKA_BESIDE, plaque('Q905', { inscription: 'Franz Kafka lived in this house', memorial: 'stone' }), 14.4204, 50.087],
   [KAFKA_VISIT, plaque('Q905', { inscription: 'Franz Kafka stayed here for three days' }), 11.16, 46.67],
   [KAFKA_SILENT, plaque('Q905'), 14.5, 50.1],
-  [SUTTNER_HOME, plaque('Q18456', { inscription: 'Bertha von Suttner lived here' }), 15.76, 48.63],
+  [SUTTNER_HOME, plaque('Q18456', { inscription: 'Bertha von Suttner lived near here' }), 15.76, 48.63],
 ];
 
 async function clearLayer(): Promise<void> {
@@ -82,7 +92,16 @@ async function layerOf(objects: readonly Mapped[]): Promise<void> {
 
 async function clearPlaces(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE source_id = $1)', [LIFE_MARKERS]);
-  await pool.query('TRUNCATE workbench.life_marker_readings');
+  await pool.query('TRUNCATE workbench.life_marker_readings, workbench.life_act_readings');
+}
+
+/** What the card of each marker says its person did there, and whether near it. */
+async function acts(): Promise<Record<string, [string[] | null, boolean | null]>> {
+  const { rows } = await pool.query<{ external_id: string; acts: string[] | null; near: boolean | null }>(
+    `SELECT m.external_id, s.acts, s.near FROM source_records m JOIN experience_subjects s ON s.experience_id = m.experience_id
+      WHERE m.source_id = $1`, [LIFE_MARKERS],
+  );
+  return Object.fromEntries(rows.map(row => [row.external_id, [row.acts, row.near]]));
 }
 
 /** One run, and its closing line as the log keeps it. */
@@ -112,6 +131,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   vi.mocked(jevConfigured).mockReturnValue(true);
   vi.mocked(askJevChoice).mockReset().mockImplementation(answerByWord);
+  vi.mocked(askJevChoices).mockReset().mockImplementation(actsByWord);
   await clearPlaces();
   await layerOf(LAYER);
 });
@@ -160,6 +180,48 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     // The client's own model name is what the kept answers are found by.
     expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
     expect(vi.mocked(askJevChoice).mock.calls).toHaveLength(asked);
+  });
+
+  it('writes what each person did there, asking only of the markers it chose, and once', async () => {
+    await run();
+    // The stone beside Kafka's plaque and the plaque of his visit brought no life, so nothing is asked of them.
+    expect(askJevChoices).toHaveBeenCalledTimes(2);
+    const said = { [refOf(KAFKA_HOME)]: [['lived'], false], [refOf(SUTTNER_HOME)]: [['lived'], true] };
+    expect(await acts()).toEqual(said);
+    await run();
+    expect(askJevChoices).toHaveBeenCalledTimes(2);
+    expect(await acts()).toEqual(said);
+  });
+
+  it('admits a marker whose acts did not come, reads them in the next run, and never takes one off', async () => {
+    vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev answered 500'));
+    const { status, line } = await run();
+    expect(status).toBe('success');
+    expect(line).toContain('What the people did at the markers left unread, as Jev did not answer: 2, which the next run reads');
+    expect(await acts()).toEqual({ [refOf(KAFKA_HOME)]: [null, null], [refOf(SUTTNER_HOME)]: [null, null] });
+
+    vi.mocked(askJevChoices).mockImplementation(actsByWord);
+    // Filled in as a label is, with no change filed.
+    expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+    expect((await acts())[refOf(KAFKA_HOME)]).toEqual([['lived'], false]);
+
+    await pool.query('TRUNCATE workbench.life_act_readings');
+    vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev answered 500'));
+    await run();
+    expect((await acts())[refOf(SUTTNER_HOME)]).toEqual([['lived'], true]);
+  });
+
+  it('keeps an ask with a refused answer for its cost, and asks it again', async () => {
+    vi.mocked(askJevChoices).mockImplementation(async (state, questions) => {
+      const answer = await actsByWord(state, questions);
+      return { ...answer, answers: { ...answer.answers, died: { refused: true as const } } };
+    });
+    await run();
+    const { rows } = await pool.query('SELECT person, acts, near, input_tokens FROM life_act_readings ORDER BY person');
+    expect(rows).toEqual(['Q18456', 'Q905'].map(person => ({ person, acts: null, near: null, input_tokens: 1180 })));
+    vi.mocked(askJevChoices).mockImplementation(actsByWord);
+    await run();
+    expect((await acts())[refOf(KAFKA_HOME)]).toEqual([['lived'], false]);
   });
 
   it('leaves what it holds standing where Jev is down, and a new marker waiting', async () => {

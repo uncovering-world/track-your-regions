@@ -172,6 +172,10 @@ export interface LifeMarkersTally {
   waiting: number;
   /** Why any was left unread; null where every inscription was read. */
   why: 'not-configured' | 'spending-limit' | 'failed' | null;
+  /** People of the markers written of whom it was not read what they did there: the card says what it said, or only that the place is of their life. */
+  actsUnread: number;
+  /** Why any was; null where every one was read. */
+  actsWhy: LifeMarkersTally['why'];
 }
 
 /** When each of the place pass's shared steps a dry run read back was kept, and the builds its key names. */

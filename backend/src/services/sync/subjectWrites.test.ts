@@ -10,7 +10,7 @@ import type { HeldLines } from '../../db/subjectWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import type { ChangeSetResult } from './changeSet.js';
 import {
-  decideSubjects, otherLinesWritten, proposedLines, readingOfNobody, withSubjectChanges, type SubjectGate,
+  decideSubjects, otherLinesWritten, proposedLines, readingOfNobody, withHeldActs, withSubjectChanges, type SubjectGate,
 } from './subjectWrites.js';
 
 const MONUMENTS = 6;
@@ -44,6 +44,30 @@ describe('a run writing a place\'s lines', () => {
     expect(refreshed.write.commemorates?.value).toEqual(line('commemorates', LINCOLN));
     expect([refreshed.written, refreshed.held]).toEqual([[], []]);
     expect(decideSubjects(stored, reading, gated)).toEqual({ write: {}, written: [], held: [], claimed: [] });
+  });
+
+  // The plaque at Fordhook in London, where Ada Lovelace (Q7259) lived (ADR-0277).
+  const ADA: CommemoratedSubject = { item: 'Q7259', label: 'Ada Lovelace', articleUrl: null, readFrom: 'map-tag' };
+
+  it('writes what a person did at their marker once a run reads it, and files no change of the line', () => {
+    const stored: HeldLines = { commemorates: held(line('map-subject', ADA), 14) };
+    const read = { ...ADA, acts: ['lived' as const], near: true };
+    const decision = decideSubjects(stored, { commemorates: line('map-subject', read), depicts: null }, { ...open, sourceId: 14 });
+    expect(decision).toEqual({
+      write: { commemorates: { value: line('map-subject', read), sourceId: 14 } }, written: [], held: [], claimed: [],
+    });
+  });
+
+  it('keeps what the line holds of a person whose acts the run did not read', () => {
+    const lived = { ...ADA, acts: ['lived' as const], near: true };
+    const stored: HeldLines = { commemorates: held(line('map-subject', lived), 14) };
+    const unread = { commemorates: line('map-subject', ADA), depicts: null };
+    expect(decideSubjects(stored, unread, { ...open, sourceId: 14 }).write).toEqual({});
+    const relabelled = { commemorates: line('map-subject', { ...ADA, label: 'Ada, Countess of Lovelace' }), depicts: null };
+    expect(decideSubjects(stored, relabelled, { ...open, sourceId: 14 }).write.commemorates?.value)
+      .toEqual(line('map-subject', { ...lived, label: 'Ada, Countess of Lovelace' }));
+    // Another source's line of the same person says whom, and takes no acts over.
+    expect(withHeldActs(line('map-subject', lived), line('commemorates', ADA))).toEqual(line('commemorates', ADA));
   });
 
   it('holds a change of subjects on a place a reader sees, and writes nothing', () => {
