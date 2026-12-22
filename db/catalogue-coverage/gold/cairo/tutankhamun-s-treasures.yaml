@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tutankhamun-s-treasures
+statements:
+  name: Tutankhamun's treasures
+  held_at:
+    - {value: grand-egyptian-museum, from: "2011", source: "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun", note: "moved piece by piece from 2011; shown whole since 4 November 2025"}
+    - {value: egyptian-museum, until: "2025-10", source: "https://www.egypttoday.com/Article/4/142230/Tutankhamun-Treasures-Move-to-GEM-for-First-Ever-Full-Showcase", note: "from the clearing of the tomb, whose last shipment came in February 1932; the Tutankhamun Hall was to close on 20 October 2025 for the last pieces to go"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun"
+  picture: "5300 Objekte aus dem Grab Tutanchamun werden erstmals im Großen Ägyptischen Museum gemeinsam ausgestellt. 01.jpg"
+  work_type: grave goods
+  found_at_item: Q835309
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun"
+  - "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+  - "https://www.egypttoday.com/Article/4/142230/Tutankhamun-Treasures-Move-to-GEM-for-First-Ever-Full-Showcase"
+  - "https://egymonuments.gov.eg/en/news/the-grand-egyptian-museum-receives-163-pieces-from-the-treasures-of-the-golden-king-tutankhamun-1"
+unmodelled:
+  - fact: "Tutankhamun's treasures are 5,398 objects, of which the mask, the throne and the coffins are works of their own"
+    missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+notes: |
+  What Howard Carter found from November 1922 in the tomb KV62 in the Valley of the Kings: 5,398 objects, among them
+  the gold mask, three nested coffins, the gilded shrines, the throne, 413 shabtis and more than 200 jewels. The tomb
+  was cleared by November 1930. The mummy, the stone sarcophagus and the outermost coffin stayed in it after that; the
+  mummy and the sarcophagus are still shown there, so who wants the king himself goes to Luxor.
+  All the treasure is now in two halls of the Grand Egyptian Museum. Nothing of it is left to see in Tahrir Square.
+  For decades a part of it was kept in the Luxor Museum too, and pieces toured the world, by the article on the tomb.
+  The two periods overlap, 2011-2025, because the move did. The mask is a file of its own.

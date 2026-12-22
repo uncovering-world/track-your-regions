@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum-of-egyptian-civilization
+ids: {wikidata: Q29017001}
+statements:
+  name: National Museum of Egyptian Civilization
+  alias: [NMEC, المتحف القومي للحضارة المصرية]
+  shape: area
+  location: {lat: 30.0075, lon: 31.248333}
+  placed_in: Egypt > Cairo Governorate
+  construction: {from: "2002", until: "", source: "https://ar.wikipedia.org/wiki/المتحف_القومي_للحضارة_المصرية", note: "from the foundation stone; opened in part in 2017 and whole in 2021, and no page gives the building's end"}
+  maker:
+    - {value: El-Ghazali Kaseba, role: architect, source: "https://en.wikipedia.org/wiki/National_Museum_of_Egyptian_Civilization"}
+    - {value: Arata Isozaki, role: designer, source: "https://ar.wikipedia.org/wiki/المتحف_القومي_للحضارة_المصرية", note: "the exhibition halls"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/national-museum-of-egyptian-civilization-nmec/", note: "every day 09:00-17:00, the last ticket at 16:00, and on Friday 18:00-21:00 too; EGP 550 for foreigners, and so Wikivoyage in October 2025"}
+  visible: something
+  website: "http://nmec.gov.eg/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Egyptian_Civilization"
+  stood: {from: "2017-02", source: "https://ar.wikipedia.org/wiki/المتحف_القومي_للحضارة_المصرية", note: "opened in part"}
+  picture: "NMEC-MainEntrance.jpg"
+kinds:
+  history-museums: {}
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Egyptian_Civilization"
+  - "https://ar.wikipedia.org/wiki/المتحف_القومي_للحضارة_المصرية"
+  - "https://egymonuments.gov.eg/en/museums/national-museum-of-egyptian-civilization-nmec/"
+  - "https://egymonuments.gov.eg/en/news/opening-of-mummies-hall-at-the-nmec"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+unmodelled:
+  - fact: "The National Museum of Egyptian Civilization was officially opened on 3 April 2021, after a partial opening in 2017"
+    missing: "the day a museum first opened, apart from the years its building was raised: neither stood nor construction says it"
+  - fact: "The National Museum of Egyptian Civilization holds an ancient dye house, at least as old as the first century of the Fatimid period"
+    missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"
+notes: |
+  Egypt from prehistory to our day in one museum at al-Fustat, by the lake of Ain el-Sira, on 33.5 feddans, some 14
+  hectares, hence an area. The royal mummies, brought from Tahrir Square on 3 April 2021, are what most come for;
+  they have a hall of their own below, open since World Heritage Day, 18 April 2021. The other parts are a main
+  gallery and a hall of Egyptian textiles.
+  The site was dug from 2000 to 2005 and the foundation stone laid in 2002. No page read puts it in Coptic Cairo or
+  in the World Heritage property, so no `within`.

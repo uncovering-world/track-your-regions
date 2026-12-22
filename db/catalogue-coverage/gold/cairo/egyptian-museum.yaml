@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: egyptian-museum
+ids: {wikidata: Q201219}
+statements:
+  name: Egyptian Museum
+  alias: [Cairo Museum, Egyptian Museum in Cairo, Museum of Egyptian Antiquities, المتحف المصري]
+  shape: point
+  location: {lat: 30.047778, lon: 31.233333}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: downtown-cairo, source: "https://egymonuments.gov.eg/en/museums/egyptian-museum/", note: "\"a historic landmark in downtown Cairo\", on the north side of Tahrir Square"}
+  construction: {from: "1897-04-01", until: "1902", source: "https://en.wikipedia.org/wiki/Egyptian_Museum"}
+  maker:
+    - {value: Marcel Dourgnon, role: architect, source: "https://egymonuments.gov.eg/en/museums/egyptian-museum/", note: "winner of the competition of 1895"}
+    - {value: Hermann Grabe, role: architect, source: "https://en.wikipedia.org/wiki/Egyptian_Museum", note: "completed the project"}
+    - {value: Giuseppe Garozzo, role: builder, source: "https://en.wikipedia.org/wiki/Egyptian_Museum"}
+    - {value: Francesco Zaffrani, role: builder, source: "https://en.wikipedia.org/wiki/Egyptian_Museum"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/museums/egyptian-museum/", note: "every day 08:00-17:00, the last ticket at 16:00; EGP 550 for foreigners"}
+  visible: something
+  website: "https://egyptianmuseumcairo.eg/"
+  address: Tahrir Square, Cairo
+  wikipedia_url: "https://en.wikipedia.org/wiki/Egyptian_Museum"
+  stood: {from: "1902", source: "https://en.wikipedia.org/wiki/Egyptian_Museum", note: "opened on 15 November 1902"}
+  picture: "1897 bis 1902 wurde das Ägyptische Museum in Kairo gebaut. 04.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Egyptian_Museum"
+  - "https://egymonuments.gov.eg/en/museums/egyptian-museum/"
+  - "https://de.wikipedia.org/wiki/Ägyptisches_Museum_(Kairo)"
+  - "https://www.egypttoday.com/Article/4/142230/Tutankhamun-Treasures-Move-to-GEM-for-First-Ever-Full-Showcase"
+  - "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+  - "https://www.youm7.com/7429827"
+unmodelled:
+  - fact: "The Egyptian Museum was founded in 1835 near the Ezbekieh Garden, and was at Boulaq from 1858 and at Giza until 1902"
+    missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+notes: |
+  The old museum of ancient Egypt on Tahrir Square, still open. What has left it: Tutankhamun's treasures, with the
+  mask, for the Grand Egyptian Museum, the last of them in October 2025; and 22 royal mummies for the National Museum
+  of Egyptian Civilization on 3 April 2021. What it still has, by the ministry's page: the Narmer Palette, the statues
+  of Khufu, Khafre and Menkaure, the burial goods of Yuya and Thuya, and Psusennes I with the treasures of Tanis; the
+  English article on the Grand Egyptian Museum lists the goods of Yuya and Thuya for that museum instead. A
+  redevelopment of the old museum was being prepared in May 2026, with no closing told. The museum went on receiving
+  visitors through the move, by Egypt Today. Its walls were restored by 2016 and the rooms set out anew by November
+  2018. The Grand Egyptian Museum has not replaced it, so no `replaced_by` is written. In September 2025 a gold
+  bracelet of King Amenemope was stolen from a safe here and melted down.

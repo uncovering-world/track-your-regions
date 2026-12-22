@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: umm-kulthum-museum
+ids: {wikidata: Q7881638}
+statements:
+  name: Umm Kulthum Museum
+  alias: [Om Kalthoum Museum, متحف أم كلثوم]
+  shape: point
+  location: {lat: 30.00722, lon: 31.22528}
+  placed_in: Egypt > Cairo Governorate
+  use: {value: museum, from: "2001-12-28", source: "https://en.wikipedia.org/wiki/Umm_Kulthum_Museum"}
+  commemorates: [Q1110560]
+  access: {value: open, source: "https://www.elwatannews.com/news/details/8261624", note: "09:00-16:00, closed on Tuesday; EGP 20 for foreigners, by the page of April 2026"}
+  visible: something
+  website: "http://www.umkalthoum.gov.eg"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Umm_Kulthum_Museum"
+  stood: true
+  picture: "CairoRodaKalthumMuseum.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Umm_Kulthum_Museum"
+  - "https://ar.wikipedia.org/wiki/متحف_أم_كلثوم"
+  - "https://aawsat.com/node/5110081"
+  - "https://www.elwatannews.com/news/details/8261624"
+unmodelled:
+  - fact: "The Umm Kulthum Museum was established in 1998 and opened on 28 December 2001"
+    missing: "an institution's founding apart from the day it opened: use holds one start"
+notes: |
+  The museum of Umm Kulthum, Egypt's great singer, at the southern tip of Roda Island, between the Nilometer and the
+  Manasterly Palace: her dresses, her dark glasses set with diamonds, the scarf she held on stage, her medals and
+  papers, and a film of her life. A granite statue of her stands at the door.
+  It is in a building annexed to the palace, with a door of its own, by Asharq Al-Awsat
+  (https://aawsat.com/node/5110081), so it is no part of it; both articles have it in the palace itself. No page dates
+  the annexe; the palace is of 1851.
+  The Arabic article puts it in Giza in its first line and in Cairo in the next; Roda is Cairo's. It says that Italian
+  and Egyptian engineers designed the museum, and names none.

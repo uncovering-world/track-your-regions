@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mahmoud-mokhtar-museum
+ids: {wikidata: Q6933506}
+statements:
+  name: Mahmoud Mokhtar Museum
+  alias: [Mukhtar Museum, متحف محمود مختار]
+  shape: point
+  location: {lat: 30.0405, lon: 31.2229}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/Zamalek", note: "the ward covers the whole island of Gezira, where the museum stands"}
+  construction: {until: "1962", source: "https://en.wikipedia.org/wiki/Mukhtar_Museum", note: "by its opening; no page says when the building was begun"}
+  maker: {value: Ramses Wissa Wassef, role: architect, source: "https://en.wikipedia.org/wiki/Mukhtar_Museum"}
+  use: {value: museum, from: "1962-07-24", source: "https://en.wikipedia.org/wiki/Mukhtar_Museum"}
+  commemorates: [Q1459134]
+  access: {value: open, source: "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546", note: "09:00-16:00 in the summer of 2026, closed on Friday, Monday and public holidays"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mukhtar_Museum"
+  stood: {from: "1962-07-24", source: "https://en.wikipedia.org/wiki/Mukhtar_Museum", note: "the opening"}
+  picture: "Mahmoud Mukhtar Museum 018.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mukhtar_Museum"
+  - "https://ar.wikipedia.org/wiki/متحف_محمود_مختار"
+  - "https://fr.wikipedia.org/wiki/Musée_Mokhtar"
+  - "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546"
+  - "https://en.wikipedia.org/wiki/Zamalek"
+unmodelled:
+  - fact: "A Mokhtar museum of 59 statues opened in 1952 in an annexe of the Museum of Modern Art, ten years before the present one"
+    missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+notes: |
+  The works of Mahmoud Mokhtar (1891-1934), called the father of modern Egyptian sculpture: 85 pieces in bronze,
+  stone, basalt, marble, granite and plaster, with a room for Saad Zaghloul. The sculptor's tomb is in the basement.
+  It stands in El Horreya Garden on Gezira, opposite the Opera House. A museum to him was decided on in 1938. His
+  best-known work, Egypt's Awakening, is not here: it stands by Cairo University, and Wikidata's picture of this item
+  is of that statue.

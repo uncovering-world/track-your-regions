@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-islamic-ceramics
+ids: {wikidata: Q6940902}
+statements:
+  name: Museum of Islamic Ceramics
+  alias: [Prince Amr Ibrahim Palace, متحف الخزف الإسلامي]
+  shape: point
+  location: {lat: 30.0552, lon: 31.2257}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace"}
+  construction:
+    - {from: "1921", until: "1921", source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "1923 by Egypt Today"}
+    - {from: "1998", until: "1998", source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "renovated for the museum"}
+  maker:
+    - {value: Garo Balyan, role: architect, source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace"}
+    - {value: Aly Raafat, role: architect, source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "of the renovation of 1998"}
+  use:
+    - {value: museum, from: "1999-02", source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "of Islamic ceramics"}
+    - {value: gallery, from: "1971", until: "", source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "for the paintings of the Khalil collection"}
+    - {value: club, from: "1953~", until: "1971", source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "of the Arab Socialist Union, after the palace became the state's on 9 November 1953"}
+    - {value: residence, from: "1921", until: "1953", source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "a summer residence of Prince Amr Ibrahim"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace", note: "free; no page of 2025 or 2026 read gives the hours"}
+  closure: {from: "2010~", until: "2024-10-15", source: "https://www.egypttoday.com/Article/4/135117/The-Museum-of-Islamic-Ceramics-Re-Opens-After-14-Years", note: "closed for 14 years for restoration"}
+  visible: something
+  address: 1 al-Marsafi Street, Zamalek
+  wikipedia_url: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace"
+  stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace"}
+  picture: "Prince Amr Ibrahim Palace Islamic Ceramic Museum entrance.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace"
+  - "https://ar.wikipedia.org/wiki/متحف_الخزف_الإسلامي"
+  - "https://www.egypttoday.com/Article/4/135117/The-Museum-of-Islamic-Ceramics-Re-Opens-After-14-Years"
+  - "https://en.wikivoyage.org/wiki/Cairo/Gezira"
+notes: |
+  Islamic pottery in the palace of Prince Amr Ibrahim on Gezira, on its ground and first floors: Fatimid, Turkish,
+  Mamluk, Iranian and Syrian pieces under a dome of coloured glass. The palace is called neo-Ottoman and
+  neo-Islamic, and is half of what one comes for; the Gezira Art Center shares it.
+  Its reopening on 15 October 2024 was announced by the minister of culture on 30 September, and the English article
+  has it done in October. The Arabic article's infobox describes the Aga Khan's palace, and was not used.
+  Wikidata has the palace as an item of its own, Q15268613. The survey names the museum, so this item is the
+  museum's; the building's years, its uses and its architect are the palace's.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: colossal-statue-of-ramesses-ii-gem-atrium
+ids: {wikidata: Q130609110}
+statements:
+  name: Colossal statue of Ramesses II
+  alias: [Statue of Ramesses II, تمثال رمسيس الثاني]
+  held_at: {value: grand-egyptian-museum, from: "2018", source: "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II", note: "in the entrance hall; from 25 August 2006 at a temporary site 400 m away"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II"
+  picture: "Statue of Ramesses II at the Grand Egyptian Museum.jpg"
+  work_type: sculpture
+  depicts: [Q1523]
+  found_at: temple-of-ptah-memphis
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II"
+  - "https://ar.wikipedia.org/wiki/تمثال_رمسيس_الثاني"
+  - "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+unmodelled:
+  - fact: "The colossal statue of Ramesses II was carved some 3,200 years ago"
+    missing: "a work's time of making: construction is a place's field, and a work has none"
+notes: |
+  The king standing, of red granite, 11 m high and 83 tonnes, the first thing seen inside the Grand Egyptian Museum.
+  Giovanni Battista Caviglia found it in 1820 in six pieces at the great temple of Mit Rahina, the ancient Memphis;
+  that is the temple of Ptah. The earlier places have no gold file, so `held_at` names only today's. In 1955 it was
+  set up before Cairo's railway station, in the square then named after it, and on 25 August 2006 it crossed the city
+  standing, for fear of fumes and tremor. The Arabic article has it at the museum from that day; the English one at a
+  temporary site, and in the hall since 2018. The other colossus of Ramesses II, lying at Memphis, was never moved
+  here and is another work.

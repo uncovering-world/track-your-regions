@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-staircase-of-the-grand-egyptian-museum
+statements:
+  name: Grand Staircase of the Grand Egyptian Museum
+  alias: [الدرج العظيم]
+  shape: point
+  location: {lat: 29.995, lon: 31.1193}
+  placed_in: Egypt > Giza Governorate
+  part_of: {value: grand-egyptian-museum, role: feature, source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "the stair from the entrance hall up to the main halls"}
+  access: {value: open, source: judgement, note: "on the museum's ticket and in its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+  stood: {from: "2023", source: "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum", note: "with the museum"}
+  picture: "Grand Staircase (GEM).jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
+  - "https://ar.wikipedia.org/wiki/المتحف_المصري_الكبير"
+notes: |
+  The stair of the Grand Egyptian Museum, six storeys high and 6,000 m², with more than 60 pieces set on its steps,
+  among them statues of Ramesses II, Senusret III and Psamtik I. It leads to the twelve main halls and to a view
+  of the pyramids.
+  The survey files it as a work. It is a part of the building with works standing on it, so it is a place here, as
+  a room with its frescoes is; the works on it are the museum's. Neither Wikidata nor Wikipedia has it on its own.
+  The point is the museum's, a judgement. No page dates the stair's own building.

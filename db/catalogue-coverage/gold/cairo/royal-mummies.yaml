@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: royal-mummies
+statements:
+  name: Royal mummies
+  held_at:
+    - {value: national-museum-of-egyptian-civilization, from: "2021-04-03", source: "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade"}
+    - {value: egyptian-museum, until: "2021-04-03", source: "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade", note: "after several moves since they were found; no page says since when. In a hall of their own from 1994"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade"
+  picture: "The mummy of Ramses II at Egyptian museum.jpg"
+  work_type: mummies
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade"
+  - "https://ar.wikipedia.org/wiki/موكب_المومياوات_الملكية"
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Egyptian_Civilization"
+  - "https://en.wikipedia.org/wiki/Egyptian_Museum"
+  - "https://egymonuments.gov.eg/en/news/opening-of-mummies-hall-at-the-nmec"
+unmodelled:
+  - fact: "The royal mummies are 22 mummies of kings and queens, of which 20 are shown"
+    missing: "a work's whole and its parts: part_of is a place's field, and a work has none"
+  - fact: "The royal mummies were found in two caches at Thebes, the Royal Cache in 1881 and the tomb of Amenhotep II in 1898"
+    missing: "a collection found at more than one place: found_at and found_at_item hold one value"
+notes: |
+  The bodies of the kings and queens of the 17th to 20th dynasties. Twenty-two, eighteen kings and four queens, were
+  driven in state from Tahrir Square on 3 April 2021, the Pharaohs' Golden Parade; twenty are shown, eighteen kings
+  and two queens, in a hall opened to visitors on 18 April 2021. They are not in the Egyptian Museum any more. They
+  were found in two hiding places at Thebes: the Royal Cache at Deir el-Bahari in 1881, and the tomb of Amenhotep II,
+  KV35, in 1898 (1889 in the Arabic article). Tutankhamun is not among them: he lies in his tomb. The picture is of
+  Ramses II in his case in the Egyptian Museum; Commons has none from the new hall. The survey's aliases Royal Mummies
+  Hall and Mummy Room name a room and not the mummies, so they are not copied.

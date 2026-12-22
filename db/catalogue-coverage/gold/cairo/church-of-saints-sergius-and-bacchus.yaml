@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-saints-sergius-and-bacchus
+ids: {wikidata: Q2965718}
+statements:
+  name: Church of Saints Sergius and Bacchus
+  alias: [Abu Serga, Church of the Cave, أبو سرجة, كنيسة القديسين سرجيوس وباخوس]
+  shape: point
+  location: {lat: 30.0058, lon: 31.2307}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Coptic_Cairo"}
+  construction:
+    - {from: "0685", until: "0705", source: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church", note: "bounds, not dates: founded in the late 7th century by the scribe of the governor Abd al-Aziz ibn Marwan, 685-705"}
+    - {from: "07XX", until: "07XX", source: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church", note: "restored after the fire of about 750"}
+  dedicated_to: [Q140013]
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/church-of-saint-sergius-and-bacchus/", note: "every day 09:00-16:00; no ticket is named"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/church-of-saint-sergius-and-bacchus/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"
+  stood: {from: "0705~", source: "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"}
+  picture: "Cairo, chiesa di san sergio 01.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"
+  - "https://egymonuments.gov.eg/en/monuments/church-of-saint-sergius-and-bacchus/"
+  - "https://ar.wikipedia.org/wiki/كنيسة_القديسين_سرجيوس_وباخوس_(أبو_سرجة)"
+  - "https://en.wikipedia.org/wiki/Coptic_Cairo"
+unmodelled:
+  - fact: "Abu Serga is dated to the late 7th century, 685-705, by one page, to the 4th and 5th centuries by others; no page gives a year"
+    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+  - fact: "The crypt of Abu Serga is held to be where the Holy Family rested in Egypt"
+    missing: "an event held as a tradition, apart from one known to have happened"
+notes: |
+  The Coptic church in the middle of the Roman fortress, built over the crypt that tradition calls a shelter of
+  the Holy Family; when the Nile rose the crypt often flooded. It is a basilica of 27 by 17 m, 15 m high.
+  Patriarchs were elected here from Isaac, 681-692, to the middle of the 11th century.
+  The English text, followed here, has it founded in the late 7th century by Athanasius, a scribe from Edessa; its
+  own infobox says 4th century, and so does the Arabic article. The ministry calls the date debated, the late 4th
+  to early 5th century for some and the "17th century" for others, which reads like a slip for the 7th.
+  The fire that burnt Fustat about 750 left enough for a restoration, so `stood` is one period. The point is the
+  article's infobox and Wikivoyage's; Wikidata's is 50 m further north.

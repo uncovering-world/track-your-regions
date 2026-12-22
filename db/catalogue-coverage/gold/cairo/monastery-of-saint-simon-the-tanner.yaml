@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monastery-of-saint-simon-the-tanner
+ids: {wikidata: Q4301517}
+statements:
+  name: Monastery of Saint Simon the Tanner
+  alias: [Saint Samaan the Tanner Monastery, Cave Church, دير القديس سمعان الخراز]
+  shape: point
+  location: {lat: 30.030803, lon: 31.276195}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: mokattam-hills, source: "https://dailynewsegypt.com/2018/04/05/cave-st-simon-story-transferring-moqattam-mountain/"}
+  construction:
+    - {from: "1974", until: "1975", source: "https://dailynewsegypt.com/2013/02/14/moqattams-hidden-treasure-saint-samaan-church/", note: "the first church, of steel and iron sheets; established in 1975 by the article on the Zabbaleen"}
+    - {from: "1976", until: "", source: "https://en.wikipedia.org/wiki/Zabbaleen", note: "after the fire of 1976, the first church under the mountain, and then more in its caves"}
+  maker: {value: Mario, role: artist, source: "https://www.thenationalnews.com/arts-culture/art/in-pictures-the-beautiful-cave-church-art-in-cairo-that-took-two-decades-to-carve-1.892242", note: "the Polish sculptor of the reliefs in the caves and on the cliff, more than two decades of work by 2019; no page gives his surname"}
+  dedicated_to: [Q345, Q2335746]
+  access: {value: open, source: "https://dailynewsegypt.com/2013/02/14/moqattams-hidden-treasure-saint-samaan-church/", note: "open for visitors and tourists by that page of 2013; no page of 2025 or 2026 read gives hours"}
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Монастырь_Святого_Симеона_Сапожника"
+  stood: {from: "1975", source: "https://en.wikipedia.org/wiki/Zabbaleen"}
+  picture: "CairoMuqattamRockChurchEntrance.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://ru.wikipedia.org/wiki/Монастырь_Святого_Симеона_Сапожника"
+  - "https://en.wikipedia.org/wiki/Zabbaleen"
+  - "https://en.wikipedia.org/wiki/Manshiyat_Naser"
+  - "https://dailynewsegypt.com/2013/02/14/moqattams-hidden-treasure-saint-samaan-church/"
+  - "https://dailynewsegypt.com/2018/04/05/cave-st-simon-story-transferring-moqattam-mountain/"
+  - "https://www.thenationalnews.com/arts-culture/art/in-pictures-the-beautiful-cave-church-art-in-cairo-that-took-two-decades-to-carve-1.892242"
+unmodelled:
+  - fact: "By tradition Simon the Tanner and Pope Abraham moved Mokattam Mountain in the tenth century, and Simon vanished in one of its caves"
+    missing: "an event held as a tradition, apart from one known to have happened"
+notes: |
+  The churches of the Zabbaleen, the garbage collectors of Manshiyat Naser, cut into the cliff of Mokattam above
+  their quarter. Seven cave churches by the English article and The National, six by the Daily News Egypt of 2018.
+  The largest, the cathedral of the Virgin Mary and St Simon, is an amphitheatre called the largest church in the
+  Middle East: 20,000 seats by the English and Russian articles, 15,000 by that on Manshiyat Naser, around 10,000
+  by the Daily News Egypt. The relics of Simon, found in August 1991 in a church of old Cairo, are kept here.
+  A priest, Samaan Ibrahim, founded it; he is no maker. No page dates the caves one by one, so the second
+  construction has no end. Simon the Tanner is a saint of the tenth century, and the monastery is of the 1970s.

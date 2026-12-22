@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ben-ezra-synagogue
+ids: {wikidata: Q2474653}
+statements:
+  name: Ben Ezra Synagogue
+  alias: [Geniza Synagogue, Synagogue of the Levantines, معبد بن عزرا, كنيس بن عزرا, בית כנסת בן עזרא]
+  shape: point
+  location: {lat: 30.00581, lon: 31.23097}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: coptic-cairo, source: "https://ar.wikipedia.org/wiki/القاهرة_القبطية"}
+  construction:
+    - {until: "0882", source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", note: "a bound, not a date: papers of the geniza show it older than 882"}
+    - {from: "1025", until: "1040", source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"}
+    - {from: "1889", until: "1892", source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", note: "wholly rebuilt: the building of today"}
+  use: {value: museum, source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", note: "a sight and a Jewish museum; no page says since when"}
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue/", note: "every day 09:00-16:00; no ticket is named"}
+  visible: something
+  not_in_worship: {source: "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue/", note: "\"no longer in use today\"; no page says since when"}
+  website: "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"
+  stood:
+    - {until: "1012~", reason: destroyed, source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", note: "torn down at the order of the caliph al-Hakim; it stood by 882"}
+    - {from: "1040", source: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"}
+  picture: "Ben Ezra Synagogue-1.jpg"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"
+  - "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue/"
+  - "https://ar.wikipedia.org/wiki/كنيس_بن_عزرا"
+  - "https://ar.wikipedia.org/wiki/القاهرة_القبطية"
+unmodelled:
+  - fact: "The Ben Ezra Synagogue existed before 882 and is probably older than Islam; its founding date is unknown"
+    missing: "a construction known only to be before a year: construction holds a start and an end, not bounds on them"
+  - fact: "Folklore places the finding of the infant Moses at the well behind the Ben Ezra Synagogue"
+    missing: "an event held as a tradition, apart from one known to have happened"
+notes: |
+  The oldest synagogue in Egypt by the ministry's page, where a store of worn-out writings, the Cairo Geniza, grew for
+  some 850 years; most of its about 400,000 pieces are now in Cambridge. Maimonides prayed here after 1168. The
+  building of today is of 1889-1892. The fire of 1168 burnt Fustat; the English article ends the second building with
+  it and heads the next a third, but does not say that the synagogue burnt or was rebuilt, so `stood` does not break
+  there: a judgement. It was repaired in 1488. The Arabic article tells of a restoration of 1991 with the Canadian
+  Centre for Architecture; the prime minister opened it again on 31 August 2023 after works of a decade. No page says
+  that it was shut all that time, so no closure is written.
+  The sale of a church to a Jewish group in 882 is told of Ben Ezra too; scholars now give it to a rival synagogue.

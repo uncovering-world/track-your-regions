@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hanging-church
+ids: {wikidata: Q2422298}
+statements:
+  name: Hanging Church
+  alias: [El Muallaqa, Al-Muallaqa, Saint Virgin Mary's Coptic Orthodox Church, "Staircase Church", الكنيسة المعلقة]
+  shape: point
+  location: {lat: 30.0054, lon: 31.2301}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Coptic_Cairo"}
+  construction:
+    - {from: "06XX", until: "06XX", source: "https://en.wikipedia.org/wiki/Hanging_Church", note: "bounds, not dates: probably built under the patriarch Isaac, 681-692 by the article on Abu Serga"}
+    - {from: "0975", until: "0978", source: "https://en.wikipedia.org/wiki/Hanging_Church", note: "bounds, not dates: largely rebuilt by Pope Abraham, whose years these are"}
+    - {from: "10XX", until: "10XX", source: "https://en.wikipedia.org/wiki/Hanging_Church", note: "the outer porch"}
+    - {from: "18XX", until: "18XX", source: "https://en.wikipedia.org/wiki/Hanging_Church", note: "the façade with its twin bell towers"}
+  use:
+    - {value: mosque, until: "09XX", source: "https://en.wikipedia.org/wiki/Hanging_Church", note: "some time after the damage of 840, until it was consecrated again in the tenth century"}
+    - {value: seat of the Coptic patriarch, from: "1047", until: "13XX", source: "https://en.wikipedia.org/wiki/Hanging_Church", note: "the end from the article on Coptic Cairo, which has the seat come under Cyril II, 1078-1092"}
+  dedicated_to: [Q345]
+  access: {value: open, source: "https://egymonuments.gov.eg/en/monuments/the-hanging-church/", note: "every day 09:00-16:00; no ticket is named"}
+  visible: something
+  website: "https://egymonuments.gov.eg/en/monuments/the-hanging-church/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hanging_Church"
+  stood: {from: "06XX", source: "https://en.wikipedia.org/wiki/Hanging_Church"}
+  picture: "THE HANGING CHURCH.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Hanging_Church"
+  - "https://egymonuments.gov.eg/en/monuments/the-hanging-church/"
+  - "https://ar.wikipedia.org/wiki/الكنيسة_المعلقة"
+  - "https://en.wikipedia.org/wiki/Coptic_Cairo"
+  - "https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+unmodelled:
+  - fact: "The Hanging Church is said to date to the third century, and an earlier church may have existed elsewhere in the 3rd or 4th century"
+    missing: "a founding held as a tradition, apart from a construction known for certain"
+  - fact: "The Hanging Church was probably built under the patriarch Isaac, 681-692, and largely rebuilt under Pope Abraham, 975-978; no page gives the years"
+    missing: "a construction known only to fall within a span: construction holds a start and an end, not bounds on them"
+notes: |
+  The Coptic church of the Virgin Mary, hung over the passage of a gatehouse of Babylon Fortress and reached by
+  twenty-nine steps. Its sanctuaries are the Virgin's, John the Baptist's and George's. It has 110 icons, the oldest
+  of the 8th century by the article and of the 15th by the ministry, and an 11th-century pulpit on ten columns.
+  The oldest page that names it is the life of the patriarch Joseph I, 831-849, and the governor's men destroyed part
+  of it in 840. A ceiling fell in 1983, the earthquake of 1992 damaged the walls, and a restoration of 1998-2011 set
+  both right: repairs, so no phase. The patriarch's seat came here in 1047 and moved to the Church of the Virgin in
+  Harat Zuwayla in the 14th century. The infobox dates the church to the 3rd century, and Wikivoyage to 690.

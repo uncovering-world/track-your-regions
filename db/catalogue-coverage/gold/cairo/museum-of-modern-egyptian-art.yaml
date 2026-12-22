@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-modern-egyptian-art
+ids: {wikidata: Q5555085}
+statements:
+  name: Museum of Modern Egyptian Art
+  alias: [متحف الفن المصري الحديث]
+  shape: point
+  location: {lat: 30.04278, lon: 31.2231}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: zamalek, source: "https://ar.wikipedia.org/wiki/متحف_الفن_المصري_الحديث", note: "in the grounds of the Cairo Opera House on Gezira, which the article counts with Zamalek"}
+  construction: {until: "1936", source: "https://www.elwatannews.com/news/details/8188692"}
+  maker: {value: Mustafa Bey Fahmy, role: architect, source: "https://www.elwatannews.com/news/details/8188692"}
+  use: {value: museum, from: "1991", source: "https://ar.wikipedia.org/wiki/متحف_الفن_المصري_الحديث", note: "in Pavilion 3 of the old exhibition grounds, given to it in 1983"}
+  access: {value: open, source: "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546", note: "09:00-15:00 and 17:00-20:00 in the summer of 2026"}
+  closure:
+    - {until: "2025-01-21", source: "https://www.elwatannews.com/news/details/7796879", note: "for renovation; no page read says since when"}
+    - {from: "2023-03-04", until: "2023-05-27", source: "https://www.youm7.com/6191733", note: "for maintenance"}
+    - {from: "2010", until: "2020-11-25", source: "https://www.youm7.com/5087586", note: "for renovation; opened in part in 2014 and shut again by the pandemic; the day of the opening from El Watan's page of that evening"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Modern_Egyptian_Art"
+  stood: {from: "1936", source: "https://www.elwatannews.com/news/details/8188692"}
+  picture: "Cairo ModernArts byDanielCsorfoly.JPG"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Modern_Egyptian_Art"
+  - "https://ar.wikipedia.org/wiki/متحف_الفن_المصري_الحديث"
+  - "https://fr.wikipedia.org/wiki/Musée_d'art_moderne_égyptien"
+  - "https://egyptian-gazette.com/egypt/culture-min-reopens-museum-of-modern-art/"
+  - "https://www.cairo360.com/article/arts-culture/egyptian-modern-art-museum-discover-egypts-rich-history-in-art-at-cairo-opera-house/"
+  - "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546"
+  - "https://www.elwatannews.com/news/details/8188692"
+  - "https://www.elwatannews.com/news/details/7796879"
+  - "https://www.elwatannews.com/news/details/5070394"
+  - "https://www.youm7.com/6191733"
+  - "https://www.youm7.com/5087586"
+unmodelled:
+  - fact: "The Museum of Modern Egyptian Art was proposed in 1927 and had five homes in Cairo and Dokki before Pavilion 3"
+    missing: "an institution's founding and its earlier homes, apart from the construction of the building it is in"
+notes: |
+  The state's collection of Egyptian art since the start of the 20th century, more than 13,000 paintings and
+  sculptures, Mahmoud Said, Ragheb Ayad and Abdel Hadi al-Gazzar among them. It is the third pavilion of the old
+  exhibition grounds, now the Opera's. It came by a room in the Tigran mansion, the house that is now the Wax Museum,
+  Bustan Street in 1936, Count Zogheb's palace, pulled down, and a villa in Dokki in 1966. It opened here in 1991 and
+  again after works in 2005. The pavilion was put up in 1936 as the Great Pavilion, by the ministry's words of
+  December 2025. The minister of culture opened it again on 21 January 2025, after a closure whose start no page
+  gives; the Egyptian Gazette has him do it a day later. Cairo 360's page with the shut upper floors is of April 2015.

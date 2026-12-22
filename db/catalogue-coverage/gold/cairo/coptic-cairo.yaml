@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coptic-cairo
+ids: {wikidata: Q3438824}
+statements:
+  name: Coptic Cairo
+  alias: [القاهرة القبطية]
+  shape: area
+  location: {lat: 30.0063, lon: 31.2318}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: historic-cairo, source: "https://egymonuments.gov.eg/en/world-heritage/historic-cairo", note: "the page counts the Hanging Church and the Ben Ezra Synagogue with al-Fustat, one of the property's grounds"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coptic_Cairo"
+  picture: "Kairo Hanging Church BW 1.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coptic_Cairo"
+  - "https://ar.wikipedia.org/wiki/القاهرة_القبطية"
+  - "https://egymonuments.gov.eg/en/world-heritage/historic-cairo"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+unmodelled:
+  - fact: "The ground of Coptic Cairo was first settled as a Persian strongpoint on the Nile in the 6th century BC"
+    missing: "a quarter's founding: a neighbourhood states no stood, and construction dates one building's works"
+  - fact: "By tradition the Holy Family stayed in what is now Coptic Cairo on the flight into Egypt"
+    missing: "an event held as a tradition, apart from one known to have happened"
+notes: |
+  The walled corner of Old Cairo where the city's oldest churches stand on and in the Roman fortress of Babylon,
+  with the Ben Ezra Synagogue and the Coptic Museum among them. The metro station Mar Girgis is at its door.
+  It is the quarter, and Babylon Fortress is the Roman ruin inside it, a file of its own. The four churches, the
+  synagogue, the museum and the fortress each have their own door and their own hours or ticket, so each states
+  `within` this quarter and none is a part of it. Old Cairo is the larger district round it, with the Mosque of
+  Amr and Fustat, so the survey's aliases Old Cairo and Al-Fustat are not copied.
+  The picture is the Hanging Church, the quarter's landmark; none looked at shows the quarter whole.

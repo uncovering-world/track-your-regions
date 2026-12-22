@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mohamed-mahmoud-khalil-museum
+ids: {wikidata: Q4115728}
+statements:
+  name: Mohamed Mahmoud Khalil Museum
+  alias: [Mr & Mrs Mohamed Mahmoud Khalil Museum, متحف محمد محمود خليل وحرمه]
+  shape: point
+  location: {lat: 30.03556, lon: 31.21972}
+  placed_in: Egypt > Giza Governorate
+  within: {value: dokki-and-mohandiseen, source: "https://en.wikivoyage.org/wiki/Cairo/Dokki_and_Mohandiseen"}
+  construction: {from: "1905", until: "1905", source: "https://fr.wikipedia.org/wiki/Musée_Mohamed_Mahmoud_Khalil", note: "a mansion for the banker Raphaël Suarès; the Daily News Egypt has it built for Khalil in 1920, after the 1918 in which two articles have him buy it, and El Watan names about 1915 and 1912"}
+  use:
+    - {value: museum, from: "1995", source: "https://en.wikipedia.org/wiki/Mohamed_Mahmoud_Khalil_Museum"}
+    - {value: offices, from: "1971", until: "1993", source: "https://fr.wikipedia.org/wiki/Musée_Mohamed_Mahmoud_Khalil", note: "of the Egyptian presidency"}
+    - {value: museum, from: "1962-07-23", until: "1971", source: "https://en.wikipedia.org/wiki/Mohamed_Mahmoud_Khalil_Museum"}
+    - {value: residence, from: "1905", until: "", source: "https://fr.wikipedia.org/wiki/Musée_Mohamed_Mahmoud_Khalil", note: "Khalil's from 1918; he died in 1953"}
+  commemorates: [Q12240984]
+  access: {value: open, source: "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546", note: "09:00-18:00 in the summer of 2026, closed on Monday and public holidays"}
+  closure: {from: "2010", until: "2021-04", source: "https://dailynewsegypt.com/2021/04/04/egypt-to-inaugurate-mohamed-mahmoud-khalil-museum-after-decade-long-closure/", note: "after the theft of August 2010, for renovation; the French article has it open again in June 2021"}
+  visible: something
+  address: 1 Kafour Street, Dokki
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mohamed_Mahmoud_Khalil_Museum"
+  stood: {from: "1905", source: "https://fr.wikipedia.org/wiki/Musée_Mohamed_Mahmoud_Khalil"}
+  picture: "Entrance Mahmoud-Khalil-Museum.JPG"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mohamed_Mahmoud_Khalil_Museum"
+  - "https://ar.wikipedia.org/wiki/متحف_محمد_محمود_خليل_وحرمه"
+  - "https://fr.wikipedia.org/wiki/Musée_Mohamed_Mahmoud_Khalil"
+  - "https://dailynewsegypt.com/2021/04/04/egypt-to-inaugurate-mohamed-mahmoud-khalil-museum-after-decade-long-closure/"
+  - "https://www.youm7.com/story/2026/6/4/الفنون-التشكيلية-يعلن-مواعيد-العمل-الصيفية-والخريطة-التحديثية-للمتاحف/7437546"
+  - "https://en.wikivoyage.org/wiki/Cairo/Dokki_and_Mohandiseen"
+  - "https://www.elwatannews.com/news/details/5414747"
+  - "https://www.elwatannews.com/news/details/6319533"
+unmodelled:
+  - fact: "Van Gogh's Poppy Flowers was stolen from the Khalil Museum in August 2010, as it had been from another house in the 1970s"
+    missing: "an event at a place on one day that neither built nor closed it: a place holds its works, its uses and its closures"
+notes: |
+  French painting and sculpture of the 19th century, collected by the politician Mohamed Mahmoud Khalil and his wife
+  Emilienne Luce and left to Egypt with their house: Gauguin, Monet, Renoir, Degas, Delacroix, Rodin, 304 paintings
+  and about 50 statues by the Daily News Egypt. No page read says that the van Gogh was found again.
+  From 1971 the collection was in the palace of Prince Amr Ibrahim in Zamalek, now the ceramics museum.
+  Wikivoyage's word that it is closed is of 2018 and out of date: it is open in 2026. It is in Giza Governorate,
+  across the river from the centre. The Arabic infobox's point is wrong.

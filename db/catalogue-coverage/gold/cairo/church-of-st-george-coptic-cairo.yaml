@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-st-george-coptic-cairo
+ids: {wikidata: Q4255568}
+statements:
+  name: Church of St. George
+  alias: [Mar Girgis, "Saint George Greek Orthodox Church", كنيسة القديس جورج]
+  shape: point
+  location: {lat: 30.0064, lon: 31.23006}
+  placed_in: Egypt > Cairo Governorate
+  within: {value: coptic-cairo, source: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)"}
+  construction:
+    - {from: "09XX", until: "09XX", source: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)", note: "the first church, of the 10th century or earlier"}
+    - {from: "1904", until: "1909", source: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)", note: "the round church of today, rebuilt after the fire of 1904"}
+  dedicated_to: [Q48438]
+  access: {value: open, source: "https://www.cairo360.com/ar/article/معالم-وسياحة/saint-george-round-church-old-cairo-egypt/", note: "every day from morning to afternoon, free, by that page of May 2026; 09:00-17:00 by Wikivoyage. The monastery is not open"}
+  closure: {until: "2015-04-24", source: "https://fr.wikipedia.org/wiki/Église_Saint-Georges_du_Caire", note: "for renovation; no page says since when"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)"
+  stood:
+    - {from: "09XX", until: "1904", reason: destroyed, source: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)", note: "by fire"}
+    - {from: "1909", source: "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)"}
+  picture: "Cairo, rotonda di san giorgio, 01.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_St._George_(Cairo)"
+  - "https://fr.wikipedia.org/wiki/Église_Saint-Georges_du_Caire"
+  - "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+  - "https://www.cairo360.com/ar/article/معالم-وسياحة/saint-george-round-church-old-cairo-egypt/"
+unmodelled:
+  - fact: "A chapel beside the Church of St. George is held to mark a cave where the Holy Family sheltered"
+    missing: "an event held as a tradition, apart from one known to have happened"
+  - fact: "The crypt under the Church of St. George, with the tombs of patriarchs of Alexandria, is closed to the public"
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  The Greek Orthodox church of the Patriarchal Monastery of St George, round and on a round Roman tower of Babylon
+  Fortress, with eight columns inside and a nilometer in the middle of its floor. The monastery has a residence of
+  the Patriarch of Alexandria, a museum of the patriarchate and a cemetery; it is not open to visitors.
+  The survey's alias "Church and Monastery of St. George" names both, and only the church is what is seen, so it is
+  not copied. A Coptic convent of St George stands near and is another place.
+  The point is the article's. Wikidata's, 30.0057, 31.2311, is the point it gives St Barbara's too.
