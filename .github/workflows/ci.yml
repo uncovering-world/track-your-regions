@@ -482,12 +482,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: [changes]
     if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.job_smoke == 'true') }}
-    # The smoke and database lanes in turn, on one stack: 8 min 28 s on run
-    # 41321297786 (2026-11-01, the first with the two lanes alone) — the
-    # smoke step 4 min 58 s with the stack's start, the database specs
-    # 3 min 22 s. The API contract lane runs in the `api-contract` job beside
-    # this one (#2219).
-    timeout-minutes: 20
+    # The smoke and database lanes in turn, on one stack: 11 to 18 minutes
+    # over 23 passing runs read on 2026-12-22, four of them 16 or more. On run
+    # 51060999120 of that day the smoke step, with the stack's start, took
+    # 4 min 33 s and the database specs 12 min 35 s. The limit leaves room
+    # above the slowest of them for a slow runner (#3343). The API contract
+    # lane runs in the `api-contract` job beside this one (#2219).
+    timeout-minutes: 30
     env:
       DOCKERHUB_LOGIN: ${{ secrets.DOCKERHUB_TOKEN != '' && secrets.DOCKERHUB_USER != '' }}
       # The smoke specs browse the production build, the shape a visitor gets,
