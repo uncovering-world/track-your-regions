@@ -25,10 +25,8 @@ type Subject = EditExperienceBodyCommemoratesItem;
  * subject without one has always had. What they did at their marker stays theirs.
  */
 export function withRole(subject: Subject, role: string | null): Subject {
-  const plain = {
-    item: subject.item, label: subject.label, articleUrl: subject.articleUrl,
-    ...(subject.acts ? { acts: subject.acts, near: subject.near } : {}),
-  };
+  const plain = { ...subject };
+  delete plain.role;
   const tidied = role ? tidyRole(role) : '';
   return tidied ? { ...plain, role: tidied } : plain;
 }

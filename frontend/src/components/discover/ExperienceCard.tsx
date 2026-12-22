@@ -22,6 +22,7 @@ import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
+import { subtitleOf } from '../shared/lifeWords';
 import { VisitStatusMark } from '../shared/VisitStatusMark';
 import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
@@ -273,8 +274,8 @@ export function ExperienceCard({
             </Tooltip>
           )}
         </Box>
-        {/* What the place is, in a line under its name (#1795). */}
-        <PlaceSubtitle subtitle={experience.subtitle} />
+        {/* What the place is, or what happened at a marker, in a line under its name (#1795, #1884). */}
+        <PlaceSubtitle subtitle={subtitleOf(experience)} />
         <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center' }}>
           {isRejected && (
             <Chip
