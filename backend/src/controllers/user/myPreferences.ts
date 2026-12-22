@@ -14,6 +14,7 @@ import { pool } from '../../db/index.js';
 import type { UsersRow } from '../../db/schema.generated.js';
 import { failure, notFound } from '../../middleware/errorHandler.js';
 import type { myPreferencesBodySchema } from '../../types/index.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 type PreferencesRow = Pick<UsersRow, 'maps_app' | 'reading_languages'>;
 
@@ -27,7 +28,7 @@ export async function getMyPreferences({ caller }: { caller: Express.User }): Pr
   try {
     row = (await pool.query<PreferencesRow>('SELECT maps_app, reading_languages FROM users WHERE id = $1', [caller.id])).rows[0];
   } catch (error) {
-    console.error('Error reading preferences:', error);
+    console.error('Error reading preferences:', loggedError(error));
     throw failure('Failed to read preferences', 500);
   }
   return answer(row);
@@ -47,7 +48,7 @@ export async function setMyPreferences(
       [caller.id, body.mapsApp ?? null, body.mapsApp !== undefined, body.readingLanguages ?? null, body.readingLanguages !== undefined],
     )).rows[0];
   } catch (error) {
-    console.error('Error saving preferences:', error);
+    console.error('Error saving preferences:', loggedError(error));
     throw failure('Failed to save preferences', 500);
   }
   return answer(row);

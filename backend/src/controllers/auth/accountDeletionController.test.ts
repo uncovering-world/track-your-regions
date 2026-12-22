@@ -102,7 +102,7 @@ describe('the answer', () => {
     vi.mocked(sendDeletionEmail).mockRejectedValue(Object.assign(new Error('550 traveller@example.org refused'), { code: 'EENVELOPE' }));
     await expect(ask(undefined, minutesAgo(1))).resolves.toHaveProperty('erasedAfter');
     await vi.waitFor(() => expect(logged).toHaveBeenCalled());
-    expect(logged.mock.calls[0]).toContain('EENVELOPE');
+    expect(JSON.stringify(logged.mock.calls)).toContain('EENVELOPE');
     expect(JSON.stringify(logged.mock.calls)).not.toContain('example.org');
   });
 

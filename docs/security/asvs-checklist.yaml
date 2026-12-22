@@ -1179,7 +1179,7 @@ chapters:
       desc: "Each sensitive data protection level has documented protection requirements (encryption, integrity, retention, logging, access, database encryption, privacy)"
       level: 2
       status: partial
-      notes: "SECURITY.md § Data Classification states, for each level, where its data may be and where it never is: secrets only on the server, in the refresh token's httpOnly cookie or the page's memory; a traveller's history read only by its owner (private, no-store) and in browser storage only where a feature needs it across a reload, minimal, owner-keyed, tab-scoped and cleared on a change of who is signed in; personal contacts read by their owner and admins, never logged (an admin grant is logged by user id alone), on the device only as the sign-in hint until sign-out; preferences anywhere (2026-11-15, #2554). Partial: encryption at rest, database encryption and retention per level are not stated there yet."
+      notes: "SECURITY.md § Data Classification states, for each level, where its data may be and where it never is: secrets only on the server, in the refresh token's httpOnly cookie or the page's memory; a traveller's history read only by its owner (private, no-store) and in browser storage only where a feature needs it across a reload, minimal, owner-keyed, tab-scoped and cleared on a change of who is signed in; personal contacts read by their owner and admins, never logged (an admin grant is logged by user id alone, and since 2026-12-22 an error caught in the account, sign-in and personal endpoints, or by the error handler, goes to the log without the row a database error quotes and with every email address masked, backend/src/middleware/loggedError.ts, or by its name and code alone, #1177: until then an error printed whole could name one), on the device only as the sign-in hint until sign-out; preferences anywhere (2026-11-15, #2554). Partial: encryption at rest, database encryption and retention per level are not stated there yet."
     V14.2.1:
       desc: "Sensitive data is sent to the server only in the HTTP body or header fields; URLs and query strings carry no sensitive information such as an API key or session token"
       level: 1
@@ -1317,8 +1317,8 @@ chapters:
     V16.2.5:
       desc: "Sensitive data is logged only as its protection level allows (credentials never; session tokens only hashed or masked)"
       level: 2
-      status: not-checked
-      notes: "Not yet audited against the code under ASVS 5.0 (added 2026-11-15, #2524)."
+      status: partial
+      notes: "An error caught in the account, sign-in and personal endpoints, or by the error handler, goes to the log through loggedError (backend/src/middleware/loggedError.ts, #1177): the message, stack, codes and causes, without the row a database error quotes and with every email address masked. errorHandler, controllers/auth, controllers/user, auth/strategies, authService and accountDeletion print that way, but for controllers/user/myExport.ts, which prints an error's name and code alone, and loggedError.test.ts fails on one that prints a caught error itself. Partial: the errors of import and sync runs are printed whole, and what the other log lines hold is not audited yet."
     V16.3.1:
       desc: "All authentication operations are logged, successful and unsuccessful"
       level: 2

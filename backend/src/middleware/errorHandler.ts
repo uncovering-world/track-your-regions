@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod/v4';
 import { ReaderFacingError } from '../api/readerFacingError.js';
+import { loggedError } from './loggedError.js';
 
 export interface ApiError extends Error {
   statusCode: number;
@@ -77,7 +78,7 @@ export function errorHandler(
     return;
   }
 
-  console.error('Error:', err);
+  console.error('Error:', loggedError(err));
 
   if (err instanceof z.ZodError) {
     res.status(400).json({

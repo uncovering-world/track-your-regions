@@ -1,3 +1,4 @@
+import { inspect } from 'node:util';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { Readable } from 'node:stream';
 import express, { type NextFunction, type Request, type Response } from 'express';
@@ -174,6 +175,15 @@ describe('errorHandler', () => {
     expect(JSON.stringify(sent.body)).not.toContain('1987');
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('1987');
     expect(console.error).toHaveBeenCalledTimes(1);
+  });
+
+  it('logs a database error without the row it quotes', () => {
+    handle(Object.assign(new Error('duplicate key value violates unique constraint "users_email_key"'), {
+      code: '23505', detail: 'Key (email)=(ana@example.org) already exists.',
+    }));
+    const logged = inspect(vi.mocked(console.error).mock.calls);
+    expect(logged).toContain('users_email_key');
+    expect(logged).not.toMatch(/ana@example\.org|Key \(email\)/);
   });
 
   it('leaves an ordinary error on 500', () => {

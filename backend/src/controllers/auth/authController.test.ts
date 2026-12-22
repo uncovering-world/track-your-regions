@@ -5,13 +5,17 @@
  * resend on `EMAIL_NOT_VERIFIED` — both are contracts, not wording.
  */
 
+import { inspect } from 'node:util';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('passport', () => ({
   default: { authenticate: vi.fn() },
 }));
 vi.mock('../../services/authService.js', () => ({
+  findUserByEmail: vi.fn(),
   findUserById: vi.fn(),
+  deleteVerificationTokensForUser: vi.fn(),
+  createVerificationToken: vi.fn(),
   generateTokenPair: vi.fn(),
   toPublicUser: vi.fn((u: { id: number }) => ({ id: u.id })),
   verifyRefreshToken: vi.fn(),
@@ -26,8 +30,9 @@ vi.mock('../../services/accountDeletion.js', () => ({ waitingAccount: vi.fn() })
 
 import passport from 'passport';
 import {
-  findUserById, generateAccessToken, generateTokenPair, getPasswordHash, rotateRefreshToken, verifyPassword, verifyRefreshToken,
+  findUserByEmail, findUserById, generateAccessToken, generateTokenPair, getPasswordHash, rotateRefreshToken, verifyPassword, verifyRefreshToken,
 } from '../../services/authService.js';
+import { sendVerificationEmail } from '../../services/emailService.js';
 import { waitingAccount } from '../../services/accountDeletion.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { authRoutes } from '../../routes/authRoutes.js';
@@ -36,6 +41,7 @@ import { authRoutes } from '../../routes/authRoutes.js';
 const postLogin = routeAt(authRoutes, '/login', 'post');
 const postRefresh = routeAt(authRoutes, '/refresh', 'post');
 const postExchangeCode = routeAt(authRoutes, '/exchange-code', 'post');
+const postResend = routeAt(authRoutes, '/resend-verification', 'post');
 const postChangePassword = routeAt(authRoutes, '/change-password', 'post');
 
 const mocked = <T>(fn: T) => fn as unknown as ReturnType<typeof vi.fn>;
@@ -138,6 +144,22 @@ describe('exchange-code', () => {
 
   it('refuses a request that carries no code before any lookup', async () => {
     await expect(answerRoute(postExchangeCode, { body: {} }, makeRes())).rejects.toThrow();
+  });
+});
+
+describe('resend-verification', () => {
+  it('logs that the mail server refused the letter, not whose letter it was', async () => {
+    mocked(findUserByEmail).mockResolvedValue({ id: 7, emailVerified: false, authProvider: 'local' });
+    mocked(sendVerificationEmail).mockRejectedValue(Object.assign(
+      new Error('Recipient command failed: 550 <traveller@example.org>: Recipient address rejected'),
+      { code: 'EENVELOPE', rejected: ['traveller@example.org'] },
+    ));
+    const res = makeRes();
+    await answerRoute(postResend, { body: { email: 'traveller@example.org' } }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
+    const logged = inspect(vi.mocked(console.error).mock.calls);
+    expect(logged).toContain('EENVELOPE');
+    expect(logged).not.toContain('traveller@example.org');
   });
 });
 

@@ -5,6 +5,7 @@ import AppleStrategy from 'passport-apple';
 import { findUserByEmail, findUserByProvider, createUser } from '../../services/authService.js';
 import { maybePromoteToAdmin } from '../../services/adminBootstrap.js';
 import { OAUTH_REFUSALS } from './oauthRefusals.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 /**
  * Apple Sign-In Strategy
@@ -111,7 +112,7 @@ export function configureAppleStrategy(): void {
           try {
             promoted = await maybePromoteToAdmin(user.id, user.email!, true);
           } catch (err) {
-            console.error('Admin promotion failed during Apple signup (continuing):', err);
+            console.error('Admin promotion failed during Apple signup (continuing):', loggedError(err));
           }
 
           return done(null, {

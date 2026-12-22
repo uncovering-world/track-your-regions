@@ -3,6 +3,7 @@ import { Strategy as LocalStrategy } from 'passport-local';
 import {
   findUserByEmail, getPasswordHash, hashPassword, needsRehash, replacePasswordHash, verifyPassword,
 } from '../../services/authService.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 // A hash of the current scheme to check an unknown address against: the same
 // compare a real account costs, so "user not found" cannot be told by timing.
@@ -48,7 +49,7 @@ export function configureLocalStrategy(): void {
           if (needsRehash(passwordHash)) {
             await hashPassword(password)
               .then((hash) => replacePasswordHash(user.id, passwordHash, hash))
-              .catch((error: unknown) => console.warn('Password rehash failed for user id=%d:', user.id, error));
+              .catch((error: unknown) => console.warn('Password rehash failed for user id=%d:', user.id, loggedError(error)));
           }
 
           return done(null, {

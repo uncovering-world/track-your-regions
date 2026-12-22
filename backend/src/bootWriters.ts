@@ -17,6 +17,7 @@
 
 import type { Pool } from 'pg';
 import { isReadOnlyPreview } from './config/previewMode.js';
+import { loggedError } from './middleware/loggedError.js';
 
 /** How often the near-places pairing drains the marks no run or publish drained (#1950). */
 const PAIRING_DRAIN_MS = 5 * 60 * 1000;
@@ -111,7 +112,7 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
         await maybePromoteToAdmin(existing.id, existing.email!, existing.emailVerified);
       }
     } catch (err) {
-      console.error('Startup admin promotion failed (continuing):', err);
+      console.error('Startup admin promotion failed (continuing):', loggedError(err));
     }
   }
 

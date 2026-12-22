@@ -4,6 +4,7 @@ import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { findUserByEmail, findUserByProvider, createUser } from '../../services/authService.js';
 import { maybePromoteToAdmin } from '../../services/adminBootstrap.js';
 import { OAUTH_REFUSALS } from './oauthRefusals.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 /**
  * Google OAuth 2.0 Strategy
@@ -88,7 +89,7 @@ export function configureGoogleStrategy(): void {
           try {
             promoted = await maybePromoteToAdmin(user.id, user.email!, true);
           } catch (err) {
-            console.error('Admin promotion failed during Google signup (continuing):', err);
+            console.error('Admin promotion failed during Google signup (continuing):', loggedError(err));
           }
 
           return done(null, {

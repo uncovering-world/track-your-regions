@@ -8,6 +8,7 @@ import type { RouteExchange } from '../../api/route.js';
 import type { AccountErased, DeletionRequested, SessionStarted } from '../../api/responses/auth.js';
 import type { AuthenticatedRequest } from '../../middleware/auth.js';
 import { badRequest, createError, failure } from '../../middleware/errorHandler.js';
+import { loggedError } from '../../middleware/loggedError.js';
 import { cancelDeletion, eraseAccount, LastAdminError, requestDeletion } from '../../services/accountDeletion.js';
 import { findUserById, getPasswordHash, signedInWithin, verifyPassword } from '../../services/authService.js';
 import { sendDeletionEmail } from '../../services/emailService.js';
@@ -18,10 +19,10 @@ import { startSession } from './signIn.js';
 /** How fresh a sign-in confirms who asks, for an account with no password to ask for. */
 const FRESH_SIGN_IN_MINUTES = 10;
 
-/** Logs the error's message alone, since a database error's detail quotes the row it is about, and answers `what`. */
+/** Logs the error, and answers `what`. */
 function failed(what: string): (error: unknown) => never {
   return (error) => {
-    console.error('Account deletion error: %s', error instanceof Error ? error.message : 'unknown error');
+    console.error('Account deletion error:', loggedError(error));
     throw failure(what, 500);
   };
 }
@@ -64,11 +65,10 @@ export async function deleteAccount(
   clearRefreshCookie(res);
 
   // Not waited for: the account is already going, and a letter that fails or
-  // hangs changes nothing about it. The mailer's error may quote the address,
-  // so only its code is logged.
+  // hangs changes nothing about it.
   if (asked.email !== null) {
     void sendDeletionEmail(asked.email, asked.erasedAfter).catch((error: unknown) => {
-      console.error('The deletion letter to user id=%d was not sent: %s', caller.id, (error as { code?: string } | null)?.code ?? 'no code');
+      console.error('The deletion letter to user id=%d was not sent: %s', caller.id, loggedError(error));
     });
   }
   return { erasedAfter: asked.erasedAfter.toISOString() };

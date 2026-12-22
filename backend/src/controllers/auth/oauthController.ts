@@ -13,6 +13,7 @@ import { isConfigured, type OAuthProvider } from '../../auth/strategies/index.js
 import { failure } from '../../middleware/errorHandler.js';
 import type { googleStartQuerySchema } from '../../types/auth.js';
 import { authCodes } from './sessionTokens.js';
+import { loggedError } from '../../middleware/loggedError.js';
 
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 
@@ -76,7 +77,7 @@ function finishWith(provider: Provider, { req, res }: RouteExchange): Promise<vo
     err: Error | null, user: Express.User | false, info: { message: string } | undefined,
   ) => {
     if (err || !user) {
-      if (err) console.error('[OAuth] %s sign-in failed:', label, err);
+      if (err) console.error('[OAuth] %s sign-in failed:', label, loggedError(err));
       // Only the strategy's own refusals reach the address bar: a thrown
       // error's text, or a provider's error_description that passport hands
       // over as info.message, would sit in it, the history and the referer
