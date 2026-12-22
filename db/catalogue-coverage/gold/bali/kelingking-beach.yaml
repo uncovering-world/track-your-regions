@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kelingking-beach
+ids: {wikidata: Q116688420}
+statements:
+  name: Kelingking Beach
+  alias: [Pantai Kelingking, Pasih Kelingking, T-Rex Bay]
+  shape: area
+  location: {value: {lat: -8.75189, lon: 115.47309}, source: "https://www.openstreetmap.org/relation/9869698", note: "inside OpenStreetMap's outline of the beach; Wikidata's point, on the slope above, lies 17 m outside it"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: https://id.wikipedia.org/wiki/Pantai_Kelingking}
+  access: {value: open, source: https://id.wikipedia.org/wiki/Pantai_Kelingking, note: "the sand is half an hour's climb down a very steep path"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Pantai_Kelingking
+  picture: "Kelingking Beach, Nusa Penida.jpg"
+  outline: {osm: relation/9869698}
+kinds:
+  beaches-and-swimming: {}
+  viewpoints: {}
+sources:
+  - https://id.wikipedia.org/wiki/Pantai_Kelingking
+  - https://ban.wikipedia.org/wiki/Pasih_Kelingking
+  - https://en.wikivoyage.org/wiki/Nusa_Penida
+  - "https://travel.detik.com/travel-news/d-8225123/terlalu-berisiko-lift-kaca-182-meter-di-pantai-t-rex-dibongkar"
+  - "https://www.detik.com/bali/berita/d-8445221/proyek-lift-kaca-kelingking-beach-belum-dibongkar-ini-alasannya"
+  - "https://www.detik.com/bali/berita/d-8553241/lift-kaca-pantai-kelingking-diisukan-berlanjut-bupati-klungkung-itu-hoaks"
+  - https://www.wikidata.org/wiki/Q116688420
+  - "https://www.openstreetmap.org/relation/9869698"
+unmodelled:
+  - fact: "The unfinished 182-metre glass lift on the cliff of Kelingking was ordered down in November 2025 and still stood in April 2026, its fate before a court"
+    missing: "the state of one part of a place, and its date; existence speaks of the whole"
+notes: |
+  The best-known view of Nusa Penida: a green headland shaped like the head of a tyrannosaur, with a white beach at its foot.
+  Most people look from the top. The way down is for the fit.
+  A glass lift was being built against the cliff. The governor stopped it in November 2025 and gave six months to clear it away;
+  the builder went to court, and on 30 June 2026 the case was still open and the work had not gone on.
+  Kelingking is the little finger, which the headland also resembles.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jimbaran
+ids: {wikidata: [Q670243, Q26761473]}
+statements:
+  name: Jimbaran
+  alias: [Jimbaran Bay, Jimbaran Beach, Pantai Jimbaran]
+  shape: area
+  location: {lat: -8.76944, lon: 115.17389}
+  placed_in: Indonesia > Bali > Badung
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Jimbaran
+  picture: "Jimbaran200507-1.jpg"
+  outline: {osm: relation/20447949}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Jimbaran
+  - "https://id.wikipedia.org/wiki/Jimbaran,_Kuta_Selatan,_Badung"
+  - https://en.wikivoyage.org/wiki/Jimbaran
+  - https://www.wikidata.org/wiki/Q670243
+notes: |
+  A fishing village south of the airport, at the neck of the Bukit peninsula, where people come at dusk to eat on the
+  sand: the guest picks the live fish, and it is grilled over coconut husks. Large hotels stand along the same bay.
+  Bombs went off at two of the beach restaurants in 2005.
+  The village is wide, 20.5 square kilometres with 50,537 people in 2016, and its name is said to come from jimbar, wide.
+  The bay has an item of its own, Q26761473, at -8.77998, 115.16157; the survey makes them one line, and so does the file.

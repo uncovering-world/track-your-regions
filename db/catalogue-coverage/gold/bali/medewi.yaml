@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: medewi
+ids: {wikidata: Q12497714}
+statements:
+  name: Medewi
+  alias: [Medewi Beach, Pantai Medewi, Desa Medewi]
+  shape: area
+  location: {value: {lat: -8.418808, lon: 114.805054}, source: "https://commons.wikimedia.org/wiki/File:Pantai_Medewi_Jembrana_-_panoramio.jpg", note: "where a photograph of the beach was taken; Wikidata and the Indonesian article put the village at -8.403, 114.8145, 2 km inland"}
+  placed_in: Indonesia > Bali > Jembrana
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Medewi,_Pekutatan,_Jembrana"
+  picture: "Pantai Medewi Jembrana - panoramio.jpg"
+kinds:
+  beaches-and-swimming: {}
+  towns-and-villages: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Medewi,_Pekutatan,_Jembrana"
+  - https://en.wikivoyage.org/wiki/Medewi
+  - https://www.nowbali.co.id/bali-hidden-beaches-and-surf-breaks/
+  - https://www.nowbali.co.id/west-bali-menjangan-bull-races-rice-bowl-bali/
+  - "https://www.detik.com/bali/wisata/d-8277826/jangan-cuma-ke-bali-selatan-ini-4-pantai-bali-barat-yang-patut-dikunjungi"
+  - "https://commons.wikimedia.org/wiki/File:Pantai_Medewi_Jembrana_-_panoramio.jpg"
+notes: |
+  A surfing village far from the crowds on the south-west coast, known for a long left-hand wave that rolls all year and is largest in July and
+  August; beginners and masters both ride it. The shore is black sand and round stones, with pools in the rock at low tide.
+  Small cafés look over the water, and fishing boats work off the shore.
+  4,214 people lived in the village's 6.77 square kilometres in 2016.
+  The picture on the item, "Balian Beach Sunset.jpg", is of another beach.

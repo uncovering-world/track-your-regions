@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: balangan-beach
+ids: {wikidata: Q136117567}
+statements:
+  name: Balangan Beach
+  alias: [Pantai Balangan]
+  shape: area
+  location: {lat: -8.79195, lon: 115.12342}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: jimbaran, source: "https://www.openstreetmap.org/relation/20447949", note: "by its point, inside OpenStreetMap's outline"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir", note: "with a charge for parking only, by the page of May 2026"}
+  visible: something
+  picture: "Balangan Beach.jpg"
+  outline: {osm: way/128027878}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir"
+  - "https://travel.detik.com/domestic-destination/d-6919792/4-rekomendasi-pantai-hidden-gem-buat-surfing-di-uluwatu"
+  - "https://www.detik.com/bali/berita/d-8059155/adi-arnawa-pilih-hati-hati-tindak-28-bangunan-di-pantai-balangan-dan-melasti"
+  - https://www.wikidata.org/wiki/Q136117567
+  - "https://www.openstreetmap.org/relation/20447949"
+notes: |
+  Half a kilometre of white sand between rocks, below low cliffs on the west side of the Bukit, known for a long left-hand wave and its
+  sunsets. It is quieter than Kuta or Seminyak; the wave is not one for beginners, and swimming is hazardous when the surf is up.
+  In August 2025 the regency reported 20 businesses here in breach of its land-use plan, and gave warnings.

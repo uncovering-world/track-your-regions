@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: berawa-beach
+ids: {}
+statements:
+  name: Berawa Beach
+  alias: [Pantai Berawa]
+  shape: area
+  location: {value: {lat: -8.667048, lon: 115.139794}, source: "https://en.wikivoyage.org/wiki/Canggu", note: "the point of a place the page lists on Jalan Pantai Berawa; no page gives the beach's own"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: canggu, source: https://en.wikipedia.org/wiki/Canggu, note: "one of the nine beaches of Canggu; by law it lies in the next village, Tibubeneng"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8134952/ini-deretan-pantai-terbaik-di-canggu-yang-wajib-dikunjungi", note: "free but for the parking, Rp 2,000 or 5,000, in September 2025"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Canggu
+  picture: {rule: "the sand and surf of Berawa Beach, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Canggu
+  - https://en.wikipedia.org/wiki/Canggu
+  - "https://www.detik.com/bali/wisata/d-8134952/ini-deretan-pantai-terbaik-di-canggu-yang-wajib-dikunjungi"
+  - "https://www.nowbali.co.id/exploring-canggu-surf-sunsets-and-street-art/"
+notes: |
+  The southern end of Canggu's dark beaches, with waves for beginners and those a little beyond, though another page
+  calls them right for seasoned riders. Large beach clubs, Finns among them, fill it with noise at sunset.
+  It has no Wikidata item and no article; the one linked is Canggu's. The Commons file "Finn's beach.jpg" shows a pale
+  cove under a green cliff, which is not this beach.

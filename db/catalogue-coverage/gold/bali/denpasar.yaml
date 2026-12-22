@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: denpasar
+ids: {wikidata: Q11506}
+statements:
+  name: Denpasar
+  alias: [Kota Denpasar, Badung]
+  shape: area
+  location: {value: {lat: -8.657139, lon: 115.21767}, source: https://en.wikivoyage.org/wiki/Denpasar, note: "Puputan Square, the middle of the old town; Wikidata and both articles stand at -8.6717, 115.2339, by the monument in the quarter of Renon"}
+  placed_in: Indonesia > Bali > Denpasar
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Denpasar
+  website: https://www.denpasarkota.go.id/
+  picture: "Aerial view of Bajra Sandhi Monument Denpasar Bali Indonesia.jpg"
+  outline: {osm: relation/7789828}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Denpasar
+  - https://id.wikipedia.org/wiki/Kota_Denpasar
+  - https://en.wikivoyage.org/wiki/Denpasar
+  - https://www.denpasarkota.go.id/
+  - https://www.wikidata.org/wiki/Q11506
+unmodelled:
+  - fact: "Denpasar was founded on 27 February 1788 by I Gusti Ngurah Made Pemecutan"
+    missing: "a city's founding: the day and the founder; stood and construction are a building's"
+notes: |
+  The capital of Bali and its largest city, with 685,333 people in June 2026: markets, temples, the Bali Museum and the squares
+  where the island remembers its wars. Few foreign visitors come to its temples, so bring a sarong and sash.
+  The name means north of the market, and the market is today's Pasar Kumbasari. The town was the seat of the kingdom of Badung until the Dutch
+  attack of 20 September 1906, when the king and his court went to their deaths in a puputan.
+  It took over from Singaraja as the capital of the province in 1958, by the English article, or by a decree of 23 June 1960, by the Indonesian
+  one. It has been a city of its own, apart from the regency of Badung, since 1992.
+  The beach of Sanur lies within its limits and has a file of its own.

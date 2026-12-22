@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pandawa-beach
+ids: {wikidata: Q19746970}
+statements:
+  name: Pandawa Beach
+  alias: [Pandava Beach, Pantai Pandawa, Pasih Pandawa]
+  shape: area
+  location: {value: {lat: -8.84542, lon: 115.18699}, source: "https://www.openstreetmap.org/way/284984714", note: "inside OpenStreetMap's outline of the beach; Wikidata's point lies 11 m outside it"}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle", note: "07:00-18:00 by ticket, Rp 15,000 for an Indonesian adult, 10,000 for a child and 25,000 for a foreigner, in June 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Pandawa_Beach
+  picture: "Pandawa Beach, Kuta Selatan - Bali.jpg"
+  outline: {osm: way/284984714}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pandawa_Beach
+  - https://id.wikipedia.org/wiki/Pantai_Pandawa
+  - https://ban.wikipedia.org/wiki/Pasih_Pandawa
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - "https://www.detik.com/bali/wisata/d-8712851/pantai-melasti-vs-pantai-pandawa-lebih-cocok-mana-untuk-liburan-keluarga"
+  - https://www.wikidata.org/wiki/Q19746970
+  - "https://www.openstreetmap.org/way/284984714"
+notes: |
+  About a kilometre of sand at the village of Kutuh, hidden behind hills and once called the secret beach. The road down is cut through
+  walls of limestone, and in the face of the cliff are carved statues of the five Pandawa brothers of the Mahabharata and of Kunti, their mother.
+  The water is shallow and the waves break far out, so it suits families better than surfers; both articles tell of seaweed farmed on it.
+  Paragliders come over from the cliff at Timbis, and a fire kecak is danced in the late afternoon.

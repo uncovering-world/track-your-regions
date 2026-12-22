@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: negara
+ids: {wikidata: Q2657710}
+statements:
+  name: Negara
+  shape: area
+  location: {lat: -8.35694, lon: 114.61694}
+  placed_in: Indonesia > Bali > Jembrana
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Negara,_Bali"
+  picture: "TAMAN PECANGAKAN.jpg"
+  outline: {osm: relation/20447247}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Negara,_Bali"
+  - "https://id.wikipedia.org/wiki/Negara,_Jembrana"
+  - https://de.wikipedia.org/wiki/Negara
+  - https://en.wikivoyage.org/wiki/Negara
+  - https://www.nowbali.co.id/west-bali-menjangan-bull-races-rice-bowl-bali/
+  - https://www.wikidata.org/wiki/Q2657710
+notes: |
+  The capital of the regency of Jembrana, in the least visited part of Bali. Its fame is the mekepung, races of water
+  buffaloes before decorated carts in the country around, held each year from July to November, by a page of 2018.
+  Bugis from Sulawesi settled here, and the many mosques and the Bugis houses, above all in Loloan Timur, set the town
+  apart from the rest of the island.
+  The name means town. The item is the district, with 100,074 people on 97.56 square kilometres in 2024; the guide
+  describes the town.

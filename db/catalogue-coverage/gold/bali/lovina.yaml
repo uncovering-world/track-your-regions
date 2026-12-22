@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lovina
+ids: {wikidata: Q1872519}
+statements:
+  name: Lovina
+  alias: [Lovina Beach, Pantai Lovina]
+  shape: area
+  location: {lat: -8.1625, lon: 115.02566}
+  placed_in: Indonesia > Bali > Buleleng
+  part_of: {value: ubud-to-singaraja-over-the-mountains, role: member, source: "https://finnsbeachclub.com/guides/bali-road-trip/", note: "a stop of the road between the coasts; the page tells it from the north"}
+  access: {value: open, source: "https://www.detik.com/bali/berita/d-8382355/penataan-kawasan-lovina-dimulai-pemkab-buleleng-gelontorkan-rp-14-1-miliar", note: "roads, footpaths and the beach front were being rebuilt from March 2026; no page read says that the works have ended"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Lovina_Beach
+  picture: "Lovina Beach.jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Lovina_Beach
+  - https://id.wikipedia.org/wiki/Pantai_Lovina
+  - https://de.wikipedia.org/wiki/Lovina
+  - https://en.wikivoyage.org/wiki/Lovina
+  - "https://www.detik.com/bali/berita/d-8382355/penataan-kawasan-lovina-dimulai-pemkab-buleleng-gelontorkan-rp-14-1-miliar"
+  - "https://www.detik.com/bali/wisata/d-6817765/tarif-menonton-lumba-lumba-di-lovina-ditetapkan-rp-100-ribu-per-orang"
+  - https://www.wikidata.org/wiki/Q1872519
+  - "https://finnsbeachclub.com/guides/bali-road-trip/"
+notes: |
+  The beach resort of the north coast, seven villages run together west of Singaraja, from Pemaron to Temukus, with
+  Kalibukbuk as their centre. The sand is black and narrow and the sea calm, far quieter than the south.
+  At dawn boats go out to look for dolphins, and often outnumber them; the boatmen agreed on Rp 100,000 a person in
+  July 2023. The name was made up in 1953 by Anak Agung Pandji Tisna, a regent of Buleleng, from the English love and
+  the Balinese ina, mother, for a house he owned on the shore; that it means "Love Indonesia" is a later reading.

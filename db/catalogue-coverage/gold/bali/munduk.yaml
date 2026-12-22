@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: munduk
+ids: {wikidata: Q3327834}
+statements:
+  name: Munduk
+  alias: [Desa Munduk]
+  shape: area
+  location: {lat: -8.26667, lon: 115.05}
+  placed_in: Indonesia > Bali > Buleleng
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Munduk,_Banjar,_Buleleng"
+  picture: "Munduk, Bali.jpg"
+  outline: {osm: relation/20447774}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Munduk,_Banjar,_Buleleng"
+  - https://de.wikipedia.org/wiki/Munduk
+  - https://en.wikivoyage.org/wiki/Bedugul
+  - "https://travel.detik.com/domestic-destination/d-5839824/desa-munduk-tempat-singgah-favoritnya-tuan-tuan-belanda"
+  - https://www.wikidata.org/wiki/Q3327834
+unmodelled:
+  - fact: "Munduk is thought to have stood since about the year 900, its people having moved from the shore of Lake Tamblingan"
+    missing: "a village's age that is only thought of; stood and construction are a building's"
+notes: |
+  A cool village on a ridge at about 700 metres, near the lakes Tamblingan and Buyan, where travellers come to walk:
+  waterfalls, rice terraces, forest, and gardens of coffee and cloves, which dry by the roadside.
+  It was known for coffee from the middle of the 19th century. The Dutch built a rest house here in the early 1900s,
+  on the way up from the port of Buleleng, and some colonial houses remain. The German article has finds that point to
+  a settlement of the 10th to 14th centuries. The poet Rabindranath Tagore stayed two days in 1927. 7,420 people lived
+  in it in 2020. The picture on its item is of a waterfall in Wanagiri.

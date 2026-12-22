@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuta
+ids: {wikidata: [Q15673257, Q7475907]}
+statements:
+  name: Kuta
+  alias: [Kuta Beach, Pantai Kuta, Pasih Kuta]
+  shape: area
+  location: {value: {lat: -8.724414, lon: 115.176708}, source: "https://id.wikipedia.org/wiki/Kuta,_Kuta,_Badung", note: "the town; Wikidata puts it at -8.73333, 115.16667, in the south of the bay, and the beach at -8.72083, 115.16917"}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle", note: "the beach at all hours and free but for the parking, Rp 2,000 or 5,000, in June 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kuta,_Bali"
+  picture: "Kuta Beach (6924448550).jpg"
+  outline: {osm: relation/7760993}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kuta,_Bali"
+  - "https://id.wikipedia.org/wiki/Kuta,_Kuta,_Badung"
+  - https://id.wikipedia.org/wiki/Pantai_Kuta
+  - https://en.wikivoyage.org/wiki/Kuta
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - "https://www.detik.com/bali/wisata/d-8494186/abrasi-pantai-kuta-kian-parah-penanganan-tunggu-pemerintah-pusat"
+unmodelled:
+  - fact: "Waves have eaten into Kuta Beach: in May 2026 parts of its jogging path were broken, tilted or gone, and sand was being moved back until the central government's work begins"
+    missing: "a part of a place in ruins or lost while the rest is open; closure and access speak of the whole"
+notes: |
+  Bali's best-known beach resort, 12 km south of the centre of Denpasar and near the airport: a sandy beach facing west to
+  the sunset, with hotels, restaurants and bars behind it. Surfers have come since the 1960s.
+  It was a trading harbour before it was a resort. The first Dutch fleet called in February 1597, and visitors found
+  the beach in the 1930s, when the Kokes built its first hotel.
+  The bombs of 2002 killed 202 people here; the memorial on Jalan Legian has its own file, bali-bomb-memorial.
+  A white wall two metres high has stood along the beach road since 2011. The monsoon washes rubbish ashore each year, and high
+  waves at every new and full moon eat into the beach.
+  The pages give the beach's length as 2.5 km or as up to 5.
+  The survey's item, Q994499, is the district of Kuta, which also holds Legian, Seminyak, Tuban and Kedonganan. The file is the town
+  and its beach, so it takes their two items.

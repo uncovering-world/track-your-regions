@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: singaraja
+ids: {wikidata: Q1013537}
+statements:
+  name: Singaraja
+  shape: area
+  location: {lat: -8.11667, lon: 115.08333}
+  placed_in: Indonesia > Bali > Buleleng
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Singaraja
+  picture: "Singaraja 200507-1.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Singaraja
+  - https://id.wikipedia.org/wiki/Singaraja
+  - https://en.wikivoyage.org/wiki/Singaraja
+  - "https://www.detik.com/bali/budaya/d-8595512/titik-nol-singaraja-kini-bernama-praja-mandala-singa-ambara-raja-ini-maknanya"
+  - https://www.wikidata.org/wiki/Q1013537
+notes: |
+  The old capital of the north and its largest town: wider, grander streets than elsewhere on Bali, colonial houses in large gardens, a
+  waterfront worn but charming, an Arab quarter by the old docks and Bali's largest Chinese temple. It has two universities, and the library of
+  palm-leaf books, Gedong Kirtya, has a file of its own.
+  King Panji Sakti moved his seat here from Sukasada, and the name, lion king, honours him. The Dutch took the north in 1846 and
+  ruled Bali and the islands to the east from here from 1849. It was the capital of the province of Bali until 1958, by the Indonesian article;
+  the English one ends its time as a capital in 1960.
+  The square at its centre, rebuilt, was named Praja Mandala Singa Ambara Raja on 29 July 2026.
+  94,806 people lived in the town itself in 2025, and 156,261 in the district.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kerobokan
+ids: {wikidata: Q1011928}
+statements:
+  name: Kerobokan
+  shape: area
+  location: {value: {lat: -8.675247, lon: 115.16499}, source: "https://id.wikipedia.org/wiki/Kerobokan,_Kuta_Utara,_Badung", note: "the English and German articles stand 300 m from it; Wikidata's point, -8.64749, 115.1729, is 3 km to the north"}
+  placed_in: Indonesia > Bali > Badung
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Kerobokan
+  picture: "Kerobokan002.jpg"
+  outline: [{osm: relation/17841136}, {osm: relation/17841135}, {osm: relation/17841137}]
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Kerobokan
+  - "https://id.wikipedia.org/wiki/Kerobokan,_Kuta_Utara,_Badung"
+  - https://de.wikipedia.org/wiki/Kerobokan
+  - https://www.wikidata.org/wiki/Q1011928
+notes: |
+  A town between Seminyak, Canggu and Denpasar, known abroad for its overcrowded prison, where many foreigners are
+  held. A night market near the main crossing sells local food.
+  8,752 people lived in its 5.42 square kilometres in 2016. Kerobokan Kelod and Kerobokan Kaja are villages of their
+  own beside it; the outline takes in all three, since travellers use the name for the whole.

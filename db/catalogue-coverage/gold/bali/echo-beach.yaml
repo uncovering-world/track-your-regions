@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: echo-beach
+ids: {}
+statements:
+  name: Echo Beach
+  alias: [Pantai Batu Mejan, Mejan Stone Beach]
+  shape: area
+  location: {value: {lat: -8.65312, lon: 115.12311}, source: "https://www.openstreetmap.org/relation/17840124", note: "inside OpenStreetMap's outline of the beach; no page gives its point"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: canggu, source: https://en.wikipedia.org/wiki/Canggu}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8134952/ini-deretan-pantai-terbaik-di-canggu-yang-wajib-dikunjungi", note: "free to all, by the page of September 2025"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Canggu
+  picture: "La Brisa beach club at Echo Beach, Canggu, Bali.jpg"
+  outline: {osm: relation/17840124}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Canggu
+  - "https://www.detik.com/bali/wisata/d-8134952/ini-deretan-pantai-terbaik-di-canggu-yang-wajib-dikunjungi"
+  - https://www.nowbali.co.id/exploring-canggu-surf-sunsets-and-street-art/
+  - "https://commons.wikimedia.org/wiki/File:La_Brisa_beach_club_at_Echo_Beach,_Canggu,_Bali.jpg"
+  - "https://www.openstreetmap.org/relation/17840124"
+notes: |
+  The surfers' beach at the western end of Canggu, just before Pererenan: dark sand and volcanic rock, strong waves, and
+  restaurants from which others watch the riders and the sunset.
+  The temple Pura Batu Mejan, which gives the beach its Balinese name, is one of the two main ones on Canggu's shore.
+  It has no Wikidata item and no article; the one linked is Canggu's. The picture is of a beach club on it in the evening, the only one
+  found on Commons that names the beach.

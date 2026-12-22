@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: geger-beach
+ids: {}
+statements:
+  name: Geger Beach
+  alias: [Pantai Geger, Pantai Pura Geger]
+  shape: area
+  location: {value: {lat: -8.815064, lon: 115.22736}, source: https://en.wikivoyage.org/wiki/Nusa_Dua}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle", note: "at all hours; Rp 5,000 a person and Rp 2,000 or 5,000 for parking, in June 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Nusa_Dua
+  picture: "Geger Beach Nusa Dua Bali.PNG"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Nusa_Dua
+  - https://en.wikipedia.org/wiki/Nusa_Dua
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - "https://www.detik.com/bali/berita/d-8244246/wisatawan-terseret-arus-saat-berselancar-di-pantai-geger"
+notes: |
+  The public white beach beside the enclave of Nusa Dua, in Sawangan. A reef far out keeps the sea calm and warm;
+  seaweed is grown here, and a cooperative of local people runs the warungs and beach beds.
+  It is generally safe for swimming, but not for everyone: a surfer of 18 was carried 300 metres down the shore on 4
+  December 2025 and saved. The temple Pura Geger stands about 700 m to the south-west.
+  It has no Wikidata item and no article of its own; the one linked is Nusa Dua's, which has a section on it.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: air-sanih
+ids: {wikidata: Q12471096}
+statements:
+  name: Air Sanih
+  alias: [Yeh Sanih]
+  shape: area
+  location: {value: {lat: -8.07759, lon: 115.217207}, source: https://en.wikivoyage.org/wiki/Singaraja}
+  placed_in: Indonesia > Bali > Buleleng
+  access: {value: open, source: "https://rri.co.id/singaraja/regional/637344/libur-lebaran-wisata-air-sanih-raup-omzet-rp10-juta-perhari", note: "by ticket, Rp 10,000 for an adult and 5,000 for a child, in April 2024"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Air_Sanih
+  picture: {rule: "the spring-fed pools of Air Sanih among their trees", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://id.wikipedia.org/wiki/Air_Sanih
+  - https://en.wikivoyage.org/wiki/Singaraja
+  - "https://rri.co.id/singaraja/regional/637344/libur-lebaran-wisata-air-sanih-raup-omzet-rp10-juta-perhari"
+  - "https://travel.detik.com/domestic-destination/d-3080827/yeh-sanih-pemandian-di-bali-yang-punya-mitos-awet-jodoh"
+unmodelled:
+  - fact: "People hold that the spring of Air Sanih comes from Lake Batur, for a duck lost on the lake was found in its pool"
+    missing: "a legend of where a spring's water comes from; no field holds what is only told"
+notes: |
+  A cold spring that fills two bathing pools by the sea in a garden on the north coast, 15 to 17 km east of Singaraja: one up to a metre and a half deep
+  and a shallow one for children. Local families have come since the 1930s, and it is full on feast days.
+  The water is fresh, though the sea is near, and is taken for Hindu rites; a temple of Vishnu stands by the source. Young couples who
+  bathe together are said to stay together.
+  Neither Wikidata nor the article gives a point.

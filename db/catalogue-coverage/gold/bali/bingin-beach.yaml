@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bingin-beach
+ids: {wikidata: Q124343204}
+statements:
+  name: Bingin Beach
+  alias: [Pantai Bingin]
+  shape: area
+  location: {lat: -8.80566, lon: 115.11307}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/bisnis/d-8578854/pemkab-badung-siapkan-dana-rp-20-miliar-untuk-tata-ulang-pantai-bingin", note: "since the buildings on its cliff were pulled down, a rebuilding that is to start with the road was out to tender in July 2026"}
+  visible: something
+  picture: "Bingin Beach.PNG"
+  outline: {osm: relation/9845879}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/bisnis/d-8578854/pemkab-badung-siapkan-dana-rp-20-miliar-untuk-tata-ulang-pantai-bingin"
+  - "https://www.detik.com/bali/bisnis/d-8022537/keluh-kesah-pelaku-usaha-di-pantai-bingin-setelah-48-bangunan-dibongkar"
+  - https://www.nowbali.co.id/things-to-do-in-uluwatu-where-culture-meets-leisure/
+  - https://www.wikidata.org/wiki/Q124343204
+unmodelled:
+  - fact: "The 48 cafes, restaurants and villas on the cliff of Bingin were demolished from 21 July 2025, and the beach below stayed"
+    missing: "the state of one part of a place, and its date; existence speaks of the whole"
+notes: |
+  A small beach under the cliffs of Pecatu, famous among surfers for the wave on its reef and with others for the sunset. It is reached on
+  foot, down paths and stairs from the clifftop.
+  It was known for the guesthouses and bars that clung to the cliff above it. The regency held that they stood on state land and tore them down,
+  and wants a green area with gardens in their place. Pages from before July 2025 describe a beach that is no more.

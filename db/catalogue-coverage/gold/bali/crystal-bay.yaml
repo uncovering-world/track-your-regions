@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: crystal-bay
+ids: {wikidata: Q123511638}
+statements:
+  name: Crystal Bay
+  alias: [Crystal Bay Beach, Pantai Crystal Bay]
+  shape: area
+  location: {lat: -8.71526, lon: 115.45904}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: https://en.wikivoyage.org/wiki/Nusa_Penida}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle", note: "with a charge for parking only, by the page of June 2026; a paved road leads to it"}
+  visible: something
+  picture: "Crystal Bay, Nusa Penida 2017-08-20 (1).jpg"
+  outline: {osm: relation/9864841}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Nusa_Penida
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - "https://www.detik.com/bali/wisata/d-8289212/empat-destinasi-menawan-di-nusa-penida-yang-wajib-dikunjungi"
+  - https://www.wikidata.org/wiki/Q123511638
+notes: |
+  A white beach backed by palms on the west side of Nusa Penida, facing Nusa Ceningan, with water as clear as its name says and
+  excellent snorkelling. Divers come in the hope of a mola mola, the giant sunfish.
+  It is the easiest of the island's famous beaches to reach, and never empty.

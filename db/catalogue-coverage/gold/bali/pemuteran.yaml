@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pemuteran
+ids: {wikidata: Q2068508}
+statements:
+  name: Pemuteran
+  alias: [Desa Pemuteran, Pemuteran Beach, Pantai Pemuteran]
+  shape: area
+  location: {lat: -8.14531, lon: 114.65389}
+  placed_in: Indonesia > Bali > Buleleng
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Pemuteran,_Gerokgak,_Buleleng"
+  picture: "Pemuteran beach sea entrance sign.jpg"
+  outline: {osm: relation/20447754}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Pemuteran,_Gerokgak,_Buleleng"
+  - https://de.wikipedia.org/wiki/Pemuteran
+  - https://en.wikivoyage.org/wiki/Pemuteran
+  - "https://www.detik.com/bali/wisata/d-8378871/terumbu-karang-teluk-pemuteran-pulih-cuan-datang"
+  - "https://travel.detik.com/domestic-destination/d-8271835/desa-pemuteran-bali-desa-terbaik-versi-unwto-2025"
+  - https://www.wikidata.org/wiki/Q2068508
+unmodelled:
+  - fact: "Pemuteran was made a village on 16 August 1967"
+    missing: "the day a village was set up by law; stood and construction are a building's"
+notes: |
+  A fishing village on the dry north-west coast that lives from its reef: calm water, dark fine sand, dive schools, and boats
+  to Menjangan Island and the West Bali National Park close by.
+  In the 1990s fishermen with bombs and poison wrecked the coral. The village forbade it by customary law, and since 2000 steel frames with a weak
+  current through them, called Biorock, have been sunk 40 to 50 metres off the beach for new coral to grow on. It is held to be the
+  largest such reef in the world.
+  UN Tourism named it one of the best tourism villages of 2025. The name is explained by vehicles that had to turn round, memutar, at the
+  hill of Pulaki.
+  8,621 people lived in its 30.33 square kilometres in 2010.

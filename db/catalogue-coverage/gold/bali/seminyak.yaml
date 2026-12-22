@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seminyak
+ids: {wikidata: [Q1026424, Q12502896]}
+statements:
+  name: Seminyak
+  alias: [Seminyak Beach, Pantai Seminyak]
+  shape: area
+  location: {lat: -8.69056, lon: 115.16583}
+  placed_in: Indonesia > Bali > Badung
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Seminyak
+  picture: "Seminyak, Bali.jpg"
+  outline: {osm: relation/7760995}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Seminyak
+  - "https://id.wikipedia.org/wiki/Seminyak,_Kuta,_Badung"
+  - https://id.wikipedia.org/wiki/Pantai_Seminyak
+  - https://en.wikivoyage.org/wiki/Seminyak
+  - https://www.wikidata.org/wiki/Q1026424
+notes: |
+  The smart end of the beach towns north of Kuta: boutiques, villas, spas and restaurants along Jalan Raya Seminyak and
+  Jalan Kayu Aya, many foreign residents, and land among the dearest on Bali. It was a township of its own
+  before Kuta grew up to it. 3,757 people lived in its 2.65 square kilometres in 2016.
+  The beach is soft and slopes gently, with steady waves for those who are learning or a little beyond, and is less crowded than Kuta's.
+  The beach has an item of its own, Q12502896; the survey makes town and beach one line, and so does the file. The survey's
+  alias "Petitenget Beach" names the next beach to the north and is not copied.

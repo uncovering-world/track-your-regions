@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: atuh-beach
+ids: {wikidata: Q124346693}
+statements:
+  name: Atuh Beach
+  alias: [Pantai Atuh]
+  shape: area
+  location: {lat: -8.7732, lon: 115.62168}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: https://en.wikivoyage.org/wiki/Nusa_Penida}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8289212/empat-destinasi-menawan-di-nusa-penida-yang-wajib-dikunjungi", note: "down steep steps in the cliff, by the page of January 2026"}
+  visible: something
+  picture: {rule: "the white sand of Atuh between its cliffs, with its name in the file or its description", note: "the Commons pictures named for it, seen in December 2026, show the rocks offshore and not the sand"}
+  outline: {osm: relation/9880226}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Nusa_Penida
+  - "https://www.detik.com/bali/wisata/d-8289212/empat-destinasi-menawan-di-nusa-penida-yang-wajib-dikunjungi"
+  - "https://www.detik.com/bali/wisata/d-6365698/pesona-atuh-beach-keindahan-tersembunyi-di-nusa-penida"
+  - https://www.wikidata.org/wiki/Q124346693
+notes: |
+  A curve of white sand shut in by high cliffs at the eastern end of Nusa Penida, in the village of Pejukutan, where the sun comes up first.
+  Warungs on the beach serve grilled fish and coconuts, and there is snorkelling among small fish. At low tide the sea is
+  better for bathing.
+  Diamond Beach is close by, and the two are seen on one visit.

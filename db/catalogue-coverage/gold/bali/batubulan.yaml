@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: batubulan
+ids: {wikidata: Q2579243}
+statements:
+  name: Batubulan
+  alias: [Desa Batubulan]
+  shape: area
+  location: {lat: -8.62228, lon: 115.26192}
+  placed_in: Indonesia > Bali > Gianyar
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-6817208/desa-wisata-batubulan-sejarah-lokasi-dan-daya-tariknya", note: "a barong dance every day 09:30-10:30 and a kecak 18:00-19:00, by the page of July 2023"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Batubulan,_Sukawati,_Gianyar"
+  picture: "Batubulan 200507.jpg"
+  outline: {osm: relation/20447691}
+kinds:
+  towns-and-villages: {}
+  markets: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Batubulan,_Sukawati,_Gianyar"
+  - https://nl.wikipedia.org/wiki/Batubulan
+  - "https://www.detik.com/bali/wisata/d-6817208/desa-wisata-batubulan-sejarah-lokasi-dan-daya-tariknya"
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://www.wikidata.org/wiki/Q2579243
+unmodelled:
+  - fact: "Batubulan is told to have been named by Dewa Agung Kalesan, who settled the forest here in the 17th century, for a stone that shone like the moon"
+    missing: "a founding by legend: its founder and century; no field holds a doubtful founding"
+notes: |
+  The stone carvers' village on the edge of Denpasar, on the road to Ubud. Gods and heroes of the Ramayana cut from paras, a soft
+  grey stone, stand in rows along the street; visitors watch them being made and buy them.
+  It is also where many see their first barong and keris dance, on one of five stages.
+  21,443 people lived in its 6.44 square kilometres in 2014.

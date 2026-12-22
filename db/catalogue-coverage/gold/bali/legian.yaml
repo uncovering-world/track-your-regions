@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: legian
+ids: {wikidata: Q985292}
+statements:
+  name: Legian
+  alias: [Legian Beach, Pantai Legian, Karang Kemanisan]
+  shape: area
+  location: {lat: -8.705, lon: 115.16861}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Legian", note: "the road between the hotels and the sand is a paved walk, open to cars only for a ceremony"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Legian
+  picture: "Legian Bali.jpg"
+  outline: {osm: relation/7760994}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Legian
+  - "https://id.wikipedia.org/wiki/Legian,_Kuta,_Badung"
+  - https://en.wikivoyage.org/wiki/Legian
+  - "https://www.detik.com/bali/wisata/d-6369234/pantai-legian-bali-lokasi-harga-tiket-dan-daya-tariknya"
+  - https://www.wikidata.org/wiki/Q985292
+notes: |
+  The stretch of beach town between Kuta and Seminyak, from Jalan Melasti to Jalan Arjuna, which everyone calls Double
+  Six. Its beach is Kuta's going on north, with fewer people on it.
+  It began as a village named Karang Kemanisan. Manis, sweet, has the same meaning as legi, and so it came to be called Legian.
+  4,216 people lived in its 3.05 square kilometres in 2016.

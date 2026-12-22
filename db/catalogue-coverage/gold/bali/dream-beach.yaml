@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dream-beach
+ids: {}
+statements:
+  name: Dream Beach
+  shape: area
+  location: {value: {lat: -8.69072, lon: 115.43346}, source: "https://www.openstreetmap.org/way/161818028", note: "inside OpenStreetMap's outline of the beach; the guide's point lies 20 m outside it"}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-lembongan, source: https://en.wikivoyage.org/wiki/Nusa_Lembongan}
+  access: open
+  visible: something
+  picture: "Dream Beach, Nusa Lembogan, Bali, Indonesia.jpg"
+  outline: {osm: way/161818028}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Nusa_Lembongan
+  - https://www.nowbali.co.id/nusa-lembongan/
+  - "https://travel.detik.com/domestic-destination/d-4885745/nusa-lembongan-dan-5-tempat-wisatanya-yang-wajib-dikunjungi"
+  - "https://www.openstreetmap.org/way/161818028"
+notes: |
+  A pocket of white sand between low limestone cliffs on the south coast of Nusa Lembongan, open to the ocean. The waves are hard and
+  the currents fierce, so it is for looking more than for swimming.
+  Five minutes on foot lead to the Devil's Tear, where the swell bursts up from the rock.
+  It has no Wikidata item and no article.

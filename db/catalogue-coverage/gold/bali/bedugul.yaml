@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bedugul
+ids: {wikidata: Q2517139}
+statements:
+  name: Bedugul
+  shape: area
+  location: {lat: -8.28333, lon: 115.16667}
+  placed_in:
+    - {value: Indonesia > Bali > Tabanan, source: https://en.wikipedia.org/wiki/Bedugul}
+    - {value: Indonesia > Bali > Buleleng, source: https://id.wikipedia.org/wiki/Danau_Buyan, note: "the village of Pancasari, on Lake Buyan"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Bedugul
+  picture: "Pura Ulun Danu Bratan A.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bedugul
+  - https://id.wikipedia.org/wiki/Bedugul
+  - https://en.wikivoyage.org/wiki/Bedugul
+  - https://id.wikipedia.org/wiki/Danau_Buyan
+  - https://www.wikidata.org/wiki/Q2517139
+notes: |
+  The highland resort round Lake Bratan, on the road over the mountains from Denpasar to Singaraja, where the island goes to cool down.
+  The name covers the villages of Bedugul, Candikuning, Pancasari, Pacung and Wanagiri, the three crater lakes, the botanic garden
+  and the temple in the water, which have files of their own. It can be distinctly chilly.
+  The articles put it in Tabanan. Pancasari, one of its villages, belongs to the regency of Buleleng, so both are stated.
+  Both articles give its height as about 1,500 metres; the guide says 700 or more.
+  The survey's alias "Candikuning" names one of the villages and is not copied.

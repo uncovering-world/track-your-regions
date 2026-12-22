@@ -2783,3 +2783,119 @@
   subject: bali/pura-meduwe-karang
   class: field-scope
   missing: "a Balinese god for whom no Wikidata item was found; dedicated_to holds items"
+- fact: "Waves have eaten into Kuta Beach: in May 2026 parts of its jogging path were broken, tilted or gone, and sand was being moved back until the central government's work begins"
+  subject: bali/kuta
+  class: part-state
+  missing: "a part of a place in ruins or lost while the rest is open; closure and access speak of the whole"
+- fact: "A legend has the people of Tenganan given their land by a king for finding his lost horse, as far as its smell carried"
+  subject: bali/tenganan
+  class: uncertain
+  missing: "a founding by legend; no field holds a doubtful founding"
+- fact: "An eighth-century legend has the Javanese priest Rsi Markandya meditate where two rivers meet at Campuhan, in Ubud, and found the temple of Gunung Lebah there"
+  subject: bali/ubud
+  class: uncertain
+  missing: "a beginning that only a legend tells; no field holds a doubtful founding"
+- fact: "Most sources say that a fishing village was founded at Candidasa by the 12th century"
+  subject: bali/candidasa
+  class: bounded-date
+  missing: "a settlement's age, bounded from one side; stood and construction are a building's"
+- fact: "The coast round Candidasa has been a marine protected area since 2017, part of the Karangasem Bali Marine Conservation area"
+  subject: bali/candidasa
+  class: designation
+  missing: "a marine protected area, and the year it was declared; no field holds a protection"
+- fact: "The marine protected area declared round Candidasa in 2017 reaches east to the north end of Virgin Beach"
+  subject: bali/virgin-beach
+  class: designation
+  missing: "a marine protected area, and the year it was declared; no field holds a protection"
+- fact: "The coast from just east of Amed to the island's easternmost point has been a marine protected area since 2017, part of the Karangasem Bali Marine Conservation area"
+  subject: bali/amed
+  class: designation
+  missing: "a marine protected area, and the year it was declared; no field holds a protection"
+- fact: "Batuan is mentioned in records of about 1,000 years ago"
+  subject: bali/batuan
+  class: first-date
+  missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+- fact: "Batubulan is told to have been named by Dewa Agung Kalesan, who settled the forest here in the 17th century, for a stone that shone like the moon"
+  subject: bali/batubulan
+  class: uncertain
+  missing: "a founding by legend: its founder and century; no field holds a doubtful founding"
+- fact: "The 48 cafes, restaurants and villas on the cliff of Bingin were demolished from 21 July 2025, and the beach below stayed"
+  subject: bali/bingin-beach
+  class: part-state
+  missing: "the state of one part of a place, and its date; existence speaks of the whole"
+- fact: "Blue Lagoon at Padangbai has been part of a marine protected area since 2017"
+  subject: bali/blue-lagoon-padangbai
+  class: designation
+  missing: "a marine protected area, and the year it was declared; no field holds a protection"
+- fact: "Denpasar was founded on 27 February 1788 by I Gusti Ngurah Made Pemecutan"
+  subject: bali/denpasar
+  class: founding
+  missing: "a city's founding: the day and the founder; stood and construction are a building's"
+- fact: "Gilimanuk became a village in 1975 and a kelurahan in 1981"
+  subject: bali/gilimanuk
+  class: founding
+  missing: "the years a place was given its rank by law; stood and construction are a building's"
+- fact: "The unfinished 182-metre glass lift on the cliff of Kelingking was ordered down in November 2025 and still stood in April 2026, its fate before a court"
+  subject: bali/kelingking-beach
+  class: part-state
+  missing: "the state of one part of a place, and its date; existence speaks of the whole"
+- fact: "Munduk is thought to have stood since about the year 900, its people having moved from the shore of Lake Tamblingan"
+  subject: bali/munduk
+  class: uncertain
+  missing: "a village's age that is only thought of; stood and construction are a building's"
+- fact: "An inscription has the priest Empu Kuturan land in 1001 on the shore of Padang, which is held to be Padangbai"
+  subject: bali/padangbai
+  class: first-date
+  missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+- fact: "The waters of Padangbai at Blue Lagoon and Bias Tugel have been part of a marine protected area since 2017"
+  subject: bali/padangbai
+  class: designation
+  missing: "a marine protected area, and the year it was declared; no field holds a protection"
+- fact: "Pemuteran was made a village on 16 August 1967"
+  subject: bali/pemuteran
+  class: founding
+  missing: "the day a village was set up by law; stood and construction are a building's"
+- fact: "Penglipuran is believed to have been settled from Bayung Gede in the reign of I Dewa Gede Putu Tangkeban III, while its own site puts it in the 14th century"
+  subject: bali/penglipuran
+  class: uncertain
+  missing: "a founding that is only believed, with two versions; no field holds a doubtful founding beside another"
+- fact: "Semarapura was founded by Ida Dewa Agung Jambe I, the first king of Klungkung, after he took Gelgel in 1686"
+  subject: bali/semarapura
+  class: founding
+  missing: "a town's founding: the founder and the year; stood and construction are a building's"
+- fact: "People hold that the spring of Air Sanih comes from Lake Batur, for a duck lost on the lake was found in its pool"
+  subject: bali/air-sanih
+  class: uncertain
+  missing: "a legend of where a spring's water comes from; no field holds what is only told"
+- fact: "Amlapura counts 22 June 1611 as the day it was established"
+  subject: bali/amlapura
+  class: founding
+  missing: "a town's founding day; stood and construction are a building's"
+- fact: "Bias Tugel Beach has been part of a marine protected area since 2017"
+  subject: bali/bias-tugel-beach
+  class: designation
+  missing: "a marine protected area, and the year it was declared; no field holds a protection"
+- fact: "The zip line and the swing on the cliff of Diamond Beach were shut at the end of August 2026 for want of permits, while the beach stayed open"
+  subject: bali/diamond-beach
+  class: part-state
+  missing: "a part shut to visitors, and its date; access speaks of the whole"
+- fact: "The name of Kamasan is mentioned as early as 1072, in the reign of King Anak Wungsu"
+  subject: bali/kamasan
+  class: first-date
+  missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+- fact: "The bale gong of the temple Pura Desa lan Puseh of Nyuh Kuning collapsed in rain and wind on the night of 4 March 2026"
+  subject: bali/nyuh-kuning
+  class: part-state
+  missing: "a building of a village's temple that fell while the village and the temple stand; stood speaks of the whole"
+- fact: "An inscription of saka 944 in the temple Pura Puseh dates the founding of Batuan to 1022"
+  subject: bali/batuan
+  class: founding
+  missing: "a village's founding year, known from an inscription; stood and construction are a building's"
+- fact: "Indonesia listed the painting of Kamasan as intangible cultural heritage in 2015"
+  subject: bali/kamasan
+  class: designation
+  missing: "a state's designation of a craft, and its year; no field holds it"
+- fact: "Padangbai became a village of its own in 1992; until then it was a hamlet of Ulakan"
+  subject: bali/padangbai
+  class: founding
+  missing: "the year a place was given its rank by law; stood and construction are a building's"

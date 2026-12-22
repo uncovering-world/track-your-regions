@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: melasti-beach
+ids: {wikidata: Q116269439}
+statements:
+  name: Melasti Beach
+  alias: [Pantai Melasti, Pasih Melasti]
+  shape: area
+  location: {lat: -8.84823, lon: 115.15759}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle", note: "day and night, by ticket: Rp 15,000 for Indonesians and 25,000 for foreigners in June 2026, and parking; the road runs down to the sand"}
+  visible: something
+  wikipedia_url: https://ban.wikipedia.org/wiki/Pasih_Melasti
+  picture: "Pantai Melasti, Bali.jpg"
+  outline: {osm: relation/9754137}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://ban.wikipedia.org/wiki/Pasih_Melasti
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - "https://www.detik.com/bali/wisata/d-8712851/pantai-melasti-vs-pantai-pandawa-lebih-cocok-mana-untuk-liburan-keluarga"
+  - "https://www.detik.com/bali/berita/d-8059155/adi-arnawa-pilih-hati-hati-tindak-28-bangunan-di-pantai-balangan-dan-melasti"
+  - https://www.wikidata.org/wiki/Q116269439
+notes: |
+  A broad beach of white sand on the south shore of the Bukit, in the village of Ungasan, reached by a road that winds down between high cliffs of
+  limestone. It is orderly and busy, with beach clubs, toilets and showers, and the kecak is danced on an open stage.
+  It is named for the rite of melasti, held on it before Nyepi.
+  In August 2025 the regency reported eight businesses here in breach of its land-use plan, and gave warnings.

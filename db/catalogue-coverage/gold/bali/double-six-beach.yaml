@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: double-six-beach
+ids: {}
+statements:
+  name: Double Six Beach
+  alias: [Pantai Double Six, Pantai 66]
+  shape: area
+  location: {value: {lat: -8.69738, lon: 115.16189}, source: "https://www.openstreetmap.org/node/9916910377", note: "OpenStreetMap's node of the beach; no page gives its point"}
+  placed_in: Indonesia > Bali > Badung
+  within: {value: seminyak, source: "https://id.wikipedia.org/wiki/Seminyak,_Kuta,_Badung"}
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle", note: "at all hours, with a charge for parking only, Rp 2,000 or 5,000, in June 2026"}
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Seminyak,_Kuta,_Badung"
+  picture: {rule: "the beach at the end of Jalan Double Six, with its name in the file or its description", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Seminyak,_Kuta,_Badung"
+  - "https://www.detik.com/bali/wisata/d-8524889/15-pantai-di-bali-dengan-akses-mudah-ada-yang-bisa-naik-shuttle"
+  - "https://www.detik.com/bali/wisata/d-6375258/25-tempat-hits-di-bali-terbaru-dan-populer"
+  - https://en.wikivoyage.org/wiki/Legian
+  - "https://commons.wikimedia.org/wiki/File:Kuta_beach_-_Sunny_5.jpg"
+  - "https://www.openstreetmap.org/node/9916910377"
+notes: |
+  The part of the long west-coast beach where Legian ends and Seminyak begins, at the foot of Jalan Double Six, which is
+  also Jalan Arjuna. People come at the end of the day to sit on the sand and watch the sunset.
+  It has no Wikidata item and no article; the one linked is Seminyak's.

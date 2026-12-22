@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: celuk
+ids: {wikidata: Q13493790}
+statements:
+  name: Celuk
+  alias: [Desa Celuk]
+  shape: area
+  location: {lat: -8.6012, lon: 115.2701}
+  placed_in: Indonesia > Bali > Gianyar
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Celuk,_Sukawati,_Gianyar"
+  picture: {rule: "a silversmith at work or a silver shop in the village of Celuk", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: relation/20447678}
+kinds:
+  towns-and-villages: {}
+  markets: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Celuk,_Sukawati,_Gianyar"
+  - "https://www.detik.com/bali/bisnis/d-8111602/mengulik-perkembangan-kerajinan-perak-khas-celuk-sukawati"
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://www.wikidata.org/wiki/Q13493790
+notes: |
+  The silversmiths' village on the road from Denpasar to Ubud, where family workshops line the street and sell rings,
+  bracelets and earrings, seven in ten of them to foreigners. Its silver, of 95 per cent, is rubbed with red earth to a dark tone, with patterns taken from plants.
+  The craft stirred here in 1915; I Nyoman Gati, taught by his father, made it known. Its best years were the 1980s and
+  1990s, and in September 2025 the head of the village said that the smiths grow fewer.
+  5,129 people lived in its 2.88 square kilometres in 2014.

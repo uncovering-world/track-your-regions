@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: canggu
+ids: {wikidata: Q2543000}
+statements:
+  name: Canggu
+  shape: area
+  location: {value: {lat: -8.65583, lon: 115.13417}, source: https://en.wikipedia.org/wiki/Canggu, note: "by the shore, where visitors stay; Wikidata and the Indonesian article put the village at -8.6411, 115.1428, about 2 km inland"}
+  placed_in: Indonesia > Bali > Badung
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Canggu
+  picture: "Canggu beach 1.jpg"
+  outline: {osm: relation/17840125}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Canggu
+  - "https://id.wikipedia.org/wiki/Canggu,_Kuta_Utara,_Badung"
+  - https://en.wikivoyage.org/wiki/Canggu
+  - "https://www.detik.com/bali/wisata/d-8134952/ini-deretan-pantai-terbaik-di-canggu-yang-wajib-dikunjungi"
+  - https://www.wikidata.org/wiki/Q2543000
+notes: |
+  A coastal village north-west of Kuta that became one of the busiest places to stay on Bali in the early 2020s: surf,
+  cafés, beach clubs and villas where rice fields were. The roads have not kept up with it, and the sea at Batu Bolong
+  Beach was found fouled in 2022.
+  Visitors came after an international surfing event that the village held in 1990.
+  Travellers use the name for the whole coast of dark sand from Berawa to Cemagi. The English article counts nine beaches in it, among
+  them Pererenan, which by law is a village of the next district. The village itself had 5,375 people on 5.23 square kilometres in 2016.

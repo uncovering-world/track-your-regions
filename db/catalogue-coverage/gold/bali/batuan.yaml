@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: batuan
+ids: {wikidata: Q2536942}
+statements:
+  name: Batuan
+  alias: [Batoeon, Baturan, Desa Batuan]
+  shape: area
+  location: {lat: -8.58556, lon: 115.2756}
+  placed_in: Indonesia > Bali > Gianyar
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Batuan,_Bali", note: "a sarong is given to those who visit the temples"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Batuan,_Bali"
+  picture: "Batuan - Pura Puseh Batuan 04.jpg"
+  outline: {osm: relation/20447693}
+kinds:
+  towns-and-villages: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Batuan,_Bali"
+  - "https://id.wikipedia.org/wiki/Batuan,_Sukawati,_Gianyar"
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://www.wikidata.org/wiki/Q2536942
+unmodelled:
+  - fact: "Batuan is mentioned in records of about 1,000 years ago"
+    missing: "a village's first written mention; stood and construction are a building's, and nothing dates a settlement"
+  - fact: "An inscription of saka 944 in the temple Pura Puseh dates the founding of Batuan to 1022"
+    missing: "a village's founding year, known from an inscription; stood and construction are a building's"
+notes: |
+  A village of painters about 10 km south of Ubud. The Batuan style of painting began here in the 1930s, and galleries
+  and artists' societies show it and sell it; furniture of carved teak is another of the village's trades.
+  The gambuh, an old court dance with singing and drama, is danced at the full moon and, by another passage of the
+  article, on the 1st and 15th of each month. The temple Pura Puseh is thick with carving, and a large statue of a fat
+  baby sits at a crossroads.
+  11,423 people lived in its 4.10 square kilometres in 2014.

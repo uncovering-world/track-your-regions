@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mas
+ids: {wikidata: Q11340270}
+statements:
+  name: Mas
+  alias: [Desa Mas]
+  shape: area
+  location: {lat: -8.54, lon: 115.27}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: "https://id.wikipedia.org/wiki/Mas,_Ubud,_Gianyar", note: "a village of the district of Ubud, about 6 km south of the town"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mas,_Bali"
+  picture: "Mas, Ubud, Bali 200507.jpg"
+  outline: {osm: relation/20447663}
+kinds:
+  towns-and-villages: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mas,_Bali"
+  - "https://id.wikipedia.org/wiki/Mas,_Ubud,_Gianyar"
+  - https://www.nowbali.co.id/balis-craftsmen-villages/
+  - https://en.wikivoyage.org/wiki/Ubud
+  - https://www.wikidata.org/wiki/Q11340270
+notes: |
+  The woodcarvers' village on the road from Sukawati to Ubud: workshops and galleries of statues, and of masks both for the wall
+  and for the stage. A simple mask takes five to ten days, a fine one up to a month; masks for dancing are cut from
+  pule wood and blessed.
+  It was widely known for carving by the 1930s, and President Sukarno collected the work of Ida Bagus Njana.
+  The temple Pura Taman Pule is held to have been founded by the village's forefathers, and keeps its feast on the Saturday of Kuningan.
+  11,934 people lived in its 4.65 square kilometres in 2014. The hamlet of Nyuh Kuning belongs to it by law and has a file of its own.

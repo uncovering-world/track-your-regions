@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diamond-beach
+ids: {wikidata: Q78336550}
+statements:
+  name: Diamond Beach
+  alias: [Pantai Diamond]
+  shape: area
+  location: {lat: -8.77615, lon: 115.61857}
+  placed_in: Indonesia > Bali > Klungkung
+  within: {value: nusa-penida, source: https://id.wikipedia.org/wiki/Pantai_Diamond}
+  access: {value: open, source: "https://www.detik.com/bali/bisnis/d-8657566/diamond-beach-di-nusa-penida-tetap-buka-tapi-dilarang-tarik-retribusi", note: "since September 2026 only parking may be charged, until its buildings have their permits, and the zip line is shut"}
+  visible: something
+  wikipedia_url: https://id.wikipedia.org/wiki/Pantai_Diamond
+  picture: "Diamond Beach in Nusa Penida, Bali.jpg"
+  outline: {osm: way/239789275}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://id.wikipedia.org/wiki/Pantai_Diamond
+  - https://en.wikivoyage.org/wiki/Nusa_Penida
+  - "https://www.detik.com/bali/bisnis/d-8657566/diamond-beach-di-nusa-penida-tetap-buka-tapi-dilarang-tarik-retribusi"
+  - "https://www.detik.com/bali/berita/d-8642907/belum-lengkapi-izin-wahana-dan-restoran-di-diamond-beach-nusa-penida-ditutup"
+  - "https://www.detik.com/bali/wisata/d-8289212/empat-destinasi-menawan-di-nusa-penida-yang-wajib-dikunjungi"
+  - https://www.wikidata.org/wiki/Q78336550
+unmodelled:
+  - fact: "The zip line and the swing on the cliff of Diamond Beach were shut at the end of August 2026 for want of permits, while the beach stayed open"
+    missing: "a part shut to visitors, and its date; access speaks of the whole"
+notes: |
+  A white beach at the eastern end of Nusa Penida below sheer cliffs, with a rock in the sea shaped like a cut diamond, which gives it its name. A stair
+  hewn out of the rock, with ropes to hold, leads down.
+  Its keepers had taken Rp 60,000 a head on their own account. The regency forbade that in September 2026 and means to set a fee
+  of Rp 25,000 with them later.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: suluban-beach
+ids: {wikidata: Q26751679}
+statements:
+  name: Suluban Beach
+  alias: [Pantai Suluban, Blue Point Beach, Blue Point]
+  shape: area
+  location: {value: {lat: -8.81518, lon: 115.08856}, source: "https://www.openstreetmap.org/way/468508102", note: "inside OpenStreetMap's outline of the beach; Wikidata's point, -8.81639, 115.08833, is 140 m south, and the guide's 500 m east"}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir", note: "with a charge for parking only, by the page of May 2026; the way down squeezes through a cleft in the rock"}
+  visible: something
+  picture: "Suluban Beach, Pecatu, Bali - Indonesia - panoramio.jpg"
+  outline: {osm: way/468508102}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir"
+  - "https://www.detik.com/bali/wisata/d-6480085/pantai-suluban-bali-tiket-masuk-rute-hingga-jam-buka"
+  - https://www.nowbali.co.id/things-to-do-in-uluwatu-where-culture-meets-leisure/
+  - "https://commons.wikimedia.org/wiki/File:Suluban_Beach,_Pecatu,_Bali_-_Indonesia_-_panoramio.jpg"
+  - https://www.wikidata.org/wiki/Q26751679
+  - "https://www.openstreetmap.org/way/468508102"
+notes: |
+  A pocket of sand inside a sea cave below the cliffs of Uluwatu, reached by stairs past cafés and surf shops, and the door through which surfers
+  paddle out to the waves.
+  It is a place to look rather than to swim: the tide fills the cave and can be dangerous, and the sand is widest at low water.
+  The name comes from the Balinese masulub, to pass beneath something.

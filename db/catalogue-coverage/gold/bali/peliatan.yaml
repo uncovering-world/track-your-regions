@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peliatan
+ids: {wikidata: Q12504250}
+statements:
+  name: Peliatan
+  alias: [Desa Peliatan]
+  shape: area
+  location: {lat: -8.5176, lon: 115.2721}
+  placed_in: Indonesia > Bali > Gianyar
+  within: {value: ubud, source: https://en.wikipedia.org/wiki/Ubud, note: "a village of the district of Ubud, just east of the town"}
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Peliatan,_Ubud,_Gianyar"
+  picture: "Teges, Peliatan, Ubud 200507-1.jpg"
+  outline: {osm: relation/20447654}
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ubud
+  - "https://id.wikipedia.org/wiki/Peliatan,_Ubud,_Gianyar"
+  - https://en.wikivoyage.org/wiki/Ubud
+  - "https://www.detik.com/bali/bisnis/d-8111602/mengulik-perkembangan-kerajinan-perak-khas-celuk-sukawati"
+  - https://www.wikidata.org/wiki/Q12504250
+notes: |
+  The village on the eastern side of Ubud, with cheaper rooms than the centre and the museums of Rudana and of Agung Rai.
+  Its dancers of legong were the first troupe to travel abroad, and the artists' society Pita Maha was founded in the village in 1936.
+  8,709 people lived in its 4.93 square kilometres in 2014.

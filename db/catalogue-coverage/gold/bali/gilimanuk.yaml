@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gilimanuk
+ids: {wikidata: Q3106013}
+statements:
+  name: Gilimanuk
+  alias: [Kelurahan Gilimanuk]
+  shape: area
+  location: {lat: -8.170554, lon: 114.435553}
+  placed_in: Indonesia > Bali > Jembrana
+  access: open
+  visible: something
+  wikipedia_url: "https://id.wikipedia.org/wiki/Gilimanuk,_Melaya,_Jembrana"
+  picture: "Gilimanuk Harbour, Bali, Indonesia - panoramio.jpg"
+  outline: {osm: relation/20447575}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Gilimanuk,_Melaya,_Jembrana"
+  - https://en.wikivoyage.org/wiki/Gilimanuk
+  - https://www.wikidata.org/wiki/Q3106013
+unmodelled:
+  - fact: "Gilimanuk became a village in 1975 and a kelurahan in 1981"
+    missing: "the years a place was given its rank by law; stood and construction are a building's"
+notes: |
+  The port at Bali's western tip, less than 3 km from Java. Ferries cross to Ketapang every 20 minutes, day and night,
+  in about half an hour, and few travellers stay longer than it takes to board one.
+  In the 1930s the Dutch moved 100 convicts here, most of them from Lombok. They were later moved on to Yeh Ketipat,
+  and six households, of the prison's head and of a trader's partner, stayed and made the first hamlet. More of its
+  people are Muslim than Hindu.
+  Graves found near by hold the oldest traces of people on Bali, 3,000 to 4,000 years old by the guide; they are shown
+  in a small museum near the ferry. 8,334 people lived in its 56.01 square kilometres in 2016.

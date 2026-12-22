@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: green-bowl-beach
+ids: {wikidata: Q124344622}
+statements:
+  name: Green Bowl Beach
+  alias: [Pantai Green Bowl]
+  shape: area
+  location: {lat: -8.84872, lon: 115.17094}
+  placed_in: Indonesia > Bali > Badung
+  access: {value: open, source: "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir", note: "down hundreds of steps, with a charge for parking only, by the page of May 2026"}
+  visible: something
+  picture: "Green Bowl Beach (15238737765).jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikivoyage.org/wiki/Bukit_Peninsula
+  - "https://www.detik.com/bali/wisata/d-8508695/liburan-hemat-di-bali-ini-daftar-pantai-cantik-yang-cuma-perlu-bayar-parkir"
+  - "https://www.detik.com/bali/wisata/d-6515475/pantai-green-bowl-bali-keindahan-laut-dan-gua-yang-menakjubkan"
+  - https://www.wikidata.org/wiki/Q124344622
+notes: |
+  A small cove of white sand below the temple Pura Batu Pageh, on the south shore of the Bukit in Ungasan. The steep climb back keeps
+  the crowds away.
+  Caves open behind the sand, where bats hang by day and which are used for rites at full moon. Surfers come for its big waves.
+  In 2023 visitors paid Rp 5,000 each for the upkeep of the temple.
