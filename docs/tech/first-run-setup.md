@@ -73,6 +73,12 @@ Newly added keys take effect on the next `npm run dev` (restart the stack).
 - The server binds `127.0.0.1` in development and `0.0.0.0` in production by
   default; override with `BIND_ADDR`. See
   [ADR-0017](../decisions/0017-server-bind-address.md).
+- A public deployment says who runs it and how long its host keeps a request log:
+  `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `OPERATOR_EMAIL` and `HOST_LOG_DAYS`. The site
+  shows them on `/legal-notice` and `/privacy`. What each is for, its rule and what
+  the site says without it are in [privacy-page.md](privacy-page.md) § Who runs the
+  site is the deployment's. A production server with neither a name nor an email
+  starts, and warns once.
 
 ## Building the project in one command
 

@@ -24,6 +24,29 @@ export interface Error {
   [key: string]: unknown;
 }
 
+/**
+ * Who runs this deployment and how long its host keeps a log.
+ */
+export interface SiteDetails {
+  /**
+     * Who runs this deployment. Null where it names nobody, and then it has no legal notice.
+     * @nullable
+     */
+  operatorName: string | null;
+  /**
+     * Their postal address, as the deployment wrote it.
+     * @nullable
+     */
+  operatorAddress: string | null;
+  /**
+     * The address a visitor writes to about their data.
+     * @nullable
+     */
+  operatorEmail: string | null;
+  /** How many days the host keeps its log of requests: 0 where it keeps none, null where the deployment does not say. */
+  hostLogDays: number | null;
+}
+
 export interface RegisterBody {
   /**
      * @maxLength 254
@@ -15597,6 +15620,30 @@ export const getGetHealthUrl = () => {
 export const getHealth = async ( options?: Parameters<typeof apiFetch>[1]): Promise<HealthStatus> => {
 
   return apiFetch<HealthStatus>(getGetHealthUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetSiteUrl = () => {
+
+
+
+
+  return `/api/site`
+}
+
+/**
+ * @summary Say who runs this deployment and how long its host keeps a request log
+ */
+export const getSite = async ( options?: Parameters<typeof apiFetch>[1]): Promise<SiteDetails> => {
+
+  return apiFetch<SiteDetails>(getGetSiteUrl(),
   {
     ...options,
     method: 'GET'

@@ -1,9 +1,10 @@
+import { namesOperator, siteIssues, type SiteEnv } from './site.js';
 import { isUsableContact } from './userAgent.js';
 import {
   isOsmReaderName, OSM_READER_NAMES, OSM_READER_VARIABLE, UNSET_OSM_READER,
 } from '../services/sync/osm/readerChoice.js';
 
-export interface RawEnv {
+export interface RawEnv extends SiteEnv {
   NODE_ENV?: string;
   JWT_SECRET?: string;
   DB_PASSWORD?: string;
@@ -95,17 +96,28 @@ export function collectEnvIssues(env: RawEnv): EnvIssue[] {
       scope: 'always',
     });
   }
+  // The operator's details and the host's log retention, shown to every visitor
+  // (`site.ts`, which holds the rules). Unset is no issue: `validateEnv` warns.
+  issues.push(...siteIssues(env).map(issue => ({ ...issue, scope: 'always' as const })));
   return issues;
 }
+
+/** Said once at the startup of a production server no visitor can tell the operator of (#1177). */
+const NO_OPERATOR = '⚠️  OPERATOR_NAME and OPERATOR_EMAIL are unset, so the site shows no legal notice and its privacy page no contact. '
+  + 'A public deployment usually needs both: some countries require an operator to publish a name and a postal address (OPERATOR_ADDRESS).';
 
 /**
  * Throws in production when ANY issue exists. In development, warns only about
  * 'always'-scope issues (insecure values actually present); 'production'-scope
- * requirements are legitimately absent in dev and must not create noise.
+ * requirements are legitimately absent in dev and must not create noise. A
+ * production server that starts without naming its operator is told so once.
  */
 export function validateEnv(env: RawEnv, logger: { warn: (m: string) => void } = console): void {
   const issues = collectEnvIssues(env);
-  if (issues.length === 0) return;
+  if (issues.length === 0) {
+    if (isProductionMode(env.NODE_ENV) && !namesOperator(env)) logger.warn(NO_OPERATOR);
+    return;
+  }
   const fmt = (list: EnvIssue[]) => list.map(i => `  - ${i.key}: ${i.message}`).join('\n');
   if (isProductionMode(env.NODE_ENV)) {
     throw new Error(`Refusing to start: insecure configuration detected:\n${fmt(issues)}`);
