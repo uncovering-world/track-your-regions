@@ -27,10 +27,10 @@ decided. § Where things live says what goes where.
 | [data-export.md](tech/data-export.md) | What a traveller downloads of their own data — every field of the JSON file, the CSV for a spreadsheet, and what is left out |
 | [first-run-setup.md](tech/first-run-setup.md) | First-run setup wizard, `.env` generation, admin bootstrap, optional integrations, clean-slate reset |
 | [email-setup.md](tech/email-setup.md) | Email infrastructure setup (dev console, production SMTP) |
-| [domain-model.md](tech/domain-model.md) | Core entities, aggregates, relationships |
+| [domain-model.md](tech/domain-model.md) | The words of the product, the three divisions of the land among them (base substrate, political territory set, travel canon), and its core entities, aggregates and relationships |
 | [ddd-overview.md](tech/ddd-overview.md) | Domain-Driven Design concepts used in the project |
 | [experiences.md](tech/experiences.md) | Experience sources, sync, region assignment, API |
-| [filling-a-kind.md](tech/filling-a-kind.md) | How a kind is filled in three tiers — what a source of each tier must provide, how a candidate is found, judged (the scorecard, the terms) and kept, the source families' verdicts, the rules tried on the canon (ADR-0048, ADR-0178), and Wikipedia readership measured as a second world-tier door and a signal for the surroundings tier's cut (ADR-0055 and ADR-0056; ADR-0057 in draft) |
+| [filling-a-kind.md](tech/filling-a-kind.md) | How a kind is filled in three tiers — what a source of each tier must provide, how a candidate is found, judged (the scorecard, the terms) and kept, the source families' verdicts, the rules tried on known places (ADR-0048, ADR-0178), and Wikipedia readership measured as a second world-tier door and a signal for the surroundings tier's cut (ADR-0055 and ADR-0056; ADR-0057 in draft) |
 | [dumps.md](tech/dumps.md) | Public dumps — the shared pipeline bulk reads go through: the catalog of dumps, how the newest complete file is found and verified, stream or local copy, the host's rules, the build ledger and the admin panel (ADR-0101) |
 | [external-services.md](tech/external-services.md) | Outside services: every service the backend, the browser or a script calls, its operator's rules, the code that calls it, whether it complies and the open issues (#1308, ADR-0148) |
 | [experience-map-ui.md](tech/experience-map-ui.md) | Map Mode + Discover Mode marker layers, hover/selection sync, multi-location behavior |
